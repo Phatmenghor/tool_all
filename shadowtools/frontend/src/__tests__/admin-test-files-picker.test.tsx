@@ -4,24 +4,14 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { I18nProvider } from "@/context/i18n-provider";
-import {
-  getTestImagesRoot,
-  listTestFilesForTool,
-  resolveSafeTestFilePath,
-} from "@/lib/admin-test-files";
+import { getTestImagesRoot, listTestFilesForTool, resolveSafeTestFilePath } from "@/lib/admin-test-files";
 import type { ToolDetail } from "@/features/catalogs";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
 }));
 
-function makeDetail(
-  slug: string,
-  accept: string[],
-  min = 1,
-  max = 20,
-  catalogSlug = "image-tools",
-): ToolDetail {
+function makeDetail(slug: string, accept: string[], min = 1, max = 20, catalogSlug = "image-tools"): ToolDetail {
   return {
     tool: {
       id: slug,

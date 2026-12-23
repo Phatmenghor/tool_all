@@ -5,17 +5,29 @@ export type SysadminGroup = "config" | "analyze" | "calc";
 
 export const SYSADMIN_GROUPS: Record<SysadminGroup, readonly string[]> = {
   config: [
-    "nginx-server-block-generator", "apache-htaccess-rule-generator", "systemd-service-timer-generator",
-    "kubernetes-yaml-manifest-generator", "linux-cli-command-builder", "tls-ssl-cipher-config-generator",
-    "hosts-file-formatter-deduplicator", "ssh-config-file-generator", "gitignore-template-generator",
+    "nginx-server-block-generator",
+    "apache-htaccess-rule-generator",
+    "systemd-service-timer-generator",
+    "kubernetes-yaml-manifest-generator",
+    "linux-cli-command-builder",
+    "tls-ssl-cipher-config-generator",
+    "hosts-file-formatter-deduplicator",
+    "ssh-config-file-generator",
+    "gitignore-template-generator",
     "github-actions-ci-workflow-generator",
   ],
   analyze: [
-    "dockerfile-linter-best-practices", "docker-compose-validator-mapper", "env-diff-example-sanitizer",
-    "nginx-apache-access-log-analyzer", "log-level-stacktrace-filter", "well-known-port-protocol-lookup",
+    "dockerfile-linter-best-practices",
+    "docker-compose-validator-mapper",
+    "env-diff-example-sanitizer",
+    "nginx-apache-access-log-analyzer",
+    "log-level-stacktrace-filter",
+    "well-known-port-protocol-lookup",
   ],
   calc: [
-    "cron-next-runs-systemd-converter", "raid-disk-capacity-iops-calculator", "server-bandwidth-transfer-calculator",
+    "cron-next-runs-systemd-converter",
+    "raid-disk-capacity-iops-calculator",
+    "server-bandwidth-transfer-calculator",
     "jvm-heap-memory-swap-calculator",
   ],
 };

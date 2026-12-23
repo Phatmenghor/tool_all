@@ -5,19 +5,26 @@ export type ProjGroup = "plan" | "docs" | "print";
 
 export const PROJ_GROUPS: Record<ProjGroup, readonly string[]> = {
   plan: [
-    "timesheet-billable-hours-generator", "project-milestone-deadline-planner", "sprint-velocity-capacity-planner",
-    "pert-three-point-estimator", "eisenhower-task-prioritizer", "okr-goal-progress-calculator",
-    "risk-matrix-score-calculator", "decision-weighted-scoring-matrix", "pomodoro-session-log-calculator",
-    "kanban-wip-limit-throughput-calculator", "meeting-cost-calculator", "story-point-velocity-forecaster",
+    "timesheet-billable-hours-generator",
+    "project-milestone-deadline-planner",
+    "sprint-velocity-capacity-planner",
+    "pert-three-point-estimator",
+    "eisenhower-task-prioritizer",
+    "okr-goal-progress-calculator",
+    "risk-matrix-score-calculator",
+    "decision-weighted-scoring-matrix",
+    "pomodoro-session-log-calculator",
+    "kanban-wip-limit-throughput-calculator",
+    "meeting-cost-calculator",
+    "story-point-velocity-forecaster",
   ],
   docs: [
-    "raci-responsibility-matrix-builder", "meeting-agenda-minutes-formatter", "team-standup-report-formatter",
+    "raci-responsibility-matrix-builder",
+    "meeting-agenda-minutes-formatter",
+    "team-standup-report-formatter",
     "retrospective-action-board-formatter",
   ],
-  print: [
-    "habit-tracker-printable-pdf", "daily-weekly-planner-pdf", "checklist-markdown-to-printable-pdf",
-    "swot-analysis-matrix-pdf",
-  ],
+  print: ["habit-tracker-printable-pdf", "daily-weekly-planner-pdf", "checklist-markdown-to-printable-pdf", "swot-analysis-matrix-pdf"],
 };
 
 const GROUP_BY_SLUG = new Map<string, ProjGroup>(

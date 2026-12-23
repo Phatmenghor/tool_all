@@ -13,7 +13,11 @@ import { AdminUserResponseModel, AllUsersResponseModel } from "@/features/auth/u
 interface Options {
   data: AllUsersResponseModel | null;
   currentUserId?: string;
-  handlers: { handleEdit: (u: AdminUserResponseModel) => void; handleDelete: (u: AdminUserResponseModel) => void; handleResetPassword: (u: AdminUserResponseModel) => void };
+  handlers: {
+    handleEdit: (u: AdminUserResponseModel) => void;
+    handleDelete: (u: AdminUserResponseModel) => void;
+    handleResetPassword: (u: AdminUserResponseModel) => void;
+  };
 }
 
 export const usersTableColumns = ({ data, currentUserId, handlers }: Options): TableColumn<AdminUserResponseModel>[] => [
@@ -38,22 +42,32 @@ export const usersTableColumns = ({ data, currentUserId, handlers }: Options): T
   { key: "signIn", label: "Sign-in", render: (u) => <SignInPill user={u} /> },
   { key: "role", label: "Role", render: (u) => <span className={`text-sm ${getRoleColor(u.adminAccess)}`}>{u.roleName ?? u.role}</span> },
   { key: "status", label: "Status", render: (u) => <span className={`text-sm ${getStatusColor(u.status)}`}>{u.status}</span> },
-  { key: "lastLoginAt", label: "Last login", sortable: true, render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span> },
-  { key: "createdAt", label: "Joined", sortable: true, render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span> },
+  {
+    key: "lastLoginAt",
+    label: "Last login",
+    sortable: true,
+    render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.lastLoginAt)}</span>,
+  },
+  {
+    key: "createdAt",
+    label: "Joined",
+    sortable: true,
+    render: (u) => <span className="text-sm text-muted-foreground">{dateTimeFormat(u.createdAt)}</span>,
+  },
   {
     key: "actions",
     label: "Actions",
     render: (u) => (
       <div className="flex items-center gap-2">
-        <ActionButton icon={<Edit className="w-4 h-4" />} tooltip="Edit user" onClick={() => handlers.handleEdit(u)} />
+        <ActionButton icon={<Edit className="h-4 w-4" />} tooltip="Edit user" onClick={() => handlers.handleEdit(u)} />
         <ActionButton
-          icon={<KeyRound className="w-4 h-4" />}
+          icon={<KeyRound className="h-4 w-4" />}
           tooltip={u.id === currentUserId ? "Use Change password in your profile" : "Reset password"}
           onClick={() => handlers.handleResetPassword(u)}
           disabled={u.id === currentUserId}
         />
         <ActionButton
-          icon={<Trash className="w-4 h-4" />}
+          icon={<Trash className="h-4 w-4" />}
           tooltip={u.id === currentUserId ? "You cannot delete yourself" : "Delete user"}
           onClick={() => handlers.handleDelete(u)}
           variant="destructive"

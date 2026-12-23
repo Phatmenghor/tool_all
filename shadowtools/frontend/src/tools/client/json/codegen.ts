@@ -8,18 +8,27 @@ import { ident } from "./infer";
 type Fn = (o: Opts) => TextOut;
 const WARN = "The code is only text. It is never run, so check it with your own compiler before you use it.";
 
-const make = (file: string, render: (value: J, o: Opts, root: string) => string, defRoot = "Root"): Fn => (o) => {
-  const { value, warnings } = readJson(o);
-  const root = ((o.str("rootName", defRoot) ?? defRoot).replace(/[^\p{L}\p{N}_]/gu, "") || defRoot);
-  return out(render(value, o, root) + "\n", file, { size: "" }, undefined, [WARN, ...warnings]);
-};
-const viaRenderer = (name: string, file: string, defRoot = "Root", override: Record<string, unknown> = {}): Fn => make(file, (value, o) => RENDERERS[name](makeCtx(value, new Opts({ ...o.raw, ...override }), defRoot)), defRoot);
+const make =
+  (file: string, render: (value: J, o: Opts, root: string) => string, defRoot = "Root"): Fn =>
+  (o) => {
+    const { value, warnings } = readJson(o);
+    const root = (o.str("rootName", defRoot) ?? defRoot).replace(/[^\p{L}\p{N}_]/gu, "") || defRoot;
+    return out(render(value, o, root) + "\n", file, { size: "" }, undefined, [WARN, ...warnings]);
+  };
+const viaRenderer = (name: string, file: string, defRoot = "Root", override: Record<string, unknown> = {}): Fn =>
+  make(file, (value, o) => RENDERERS[name](makeCtx(value, new Opts({ ...o.raw, ...override }), defRoot)), defRoot);
 
 const objectLiteral = (v: J, ind: string): string => {
   const go = (x: J, d: number): string => {
-    const pad = ind.repeat(d + 1), end = ind.repeat(d);
+    const pad = ind.repeat(d + 1),
+      end = ind.repeat(d);
     if (Array.isArray(x)) return x.length ? `[\n${x.map((y) => pad + go(y, d + 1)).join(",\n")}\n${end}]` : "[]";
-    if (x !== null && typeof x === "object") { const ks = Object.keys(x); return ks.length ? `{\n${ks.map((k) => `${pad}${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${go((x as { [k: string]: J })[k], d + 1)}`).join(",\n")}\n${end}}` : "{}"; }
+    if (x !== null && typeof x === "object") {
+      const ks = Object.keys(x);
+      return ks.length
+        ? `{\n${ks.map((k) => `${pad}${/^[A-Za-z_$][\w$]*$/.test(k) ? k : JSON.stringify(k)}: ${go((x as { [k: string]: J })[k], d + 1)}`).join(",\n")}\n${end}}`
+        : "{}";
+    }
     return JSON.stringify(x);
   };
   return go(v, 0);
@@ -29,23 +38,82 @@ const javascript: Fn = (o) => {
   if ((o.str("kind", "object") ?? "object") === "object") {
     const { value } = readJson(o);
     const name = ident((o.str("rootName", "data") ?? "data") || "data", "camel", "ts", true);
-    return out(`${o.str("declaration", "const") ?? "const"} ${name} = ${objectLiteral(value, indentOpt(o))};\n`, "data.js", {}, undefined, [WARN]);
+    return out(`${o.str("declaration", "const") ?? "const"} ${name} = ${objectLiteral(value, indentOpt(o))};\n`, "data.js", {}, undefined, [
+      WARN,
+    ]);
   }
   return viaRenderer("jsdoc", "types.js")(o);
 };
 const python: Fn = (o) => {
   const kind = o.str("kind", "dataclass") ?? "dataclass";
   const { value } = readJson(o);
-  if (kind === "dict") return out(`${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "python", true)} = ${pyLiteral(value, 0, indentOpt(o))}\n`, "data.py", {}, undefined, [WARN]);
+  if (kind === "dict")
+    return out(
+      `${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "python", true)} = ${pyLiteral(value, 0, indentOpt(o))}\n`,
+      "data.py",
+      {},
+      undefined,
+      [WARN],
+    );
   return out(pythonModels(makeCtx(value, o, "Root"), kind as "dataclass") + "\n", "models.py", {}, undefined, [WARN]);
 };
-const javaFlavor = (mode: "class" | "record" | "lombok" | "dto" | "entity", file: string): Fn => make(file, (value, o) => java(makeCtx(value, o, mode === "dto" ? "Root" : "Root"), mode));
-const javaMain: Fn = (o) => { const kind = (o.str("kind", "class") ?? "class") as "class" | "record" | "lombok"; return javaFlavor(kind, "Root.java")(o); };
-const lua: Fn = (o) => { const { value } = readJson(o); return out(`local ${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "lua", true)} = ${luaLit(value, indentOpt(o))}\n`, "data.lua", {}, undefined, [WARN]); };
-const perl: Fn = (o) => { const { value } = readJson(o); return out(`use strict;\nuse warnings;\n\nmy $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`, "data.pl", {}, undefined, [WARN, "Perl has no true/false/null: true becomes 1, false becomes 0 and null becomes undef."]); };
-const rlang: Fn = (o) => { const { value } = readJson(o); return out(`${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "r", true)} <- ${rLit(value, indentOpt(o))}\n`, "data.R", {}, undefined, [WARN]); };
+const javaFlavor = (mode: "class" | "record" | "lombok" | "dto" | "entity", file: string): Fn =>
+  make(file, (value, o) => java(makeCtx(value, o, mode === "dto" ? "Root" : "Root"), mode));
+const javaMain: Fn = (o) => {
+  const kind = (o.str("kind", "class") ?? "class") as "class" | "record" | "lombok";
+  return javaFlavor(kind, "Root.java")(o);
+};
+const lua: Fn = (o) => {
+  const { value } = readJson(o);
+  return out(
+    `local ${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "lua", true)} = ${luaLit(value, indentOpt(o))}\n`,
+    "data.lua",
+    {},
+    undefined,
+    [WARN],
+  );
+};
+const perl: Fn = (o) => {
+  const { value } = readJson(o);
+  return out(
+    `use strict;\nuse warnings;\n\nmy $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`,
+    "data.pl",
+    {},
+    undefined,
+    [WARN, "Perl has no true/false/null: true becomes 1, false becomes 0 and null becomes undef."],
+  );
+};
+const rlang: Fn = (o) => {
+  const { value } = readJson(o);
+  return out(
+    `${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "r", true)} <- ${rLit(value, indentOpt(o))}\n`,
+    "data.R",
+    {},
+    undefined,
+    [WARN],
+  );
+};
 
-const reactProps: Fn = (o) => make("props.ts", (value, opts) => RENDERERS.typescript(makeCtx(value, new Opts({ ...opts.raw, kind: "interface", export: true, semicolons: true, rootName: `${(opts.str("rootName", "Item") ?? "Item")}Props` }), "ItemProps")) + `\n\nexport function ${(opts.str("rootName", "Item") ?? "Item")}Card(props: ${(opts.str("rootName", "Item") ?? "Item")}Props) {\n${indentOpt(opts)}return <pre>{JSON.stringify(props, null, 2)}</pre>;\n}`, "ItemProps")(o);
+const reactProps: Fn = (o) =>
+  make(
+    "props.ts",
+    (value, opts) =>
+      RENDERERS.typescript(
+        makeCtx(
+          value,
+          new Opts({
+            ...opts.raw,
+            kind: "interface",
+            export: true,
+            semicolons: true,
+            rootName: `${opts.str("rootName", "Item") ?? "Item"}Props`,
+          }),
+          "ItemProps",
+        ),
+      ) +
+      `\n\nexport function ${opts.str("rootName", "Item") ?? "Item"}Card(props: ${opts.str("rootName", "Item") ?? "Item"}Props) {\n${indentOpt(opts)}return <pre>{JSON.stringify(props, null, 2)}</pre>;\n}`,
+    "ItemProps",
+  )(o);
 
 export const CODE_TOOLS: Record<string, Fn> = {
   "json-to-typescript": viaRenderer("typescript", "types.ts"),

@@ -10,7 +10,8 @@ export const needsUnicode = (t: string) => /[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/.t
 
 /** Bundled Noto faces first (Khmer, Thai, Arabic, Devanagari, Hebrew, Cyrillic, Greek, Vietnamese, extended Latin), then the
  *  system's own fonts, which is where Chinese, Japanese and Korean letters come from. */
-export const FONT_STACK = '"SP Khmer", "SP Thai", "SP Arabic", "SP Devanagari", "SP Hebrew", "SP Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Yu Gothic", "Malgun Gothic", "Leelawadee UI", "Segoe UI", system-ui, sans-serif';
+export const FONT_STACK =
+  '"SP Khmer", "SP Thai", "SP Arabic", "SP Devanagari", "SP Hebrew", "SP Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Yu Gothic", "Malgun Gothic", "Leelawadee UI", "Segoe UI", system-ui, sans-serif';
 export const SERIF_STACK = `"SP Khmer Serif", ${FONT_STACK}`;
 
 const parseRanges = (r: string): [number, number][] =>
@@ -33,10 +34,21 @@ export async function loadFontsFor(text: string): Promise<void> {
   const jobs: Promise<unknown>[] = [];
   PDF_FONT_FACES.forEach((face, i) => {
     if (loadedFaces.has(i)) return;
-    if (!FACE_RANGES[i].some(([lo, hi]) => { for (const cp of points) if (cp >= lo && cp <= hi) return true; return false; })) return;
+    if (
+      !FACE_RANGES[i].some(([lo, hi]) => {
+        for (const cp of points) if (cp >= lo && cp <= hi) return true;
+        return false;
+      })
+    )
+      return;
     loadedFaces.add(i);
     const ff = new FontFace(face.family, `url(/fonts/pdf/${face.file})`, { weight: String(face.weight), unicodeRange: face.range });
-    jobs.push(ff.load().then((f) => document.fonts.add(f)).catch(() => loadedFaces.delete(i)));
+    jobs.push(
+      ff
+        .load()
+        .then((f) => document.fonts.add(f))
+        .catch(() => loadedFaces.delete(i)),
+    );
   });
   await Promise.all(jobs);
 }
@@ -52,7 +64,8 @@ export interface InkStyle {
   serif?: boolean;
 }
 
-const fontOf = (px: number, s: InkStyle) => `${s.italic ? "italic " : ""}${s.bold ? "bold " : ""}${px}px ${s.serif ? SERIF_STACK : FONT_STACK}`;
+const fontOf = (px: number, s: InkStyle) =>
+  `${s.italic ? "italic " : ""}${s.bold ? "bold " : ""}${px}px ${s.serif ? SERIF_STACK : FONT_STACK}`;
 
 /** Width in PDF points of `text` at `size`, using the browser font. */
 export function measureUnicode(text: string, size: number, s: InkStyle = {}): number {
@@ -77,17 +90,32 @@ export function wrapMeasured(text: string, maxWidth: number, measure: (s: string
   const seg = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter(undefined, { granularity: "grapheme" }) : null;
   const graphemes = (s: string) => (seg ? Array.from(seg.segment(s), (x) => x.segment) : Array.from(s));
   for (const para of text.split(/\r?\n/)) {
-    if (!para) { out.push(""); continue; }
+    if (!para) {
+      out.push("");
+      continue;
+    }
     let cur = "";
     for (const word of para.split(/( +)/)) {
       if (!word) continue;
-      if (measure(cur + word) <= maxWidth) { cur += word; continue; }
-      if (cur.trim()) { out.push(cur.trimEnd()); cur = ""; }
+      if (measure(cur + word) <= maxWidth) {
+        cur += word;
+        continue;
+      }
+      if (cur.trim()) {
+        out.push(cur.trimEnd());
+        cur = "";
+      }
       if (/^ +$/.test(word)) continue;
-      if (measure(word) <= maxWidth) { cur = word; continue; }
+      if (measure(word) <= maxWidth) {
+        cur = word;
+        continue;
+      }
       // one very long word: break between letters
       for (const g of graphemes(word)) {
-        if (cur && measure(cur + g) > maxWidth) { out.push(cur); cur = ""; }
+        if (cur && measure(cur + g) > maxWidth) {
+          out.push(cur);
+          cur = "";
+        }
         cur += g;
       }
     }
@@ -114,9 +142,23 @@ export class UnicodeInk {
   constructor(private readonly doc: PDFDocument) {}
 
   /** Queues `text` with its baseline-left corner at (x, y), like `page.drawText`. `rotate` in degrees. */
-  draw(page: PDFPage, text: string, o: { x: number; y: number; size: number; color: unknown; opacity?: number; rotate?: number } & InkStyle) {
+  draw(
+    page: PDFPage,
+    text: string,
+    o: { x: number; y: number; size: number; color: unknown; opacity?: number; rotate?: number } & InkStyle,
+  ) {
     if (!text.trim()) return;
-    this.queue.push({ page, text, x: o.x, y: o.y, size: o.size, color: cssColour(o.color), opacity: o.opacity ?? 1, rotate: o.rotate ?? 0, style: { bold: o.bold, italic: o.italic, serif: o.serif } });
+    this.queue.push({
+      page,
+      text,
+      x: o.x,
+      y: o.y,
+      size: o.size,
+      color: cssColour(o.color),
+      opacity: o.opacity ?? 1,
+      rotate: o.rotate ?? 0,
+      style: { bold: o.bold, italic: o.italic, serif: o.serif },
+    });
   }
 
   async flush() {

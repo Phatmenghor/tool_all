@@ -17,13 +17,7 @@ interface SubmitButtonProps {
   disabled?: boolean;
   onClick?: () => void;
   className?: string;
-  variant?:
-    | "default"
-    | "destructive"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "link";
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   size?: "default" | "sm" | "lg" | "icon";
   icon?: React.ReactNode;
 }

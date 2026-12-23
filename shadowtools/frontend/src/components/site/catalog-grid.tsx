@@ -11,11 +11,7 @@ export interface CatalogGridProps {
 }
 
 /** Reusable, responsive 3-column catalog grid with built-in empty state. */
-export function CatalogGrid({
-  catalogs,
-  emptyTitle = "No catalogs available",
-  className,
-}: CatalogGridProps) {
+export function CatalogGrid({ catalogs, emptyTitle = "No catalogs available", className }: CatalogGridProps) {
   if (catalogs.length === 0) {
     return <EmptyState title={emptyTitle} />;
   }

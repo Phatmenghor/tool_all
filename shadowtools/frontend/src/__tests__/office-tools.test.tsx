@@ -17,7 +17,14 @@ describe("Document & Office Tools classification", () => {
     expect(SLUGS).toHaveLength(34);
     expect(new Set(SLUGS).size).toBe(34);
     expect(OFFICE_TOOL_SLUGS.size).toBe(34);
-    expect(Object.fromEntries(Object.entries(OFFICE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ word: 8, convert: 9, excel: 8, ppt: 5, text: 3, privacy: 1 });
+    expect(Object.fromEntries(Object.entries(OFFICE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      word: 8,
+      convert: 9,
+      excel: 8,
+      ppt: 5,
+      text: 3,
+      privacy: 1,
+    });
   });
 
   it("never overlaps PDF, Image, Developer, Text or File tools", () => {

@@ -45,9 +45,7 @@ export function AppCheckboxField({
         }}
         className={cn(
           "flex h-10 w-full items-center gap-2.5 rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 text-sm transition-colors",
-          disabled
-            ? "cursor-not-allowed opacity-50"
-            : "cursor-pointer hover:border-border hover:bg-[var(--bg-surface-hover)]",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-border hover:bg-[var(--bg-surface-hover)]",
         )}
       >
         <Checkbox

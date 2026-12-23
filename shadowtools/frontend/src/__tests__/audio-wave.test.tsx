@@ -33,7 +33,11 @@ describe("audio wave helpers", () => {
 describe("AudioWaveAssist", () => {
   beforeEach(() => {
     class FakeContext {
-      decodeAudioData = async () => ({ duration: 20, numberOfChannels: 1, getChannelData: () => Float32Array.from({ length: 2000 }, (_, i) => Math.sin(i / 20)) });
+      decodeAudioData = async () => ({
+        duration: 20,
+        numberOfChannels: 1,
+        getChannelData: () => Float32Array.from({ length: 2000 }, (_, i) => Math.sin(i / 20)),
+      });
       close = async () => undefined;
     }
     vi.stubGlobal("AudioContext", FakeContext);
@@ -72,11 +76,15 @@ describe("AudioWaveAssist", () => {
   });
 
   it("lists every clip of the Merger in order and lets other tools switch file", () => {
-    const { unmount } = render(<AudioWaveAssist slug="audio-merger-joiner" files={[file("one.mp3"), file("two.mp3")]} values={{}} onChange={() => undefined} />);
+    const { unmount } = render(
+      <AudioWaveAssist slug="audio-merger-joiner" files={[file("one.mp3"), file("two.mp3")]} values={{}} onChange={() => undefined} />,
+    );
     expect(screen.getAllByTestId("audio-wave")).toHaveLength(2);
     expect(screen.getByText("1. one.mp3")).toBeTruthy();
     unmount();
-    render(<AudioWaveAssist slug="audio-format-converter" files={[file("one.mp3"), file("two.mp3")]} values={{}} onChange={() => undefined} />);
+    render(
+      <AudioWaveAssist slug="audio-format-converter" files={[file("one.mp3"), file("two.mp3")]} values={{}} onChange={() => undefined} />,
+    );
     expect(screen.getAllByTestId("audio-wave")).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "two.mp3" }));
     expect(screen.getAllByTestId("audio-wave")).toHaveLength(1);
@@ -92,15 +100,26 @@ describe("one part for each file", () => {
       seen.push(input.options);
       return new FileOut(new Blob(["x"]), `${input.files![0].name}.wav`, {});
     });
-    const a = new File(["a"], "a.mp3"), b = new File(["b"], "b.mp3");
-    await engine({ text: "", files: [a, b], options: { start: "0:09", end: "0:10", to: "mp3", ranges: JSON.stringify({ "a.mp3|1": { start: "0:02", end: "0:05" } }) } });
+    const a = new File(["a"], "a.mp3"),
+      b = new File(["b"], "b.mp3");
+    await engine({
+      text: "",
+      files: [a, b],
+      options: { start: "0:09", end: "0:10", to: "mp3", ranges: JSON.stringify({ "a.mp3|1": { start: "0:02", end: "0:05" } }) },
+    });
     expect(seen[0]).toMatchObject({ start: "0:02", end: "0:05", to: "mp3" });
     expect(seen[1].start).toBeUndefined();
     expect(seen[1].to).toBe("mp3");
   });
 
   it("remembers the part of each file when you switch between them", async () => {
-    vi.stubGlobal("AudioContext", class { decodeAudioData = async () => ({ duration: 20, numberOfChannels: 1, getChannelData: () => new Float32Array(100).fill(0.5) }); close = async () => undefined; });
+    vi.stubGlobal(
+      "AudioContext",
+      class {
+        decodeAudioData = async () => ({ duration: 20, numberOfChannels: 1, getChannelData: () => new Float32Array(100).fill(0.5) });
+        close = async () => undefined;
+      },
+    );
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:x", revokeObjectURL: () => undefined }));
     const { useState } = await import("react");
     const files = [new File(["1"], "one.mp3"), new File(["22"], "two.mp3")];

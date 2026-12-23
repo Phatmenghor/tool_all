@@ -25,7 +25,20 @@ interface Props {
 /** Lines past this are not tinted while editing (the copy behind the textarea would cost more than it helps). */
 const EDIT_TINT_LINES = 3000;
 
-export function CodeEditor({ value, onChange, language = "text", placeholder, errorLine, readOnly, disabled, maxLength, id, autoFocus, className, ...aria }: Props) {
+export function CodeEditor({
+  value,
+  onChange,
+  language = "text",
+  placeholder,
+  errorLine,
+  readOnly,
+  disabled,
+  maxLength,
+  id,
+  autoFocus,
+  className,
+  ...aria
+}: Props) {
   const area = useRef<HTMLTextAreaElement>(null);
   const gutter = useRef<HTMLDivElement>(null);
   const tintRef = useRef<HTMLDivElement>(null);
@@ -65,7 +78,10 @@ export function CodeEditor({ value, onChange, language = "text", placeholder, er
   const bad = errorLine && errorLine > 0 ? errorLine : null;
 
   return (
-    <div className={cn("relative flex h-full min-h-0 overflow-hidden bg-background font-mono text-[13px]", className)} data-testid="code-editor">
+    <div
+      className={cn("relative flex h-full min-h-0 overflow-hidden bg-background font-mono text-[13px]", className)}
+      data-testid="code-editor"
+    >
       <div
         ref={gutter}
         aria-hidden="true"
@@ -73,7 +89,11 @@ export function CodeEditor({ value, onChange, language = "text", placeholder, er
         style={{ minWidth: `${digits + 2}ch` }}
       >
         {lines.map((_, i) => (
-          <div key={i} style={{ height: LINE_HEIGHT }} className={cn("px-2 leading-5", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}>
+          <div
+            key={i}
+            style={{ height: LINE_HEIGHT }}
+            className={cn("px-2 leading-5", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}
+          >
             {i + 1}
           </div>
         ))}
@@ -83,7 +103,11 @@ export function CodeEditor({ value, onChange, language = "text", placeholder, er
           <div ref={tintRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden py-2">
             <div style={{ minWidth: "max-content" }}>
               {lines.map((l, i) => (
-                <div key={i} style={{ height: LINE_HEIGHT }} className={cn("whitespace-pre px-3 leading-5", bad === i + 1 && "bg-destructive/10")}>
+                <div
+                  key={i}
+                  style={{ height: LINE_HEIGHT }}
+                  className={cn("whitespace-pre px-3 leading-5", bad === i + 1 && "bg-destructive/10")}
+                >
                   <Line text={l} lang={language} tint />
                 </div>
               ))}

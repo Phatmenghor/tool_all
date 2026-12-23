@@ -5,19 +5,43 @@ export type TimeGroup = "zones" | "schedules" | "calendars";
 
 export const TIME_GROUPS: Record<TimeGroup, readonly string[]> = {
   /* Time zones and formats: converter, meeting planner, UTC / ISO 8601, daylight saving, military time */
-  zones: ["timezone-converter", "world-clock-meeting-planner", "utc-iso8601-converter", "dst-transition-checker", "military-time-converter",
-    "time-zone-difference-calculator", "business-hours-checker", "epoch-batch-converter", "date-format-converter",
+  zones: [
+    "timezone-converter",
+    "world-clock-meeting-planner",
+    "utc-iso8601-converter",
+    "dst-transition-checker",
+    "military-time-converter",
+    "time-zone-difference-calculator",
+    "business-hours-checker",
+    "epoch-batch-converter",
+    "date-format-converter",
   ],
   /* Date maths, working days and schedules */
   schedules: [
-    "add-subtract-time-calculator", "working-days-calculator", "countdown-target-calculator", "recurring-dates-generator", "pay-period-schedule-generator",
-    "week-number-calculator", "quarter-fiscal-year-calculator",
-    "period-progress-calculator", "sleep-cycle-bedtime-calculator", "work-schedule-block-builder", "chronological-date-sorter",
+    "add-subtract-time-calculator",
+    "working-days-calculator",
+    "countdown-target-calculator",
+    "recurring-dates-generator",
+    "pay-period-schedule-generator",
+    "week-number-calculator",
+    "quarter-fiscal-year-calculator",
+    "period-progress-calculator",
+    "sleep-cycle-bedtime-calculator",
+    "work-schedule-block-builder",
+    "chronological-date-sorter",
   ],
   /* Calendars, leap years and astronomy */
   calendars: [
-    "leap-year-checker", "monthly-calendar-generator", "yearly-calendar-generator", "day-of-week-finder", "moon-phase-calculator", "sunrise-sunset-calculator",
-    "roman-numeral-date-converter", "time-unit-converter", "zodiac-birthstone-finder", "solstice-equinox-finder",
+    "leap-year-checker",
+    "monthly-calendar-generator",
+    "yearly-calendar-generator",
+    "day-of-week-finder",
+    "moon-phase-calculator",
+    "sunrise-sunset-calculator",
+    "roman-numeral-date-converter",
+    "time-unit-converter",
+    "zodiac-birthstone-finder",
+    "solstice-equinox-finder",
   ],
 };
 

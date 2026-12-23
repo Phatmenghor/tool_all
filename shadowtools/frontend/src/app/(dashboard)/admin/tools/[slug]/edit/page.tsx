@@ -188,7 +188,7 @@ export default function AdminToolEditPage() {
                     slug: next.slug.trim(),
                     status: next.status,
                   },
-                })
+                }),
               ).unwrap();
               if (next.slug.trim() !== tool.slug) router.replace(ROUTES.DASHBOARD.TOOL_EDIT(next.slug.trim()));
               else await load();

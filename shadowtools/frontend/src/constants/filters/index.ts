@@ -9,7 +9,8 @@ export interface FilterOption {
 
 const ALL = "ALL";
 const withAll = (label: string, options: FilterOption[]): FilterOption[] => [{ value: ALL, label }, ...options];
-const opts = (values: readonly string[]): FilterOption[] => values.map((v) => ({ value: v, label: v.charAt(0) + v.slice(1).toLowerCase().replace(/_/g, " ") }));
+const opts = (values: readonly string[]): FilterOption[] =>
+  values.map((v) => ({ value: v, label: v.charAt(0) + v.slice(1).toLowerCase().replace(/_/g, " ") }));
 
 /* ── users ── */
 export const STATUS_OPTIONS: FilterOption[] = [
@@ -47,4 +48,7 @@ export const FEEDBACK_READ_FILTER = withAll("Read and unread", [
   { value: "false", label: "Unread" },
   { value: "true", label: "Read" },
 ]);
-export const FEEDBACK_RATING_FILTER = withAll("Any rating", [5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} star${n > 1 ? "s" : ""}` })));
+export const FEEDBACK_RATING_FILTER = withAll(
+  "Any rating",
+  [5, 4, 3, 2, 1].map((n) => ({ value: String(n), label: `${n} star${n > 1 ? "s" : ""}` })),
+);

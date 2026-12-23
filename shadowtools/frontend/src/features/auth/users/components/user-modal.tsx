@@ -25,8 +25,16 @@ import { selectError, selectIsFetchingDetail, selectOperations } from "../store/
 type Props = { mode: ModalMode; userId?: string; onClose: () => void; isOpen: boolean };
 
 const EMPTY: UserFormData = {
-  email: "", fullName: "", password: "", role: "",
-  jobTitle: "", location: "", phoneNumber: "", birthDate: "", website: "", description: "",
+  email: "",
+  fullName: "",
+  password: "",
+  role: "",
+  jobTitle: "",
+  location: "",
+  phoneNumber: "",
+  birthDate: "",
+  website: "",
+  description: "",
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -70,10 +78,18 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       .unwrap()
       .then((u) =>
         reset({
-          id: u.id, email: u.email, fullName: u.fullName, role: u.role, status: u.status,
-          jobTitle: u.jobTitle ?? "", location: u.location ?? "", phoneNumber: u.phoneNumber ?? "",
-          birthDate: u.birthDate ?? "", website: u.website ?? "", description: u.description ?? "",
-        })
+          id: u.id,
+          email: u.email,
+          fullName: u.fullName,
+          role: u.role,
+          status: u.status,
+          jobTitle: u.jobTitle ?? "",
+          location: u.location ?? "",
+          phoneNumber: u.phoneNumber ?? "",
+          birthDate: u.birthDate ?? "",
+          website: u.website ?? "",
+          description: u.description ?? "",
+        }),
       )
       .catch(() => undefined);
   }, [isOpen, isCreate, userId, reset, dispatch, defaultRole]);
@@ -97,12 +113,12 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
     try {
       if (isCreate) {
         const result = await dispatch(
-          createUserService({ email: data.email, fullName: data.fullName, password: data.password ?? "", role: data.role, ...profile })
+          createUserService({ email: data.email, fullName: data.fullName, password: data.password ?? "", role: data.role, ...profile }),
         ).unwrap();
         showToast.success(`User "${result.fullName}" created successfully`);
       } else {
         const result = await dispatch(
-          updateUserService({ userId: data.id!, userData: { fullName: data.fullName, role: data.role, status: data.status, ...profile } })
+          updateUserService({ userId: data.id!, userData: { fullName: data.fullName, role: data.role, status: data.status, ...profile } }),
         ).unwrap();
         showToast.success(`User "${result.fullName}" updated successfully`);
       }
@@ -132,18 +148,86 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
         <Section title="Account">
           <TextField control={control} name="email" label="Email" type="email" disabled={busy || !isCreate} required error={err("email")} />
           <TextField control={control} name="fullName" label="Name" disabled={busy} required error={err("fullName")} />
-          {isCreate && <PasswordField control={control} name="password" label="Password" disabled={busy} required error={err("password")} />}
-          <SelectField control={control} name="role" label="Role" placeholder="Select role" options={roleOptions} disabled={busy} required error={err("role")} />
-          {!isCreate && <SelectField control={control} name="status" label="Status" placeholder="Select status" options={STATUS_OPTIONS} disabled={busy} error={err("status")} />}
+          {isCreate && (
+            <PasswordField control={control} name="password" label="Password" disabled={busy} required error={err("password")} />
+          )}
+          <SelectField
+            control={control}
+            name="role"
+            label="Role"
+            placeholder="Select role"
+            options={roleOptions}
+            disabled={busy}
+            required
+            error={err("role")}
+          />
+          {!isCreate && (
+            <SelectField
+              control={control}
+              name="status"
+              label="Status"
+              placeholder="Select status"
+              options={STATUS_OPTIONS}
+              disabled={busy}
+              error={err("status")}
+            />
+          )}
         </Section>
 
         <Section title="Profile">
-          <TextField control={control} name="jobTitle" label="Job title" placeholder="Enter job title" disabled={busy} error={err("jobTitle")} />
-          <TextField control={control} name="location" label="Location" placeholder="Enter location" disabled={busy} error={err("location")} />
-          <TextField control={control} name="phoneNumber" label="Phone" type="tel" placeholder="Enter phone number" disabled={busy} error={err("phoneNumber")} />
-          <DateField control={control} name="birthDate" label="Birthday" max={new Date().toISOString().slice(0, 10)} disabled={busy} error={err("birthDate")} />
-          <TextField control={control} name="website" label="Website" type="url" placeholder="Enter website (https://…)" disabled={busy} error={err("website")} className="md:col-span-2" />
-          <TextareaField control={control} name="description" label="Description" rows={3} placeholder="Enter description" disabled={busy} error={err("description")} className="md:col-span-2" />
+          <TextField
+            control={control}
+            name="jobTitle"
+            label="Job title"
+            placeholder="Enter job title"
+            disabled={busy}
+            error={err("jobTitle")}
+          />
+          <TextField
+            control={control}
+            name="location"
+            label="Location"
+            placeholder="Enter location"
+            disabled={busy}
+            error={err("location")}
+          />
+          <TextField
+            control={control}
+            name="phoneNumber"
+            label="Phone"
+            type="tel"
+            placeholder="Enter phone number"
+            disabled={busy}
+            error={err("phoneNumber")}
+          />
+          <DateField
+            control={control}
+            name="birthDate"
+            label="Birthday"
+            max={new Date().toISOString().slice(0, 10)}
+            disabled={busy}
+            error={err("birthDate")}
+          />
+          <TextField
+            control={control}
+            name="website"
+            label="Website"
+            type="url"
+            placeholder="Enter website (https://…)"
+            disabled={busy}
+            error={err("website")}
+            className="md:col-span-2"
+          />
+          <TextareaField
+            control={control}
+            name="description"
+            label="Description"
+            rows={3}
+            placeholder="Enter description"
+            disabled={busy}
+            error={err("description")}
+            className="md:col-span-2"
+          />
         </Section>
       </div>
     </EntityFormModal>

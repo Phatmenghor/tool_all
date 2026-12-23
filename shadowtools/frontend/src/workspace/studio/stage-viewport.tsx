@@ -160,7 +160,11 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
         else setFitted(true);
       }}
       onKeyDown={onKeyDown}
-      className={cn("relative touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60", panning ? "cursor-grabbing" : "cursor-grab", className)}
+      className={cn(
+        "relative touch-none select-none overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/60",
+        panning ? "cursor-grabbing" : "cursor-grab",
+        className,
+      )}
     >
       <div
         data-testid="stage-content"

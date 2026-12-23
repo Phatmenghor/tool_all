@@ -103,15 +103,11 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
       <button
         onClick={handlePreviousPage}
         disabled={currentPage === 1}
-        className={`
-          ${classes.button}
-          flex items-center gap-2 rounded-lg border font-medium transition-all duration-200
-          ${
-            currentPage === 1
-              ? "opacity-50 cursor-not-allowed text-muted-foreground border-border"
-              : "text-foreground border-border hover:bg-muted hover:border-border-strong"
-          }
-        `}
+        className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
+          currentPage === 1
+            ? "cursor-not-allowed border-border text-muted-foreground opacity-50"
+            : "hover:border-border-strong border-border text-foreground hover:bg-muted"
+        } `}
       >
         <ChevronLeft className={classes.icon} />
         <span className="hidden sm:inline">Previous</span>
@@ -122,10 +118,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
         {getPaginationItems().map((item, index) => {
           if (item === "ellipsis") {
             return (
-              <span
-                key={`ellipsis-${index}`}
-                className="px-2 text-muted-foreground"
-              >
+              <span key={`ellipsis-${index}`} className="px-2 text-muted-foreground">
                 ...
               </span>
             );
@@ -134,16 +127,15 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
           return (
             <button
               key={item}
-              onClick={() => { onPageChange(item); scrollPageToTop(); }}
-              className={`
-                ${classes.pageButton}
-                rounded-lg font-medium px-2 transition-all duration-200 
-                ${
-                  currentPage === item
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-foreground border border-border hover:bg-muted hover:border-border-strong"
-                }
-              `}
+              onClick={() => {
+                onPageChange(item);
+                scrollPageToTop();
+              }}
+              className={` ${classes.pageButton} rounded-lg px-2 font-medium transition-all duration-200 ${
+                currentPage === item
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "hover:border-border-strong border border-border text-foreground hover:bg-muted"
+              } `}
             >
               {item}
             </button>
@@ -155,15 +147,11 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
       <button
         onClick={handleNextPage}
         disabled={currentPage === totalPages}
-        className={`
-          ${classes.button}
-          flex items-center gap-2 rounded-lg border  font-medium transition-all duration-200
-          ${
-            currentPage === totalPages
-              ? "opacity-50 cursor-not-allowed text-muted-foreground border-border"
-              : "text-foreground border-border hover:bg-muted hover:border-border-strong"
-          }
-        `}
+        className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
+          currentPage === totalPages
+            ? "cursor-not-allowed border-border text-muted-foreground opacity-50"
+            : "hover:border-border-strong border-border text-foreground hover:bg-muted"
+        } `}
       >
         <span className="hidden sm:inline">Next</span>
         <ChevronRight className={classes.icon} />

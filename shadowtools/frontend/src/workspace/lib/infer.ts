@@ -22,7 +22,12 @@ export function languagesFor(slug: string): { input: CodeLanguage; output: CodeL
     if (s.startsWith("html")) return "html";
     if (s.startsWith("markdown")) return "markdown";
     if (s.startsWith("typescript")) return "typescript";
-    if (/^(javascript|java|python|go|kotlin|dart|csharp|cpp|php|rust|swift|ruby|scala|c|zod|graphql|protobuf|mongoose|jsdoc|prisma|xml|toml)/.test(s)) return "code";
+    if (
+      /^(javascript|java|python|go|kotlin|dart|csharp|cpp|php|rust|swift|ruby|scala|c|zod|graphql|protobuf|mongoose|jsdoc|prisma|xml|toml)/.test(
+        s,
+      )
+    )
+      return "code";
     return "text";
   };
   if (to) return { input: lang(to[1]), output: lang(to[2]) };
@@ -32,7 +37,12 @@ export function languagesFor(slug: string): { input: CodeLanguage; output: CodeL
 
 function fileRulesFor(detail: ToolDetail, engine?: EngineTraits | null): FileRules | null {
   const spec = detail.definition.files;
-  const engineAccept = engine?.fileAccept ? engine.fileAccept.split(",").map((a) => a.trim()).filter(Boolean) : [];
+  const engineAccept = engine?.fileAccept
+    ? engine.fileAccept
+        .split(",")
+        .map((a) => a.trim())
+        .filter(Boolean)
+    : [];
   const accept = engineAccept.length ? engineAccept : (spec?.accept ?? []);
   if (!accept.length) return null;
   return { label: spec?.label ?? "File", accept, min: spec?.min ?? 1, max: spec?.max ?? 1 };
@@ -74,7 +84,9 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     const formNames = new Set(formFields.map((f) => f.name));
     optionFields = fields.filter((f) => !formNames.has(f.name));
   } else {
-    inlineFields = optionFields.filter((f) => (f.required === true || screen?.inlineOptions?.includes(f.name) === true) && f.type !== "textarea");
+    inlineFields = optionFields.filter(
+      (f) => (f.required === true || screen?.inlineOptions?.includes(f.name) === true) && f.type !== "textarea",
+    );
     const inlineNames = new Set(inlineFields.map((f) => f.name));
     optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
   }
@@ -104,7 +116,9 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     optionFields,
     basicNames,
     files,
-    live: screen?.live ?? isLiveTool({ slug: tool.slug, engineCode, catalogSlug: tool.catalogSlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
+    live:
+      screen?.live ??
+      isLiveTool({ slug: tool.slug, engineCode, catalogSlug: tool.catalogSlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
     regenerate: screen?.regenerate ?? isRegenerate(tool.slug),
     inputLanguage: screen?.inputLanguage ?? langs.input,
     outputLanguage: screen?.outputLanguage ?? langs.output,

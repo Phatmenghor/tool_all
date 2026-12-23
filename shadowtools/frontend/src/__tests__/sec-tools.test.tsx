@@ -25,12 +25,27 @@ describe("Security & Privacy Tools classification", () => {
     expect(SLUGS).toHaveLength(20);
     expect(new Set(SLUGS).size).toBe(20);
     expect(SEC_TOOL_SLUGS.size).toBe(20);
-    expect(Object.fromEntries(Object.entries(SEC_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({"crypto": 11, "check": 9});
+    expect(Object.fromEntries(Object.entries(SEC_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ crypto: 11, check: 9 });
   });
 
   it("never overlaps another suite", () => {
     for (const slug of SLUGS) {
-      for (const f of [imageGroupOf, devGroupOf, textGroupOf, fileGroupOf, officeGroupOf, dataGroupOf, qrGroupOf, calcGroupOf, timeGroupOf, unitGroupOf, randomGroupOf, colorGroupOf, fontGroupOf]) expect(f(slug), slug).toBeNull();
+      for (const f of [
+        imageGroupOf,
+        devGroupOf,
+        textGroupOf,
+        fileGroupOf,
+        officeGroupOf,
+        dataGroupOf,
+        qrGroupOf,
+        calcGroupOf,
+        timeGroupOf,
+        unitGroupOf,
+        randomGroupOf,
+        colorGroupOf,
+        fontGroupOf,
+      ])
+        expect(f(slug), slug).toBeNull();
       expect(extraToolOf(slug)?.ns, slug).toBe("sec");
       expect(secGroupOf(slug), slug).toBeTruthy();
     }
@@ -57,4 +72,3 @@ describe("Security & Privacy Tools icons", () => {
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 });
-

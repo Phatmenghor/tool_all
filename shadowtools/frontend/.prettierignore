@@ -1,0 +1,7 @@
+node_modules
+.next
+public
+coverage
+src/tools/client-manifest.json
+**/*.json
+package-lock.json

@@ -4,7 +4,9 @@ import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
 
 export const dynamic = "force-dynamic";
 
-interface Params { params: Promise<{ catalog: string; tool: string }> }
+interface Params {
+  params: Promise<{ catalog: string; tool: string }>;
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { catalog, tool } = await params;

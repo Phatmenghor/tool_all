@@ -26,7 +26,8 @@ export function UnitInput(props: LayoutProps) {
   const to = byName("to_unit");
   const extra = shape.formFields.filter((f) => !["value", "from_unit", "to_unit"].includes(f.name));
   const label = (f: OptionField | undefined) => (f ? (kh && f.labelKh?.trim() ? f.labelKh : f.label) : "");
-  const options = (f: OptionField | undefined) => (f?.options ?? []).map((o) => ({ value: o.value, label: kh && o.labelKh?.trim() ? o.labelKh : o.label }));
+  const options = (f: OptionField | undefined) =>
+    (f?.options ?? []).map((o) => ({ value: o.value, label: kh && o.labelKh?.trim() ? o.labelKh : o.label }));
 
   const fromV = String(session.values.from_unit ?? from?.default ?? "");
   const toV = String(session.values.to_unit ?? to?.default ?? "");
@@ -40,7 +41,9 @@ export function UnitInput(props: LayoutProps) {
     <div className="space-y-4" data-testid="unit-input">
       {value && (
         <div className="space-y-1.5">
-          <Label htmlFor="unit-value" className="block text-xs font-medium text-foreground/80">{label(value)} <span className="text-destructive">*</span></Label>
+          <Label htmlFor="unit-value" className="block text-xs font-medium text-foreground/80">
+            {label(value)} <span className="text-destructive">*</span>
+          </Label>
           <AppInput
             id="unit-value"
             inputMode="decimal"
@@ -57,8 +60,17 @@ export function UnitInput(props: LayoutProps) {
       )}
       <div className="grid grid-cols-1 items-end gap-3 min-[460px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
         <div className="space-y-1.5">
-          <Label htmlFor="unit-from" className="block text-xs font-medium text-foreground/80">{label(from)}</Label>
-          <AppSelect id="unit-from" value={fromV} onValueChange={(v) => session.setValue("from_unit", v)} options={options(from)} className="w-full max-w-none" data-testid="unit-from" />
+          <Label htmlFor="unit-from" className="block text-xs font-medium text-foreground/80">
+            {label(from)}
+          </Label>
+          <AppSelect
+            id="unit-from"
+            value={fromV}
+            onValueChange={(v) => session.setValue("from_unit", v)}
+            options={options(from)}
+            className="w-full max-w-none"
+            data-testid="unit-from"
+          />
         </div>
         <button
           type="button"
@@ -66,13 +78,22 @@ export function UnitInput(props: LayoutProps) {
           aria-label={m("u.swapUnits")}
           title={m("u.swapUnits")}
           data-testid="unit-swap"
-          className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40 max-[459px]:rotate-90 motion-reduce:transition-none"
+          className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none max-[459px]:rotate-90"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <div className="space-y-1.5">
-          <Label htmlFor="unit-to" className="block text-xs font-medium text-foreground/80">{label(to)}</Label>
-          <AppSelect id="unit-to" value={toV} onValueChange={(v) => session.setValue("to_unit", v)} options={options(to)} className="w-full max-w-none" data-testid="unit-to" />
+          <Label htmlFor="unit-to" className="block text-xs font-medium text-foreground/80">
+            {label(to)}
+          </Label>
+          <AppSelect
+            id="unit-to"
+            value={toV}
+            onValueChange={(v) => session.setValue("to_unit", v)}
+            options={options(to)}
+            className="w-full max-w-none"
+            data-testid="unit-to"
+          />
         </div>
       </div>
       {extra.length > 0 && (
@@ -103,9 +124,18 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
         <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{m("h.allUnits", { count: all.length })}</h4>
         {all.length > 8 && (
           <label className="relative block w-full min-[420px]:w-52">
-            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
             <span className="sr-only">{m("u.filterUnits")}</span>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={m("u.filterUnits")} className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/40" data-testid="unit-filter" />
+            <input
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder={m("u.filterUnits")}
+              className="h-8 w-full rounded-lg border border-input bg-background pl-8 pr-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              data-testid="unit-filter"
+            />
           </label>
         )}
       </div>
@@ -125,7 +155,18 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
         columns={[
           { key: "unit", label: m("k.unit") },
           { key: "symbol", label: m("k.symbol") },
-          { key: "value", label: m("k.value"), align: "right", mono: true, render: (r) => <span className="inline-flex items-center gap-1">{formatValue(r.value, "num", c.intl)}<CopyButton text={String(r.value)} id={`unit-${String(r.symbol)}`} className="h-6 w-6" /></span> },
+          {
+            key: "value",
+            label: m("k.value"),
+            align: "right",
+            mono: true,
+            render: (r) => (
+              <span className="inline-flex items-center gap-1">
+                {formatValue(r.value, "num", c.intl)}
+                <CopyButton text={String(r.value)} id={`unit-${String(r.symbol)}`} className="h-6 w-6" />
+              </span>
+            ),
+          },
         ]}
       />
     </section>
@@ -137,7 +178,23 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
   const converted = String(c.d.converted ?? "");
   const unitText = converted && answer.startsWith(converted) ? answer.slice(converted.length).trim() : "";
   const landmarks = rows(c.d.landmarks);
-  ["answer", "converted", "summary", "allUnits", "landmarks", "from", "to", "value", "formula", "factor", "quantity", "baseUnit", "inBaseUnit", "note", "context"].forEach((k) => c.used.add(k));
+  [
+    "answer",
+    "converted",
+    "summary",
+    "allUnits",
+    "landmarks",
+    "from",
+    "to",
+    "value",
+    "formula",
+    "factor",
+    "quantity",
+    "baseUnit",
+    "inBaseUnit",
+    "note",
+    "context",
+  ].forEach((k) => c.used.add(k));
   return (
     <>
       <HeroCard
@@ -154,13 +211,26 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
       <StatGrid
         cols={2}
         items={compact([
-          { label: c.m("k.formula"), value: <span className="font-mono text-sm font-medium">{String(c.d.formula ?? "")}</span>, wide: true, copy: String(c.d.formula ?? "") },
+          {
+            label: c.m("k.formula"),
+            value: <span className="font-mono text-sm font-medium">{String(c.d.formula ?? "")}</span>,
+            wide: true,
+            copy: String(c.d.formula ?? ""),
+          },
           { label: c.m("k.factor"), value: <span className="text-sm font-medium">{String(c.d.factor ?? "")}</span>, wide: true },
-          c.d.inBaseUnit ? { label: c.m("k.inBaseUnit"), value: <span className="text-sm font-medium">{String(c.d.inBaseUnit)}</span> } : null,
-          c.d.context ? { label: c.m("k.context"), value: <span className="text-sm font-medium">{String(c.d.context)}</span>, wide: true } : null,
+          c.d.inBaseUnit
+            ? { label: c.m("k.inBaseUnit"), value: <span className="text-sm font-medium">{String(c.d.inBaseUnit)}</span> }
+            : null,
+          c.d.context
+            ? { label: c.m("k.context"), value: <span className="text-sm font-medium">{String(c.d.context)}</span>, wide: true }
+            : null,
           c.d.bits ? { label: c.m("k.bits"), value: formatValue(c.d.bits, "num", c.intl) } : null,
-          c.d.fromStandard ? { label: c.m("k.fromStandard"), value: <span className="text-sm font-medium">{String(c.d.fromStandard)}</span> } : null,
-          c.d.toStandard ? { label: c.m("k.toStandard"), value: <span className="text-sm font-medium">{String(c.d.toStandard)}</span> } : null,
+          c.d.fromStandard
+            ? { label: c.m("k.fromStandard"), value: <span className="text-sm font-medium">{String(c.d.fromStandard)}</span> }
+            : null,
+          c.d.toStandard
+            ? { label: c.m("k.toStandard"), value: <span className="text-sm font-medium">{String(c.d.toStandard)}</span> }
+            : null,
         ])}
       />
       {c.used.add("bits") && null}
@@ -185,4 +255,13 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
   );
 }
 
-export const UNIT_SLUGS = ["length-distance-converter", "weight-mass-converter", "temperature-converter", "area-converter", "volume-capacity-converter", "speed-velocity-converter", "data-storage-converter", "css-typography-unit-converter"];
+export const UNIT_SLUGS = [
+  "length-distance-converter",
+  "weight-mass-converter",
+  "temperature-converter",
+  "area-converter",
+  "volume-capacity-converter",
+  "speed-velocity-converter",
+  "data-storage-converter",
+  "css-typography-unit-converter",
+];

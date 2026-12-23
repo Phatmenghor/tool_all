@@ -20,7 +20,12 @@ describe("withBatch", () => {
 
   it("returns a list and one ZIP, keeping the failures", async () => {
     const seen: number[] = [];
-    const r = (await withBatch(engine)({ text: "", options: {}, files: [file("a.mp4"), file("bad.mp4"), file("c.mp4")], onProgress: (p) => seen.push(p) })) as FileOut;
+    const r = (await withBatch(engine)({
+      text: "",
+      options: {},
+      files: [file("a.mp4"), file("bad.mp4"), file("c.mp4")],
+      onProgress: (p) => seen.push(p),
+    })) as FileOut;
     expect(r.batchItems?.map((i) => i.status)).toEqual(["ok", "error", "ok"]);
     expect(r.batchItems?.[1].error).toMatch(/cannot read/);
     expect(Object.keys(unzipSync(new Uint8Array(await r.blob.arrayBuffer()))).sort()).toEqual(["out-2.mp4", "out.mp4"]);

@@ -15,7 +15,10 @@ export function ToolCard({ tool, showCatalog = false }: { tool: ToolSummary; sho
       className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl bg-card p-5 ring-1 ring-border/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]"
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl text-white" style={{ background: gradient, boxShadow: glow }}>
+        <span
+          className="flex h-12 w-12 items-center justify-center rounded-2xl text-white"
+          style={{ background: gradient, boxShadow: glow }}
+        >
           <Icon className="h-6 w-6" strokeWidth={1.9} />
         </span>
         <div className="flex items-center gap-1.5">

@@ -54,11 +54,7 @@ export function ToolCardSkeleton() {
 /* Full animated grid of ToolCardSkeleton items. */
 export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
   return (
-    <div
-      className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-      aria-busy="true"
-      aria-label="Loading tools"
-    >
+    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading tools">
       {Array.from({ length: count }).map((_, i) => (
         <ToolCardSkeleton key={i} />
       ))}
@@ -69,16 +65,9 @@ export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
 /* Full animated grid of CatalogCard skeletons. */
 export function CatalogGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div
-      className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-      aria-busy="true"
-      aria-label="Loading catalogs"
-    >
+    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading catalogs">
       {Array.from({ length: count }).map((_, i) => (
-        <div
-          key={i}
-          className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card p-3 shadow-sm sm:p-3.5"
-        >
+        <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card p-3 shadow-sm sm:p-3.5">
           <AppSkeleton className="h-9 w-9 shrink-0 rounded-lg" />
           <div className="min-w-0 flex-1 space-y-1.5">
             <AppSkeleton className="h-4 w-2/3 rounded-md" />
@@ -152,10 +141,7 @@ export function ToolResultSkeleton({
       aria-busy="true"
       aria-label="Generating result"
       data-testid="workspace-result-skeleton"
-      className={cn(
-        "animate-in fade-in-0 duration-150 overflow-hidden rounded-2xl border border-border/70 bg-muted/20",
-        className,
-      )}
+      className={cn("overflow-hidden rounded-2xl border border-border/70 bg-muted/20 duration-150 animate-in fade-in-0", className)}
     >
       <div className="flex items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3.5 py-2.5">
         <div className="flex items-center gap-2">
@@ -186,10 +172,7 @@ export function ToolResultSkeleton({
         ) : variant === "files" ? (
           <div className={cn("grid grid-cols-1 gap-2.5", fileCount > 1 && "md:grid-cols-2")}>
             {Array.from({ length: fileCount }).map((_, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/80 p-3.5"
-              >
+              <div key={i} className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-background/80 p-3.5">
                 <div className="min-w-0 flex-1 space-y-2">
                   <AppSkeleton className="h-4 w-44 max-w-full rounded-md" />
                   <AppSkeleton className="h-3 w-28 rounded-md" />

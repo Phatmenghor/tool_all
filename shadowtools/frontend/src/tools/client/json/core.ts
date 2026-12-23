@@ -10,7 +10,8 @@ export type JObj = { [k: string]: J };
 
 export const E = (code: string, msg: string) => new ClientToolError(code, msg);
 export const isObj = (v: unknown): v is JObj => typeof v === "object" && v !== null && !Array.isArray(v);
-export const typeOf = (v: unknown): "null" | "boolean" | "number" | "string" | "array" | "object" => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v === "object" ? "object" : (typeof v as "boolean" | "number" | "string"));
+export const typeOf = (v: unknown): "null" | "boolean" | "number" | "string" | "array" | "object" =>
+  v === null ? "null" : Array.isArray(v) ? "array" : typeof v === "object" ? "object" : (typeof v as "boolean" | "number" | "string");
 
 export interface Parsed {
   value: J;
@@ -20,26 +21,54 @@ export interface Parsed {
 
 /** Line and column (1-based) of a character position. */
 export function lineCol(text: string, pos: number): { line: number; col: number } {
-  let line = 1, last = -1;
-  for (let i = text.indexOf("\n"); i !== -1 && i < pos; i = text.indexOf("\n", i + 1)) { line++; last = i; }
+  let line = 1,
+    last = -1;
+  for (let i = text.indexOf("\n"); i !== -1 && i < pos; i = text.indexOf("\n", i + 1)) {
+    line++;
+    last = i;
+  }
   return { line, col: pos - last };
 }
 
 export class JsonSyntaxError extends ClientToolError {
-  constructor(message: string, readonly line: number, readonly col: number, readonly pos: number) {
+  constructor(
+    message: string,
+    readonly line: number,
+    readonly col: number,
+    readonly pos: number,
+  ) {
     super("INVALID_JSON", `Invalid JSON at line ${line}, column ${col}: ${message}`);
   }
 }
 
 /** A strict JSON parser (RFC 8259) that knows where it failed, keeps repeated keys visible, and is safe against __proto__ keys. */
 export function parseJson(text: string): Parsed {
-  if (text.length > MAX_JSON_CHARS) throw E("TOO_LARGE", `This input is larger than ${MAX_JSON_CHARS / 1_000_000} million characters, which is more than the browser can handle comfortably.`);
+  if (text.length > MAX_JSON_CHARS)
+    throw E(
+      "TOO_LARGE",
+      `This input is larger than ${MAX_JSON_CHARS / 1_000_000} million characters, which is more than the browser can handle comfortably.`,
+    );
   const src = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
   const warnings: string[] = [];
   let i = 0;
-  const fail = (msg: string, at = i): never => { const { line, col } = lineCol(src, at); throw new JsonSyntaxError(msg, line, col, at); };
-  const ws = () => { while (i < src.length) { const c = src.charCodeAt(i); if (c === 32 || c === 10 || c === 13 || c === 9) i++; else break; } };
-  const lit = (word: string, v: J): J => { if (src.startsWith(word, i)) { i += word.length; return v; } return fail(`unexpected character "${src[i]}"`); };
+  const fail = (msg: string, at = i): never => {
+    const { line, col } = lineCol(src, at);
+    throw new JsonSyntaxError(msg, line, col, at);
+  };
+  const ws = () => {
+    while (i < src.length) {
+      const c = src.charCodeAt(i);
+      if (c === 32 || c === 10 || c === 13 || c === 9) i++;
+      else break;
+    }
+  };
+  const lit = (word: string, v: J): J => {
+    if (src.startsWith(word, i)) {
+      i += word.length;
+      return v;
+    }
+    return fail(`unexpected character "${src[i]}"`);
+  };
   const str = (): string => {
     const start = i;
     i++;
@@ -48,14 +77,20 @@ export function parseJson(text: string): Parsed {
     for (;;) {
       if (i >= src.length) return fail("the text ends inside a string", start);
       const c = src.charCodeAt(i);
-      if (c === 34) { out += src.slice(seg, i); i++; return out; }
+      if (c === 34) {
+        out += src.slice(seg, i);
+        i++;
+        return out;
+      }
       if (c < 32) return fail("a line break or control character is not allowed inside a string");
       if (c === 92) {
         out += src.slice(seg, i);
         const n = src[i + 1];
         const map: Record<string, string> = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
-        if (n in map) { out += map[n]; i += 2; }
-        else if (n === "u") {
+        if (n in map) {
+          out += map[n];
+          i += 2;
+        } else if (n === "u") {
           const hex = src.slice(i + 2, i + 6);
           if (!/^[0-9a-fA-F]{4}$/.test(hex)) return fail("a \\u escape needs four hex digits", i);
           out += String.fromCharCode(parseInt(hex, 16));
@@ -71,7 +106,8 @@ export function parseJson(text: string): Parsed {
     i += m[0].length;
     const n = Number(m[0]);
     if (!Number.isFinite(n)) return fail("this number is too large", i - m[0].length);
-    if (/^-?\d+$/.test(m[0]) && !Number.isSafeInteger(n)) warnings.push(`The number ${m[0]} is larger than 9007199254740991, so it may lose precision.`);
+    if (/^-?\d+$/.test(m[0]) && !Number.isSafeInteger(n))
+      warnings.push(`The number ${m[0]} is larger than 9007199254740991, so it may lose precision.`);
     return n;
   };
   const val = (depth: number): J => {
@@ -82,10 +118,14 @@ export function parseJson(text: string): Parsed {
       i++;
       const o: JObj = Object.create(null) as JObj;
       ws();
-      if (src[i] === "}") { i++; return o; }
+      if (src[i] === "}") {
+        i++;
+        return o;
+      }
       for (;;) {
         ws();
-        if (src[i] !== '"') return fail(src[i] === undefined ? "the text ends too early" : 'a key must be written in double quotes, like "name"');
+        if (src[i] !== '"')
+          return fail(src[i] === undefined ? "the text ends too early" : 'a key must be written in double quotes, like "name"');
         const kAt = i;
         const k = str();
         if (k in o) warnings.push(`The key "${k}" appears more than once (line ${lineCol(src, kAt).line}); the last value is kept.`);
@@ -94,8 +134,14 @@ export function parseJson(text: string): Parsed {
         i++;
         o[k] = val(depth + 1);
         ws();
-        if (src[i] === ",") { i++; continue; }
-        if (src[i] === "}") { i++; return o; }
+        if (src[i] === ",") {
+          i++;
+          continue;
+        }
+        if (src[i] === "}") {
+          i++;
+          return o;
+        }
         return fail(src[i] === undefined ? "the text ends too early" : 'a "," or "}" is missing');
       }
     }
@@ -103,12 +149,21 @@ export function parseJson(text: string): Parsed {
       i++;
       const a: J[] = [];
       ws();
-      if (src[i] === "]") { i++; return a; }
+      if (src[i] === "]") {
+        i++;
+        return a;
+      }
       for (;;) {
         a.push(val(depth + 1));
         ws();
-        if (src[i] === ",") { i++; continue; }
-        if (src[i] === "]") { i++; return a; }
+        if (src[i] === ",") {
+          i++;
+          continue;
+        }
+        if (src[i] === "]") {
+          i++;
+          return a;
+        }
         return fail(src[i] === undefined ? "the text ends too early" : 'a "," or "]" is missing');
       }
     }
@@ -132,7 +187,8 @@ export function plain(v: J): J {
   if (Array.isArray(v)) return v.map(plain);
   if (isObj(v)) {
     const o: JObj = {};
-    for (const k of Object.keys(v)) Object.defineProperty(o, k, { value: plain(v[k]), enumerable: true, writable: true, configurable: true });
+    for (const k of Object.keys(v))
+      Object.defineProperty(o, k, { value: plain(v[k]), enumerable: true, writable: true, configurable: true });
     return o;
   }
   return v;
@@ -151,10 +207,18 @@ export function readText(o: Opts, name = "input", label = "some text"): string {
   return t;
 }
 
-export const indentOf = (o: Opts): number | string => { const v = o.str("indent", "2") ?? "2"; return v === "tab" ? "\t" : Number(v) || 2; };
+export const indentOf = (o: Opts): number | string => {
+  const v = o.str("indent", "2") ?? "2";
+  return v === "tab" ? "\t" : Number(v) || 2;
+};
 
 export function stringify(v: unknown, indent: number | string = 2, sort = false): string {
-  const prep = (x: unknown): unknown => (Array.isArray(x) ? x.map(prep) : isObj(x) ? Object.fromEntries((sort ? Object.keys(x).sort() : Object.keys(x)).map((k) => [k, prep(x[k])])) : x);
+  const prep = (x: unknown): unknown =>
+    Array.isArray(x)
+      ? x.map(prep)
+      : isObj(x)
+        ? Object.fromEntries((sort ? Object.keys(x).sort() : Object.keys(x)).map((k) => [k, prep(x[k])]))
+        : x;
   const out = JSON.stringify(sort ? prep(v) : v, null, indent === 0 ? undefined : indent);
   return out ?? "null";
 }
@@ -162,22 +226,43 @@ export function stringify(v: unknown, indent: number | string = 2, sort = false)
 export const dump = stringify;
 
 export const bytes = (s: string) => new TextEncoder().encode(s).length;
-export const sizeText = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(2)} MB` : n >= 1024 ? `${(n / 1024).toFixed(1)} KB` : `${n} B`);
+export const sizeText = (n: number) =>
+  n >= 1048576 ? `${(n / 1048576).toFixed(2)} MB` : n >= 1024 ? `${(n / 1024).toFixed(1)} KB` : `${n} B`;
 
 export function out(text: string, filename: string, meta: ReportData = {}, mime?: string, warnings: string[] = []): TextOut {
   const m: ReportData = { ...meta };
   if (warnings.length) m.warnings = warnings.slice(0, 5).join(" ");
   const ext = filename.split(".").pop() ?? "txt";
-  const mimes: Record<string, string> = { json: "application/json", xml: "application/xml", yaml: "application/yaml", csv: "text/csv", tsv: "text/tab-separated-values", html: "text/html", md: "text/markdown", sql: "text/plain", toml: "application/toml", jsonl: "application/x-ndjson", svg: "image/svg+xml" };
+  const mimes: Record<string, string> = {
+    json: "application/json",
+    xml: "application/xml",
+    yaml: "application/yaml",
+    csv: "text/csv",
+    tsv: "text/tab-separated-values",
+    html: "text/html",
+    md: "text/markdown",
+    sql: "text/plain",
+    toml: "application/toml",
+    jsonl: "application/x-ndjson",
+    svg: "image/svg+xml",
+  };
   return new TextOut(text, filename, mime ?? mimes[ext] ?? "text/plain", m);
 }
-export const file = (data: Uint8Array | ArrayBuffer, filename: string, mime: string, summary: ReportData = {}) => new FileOut(new Blob([data as BlobPart], { type: mime }), filename, summary);
+export const file = (data: Uint8Array | ArrayBuffer, filename: string, mime: string, summary: ReportData = {}) =>
+  new FileOut(new Blob([data as BlobPart], { type: mime }), filename, summary);
 
 /** Walks every value with its path ("a.b[0]"). */
-export function walk(v: J, fn: (value: J, path: string, key: string | number | null, parent: J | null) => void, path = "$", key: string | number | null = null, parent: J | null = null): void {
+export function walk(
+  v: J,
+  fn: (value: J, path: string, key: string | number | null, parent: J | null) => void,
+  path = "$",
+  key: string | number | null = null,
+  parent: J | null = null,
+): void {
   fn(v, path, key, parent);
   if (Array.isArray(v)) v.forEach((x, i) => walk(x, fn, `${path}[${i}]`, i, v));
-  else if (isObj(v)) for (const k of Object.keys(v)) walk(v[k], fn, /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${JSON.stringify(k)}]`, k, v);
+  else if (isObj(v))
+    for (const k of Object.keys(v)) walk(v[k], fn, /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${JSON.stringify(k)}]`, k, v);
 }
 
 export function depthOf(v: J): number {
@@ -195,7 +280,11 @@ export function depthOf(v: J): number {
 export const deepEqual = (a: J, b: J): boolean => {
   if (a === b) return true;
   if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((x, i) => deepEqual(x, b[i]));
-  if (isObj(a) && isObj(b)) { const ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every((k) => k in b && deepEqual(a[k], b[k])); }
+  if (isObj(a) && isObj(b)) {
+    const ka = Object.keys(a),
+      kb = Object.keys(b);
+    return ka.length === kb.length && ka.every((k) => k in b && deepEqual(a[k], b[k]));
+  }
   return false;
 };
 
@@ -203,7 +292,11 @@ export const deepEqual = (a: J, b: J): boolean => {
 export function splitPath(p: string): string[] {
   const t = p.trim().replace(/^\$\.?/, "");
   if (!t) return [];
-  if (t.startsWith("/")) return t.slice(1).split("/").map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
+  if (t.startsWith("/"))
+    return t
+      .slice(1)
+      .split("/")
+      .map((s) => s.replace(/~1/g, "/").replace(/~0/g, "~"));
   const steps: string[] = [];
   const re = /\[(\d+)\]|\["((?:[^"\\]|\\.)*)"\]|([^.[\]]+)/g;
   for (let m = re.exec(t); m; m = re.exec(t)) steps.push(m[1] ?? (m[2] !== undefined ? JSON.parse(`"${m[2]}"`) : m[3]));

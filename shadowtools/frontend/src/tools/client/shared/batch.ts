@@ -42,7 +42,8 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
           ...input,
           files: [f],
           options: perFile(input.options, f),
-          onProgress: (pct, detail) => input.onProgress?.(Math.round(((i + pct / 100) / files.length) * 98), `${i + 1} / ${files.length} · ${detail ?? f.name}`),
+          onProgress: (pct, detail) =>
+            input.onProgress?.(Math.round(((i + pct / 100) / files.length) * 98), `${i + 1} / ${files.length} · ${detail ?? f.name}`),
         });
         if (!(out instanceof FileOut)) throw new ClientToolError("NO_FILE", `${f.name} produced no file.`);
         const name = unique(out.filename, seen);
@@ -54,8 +55,14 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
       }
     }
     const ok = items.filter((x) => x.status === "ok");
-    if (!ok.length) throw firstError instanceof Error ? firstError : new ClientToolError("BATCH_FAILED", "None of the files could be processed.");
+    if (!ok.length)
+      throw firstError instanceof Error ? firstError : new ClientToolError("BATCH_FAILED", "None of the files could be processed.");
     const zip = zipSync(zipEntries, { level: 0 }); // media is mostly compressed already, so the ZIP only bundles it
-    return new FileOut(new Blob([zip.slice().buffer], { type: "application/zip" }), zipName, { files: ok.length, failed: items.length - ok.length, size: sizeText(zip.length) }, items);
+    return new FileOut(
+      new Blob([zip.slice().buffer], { type: "application/zip" }),
+      zipName,
+      { files: ok.length, failed: items.length - ok.length, size: sizeText(zip.length) },
+      items,
+    );
   };
 }

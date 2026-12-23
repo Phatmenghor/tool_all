@@ -1,12 +1,7 @@
 /** API route handler for api/admin/test files. */
 import fs from "node:fs";
 import { NextRequest, NextResponse } from "next/server";
-import {
-  isTestFilesEnabled,
-  listTestFilesForTool,
-  mimeForFilename,
-  resolveSafeTestFilePath,
-} from "@/lib/admin-test-files";
+import { isTestFilesEnabled, listTestFilesForTool, mimeForFilename, resolveSafeTestFilePath } from "@/lib/admin-test-files";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

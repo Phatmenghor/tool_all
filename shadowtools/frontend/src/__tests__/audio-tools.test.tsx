@@ -25,12 +25,27 @@ describe("Audio Tools classification", () => {
     expect(SLUGS).toHaveLength(20);
     expect(new Set(SLUGS).size).toBe(20);
     expect(AUDIO_TOOL_SLUGS.size).toBe(20);
-    expect(Object.fromEntries(Object.entries(AUDIO_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({"convert": 4, "edit": 13, "analyze": 3});
+    expect(Object.fromEntries(Object.entries(AUDIO_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ convert: 4, edit: 13, analyze: 3 });
   });
 
   it("never overlaps another suite", () => {
     for (const slug of SLUGS) {
-      for (const f of [imageGroupOf, devGroupOf, textGroupOf, fileGroupOf, officeGroupOf, dataGroupOf, qrGroupOf, calcGroupOf, timeGroupOf, unitGroupOf, randomGroupOf, colorGroupOf, fontGroupOf]) expect(f(slug), slug).toBeNull();
+      for (const f of [
+        imageGroupOf,
+        devGroupOf,
+        textGroupOf,
+        fileGroupOf,
+        officeGroupOf,
+        dataGroupOf,
+        qrGroupOf,
+        calcGroupOf,
+        timeGroupOf,
+        unitGroupOf,
+        randomGroupOf,
+        colorGroupOf,
+        fontGroupOf,
+      ])
+        expect(f(slug), slug).toBeNull();
       expect(extraToolOf(slug)?.ns, slug).toBe("audio");
       expect(audioGroupOf(slug), slug).toBeTruthy();
     }
@@ -57,4 +72,3 @@ describe("Audio Tools icons", () => {
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 });
-

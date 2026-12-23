@@ -86,16 +86,46 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
   };
 
   return (
-    <AppCard className="rounded-2xl border-border/80 shadow-2xs" data-testid="text-tab">
+    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="text-tab">
       <AppCardContent className="space-y-6 py-5">
         <FormSection title={t("admin.toolStudio.text.headerTitle")}>
-          <Pair id="tr-name" label={t("admin.toolStudio.text.name")} en={tr.en.name} kh={tr.kh.name} onEn={(v) => setField("en", "name", v)} onKh={(v) => setField("kh", "name", v)} />
-          <Pair id="tr-short" area label={t("admin.toolStudio.text.shortDescription")} en={tr.en.shortDescription} kh={tr.kh.shortDescription} onEn={(v) => setField("en", "shortDescription", v)} onKh={(v) => setField("kh", "shortDescription", v)} />
+          <Pair
+            id="tr-name"
+            label={t("admin.toolStudio.text.name")}
+            en={tr.en.name}
+            kh={tr.kh.name}
+            onEn={(v) => setField("en", "name", v)}
+            onKh={(v) => setField("kh", "name", v)}
+          />
+          <Pair
+            id="tr-short"
+            area
+            label={t("admin.toolStudio.text.shortDescription")}
+            en={tr.en.shortDescription}
+            kh={tr.kh.shortDescription}
+            onEn={(v) => setField("en", "shortDescription", v)}
+            onKh={(v) => setField("kh", "shortDescription", v)}
+          />
         </FormSection>
 
         <FormSection title={t("admin.toolStudio.text.seoTitleSection")}>
-          <Pair id="tr-seo-title" label={t("admin.toolStudio.text.seoTitle")} en={tr.en.seoTitle} kh={tr.kh.seoTitle} onEn={(v) => setField("en", "seoTitle", v)} onKh={(v) => setField("kh", "seoTitle", v)} />
-          <Pair id="tr-seo-desc" area label={t("admin.toolStudio.text.seoDescription")} en={tr.en.seoDescription} kh={tr.kh.seoDescription} onEn={(v) => setField("en", "seoDescription", v)} onKh={(v) => setField("kh", "seoDescription", v)} />
+          <Pair
+            id="tr-seo-title"
+            label={t("admin.toolStudio.text.seoTitle")}
+            en={tr.en.seoTitle}
+            kh={tr.kh.seoTitle}
+            onEn={(v) => setField("en", "seoTitle", v)}
+            onKh={(v) => setField("kh", "seoTitle", v)}
+          />
+          <Pair
+            id="tr-seo-desc"
+            area
+            label={t("admin.toolStudio.text.seoDescription")}
+            en={tr.en.seoDescription}
+            kh={tr.kh.seoDescription}
+            onEn={(v) => setField("en", "seoDescription", v)}
+            onKh={(v) => setField("kh", "seoDescription", v)}
+          />
         </FormSection>
 
         {gen && onSaveGeneral && (
@@ -126,7 +156,9 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
         )}
 
         <div className="flex justify-end">
-          <AppButton onClick={() => void save()} loading={saving}>{t("admin.toolStudio.save")}</AppButton>
+          <AppButton onClick={() => void save()} loading={saving}>
+            {t("admin.toolStudio.save")}
+          </AppButton>
         </div>
       </AppCardContent>
     </AppCard>

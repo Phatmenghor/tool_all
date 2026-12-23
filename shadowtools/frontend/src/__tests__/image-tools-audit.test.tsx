@@ -188,19 +188,36 @@ describe("curated image-tools & unified image-editor", () => {
     const lossless = (await IMAGE_ENGINES["png-to-webp"]({ text: "", options: { quality: 10, lossless: true }, files: [src] })) as FileOut;
     expect(lossless.filename).toBe("grad.webp");
 
-    for (const [preset, expectedCount] of [["web", 6], ["classic", 3], ["small", 2], ["large", 3]] as const) {
-      const out = (await IMAGE_ENGINES["ico-converter"]({ text: "", options: { sizes: preset }, files: [pngFile("icon.png", 32, 32)] })) as FileOut;
+    for (const [preset, expectedCount] of [
+      ["web", 6],
+      ["classic", 3],
+      ["small", 2],
+      ["large", 3],
+    ] as const) {
+      const out = (await IMAGE_ENGINES["ico-converter"]({
+        text: "",
+        options: { sizes: preset },
+        files: [pngFile("icon.png", 32, 32)],
+      })) as FileOut;
       const b = await fileBytes(out);
       expect(b[4] | (b[5] << 8)).toBe(expectedCount);
     }
 
-    const keepComp = (await IMAGE_ENGINES["compress-image"]({ text: "", options: { format: "keep", quality: 80 }, files: [src] })) as FileOut;
+    const keepComp = (await IMAGE_ENGINES["compress-image"]({
+      text: "",
+      options: { format: "keep", quality: 80 },
+      files: [src],
+    })) as FileOut;
     expect(keepComp.filename.endsWith(".png")).toBe(true);
     expect((await fileBytes(keepComp)).length).toBeLessThanOrEqual(src.size);
     expect(String(keepComp.summary?.summary ?? "")).toMatch(/Saved|Already optimal|From/);
 
     const largeGrad = new File([makeGradientPngBytes(160, 160).slice().buffer], "photo-grad.png", { type: "image/png" });
-    const comp50 = (await IMAGE_ENGINES["compress-image"]({ text: "", options: { format: "keep", quality: 50 }, files: [largeGrad] })) as FileOut;
+    const comp50 = (await IMAGE_ENGINES["compress-image"]({
+      text: "",
+      options: { format: "keep", quality: 50 },
+      files: [largeGrad],
+    })) as FileOut;
     const comp50Bytes = await fileBytes(comp50);
     expect(comp50.filename).toBe("photo-grad-compressed.png");
     expect(comp50Bytes.length).toBeLessThan(largeGrad.size);
@@ -249,7 +266,13 @@ describe("curated image-tools & unified image-editor", () => {
     expect(screen.queryByLabelText("Border colour")).not.toBeInTheDocument();
 
     const fullEditor = specsList.find((t) => t.slug === "image-editor")!;
-    render(<OptionsForm fields={fullEditor.definition.options} values={{ rotate: "0", flip: "none", filter: "none", format: "keep", border_width: 4 }} onChange={vi.fn()} />);
+    render(
+      <OptionsForm
+        fields={fullEditor.definition.options}
+        values={{ rotate: "0", flip: "none", filter: "none", format: "keep", border_width: 4 }}
+        onChange={vi.fn()}
+      />,
+    );
     expect(screen.queryByTestId("opt-more")).not.toBeInTheDocument();
     expect(screen.getByLabelText(/Exposure/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Temperature/)).toBeInTheDocument();
@@ -273,7 +296,11 @@ describe("curated image-tools & unified image-editor", () => {
     expect(exifReport(keepBytes).gps.size).toBe(0);
     expect(String(keepOut.summary?.summary ?? "")).toMatch(/Removed .*EXIF.*GPS location/i);
 
-    for (const [format, quality, ext] of [["jpg", 80, ".jpg"], ["png", 95, ".png"], ["webp", 95, ".webp"]] as const) {
+    for (const [format, quality, ext] of [
+      ["jpg", 80, ".jpg"],
+      ["png", 95, ".png"],
+      ["webp", 95, ".webp"],
+    ] as const) {
       const out = (await IMAGE_ENGINES["strip-image-metadata"]({
         text: "",
         options: { format, quality },
@@ -326,7 +353,9 @@ describe("curated image-tools & unified image-editor", () => {
     }
 
     // Minimal RIFF WEBP header for animated WebP detection + mocked ImageDecoder & Canvas2D
-    const fakeWebp = new Uint8Array([0x52, 0x49, 0x46, 0x46, 0x20, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 15, 0, 0]);
+    const fakeWebp = new Uint8Array([
+      0x52, 0x49, 0x46, 0x46, 0x20, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x58, 0, 0, 0, 0, 0, 0, 0, 0, 15, 0, 0, 15, 0, 0,
+    ]);
     const animFile = new File([fakeWebp.slice().buffer], "anim.webp", { type: "image/webp" });
     const g = globalThis as unknown as { ImageDecoder?: unknown };
     const origDecoder = g.ImageDecoder;
@@ -373,11 +402,7 @@ describe("curated image-tools & unified image-editor", () => {
       expect(zipOut.filename).toBe("anim-frames.zip");
       expect(String(zipOut.summary?.summary ?? "")).toBe("3 frames");
       const entries = unzipSync(await fileBytes(zipOut));
-      expect(Object.keys(entries).sort()).toEqual([
-        "anim-frame-001.png",
-        "anim-frame-002.png",
-        "anim-frame-003.png",
-      ]);
+      expect(Object.keys(entries).sort()).toEqual(["anim-frame-001.png", "anim-frame-002.png", "anim-frame-003.png"]);
     } finally {
       g.ImageDecoder = origDecoder;
       HTMLCanvasElement.prototype.getContext = origGetCtx;

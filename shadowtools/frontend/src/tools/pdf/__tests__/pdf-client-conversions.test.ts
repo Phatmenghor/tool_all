@@ -22,15 +22,26 @@ const realRevokeObjectURL = URL.revokeObjectURL;
 function browserLikeCanvas() {
   const c = createCanvas(1, 1);
   return {
-    get width() { return c.width; },
-    set width(v: number) { c.width = v; },
-    get height() { return c.height; },
-    set height(v: number) { c.height = v; },
+    get width() {
+      return c.width;
+    },
+    set width(v: number) {
+      c.width = v;
+    },
+    get height() {
+      return c.height;
+    },
+    set height(v: number) {
+      c.height = v;
+    },
     getContext: (t: "2d") => c.getContext(t),
     toBlob(cb: (b: Blob | null) => void, mime: Mime = "image/png", quality?: number) {
       const q = quality === undefined ? undefined : Math.round(quality * 100);
       const enc = mime === "image/jpeg" ? c.encode("jpeg", q) : mime === "image/webp" ? c.encode("webp", q) : c.encode("png");
-      enc.then((buf) => cb(new Blob([new Uint8Array(buf)], { type: mime })), () => cb(null));
+      enc.then(
+        (buf) => cb(new Blob([new Uint8Array(buf)], { type: mime })),
+        () => cb(null),
+      );
     },
   };
 }
@@ -43,7 +54,10 @@ function BlobImage(): SkiaImage {
     get: () => "",
     set: (url: string) => {
       const blob = blobUrls.get(url);
-      if (!blob) { queueMicrotask(() => img.onerror?.(new Error("unknown url") as never)); return; }
+      if (!blob) {
+        queueMicrotask(() => img.onerror?.(new Error("unknown url") as never));
+        return;
+      }
       blob.arrayBuffer().then((ab) => skiaSrc?.set?.call(img, Buffer.from(ab)));
     },
   });
@@ -52,10 +66,18 @@ function BlobImage(): SkiaImage {
 
 beforeAll(() => {
   document.createElement = ((tag: string, opts?: ElementCreationOptions) =>
-    tag.toLowerCase() === "canvas" ? (browserLikeCanvas() as unknown as HTMLCanvasElement) : realCreateElement(tag, opts)) as typeof document.createElement;
+    tag.toLowerCase() === "canvas"
+      ? (browserLikeCanvas() as unknown as HTMLCanvasElement)
+      : realCreateElement(tag, opts)) as typeof document.createElement;
   (globalThis as unknown as { Image: unknown }).Image = BlobImage;
-  URL.createObjectURL = (b: Blob | MediaSource) => { const u = `blob:test/${++urlSeq}`; blobUrls.set(u, b as Blob); return u; };
-  URL.revokeObjectURL = (u: string) => { blobUrls.delete(u); };
+  URL.createObjectURL = (b: Blob | MediaSource) => {
+    const u = `blob:test/${++urlSeq}`;
+    blobUrls.set(u, b as Blob);
+    return u;
+  };
+  URL.revokeObjectURL = (u: string) => {
+    blobUrls.delete(u);
+  };
 });
 
 afterAll(() => {
@@ -156,7 +178,11 @@ describe.each([
   }
 
   it("processes several PDFs in one batch, one ZIP each", async () => {
-    const res = await run(slug, [{ file: await colourPdf("a.pdf") }, { file: await colourPdf("b.pdf") }], { dpi: "72", quality: 90, pages: "1" });
+    const res = await run(slug, [{ file: await colourPdf("a.pdf") }, { file: await colourPdf("b.pdf") }], {
+      dpi: "72",
+      quality: 90,
+      pages: "1",
+    });
     expect(res.map((r) => r.outputName)).toEqual([`a_${ext}.zip`, `b_${ext}.zip`]);
   });
 
@@ -168,7 +194,11 @@ describe.each([
 describe("png-to-pdf", () => {
   it("combines PNG images into one PDF, one page each, in upload order", async () => {
     const files = [await pngFile("one.png", 300, 150, "#ff0000"), await pngFile("two.png", 120, 240, "#0000ff")];
-    const res = await run("png-to-pdf", files.map((file) => ({ file })), { pageSize: "fit", margin: 10, combine: true });
+    const res = await run(
+      "png-to-pdf",
+      files.map((file) => ({ file })),
+      { pageSize: "fit", margin: 10, combine: true },
+    );
     expect(res).toHaveLength(1);
     const out = pdf(res[0]);
     expect(out.outputName).toBe("images_combined.pdf");
@@ -191,14 +221,20 @@ describe("png-to-pdf", () => {
   it("creates one PDF per image on a standard page size when not combining", async () => {
     const files = [await pngFile("a.png", 200, 100, "#00ff00"), await pngFile("b.png", 100, 200, "#00ff00")];
     const sizes = async (orientation: string) => {
-      const res = await run("png-to-pdf", files.map((file) => ({ file })), { pageSize: "A4", orientation, margin: 16, combine: false });
+      const res = await run(
+        "png-to-pdf",
+        files.map((file) => ({ file })),
+        { pageSize: "A4", orientation, margin: 16, combine: false },
+      );
       expect(res.map((r) => r.outputName)).toEqual(["a.pdf", "b.pdf"]);
-      return Promise.all(res.map(async (r) => {
-        const doc = await PDFDocument.load(await bytes(pdf(r).blob));
-        expect(doc.getPageCount()).toBe(1);
-        const { width, height } = doc.getPage(0).getSize();
-        return width > height ? "landscape" : "portrait";
-      }));
+      return Promise.all(
+        res.map(async (r) => {
+          const doc = await PDFDocument.load(await bytes(pdf(r).blob));
+          expect(doc.getPageCount()).toBe(1);
+          const { width, height } = doc.getPage(0).getSize();
+          return width > height ? "landscape" : "portrait";
+        }),
+      );
     };
     expect(await sizes("auto")).toEqual(["landscape", "portrait"]);
     expect(await sizes("portrait")).toEqual(["portrait", "portrait"]);
@@ -206,6 +242,8 @@ describe("png-to-pdf", () => {
   });
 
   it("rejects a file that is not a decodable image", async () => {
-    await expect(run("png-to-pdf", [{ file: new File([new Uint8Array([1, 2, 3])], "bad.png", { type: "image/png" }) }], {})).rejects.toThrow();
+    await expect(
+      run("png-to-pdf", [{ file: new File([new Uint8Array([1, 2, 3])], "bad.png", { type: "image/png" }) }], {}),
+    ).rejects.toThrow();
   });
 });

@@ -52,7 +52,11 @@ export function pyFixed(v: number, n: number): string {
 }
 
 /** Python `str.title()`. */
-export const pyTitle = (s: string) => s.toLowerCase().replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu, (_m, p: string, c: string) => p + c.toUpperCase()).replace(/'(\p{L})/gu, (_m, c: string) => `'${c.toLowerCase()}`);
+export const pyTitle = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu, (_m, p: string, c: string) => p + c.toUpperCase())
+    .replace(/'(\p{L})/gu, (_m, c: string) => `'${c.toLowerCase()}`);
 
 /** Python `str.capitalize()`. */
 export const pyCapitalize = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s);

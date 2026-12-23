@@ -97,14 +97,7 @@ describe("Developer Tools IDE assists & smart options", () => {
     const onChange = vi.fn();
     expect(hasToolAssist("cron-expression-parser")).toBe(true);
 
-    render(
-      <ToolAssist
-        slug="cron-expression-parser"
-        files={[]}
-        values={{ input: "", count: 5 }}
-        onChange={onChange}
-      />,
-    );
+    render(<ToolAssist slug="cron-expression-parser" files={[]} values={{ input: "", count: 5 }} onChange={onChange} />);
 
     const user = userEvent.setup();
     await user.click(screen.getByTestId("cron-preset-select"));
@@ -130,7 +123,16 @@ describe("Developer Tools IDE assists & smart options", () => {
 
   it("hides uuid namespace/name on v4 and base64-decoder charset on hex output", () => {
     const uuidFields: OptionField[] = [
-      { name: "version", label: "Version", type: "select", default: "v4", options: [{ value: "v4", label: "v4" }, { value: "v5", label: "v5" }] },
+      {
+        name: "version",
+        label: "Version",
+        type: "select",
+        default: "v4",
+        options: [
+          { value: "v4", label: "v4" },
+          { value: "v5", label: "v5" },
+        ],
+      },
       { name: "namespace", label: "Namespace", type: "select", default: "dns", options: [{ value: "dns", label: "DNS" }] },
       { name: "name", label: "Name", type: "text", default: "" },
     ];
@@ -140,14 +142,32 @@ describe("Developer Tools IDE assists & smart options", () => {
     expect(isFieldHidden(uuidFields[2], uuidFields, { version: "v5" })).toBe(false);
 
     const b64Fields: OptionField[] = [
-      { name: "output", label: "Show result as", type: "select", default: "text", options: [{ value: "text", label: "Text" }, { value: "hex", label: "Hex" }] },
+      {
+        name: "output",
+        label: "Show result as",
+        type: "select",
+        default: "text",
+        options: [
+          { value: "text", label: "Text" },
+          { value: "hex", label: "Hex" },
+        ],
+      },
       { name: "charset", label: "Text encoding", type: "select", default: "utf-8", options: [{ value: "utf-8", label: "UTF-8" }] },
     ];
     expect(isFieldHidden(b64Fields[1], b64Fields, { output: "hex" })).toBe(true);
     expect(isFieldHidden(b64Fields[1], b64Fields, { output: "text" })).toBe(false);
 
     const hashFields: OptionField[] = [
-      { name: "encoding", label: "Output encoding", type: "select", default: "hex", options: [{ value: "hex", label: "Hex" }, { value: "base64", label: "Base64" }] },
+      {
+        name: "encoding",
+        label: "Output encoding",
+        type: "select",
+        default: "hex",
+        options: [
+          { value: "hex", label: "Hex" },
+          { value: "base64", label: "Base64" },
+        ],
+      },
       { name: "uppercase", label: "Uppercase", type: "boolean", default: false },
     ];
     expect(isFieldHidden(hashFields[1], hashFields, { encoding: "base64" })).toBe(true);
@@ -207,9 +227,7 @@ describe("Developer Tools IDE assists & smart options", () => {
         "2026-12-16 10:15:00 UTC (Wed)",
       ],
     });
-    const { unmount: unmountCron } = render(
-      <DevResultView slug="cron-expression-parser" text={cronPayload} filename="cron.json" />,
-    );
+    const { unmount: unmountCron } = render(<DevResultView slug="cron-expression-parser" text={cronPayload} filename="cron.json" />);
     const cronSummary = screen.getByTestId("ts-readable-list");
     expect(cronSummary.className).toContain("grid-cols-1");
     expect(cronSummary.className).toContain("md:grid-cols-2");
@@ -236,9 +254,7 @@ describe("Developer Tools IDE assists & smart options", () => {
     expect(document.body.style.overflow).toBe("");
     unmountCron();
 
-    const { unmount: unmountSql } = render(
-      <DevResultView slug="sql-formatter" text={"SELECT id\nFROM users;"} filename="formatted.sql" />,
-    );
+    const { unmount: unmountSql } = render(<DevResultView slug="sql-formatter" text={"SELECT id\nFROM users;"} filename="formatted.sql" />);
     expect(screen.queryByTestId("ts-readable-list")).not.toBeInTheDocument();
     expect(screen.getByTestId("app-code-editor")).toHaveTextContent("sql");
     expect((screen.getByTestId("code-editor-textarea") as HTMLTextAreaElement).value).toContain("SELECT id");
@@ -436,5 +452,4 @@ describe("Developer Tools IDE assists & smart options", () => {
       expect(pw).not.toMatch(/[abc0-9]/);
     }
   }, 15000);
-
 });

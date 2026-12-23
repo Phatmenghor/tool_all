@@ -1,12 +1,22 @@
 import { describe, expect, it } from "vitest";
-import reducer, { HISTORY_LIMIT, HISTORY_PER_TOOL, initialWorkspaceState, workspaceActions as a, clampSplit } from "../state/workspace-slice";
+import reducer, {
+  HISTORY_LIMIT,
+  HISTORY_PER_TOOL,
+  initialWorkspaceState,
+  workspaceActions as a,
+  clampSplit,
+} from "../state/workspace-slice";
 
 const run = (...actions: Parameters<typeof reducer>[1][]) => actions.reduce((s, act) => reducer(s, act), initialWorkspaceState);
 const entry = (slug: string, n: number) => ({ id: `${slug}${n}`, slug, name: slug, at: n, preview: `p${n}`, input: `i${n}`, size: 1 });
 
 describe("workspace slice", () => {
   it("remembers options and layout per tool, clamping the split", () => {
-    const s = run(a.hydrate(null), a.saveOptions({ slug: "t", values: { kind: "type" } }), a.setLayout({ slug: "t", patch: { split: 5, stacked: true } }));
+    const s = run(
+      a.hydrate(null),
+      a.saveOptions({ slug: "t", values: { kind: "type" } }),
+      a.setLayout({ slug: "t", patch: { split: 5, stacked: true } }),
+    );
     expect(s.options.t).toEqual({ kind: "type" });
     expect(s.layouts.t).toMatchObject({ split: 20, stacked: true, focus: false });
     expect(clampSplit(95)).toBe(80);
@@ -16,7 +26,11 @@ describe("workspace slice", () => {
     expect(s.options).toEqual({});
   });
   it("keeps the most recent tools first without duplicates", () => {
-    const s = run(a.toolOpened({ slug: "a", name: "A", at: 1 }), a.toolOpened({ slug: "b", name: "B", at: 2 }), a.toolOpened({ slug: "a", name: "A", at: 3 }));
+    const s = run(
+      a.toolOpened({ slug: "a", name: "A", at: 1 }),
+      a.toolOpened({ slug: "b", name: "B", at: 2 }),
+      a.toolOpened({ slug: "a", name: "A", at: 3 }),
+    );
     expect(s.recent.map((r) => r.slug)).toEqual(["a", "b"]);
   });
   it("caps history per tool and overall, skips exact repeats, and can clear", () => {

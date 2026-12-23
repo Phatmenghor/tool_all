@@ -77,7 +77,15 @@ function formatter(name: string): Intl.DateTimeFormat {
   let f = FORMATTERS.get(name);
   if (!f) {
     f = new Intl.DateTimeFormat("en-US", {
-      timeZone: name, hourCycle: "h23", era: "short", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric",
+      timeZone: name,
+      hourCycle: "h23",
+      era: "short",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
     });
     FORMATTERS.set(name, f);
   }
@@ -90,7 +98,11 @@ export function offsetAt(zone: Zone, epoch: number): number {
   const key = `${zone.name}|${epoch}`;
   const hit = OFFSETS.get(key);
   if (hit !== undefined) return hit;
-  const parts = Object.fromEntries(formatter(zone.name).formatToParts(new Date(epoch * 1000)).map((p) => [p.type, p.value]));
+  const parts = Object.fromEntries(
+    formatter(zone.name)
+      .formatToParts(new Date(epoch * 1000))
+      .map((p) => [p.type, p.value]),
+  );
   let year = Number(parts.year);
   if (parts.era === "BC" || parts.era === "B") year = 1 - year;
   const wall = new Date(0);
@@ -138,13 +150,50 @@ export function dstOf(a: Aware): number {
 
 // ------------------------------------------------------------------------------------------------- zones
 const ALIASES: Record<string, string> = {
-  utc: "UTC", z: "UTC", zulu: "UTC", gmt: "GMT", cambodia: "Asia/Phnom_Penh", "phnom penh": "Asia/Phnom_Penh", phnompenh: "Asia/Phnom_Penh", ict: "Asia/Phnom_Penh",
-  bangkok: "Asia/Bangkok", hanoi: "Asia/Ho_Chi_Minh", "ho chi minh": "Asia/Ho_Chi_Minh", singapore: "Asia/Singapore", sgt: "Asia/Singapore", "hong kong": "Asia/Hong_Kong",
-  tokyo: "Asia/Tokyo", jst: "Asia/Tokyo", seoul: "Asia/Seoul", beijing: "Asia/Shanghai", shanghai: "Asia/Shanghai", delhi: "Asia/Kolkata", mumbai: "Asia/Kolkata",
-  kolkata: "Asia/Kolkata", ist: "Asia/Kolkata", dubai: "Asia/Dubai", london: "Europe/London", bst: "Europe/London", paris: "Europe/Paris", berlin: "Europe/Berlin",
-  cet: "Europe/Paris", cest: "Europe/Paris", moscow: "Europe/Moscow", "new york": "America/New_York", est: "America/New_York", edt: "America/New_York",
-  chicago: "America/Chicago", denver: "America/Denver", "los angeles": "America/Los_Angeles", pst: "America/Los_Angeles", pdt: "America/Los_Angeles",
-  sydney: "Australia/Sydney", melbourne: "Australia/Melbourne", auckland: "Pacific/Auckland", "sao paulo": "America/Sao_Paulo", cairo: "Africa/Cairo",
+  utc: "UTC",
+  z: "UTC",
+  zulu: "UTC",
+  gmt: "GMT",
+  cambodia: "Asia/Phnom_Penh",
+  "phnom penh": "Asia/Phnom_Penh",
+  phnompenh: "Asia/Phnom_Penh",
+  ict: "Asia/Phnom_Penh",
+  bangkok: "Asia/Bangkok",
+  hanoi: "Asia/Ho_Chi_Minh",
+  "ho chi minh": "Asia/Ho_Chi_Minh",
+  singapore: "Asia/Singapore",
+  sgt: "Asia/Singapore",
+  "hong kong": "Asia/Hong_Kong",
+  tokyo: "Asia/Tokyo",
+  jst: "Asia/Tokyo",
+  seoul: "Asia/Seoul",
+  beijing: "Asia/Shanghai",
+  shanghai: "Asia/Shanghai",
+  delhi: "Asia/Kolkata",
+  mumbai: "Asia/Kolkata",
+  kolkata: "Asia/Kolkata",
+  ist: "Asia/Kolkata",
+  dubai: "Asia/Dubai",
+  london: "Europe/London",
+  bst: "Europe/London",
+  paris: "Europe/Paris",
+  berlin: "Europe/Berlin",
+  cet: "Europe/Paris",
+  cest: "Europe/Paris",
+  moscow: "Europe/Moscow",
+  "new york": "America/New_York",
+  est: "America/New_York",
+  edt: "America/New_York",
+  chicago: "America/Chicago",
+  denver: "America/Denver",
+  "los angeles": "America/Los_Angeles",
+  pst: "America/Los_Angeles",
+  pdt: "America/Los_Angeles",
+  sydney: "Australia/Sydney",
+  melbourne: "Australia/Melbourne",
+  auckland: "Pacific/Auckland",
+  "sao paulo": "America/Sao_Paulo",
+  cairo: "Africa/Cairo",
 };
 const OFFSET_RE = /^(?:UTC|GMT)?\s*([+-])\s*(\d{1,2})(?::?(\d{2}))?$/i;
 const NAME_OK = /^[A-Za-z0-9_+\-/: ]{1,64}$/;
@@ -153,7 +202,11 @@ const NAME_OK = /^[A-Za-z0-9_+\-/: ]{1,64}$/;
 export function tzIn(raw: string | null | undefined, label = "time zone"): [string, Zone] {
   const s = (raw ?? "").trim();
   if (!s) throw err("INVALID_TIMEZONE", `Please enter the ${label}, for example Asia/Phnom_Penh or UTC+7.`);
-  if (!NAME_OK.test(s)) throw err("INVALID_TIMEZONE", `'${s.slice(0, 40)}' is not a time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`);
+  if (!NAME_OK.test(s))
+    throw err(
+      "INVALID_TIMEZONE",
+      `'${s.slice(0, 40)}' is not a time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`,
+    );
   const m = OFFSET_RE.exec(s);
   if (m) {
     const h = Number(m[2]);
@@ -165,7 +218,10 @@ export function tzIn(raw: string | null | undefined, label = "time zone"): [stri
   }
   const key = ALIASES[s.toLowerCase()] ?? BY_LOWER.get(s.toLowerCase().replace(/ /g, "_"));
   if (!key || !BY_LOWER.has(key.toLowerCase())) {
-    throw err("INVALID_TIMEZONE", `'${s.slice(0, 40)}' is not a known time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`);
+    throw err(
+      "INVALID_TIMEZONE",
+      `'${s.slice(0, 40)}' is not a known time zone. Use a name such as Asia/Phnom_Penh, America/New_York or Europe/London.`,
+    );
   }
   try {
     formatter(key);

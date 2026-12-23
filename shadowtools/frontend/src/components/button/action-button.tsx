@@ -1,12 +1,7 @@
 /** Action button component (button area). */
 import { ReactNode } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface ActionButtonProps extends Omit<ButtonProps, "children" | "onClick"> {
   icon: ReactNode;

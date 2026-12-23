@@ -32,7 +32,7 @@ describe("QR & Barcode Tools classification", () => {
       expect(dataGroupOf(slug), slug).toBeNull();
     }
     expect(qrGroupOf("merge-pdf")).toBeNull();
-    expect(qrGroupOf("qr-code-generator")).toBeNull();   // the existing Developer Tools QR generator is untouched
+    expect(qrGroupOf("qr-code-generator")).toBeNull(); // the existing Developer Tools QR generator is untouched
     expect(qrGroupOf("qr-code-scanner")).toBe("scan");
     expect(qrExtraKey("wifi-qr-generator")).toBe("wifiQrGenerator");
   });

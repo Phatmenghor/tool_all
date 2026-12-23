@@ -8,7 +8,14 @@ import type { AdminUserResponseModel } from "@/features/auth/users/store/models/
 import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
 import { SignInSecuritySummary } from "@/components/profile/profile-forms";
 
-const base = { id: "1", email: "a@b.com", fullName: "Ann", role: "USER", status: "ACTIVE", adminAccess: false } as unknown as AdminUserResponseModel;
+const base = {
+  id: "1",
+  email: "a@b.com",
+  fullName: "Ann",
+  role: "USER",
+  status: "ACTIVE",
+  adminAccess: false,
+} as unknown as AdminUserResponseModel;
 const google = { ...base, authProvider: "GOOGLE" as const, emailVerified: true, hasPassword: false, googleLinked: true };
 const local = { ...base, authProvider: "LOCAL" as const, emailVerified: false, hasPassword: true, googleLinked: false };
 const both = { ...base, authProvider: "BOTH" as const, emailVerified: true, hasPassword: true, googleLinked: true };
@@ -20,7 +27,13 @@ function cell(user: AdminUserResponseModel, key: string) {
 
 describe("users table sign-in column", () => {
   it("shows Google / Email / Google + Email pills", () => {
-    render(<div>{cell(google, "signIn")}{cell(local, "signIn")}{cell(both, "signIn")}</div>);
+    render(
+      <div>
+        {cell(google, "signIn")}
+        {cell(local, "signIn")}
+        {cell(both, "signIn")}
+      </div>,
+    );
     expect(screen.getByTestId("signin-google")).toHaveTextContent("Google");
     expect(screen.getByTestId("signin-email")).toHaveTextContent("Email");
     expect(screen.getByTestId("signin-both")).toHaveTextContent("Google + Email");

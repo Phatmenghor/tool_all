@@ -16,16 +16,7 @@ export interface PageSectionProps {
 }
 
 /** Reusable section wrapper with consistent heading scale, optional "View All" link, and custom action slot. */
-export function PageSection({
-  title,
-  description,
-  icon,
-  href,
-  linkLabel,
-  action,
-  className,
-  children,
-}: PageSectionProps) {
+export function PageSection({ title, description, icon, href, linkLabel, action, className, children }: PageSectionProps) {
   return (
     <section className={cn("space-y-4", className)} aria-label={title}>
       <div className="flex items-end justify-between gap-3">

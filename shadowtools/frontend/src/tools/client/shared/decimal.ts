@@ -34,7 +34,10 @@ export function withHp<T>(fn: () => T): T {
 }
 
 /** `@cc.hp` for a report engine. */
-export const hp = <A extends unknown[], R>(engine: (...a: A) => R) => (...a: A): R => withHp(() => engine(...a));
+export const hp =
+  <A extends unknown[], R>(engine: (...a: A) => R) =>
+  (...a: A): R =>
+    withHp(() => engine(...a));
 
 /** Quantise half-up to `places`, refusing results longer than the context precision. */
 function quantize(x: InstanceType<typeof D>, places: number): InstanceType<typeof D> {
@@ -76,7 +79,10 @@ export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
     throw new ClientToolError("NUMBER_TOO_LARGE", `${cap(label)} is too long to be a number the calculator accepts.`);
   }
   if (!NUM_RE.test(s)) {
-    throw new ClientToolError("INVALID_OPTION", `${cap(label)} must be a number such as 1250.50 (letters, NaN and Infinity are not allowed).`);
+    throw new ClientToolError(
+      "INVALID_OPTION",
+      `${cap(label)} must be a number such as 1250.50 (letters, NaN and Infinity are not allowed).`,
+    );
   }
   let d: Dec;
   try {
@@ -108,12 +114,22 @@ export function need(d: Dec | null, label: string): Dec {
 }
 
 /** `cc.amount`: a non-negative money amount. */
-export function amount(o: Options, name: string, label: string, opts: { required?: boolean; def?: number | null; positive?: boolean } = {}): Dec | null {
+export function amount(
+  o: Options,
+  name: string,
+  label: string,
+  opts: { required?: boolean; def?: number | null; positive?: boolean } = {},
+): Dec | null {
   return dec(o, name, { label, def: opts.def, required: opts.required ?? true, nonneg: true, positive: opts.positive });
 }
 
 /** `cc.rate`: a percentage between 0 and `hi`. */
-export function rate(o: Options, name: string, label: string, opts: { required?: boolean; def?: number | null; hi?: number } = {}): Dec | null {
+export function rate(
+  o: Options,
+  name: string,
+  label: string,
+  opts: { required?: boolean; def?: number | null; hi?: number } = {},
+): Dec | null {
   return dec(o, name, { label, def: opts.def, required: opts.required ?? true, lo: 0, hi: opts.hi ?? 1000 });
 }
 
@@ -151,4 +167,5 @@ export function div(a: Dec, b: Dec, what = "the value"): Dec {
 export const integral = (d: Dec, rounding: DecimalBase.Rounding = HALF_EVEN) => d.toDecimalPlaces(0, rounding);
 
 /** Thousands separators like Python's `f"{n:,}"`. */
-export const commas = (n: number | bigint | Dec) => (typeof n === "bigint" ? n.toString() : new D(n).toFixed(0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+export const commas = (n: number | bigint | Dec) =>
+  (typeof n === "bigint" ? n.toString() : new D(n).toFixed(0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

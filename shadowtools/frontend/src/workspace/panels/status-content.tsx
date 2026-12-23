@@ -17,7 +17,13 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
   const json = shape.inputLanguage === "json" && first && input.trim() ? jsonErrorLine(input) : undefined;
   const files = session.files;
   const out = runner.output;
-  const outSize = out?.file ? (out.file.content instanceof Blob ? out.file.content.size : undefined) : out?.text !== undefined ? byteLength(out.text) : undefined;
+  const outSize = out?.file
+    ? out.file.content instanceof Blob
+      ? out.file.content.size
+      : undefined
+    : out?.text !== undefined
+      ? byteLength(out.text)
+      : undefined;
 
   return (
     <>
@@ -52,7 +58,8 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
       )}
       {first && input && (
         <span className="tabular-nums" data-testid="status-input-size">
-          {t("studio.status.input")}: {formatNumber(input.length)} {t("studio.status.chars")} · {formatNumber(input.split("\n").length)} {t("studio.status.lines")}
+          {t("studio.status.input")}: {formatNumber(input.length)} {t("studio.status.chars")} · {formatNumber(input.split("\n").length)}{" "}
+          {t("studio.status.lines")}
         </span>
       )}
       {files.length > 0 && (
@@ -61,7 +68,11 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
         </span>
       )}
       <span className="ml-auto flex items-center gap-3 tabular-nums">
-        {outSize !== undefined && <span data-testid="status-output-size">{t("studio.status.output")}: {formatBytes(outSize)}</span>}
+        {outSize !== undefined && (
+          <span data-testid="status-output-size">
+            {t("studio.status.output")}: {formatBytes(outSize)}
+          </span>
+        )}
         {runner.doneSec && out && !runner.running && <span data-testid="status-time">{runner.doneSec}s</span>}
       </span>
     </>

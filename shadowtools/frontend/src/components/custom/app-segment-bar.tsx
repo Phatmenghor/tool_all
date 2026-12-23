@@ -35,7 +35,11 @@ export function AppSegmentBar({ count, active, marks = {}, onSelect, labelFor, c
             onClick={() => onSelect(n)}
             className={cn(
               "h-1.5 min-w-1 flex-1 rounded-full transition-all",
-              n === active ? "h-2 bg-primary" : marked > 0 ? "bg-primary/55 hover:bg-primary/75" : "bg-muted-foreground/25 hover:bg-muted-foreground/45",
+              n === active
+                ? "h-2 bg-primary"
+                : marked > 0
+                  ? "bg-primary/55 hover:bg-primary/75"
+                  : "bg-muted-foreground/25 hover:bg-muted-foreground/45",
             )}
           />
         );

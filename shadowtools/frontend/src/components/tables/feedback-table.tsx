@@ -18,7 +18,11 @@ export const feedbackTableColumns = (h: {
     sortable: true,
     render: (f) => (
       <div className="flex items-center gap-2">
-        <span className={cn("h-2 w-2 shrink-0 rounded-full", f.isRead ? "bg-transparent" : "bg-primary")} title={f.isRead ? "Read" : "Unread"} aria-label={f.isRead ? "Read" : "Unread"} />
+        <span
+          className={cn("h-2 w-2 shrink-0 rounded-full", f.isRead ? "bg-transparent" : "bg-primary")}
+          title={f.isRead ? "Read" : "Unread"}
+          aria-label={f.isRead ? "Read" : "Unread"}
+        />
         <span className={cn("text-sm", !f.isRead && "font-semibold")}>{f.toolName}</span>
       </div>
     ),
@@ -36,7 +40,12 @@ export const feedbackTableColumns = (h: {
     ),
   },
   { key: "status", label: "Status", sortable: true, render: (f) => <FeedbackStatusBadge status={f.status} /> },
-  { key: "createdAt", label: "Received", sortable: true, render: (f) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(f.createdAt)}</span> },
+  {
+    key: "createdAt",
+    label: "Received",
+    sortable: true,
+    render: (f) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(f.createdAt)}</span>,
+  },
   {
     key: "actions",
     label: "Actions",

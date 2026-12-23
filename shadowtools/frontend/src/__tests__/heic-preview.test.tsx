@@ -3,7 +3,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 
 const decodeImageEx = vi.fn();
 const encodeImageEx = vi.fn();
-vi.mock("@/tools/client/image/common", () => ({ decodeImageEx: (...a: unknown[]) => decodeImageEx(...a), encodeImageEx: (...a: unknown[]) => encodeImageEx(...a) }));
+vi.mock("@/tools/client/image/common", () => ({
+  decodeImageEx: (...a: unknown[]) => decodeImageEx(...a),
+  encodeImageEx: (...a: unknown[]) => encodeImageEx(...a),
+}));
 
 import { FilePreviewModal } from "@/components/tools/file-preview-modal";
 

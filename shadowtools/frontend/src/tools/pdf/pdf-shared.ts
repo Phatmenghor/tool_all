@@ -30,7 +30,9 @@ export type PageOrientation = "portrait" | "landscape";
 
 /** Page width / height in points for a preset (unknown → A4), turned for landscape. */
 export function paperSize(preset: string | undefined, orientation?: string): [number, number] {
-  const key = (Object.keys(PAPER_SIZES) as Exclude<PaperSizePreset, "fit">[]).find((k) => k.toLowerCase() === String(preset ?? "").toLowerCase());
+  const key = (Object.keys(PAPER_SIZES) as Exclude<PaperSizePreset, "fit">[]).find(
+    (k) => k.toLowerCase() === String(preset ?? "").toLowerCase(),
+  );
   const [w, h] = key ? PAPER_SIZES[key] : PAPER_SIZES.A4;
   return orientation === "landscape" ? [Math.max(w, h), Math.min(w, h)] : [Math.min(w, h), Math.max(w, h)];
 }
@@ -127,9 +129,7 @@ export async function loadPdfLibDocument(file: Blob | ArrayBuffer, password?: st
     });
   } catch (err) {
     if (isPdfPasswordError(err)) {
-      throw new PdfPasswordRequiredError(
-        password ? "Incorrect password. Please try again." : "This PDF is password protected.",
-      );
+      throw new PdfPasswordRequiredError(password ? "Incorrect password. Please try again." : "This PDF is password protected.");
     }
     throw err;
   }
@@ -148,9 +148,7 @@ export async function loadPdfJsDocument(file: Blob | ArrayBuffer, password?: str
     return await task.promise;
   } catch (err) {
     if (isPdfPasswordError(err)) {
-      throw new PdfPasswordRequiredError(
-        password ? "Incorrect password. Please try again." : "This PDF is password protected.",
-      );
+      throw new PdfPasswordRequiredError(password ? "Incorrect password. Please try again." : "This PDF is password protected.");
     }
     throw err;
   }
@@ -184,7 +182,7 @@ export function extractFormFields(doc: PDFDocument): InspectedFormField[] {
         const sel = Array.isArray(rawSel) ? rawSel[0] : rawSel;
         out.push({ name, kind: "radio", value: sel ?? "", options: opts });
       } else {
-        const txt = typeof unknownField.getText === "function" ? unknownField.getText() ?? "" : "";
+        const txt = typeof unknownField.getText === "function" ? (unknownField.getText() ?? "") : "";
         out.push({ name, kind: "text", value: txt });
       }
     }
@@ -388,7 +386,12 @@ export async function renderPdfPagesToImages(
         try {
           const rgba = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
           const colors = Math.max(16, Math.min(256, Math.round((Math.max(20, Math.min(100, options.quality)) / 100) * 256)));
-          const encoded = UPNG.encode([rgba.buffer.slice(rgba.byteOffset, rgba.byteOffset + rgba.byteLength)], canvas.width, canvas.height, colors);
+          const encoded = UPNG.encode(
+            [rgba.buffer.slice(rgba.byteOffset, rgba.byteOffset + rgba.byteLength)],
+            canvas.width,
+            canvas.height,
+            colors,
+          );
           blob = new Blob([encoded], { type: "image/png" });
         } catch {
           blob = null;
@@ -543,7 +546,8 @@ export async function roundImageCorners(image: Blob, radiusPercent: number): Pro
       el.onerror = () => reject(new Error("The image could not be read."));
       el.src = url;
     });
-    const w = img.naturalWidth, h = img.naturalHeight;
+    const w = img.naturalWidth,
+      h = img.naturalHeight;
     const r = (Math.min(w, h) * pct) / 100;
     const canvas = document.createElement("canvas");
     canvas.width = w;
@@ -560,7 +564,8 @@ export async function roundImageCorners(image: Blob, radiusPercent: number): Pro
     ctx.clip();
     ctx.drawImage(img, 0, 0, w, h);
     return await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The image could not be rounded."))), "image/png"));
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("The image could not be rounded."))), "image/png"),
+    );
   } finally {
     URL.revokeObjectURL(url);
   }

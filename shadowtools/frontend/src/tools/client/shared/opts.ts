@@ -11,7 +11,13 @@ const PYFLOAT = /^[+-]?(?:(?:\d[\d_]*(?:\.[\d_]*)?|\.\d[\d_]*)(?:[eE][+-]?\d[\d_
 export class Opts {
   constructor(readonly raw: Options) {}
 
-  str(name: string, def: string | null = null, required = false, choices: readonly string[] | null = null, maxLen = 200_000): string | null {
+  str(
+    name: string,
+    def: string | null = null,
+    required = false,
+    choices: readonly string[] | null = null,
+    maxLen = 200_000,
+  ): string | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
       if (required) throw new ClientToolError("MISSING_OPTION", `'${name}' is required.`);
@@ -37,7 +43,8 @@ export class Opts {
       if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be a number.`);
       n = /nan/i.test(s) ? NaN : /inf/i.test(s) ? (s.startsWith("-") ? -Infinity : Infinity) : Number(s.replace(/_/g, ""));
     }
-    if ((lo !== null && n < lo) || (hi !== null && n > hi)) throw new ClientToolError("INVALID_OPTION", `'${name}' must be between ${lo} and ${hi}.`);
+    if ((lo !== null && n < lo) || (hi !== null && n > hi))
+      throw new ClientToolError("INVALID_OPTION", `'${name}' must be between ${lo} and ${hi}.`);
     return n;
   }
 
@@ -67,14 +74,32 @@ export function textIn(o: Opts, name = "input", required = true, maxLen = MAX_IN
 }
 
 const MIMES: Record<string, string> = {
-  json: "application/json", txt: "text/plain", xml: "application/xml", yaml: "application/yaml", toml: "application/toml", csv: "text/csv", html: "text/html",
-  md: "text/markdown", css: "text/css", js: "text/javascript", ts: "text/plain", sql: "text/plain", svg: "image/svg+xml", png: "image/png", diff: "text/plain",
-  pem: "application/x-pem-file", env: "text/plain", sh: "text/plain",
+  json: "application/json",
+  txt: "text/plain",
+  xml: "application/xml",
+  yaml: "application/yaml",
+  toml: "application/toml",
+  csv: "text/csv",
+  html: "text/html",
+  md: "text/markdown",
+  css: "text/css",
+  js: "text/javascript",
+  ts: "text/plain",
+  sql: "text/plain",
+  svg: "image/svg+xml",
+  png: "image/png",
+  diff: "text/plain",
+  pem: "application/x-pem-file",
+  env: "text/plain",
+  sh: "text/plain",
 };
-export const mimeFor = (filename: string) => MIMES[filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "txt"] ?? "text/plain";
+export const mimeFor = (filename: string) =>
+  MIMES[filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "txt"] ?? "text/plain";
 
 /** dev_common `R(text, filename, meta)`. */
-export const R = (text: string, filename = "result.txt", meta: ReportData = {}, mime?: string) => new TextOut(text, filename, mime ?? mimeFor(filename), meta);
+export const R = (text: string, filename = "result.txt", meta: ReportData = {}, mime?: string) =>
+  new TextOut(text, filename, mime ?? mimeFor(filename), meta);
 
 /** dev_common.dump_json (Python json.dumps with ensure_ascii=False). */
-export const dumpJson = (value: unknown, indent: number | string | null = 2, sortKeys = false) => pyDumps(value, indent, sortKeys, indent === null);
+export const dumpJson = (value: unknown, indent: number | string | null = 2, sortKeys = false) =>
+  pyDumps(value, indent, sortKeys, indent === null);

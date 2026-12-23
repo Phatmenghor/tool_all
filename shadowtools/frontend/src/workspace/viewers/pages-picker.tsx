@@ -54,7 +54,22 @@ function safeParse(spec: string, total: number): number[] {
   }
 }
 
-export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActivePage, mode, value = "", onChange, verb = "choose", blankMeansAll, autoSelectAll, rotation = 0, groups, disabled }: PagesPickerProps) {
+export function PagesPicker({
+  files,
+  fileIndex,
+  onFileIndex,
+  activePage,
+  onActivePage,
+  mode,
+  value = "",
+  onChange,
+  verb = "choose",
+  blankMeansAll,
+  autoSelectAll,
+  rotation = 0,
+  groups,
+  disabled,
+}: PagesPickerProps) {
   const { t } = useOptionalI18n();
   const idx = Math.min(fileIndex, Math.max(0, files.length - 1));
   const cur = files[idx] ?? null;
@@ -67,7 +82,10 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
   useEffect(() => setText(value), [value]);
   useEffect(() => setLimit(PAGE_STEP), [cur?.id]);
 
-  const selected = useMemo(() => new Set(mode === "select" && value.trim() ? safeParse(value, total).map((i) => i + 1) : []), [mode, value, total]);
+  const selected = useMemo(
+    () => new Set(mode === "select" && value.trim() ? safeParse(value, total).map((i) => i + 1) : []),
+    [mode, value, total],
+  );
   const order = useMemo(() => {
     const ident = Array.from({ length: total }, (_, i) => i + 1);
     if (mode !== "order" || !value.trim()) return ident;
@@ -87,11 +105,17 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
   }, [mode, cur?.id, total]);
   // Pick every page up front; the visitor then unticks what they do not want.
   useEffect(() => {
-    if (mode === "select" && autoSelectAll && cur && total > 0 && !value.trim()) onChange?.(pagesToSpec(Array.from({ length: total }, (_, i) => i + 1)));
+    if (mode === "select" && autoSelectAll && cur && total > 0 && !value.trim())
+      onChange?.(pagesToSpec(Array.from({ length: total }, (_, i) => i + 1)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, autoSelectAll, cur?.id, total]);
 
-  if (!cur) return <p className="p-4 text-sm text-muted-foreground" data-testid="pages-empty">{t("pdfws.addToSeePages")}</p>;
+  if (!cur)
+    return (
+      <p className="p-4 text-sm text-muted-foreground" data-testid="pages-empty">
+        {t("pdfws.addToSeePages")}
+      </p>
+    );
 
   const all = Array.from({ length: total }, (_, i) => i + 1);
   const setSel = (p: number[]) => onChange?.(pagesToSpec(p));
@@ -116,7 +140,18 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
     } else onChange?.(text.trim());
   };
   const tool = (label: string, icon: React.ReactNode, fn: () => void, testId: string) => (
-    <AppButton key={label} type="button" size="sm" variant="ghost" disabled={disabled} aria-label={label} title={label} onClick={fn} data-testid={testId} className="gap-1.5">
+    <AppButton
+      key={label}
+      type="button"
+      size="sm"
+      variant="ghost"
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      onClick={fn}
+      data-testid={testId}
+      className="gap-1.5"
+    >
       {icon}
       <span className="hidden sm:inline">{label}</span>
     </AppButton>
@@ -135,7 +170,8 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
         : groups
           ? t("pdfws.partsCount", { count: groups.length })
           : t("pdfws.pagesCount", { count: total });
-  const turned = (n: number) => rotation !== 0 && (mode === "select" ? (selected.size === 0 ? Boolean(blankMeansAll) : selected.has(n)) : false);
+  const turned = (n: number) =>
+    rotation !== 0 && (mode === "select" ? (selected.size === 0 ? Boolean(blankMeansAll) : selected.has(n)) : false);
 
   return (
     <div className="flex h-full min-h-0 flex-col" data-testid="pages-picker">
@@ -147,13 +183,33 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
               <>
                 {tool(t("pdfws.all"), <Check className="h-4 w-4" />, () => setSel(all), "pages-all")}
                 {tool(t("pdfws.none"), <Ban className="h-4 w-4" />, () => setSel([]), "pages-none")}
-                {tool(t("pdfws.odd"), <span className="text-xs font-bold">1·3</span>, () => setSel(all.filter((n) => n % 2 === 1)), "pages-odd")}
-                {tool(t("pdfws.even"), <span className="text-xs font-bold">2·4</span>, () => setSel(all.filter((n) => n % 2 === 0)), "pages-even")}
-                {tool(t("pdfws.invert"), <FlipHorizontal2 className="h-4 w-4" />, () => setSel(all.filter((n) => !selected.has(n))), "pages-invert")}
+                {tool(
+                  t("pdfws.odd"),
+                  <span className="text-xs font-bold">1·3</span>,
+                  () => setSel(all.filter((n) => n % 2 === 1)),
+                  "pages-odd",
+                )}
+                {tool(
+                  t("pdfws.even"),
+                  <span className="text-xs font-bold">2·4</span>,
+                  () => setSel(all.filter((n) => n % 2 === 0)),
+                  "pages-even",
+                )}
+                {tool(
+                  t("pdfws.invert"),
+                  <FlipHorizontal2 className="h-4 w-4" />,
+                  () => setSel(all.filter((n) => !selected.has(n))),
+                  "pages-invert",
+                )}
               </>
             ) : (
               <>
-                {tool(t("pdfws.reverse"), <ArrowDownUp className="h-4 w-4" />, () => onChange?.([...order].reverse().join(", ")), "pages-reverse")}
+                {tool(
+                  t("pdfws.reverse"),
+                  <ArrowDownUp className="h-4 w-4" />,
+                  () => onChange?.([...order].reverse().join(", ")),
+                  "pages-reverse",
+                )}
                 {tool(t("pdfws.reset"), <RotateCcw className="h-4 w-4" />, () => onChange?.(all.join(", ")), "pages-reset")}
               </>
             )}
@@ -172,7 +228,12 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
         )}
       </div>
 
-      <ul role={mode === "order" ? "list" : "group"} aria-label={t("pdfws.pages")} className="grid min-h-0 flex-1 grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] content-start gap-2.5 overflow-y-auto p-3" data-testid="pages-grid">
+      <ul
+        role={mode === "order" ? "list" : "group"}
+        aria-label={t("pdfws.pages")}
+        className="grid min-h-0 flex-1 grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] content-start gap-2.5 overflow-y-auto p-3"
+        data-testid="pages-grid"
+      >
         {list.slice(0, limit).map((n, pos) => {
           const on = selected.has(n);
           const part = partOf.get(n);
@@ -206,7 +267,11 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
                 setDragFrom(null);
                 setDragOver(null);
               }}
-              className={cn("min-w-0 rounded-lg", mode === "order" && "cursor-grab active:cursor-grabbing", dragFrom === pos && "opacity-40")}
+              className={cn(
+                "min-w-0 rounded-lg",
+                mode === "order" && "cursor-grab active:cursor-grabbing",
+                dragFrom === pos && "opacity-40",
+              )}
             >
               <button
                 type="button"
@@ -226,20 +291,41 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
                 data-testid={mode === "select" ? `pick-page-btn-${n}` : undefined}
                 className={cn(
                   "block w-full rounded-lg border-2 p-1 text-left outline-none transition focus-visible:ring-2 focus-visible:ring-primary/50 motion-reduce:transition-none",
-                  on ? "border-primary bg-primary/10" : dragOver === pos && dragFrom !== pos ? "border-primary bg-primary/10" : isActive ? "border-primary/50 bg-muted/40" : "border-transparent hover:border-border",
+                  on
+                    ? "border-primary bg-primary/10"
+                    : dragOver === pos && dragFrom !== pos
+                      ? "border-primary bg-primary/10"
+                      : isActive
+                        ? "border-primary/50 bg-muted/40"
+                        : "border-transparent hover:border-border",
                 )}
               >
                 <PageThumb file={cur.file} page={n} password={cur.password} rotation={turned(n) ? rotation : 0}>
                   {on && (
-                    <span className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow" aria-hidden="true">
+                    <span
+                      className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-primary-foreground shadow"
+                      aria-hidden="true"
+                    >
                       <Check className="h-3 w-3" />
                     </span>
                   )}
                   {part?.first && (
-                    <span className={cn("absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white shadow", PART_COLORS[part.part % PART_COLORS.length])}>{t("pdfws.part", { n: part.part + 1 })}</span>
+                    <span
+                      className={cn(
+                        "absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white shadow",
+                        PART_COLORS[part.part % PART_COLORS.length],
+                      )}
+                    >
+                      {t("pdfws.part", { n: part.part + 1 })}
+                    </span>
                   )}
                 </PageThumb>
-                <span className={cn("mt-1 flex items-center justify-center gap-1 text-[11px] tabular-nums", part ? "font-semibold" : "text-muted-foreground")}>
+                <span
+                  className={cn(
+                    "mt-1 flex items-center justify-center gap-1 text-[11px] tabular-nums",
+                    part ? "font-semibold" : "text-muted-foreground",
+                  )}
+                >
                   {mode === "order" ? (
                     <>
                       {n}
@@ -248,7 +334,9 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
                   ) : (
                     n
                   )}
-                  {part && <span className={cn("h-1.5 w-1.5 rounded-full", PART_COLORS[part.part % PART_COLORS.length])} aria-hidden="true" />}
+                  {part && (
+                    <span className={cn("h-1.5 w-1.5 rounded-full", PART_COLORS[part.part % PART_COLORS.length])} aria-hidden="true" />
+                  )}
                 </span>
               </button>
             </li>
@@ -256,18 +344,26 @@ export function PagesPicker({ files, fileIndex, onFileIndex, activePage, onActiv
         })}
         {list.length > limit && (
           <li className="col-span-full">
-            <button type="button" data-testid="page-picker-more" onClick={() => setLimit((l) => l + PAGE_STEP)} className="h-9 w-full rounded-lg border border-dashed border-border px-3 text-sm text-muted-foreground hover:text-foreground">
+            <button
+              type="button"
+              data-testid="page-picker-more"
+              onClick={() => setLimit((l) => l + PAGE_STEP)}
+              className="h-9 w-full rounded-lg border border-dashed border-border px-3 text-sm text-muted-foreground hover:text-foreground"
+            >
               {t("pdfws.showMore", { count: list.length - limit })}
             </button>
           </li>
         )}
       </ul>
 
-      <p className="shrink-0 truncate border-t border-border/50 px-3 py-1.5 text-xs text-muted-foreground" aria-live="polite" data-testid="pages-summary">
+      <p
+        className="shrink-0 truncate border-t border-border/50 px-3 py-1.5 text-xs text-muted-foreground"
+        aria-live="polite"
+        data-testid="pages-summary"
+      >
         {summary}
         {files.length > 1 && mode !== "view" ? ` · ${t("pdfws.appliesToAll", { count: files.length })}` : ""}
       </p>
     </div>
   );
 }
-

@@ -57,15 +57,31 @@ export function EntityFormModal({
 }: EntityFormModalProps) {
   const canSubmit = !isSubmitting && (isCreate || isDirty);
   const hint = isSubmitting
-    ? isCreate ? `Creating ${entityName}...` : `Updating ${entityName}...`
-    : isDirty ? "You have unsaved changes" : isCreate ? undefined : "No changes made";
+    ? isCreate
+      ? `Creating ${entityName}...`
+      : `Updating ${entityName}...`
+    : isDirty
+      ? "You have unsaved changes"
+      : isCreate
+        ? undefined
+        : "No changes made";
   return (
     <AppModal open={isOpen} onClose={onClose} size={size} className={className}>
       <AppModalHeader
         title={title ?? (isCreate ? `Create new ${entityName}` : `Update ${entityName}`)}
-        description={description ?? (isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`)}
+        description={
+          description ?? (isCreate ? `Fill out the form to create a new ${entityName}` : `Update the ${entityName} information below`)
+        }
         leading={icon ?? <AppModalIcon tone={isCreate ? "primary" : "edit"}>{isCreate ? <Plus /> : <Pencil />}</AppModalIcon>}
-        badge={badge ?? <span className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${isCreate ? "text-primary" : "text-amber-700 dark:text-amber-400"}`}>{isCreate ? "New" : "Editing"}</span>}
+        badge={
+          badge ?? (
+            <span
+              className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${isCreate ? "text-primary" : "text-amber-700 dark:text-amber-400"}`}
+            >
+              {isCreate ? "New" : "Editing"}
+            </span>
+          )
+        }
       />
       {!isCreate && isFetchingDetail ? (
         <AppModalBody>

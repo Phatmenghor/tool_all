@@ -10,8 +10,27 @@ vi.mock("@/components/site/favorite-tool-button", () => ({ FavoriteToolButton: (
 
 import { PopularTools, TrendingTools } from "@/components/site/popular-tools";
 
-const tool = (slug: string, name: string) => ({ id: slug, code: slug, name, slug, catalogSlug: "pdf-tools", catalogName: "PDF", status: "READY", usable: true, shortDescription: `${name} description` }) as never;
-const item = (rank: number, slug: string, name: string, views: number, g: number | null = null) => ({ rank, slug, name, catalogSlug: "pdf-tools", views, previousViews: 1, growthPercent: g });
+const tool = (slug: string, name: string) =>
+  ({
+    id: slug,
+    code: slug,
+    name,
+    slug,
+    catalogSlug: "pdf-tools",
+    catalogName: "PDF",
+    status: "READY",
+    usable: true,
+    shortDescription: `${name} description`,
+  }) as never;
+const item = (rank: number, slug: string, name: string, views: number, g: number | null = null) => ({
+  rank,
+  slug,
+  name,
+  catalogSlug: "pdf-tools",
+  views,
+  previousViews: 1,
+  growthPercent: g,
+});
 
 beforeEach(() => {
   popular.mockReset();

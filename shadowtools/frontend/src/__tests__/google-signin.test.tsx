@@ -9,7 +9,11 @@ vi.mock("@/features/auth/store/state/auth-state", () => ({ useAuthState: () => (
 vi.mock("@/features/auth/store/thunks/auth-thunks", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/features/auth/store/thunks/auth-thunks")>();
   const real = actual.googleLoginService;
-  const wrapped = Object.assign((t: string) => ({ type: "auth/googleLogin", arg: t }), { pending: real.pending, fulfilled: real.fulfilled, rejected: real.rejected });
+  const wrapped = Object.assign((t: string) => ({ type: "auth/googleLogin", arg: t }), {
+    pending: real.pending,
+    fulfilled: real.fulfilled,
+    rejected: real.rejected,
+  });
   return { ...actual, googleLoginService: wrapped };
 });
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { error: (m: string) => toastError(m), success: vi.fn() } }));
@@ -29,7 +33,14 @@ beforeEach(() => {
   dispatch.mockReset();
   toastError.mockReset();
   (window as unknown as { google: unknown }).google = {
-    accounts: { id: { initialize: (c: { callback: Cb }) => { captured = c.callback; }, renderButton } },
+    accounts: {
+      id: {
+        initialize: (c: { callback: Cb }) => {
+          captured = c.callback;
+        },
+        renderButton,
+      },
+    },
   };
 });
 afterEach(() => {
@@ -82,8 +93,21 @@ describe("<GoogleSignInButton />", () => {
 describe("googleLoginService state", () => {
   it("stores the session exactly like a normal login", async () => {
     const session = {
-      accessToken: "access", refreshToken: "refresh", tokenType: "Bearer", expiresIn: 3600,
-      user: { id: "1", email: "g@x.test", fullName: "G", role: "USER", status: "ACTIVE" as const, createdAt: "2026-12-05", hasPassword: false, googleLinked: true, authProvider: "GOOGLE" as const },
+      accessToken: "access",
+      refreshToken: "refresh",
+      tokenType: "Bearer",
+      expiresIn: 3600,
+      user: {
+        id: "1",
+        email: "g@x.test",
+        fullName: "G",
+        role: "USER",
+        status: "ACTIVE" as const,
+        createdAt: "2026-12-05",
+        hasPassword: false,
+        googleLinked: true,
+        authProvider: "GOOGLE" as const,
+      },
     };
     let state = authReducer(undefined, googleLoginService.pending("req", "tok"));
     expect(state.isLoading).toBe(true);

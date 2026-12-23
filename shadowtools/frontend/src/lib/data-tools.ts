@@ -6,7 +6,13 @@ export type DataGroup = "clean" | "reshape" | "analyze" | "convert" | "mock";
 export const DATA_GROUPS: Record<DataGroup, readonly string[]> = {
   /* Cleaning and preparation */
   clean: [
-    "clean-csv-data", "deduplicate-csv-rows", "fill-missing-csv-values", "filter-csv-rows", "sort-csv-rows", "select-reorder-csv-columns", "split-csv-file",
+    "clean-csv-data",
+    "deduplicate-csv-rows",
+    "fill-missing-csv-values",
+    "filter-csv-rows",
+    "sort-csv-rows",
+    "select-reorder-csv-columns",
+    "split-csv-file",
   ],
   /* Reshaping, joins and aggregation */
   reshape: ["transpose-csv", "pivot-csv-table", "unpivot-csv-table", "join-csv-files", "group-aggregate-csv"],
@@ -14,7 +20,13 @@ export const DATA_GROUPS: Record<DataGroup, readonly string[]> = {
   analyze: ["csv-profiler-summary", "validate-csv-structure", "compare-csv-files", "anonymize-csv-columns"],
   /* SQL, Markdown, HTML and NDJSON / JSON */
   convert: [
-    "csv-to-sql-inserts", "csv-to-markdown-table", "csv-to-html-table", "csv-to-ndjson", "ndjson-to-csv", "json-to-ndjson", "ndjson-to-json",
+    "csv-to-sql-inserts",
+    "csv-to-markdown-table",
+    "csv-to-html-table",
+    "csv-to-ndjson",
+    "ndjson-to-csv",
+    "json-to-ndjson",
+    "ndjson-to-json",
   ],
   /* Made-up test data */
   mock: ["generate-mock-csv-data"],

@@ -87,7 +87,9 @@ export function parseXkitOptions(specs: readonly XOptionSpec[], raw: Record<stri
 }
 
 export function linesOf(s: string, capLines = 5000, keepBlank = false): string[] {
-  const raw = String(s).split("\n").map((ln) => ln.replace(/\r$/, ""));
+  const raw = String(s)
+    .split("\n")
+    .map((ln) => ln.replace(/\r$/, ""));
   const out = keepBlank ? raw : raw.map((ln) => ln.trim()).filter(Boolean);
   if (out.length > capLines) throw xErr("TOO_MANY_LINES", `Too many lines (at most ${capLines.toLocaleString("en-US")}).`);
   return out;
@@ -104,9 +106,7 @@ export function xkitEngine(
     ) => ReportData | TextOut | FileOut | Promise<ReportData | TextOut | FileOut>
   >,
 ): Record<string, ReportEngine> {
-  const specsBySlug = Object.fromEntries(
-    catalogTools.map((t) => [t.slug, (t.definition?.options ?? []) as XOptionSpec[]]),
-  );
+  const specsBySlug = Object.fromEntries(catalogTools.map((t) => [t.slug, (t.definition?.options ?? []) as XOptionSpec[]]));
   return Object.fromEntries(
     Object.entries(handlers)
       .filter(([slug]) => slug in specsBySlug)

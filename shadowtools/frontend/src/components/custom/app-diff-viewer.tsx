@@ -97,10 +97,7 @@ export function AppDiffViewer({
     >
       {diff.rows.map((row, idx) =>
         row.kind === "hunk" ? (
-          <div
-            key={`h-${idx}`}
-            className="bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300"
-          >
+          <div key={`h-${idx}`} className="bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300">
             {row.text}
           </div>
         ) : (
@@ -129,9 +126,7 @@ export function AppDiffViewer({
             >
               {row.sign}
             </span>
-            <span className="select-all min-w-0 whitespace-pre-wrap break-words px-2 py-0.5">
-              {row.text || " "}
-            </span>
+            <span className="min-w-0 select-all whitespace-pre-wrap break-words px-2 py-0.5">{row.text || " "}</span>
           </div>
         ),
       )}

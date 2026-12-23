@@ -4,18 +4,25 @@
 export type AcctGroup = "documents" | "reports" | "calc";
 
 export const ACCT_GROUPS: Record<AcctGroup, readonly string[]> = {
-  documents: [
-    "pdf-invoice-generator", "pdf-receipt-generator", "credit-note-pdf-generator",
-    "petty-cash-voucher-pdf-generator",
-  ],
+  documents: ["pdf-invoice-generator", "pdf-receipt-generator", "credit-note-pdf-generator", "petty-cash-voucher-pdf-generator"],
   reports: [
-    "expense-ledger-csv-summarizer", "accounts-receivable-aging-analyzer", "bank-reconciliation-matcher",
-    "double-entry-journal-validator", "balance-sheet-summary-generator", "profit-loss-income-statement-pdf",
+    "expense-ledger-csv-summarizer",
+    "accounts-receivable-aging-analyzer",
+    "bank-reconciliation-matcher",
+    "double-entry-journal-validator",
+    "balance-sheet-summary-generator",
+    "profit-loss-income-statement-pdf",
   ],
   calc: [
-    "asset-depreciation-calculator", "break-even-unit-economics-calculator", "net-to-gross-tax-reverse-calculator",
-    "payroll-deduction-net-pay-calculator", "commission-tiered-payout-calculator", "cash-flow-runway-burn-rate-calculator",
-    "loan-amortization-schedule-csv", "vat-gst-return-summary-calculator", "currency-exchange-gain-loss-calculator",
+    "asset-depreciation-calculator",
+    "break-even-unit-economics-calculator",
+    "net-to-gross-tax-reverse-calculator",
+    "payroll-deduction-net-pay-calculator",
+    "commission-tiered-payout-calculator",
+    "cash-flow-runway-burn-rate-calculator",
+    "loan-amortization-schedule-csv",
+    "vat-gst-return-summary-calculator",
+    "currency-exchange-gain-loss-calculator",
     "retained-earnings-statement-calculator",
   ],
 };

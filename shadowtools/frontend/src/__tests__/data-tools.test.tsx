@@ -18,7 +18,13 @@ describe("Data & CSV Tools classification", () => {
     expect(SLUGS).toHaveLength(24);
     expect(new Set(SLUGS).size).toBe(24);
     expect(DATA_TOOL_SLUGS.size).toBe(24);
-    expect(Object.fromEntries(Object.entries(DATA_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ clean: 7, reshape: 5, analyze: 4, convert: 7, mock: 1 });
+    expect(Object.fromEntries(Object.entries(DATA_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      clean: 7,
+      reshape: 5,
+      analyze: 4,
+      convert: 7,
+      mock: 1,
+    });
   });
 
   it("never overlaps PDF, Image, Developer, Text, File or Office tools", () => {

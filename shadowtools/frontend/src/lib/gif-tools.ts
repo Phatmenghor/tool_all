@@ -5,18 +5,27 @@ export type GifGroup = "create" | "edit" | "extract";
 
 export const GIF_GROUPS: Record<GifGroup, readonly string[]> = {
   create: [
-    "gif-maker-from-images", "animated-webp-maker", "sprite-sheet-to-gif",
-    "animated-loading-spinner-generator", "animated-text-banner-gif-maker",
+    "gif-maker-from-images",
+    "animated-webp-maker",
+    "sprite-sheet-to-gif",
+    "animated-loading-spinner-generator",
+    "animated-text-banner-gif-maker",
   ],
   edit: [
-    "gif-optimizer-compressor", "gif-resizer-cropper", "gif-speed-fps-changer",
-    "gif-reverse-boomerang-maker", "gif-rotate-flip-editor", "gif-loop-delay-editor",
-    "gif-text-watermark-overlay", "gif-color-palette-reducer", "gif-background-remover",
-    "gif-crop-circle-rounded", "gif-border-frame-adder", "apng-to-gif-converter",
+    "gif-optimizer-compressor",
+    "gif-resizer-cropper",
+    "gif-speed-fps-changer",
+    "gif-reverse-boomerang-maker",
+    "gif-rotate-flip-editor",
+    "gif-loop-delay-editor",
+    "gif-text-watermark-overlay",
+    "gif-color-palette-reducer",
+    "gif-background-remover",
+    "gif-crop-circle-rounded",
+    "gif-border-frame-adder",
+    "apng-to-gif-converter",
   ],
-  extract: [
-    "gif-frame-extractor", "gif-to-sprite-sheet", "gif-metadata-frame-inspector",
-  ],
+  extract: ["gif-frame-extractor", "gif-to-sprite-sheet", "gif-metadata-frame-inspector"],
 };
 
 const GROUP_BY_SLUG = new Map<string, GifGroup>(

@@ -14,7 +14,14 @@ describe("Developer Tools classification", () => {
     expect(SLUGS).toHaveLength(68);
     expect(new Set(SLUGS).size).toBe(68);
     expect(DEV_TOOL_SLUGS.size).toBe(68);
-    expect(Object.fromEntries(Object.entries(DEV_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ data: 16, encoding: 12, security: 10, text: 12, web: 10, net: 8 });
+    expect(Object.fromEntries(Object.entries(DEV_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      data: 16,
+      encoding: 12,
+      security: 10,
+      text: 12,
+      web: 10,
+      net: 8,
+    });
   });
 
   it("never overlaps PDF or Image tools", () => {
@@ -47,7 +54,16 @@ describe("Developer Tools options form", () => {
   const fields: OptionField[] = [
     { name: "input", label: "JSON", type: "textarea", required: true, placeholder: "Paste your JSON here", example: '{"a":1}', rows: 10 },
     { name: "secret", label: "Secret", type: "password", example: "demo-secret" },
-    { name: "indent", label: "Indentation", type: "select", default: "2", options: [{ value: "2", label: "2 spaces" }, { value: "4", label: "4 spaces" }] },
+    {
+      name: "indent",
+      label: "Indentation",
+      type: "select",
+      default: "2",
+      options: [
+        { value: "2", label: "2 spaces" },
+        { value: "4", label: "4 spaces" },
+      ],
+    },
   ];
 
   function Harness() {

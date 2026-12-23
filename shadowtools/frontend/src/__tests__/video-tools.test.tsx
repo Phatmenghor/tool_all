@@ -27,12 +27,27 @@ describe("Video Tools classification", () => {
     expect(SLUGS).toHaveLength(25);
     expect(new Set(SLUGS).size).toBe(25);
     expect(VIDEO_TOOL_SLUGS.size).toBe(25);
-    expect(Object.fromEntries(Object.entries(VIDEO_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({"convert": 3, "edit": 19, "export": 3});
+    expect(Object.fromEntries(Object.entries(VIDEO_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ convert: 3, edit: 19, export: 3 });
   });
 
   it("never overlaps another suite", () => {
     for (const slug of SLUGS) {
-      for (const f of [imageGroupOf, devGroupOf, textGroupOf, fileGroupOf, officeGroupOf, dataGroupOf, qrGroupOf, calcGroupOf, timeGroupOf, unitGroupOf, randomGroupOf, colorGroupOf, fontGroupOf]) expect(f(slug), slug).toBeNull();
+      for (const f of [
+        imageGroupOf,
+        devGroupOf,
+        textGroupOf,
+        fileGroupOf,
+        officeGroupOf,
+        dataGroupOf,
+        qrGroupOf,
+        calcGroupOf,
+        timeGroupOf,
+        unitGroupOf,
+        randomGroupOf,
+        colorGroupOf,
+        fontGroupOf,
+      ])
+        expect(f(slug), slug).toBeNull();
       expect(extraToolOf(slug)?.ns, slug).toBe("video");
       expect(videoGroupOf(slug), slug).toBeTruthy();
     }
@@ -62,7 +77,10 @@ describe("Video Tools icons", () => {
   it("sets video-speed-changer default speed to 1x with a sound choice, and keeps only the common GIF options", () => {
     const specPath = resolve(__dirname, "../../../backend/seed-history/catalog/video-tools.json");
     expect(existsSync(specPath)).toBe(true);
-    const catalog = JSON.parse(readFileSync(specPath, "utf8")) as { slug: string; definition: { options: { name: string; default?: unknown; min?: number; max?: number }[] } }[];
+    const catalog = JSON.parse(readFileSync(specPath, "utf8")) as {
+      slug: string;
+      definition: { options: { name: string; default?: unknown; min?: number; max?: number }[] };
+    }[];
     const speedTool = catalog.find((t) => t.slug === "video-speed-changer");
     expect(speedTool).toBeTruthy();
     const byName = Object.fromEntries(speedTool!.definition.options.map((o) => [o.name, o]));
@@ -84,4 +102,3 @@ describe("Video Tools icons", () => {
     expect(gifByName.boomerang.default).toBe(false);
   });
 });
-

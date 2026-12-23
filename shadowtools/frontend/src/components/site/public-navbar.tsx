@@ -39,7 +39,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   const store = reduxCtx?.store;
   const favCount = useSyncExternalStore(
     store ? store.subscribe : noopSub,
-    () => (store ? (store.getState() as RootState).account?.favorites?.length ?? 0 : EMPTY_FAVS.length),
+    () => (store ? ((store.getState() as RootState).account?.favorites?.length ?? 0) : EMPTY_FAVS.length),
     () => 0,
   );
 
@@ -66,7 +66,12 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
             </div>
             <nav className="mt-4 flex flex-col gap-1" aria-label={t("nav.mobileNav")}>
               {nav.map((n) => (
-                <AppLink key={n.href} href={n.href} onClick={() => setOpen(false)} className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium hover:bg-accent">
+                <AppLink
+                  key={n.href}
+                  href={n.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium hover:bg-accent"
+                >
                   <span className="inline-flex items-center gap-2">
                     {n.isFav && <Heart className="h-4 w-4 text-rose-500" aria-hidden="true" />}
                     {n.label}
@@ -91,11 +96,15 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
         <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label={t("nav.mainNav")}>
           {nav.map((n) => (
-            <AppLink key={n.href} href={n.href} className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground">
+            <AppLink
+              key={n.href}
+              href={n.href}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground"
+            >
               {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}
               <span>{n.label}</span>
               {n.badge > 0 && (
-                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums text-primary">
+                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none text-primary">
                   {n.badge}
                 </span>
               )}

@@ -3,13 +3,25 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 const state = vi.hoisted(() => {
   const day = (i: number) => `2026-12-${String(i + 1).padStart(2, "0")}`;
-  const recent = [{ id: "f1", toolSlug: "merge-pdf", toolName: "Merge PDF", rating: 4, message: "Slow on big files", status: "PENDING", isRead: false, createdAt: "2026-12-09T10:00:00" }];
+  const recent = [
+    {
+      id: "f1",
+      toolSlug: "merge-pdf",
+      toolName: "Merge PDF",
+      rating: 4,
+      message: "Slow on big files",
+      status: "PENDING",
+      isRead: false,
+      createdAt: "2026-12-09T10:00:00",
+    },
+  ];
   return {
     admin: {
       isDashboardLoading: false,
       error: null,
       dashboard: {
-        users: 1234, usersLast30d: 56,
+        users: 1234,
+        usersLast30d: 56,
         toolsByStatus: { READY: 100, IN_PROGRESS: 4, PLANNED: 20, BLOCKED: 1 },
         signupsDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 4 })),
         feedbackDaily30d: Array.from({ length: 30 }, (_, i) => ({ date: day(i % 28), count: i % 2 })),
@@ -20,9 +32,15 @@ const state = vi.hoisted(() => {
       unread: 3,
       isStatsLoading: false,
       stats: {
-        total: 9, unread: 3, byStatus: { PENDING: 4, APPROVED: 2, REJECTED: 1, DONE: 2 },
-        avgRating: 4.2, ratingCount: 6, ratingDistribution: { "1": 0, "2": 1, "3": 0, "4": 2, "5": 3 },
-        daily30d: [], topTools: [{ toolSlug: "merge-pdf", toolName: "Merge PDF", count: 5, avgRating: 4.5 }], recent,
+        total: 9,
+        unread: 3,
+        byStatus: { PENDING: 4, APPROVED: 2, REJECTED: 1, DONE: 2 },
+        avgRating: 4.2,
+        ratingCount: 6,
+        ratingDistribution: { "1": 0, "2": 1, "3": 0, "4": 2, "5": 3 },
+        daily30d: [],
+        topTools: [{ toolSlug: "merge-pdf", toolName: "Merge PDF", count: 5, avgRating: 4.5 }],
+        recent,
       },
     },
     toolUsage: { stats: null, isStatsLoading: false, statsError: null, days: 30, includeTest: false },
@@ -44,13 +62,29 @@ vi.mock("@/redux/store", () => ({
 }));
 vi.mock("react-redux", async (orig) => ({ ...(await orig<object>()), useStore: () => ({ getState: () => state }) }));
 const post = vi.fn(async () => ({ data: { data: { content: state.recent, pageNo: 1, pageSize: 15, totalElements: 1, totalPages: 1 } } }));
-vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { post: (...a: unknown[]) => post(...(a as [])), get: vi.fn(), put: vi.fn(), delete: vi.fn() }, axiosClient: { post: vi.fn() } }));
+vi.mock("@/utils/axios", () => ({
+  axiosClientWithAuth: { post: (...a: unknown[]) => post(...(a as [])), get: vi.fn(), put: vi.fn(), delete: vi.fn() },
+  axiosClient: { post: vi.fn() },
+}));
 
 import DashboardPage from "@/app/(dashboard)/admin/page";
 import FeedbackPage from "@/app/(dashboard)/admin/feedback/page";
 
 beforeEach(() => {
-  Object.defineProperty(window, "matchMedia", { writable: true, configurable: true, value: (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false }) });
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    configurable: true,
+    value: (q: string) => ({
+      matches: false,
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      onchange: null,
+      dispatchEvent: () => false,
+    }),
+  });
 });
 
 describe("Admin dashboard", () => {

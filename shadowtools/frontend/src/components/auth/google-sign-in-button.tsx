@@ -41,7 +41,14 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
           },
         });
         const width = Math.max(200, Math.min(400, holder.current.offsetWidth || 320));
-        api.renderButton(holder.current, { theme: "outline", size: "large", text: "continue_with", shape: "rectangular", width, logo_alignment: "left" });
+        api.renderButton(holder.current, {
+          theme: "outline",
+          size: "large",
+          text: "continue_with",
+          shape: "rectangular",
+          width,
+          logo_alignment: "left",
+        });
       })
       .catch(() => {
         /* offline / blocked script: the email form keeps working */

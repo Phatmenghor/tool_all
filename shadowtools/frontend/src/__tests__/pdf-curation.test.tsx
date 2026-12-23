@@ -13,7 +13,9 @@ pdf-to-word pdf-to-excel pdf-to-powerpoint pdf-to-jpg pdf-to-png
 word-to-pdf excel-to-pdf powerpoint-to-pdf jpg-to-pdf png-to-pdf
 merge-pdf split-pdf delete-pdf-pages extract-pdf-pages rearrange-pdf-pages rotate-pdf
 add-page-numbers watermark-pdf protect-pdf unlock-pdf compress-pdf sign-pdf
-`.split(/\s+/).filter(Boolean);
+`
+  .split(/\s+/)
+  .filter(Boolean);
 
 describe("curated PDF Tools (22)", () => {
   it("is exactly 22 unique slugs that never overlap Image or Developer tools", () => {
@@ -49,6 +51,8 @@ describe("curated PDF Tools (22)", () => {
     const read = (f: string) => JSON.parse(readFileSync(resolve(root, f), "utf8")) as { slug: string }[];
     const slugs = new Set([...read("pdf-master-243.json"), ...read("pdf-platform-extra.json")].map((e) => e.slug));
     expect([...slugs].sort()).toEqual([...PDF_22].sort());
-    expect(JSON.parse(readFileSync(resolve(root, "../../src/main/resources/catalog/client-manifest.json"), "utf8"))).toEqual([...CLIENT_ENGINE_CODES].sort());
+    expect(JSON.parse(readFileSync(resolve(root, "../../src/main/resources/catalog/client-manifest.json"), "utf8"))).toEqual(
+      [...CLIENT_ENGINE_CODES].sort(),
+    );
   });
 });

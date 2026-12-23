@@ -35,7 +35,11 @@ export default function Tutorials({ t }: { t: Translate }) {
       <h2 className="text-xl font-semibold">{t("Tutorials", "មេរៀន")}</h2>
       <ol className="list-decimal space-y-1 pl-5">
         {TUTORIALS.map(([en, km, op], i) => (
-          <li key={i}><Link className="underline" href={`/free-api/playground?op=${op}`}>{t(en, km)}</Link></li>
+          <li key={i}>
+            <Link className="underline" href={`/free-api/playground?op=${op}`}>
+              {t(en, km)}
+            </Link>
+          </li>
         ))}
       </ol>
     </section>

@@ -8,9 +8,22 @@ vi.mock("@/workspace", () => ({ ToolWorkspaceHost: () => <div data-testid="works
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "pdf_024", name: "Compress PDF", slug: "compress-pdf", catalogSlug: "pdf-tools", catalogName: "PDF Tools", strategy: "CLIENT_SIDE", status: "IMPLEMENTED", usable: true, ...over },
+    tool: {
+      id: "1",
+      code: "pdf_024",
+      name: "Compress PDF",
+      slug: "compress-pdf",
+      catalogSlug: "pdf-tools",
+      catalogName: "PDF Tools",
+      strategy: "CLIENT_SIDE",
+      status: "IMPLEMENTED",
+      usable: true,
+      ...over,
+    },
     definition: { files: { label: "PDF files", accept: [".pdf"], min: 2, max: 20 }, options: [], output: "pdf" },
-    canonicalUrl: "https://x.test/tools/pdf-tools/compress-pdf", version: "1.0.0", related: [],
+    canonicalUrl: "https://x.test/tools/pdf-tools/compress-pdf",
+    version: "1.0.0",
+    related: [],
   };
 }
 

@@ -5,11 +5,33 @@ import EditPage from "@/app/(dashboard)/admin/tools/[slug]/edit/page";
 
 const preview = vi.hoisted(() => ({
   detail: {
-    tool: { id: "t1", code: "x", name: "Retention Builder", slug: "retention-builder", catalogSlug: "data", catalogName: "Data", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: "retention-builder" },
-    definition: { files: null, options: [], output: "text" }, canonicalUrl: "", version: "1.0.0", related: [],
+    tool: {
+      id: "t1",
+      code: "x",
+      name: "Retention Builder",
+      slug: "retention-builder",
+      catalogSlug: "data",
+      catalogName: "Data",
+      status: "READY",
+      usable: true,
+      strategy: "CLIENT_SIDE",
+      engineCode: "retention-builder",
+    },
+    definition: { files: null, options: [], output: "text" },
+    canonicalUrl: "",
+    version: "1.0.0",
+    related: [],
   },
-  engineAvailable: true, publiclyVisible: true, effectiveEngineCode: "retention-builder", effectiveStrategy: "CLIENT_SIDE",
-  content: { sections: [{ id: "s1", sectionKey: "about", sectionType: "HTML", titleEn: "About", bodyHtmlEn: "<p>x</p>", sortOrder: 1, visible: true }], faqs: [] },
+  engineAvailable: true,
+  publiclyVisible: true,
+  effectiveEngineCode: "retention-builder",
+  effectiveStrategy: "CLIENT_SIDE",
+  content: {
+    sections: [
+      { id: "s1", sectionKey: "about", sectionType: "HTML", titleEn: "About", bodyHtmlEn: "<p>x</p>", sortOrder: 1, visible: true },
+    ],
+    faqs: [],
+  },
   translations: { en: { name: "Retention Builder" }, kh: { name: "អ្នកបង្កើត" } },
 }));
 
@@ -20,16 +42,34 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
-vi.mock("@/redux/store", () => ({ useAppDispatch: () => vi.fn(), useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { catalogs: [{ id: "c1", name: "Data", slug: "data" }] } }) }));
+vi.mock("@/redux/store", () => ({
+  useAppDispatch: () => vi.fn(),
+  useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { catalogs: [{ id: "c1", name: "Data", slug: "data" }] } }),
+}));
 vi.mock("@/features/catalogs/admin/store/thunks/admin-thunks", () => ({ fetchAdminCatalogsService: () => ({ type: "x" }) }));
 vi.mock("@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks", () => ({ updateAdminToolService: () => ({ type: "y" }) }));
-vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { get: vi.fn(async () => ({ data: { data: preview } })), put: vi.fn(), delete: vi.fn() } }));
+vi.mock("@/utils/axios", () => ({
+  axiosClientWithAuth: { get: vi.fn(async () => ({ data: { data: preview } })), put: vi.fn(), delete: vi.fn() },
+}));
 vi.mock("@/components/tools/tool-workspace", () => ({ ToolWorkspace: () => <div data-testid="workspace" /> }));
 
 describe("Admin tool pages", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    Object.defineProperty(window, "matchMedia", { writable: true, configurable: true, value: (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false }) });
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      configurable: true,
+      value: (q: string) => ({
+        matches: false,
+        media: q,
+        addEventListener() {},
+        removeEventListener() {},
+        addListener() {},
+        removeListener() {},
+        onchange: null,
+        dispatchEvent: () => false,
+      }),
+    });
   });
 
   it("Preview page: preview only, with an Edit link and an Open public page link, and no edit tabs", async () => {

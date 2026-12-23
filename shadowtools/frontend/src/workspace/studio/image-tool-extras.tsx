@@ -23,7 +23,13 @@ export interface ExtrasProps {
   onResetCrop: () => void;
 }
 
-export function CropExtras({ aspectId, onAspect, orig, cropRect, onResetCrop }: Pick<ExtrasProps, "aspectId" | "onAspect" | "orig" | "cropRect" | "onResetCrop">) {
+export function CropExtras({
+  aspectId,
+  onAspect,
+  orig,
+  cropRect,
+  onResetCrop,
+}: Pick<ExtrasProps, "aspectId" | "onAspect" | "orig" | "cropRect" | "onResetCrop">) {
   const { t } = useOptionalI18n();
   return (
     <div className="space-y-3" data-testid="crop-extras">
@@ -47,7 +53,14 @@ export function CropExtras({ aspectId, onAspect, orig, cropRect, onResetCrop }: 
         <span className="tabular-nums" data-testid="crop-readout">
           {cropRect ? t("imageStudio.cropSize", { w: Math.round(cropRect.w), h: Math.round(cropRect.h) }) : "—"}
         </span>
-        <AppButton type="button" size="sm" variant="ghost" onClick={onResetCrop} className="h-7 text-zinc-300 hover:bg-white/10 hover:text-white" data-testid="crop-reset">
+        <AppButton
+          type="button"
+          size="sm"
+          variant="ghost"
+          onClick={onResetCrop}
+          className="h-7 text-zinc-300 hover:bg-white/10 hover:text-white"
+          data-testid="crop-reset"
+        >
           {t("imageStudio.resetCrop")}
         </AppButton>
       </div>
@@ -85,7 +98,11 @@ export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasPro
         <p className="mb-1.5 text-xs font-medium text-zinc-300">{t("imageStudio.byWidth")}</p>
         <div className="flex flex-wrap gap-1.5">
           {RESIZE_WIDTH_PRESETS.map((w) => (
-            <Chip key={w} active={mode === "pixels" && width === w && !values.height} onClick={() => setValues({ ...values, mode: "pixels", width: w, height: undefined, keep_aspect: true })}>
+            <Chip
+              key={w}
+              active={mode === "pixels" && width === w && !values.height}
+              onClick={() => setValues({ ...values, mode: "pixels", width: w, height: undefined, keep_aspect: true })}
+            >
               {w} px
             </Chip>
           ))}

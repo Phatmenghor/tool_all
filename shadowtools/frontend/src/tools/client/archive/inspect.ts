@@ -42,14 +42,22 @@ function toHex(b: Uint8Array): string {
 
 export function digestBytes(algo: string, data: Uint8Array): string {
   switch (algo) {
-    case "crc32": return crc32(data).toString(16).padStart(8, "0");
-    case "md5": return toHex(md5(data));
-    case "sha1": return toHex(sha1(data));
-    case "sha256": return toHex(sha256(data));
-    case "sha512": return toHex(sha512(data));
-    case "sha3-256": return toHex(sha3_256(data));
-    case "blake2b": return toHex(blake2b(data, { dkLen: 64 }));
-    default: throw xErr("INVALID_OPTION", `Unsupported algorithm '${algo}'.`);
+    case "crc32":
+      return crc32(data).toString(16).padStart(8, "0");
+    case "md5":
+      return toHex(md5(data));
+    case "sha1":
+      return toHex(sha1(data));
+    case "sha256":
+      return toHex(sha256(data));
+    case "sha512":
+      return toHex(sha512(data));
+    case "sha3-256":
+      return toHex(sha3_256(data));
+    case "blake2b":
+      return toHex(blake2b(data, { dkLen: 64 }));
+    default:
+      throw xErr("INVALID_OPTION", `Unsupported algorithm '${algo}'.`);
   }
 }
 
@@ -65,7 +73,14 @@ const SIGS: Array<[number, number[], string, string, string[], string]> = [
   [0, [0x38, 0x42, 0x50, 0x53], "Photoshop document", "image/vnd.adobe.photoshop", [".psd"], "image"],
   [0, [0x25, 0x50, 0x44, 0x46, 0x2d], "PDF document", "application/pdf", [".pdf"], "document"],
   [0, [0x7b, 0x5c, 0x72, 0x74, 0x66], "Rich Text document", "application/rtf", [".rtf"], "document"],
-  [0, [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1], "Legacy Microsoft Office file (Word / Excel / PowerPoint 97-2003)", "application/x-ole-storage", [".doc", ".xls", ".ppt", ".msi", ".msg"], "document"],
+  [
+    0,
+    [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1],
+    "Legacy Microsoft Office file (Word / Excel / PowerPoint 97-2003)",
+    "application/x-ole-storage",
+    [".doc", ".xls", ".ppt", ".msi", ".msg"],
+    "document",
+  ],
   [0, [0x1f, 0x8b], "Gzip-compressed data", "application/gzip", [".gz", ".tgz"], "archive"],
   [0, [0x42, 0x5a, 0x68], "Bzip2-compressed data", "application/x-bzip2", [".bz2"], "archive"],
   [0, [0xfd, 0x37, 0x7a, 0x58, 0x5a, 0x00], "XZ-compressed data", "application/x-xz", [".xz"], "archive"],
@@ -73,13 +88,34 @@ const SIGS: Array<[number, number[], string, string, string[], string]> = [
   [0, [0x52, 0x61, 0x72, 0x21, 0x1a, 0x07], "RAR archive", "application/vnd.rar", [".rar"], "archive"],
   [0, [0x28, 0xb5, 0x2f, 0xfd], "Zstandard-compressed data", "application/zstd", [".zst"], "archive"],
   [257, [0x75, 0x73, 0x74, 0x61, 0x72], "TAR archive", "application/x-tar", [".tar"], "archive"],
-  [0, [0x53, 0x51, 0x4c, 0x69, 0x74, 0x65, 0x20, 0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x20, 0x33, 0x00], "SQLite database", "application/vnd.sqlite3", [".sqlite", ".sqlite3", ".db", ".db3"], "database"],
-  [0, [0x7f, 0x45, 0x4c, 0x46], "Linux / Unix executable (ELF)", "application/x-executable", [".elf", ".so", ".o", ".bin", ".out"], "executable"],
+  [
+    0,
+    [0x53, 0x51, 0x4c, 0x69, 0x74, 0x65, 0x20, 0x66, 0x6f, 0x72, 0x6d, 0x61, 0x74, 0x20, 0x33, 0x00],
+    "SQLite database",
+    "application/vnd.sqlite3",
+    [".sqlite", ".sqlite3", ".db", ".db3"],
+    "database",
+  ],
+  [
+    0,
+    [0x7f, 0x45, 0x4c, 0x46],
+    "Linux / Unix executable (ELF)",
+    "application/x-executable",
+    [".elf", ".so", ".o", ".bin", ".out"],
+    "executable",
+  ],
   [0, [0xfe, 0xed, 0xfa, 0xce], "macOS executable (Mach-O)", "application/x-mach-binary", [".dylib", ".o", ".bin"], "executable"],
   [0, [0xfe, 0xed, 0xfa, 0xcf], "macOS executable (Mach-O)", "application/x-mach-binary", [".dylib", ".o", ".bin"], "executable"],
   [0, [0xce, 0xfa, 0xed, 0xfe], "macOS executable (Mach-O)", "application/x-mach-binary", [".dylib", ".o", ".bin"], "executable"],
   [0, [0xcf, 0xfa, 0xed, 0xfe], "macOS executable (Mach-O)", "application/x-mach-binary", [".dylib", ".o", ".bin"], "executable"],
-  [0, [0x4d, 0x5a], "Windows program (EXE / DLL)", "application/vnd.microsoft.portable-executable", [".exe", ".dll", ".sys", ".scr"], "executable"],
+  [
+    0,
+    [0x4d, 0x5a],
+    "Windows program (EXE / DLL)",
+    "application/vnd.microsoft.portable-executable",
+    [".exe", ".dll", ".sys", ".scr"],
+    "executable",
+  ],
   [0, [0x49, 0x44, 0x33], "MP3 audio", "audio/mpeg", [".mp3"], "audio"],
   [0, [0xff, 0xfb], "MP3 audio", "audio/mpeg", [".mp3"], "audio"],
   [0, [0xff, 0xf3], "MP3 audio", "audio/mpeg", [".mp3"], "audio"],
@@ -95,10 +131,50 @@ const SIGS: Array<[number, number[], string, string, string[], string]> = [
 ];
 
 const TEXT_EXTS = new Set([
-  ".txt", ".text", ".csv", ".tsv", ".json", ".md", ".markdown", ".log", ".xml", ".html", ".htm", ".svg",
-  ".css", ".js", ".mjs", ".ts", ".py", ".java", ".c", ".h", ".cpp", ".sql", ".ini", ".cfg", ".conf",
-  ".yml", ".yaml", ".toml", ".sh", ".bat", ".ps1", ".php", ".rb", ".go", ".rs", ".env", ".properties",
-  ".srt", ".vtt", ".tex", ".rtf", ".diff", ".patch", ".gitignore",
+  ".txt",
+  ".text",
+  ".csv",
+  ".tsv",
+  ".json",
+  ".md",
+  ".markdown",
+  ".log",
+  ".xml",
+  ".html",
+  ".htm",
+  ".svg",
+  ".css",
+  ".js",
+  ".mjs",
+  ".ts",
+  ".py",
+  ".java",
+  ".c",
+  ".h",
+  ".cpp",
+  ".sql",
+  ".ini",
+  ".cfg",
+  ".conf",
+  ".yml",
+  ".yaml",
+  ".toml",
+  ".sh",
+  ".bat",
+  ".ps1",
+  ".php",
+  ".rb",
+  ".go",
+  ".rs",
+  ".env",
+  ".properties",
+  ".srt",
+  ".vtt",
+  ".tex",
+  ".rtf",
+  ".diff",
+  ".patch",
+  ".gitignore",
 ]);
 
 function startsAt(buf: Uint8Array, off: number, sig: number[]): boolean {
@@ -113,7 +189,9 @@ function utf8Ok(sample: Uint8Array): boolean {
     try {
       td.decode(cut ? sample.subarray(0, Math.max(0, sample.length - cut)) : sample);
       return true;
-    } catch { /* retry partial tail */ }
+    } catch {
+      /* retry partial tail */
+    }
   }
   return false;
 }
@@ -146,7 +224,9 @@ function textKind(data: Uint8Array): [string, string, string[], string, Record<s
   let mime = "text/plain";
   let exts = [".txt"];
   if (low.startsWith("<?xml")) {
-    [label, mime, exts] = low.includes("<svg") ? ["SVG image (XML)", "image/svg+xml", [".svg"]] : ["XML document", "application/xml", [".xml"]];
+    [label, mime, exts] = low.includes("<svg")
+      ? ["SVG image (XML)", "image/svg+xml", [".svg"]]
+      : ["XML document", "application/xml", [".xml"]];
   } else if (low.slice(0, 300).includes("<svg")) {
     [label, mime, exts] = ["SVG image", "image/svg+xml", [".svg"]];
   } else if (low.startsWith("<!doctype html") || low.startsWith("<html")) {
@@ -155,11 +235,17 @@ function textKind(data: Uint8Array): [string, string, string[], string, Record<s
     try {
       JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(data).replace(/^\ufeff/, ""));
       [label, mime, exts] = ["JSON data", "application/json", [".json"]];
-    } catch { /* plain text */ }
+    } catch {
+      /* plain text */
+    }
   } else if (sStr.startsWith("#!")) {
     [label, mime, exts] = ["Script (starts with #!)", "text/x-script", [".sh", ".py", ".pl", ".rb"]];
   } else {
-    const lines = new TextDecoder("utf-8", { fatal: false }).decode(head).split(/\r?\n/).filter((l) => l.trim()).slice(0, 6);
+    const lines = new TextDecoder("utf-8", { fatal: false })
+      .decode(head)
+      .split(/\r?\n/)
+      .filter((l) => l.trim())
+      .slice(0, 6);
     const commaCount = (l: string) => l.split(",").length - 1;
     const csvLike = lines.length >= 2 && commaCount(lines[0]) >= 1 && lines.every((l) => commaCount(l) === commaCount(lines[0]));
     if (csvLike) [label, mime, exts] = ["Comma-separated text (CSV)", "text/csv", [".csv"]];
@@ -184,17 +270,27 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
     [label, mime, exts, catalog] = ["AVI video", "video/x-msvideo", [".avi"], "video"];
   } else if (head.length >= 12 && ascii4(4, 8) === "ftyp") {
     const brand = ascii4(8, 12);
-    if (["heic", "heix", "mif1", "msf1", "hevc"].includes(brand)) [label, mime, exts, catalog] = ["HEIC image", "image/heic", [".heic", ".heif"], "image"];
+    if (["heic", "heix", "mif1", "msf1", "hevc"].includes(brand))
+      [label, mime, exts, catalog] = ["HEIC image", "image/heic", [".heic", ".heif"], "image"];
     else if (["M4A ", "M4B "].includes(brand)) [label, mime, exts, catalog] = ["M4A audio", "audio/mp4", [".m4a", ".m4b"], "audio"];
     else if (brand === "qt  ") [label, mime, exts, catalog] = ["QuickTime video", "video/quicktime", [".mov"], "video"];
-    else[label, mime, exts, catalog] = ["MP4 video", "video/mp4", [".mp4", ".m4v", ".3gp"], "video"];
-  } else if (head.length >= 14 && head[0] === 0x42 && head[1] === 0x4d && head[6] === 0 && head[7] === 0 && head[8] === 0 && head[9] === 0) {
+    else [label, mime, exts, catalog] = ["MP4 video", "video/mp4", [".mp4", ".m4v", ".3gp"], "video"];
+  } else if (
+    head.length >= 14 &&
+    head[0] === 0x42 &&
+    head[1] === 0x4d &&
+    head[6] === 0 &&
+    head[7] === 0 &&
+    head[8] === 0 &&
+    head[9] === 0
+  ) {
     [label, mime, exts, catalog] = ["BMP image", "image/bmp", [".bmp"], "image"];
   } else if (startsAt(head, 0, [0xca, 0xfe, 0xba, 0xbe])) {
     const val = head.length >= 8 ? ((head[4] << 24) | (head[5] << 16) | (head[6] << 8) | head[7]) >>> 0 : 0;
-    [label, mime, exts, catalog] = val >= 45
-      ? ["Java class file", "application/java-vm", [".class"], "executable"]
-      : ["macOS universal executable", "application/x-mach-binary", [".bin"], "executable"];
+    [label, mime, exts, catalog] =
+      val >= 45
+        ? ["Java class file", "application/java-vm", [".class"], "executable"]
+        : ["macOS universal executable", "application/x-mach-binary", [".bin"], "executable"];
   } else {
     const pdfIdx = new TextDecoder("latin1").decode(head.subarray(0, 1024)).indexOf("%PDF-");
     if (pdfIdx > 0 && pdfIdx < 1024) {
@@ -216,9 +312,27 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
       const names = entries.map((e) => e.filename);
       details = { entries: names.length };
       if (names.includes("[Content_Types].xml")) {
-        if (names.some((n) => n.startsWith("word/"))) [label, mime, exts, catalog] = ["Word document (DOCX)", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", [".docx", ".docm", ".dotx"], "document"];
-        else if (names.some((n) => n.startsWith("xl/"))) [label, mime, exts, catalog] = ["Excel workbook (XLSX)", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", [".xlsx", ".xlsm", ".xltx"], "document"];
-        else if (names.some((n) => n.startsWith("ppt/"))) [label, mime, exts, catalog] = ["PowerPoint presentation (PPTX)", "application/vnd.openxmlformats-officedocument.presentationml.presentation", [".pptx", ".pptm", ".potx"], "document"];
+        if (names.some((n) => n.startsWith("word/")))
+          [label, mime, exts, catalog] = [
+            "Word document (DOCX)",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            [".docx", ".docm", ".dotx"],
+            "document",
+          ];
+        else if (names.some((n) => n.startsWith("xl/")))
+          [label, mime, exts, catalog] = [
+            "Excel workbook (XLSX)",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            [".xlsx", ".xlsm", ".xltx"],
+            "document",
+          ];
+        else if (names.some((n) => n.startsWith("ppt/")))
+          [label, mime, exts, catalog] = [
+            "PowerPoint presentation (PPTX)",
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            [".pptx", ".pptm", ".potx"],
+            "document",
+          ];
         else [label, mime, exts, catalog] = ["ZIP archive", "application/zip", [".zip"], "archive"];
       } else {
         [label, mime, exts, catalog] = ["ZIP archive", "application/zip", [".zip"], "archive"];
@@ -236,13 +350,15 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
         exts = [".gz", ".tgz"];
         details = { inner: "tar" };
       }
-    } catch { /* plain gz */ }
+    } catch {
+      /* plain gz */
+    }
   }
 
   if (!label) {
     const t = textKind(data);
     if (t) [label, mime, exts, catalog, details] = t;
-    else[label, mime, exts, catalog] = ["Unknown binary data", "application/octet-stream", [], "unknown"];
+    else [label, mime, exts, catalog] = ["Unknown binary data", "application/octet-stream", [], "unknown"];
   }
 
   const declared = extOf(name);
@@ -258,14 +374,17 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
 
   let warning: string | null = null;
   if (matches === false) {
-    warning = catalog === "executable"
-      ? `Careful: this is a program (${label}) but the name says '${declared}'. Do not open it unless you trust the source.`
-      : `The name says '${declared}' but the content looks like: ${label}.`;
+    warning =
+      catalog === "executable"
+        ? `Careful: this is a program (${label}) but the name says '${declared}'. Do not open it unless you trust the source.`
+        : `The name says '${declared}' but the content looks like: ${label}.`;
   } else if (catalog === "executable") {
     warning = "This is a program. Only run programs you trust.";
   }
 
-  const hex = Array.from(head.subarray(0, 16)).map((x) => x.toString(16).padStart(2, "0")).join(" ");
+  const hex = Array.from(head.subarray(0, 16))
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join(" ");
   return {
     file: showName(name),
     sizeBytes: data.length,
@@ -284,7 +403,8 @@ export function detectFileType(name: string, data: Uint8Array): Record<string, u
 
 // ----------------------------------------------------------------------------- unified diff
 function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string, ctx: number): string[] {
-  const n = a.length, m = b.length;
+  const n = a.length,
+    m = b.length;
   const dp: Int32Array[] = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
   for (let i = n - 1; i >= 0; i--) {
     for (let j = m - 1; j >= 0; j--) {
@@ -292,7 +412,8 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
     }
   }
   const ops: Array<{ op: " " | "-" | "+"; line: string; ia: number; ib: number }> = [];
-  let i = 0, j = 0;
+  let i = 0,
+    j = 0;
   while (i < n || j < m) {
     if (i < n && j < m && a[i] === b[j]) {
       ops.push({ op: " ", line: a[i], ia: i, ib: j });
@@ -307,7 +428,9 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
     }
   }
   const changes: number[] = [];
-  ops.forEach((o, k) => { if (o.op !== " ") changes.push(k); });
+  ops.forEach((o, k) => {
+    if (o.op !== " ") changes.push(k);
+  });
   if (!changes.length) return [];
   const hunks: Array<[number, number]> = [];
   let s = Math.max(0, changes[0] - ctx);
@@ -316,7 +439,11 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
     const ns = Math.max(0, changes[k] - ctx);
     const ne = Math.min(ops.length, changes[k] + ctx + 1);
     if (ns <= e) e = ne;
-    else { hunks.push([s, e]); s = ns; e = ne; }
+    else {
+      hunks.push([s, e]);
+      s = ns;
+      e = ne;
+    }
   }
   hunks.push([s, e]);
   const out = [`--- ${fromFile}`, `+++ ${toFile}`];
@@ -333,10 +460,7 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
   return out;
 }
 
-export const ARCHIVE_INSPECT_HANDLERS: Record<
-  string,
-  (p: Record<string, any>, files: File[]) => Promise<TextOut>
-> = {
+export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: Record<string, any>, files: File[]) => Promise<TextOut>> = {
   "file-hash-generator": async (p, files) => {
     const up = await needInputs(files, 1, 10, ANY, "Files");
     const algo = String(p.algorithm ?? "sha256");
@@ -373,7 +497,10 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
       128: ["sha512", "blake2b"],
     };
     if (!m || !(m[0].length in CANDS)) {
-      throw xErr("INVALID_CHECKSUM", "Paste a checksum written in hexadecimal (an MD5, SHA-1, SHA-256 or SHA-512 value, or a line from a .sha256 file).");
+      throw xErr(
+        "INVALID_CHECKSUM",
+        "Paste a checksum written in hexadecimal (an MD5, SHA-1, SHA-256 or SHA-512 value, or a line from a .sha256 file).",
+      );
     }
     const expected = m[0].toLowerCase();
     const chosen = String(p.algorithm ?? "auto");
@@ -392,7 +519,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
         : "NO MATCH: this file is different from the one the checksum was made from. Do not trust it.",
       algorithm: cands.length === 1 || matched ? HASH_LABELS[matched ?? first] : cands.map((c) => HASH_LABELS[c]).join(" / "),
       expected,
-      actual: matched ? actual[matched] : (cands.length === 1 ? actual[first] : actual),
+      actual: matched ? actual[matched] : cands.length === 1 ? actual[first] : actual,
       file: showName(up[0].name),
       sizeBytes: up[0].bytes.length,
     };
@@ -402,19 +529,22 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
   "file-type-detector": async (_p, files) => {
     const up = await needInputs(files, 1, 10, ANY, "Files");
     const results = up.map((f) => detectFileType(f.name, f.bytes));
-    const report = results.length === 1
-      ? results[0]
-      : { count: results.length, mismatches: results.filter((r) => r.extensionMatches === false).length, files: results };
-    const meta = results.length === 1
-      ? { type: results[0].type, mismatch: results[0].extensionMatches === false }
-      : { files: results.length, mismatches: (report as { mismatches: number }).mismatches };
+    const report =
+      results.length === 1
+        ? results[0]
+        : { count: results.length, mismatches: results.filter((r) => r.extensionMatches === false).length, files: results };
+    const meta =
+      results.length === 1
+        ? { type: results[0].type, mismatch: results[0].extensionMatches === false }
+        : { files: results.length, mismatches: (report as { mismatches: number }).mismatches };
     return new TextOut(JSON.stringify(report, null, 2), "file-type.json", "application/json", meta);
   },
 
   "file-size-analyzer": async (p, files) => {
     const up = await needInputs(files, 1, 20, ANY, "Files");
     const top = Math.max(1, Math.min(50, Math.floor(Number(p.top ?? 10))));
-    let total = 0, totalGz = 0;
+    let total = 0,
+      totalGz = 0;
     const rows = up.map((f) => {
       const gz = pako.deflate(f.bytes, { level: 6 }).length + 18;
       total += f.bytes.length;
@@ -472,24 +602,37 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
   "compare-two-files": async (p, files) => {
     const up = await needInputs(files, 2, 2, ANY, "The two files");
     const [fa, fb] = up;
-    const ws = Boolean(p.ignoreWhitespace), ic = Boolean(p.ignoreCase);
+    const ws = Boolean(p.ignoreWhitespace),
+      ic = Boolean(p.ignoreCase);
     const ctx = Math.max(0, Math.min(10, Math.floor(Number(p.context ?? 3))));
-    const ha = toHex(sha256(fa.bytes)).slice(0, 16), hb = toHex(sha256(fb.bytes)).slice(0, 16);
+    const ha = toHex(sha256(fa.bytes)).slice(0, 16),
+      hb = toHex(sha256(fb.bytes)).slice(0, 16);
     const head = [
       `A: ${showName(fa.name)}  (${fa.bytes.length.toLocaleString("en-US")} bytes, SHA-256 ${ha}...)`,
       `B: ${showName(fb.name)}  (${fb.bytes.length.toLocaleString("en-US")} bytes, SHA-256 ${hb}...)`,
       "",
     ];
     if (fa.bytes.length === fb.bytes.length && fa.bytes.every((v, i) => v === fb.bytes[i])) {
-      return new TextOut(head.concat(["RESULT: IDENTICAL. Both files are exactly the same, byte for byte."]).join("\n") + "\n", "comparison.txt", "text/plain", {
-        identical: true, sizeA: fa.bytes.length, sizeB: fb.bytes.length,
-      });
+      return new TextOut(
+        head.concat(["RESULT: IDENTICAL. Both files are exactly the same, byte for byte."]).join("\n") + "\n",
+        "comparison.txt",
+        "text/plain",
+        {
+          identical: true,
+          sizeA: fa.bytes.length,
+          sizeB: fb.bytes.length,
+        },
+      );
     }
     const meta: Record<string, unknown> = { identical: false, sizeA: fa.bytes.length, sizeB: fb.bytes.length };
     if (looksBinary(fa.bytes) || looksBinary(fb.bytes)) {
       const n = Math.min(fa.bytes.length, fb.bytes.length);
       let pos: number | null = fa.bytes.length !== fb.bytes.length ? n : null;
-      for (let i = 0; i < n; i++) if (fa.bytes[i] !== fb.bytes[i]) { pos = i; break; }
+      for (let i = 0; i < n; i++)
+        if (fa.bytes[i] !== fb.bytes[i]) {
+          pos = i;
+          break;
+        }
       const sample = Math.min(n, 8 * 1024 * 1024);
       let diff = 0;
       for (let i = 0; i < sample; i++) if (fa.bytes[i] !== fb.bytes[i]) diff++;
@@ -504,20 +647,36 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
       meta.differentBytes = diff;
       return new TextOut(lines.join("\n") + "\n", "comparison.txt", "text/plain", meta);
     }
-    const [ta] = decodeText(fa.bytes, "auto"), [tb] = decodeText(fb.bytes, "auto");
-    const norm = (s: string) => splitLines(s).map((ln) => {
-      let x = ws ? ln.trim().replace(/\s+/g, " ") : ln;
-      if (ic) x = x.toLowerCase();
-      return x;
-    });
-    const la = norm(ta), lb = norm(tb);
+    const [ta] = decodeText(fa.bytes, "auto"),
+      [tb] = decodeText(fb.bytes, "auto");
+    const norm = (s: string) =>
+      splitLines(s).map((ln) => {
+        let x = ws ? ln.trim().replace(/\s+/g, " ") : ln;
+        if (ic) x = x.toLowerCase();
+        return x;
+      });
+    const la = norm(ta),
+      lb = norm(tb);
     if (la.length === lb.length && la.every((v, i) => v === lb[i])) {
-      const notes = [["whitespace", ws], ["upper/lower case", ic], ["line endings", true]].filter(([, f]) => f).map(([x]) => x).join(", ");
+      const notes = [
+        ["whitespace", ws],
+        ["upper/lower case", ic],
+        ["line endings", true],
+      ]
+        .filter(([, f]) => f)
+        .map(([x]) => x)
+        .join(", ");
       meta.identical = true;
-      return new TextOut(head.concat([`RESULT: IDENTICAL once ${notes} are ignored. The bytes differ only in those.`]).join("\n") + "\n", "comparison.txt", "text/plain", meta);
+      return new TextOut(
+        head.concat([`RESULT: IDENTICAL once ${notes} are ignored. The bytes differ only in those.`]).join("\n") + "\n",
+        "comparison.txt",
+        "text/plain",
+        meta,
+      );
     }
     const diffLines = unifiedDiff(la, lb, showName(fa.name), showName(fb.name), ctx);
-    let added = 0, removed = 0;
+    let added = 0,
+      removed = 0;
     const shown: string[] = [];
     for (const ln of diffLines) {
       if (ln.startsWith("+") && !ln.startsWith("+++")) added++;
@@ -546,7 +705,10 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
     const width = Math.max(8, (start + chunk.length).toString(16).length);
     const lines: string[] = [];
     if (header) {
-      const cols = Array.from({ length: perRow }, (_, i) => i.toString(16).padStart(2, "0") + (i % 8 === 7 && i !== perRow - 1 ? " " : "")).join(" ");
+      const cols = Array.from(
+        { length: perRow },
+        (_, i) => i.toString(16).padStart(2, "0") + (i % 8 === 7 && i !== perRow - 1 ? " " : ""),
+      ).join(" ");
       lines.push(`${"offset".padEnd(width)}  ${cols}`);
     }
     for (let i = 0; i < chunk.length; i += perRow) {
@@ -558,16 +720,21 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<
       }
       let line = `${(start + i).toString(16).padStart(width, "0")}  ${parts.join(" ")}`;
       if (showAscii) {
-        const asc = Array.from(row).map((c) => (c >= 32 && c < 127 ? String.fromCharCode(c) : ".")).join("");
+        const asc = Array.from(row)
+          .map((c) => (c >= 32 && c < 127 ? String.fromCharCode(c) : "."))
+          .join("");
         line += `  |${asc}|`;
       }
       lines.push(line.replace(/\s+$/, ""));
     }
-    const tail = chunk.length < data.length
-      ? `\n\n[showing bytes ${start.toLocaleString("en-US")} to ${(start + chunk.length - 1).toLocaleString("en-US")} of ${data.length.toLocaleString("en-US")}]`
-      : "";
+    const tail =
+      chunk.length < data.length
+        ? `\n\n[showing bytes ${start.toLocaleString("en-US")} to ${(start + chunk.length - 1).toLocaleString("en-US")} of ${data.length.toLocaleString("en-US")}]`
+        : "";
     return new TextOut(lines.join("\n") + tail + "\n", `${asciiStem(up[0].name, "file")}-hex.txt`, "text/plain", {
-      fileBytes: data.length, shown: chunk.length, from: start,
+      fileBytes: data.length,
+      shown: chunk.length,
+      from: start,
     });
   },
 };
@@ -588,11 +755,24 @@ function summarizeSizes(sz: ReadonlyArray<readonly [string, number]>, folders: n
     uncompressedBytes: total,
     uncompressedHuman: humanSize(total),
     ratio: ratioText(total, archiveBytes),
-    byExtension: Array.from(byExt.entries()).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([e, b]) => ({
-      extension: e, files: cntExt.get(e) ?? 0, bytes: b, human: humanSize(b), percent: total ? Math.round((1000 * b) / total) / 10 : 0,
-    })),
-    largest: [...sz].sort((a, b) => b[1] - a[1]).slice(0, top).map(([p, s]) => ({
-      path: p, bytes: s, human: humanSize(s), percent: total ? Math.round((1000 * s) / total) / 10 : 0,
-    })),
+    byExtension: Array.from(byExt.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15)
+      .map(([e, b]) => ({
+        extension: e,
+        files: cntExt.get(e) ?? 0,
+        bytes: b,
+        human: humanSize(b),
+        percent: total ? Math.round((1000 * b) / total) / 10 : 0,
+      })),
+    largest: [...sz]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, top)
+      .map(([p, s]) => ({
+        path: p,
+        bytes: s,
+        human: humanSize(s),
+        percent: total ? Math.round((1000 * s) / total) / 10 : 0,
+      })),
   };
 }

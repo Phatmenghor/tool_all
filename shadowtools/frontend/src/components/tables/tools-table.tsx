@@ -46,13 +46,21 @@ export function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
   );
 }
 
-export const toolsTableColumns = (h: { onEdit: (t: ToolSummary) => void; onDelete: (t: ToolSummary) => void; onPreview?: (t: ToolSummary) => void }): TableColumn<ToolSummary>[] => [
+export const toolsTableColumns = (h: {
+  onEdit: (t: ToolSummary) => void;
+  onDelete: (t: ToolSummary) => void;
+  onPreview?: (t: ToolSummary) => void;
+}): TableColumn<ToolSummary>[] => [
   {
     key: "name",
     label: "Tool",
     render: (t) => (
       <div>
-        <Link href={ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug)} onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1 text-sm font-medium hover:text-primary">
+        <Link
+          href={ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug)}
+          onClick={(e) => e.stopPropagation()}
+          className="inline-flex items-center gap-1 text-sm font-medium hover:text-primary"
+        >
           {t.name}
         </Link>
       </div>
@@ -60,8 +68,23 @@ export const toolsTableColumns = (h: { onEdit: (t: ToolSummary) => void; onDelet
   },
   { key: "catalog", label: "Catalog", render: (t) => <span className="text-sm">{t.catalogName}</span> },
   { key: "strategy", label: "Runtime", render: (t) => <ToolRuntimePill strategy={t.strategy} /> },
-  { key: "status", label: "Status", render: (t) => <span className={`text-sm ${getStatusColor(["IMPLEMENTED", "TESTED", "READY"].includes(t.status) ? "ACTIVE" : t.status === "BLOCKED" ? "FAILED" : "DRAFT")}`}>{t.status}</span> },
-  { key: "createdAt", label: "Created", sortable: true, render: (t) => <span className="text-sm text-muted-foreground">{dateTimeFormat(t.createdAt)}</span> },
+  {
+    key: "status",
+    label: "Status",
+    render: (t) => (
+      <span
+        className={`text-sm ${getStatusColor(["IMPLEMENTED", "TESTED", "READY"].includes(t.status) ? "ACTIVE" : t.status === "BLOCKED" ? "FAILED" : "DRAFT")}`}
+      >
+        {t.status}
+      </span>
+    ),
+  },
+  {
+    key: "createdAt",
+    label: "Created",
+    sortable: true,
+    render: (t) => <span className="text-sm text-muted-foreground">{dateTimeFormat(t.createdAt)}</span>,
+  },
   {
     key: "actions",
     label: "Actions",

@@ -27,6 +27,6 @@ export function useRouter() {
         setTimeout(() => window.location.pathname === before && finishProgress(), 700);
       },
     }),
-    [router]
+    [router],
   );
 }

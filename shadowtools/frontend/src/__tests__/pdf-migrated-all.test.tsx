@@ -56,7 +56,8 @@ describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () 
     });
     expect(split.length).toBe(6);
 
-    const one = (values: Record<string, unknown>) => MIGRATED_PDF_TOOLS["split-pdf"].runBatch({ items: [{ file: loadFixture("split-pdf.pdf") }], values });
+    const one = (values: Record<string, unknown>) =>
+      MIGRATED_PDF_TOOLS["split-pdf"].runBatch({ items: [{ file: loadFixture("split-pdf.pdf") }], values });
     expect((await one({ mode: "every-n", every: 3 })).length).toBe(2); // 4 pages -> 3 + 1
     expect((await one({ mode: "parts", parts: 2 })).length).toBe(2);
     expect((await one({ mode: "ranges", ranges: "1-2; 3-4" })).length).toBe(2);
@@ -125,10 +126,12 @@ describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () 
     expect(signed[0].kind).toBe("pdf");
 
     // no signature placed: a clear message, not a silent unsigned PDF
-    await expect(MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
-      items: [{ file: loadFixture("sign-pdf.pdf") }],
-      values: { signStamps: [[]] },
-    })).rejects.toThrow(/signature/i);
+    await expect(
+      MIGRATED_PDF_TOOLS["sign-pdf"].runBatch({
+        items: [{ file: loadFixture("sign-pdf.pdf") }],
+        values: { signStamps: [[]] },
+      }),
+    ).rejects.toThrow(/signature/i);
   });
 
   it("runs protect-pdf, unlock-pdf (real encrypted PDF), jpg-to-pdf, and png-to-pdf", async () => {
@@ -190,16 +193,7 @@ describe("FilePreviewModal from the FileDropzone", () => {
 
   it("opens PDF preview modal from FileDropzone Preview button", async () => {
     const file = loadFixture("merge-pdf.pdf");
-    render(
-      <FileDropzone
-        label="Drop PDF"
-        accept={[".pdf"]}
-        max={5}
-        maxFileMb={25}
-        files={[file]}
-        onChange={vi.fn()}
-      />,
-    );
+    render(<FileDropzone label="Drop PDF" accept={[".pdf"]} max={5} maxFileMb={25} files={[file]} onChange={vi.fn()} />);
 
     const previewBtn = screen.getByRole("button", { name: `Preview ${file.name}` });
     fireEvent.click(previewBtn);

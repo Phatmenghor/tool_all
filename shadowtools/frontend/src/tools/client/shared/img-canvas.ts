@@ -13,7 +13,9 @@ export interface RgbaImage {
 export type Rgba = [number, number, number, number];
 
 export function parseHexRgba(hex: unknown, fallback: Rgba = [255, 255, 255, 255]): Rgba {
-  const s = String(hex ?? "").trim().replace(/^#/, "");
+  const s = String(hex ?? "")
+    .trim()
+    .replace(/^#/, "");
   if (/^[0-9A-Fa-f]{6}$/.test(s)) {
     return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16), 255];
   }

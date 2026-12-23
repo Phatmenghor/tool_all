@@ -8,8 +8,26 @@ export type AudioExt = "mp3" | "wav" | "flac" | "ogg" | "opus" | "m4a" | "aac" |
 export const MAX_AUDIO_S = 1800; // 30 minutes: the whole sound is held in memory
 const err = (code: string, message: string) => new ClientToolError(code, message);
 
-const MIME: Record<AudioExt, string> = { mp3: "audio/mpeg", wav: "audio/wav", flac: "audio/flac", ogg: "audio/ogg", opus: "audio/ogg", m4a: "audio/mp4", aac: "audio/aac", m4r: "audio/mp4" };
-const CODEC: Record<AudioExt, string> = { mp3: "mp3", wav: "pcm-s16", flac: "flac", ogg: "opus", opus: "opus", m4a: "aac", aac: "aac", m4r: "aac" };
+const MIME: Record<AudioExt, string> = {
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  flac: "audio/flac",
+  ogg: "audio/ogg",
+  opus: "audio/ogg",
+  m4a: "audio/mp4",
+  aac: "audio/aac",
+  m4r: "audio/mp4",
+};
+const CODEC: Record<AudioExt, string> = {
+  mp3: "mp3",
+  wav: "pcm-s16",
+  flac: "flac",
+  ogg: "opus",
+  opus: "opus",
+  m4a: "aac",
+  aac: "aac",
+  m4r: "aac",
+};
 const OPUS_RATES = [48000, 24000, 16000, 12000, 8000];
 const MP3_RATES = [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000];
 
@@ -35,13 +53,18 @@ export async function decodeFile(file: File, maxSeconds = MAX_AUDIO_S): Promise<
   try {
     await input.getFormat();
   } catch {
-    throw err("INVALID_FILE", `${file.name} is not an audio file this browser can read. MP3, WAV, FLAC, OGG, OPUS, M4A and AAC files work; WMA does not.`);
+    throw err(
+      "INVALID_FILE",
+      `${file.name} is not an audio file this browser can read. MP3, WAV, FLAC, OGG, OPUS, M4A and AAC files work; WMA does not.`,
+    );
   }
   const track = await input.getPrimaryAudioTrack();
   if (!track) throw err("NO_AUDIO", `${file.name} has no sound.`);
-  if (!(await track.canDecode())) throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${track.codec ?? "audio"} sound in ${file.name}.`);
+  if (!(await track.canDecode()))
+    throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${track.codec ?? "audio"} sound in ${file.name}.`);
   const dur = await input.computeDuration();
-  if (dur > maxSeconds) throw err("MEDIA_TOO_LONG", `${file.name} is ${(dur / 60).toFixed(1)} minutes long. The limit is ${maxSeconds / 60} minutes.`);
+  if (dur > maxSeconds)
+    throw err("MEDIA_TOO_LONG", `${file.name} is ${(dur / 60).toFixed(1)} minutes long. The limit is ${maxSeconds / 60} minutes.`);
   const sink = new mb.AudioBufferSink(track);
   const parts: Float32Array[][] = [[], []];
   let rate = track.sampleRate;
@@ -56,7 +79,15 @@ export async function decodeFile(file: File, maxSeconds = MAX_AUDIO_S): Promise<
   }
   if (!total) throw err("INVALID_MEDIA", `${file.name} has no sound samples.`);
   const stereo = track.numberOfChannels > 1;
-  const join = (list: Float32Array[]) => { const x = new Float32Array(total); let p = 0; for (const a of list) { x.set(a, p); p += a.length; } return x; };
+  const join = (list: Float32Array[]) => {
+    const x = new Float32Array(total);
+    let p = 0;
+    for (const a of list) {
+      x.set(a, p);
+      p += a.length;
+    }
+    return x;
+  };
   return { rate, ch: stereo ? [join(parts[0]), join(parts[1])] : [join(parts[0])] };
 }
 
@@ -67,8 +98,18 @@ export async function encodePcm(pcm: Pcm, ext: AudioExt, kbps: number, onProgres
   let src = pcm;
   const allowed = ext === "opus" || ext === "ogg" ? OPUS_RATES : ext === "mp3" ? MP3_RATES : null;
   if (allowed && !allowed.includes(src.rate)) src = resamplePcm(src, ext === "mp3" ? 44100 : 48000);
-  const format = ext === "mp3" ? new mb.Mp3OutputFormat() : ext === "wav" ? new mb.WavOutputFormat() : ext === "flac" ? new mb.FlacOutputFormat()
-    : ext === "ogg" || ext === "opus" ? new mb.OggOutputFormat() : ext === "aac" ? new mb.AdtsOutputFormat() : new mb.Mp4OutputFormat();
+  const format =
+    ext === "mp3"
+      ? new mb.Mp3OutputFormat()
+      : ext === "wav"
+        ? new mb.WavOutputFormat()
+        : ext === "flac"
+          ? new mb.FlacOutputFormat()
+          : ext === "ogg" || ext === "opus"
+            ? new mb.OggOutputFormat()
+            : ext === "aac"
+              ? new mb.AdtsOutputFormat()
+              : new mb.Mp4OutputFormat();
   const output = new mb.Output({ format, target: new mb.BufferTarget() });
   const lossless = ext === "wav" || ext === "flac";
   const source = new mb.AudioBufferSource({ codec: CODEC[ext] as never, ...(lossless ? {} : { bitrate: Math.max(8, kbps) * 1000 }) });
@@ -90,5 +131,10 @@ export async function encodePcm(pcm: Pcm, ext: AudioExt, kbps: number, onProgres
 }
 
 export const outName = (base: string, suffix: string, ext: AudioExt) => `${stem(base)}${suffix}.${ext}`;
-export const lengthLabel = (p: Pcm) => { const s = seconds(p); const m = Math.floor(s / 60); return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`; };
-export const sizeLabel = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+export const lengthLabel = (p: Pcm) => {
+  const s = seconds(p);
+  const m = Math.floor(s / 60);
+  return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`;
+};
+export const sizeLabel = (bytes: number) =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;

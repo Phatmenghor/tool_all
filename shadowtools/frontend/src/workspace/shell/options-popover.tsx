@@ -35,19 +35,31 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
   // Keep the form's own field order inside each group.
   const body = (
     <div className="space-y-4" data-testid="options-body">
-      <div className="[&>div]:!grid-cols-1"><OptionsForm fields={basic.length ? basic : visible} values={values} onChange={onChange} disabled={disabled} hideFieldExamples /></div>
+      <div className="[&>div]:!grid-cols-1">
+        <OptionsForm fields={basic.length ? basic : visible} values={values} onChange={onChange} disabled={disabled} hideFieldExamples />
+      </div>
       {basic.length > 0 && more.length > 0 && (
         <details className="group rounded-lg border border-border/70 bg-muted/20 px-3 py-2" data-testid="more-options">
           <summary className="cursor-pointer select-none text-sm font-medium text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
             {t("studio.moreOptions")} <span className="text-muted-foreground">({more.length})</span>
           </summary>
           <div className="pt-3">
-            <div className="[&>div]:!grid-cols-1"><OptionsForm fields={more} values={values} onChange={onChange} disabled={disabled} hideFieldExamples /></div>
+            <div className="[&>div]:!grid-cols-1">
+              <OptionsForm fields={more} values={values} onChange={onChange} disabled={disabled} hideFieldExamples />
+            </div>
           </div>
         </details>
       )}
       <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-3">
-        <AppButton type="button" variant="ghost" size="sm" leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={onReset} disabled={changedCount === 0} data-testid="options-reset">
+        <AppButton
+          type="button"
+          variant="ghost"
+          size="sm"
+          leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+          onClick={onReset}
+          disabled={changedCount === 0}
+          data-testid="options-reset"
+        >
           {t("studio.reset")}
         </AppButton>
         <AppButton type="button" size="sm" onClick={() => setOpen(false)} data-testid="options-done">
@@ -103,7 +115,13 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>{trigger}</PopoverTrigger>
-      <PopoverContent align="end" sideOffset={8} collisionPadding={12} className={cn("max-h-[min(70dvh,560px)] w-[min(92vw,420px)] overflow-y-auto p-4")} data-testid="options-popover">
+      <PopoverContent
+        align="end"
+        sideOffset={8}
+        collisionPadding={12}
+        className={cn("max-h-[min(70dvh,560px)] w-[min(92vw,420px)] overflow-y-auto p-4")}
+        data-testid="options-popover"
+      >
         {body}
       </PopoverContent>
     </Popover>

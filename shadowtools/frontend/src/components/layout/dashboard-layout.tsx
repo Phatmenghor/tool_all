@@ -11,11 +11,7 @@ import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { AdminNavbar } from "./admin-navbar";
 import { useIsMobile } from "@/redux/store/use-mobile";
 
-export default function DashboardLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -47,13 +43,11 @@ export default function DashboardLayout({
         ref={contentRef}
         className={cn(
           "dashboard-content flex min-w-0 flex-1 flex-col transition-all duration-300",
-          isMobile ? "w-full" : collapsed ? "ml-16" : "ml-60"
+          isMobile ? "w-full" : collapsed ? "ml-16" : "ml-60",
         )}
       >
         <AdminNavbar onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
-        <main className="dashboard-main w-full min-w-0 max-w-full flex-1 overflow-x-hidden p-4 sm:p-6">
-          {children}
-        </main>
+        <main className="dashboard-main w-full min-w-0 max-w-full flex-1 overflow-x-hidden p-4 sm:p-6">{children}</main>
       </div>
 
       {showScrollTop && (

@@ -9,14 +9,30 @@ export const MAX_DATES = 500;
 export const MAX_HOLIDAYS = 200;
 export const MAX_ZONES = 24;
 export const WEEKDAYS = [...WD];
-export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
 export const isoYmd = (d: Ymd) => `${pad(d.y, 4)}-${pad(d.m)}-${pad(d.d)}`;
 
 export function zonesIn(raw: string, label: string, lo = 1, hi = MAX_ZONES): [string, Zone][] {
-  const parts = (raw ?? "").split(/[\n;,]+/).map((p) => p.trim()).filter(Boolean);
+  const parts = (raw ?? "")
+    .split(/[\n;,]+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
   if (parts.length < lo) throw new ClientToolError("MISSING_OPTION", `Please enter at least ${lo} ${label}.`);
   if (parts.length > hi) throw new ClientToolError("INVALID_RANGE", `Please enter at most ${hi} ${label}.`);
   return parts.map((p) => tzIn(p));
@@ -24,7 +40,8 @@ export function zonesIn(raw: string, label: string, lo = 1, hi = MAX_ZONES): [st
 
 export function parseDate(s: string, label = "the date"): Ymd {
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec((s ?? "").trim());
-  if (!m) throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
+  if (!m)
+    throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
   if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", `The year in ${label} must be between 1 and 9999.`);
   if (!isValidYmd(y, mo, d)) throw new ClientToolError("INVALID_DATE", `${cap(label)} '${s.trim()}' is not a real calendar date.`);
@@ -57,12 +74,21 @@ export function parseDt(s: string, label = "the date and time", defaultTime: Tim
   return naiveOf(d, ...parseTime(parts[1], label));
 }
 
-export function intOpt(o: Options, name: string, label: string, def: number | null, lo: number, hi: number, required = false): number | null {
+export function intOpt(
+  o: Options,
+  name: string,
+  label: string,
+  def: number | null,
+  lo: number,
+  hi: number,
+  required = false,
+): number | null {
   const d = dec(o, name, { label, def, required, integer: true, lo, hi });
   return d === null ? null : d.toNumber();
 }
 
-export const yearIn = (o: Options, name = "year", label = "the year", def: number | null = null) => intOpt(o, name, label, def, 1, 9999, true) as number;
+export const yearIn = (o: Options, name = "year", label = "the year", def: number | null = null) =>
+  intOpt(o, name, label, def, 1, 9999, true) as number;
 
 export function addMonths(d: Ymd, n: number): Ymd {
   const t = d.y * 12 + d.m - 1 + n;
@@ -73,7 +99,9 @@ export function addMonths(d: Ymd, n: number): Ymd {
 }
 
 export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ymd[] {
-  const lines = splitLines(raw ?? "").map((l) => l.trim()).filter(Boolean);
+  const lines = splitLines(raw ?? "")
+    .map((l) => l.trim())
+    .filter(Boolean);
   if (lines.length > hi) throw new ClientToolError("INVALID_RANGE", `Please enter at most ${hi} ${label} dates.`);
   const out = new Map<number, Ymd>();
   lines.forEach((ln, i) => {

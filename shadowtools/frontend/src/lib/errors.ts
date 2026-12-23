@@ -27,7 +27,8 @@ export const NETWORK_MESSAGE = "We can't reach the server right now. Please chec
 export const GENERIC_MESSAGE = "Something went wrong. Please try again.";
 
 /** Technical wording that should never reach a person. */
-const TECHNICAL = /(exception|stack|null pointer|sql|hibernate|jdbc|undefined|nullpointer|status code \d+|axioserror|unexpected token|cannot read)/i;
+const TECHNICAL =
+  /(exception|stack|null pointer|sql|hibernate|jdbc|undefined|nullpointer|status code \d+|axioserror|unexpected token|cannot read)/i;
 
 export function getErrorMessage(error: unknown, fallback?: string): string {
   const e = (error ?? {}) as ErrorLike;

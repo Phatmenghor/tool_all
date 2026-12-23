@@ -13,12 +13,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-  DEFAULT_EXPORT_FORMATS,
-  type ExportFormat,
-  exportResultFile,
-  getExtension,
-} from "@/lib/export-result";
+import { DEFAULT_EXPORT_FORMATS, type ExportFormat, exportResultFile, getExtension } from "@/lib/export-result";
 import { cn } from "@/lib/utils";
 
 export type { ExportFormat };
@@ -114,19 +109,21 @@ export function AppDownloadMenu({
           rightIcon={<ChevronDown className="h-3 w-3 opacity-70" />}
           className={cn(iconOnlyMobile && "gap-0.5 sm:gap-1.5", className)}
         >
-          {iconOnlyMobile ? <span className="sr-only sm:not-sr-only">{savedFormat ? t("download.saved") : buttonLabel}</span> : (savedFormat ? t("download.saved") : buttonLabel)}
+          {iconOnlyMobile ? (
+            <span className="sr-only sm:not-sr-only">{savedFormat ? t("download.saved") : buttonLabel}</span>
+          ) : savedFormat ? (
+            t("download.saved")
+          ) : (
+            buttonLabel
+          )}
         </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="z-[10000] min-w-44">
-        <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">
-          {t("download.downloadAs")}
-        </DropdownMenuLabel>
+        <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">{t("download.downloadAs")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {effectiveFormats.map((fmt) => {
           const isOrig = fmt === "original";
-          const meta = isOrig
-            ? { label: t("download.original"), ext: origExt ? `.${origExt}` : "", icon: FileCode }
-            : FORMAT_META[fmt];
+          const meta = isOrig ? { label: t("download.original"), ext: origExt ? `.${origExt}` : "", icon: FileCode } : FORMAT_META[fmt];
           const Icon = meta.icon;
           return (
             <DropdownMenuItem
@@ -140,9 +137,7 @@ export function AppDownloadMenu({
                 <span>{isOrig ? meta.label : t((meta as { labelKey: string }).labelKey)}</span>
               </span>
               {meta.ext && (
-                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
-                  {meta.ext}
-                </span>
+                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">{meta.ext}</span>
               )}
             </DropdownMenuItem>
           );

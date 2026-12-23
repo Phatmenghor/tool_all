@@ -57,7 +57,11 @@ describe("GuideCollapsible", () => {
 
 describe("GuideCollapsible default state", () => {
   it("honours defaultOpen", () => {
-    render(<GuideCollapsible title="Open one" defaultOpen>Body</GuideCollapsible>);
+    render(
+      <GuideCollapsible title="Open one" defaultOpen>
+        Body
+      </GuideCollapsible>,
+    );
     expect(screen.getByRole("button", { name: /Open one/ })).toHaveAttribute("aria-expanded", "true");
     expect(screen.getByText("Body").closest("[role=region]")).not.toHaveAttribute("inert");
   });
@@ -68,14 +72,46 @@ const sec = (o: Partial<import("@/components/site/tool-details-section").ToolSec
 
 const db = {
   sections: [
-    sec({ id: "1", sectionKey: "how_to_use", sectionType: "STEPS", sortOrder: 1, titleEn: "How to use", titleKh: "របៀបប្រើ", bodyHtmlEn: "<ol><li>Upload</li><li>Convert</li></ol>", bodyHtmlKh: "<ol><li>ផ្ទុកឡើង</li></ol>" }),
-    sec({ id: "2", sectionKey: "about", sortOrder: 2, titleEn: "About PDF to Word", titleKh: "អំពី", bodyHtmlEn: "<p>About body EN</p>", bodyHtmlKh: "<p>About body KH</p>" }),
+    sec({
+      id: "1",
+      sectionKey: "how_to_use",
+      sectionType: "STEPS",
+      sortOrder: 1,
+      titleEn: "How to use",
+      titleKh: "របៀបប្រើ",
+      bodyHtmlEn: "<ol><li>Upload</li><li>Convert</li></ol>",
+      bodyHtmlKh: "<ol><li>ផ្ទុកឡើង</li></ol>",
+    }),
+    sec({
+      id: "2",
+      sectionKey: "about",
+      sortOrder: 2,
+      titleEn: "About PDF to Word",
+      titleKh: "អំពី",
+      bodyHtmlEn: "<p>About body EN</p>",
+      bodyHtmlKh: "<p>About body KH</p>",
+    }),
     sec({ id: "3", sectionKey: "tips", sortOrder: 3, titleEn: "Editor tip", bodyHtmlEn: "<p>Hand written tip</p>", bodyHtmlKh: null }),
     sec({ id: "4", sectionKey: "hidden", sortOrder: 4, titleEn: "Secret section", bodyHtmlEn: "<p>x</p>", visible: false }),
-    sec({ id: "5", sectionKey: "privacy", sectionType: "PRIVACY", sortOrder: 5, titleEn: "Privacy", bodyHtmlEn: "<p>Private EN</p>", bodyHtmlKh: "<p>Private KH</p>" }),
+    sec({
+      id: "5",
+      sectionKey: "privacy",
+      sectionType: "PRIVACY",
+      sortOrder: 5,
+      titleEn: "Privacy",
+      bodyHtmlEn: "<p>Private EN</p>",
+      bodyHtmlKh: "<p>Private KH</p>",
+    }),
   ],
   faqs: [
-    { id: "f1", sortOrder: 1, questionEn: "Custom question?", questionKh: "សំណួរ?", answerHtmlEn: "<p>Custom answer</p>", answerHtmlKh: "<p>ចម្លើយ</p>" },
+    {
+      id: "f1",
+      sortOrder: 1,
+      questionEn: "Custom question?",
+      questionKh: "សំណួរ?",
+      answerHtmlEn: "<p>Custom answer</p>",
+      answerHtmlKh: "<p>ចម្លើយ</p>",
+    },
     { id: "f2", sortOrder: 2, questionEn: "English only?", questionKh: null, answerHtmlEn: "<p>EN answer</p>", answerHtmlKh: null },
     { id: "f3", sortOrder: 3, questionEn: "Inactive question", answerHtmlEn: "<p>no</p>", active: false },
   ],
@@ -111,7 +147,9 @@ describe("ToolDetailsSection (100% database driven)", () => {
   });
 
   it("renders nothing when the database has no content and the tool has no formats", () => {
-    const { container } = render(<ToolDetailsSection locale="en" definition={{ files: null, options: [] }} content={{ sections: [], faqs: [] }} />);
+    const { container } = render(
+      <ToolDetailsSection locale="en" definition={{ files: null, options: [] }} content={{ sections: [], faqs: [] }} />,
+    );
     expect(container).toBeEmptyDOMElement();
   });
 });
@@ -133,14 +171,19 @@ describe("ScrollToTop", () => {
     render(<ScrollToTop />);
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "instant" });
     const first = scrollTo.mock.calls.length;
-    act(() => { vi.advanceTimersByTime(700); });
+    act(() => {
+      vi.advanceTimersByTime(700);
+    });
     expect(scrollTo.mock.calls.length).toBeGreaterThan(first);
   });
 
   it("stops re-checking once the user interacts", () => {
     render(<ScrollToTop />);
     const afterMount = scrollTo.mock.calls.length;
-    act(() => { window.dispatchEvent(new Event("pointerdown")); vi.advanceTimersByTime(700); });
+    act(() => {
+      window.dispatchEvent(new Event("pointerdown"));
+      vi.advanceTimersByTime(700);
+    });
     expect(scrollTo.mock.calls.length).toBe(afterMount);
   });
 

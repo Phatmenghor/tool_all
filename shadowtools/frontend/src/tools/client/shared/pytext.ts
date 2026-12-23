@@ -51,7 +51,8 @@ export function pyRstrip(s: string, chars: string): string {
 }
 
 /** Python `str.casefold()` (full case folding for the common special cases). */
-export const casefold = (s: string) => s.toLowerCase().replace(/ß/g, "ss").replace(/ς/g, "σ").replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ẞ/g, "ss");
+export const casefold = (s: string) =>
+  s.toLowerCase().replace(/ß/g, "ss").replace(/ς/g, "σ").replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ẞ/g, "ss");
 
 /** Python `str.isalpha()` per character / `str.isdigit()` per character. */
 export const isAlphaCh = (ch: string) => /^\p{L}$/u.test(ch);
@@ -64,10 +65,17 @@ export function graphemes(s: string): string[] {
   for (const ch of s) {
     const cp = ch.codePointAt(0)!;
     const last = out[out.length - 1];
-    const attach = out.length > 0 && (
-      cat(ch, "Mn") || cat(ch, "Me") || cat(ch, "Mc") || ch === "‍" || ch === "︎" || ch === "️" || joinNext || (cp >= 0x1f3fb && cp <= 0x1f3ff)
-      || (cp >= 0x1f1e6 && cp <= 0x1f1ff && cpLen(last) === 1 && last.codePointAt(0)! >= 0x1f1e6 && last.codePointAt(0)! <= 0x1f1ff)
-    );
+    const attach =
+      out.length > 0 &&
+      (cat(ch, "Mn") ||
+        cat(ch, "Me") ||
+        cat(ch, "Mc") ||
+        ch === "‍" ||
+        ch === "︎" ||
+        ch === "️" ||
+        joinNext ||
+        (cp >= 0x1f3fb && cp <= 0x1f3ff) ||
+        (cp >= 0x1f1e6 && cp <= 0x1f1ff && cpLen(last) === 1 && last.codePointAt(0)! >= 0x1f1e6 && last.codePointAt(0)! <= 0x1f1ff));
     if (attach) out[out.length - 1] += ch;
     else out.push(ch);
     joinNext = ch === "‍" || ch === "្";
@@ -193,7 +201,10 @@ export function csvRead(text: string, delimiter = ",", quotechar = '"'): string[
           state = "SR";
           return true;
         }
-        throw new ClientToolError("INVALID_INPUT", "The text cannot be read as columns: new-line character seen in unquoted field - do you need to open the file with newline=''?.");
+        throw new ClientToolError(
+          "INVALID_INPUT",
+          "The text cannot be read as columns: new-line character seen in unquoted field - do you need to open the file with newline=''?.",
+        );
     }
     return false;
   };
@@ -215,7 +226,12 @@ export function csvRead(text: string, delimiter = ",", quotechar = '"'): string[
 export function csvRow(fields: unknown[], delimiter = ",", lineterminator = "\r\n"): string {
   const one = (v: unknown) => {
     const s = v === null || v === undefined ? "" : String(v);
-    const needs = s.includes(delimiter) || s.includes('"') || s.includes("\n") || s.includes("\r") || [...lineterminator].some((c) => c && s.includes(c));
+    const needs =
+      s.includes(delimiter) ||
+      s.includes('"') ||
+      s.includes("\n") ||
+      s.includes("\r") ||
+      [...lineterminator].some((c) => c && s.includes(c));
     return needs ? `"${s.replace(/"/g, '""')}"` : s;
   };
   if (fields.length === 1 && (fields[0] === "" || fields[0] === null || fields[0] === undefined)) return '""';
@@ -226,7 +242,10 @@ export function csvRow(fields: unknown[], delimiter = ",", lineterminator = "\r\
 const W = "\\p{L}\\p{N}_";
 
 /** Translate a Python `re` / `regex` pattern into a JS RegExp (Unicode word classes, named groups, inline flags, \A \Z $). */
-export function pyRegex(pattern: string, opts: { ignoreCase?: boolean; multiline?: boolean; dotall?: boolean; global?: boolean } = {}): RegExp {
+export function pyRegex(
+  pattern: string,
+  opts: { ignoreCase?: boolean; multiline?: boolean; dotall?: boolean; global?: boolean } = {},
+): RegExp {
   let p = pattern;
   const flags = new Set<string>(["u"]);
   if (opts.global !== false) flags.add("g");

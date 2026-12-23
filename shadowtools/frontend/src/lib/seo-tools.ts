@@ -5,15 +5,28 @@ export type SeoGroup = "generate" | "audit";
 
 export const SEO_GROUPS: Record<SeoGroup, readonly string[]> = {
   generate: [
-    "xml-sitemap-generator", "robots-txt-generator", "open-graph-twitter-card-generator",
-    "json-ld-schema-generator", "canonical-hreflang-tag-generator", "redirect-rules-generator",
-    "utm-campaign-url-builder", "security-txt-generator", "ads-txt-app-ads-generator",
-    "manifest-webmanifest-generator", "rss-atom-feed-generator",
+    "xml-sitemap-generator",
+    "robots-txt-generator",
+    "open-graph-twitter-card-generator",
+    "json-ld-schema-generator",
+    "canonical-hreflang-tag-generator",
+    "redirect-rules-generator",
+    "utm-campaign-url-builder",
+    "security-txt-generator",
+    "ads-txt-app-ads-generator",
+    "manifest-webmanifest-generator",
+    "rss-atom-feed-generator",
   ],
   audit: [
-    "xml-sitemap-validator", "robots-txt-path-tester", "serp-snippet-pixel-previewer",
-    "keyword-density-ngram-analyzer", "html-heading-structure-auditor", "html-link-extractor-auditor",
-    "html-image-alt-auditor", "http-security-headers-checker", "cookie-set-cookie-parser",
+    "xml-sitemap-validator",
+    "robots-txt-path-tester",
+    "serp-snippet-pixel-previewer",
+    "keyword-density-ngram-analyzer",
+    "html-heading-structure-auditor",
+    "html-link-extractor-auditor",
+    "html-image-alt-auditor",
+    "http-security-headers-checker",
+    "cookie-set-cookie-parser",
   ],
 };
 

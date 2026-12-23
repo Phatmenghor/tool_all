@@ -3,7 +3,21 @@ import { ClientToolError, choice, optBool, optStr, type Options, type ReportData
 import { addDays, dayOfYear, diffDays, isLeap, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { pyRound, totalSeconds } from "../shared/py";
 import { UTC, addSeconds, localize, naiveOf, nowUtc, offStr, stamp, stampNaive, toZone, tzIn, wall, ymdOf, type Aware } from "../shared/tz";
-import { MAX_DATES, MONTHS, WEEKDAYS, addMonths, dateLines, fromIsoCalendar, intOpt, isoCalendar, isoWeekLabel, isoYmd, parseDate, parseDt, yearIn } from "./common";
+import {
+  MAX_DATES,
+  MONTHS,
+  WEEKDAYS,
+  addMonths,
+  dateLines,
+  fromIsoCalendar,
+  intOpt,
+  isoCalendar,
+  isoWeekLabel,
+  isoYmd,
+  parseDate,
+  parseDt,
+  yearIn,
+} from "./common";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const MAX_SPAN_DAYS = 36600;
@@ -27,7 +41,8 @@ export function addSubtractTimeCalculator(o: Options): ReportData {
     const a = localize(w, ztz)[0];
     r = toZone({ ...toZone(a, UTC), epoch: a.epoch + sign * (v.hours * 3600 + v.minutes * 60 + v.seconds) }, ztz);
   } catch (e) {
-    if (e instanceof ClientToolError && e.code === "INVALID_DATE") throw E("INVALID_DATE", "The result is outside the supported years (1 to 9999).");
+    if (e instanceof ClientToolError && e.code === "INVALID_DATE")
+      throw E("INVALID_DATE", "The result is outside the supported years (1 to 9999).");
     throw e;
   }
   const rw = wall(r);
@@ -61,13 +76,19 @@ export function workingDaysCalculator(o: Options): ReportData {
     while (left) {
       walked += 1;
       const next = keyOf(cur) + step;
-      if (walked > MAX_SPAN_DAYS * 2 || next < 1 || next > 3652059) throw E("INVALID_RANGE", "That many working days goes too far; please use a smaller number.");
+      if (walked > MAX_SPAN_DAYS * 2 || next < 1 || next > 3652059)
+        throw E("INVALID_RANGE", "That many working days goes too far; please use a smaller number.");
       cur = addDays(cur, step);
       if (!isOff(cur)) left -= 1;
     }
     return {
-      answer: `${isoYmd(cur)} (${wd(cur)})`, startDate: isoYmd(start), workingDaysAdded: add, resultDate: isoYmd(cur), resultWeekday: wd(cur),
-      calendarDaysBetween: Math.abs(diffDays(cur, start)), holidaysUsed: hol.size,
+      answer: `${isoYmd(cur)} (${wd(cur)})`,
+      startDate: isoYmd(start),
+      workingDaysAdded: add,
+      resultDate: isoYmd(cur),
+      resultWeekday: wd(cur),
+      calendarDaysBetween: Math.abs(diffDays(cur, start)),
+      holidaysUsed: hol.size,
     };
   }
   const end = parseDate(optStr(o, "endDate", "") ?? "", "the end date");
@@ -80,8 +101,15 @@ export function workingDaysCalculator(o: Options): ReportData {
   const holN = days.filter((d) => hol.has(keyOf(d)) && !wk.includes(weekday(d))).length;
   const work = days.filter((d) => !isOff(d)).length;
   return {
-    answer: `${work} working days`, startDate: isoYmd(start), endDate: isoYmd(end), workingDays: work, calendarDays: days.length, weekendDays: weekendN,
-    holidaysOnWorkdays: holN, holidaysEntered: hol.size, weeks: wk.length < 7 ? pyRound(work / (7 - wk.length), 1) : 0,
+    answer: `${work} working days`,
+    startDate: isoYmd(start),
+    endDate: isoYmd(end),
+    workingDays: work,
+    calendarDays: days.length,
+    weekendDays: weekendN,
+    holidaysOnWorkdays: holN,
+    holidaysEntered: hol.size,
+    weeks: wk.length < 7 ? pyRound(work / (7 - wk.length), 1) : 0,
   };
 }
 
@@ -100,8 +128,19 @@ export function countdownTargetCalculator(o: Options): ReportData {
   const [minutes, seconds] = [Math.floor(rem / 60), rem % 60];
   return {
     answer: `${days} days, ${hours} hours, ${minutes} minutes ` + (past ? "since the target" : "to go"),
-    target: stamp(target), zone: zname, now: stamp(now), alreadyPassed: past, days, hours, minutes, seconds,
-    totalHours: Math.floor(s / 3600), totalMinutes: Math.floor(s / 60), totalSeconds: s, weeks: pyRound(s / 604800, 2), targetWeekday: wd(ymdOf(wall(target))),
+    target: stamp(target),
+    zone: zname,
+    now: stamp(now),
+    alreadyPassed: past,
+    days,
+    hours,
+    minutes,
+    seconds,
+    totalHours: Math.floor(s / 3600),
+    totalMinutes: Math.floor(s / 60),
+    totalSeconds: s,
+    weeks: pyRound(s / 604800, 2),
+    targetWeekday: wd(ymdOf(wall(target))),
   };
 }
 
@@ -147,10 +186,23 @@ export function recurringDatesGenerator(o: Options): ReportData {
   for (const [i, d] of series.entries()) {
     if (end && diffDays(d, end) > 0) break;
     const e = shift(d, rule);
-    rows.push({ no: i + 1, date: isoYmd(e), weekday: wd(e), week: isoWeekLabel(e), ...(keyOf(e) !== keyOf(d) ? { movedFrom: isoYmd(d) } : {}) });
+    rows.push({
+      no: i + 1,
+      date: isoYmd(e),
+      weekday: wd(e),
+      week: isoWeekLabel(e),
+      ...(keyOf(e) !== keyOf(d) ? { movedFrom: isoYmd(d) } : {}),
+    });
   }
   if (!rows.length) throw E("INVALID_RANGE", "No dates fall before the end date.");
-  return { answer: `${rows.length} dates, from ${rows[0].date} to ${rows[rows.length - 1].date}`, frequency: freq, total: rows.length, firstDate: rows[0].date, lastDate: rows[rows.length - 1].date, dates: rows };
+  return {
+    answer: `${rows.length} dates, from ${rows[0].date} to ${rows[rows.length - 1].date}`,
+    frequency: freq,
+    total: rows.length,
+    firstDate: rows[0].date,
+    lastDate: rows[rows.length - 1].date,
+    dates: rows,
+  };
 }
 
 function semi(first: Ymd, n: number): Ymd[] {
@@ -188,14 +240,23 @@ export function payPeriodScheduleGenerator(o: Options): ReportData {
     const end = addDays(base[i], -lag);
     const begin = addDays(base[i - 1], -lag + 1);
     rows.push({
-      period: i, periodStart: isoYmd(begin), periodEnd: isoYmd(end), payDate: isoYmd(pay), weekday: wd(pay),
+      period: i,
+      periodStart: isoYmd(begin),
+      periodEnd: isoYmd(end),
+      payDate: isoYmd(pay),
+      weekday: wd(pay),
       ...(keyOf(pay) !== keyOf(base[i]) ? { movedFrom: isoYmd(base[i]) } : {}),
     });
   }
   const perYear = { weekly: 52, biweekly: 26, "semi-monthly": 24, monthly: 12 }[freq];
   return {
-    answer: `${rows.length} pay dates, ${rows[0].payDate} to ${rows[rows.length - 1].payDate}`, frequency: freq, payDatesPerYear: perYear, total: rows.length,
-    firstPayDate: rows[0].payDate, lastPayDate: rows[rows.length - 1].payDate, schedule: rows,
+    answer: `${rows.length} pay dates, ${rows[0].payDate} to ${rows[rows.length - 1].payDate}`,
+    frequency: freq,
+    payDatesPerYear: perYear,
+    total: rows.length,
+    firstPayDate: rows[0].payDate,
+    lastPayDate: rows[rows.length - 1].payDate,
+    schedule: rows,
   };
 }
 
@@ -208,7 +269,14 @@ export function weekNumberCalculator(o: Options): ReportData {
     const mon = fromIsoCalendar(year, wn, 1);
     if (!mon) throw E("INVALID_RANGE", `Year ${year} does not have an ISO week ${wn}.`);
     const sun = addDays(mon, 6);
-    return { answer: `Week ${wn} of ${year} runs ${isoYmd(mon)} to ${isoYmd(sun)}`, isoYear: year, isoWeek: wn, weekStarts: isoYmd(mon), weekEnds: isoYmd(sun), startsOn: "Monday" };
+    return {
+      answer: `Week ${wn} of ${year} runs ${isoYmd(mon)} to ${isoYmd(sun)}`,
+      isoYear: year,
+      isoWeek: wn,
+      weekStarts: isoYmd(mon),
+      weekEnds: isoYmd(sun),
+      startsOn: "Monday",
+    };
   }
   const d = parseDate(raw, "the date");
   const [iy, iw, idow] = isoCalendar(d);
@@ -217,9 +285,19 @@ export function weekNumberCalculator(o: Options): ReportData {
   const us = Math.floor((dayOfYear(d) + ((weekday(jan1) + 1) % 7) - 1) / 7) + 1;
   const total = isLeap(d.y) ? 366 : 365;
   return {
-    answer: `Week ${iw} of ${iy} (ISO)`, date: isoYmd(d), weekday: wd(d), isoWeek: iw, isoYear: iy, isoLabel: `${iy}-W${pad(iw)}-${idow}`, usWeek: us,
-    weeksInIsoYear: isoCalendar({ y: iy, m: 12, d: 28 })[1], dayOfYear: dayOfYear(d), daysLeftInYear: total - dayOfYear(d),
-    weekStarts: isoYmd(mon), weekEnds: isoYmd(addDays(mon, 6)), quarter: Math.floor((d.m - 1) / 3) + 1,
+    answer: `Week ${iw} of ${iy} (ISO)`,
+    date: isoYmd(d),
+    weekday: wd(d),
+    isoWeek: iw,
+    isoYear: iy,
+    isoLabel: `${iy}-W${pad(iw)}-${idow}`,
+    usWeek: us,
+    weeksInIsoYear: isoCalendar({ y: iy, m: 12, d: 28 })[1],
+    dayOfYear: dayOfYear(d),
+    daysLeftInYear: total - dayOfYear(d),
+    weekStarts: isoYmd(mon),
+    weekEnds: isoYmd(addDays(mon, 6)),
+    quarter: Math.floor((d.m - 1) / 3) + 1,
   };
 }
 
@@ -242,14 +320,29 @@ export function quarterFiscalYearCalculator(o: Options): ReportData {
     } catch {
       em = { y: 9999, m: 12, d: 31 };
     }
-    rows.push({ fiscalQuarter: `Q${q + 1}`, starts: isoYmd(sm), ends: isoYmd(em), months: `${MONTHS[sm.m - 1].slice(0, 3)}-${MONTHS[em.m - 1].slice(0, 3)}` });
+    rows.push({
+      fiscalQuarter: `Q${q + 1}`,
+      starts: isoYmd(sm),
+      ends: isoYmd(em),
+      months: `${MONTHS[sm.m - 1].slice(0, 3)}-${MONTHS[em.m - 1].slice(0, 3)}`,
+    });
     if (diffDays(d, sm) >= 0 && diffDays(em, d) >= 0) cur = [sm, em];
   }
   const [csm, cem] = cur ?? [d, d];
   return {
-    answer: `FY${fy} Q${fq}`, date: isoYmd(d), fiscalYear: fy, fiscalQuarter: fq, fiscalYearStarts: rows[0].starts, fiscalYearEnds: rows[3].ends,
-    calendarQuarter: Math.floor((d.m - 1) / 3) + 1, calendarYear: d.y, quarterStarts: isoYmd(csm), quarterEnds: isoYmd(cem),
-    daysIntoQuarter: diffDays(d, csm) + 1, daysLeftInQuarter: diffDays(cem, d), quarters: rows,
+    answer: `FY${fy} Q${fq}`,
+    date: isoYmd(d),
+    fiscalYear: fy,
+    fiscalQuarter: fq,
+    fiscalYearStarts: rows[0].starts,
+    fiscalYearEnds: rows[3].ends,
+    calendarQuarter: Math.floor((d.m - 1) / 3) + 1,
+    calendarYear: d.y,
+    quarterStarts: isoYmd(csm),
+    quarterEnds: isoYmd(cem),
+    daysIntoQuarter: diffDays(d, csm) + 1,
+    daysLeftInQuarter: diffDays(cem, d),
+    quarters: rows,
   };
 }
 

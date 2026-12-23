@@ -21,7 +21,7 @@ describe("ChartCard", () => {
     render(
       <ChartCard title="Jobs" table={{ columns: ["Day", "Jobs"], rows: [["Dec 1", 3]] }}>
         <div>the chart</div>
-      </ChartCard>
+      </ChartCard>,
     );
     expect(screen.getByText("the chart")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Show as table/ }));
@@ -39,7 +39,14 @@ describe("BarList and SegmentedBar", () => {
     expect(screen.getByText("12")).toBeInTheDocument();
   });
   it("labels each segment with its count and share", () => {
-    render(<SegmentedBar segments={[{ key: "a", label: "Live", value: 3, color: "red" }, { key: "b", label: "Planned", value: 1, color: "blue" }]} />);
+    render(
+      <SegmentedBar
+        segments={[
+          { key: "a", label: "Live", value: 3, color: "red" },
+          { key: "b", label: "Planned", value: 1, color: "blue" },
+        ]}
+      />,
+    );
     expect(screen.getByText("Live")).toBeInTheDocument();
     expect(screen.getByText("75%")).toBeInTheDocument();
     expect(screen.getByRole("img")).toHaveAttribute("aria-label", "Live 3, Planned 1");

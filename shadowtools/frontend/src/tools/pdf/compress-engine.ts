@@ -15,7 +15,8 @@ export const COMPRESS_LEVELS: Record<CompressLevel, { maxSide: number; quality: 
   strong: { maxSide: 1100, quality: 0.55 },
 };
 
-const formatBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+const formatBytes = (n: number) =>
+  n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
 
 type Obj = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 
@@ -43,12 +44,21 @@ function isRgb(dict: Obj): boolean {
   return false;
 }
 
-const canRecode = () => typeof createImageBitmap === "function" && (typeof OffscreenCanvas !== "undefined" || typeof document !== "undefined");
+const canRecode = () =>
+  typeof createImageBitmap === "function" && (typeof OffscreenCanvas !== "undefined" || typeof document !== "undefined");
 
 type Drawn = { data: Uint8Array; width: number; height: number };
 
 /** Draws a source onto a (possibly smaller) canvas and returns it as a JPEG. */
-async function toJpeg(src: { width: number; height: number; draw: (ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number) => void }, maxSide: number, quality: number): Promise<Drawn | null> {
+async function toJpeg(
+  src: {
+    width: number;
+    height: number;
+    draw: (ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D, w: number, h: number) => void;
+  },
+  maxSide: number,
+  quality: number,
+): Promise<Drawn | null> {
   const scale = Math.min(1, maxSide / Math.max(src.width, src.height));
   const w = Math.max(1, Math.round(src.width * scale));
   const h = Math.max(1, Math.round(src.height * scale));
@@ -63,7 +73,8 @@ async function toJpeg(src: { width: number; height: number; draw: (ctx: CanvasRe
     blob = await c.convertToBlob({ type: "image/jpeg", quality });
   } else {
     const c = document.createElement("canvas");
-    c.width = w; c.height = h;
+    c.width = w;
+    c.height = h;
     const ctx = c.getContext("2d");
     if (!ctx) return null;
     ctx.fillStyle = "#fff";
@@ -89,7 +100,10 @@ async function recodeJpeg(bytes: Uint8Array, maxSide: number, quality: number): 
 async function recodeRawRgb(raw: Uint8Array, width: number, height: number, maxSide: number, quality: number): Promise<Drawn | null> {
   const rgba = new Uint8ClampedArray(width * height * 4);
   for (let i = 0, j = 0; i < width * height; i++, j += 3) {
-    rgba[i * 4] = raw[j]; rgba[i * 4 + 1] = raw[j + 1]; rgba[i * 4 + 2] = raw[j + 2]; rgba[i * 4 + 3] = 255;
+    rgba[i * 4] = raw[j];
+    rgba[i * 4 + 1] = raw[j + 1];
+    rgba[i * 4 + 2] = raw[j + 2];
+    rgba[i * 4 + 3] = 255;
   }
   const bmp = await createImageBitmap(new ImageData(rgba, width, height));
   try {
@@ -180,10 +194,20 @@ export async function compressPdf(
   const base = stemOf(file.name);
 
   if (saved.byteLength >= before) {
-    return { filename: `${base}.pdf`, blob: pdfBlob(new Uint8Array(await file.arrayBuffer())), pageCount, summary: "Already well optimised, so the original was kept" };
+    return {
+      filename: `${base}.pdf`,
+      blob: pdfBlob(new Uint8Array(await file.arrayBuffer())),
+      pageCount,
+      summary: "Already well optimised, so the original was kept",
+    };
   }
   const pct = Math.round((100 * (before - saved.byteLength)) / before);
-  const imgs = recoded > 0 ? ` · ${recoded} image${recoded === 1 ? "" : "s"} recompressed` : flated > 0 ? ` · ${flated} stream${flated === 1 ? "" : "s"} packed` : "";
+  const imgs =
+    recoded > 0
+      ? ` · ${recoded} image${recoded === 1 ? "" : "s"} recompressed`
+      : flated > 0
+        ? ` · ${flated} stream${flated === 1 ? "" : "s"} packed`
+        : "";
   return {
     filename: `${base}_compressed.pdf`,
     blob: pdfBlob(saved),

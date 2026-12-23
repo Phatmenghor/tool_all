@@ -7,7 +7,11 @@ export class SequenceMatcher {
   private matchingBlocks: [number, number, number][] | null = null;
   private opcodes: Opcode[] | null = null;
 
-  constructor(private a: string[], private b: string[], private autojunk = true) {
+  constructor(
+    private a: string[],
+    private b: string[],
+    private autojunk = true,
+  ) {
     this.chainB();
   }
 

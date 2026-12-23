@@ -4,7 +4,6 @@ import { PagedData } from "@/redux/store/crud-factory";
 export const FEEDBACK_STATUSES = ["PENDING", "APPROVED", "REJECTED", "DONE"] as const;
 export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
 
-
 export interface FeedbackResponseModel {
   id: string;
   toolSlug: string;

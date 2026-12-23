@@ -250,31 +250,26 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
           >
             {url && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={url}
-                alt="Resized preview"
-                draggable={false}
-                className="pointer-events-none block h-full w-full object-fill"
-              />
+              <img src={url} alt="Resized preview" draggable={false} className="pointer-events-none block h-full w-full object-fill" />
             )}
 
             <span
               data-testid="resize-handle-e"
               title="Drag to resize width"
               onPointerDown={begin("e")}
-              className="absolute -right-2 top-1/2 h-5 w-3 -translate-y-1/2 cursor-ew-resize rounded-full border-2 border-white bg-primary shadow touch-none"
+              className="absolute -right-2 top-1/2 h-5 w-3 -translate-y-1/2 cursor-ew-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />
             <span
               data-testid="resize-handle-s"
               title="Drag to resize height"
               onPointerDown={begin("s")}
-              className="absolute -bottom-2 left-1/2 h-3 w-5 -translate-x-1/2 cursor-ns-resize rounded-full border-2 border-white bg-primary shadow touch-none"
+              className="absolute -bottom-2 left-1/2 h-3 w-5 -translate-x-1/2 cursor-ns-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />
             <span
               data-testid="resize-handle-se"
               title="Drag corner to resize"
               onPointerDown={begin("se")}
-              className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-full border-2 border-white bg-primary shadow touch-none"
+              className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />
           </div>
         </div>

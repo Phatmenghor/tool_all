@@ -174,12 +174,7 @@ describe("ImageWatermarkAssist UI under StrictMode", () => {
     // Changing style via the dropdown applies style angle, opacity, colour, and resets offset
     rerender(
       <StrictMode>
-        <ToolAssist
-          slug="watermark-image"
-          files={[f1, f2]}
-          values={{ ...baseValues, style: "stamp-red" }}
-          onChange={onChange}
-        />
+        <ToolAssist slug="watermark-image" files={[f1, f2]} values={{ ...baseValues, style: "stamp-red" }} onChange={onChange} />
       </StrictMode>,
     );
     expect(onChange).toHaveBeenCalledWith(

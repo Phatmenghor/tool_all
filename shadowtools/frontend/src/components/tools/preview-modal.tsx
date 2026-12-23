@@ -61,9 +61,7 @@ export function PreviewModal({
   }, [open, defaultFullscreen]);
 
   const isMobileViewport = () =>
-    typeof window !== "undefined" && typeof window.matchMedia === "function"
-      ? !window.matchMedia("(min-width: 640px)").matches
-      : false;
+    typeof window !== "undefined" && typeof window.matchMedia === "function" ? !window.matchMedia("(min-width: 640px)").matches : false;
 
   const onTouchStart = (e: React.TouchEvent) => {
     if (!isMobileViewport()) return;
@@ -93,20 +91,16 @@ export function PreviewModal({
       <DialogPortal>
         <DialogOverlay className="bg-black/50 backdrop-blur-[2px]" />
         <DialogPrimitive.Content
-          style={
-            dragY > 0
-              ? { transform: `translateY(${dragY}px)`, transition: dragging ? "none" : undefined }
-              : undefined
-          }
+          style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: dragging ? "none" : undefined } : undefined}
           className={cn(
             "fixed z-50 flex flex-col overflow-hidden bg-card text-card-foreground shadow-2xl outline-none duration-300",
             "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             // Mobile: native bottom sheet
             "inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+10px)] rounded-t-[22px] border-t border-border/60",
-            "data-[state=open]:slide-in-from-bottom-full data-[state=closed]:slide-out-to-bottom-full",
+            "data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
             // Desktop: keep centered anchoring constant so Fullscreen smoothly zooms in/out
-            "sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transition-[width,height,max-width,border-radius,border-color,box-shadow] sm:duration-300 sm:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-            "sm:data-[state=open]:zoom-in-95 sm:data-[state=closed]:zoom-out-95",
+            "sm:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transition-[width,height,max-width,border-radius,border-color,box-shadow] sm:duration-300",
+            "sm:data-[state=closed]:zoom-out-95 sm:data-[state=open]:zoom-in-95",
             "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
             "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",
             isFullscreen
@@ -134,9 +128,7 @@ export function PreviewModal({
                   </DialogPrimitive.Title>
                   {badge}
                 </div>
-                <DialogPrimitive.Description
-                  className={cn("truncate text-xs text-muted-foreground", !subtitle && "sr-only")}
-                >
+                <DialogPrimitive.Description className={cn("truncate text-xs text-muted-foreground", !subtitle && "sr-only")}>
                   {subtitle || title}
                 </DialogPrimitive.Description>
               </div>
@@ -174,10 +166,7 @@ export function PreviewModal({
           </div>
 
           <div
-            className={cn(
-              "min-h-0 flex-1 overflow-auto bg-muted/15 p-3 pb-[max(env(safe-area-inset-bottom),12px)] sm:p-5",
-              bodyClassName,
-            )}
+            className={cn("min-h-0 flex-1 overflow-auto bg-muted/15 p-3 pb-[max(env(safe-area-inset-bottom),12px)] sm:p-5", bodyClassName)}
           >
             {children}
           </div>

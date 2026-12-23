@@ -33,33 +33,182 @@ const GREEN = "#15803d";
 
 export const WATERMARK_STYLES: WatermarkStyle[] = [
   { id: "diagonal", label: "Diagonal", group: "Center", kind: "center", rotation: 45, opacity: 0.25, color: GREY },
-  { id: "diagonal-soft", label: "Soft diagonal", group: "Center", kind: "center", rotation: 30, sizeScale: 1.25, opacity: 0.14, color: GREY },
+  {
+    id: "diagonal-soft",
+    label: "Soft diagonal",
+    group: "Center",
+    kind: "center",
+    rotation: 30,
+    sizeScale: 1.25,
+    opacity: 0.14,
+    color: GREY,
+  },
   { id: "horizontal", label: "Horizontal", group: "Center", kind: "center", rotation: 0, opacity: 0.25, color: GREY },
   { id: "big-bold", label: "Big and faint", group: "Center", kind: "center", rotation: 0, sizeScale: 1.7, opacity: 0.1, color: GREY },
   { id: "triple", label: "Three lines", group: "Center", kind: "stack", rotation: 0, stack: 3, sizeScale: 0.8, opacity: 0.18, color: GREY },
-  { id: "triple-diagonal", label: "Three diagonals", group: "Center", kind: "stack", rotation: 35, stack: 3, sizeScale: 0.8, opacity: 0.18, color: GREY },
+  {
+    id: "triple-diagonal",
+    label: "Three diagonals",
+    group: "Center",
+    kind: "stack",
+    rotation: 35,
+    stack: 3,
+    sizeScale: 0.8,
+    opacity: 0.18,
+    color: GREY,
+  },
 
   { id: "tiled", label: "Tiled diagonal", group: "Repeat", kind: "tile", rotation: 45, sizeScale: 0.7, opacity: 0.2, color: GREY },
   { id: "tiled-straight", label: "Tiled straight", group: "Repeat", kind: "tile", rotation: 0, sizeScale: 0.6, opacity: 0.18, color: GREY },
-  { id: "tiled-stagger", label: "Staggered tiles", group: "Repeat", kind: "tile", rotation: 30, stagger: true, sizeScale: 0.6, opacity: 0.2, color: GREY },
+  {
+    id: "tiled-stagger",
+    label: "Staggered tiles",
+    group: "Repeat",
+    kind: "tile",
+    rotation: 30,
+    stagger: true,
+    sizeScale: 0.6,
+    opacity: 0.2,
+    color: GREY,
+  },
   { id: "tiled-dense", label: "Dense tiles", group: "Repeat", kind: "tile", rotation: 45, sizeScale: 0.4, opacity: 0.16, color: GREY },
 
-  { id: "stamp-red", label: "Red stamp", group: "Stamp", kind: "center", rotation: 18, box: true, sizeScale: 0.95, opacity: 0.6, color: RED },
-  { id: "stamp-straight", label: "Straight stamp", group: "Stamp", kind: "center", rotation: 0, box: true, sizeScale: 0.95, opacity: 0.55, color: BLUE },
-  { id: "stamp-green", label: "Approved stamp", group: "Stamp", kind: "center", rotation: 12, box: true, sizeScale: 0.95, opacity: 0.55, color: GREEN },
+  {
+    id: "stamp-red",
+    label: "Red stamp",
+    group: "Stamp",
+    kind: "center",
+    rotation: 18,
+    box: true,
+    sizeScale: 0.95,
+    opacity: 0.6,
+    color: RED,
+  },
+  {
+    id: "stamp-straight",
+    label: "Straight stamp",
+    group: "Stamp",
+    kind: "center",
+    rotation: 0,
+    box: true,
+    sizeScale: 0.95,
+    opacity: 0.55,
+    color: BLUE,
+  },
+  {
+    id: "stamp-green",
+    label: "Approved stamp",
+    group: "Stamp",
+    kind: "center",
+    rotation: 12,
+    box: true,
+    sizeScale: 0.95,
+    opacity: 0.55,
+    color: GREEN,
+  },
 
-  { id: "ribbon", label: "Diagonal ribbon", group: "Band", kind: "center", rotation: 45, band: true, sizeScale: 0.9, opacity: 0.4, color: GREY },
+  {
+    id: "ribbon",
+    label: "Diagonal ribbon",
+    group: "Band",
+    kind: "center",
+    rotation: 45,
+    band: true,
+    sizeScale: 0.9,
+    opacity: 0.4,
+    color: GREY,
+  },
   { id: "banner", label: "Banner", group: "Band", kind: "center", rotation: 0, band: true, sizeScale: 0.9, opacity: 0.4, color: BLUE },
-  { id: "banner-red", label: "Red banner", group: "Band", kind: "center", rotation: 0, band: true, sizeScale: 0.9, opacity: 0.4, color: RED },
+  {
+    id: "banner-red",
+    label: "Red banner",
+    group: "Band",
+    kind: "center",
+    rotation: 0,
+    band: true,
+    sizeScale: 0.9,
+    opacity: 0.4,
+    color: RED,
+  },
 
-  { id: "corner-tl", label: "Top left", group: "Edge", kind: "anchor", anchor: "tl", rotation: 0, sizeScale: 0.4, opacity: 0.5, color: GREY },
-  { id: "corner-tr", label: "Top right", group: "Edge", kind: "anchor", anchor: "tr", rotation: 0, sizeScale: 0.4, opacity: 0.5, color: GREY },
-  { id: "corner-bl", label: "Bottom left", group: "Edge", kind: "anchor", anchor: "bl", rotation: 0, sizeScale: 0.4, opacity: 0.5, color: GREY },
-  { id: "corner-br", label: "Bottom right", group: "Edge", kind: "anchor", anchor: "br", rotation: 0, sizeScale: 0.4, opacity: 0.5, color: GREY },
+  {
+    id: "corner-tl",
+    label: "Top left",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "tl",
+    rotation: 0,
+    sizeScale: 0.4,
+    opacity: 0.5,
+    color: GREY,
+  },
+  {
+    id: "corner-tr",
+    label: "Top right",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "tr",
+    rotation: 0,
+    sizeScale: 0.4,
+    opacity: 0.5,
+    color: GREY,
+  },
+  {
+    id: "corner-bl",
+    label: "Bottom left",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "bl",
+    rotation: 0,
+    sizeScale: 0.4,
+    opacity: 0.5,
+    color: GREY,
+  },
+  {
+    id: "corner-br",
+    label: "Bottom right",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "br",
+    rotation: 0,
+    sizeScale: 0.4,
+    opacity: 0.5,
+    color: GREY,
+  },
   { id: "header", label: "Header", group: "Edge", kind: "anchor", anchor: "top", rotation: 0, sizeScale: 0.5, opacity: 0.5, color: GREY },
-  { id: "footer", label: "Footer", group: "Edge", kind: "anchor", anchor: "bottom", rotation: 0, sizeScale: 0.5, opacity: 0.5, color: GREY },
-  { id: "side-left", label: "Left edge", group: "Edge", kind: "anchor", anchor: "left", rotation: 90, sizeScale: 0.5, opacity: 0.5, color: GREY },
-  { id: "side-right", label: "Right edge", group: "Edge", kind: "anchor", anchor: "right", rotation: -90, sizeScale: 0.5, opacity: 0.5, color: GREY },
+  {
+    id: "footer",
+    label: "Footer",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "bottom",
+    rotation: 0,
+    sizeScale: 0.5,
+    opacity: 0.5,
+    color: GREY,
+  },
+  {
+    id: "side-left",
+    label: "Left edge",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "left",
+    rotation: 90,
+    sizeScale: 0.5,
+    opacity: 0.5,
+    color: GREY,
+  },
+  {
+    id: "side-right",
+    label: "Right edge",
+    group: "Edge",
+    kind: "anchor",
+    anchor: "right",
+    rotation: -90,
+    sizeScale: 0.5,
+    opacity: 0.5,
+    color: GREY,
+  },
 ];
 
 export const DEFAULT_WATERMARK_STYLE = "diagonal";
@@ -94,7 +243,18 @@ export const WATERMARK_FONT_OPTIONS: { value: WatermarkFont; label: string }[] =
 
 export type OverlayOp =
   | { type: "text"; text: string; x: number; y: number; size: number; rot: number; color: string; opacity: number; font: WatermarkFont }
-  | { type: "rect"; x: number; y: number; w: number; h: number; rot: number; color: string; opacity: number; fill: boolean; border: number };
+  | {
+      type: "rect";
+      x: number;
+      y: number;
+      w: number;
+      h: number;
+      rot: number;
+      color: string;
+      opacity: number;
+      fill: boolean;
+      border: number;
+    };
 
 export interface WatermarkLayoutInput {
   text: string;
@@ -144,7 +304,17 @@ export function layoutWatermark(i: WatermarkLayoutInput): OverlayOp[] {
       ops.push({ type: "rect", x: o.x, y: o.y, w, h, rot: i.angle, color, opacity, fill: false, border: Math.max(2, size * 0.09) });
     }
     const t = at(cx, cy, -textW / 2, -capH / 2);
-    ops.push({ type: "text", text, x: t.x, y: t.y, size, rot: i.angle, color, opacity: style.band ? Math.min(1, opacity + 0.35) : opacity, font });
+    ops.push({
+      type: "text",
+      text,
+      x: t.x,
+      y: t.y,
+      size,
+      rot: i.angle,
+      color,
+      opacity: style.band ? Math.min(1, opacity + 0.35) : opacity,
+      font,
+    });
   };
 
   if (style.kind === "center") {
@@ -170,16 +340,41 @@ export function layoutWatermark(i: WatermarkLayoutInput): OverlayOp[] {
     }
   } else {
     const m = 28;
-    let x = m, y = m;
+    let x = m,
+      y = m;
     switch (style.anchor) {
-      case "tl": x = m; y = pageH - m - capH; break;
-      case "tr": x = pageW - m - textW; y = pageH - m - capH; break;
-      case "bl": x = m; y = m; break;
-      case "br": x = pageW - m - textW; y = m; break;
-      case "top": x = (pageW - textW) / 2; y = pageH - m - capH; break;
-      case "bottom": x = (pageW - textW) / 2; y = m; break;
-      case "left": x = m + capH; y = (pageH - textW) / 2; break;
-      case "right": x = pageW - m - capH; y = (pageH + textW) / 2; break;
+      case "tl":
+        x = m;
+        y = pageH - m - capH;
+        break;
+      case "tr":
+        x = pageW - m - textW;
+        y = pageH - m - capH;
+        break;
+      case "bl":
+        x = m;
+        y = m;
+        break;
+      case "br":
+        x = pageW - m - textW;
+        y = m;
+        break;
+      case "top":
+        x = (pageW - textW) / 2;
+        y = pageH - m - capH;
+        break;
+      case "bottom":
+        x = (pageW - textW) / 2;
+        y = m;
+        break;
+      case "left":
+        x = m + capH;
+        y = (pageH - textW) / 2;
+        break;
+      case "right":
+        x = pageW - m - capH;
+        y = (pageH + textW) / 2;
+        break;
     }
     ops.push({ type: "text", text, x: x + dx, y: y + dy, size, rot: i.angle, color, opacity, font });
   }
@@ -202,8 +397,24 @@ export interface PageNumberLayoutInput {
 export function layoutPageNumber(i: PageNumberLayoutInput): OverlayOp[] {
   const textW = i.measure(i.size);
   const y = i.position.startsWith("top") ? i.pageH - i.margin - i.size : i.margin;
-  const x = i.position.endsWith("left") ? i.margin : i.position.endsWith("right") ? Math.max(i.margin, i.pageW - i.margin - textW) : Math.max(i.margin, (i.pageW - textW) / 2);
-  return [{ type: "text", text: i.text, x: x + ((i.offsetX ?? 0) / 100) * i.pageW, y: y - ((i.offsetY ?? 0) / 100) * i.pageH, size: i.size, rot: 0, color: i.color, opacity: 1, font: "sans" }];
+  const x = i.position.endsWith("left")
+    ? i.margin
+    : i.position.endsWith("right")
+      ? Math.max(i.margin, i.pageW - i.margin - textW)
+      : Math.max(i.margin, (i.pageW - textW) / 2);
+  return [
+    {
+      type: "text",
+      text: i.text,
+      x: x + ((i.offsetX ?? 0) / 100) * i.pageW,
+      y: y - ((i.offsetY ?? 0) / 100) * i.pageH,
+      size: i.size,
+      rot: 0,
+      color: i.color,
+      opacity: 1,
+      font: "sans",
+    },
+  ];
 }
 
 /* ---------- page number formats (engine + live preview share this) ---------- */
@@ -227,9 +438,27 @@ export const PAGE_NUMBER_FORMATS: { value: string; label: string }[] = [
 
 const toRoman = (n: number) => {
   if (n < 1 || n > 3999) return String(n);
-  const t: [number, string][] = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  const t: [number, string][] = [
+    [1000, "M"],
+    [900, "CM"],
+    [500, "D"],
+    [400, "CD"],
+    [100, "C"],
+    [90, "XC"],
+    [50, "L"],
+    [40, "XL"],
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"],
+  ];
   let out = "";
-  for (const [v, s] of t) while (n >= v) { out += s; n -= v; }
+  for (const [v, s] of t)
+    while (n >= v) {
+      out += s;
+      n -= v;
+    }
   return out;
 };
 const toAlpha = (n: number) => {
@@ -242,20 +471,35 @@ const toAlpha = (n: number) => {
 /** `last` is the final number in the run (for "of total"). */
 export function formatPageNumber(format: string, n: number, last: number): string {
   switch (format) {
-    case "n-of-total": return `${n} / ${last}`;
-    case "n-of-total-word": return `${n} of ${last}`;
-    case "page-n": return `Page ${n}`;
-    case "page-n-of-total": return `Page ${n} of ${last}`;
-    case "p-n": return `p. ${n}`;
-    case "dash": return `- ${n} -`;
-    case "paren": return `(${n})`;
-    case "bracket": return `[${n}]`;
-    case "pad2": return String(n).padStart(2, "0");
-    case "pad3": return String(n).padStart(3, "0");
-    case "roman-lower": return toRoman(n).toLowerCase();
-    case "roman-upper": return toRoman(n);
-    case "alpha-upper": return toAlpha(n);
-    case "alpha-lower": return toAlpha(n).toLowerCase();
-    default: return String(n);
+    case "n-of-total":
+      return `${n} / ${last}`;
+    case "n-of-total-word":
+      return `${n} of ${last}`;
+    case "page-n":
+      return `Page ${n}`;
+    case "page-n-of-total":
+      return `Page ${n} of ${last}`;
+    case "p-n":
+      return `p. ${n}`;
+    case "dash":
+      return `- ${n} -`;
+    case "paren":
+      return `(${n})`;
+    case "bracket":
+      return `[${n}]`;
+    case "pad2":
+      return String(n).padStart(2, "0");
+    case "pad3":
+      return String(n).padStart(3, "0");
+    case "roman-lower":
+      return toRoman(n).toLowerCase();
+    case "roman-upper":
+      return toRoman(n);
+    case "alpha-upper":
+      return toAlpha(n);
+    case "alpha-lower":
+      return toAlpha(n).toLowerCase();
+    default:
+      return String(n);
   }
 }

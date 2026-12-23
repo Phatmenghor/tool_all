@@ -3,10 +3,12 @@ import { noFiles, type Options, type ReportData, type ReportEngine } from "../sh
 import { addSubtractTimeCalculator, countdownTargetCalculator, workingDaysCalculator } from "./schedules";
 import { timezoneConverter, worldClockMeetingPlanner } from "./zones";
 
-const tool = (fn: (o: Options) => ReportData): ReportEngine => ({ options, files }) => {
-  noFiles(files);
-  return fn(options);
-};
+const tool =
+  (fn: (o: Options) => ReportData): ReportEngine =>
+  ({ options, files }) => {
+    noFiles(files);
+    return fn(options);
+  };
 
 export const DATETIME_ENGINES: Record<string, ReportEngine> = {
   "timezone-converter": tool(timezoneConverter),

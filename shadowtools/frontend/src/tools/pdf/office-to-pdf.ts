@@ -18,9 +18,14 @@ const NON_LATIN = /[^\u0000-ɏ -⁯₠-⃏]/;
 export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = await file.arrayBuffer();
   const head = new Uint8Array(buf.slice(0, 2));
-  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error("This does not look like a Word (.docx) file. Older .doc files are not supported here.");
+  if (head[0] !== 0x50 || head[1] !== 0x4b)
+    throw new Error("This does not look like a Word (.docx) file. Older .doc files are not supported here.");
 
-  const [{ renderAsync }, { default: html2canvas }, { jsPDF }] = await Promise.all([import("docx-preview"), import("html2canvas"), import("jspdf")]);
+  const [{ renderAsync }, { default: html2canvas }, { jsPDF }] = await Promise.all([
+    import("docx-preview"),
+    import("html2canvas"),
+    import("jspdf"),
+  ]);
 
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -28,12 +33,21 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
   document.body.appendChild(host);
   try {
     try {
-      await renderAsync(buf, host, undefined, { inWrapper: false, breakPages: true, ignoreLastRenderedPageBreak: false, renderHeaders: true, renderFooters: true, renderFootnotes: true });
+      await renderAsync(buf, host, undefined, {
+        inWrapper: false,
+        breakPages: true,
+        ignoreLastRenderedPageBreak: false,
+        renderHeaders: true,
+        renderFooters: true,
+        renderFootnotes: true,
+      });
     } catch {
       throw new Error("This Word file could not be read. It may be damaged or password protected.");
     }
     // any language: add the bundled fonts behind each font the document names, then wait for them
-    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => {
+      if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`;
+    });
     host.style.fontFamily = FONT_STACK;
     await loadFontsFor(host.textContent ?? "");
     const pages = Array.from(host.querySelectorAll<HTMLElement>("section.docx"));
@@ -51,7 +65,12 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h, undefined, "FAST");
     }
     const blob = pdf!.output("blob");
-    return { filename: `${stemOf(name)}.pdf`, blob: new Blob([blob], { type: "application/pdf" }), pageCount: pages.length, summary: `${pages.length} page(s)` };
+    return {
+      filename: `${stemOf(name)}.pdf`,
+      blob: new Blob([blob], { type: "application/pdf" }),
+      pageCount: pages.length,
+      summary: `${pages.length} page(s)`,
+    };
   } finally {
     host.remove();
   }
@@ -64,9 +83,14 @@ const SLIDE_PX = 1280; // render width; the slide height follows the deck's own 
 export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = await file.arrayBuffer();
   const head = new Uint8Array(buf.slice(0, 2));
-  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error("This does not look like a PowerPoint (.pptx) file. Older .ppt files are not supported here.");
+  if (head[0] !== 0x50 || head[1] !== 0x4b)
+    throw new Error("This does not look like a PowerPoint (.pptx) file. Older .ppt files are not supported here.");
 
-  const [{ init }, { default: html2canvas }, { jsPDF }] = await Promise.all([import("pptx-preview"), import("html2canvas"), import("jspdf")]);
+  const [{ init }, { default: html2canvas }, { jsPDF }] = await Promise.all([
+    import("pptx-preview"),
+    import("html2canvas"),
+    import("jspdf"),
+  ]);
 
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
@@ -81,12 +105,15 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
     } catch {
       throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
     }
-    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => {
+      if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`;
+    });
     await loadFontsFor(host.textContent ?? "");
     if (document.fonts?.ready) await document.fonts.ready;
     const slides = Array.from(host.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper"));
     if (!slides.length) throw new Error("This presentation has no slides.");
-    if (slides.length > MAX_PAGES) throw new Error(`This presentation has ${slides.length} slides. The limit in the browser is ${MAX_PAGES}.`);
+    if (slides.length > MAX_PAGES)
+      throw new Error(`This presentation has ${slides.length} slides. The limit in the browser is ${MAX_PAGES}.`);
     // charts draw after the first frame
     await new Promise((r) => setTimeout(r, 400));
 
@@ -100,7 +127,12 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
       pdf.addImage(canvas.toDataURL("image/jpeg", 0.9), "JPEG", 0, 0, w, h, undefined, "FAST");
     }
     const blob = pdf!.output("blob");
-    return { filename: `${stemOf(name)}.pdf`, blob: new Blob([blob], { type: "application/pdf" }), pageCount: slides.length, summary: `${slides.length} slide(s)` };
+    return {
+      filename: `${stemOf(name)}.pdf`,
+      blob: new Blob([blob], { type: "application/pdf" }),
+      pageCount: slides.length,
+      summary: `${slides.length} slide(s)`,
+    };
   } finally {
     host.remove();
   }
@@ -140,7 +172,9 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
     } catch {
       throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
     }
-    host.querySelectorAll<HTMLElement>("*").forEach((el) => { if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`; });
+    host.querySelectorAll<HTMLElement>("*").forEach((el) => {
+      if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`;
+    });
     await loadFontsFor(host.textContent ?? "");
     if (document.fonts?.ready) await document.fonts.ready;
 
@@ -153,11 +187,13 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
     const first = Math.max(1, opt.firstSlide);
     const last = Math.min(opt.lastSlide || total, total);
     if (first > last) throw new Error(`This presentation has ${total} slides; the first slide must not come after the last.`);
-    if (last - first + 1 > PPTX_MAX_PER_JOB) throw new Error(`Convert at most ${PPTX_MAX_PER_JOB} slides at a time. Use the first / last slide options for the rest.`);
+    if (last - first + 1 > PPTX_MAX_PER_JOB)
+      throw new Error(`Convert at most ${PPTX_MAX_PER_JOB} slides at a time. Use the first / last slide options for the rest.`);
 
     // dpi is pixels per inch of the real slide; the slide is drawn SLIDE_PX wide
     const widthPx = size.inches * opt.dpi;
-    if (widthPx > PPTX_MAX_EDGE_PX || widthPx * size.ratio > PPTX_MAX_EDGE_PX) throw new Error("These slides are too large to draw at this resolution. Lower the DPI.");
+    if (widthPx > PPTX_MAX_EDGE_PX || widthPx * size.ratio > PPTX_MAX_EDGE_PX)
+      throw new Error("These slides are too large to draw at this resolution. Lower the DPI.");
     const scale = widthPx / SLIDE_PX;
 
     // charts draw after the first frame
@@ -186,7 +222,9 @@ async function slideSize(buf: ArrayBuffer): Promise<{ inches: number; ratio: num
     const xml = await zip.file("ppt/presentation.xml")?.async("string");
     const m = xml?.match(/<p:sldSz[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/);
     if (m && Number(m[1]) > 0) return { inches: Number(m[1]) / 914400, ratio: Number(m[2]) / Number(m[1]) };
-  } catch { /* fall through */ }
+  } catch {
+    /* fall through */
+  }
   return { inches: 13.333, ratio: 9 / 16 };
 }
 
@@ -198,7 +236,9 @@ async function slideRatio(buf: ArrayBuffer): Promise<number> {
     const xml = await zip.file("ppt/presentation.xml")?.async("string");
     const m = xml?.match(/<p:sldSz[^>]*\bcx="(\d+)"[^>]*\bcy="(\d+)"/);
     if (m && Number(m[1]) > 0) return Number(m[2]) / Number(m[1]);
-  } catch { /* fall through */ }
+  } catch {
+    /* fall through */
+  }
   return 9 / 16;
 }
 
@@ -229,7 +269,8 @@ function textImage(text: string, fontPx: number, bold: boolean, colour: string, 
 
 export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = new Uint8Array(await file.slice(0, 2).arrayBuffer());
-  if (buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error("This does not look like an Excel (.xlsx) file. Older .xls files are not supported here.");
+  if (buf[0] !== 0x50 || buf[1] !== 0x4b)
+    throw new Error("This does not look like an Excel (.xlsx) file. Older .xls files are not supported here.");
   let sheets;
   try {
     sheets = await readXlsxSheets(file, 5000, 40);
@@ -301,7 +342,15 @@ export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdf
       theme: "grid",
       margin: { left: M, right: M, top: 30, bottom: 30 },
       tableWidth: "wrap",
-      styles: { fontSize, cellPadding: 2, lineColor: [210, 210, 210], lineWidth: 0.4, textColor: [20, 20, 20], overflow: "ellipsize", minCellHeight: fontSize + 5 },
+      styles: {
+        fontSize,
+        cellPadding: 2,
+        lineColor: [210, 210, 210],
+        lineWidth: 0.4,
+        textColor: [20, 20, 20],
+        overflow: "ellipsize",
+        minCellHeight: fontSize + 5,
+      },
       columnStyles: colStyles,
       didDrawCell: (d) => {
         const raw = (d.cell.raw as { _raw?: string } | null)?._raw;
@@ -316,5 +365,10 @@ export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdf
   }
 
   const pageCount = pdf!.getNumberOfPages();
-  return { filename: `${stemOf(name)}.pdf`, blob: new Blob([pdf!.output("blob")], { type: "application/pdf" }), pageCount, summary: notes.join("; ") || `${sheets.length} sheet(s) · ${pageCount} page(s)` };
+  return {
+    filename: `${stemOf(name)}.pdf`,
+    blob: new Blob([pdf!.output("blob")], { type: "application/pdf" }),
+    pageCount,
+    summary: notes.join("; ") || `${sheets.length} sheet(s) · ${pageCount} page(s)`,
+  };
 }

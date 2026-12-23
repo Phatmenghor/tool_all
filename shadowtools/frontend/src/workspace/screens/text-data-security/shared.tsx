@@ -28,7 +28,15 @@ export interface ChipSpec {
 export const numberLocale = (locale: string) => (locale === "kh" ? "km-KH" : "en-US");
 
 /** A row of small figures: the headline numbers of a result. */
-export function StatChips({ chips, meta, testId = "stat-chips" }: { chips: ChipSpec[]; meta: Record<string, unknown> | undefined; testId?: string }) {
+export function StatChips({
+  chips,
+  meta,
+  testId = "stat-chips",
+}: {
+  chips: ChipSpec[];
+  meta: Record<string, unknown> | undefined;
+  testId?: string;
+}) {
   const tds = useTds();
   const { locale } = useOptionalI18n();
   const items = chips
@@ -64,7 +72,17 @@ export function StatsOutput(props: LayoutProps & { chips: ChipSpec[] }) {
 }
 
 /** One of a field's choices as a button group (for two or three choices that decide what the tool does). */
-export function ChoiceToggle({ field, value, onChange, disabled }: { field: OptionField; value: string; onChange: (v: string) => void; disabled?: boolean }) {
+export function ChoiceToggle({
+  field,
+  value,
+  onChange,
+  disabled,
+}: {
+  field: OptionField;
+  value: string;
+  onChange: (v: string) => void;
+  disabled?: boolean;
+}) {
   const { locale } = useOptionalI18n();
   const kh = locale === "kh";
   const label = (kh && field.labelKh?.trim() ? field.labelKh : field.label) || field.name;
@@ -197,7 +215,17 @@ const STRENGTH_KEY: Record<Strength, TdsKey> = {
 };
 
 /** Five segments that fill as the password gets stronger. */
-export function StrengthMeter({ strength, bits, testId = "strength-meter", large }: { strength: Strength; bits?: number; testId?: string; large?: boolean }) {
+export function StrengthMeter({
+  strength,
+  bits,
+  testId = "strength-meter",
+  large,
+}: {
+  strength: Strength;
+  bits?: number;
+  testId?: string;
+  large?: boolean;
+}) {
   const tds = useTds();
   const { locale } = useOptionalI18n();
   const level = STRENGTH_LEVEL[strength];
@@ -205,7 +233,15 @@ export function StrengthMeter({ strength, bits, testId = "strength-meter", large
     <div className="space-y-1.5" data-testid={testId} data-strength={strength}>
       <div className="flex gap-1" role="img" aria-label={`${tds(STRENGTH_KEY[strength])}`}>
         {[1, 2, 3, 4, 5].map((i) => (
-          <span key={i} className={cn("rounded-full transition-colors motion-reduce:transition-none", large ? "h-2.5" : "h-1.5", "flex-1", i <= level ? STRENGTH_COLOR[strength] : "bg-muted")} />
+          <span
+            key={i}
+            className={cn(
+              "rounded-full transition-colors motion-reduce:transition-none",
+              large ? "h-2.5" : "h-1.5",
+              "flex-1",
+              i <= level ? STRENGTH_COLOR[strength] : "bg-muted",
+            )}
+          />
         ))}
       </div>
       <p className="flex items-baseline justify-between gap-2 text-xs">

@@ -42,7 +42,11 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
             <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" sideOffset={10} className="w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-3xl bg-popover p-2.5 shadow-xl">
+        <DropdownMenuContent
+          align="end"
+          sideOffset={10}
+          className="w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-3xl bg-popover p-2.5 shadow-xl"
+        >
           <ProfileCard
             name={name}
             email={currentUser?.email}
@@ -63,14 +67,30 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
               onSelect={() => router.push(ROUTES.ACCOUNT.HISTORY)}
             />
             {isAdmin && (
-              <MenuRow icon={<LayoutDashboard className={icon} />} label="Admin console" onSelect={() => router.push(ROUTES.DASHBOARD.INDEX)} />
+              <MenuRow
+                icon={<LayoutDashboard className={icon} />}
+                label="Admin console"
+                onSelect={() => router.push(ROUTES.DASHBOARD.INDEX)}
+              />
             )}
             <ThemeSegment />
-            <MenuRow danger chevron={false} icon={<LogOut className={icon} />} label={labels?.signOut || "Log out"} onSelect={() => setConfirm(true)} />
+            <MenuRow
+              danger
+              chevron={false}
+              icon={<LogOut className={icon} />}
+              label={labels?.signOut || "Log out"}
+              onSelect={() => setConfirm(true)}
+            />
           </div>
         </DropdownMenuContent>
       </DropdownMenu>
-      <LogoutConfirm open={confirm} onOpenChange={setConfirm} onConfirm={logout} description="Are you sure you want to sign out of your account?" confirmLabel={labels?.signOut || "Log out"} />
+      <LogoutConfirm
+        open={confirm}
+        onOpenChange={setConfirm}
+        onConfirm={logout}
+        description="Are you sure you want to sign out of your account?"
+        confirmLabel={labels?.signOut || "Log out"}
+      />
     </>
   );
 }

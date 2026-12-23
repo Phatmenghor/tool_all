@@ -48,7 +48,24 @@ export function resultText(o: ClientToolOutput | null): string {
 }
 
 /** `renderReport` lets a family draw the structured report (cards, swatches, tables) in place of the generic key/value list; everything else (tabs, copy, download, send-to) stays shared. */
-export function ResultPane({ detail, engine, shape, session, runner, label, hideHeader, extraViews, defaultView, renderReport }: LayoutProps & { label?: string; hideHeader?: boolean; extraViews?: ExtraView[]; defaultView?: string; renderReport?: (data: Record<string, unknown>) => React.ReactNode }) {
+export function ResultPane({
+  detail,
+  engine,
+  shape,
+  session,
+  runner,
+  label,
+  hideHeader,
+  extraViews,
+  defaultView,
+  renderReport,
+}: LayoutProps & {
+  label?: string;
+  hideHeader?: boolean;
+  extraViews?: ExtraView[];
+  defaultView?: string;
+  renderReport?: (data: Record<string, unknown>) => React.ReactNode;
+}) {
   const { t, locale } = useOptionalI18n();
   const { tool } = detail;
   const { output, error, running, stale } = runner;
@@ -112,7 +129,8 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
   };
 
   const reportStyle = useMemo(() => reportStyleFor(tool.slug), [tool.slug]);
-  const useDevView = tool.catalogSlug === "developer-tools" && hasText && (STRUCTURED_REPORT_SLUGS.has(tool.slug) || tool.slug === "text-diff-checker");
+  const useDevView =
+    tool.catalogSlug === "developer-tools" && hasText && (STRUCTURED_REPORT_SLUGS.has(tool.slug) || tool.slug === "text-diff-checker");
   const fileOnly = Boolean(output?.file) && !hasText;
   const downloadName = output?.file?.name ?? engine.downloadFilename ?? `${tool.slug}.${parsed.ok ? "json" : "txt"}`;
 
@@ -164,7 +182,11 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
   ) : null;
 
   const tabs = views.length > 1 && (
-    <div role="tablist" aria-label={t("studio.views")} className="flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2">
+    <div
+      role="tablist"
+      aria-label={t("studio.views")}
+      className="flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2"
+    >
       {views.map((v) => (
         <button
           key={v.id}
@@ -196,9 +218,18 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
     );
   } else if (!output) {
     body = (
-      <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-muted-foreground" data-testid="result-empty">
-        {running ? <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none" aria-hidden="true" /> : <Wand2 className="h-6 w-6 opacity-50" aria-hidden="true" />}
-        <p className="max-w-xs text-sm">{running ? t("workspace.processing") : t(shape.live ? "studio.empty.live" : "studio.empty.manual")}</p>
+      <div
+        className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-muted-foreground"
+        data-testid="result-empty"
+      >
+        {running ? (
+          <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+        ) : (
+          <Wand2 className="h-6 w-6 opacity-50" aria-hidden="true" />
+        )}
+        <p className="max-w-xs text-sm">
+          {running ? t("workspace.processing") : t(shape.live ? "studio.empty.live" : "studio.empty.manual")}
+        </p>
       </div>
     );
   } else if (extraViews?.some((x) => x.id === view)) {
@@ -212,7 +243,11 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
   } else if (report && showReport && view === "report") {
     body = (
       <div className="h-full overflow-auto p-3 sm:p-4" data-testid="result-report">
-        {renderReport ? renderReport(report) : <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />}
+        {renderReport ? (
+          renderReport(report)
+        ) : (
+          <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />
+        )}
       </div>
     );
   } else if (fileOnly && output.file) {
@@ -227,7 +262,12 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
       ) : view === "diff" && diff ? (
         <DiffView lines={diff} />
       ) : (
-        <CodeView text={text!} language={shape.outputLanguage} aria-label={label ?? outputLabelOf(engine, locale, t)} data-testid="result-code" />
+        <CodeView
+          text={text!}
+          language={shape.outputLanguage}
+          aria-label={label ?? outputLabelOf(engine, locale, t)}
+          data-testid="result-code"
+        />
       );
   } else {
     body = <div className="p-6 text-center text-sm text-muted-foreground">{t("studio.empty.manual")}</div>;
@@ -238,14 +278,25 @@ export function ResultPane({ detail, engine, shape, session, runner, label, hide
       <div className="flex h-full min-h-0 flex-col">
         {output && tabs}
         {error && output && (
-          <p role="alert" className="shrink-0 border-b border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive">{error}</p>
+          <p
+            role="alert"
+            className="shrink-0 border-b border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive"
+          >
+            {error}
+          </p>
         )}
         {stale && output && !running && (
-          <p role="status" data-testid="stale-result-banner" className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+          <p
+            role="status"
+            data-testid="stale-result-banner"
+            className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+          >
             {t("workspace.settingsChanged")}
           </p>
         )}
-        <div className={cn("relative min-h-0 flex-1 transition-opacity motion-reduce:transition-none", running && output && "opacity-60")}>{body}</div>
+        <div className={cn("relative min-h-0 flex-1 transition-opacity motion-reduce:transition-none", running && output && "opacity-60")}>
+          {body}
+        </div>
       </div>
       <FilePreviewModal target={preview} onClose={() => setPreview(null)} />
     </PaneFrame>

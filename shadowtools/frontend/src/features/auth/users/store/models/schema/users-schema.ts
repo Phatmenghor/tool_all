@@ -9,8 +9,15 @@ export const createUserSchema = z.object({
   description: z.string().max(500, "Max 500 characters").optional(),
   jobTitle: z.string().max(120).optional(),
   location: z.string().max(120).optional(),
-  phoneNumber: z.string().regex(/^$|^[+0-9 ()-]{5,30}$/, "Enter a valid phone number").optional(),
-  website: z.string().regex(/^$|^https?:\/\/\S+$/, "Start with http:// or https://").max(255).optional(),
+  phoneNumber: z
+    .string()
+    .regex(/^$|^[+0-9 ()-]{5,30}$/, "Enter a valid phone number")
+    .optional(),
+  website: z
+    .string()
+    .regex(/^$|^https?:\/\/\S+$/, "Start with http:// or https://")
+    .max(255)
+    .optional(),
   birthDate: z.string().optional(),
 });
 
@@ -23,8 +30,15 @@ export const updateUserSchema = z.object({
   description: z.string().max(500, "Max 500 characters").optional(),
   jobTitle: z.string().max(120).optional(),
   location: z.string().max(120).optional(),
-  phoneNumber: z.string().regex(/^$|^[+0-9 ()-]{5,30}$/, "Enter a valid phone number").optional(),
-  website: z.string().regex(/^$|^https?:\/\/\S+$/, "Start with http:// or https://").max(255).optional(),
+  phoneNumber: z
+    .string()
+    .regex(/^$|^[+0-9 ()-]{5,30}$/, "Enter a valid phone number")
+    .optional(),
+  website: z
+    .string()
+    .regex(/^$|^https?:\/\/\S+$/, "Start with http:// or https://")
+    .max(255)
+    .optional(),
   birthDate: z.string().optional(),
 });
 

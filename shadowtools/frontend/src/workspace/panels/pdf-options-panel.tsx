@@ -30,7 +30,13 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
     setValue({
       styles: next.join(","),
       style: next[next.length - 1],
-      ...(single ? { rotation: single.rotation, ...(single.opacity !== undefined ? { opacity: Math.round(single.opacity * 100) } : {}), ...(single.color ? { colorHex: single.color } : {}) } : { rotation: "" }),
+      ...(single
+        ? {
+            rotation: single.rotation,
+            ...(single.opacity !== undefined ? { opacity: Math.round(single.opacity * 100) } : {}),
+            ...(single.color ? { colorHex: single.color } : {}),
+          }
+        : { rotation: "" }),
       offsetX: 0,
       offsetY: 0,
     });
@@ -53,21 +59,63 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
         if (watermark && f.key === "outlineColor" && !values.outline) return null;
         const val = values[f.key];
         if (f.type === "select" && f.options) {
-          return <SelectInput key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required} value={String(val ?? f.default ?? f.options[0]?.value ?? "")} disabled={disabled} options={f.options} onChange={(v) => setValue({ [f.key]: v })} />;
+          return (
+            <SelectInput
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              value={String(val ?? f.default ?? f.options[0]?.value ?? "")}
+              disabled={disabled}
+              options={f.options}
+              onChange={(v) => setValue({ [f.key]: v })}
+            />
+          );
         }
         if (isToggleOption(f) && toggles.length >= 2) {
-          return f.key === toggles[0].key ? <PdfOptionMultiSelect key="chips" options={config.options} values={values} disabled={disabled} onChange={setValue} /> : null;
+          return f.key === toggles[0].key ? (
+            <PdfOptionMultiSelect key="chips" options={config.options} values={values} disabled={disabled} onChange={setValue} />
+          ) : null;
         }
         if (f.type === "checkbox") {
-          return <AppCheckboxField key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required} checked={Boolean(val)} disabled={disabled} onChange={(checked) => setValue({ [f.key]: checked })} />;
+          return (
+            <AppCheckboxField
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              checked={Boolean(val)}
+              disabled={disabled}
+              onChange={(checked) => setValue({ [f.key]: checked })}
+            />
+          );
         }
         if (f.type === "textarea") {
-          return <TextArea key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required} rows={3} showCount={false} disabled={disabled} value={String(val ?? "")} placeholder={f.placeholder} onChange={(v) => setValue({ [f.key]: v })} />;
+          return (
+            <TextArea
+              key={f.key}
+              id={`opt-${f.key}`}
+              label={f.label}
+              required={f.required}
+              rows={3}
+              showCount={false}
+              disabled={disabled}
+              value={String(val ?? "")}
+              placeholder={f.placeholder}
+              onChange={(v) => setValue({ [f.key]: v })}
+            />
+          );
         }
         if (f.type === "color") {
           return (
             <FieldShell key={f.key} id={`opt-${f.key}`} label={f.label} required={f.required}>
-              <AppColorInput id={`opt-${f.key}`} value={String(val ?? f.default ?? "#000000")} disabled={disabled} aria-label={f.label} onChange={(hex) => setValue({ [f.key]: hex })} />
+              <AppColorInput
+                id={`opt-${f.key}`}
+                value={String(val ?? f.default ?? "#000000")}
+                disabled={disabled}
+                aria-label={f.label}
+                onChange={(hex) => setValue({ [f.key]: hex })}
+              />
             </FieldShell>
           );
         }
@@ -89,7 +137,12 @@ export function PdfOptionsPanel({ config, values, effective, setValue, disabled 
         );
       })}
       {(watermark || config.needsPageNumberPreview) && (
-        <PositionFields x={Number(effective.offsetX ?? 0)} y={Number(effective.offsetY ?? 0)} disabled={disabled} onChange={(o) => setValue({ offsetX: o.x, offsetY: o.y })} />
+        <PositionFields
+          x={Number(effective.offsetX ?? 0)}
+          y={Number(effective.offsetY ?? 0)}
+          disabled={disabled}
+          onChange={(o) => setValue({ offsetX: o.x, offsetY: o.y })}
+        />
       )}
     </div>
   );

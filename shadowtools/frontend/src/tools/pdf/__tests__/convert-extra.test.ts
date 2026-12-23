@@ -3,7 +3,15 @@ import path from "node:path";
 import JSZip from "jszip";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { describe, expect, it } from "vitest";
-import { decodeTiffFrames, markdownToPdf, pdfToDocxResult, pdfToHtmlResult, pdfToPptxResult, pdfToXlsxResult, tiffToPdf } from "@/tools/pdf/convert-extra-engines";
+import {
+  decodeTiffFrames,
+  markdownToPdf,
+  pdfToDocxResult,
+  pdfToHtmlResult,
+  pdfToPptxResult,
+  pdfToXlsxResult,
+  tiffToPdf,
+} from "@/tools/pdf/convert-extra-engines";
 import { encodePng } from "@/tools/pdf/extract-images-engine";
 
 const FIX = path.resolve(__dirname, "../../../../../testing/pdfs");
@@ -37,7 +45,10 @@ describe("markdown-to-pdf (client)", () => {
     expect(out.pageCount).toBeGreaterThanOrEqual(1);
   });
   it("handles headings, lists, code, tables and long text across pages", async () => {
-    const md = "# T\n\n" + "para **bold** _it_ `code` [l](http://x.y)\n\n".repeat(80) + "- a\n- b\n  - c\n\n1. one\n2. two\n\n```\ncode block\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n> quote\n\n---\n";
+    const md =
+      "# T\n\n" +
+      "para **bold** _it_ `code` [l](http://x.y)\n\n".repeat(80) +
+      "- a\n- b\n  - c\n\n1. one\n2. two\n\n```\ncode block\n```\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n> quote\n\n---\n";
     const out = await markdownToPdf({ name: "long.md", content: md }, { pageSize: "Letter", fontSize: 11 });
     expect(out.pageCount).toBeGreaterThan(1);
   });
@@ -82,7 +93,14 @@ describe("pdf-to-excel (client)", () => {
 describe("pdf-to-powerpoint (client)", () => {
   it("writes a real .pptx with one slide per page (renderer injected: canvas is browser-only)", async () => {
     const png = await encodePng({ width: 4, height: 6, colorType: 2, bitDepth: 8, data: new Uint8Array(4 * 6 * 3).fill(200) });
-    const render = async () => [1, 2, 3].map((n) => ({ pageNumber: n, filename: `p${n}.png`, blob: new Blob([png as BlobPart], { type: "image/png" }), width: 1240, height: 1754 }));
+    const render = async () =>
+      [1, 2, 3].map((n) => ({
+        pageNumber: n,
+        filename: `p${n}.png`,
+        blob: new Blob([png as BlobPart], { type: "image/png" }),
+        width: 1240,
+        height: 1754,
+      }));
     const r = await pdfToPptxResult(file("pdf-to-powerpoint.pdf", "application/pdf"), { render, dpi: 150 });
     expect(r.slides).toBe(3);
     const zip = await JSZip.loadAsync(await bytesOf(r.blob));
@@ -99,7 +117,15 @@ describe("pdf-to-word (client)", () => {
     expect(r.pages).toBeGreaterThan(0);
     const zip = await JSZip.loadAsync(await bytesOf(r.blob));
     const names = Object.keys(zip.files);
-    expect(names).toEqual(expect.arrayContaining(["[Content_Types].xml", "_rels/.rels", "word/document.xml", "word/styles.xml", "word/_rels/document.xml.rels"]));
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "word/document.xml",
+        "word/styles.xml",
+        "word/_rels/document.xml.rels",
+      ]),
+    );
     const docXml = await zip.file("word/document.xml")!.async("string");
     expect(docXml).toContain("<w:document");
     expect(docXml).toContain("<w:t");

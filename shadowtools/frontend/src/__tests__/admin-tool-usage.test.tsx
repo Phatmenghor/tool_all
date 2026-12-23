@@ -2,25 +2,73 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 const row = vi.hoisted(() => ({
-  id: "u1", toolId: "t1", toolSlug: "merge-pdf", toolName: "Merge PDF", catalogSlug: "pdf-tools", userId: null, userEmail: null, userName: null,
-  guest: true, guestKey: "abcdef1234", source: "SEARCH", openId: "open-1", occurredAt: "2026-12-22T09:30:00", test: false, createdAt: "2026-12-22T09:30:00", updatedAt: "2026-12-22T09:30:00",
+  id: "u1",
+  toolId: "t1",
+  toolSlug: "merge-pdf",
+  toolName: "Merge PDF",
+  catalogSlug: "pdf-tools",
+  userId: null,
+  userEmail: null,
+  userName: null,
+  guest: true,
+  guestKey: "abcdef1234",
+  source: "SEARCH",
+  openId: "open-1",
+  occurredAt: "2026-12-22T09:30:00",
+  test: false,
+  createdAt: "2026-12-22T09:30:00",
+  updatedAt: "2026-12-22T09:30:00",
 }));
-const registered = vi.hoisted(() => ({ ...row, id: "u2", toolSlug: "json-formatter", toolName: "JSON Formatter", guest: false, guestKey: null, userId: "x", userEmail: "ann@example.com", userName: "Ann", test: true, source: "DIRECT" }));
+const registered = vi.hoisted(() => ({
+  ...row,
+  id: "u2",
+  toolSlug: "json-formatter",
+  toolName: "JSON Formatter",
+  guest: false,
+  guestKey: null,
+  userId: "x",
+  userEmail: "ann@example.com",
+  userName: "Ann",
+  test: true,
+  source: "DIRECT",
+}));
 
 const state = vi.hoisted(() => ({
-  toolUsage: { stats: { days: 7, includeTest: true, testRecords: 3 }, isStatsLoading: false, statsError: null, days: 30, includeTest: false },
+  toolUsage: {
+    stats: { days: 7, includeTest: true, testRecords: 3 },
+    isStatsLoading: false,
+    statsError: null,
+    days: 30,
+    includeTest: false,
+  },
   listCache: { views: {}, pages: {}, lastKeys: {} },
 }));
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }), usePathname: () => "/admin/tool-usage", useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }),
+  usePathname: () => "/admin/tool-usage",
+  useSearchParams: () => new URLSearchParams(),
+}));
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
 const unwrap = vi.hoisted(() => vi.fn(async () => ({ deleted: 2 })));
 const dispatch = vi.hoisted(() => vi.fn((a: unknown) => (typeof a === "function" ? { unwrap } : a)));
 vi.mock("@/redux/store", () => ({ useAppDispatch: () => dispatch, useAppSelector: (sel: (s: unknown) => unknown) => sel(state) }));
 vi.mock("react-redux", async (orig) => ({ ...(await orig<object>()), useStore: () => ({ getState: () => state }) }));
 const post = vi.hoisted(() => vi.fn());
-vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { post, get: vi.fn() }, axiosClient: { post, get: vi.fn(async () => ({ data: { data: [{ slug: "pdf-tools", name: "PDF" }] } })) } }));
-vi.mock("@/hooks/use-public-catalogs", () => ({ usePublicCatalogs: () => ({ catalogs: [{ slug: "pdf-tools", name: "PDF" }, { slug: "json-tools", name: "JSON" }], loading: false, search: vi.fn() }) }));
+vi.mock("@/utils/axios", () => ({
+  axiosClientWithAuth: { post, get: vi.fn() },
+  axiosClient: { post, get: vi.fn(async () => ({ data: { data: [{ slug: "pdf-tools", name: "PDF" }] } })) },
+}));
+vi.mock("@/hooks/use-public-catalogs", () => ({
+  usePublicCatalogs: () => ({
+    catalogs: [
+      { slug: "pdf-tools", name: "PDF" },
+      { slug: "json-tools", name: "JSON" },
+    ],
+    loading: false,
+    search: vi.fn(),
+  }),
+}));
 const exportFn = vi.hoisted(() => vi.fn(async () => ({ blob: new Blob(["x"]), fileName: "tool-usage-test.csv" })));
 vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", async (orig) => ({
   ...(await orig<object>()),
@@ -36,16 +84,31 @@ import UsagePage from "@/app/(dashboard)/admin/tool-usage/page";
 
 beforeEach(() => {
   vi.clearAllMocks();
-  Object.defineProperty(window, "matchMedia", { writable: true, configurable: true, value: (q: string) => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false }) });
+  Object.defineProperty(window, "matchMedia", {
+    writable: true,
+    configurable: true,
+    value: (q: string) => ({
+      matches: false,
+      media: q,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      onchange: null,
+      dispatchEvent: () => false,
+    }),
+  });
   URL.createObjectURL = vi.fn(() => "blob:x");
   URL.revokeObjectURL = vi.fn();
   post.mockImplementation(async (url: string) => {
-    if (url.endsWith("/tool-usage/all")) return { data: { data: { content: [row, registered], pageNo: 1, pageSize: 15, totalElements: 2, totalPages: 1 } } };
+    if (url.endsWith("/tool-usage/all"))
+      return { data: { data: { content: [row, registered], pageNo: 1, pageSize: 15, totalElements: 2, totalPages: 1 } } };
     return { data: { data: { content: [], totalElements: 0 } } };
   });
 });
 
-const listBodies = () => post.mock.calls.filter(([u]) => String(u).endsWith("/tool-usage/all")).map(([, b]) => b as Record<string, unknown>);
+const listBodies = () =>
+  post.mock.calls.filter(([u]) => String(u).endsWith("/tool-usage/all")).map(([, b]) => b as Record<string, unknown>);
 
 describe("Admin tool usage page", () => {
   it("lists guest and registered rows with the test flag and sends the list request as a body", async () => {
@@ -64,7 +127,9 @@ describe("Admin tool usage page", () => {
   it("has a filter for tool, catalog, visitor, source, test flag and the date range", async () => {
     render(<UsagePage />);
     await screen.findByText("Merge PDF");
-    const filters = [...screen.getAllByTestId("filter-inline"), ...screen.queryAllByTestId("filter-extra")].map((n) => n.textContent ?? "").join("|");
+    const filters = [...screen.getAllByTestId("filter-inline"), ...screen.queryAllByTestId("filter-extra")]
+      .map((n) => n.textContent ?? "")
+      .join("|");
     for (const label of ["Tool", "Catalog", "Visitor", "Source", "Records", "From", "To"]) expect(filters).toContain(label);
   });
 
@@ -98,7 +163,9 @@ describe("Admin tool usage page", () => {
     await waitFor(() => expect(confirm).toBeEnabled());
     fireEvent.click(confirm);
     await waitFor(() => expect(dispatch.mock.calls.some(([a]) => (a as { type?: string }).type === "deleteAll")).toBe(true));
-    const action = dispatch.mock.calls.map(([a]) => a as { type?: string; b?: Record<string, unknown> }).find((a) => a.type === "deleteAll")!;
+    const action = dispatch.mock.calls
+      .map(([a]) => a as { type?: string; b?: Record<string, unknown> })
+      .find((a) => a.type === "deleteAll")!;
     expect(action.b).toMatchObject({ confirm: true });
     expect(action.b).not.toHaveProperty("pageNo");
   });

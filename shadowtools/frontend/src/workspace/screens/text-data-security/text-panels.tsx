@@ -28,7 +28,11 @@ export const CHIPS = {
   extract: [
     { key: "found", label: "statFound" },
     { key: "listed", label: "statListed" },
-    { key: "duplicates", label: "statDuplicates", derive: (m) => (num(m, "found") !== null && num(m, "listed") !== null ? Math.max(0, num(m, "found")! - num(m, "listed")!) : null) },
+    {
+      key: "duplicates",
+      label: "statDuplicates",
+      derive: (m) => (num(m, "found") !== null && num(m, "listed") !== null ? Math.max(0, num(m, "found")! - num(m, "listed")!) : null),
+    },
   ],
 } satisfies Record<string, ChipSpec[]>;
 
@@ -119,13 +123,22 @@ export function WordFrequencyOutput(props: LayoutProps) {
       }
     >
       <div className="flex h-full min-h-0 flex-col" data-testid="word-chart">
-        <StatChips chips={[{ key: "totalWords", label: "statTotalWords" }, { key: "uniqueWords", label: "statUniqueWords" }]} meta={{ totalWords: report.totalWords, uniqueWords: report.uniqueWords }} />
+        <StatChips
+          chips={[
+            { key: "totalWords", label: "statTotalWords" },
+            { key: "uniqueWords", label: "statUniqueWords" },
+          ]}
+          meta={{ totalWords: report.totalWords, uniqueWords: report.uniqueWords }}
+        />
         {report.words.length === 0 ? (
           <p className="p-6 text-center text-sm text-muted-foreground">{tds("noWords")}</p>
         ) : (
           <ol className="min-h-0 flex-1 divide-y divide-border/40 overflow-auto" data-testid="word-rows">
             {report.words.map((w) => (
-              <li key={w.word} className="grid grid-cols-[2rem_minmax(5rem,10rem)_1fr_auto] items-center gap-2 px-3 py-1.5 text-sm sm:grid-cols-[2.5rem_minmax(6rem,12rem)_1fr_auto]">
+              <li
+                key={w.word}
+                className="grid grid-cols-[2rem_minmax(5rem,10rem)_1fr_auto] items-center gap-2 px-3 py-1.5 text-sm sm:grid-cols-[2.5rem_minmax(6rem,12rem)_1fr_auto]"
+              >
                 <span className="text-xs tabular-nums text-muted-foreground">{w.rank}</span>
                 <span className="truncate font-medium" title={w.word}>
                   {w.word}
@@ -134,7 +147,8 @@ export function WordFrequencyOutput(props: LayoutProps) {
                   <span className="block h-full rounded-full bg-primary/70" style={{ width: `${Math.max(2, (w.count / max) * 100)}%` }} />
                 </span>
                 <span className="text-right text-xs tabular-nums text-muted-foreground">
-                  <span className="font-semibold text-foreground">{fmt(w.count)}</span> · {w.percent.toLocaleString(numberLocale(locale), { maximumFractionDigits: 2 })}%
+                  <span className="font-semibold text-foreground">{fmt(w.count)}</span> ·{" "}
+                  {w.percent.toLocaleString(numberLocale(locale), { maximumFractionDigits: 2 })}%
                 </span>
               </li>
             ))}

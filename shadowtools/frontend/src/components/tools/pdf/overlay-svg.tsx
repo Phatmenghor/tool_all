@@ -41,11 +41,27 @@ export function OverlaySvg({
   outlineColor?: string;
 }) {
   return (
-    <svg viewBox={`0 0 ${pageW} ${pageH}`} className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden="true">
+    <svg
+      viewBox={`0 0 ${pageW} ${pageH}`}
+      className="pointer-events-none absolute inset-0 h-full w-full"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
       {ops.map((op, i) =>
         op.type === "rect" ? (
-          <rect key={i} transform={`translate(${op.x} ${pageH - op.y}) rotate(${-op.rot})`} x={0} y={-op.h} width={op.w} height={op.h}
-            fill={op.fill ? op.color : "none"} fillOpacity={Math.min(1, op.opacity * boost)} stroke={op.fill ? "none" : op.color} strokeWidth={op.border} strokeOpacity={Math.min(1, op.opacity * boost)} />
+          <rect
+            key={i}
+            transform={`translate(${op.x} ${pageH - op.y}) rotate(${-op.rot})`}
+            x={0}
+            y={-op.h}
+            width={op.w}
+            height={op.h}
+            fill={op.fill ? op.color : "none"}
+            fillOpacity={Math.min(1, op.opacity * boost)}
+            stroke={op.fill ? "none" : op.color}
+            strokeWidth={op.border}
+            strokeOpacity={Math.min(1, op.opacity * boost)}
+          />
         ) : (
           <text
             key={i}

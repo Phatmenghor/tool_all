@@ -21,7 +21,7 @@ const API = "/api/v1/admin/catalogs";
 
 export default function AdminCatalogsPage() {
   const list = useServerList<CatalogSummary, { status: string }>({ endpoint: `${API}/all`, filters: { status: "ALL" } });
-  const editing = list.ui.action === "edit" ? list.items.find((c) => c.id === list.ui.id) ?? null : null;
+  const editing = list.ui.action === "edit" ? (list.items.find((c) => c.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<CatalogSummary | null>(null);
 
@@ -30,7 +30,10 @@ export default function AdminCatalogsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Catalogs", href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: "Catalogs", href: "" },
+        ]}
         title="Catalogs"
         searchValue={list.search}
         searchPlaceholder="Search catalogs..."
@@ -42,7 +45,12 @@ export default function AdminCatalogsPage() {
         {...list.headerProps}
         customSelect={
           <>
-            <CustomSelect label="Status" options={CATALOG_STATUS_FILTER} value={list.filters.status} onValueChange={(v) => list.setFilter("status", v)} />
+            <CustomSelect
+              label="Status"
+              options={CATALOG_STATUS_FILTER}
+              value={list.filters.status}
+              onValueChange={(v) => list.setFilter("status", v)}
+            />
           </>
         }
       />
@@ -60,7 +68,7 @@ export default function AdminCatalogsPage() {
         onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
         detailHide={["code", "icon"]}
-        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(r) => list.openAction("edit", r.id)}
         {...list.sortProps}

@@ -130,7 +130,12 @@ export function PdfWorkspace(props: LayoutProps) {
   };
   const stampFiles = b.validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 1 }));
 
-  const hint = b.lockedCount > 0 ? t("pdfMeta.enterPasswordToContinue", { count: b.lockedCount }) : b.inspecting ? t("nUp.reading") : (b.reason ?? (b.validItems.length > 0 ? t("pdfws.readyOnDevice", { count: b.validItems.length }) : ""));
+  const hint =
+    b.lockedCount > 0
+      ? t("pdfMeta.enterPasswordToContinue", { count: b.lockedCount })
+      : b.inspecting
+        ? t("nUp.reading")
+        : (b.reason ?? (b.validItems.length > 0 ? t("pdfws.readyOnDevice", { count: b.validItems.length }) : ""));
 
   /* ---------------- left: files, settings, run ---------------- */
   const input = (
@@ -179,7 +184,10 @@ export function PdfWorkspace(props: LayoutProps) {
               catalogSlug={detail.tool.catalogSlug}
               toolSlug={detail.tool.slug}
               toolName={detail.tool.name}
-              accept={config.accept.split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)}
+              accept={config.accept
+                .split(",")
+                .map((a) => a.trim().toLowerCase())
+                .filter(Boolean)}
               multiple={b.maxFiles > 1}
               onSelectFiles={(picked) => void b.addFiles(picked)}
               onBrowseLocal={() => fileInput.current?.click()}
@@ -196,10 +204,16 @@ export function PdfWorkspace(props: LayoutProps) {
           {b.queue.length > 0 && (
             <ul className="space-y-2" aria-label={t("pdfMeta.selectedList")} data-testid="batch-file-list">
               {b.queue.map((item, idx) => (
-                <li key={item.id} className="flex flex-wrap items-start gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5" data-testid={`queue-item-${idx}`}>
+                <li
+                  key={item.id}
+                  className="flex flex-wrap items-start gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5"
+                  data-testid={`queue-item-${idx}`}
+                >
                   <FileTypeTile filename={item.file.name} status={item.status} />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="truncate text-sm font-medium" title={item.file.name}>{item.file.name}</p>
+                    <p className="truncate text-sm font-medium" title={item.file.name}>
+                      {item.file.name}
+                    </p>
                     <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted-foreground">
                       <span>{formatBytes(item.file.size)}</span>
                       {item.pageCount !== undefined && <span>· {t("pdfws.pagesCount", { count: item.pageCount })}</span>}
@@ -231,21 +245,53 @@ export function PdfWorkspace(props: LayoutProps) {
                   </div>
                   <div className="flex items-center gap-0.5">
                     {isOffice && (
-                      <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8" aria-label={t("pdfws.previewSource", { name: item.file.name })} onClick={() => setViewFile({ file: item.file, filename: item.file.name })} data-testid={`preview-source-${idx}`}>
+                      <AppButton
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8"
+                        aria-label={t("pdfws.previewSource", { name: item.file.name })}
+                        onClick={() => setViewFile({ file: item.file, filename: item.file.name })}
+                        data-testid={`preview-source-${idx}`}
+                      >
                         <Eye className="h-4 w-4" />
                       </AppButton>
                     )}
                     {config.reorderable && b.queue.length > 1 && (
                       <>
-                        <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8" disabled={b.busy || idx === 0} aria-label={`Move ${item.file.name} up`} onClick={() => b.move(idx, idx - 1)}>
+                        <AppButton
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          disabled={b.busy || idx === 0}
+                          aria-label={`Move ${item.file.name} up`}
+                          onClick={() => b.move(idx, idx - 1)}
+                        >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </AppButton>
-                        <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8" disabled={b.busy || idx === b.queue.length - 1} aria-label={`Move ${item.file.name} down`} onClick={() => b.move(idx, idx + 1)}>
+                        <AppButton
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8"
+                          disabled={b.busy || idx === b.queue.length - 1}
+                          aria-label={`Move ${item.file.name} down`}
+                          onClick={() => b.move(idx, idx + 1)}
+                        >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </AppButton>
                       </>
                     )}
-                    <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8 text-destructive" disabled={b.busy} aria-label={`Delete ${item.file.name}`} onClick={() => b.remove(item.id)}>
+                    <AppButton
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-destructive"
+                      disabled={b.busy}
+                      aria-label={`Delete ${item.file.name}`}
+                      onClick={() => b.remove(item.id)}
+                    >
                       <Trash2 className="h-4 w-4" />
                     </AppButton>
                   </div>
@@ -286,18 +332,44 @@ export function PdfWorkspace(props: LayoutProps) {
         <div className="shrink-0 space-y-2 border-t border-border/60 bg-muted/20 px-3 py-2" data-testid="run-bar">
           {b.running && <ActivityProgress label={t("workspace.processing")} percent={b.progress || 1} />}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">{b.running ? "" : hint}</p>
+            <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
+              {b.running ? "" : hint}
+            </p>
             <div className="flex shrink-0 items-center gap-2">
-              <AppButton type="button" size="sm" variant="ghost" leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={b.reset} disabled={b.busy || (b.queue.length === 0 && Object.keys(b.values).length === 0)} data-testid="workspace-clear">
+              <AppButton
+                type="button"
+                size="sm"
+                variant="ghost"
+                leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+                onClick={b.reset}
+                disabled={b.busy || (b.queue.length === 0 && Object.keys(b.values).length === 0)}
+                data-testid="workspace-clear"
+              >
                 {t("workspace.clear")}
               </AppButton>
               {b.running ? (
-                <AppButton type="button" size="sm" variant="outline" leftIcon={<X className="h-3.5 w-3.5" />} onClick={b.cancel} data-testid="workspace-cancel">
+                <AppButton
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  leftIcon={<X className="h-3.5 w-3.5" />}
+                  onClick={b.cancel}
+                  data-testid="workspace-cancel"
+                >
                   {t("studio.cancel")}
                 </AppButton>
               ) : (
-                <AppButton type="button" size="sm" disabled={b.busy || Boolean(b.reason)} leftIcon={<Sparkles className="h-3.5 w-3.5" />} onClick={() => void b.run()} data-testid="batch-pdf-submit-btn">
-                  {b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable ? `${submitLabel} (${b.validItems.length})` : submitLabel}
+                <AppButton
+                  type="button"
+                  size="sm"
+                  disabled={b.busy || Boolean(b.reason)}
+                  leftIcon={<Sparkles className="h-3.5 w-3.5" />}
+                  onClick={() => void b.run()}
+                  data-testid="batch-pdf-submit-btn"
+                >
+                  {b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable
+                    ? `${submitLabel} (${b.validItems.length})`
+                    : submitLabel}
                 </AppButton>
               )}
             </div>
@@ -344,41 +416,81 @@ export function PdfWorkspace(props: LayoutProps) {
     !cur ? (
       <EmptyPages text={t("pdfws.addToSeePages")} />
     ) : (
-      <div className={cn("grid h-full min-h-0", wide ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-rows-[minmax(0,1fr)_minmax(0,1fr)]")}>
+      <div
+        className={cn("grid h-full min-h-0", wide ? "grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "grid-rows-[minmax(0,1fr)_minmax(0,1fr)]")}
+      >
         <div className={cn("min-h-0", wide ? "border-r border-border/60" : "border-b border-border/60")}>{big}</div>
         <div className="min-h-0">{grid(mode)}</div>
       </div>
     );
 
   let pagesBody: React.ReactNode;
-  if (b.queue.length === 0 || (view !== "files" && !cur)) pagesBody = <EmptyPages text={b.lockedCount > 0 ? t("pdfMeta.enterPasswordToContinue", { count: b.lockedCount }) : t("pdfws.addToSeePages")} />;
+  if (b.queue.length === 0 || (view !== "files" && !cur))
+    pagesBody = (
+      <EmptyPages text={b.lockedCount > 0 ? t("pdfMeta.enterPasswordToContinue", { count: b.lockedCount }) : t("pdfws.addToSeePages")} />
+    );
   else if (view === "files") {
     pagesBody = (
       <div className="flex h-full min-h-0 flex-col overflow-y-auto">
         <PagesFilesGrid
-          items={b.queue.map((q) => ({ id: q.id, file: q.file, pageCount: q.pageCount, password: q.password, locked: q.status === "needsPassword" }))}
+          items={b.queue.map((q) => ({
+            id: q.id,
+            file: q.file,
+            pageCount: q.pageCount,
+            password: q.password,
+            locked: q.status === "needsPassword",
+          }))}
           kind={kindOfInput}
           onMove={b.move}
           onRemove={b.remove}
           disabled={b.busy}
           activeId={cur?.id}
-          onActive={(id) => setFileIndex(Math.max(0, b.validItems.findIndex((x) => x.id === id)))}
+          onActive={(id) =>
+            setFileIndex(
+              Math.max(
+                0,
+                b.validItems.findIndex((x) => x.id === id),
+              ),
+            )
+          }
         />
         <p className="px-3 pb-3 text-xs text-muted-foreground">{t("pdfws.joinHint")}</p>
       </div>
     );
   } else if (view === "select" || view === "order") pagesBody = gridAndBig(view);
   else if (view === "split") pagesBody = gridAndBig("view");
-  else if (view === "watermark") pagesBody = <div className="h-full overflow-y-auto p-3"><WatermarkLivePreview items={stampFiles} values={v} setValues={b.setValue} disabled={b.busy} /></div>;
-  else if (view === "pagenum") pagesBody = <div className="h-full overflow-y-auto p-3"><PageNumberLivePreview items={stampFiles} values={v} setValues={b.setValue} disabled={b.busy} /></div>;
-  else if (view === "sign") pagesBody = <div className="h-full overflow-y-auto p-3"><SignEditor files={stampFiles} stamps={b.signStamps} onChange={b.setSignStamps} disabled={b.busy} /></div>;
+  else if (view === "watermark")
+    pagesBody = (
+      <div className="h-full overflow-y-auto p-3">
+        <WatermarkLivePreview items={stampFiles} values={v} setValues={b.setValue} disabled={b.busy} />
+      </div>
+    );
+  else if (view === "pagenum")
+    pagesBody = (
+      <div className="h-full overflow-y-auto p-3">
+        <PageNumberLivePreview items={stampFiles} values={v} setValues={b.setValue} disabled={b.busy} />
+      </div>
+    );
+  else if (view === "sign")
+    pagesBody = (
+      <div className="h-full overflow-y-auto p-3">
+        <SignEditor files={stampFiles} stamps={b.signStamps} onChange={b.setSignStamps} disabled={b.busy} />
+      </div>
+    );
   else if (isOffice) {
     pagesBody = (
       <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
         <p className="max-w-sm text-sm text-muted-foreground">{t("pdfws.officeHint")}</p>
         <div className="flex flex-wrap justify-center gap-2">
           {b.validItems.map((q) => (
-            <AppButton key={q.id} type="button" size="sm" variant="outline" leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => setViewFile({ file: q.file, filename: q.file.name })}>
+            <AppButton
+              key={q.id}
+              type="button"
+              size="sm"
+              variant="outline"
+              leftIcon={<Eye className="h-3.5 w-3.5" />}
+              onClick={() => setViewFile({ file: q.file, filename: q.file.name })}
+            >
               {q.file.name}
             </AppButton>
           ))}
@@ -396,7 +508,10 @@ export function PdfWorkspace(props: LayoutProps) {
       disabled={disabled}
       onClick={() => setTab(id)}
       data-testid={`right-tab-${id}`}
-      className={cn("rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40 motion-reduce:transition-none", tab === id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground")}
+      className={cn(
+        "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40 motion-reduce:transition-none",
+        tab === id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
+      )}
     >
       {label}
     </button>
@@ -406,11 +521,21 @@ export function PdfWorkspace(props: LayoutProps) {
     <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane" ref={rightRef}>
       <div role="tablist" className="flex min-h-9 shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1">
         {tabButton("pages", t("pdfws.pages"))}
-        {tabButton("result", b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"), b.results.length === 0)}
+        {tabButton(
+          "result",
+          b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"),
+          b.results.length === 0,
+        )}
       </div>
       <div className="relative min-h-0 flex-1">
         {tab === "result" && b.results.length > 0 ? (
-          <PdfResultsPanel results={b.results} sources={sources} zipping={b.zipping} onDownloadAll={() => void b.downloadAll()} onError={b.setError} />
+          <PdfResultsPanel
+            results={b.results}
+            sources={sources}
+            zipping={b.zipping}
+            onDownloadAll={() => void b.downloadAll()}
+            onError={b.setError}
+          />
         ) : (
           pagesBody
         )}
@@ -434,7 +559,9 @@ export function PdfWorkspace(props: LayoutProps) {
           {t("studio.status.error")}
         </span>
       ) : b.results.length > 0 ? (
-        <span className="text-emerald-700 dark:text-emerald-400" data-testid="status-done">{t("studio.status.done")}</span>
+        <span className="text-emerald-700 dark:text-emerald-400" data-testid="status-done">
+          {t("studio.status.done")}
+        </span>
       ) : (
         <span>{t("studio.status.ready")}</span>
       )}
@@ -444,7 +571,11 @@ export function PdfWorkspace(props: LayoutProps) {
         </span>
       )}
       <span className="ml-auto flex items-center gap-3 tabular-nums">
-        {b.results.length > 0 && outTotal > 0 && <span data-testid="status-output-size">{t("studio.status.output")}: {formatBytes(outTotal)}</span>}
+        {b.results.length > 0 && outTotal > 0 && (
+          <span data-testid="status-output-size">
+            {t("studio.status.output")}: {formatBytes(outTotal)}
+          </span>
+        )}
         {b.doneSec && b.results.length > 0 && <span data-testid="status-time">{b.doneSec}s</span>}
       </span>
     </>
@@ -473,7 +604,9 @@ export function PdfWorkspace(props: LayoutProps) {
 function EmptyPages({ text }: { text: string }) {
   return (
     <div className="flex h-full items-center justify-center p-6 text-center">
-      <p className="max-w-xs text-sm text-muted-foreground" data-testid="pages-empty">{text}</p>
+      <p className="max-w-xs text-sm text-muted-foreground" data-testid="pages-empty">
+        {text}
+      </p>
     </div>
   );
 }

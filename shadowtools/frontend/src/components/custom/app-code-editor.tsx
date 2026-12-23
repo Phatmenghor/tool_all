@@ -141,7 +141,9 @@ export function AppCodeEditor({
     <div
       className={cn(
         "flex flex-col overflow-hidden bg-background/80",
-        fullscreen ? "fixed inset-0 z-[9999] h-dvh w-screen rounded-none border-0 bg-background shadow-2xl" : "rounded-xl border border-border/70",
+        fullscreen
+          ? "fixed inset-0 z-[9999] h-dvh w-screen rounded-none border-0 bg-background shadow-2xl"
+          : "rounded-xl border border-border/70",
         className,
       )}
       data-testid="app-code-editor"
@@ -161,10 +163,7 @@ export function AppCodeEditor({
                 jsonState.valid ? "text-emerald-600 dark:text-emerald-400" : "text-destructive",
               )}
             >
-              <span
-                className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-emerald-500" : "bg-destructive")}
-                aria-hidden="true"
-              />
+              <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-emerald-500" : "bg-destructive")} aria-hidden="true" />
               {jsonState.valid ? "Valid JSON" : "Invalid JSON"}
             </span>
           )}
@@ -282,7 +281,7 @@ export function AppCodeEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-[11px] leading-6 tabular-nums text-muted-foreground/70"
+          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-[11px] tabular-nums leading-6 text-muted-foreground/70"
         >
           {lines.map((n) => (
             <div key={n}>{n}</div>

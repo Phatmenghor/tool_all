@@ -1,12 +1,9 @@
 import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
 import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode, wrapMeasured } from "./unicode-text";
+import { extractTablesFromPdf, tableToCsv, tablesToJson, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
 import {
-  extractTablesFromPdf,
-  tableToCsv,
-  tablesToJson,
-  type ExtractedPdfTable,
-} from "@/tools/engines/extract-pdf-tables";
-import { orientationFor, paperSize,
+  orientationFor,
+  paperSize,
   embedRasterImage,
   extractPdfPagesText,
   inspectPdfSummary,
@@ -35,11 +32,7 @@ export async function viewPdfMetadataReport(file: File, password?: string) {
   };
 }
 
-export async function extractPdfTextResult(
-  file: File,
-  options: { pages?: string; password?: string },
-  onProgress?: (pct: number) => void,
-) {
+export async function extractPdfTextResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
   const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
   const fullText = res.pages.map((p) => `--- Page ${p.page} ---\n${p.text}`).join("\n\n");
   return {
@@ -50,17 +43,11 @@ export async function extractPdfTextResult(
   };
 }
 
-export async function pdfToMarkdownResult(
-  file: File,
-  options: { pages?: string; password?: string },
-  onProgress?: (pct: number) => void,
-) {
+export async function pdfToMarkdownResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
   const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
   const sections = res.pages.map((p) => {
     const headingSet = new Set(p.headings);
-    const body = p.lines
-      .map((line) => (headingSet.has(line) ? `## ${line}` : line))
-      .join("\n\n");
+    const body = p.lines.map((line) => (headingSet.has(line) ? `## ${line}` : line)).join("\n\n");
     return `<!-- Page ${p.page} -->\n\n${body}`;
   });
   return {
@@ -70,11 +57,7 @@ export async function pdfToMarkdownResult(
   };
 }
 
-export async function pdfToJsonResult(
-  file: File,
-  options: { pages?: string; password?: string },
-  onProgress?: (pct: number) => void,
-) {
+export async function pdfToJsonResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
   const meta = await inspectPdfSummary(file, options.password);
   const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
   const payload = {
@@ -199,7 +182,7 @@ export async function textToPdf(
       continue;
     }
     const uni = needsUnicode(para);
-    const measure = uni ? (t: string) => measureUnicode(t, size, { }) : (t: string) => font.widthOfTextAtSize(t, size);
+    const measure = uni ? (t: string) => measureUnicode(t, size, {}) : (t: string) => font.widthOfTextAtSize(t, size);
     for (const text of wrapMeasured(para, maxWidth, measure)) wrappedLines.push({ text, uni });
   }
   if (wrappedLines.length === 0) wrappedLines.push({ text: "", uni: false });

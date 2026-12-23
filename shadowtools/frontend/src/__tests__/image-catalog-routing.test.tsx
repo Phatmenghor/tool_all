@@ -208,9 +208,7 @@ describe("Image catalog routing & filtering", () => {
       seoDescription: "Convert JPG images to PNG in seconds.",
       related: [],
     });
-    serverGetOptionalMock.mockImplementation((url: string) =>
-      Promise.resolve(url.includes("/content") ? { sections: [], faqs: [] } : {}),
-    );
+    serverGetOptionalMock.mockImplementation((url: string) => Promise.resolve(url.includes("/content") ? { sections: [], faqs: [] } : {}));
 
     const view = await ToolPageView({ toolSlug: "jpg-to-png" });
     render(view);

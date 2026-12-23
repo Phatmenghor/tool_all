@@ -1,18 +1,17 @@
-import { formatPageNumber, LEGACY_LAYOUT_STYLE, layoutPageNumber, layoutWatermark, watermarkStyleById, type WatermarkFont } from "./watermark-styles";
-import { StandardFonts, degrees, rgb } from "@cantoo/pdf-lib";
 import {
-  embedRasterImage,
-  loadPdfLibDocument,
-  parseHexColor,
-  parsePageSelection,
-  pdfBlob,
-  stemOf,
-} from "./pdf-shared";
+  formatPageNumber,
+  LEGACY_LAYOUT_STYLE,
+  layoutPageNumber,
+  layoutWatermark,
+  watermarkStyleById,
+  type WatermarkFont,
+} from "./watermark-styles";
+import { StandardFonts, degrees, rgb } from "@cantoo/pdf-lib";
+import { embedRasterImage, loadPdfLibDocument, parseHexColor, parsePageSelection, pdfBlob, stemOf } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode } from "./unicode-text";
 
-const winAnsiSafe = (txt: string) =>
-  txt.replace(/[^\x20-\x7e\xa0-\xff]/g, " ");
+const winAnsiSafe = (txt: string) => txt.replace(/[^\x20-\x7e\xa0-\xff]/g, " ");
 
 export async function addPageNumbersToPdf(
   file: File,
@@ -46,7 +45,18 @@ export async function addPageNumbersToPdf(
     const num = start + i;
     const rawText = formatPageNumber(options.format, num, start + indices.length - 1);
     const text = winAnsiSafe(rawText);
-    const [op] = layoutPageNumber({ text, position: options.position, size, margin, color: "#000000", offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height, measure: (sz) => font.widthOfTextAtSize(text, sz) });
+    const [op] = layoutPageNumber({
+      text,
+      position: options.position,
+      size,
+      margin,
+      color: "#000000",
+      offsetX: options.offsetX,
+      offsetY: options.offsetY,
+      pageW: width,
+      pageH: height,
+      measure: (sz) => font.widthOfTextAtSize(text, sz),
+    });
     if (op.type === "text") page.drawText(op.text, { x: op.x, y: op.y, size, font, color });
   }
   const saved = await doc.save();
@@ -54,7 +64,14 @@ export async function addPageNumbersToPdf(
 }
 
 export type HeaderFooterSlot = "headerLeft" | "headerCenter" | "headerRight" | "footerLeft" | "footerCenter" | "footerRight";
-export const HEADER_FOOTER_SLOTS: HeaderFooterSlot[] = ["headerLeft", "headerCenter", "headerRight", "footerLeft", "footerCenter", "footerRight"];
+export const HEADER_FOOTER_SLOTS: HeaderFooterSlot[] = [
+  "headerLeft",
+  "headerCenter",
+  "headerRight",
+  "footerLeft",
+  "footerCenter",
+  "footerRight",
+];
 
 export async function addHeadersAndFootersToPdf(
   file: File,
@@ -89,8 +106,13 @@ export async function addHeadersAndFootersToPdf(
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
   const size = Math.max(6, Math.min(36, options.fontSize || 10));
-  const side = (v: number | undefined) => Math.max(0, Math.min(300, Number.isFinite(v) ? (v as number) : options.margin ?? 24));
-  const m = { top: side(options.marginTop), bottom: side(options.marginBottom), left: side(options.marginLeft), right: side(options.marginRight) };
+  const side = (v: number | undefined) => Math.max(0, Math.min(300, Number.isFinite(v) ? (v as number) : (options.margin ?? 24)));
+  const m = {
+    top: side(options.marginTop),
+    bottom: side(options.marginBottom),
+    left: side(options.marginLeft),
+    right: side(options.marginRight),
+  };
   const color = parseHexColor(options.colorHex, [0.25, 0.25, 0.3]);
   const opacity = Math.max(0.05, Math.min(1, options.opacity ?? 0.9));
 
@@ -130,8 +152,8 @@ export async function addHeadersAndFootersToPdf(
         slot.xMode === "left"
           ? m.left
           : slot.xMode === "right"
-          ? Math.max(0, width - m.right - w)
-          : Math.max(0, m.left + (width - m.left - m.right - w) / 2); // centred between the side margins
+            ? Math.max(0, width - m.right - w)
+            : Math.max(0, m.left + (width - m.left - m.right - w) / 2); // centred between the side margins
       if (uni) ink.draw(page, txt, { x, y, size: sz, color: col, opacity, bold: isBold });
       else page.drawText(txt, { x, y, size: sz, font: f, color: col, opacity });
     }
@@ -174,7 +196,14 @@ export async function addWatermarkToPdf(
   const styles = styleIds.map((id) => watermarkStyleById(id));
   const fontKey: WatermarkFont = options.font ?? "sans";
   const doc = await loadPdfLibDocument(file, options.password);
-  const font = await doc.embedFont({ sans: StandardFonts.HelveticaBold, serif: StandardFonts.TimesRomanBold, mono: StandardFonts.CourierBold, script: StandardFonts.TimesRomanBoldItalic }[fontKey]);
+  const font = await doc.embedFont(
+    {
+      sans: StandardFonts.HelveticaBold,
+      serif: StandardFonts.TimesRomanBold,
+      mono: StandardFonts.CourierBold,
+      script: StandardFonts.TimesRomanBoldItalic,
+    }[fontKey],
+  );
   const ink = new UnicodeInk(doc);
   const total = doc.getPageCount();
   const indices = parsePageSelection(options.pages, total);
@@ -192,21 +221,53 @@ export async function addWatermarkToPdf(
     const { width, height } = page.getSize();
     const ops = styles.flatMap((style) =>
       layoutWatermark({
-        text, style, baseSize, opacity: opacityOf(style), color: hex, font: fontKey,
+        text,
+        style,
+        baseSize,
+        opacity: opacityOf(style),
+        color: hex,
+        font: fontKey,
         angle: Number.isFinite(options.rotation) ? (options.rotation as number) : style.rotation,
-        offsetX: options.offsetX, offsetY: options.offsetY, pageW: width, pageH: height,
-        measure: (size) => (uni ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" }) : font.widthOfTextAtSize(text, size)),
+        offsetX: options.offsetX,
+        offsetY: options.offsetY,
+        pageW: width,
+        pageH: height,
+        measure: (size) =>
+          uni
+            ? measureUnicode(text, size, { bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" })
+            : font.widthOfTextAtSize(text, size),
       }),
     );
     for (const op of ops) {
       if (op.type === "rect") {
-        page.drawRectangle(op.fill
-          ? { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), color, opacity: op.opacity }
-          : { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), borderColor: color, borderWidth: op.border, borderOpacity: op.opacity });
+        page.drawRectangle(
+          op.fill
+            ? { x: op.x, y: op.y, width: op.w, height: op.h, rotate: degrees(op.rot), color, opacity: op.opacity }
+            : {
+                x: op.x,
+                y: op.y,
+                width: op.w,
+                height: op.h,
+                rotate: degrees(op.rot),
+                borderColor: color,
+                borderWidth: op.border,
+                borderOpacity: op.opacity,
+              },
+        );
       } else {
         const drawTxt = (tx: number, ty: number, col: ReturnType<typeof parseHexColor>, opa: number) => {
           if (uni) {
-            ink.draw(page, op.text, { x: tx, y: ty, size: op.size, color: col, opacity: opa, rotate: op.rot, bold: true, serif: fontKey === "serif" || fontKey === "script", italic: fontKey === "script" });
+            ink.draw(page, op.text, {
+              x: tx,
+              y: ty,
+              size: op.size,
+              color: col,
+              opacity: opa,
+              rotate: op.rot,
+              bold: true,
+              serif: fontKey === "serif" || fontKey === "script",
+              italic: fontKey === "script",
+            });
           } else {
             page.drawText(op.text, { x: tx, y: ty, size: op.size, font, color: col, opacity: opa, rotate: degrees(op.rot) });
           }
@@ -217,7 +278,12 @@ export async function addWatermarkToPdf(
         }
         if (outCol) {
           const d = Math.max(0.8, op.size * 0.03);
-          for (const [ox, oy] of [[-d, 0], [d, 0], [0, -d], [0, d]]) {
+          for (const [ox, oy] of [
+            [-d, 0],
+            [d, 0],
+            [0, -d],
+            [0, d],
+          ]) {
             drawTxt(op.x + ox, op.y + oy, outCol, op.opacity);
           }
         }
@@ -369,7 +435,14 @@ export async function removePdfMetadata(file: File, password?: string): Promise<
 /** Signs one PDF with any number of signatures, each on its own page and position (percent of the page, top-left origin). */
 export async function signPdfWithStamps(
   file: File,
-  stamps: { page: number; x: number; y: number; w: number; /** height / width of the drawn signature (stretched shape); falls back to the image shape */ ratio?: number; image: Blob }[],
+  stamps: {
+    page: number;
+    x: number;
+    y: number;
+    w: number;
+    /** height / width of the drawn signature (stretched shape); falls back to the image shape */ ratio?: number;
+    image: Blob;
+  }[],
   password?: string,
 ): Promise<GeneratedPdfOutput> {
   if (stamps.length === 0) throw new Error("Add at least one signature to the page first.");
@@ -379,7 +452,10 @@ export async function signPdfWithStamps(
   for (const s of stamps) {
     if (s.page < 1 || s.page > total) continue;
     let img = cache.get(s.image);
-    if (!img) { img = await embedRasterImage(doc, s.image, "signature.png"); cache.set(s.image, img); }
+    if (!img) {
+      img = await embedRasterImage(doc, s.image, "signature.png");
+      cache.set(s.image, img);
+    }
     const page = doc.getPage(s.page - 1);
     const { width, height } = page.getSize();
     const drawW = Math.max(24, Math.min(width, (s.w / 100) * width));

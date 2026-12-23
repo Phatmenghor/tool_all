@@ -5,13 +5,32 @@ export type FileGroup = "archives" | "tabular" | "inspect" | "utilities";
 
 export const FILE_GROUPS: Record<FileGroup, readonly string[]> = {
   archives: [
-    "create-zip-archive", "extract-zip-archive", "zip-inspector", "create-tar-gz-archive", "extract-tar-gz-archive", "gzip-compress-file",
-    "gzip-decompress-file", "zip-to-tar-gz", "tar-gz-to-zip",
+    "create-zip-archive",
+    "extract-zip-archive",
+    "zip-inspector",
+    "create-tar-gz-archive",
+    "extract-tar-gz-archive",
+    "gzip-compress-file",
+    "gzip-decompress-file",
+    "zip-to-tar-gz",
+    "tar-gz-to-zip",
   ],
   tabular: ["csv-to-excel", "excel-to-csv", "excel-to-json", "json-file-to-excel", "csv-delimiter-converter", "merge-csv-files"],
-  inspect: ["file-hash-generator", "file-checksum-verifier", "file-type-detector", "file-size-analyzer", "compare-two-files", "hex-file-viewer"],
+  inspect: [
+    "file-hash-generator",
+    "file-checksum-verifier",
+    "file-type-detector",
+    "file-size-analyzer",
+    "compare-two-files",
+    "hex-file-viewer",
+  ],
   utilities: [
-    "split-file-into-chunks", "merge-file-chunks", "file-to-base64", "base64-file-decoder", "line-ending-converter", "file-encoding-converter",
+    "split-file-into-chunks",
+    "merge-file-chunks",
+    "file-to-base64",
+    "base64-file-decoder",
+    "line-ending-converter",
+    "file-encoding-converter",
     "sqlite-db-inspector",
   ],
 };

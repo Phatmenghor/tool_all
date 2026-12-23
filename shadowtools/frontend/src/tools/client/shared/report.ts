@@ -51,8 +51,17 @@ export function toOutput(slug: string, r: EngineResult): ClientToolOutput {
   if (r instanceof TextOut) {
     const stats = Object.entries(r.meta)
       .filter(([, v]) => typeof v === "string" || typeof v === "number" || typeof v === "boolean")
-      .map(([k, v]) => ({ label: k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()), value: typeof v === "boolean" ? (v ? "yes" : "no") : (v as string | number) }));
-    return { text: r.text, file: { name: r.filename, content: r.text, mime: r.mime }, stats, meta: r.meta, ...(r.batchItems ? { items: r.batchItems } : {}) };
+      .map(([k, v]) => ({
+        label: k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()),
+        value: typeof v === "boolean" ? (v ? "yes" : "no") : (v as string | number),
+      }));
+    return {
+      text: r.text,
+      file: { name: r.filename, content: r.text, mime: r.mime },
+      stats,
+      meta: r.meta,
+      ...(r.batchItems ? { items: r.batchItems } : {}),
+    };
   }
   if (r instanceof FileOut) {
     const out: ClientToolOutput = {

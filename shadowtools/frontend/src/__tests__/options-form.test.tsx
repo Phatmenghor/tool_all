@@ -1,7 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { OptionsForm, defaultsFor, serializeOptions, validateOptions, validateOptionsMap, withDefaults } from "@/components/tools/options-form";
+import {
+  OptionsForm,
+  defaultsFor,
+  serializeOptions,
+  validateOptions,
+  validateOptionsMap,
+  withDefaults,
+} from "@/components/tools/options-form";
 import { OptionField } from "@/features/catalogs";
 
 const FIELDS: OptionField[] = [
@@ -9,7 +16,16 @@ const FIELDS: OptionField[] = [
   { name: "dpi", label: "Resolution", type: "number", default: 150, min: 72, max: 300 },
   { name: "password", label: "Password", type: "password", required: true, min: 6 },
   { name: "authorized", label: "I am authorised", type: "boolean", required: true },
-  { name: "mode", label: "Mode", type: "select", default: "a", options: [{ value: "a", label: "A" }, { value: "b", label: "B" }] },
+  {
+    name: "mode",
+    label: "Mode",
+    type: "select",
+    default: "a",
+    options: [
+      { value: "a", label: "A" },
+      { value: "b", label: "B" },
+    ],
+  },
 ];
 
 describe("option validation (mirrors server rules, never replaces them)", () => {
@@ -37,7 +53,11 @@ describe("option validation (mirrors server rules, never replaces them)", () => 
   });
 
   it("serialises numbers as numbers and drops empty values", () => {
-    expect(serializeOptions(FIELDS, { pages: "", dpi: "200", mode: "b", authorized: true })).toEqual({ dpi: 200, mode: "b", authorized: true });
+    expect(serializeOptions(FIELDS, { pages: "", dpi: "200", mode: "b", authorized: true })).toEqual({
+      dpi: 200,
+      mode: "b",
+      authorized: true,
+    });
   });
 
   it("collects per-field Zod errors, checks hex colors, and allows unlimited high values when max is omitted", () => {

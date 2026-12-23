@@ -38,11 +38,20 @@ export default function DocsSnippets({ op, url, json, t }: Props) {
   const snippet = sample(language, op, url.split("?")[0].replace(/\/0$/, "/1"), json);
   return (
     <div className={panel}>
-      <select aria-label="Language" className={input} value={language} onChange={(e) => setLanguage(e.target.value as (typeof LANGUAGES)[number])}>
-        {LANGUAGES.map((x) => <option key={x}>{x}</option>)}
+      <select
+        aria-label="Language"
+        className={input}
+        value={language}
+        onChange={(e) => setLanguage(e.target.value as (typeof LANGUAGES)[number])}
+      >
+        {LANGUAGES.map((x) => (
+          <option key={x}>{x}</option>
+        ))}
       </select>
       <pre className="overflow-auto text-xs">{snippet}</pre>
-      <button className={button} onClick={() => navigator.clipboard.writeText(snippet)}>{t("Copy request", "ចម្លងសំណើ")}</button>
+      <button className={button} onClick={() => navigator.clipboard.writeText(snippet)}>
+        {t("Copy request", "ចម្លងសំណើ")}
+      </button>
       <ul className="text-sm">
         <li>200 / 201 {t("Success", "ជោគជ័យ")}</li>
         <li>400 / 422 {t("Invalid input", "ទិន្នន័យមិនត្រឹមត្រូវ")}</li>
@@ -50,8 +59,15 @@ export default function DocsSnippets({ op, url, json, t }: Props) {
         <li>404 {t("Not found", "រកមិនឃើញ")}</li>
         <li>429 {t("Rate limit reached", "លើសកម្រិតកំណត់")}</li>
       </ul>
-      <a className={button} href={`${freeApiOrigin}/v3/api-docs`}>OpenAPI</a>
-      <button className={button} onClick={() => downloadText("shadowtools-free-api.postman_collection.json", formatJson(buildPostmanCollection(contract)))}>Postman</button>
+      <a className={button} href={`${freeApiOrigin}/v3/api-docs`}>
+        OpenAPI
+      </a>
+      <button
+        className={button}
+        onClick={() => downloadText("shadowtools-free-api.postman_collection.json", formatJson(buildPostmanCollection(contract)))}
+      >
+        Postman
+      </button>
     </div>
   );
 }

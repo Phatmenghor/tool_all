@@ -50,25 +50,67 @@ export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, e
           </defs>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={M.left} x2={width - M.right} y1={y(t)} y2={y(t)} stroke="hsl(var(--border))" strokeDasharray={t === 0 ? undefined : "2 3"} />
-              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">{compact(t)}</text>
+              <line
+                x1={M.left}
+                x2={width - M.right}
+                y1={y(t)}
+                y2={y(t)}
+                stroke="hsl(var(--border))"
+                strokeDasharray={t === 0 ? undefined : "2 3"}
+              />
+              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">
+                {compact(t)}
+              </text>
             </g>
           ))}
-          {data.map((d, i) => i % labelEvery === 0 && (
-            <text key={d.date} x={x(i)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">{shortDate(d.date)}</text>
-          ))}
+          {data.map(
+            (d, i) =>
+              i % labelEvery === 0 && (
+                <text key={d.date} x={x(i)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+                  {shortDate(d.date)}
+                </text>
+              ),
+          )}
           {!empty && <path d={area} fill={`url(#g${gid})`} />}
-          <path d={line} fill="none" stroke={color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" opacity={empty ? 0.35 : 1} />
+          <path
+            d={line}
+            fill="none"
+            stroke={color}
+            strokeWidth={2}
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            opacity={empty ? 0.35 : 1}
+          />
           {hover !== null && tip && (
             <g>
-              <line x1={x(hover)} x2={x(hover)} y1={M.top} y2={M.top + innerH} stroke="hsl(var(--muted-foreground))" strokeWidth={1} strokeDasharray="3 3" />
+              <line
+                x1={x(hover)}
+                x2={x(hover)}
+                y1={M.top}
+                y2={M.top + innerH}
+                stroke="hsl(var(--muted-foreground))"
+                strokeWidth={1}
+                strokeDasharray="3 3"
+              />
               <circle cx={x(hover)} cy={y(tip.count)} r={4.5} fill={color} stroke="hsl(var(--card))" strokeWidth={2} />
             </g>
           )}
-          <rect x={M.left} y={M.top} width={innerW} height={innerH} fill="transparent" onMouseMove={onMove} onMouseLeave={() => setHover(null)} />
+          <rect
+            x={M.left}
+            y={M.top}
+            width={innerW}
+            height={innerH}
+            fill="transparent"
+            onMouseMove={onMove}
+            onMouseLeave={() => setHover(null)}
+          />
         </svg>
       )}
-      {empty && width > 0 && <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{emptyText}</div>}
+      {empty && width > 0 && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+          {emptyText}
+        </div>
+      )}
       {tip && hover !== null && (
         <div
           className="pointer-events-none absolute z-10 whitespace-nowrap rounded-lg border border-border bg-popover px-3 py-1.5 text-xs shadow-lg"

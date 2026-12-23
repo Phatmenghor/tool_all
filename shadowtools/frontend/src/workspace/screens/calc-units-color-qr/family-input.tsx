@@ -12,7 +12,14 @@ import { useMsg } from "./messages";
 export const SAMPLES: Record<string, Record<string, string | number | boolean>> = {
   "barcode-generator": { type: "code128", value: "ST-2026-0001" },
   "wifi-qr-generator": { ssid: "Guest Wi-Fi", security: "WPA", password: "change-me-123" },
-  "vcard-qr-generator": { firstName: "Sokha", lastName: "Chan", organization: "Example Co.", phone: "+85512345678", email: "sokha@example.com", website: "https://example.com" },
+  "vcard-qr-generator": {
+    firstName: "Sokha",
+    lastName: "Chan",
+    organization: "Example Co.",
+    phone: "+85512345678",
+    email: "sokha@example.com",
+    website: "https://example.com",
+  },
 };
 
 /** Optional fields that still need a value for the first result to show. */
@@ -40,7 +47,12 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
       const next = { ...latest.current };
       let changed = false;
       for (const f of fields ?? []) {
-        if ((f.required || PREFILL_EXTRA[slug]?.includes(f.name)) && ["text", "textarea"].includes(f.type) && f.example && isEmpty(next[f.name])) {
+        if (
+          (f.required || PREFILL_EXTRA[slug]?.includes(f.name)) &&
+          ["text", "textarea"].includes(f.type) &&
+          f.example &&
+          isEmpty(next[f.name])
+        ) {
           next[f.name] = f.example;
           changed = true;
         }
@@ -52,7 +64,11 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
   }, [hydrated, slug]);
 
   const sample = SAMPLES[slug];
-  const emptyForm = sample && Object.keys(sample).every((k) => isEmpty(session.values[k]) || session.values[k] === (fields?.find((f) => f.name === k)?.default ?? ""));
+  const emptyForm =
+    sample &&
+    Object.keys(sample).every(
+      (k) => isEmpty(session.values[k]) || session.values[k] === (fields?.find((f) => f.name === k)?.default ?? ""),
+    );
   return (
     <div className="space-y-4">
       {sample && emptyForm && (
@@ -66,7 +82,15 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
           {m("u.trySample")}
         </button>
       )}
-      {children ?? <OptionsForm fields={shape.formFields} values={session.values} onChange={session.setValues} disabled={runner.running && !shape.live} hideFieldExamples />}
+      {children ?? (
+        <OptionsForm
+          fields={shape.formFields}
+          values={session.values}
+          onChange={session.setValues}
+          disabled={runner.running && !shape.live}
+          hideFieldExamples
+        />
+      )}
     </div>
   );
 }

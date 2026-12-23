@@ -210,13 +210,27 @@ export function CsvInput(props: LayoutProps) {
           <OptionsForm fields={inline} values={values} onChange={setValues} disabled={runner.running} hideFieldExamples />
         </div>
       )}
-      {session.files[0] && <CsvPreview file={session.files[0]} fields={fields} values={values} onChange={setValues} disabled={runner.running} />}
+      {session.files[0] && (
+        <CsvPreview file={session.files[0]} fields={fields} values={values} onChange={setValues} disabled={runner.running} />
+      )}
     </div>
   );
 }
 
 /** The first rows of the picked file. Column names are buttons that fill the tool's column settings. */
-function CsvPreview({ file, fields, values, onChange, disabled }: { file: File; fields: OptionField[]; values: Record<string, string | number | boolean | undefined>; onChange: (v: Record<string, string | number | boolean | undefined>) => void; disabled?: boolean }) {
+function CsvPreview({
+  file,
+  fields,
+  values,
+  onChange,
+  disabled,
+}: {
+  file: File;
+  fields: OptionField[];
+  values: Record<string, string | number | boolean | undefined>;
+  onChange: (v: Record<string, string | number | boolean | undefined>) => void;
+  disabled?: boolean;
+}) {
   const tds = useTds();
   const names = fields.map((f) => f.name);
   const targets = ["column", "column2", "columns"].filter((n) => names.includes(n));
@@ -247,7 +261,11 @@ function CsvPreview({ file, fields, values, onChange, disabled }: { file: File; 
   const nameOf = (i: number) => (hasHeader && rows[0][i] ? rows[0][i] : letter(i));
   const body = (hasHeader ? rows.slice(1) : rows).slice(0, PREVIEW_ROWS - 1);
   const labelFor = (n: string) => tds(n === "column2" ? "fieldColumn2" : n === "columns" ? "fieldColumns" : "fieldColumn");
-  const current = (n: string) => String(values[n] ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+  const current = (n: string) =>
+    String(values[n] ?? "")
+      .split(",")
+      .map((x) => x.trim())
+      .filter(Boolean);
   const picked = (name: string) => targets.some((n) => current(n).includes(name));
   const pick = (i: number) => {
     if (!target) return;
@@ -278,7 +296,10 @@ function CsvPreview({ file, fields, values, onChange, disabled }: { file: File; 
                 aria-pressed={target === n}
                 onClick={() => setTarget(n)}
                 data-testid={`csv-target-${n}`}
-                className={cn("h-7 rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40", target === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted")}
+                className={cn(
+                  "h-7 rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                  target === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted",
+                )}
               >
                 {labelFor(n)}
               </button>
@@ -297,7 +318,10 @@ function CsvPreview({ file, fields, values, onChange, disabled }: { file: File; 
                     disabled={disabled || targets.length === 0}
                     onClick={() => pick(i)}
                     data-testid={`csv-col-${i}`}
-                    className={cn("rounded-md px-2 py-1 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none", picked(nameOf(i)) ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-primary/15 disabled:hover:bg-muted")}
+                    className={cn(
+                      "rounded-md px-2 py-1 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
+                      picked(nameOf(i)) ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-primary/15 disabled:hover:bg-muted",
+                    )}
                   >
                     {nameOf(i)}
                   </button>
@@ -380,8 +404,16 @@ export function CsvOutput(props: LayoutProps) {
   if (!out || runner.error) {
     return (
       <PaneFrame label={label} testId="result-pane">
-        <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground" data-testid={runner.error ? "result-error" : "result-empty"} role={runner.error ? "alert" : undefined}>
-          {runner.error ? <p className="font-medium text-destructive">{runner.error}</p> : <p className="max-w-xs">{runner.running ? t("workspace.processing") : t("studio.empty.manual")}</p>}
+        <div
+          className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground"
+          data-testid={runner.error ? "result-error" : "result-empty"}
+          role={runner.error ? "alert" : undefined}
+        >
+          {runner.error ? (
+            <p className="font-medium text-destructive">{runner.error}</p>
+          ) : (
+            <p className="max-w-xs">{runner.running ? t("workspace.processing") : t("studio.empty.manual")}</p>
+          )}
         </div>
       </PaneFrame>
     );
@@ -405,16 +437,33 @@ export function CsvOutput(props: LayoutProps) {
         <>
           {isCsv && (
             <>
-              <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")} data-testid="csv-view-table" className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary">
+              <button
+                type="button"
+                aria-pressed={view === "table"}
+                onClick={() => setView("table")}
+                data-testid="csv-view-table"
+                className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+              >
                 {tds("viewTable")}
               </button>
-              <button type="button" aria-pressed={view === "text"} onClick={() => setView("text")} data-testid="csv-view-text" className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary">
+              <button
+                type="button"
+                aria-pressed={view === "text"}
+                onClick={() => setView("text")}
+                data-testid="csv-view-text"
+                className="h-7 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+              >
                 {tds("viewCsv")}
               </button>
             </>
           )}
           <CopyButton text={(text ?? "").replace(/^\ufeff/, "")} testId="result-copy" />
-          {isCsv && <SendToMenu text={(text ?? "").replace(/^\ufeff/, "")} targets={NEXT_STEPS.filter((s) => s.slug !== slug).map((s) => ({ slug: s.slug, label: tds(s.key) }))} />}
+          {isCsv && (
+            <SendToMenu
+              text={(text ?? "").replace(/^\ufeff/, "")}
+              targets={NEXT_STEPS.filter((s) => s.slug !== slug).map((s) => ({ slug: s.slug, label: tds(s.key) }))}
+            />
+          )}
           <PaneButton icon={<Download />} onClick={download} testId="result-download">
             {t("workspace.download")}
           </PaneButton>
@@ -424,7 +473,11 @@ export function CsvOutput(props: LayoutProps) {
       <div className="flex h-full min-h-0 flex-col">
         <StatChips chips={CSV_CHIPS} meta={out.meta} />
         {runner.stale ? (
-          <p role="status" data-testid="stale-result-banner" className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+          <p
+            role="status"
+            data-testid="stale-result-banner"
+            className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+          >
             {t("workspace.settingsChanged")}
           </p>
         ) : null}
@@ -434,10 +487,19 @@ export function CsvOutput(props: LayoutProps) {
               <div className="min-h-0 flex-1">
                 <TableView data={table} />
               </div>
-              {rowsTotal !== null && rowsTotal > table.rows.length && <p className="shrink-0 border-t border-border/60 px-3 py-1 text-xs text-muted-foreground">{tds("csvMore", { shown: table.rows.length, total: rowsTotal })}</p>}
+              {rowsTotal !== null && rowsTotal > table.rows.length && (
+                <p className="shrink-0 border-t border-border/60 px-3 py-1 text-xs text-muted-foreground">
+                  {tds("csvMore", { shown: table.rows.length, total: rowsTotal })}
+                </p>
+              )}
             </div>
           ) : (
-            <CodeView text={(text ?? "").replace(/^\ufeff/, "")} language={isSql ? "sql" : "csv"} aria-label={label} data-testid="result-code" />
+            <CodeView
+              text={(text ?? "").replace(/^\ufeff/, "")}
+              language={isSql ? "sql" : "csv"}
+              aria-label={label}
+              data-testid="result-code"
+            />
           )}
         </div>
       </div>

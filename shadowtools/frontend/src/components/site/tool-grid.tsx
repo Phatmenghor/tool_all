@@ -16,13 +16,7 @@ export interface ToolGridProps {
 }
 
 /** Reusable, responsive 3-column tool grid with built-in empty state. */
-export function ToolGrid({
-  tools,
-  showCatalog = false,
-  emptyTitle,
-  emptyDescription,
-  className,
-}: ToolGridProps) {
+export function ToolGrid({ tools, showCatalog = false, emptyTitle, emptyDescription, className }: ToolGridProps) {
   const { t } = useOptionalI18n();
   if (tools.length === 0) {
     return <EmptyState title={emptyTitle ?? t("catalog.noToolsFound")} description={emptyDescription} />;

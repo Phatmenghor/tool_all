@@ -16,7 +16,11 @@ const fromDb = (d: number) => 10 ** (d / 20);
 /** Highest absolute sample value. */
 export function peakOf(p: Pcm): number {
   let m = 0;
-  for (const c of p.ch) for (let i = 0; i < c.length; i++) { const v = Math.abs(c[i]); if (v > m) m = v; }
+  for (const c of p.ch)
+    for (let i = 0; i < c.length; i++) {
+      const v = Math.abs(c[i]);
+      if (v > m) m = v;
+    }
   return m;
 }
 
@@ -51,22 +55,41 @@ export function normalizePeak(p: Pcm, peakDb: number): Pcm {
 }
 
 // ---------------------------------------------------------------------------------------------- loudness
-interface Biquad { b0: number; b1: number; b2: number; a1: number; a2: number }
+interface Biquad {
+  b0: number;
+  b1: number;
+  b2: number;
+  a1: number;
+  a2: number;
+}
 
 function runBiquad(x: Float32Array, f: Biquad): Float64Array {
   const y = new Float64Array(x.length);
-  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  let x1 = 0,
+    x2 = 0,
+    y1 = 0,
+    y2 = 0;
   for (let i = 0; i < x.length; i++) {
     const v = f.b0 * x[i] + f.b1 * x1 + f.b2 * x2 - f.a1 * y1 - f.a2 * y2;
-    x2 = x1; x1 = x[i]; y2 = y1; y1 = v; y[i] = v;
+    x2 = x1;
+    x1 = x[i];
+    y2 = y1;
+    y1 = v;
+    y[i] = v;
   }
   return y;
 }
 
 /** The two filters of BS.1770 "K-weighting", for any sample rate. */
 function kWeighting(rate: number): Biquad[] {
-  const G = 3.999843853973347, Q1 = 0.7071752369554196, f1 = 1681.974450955533;
-  const A = 10 ** (G / 40), w0 = (2 * Math.PI * f1) / rate, al = Math.sin(w0) / (2 * Q1), c = Math.cos(w0), sA = Math.sqrt(A);
+  const G = 3.999843853973347,
+    Q1 = 0.7071752369554196,
+    f1 = 1681.974450955533;
+  const A = 10 ** (G / 40),
+    w0 = (2 * Math.PI * f1) / rate,
+    al = Math.sin(w0) / (2 * Q1),
+    c = Math.cos(w0),
+    sA = Math.sqrt(A);
   const a0 = A + 1 - (A - 1) * c + 2 * sA * al;
   const shelf: Biquad = {
     b0: (A * (A + 1 + (A - 1) * c + 2 * sA * al)) / a0,
@@ -75,7 +98,9 @@ function kWeighting(rate: number): Biquad[] {
     a1: (2 * (A - 1 - (A + 1) * c)) / a0,
     a2: (A + 1 - (A - 1) * c - 2 * sA * al) / a0,
   };
-  const Q2 = 0.5003270373238773, K = Math.tan((Math.PI * 38.13547087602444) / rate), d = 1 + K / Q2 + K * K;
+  const Q2 = 0.5003270373238773,
+    K = Math.tan((Math.PI * 38.13547087602444) / rate),
+    d = 1 + K / Q2 + K * K;
   const hp: Biquad = { b0: 1, b1: -2, b2: 1, a1: (2 * (K * K - 1)) / d, a2: (1 - K / Q2 + K * K) / d };
   return [shelf, hp];
 }
@@ -114,14 +139,19 @@ export function limit(p: Pcm, ceiling = 0.97): Pcm {
   const need = new Float32Array(n);
   for (let i = 0; i < n; i++) {
     let m = 0;
-    for (const c of p.ch) { const v = Math.abs(c[i]); if (v > m) m = v; }
+    for (const c of p.ch) {
+      const v = Math.abs(c[i]);
+      if (v > m) m = v;
+    }
     need[i] = m > ceiling ? ceiling / m : 1;
   }
   // lowest needed gain within L samples either side (monotonic queue), then a box average of the same reach:
   // every value in an average is at most the need at its centre, so no sample can exceed the ceiling
   const mins = new Float32Array(n);
   const dq = new Int32Array(n);
-  let h = 0, t = 0, next = 0;
+  let h = 0,
+    t = 0,
+    next = 0;
   for (let c = 0; c < n; c++) {
     const hi = Math.min(n - 1, c + L);
     while (next <= hi) {
@@ -135,7 +165,8 @@ export function limit(p: Pcm, ceiling = 0.97): Pcm {
   for (let i = 0; i < n; i++) prefix[i + 1] = prefix[i] + mins[i];
   const smooth = new Float32Array(n);
   for (let i = 0; i < n; i++) {
-    const lo = Math.max(0, i - L), hi = Math.min(n, i + L + 1);
+    const lo = Math.max(0, i - L),
+      hi = Math.min(n, i + L + 1);
     smooth[i] = (prefix[hi] - prefix[lo]) / (hi - lo);
   }
   return { rate: p.rate, ch: p.ch.map((c) => c.map((v, i) => v * smooth[i])) };
@@ -144,7 +175,9 @@ export function limit(p: Pcm, ceiling = 0.97): Pcm {
 // ---------------------------------------------------------------------------------------------- filters
 function biquadFilter(p: Pcm, kind: "highpass" | "lowpass", hz: number): Pcm {
   const w0 = (2 * Math.PI * Math.min(hz, p.rate / 2 - 1)) / p.rate;
-  const al = Math.sin(w0) / (2 * Math.SQRT1_2), c = Math.cos(w0), a0 = 1 + al;
+  const al = Math.sin(w0) / (2 * Math.SQRT1_2),
+    c = Math.cos(w0),
+    a0 = 1 + al;
   const hp = kind === "highpass";
   const f: Biquad = {
     b0: (hp ? (1 + c) / 2 : (1 - c) / 2) / a0,
@@ -165,22 +198,38 @@ function fft(re: Float64Array, im: Float64Array, inverse: boolean): void {
     let bit = n >> 1;
     for (; j & bit; bit >>= 1) j ^= bit;
     j ^= bit;
-    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; }
+    if (i < j) {
+      [re[i], re[j]] = [re[j], re[i]];
+      [im[i], im[j]] = [im[j], im[i]];
+    }
   }
   for (let len = 2; len <= n; len <<= 1) {
     const ang = ((inverse ? 2 : -2) * Math.PI) / len;
-    const wr = Math.cos(ang), wi = Math.sin(ang);
+    const wr = Math.cos(ang),
+      wi = Math.sin(ang);
     for (let i = 0; i < n; i += len) {
-      let cr = 1, ci = 0;
+      let cr = 1,
+        ci = 0;
       for (let k = 0; k < len / 2; k++) {
-        const a = i + k, b = i + k + len / 2;
-        const tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
-        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
-        const nr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = nr;
+        const a = i + k,
+          b = i + k + len / 2;
+        const tr = re[b] * cr - im[b] * ci,
+          ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr;
+        im[b] = im[a] - ti;
+        re[a] += tr;
+        im[a] += ti;
+        const nr = cr * wr - ci * wi;
+        ci = cr * wi + ci * wr;
+        cr = nr;
       }
     }
   }
-  if (inverse) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  if (inverse)
+    for (let i = 0; i < n; i++) {
+      re[i] /= n;
+      im[i] /= n;
+    }
 }
 
 const STRENGTH = { light: { alpha: 1.3, floor: 0.3 }, medium: { alpha: 2, floor: 0.18 }, strong: { alpha: 3, floor: 0.1 } } as const;
@@ -190,17 +239,24 @@ export type DenoiseLevel = keyof typeof STRENGTH;
 /** `tick` is awaited now and then (with the fraction done) so the page can repaint during a long file. */
 export async function denoise(p: Pcm, level: DenoiseLevel, tick?: (done: number) => void | Promise<void>): Promise<Pcm> {
   const { alpha, floor } = STRENGTH[level];
-  const N = 2048, HOP = 1024, BINS = N / 2 + 1;
+  const N = 2048,
+    HOP = 1024,
+    BINS = N / 2 + 1;
   const win = Float64Array.from({ length: N }, (_, i) => Math.sqrt(0.5 - 0.5 * Math.cos((2 * Math.PI * i) / N))); // sqrt-Hann: 50% overlap sums to 1
   const out: Float32Array[] = [];
   for (let ci = 0; ci < p.ch.length; ci++) {
     const x = p.ch[ci];
     const len = x.length;
     const total = Math.max(1, Math.ceil((len + N) / HOP));
-    const re = new Float64Array(N), im = new Float64Array(N);
+    const re = new Float64Array(N),
+      im = new Float64Array(N);
     const mags = new Float32Array(total * BINS);
     const frame = (f: number, store: boolean) => {
-      for (let i = 0; i < N; i++) { const s = f * HOP + i - HOP; re[i] = (s >= 0 && s < len ? x[s] : 0) * win[i]; im[i] = 0; }
+      for (let i = 0; i < N; i++) {
+        const s = f * HOP + i - HOP;
+        re[i] = (s >= 0 && s < len ? x[s] : 0) * win[i];
+        im[i] = 0;
+      }
       fft(re, im, false);
       if (store) for (let k = 0; k < BINS; k++) mags[f * BINS + k] = Math.hypot(re[k], im[k]);
     };
@@ -219,18 +275,29 @@ export async function denoise(p: Pcm, level: DenoiseLevel, tick?: (done: number)
     const y = new Float32Array(len);
     const prevGain = new Float32Array(BINS).fill(1);
     for (let f = 0; f < total; f++) {
-      for (let i = 0; i < N; i++) { const s = f * HOP + i - HOP; re[i] = (s >= 0 && s < len ? x[s] : 0) * win[i]; im[i] = 0; }
+      for (let i = 0; i < N; i++) {
+        const s = f * HOP + i - HOP;
+        re[i] = (s >= 0 && s < len ? x[s] : 0) * win[i];
+        im[i] = 0;
+      }
       fft(re, im, false);
       for (let k = 0; k < BINS; k++) {
         const m = mags[f * BINS + k];
         let g = m > 1e-9 ? Math.max(floor, (m - alpha * noise[k]) / m) : floor;
         g = g < prevGain[k] ? prevGain[k] * 0.6 + g * 0.4 : prevGain[k] * 0.25 + g * 0.75; // quick to cut, slower to let go
         prevGain[k] = g;
-        re[k] *= g; im[k] *= g;
-        if (k > 0 && k < N / 2) { re[N - k] = re[k]; im[N - k] = -im[k]; }
+        re[k] *= g;
+        im[k] *= g;
+        if (k > 0 && k < N / 2) {
+          re[N - k] = re[k];
+          im[N - k] = -im[k];
+        }
       }
       fft(re, im, true);
-      for (let i = 0; i < N; i++) { const s = f * HOP + i - HOP; if (s >= 0 && s < len) y[s] += re[i] * win[i]; }
+      for (let i = 0; i < N; i++) {
+        const s = f * HOP + i - HOP;
+        if (s >= 0 && s < len) y[s] += re[i] * win[i];
+      }
       if (tick && f % 256 === 0) await tick((ci + 0.4 + (f / total) * 0.6) / p.ch.length);
     }
     out.push(y);

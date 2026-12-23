@@ -38,8 +38,23 @@ interface Props {
 
 /** The upload area every tool shares: a clean drop target, then a slim bar once files are added. */
 export function UploadDropArea({
-  title, cta, ariaLabel, hint, hintId, compact, compactTitle, reserveRight, dragging, disabled,
-  onOpen, onKeyDown, onDragOver, onDragLeave, onDrop, children, testId,
+  title,
+  cta,
+  ariaLabel,
+  hint,
+  hintId,
+  compact,
+  compactTitle,
+  reserveRight,
+  dragging,
+  disabled,
+  onOpen,
+  onKeyDown,
+  onDragOver,
+  onDragLeave,
+  onDrop,
+  children,
+  testId,
 }: Props) {
   const { t } = useOptionalI18n();
   const common = {
@@ -56,19 +71,26 @@ export function UploadDropArea({
     onDragLeave,
     onDrop,
   };
-  const hintEl = hint ? <span id={hintId} className="sr-only">{hint}</span> : null;
+  const hintEl = hint ? (
+    <span id={hintId} className="sr-only">
+      {hint}
+    </span>
+  ) : null;
 
   if (compact && !dragging) {
     return (
       <div
         {...common}
         className={cn(
-          "group flex min-h-[78px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-border/80 bg-gradient-to-b from-primary/[0.04] to-muted/15 px-4 py-3.5 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:border-primary/60 hover:from-primary/[0.08] hover:to-primary/[0.02] sm:px-5",
+          "group flex min-h-[78px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-border/80 bg-gradient-to-b from-primary/[0.04] to-muted/15 px-4 py-3.5 transition-all duration-200 hover:border-primary/60 hover:from-primary/[0.08] hover:to-primary/[0.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5",
           reserveRight && "pr-14 sm:pr-28",
           disabled && "cursor-not-allowed opacity-60",
         )}
       >
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-colors group-hover:bg-primary/15" aria-hidden="true">
+        <span
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-inset ring-primary/20 transition-colors group-hover:bg-primary/15"
+          aria-hidden="true"
+        >
           <Plus className="h-5 w-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -93,11 +115,18 @@ export function UploadDropArea({
       )}
     >
       <span className="relative flex h-14 w-14 items-center justify-center" aria-hidden="true">
-        <span className={cn("absolute inset-0 rounded-2xl bg-primary/15 blur-md transition-opacity duration-300", dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100")} />
-        <span className={cn(
-          "relative flex h-14 w-14 items-center justify-center rounded-2xl bg-card text-primary shadow-sm ring-1 ring-inset ring-primary/20 transition-transform duration-200 group-hover:-translate-y-0.5",
-          dragging && "-translate-y-1 scale-105",
-        )}>
+        <span
+          className={cn(
+            "absolute inset-0 rounded-2xl bg-primary/15 blur-md transition-opacity duration-300",
+            dragging ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+          )}
+        />
+        <span
+          className={cn(
+            "relative flex h-14 w-14 items-center justify-center rounded-2xl bg-card text-primary shadow-sm ring-1 ring-inset ring-primary/20 transition-transform duration-200 group-hover:-translate-y-0.5",
+            dragging && "-translate-y-1 scale-105",
+          )}
+        >
           <UploadCloud className="h-7 w-7" strokeWidth={1.75} />
         </span>
       </span>
@@ -123,7 +152,14 @@ export function FileTypeTile({ filename, status, className }: { filename: string
         ? "bg-amber-500/10 text-amber-600 ring-amber-500/25 dark:text-amber-400"
         : kind.tone;
   return (
-    <span className={cn("flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl ring-1 ring-inset sm:h-11 sm:w-11", tone, className)} aria-hidden="true">
+    <span
+      className={cn(
+        "flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl ring-1 ring-inset sm:h-11 sm:w-11",
+        tone,
+        className,
+      )}
+      aria-hidden="true"
+    >
       <kind.Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
       {ext && <span className="text-[8px] font-bold leading-none tracking-wide">{ext}</span>}
     </span>

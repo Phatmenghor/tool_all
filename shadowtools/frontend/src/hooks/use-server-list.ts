@@ -38,14 +38,28 @@ interface Options<F extends Record<string, string>> {
 
 type Base = { search: string; pageNo: number; pageSize: number };
 
-export function useServerList<T, F extends Record<string, string> = Record<string, string>>({ endpoint, pageSize: defaultPageSize = 15, filters: initialFilters, idKey = "id", mapParams }: Options<F>) {
-  const defaults = useMemo(() => ({ search: "", pageNo: 1, pageSize: defaultPageSize, ...(initialFilters ?? {}), ...ROUTE_UI_DEFAULTS }) as Base & F & RouteUiState, []); // eslint-disable-line react-hooks/exhaustive-deps
+export function useServerList<T, F extends Record<string, string> = Record<string, string>>({
+  endpoint,
+  pageSize: defaultPageSize = 15,
+  filters: initialFilters,
+  idKey = "id",
+  mapParams,
+}: Options<F>) {
+  const defaults = useMemo(
+    () =>
+      ({ search: "", pageNo: 1, pageSize: defaultPageSize, ...(initialFilters ?? {}), ...ROUTE_UI_DEFAULTS }) as Base & F & RouteUiState,
+    [],
+  ); // eslint-disable-line react-hooks/exhaustive-deps
   const committed = useRef<string>("");
   const uiRef = useRef<ReturnType<typeof useListUiState> | null>(null);
 
   const split = (st: Base & F & RouteUiState) => {
     const { search, pageNo, pageSize, filtersOpen, sortKey, sortOrder, uiAction, uiActionId, ...rest } = st;
-    return { base: { search, pageNo, pageSize }, filters: { ...(initialFilters ?? {}), ...rest } as unknown as F, ui: { filtersOpen, sortKey, sortOrder, uiAction, uiActionId } as RouteUiState };
+    return {
+      base: { search, pageNo, pageSize },
+      filters: { ...(initialFilters ?? {}), ...rest } as unknown as F,
+      ui: { filtersOpen, sortKey, sortOrder, uiAction, uiActionId } as RouteUiState,
+    };
   };
 
   const { initial, write } = useEncryptedRouteState(defaults, (st) => {
@@ -137,7 +151,9 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const loadedOnce = useRef(false);
   useEffect(() => {
     if (loading) return;
-    if (!loadedOnce.current) { loadedOnce.current = true; }
+    if (!loadedOnce.current) {
+      loadedOnce.current = true;
+    }
     const { action, id } = uiState.ui;
     if ((action === "edit" || action === "view") && (!id || !items.some((r) => rowId(r) === id))) uiState.closeUi();
     // eslint-disable-next-line react-hooks/exhaustive-deps

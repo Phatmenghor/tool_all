@@ -41,36 +41,80 @@ interface Props {
 
 /** Axis-aligned box (percent of the page, top-left origin) around the overlay, from the same ops the PDF gets. */
 function boxOf(ops: OverlayOp[], pageW: number, pageH: number, bold: boolean) {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  let x0 = Infinity,
+    y0 = Infinity,
+    x1 = -Infinity,
+    y1 = -Infinity;
   for (const op of ops) {
     const w = op.type === "rect" ? op.w : measureText(op.text, op.font, op.size, bold);
     const h = op.type === "rect" ? op.h : op.size * 0.8;
     const r = (op.rot * Math.PI) / 180;
-    for (const [lx, ly] of [[0, 0], [w, 0], [w, h], [0, h]]) {
+    for (const [lx, ly] of [
+      [0, 0],
+      [w, 0],
+      [w, h],
+      [0, h],
+    ]) {
       const x = op.x + lx * Math.cos(r) - ly * Math.sin(r);
       const y = op.y + lx * Math.sin(r) + ly * Math.cos(r);
-      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
     }
   }
   if (!Number.isFinite(x0)) return null;
   const pad = 6;
-  x0 = Math.max(0, x0 - pad); x1 = Math.min(pageW, x1 + pad); y0 = Math.max(0, y0 - pad); y1 = Math.min(pageH, y1 + pad);
+  x0 = Math.max(0, x0 - pad);
+  x1 = Math.min(pageW, x1 + pad);
+  y0 = Math.max(0, y0 - pad);
+  y1 = Math.min(pageH, y1 + pad);
   return { left: (x0 / pageW) * 100, top: (1 - y1 / pageH) * 100, width: ((x1 - x0) / pageW) * 100, height: ((y1 - y0) / pageH) * 100 };
 }
 
-export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, offset, onOffsetChange, skipped, bold = true, disabled, toolbar, hint, size, angle, noBox, shadow = false, outline = false, outlineColor = "#000000" }: Props) {
+export function LivePagePreview({
+  pdf,
+  pageCount,
+  page,
+  onPageChange,
+  buildOps,
+  offset,
+  onOffsetChange,
+  skipped,
+  bold = true,
+  disabled,
+  toolbar,
+  hint,
+  size,
+  angle,
+  noBox,
+  shadow = false,
+  outline = false,
+  outlineColor = "#000000",
+}: Props) {
   const tr = usePdfUi();
   const pageNo = Math.min(Math.max(1, page), Math.max(1, pageCount));
   const { page: preview, error } = usePdfPagePreview(pdf, pageNo);
   const [shown, setShown] = useState<NonNullable<typeof preview> | null>(null);
   const [input, setInput] = useState(String(pageNo));
   const boxRef = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ mode: "move" | "size" | "rotate"; sx: number; sy: number; start: { x: number; y: number }; startSize: number; startDist: number } | null>(null);
+  const drag = useRef<{
+    mode: "move" | "size" | "rotate";
+    sx: number;
+    sy: number;
+    start: { x: number; y: number };
+    startSize: number;
+    startDist: number;
+  } | null>(null);
   const [active, setActive] = useState(false);
   const [showGrid, setShowGrid] = useState(false);
 
-  useEffect(() => { if (preview) setShown(preview); }, [preview]);
-  useEffect(() => { setInput(String(pageNo)); }, [pageNo]);
+  useEffect(() => {
+    if (preview) setShown(preview);
+  }, [preview]);
+  useEffect(() => {
+    setInput(String(pageNo));
+  }, [pageNo]);
 
   if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to preview it here.")}</p>;
   const view = preview ?? shown;
@@ -92,7 +136,14 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
     const c = centerPx();
-    drag.current = { mode, sx: e.clientX, sy: e.clientY, start: offset, startSize: size?.value ?? 0, startDist: c ? Math.hypot(e.clientX - c.x, e.clientY - c.y) || 1 : 1 };
+    drag.current = {
+      mode,
+      sx: e.clientX,
+      sy: e.clientY,
+      start: offset,
+      startSize: size?.value ?? 0,
+      startDist: c ? Math.hypot(e.clientX - c.x, e.clientY - c.y) || 1 : 1,
+    };
     setActive(true);
   };
   const move = (e: React.PointerEvent) => {
@@ -101,7 +152,10 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
     if (!d || !rect) return;
     if (d.mode === "move") {
       const clamp = (v: number) => Math.max(-80, Math.min(80, Math.round(v * 10) / 10));
-      onOffsetChange({ x: clamp(d.start.x + ((e.clientX - d.sx) / rect.width) * 100), y: clamp(d.start.y + ((e.clientY - d.sy) / rect.height) * 100) });
+      onOffsetChange({
+        x: clamp(d.start.x + ((e.clientX - d.sx) / rect.width) * 100),
+        y: clamp(d.start.y + ((e.clientY - d.sy) / rect.height) * 100),
+      });
       return;
     }
     const c = centerPx();
@@ -116,7 +170,10 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
       angle.onChange(deg);
     }
   };
-  const up = () => { drag.current = null; setActive(false); };
+  const up = () => {
+    drag.current = null;
+    setActive(false);
+  };
   const commitInput = () => {
     const n = Math.round(Number(input));
     onPageChange(Number.isFinite(n) && n >= 1 ? Math.min(n, pageCount) : pageNo);
@@ -127,53 +184,163 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="live-preview">
       <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
         <div className="inline-flex items-center gap-1" role="group" aria-label={tr("Page")}>
-          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo <= 1} aria-label={tr("Previous page")} title={tr("Previous page")} onClick={() => onPageChange(pageNo - 1)}><ChevronLeft className="h-4 w-4" /></AppButton>
-          <AppInput type="number" inputMode="numeric" min={1} max={pageCount} value={input} aria-label={tr("Go to page")} title={tr("Type a page number")} data-testid="live-page-input"
-            onChange={(e) => setInput(e.target.value)} onBlur={commitInput} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }}
-            className="h-7 w-12 rounded-lg px-1.5 text-center text-xs" />
+          <AppButton
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={pageNo <= 1}
+            aria-label={tr("Previous page")}
+            title={tr("Previous page")}
+            onClick={() => onPageChange(pageNo - 1)}
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </AppButton>
+          <AppInput
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={pageCount}
+            value={input}
+            aria-label={tr("Go to page")}
+            title={tr("Type a page number")}
+            data-testid="live-page-input"
+            onChange={(e) => setInput(e.target.value)}
+            onBlur={commitInput}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+            }}
+            className="h-7 w-12 rounded-lg px-1.5 text-center text-xs"
+          />
           <span className="text-muted-foreground">/ {pageCount}</span>
-          <AppButton type="button" size="sm" variant="ghost" disabled={pageNo >= pageCount} aria-label={tr("Next page")} title={tr("Next page")} onClick={() => onPageChange(pageNo + 1)}><ChevronRight className="h-4 w-4" /></AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="ghost"
+            disabled={pageNo >= pageCount}
+            aria-label={tr("Next page")}
+            title={tr("Next page")}
+            onClick={() => onPageChange(pageNo + 1)}
+          >
+            <ChevronRight className="h-4 w-4" />
+          </AppButton>
         </div>
         <span className="h-5 w-px bg-border" aria-hidden="true" />
         {toolbar}
         <span className="ml-auto inline-flex flex-wrap items-center gap-1.5">
-          <AppButton type="button" size="sm" variant={showGrid ? "default" : "outline"} disabled={disabled} aria-label={tr("Toggle alignment grid")} title={tr("Toggle grid")} data-testid="live-grid-toggle" leftIcon={<Grid3X3 className="h-3.5 w-3.5" />} onClick={() => setShowGrid((g) => !g)} className="h-7 px-2.5 text-xs">{tr("Grid")}</AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant={showGrid ? "default" : "outline"}
+            disabled={disabled}
+            aria-label={tr("Toggle alignment grid")}
+            title={tr("Toggle grid")}
+            data-testid="live-grid-toggle"
+            leftIcon={<Grid3X3 className="h-3.5 w-3.5" />}
+            onClick={() => setShowGrid((g) => !g)}
+            className="h-7 px-2.5 text-xs"
+          >
+            {tr("Grid")}
+          </AppButton>
           {angle && (
-            <AppButton type="button" size="sm" variant="outline" disabled={disabled} aria-label={tr("Rotate 15 degrees")} title={tr("Rotate 15°")} leftIcon={<RotateCw className="h-3.5 w-3.5" />} onClick={() => angle.onChange(((((angle.value + 15 + 180) % 360) + 360) % 360) - 180)} className="h-7 px-2.5 text-xs">+15°</AppButton>
+            <AppButton
+              type="button"
+              size="sm"
+              variant="outline"
+              disabled={disabled}
+              aria-label={tr("Rotate 15 degrees")}
+              title={tr("Rotate 15°")}
+              leftIcon={<RotateCw className="h-3.5 w-3.5" />}
+              onClick={() => angle.onChange(((((angle.value + 15 + 180) % 360) + 360) % 360) - 180)}
+              className="h-7 px-2.5 text-xs"
+            >
+              +15°
+            </AppButton>
           )}
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled || !moved} aria-label={tr("Reset position")} title={tr("Reset position")} leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => onOffsetChange({ x: 0, y: 0 })} className="h-7 px-2.5 text-xs">{tr("Reset")}</AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled || !moved}
+            aria-label={tr("Reset position")}
+            title={tr("Reset position")}
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            onClick={() => onOffsetChange({ x: 0, y: 0 })}
+            className="h-7 px-2.5 text-xs"
+          >
+            {tr("Reset")}
+          </AppButton>
         </span>
       </div>
-      {pageCount > 1 && <AppSegmentBar count={pageCount} active={pageNo} onSelect={onPageChange} labelFor={(n) => tr("Page {{n}}", { n })} />}
+      {pageCount > 1 && (
+        <AppSegmentBar count={pageCount} active={pageNo} onSelect={onPageChange} labelFor={(n) => tr("Page {{n}}", { n })} />
+      )}
 
       {error ? (
         <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
       ) : !view ? (
-        <div className="mx-auto w-full max-w-lg animate-pulse rounded-xl border border-border/70 bg-muted/40 p-2" style={{ aspectRatio: "1 / 1.414" }} aria-busy="true" />
+        <div
+          className="mx-auto w-full max-w-lg animate-pulse rounded-xl border border-border/70 bg-muted/40 p-2"
+          style={{ aspectRatio: "1 / 1.414" }}
+          aria-busy="true"
+        />
       ) : (
         <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
-          <div ref={boxRef} className={cn("relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm", !skipped && !disabled && "cursor-move touch-none")}
-            style={{ aspectRatio: `1 / ${view.ratio}` }} onPointerDown={noBox ? begin("move") : undefined} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-testid="live-page" aria-busy={loading}>
+          <div
+            ref={boxRef}
+            className={cn(
+              "relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm",
+              !skipped && !disabled && "cursor-move touch-none",
+            )}
+            style={{ aspectRatio: `1 / ${view.ratio}` }}
+            onPointerDown={noBox ? begin("move") : undefined}
+            onPointerMove={move}
+            onPointerUp={up}
+            onPointerCancel={up}
+            data-testid="live-page"
+            aria-busy={loading}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={view.url} alt={tr("Page {{n}}", { n: pageNo })} className={cn("pointer-events-none absolute inset-0 h-full w-full transition duration-200", loading && "opacity-40 blur-[1px]")} draggable={false} />
+            <img
+              src={view.url}
+              alt={tr("Page {{n}}", { n: pageNo })}
+              className={cn(
+                "pointer-events-none absolute inset-0 h-full w-full transition duration-200",
+                loading && "opacity-40 blur-[1px]",
+              )}
+              draggable={false}
+            />
             {showGrid && (
-              <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3" data-testid="live-grid-overlay" aria-hidden="true">
+              <div
+                className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3"
+                data-testid="live-grid-overlay"
+                aria-hidden="true"
+              >
                 {Array.from({ length: 9 }, (_, i) => (
                   <div key={i} className="border border-dashed border-primary/35" />
                 ))}
               </div>
             )}
-            {!loading && <OverlaySvg ops={ops} pageW={pageW} pageH={pageH} bold={bold} shadow={shadow} outline={outline} outlineColor={outlineColor} />}
-            {!loading && !skipped && (
-              box ? (
-                <div className={cn("absolute z-[5] rounded-sm border-2 border-dashed border-primary", active ? "bg-primary/10" : "bg-transparent")}
-                  style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%`, cursor: "move" }} onPointerDown={begin("move")} data-testid="live-box">
+            {!loading && (
+              <OverlaySvg ops={ops} pageW={pageW} pageH={pageH} bold={bold} shadow={shadow} outline={outline} outlineColor={outlineColor} />
+            )}
+            {!loading &&
+              !skipped &&
+              (box ? (
+                <div
+                  className={cn(
+                    "absolute z-[5] rounded-sm border-2 border-dashed border-primary",
+                    active ? "bg-primary/10" : "bg-transparent",
+                  )}
+                  style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%`, cursor: "move" }}
+                  onPointerDown={begin("move")}
+                  data-testid="live-box"
+                >
                   {angle && (
                     <span
                       data-testid="live-rotate-handle"
                       title={tr("Drag to rotate")}
                       onPointerDown={begin("rotate")}
-                      className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab rounded-full border-2 border-white bg-primary shadow touch-none"
+                      className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-white bg-primary shadow"
                     />
                   )}
                   {size && (
@@ -181,23 +348,28 @@ export function LivePagePreview({ pdf, pageCount, page, onPageChange, buildOps, 
                       data-testid="live-resize-handle"
                       title={tr("Drag to resize")}
                       onPointerDown={begin("size")}
-                      className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize rounded-full border-2 border-white bg-primary shadow touch-none"
+                      className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
                     />
                   )}
                 </div>
-              ) : null
-            )}
+              ) : null)}
             {loading && (
               <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white/40" role="status">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
                 <span className="text-xs font-medium text-neutral-700">Loading page {pageNo}…</span>
               </div>
             )}
-            {skipped && !loading && <span className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">Page {pageNo} is outside “Pages”, so it stays unchanged.</span>}
+            {skipped && !loading && (
+              <span className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">
+                Page {pageNo} is outside “Pages”, so it stays unchanged.
+              </span>
+            )}
           </div>
         </div>
       )}
-      <p className="text-center text-[11px] text-muted-foreground">{hint ?? tr("Drag on the page to move it. Fine-tune size and angle in the options below.")}</p>
+      <p className="text-center text-[11px] text-muted-foreground">
+        {hint ?? tr("Drag on the page to move it. Fine-tune size and angle in the options below.")}
+      </p>
     </div>
   );
 }

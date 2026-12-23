@@ -5,18 +5,30 @@ export type EstGroup = "invest" | "loans" | "property";
 
 export const EST_GROUPS: Record<EstGroup, readonly string[]> = {
   invest: [
-    "rental-yield-cap-rate-calculator", "property-cash-flow-roi-calculator", "rent-vs-buy-comparison-calculator",
-    "house-flip-arv-mao-calculator", "commercial-nnn-lease-escalator-calculator", "brrrr-strategy-calculator",
+    "rental-yield-cap-rate-calculator",
+    "property-cash-flow-roi-calculator",
+    "rent-vs-buy-comparison-calculator",
+    "house-flip-arv-mao-calculator",
+    "commercial-nnn-lease-escalator-calculator",
+    "brrrr-strategy-calculator",
     "airbnb-short-term-rental-calculator",
   ],
   loans: [
-    "mortgage-refinance-break-even-calculator", "extra-mortgage-payment-payoff-calculator", "home-affordability-dti-calculator",
-    "closing-cost-transfer-tax-estimator", "home-equity-heloc-calculator",
+    "mortgage-refinance-break-even-calculator",
+    "extra-mortgage-payment-payoff-calculator",
+    "home-affordability-dti-calculator",
+    "closing-cost-transfer-tax-estimator",
+    "home-equity-heloc-calculator",
   ],
   property: [
-    "land-floor-price-per-area-calculator", "security-deposit-prorated-rent-calculator", "room-square-footage-paint-flooring-estimator",
-    "property-management-fee-calculator", "hoa-condo-special-assessment-splitter", "earnest-money-escrow-timeline-helper",
-    "concrete-tile-drywall-material-estimator", "lease-renewal-rent-increase-calculator",
+    "land-floor-price-per-area-calculator",
+    "security-deposit-prorated-rent-calculator",
+    "room-square-footage-paint-flooring-estimator",
+    "property-management-fee-calculator",
+    "hoa-condo-special-assessment-splitter",
+    "earnest-money-escrow-timeline-helper",
+    "concrete-tile-drywall-material-estimator",
+    "lease-renewal-rent-increase-calculator",
   ],
 };
 

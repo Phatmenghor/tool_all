@@ -1,12 +1,5 @@
 /** Types for catalogs. */
-export type ToolStatus =
-  | "PLANNED"
-  | "DESIGNED"
-  | "IN_PROGRESS"
-  | "IMPLEMENTED"
-  | "TESTED"
-  | "READY"
-  | "BLOCKED";
+export type ToolStatus = "PLANNED" | "DESIGNED" | "IN_PROGRESS" | "IMPLEMENTED" | "TESTED" | "READY" | "BLOCKED";
 
 export type CatalogStatus = "PLANNED" | "ACTIVE" | "DISABLED";
 

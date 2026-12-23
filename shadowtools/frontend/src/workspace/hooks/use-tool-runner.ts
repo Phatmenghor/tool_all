@@ -20,7 +20,13 @@ const waitForPaint = () =>
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   });
 
-export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: ToolShape, session: ToolSession, missingFiles: string | null): RunState {
+export function useToolRunner(
+  detail: ToolDetail,
+  engine: ClientTool,
+  shape: ToolShape,
+  session: ToolSession,
+  missingFiles: string | null,
+): RunState {
   const { tool, definition } = detail;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
 

@@ -37,7 +37,9 @@ export default function KeysPanel({ t, onUseKey }: Props) {
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
-    dispatch(fetchApiKeysService()).unwrap().catch((e: string) => setMessage(String(e)));
+    dispatch(fetchApiKeysService())
+      .unwrap()
+      .catch((e: string) => setMessage(String(e)));
   }, [dispatch]);
 
   /** Runs one thunk and shows its outcome. */
@@ -87,39 +89,83 @@ export default function KeysPanel({ t, onUseKey }: Props) {
       <h2 className="text-xl font-semibold">{t("My API Keys", "សោ API របស់ខ្ញុំ")}</h2>
       <p role="status">{message}</p>
       <p>
-        {keys.length} {t("keys", "សោ")} · {totals.active} {t("active", "សកម្ម")} · {totals.expiring} {t("expiring", "ជិតផុតកំណត់")} · {totals.expired} {t("expired", "ផុតកំណត់")} ·{" "}
-        {keys.reduce((n, k) => n + k.totalRequests, 0)} {t("requests", "សំណើ")} · {keys.reduce((n, k) => n + k.records, 0)} {t("records", "កំណត់ត្រា")}
+        {keys.length} {t("keys", "សោ")} · {totals.active} {t("active", "សកម្ម")} · {totals.expiring} {t("expiring", "ជិតផុតកំណត់")} ·{" "}
+        {totals.expired} {t("expired", "ផុតកំណត់")} · {keys.reduce((n, k) => n + k.totalRequests, 0)} {t("requests", "សំណើ")} ·{" "}
+        {keys.reduce((n, k) => n + k.records, 0)} {t("records", "កំណត់ត្រា")}
       </p>
-      <p>{t("Your personal data will be stored for 7 days by default. You can extend the storage period before expiration.", "ទិន្នន័យផ្ទាល់ខ្លួនរក្សាទុក ៧ ថ្ងៃតាមលំនាំដើម។ អ្នកអាចបន្ថែមមុនផុតកំណត់។")}</p>
+      <p>
+        {t(
+          "Your personal data will be stored for 7 days by default. You can extend the storage period before expiration.",
+          "ទិន្នន័យផ្ទាល់ខ្លួនរក្សាទុក ៧ ថ្ងៃតាមលំនាំដើម។ អ្នកអាចបន្ថែមមុនផុតកំណត់។",
+        )}
+      </p>
       <form className="space-y-3" onSubmit={create}>
-        <input className={input} required maxLength={100} aria-label="Name" placeholder={t("Key name", "ឈ្មោះសោ")} value={name} onChange={(e) => setName(e.target.value)} />
-        <input className={input} maxLength={500} aria-label="Description" placeholder={t("Description", "ការពិពណ៌នា")} value={description} onChange={(e) => setDescription(e.target.value)} />
+        <input
+          className={input}
+          required
+          maxLength={100}
+          aria-label="Name"
+          placeholder={t("Key name", "ឈ្មោះសោ")}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+        />
+        <input
+          className={input}
+          maxLength={500}
+          aria-label="Description"
+          placeholder={t("Description", "ការពិពណ៌នា")}
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
         <select aria-label="Retention" className={input} value={days} onChange={(e) => setDays(Number(e.target.value))}>
-          {RETENTION_DAYS.map((d) => <option value={d} key={d}>{d} {t("days", "ថ្ងៃ")}</option>)}
+          {RETENTION_DAYS.map((d) => (
+            <option value={d} key={d}>
+              {d} {t("days", "ថ្ងៃ")}
+            </option>
+          ))}
         </select>
-        <p className="text-sm">{t("Expires on", "ផុតកំណត់នៅ")} {expiry}</p>
-        <button className={primary} disabled={busy}>{t("Create API Key", "បង្កើតសោ")}</button>
+        <p className="text-sm">
+          {t("Expires on", "ផុតកំណត់នៅ")} {expiry}
+        </p>
+        <button className={primary} disabled={busy}>
+          {t("Create API Key", "បង្កើតសោ")}
+        </button>
       </form>
       {newSecret && (
         <div className={panel}>
           <p>{t("Copy now. This secret appears once.", "ចម្លងឥឡូវ។ សោនេះបង្ហាញតែម្តង។")}</p>
           <code className="break-all">X-API-Key: {newSecret}</code>
-          <button className={button} onClick={() => navigator.clipboard.writeText(newSecret)}>{t("Copy", "ចម្លង")}</button>
-          <button className={button} onClick={() => onUseKey(newSecret)}>{t("Open Playground", "បើកកន្លែងសាកល្បង")}</button>
-          <button className={button} onClick={() => dispatch(dismissSecret())}>{t("Dismiss", "បិទ")}</button>
+          <button className={button} onClick={() => navigator.clipboard.writeText(newSecret)}>
+            {t("Copy", "ចម្លង")}
+          </button>
+          <button className={button} onClick={() => onUseKey(newSecret)}>
+            {t("Open Playground", "បើកកន្លែងសាកល្បង")}
+          </button>
+          <button className={button} onClick={() => dispatch(dismissSecret())}>
+            {t("Dismiss", "បិទ")}
+          </button>
         </div>
       )}
       {keys.map((k) => (
         <article className={panel} key={k.id}>
-          <h3>{k.name} · {k.maskedKey} · {k.status}</h3>
-          {k.expiryWarning && <p role="alert" className="font-semibold text-orange-600">{expiryNotice(k.expiryWarning, t)}</p>}
+          <h3>
+            {k.name} · {k.maskedKey} · {k.status}
+          </h3>
+          {k.expiryWarning && (
+            <p role="alert" className="font-semibold text-orange-600">
+              {expiryNotice(k.expiryWarning, t)}
+            </p>
+          )}
           <p>
-            {new Date(k.expiresAt).toLocaleString()} · {remaining(k.remainingHours)} · {k.totalRequests} {t("requests", "សំណើ")} · {k.records} {t("records", "កំណត់ត្រា")}
+            {new Date(k.expiresAt).toLocaleString()} · {remaining(k.remainingHours)} · {k.totalRequests} {t("requests", "សំណើ")} ·{" "}
+            {k.records} {t("records", "កំណត់ត្រា")}
             {k.lastUsed ? ` · ${t("last used", "ប្រើចុងក្រោយ")} ${new Date(k.lastUsed).toLocaleString()}` : ""}
           </p>
           <div className="flex flex-wrap gap-2">
             {["edit", "extend", "regenerate", k.status === "DISABLED" ? "enable" : "disable", "reset", "revoke", "delete"].map((a) => (
-              <button key={a} className={button} disabled={busy} onClick={() => act(k, a)}>{a}</button>
+              <button key={a} className={button} disabled={busy} onClick={() => act(k, a)}>
+                {a}
+              </button>
             ))}
           </div>
         </article>

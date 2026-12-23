@@ -2,7 +2,16 @@
 import { withBatch } from "../shared/batch";
 import { pickSlugs, type ReportEngine } from "../shared/report";
 import { CLIENT_CATALOG_SLUGS } from "../slugs";
-import { audioCompressor, audioConverter, audioMerger, audioNoiseReduction, audioRingtone, audioSpeedPitch, audioTrimmer, audioVolume } from "./tools";
+import {
+  audioCompressor,
+  audioConverter,
+  audioMerger,
+  audioNoiseReduction,
+  audioRingtone,
+  audioSpeedPitch,
+  audioTrimmer,
+  audioVolume,
+} from "./tools";
 
 const many = (engine: ReportEngine) => withBatch(engine, "audio.zip");
 

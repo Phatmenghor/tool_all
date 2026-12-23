@@ -49,17 +49,20 @@ export function expiryNotice(warning: string | null | undefined, t: Translate) {
 
 /** A fresh sample body shaped like the example: numbers, text and flags get new values, ids and links stay. */
 export function sampleFrom(example: unknown): unknown {
-  const pick = <T,>(items: T[]) => items[Math.floor(Math.random() * items.length)];
+  const pick = <T>(items: T[]) => items[Math.floor(Math.random() * items.length)];
   if (Array.isArray(example)) return example.map(sampleFrom);
   if (example && typeof example === "object") {
-    return Object.fromEntries(Object.entries(example).map(([key, value]) => {
-      if (/id$/i.test(key) || key === "status" || key === "code") return [key, value];
-      if (typeof value === "number") return [key, Number.isInteger(value) ? 1 + Math.floor(Math.random() * 100) : Math.round(Math.random() * 10000) / 100 + 1];
-      if (typeof value === "boolean") return [key, pick([true, false])];
-      if (typeof value === "string" && /email/i.test(key)) return [key, `sample${Math.floor(Math.random() * 9000 + 1000)}@example.com`];
-      if (typeof value === "string") return [key, `${value.replace(/ \d+$/, "")} ${Math.floor(Math.random() * 900 + 100)}`];
-      return [key, sampleFrom(value)];
-    }));
+    return Object.fromEntries(
+      Object.entries(example).map(([key, value]) => {
+        if (/id$/i.test(key) || key === "status" || key === "code") return [key, value];
+        if (typeof value === "number")
+          return [key, Number.isInteger(value) ? 1 + Math.floor(Math.random() * 100) : Math.round(Math.random() * 10000) / 100 + 1];
+        if (typeof value === "boolean") return [key, pick([true, false])];
+        if (typeof value === "string" && /email/i.test(key)) return [key, `sample${Math.floor(Math.random() * 9000 + 1000)}@example.com`];
+        if (typeof value === "string") return [key, `${value.replace(/ \d+$/, "")} ${Math.floor(Math.random() * 900 + 100)}`];
+        return [key, sampleFrom(value)];
+      }),
+    );
   }
   return example;
 }

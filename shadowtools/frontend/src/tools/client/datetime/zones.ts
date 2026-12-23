@@ -3,8 +3,32 @@ import { ClientToolError, choice, noFiles, optStr, type Options, type ReportData
 import { weekday } from "../shared/dates";
 import { pyRound, secondsToSecUs, totalSeconds } from "../shared/py";
 import {
-  UTC, addSeconds, atZone, compareNaive, dstOf, epochOfNaive, hm, isoDate, isoSeconds, localize, naiveFromEpoch, naiveOf, nowUtc, offStr, stamp, stampNaive,
-  toZone, tzIn, tzname, utcZ, wall, withFixed, ymdOf, type Aware, type Naive, type Zone,
+  UTC,
+  addSeconds,
+  atZone,
+  compareNaive,
+  dstOf,
+  epochOfNaive,
+  hm,
+  isoDate,
+  isoSeconds,
+  localize,
+  naiveFromEpoch,
+  naiveOf,
+  nowUtc,
+  offStr,
+  stamp,
+  stampNaive,
+  toZone,
+  tzIn,
+  tzname,
+  utcZ,
+  wall,
+  withFixed,
+  ymdOf,
+  type Aware,
+  type Naive,
+  type Zone,
 } from "../shared/tz";
 import { MONTHS, WEEKDAYS, intOpt, parseDate, parseDt, parseTime, yearIn, zonesIn, type Time } from "./common";
 
@@ -40,7 +64,8 @@ export function timezoneConverter(o: Options): ReportData {
       localTime: stamp(b),
       offset: "UTC" + offStr(b.off),
       abbreviation: tzname(b),
-      dayShift: shift === 0 ? "same day" : shift === 1 ? "next day" : shift === -1 ? "previous day" : `${shift >= 0 ? "+" : ""}${shift} days`,
+      dayShift:
+        shift === 0 ? "same day" : shift === 1 ? "next day" : shift === -1 ? "previous day" : `${shift >= 0 ? "+" : ""}${shift} days`,
     };
   });
   const out: ReportData = {
@@ -52,7 +77,9 @@ export function timezoneConverter(o: Options): ReportData {
     happensTwice: twice,
     conversions: rows,
   };
-  if (twice) out.note = "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).";
+  if (twice)
+    out.note =
+      "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).";
   return out;
 }
 
@@ -142,7 +169,11 @@ export function utcIso8601Converter(o: Options): ReportData {
     how = `Unix timestamp in ${ms ? "milliseconds" : "seconds"}`;
   } else {
     const m = ISO_RE.exec(raw);
-    if (!m) throw E("INVALID_DATE", "Please enter an ISO 8601 value such as 2026-12-04T09:30:00Z or 2026-12-04 09:30+07:00, or a Unix timestamp.");
+    if (!m)
+      throw E(
+        "INVALID_DATE",
+        "Please enter an ISO 8601 value such as 2026-12-04T09:30:00Z or 2026-12-04 09:30+07:00, or a Unix timestamp.",
+      );
     const [, y, mo, d, h, mi, se, frac, off] = m;
     const day = parseDate(`${y}-${mo}-${d}`);
     const t = parseTime(`${h ?? 0}:${mi ?? "00"}:${se ?? "00"}`);
@@ -213,7 +244,9 @@ export function dstTransitionChecker(o: Options): ReportData {
   }
   const on = optStr(o, "checkDate", "") ?? "";
   const out: ReportData = {
-    answer: rows.length ? `${zname} changes its clocks ${rows.length} time(s) in ${year}` : `${zname} does not change its clocks in ${year}`,
+    answer: rows.length
+      ? `${zname} changes its clocks ${rows.length} time(s) in ${year}`
+      : `${zname} does not change its clocks in ${year}`,
     zone: zname,
     year,
     usesDaylightSaving: rows.length > 0,
@@ -221,13 +254,39 @@ export function dstTransitionChecker(o: Options): ReportData {
   };
   if (on.trim()) {
     const [a] = localize(parseDt(on, "the check date", [12, 0, 0]), ztz);
-    Object.assign(out, { checkedDate: stamp(a), checkedOffset: "UTC" + offStr(a.off), daylightSavingActive: dstOf(a) !== 0, checkedAbbreviation: tzname(a) });
+    Object.assign(out, {
+      checkedDate: stamp(a),
+      checkedOffset: "UTC" + offStr(a.off),
+      daylightSavingActive: dstOf(a) !== 0,
+      checkedAbbreviation: tzname(a),
+    });
   }
   if (rows.length) out.transitions = rows;
   return out;
 }
 
-const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const WORDS = [
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
+];
 const TENS: Record<number, string> = { 20: "twenty", 30: "thirty", 40: "forty", 50: "fifty" };
 const say = (n: number) => (n < 20 ? WORDS[n] : TENS[Math.floor(n / 10) * 10] + (n % 10 === 0 ? "" : "-" + WORDS[n % 10]));
 
@@ -252,7 +311,8 @@ export function militaryTimeConverter(o: Options): ReportData {
   const h12 = h % 12 || 12;
   let spoken: string;
   if (mi === 0 && se === 0) {
-    spoken = h === 0 ? "midnight" : h === 12 ? "twelve hundred hours" : h >= 10 ? `${say(h)} hundred hours` : `zero ${say(h)} hundred hours`;
+    spoken =
+      h === 0 ? "midnight" : h === 12 ? "twelve hundred hours" : h >= 10 ? `${say(h)} hundred hours` : `zero ${say(h)} hundred hours`;
   } else {
     const hh = h >= 10 ? say(h) : h ? `zero ${say(h)}` : "zero zero";
     const mm = mi >= 10 ? say(mi) : mi ? `oh ${say(mi)}` : "hundred";
@@ -307,7 +367,12 @@ export function timeZoneDifferenceCalculator(o: Options): ReportData {
   };
 }
 
-const DAYSETS: Record<string, number[]> = { "mon-fri": [0, 1, 2, 3, 4], "mon-sat": [0, 1, 2, 3, 4, 5], "sun-thu": [6, 0, 1, 2, 3], "every-day": [0, 1, 2, 3, 4, 5, 6] };
+const DAYSETS: Record<string, number[]> = {
+  "mon-fri": [0, 1, 2, 3, 4],
+  "mon-sat": [0, 1, 2, 3, 4, 5],
+  "sun-thu": [6, 0, 1, 2, 3],
+  "every-day": [0, 1, 2, 3, 4, 5, 6],
+};
 
 function atLocal(n: Naive, tz: Zone): Aware {
   try {
@@ -323,7 +388,8 @@ export function businessHoursChecker(o: Options): ReportData {
   const [bn, btz] = tzIn(optStr(o, "businessZone", "") ?? "", "business time zone");
   const openT = parseTime(optStr(o, "openTime", "09:00") || "09:00", "the opening time");
   const closeT = parseTime(optStr(o, "closeTime", "17:00") || "17:00", "the closing time");
-  if (openT[0] * 60 + openT[1] >= closeT[0] * 60 + closeT[1]) throw E("INVALID_RANGE", "The closing time must be after the opening time on the same day.");
+  if (openT[0] * 60 + openT[1] >= closeT[0] * 60 + closeT[1])
+    throw E("INVALID_RANGE", "The closing time must be after the opening time on the same day.");
   const days = DAYSETS[choice(o, "openDays", Object.keys(DAYSETS), "mon-fri")];
   const raw = (optStr(o, "dateTime", "") ?? "").trim();
   const a = raw ? localize(parseDt(raw, "the date and time", [12, 0, 0]), ftz)[0] : nowInZoneMinute(ftz);
@@ -362,7 +428,10 @@ export function businessHoursChecker(o: Options): ReportData {
   if (isOpen) Object.assign(out, { closesAt: stamp(end), closesAtInYourZone: stamp(toZone(end, ftz)), minutesUntilClose: minsUntil(end) });
   if (nxt) {
     Object.assign(out, {
-      nextOpens: stamp(nxt), nextOpensInYourZone: stamp(toZone(nxt, ftz)), nextOpensWeekday: wdOf(wall(nxt)), minutesUntilOpen: minsUntil(nxt),
+      nextOpens: stamp(nxt),
+      nextOpensInYourZone: stamp(toZone(nxt, ftz)),
+      nextOpensWeekday: wdOf(wall(nxt)),
+      minutesUntilOpen: minsUntil(nxt),
     });
   }
   return out;
@@ -373,7 +442,10 @@ const NUM_RE = /^-?\d{1,20}(?:\.\d{1,9})?$/;
 const MAX_LINES = 1000;
 
 export function lines(raw: string, label: string): string[] {
-  const ls = raw.split(/\r\n|[\n\r\v\f\x1c\x1d\x1e\x85]/).map((l) => l.trim()).filter(Boolean);
+  const ls = raw
+    .split(/\r\n|[\n\r\v\f\x1c\x1d\x1e\x85]/)
+    .map((l) => l.trim())
+    .filter(Boolean);
   if (!ls.length) throw E("MISSING_OPTION", `Please enter at least one ${label}, one per line.`);
   if (ls.length > MAX_LINES) throw E("INVALID_RANGE", `Please enter at most ${MAX_LINES} lines at a time.`);
   return ls;
@@ -425,7 +497,11 @@ export function epochBatchConverter(o: Options): ReportData {
         const m = ISO_RE.exec(ln.slice(0, 12).includes("T") ? ln.replace("T", " ") : ln);
         if (!m) throw E("INVALID_DATE", "not a Unix timestamp or ISO 8601 date");
         const [, y, mo, d, h, mi, se, frac, off] = m;
-        const naive = naiveOf(parseDate(`${y}-${mo}-${d}`), ...parseTime(`${h ?? 0}:${mi ?? "00"}:${se ?? "00"}`), Number((frac ?? "0").padEnd(6, "0")));
+        const naive = naiveOf(
+          parseDate(`${y}-${mo}-${d}`),
+          ...parseTime(`${h ?? 0}:${mi ?? "00"}:${se ?? "00"}`),
+          Number((frac ?? "0").padEnd(6, "0")),
+        );
         if (off && off.toUpperCase() !== "Z") {
           const dg = off.slice(1).replace(/:/g, "");
           const [hh, mm] = [Number(dg.slice(0, 2)), Number(dg.slice(2, 4) || 0)];
@@ -443,7 +519,14 @@ export function epochBatchConverter(o: Options): ReportData {
     }
   });
   if (bad === rows.length) throw E("INVALID_DATE", "None of the lines is a Unix timestamp or an ISO 8601 date-time.");
-  return { answer: `${rows.length - bad} of ${rows.length} lines converted`, zone: zname, converted: rows.length - bad, failed: bad, unitUsed: unit, rows };
+  return {
+    answer: `${rows.length - bad} of ${rows.length} lines converted`,
+    zone: zname,
+    converted: rows.length - bad,
+    failed: bad,
+    unitUsed: unit,
+    rows,
+  };
 }
 
 export { compareNaive, noFiles };

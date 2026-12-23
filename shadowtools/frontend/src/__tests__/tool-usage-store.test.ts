@@ -18,7 +18,8 @@ import {
   updateToolUsageService,
 } from "@/features/tool-usage";
 
-const dispatch = async (thunk: unknown) => (thunk as (d: unknown, g: unknown, e: unknown) => Promise<{ payload: unknown; type: string }>)(vi.fn(), () => ({}), undefined);
+const dispatch = async (thunk: unknown) =>
+  (thunk as (d: unknown, g: unknown, e: unknown) => Promise<{ payload: unknown; type: string }>)(vi.fn(), () => ({}), undefined);
 
 beforeEach(() => {
   post.mockReset();

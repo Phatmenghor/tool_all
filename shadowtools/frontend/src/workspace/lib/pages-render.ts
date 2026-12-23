@@ -37,11 +37,16 @@ export interface RenderedPage {
 }
 
 /** Renders one page (1-based) so it is `width` CSS pixels wide (times the device pixel ratio). The caller revokes the url. */
-export async function renderPage(file: Blob, page: number, width: number, opts: { password?: string; rotation?: number; format?: "jpeg" | "png" } = {}): Promise<RenderedPage> {
+export async function renderPage(
+  file: Blob,
+  page: number,
+  width: number,
+  opts: { password?: string; rotation?: number; format?: "jpeg" | "png" } = {},
+): Promise<RenderedPage> {
   const doc = await openPdf(file, opts.password);
   const p = await doc.getPage(page);
   // `rotation` is added to the turn the page already has (a Rotate preview, not a replacement).
-  const rotation = ((((p as unknown as { rotate?: number }).rotate ?? 0) + (opts.rotation ?? 0)) % 360 + 360) % 360;
+  const rotation = (((((p as unknown as { rotate?: number }).rotate ?? 0) + (opts.rotation ?? 0)) % 360) + 360) % 360;
   const base = p.getViewport({ scale: 1, rotation });
   const dpr = typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1;
   const scale = (width * dpr) / base.width;
@@ -55,6 +60,8 @@ export async function renderPage(file: Blob, page: number, width: number, opts: 
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   await p.render({ canvasContext: ctx, viewport, canvas } as Parameters<typeof p.render>[0]).promise;
   const mime = opts.format === "png" ? "image/png" : "image/jpeg";
-  const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not draw the page."))), mime, 0.82));
+  const blob = await new Promise<Blob>((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not draw the page."))), mime, 0.82),
+  );
   return { url: URL.createObjectURL(blob), width: canvas.width, height: canvas.height };
 }

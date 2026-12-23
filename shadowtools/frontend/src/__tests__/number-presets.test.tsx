@@ -11,7 +11,12 @@ const fields: OptionField[] = [
 
 function Harness() {
   const [v, setV] = useState<OptionValues>({});
-  return (<><OptionsForm fields={fields} values={v} onChange={setV} /><output data-testid="out">{JSON.stringify(v)}</output></>);
+  return (
+    <>
+      <OptionsForm fields={fields} values={v} onChange={setV} />
+      <output data-testid="out">{JSON.stringify(v)}</output>
+    </>
+  );
 }
 
 describe("number inputs in OptionsForm", () => {

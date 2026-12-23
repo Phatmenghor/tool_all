@@ -8,7 +8,11 @@ configure({ asyncUtilTimeout: 10000 });
 afterEach(() => cleanup());
 
 // jsdom lacks these browser APIs used by Radix UI components
-class RO { observe() {} unobserve() {} disconnect() {} }
+class RO {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
 (globalThis as unknown as { ResizeObserver: typeof RO }).ResizeObserver = RO;
 Element.prototype.scrollIntoView = () => {};
 Element.prototype.hasPointerCapture = () => false;
@@ -18,12 +22,18 @@ Element.prototype.hasPointerCapture = () => false;
 if (typeof window.localStorage?.getItem !== "function") {
   const store = new Map<string, string>();
   const memory: Storage = {
-    get length() { return store.size; },
+    get length() {
+      return store.size;
+    },
     clear: () => store.clear(),
     getItem: (k) => store.get(k) ?? null,
     key: (i) => Array.from(store.keys())[i] ?? null,
-    removeItem: (k) => { store.delete(k); },
-    setItem: (k, v) => { store.set(k, String(v)); },
+    removeItem: (k) => {
+      store.delete(k);
+    },
+    setItem: (k, v) => {
+      store.set(k, String(v));
+    },
   };
   Object.defineProperty(window, "localStorage", { value: memory, configurable: true });
   Object.defineProperty(globalThis, "localStorage", { value: memory, configurable: true });

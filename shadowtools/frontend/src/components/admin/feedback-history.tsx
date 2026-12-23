@@ -11,7 +11,11 @@ import type { FeedbackHistoryItem } from "@/features/feedback/store/models/respo
 const PAGE_SIZE = 5;
 
 const columns: TableColumn<FeedbackHistoryItem>[] = [
-  { key: "createdAt", label: "Date", render: (h) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(h.createdAt)}</span> },
+  {
+    key: "createdAt",
+    label: "Date",
+    render: (h) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(h.createdAt)}</span>,
+  },
   {
     key: "change",
     label: "Change",
@@ -19,7 +23,9 @@ const columns: TableColumn<FeedbackHistoryItem>[] = [
       h.fromStatus ? (
         <span className="inline-flex flex-wrap items-center gap-1.5 text-sm">
           <FeedbackStatusBadge status={h.fromStatus} />
-          <span className="text-muted-foreground" aria-label="to">→</span>
+          <span className="text-muted-foreground" aria-label="to">
+            →
+          </span>
           <FeedbackStatusBadge status={h.toStatus} />
           {h.fromStatus === h.toStatus && <span className="text-xs text-muted-foreground">(note updated)</span>}
         </span>
@@ -37,7 +43,14 @@ const columns: TableColumn<FeedbackHistoryItem>[] = [
     label: "Note",
     truncate: true,
     maxWidth: "280px",
-    render: (h) => (h.note ? <span className="text-sm" title={h.note}>{h.note}</span> : <span className="text-muted-foreground">—</span>),
+    render: (h) =>
+      h.note ? (
+        <span className="text-sm" title={h.note}>
+          {h.note}
+        </span>
+      ) : (
+        <span className="text-muted-foreground">—</span>
+      ),
   },
 ];
 
@@ -53,7 +66,9 @@ export function FeedbackHistory({ feedbackId, refreshKey }: { feedbackId: string
     fetchFeedbackHistory(feedbackId)
       .then((h) => live && setItems(h))
       .catch(() => live && setFailed(true));
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, [feedbackId, refreshKey]);
 
   const all = items ?? [];

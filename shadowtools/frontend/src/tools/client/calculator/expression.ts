@@ -165,7 +165,10 @@ function functions(angle: "deg" | "rad"): Record<string, Fn> {
     const y = intArg(b, "lcm");
     return x === 0n || y === 0n ? 0n : babs(x * y) / bgcd(x, y);
   };
-  const pick = (better: (a: Val, b: Val) => boolean) => (...xs: Val[]) => xs.reduce((m, v) => (better(v, m) ? v : m));
+  const pick =
+    (better: (a: Val, b: Val) => boolean) =>
+    (...xs: Val[]) =>
+      xs.reduce((m, v) => (better(v, m) ? v : m));
   return {
     sin: [(x) => Math.sin(tr(x)), 1, 1],
     cos: [(x) => Math.cos(tr(x)), 1, 1],
@@ -218,7 +221,8 @@ const syntax = () => bad("That is not a valid calculation. Check the brackets an
 
 function tokenize(s: string): Tok[] {
   const out: Tok[] = [];
-  const re = /\s+|(0[xX][0-9a-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?)|([A-Za-z_][A-Za-z0-9_]*)|(\*\*|\/\/|[-+*/%(),])/y;
+  const re =
+    /\s+|(0[xX][0-9a-fA-F_]+|0[oO][0-7_]+|0[bB][01_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[eE][+-]?\d[\d_]*)?)|([A-Za-z_][A-Za-z0-9_]*)|(\*\*|\/\/|[-+*/%(),])/y;
   let i = 0;
   while (i < s.length) {
     re.lastIndex = i;
@@ -363,22 +367,33 @@ function binary(op: string, a: Val, b: Val): Val {
   if ((op === "/" || op === "//" || op === "%") && zero) throw divZero("Division by zero: the divisor in your expression is 0.");
   if (isInt(a) && isInt(b)) {
     switch (op) {
-      case "+": return a + b;
-      case "-": return a - b;
-      case "*": return a * b;
-      case "/": return new D(a.toString()).div(b.toString()).toNumber();
-      case "//": return bfloordiv(a, b);
-      case "%": return bmod(a, b);
+      case "+":
+        return a + b;
+      case "-":
+        return a - b;
+      case "*":
+        return a * b;
+      case "/":
+        return new D(a.toString()).div(b.toString()).toNumber();
+      case "//":
+        return bfloordiv(a, b);
+      case "%":
+        return bmod(a, b);
     }
   }
   const x = toF(a);
   const y = toF(b);
   switch (op) {
-    case "+": return x + y;
-    case "-": return x - y;
-    case "*": return x * y;
-    case "/": return x / y;
-    case "//": return Math.floor(x / y);
+    case "+":
+      return x + y;
+    case "-":
+      return x - y;
+    case "*":
+      return x * y;
+    case "/":
+      return x / y;
+    case "//":
+      return Math.floor(x / y);
     case "%": {
       let r = x % y;
       if (r !== 0 && r < 0 !== y < 0) r += y;

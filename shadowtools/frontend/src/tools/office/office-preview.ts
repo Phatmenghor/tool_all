@@ -66,7 +66,14 @@ function cellText(v: unknown): string {
   if (v == null) return "";
   if (v instanceof Date) return v.toISOString().slice(0, 10);
   if (typeof v === "object") {
-    const o = v as { text?: unknown; result?: unknown; richText?: { text?: string }[]; hyperlink?: string; formula?: string; error?: string };
+    const o = v as {
+      text?: unknown;
+      result?: unknown;
+      richText?: { text?: string }[];
+      hyperlink?: string;
+      formula?: string;
+      error?: string;
+    };
     if (Array.isArray(o.richText)) return o.richText.map((t) => t.text ?? "").join("");
     if (o.text != null) return String(o.text);
     if (o.result != null) return o.result instanceof Date ? o.result.toISOString().slice(0, 10) : String(o.result);
@@ -106,7 +113,11 @@ export function formatNumberValue(n: number, fmt?: string): string {
   const dec = (sect.match(/\.([0#]+)/)?.[1] ?? "").length;
   const grouped = /#,##|0,0/.test(sect);
   let out = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: grouped });
-  const lit = sect.match(/"([^"]*)"/g)?.map((x) => x.slice(1, -1)).join("") ?? "";
+  const lit =
+    sect
+      .match(/"([^"]*)"/g)
+      ?.map((x) => x.slice(1, -1))
+      .join("") ?? "";
   const cur = sect.match(/[$€£¥]|\[\$([^\]-]*)/);
   const sym = cur ? (cur[1] ?? cur[0]) : "";
   const idx = sect.search(/[0#]/);
@@ -207,7 +218,13 @@ export async function readXlsxSheets(file: Blob, maxRows = 200, maxCols = 30): P
 
 /** Picture formats a browser can show; EMF/WMF/TIFF drawings inside Office files are skipped. */
 const WEB_IMAGE_MIME: Record<string, string> = {
-  png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", bmp: "image/bmp", webp: "image/webp", svg: "image/svg+xml",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  gif: "image/gif",
+  bmp: "image/bmp",
+  webp: "image/webp",
+  svg: "image/svg+xml",
 };
 
 export function attr(tag: string, name: string): string | undefined {
@@ -243,7 +260,7 @@ export async function readPicture(zip: JSZip, path: string | undefined): Promise
   if (!path || !zip.files[path]) return null;
   const mime = WEB_IMAGE_MIME[path.split(".").pop()?.toLowerCase() ?? ""];
   if (!mime) return null;
-  return new Blob([await zip.files[path].async("uint8array") as BlobPart], { type: mime });
+  return new Blob([(await zip.files[path].async("uint8array")) as BlobPart], { type: mime });
 }
 
 // ─────────────────────────────── PowerPoint ───────────────────────────────
@@ -307,10 +324,15 @@ export async function readDocxText(file: Blob): Promise<string> {
   const paras = [...xml.matchAll(PARA_RE)].map((m) => m[0]);
   const blocks = paras.length
     ? paras.map((p) =>
-        [...p.replace(/<w:tab\b[^>]*\/>/g, "<w:t>\t</w:t>").matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g)].map((m) => decodeXml(m[1])).join(""),
+        [...p.replace(/<w:tab\b[^>]*\/>/g, "<w:t>\t</w:t>").matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g)]
+          .map((m) => decodeXml(m[1]))
+          .join(""),
       )
     : [...xml.matchAll(/<w:t(?:\s[^>]*)?>([\s\S]*?)<\/w:t>/g)].map((m) => decodeXml(m[1]));
-  return blocks.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+  return blocks
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -5,7 +5,10 @@ import { SITE_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic"; // rendered per request; data is cached by the fetch layer, so the build needs no backend
 
-interface Entry { path: string; lastModified?: string }
+interface Entry {
+  path: string;
+  lastModified?: string;
+}
 
 /** Built from the backend: catalogs, working tools only (planned tools are not advertised). */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,6 +16,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed = ["", "/tools", "/catalogs", "/privacy", "/terms"];
   return [
     ...fixed.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.6 })),
-    ...entries.map((e) => ({ url: `${SITE_URL}${e.path}`, lastModified: e.lastModified, changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...entries.map((e) => ({
+      url: `${SITE_URL}${e.path}`,
+      lastModified: e.lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
   ];
 }

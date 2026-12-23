@@ -12,7 +12,10 @@ export interface DisplayImage {
 }
 
 const cache = new WeakMap<Blob, Promise<DisplayImage | null>>();
-const revoker = typeof FinalizationRegistry !== "undefined" ? new FinalizationRegistry<string[]>((urls) => urls.forEach((u) => URL.revokeObjectURL(u))) : null;
+const revoker =
+  typeof FinalizationRegistry !== "undefined"
+    ? new FinalizationRegistry<string[]>((urls) => urls.forEach((u) => URL.revokeObjectURL(u)))
+    : null;
 
 const isZip = (b: Blob, name: string) => b.type === "application/zip" || /\.zip$/i.test(name);
 const isIco = (b: Blob, name: string) => b.type === "image/x-icon" || b.type === "image/vnd.microsoft.icon" || /\.ico$/i.test(name);
@@ -98,7 +101,11 @@ export interface DisplayState {
 
 /** The drawable form of a blob. `image` stays null for things that are not pictures (a ZIP of frames). */
 export function useDisplayImage(blob: Blob | null | undefined, name = ""): DisplayState {
-  const [state, setState] = useState<{ blob: Blob | null; image: DisplayImage | null; done: boolean }>({ blob: null, image: null, done: false });
+  const [state, setState] = useState<{ blob: Blob | null; image: DisplayImage | null; done: boolean }>({
+    blob: null,
+    image: null,
+    done: false,
+  });
   useEffect(() => {
     if (!blob) return;
     let live = true;

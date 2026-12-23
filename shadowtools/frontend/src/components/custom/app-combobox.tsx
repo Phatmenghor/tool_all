@@ -128,8 +128,8 @@ export function AppCombobox({
           className={cn(
             isField
               ? cn(
-                  "group flex h-10 w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 py-2 text-left text-sm text-foreground shadow-2xs ring-offset-background transition-colors",
-                  "hover:border-border hover:bg-[var(--bg-surface-hover)] focus:outline-none focus:border-primary/70 focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50",
+                  "shadow-2xs group flex h-10 w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 py-2 text-left text-sm text-foreground ring-offset-background transition-colors",
+                  "hover:border-border hover:bg-[var(--bg-surface-hover)] focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50",
                   ariaInvalid && "border-destructive focus:ring-destructive/30",
                 )
               : cn(

@@ -9,59 +9,62 @@ import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import operations from "@/features/free-api/free-api-contract.json";
 import { expiryNotice, sampleFrom } from "@/features/free-api/components/ui";
 
-vi.mock("next/navigation",()=>({useRouter:()=>({push:vi.fn()})}));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 
-afterEach(()=>{vi.restoreAllMocks();window.history.replaceState(null,"","/")});
+afterEach(() => {
+  vi.restoreAllMocks();
+  window.history.replaceState(null, "", "/");
+});
 
 /** The screen reads the Redux store, so every render is wrapped in the real store. */
-const show=(ui:ReactElement)=>render(<Provider store={store}>{ui}</Provider>);
+const show = (ui: ReactElement) => render(<Provider store={store}>{ui}</Provider>);
 
-it("retains a unique deep link per method and route",()=>{
+it("retains a unique deep link per method and route", () => {
   expect(operations.length).toBe(275);
-  expect(new Set(operations.map(o=>o.id)).size).toBe(275);
-  expect(new Set(operations.map(o=>o.method+o.path)).size).toBe(275);
+  expect(new Set(operations.map((o) => o.id)).size).toBe(275);
+  expect(new Set(operations.map((o) => o.method + o.path)).size).toBe(275);
 });
-it("opens the selected write without submitting it",async()=>{
-  const probe=vi.spyOn(axios,"get").mockResolvedValue({status:200});
-  const sender=vi.spyOn(freeApiClient,"request");
-  window.history.replaceState(null,"","/free-api/playground?op=post_api_v1_ecommerce_products");
-  show(<FreeApi tab="playground" kh={false}/>);
-  expect((await screen.findByLabelText("Request JSON") as HTMLTextAreaElement).value).toContain("price");
+it("opens the selected write without submitting it", async () => {
+  const probe = vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  const sender = vi.spyOn(freeApiClient, "request");
+  window.history.replaceState(null, "", "/free-api/playground?op=post_api_v1_ecommerce_products");
+  show(<FreeApi tab="playground" kh={false} />);
+  expect(((await screen.findByLabelText("Request JSON")) as HTMLTextAreaElement).value).toContain("price");
   expect(probe).toHaveBeenCalledTimes(1);
   expect(probe.mock.calls[0][0]).toMatch(/\/v3\/api-docs$/);
   expect(sender).not.toHaveBeenCalled();
-  fireEvent.change(screen.getByLabelText("API key"),{target:{value:"fixture"}});
+  fireEvent.change(screen.getByLabelText("API key"), { target: { value: "fixture" } });
   expect(location.href).not.toContain("fixture");
 });
-it("filters endpoints and keeps Khmer navigation",async()=>{
-  vi.spyOn(axios,"get").mockRejectedValue(new Error("offline"));
-  show(<FreeApi tab="docs" kh/>);
-  fireEvent.change(screen.getByLabelText("Search endpoints"),{target:{value:"/movie/movies/latest"}});
+it("filters endpoints and keeps Khmer navigation", async () => {
+  vi.spyOn(axios, "get").mockRejectedValue(new Error("offline"));
+  show(<FreeApi tab="docs" kh />);
+  fireEvent.change(screen.getByLabelText("Search endpoints"), { target: { value: "/movie/movies/latest" } });
   expect(screen.getByText("ឯកសារ")).toBeInTheDocument();
   expect(screen.getByText("movie/movies/latest")).toBeInTheDocument();
-  await waitFor(()=>expect(screen.getByRole("alert")).toBeInTheDocument());
+  await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
 });
 
-it("lists the 19 tutorials and each links to a real endpoint",()=>{
-  vi.spyOn(axios,"get").mockResolvedValue({status:200});
-  show(<FreeApi tab="" kh={false}/>);
-  const links=screen.getAllByRole("link").filter(a=>a.getAttribute("href")?.startsWith("/free-api/playground?op="));
-  const ids=new Set(operations.map(o=>o.id));
-  const tutorial=links.filter(a=>/^How to/.test(a.textContent||""));
+it("lists the 19 tutorials and each links to a real endpoint", () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  show(<FreeApi tab="" kh={false} />);
+  const links = screen.getAllByRole("link").filter((a) => a.getAttribute("href")?.startsWith("/free-api/playground?op="));
+  const ids = new Set(operations.map((o) => o.id));
+  const tutorial = links.filter((a) => /^How to/.test(a.textContent || ""));
   expect(tutorial).toHaveLength(19);
-  for(const a of tutorial)expect(ids.has(new URL(a.getAttribute("href")!,"http://x").searchParams.get("op")!)).toBe(true);
+  for (const a of tutorial) expect(ids.has(new URL(a.getAttribute("href")!, "http://x").searchParams.get("op")!)).toBe(true);
 });
 
-it("sends the real request with the API key header and records it in the history",async()=>{
-  vi.spyOn(axios,"get").mockResolvedValue({status:200});
-  const body=new Blob([JSON.stringify({success:true,data:[{id:1,name:"Wireless Headphones"}]})],{type:"application/json"});
-  const sender=vi.spyOn(freeApiClient,"request").mockResolvedValue({status:200,data:body,headers:{}});
-  window.history.replaceState(null,"","/free-api/playground?op=get_api_v1_ecommerce_products_all");
-  show(<FreeApi tab="playground" kh={false}/>);
-  fireEvent.change(await screen.findByLabelText("API key"),{target:{value:"my-secret"}});
-  fireEvent.click(screen.getByRole("button",{name:"Send"}));
-  await waitFor(()=>expect(sender).toHaveBeenCalledTimes(1));
-  const call=sender.mock.calls[0][0] as {method:string;headers:Record<string,string>;url:string};
+it("sends the real request with the API key header and records it in the history", async () => {
+  vi.spyOn(axios, "get").mockResolvedValue({ status: 200 });
+  const body = new Blob([JSON.stringify({ success: true, data: [{ id: 1, name: "Wireless Headphones" }] })], { type: "application/json" });
+  const sender = vi.spyOn(freeApiClient, "request").mockResolvedValue({ status: 200, data: body, headers: {} });
+  window.history.replaceState(null, "", "/free-api/playground?op=get_api_v1_ecommerce_products_all");
+  show(<FreeApi tab="playground" kh={false} />);
+  fireEvent.change(await screen.findByLabelText("API key"), { target: { value: "my-secret" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  await waitFor(() => expect(sender).toHaveBeenCalledTimes(1));
+  const call = sender.mock.calls[0][0] as { method: string; headers: Record<string, string>; url: string };
   expect(call.method).toBe("GET");
   expect(call.headers["X-API-Key"]).toBe("my-secret");
   expect(call.url).toContain("/api/v1/ecommerce/products/all");
@@ -70,24 +73,44 @@ it("sends the real request with the API key header and records it in the history
   expect(JSON.stringify(store.getState().freeApi.history)).not.toContain("my-secret");
 });
 
-it("creates a key with the 7 day default and shows the secret once",async()=>{
-  window.localStorage.setItem("accessToken","t");
-  const key={id:1,name:"demo",maskedKey:"****abcd",status:"ACTIVE",createdAt:"2026-01-01T00:00:00Z",expiresAt:"2026-01-08T00:00:00Z",remainingHours:168,totalRequests:0,records:0};
-  const get=vi.spyOn(axios.Axios.prototype,"request").mockImplementation(async(config)=>({status:200,headers:{},config,data:{data:config.method==="post"?{...key,secret:"top-secret-value"}:[]}}));
-  show(<FreeApi tab="my-keys" kh={false}/>);
-  fireEvent.change(await screen.findByLabelText("Name"),{target:{value:"demo"}});
+it("creates a key with the 7 day default and shows the secret once", async () => {
+  window.localStorage.setItem("accessToken", "t");
+  const key = {
+    id: 1,
+    name: "demo",
+    maskedKey: "****abcd",
+    status: "ACTIVE",
+    createdAt: "2026-01-01T00:00:00Z",
+    expiresAt: "2026-01-08T00:00:00Z",
+    remainingHours: 168,
+    totalRequests: 0,
+    records: 0,
+  };
+  const get = vi
+    .spyOn(axios.Axios.prototype, "request")
+    .mockImplementation(async (config) => ({
+      status: 200,
+      headers: {},
+      config,
+      data: { data: config.method === "post" ? { ...key, secret: "top-secret-value" } : [] },
+    }));
+  show(<FreeApi tab="my-keys" kh={false} />);
+  fireEvent.change(await screen.findByLabelText("Name"), { target: { value: "demo" } });
   expect((screen.getByLabelText("Retention") as HTMLSelectElement).value).toBe("7");
-  fireEvent.click(screen.getByRole("button",{name:"Create API Key"}));
+  fireEvent.click(screen.getByRole("button", { name: "Create API Key" }));
   expect(await screen.findByText(/top-secret-value/)).toBeInTheDocument();
-  const posted=get.mock.calls.map(c=>c[0]).find(c=>c.method==="post");
-  expect(typeof posted!.data==="string"?JSON.parse(posted!.data):posted!.data).toMatchObject({name:"demo",retentionDays:7});
-  fireEvent.click(screen.getByRole("button",{name:"Dismiss"}));
+  const posted = get.mock.calls.map((c) => c[0]).find((c) => c.method === "post");
+  expect(typeof posted!.data === "string" ? JSON.parse(posted!.data) : posted!.data).toMatchObject({ name: "demo", retentionDays: 7 });
+  fireEvent.click(screen.getByRole("button", { name: "Dismiss" }));
   expect(screen.queryByText(/top-secret-value/)).toBeNull();
   expect(JSON.stringify(store.getState().freeApi.keys)).not.toContain("top-secret-value");
 });
 
-it("generates new sample values but keeps ids, status and links",()=>{
-  const sample=sampleFrom({id:1,name:"Phone",price:9.5,stock:4,status:"ACTIVE",brandId:3,active:true}) as Record<string,unknown>;
+it("generates new sample values but keeps ids, status and links", () => {
+  const sample = sampleFrom({ id: 1, name: "Phone", price: 9.5, stock: 4, status: "ACTIVE", brandId: 3, active: true }) as Record<
+    string,
+    unknown
+  >;
   expect(sample.id).toBe(1);
   expect(sample.status).toBe("ACTIVE");
   expect(sample.brandId).toBe(3);
@@ -96,10 +119,10 @@ it("generates new sample values but keeps ids, status and links",()=>{
   expect(String(sample.name)).toMatch(/^Phone \d+$/);
 });
 
-it("words the expiry warnings",()=>{
-  const t=(en:string)=>en;
-  expect(expiryNotice("IN_1_HOUR",t)).toContain("1 hour");
-  expect(expiryNotice("IN_1_DAY",t)).toContain("1 day");
-  expect(expiryNotice("IN_3_DAYS",t)).toContain("3 days");
-  expect(expiryNotice(null,t)).toBe("");
+it("words the expiry warnings", () => {
+  const t = (en: string) => en;
+  expect(expiryNotice("IN_1_HOUR", t)).toContain("1 hour");
+  expect(expiryNotice("IN_1_DAY", t)).toContain("1 day");
+  expect(expiryNotice("IN_3_DAYS", t)).toContain("3 days");
+  expect(expiryNotice(null, t)).toBe("");
 });

@@ -24,7 +24,17 @@ describe("SpreadsheetViewer", () => {
   it("shows the selected cell in the name box and value bar, spans merges and switches sheets", () => {
     render(
       <SpreadsheetViewer
-        sheets={[sheet("Budget", [["Title", "", ""], ["Dept", "Budget", "Actual"]], [{ row: 0, col: 0, rowSpan: 1, colSpan: 3 }]), sheet("Notes", [["hello"]])]}
+        sheets={[
+          sheet(
+            "Budget",
+            [
+              ["Title", "", ""],
+              ["Dept", "Budget", "Actual"],
+            ],
+            [{ row: 0, col: 0, rowSpan: 1, colSpan: 3 }],
+          ),
+          sheet("Notes", [["hello"]]),
+        ]}
       />,
     );
     expect(screen.getByTestId("name-box").textContent).toBe("A1");

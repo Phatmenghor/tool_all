@@ -5,17 +5,29 @@ export type ApiGroup = "convert" | "build" | "analyze";
 
 export const API_GROUPS: Record<ApiGroup, readonly string[]> = {
   convert: [
-    "postman-collection-converter", "curl-to-multi-language-converter", "graphql-query-formatter-minifier",
-    "graphql-sdl-to-typescript-converter", "json-to-openapi-schema-generator", "grpc-proto-to-json-template",
+    "postman-collection-converter",
+    "curl-to-multi-language-converter",
+    "graphql-query-formatter-minifier",
+    "graphql-sdl-to-typescript-converter",
+    "json-to-openapi-schema-generator",
+    "grpc-proto-to-json-template",
     "graphql-variables-extractor",
   ],
   build: [
-    "webhook-hmac-signature-verifier", "rest-api-pagination-envelope-builder", "oauth2-pkce-auth-url-builder",
-    "curl-command-builder", "api-rate-limit-backoff-calculator", "http-cache-control-header-builder",
-    "api-latency-percentile-sla-calculator", "multipart-form-urlencoded-builder", "api-versioning-deprecation-header-builder",
+    "webhook-hmac-signature-verifier",
+    "rest-api-pagination-envelope-builder",
+    "oauth2-pkce-auth-url-builder",
+    "curl-command-builder",
+    "api-rate-limit-backoff-calculator",
+    "http-cache-control-header-builder",
+    "api-latency-percentile-sla-calculator",
+    "multipart-form-urlencoded-builder",
+    "api-versioning-deprecation-header-builder",
   ],
   analyze: [
-    "openapi-swagger-validator-lister", "json-rpc-request-response-validator", "sse-event-stream-parser",
+    "openapi-swagger-validator-lister",
+    "json-rpc-request-response-validator",
+    "sse-event-stream-parser",
     "http-raw-request-response-parser",
   ],
 };

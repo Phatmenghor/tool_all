@@ -30,7 +30,20 @@ interface Props {
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
-export function InputEditor({ id, label, value, onChange, language, placeholder, sample, onSample, maxChars, disabled, hideHeader, hideUpload }: Props) {
+export function InputEditor({
+  id,
+  label,
+  value,
+  onChange,
+  language,
+  placeholder,
+  sample,
+  onSample,
+  maxChars,
+  disabled,
+  hideHeader,
+  hideUpload,
+}: Props) {
   const { t } = useOptionalI18n();
   const fileRef = useRef<HTMLInputElement>(null);
   const isJson = language === "json";
@@ -98,9 +111,21 @@ export function InputEditor({ id, label, value, onChange, language, placeholder,
         aria-label={label}
         aria-describedby={err || tooLong ? `ws-input-${id}-note` : undefined}
       />
-      <input ref={fileRef} type="file" hidden accept=".txt,.json,.csv,.tsv,.xml,.yaml,.yml,.md,.html,.sql,.log,.js,.ts,text/*,application/json" onChange={(e) => { void onFile(e.target.files?.[0]); e.target.value = ""; }} />
+      <input
+        ref={fileRef}
+        type="file"
+        hidden
+        accept=".txt,.json,.csv,.tsv,.xml,.yaml,.yml,.md,.html,.sql,.log,.js,.ts,text/*,application/json"
+        onChange={(e) => {
+          void onFile(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
       {empty && !disabled && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-wrap items-center justify-center gap-2 px-3" data-testid="input-empty-state">
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-wrap items-center justify-center gap-2 px-3"
+          data-testid="input-empty-state"
+        >
           {(sample !== undefined || onSample) && (
             <button
               type="button"
@@ -113,19 +138,23 @@ export function InputEditor({ id, label, value, onChange, language, placeholder,
             </button>
           )}
           {!hideUpload && (
-          <button
-            type="button"
-            onClick={() => fileRef.current?.click()}
-            className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground/80 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40"
-          >
-            <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
-            {t("studio.upload")}
-          </button>
+            <button
+              type="button"
+              onClick={() => fileRef.current?.click()}
+              className="pointer-events-auto inline-flex h-8 items-center gap-1.5 rounded-full border border-border bg-background px-3.5 text-xs font-medium text-foreground/80 outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
+              <FileUp className="h-3.5 w-3.5" aria-hidden="true" />
+              {t("studio.upload")}
+            </button>
           )}
         </div>
       )}
       {(err || tooLong) && (
-        <p id={`ws-input-${id}-note`} role="status" className="absolute inset-x-0 bottom-0 truncate border-t border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive">
+        <p
+          id={`ws-input-${id}-note`}
+          role="status"
+          className="absolute inset-x-0 bottom-0 truncate border-t border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive"
+        >
           {tooLong ? t("studio.textTooLong") : t("studio.jsonError", { line: err?.line ?? 1, message: err?.message ?? "" })}
         </p>
       )}

@@ -33,17 +33,18 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           }}
         />
       </head>
-      <body className="min-h-screen bg-background font-sans antialiased text-foreground selection:bg-primary/20 overflow-x-hidden transition-colors duration-200">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground">
+      <body className="min-h-screen overflow-x-hidden bg-background font-sans text-foreground antialiased transition-colors duration-200 selection:bg-primary/20">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+        >
           {translator(locale)("nav.skipToContent")}
         </a>
         <Suspense fallback={null}>
           <TopLoader />
         </Suspense>
         <ScrollToTopOnRouteChange />
-        <ClientProviders initialLocale={locale}>
-          {children}
-        </ClientProviders>
+        <ClientProviders initialLocale={locale}>{children}</ClientProviders>
       </body>
     </html>
   );

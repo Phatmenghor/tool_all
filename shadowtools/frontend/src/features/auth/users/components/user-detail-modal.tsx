@@ -15,7 +15,8 @@ function coverFallback(seed: string) {
   return { background: `linear-gradient(120deg, hsl(${h} 80% 55%), hsl(${(h + 60) % 360} 80% 50%) 55%, hsl(${(h + 130) % 360} 75% 45%))` };
 }
 
-const fmtDate = (v?: string | null) => (v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null);
+const fmtDate = (v?: string | null) =>
+  v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null;
 
 function SignInSection({ user }: { user: AdminUserResponseModel }) {
   const r = useSignInRows(user);
@@ -23,15 +24,51 @@ function SignInSection({ user }: { user: AdminUserResponseModel }) {
   const providerTone = p === "GOOGLE" ? "google" : p === "BOTH" ? "both" : "email";
   return (
     <DetailSection title={r.t("signIn.blockTitle")} columns={2}>
-      <DetailItem label={r.t("signIn.method")} value={<Pill tone={providerTone} testId="signin-method">{r.method}</Pill>} />
-      <DetailItem label={r.t("signIn.googleLinked")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-linked">{r.linked ? r.t("signIn.connected") : r.t("signIn.notLinked")}</Pill>} />
-      <DetailItem label={r.t("signIn.emailVerified")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-verified">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
-      <DetailItem label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "muted"} testId="password-state">{r.hasPassword ? r.t("signIn.passwordSetShort") : r.t("signIn.passwordNotSet")}</Pill>} />
+      <DetailItem
+        label={r.t("signIn.method")}
+        value={
+          <Pill tone={providerTone} testId="signin-method">
+            {r.method}
+          </Pill>
+        }
+      />
+      <DetailItem
+        label={r.t("signIn.googleLinked")}
+        value={
+          <Pill tone={r.linked ? "ok" : "muted"} testId="google-linked">
+            {r.linked ? r.t("signIn.connected") : r.t("signIn.notLinked")}
+          </Pill>
+        }
+      />
+      <DetailItem
+        label={r.t("signIn.emailVerified")}
+        value={
+          <Pill tone={r.verified ? "ok" : "warn"} testId="email-verified">
+            {r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}
+          </Pill>
+        }
+      />
+      <DetailItem
+        label={r.t("signIn.password")}
+        value={
+          <Pill tone={r.hasPassword ? "ok" : "muted"} testId="password-state">
+            {r.hasPassword ? r.t("signIn.passwordSetShort") : r.t("signIn.passwordNotSet")}
+          </Pill>
+        }
+      />
     </DetailSection>
   );
 }
 
-export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResponseModel | null; onClose: () => void; onEdit: (user: AdminUserResponseModel) => void }) {
+export function UserDetailModal({
+  user,
+  onClose,
+  onEdit,
+}: {
+  user: AdminUserResponseModel | null;
+  onClose: () => void;
+  onEdit: (user: AdminUserResponseModel) => void;
+}) {
   if (!user) return null;
   return (
     <DetailModal
@@ -49,7 +86,12 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
         {user.coverUrl && <AppImage src={user.coverUrl} alt="Cover photo" responsive sizes="900px" className="h-full w-full" />}
       </div>
       <div className="flex flex-col gap-4 px-6 sm:flex-row sm:items-end">
-        <ProfileAvatar name={user.fullName} src={user.avatarUrl} size="md" className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl" />
+        <ProfileAvatar
+          name={user.fullName}
+          src={user.avatarUrl}
+          size="md"
+          className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl"
+        />
         <div className="min-w-0 pb-1">
           <p className="truncate text-2xl font-bold">{user.fullName}</p>
           <p className={`truncate text-sm ${getRoleColor(user.adminAccess)}`}>{user.roleName ?? user.role}</p>
@@ -74,12 +116,22 @@ export function UserDetailModal({ user, onClose, onEdit }: { user: AdminUserResp
           <DetailItem label="Birthday" value={fmtDate(user.birthDate)} />
           <DetailItem
             label="Website"
-            value={user.website ? <a href={user.website} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">{user.website}</a> : null}
+            value={
+              user.website ? (
+                <a href={user.website} target="_blank" rel="noopener noreferrer" className="break-all text-primary hover:underline">
+                  {user.website}
+                </a>
+              ) : null
+            }
           />
           <DetailItem
             label="Description"
             wide
-            value={user.description ? <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{user.description}</p> : null}
+            value={
+              user.description ? (
+                <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{user.description}</p>
+              ) : null
+            }
           />
         </DetailSection>
 

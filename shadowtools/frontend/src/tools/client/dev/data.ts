@@ -59,7 +59,12 @@ export function fromPlain(v: unknown): PyVal {
   if (v === null || v === undefined) return null;
   if (typeof v === "number") return Number.isInteger(v) && !Object.is(v, -0) ? v : new PyFloat(v);
   if (typeof v === "bigint" || typeof v === "string" || typeof v === "boolean") return v;
-  if (v instanceof Date) return v.toISOString().replace(/\.000Z$/, "+00:00").replace("Z", "+00:00").replace("T", "T");
+  if (v instanceof Date)
+    return v
+      .toISOString()
+      .replace(/\.000Z$/, "+00:00")
+      .replace("Z", "+00:00")
+      .replace("T", "T");
   if (Array.isArray(v)) return v.map(fromPlain);
   if (typeof v === "object") {
     const d = new PyDict();
@@ -78,9 +83,13 @@ function checkSchemaSafe(schema: PyVal) {
     if (isDict(x)) {
       for (const [k, v] of x) {
         if (["$ref", "$dynamicRef", "$recursiveRef"].includes(k) && typeof v === "string" && !v.startsWith("#")) {
-          throw E("UNSAFE_SCHEMA", `External references are not allowed ($ref "${v.slice(0, 60)}"). Use local references that start with #.`);
+          throw E(
+            "UNSAFE_SCHEMA",
+            `External references are not allowed ($ref "${v.slice(0, 60)}"). Use local references that start with #.`,
+          );
         }
-        if (k === "pattern" && typeof v === "string" && (v.length > 500 || NESTED_QUANT.test(v))) throw E("UNSAFE_SCHEMA", "A 'pattern' in the schema is too long or too complex to run safely.");
+        if (k === "pattern" && typeof v === "string" && (v.length > 500 || NESTED_QUANT.test(v)))
+          throw E("UNSAFE_SCHEMA", "A 'pattern' in the schema is too long or too complex to run safely.");
         if (k === "patternProperties" && isDict(v) && [...v.keys()].some((p) => p.length > 500 || NESTED_QUANT.test(p))) {
           throw E("UNSAFE_SCHEMA", "A 'patternProperties' expression is too long or too complex to run safely.");
         }
@@ -101,13 +110,23 @@ function jsonSchemaValidator(o: Opts): TextOut {
     validate = ajv.compile(toPlain(schema) as object);
   } catch (e) {
     const msg = e instanceof Error ? e.message : "invalid";
-    if (/can't resolve reference|resolve/i.test(msg)) throw E("UNSAFE_SCHEMA", "The schema uses a reference that cannot be resolved locally.");
+    if (/can't resolve reference|resolve/i.test(msg))
+      throw E("UNSAFE_SCHEMA", "The schema uses a reference that cannot be resolved locally.");
     throw E("INVALID_SCHEMA", `The schema itself is not valid: ${msg.slice(0, 300)}`);
   }
   validate(toPlain(doc));
-  const found = (validate.errors ?? []).map((e) => ({ path: e.instancePath || "/", keyword: e.keyword, message: `${e.message ?? "is not valid"}`.slice(0, 300) }));
+  const found = (validate.errors ?? []).map((e) => ({
+    path: e.instancePath || "/",
+    keyword: e.keyword,
+    message: `${e.message ?? "is not valid"}`.slice(0, 300),
+  }));
   found.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
-  const report: Record<string, unknown> = { valid: !found.length, draft: "Draft202012", errorCount: found.length, errors: found.slice(0, 100) };
+  const report: Record<string, unknown> = {
+    valid: !found.length,
+    draft: "Draft202012",
+    errorCount: found.length,
+    errors: found.slice(0, 100),
+  };
   if (found.length > 100) report.note = "Only the first 100 errors are listed.";
   return R(dumpJson(report) + "\n", "validation-report.json", { valid: !found.length, errors: found.length });
 }
@@ -115,7 +134,14 @@ function jsonSchemaValidator(o: Opts): TextOut {
 // ------------------------------------------------------------------------------------------------- YAML
 function dumpYaml(value: PyVal, indent = 2, sortKeys = false): string {
   try {
-    return yamlDump(toPlain(value), { indent, sortKeys, noRefs: true, lineWidth: 100, quotingType: "'", schema: YAML11_SCHEMA } as Parameters<typeof yamlDump>[1]);
+    return yamlDump(toPlain(value), {
+      indent,
+      sortKeys,
+      noRefs: true,
+      lineWidth: 100,
+      quotingType: "'",
+      schema: YAML11_SCHEMA,
+    } as Parameters<typeof yamlDump>[1]);
   } catch (e) {
     throw E("INVALID_YAML", `This data cannot be written as YAML: ${e instanceof Error ? e.message : e}.`);
   }
@@ -181,7 +207,8 @@ function jsonToCsv(o: Opts): TextOut {
   if (isDict(data)) data = [data];
   if (!Array.isArray(data) || !data.length) throw E("INVALID_JSON", "CSV needs a JSON array (a list of objects or a list of lists).");
   const w = (cells: string[]) => csvRow(cells, delim, "\n") + "\n";
-  if (data.every((r) => Array.isArray(r))) return R(data.map((r) => w((r as PyVal[]).map((c) => cell(c, guard)))).join(""), "converted.csv", { rows: data.length });
+  if (data.every((r) => Array.isArray(r)))
+    return R(data.map((r) => w((r as PyVal[]).map((c) => cell(c, guard)))).join(""), "converted.csv", { rows: data.length });
   const rows: PyDict[] = data.map((r) => {
     if (isDict(r)) {
       if (!flat) return new PyDict(r);
@@ -194,7 +221,12 @@ function jsonToCsv(o: Opts): TextOut {
   });
   const cols: string[] = [];
   const seen = new Set<string>();
-  for (const r of rows) for (const k of r.keys()) if (!seen.has(k)) { seen.add(k); cols.push(k); }
+  for (const r of rows)
+    for (const k of r.keys())
+      if (!seen.has(k)) {
+        seen.add(k);
+        cols.push(k);
+      }
   if (cols.length > 5000) throw E("INPUT_TOO_LARGE", "Too many different columns.");
   const out = w(cols.map((c) => cell(c, guard))) + rows.map((r) => w(cols.map((c) => cell(r.get(c), guard)))).join("");
   return R(out, "converted.csv", { rows: rows.length, columns: cols.length });
@@ -234,7 +266,15 @@ function csvToJson(o: Opts): TextOut {
   let rows = csvRead(text, delim).filter((r) => r.length && r.some((c) => c.trim()));
   if (!rows.length) throw E("INVALID_CSV", "The CSV has no rows.");
   const conv = o.bool("inferTypes", false) ? infer : (c: string): PyVal => c;
-  if (!o.bool("header", true)) return R(dumpJson(rows.map((r) => r.map(conv)), indentOption(o)) + "\n", "converted.json", { rows: rows.length });
+  if (!o.bool("header", true))
+    return R(
+      dumpJson(
+        rows.map((r) => r.map(conv)),
+        indentOption(o),
+      ) + "\n",
+      "converted.json",
+      { rows: rows.length },
+    );
   const names: string[] = [];
   rows[0].forEach((h0, i) => {
     let h = h0.trim() || `column_${i + 1}`;
@@ -289,7 +329,10 @@ function toXml(name: string, v: PyVal, item: string, step: string, level: number
     return;
   }
   if (isDict(v)) {
-    const attrs = [...v].filter(([k, x]) => k.startsWith("@") && !isDict(x) && !Array.isArray(x) && k.length > 1).map(([k, x]) => ` ${xmlName(k.slice(1))}=${quoteattr(xmlText(x))}`).join("");
+    const attrs = [...v]
+      .filter(([k, x]) => k.startsWith("@") && !isDict(x) && !Array.isArray(x) && k.length > 1)
+      .map(([k, x]) => ` ${xmlName(k.slice(1))}=${quoteattr(xmlText(x))}`)
+      .join("");
     const text = v.has("#text") ? v.get("#text")! : undefined;
     const kids = [...v].filter(([k]) => !k.startsWith("@") && k !== "#text");
     if (!kids.length) {
@@ -450,7 +493,11 @@ function xmlFormatter(o: Opts): TextOut {
     const step = { "2": "  ", "4": "    ", tab: "\t" }[o.choice("indent", ["2", "4", "tab"] as const, "2")];
     const out: string[] = [];
     writeXml(root, "", step, "\n", out);
-    body = out.join("").split("\n").filter((l) => l.trim()).join("\n");
+    body = out
+      .join("")
+      .split("\n")
+      .filter((l) => l.trim())
+      .join("\n");
   }
   if (declared && o.bool("declaration", true)) body = '<?xml version="1.0" encoding="UTF-8"?>\n' + body;
   return R(body.trimEnd() + "\n", "formatted.xml");
@@ -468,11 +515,15 @@ function jsonToToml(o: Opts): TextOut {
   if (!isDict(value)) throw E("INVALID_JSON", "TOML needs a JSON object at the top level ({ ... }).");
   if (o.bool("skipNulls", true)) value = dropNulls(value);
   try {
-    const hasNull = (v: PyVal): boolean => v === null || (Array.isArray(v) ? v.some(hasNull) : isDict(v) ? [...v.values()].some(hasNull) : false);
+    const hasNull = (v: PyVal): boolean =>
+      v === null || (Array.isArray(v) ? v.some(hasNull) : isDict(v) ? [...v.values()].some(hasNull) : false);
     if (hasNull(value)) throw new TypeError("Object of type NoneType is not TOML serializable");
     return R(tomlStringify(toPlain(value) as Record<string, unknown>) + "\n", "converted.toml");
   } catch (e) {
-    throw E("INVALID_TOML", `This data cannot be written as TOML: ${(e instanceof Error ? e.message : String(e)).slice(0, 200)}. TOML has no null value - turn on 'Skip null values'.`);
+    throw E(
+      "INVALID_TOML",
+      `This data cannot be written as TOML: ${(e instanceof Error ? e.message : String(e)).slice(0, 200)}. TOML has no null value - turn on 'Skip null values'.`,
+    );
   }
 }
 
@@ -491,20 +542,61 @@ function tomlToJson(o: Opts): TextOut {
 
 // ------------------------------------------------------------------------------------------------- TypeScript
 const IDENT = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
-const TS_RESERVED = new Set(["break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete", "do", "else", "enum", "export", "extends", "false",
-  "finally", "for", "function", "if", "import", "in", "instanceof", "new", "null", "return", "super", "switch", "this", "throw", "true", "try", "typeof", "var", "void", "while", "with"]);
+const TS_RESERVED = new Set([
+  "break",
+  "case",
+  "catch",
+  "class",
+  "const",
+  "continue",
+  "debugger",
+  "default",
+  "delete",
+  "do",
+  "else",
+  "enum",
+  "export",
+  "extends",
+  "false",
+  "finally",
+  "for",
+  "function",
+  "if",
+  "import",
+  "in",
+  "instanceof",
+  "new",
+  "null",
+  "return",
+  "super",
+  "switch",
+  "this",
+  "throw",
+  "true",
+  "try",
+  "typeof",
+  "var",
+  "void",
+  "while",
+  "with",
+]);
 
 function pascal(s: string): string {
   const parts = s.match(/[A-Za-z0-9]+/g) ?? [];
   const name = parts.map((p) => p.slice(0, 1).toUpperCase() + p.slice(1)).join("") || "Item";
   return /^\d/.test(name) ? "T" + name : name;
 }
-const singular = (s: string) => (s.length > 3 && s.endsWith("ies") ? s.slice(0, -3) + "y" : s.length > 3 && s.endsWith("s") && !s.endsWith("ss") ? s.slice(0, -1) : s);
+const singular = (s: string) =>
+  s.length > 3 && s.endsWith("ies") ? s.slice(0, -3) + "y" : s.length > 3 && s.endsWith("s") && !s.endsWith("ss") ? s.slice(0, -1) : s;
 
 class TsBuilder {
   decls: [string, string][] = [];
   names = new Set<string>();
-  constructor(readonly style: string, readonly readonly_: boolean, readonly exportTypes: boolean) {}
+  constructor(
+    readonly style: string,
+    readonly readonly_: boolean,
+    readonly exportTypes: boolean,
+  ) {}
   unique(base: string) {
     let [n, name] = [2, base];
     while (this.names.has(name)) [name, n] = [`${base}${n}`, n + 1];
@@ -546,9 +638,14 @@ class TsBuilder {
     });
     const ex = this.exportTypes ? "export " : "";
     const inner = body.join("\n");
-    const text = this.style === "type"
-      ? body.length ? `${ex}type ${iname} = {\n${inner}\n};` : `${ex}type ${iname} = Record<string, never>;`
-      : body.length ? `${ex}interface ${iname} {\n${inner}\n}` : `${ex}interface ${iname} {}`;
+    const text =
+      this.style === "type"
+        ? body.length
+          ? `${ex}type ${iname} = {\n${inner}\n};`
+          : `${ex}type ${iname} = Record<string, never>;`
+        : body.length
+          ? `${ex}interface ${iname} {\n${inner}\n}`
+          : `${ex}interface ${iname} {}`;
     this.decls[idx] = [iname, text];
     return iname;
   }
@@ -557,7 +654,11 @@ class TsBuilder {
 function jsonToTypescript(o: Opts): TextOut {
   const value = loadJson(textIn(o, "input", true, undefined, "some JSON"));
   const root = pascal(o.str("rootName", "Root", false, null, 60) || "Root");
-  const b = new TsBuilder(o.choice("style", ["interface", "type"] as const, "interface"), o.bool("readonly", false), o.bool("exportTypes", true));
+  const b = new TsBuilder(
+    o.choice("style", ["interface", "type"] as const, "interface"),
+    o.bool("readonly", false),
+    o.bool("exportTypes", true),
+  );
   b.names.add(root);
   let out: string;
   if (isDict(value)) {
@@ -574,7 +675,20 @@ function jsonToTypescript(o: Opts): TextOut {
 
 // ------------------------------------------------------------------------------------------------- SQL
 /** SQL dialects the formatter understands; "auto" tries them in this order and keeps the first that reads the query. */
-const SQL_DIALECTS = ["sql", "postgresql", "mysql", "mariadb", "tsql", "sqlite", "plsql", "bigquery", "snowflake", "redshift", "spark", "db2"] as const;
+const SQL_DIALECTS = [
+  "sql",
+  "postgresql",
+  "mysql",
+  "mariadb",
+  "tsql",
+  "sqlite",
+  "plsql",
+  "bigquery",
+  "snowflake",
+  "redshift",
+  "spark",
+  "db2",
+] as const;
 const AUTO_ORDER = ["sql", "postgresql", "mysql", "tsql", "sqlite", "plsql", "bigquery"] as const;
 
 function sqlFormatter(o: Opts): TextOut {
@@ -599,15 +713,22 @@ function sqlFormatter(o: Opts): TextOut {
   for (const language of tryDialects) {
     try {
       let out = sqlFormat(src, { ...base, language } as Parameters<typeof sqlFormat>[1]);
-      if (kc === "capitalize") out = out.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w));
+      if (kc === "capitalize")
+        out = out.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w));
       // the dialect is reported only when it is not plain SQL, so the usual result is unchanged
       return language === "sql" ? R(out.trim() + "\n", "formatted.sql") : R(out.trim() + "\n", "formatted.sql", { dialect: language });
     } catch (e) {
-      if (!firstError) firstError = String((e as Error)?.message ?? "").split("\n")[0].replace(/^Parse error:?\s*/i, "");
+      if (!firstError)
+        firstError = String((e as Error)?.message ?? "")
+          .split("\n")[0]
+          .replace(/^Parse error:?\s*/i, "");
     }
   }
   const where = firstError ? ` The reader stopped at: ${firstError}` : "";
-  throw E("INVALID_SQL", `This SQL could not be formatted. Check for unbalanced quotes or brackets, or pick the right SQL dialect.${where}`);
+  throw E(
+    "INVALID_SQL",
+    `This SQL could not be formatted. Check for unbalanced quotes or brackets, or pick the right SQL dialect.${where}`,
+  );
 }
 
 // ------------------------------------------------------------------------------------------------- .env
@@ -617,7 +738,7 @@ const ESC: Record<string, string> = { n: "\n", t: "\t", r: "\r", '"': '"', "\\":
 function envValue(rest: string, n: number): string {
   if (rest.startsWith('"')) {
     let out = "";
-    for (let i = 1; i < rest.length; ) {
+    for (let i = 1; i < rest.length;) {
       const c = rest[i];
       if (c === "\\" && i + 1 < rest.length) {
         out += ESC[rest[i + 1]] ?? "\\" + rest[i + 1];
@@ -690,4 +811,13 @@ export const DATA_TOOLS: Record<string, (o: Opts) => TextOut> = {
 };
 
 /** Tools whose text layout comes from a different (JS) library than the worker's: golden tests compare their meaning, not every byte. */
-export const DATA_SEMANTIC = ["json-schema-validator", "json-to-yaml", "yaml-to-json", "yaml-formatter", "json-to-toml", "toml-to-json", "sql-formatter", "xml-formatter"];
+export const DATA_SEMANTIC = [
+  "json-schema-validator",
+  "json-to-yaml",
+  "yaml-to-json",
+  "yaml-formatter",
+  "json-to-toml",
+  "toml-to-json",
+  "sql-formatter",
+  "xml-formatter",
+];

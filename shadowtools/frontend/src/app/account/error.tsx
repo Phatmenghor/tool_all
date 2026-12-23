@@ -4,13 +4,7 @@
 import { useEffect } from "react";
 import { ErrorState } from "@/components/site/error-state";
 
-export default function AccountError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function AccountError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.warn("Account route error:", error?.digest || error?.message);
   }, [error]);

@@ -29,8 +29,11 @@ export function applyExifOrientation(im: RgbaImage, orient: number): RgbaImage {
 }
 
 function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  r /= 255;
+  g /= 255;
+  b /= 255;
+  const max = Math.max(r, g, b),
+    min = Math.min(r, g, b);
   const l = (max + min) / 2;
   if (max === min) return [0, 0, l];
   const d = max - min;
@@ -60,11 +63,7 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
   };
   const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
   const p = 2 * l - q;
-  return [
-    clampByte(hue2rgb(p, q, h + 1 / 3) * 255),
-    clampByte(hue2rgb(p, q, h) * 255),
-    clampByte(hue2rgb(p, q, h - 1 / 3) * 255),
-  ];
+  return [clampByte(hue2rgb(p, q, h + 1 / 3) * 255), clampByte(hue2rgb(p, q, h) * 255), clampByte(hue2rgb(p, q, h - 1 / 3) * 255)];
 }
 
 function adjustColorAndTone(
@@ -104,7 +103,9 @@ function adjustColorAndTone(
 
   const out = new Uint8Array(im.rgba);
   for (let i = 0; i < out.length; i += 4) {
-    let r = out[i], g = out[i + 1], b = out[i + 2];
+    let r = out[i],
+      g = out[i + 1],
+      b = out[i + 2];
     if (hasTone) {
       if (exposure !== 0) {
         r *= expFactor;
@@ -124,7 +125,9 @@ function adjustColorAndTone(
       const [h, s, l] = rgbToHsl(r, g, b);
       [r, g, b] = hslToRgb(h + hueShift, Math.min(1, s * satMult), l);
     }
-    out[i] = r; out[i + 1] = g; out[i + 2] = b;
+    out[i] = r;
+    out[i + 1] = g;
+    out[i + 2] = b;
   }
   return { width: im.width, height: im.height, rgba: out };
 }
@@ -145,7 +148,9 @@ function applyPresetFilter(im: RgbaImage, filter: string): RgbaImage {
     }
   } else if (filter === "sepia") {
     for (let i = 0; i < out.length; i += 4) {
-      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const r = out[i],
+        g = out[i + 1],
+        b = out[i + 2];
       out[i] = clampByte(0.393 * r + 0.769 * g + 0.189 * b);
       out[i + 1] = clampByte(0.349 * r + 0.686 * g + 0.168 * b);
       out[i + 2] = clampByte(0.272 * r + 0.534 * g + 0.131 * b);
@@ -167,7 +172,9 @@ function applyPresetFilter(im: RgbaImage, filter: string): RgbaImage {
     }
   } else if (filter === "vintage") {
     for (let i = 0; i < out.length; i += 4) {
-      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const r = out[i],
+        g = out[i + 1],
+        b = out[i + 2];
       const sr = 0.393 * r + 0.769 * g + 0.189 * b;
       const sg = 0.349 * r + 0.686 * g + 0.168 * b;
       const sb = 0.272 * r + 0.534 * g + 0.131 * b;
@@ -189,19 +196,23 @@ function applyPresetFilter(im: RgbaImage, filter: string): RgbaImage {
     }
   } else if (filter === "dramatic") {
     for (let i = 0; i < out.length; i += 4) {
-      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const r = out[i],
+        g = out[i + 1],
+        b = out[i + 2];
       const y = 0.299 * r + 0.587 * g + 0.114 * b;
-      out[i] = clampByte(((y + (r - y) * 0.65) - 128) * 1.35 + 128);
-      out[i + 1] = clampByte(((y + (g - y) * 0.65) - 128) * 1.35 + 128);
-      out[i + 2] = clampByte(((y + (b - y) * 0.65) - 128) * 1.35 + 128);
+      out[i] = clampByte((y + (r - y) * 0.65 - 128) * 1.35 + 128);
+      out[i + 1] = clampByte((y + (g - y) * 0.65 - 128) * 1.35 + 128);
+      out[i + 2] = clampByte((y + (b - y) * 0.65 - 128) * 1.35 + 128);
     }
   } else if (filter === "vivid") {
     for (let i = 0; i < out.length; i += 4) {
-      const r = out[i], g = out[i + 1], b = out[i + 2];
+      const r = out[i],
+        g = out[i + 1],
+        b = out[i + 2];
       const y = 0.299 * r + 0.587 * g + 0.114 * b;
-      out[i] = clampByte(((y + (r - y) * 1.35) - 128) * 1.1 + 128);
-      out[i + 1] = clampByte(((y + (g - y) * 1.35) - 128) * 1.1 + 128);
-      out[i + 2] = clampByte(((y + (b - y) * 1.35) - 128) * 1.1 + 128);
+      out[i] = clampByte((y + (r - y) * 1.35 - 128) * 1.1 + 128);
+      out[i + 1] = clampByte((y + (g - y) * 1.35 - 128) * 1.1 + 128);
+      out[i + 2] = clampByte((y + (b - y) * 1.35 - 128) * 1.1 + 128);
     }
   } else {
     return im;
@@ -226,24 +237,39 @@ function applySharpen(im: RgbaImage, sharpenPct: number): RgbaImage {
 function applyPixelate(im: RgbaImage, block: number): RgbaImage {
   const bSize = Math.round(block);
   if (bSize <= 1) return im;
-  const w = im.width, h = im.height;
+  const w = im.width,
+    h = im.height;
   const out = new Uint8Array(im.rgba);
   for (let by = 0; by < h; by += bSize) {
     for (let bx = 0; bx < w; bx += bSize) {
-      let r = 0, g = 0, b = 0, a = 0, cnt = 0;
-      const xEnd = Math.min(w, bx + bSize), yEnd = Math.min(h, by + bSize);
+      let r = 0,
+        g = 0,
+        b = 0,
+        a = 0,
+        cnt = 0;
+      const xEnd = Math.min(w, bx + bSize),
+        yEnd = Math.min(h, by + bSize);
       for (let y = by; y < yEnd; y++) {
         for (let x = bx; x < xEnd; x++) {
           const si = (y * w + x) * 4;
-          r += im.rgba[si]; g += im.rgba[si + 1]; b += im.rgba[si + 2]; a += im.rgba[si + 3];
+          r += im.rgba[si];
+          g += im.rgba[si + 1];
+          b += im.rgba[si + 2];
+          a += im.rgba[si + 3];
           cnt++;
         }
       }
-      const mr = Math.round(r / cnt), mg = Math.round(g / cnt), mb = Math.round(b / cnt), ma = Math.round(a / cnt);
+      const mr = Math.round(r / cnt),
+        mg = Math.round(g / cnt),
+        mb = Math.round(b / cnt),
+        ma = Math.round(a / cnt);
       for (let y = by; y < yEnd; y++) {
         for (let x = bx; x < xEnd; x++) {
           const di = (y * w + x) * 4;
-          out[di] = mr; out[di + 1] = mg; out[di + 2] = mb; out[di + 3] = ma;
+          out[di] = mr;
+          out[di + 1] = mg;
+          out[di + 2] = mb;
+          out[di + 3] = ma;
         }
       }
     }
@@ -254,9 +280,11 @@ function applyPixelate(im: RgbaImage, block: number): RgbaImage {
 function applyVignette(im: RgbaImage, strengthPct: number): RgbaImage {
   if (strengthPct <= 0) return im;
   const strength = Math.max(0, Math.min(1, strengthPct / 100));
-  const w = im.width, h = im.height;
+  const w = im.width,
+    h = im.height;
   const out = new Uint8Array(im.rgba);
-  const cx = w / 2, cy = h / 2;
+  const cx = w / 2,
+    cy = h / 2;
   const maxR = Math.hypot(cx, cy) * 0.65;
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -289,7 +317,8 @@ function applyNoise(im: RgbaImage, amountPct: number): RgbaImage {
 
 function applyRoundedCorners(im: RgbaImage, radiusPx: number): RgbaImage {
   if (radiusPx <= 0) return im;
-  const w = im.width, h = im.height;
+  const w = im.width,
+    h = im.height;
   const r = Math.min(radiusPx, Math.min(w, h) / 2);
   if (r <= 0.5) return im;
   const out = new Uint8Array(im.rgba);

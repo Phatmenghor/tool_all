@@ -27,7 +27,15 @@ interface GroupChip {
   status: string;
 }
 
-export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQuery = "" }: { initialCatalog?: string; initialGroup?: string; initialQuery?: string }) {
+export function ToolsExplorer({
+  initialCatalog = "",
+  initialGroup = "",
+  initialQuery = "",
+}: {
+  initialCatalog?: string;
+  initialGroup?: string;
+  initialQuery?: string;
+}) {
   const { t, locale } = useI18n();
   const searchParams = useSearchParams();
   const hasToken = Boolean(searchParams.get("q"));
@@ -47,7 +55,7 @@ export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQ
       setGroup(nextGroup);
       setPageState({ page: st.pageNo, forSearch: st.search.trim() });
     },
-    { legacyParams: ["catalog", "group"] }
+    { legacyParams: ["catalog", "group"] },
   );
   const start = initial ?? {
     search: initialQuery,
@@ -118,20 +126,26 @@ export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQ
       .finally(() => {
         if (active) setLoadingGroups(false);
       });
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [catalog, locale]);
 
   const load = useCallback(async () => {
     const id = ++request.current;
     setLoading(true);
     try {
-      const res = await axiosClient.post<{ data: Paged<ToolSummary> }>("/api/v1/public/tools/all", {
-        search: trimmed,
-        catalogSlug: catalog || undefined,
-        groupSlug: group || undefined,
-        pageNo: page,
-        pageSize: PAGE_SIZE,
-      }, { params: { lang: locale } });
+      const res = await axiosClient.post<{ data: Paged<ToolSummary> }>(
+        "/api/v1/public/tools/all",
+        {
+          search: trimmed,
+          catalogSlug: catalog || undefined,
+          groupSlug: group || undefined,
+          pageNo: page,
+          pageSize: PAGE_SIZE,
+        },
+        { params: { lang: locale } },
+      );
       if (id === request.current) setData(res.data.data);
     } catch {
       if (id === request.current) setData(null);
@@ -166,13 +180,20 @@ export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQ
             <div className="sm:w-64">
               <AppCombobox
                 value={catalog}
-                onValueChange={(v) => { setCatalog(v); setGroup(""); setPage(1); }}
+                onValueChange={(v) => {
+                  setCatalog(v);
+                  setGroup("");
+                  setPage(1);
+                }}
                 options={catalogs.map((c) => ({
                   value: c.slug,
                   label: c.name,
                   hint: String(c.implementedTools),
                   icon: (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg text-white" style={{ background: catalogGradient(c.slug) }}>
+                    <span
+                      className="flex h-7 w-7 items-center justify-center rounded-lg text-white"
+                      style={{ background: catalogGradient(c.slug) }}
+                    >
                       <CatalogIcon name={c.icon} className="h-3.5 w-3.5" />
                     </span>
                   ),
@@ -196,17 +217,29 @@ export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQ
                 placeholder={t("catalog.searchTools")}
                 aria-label={t("catalog.searchTools")}
                 maxLength={100}
-                className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm ring-1 ring-border/70 outline-none transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
+                className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm outline-none ring-1 ring-border/70 transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
               />
               {loading ? (
                 <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
               ) : query ? (
-                <button type="button" aria-label={t("catalog.clearSearch")} onClick={() => { setQuery(""); submitted.current = ""; }} className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent">
+                <button
+                  type="button"
+                  aria-label={t("catalog.clearSearch")}
+                  onClick={() => {
+                    setQuery("");
+                    submitted.current = "";
+                  }}
+                  className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent"
+                >
                   <X className="h-3 w-3" />
                 </button>
               ) : null}
             </div>
-            <button type="submit" data-testid="catalog-search-submit" className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90">
+            <button
+              type="submit"
+              data-testid="catalog-search-submit"
+              className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
+            >
               {t("common.search")}
             </button>
           </form>
@@ -219,30 +252,42 @@ export function ToolsExplorer({ initialCatalog = "", initialGroup = "", initialQ
             <AppSkeleton key={i} className="h-7 w-24 shrink-0 rounded-full" />
           ))}
         </div>
-      ) : groups.length > 0 && (
-        <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("catalog.allGroups")}>
-          <button
-            type="button"
-            onClick={() => { setGroup(""); setPage(1); }}
-            className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-              !group ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-            }`}
-          >
-            {t("catalog.allGroups")}
-          </button>
-          {groups.map((g) => (
+      ) : (
+        groups.length > 0 && (
+          <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("catalog.allGroups")}>
             <button
-              key={g.id}
               type="button"
-              onClick={() => { setGroup(g.slug); setPage(1); }}
+              onClick={() => {
+                setGroup("");
+                setPage(1);
+              }}
               className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                group === g.slug ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                !group
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
               }`}
             >
-              {g.name}
+              {t("catalog.allGroups")}
             </button>
-          ))}
-        </div>
+            {groups.map((g) => (
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => {
+                  setGroup(g.slug);
+                  setPage(1);
+                }}
+                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
+                  group === g.slug
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                }`}
+              >
+                {g.name}
+              </button>
+            ))}
+          </div>
+        )
       )}
 
       {loading ? (

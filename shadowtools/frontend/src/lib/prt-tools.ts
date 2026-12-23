@@ -5,17 +5,29 @@ export type PrtGroup = "sheets" | "scan" | "calc";
 
 export const PRT_GROUPS: Record<PrtGroup, readonly string[]> = {
   sheets: [
-    "id-passport-photo-sheet-maker", "address-shipping-label-sheet-pdf", "poster-tiling-page-splitter",
-    "print-bleed-crop-marks-pdf", "flashcard-printable-grid-pdf", "name-badge-tent-card-pdf",
-    "printable-graph-lined-dot-grid-pdf", "business-card-sheet-pdf-maker", "photo-contact-sheet-pdf-maker",
-    "envelope-address-layout-pdf", "receipt-thermal-58mm-80mm-preview", "mirror-flip-iron-on-print-pdf",
+    "id-passport-photo-sheet-maker",
+    "address-shipping-label-sheet-pdf",
+    "poster-tiling-page-splitter",
+    "print-bleed-crop-marks-pdf",
+    "flashcard-printable-grid-pdf",
+    "name-badge-tent-card-pdf",
+    "printable-graph-lined-dot-grid-pdf",
+    "business-card-sheet-pdf-maker",
+    "photo-contact-sheet-pdf-maker",
+    "envelope-address-layout-pdf",
+    "receipt-thermal-58mm-80mm-preview",
+    "mirror-flip-iron-on-print-pdf",
   ],
   scan: [
-    "scan-cleanup-whiteboard-enhancer", "scan-auto-deskew-straightener", "print-dpi-resolution-checker",
+    "scan-cleanup-whiteboard-enhancer",
+    "scan-auto-deskew-straightener",
+    "print-dpi-resolution-checker",
     "ink-toner-coverage-estimator",
   ],
   calc: [
-    "duplex-page-order-calculator", "poster-banner-margin-calculator", "paper-weight-gsm-caliper-converter",
+    "duplex-page-order-calculator",
+    "poster-banner-margin-calculator",
+    "paper-weight-gsm-caliper-converter",
     "book-spine-width-calculator",
   ],
 };

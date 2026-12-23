@@ -15,18 +15,24 @@ import "@/workspace/screens";
 
 const CATALOGS = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "qr-barcode-tools"] as const;
 type Case = { slug: string; options: Record<string, unknown>; ok?: unknown };
-const goldenCases: Case[] = [...(calcGolden as Case[]), ...(unitsGolden.cases as Case[]), ...(dateGolden.cases as Case[]), ...(colorGolden.cases as Case[])];
+const goldenCases: Case[] = [
+  ...(calcGolden as Case[]),
+  ...(unitsGolden.cases as Case[]),
+  ...(dateGolden.cases as Case[]),
+  ...(colorGolden.cases as Case[]),
+];
 
 describe("calc/units/date-time/colour/qr family", () => {
   it("covers exactly 34 tools, each with a screen", () => {
     const slugs = CATALOGS.flatMap((c) => CLIENT_CATALOG_SLUGS[c]);
     expect(slugs).toHaveLength(34);
-    for (const c of CATALOGS) for (const slug of CLIENT_CATALOG_SLUGS[c]) {
-      const screen = getToolScreen(slug, c);
-      expect(screen, slug).toBeDefined();
-      expect(screen?.layout, slug).toBeDefined();
-      expect(screen?.legacy, slug).not.toBe(true);
-    }
+    for (const c of CATALOGS)
+      for (const slug of CLIENT_CATALOG_SLUGS[c]) {
+        const screen = getToolScreen(slug, c);
+        expect(screen, slug).toBeDefined();
+        expect(screen?.layout, slug).toBeDefined();
+        expect(screen?.legacy, slug).not.toBe(true);
+      }
   });
 
   it("every non-file engine runs on an example and gives a result", async () => {
@@ -36,17 +42,30 @@ describe("calc/units/date-time/colour/qr family", () => {
       const g = goldenCases.find((x) => x.slug === slug && x.ok);
       if (g) return g.options;
       if (SAMPLES[slug]) return SAMPLES[slug];
-      if (slug === "styled-qr-code-generator") return { text: "https://example.com", shape: "rounded", eyes: "rounded", dark: "#111827", dark2: "#111827", light: "#ffffff", scale: 8, border: 4, logoSize: 20, errorCorrection: "M" };
+      if (slug === "styled-qr-code-generator")
+        return {
+          text: "https://example.com",
+          shape: "rounded",
+          eyes: "rounded",
+          dark: "#111827",
+          dark2: "#111827",
+          light: "#ffffff",
+          scale: 8,
+          border: 4,
+          logoSize: 20,
+          errorCorrection: "M",
+        };
       return null; // scanners need a picture; covered in the browser check
     };
     let ran = 0;
-    for (const c of CATALOGS) for (const slug of CLIENT_CATALOG_SLUGS[c]) {
-      const options = optionsFor(slug);
-      if (!options) continue;
-      const result = await engines[slug]({ text: "", options, files: [] });
-      expect(result, slug).toBeTruthy();
-      ran++;
-    }
+    for (const c of CATALOGS)
+      for (const slug of CLIENT_CATALOG_SLUGS[c]) {
+        const options = optionsFor(slug);
+        if (!options) continue;
+        const result = await engines[slug]({ text: "", options, files: [] });
+        expect(result, slug).toBeTruthy();
+        ran++;
+      }
     expect(ran).toBe(32);
   });
 

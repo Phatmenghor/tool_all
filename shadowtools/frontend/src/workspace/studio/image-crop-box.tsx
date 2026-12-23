@@ -74,10 +74,18 @@ export function ImageCropBox({ rect, image, aspect, scale, onChange, label }: Pr
         }}
       >
         {[33.333, 66.667].map((p) => (
-          <span key={`v${p}`} className="pointer-events-none absolute top-0 h-full bg-white/35" style={{ left: `${p}%`, width: Math.max(1, inv) }} />
+          <span
+            key={`v${p}`}
+            className="pointer-events-none absolute top-0 h-full bg-white/35"
+            style={{ left: `${p}%`, width: Math.max(1, inv) }}
+          />
         ))}
         {[33.333, 66.667].map((p) => (
-          <span key={`h${p}`} className="pointer-events-none absolute left-0 w-full bg-white/35" style={{ top: `${p}%`, height: Math.max(1, inv) }} />
+          <span
+            key={`h${p}`}
+            className="pointer-events-none absolute left-0 w-full bg-white/35"
+            style={{ top: `${p}%`, height: Math.max(1, inv) }}
+          />
         ))}
         {HANDLES.map((h) => (
           <span

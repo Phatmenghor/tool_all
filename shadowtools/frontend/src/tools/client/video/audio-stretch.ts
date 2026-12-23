@@ -34,7 +34,10 @@ export class StreamStretcher {
   private emitted = 0;
   private readonly step: number;
 
-  constructor(private readonly channels: number, private readonly speed: number) {
+  constructor(
+    private readonly channels: number,
+    private readonly speed: number,
+  ) {
     this.step = HOP * speed;
     this.buf = Array.from({ length: channels }, () => new Float32Array(1 << 16));
     this.acc = Array.from({ length: channels }, () => new Float32Array(WIN));
@@ -45,7 +48,11 @@ export class StreamStretcher {
     const n = data[0].length;
     if (this.len + n > this.buf[0].length) {
       const bigger = Math.max(this.buf[0].length * 2, this.len + n);
-      this.buf = this.buf.map((b) => { const x = new Float32Array(bigger); x.set(b.subarray(0, this.len)); return x; });
+      this.buf = this.buf.map((b) => {
+        const x = new Float32Array(bigger);
+        x.set(b.subarray(0, this.len));
+        return x;
+      });
     }
     for (let c = 0; c < this.channels; c++) this.buf[c].set(data[c], this.len);
     this.len += n;
@@ -67,7 +74,7 @@ export class StreamStretcher {
     this.run(true);
     const want = Math.round(this.totalIn / this.speed);
     const extra = this.emitted - want;
-    if (extra > 0) this.out.forEach((a) => a.length = Math.max(0, a.length - extra));
+    if (extra > 0) this.out.forEach((a) => (a.length = Math.max(0, a.length - extra)));
   }
 
   private run(final: boolean): void {
@@ -83,7 +90,10 @@ export class StreamStretcher {
           if (p < this.base || p + WIN > this.base + this.len || ref + HOP > this.base + this.len) continue;
           let c = 0;
           for (let i = 0; i < HOP; i += 4) c += this.sum(ref - this.base + i) * this.sum(p - this.base + i);
-          if (c > best) { best = c; pos = p; }
+          if (c > best) {
+            best = c;
+            pos = p;
+          }
         }
       }
       pos = Math.min(Math.max(pos, this.base), this.base + this.len - WIN);

@@ -25,11 +25,7 @@ export interface AppSummaryGridProps {
 }
 
 /** Single-card responsive summary layout: 2-per-row stats on md+ with full-width blocks/lists and 1-per-row on mobile. */
-export function AppSummaryGrid({
-  rows,
-  className,
-  "data-testid": testId = "ts-readable-list",
-}: AppSummaryGridProps) {
+export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-readable-list" }: AppSummaryGridProps) {
   const isBlockRow = (row: SummaryRow) =>
     Boolean((row.kind === "chips" && row.chips) || (row.kind === "list" && row.items) || row.kind === "prose" || row.fullWidth);
 
@@ -77,10 +73,7 @@ export function AppSummaryGrid({
   return (
     <dl
       data-testid={testId}
-      className={cn(
-        "grid grid-cols-1 overflow-hidden rounded-xl border border-border/60 bg-background/80 md:grid-cols-2",
-        className,
-      )}
+      className={cn("grid grid-cols-1 overflow-hidden rounded-xl border border-border/60 bg-background/80 md:grid-cols-2", className)}
     >
       {cells.map(({ row, isBlock, spanFull, isLeftPaired, visualRow: vr }) => {
         const isLastVisualRow = vr === lastVisualRow;
@@ -120,14 +113,9 @@ export function AppSummaryGrid({
                 <dd className="mt-2">
                   <ol className="divide-y divide-border/30">
                     {row.items.map((item, idx) => (
-                      <li
-                        key={`${idx}-${item.slice(0, 24)}`}
-                        className="flex items-baseline gap-2.5 py-1.5 first:pt-0 last:pb-0"
-                      >
-                        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
-                          {idx + 1}.
-                        </span>
-                        <span className="select-all min-w-0 flex-1 whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-foreground">
+                      <li key={`${idx}-${item.slice(0, 24)}`} className="flex items-baseline gap-2.5 py-1.5 first:pt-0 last:pb-0">
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">{idx + 1}.</span>
+                        <span className="min-w-0 flex-1 select-all whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-foreground">
                           {item}
                         </span>
                       </li>

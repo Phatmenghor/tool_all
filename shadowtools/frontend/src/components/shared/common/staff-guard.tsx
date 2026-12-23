@@ -16,7 +16,8 @@ export function StaffGuard({ children }: { children: ReactNode }) {
   const allowed = canAccessAdmin(currentUser);
 
   useEffect(() => {
-    if (!hasAuthSession()) router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+    if (!hasAuthSession())
+      router.replace(`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
     else if (isAuthenticated && currentUser && currentUser.adminAccess !== undefined && !allowed) router.replace(ROUTES.PUBLIC.HOME);
   }, [isAuthenticated, currentUser, allowed, router]);
 

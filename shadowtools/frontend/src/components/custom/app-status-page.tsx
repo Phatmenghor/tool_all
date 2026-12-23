@@ -37,14 +37,7 @@ import { useRouter } from "@/hooks/use-router";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { cn } from "@/lib/utils";
 
-export type StatusPageVariant =
-  | "notFound"
-  | "error"
-  | "maintenance"
-  | "forbidden"
-  | "unauthorized"
-  | "offline"
-  | "rateLimited";
+export type StatusPageVariant = "notFound" | "error" | "maintenance" | "forbidden" | "unauthorized" | "offline" | "rateLimited";
 
 export type StatusPageArea = "public" | "admin" | "account";
 
@@ -154,8 +147,7 @@ export function AppStatusPage({
 
   const resolvedCode = code ?? cfg.code;
   const resolvedHomeHref =
-    homeHref ??
-    (area === "admin" ? ROUTES.DASHBOARD.INDEX : area === "account" ? ROUTES.ACCOUNT.INDEX : ROUTES.PUBLIC.HOME);
+    homeHref ?? (area === "admin" ? ROUTES.DASHBOARD.INDEX : area === "account" ? ROUTES.ACCOUNT.INDEX : ROUTES.PUBLIC.HOME);
 
   const homeLabel = area === "admin" ? t("errors.backToDashboard") : t("nav.home");
   const HomeIcon = area === "admin" ? LayoutDashboard : area === "account" ? User : Home;
@@ -234,21 +226,12 @@ export function AppStatusPage({
       data-testid="app-status-page"
       data-variant={variant}
       data-area={area}
-      className={cn(
-        "flex w-full items-center justify-center px-4 py-10",
-        compact ? "min-h-[60vh]" : "min-h-[75vh]",
-        className
-      )}
+      className={cn("flex w-full items-center justify-center px-4 py-10", compact ? "min-h-[60vh]" : "min-h-[75vh]", className)}
     >
       <div className="w-full max-w-xl rounded-3xl border border-border/80 bg-card p-6 text-center shadow-sm sm:p-10">
         {/* Layered custom icon emblem */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
-          <div
-            className={cn(
-              "flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ring-1 ring-inset",
-              cfg.toneBg
-            )}
-          >
+          <div className={cn("flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ring-1 ring-inset", cfg.toneBg)}>
             {icon ?? <MainIcon className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />}
           </div>
           <span
@@ -265,9 +248,7 @@ export function AppStatusPage({
         </p>
 
         {/* Title & balanced description */}
-        <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          {title ?? copy.title}
-        </h1>
+        <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title ?? copy.title}</h1>
         <p className="mx-auto mt-2.5 max-w-md text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
           {description ?? copy.description}
         </p>
@@ -277,9 +258,7 @@ export function AppStatusPage({
           <dl className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-3 rounded-2xl bg-muted/40 p-4 text-left ring-1 ring-border/50 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium text-muted-foreground">{t("errors.maintenanceStatus")}</dt>
-              <dd className="mt-0.5 text-sm font-semibold text-amber-700 dark:text-amber-400">
-                {t("errors.maintenanceStatusValue")}
-              </dd>
+              <dd className="mt-0.5 text-sm font-semibold text-amber-700 dark:text-amber-400">{t("errors.maintenanceStatusValue")}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-muted-foreground">{t("errors.maintenanceEta")}</dt>
@@ -374,11 +353,7 @@ export function AppStatusPage({
             className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border/60 pt-5 text-xs font-medium text-muted-foreground"
           >
             {quickLinks.map(({ href, label, icon: LinkIcon }) => (
-              <Link
-                key={href}
-                href={href}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
-              >
+              <Link key={href} href={href} className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
                 <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
               </Link>

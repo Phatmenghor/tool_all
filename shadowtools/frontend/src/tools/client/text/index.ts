@@ -25,7 +25,10 @@ function compileUserRegex(pattern: string, opts: { ignoreCase?: boolean; multili
   try {
     re = pyRegex(pattern, opts);
   } catch (e) {
-    throw E("INVALID_REGEX", `Invalid regular expression: ${e instanceof Error ? e.message.replace(/^Invalid regular expression: /, "") : "error"}.`);
+    throw E(
+      "INVALID_REGEX",
+      `Invalid regular expression: ${e instanceof Error ? e.message.replace(/^Invalid regular expression: /, "") : "error"}.`,
+    );
   }
   const groups = (new RegExp(`${re.source}|`, re.flags).exec("")?.length ?? 1) - 1;
   if (groups > 50) throw E("PATTERN_TOO_COMPLEX", "The pattern has more than 50 capture groups.");
@@ -34,7 +37,10 @@ function compileUserRegex(pattern: string, opts: { ignoreCase?: boolean; multili
 
 function checkRegexSubject(s: string) {
   if (s.length > MAX_REGEX_SUBJECT) {
-    throw E("REGEX_INPUT_TOO_LONG", `Regular-expression mode accepts up to ${commaNum(MAX_REGEX_SUBJECT)} characters of text. Use plain text mode for longer text.`);
+    throw E(
+      "REGEX_INPUT_TOO_LONG",
+      `Regular-expression mode accepts up to ${commaNum(MAX_REGEX_SUBJECT)} characters of text. Use plain text mode for longer text.`,
+    );
   }
 }
 
@@ -88,9 +94,19 @@ function removeLineBreaks(o: Opts): TextOut {
   const kind = o.choice("replaceWith", ["space", "nothing", "comma", "custom"] as const, "space");
   const rep = ({ space: " ", nothing: "", comma: ", " } as Record<string, string>)[kind] ?? (o.str("custom", "", false, null, 100) || "");
   const trim = o.bool("trim", true);
-  const one = (block: string) => block.split("\n").map((p) => (trim ? pyStrip(p) : p)).filter((p) => pyStrip(p)).join(rep);
+  const one = (block: string) =>
+    block
+      .split("\n")
+      .map((p) => (trim ? pyStrip(p) : p))
+      .filter((p) => pyStrip(p))
+      .join(rep);
   let result: string;
-  if (o.bool("keepParagraphs", false)) result = s.split(/\n[ \t]*\n+/).map(one).filter(Boolean).join("\n\n");
+  if (o.bool("keepParagraphs", false))
+    result = s
+      .split(/\n[ \t]*\n+/)
+      .map(one)
+      .filter(Boolean)
+      .join("\n\n");
   else result = one(s);
   const count = (x: string) => x.split("\n").length - 1;
   return R(result, "result.txt", { lineBreaksRemoved: count(s) - count(result) });
@@ -208,7 +224,9 @@ function compareLists(o: Opts): TextOut {
 
 // ================================================================================================= group 3: extract
 const listOpts = (o: Opts, uniqueDefault = true): [boolean, string, string] => [
-  o.bool("unique", uniqueDefault), o.choice("sort", ["none", "az", "za"] as const, "none"), o.choice("listFormat", ["lines", "comma", "json"] as const, "lines"),
+  o.bool("unique", uniqueDefault),
+  o.choice("sort", ["none", "az", "za"] as const, "none"),
+  o.choice("listFormat", ["lines", "comma", "json"] as const, "lines"),
 ];
 const W = "\\p{L}\\p{N}_";
 const EMAIL = new RegExp(`(?<![${W}.+\\-])[${W}.+\\-]{1,64}@(?:[${W}\\-]{1,63}\\.){1,10}[A-Za-z]{2,24}(?![${W}\\-])`, "gu");
@@ -281,13 +299,20 @@ function wordFrequencyCounter(o: Opts): TextOut {
   const counted = new Map<string, number>();
   for (const w of words) if (cpLen(w) >= minLen && !(skipCommon && STOP.has(casefold(w)))) counted.set(w, (counted.get(w) ?? 0) + 1);
   const unique = counted.size;
-  const rows = [...counted].filter(([, c]) => c >= minCount).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).slice(0, top);
+  const rows = [...counted]
+    .filter(([, c]) => c >= minCount)
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0))
+    .slice(0, top);
   const used = [...counted.values()].reduce((a, b) => a + b, 0) || 1;
   const meta = { totalWords: total, uniqueWords: unique };
   if (!rows.length) return R("No words found.", "result.txt", meta);
   const pct = (c: number) => `${pyFixed((c * 100) / used, 2)}%`;
   if (fmt === "json") {
-    const data = { totalWords: total, uniqueWords: unique, words: rows.map(([w, c], i) => ({ rank: i + 1, word: w, count: c, percent: pf(pyRound((c * 100) / used, 2)) })) };
+    const data = {
+      totalWords: total,
+      uniqueWords: unique,
+      words: rows.map(([w, c], i) => ({ rank: i + 1, word: w, count: c, percent: pf(pyRound((c * 100) / used, 2)) })),
+    };
     return R(dumpJson(data, 2), "result.json", meta);
   }
   if (fmt === "csv") {
@@ -295,12 +320,22 @@ function wordFrequencyCounter(o: Opts): TextOut {
     return R(lines.join("\n"), "result.csv", meta);
   }
   const ww = Math.max(4, ...rows.map(([w]) => cpLen(w)));
-  const lines = [`Total words: ${total}`, `Different words: ${unique}`, "", `${pyRjust("#", 4)}  ${pyLjust("Word", ww)}  ${pyRjust("Count", 6)}  ${pyRjust("Share", 7)}`];
-  rows.forEach(([w, c], i) => lines.push(`${pyRjust(String(i + 1), 4)}  ${pyLjust(w, ww)}  ${pyRjust(String(c), 6)}  ${pyRjust(pct(c), 7)}`));
+  const lines = [
+    `Total words: ${total}`,
+    `Different words: ${unique}`,
+    "",
+    `${pyRjust("#", 4)}  ${pyLjust("Word", ww)}  ${pyRjust("Count", 6)}  ${pyRjust("Share", 7)}`,
+  ];
+  rows.forEach(([w, c], i) =>
+    lines.push(`${pyRjust(String(i + 1), 4)}  ${pyLjust(w, ww)}  ${pyRjust(String(c), 6)}  ${pyRjust(pct(c), 7)}`),
+  );
   return R(lines.join("\n"), "result.txt", meta);
 }
 
-const tool = (fn: (o: Opts) => TextOut): ReportEngine => ({ options }) => fn(new Opts(options));
+const tool =
+  (fn: (o: Opts) => TextOut): ReportEngine =>
+  ({ options }) =>
+    fn(new Opts(options));
 
 export const TEXT_ENGINES: Record<string, ReportEngine> = {
   "remove-extra-spaces": tool(removeExtraSpaces),

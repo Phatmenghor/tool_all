@@ -13,18 +13,35 @@ export function RunBar({ shape, session, runner, extra }: Pick<LayoutProps, "sha
   const hasInput = Boolean(session.text) || session.files.length > 0 || shape.inputs.some((i) => session.inputText(i.id));
   return (
     <div className="shrink-0 space-y-2 border-t border-border/60 bg-muted/20 px-3 py-2" data-testid="run-bar">
-      {runner.running && !shape.live && <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />}
+      {runner.running && !shape.live && (
+        <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
           {!runner.running && runner.reason ? runner.reason : ""}
         </p>
         <div className="flex shrink-0 items-center gap-2">
           {extra}
-          <AppButton type="button" size="sm" variant="ghost" leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={session.resetAll} disabled={!hasInput && session.changedCount === 0} data-testid="workspace-clear">
+          <AppButton
+            type="button"
+            size="sm"
+            variant="ghost"
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            onClick={session.resetAll}
+            disabled={!hasInput && session.changedCount === 0}
+            data-testid="workspace-clear"
+          >
             {t("workspace.clear")}
           </AppButton>
           {runner.running && !shape.live ? (
-            <AppButton type="button" size="sm" variant="outline" leftIcon={<X className="h-3.5 w-3.5" />} onClick={runner.cancel} data-testid="workspace-cancel">
+            <AppButton
+              type="button"
+              size="sm"
+              variant="outline"
+              leftIcon={<X className="h-3.5 w-3.5" />}
+              onClick={runner.cancel}
+              data-testid="workspace-cancel"
+            >
               {t("studio.cancel")}
             </AppButton>
           ) : (
@@ -37,7 +54,11 @@ export function RunBar({ shape, session, runner, extra }: Pick<LayoutProps, "sha
                 onClick={runner.run}
                 data-testid="workspace-run"
               >
-                {shape.regenerate ? t("studio.regenerate") : session.files.length > 1 ? `${t("workspace.run")} (${session.files.length})` : t("workspace.run")}
+                {shape.regenerate
+                  ? t("studio.regenerate")
+                  : session.files.length > 1
+                    ? `${t("workspace.run")} (${session.files.length})`
+                    : t("workspace.run")}
               </AppButton>
             )
           )}

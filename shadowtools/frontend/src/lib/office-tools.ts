@@ -6,19 +6,46 @@ export type OfficeGroup = "word" | "convert" | "excel" | "ppt" | "text" | "priva
 export const OFFICE_GROUPS: Record<OfficeGroup, readonly string[]> = {
   /* Word documents: to and from text, Markdown and HTML, merge, pictures */
   word: [
-    "word-to-txt", "word-to-html", "word-to-markdown", "txt-to-word", "markdown-to-word", "html-to-word", "merge-word-documents", "extract-images-from-word",
+    "word-to-txt",
+    "word-to-html",
+    "word-to-markdown",
+    "txt-to-word",
+    "markdown-to-word",
+    "html-to-word",
+    "merge-word-documents",
+    "extract-images-from-word",
   ],
   /* OpenDocument and RTF conversions: RTF, ODT, ODS, ODP and slides to pictures */
   convert: [
-    "word-to-rtf", "word-to-odt", "odt-to-word", "rtf-to-word", "excel-to-ods", "ods-to-excel", "powerpoint-to-odp", "odp-to-powerpoint", "powerpoint-to-images",
+    "word-to-rtf",
+    "word-to-odt",
+    "odt-to-word",
+    "rtf-to-word",
+    "excel-to-ods",
+    "ods-to-excel",
+    "powerpoint-to-odp",
+    "odp-to-powerpoint",
+    "powerpoint-to-images",
   ],
   /* Excel: merge, split, clean, deduplicate, formulas, HTML / Markdown tables, inspect */
   excel: [
-    "merge-excel-workbooks", "split-excel-sheets", "excel-to-html", "excel-to-markdown", "clean-excel-whitespace", "remove-duplicate-excel-rows",
-    "excel-formula-to-values", "excel-sheet-inspector",
+    "merge-excel-workbooks",
+    "split-excel-sheets",
+    "excel-to-html",
+    "excel-to-markdown",
+    "clean-excel-whitespace",
+    "remove-duplicate-excel-rows",
+    "excel-formula-to-values",
+    "excel-sheet-inspector",
   ],
   /* PowerPoint: text, pictures, merge, inspect */
-  ppt: ["powerpoint-to-txt", "images-to-powerpoint", "extract-images-from-powerpoint", "merge-powerpoint-presentations", "powerpoint-inspector"],
+  ppt: [
+    "powerpoint-to-txt",
+    "images-to-powerpoint",
+    "extract-images-from-powerpoint",
+    "merge-powerpoint-presentations",
+    "powerpoint-inspector",
+  ],
   /* Reading text and facts out of files */
   text: ["rtf-to-txt", "odt-to-txt", "word-inspector"],
   privacy: ["remove-office-metadata"],

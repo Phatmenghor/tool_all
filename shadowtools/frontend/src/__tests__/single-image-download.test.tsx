@@ -16,15 +16,26 @@ let clicks: { download: string; href: string; type?: string }[] = [];
 let blobsSeen: Blob[] = [];
 
 beforeEach(() => {
-  clicks = []; blobsSeen = [];
-  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => { cb(0); return 1; });
-  URL.createObjectURL = vi.fn((b: Blob) => { blobsSeen.push(b); return `blob:mock/${blobsSeen.length}`; });
+  clicks = [];
+  blobsSeen = [];
+  vi.stubGlobal("requestAnimationFrame", (cb: FrameRequestCallback) => {
+    cb(0);
+    return 1;
+  });
+  URL.createObjectURL = vi.fn((b: Blob) => {
+    blobsSeen.push(b);
+    return `blob:mock/${blobsSeen.length}`;
+  });
   URL.revokeObjectURL = vi.fn();
   vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
     clicks.push({ download: this.download, href: this.href });
   });
 });
-afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); get.mockReset(); });
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  get.mockReset();
+});
 
 describe("saveBlobAs", () => {
   it("downloads with the exact filename, a real MIME type, and keeps the blob URL alive for 60s", () => {
@@ -52,15 +63,28 @@ describe("saveBlobAs", () => {
 
 describe("downloadUrlWithProgress always settles", () => {
   class FakeXhr {
-    static last: FakeXhr; status = 0; response: Blob | null = null; timeout = 0; responseType = "";
-    onload?: () => void; onerror?: () => void; onabort?: () => void; ontimeout?: () => void; onprogress?: (e: unknown) => void;
-    open() { FakeXhr.last = this; } setRequestHeader() {} send() {}
+    static last: FakeXhr;
+    status = 0;
+    response: Blob | null = null;
+    timeout = 0;
+    responseType = "";
+    onload?: () => void;
+    onerror?: () => void;
+    onabort?: () => void;
+    ontimeout?: () => void;
+    onprogress?: (e: unknown) => void;
+    open() {
+      FakeXhr.last = this;
+    }
+    setRequestHeader() {}
+    send() {}
   }
   beforeEach(() => vi.stubGlobal("XMLHttpRequest", FakeXhr));
 
   it("saves a real file on success", async () => {
     const done = downloadUrlWithProgress("/x", "pic.png", () => {});
-    Object.assign(FakeXhr.last, { status: 200, response: new Blob([PNG]) }); FakeXhr.last.onload!();
+    Object.assign(FakeXhr.last, { status: 200, response: new Blob([PNG]) });
+    FakeXhr.last.onload!();
     await done;
     expect(clicks[0].download).toBe("pic.png");
   });
@@ -71,10 +95,12 @@ describe("downloadUrlWithProgress always settles", () => {
   });
   it("rejects HTTP errors and empty bodies", async () => {
     const a = downloadUrlWithProgress("/x", "pic.png", () => {});
-    Object.assign(FakeXhr.last, { status: 500, response: new Blob(["err"]) }); FakeXhr.last.onload!();
+    Object.assign(FakeXhr.last, { status: 500, response: new Blob(["err"]) });
+    FakeXhr.last.onload!();
     await expect(a).rejects.toThrow(/500/);
     const b = downloadUrlWithProgress("/x", "pic.png", () => {});
-    Object.assign(FakeXhr.last, { status: 200, response: new Blob([]) }); FakeXhr.last.onload!();
+    Object.assign(FakeXhr.last, { status: 200, response: new Blob([]) });
+    FakeXhr.last.onload!();
     await expect(b).rejects.toThrow(/empty/);
   });
 });
@@ -82,7 +108,8 @@ describe("downloadUrlWithProgress always settles", () => {
 describe("ArchiveGallery and FilePreviewModal single image save", () => {
   it("Save on a gallery image downloads that exact filename with non-empty bytes", async () => {
     const zip = new JSZip();
-    zip.file("report/img_p1_1.png", PNG); zip.file("report/img_p2_1.png", PNG);
+    zip.file("report/img_p1_1.png", PNG);
+    zip.file("report/img_p2_1.png", PNG);
     const blob = await zip.generateAsync({ type: "blob" });
     render(<ArchiveGallery blob={blob} onPreview={() => {}} />);
     const btn = (await screen.findAllByRole("button", { name: /Save .*img_p2_1\.png/ }))[0];
@@ -96,7 +123,9 @@ describe("ArchiveGallery and FilePreviewModal single image save", () => {
     const target = { file: new File([PNG], "single.png", { type: "image/png" }), filename: "single.png" };
     render(<FilePreviewModal target={target} onClose={() => {}} />);
     const btn = await screen.findByRole("button", { name: /^download$/i });
-    await act(async () => { fireEvent.click(btn); });
+    await act(async () => {
+      fireEvent.click(btn);
+    });
     expect(clicks.map((c) => c.download)).toContain("single.png");
     expect(blobsSeen.at(-1)!.size).toBe(PNG.length);
   });

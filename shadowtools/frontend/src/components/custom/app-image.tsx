@@ -75,7 +75,7 @@ export function AppImage({
         objectFit === "cover" ? "object-cover" : "object-contain",
         loaded || useFallback ? "opacity-100" : "opacity-0",
         frameClassName ? "h-full w-full" : "",
-        className
+        className,
       )}
     />
   );

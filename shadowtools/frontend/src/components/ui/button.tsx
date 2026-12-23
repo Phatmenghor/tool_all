@@ -13,14 +13,10 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 hover:shadow-md hover:shadow-primary/25",
-        destructive:
-          "bg-destructive text-destructive-foreground shadow-sm shadow-destructive/20 hover:bg-destructive/90",
-        outline:
-          "border-border/70 bg-background/60 text-foreground shadow-2xs hover:border-border hover:bg-muted/60",
-        secondary:
-          "bg-secondary/85 text-foreground hover:bg-secondary",
-        soft:
-          "bg-primary/12 text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30",
+        destructive: "bg-destructive text-destructive-foreground shadow-sm shadow-destructive/20 hover:bg-destructive/90",
+        outline: "border-border/70 bg-background/60 text-foreground shadow-2xs hover:border-border hover:bg-muted/60",
+        secondary: "bg-secondary/85 text-foreground hover:bg-secondary",
+        soft: "bg-primary/12 text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30",
         ghost: "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
@@ -35,12 +31,10 @@ const buttonVariants = cva(
       variant: "default",
       size: "default",
     },
-  }
+  },
 );
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
   loadingText?: string;
@@ -50,11 +44,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, loading = false, loadingText, disabled, children, ...props }, ref) => {
     if (asChild) {
       return (
-        <Slot
-          className={cn(buttonVariants({ variant, size, className }))}
-          ref={ref}
-          {...props}
-        >
+        <Slot className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props}>
           {children}
         </Slot>
       );
@@ -73,7 +63,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         {loading && loadingText ? loadingText : children}
       </button>
     );
-  }
+  },
 );
 Button.displayName = "Button";
 

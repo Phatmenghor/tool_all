@@ -65,10 +65,7 @@ export function AppRegexHighlight({
   }
 
   return (
-    <div
-      data-testid={testId}
-      className={cn("overflow-hidden rounded-xl border border-border/60 bg-background/80", className)}
-    >
+    <div data-testid={testId} className={cn("overflow-hidden rounded-xl border border-border/60 bg-background/80", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 bg-muted/25 px-3.5 py-2 text-xs">
         <span className="font-medium text-muted-foreground">{label}</span>
         <span className="font-mono text-[11px] font-semibold text-foreground">

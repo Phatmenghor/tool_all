@@ -1,11 +1,6 @@
 /** Barrel file: one import point for axios. */
 import { getPublicApiUrl } from "@/config/env";
-import axios, {
-  AxiosError,
-  AxiosInstance,
-  AxiosResponse,
-  InternalAxiosRequestConfig,
-} from "axios";
+import axios, { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } from "../local-storage/token";
 import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
@@ -28,12 +23,7 @@ declare module "axios" {
 
 export const AUTH_REFRESHED_EVENT = "st:auth-refreshed";
 
-const SKIP_REFRESH_PATHS = [
-  "/api/v1/auth/login",
-  "/api/v1/auth/google",
-  "/api/v1/auth/refresh",
-  "/api/v1/auth/logout",
-];
+const SKIP_REFRESH_PATHS = ["/api/v1/auth/login", "/api/v1/auth/google", "/api/v1/auth/refresh", "/api/v1/auth/logout"];
 
 let activeRefreshPromise: Promise<UserAuthResponseModel | null> | null = null;
 
@@ -54,7 +44,7 @@ export async function refreshAuthSession(): Promise<UserAuthResponseModel | null
       const res = await axios.post<{ data?: UserAuthResponseModel }>(
         `${baseURL}/api/v1/auth/refresh`,
         { refreshToken },
-        { timeout: 15000, headers: { "Content-Type": "application/json" } }
+        { timeout: 15000, headers: { "Content-Type": "application/json" } },
       );
       const session = res.data?.data;
       if (!session?.accessToken) return null;
@@ -97,10 +87,7 @@ const formatTimestamp = (): string => {
     ` [${now.getHours().toString().padStart(2, "0")}:${now
       .getMinutes()
       .toString()
-      .padStart(2, "0")}:${now.getSeconds().toString().padStart(2, "0")}.${now
-      .getMilliseconds()
-      .toString()
-      .padStart(3, "0")}]`
+      .padStart(2, "0")}:${now.getSeconds().toString().padStart(2, "0")}.${now.getMilliseconds().toString().padStart(3, "0")}]`
   );
 };
 
@@ -117,16 +104,9 @@ const logger = {
       const timestamp = formatTimestamp();
       const logId = requestId ? `[${requestId}] ` : "";
       if (isBrowser) {
-        console.log(
-          `%c${timestamp} ${logId}${message}`,
-          colors.blue,
-          data || ""
-        );
+        console.log(`%c${timestamp} ${logId}${message}`, colors.blue, data || "");
       } else {
-        console.log(
-          `${colors.blue}${timestamp} ${logId}${message}${colors.reset}`,
-          data || ""
-        );
+        console.log(`${colors.blue}${timestamp} ${logId}${message}${colors.reset}`, data || "");
       }
     }
   },
@@ -137,16 +117,9 @@ const logger = {
       const timestamp = formatTimestamp();
       const logId = requestId ? `[${requestId}] ` : "";
       if (isBrowser) {
-        console.log(
-          `%c${timestamp} ${logId}${message}`,
-          colors.green,
-          data || ""
-        );
+        console.log(`%c${timestamp} ${logId}${message}`, colors.green, data || "");
       } else {
-        console.log(
-          `${colors.green}${timestamp} ${logId}${message}${colors.reset}`,
-          data || ""
-        );
+        console.log(`${colors.green}${timestamp} ${logId}${message}${colors.reset}`, data || "");
       }
     }
   },
@@ -158,10 +131,7 @@ const logger = {
     if (isBrowser) {
       console.log(`%c${timestamp} ${logId}${message}`, colors.red, data || "");
     } else {
-      console.log(
-        `${colors.red}${timestamp} ${logId}${message}${colors.reset}`,
-        data || ""
-      );
+      console.log(`${colors.red}${timestamp} ${logId}${message}${colors.reset}`, data || "");
     }
   },
 
@@ -170,26 +140,14 @@ const logger = {
     const timestamp = formatTimestamp();
     const logId = requestId ? `[${requestId}] ` : "";
     if (isBrowser) {
-      console.warn(
-        `%c${timestamp} ${logId}${message}`,
-        colors.yellow,
-        data || ""
-      );
+      console.warn(`%c${timestamp} ${logId}${message}`, colors.yellow, data || "");
     } else {
-      console.warn(
-        `${colors.yellow}${timestamp} ${logId}${message}${colors.reset}`,
-        data || ""
-      );
+      console.warn(`${colors.yellow}${timestamp} ${logId}${message}${colors.reset}`, data || "");
     }
   },
 
   // New method for request body logs specifically
-  requestBody: (
-    method: string,
-    url: string,
-    data: unknown,
-    requestId?: string
-  ): void => {
+  requestBody: (method: string, url: string, data: unknown, requestId?: string): void => {
     // Always log request body logs regardless of environment
     const timestamp = formatTimestamp();
     const logId = requestId ? `[${requestId}] ` : "";
@@ -205,28 +163,21 @@ const logger = {
       if (data && typeof data === "object" && !Array.isArray(data)) {
         console.log("%cPayload structure:", colors.cyan);
         // Log each top-level property separately for better visibility
-        Object.entries(data as Record<string, unknown>).forEach(
-          ([key, value]) => {
-            const valueType = Array.isArray(value)
-              ? `Array[${(value as []).length}]`
-              : value && typeof value === "object"
+        Object.entries(data as Record<string, unknown>).forEach(([key, value]) => {
+          const valueType = Array.isArray(value)
+            ? `Array[${(value as []).length}]`
+            : value && typeof value === "object"
               ? "Object"
               : typeof value;
-            console.log(`%c${key}: ${valueType}`, colors.cyan, value);
-          }
-        );
+          console.log(`%c${key}: ${valueType}`, colors.cyan, value);
+        });
       }
 
       console.groupEnd();
     } else {
       // For server-side, use a simpler approach
-      console.log(
-        `${colors.purple}${timestamp} ${logId}${messagePrefix}${colors.reset}`
-      );
-      console.log(
-        `${colors.cyan}Request payload:${colors.reset}`,
-        formatRequestData(data)
-      );
+      console.log(`${colors.purple}${timestamp} ${logId}${messagePrefix}${colors.reset}`);
+      console.log(`${colors.cyan}Request payload:${colors.reset}`, formatRequestData(data));
     }
 
     // Add to memory logs with detailed structure
@@ -256,9 +207,7 @@ const formatRequestData = (data: unknown): unknown => {
             return {
               type: Array.isArray(item) ? "Array" : "Object",
               keys: Object.keys(item).length,
-              properties:
-                Object.keys(item).slice(0, 5).join(", ") +
-                (Object.keys(item).length > 5 ? "..." : ""),
+              properties: Object.keys(item).slice(0, 5).join(", ") + (Object.keys(item).length > 5 ? "..." : ""),
             };
           }
           return typeof item;
@@ -289,9 +238,7 @@ const formatRequestData = (data: unknown): unknown => {
           if (Array.isArray(value)) {
             propertyTypes[key] = `Array[${value.length}]`;
           } else if (value && typeof value === "object") {
-            propertyTypes[key] = `Object{${
-              Object.keys(value as object).length
-            } props}`;
+            propertyTypes[key] = `Object{${Object.keys(value as object).length} props}`;
           } else {
             propertyTypes[key] = typeof value;
           }
@@ -301,9 +248,7 @@ const formatRequestData = (data: unknown): unknown => {
           type: "Object",
           keys: totalKeys,
           preview,
-          propertyTypes: Object.fromEntries(
-            Object.entries(propertyTypes).slice(0, 10)
-          ),
+          propertyTypes: Object.fromEntries(Object.entries(propertyTypes).slice(0, 10)),
           note: `Object truncated (${totalKeys} properties total)`,
         };
       }
@@ -350,11 +295,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         if (token) {
           config.headers["Authorization"] = `Bearer ${token}`;
         } else {
-          logger.warn(
-            "No authentication token for protected route",
-            undefined,
-            requestId
-          );
+          logger.warn("No authentication token for protected route", undefined, requestId);
         }
       }
 
@@ -362,36 +303,29 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       logger.log(
         `Request: ${config.method?.toUpperCase()} ${config.url}`,
         {
-          headers: Object.keys(config.headers).reduce((acc, key) => {
-            // Don't log sensitive headers like Authorization
-            if (key !== "Authorization") {
-              acc[key] = config.headers[key];
-            } else {
-              acc[key] = "[REDACTED]";
-            }
-            return acc;
-          }, {} as Record<string, unknown>),
+          headers: Object.keys(config.headers).reduce(
+            (acc, key) => {
+              // Don't log sensitive headers like Authorization
+              if (key !== "Authorization") {
+                acc[key] = config.headers[key];
+              } else {
+                acc[key] = "[REDACTED]";
+              }
+              return acc;
+            },
+            {} as Record<string, unknown>,
+          ),
         },
-        requestId
+        requestId,
       );
 
       // Enhanced request body logging
       if (config.data) {
         // Use the new dedicated request body logger
-        logger.requestBody(
-          config.method || "unknown",
-          config.url || "unknown",
-          config.data,
-          requestId
-        );
+        logger.requestBody(config.method || "unknown", config.url || "unknown", config.data, requestId);
 
         // For mutation operations (POST, PUT, PATCH) log with higher visibility
-        if (
-          config.method &&
-          ["post", "put", "patch", "delete"].includes(
-            config.method.toLowerCase()
-          )
-        ) {
+        if (config.method && ["post", "put", "patch", "delete"].includes(config.method.toLowerCase())) {
           // Add additional structured logging for mutation operations
           const dataSize = JSON.stringify(config.data).length;
           logger.warn(
@@ -401,22 +335,13 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
               contentType: config.headers["Content-Type"],
               requestId,
             },
-            requestId
+            requestId,
           );
         }
       } else {
         // Log when there's no request body but method typically has one
-        if (
-          config.method &&
-          ["post", "put", "patch"].includes(config.method.toLowerCase())
-        ) {
-          logger.warn(
-            `Empty request body for ${config.method.toUpperCase()} ${
-              config.url
-            }`,
-            undefined,
-            requestId
-          );
+        if (config.method && ["post", "put", "patch"].includes(config.method.toLowerCase())) {
+          logger.warn(`Empty request body for ${config.method.toUpperCase()} ${config.url}`, undefined, requestId);
         }
       }
 
@@ -426,7 +351,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Log request setup errors
       logger.error("Request Setup Error:", (error as Error).message);
       return Promise.reject(error);
-    }
+    },
   );
 
   // Response interceptor
@@ -445,16 +370,14 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
 
       // Log status and duration with request ID
       logger.success(
-        `Response: ${response.config.method?.toUpperCase()} ${
-          response.config.url
-        }`,
+        `Response: ${response.config.method?.toUpperCase()} ${response.config.url}`,
         {
           status: response.status,
           statusText: response.statusText,
           duration: `${duration}ms`,
           size: JSON.stringify(response.data).length,
         },
-        requestId
+        requestId,
       );
 
       // Log response data if in development mode
@@ -465,17 +388,10 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
 
           // Handle array data
           if (Array.isArray(response.data)) {
-            logger.log(
-              `Array with ${response.data.length} items. First 2 items:`,
-              response.data.slice(0, 2),
-              requestId
-            );
+            logger.log(`Array with ${response.data.length} items. First 2 items:`, response.data.slice(0, 2), requestId);
           }
           // Handle object data
-          else if (
-            typeof response.data === "object" &&
-            response.data !== null
-          ) {
+          else if (typeof response.data === "object" && response.data !== null) {
             const preview: Record<string, unknown> = {};
             const keys = Object.keys(response.data).slice(0, 5);
 
@@ -484,9 +400,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
             });
 
             if (Object.keys(response.data).length > 5) {
-              preview["..."] = `${
-                Object.keys(response.data).length - 5
-              } more properties`;
+              preview["..."] = `${Object.keys(response.data).length - 5} more properties`;
             }
 
             logger.log(`Object data preview:`, preview, requestId);
@@ -544,18 +458,14 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Enhanced error request body logging
       if (err.config?.data) {
         // Log with comprehensive details
-        logger.error(
-          `Request body for failed request:`,
-          formatRequestData(err.config.data),
-          requestId
-        );
+        logger.error(`Request body for failed request:`, formatRequestData(err.config.data), requestId);
 
         // Add additional dedicated request body logging for errors
         logger.requestBody(
           err.config.method || "unknown",
           err.config.url || "unknown",
           err.config.data,
-          `${requestId}-error` // Add error suffix to distinguish in logs
+          `${requestId}-error`, // Add error suffix to distinguish in logs
         );
       }
 
@@ -565,14 +475,10 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         let formattedErrorData;
 
         // Try to extract error details more effectively
-        if (
-          typeof errorResponseData === "object" &&
-          errorResponseData !== null
-        ) {
+        if (typeof errorResponseData === "object" && errorResponseData !== null) {
           // Look for common error fields
           const errorMessage =
-            (errorResponseData as { error?: { message?: string } }).error
-              ?.message ||
+            (errorResponseData as { error?: { message?: string } }).error?.message ||
             (errorResponseData as { message?: string }).message ||
             (errorResponseData as { error?: string; message?: string }).error ||
             JSON.stringify(errorResponseData);
@@ -580,8 +486,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
           // Try to extract validation errors if present
           const validationErrors =
             (errorResponseData as { errors?: unknown }).errors ||
-            (errorResponseData as { validationErrors?: unknown })
-              .validationErrors ||
+            (errorResponseData as { validationErrors?: unknown }).validationErrors ||
             (errorResponseData as { fieldErrors?: unknown }).fieldErrors;
 
           formattedErrorData = {
@@ -597,7 +502,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       }
 
       return Promise.reject(error);
-    }
+    },
   );
 
   return axiosInstance;

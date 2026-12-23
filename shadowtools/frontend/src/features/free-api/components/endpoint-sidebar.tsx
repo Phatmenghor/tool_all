@@ -25,7 +25,7 @@ export default function EndpointSidebar({ selected, search, onSearch, onSelect, 
   const visible = contract.filter((o) => `${o.method} ${o.path}`.toLowerCase().includes(search.toLowerCase()));
   const groups = Object.groupBy(visible, groupOf);
   return (
-    <aside className="min-w-0 max-h-[55vh] space-y-2 overflow-auto rounded-2xl border bg-card p-5 lg:max-h-[80vh]">
+    <aside className="max-h-[55vh] min-w-0 space-y-2 overflow-auto rounded-2xl border bg-card p-5 lg:max-h-[80vh]">
       <input
         className={input}
         aria-label="Search endpoints"

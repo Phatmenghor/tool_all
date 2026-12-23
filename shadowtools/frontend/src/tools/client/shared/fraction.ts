@@ -14,7 +14,7 @@ export const blcm = (a: bigint, b: bigint) => (a === 0n || b === 0n ? 0n : babs(
 /** Floor division and modulo with Python's sign rules. */
 export function bfloordiv(a: bigint, b: bigint): bigint {
   const q = a / b;
-  return (a % b !== 0n && (a < 0n) !== (b < 0n)) ? q - 1n : q;
+  return a % b !== 0n && a < 0n !== b < 0n ? q - 1n : q;
 }
 export const bmod = (a: bigint, b: bigint) => a - b * bfloordiv(a, b);
 
@@ -50,12 +50,29 @@ export class Fraction {
     return typeof n === "bigint" ? new Fraction(n) : Fraction.parse(String(n));
   }
 
-  add(o: Fraction) { return new Fraction(this.num * o.den + o.num * this.den, this.den * o.den); }
-  sub(o: Fraction) { return new Fraction(this.num * o.den - o.num * this.den, this.den * o.den); }
-  mul(o: Fraction) { return new Fraction(this.num * o.num, this.den * o.den); }
-  div(o: Fraction) { return new Fraction(this.num * o.den, this.den * o.num); }
-  neg() { return new Fraction(-this.num, this.den); }
-  cmp(o: Fraction) { const d = this.num * o.den - o.num * this.den; return d < 0n ? -1 : d > 0n ? 1 : 0; }
-  isZero() { return this.num === 0n; }
-  isNeg() { return this.num < 0n; }
+  add(o: Fraction) {
+    return new Fraction(this.num * o.den + o.num * this.den, this.den * o.den);
+  }
+  sub(o: Fraction) {
+    return new Fraction(this.num * o.den - o.num * this.den, this.den * o.den);
+  }
+  mul(o: Fraction) {
+    return new Fraction(this.num * o.num, this.den * o.den);
+  }
+  div(o: Fraction) {
+    return new Fraction(this.num * o.den, this.den * o.num);
+  }
+  neg() {
+    return new Fraction(-this.num, this.den);
+  }
+  cmp(o: Fraction) {
+    const d = this.num * o.den - o.num * this.den;
+    return d < 0n ? -1 : d > 0n ? 1 : 0;
+  }
+  isZero() {
+    return this.num === 0n;
+  }
+  isNeg() {
+    return this.num < 0n;
+  }
 }

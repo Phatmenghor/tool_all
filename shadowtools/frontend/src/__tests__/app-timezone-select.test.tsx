@@ -2,12 +2,7 @@ import { describe, expect, it, vi, beforeAll } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import { AppTimezoneSelect } from "@/components/custom";
-import {
-  detectBrowserTimezone,
-  filterTimezoneOptions,
-  getUtcOffsetOptions,
-  getWorldTimezones,
-} from "@/lib/timezones";
+import { detectBrowserTimezone, filterTimezoneOptions, getUtcOffsetOptions, getWorldTimezones } from "@/lib/timezones";
 
 describe("world timezone library (@/lib/timezones)", () => {
   it("lists worldwide IANA timezones including UTC, Asia/Phnom_Penh, America/New_York, and Europe/London", () => {

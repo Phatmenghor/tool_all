@@ -22,7 +22,8 @@ export function ymdBetween(a: Ymd, b: Ymd): [number, number, number] {
 }
 
 function nextBirthday(born: Ymd, on: Ymd): Ymd {
-  const at = (year: number): Ymd => (born.m === 2 && born.d === 29 && !isLeap(year) ? { y: year, m: 3, d: 1 } : { y: year, m: born.m, d: born.d });
+  const at = (year: number): Ymd =>
+    born.m === 2 && born.d === 29 && !isLeap(year) ? { y: year, m: 3, d: 1 } : { y: year, m: born.m, d: born.d };
   const nb = at(on.y);
   return cmp(nb, on) >= 0 ? nb : at(on.y + 1);
 }
@@ -55,7 +56,7 @@ export const ageCalculator: ReportEngine = ({ options: o, files }) => {
 function addMonths(d: Ymd, n: number): Ymd {
   const t = d.y * 12 + d.m - 1 + n;
   const y = Math.floor(t / 12);
-  const m = (t - y * 12) + 1;
+  const m = t - y * 12 + 1;
   if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", "That date is outside the supported years (1 to 9999).");
   return { y, m, d: Math.min(d.d, daysInMonth(y, m)) };
 }
@@ -95,12 +96,14 @@ export const dateDifferenceCalculator: ReportEngine = ({ options: o, files }) =>
       weekendDays: days - bd,
     };
   }
-  const int = (name: string, label: string, hi: number) => (dec(o, name, { label, def: 0, integer: true, lo: 0, hi }) ?? new D(0)).toNumber();
+  const int = (name: string, label: string, hi: number) =>
+    (dec(o, name, { label, def: 0, integer: true, lo: 0, hi }) ?? new D(0)).toNumber();
   const yrs = int("years", "years", 9999);
   const mos = int("months", "months", 99999);
   const wks = int("weeks", "weeks", 999999);
   const dys = int("days", "days", 9999999);
-  if (!(yrs || mos || wks || dys)) throw new ClientToolError("MISSING_OPTION", "Please enter some years, months, weeks or days to add or subtract.");
+  if (!(yrs || mos || wks || dys))
+    throw new ClientToolError("MISSING_OPTION", "Please enter some years, months, weeks or days to add or subtract.");
   const sign = mode === "add" ? 1 : -1;
   const res = addDays(addMonths(start, sign * (yrs * 12 + mos)), sign * (wks * 7 + dys));
   return {
@@ -142,7 +145,10 @@ function parseSpan(raw: string): number {
   const parts = [...lower.matchAll(/(\d+(?:\.\d+)?)\s*([dhms])/g)];
   if (parts.length && lower.replace(/(\d+(?:\.\d+)?)\s*([dhms])|\s/g, "") === "") {
     const mult: Record<string, number> = { d: 86400, h: 3600, m: 60, s: 1 };
-    return parts.reduce((acc, p) => acc.add(new D(p[1]).mul(mult[p[2]])), new D(0)).trunc().toNumber();
+    return parts
+      .reduce((acc, p) => acc.add(new D(p[1]).mul(mult[p[2]])), new D(0))
+      .trunc()
+      .toNumber();
   }
   throw new ClientToolError("INVALID_OPTION", `'${s.slice(0, 30)}' is not a time span. Use 1:30, 2:15:30, 1h 30m, 90m or 45s.`);
 }
@@ -164,7 +170,14 @@ export const timeDurationCalculator: ReportEngine = ({ options: o, files }) => {
     const overnight = b < a;
     const sec = b - a + (overnight ? 86400 : 0) - brk * 60;
     if (sec < 0) throw new ClientToolError("INVALID_RANGE", "The break is longer than the time between start and end.");
-    return { duration: hms(sec), hours: num(new D(sec).div(3600), 4), minutes: Math.floor(sec / 60), seconds: sec, crossesMidnight: overnight, breakMinutes: brk };
+    return {
+      duration: hms(sec),
+      hours: num(new D(sec).div(3600), 4),
+      minutes: Math.floor(sec / 60),
+      seconds: sec,
+      crossesMidnight: overnight,
+      breakMinutes: brk,
+    };
   }
   const lines = (optStr(o, "durations", "", 20_000) ?? "").split(/[\n;,]+/).filter((ln) => ln.trim());
   if (lines.length < 1) throw new ClientToolError("MISSING_OPTION", "Please enter durations, one per line, such as 1:30 or 2h 15m.");
@@ -184,17 +197,61 @@ export const timeDurationCalculator: ReportEngine = ({ options: o, files }) => {
 };
 
 // ------------------------------------------------------------------------------------------------- GPA
-const SCALE_4: Record<string, string> = { "A+": "4.0", A: "4.0", "A-": "3.7", "B+": "3.3", B: "3.0", "B-": "2.7", "C+": "2.3", C: "2.0", "C-": "1.7", "D+": "1.3", D: "1.0", "D-": "0.7", F: "0.0" };
-const SCALE_4_PLAIN: Record<string, string> = { "A+": "4.0", A: "4.0", "A-": "4.0", "B+": "3.0", B: "3.0", "B-": "3.0", "C+": "2.0", C: "2.0", "C-": "2.0", "D+": "1.0", D: "1.0", "D-": "1.0", F: "0.0" };
+const SCALE_4: Record<string, string> = {
+  "A+": "4.0",
+  A: "4.0",
+  "A-": "3.7",
+  "B+": "3.3",
+  B: "3.0",
+  "B-": "2.7",
+  "C+": "2.3",
+  C: "2.0",
+  "C-": "1.7",
+  "D+": "1.3",
+  D: "1.0",
+  "D-": "0.7",
+  F: "0.0",
+};
+const SCALE_4_PLAIN: Record<string, string> = {
+  "A+": "4.0",
+  A: "4.0",
+  "A-": "4.0",
+  "B+": "3.0",
+  B: "3.0",
+  "B-": "3.0",
+  "C+": "2.0",
+  C: "2.0",
+  "C-": "2.0",
+  "D+": "1.0",
+  D: "1.0",
+  "D-": "1.0",
+  F: "0.0",
+};
 const SCALE_5: Record<string, string> = { A: "5.0", B: "4.0", C: "3.0", D: "2.0", E: "1.0", F: "0.0" };
-const LETTER_CUTS: [number, string][] = [[97, "A+"], [93, "A"], [90, "A-"], [87, "B+"], [83, "B"], [80, "B-"], [77, "C+"], [73, "C"], [70, "C-"], [67, "D+"], [63, "D"], [60, "D-"]];
+const LETTER_CUTS: [number, string][] = [
+  [97, "A+"],
+  [93, "A"],
+  [90, "A-"],
+  [87, "B+"],
+  [83, "B"],
+  [80, "B-"],
+  [77, "C+"],
+  [73, "C"],
+  [70, "C-"],
+  [67, "D+"],
+  [63, "D"],
+  [60, "D-"],
+];
 
 const percentToLetter = (p: Dec) => LETTER_CUTS.find(([cut]) => p.gte(cut))?.[1] ?? "F";
 
 export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
   const scale = choice(o, "scale", ["4.0plusminus", "4.0plain", "5.0", "percent"] as const, "4.0plusminus");
-  const lines = (optStr(o, "courses", "", 40_000) ?? "").split(/\r\n|\r|\n/).map((l) => l.trim()).filter(Boolean);
+  const lines = (optStr(o, "courses", "", 40_000) ?? "")
+    .split(/\r\n|\r|\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
   if (!lines.length) throw new ClientToolError("MISSING_OPTION", "Please enter your courses, one per line, like: Math, A, 3");
   if (lines.length > 200) throw new ClientToolError("INVALID_RANGE", "Please enter at most 200 courses.");
   const table = scale === "4.0plusminus" ? SCALE_4 : scale === "4.0plain" ? SCALE_4_PLAIN : SCALE_5;
@@ -204,20 +261,25 @@ export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
   lines.forEach((ln, idx) => {
     const i = idx + 1;
     const parts = ln.split(/[,\t;|]/).map((p) => p.trim());
-    if (parts.length < 3 || !parts[1]) throw new ClientToolError("INVALID_OPTION", `Line ${i} ('${ln.slice(0, 40)}') should look like: Course name, Grade, Credits`);
+    if (parts.length < 3 || !parts[1])
+      throw new ClientToolError("INVALID_OPTION", `Line ${i} ('${ln.slice(0, 40)}') should look like: Course name, Grade, Credits`);
     const [name, grade] = [parts[0].slice(0, 60), parts[1]];
     const c = dec({ x: parts[2] }, "x", { label: `the credits on line ${i}`, required: true, lo: 0, hi: 100 }) as Dec;
     let gp: Dec;
     if (scale === "percent") {
       const t = grade.replace(/%+$/, "");
-      if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(t)) throw new ClientToolError("INVALID_OPTION", `Line ${i}: '${grade}' is not a percentage.`);
+      if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(t))
+        throw new ClientToolError("INVALID_OPTION", `Line ${i}: '${grade}' is not a percentage.`);
       const pc = new D(t);
       if (pc.lt(0) || pc.gt(100)) throw new ClientToolError("INVALID_RANGE", `Line ${i}: a percentage must be between 0 and 100.`);
       gp = new D(SCALE_4[percentToLetter(pc)]);
     } else {
       const letter = grade.toUpperCase();
       if (!(letter in table)) {
-        throw new ClientToolError("INVALID_OPTION", `Line ${i}: grade '${grade}' is not on this scale. Use one of: ${Object.keys(table).join(", ")}.`);
+        throw new ClientToolError(
+          "INVALID_OPTION",
+          `Line ${i}: grade '${grade}' is not on this scale. Use one of: ${Object.keys(table).join(", ")}.`,
+        );
       }
       gp = new D(table[letter]);
     }

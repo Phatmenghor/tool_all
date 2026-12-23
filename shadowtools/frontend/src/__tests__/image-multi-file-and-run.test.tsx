@@ -7,7 +7,10 @@ import { FileOut } from "@/tools/client/shared/report";
 function makePngBytes(w = 18, h = 18, rgba: [number, number, number, number] = [37, 99, 235, 255]): Uint8Array {
   const buf = new Uint8Array(w * h * 4);
   for (let i = 0; i < buf.length; i += 4) {
-    buf[i] = rgba[0]; buf[i + 1] = rgba[1]; buf[i + 2] = rgba[2]; buf[i + 3] = rgba[3];
+    buf[i] = rgba[0];
+    buf[i + 1] = rgba[1];
+    buf[i + 2] = rgba[2];
+    buf[i + 3] = rgba[3];
   }
   return new Uint8Array(UPNG.encode([buf.buffer], w, h, 0));
 }
@@ -40,7 +43,11 @@ describe("Multi-file image engines (1, 3, and mixed good/bad files)", () => {
     expect(Object.keys(entries)).toHaveLength(3);
 
     // Mixed good + corrupt: preserves upload order, keeps good files, records clear error on corrupt
-    const mixed = (await fn({ text: "", options: opts, files: [pngFile("ok1.png"), corruptJpg("bad.jpg"), pngFile("ok2.png")] })) as FileOut;
+    const mixed = (await fn({
+      text: "",
+      options: opts,
+      files: [pngFile("ok1.png"), corruptJpg("bad.jpg"), pngFile("ok2.png")],
+    })) as FileOut;
     expect(mixed.batchItems?.map((r) => r.status)).toEqual(["ok", "error", "ok"]);
     expect(mixed.batchItems![1].input).toBe("bad.jpg");
     expect(mixed.batchItems![1].error).toBeTruthy();
@@ -66,7 +73,10 @@ describe("image-collage-maker engine", () => {
       const h = 10;
       const buf = new Uint8Array(w * h * 4);
       for (let i = 0; i < buf.length; i += 4) {
-        buf[i] = 220; buf[i + 1] = 38; buf[i + 2] = 38; buf[i + 3] = 255;
+        buf[i] = 220;
+        buf[i + 1] = 38;
+        buf[i + 2] = 38;
+        buf[i + 3] = 255;
       }
       return new File([new Uint8Array(UPNG.encode([buf.buffer], w, h, 0)).slice().buffer], name, { type: "image/png" });
     };

@@ -6,9 +6,23 @@ import type { ToolDetail } from "@/features/catalogs";
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "x", name: "Text Cleaner", slug: "remove-extra-spaces", catalogSlug: "text", catalogName: "Text", status: "PLANNED", usable: false, strategy: "CLIENT_SIDE", engineCode: "remove-extra-spaces", ...over },
+    tool: {
+      id: "1",
+      code: "x",
+      name: "Text Cleaner",
+      slug: "remove-extra-spaces",
+      catalogSlug: "text",
+      catalogName: "Text",
+      status: "PLANNED",
+      usable: false,
+      strategy: "CLIENT_SIDE",
+      engineCode: "remove-extra-spaces",
+      ...over,
+    },
     definition: { files: null, options: [], output: "text" },
-    canonicalUrl: "https://x.test/remove-extra-spaces", version: "1.0.0", related: [],
+    canonicalUrl: "https://x.test/remove-extra-spaces",
+    version: "1.0.0",
+    related: [],
   };
 }
 
@@ -47,7 +61,7 @@ describe("admin routes and table links", () => {
     name.unmount();
     const actions = render(<div>{cols[cols.length - 1].render!(row, 0)}</div>);
     const buttons = actions.container.querySelectorAll("button");
-    expect(buttons.length).toBe(3);   // preview, edit, delete
+    expect(buttons.length).toBe(3); // preview, edit, delete
     fireEvent.click(buttons[0]);
     expect(onPreview).toHaveBeenCalledWith(row);
   });

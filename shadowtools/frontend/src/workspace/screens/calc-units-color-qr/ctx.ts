@@ -59,4 +59,4 @@ export function makeCtx(slug: string, d: Rec, m: Msg, locale: string, intl: stri
   return ctx;
 }
 
-export const compact = <T,>(xs: (T | null | undefined | false)[]): T[] => xs.filter((x): x is T => Boolean(x));
+export const compact = <T>(xs: (T | null | undefined | false)[]): T[] => xs.filter((x): x is T => Boolean(x));

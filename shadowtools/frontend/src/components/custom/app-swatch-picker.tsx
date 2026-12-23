@@ -27,7 +27,10 @@ export function AppSwatchPicker({ value, onChange, swatches, disabled, className
           aria-label={`${t("colour.colour")} ${c}`}
           aria-pressed={value.toLowerCase() === c.toLowerCase()}
           onClick={() => onChange(c)}
-          className={cn("h-5 w-5 rounded-full border-2 border-white shadow ring-1 ring-border transition hover:scale-110 disabled:opacity-50", value.toLowerCase() === c.toLowerCase() && "ring-2 ring-primary")}
+          className={cn(
+            "h-5 w-5 rounded-full border-2 border-white shadow ring-1 ring-border transition hover:scale-110 disabled:opacity-50",
+            value.toLowerCase() === c.toLowerCase() && "ring-2 ring-primary",
+          )}
           style={{ backgroundColor: c }}
         />
       ))}

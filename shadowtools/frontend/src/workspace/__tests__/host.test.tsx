@@ -11,10 +11,30 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: 
 const options: OptionField[] = [
   { name: "input", label: "JSON", type: "textarea", required: true, example: '{"id":1}' },
   { name: "rootName", label: "Root name", type: "text", default: "Root" },
-  { name: "kind", label: "Declare as", type: "select", default: "interface", options: [{ value: "interface", label: "interface" }, { value: "type", label: "type alias" }] },
+  {
+    name: "kind",
+    label: "Declare as",
+    type: "select",
+    default: "interface",
+    options: [
+      { value: "interface", label: "interface" },
+      { value: "type", label: "type alias" },
+    ],
+  },
 ];
 const detail = {
-  tool: { id: "1", code: "json_001", name: "JSON to TypeScript", slug: "json-to-typescript", catalogSlug: "json-tools", catalogName: "JSON Tools", status: "READY", usable: true, engineCode: "json-to-typescript", strategy: "CLIENT_SIDE" },
+  tool: {
+    id: "1",
+    code: "json_001",
+    name: "JSON to TypeScript",
+    slug: "json-to-typescript",
+    catalogSlug: "json-tools",
+    catalogName: "JSON Tools",
+    status: "READY",
+    usable: true,
+    engineCode: "json-to-typescript",
+    strategy: "CLIENT_SIDE",
+  },
   definition: { files: null, options },
   canonicalUrl: "",
   version: "1",

@@ -29,7 +29,8 @@ export type FileToolsMode =
 
 type Tab = "contents" | "gallery" | "preview" | "result";
 
-const blobOf = (f: NonNullable<ClientToolOutput["file"]>): Blob => (f.content instanceof Blob ? f.content : new Blob([f.content], { type: f.mime }));
+const blobOf = (f: NonNullable<ClientToolOutput["file"]>): Blob =>
+  f.content instanceof Blob ? f.content : new Blob([f.content], { type: f.mime });
 
 /** The first ZIP in an output (the file, or an item), with its name. */
 export function zipOf(out: ClientToolOutput | null): { blob: Blob; name: string } | null {
@@ -62,7 +63,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   const [tab, setTab] = useState<Tab | null>(null);
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
-  const inputZip = mode === "tree-input" ? session.files.find((f) => /\.zip$/i.test(f.name)) ?? null : null;
+  const inputZip = mode === "tree-input" ? (session.files.find((f) => /\.zip$/i.test(f.name)) ?? null) : null;
   const outZip = useMemo(() => zipOf(out), [out]);
   const [html, setHtml] = useState<string | null>(null);
   useEffect(() => {
@@ -75,7 +76,10 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
       setHtml(direct);
       return;
     }
-    const file = out.file && /\.html?$/i.test(out.file.name) ? blobOf(out.file) : out.items?.find((i) => i.status === "ok" && i.blob && /\.html?$/i.test(i.outputName ?? ""))?.blob;
+    const file =
+      out.file && /\.html?$/i.test(out.file.name)
+        ? blobOf(out.file)
+        : out.items?.find((i) => i.status === "ok" && i.blob && /\.html?$/i.test(i.outputName ?? ""))?.blob;
     let cancelled = false;
     if (file) void file.text().then((x) => !cancelled && setHtml(x));
     else setHtml(null);
@@ -119,27 +123,48 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   const delta = inBytes > 0 && outB !== null && outB > 0 ? Math.round(((outB - inBytes) / inBytes) * 100) : null;
   const sizeStrip =
     out && session.files.length > 0 && outB !== null && outB > 0 && !NO_SIZE_COMPARE.has(detail.tool.slug) ? (
-      <p className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs tabular-nums text-muted-foreground" data-testid="size-strip">
-        <span>{t("filews.before")}: <b className="font-semibold text-foreground">{formatBytes(inBytes)}</b></span>
+      <p
+        className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs tabular-nums text-muted-foreground"
+        data-testid="size-strip"
+      >
+        <span>
+          {t("filews.before")}: <b className="font-semibold text-foreground">{formatBytes(inBytes)}</b>
+        </span>
         <ArrowRight className="h-3 w-3" aria-hidden="true" />
-        <span>{t("filews.after")}: <b className="font-semibold text-foreground">{formatBytes(outB)}</b></span>
-        {delta !== null && <span className={cn(delta <= 0 ? "text-emerald-700 dark:text-emerald-400" : "")}>({delta > 0 ? "+" : ""}{delta}%)</span>}
+        <span>
+          {t("filews.after")}: <b className="font-semibold text-foreground">{formatBytes(outB)}</b>
+        </span>
+        {delta !== null && (
+          <span className={cn(delta <= 0 ? "text-emerald-700 dark:text-emerald-400" : "")}>
+            ({delta > 0 ? "+" : ""}
+            {delta}%)
+          </span>
+        )}
       </p>
     ) : null;
 
-  const resultBody = hasBatch && out ? (
-    <PaneFrame label={outputLabelOf(engine, locale, t)} hideHeader testId="result-pane">
-      <BatchResults output={out} fallbackName={detail.tool.slug} onDownloadAll={out.file ? downloadAll : undefined} />
-    </PaneFrame>
-  ) : (
-    <ResultPane {...props} hideHeader={tabs.length > 0} />
-  );
+  const resultBody =
+    hasBatch && out ? (
+      <PaneFrame label={outputLabelOf(engine, locale, t)} hideHeader testId="result-pane">
+        <BatchResults output={out} fallbackName={detail.tool.slug} onDownloadAll={out.file ? downloadAll : undefined} />
+      </PaneFrame>
+    ) : (
+      <ResultPane {...props} hideHeader={tabs.length > 0} />
+    );
 
   if (tabs.length === 0) {
     return (
       <div className="flex h-full min-h-0 flex-col bg-background" data-testid="file-tools-output">
         {sizeStrip}
-        <div className="min-h-0 flex-1">{hasBatch && out ? <PaneFrame label={outputLabelOf(engine, locale, t)} testId="result-pane"><BatchResults output={out} fallbackName={detail.tool.slug} onDownloadAll={out.file ? downloadAll : undefined} /></PaneFrame> : <ResultPane {...props} />}</div>
+        <div className="min-h-0 flex-1">
+          {hasBatch && out ? (
+            <PaneFrame label={outputLabelOf(engine, locale, t)} testId="result-pane">
+              <BatchResults output={out} fallbackName={detail.tool.slug} onDownloadAll={out.file ? downloadAll : undefined} />
+            </PaneFrame>
+          ) : (
+            <ResultPane {...props} />
+          )}
+        </div>
       </div>
     );
   }
@@ -155,7 +180,10 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
             aria-selected={active === x.id}
             onClick={() => setTab(x.id)}
             data-testid={`output-tab-${x.id}`}
-            className={cn("rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none", active === x.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground")}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
+              active === x.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
+            )}
           >
             {x.label}
           </button>
@@ -170,7 +198,15 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
             <ArchiveGallery blob={outZip.blob} onPreview={setPreview} />
           </div>
         )}
-        {active === "preview" && html && <iframe title={t("filews.preview")} sandbox="" srcDoc={html} className="h-full w-full border-0 bg-white" data-testid="html-preview" />}
+        {active === "preview" && html && (
+          <iframe
+            title={t("filews.preview")}
+            sandbox=""
+            srcDoc={html}
+            className="h-full w-full border-0 bg-white"
+            data-testid="html-preview"
+          />
+        )}
         {active === "result" && resultBody}
       </div>
       <FilePreviewModal target={preview} onClose={() => setPreview(null)} />

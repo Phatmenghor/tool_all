@@ -29,17 +29,27 @@ const ok = { data: { data: { content: [], pageNo: 1, pageSize: 15, totalElements
 async function mount(store = makeStore()) {
   post.mockResolvedValue(ok);
   const hook = renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
-  await act(async () => { await Promise.resolve(); });
+  await act(async () => {
+    await Promise.resolve();
+  });
   post.mockClear();
   return hook;
 }
-const tick = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+const tick = (ms: number) =>
+  act(async () => {
+    await vi.advanceTimersByTimeAsync(ms);
+  });
 
 describe("search debounce + dedupe", () => {
-  beforeEach(() => { vi.useFakeTimers(); post.mockReset(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+    post.mockReset();
+  });
   afterEach(() => vi.useRealTimers());
 
-  it("uses 600 ms", () => { expect(SEARCH_DEBOUNCE_MS).toBe(600); });
+  it("uses 600 ms", () => {
+    expect(SEARCH_DEBOUNCE_MS).toBe(600);
+  });
 
   it("no call at 599 ms, one call at 600 ms", async () => {
     const { result } = await mount();
@@ -81,7 +91,9 @@ describe("search debounce + dedupe", () => {
     act(() => result.current.commitSearch("ann"));
     await tick(50);
     expect(post).toHaveBeenCalledTimes(0);
-    await act(async () => { await result.current.reload(); });
+    await act(async () => {
+      await result.current.reload();
+    });
     expect(post).toHaveBeenCalledTimes(1);
   });
   it("coming back to a table shows the cached page from Redux with no new request", async () => {
@@ -90,7 +102,9 @@ describe("search debounce + dedupe", () => {
     first.unmount();
     post.mockClear();
     renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
-    await act(async () => { await Promise.resolve(); });
+    await act(async () => {
+      await Promise.resolve();
+    });
     expect(post).toHaveBeenCalledTimes(0);
   });
 
@@ -102,7 +116,9 @@ describe("search debounce + dedupe", () => {
     post.mockClear();
     post.mockResolvedValue(ok);
     renderHook(() => useServerList<{ id: string }>({ endpoint: "/x" }), { wrapper: withStore(store) });
-    await act(async () => { await Promise.resolve(); });
+    await act(async () => {
+      await Promise.resolve();
+    });
     expect(post).toHaveBeenCalledTimes(1);
   });
 });

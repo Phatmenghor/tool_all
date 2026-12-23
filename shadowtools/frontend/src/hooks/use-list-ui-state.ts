@@ -39,7 +39,7 @@ export function useListUiState(start: RouteUiState, hasActiveFilters: boolean) {
         setSortOrder("asc");
       }
     },
-    [sortKey, sortOrder]
+    [sortKey, sortOrder],
   );
 
   /** Re-applies state coming from the URL (Back / Forward / pasted link). */
@@ -52,8 +52,14 @@ export function useListUiState(start: RouteUiState, hasActiveFilters: boolean) {
 
   /** The keys written to ?q= (empty / default ones are dropped by the encoder). */
   const routeState: RouteUiState = useMemo(
-    () => ({ filtersOpen, sortKey, sortOrder: sortKey ? sortOrder : undefined, uiAction: ui.action, uiActionId: ui.action === "create" ? undefined : ui.id }),
-    [filtersOpen, sortKey, sortOrder, ui]
+    () => ({
+      filtersOpen,
+      sortKey,
+      sortOrder: sortKey ? sortOrder : undefined,
+      uiAction: ui.action,
+      uiActionId: ui.action === "create" ? undefined : ui.id,
+    }),
+    [filtersOpen, sortKey, sortOrder, ui],
   );
 
   const sort = sortKey ? { sortBy: sortKey, sortDirection: sortOrder.toUpperCase() as "ASC" | "DESC" } : undefined;
@@ -65,5 +71,6 @@ export function useListUiState(start: RouteUiState, hasActiveFilters: boolean) {
 export function countActiveFilters(filters: object, defaults: object): number {
   const skip = new Set(["search", "pageNo", "pageSize"]);
   const d = defaults as Record<string, unknown>;
-  return Object.entries(filters as Record<string, unknown>).filter(([k, v]) => !skip.has(k) && JSON.stringify(v) !== JSON.stringify(d[k])).length;
+  return Object.entries(filters as Record<string, unknown>).filter(([k, v]) => !skip.has(k) && JSON.stringify(v) !== JSON.stringify(d[k]))
+    .length;
 }

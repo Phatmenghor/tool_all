@@ -44,7 +44,11 @@ function coerceCell(s: string): unknown {
 }
 
 function sanitizeSheetTitle(raw: string, used: Set<string>): string {
-  const cleaned = raw.replace(/[\[\]*?:/\\]/g, "_").trim().slice(0, 31) || "Sheet";
+  const cleaned =
+    raw
+      .replace(/[\[\]*?:/\\]/g, "_")
+      .trim()
+      .slice(0, 31) || "Sheet";
   let cand = cleaned;
   let n = 1;
   while (used.has(cand.toLowerCase())) {
@@ -95,7 +99,10 @@ function pickSheets(wb: ExcelJS.Workbook, p: Record<string, unknown>): ExcelJS.W
   }
   const found = sheets.find((s) => s.name.toLowerCase() === want.toLowerCase());
   if (found) return [found];
-  const avail = sheets.slice(0, 10).map((s) => s.name).join(", ");
+  const avail = sheets
+    .slice(0, 10)
+    .map((s) => s.name)
+    .join(", ");
   throw xErr("SHEET_NOT_FOUND", `No sheet called '${want.slice(0, 40)}'. This workbook has: ${avail}.`);
 }
 
@@ -194,7 +201,8 @@ function tableFromJson(items: unknown[], flatten: boolean): unknown[][] {
           cols.push(k);
         }
       }
-      if (cols.length > MAX_COLS) throw xErr("TOO_MANY_COLUMNS", `This JSON has more than ${MAX_COLS.toLocaleString("en-US")} different keys.`);
+      if (cols.length > MAX_COLS)
+        throw xErr("TOO_MANY_COLUMNS", `This JSON has more than ${MAX_COLS.toLocaleString("en-US")} different keys.`);
     }
     return [cols, ...recs.map((r) => cols.map((k) => sheetVal(r[k] ?? null)))];
   }
@@ -204,7 +212,11 @@ function tableFromJson(items: unknown[], flatten: boolean): unknown[][] {
   return [["value"], ...items.map((x) => [sheetVal(x)])];
 }
 
-function readCsvInput(name: string, data: Uint8Array, p: Record<string, unknown>): {
+function readCsvInput(
+  name: string,
+  data: Uint8Array,
+  p: Record<string, unknown>,
+): {
   rows: string[][];
   delim: string;
   encoding: string;
@@ -226,17 +238,12 @@ function readCsvInput(name: string, data: Uint8Array, p: Record<string, unknown>
   return { rows, delim: d, encoding: enc };
 }
 
-export const ARCHIVE_TABULAR_HANDLERS: Record<
-  string,
-  (p: Record<string, any>, files: File[]) => Promise<FileOut | TextOut>
-> = {
+export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: Record<string, any>, files: File[]) => Promise<FileOut | TextOut>> = {
   "csv-to-excel": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const { rows, delim, encoding } = readCsvInput(up[0].name, up[0].bytes, p);
     const header = p.header !== false;
-    const finalRows: unknown[][] = p.numbers !== false
-      ? rows.map((r, i) => (header && i === 0 ? r : r.map(coerceCell)))
-      : rows;
+    const finalRows: unknown[][] = p.numbers !== false ? rows.map((r, i) => (header && i === 0 ? r : r.map(coerceCell))) : rows;
     const title = String(p.sheetName ?? "Sheet1").trim() || "Sheet1";
     const out = await makeXlsxBytes([[title, finalRows]], header, p.freeze !== false);
     const maxCols = Math.max(...rows.map((r) => r.length));
@@ -391,7 +398,10 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<
       merged = [addSource ? [...first, "source_file"] : first];
       for (const [fn, rows] of parsed) {
         if (JSON.stringify(rows[0].map((h) => h.trim())) !== JSON.stringify(first.map((h) => h.trim()))) {
-          throw xErr("HEADER_MISMATCH", `The header row of '${fn}' is different from the first file's. Use 'Match columns by name' to merge files with different columns.`);
+          throw xErr(
+            "HEADER_MISMATCH",
+            `The header row of '${fn}' is different from the first file's. Use 'Match columns by name' to merge files with different columns.`,
+          );
         }
         for (const r of rows.slice(1)) merged.push(addSource ? [...r, fn] : r);
       }
@@ -409,7 +419,8 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<
         }
         perFile.push([fn, names, rows.slice(1)]);
       }
-      if (cols.length > MAX_COLS) throw xErr("TOO_MANY_COLUMNS", `The merged file would have more than ${MAX_COLS.toLocaleString("en-US")} columns.`);
+      if (cols.length > MAX_COLS)
+        throw xErr("TOO_MANY_COLUMNS", `The merged file would have more than ${MAX_COLS.toLocaleString("en-US")} columns.`);
       const idxMap = new Map(cols.map((c, i) => [c, i]));
       merged = [addSource ? [...cols, "source_file"] : cols];
       for (const [fn, names, body] of perFile) {
@@ -422,7 +433,8 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<
         }
       }
     }
-    if (merged.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `The merged file would have more than ${MAX_ROWS.toLocaleString("en-US")} rows.`);
+    if (merged.length > MAX_ROWS)
+      throw xErr("TOO_MANY_ROWS", `The merged file would have more than ${MAX_ROWS.toLocaleString("en-US")} rows.`);
     const target = OUT_DELIMS[String(p.to ?? "comma")] ?? ",";
     const rawText = toCsvText(merged, target, Boolean(p.protect));
     const text = p.bom ? `\ufeff${rawText}` : rawText;

@@ -110,7 +110,10 @@ export function smartFileOrText(
 
 // ----------------------------------------------------------------------------- path hygiene
 export function cleanSegment(seg: string): string {
-  const cleaned = seg.replace(/[^\x20-\x7e]/g, "_").trim().replace(/^[. ]+|[. ]+$/g, "");
+  const cleaned = seg
+    .replace(/[^\x20-\x7e]/g, "_")
+    .trim()
+    .replace(/^[. ]+|[. ]+$/g, "");
   return cleaned.slice(0, 80) || "item";
 }
 
@@ -209,12 +212,7 @@ function u32(b: Uint8Array, off: number): number {
   return (b[off] | (b[off + 1] << 8) | (b[off + 2] << 16) | (b[off + 3] << 24)) >>> 0;
 }
 
-export function zipEntryProblem(e: {
-  filename: string;
-  flagBits: number;
-  externalAttr: number;
-  createSystem: number;
-}): string | null {
+export function zipEntryProblem(e: { filename: string; flagBits: number; externalAttr: number; createSystem: number }): string | null {
   if (e.flagBits & 0x1) return "password protected";
   if (e.createSystem === 3) {
     const mode = (e.externalAttr >>> 16) & 0o170000;
@@ -295,7 +293,10 @@ export function inspectZipCentralDir(data: Uint8Array): { entries: ZipCdEntry[];
 export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise<ArchiveMember[]> {
   const { entries } = inspectZipCentralDir(data);
   if (entries.length > MAX_ENTRIES) {
-    throw xErr("ARCHIVE_TOO_LARGE", `This archive is larger than the limits here (at most ${MAX_ENTRIES.toLocaleString("en-US")} entries or ${MAX_UNCOMPRESSED / 1048576} MB).`);
+    throw xErr(
+      "ARCHIVE_TOO_LARGE",
+      `This archive is larger than the limits here (at most ${MAX_ENTRIES.toLocaleString("en-US")} entries or ${MAX_UNCOMPRESSED / 1048576} MB).`,
+    );
   }
   for (const e of entries) {
     if (e.flagBits & 0x1) {
@@ -338,9 +339,8 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
 export async function buildZipBytes(members: ArchiveMember[], level = 6): Promise<Uint8Array> {
   const zip = new JSZip();
   const epoch = new Date(Date.UTC(1980, 0, 1, 0, 0, 0));
-  const opts: JSZip.JSZipFileOptions = level > 0
-    ? { date: epoch, compression: "DEFLATE", compressionOptions: { level } }
-    : { date: epoch, compression: "STORE" };
+  const opts: JSZip.JSZipFileOptions =
+    level > 0 ? { date: epoch, compression: "DEFLATE", compressionOptions: { level } } : { date: epoch, compression: "STORE" };
   for (const m of members) {
     if (m.data === null) {
       zip.folder(m.name);

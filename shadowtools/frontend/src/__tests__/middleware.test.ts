@@ -6,13 +6,16 @@ const call = (path: string, cookies?: string) =>
   middleware(new NextRequest(`http://localhost:3000${path}`, cookies ? { headers: { cookie: cookies } } : undefined));
 
 describe("route middleware", () => {
-  it.each(["/admin", "/admin/tools", "/account", "/account/history"])("redirects anonymous visitors from %s to login with a return path", (path) => {
-    const res = call(path);
-    expect(res.status).toBe(307);
-    const loc = new URL(res.headers.get("location")!);
-    expect(loc.pathname).toBe("/login");
-    expect(loc.searchParams.get("next")).toBe(path);
-  });
+  it.each(["/admin", "/admin/tools", "/account", "/account/history"])(
+    "redirects anonymous visitors from %s to login with a return path",
+    (path) => {
+      const res = call(path);
+      expect(res.status).toBe(307);
+      const loc = new URL(res.headers.get("location")!);
+      expect(loc.pathname).toBe("/login");
+      expect(loc.searchParams.get("next")).toBe(path);
+    },
+  );
 
   it("preserves query parameters in the login next URL", () => {
     const res = call("/admin/users?q=abc");

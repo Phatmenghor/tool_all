@@ -34,7 +34,21 @@ interface Props {
   previewMode?: boolean;
 }
 
-export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, inputLabel, outputLabel, status, mobilePane, onMobilePane, single, previewMode }: Props) {
+export function WorkspaceShell({
+  slug,
+  title,
+  backHref,
+  toolbar,
+  input,
+  output,
+  inputLabel,
+  outputLabel,
+  status,
+  mobilePane,
+  onMobilePane,
+  single,
+  previewMode,
+}: Props) {
   const { t } = useOptionalI18n();
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [layout, setLayout] = useToolLayout(slug);
@@ -61,27 +75,39 @@ export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, 
       data-testid="tool-workspace-shell"
       data-focus={focus ? "true" : "false"}
       className={cn(
-        "scroll-mt-16 flex min-h-0 flex-col overflow-hidden border border-border/80 bg-card text-card-foreground outline-none",
-        focus && !previewMode
-          ? "fixed inset-0 z-50 rounded-none border-0"
-          : "h-[calc(100dvh-5rem)] min-h-[520px] rounded-2xl shadow-sm",
+        "flex min-h-0 scroll-mt-16 flex-col overflow-hidden border border-border/80 bg-card text-card-foreground outline-none",
+        focus && !previewMode ? "fixed inset-0 z-50 rounded-none border-0" : "h-[calc(100dvh-5rem)] min-h-[520px] rounded-2xl shadow-sm",
       )}
     >
       <header className={cn("flex shrink-0 items-center gap-2 border-b border-border/70 bg-muted/30 px-2 py-1.5 sm:px-3", focus && "py-1")}>
         {focus ? (
-          <AppButton type="button" variant="ghost" size="sm" leftIcon={<ArrowLeft className="h-3.5 w-3.5" />} onClick={exitFocus} data-testid="focus-exit">
+          <AppButton
+            type="button"
+            variant="ghost"
+            size="sm"
+            leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
+            onClick={exitFocus}
+            data-testid="focus-exit"
+          >
             {t("studio.exitFocus")}
           </AppButton>
         ) : (
           backHref && (
-            <Link href={backHref} aria-label={t("studio.back")} className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+            <Link
+              href={backHref}
+              aria-label={t("studio.back")}
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+            >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </Link>
           )
         )}
         {!focus && <h2 className="min-w-0 truncate text-sm font-semibold max-sm:flex-1">{title}</h2>}
         {!focus && (
-          <span className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 sm:inline-flex" data-testid="on-device-pill">
+          <span
+            className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 sm:inline-flex"
+            data-testid="on-device-pill"
+          >
             <ShieldCheck className="h-3 w-3" aria-hidden="true" />
             {t("studio.onDevice")}
           </span>
@@ -141,7 +167,12 @@ export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, 
               </button>
             ))}
           </div>
-          <div role="tabpanel" id={`${tabsId}-panel`} aria-labelledby={`${tabsId}-${mobilePane}`} className="min-h-0 flex-1 overflow-hidden">
+          <div
+            role="tabpanel"
+            id={`${tabsId}-panel`}
+            aria-labelledby={`${tabsId}-${mobilePane}`}
+            className="min-h-0 flex-1 overflow-hidden"
+          >
             {mobilePane === "input" ? input : output}
           </div>
         </>
@@ -156,7 +187,11 @@ export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, 
         />
       )}
 
-      <footer className="flex shrink-0 items-center gap-3 border-t border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground" data-testid="status-bar" aria-live="polite">
+      <footer
+        className="flex shrink-0 items-center gap-3 border-t border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground"
+        data-testid="status-bar"
+        aria-live="polite"
+      >
         {status}
       </footer>
     </section>
@@ -173,4 +208,3 @@ export function WorkspaceShell({ slug, title, backHref, toolbar, input, output, 
   }
   return node;
 }
-

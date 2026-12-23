@@ -37,7 +37,7 @@ export function NumberField<T extends FieldValues>({
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
-        {label} {required && <span className="text-red-500 ml-1">*</span>}
+        {label} {required && <span className="ml-1 text-red-500">*</span>}
       </Label>
       <Controller
         control={control}
@@ -52,14 +52,10 @@ export function NumberField<T extends FieldValues>({
             min={min}
             max={max}
             step={step}
-            onChange={(e) =>
-              field.onChange(e.target.value === "" ? undefined : parseFloat(e.target.value))
-            }
+            onChange={(e) => field.onChange(e.target.value === "" ? undefined : parseFloat(e.target.value))}
             value={field.value ?? ""}
             autoComplete="off"
-            className={`transition-colors ${disabled ? "bg-muted/50" : ""} ${
-              error ? "border-red-500 focus:border-red-500" : ""
-            }`}
+            className={`transition-colors ${disabled ? "bg-muted/50" : ""} ${error ? "border-red-500 focus:border-red-500" : ""}`}
           />
         )}
       />

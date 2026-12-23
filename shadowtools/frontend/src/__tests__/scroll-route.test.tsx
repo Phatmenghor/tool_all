@@ -6,7 +6,10 @@ vi.mock("next/navigation", () => ({ usePathname: () => path }));
 import { ScrollToTopOnRouteChange } from "@/components/shared/common/scroll-to-top-on-route-change";
 
 describe("ScrollToTopOnRouteChange", () => {
-  beforeEach(() => { path = "/admin/tools"; window.scrollTo = vi.fn() as unknown as typeof window.scrollTo; });
+  beforeEach(() => {
+    path = "/admin/tools";
+    window.scrollTo = vi.fn() as unknown as typeof window.scrollTo;
+  });
 
   it("leaves the first load alone, then goes to the top on a new page", () => {
     const { rerender } = render(<ScrollToTopOnRouteChange />);

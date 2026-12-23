@@ -43,8 +43,18 @@ export function StackedBarChart({ data, series, height = 220, emptyText = "No da
         <svg width={width} height={height} role="img" aria-label={`Stacked bar chart, ${data.length} days`}>
           {ticks.map((t) => (
             <g key={t}>
-              <line x1={M.left} x2={width - M.right} y1={y(t)} y2={y(t)} stroke="hsl(var(--border))" strokeWidth={1} strokeDasharray={t === 0 ? undefined : "2 3"} />
-              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">{compact(t)}</text>
+              <line
+                x1={M.left}
+                x2={width - M.right}
+                y1={y(t)}
+                y2={y(t)}
+                stroke="hsl(var(--border))"
+                strokeWidth={1}
+                strokeDasharray={t === 0 ? undefined : "2 3"}
+              />
+              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">
+                {compact(t)}
+              </text>
             </g>
           ))}
           {data.map((d, i) => {
@@ -69,7 +79,9 @@ export function StackedBarChart({ data, series, height = 220, emptyText = "No da
                   );
                 })}
                 {i % labelEvery === 0 && (
-                  <text x={M.left + band * i + band / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">{shortDate(d.date)}</text>
+                  <text x={M.left + band * i + band / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+                    {shortDate(d.date)}
+                  </text>
                 )}
                 <rect
                   x={M.left + band * i}
@@ -88,7 +100,9 @@ export function StackedBarChart({ data, series, height = 220, emptyText = "No da
         </svg>
       )}
       {empty && width > 0 && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">{emptyText}</div>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
+          {emptyText}
+        </div>
       )}
       {tip && !empty && (
         <div

@@ -21,7 +21,12 @@ describe("Unit Conversion Tools classification", () => {
     expect(SLUGS).toHaveLength(28);
     expect(new Set(SLUGS).size).toBe(28);
     expect(UNIT_TOOL_SLUGS.size).toBe(28);
-    expect(Object.fromEntries(Object.entries(UNIT_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ physical: 7, engineering: 9, digital: 4, everyday: 8 });
+    expect(Object.fromEntries(Object.entries(UNIT_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      physical: 7,
+      engineering: 9,
+      digital: 4,
+      everyday: 8,
+    });
   });
 
   it("never overlaps any other suite, including the older unit-converter calculator", () => {
@@ -78,9 +83,17 @@ describe("Unit Conversion Tools result panel", () => {
 
   it("shows the converted value as a headline, readable names and the all-units table", async () => {
     report("length-distance-converter", {
-        answer: "2.54 cm", summary: "1 in = 2.54 cm", quantity: "Length", factor: "1 in = 2.54 cm", baseUnit: "metre (m)", inBaseUnit: "0.0254 metre (m)",
-        allUnits: [{ unit: "Centimetre", symbol: "cm", value: "2.54" }, { unit: "Inch", symbol: "in", value: "1" }],
-      });
+      answer: "2.54 cm",
+      summary: "1 in = 2.54 cm",
+      quantity: "Length",
+      factor: "1 in = 2.54 cm",
+      baseUnit: "metre (m)",
+      inBaseUnit: "0.0254 metre (m)",
+      allUnits: [
+        { unit: "Centimetre", symbol: "cm", value: "2.54" },
+        { unit: "Inch", symbol: "in", value: "1" },
+      ],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("2.54 cm");
     expect(screen.getByText("Base unit")).toBeTruthy();
     expect(screen.getByText("In base unit")).toBeTruthy();
@@ -90,7 +103,18 @@ describe("Unit Conversion Tools result panel", () => {
   });
 
   it("writes DPI, PPI and CSS as acronyms, and shows size tables", async () => {
-    report("resolution-dpi-ppi-converter", { answer: "91.7877987534 PPI", ppi: "91.78", dpi: "300", cssNote: "x", pixelPitchMm: "0.2767", fromStandard: "IEC binary (powers of 1,024)", allSizes: [{ system: "US", size: "9" }, { system: "EU", size: "42" }] });
+    report("resolution-dpi-ppi-converter", {
+      answer: "91.7877987534 PPI",
+      ppi: "91.78",
+      dpi: "300",
+      cssNote: "x",
+      pixelPitchMm: "0.2767",
+      fromStandard: "IEC binary (powers of 1,024)",
+      allSizes: [
+        { system: "US", size: "9" },
+        { system: "EU", size: "42" },
+      ],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("PPI");
     expect(screen.getByText("PPI")).toBeTruthy();
     expect(screen.getByText("DPI")).toBeTruthy();
@@ -107,4 +131,3 @@ describe("Unit Conversion Tools result panel", () => {
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();
   });
 });
-

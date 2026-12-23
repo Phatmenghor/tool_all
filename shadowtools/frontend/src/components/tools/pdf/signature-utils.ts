@@ -1,5 +1,8 @@
 /* Builds the signature picture used by sign-pdf: hand-drawn strokes or a typed name, in any ink colour, cropped tight. */
-export interface SigPoint { x: number; y: number }
+export interface SigPoint {
+  x: number;
+  y: number;
+}
 export type SigStroke = SigPoint[];
 
 export const INK_COLORS = ["#1d4ed8", "#111827", "#dc2626", "#16a34a", "#7c3aed", "#ea580c"];
@@ -13,7 +16,12 @@ export function drawStrokes(ctx: CanvasRenderingContext2D, strokes: SigStroke[],
   ctx.lineJoin = "round";
   for (const s of strokes) {
     if (s.length === 0) continue;
-    if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0].x - dx, s[0].y - dy, line / 2, 0, Math.PI * 2); ctx.fill(); continue; }
+    if (s.length === 1) {
+      ctx.beginPath();
+      ctx.arc(s[0].x - dx, s[0].y - dy, line / 2, 0, Math.PI * 2);
+      ctx.fill();
+      continue;
+    }
     ctx.beginPath();
     ctx.moveTo(s[0].x - dx, s[0].y - dy);
     for (const p of s.slice(1)) ctx.lineTo(p.x - dx, p.y - dy);
@@ -28,8 +36,10 @@ export async function strokesToPng(strokes: SigStroke[], color: string, line = L
   const pts = strokes.flat();
   if (pts.length === 0) return null;
   const pad = 6 + line;
-  const minX = Math.min(...pts.map((p) => p.x)) - pad, minY = Math.min(...pts.map((p) => p.y)) - pad;
-  const maxX = Math.max(...pts.map((p) => p.x)) + pad, maxY = Math.max(...pts.map((p) => p.y)) + pad;
+  const minX = Math.min(...pts.map((p) => p.x)) - pad,
+    minY = Math.min(...pts.map((p) => p.y)) - pad;
+  const maxX = Math.max(...pts.map((p) => p.x)) + pad,
+    maxY = Math.max(...pts.map((p) => p.y)) + pad;
   const c = document.createElement("canvas");
   c.width = Math.max(8, Math.ceil(maxX - minX));
   c.height = Math.max(8, Math.ceil(maxY - minY));

@@ -4,13 +4,7 @@
 import { useEffect } from "react";
 import { ErrorState } from "@/components/site/error-state";
 
-export default function AdminError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function AdminError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.warn("Admin route error:", error?.digest || error?.message);
   }, [error]);

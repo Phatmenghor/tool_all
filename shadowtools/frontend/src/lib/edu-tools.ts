@@ -5,17 +5,30 @@ export type EduGroup = "study" | "career" | "forms";
 
 export const EDU_GROUPS: Record<EduGroup, readonly string[]> = {
   study: [
-    "citation-reference-generator", "bibtex-formatter-converter", "quiz-exam-randomizer-pdf",
-    "anki-flashcard-csv-tsv-builder", "study-schedule-exam-planner", "weighted-final-grade-needed-calculator",
-    "reading-time-comprehension-planner", "word-bank-matching-worksheet-pdf",
+    "citation-reference-generator",
+    "bibtex-formatter-converter",
+    "quiz-exam-randomizer-pdf",
+    "anki-flashcard-csv-tsv-builder",
+    "study-schedule-exam-planner",
+    "weighted-final-grade-needed-calculator",
+    "reading-time-comprehension-planner",
+    "word-bank-matching-worksheet-pdf",
   ],
   career: [
-    "ats-resume-cv-pdf-builder", "cover-letter-generator", "work-experience-tenure-calculator",
-    "job-application-tracker-csv-builder", "star-interview-answer-builder", "salary-negotiation-counter-offer-calculator",
+    "ats-resume-cv-pdf-builder",
+    "cover-letter-generator",
+    "work-experience-tenure-calculator",
+    "job-application-tracker-csv-builder",
+    "star-interview-answer-builder",
+    "salary-negotiation-counter-offer-calculator",
   ],
   forms: [
-    "printable-survey-questionnaire-pdf", "html-feedback-form-generator", "certificate-of-completion-pdf-maker",
-    "rubric-grading-sheet-generator", "lesson-plan-template-pdf-generator", "attendance-sheet-printable-pdf",
+    "printable-survey-questionnaire-pdf",
+    "html-feedback-form-generator",
+    "certificate-of-completion-pdf-maker",
+    "rubric-grading-sheet-generator",
+    "lesson-plan-template-pdf-generator",
+    "attendance-sheet-printable-pdf",
   ],
 };
 

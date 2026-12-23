@@ -123,10 +123,14 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const sawLoading = useRef(false);
   useEffect(() => {
     if (!ready || o.items === undefined) return;
-    if (o.loading) { sawLoading.current = true; return; }
+    if (o.loading) {
+      sawLoading.current = true;
+      return;
+    }
     if (!sawLoading.current) return;
     const { action, id } = uiState.ui;
-    if ((action === "edit" || action === "view" || action === "resetPassword") && (!id || !o.items.some((i) => i.id === id))) uiState.closeUi();
+    if ((action === "edit" || action === "view" || action === "resetPassword") && (!id || !o.items.some((i) => i.id === id)))
+      uiState.closeUi();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, o.loading, o.items, uiState.ui]);
 
@@ -134,9 +138,9 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const modal = {
     isOpen: action === "create" || action === "edit",
     mode: action === "edit" ? ModalMode.UPDATE_MODE : ModalMode.CREATE_MODE,
-    id: action === "edit" ? id ?? "" : "",
+    id: action === "edit" ? (id ?? "") : "",
   };
-  const detail = { isOpen: action === "view", id: action === "view" ? id ?? "" : "" };
+  const detail = { isOpen: action === "view", id: action === "view" ? (id ?? "") : "" };
 
   const handlers = useMemo(
     () => ({
@@ -151,7 +155,7 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
       closeDelete: () => setDel({ isOpen: false, item: null }),
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [uiState.setUi, uiState.closeUi]
+    [uiState.setUi, uiState.closeUi],
   );
 
   const handlePageChange = (page: number) => {
@@ -188,8 +192,20 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   };
 
   return {
-    modal, detail, del, isDeleting, handlers, confirmDelete, handlePageChange,
-    ui: uiState.ui, headerProps, sortProps, sort: uiState.sort,
-    reload: () => { forceRef.current = true; setReloadTick((n) => n + 1); },
+    modal,
+    detail,
+    del,
+    isDeleting,
+    handlers,
+    confirmDelete,
+    handlePageChange,
+    ui: uiState.ui,
+    headerProps,
+    sortProps,
+    sort: uiState.sort,
+    reload: () => {
+      forceRef.current = true;
+      setReloadTick((n) => n + 1);
+    },
   };
 }

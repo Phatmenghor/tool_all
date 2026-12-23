@@ -55,7 +55,6 @@ export default function RegisterPage() {
         </p>
       }
     >
-      
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
         <TextField
           name="fullName"

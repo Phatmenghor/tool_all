@@ -66,7 +66,11 @@ export function encodePng(width: number, height: number, rgba: Uint8Array | Uint
   return out;
 }
 
-export const hexRgb = (h: string): [number, number, number] => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+export const hexRgb = (h: string): [number, number, number] => [
+  parseInt(h.slice(1, 3), 16),
+  parseInt(h.slice(3, 5), 16),
+  parseInt(h.slice(5, 7), 16),
+];
 
 /** A black-and-white module matrix drawn at `scale` pixels per module with a `border` of light modules. */
 export function matrixPng(matrix: boolean[][], scale: number, border: number, dark = "#000000", light = "#ffffff"): Uint8Array {

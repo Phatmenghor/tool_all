@@ -5,18 +5,30 @@ export type CookGroup = "recipe" | "baking" | "kitchen";
 
 export const COOK_GROUPS: Record<CookGroup, readonly string[]> = {
   recipe: [
-    "recipe-serving-scaler", "ingredient-substitution-finder", "recipe-cost-per-serving-calculator",
-    "food-nutrition-macro-per-serving-calculator", "pasta-rice-dry-to-cooked-calculator", "cocktail-batch-party-scaler",
+    "recipe-serving-scaler",
+    "ingredient-substitution-finder",
+    "recipe-cost-per-serving-calculator",
+    "food-nutrition-macro-per-serving-calculator",
+    "pasta-rice-dry-to-cooked-calculator",
+    "cocktail-batch-party-scaler",
     "meal-prep-grocery-list-aggregator",
   ],
   baking: [
-    "bakers-percentage-dough-calculator", "baking-pan-size-converter", "sourdough-hydration-levain-calculator",
-    "pizza-dough-ball-calculator", "oven-convection-air-fryer-converter", "yeast-fresh-active-instant-converter",
-    "butter-oil-cup-stick-gram-converter", "sugar-sweetener-conversion-calculator",
+    "bakers-percentage-dough-calculator",
+    "baking-pan-size-converter",
+    "sourdough-hydration-levain-calculator",
+    "pizza-dough-ball-calculator",
+    "oven-convection-air-fryer-converter",
+    "yeast-fresh-active-instant-converter",
+    "butter-oil-cup-stick-gram-converter",
+    "sugar-sweetener-conversion-calculator",
   ],
   kitchen: [
-    "coffee-brew-ratio-calculator", "meat-roast-cooking-time-calculator", "brine-cure-salt-ratio-calculator",
-    "pressure-cooker-slow-cooker-converter", "freezing-thawing-time-calculator",
+    "coffee-brew-ratio-calculator",
+    "meat-roast-cooking-time-calculator",
+    "brine-cure-salt-ratio-calculator",
+    "pressure-cooker-slow-cooker-converter",
+    "freezing-thawing-time-calculator",
   ],
 };
 

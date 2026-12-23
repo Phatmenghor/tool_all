@@ -19,7 +19,12 @@ describe("Calculator Tools classification", () => {
     expect(SLUGS).toHaveLength(28);
     expect(new Set(SLUGS).size).toBe(28);
     expect(CALC_TOOL_SLUGS.size).toBe(28);
-    expect(Object.fromEntries(Object.entries(CALC_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ math: 6, money: 10, date: 4, health: 8 });
+    expect(Object.fromEntries(Object.entries(CALC_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      math: 6,
+      money: 10,
+      date: 4,
+      health: 8,
+    });
   });
 
   it("never overlaps PDF, Image, Developer, Text, File, Office, Data or QR tools", () => {
@@ -69,8 +74,16 @@ describe("Calculator Tools result panel", () => {
 
   it("shows the answer as a headline, readable names, Yes/No and a schedule table", async () => {
     report("loan-emi-calculator", {
-        answer: "15", expression: "(12+8)*3/4", isPrime: true, roiPercent: 50, kwhPerDay: 3, co2Kg: 55.4,
-        schedule: [{ year: 1, startBalance: "1000.00", endBalance: "500.00" }, { year: 2, startBalance: "500.00", endBalance: "0.00" }],
+      answer: "15",
+      expression: "(12+8)*3/4",
+      isPrime: true,
+      roiPercent: 50,
+      kwhPerDay: 3,
+      co2Kg: 55.4,
+      schedule: [
+        { year: 1, startBalance: "1000.00", endBalance: "500.00" },
+        { year: 2, startBalance: "500.00", endBalance: "0.00" },
+      ],
     });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("15");
     expect(screen.getByText("Is prime")).toBeTruthy();
@@ -90,4 +103,3 @@ describe("Calculator Tools result panel", () => {
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();
   });
 });
-

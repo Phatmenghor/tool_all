@@ -1,28 +1,13 @@
 /* All 22 QR & Barcode Tools (100% browser-side, port of qr_common/qr_generate/barcode_generate/qr_scan/qr_sheets). */
 import { PDFDocument, StandardFonts, rgb as pdfRgb } from "@cantoo/pdf-lib";
-import {
-  BarcodeFormat,
-  BinaryBitmap,
-  DecodeHintType,
-  HybridBinarizer,
-  MultiFormatReader,
-  RGBLuminanceSource,
-} from "@zxing/library";
+import { BarcodeFormat, BinaryBitmap, DecodeHintType, HybridBinarizer, MultiFormatReader, RGBLuminanceSource } from "@zxing/library";
 import JsBarcode from "jsbarcode";
 import jsQR from "jsqr";
 import JSZip from "jszip";
 import qrcode from "qrcode-generator";
 import catalog from "../specs/qr-barcode-tools.json";
 import { addDays, iso, parseIsoDate } from "../shared/dates";
-import {
-  decodeImage,
-  encodeImage,
-  fillRect,
-  makeRgbaImage,
-  resizeBilinear,
-  tryCanvas2d,
-  type RgbaImage,
-} from "../shared/img-canvas";
+import { decodeImage, encodeImage, fillRect, makeRgbaImage, resizeBilinear, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
 import { pyFixed } from "../shared/py";
 import { FileOut, TextOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
@@ -42,7 +27,10 @@ function rejectFiles(files: File[]) {
 }
 
 function asciiStem(name: string, fallback = "item"): string {
-  const stem = (name.split(/[/\\]/).pop() ?? fallback).replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g, "");
+  const stem = (name.split(/[/\\]/).pop() ?? fallback)
+    .replace(/\.[^.]+$/, "")
+    .replace(/[^A-Za-z0-9._-]+/g, "_")
+    .replace(/^_+|_+$/g, "");
   return (stem || fallback).slice(0, 60);
 }
 
@@ -52,15 +40,26 @@ function asciiName(name: string, fallback = "image"): string {
 }
 
 function cleanLine(s: unknown, label = "value", maxLen = 500, required = false): string {
-  const out = String(s ?? "").normalize("NFC").replace(/[\r\n\u2028\u2029]+/g, " ").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim();
+  const out = String(s ?? "")
+    .normalize("NFC")
+    .replace(/[\r\n\u2028\u2029]+/g, " ")
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
+    .trim();
   if (required && !out) throw xErr("MISSING_OPTION", `Please fill in ${label}.`);
-  if (out.length > maxLen) throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
+  if (out.length > maxLen)
+    throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
   return out;
 }
 
 function cleanBlock(s: unknown, label = "text", maxLen = 1000): string {
-  const out = String(s ?? "").normalize("NFC").replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").trim();
-  if (out.length > maxLen) throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
+  const out = String(s ?? "")
+    .normalize("NFC")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
+    .trim();
+  if (out.length > maxLen)
+    throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
   return out;
 }
 
@@ -83,29 +82,40 @@ function lum(h: string): number {
 }
 
 function checkColors(dark: string, light: string): string | null {
-  const la = lum(dark), lb = lum(light);
+  const la = lum(dark),
+    lb = lum(light);
   const ratio = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-  if (ratio < 2.5) throw xErr("LOW_CONTRAST", "The two colours are too close, so the code could not be scanned. Use a dark colour on a light background.");
+  if (ratio < 2.5)
+    throw xErr("LOW_CONTRAST", "The two colours are too close, so the code could not be scanned. Use a dark colour on a light background.");
   if (la > lb) return "The code is lighter than its background (inverted). Many scanners cannot read inverted codes.";
   return null;
 }
 
 function linesIn(p: Record<string, unknown>, name: string, label: string, maxItems = MAX_BATCH, maxLine = MAX_LINE): string[] {
   const raw = String(p[name] ?? "");
-  const out = raw.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n").map((ln) => cleanLine(ln, label, maxLine)).filter(Boolean);
+  const out = raw
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .split("\n")
+    .map((ln) => cleanLine(ln, label, maxLine))
+    .filter(Boolean);
   if (!out.length) throw xErr("MISSING_OPTION", `Please enter at least one ${label}, one per line.`);
-  if (out.length > maxItems) throw xErr("TOO_MANY_ITEMS", `You entered ${out.length} lines. The limit is ${maxItems} per batch. Split the list and run it again.`);
+  if (out.length > maxItems)
+    throw xErr("TOO_MANY_ITEMS", `You entered ${out.length} lines. The limit is ${maxItems} per batch. Split the list and run it again.`);
   return out;
 }
 
 const escWifi = (s: string) => s.replace(/([\\;,:"])/g, "\\$1");
-const escVcard = (s: string) => s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\n/g, "\\n");
+const escVcard = (s: string) =>
+  s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r\n/g, "\n").replace(/\r/g, "\n").replace(/\n/g, "\\n");
 const escIcal = escVcard;
 
 function foldIcal(line: string): string {
   if (enc.encode(line).length <= 75) return line;
   const parts: string[] = [];
-  let cur = "", curLen = 0, limit = 75;
+  let cur = "",
+    curLen = 0,
+    limit = 75;
   for (const ch of line) {
     const n = enc.encode(ch).length;
     if (curLen + n > limit) {
@@ -175,7 +185,10 @@ function makeQr(text: string, ec: "L" | "M" | "Q" | "H" = "M"): QrMatrix {
     }
     return { version: Math.round((n - 17) / 4), n, matrix };
   } catch {
-    throw xErr("INPUT_TOO_LARGE", "This text is too long for a QR code at this error-correction level. Shorten it or choose a lower level.");
+    throw xErr(
+      "INPUT_TOO_LARGE",
+      "This text is too long for a QR code at this error-correction level. Shorten it or choose a lower level.",
+    );
   }
 }
 
@@ -220,7 +233,7 @@ async function qrResult(
   suffix: string,
   meta: Record<string, unknown> = {},
 ): Promise<FileOut | TextOut> {
-  const ec = (String(p.errorCorrection ?? "M") as "L" | "M" | "Q" | "H");
+  const ec = String(p.errorCorrection ?? "M") as "L" | "M" | "Q" | "H";
   const kind = p.format === "svg" ? "svg" : "png";
   const scale = Math.floor(Number(p.scale ?? 8));
   const border = Math.floor(Number(p.border ?? 4));
@@ -298,7 +311,8 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
       }
       return s;
     }
-    if (!/^\d+$/.test(s)) throw xErr("INVALID_BARCODE", `${k.toUpperCase()} codes contain digits only (0-9). Spaces and hyphens are ignored.`);
+    if (!/^\d+$/.test(s))
+      throw xErr("INVALID_BARCODE", `${k.toUpperCase()} codes contain digits only (0-9). Spaces and hyphens are ignored.`);
     return s;
   };
 
@@ -306,7 +320,10 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const n = kind === "ean8" ? 8 : kind === "upca" ? 12 : 13;
     const s = normDigits(kind);
     if (s.length !== n - 1 && s.length !== n) {
-      throw xErr("INVALID_BARCODE", `${kind.toUpperCase()} needs ${n - 1} digits (the check digit is added for you) or all ${n} digits. You entered ${s.length}.`);
+      throw xErr(
+        "INVALID_BARCODE",
+        `${kind.toUpperCase()} needs ${n - 1} digits (the check digit is added for you) or all ${n} digits. You entered ${s.length}.`,
+      );
     }
     if (kind === "isbn13" && !s.startsWith("978") && !s.startsWith("979")) {
       throw xErr("INVALID_BARCODE", "An ISBN-13 starts with 978 or 979.");
@@ -315,7 +332,10 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const check = String(eanCheck(body));
     const computed = s.length === n - 1;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr("INVALID_CHECKSUM", `The check digit is wrong: ${s} ends in ${s[s.length - 1]} but should end in ${check}. Remove the last digit to have it added for you.`);
+      throw xErr(
+        "INVALID_CHECKSUM",
+        `The check digit is wrong: ${s} ends in ${s[s.length - 1]} but should end in ${check}. Remove the last digit to have it added for you.`,
+      );
     }
     const full = body + check;
     const fmt = kind === "ean8" ? "EAN8" : kind === "upca" ? "UPC" : "EAN13";
@@ -327,7 +347,10 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const check = isbn10Check(body);
     const computed = s.length === 9;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr("INVALID_CHECKSUM", `The ISBN-10 check digit is wrong: it should be ${check}. Remove the last character to have it added for you.`);
+      throw xErr(
+        "INVALID_CHECKSUM",
+        `The ISBN-10 check digit is wrong: it should be ${check}. Remove the last character to have it added for you.`,
+      );
     }
     const isbn13Body = "978" + body;
     const c13 = String(eanCheck(isbn13Body));
@@ -368,7 +391,10 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
   }
   // code128
   if (/[^\x00-\x7f]/.test(raw)) {
-    throw xErr("INVALID_BARCODE", "Code 128 can hold standard keyboard characters (ASCII) only. Khmer and accented letters need a QR code instead.");
+    throw xErr(
+      "INVALID_BARCODE",
+      "Code 128 can hold standard keyboard characters (ASCII) only. Khmer and accented letters need a QR code instead.",
+    );
   }
   if ([...raw].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127)) {
     throw xErr("INVALID_BARCODE", "Code 128 text cannot contain control characters or line breaks.");
@@ -395,7 +421,12 @@ function bitRuns(bits: string): Array<[number, number]> {
 
 const xmlEsc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-async function barcodeFile(code: BarcodeModel, p: Record<string, unknown>, fmtOverride?: string, nameOverride?: string): Promise<FileOut | TextOut> {
+async function barcodeFile(
+  code: BarcodeModel,
+  p: Record<string, unknown>,
+  fmtOverride?: string,
+  nameOverride?: string,
+): Promise<FileOut | TextOut> {
   const fmt = fmtOverride ?? (p.format === "svg" ? "svg" : "png");
   const dark = hexColor(p, "dark", "#000000");
   const light = hexColor(p, "light", "#ffffff");
@@ -458,10 +489,13 @@ function classifyScanned(text: string): Record<string, unknown> {
   const low = t.toLowerCase();
   if (low.startsWith("wifi:")) {
     const fields: Record<string, string> = {};
-    let cur = "", esc = false;
+    let cur = "",
+      esc = false;
     for (const ch of t.slice(5)) {
-      if (esc) { cur += ch; esc = false; }
-      else if (ch === "\\") esc = true;
+      if (esc) {
+        cur += ch;
+        esc = false;
+      } else if (ch === "\\") esc = true;
       else if (ch === ";") {
         const i = cur.indexOf(":");
         if (i !== -1) fields[cur.slice(0, i)] = cur.slice(i + 1);
@@ -497,15 +531,24 @@ function classifyScanned(text: string): Record<string, unknown> {
 
 function zxingFormatName(fmt: BarcodeFormat): string {
   switch (fmt) {
-    case BarcodeFormat.QR_CODE: return "QRCode";
-    case BarcodeFormat.EAN_13: return "EAN13";
-    case BarcodeFormat.EAN_8: return "EAN8";
-    case BarcodeFormat.UPC_A: return "UPCA";
-    case BarcodeFormat.UPC_E: return "UPCE";
-    case BarcodeFormat.ITF: return "ITF";
-    case BarcodeFormat.CODE_128: return "Code128";
-    case BarcodeFormat.CODE_39: return "Code39";
-    default: return BarcodeFormat[fmt] ?? "Unknown";
+    case BarcodeFormat.QR_CODE:
+      return "QRCode";
+    case BarcodeFormat.EAN_13:
+      return "EAN13";
+    case BarcodeFormat.EAN_8:
+      return "EAN8";
+    case BarcodeFormat.UPC_A:
+      return "UPCA";
+    case BarcodeFormat.UPC_E:
+      return "UPCE";
+    case BarcodeFormat.ITF:
+      return "ITF";
+    case BarcodeFormat.CODE_128:
+      return "Code128";
+    case BarcodeFormat.CODE_39:
+      return "Code39";
+    default:
+      return BarcodeFormat[fmt] ?? "Unknown";
   }
 }
 
@@ -536,8 +579,13 @@ function decodeRgbaZxing(img: RgbaImage, qr: boolean, barcodes: boolean, hard = 
 
   const hints = new Map<DecodeHintType, unknown>();
   const formats: BarcodeFormat[] = [
-    BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A, BarcodeFormat.UPC_E,
-    BarcodeFormat.ITF, BarcodeFormat.CODE_128, BarcodeFormat.CODE_39,
+    BarcodeFormat.EAN_13,
+    BarcodeFormat.EAN_8,
+    BarcodeFormat.UPC_A,
+    BarcodeFormat.UPC_E,
+    BarcodeFormat.ITF,
+    BarcodeFormat.CODE_128,
+    BarcodeFormat.CODE_39,
   ];
   hints.set(DecodeHintType.POSSIBLE_FORMATS, formats);
   if (hard) hints.set(DecodeHintType.TRY_HARDER, true);
@@ -678,7 +726,16 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const subject = cleanLine(p.subject, "the subject", 200);
     const body = cleanBlock(p.body, "the message", 800);
     const cc = emailAddr(p.cc, "the Cc address", false);
-    const query = ([["cc", cc], ["subject", subject], ["body", body]] as const).filter(([, v]) => v).map(([k, v]) => `${k}=${pyQuote(v)}`).join("&");
+    const query = (
+      [
+        ["cc", cc],
+        ["subject", subject],
+        ["body", body],
+      ] as const
+    )
+      .filter(([, v]) => v)
+      .map(([k, v]) => `${k}=${pyQuote(v)}`)
+      .join("&");
     return qrResult(`mailto:${to}${query ? `?${query}` : ""}`, p, "email-qr", { to });
   },
 
@@ -698,7 +755,9 @@ export const QR_ENGINES = xkitEngine(catalog, {
   "geo-location-qr-generator": async (p, files) => {
     rejectFiles(files);
     const parseC = (name: string, lo: number, hi: number, label: string) => {
-      const raw = String(p[name] ?? "").trim().replace(",", ".");
+      const raw = String(p[name] ?? "")
+        .trim()
+        .replace(",", ".");
       if (!raw) throw xErr("INVALID_COORDINATES", `Please enter the ${label}.`);
       const v = Number(raw);
       if (!Number.isFinite(v) || v < lo || v > hi) {
@@ -732,7 +791,9 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const ymdStr = (d: { y: number; m: number; d: number }) =>
       `${String(d.y).padStart(4, "0")}${String(d.m).padStart(2, "0")}${String(d.d).padStart(2, "0")}`;
 
-    let start = "", end = "", stamp = "";
+    let start = "",
+      end = "",
+      stamp = "";
     if (allDay) {
       if (iso(ed) < iso(sd)) throw xErr("INVALID_DATE", "The end date cannot be before the start date.");
       start = `DTSTART;VALUE=DATE:${ymdStr(sd)}`;
@@ -741,11 +802,15 @@ export const QR_ENGINES = xkitEngine(catalog, {
     } else {
       const parseTm = (s: string, label: string) => {
         const m = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec((s || "00:00").trim());
-        if (!m || Number(m[1]) > 23 || Number(m[2]) > 59) throw xErr("INVALID_DATE", `Please enter the ${label} as HH:MM, for example 14:30.`);
+        if (!m || Number(m[1]) > 23 || Number(m[2]) > 59)
+          throw xErr("INVALID_DATE", `Please enter the ${label} as HH:MM, for example 14:30.`);
         return [Number(m[1]), Number(m[2])] as const;
       };
       const [sh, sm] = parseTm(String(p.startTime ?? ""), "start time");
-      const [eh, em] = parseTm(String(p.endTime ?? "").trim() || `${String(sh).padStart(2, "0")}:${String(sm).padStart(2, "0")}`, "end time");
+      const [eh, em] = parseTm(
+        String(p.endTime ?? "").trim() || `${String(sh).padStart(2, "0")}:${String(sm).padStart(2, "0")}`,
+        "end time",
+      );
       const sIso = `${iso(sd)}T${String(sh).padStart(2, "0")}${String(sm).padStart(2, "0")}00`;
       const eIso = `${iso(ed)}T${String(eh).padStart(2, "0")}${String(em).padStart(2, "0")}00`;
       if (eIso < sIso) throw xErr("INVALID_DATE", "The event cannot end before it starts.");
@@ -755,8 +820,22 @@ export const QR_ENGINES = xkitEngine(catalog, {
       stamp = `${ymdStr(sd)}T${String(sh).padStart(2, "0")}${String(sm).padStart(2, "0")}00Z`;
     }
     const sha1Bytes = new Uint8Array(await crypto.subtle.digest("SHA-1", enc.encode(`${title}|${start}|${location}`)));
-    const uid = Array.from(sha1Bytes).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 24) + "@shadowtools";
-    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ShadowTools//QR//EN", "BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${stamp}`, start, end, `SUMMARY:${escIcal(title)}`];
+    const uid =
+      Array.from(sha1Bytes)
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("")
+        .slice(0, 24) + "@shadowtools";
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//ShadowTools//QR//EN",
+      "BEGIN:VEVENT",
+      `UID:${uid}`,
+      `DTSTAMP:${stamp}`,
+      start,
+      end,
+      `SUMMARY:${escIcal(title)}`,
+    ];
     if (location) lines.push(`LOCATION:${escIcal(location)}`);
     if (desc) lines.push(`DESCRIPTION:${escIcal(desc)}`);
     lines.push("END:VEVENT", "END:VCALENDAR");
@@ -809,7 +888,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
       for (let y = 0; y < qr.n; y++) {
         for (let x = 0; x < qr.n; x++) {
           if (!qr.matrix[y][x] || isFinder(x, y)) continue;
-          const x0 = off + x * scale, y0 = off + y * scale;
+          const x0 = off + x * scale,
+            y0 = off + y * scale;
           if (shape === "dots") {
             c2d.ctx.beginPath();
             c2d.ctx.arc(x0 + scale / 2, y0 + scale / 2, scale * 0.42, 0, Math.PI * 2);
@@ -819,8 +899,13 @@ export const QR_ENGINES = xkitEngine(catalog, {
           }
         }
       }
-      for (const [ex, ey] of [[0, 0], [qr.n - 7, 0], [0, qr.n - 7]]) {
-        const x0 = off + ex * scale, y0 = off + ey * scale;
+      for (const [ex, ey] of [
+        [0, 0],
+        [qr.n - 7, 0],
+        [0, qr.n - 7],
+      ]) {
+        const x0 = off + ex * scale,
+          y0 = off + ey * scale;
         c2d.ctx.fillStyle = grad;
         c2d.ctx.fillRect(x0, y0, 7 * scale, 7 * scale);
         c2d.ctx.fillStyle = light;
@@ -839,7 +924,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
           255,
         ];
         for (let x = 0; x < qr.n; x++) {
-          if (qr.matrix[y][x]) fillRect(img, (border + x) * scale, (border + y) * scale, (border + x + 1) * scale, (border + y + 1) * scale, col);
+          if (qr.matrix[y][x])
+            fillRect(img, (border + x) * scale, (border + y) * scale, (border + x + 1) * scale, (border + y + 1) * scale, col);
         }
       }
     }
@@ -853,7 +939,11 @@ export const QR_ENGINES = xkitEngine(catalog, {
       shape,
       hasLogo: Boolean(logo),
       scansBack: verified,
-      ...(!verified ? { note: "This design could not be read back by our scanner. Try square dots, a smaller logo, a larger size or stronger error correction before printing." } : {}),
+      ...(!verified
+        ? {
+            note: "This design could not be read back by our scanner. Try square dots, a smaller logo, a larger size or stronger error correction before printing.",
+          }
+        : {}),
     });
   },
 
@@ -885,13 +975,17 @@ export const QR_ENGINES = xkitEngine(catalog, {
         name = `${prefix}-${String(i + 1).padStart(3, "0")}-${asciiStem(text.slice(0, 30), "item")}-${idx++}.${kind}`;
       }
       used.add(name.toLowerCase());
-      const data = kind === "svg" ? enc.encode(qrSvg(qr.matrix, scale, border, dark, light)) : await qrPng(qr.matrix, scale, border, dark, light);
+      const data =
+        kind === "svg" ? enc.encode(qrSvg(qr.matrix, scale, border, dark, light)) : await qrPng(qr.matrix, scale, border, dark, light);
       zip.file(name, data);
       rows.push([String(i + 1), name, text]);
     }
     zip.file("list.csv", "\ufeff" + rows.map(csvRow).join("\r\n") + "\r\n");
     const zipBytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
-    return new FileOut(new Blob([zipBytes as BlobPart], { type: "application/zip" }), "qr-codes.zip", { files: items.length, format: kind });
+    return new FileOut(new Blob([zipBytes as BlobPart], { type: "application/zip" }), "qr-codes.zip", {
+      files: items.length,
+      format: kind,
+    });
   },
 
   "barcode-generator": async (p, files) => {
@@ -934,7 +1028,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
         code = buildCode(kind, raw);
         res = await barcodeFile(code, p, fmt, "x");
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INVALID_BARCODE"), `Line ${i + 1} (${raw.slice(0, 30)}): ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INVALID_BARCODE"),
+          `Line ${i + 1} (${raw.slice(0, 30)}): ${(e as Error).message}`,
+        );
       }
       let name = `${prefix}-${String(i + 1).padStart(3, "0")}-${asciiStem(code.text.slice(0, 30), "code")}.${fmt}`;
       let idx = 2;
@@ -948,7 +1045,11 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     zip.file("list.csv", "\ufeff" + rows.map(csvRow).join("\r\n") + "\r\n");
     const zipBytes = await zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
-    return new FileOut(new Blob([zipBytes as BlobPart], { type: "application/zip" }), "barcodes.zip", { files: items.length, type: kind, format: fmt });
+    return new FileOut(new Blob([zipBytes as BlobPart], { type: "application/zip" }), "barcodes.zip", {
+      files: items.length,
+      type: kind,
+      format: fmt,
+    });
   },
 
   "qr-code-scanner": async (p, files) => {
@@ -966,7 +1067,9 @@ export const QR_ENGINES = xkitEngine(catalog, {
       totalCodes: total,
       images: files.length,
       files: report,
-      ...(total === 0 ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." } : {}),
+      ...(total === 0
+        ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." }
+        : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "qr-scan.json", "application/json", { codes: total, images: files.length });
   },
@@ -987,7 +1090,9 @@ export const QR_ENGINES = xkitEngine(catalog, {
       totalCodes: total,
       images: files.length,
       files: report,
-      ...(total === 0 ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." } : {}),
+      ...(total === 0
+        ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." }
+        : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "barcode-scan.json", "application/json", { codes: total, images: files.length });
   },
@@ -1016,7 +1121,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
     for (let pno = 1; pno <= Math.min(totalPages, limit); pno++) {
       const page = await pdfDoc.getPage(pno);
       const vp1 = page.getViewport({ scale: 1 });
-      const wIn = vp1.width / 72, hIn = vp1.height / 72;
+      const wIn = vp1.width / 72,
+        hIn = vp1.height / 72;
       let useDpi = dpi;
       while (wIn * hIn * useDpi * useDpi > 30_000_000 && useDpi > 36) useDpi = Math.floor(useDpi * 0.8);
       const vp = page.getViewport({ scale: useDpi / 72 });
@@ -1036,7 +1142,9 @@ export const QR_ENGINES = xkitEngine(catalog, {
       totalCodes: total,
       pages: p.onlyPagesWithCodes !== false ? report.filter((r) => Number(r.count) > 0) : report,
       ...(totalPages > limit
-        ? { note: `Only the first ${limit} of ${totalPages} pages were scanned. Raise the page limit (up to ${MAX_SCAN_PAGES}) or split the PDF.` }
+        ? {
+            note: `Only the first ${limit} of ${totalPages} pages were scanned. Raise the page limit (up to ${MAX_SCAN_PAGES}) or split the PDF.`,
+          }
         : total === 0
           ? { note: "No code was found on the scanned pages." }
           : {}),
@@ -1077,7 +1185,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
         if (!k) throw xErr("INVALID_BARCODE", "The length does not match EAN-8, UPC-A, EAN-13, ISBN-10 or ISBN-13.");
         const bodyLen = ({ ean13: 12, ean8: 7, upca: 11, isbn13: 12, isbn10: 9 } as Record<string, number>)[k];
         if (mode === "calculate" && s.length !== bodyLen) throw xErr("INVALID_BARCODE", `Enter ${bodyLen} digits without the check digit.`);
-        if (mode === "validate" && s.length !== bodyLen + 1) throw xErr("INVALID_BARCODE", `A ${k.toUpperCase()} code has ${bodyLen + 1} characters.`);
+        if (mode === "validate" && s.length !== bodyLen + 1)
+          throw xErr("INVALID_BARCODE", `A ${k.toUpperCase()} code has ${bodyLen + 1} characters.`);
         const code = buildCode(k, s);
         row.type = k;
         row.valid = true;
@@ -1124,12 +1233,18 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr("TOO_MANY_ITEMS", `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`);
+      throw xErr(
+        "TOO_MANY_ITEMS",
+        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
+      );
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr("TOO_MANY_PAGES", `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`);
+      throw xErr(
+        "TOO_MANY_PAGES",
+        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
+      );
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");
@@ -1148,7 +1263,14 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const x = lay.margin + col * (lay.lw + lay.gap);
       const y = lay.ph - lay.margin - (r + 1) * lay.lh - r * lay.gap;
       if (lay.border) {
-        page.drawRectangle({ x: x * MM_TO_PT, y: y * MM_TO_PT, width: lay.lw * MM_TO_PT, height: lay.lh * MM_TO_PT, borderColor: pdfRgb(0.75, 0.75, 0.75), borderWidth: 0.3 });
+        page.drawRectangle({
+          x: x * MM_TO_PT,
+          y: y * MM_TO_PT,
+          width: lay.lw * MM_TO_PT,
+          height: lay.lh * MM_TO_PT,
+          borderColor: pdfRgb(0.75, 0.75, 0.75),
+          borderWidth: 0.3,
+        });
       }
       const { matrix, n } = cache.get(text)!;
       const capH = lay.caption ? 4.0 : 0.0;
@@ -1192,7 +1314,11 @@ export const QR_ENGINES = xkitEngine(catalog, {
       pageSize: lay.page,
       labelSizeMm: `${pyFixed(lay.lw, 0)} x ${pyFixed(lay.lh, 0)}`,
       distinctCodes: items.length,
-      ...(skippedCaps ? { note: `${skippedCaps} caption(s) were left out because they use letters the printed font cannot show. The codes themselves are complete.` } : {}),
+      ...(skippedCaps
+        ? {
+            note: `${skippedCaps} caption(s) were left out because they use letters the printed font cannot show. The codes themselves are complete.`,
+          }
+        : {}),
     });
   },
 
@@ -1206,17 +1332,26 @@ export const QR_ENGINES = xkitEngine(catalog, {
       try {
         codes.set(items[i], buildCode(kind, items[i]));
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INVALID_BARCODE"), `Line ${i + 1} (${items[i].slice(0, 30)}): ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INVALID_BARCODE"),
+          `Line ${i + 1} (${items[i].slice(0, 30)}): ${(e as Error).message}`,
+        );
       }
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr("TOO_MANY_ITEMS", `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`);
+      throw xErr(
+        "TOO_MANY_ITEMS",
+        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
+      );
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr("TOO_MANY_PAGES", `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`);
+      throw xErr(
+        "TOO_MANY_PAGES",
+        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
+      );
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");
@@ -1234,7 +1369,14 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const x = lay.margin + col * (lay.lw + lay.gap);
       const y = lay.ph - lay.margin - (r + 1) * lay.lh - r * lay.gap;
       if (lay.border) {
-        page.drawRectangle({ x: x * MM_TO_PT, y: y * MM_TO_PT, width: lay.lw * MM_TO_PT, height: lay.lh * MM_TO_PT, borderColor: pdfRgb(0.75, 0.75, 0.75), borderWidth: 0.3 });
+        page.drawRectangle({
+          x: x * MM_TO_PT,
+          y: y * MM_TO_PT,
+          width: lay.lw * MM_TO_PT,
+          height: lay.lh * MM_TO_PT,
+          borderColor: pdfRgb(0.75, 0.75, 0.75),
+          borderWidth: 0.3,
+        });
       }
       const code = codes.get(text)!;
       const quiet = 10;
@@ -1244,7 +1386,13 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const ox = x + 1 + quiet * u;
       const oy = y + capH + (lay.lh - capH - barH) / 2;
       for (const [start, ln] of bitRuns(code.bits)) {
-        page.drawRectangle({ x: (ox + start * u) * MM_TO_PT, y: oy * MM_TO_PT, width: ln * u * MM_TO_PT + 0.03, height: barH * MM_TO_PT, color: pdfRgb(0, 0, 0) });
+        page.drawRectangle({
+          x: (ox + start * u) * MM_TO_PT,
+          y: oy * MM_TO_PT,
+          width: ln * u * MM_TO_PT + 0.03,
+          height: barH * MM_TO_PT,
+          color: pdfRgb(0, 0, 0),
+        });
       }
       if (lay.caption) {
         const sz = Math.min(9, Math.max(5, lay.lw / 9));

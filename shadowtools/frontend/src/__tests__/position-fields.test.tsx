@@ -5,7 +5,12 @@ import { PositionFields } from "@/components/tools/pdf/position-fields";
 
 function Host() {
   const [o, setO] = useState({ x: 5, y: 0 });
-  return (<><PositionFields x={o.x} y={o.y} onChange={setO} /><button onClick={() => setO({ x: 12, y: -3 })}>drag</button></>);
+  return (
+    <>
+      <PositionFields x={o.x} y={o.y} onChange={setO} />
+      <button onClick={() => setO({ x: 12, y: -3 })}>drag</button>
+    </>
+  );
 }
 
 describe("PositionFields", () => {

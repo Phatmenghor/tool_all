@@ -12,7 +12,7 @@ describe("AppModal", () => {
         <AppModalHeader title="Hello" description="desc" />
         <AppModalBody>body</AppModalBody>
         <AppModalFooter>foot</AppModalFooter>
-      </AppModal>
+      </AppModal>,
     );
     expect(screen.getByTestId("app-modal")).toHaveAttribute("data-size", "2xl");
     expect(screen.getByTestId("app-modal").className).toContain(APP_MODAL_SIZES["2xl"].split(" ")[0]);
@@ -24,7 +24,15 @@ describe("AppModal", () => {
 
 describe("RecordDetailModal", () => {
   const long = "Line one\n" + "x".repeat(200);
-  const data = { id: "1", name: "Ann", description: long, details: '{"a":1}', status: "ACTIVE", createdAt: "2026-01-01T00:00:00Z", createdBy: "root" };
+  const data = {
+    id: "1",
+    name: "Ann",
+    description: long,
+    details: '{"a":1}',
+    status: "ACTIVE",
+    createdAt: "2026-01-01T00:00:00Z",
+    createdBy: "root",
+  };
 
   it("shows long and JSON fields full-width as plain multi-line text with no copy button or background box, plus text-only conditions and Audit", () => {
     render(<RecordDetailModal data={data} title="Item" onClose={() => {}} />);
@@ -78,14 +86,26 @@ describe("EntityFormModal", () => {
   const base = { isOpen: true, onClose: () => {}, entityName: "Tool", isSubmitting: false, onSubmit: vi.fn() };
 
   it("disables submit when editing without changes, enables when dirty", () => {
-    const { rerender } = render(<EntityFormModal {...base} isCreate={false} isDirty={false}><input /></EntityFormModal>);
+    const { rerender } = render(
+      <EntityFormModal {...base} isCreate={false} isDirty={false}>
+        <input />
+      </EntityFormModal>,
+    );
     expect(screen.getByTestId("app-modal-footer").querySelector("button[type=submit]")).toBeDisabled();
-    rerender(<EntityFormModal {...base} isCreate={false} isDirty><input /></EntityFormModal>);
+    rerender(
+      <EntityFormModal {...base} isCreate={false} isDirty>
+        <input />
+      </EntityFormModal>,
+    );
     expect(screen.getByTestId("app-modal-footer").querySelector("button[type=submit]")).not.toBeDisabled();
   });
 
   it("shows the error alert", () => {
-    render(<EntityFormModal {...base} isCreate isDirty error="Boom"><input /></EntityFormModal>);
+    render(
+      <EntityFormModal {...base} isCreate isDirty error="Boom">
+        <input />
+      </EntityFormModal>,
+    );
     expect(screen.getByRole("alert")).toHaveTextContent("Boom");
   });
 });
@@ -94,7 +114,9 @@ describe("ConfirmModal / DeleteConfirmationModal", () => {
   it("confirms and cancels", () => {
     const onConfirm = vi.fn();
     const onClose = vi.fn();
-    render(<ConfirmModal isOpen onClose={onClose} onConfirm={onConfirm} title="Sure?" itemName="Thing" variant="warning" confirmLabel="Go" />);
+    render(
+      <ConfirmModal isOpen onClose={onClose} onConfirm={onConfirm} title="Sure?" itemName="Thing" variant="warning" confirmLabel="Go" />,
+    );
     expect(screen.getByTestId("confirm-item")).toHaveTextContent("Thing");
     fireEvent.click(screen.getByRole("button", { name: "Go" }));
     expect(onConfirm).toHaveBeenCalled();
@@ -102,7 +124,18 @@ describe("ConfirmModal / DeleteConfirmationModal", () => {
 
   it("requires typed confirmation", () => {
     const onConfirm = vi.fn();
-    render(<ConfirmModal isOpen onClose={() => {}} onConfirm={onConfirm} title="Delete" variant="danger" requireConfirmation confirmationText="DELETE" confirmLabel="Delete" />);
+    render(
+      <ConfirmModal
+        isOpen
+        onClose={() => {}}
+        onConfirm={onConfirm}
+        title="Delete"
+        variant="danger"
+        requireConfirmation
+        confirmationText="DELETE"
+        confirmLabel="Delete"
+      />,
+    );
     const btn = screen.getByRole("button", { name: "Delete" });
     expect(btn).toBeDisabled();
     fireEvent.change(document.getElementById("confirm-typed") as HTMLInputElement, { target: { value: "DELETE" } });
@@ -110,18 +143,39 @@ describe("ConfirmModal / DeleteConfirmationModal", () => {
   });
 
   it("disables actions while submitting", () => {
-    render(<ConfirmModal isOpen onClose={() => {}} onConfirm={() => {}} title="Wait" isSubmitting loadingText="Working..." confirmLabel="Go" />);
+    render(
+      <ConfirmModal isOpen onClose={() => {}} onConfirm={() => {}} title="Wait" isSubmitting loadingText="Working..." confirmLabel="Go" />,
+    );
     expect(screen.getByRole("button", { name: /Working/ })).toBeDisabled();
   });
 
   it("shows inline error when onConfirm throws", async () => {
-    render(<ConfirmModal isOpen onClose={() => {}} onConfirm={() => { throw new Error("nope"); }} title="T" confirmLabel="Go" />);
+    render(
+      <ConfirmModal
+        isOpen
+        onClose={() => {}}
+        onConfirm={() => {
+          throw new Error("nope");
+        }}
+        title="T"
+        confirmLabel="Go"
+      />,
+    );
     fireEvent.click(screen.getByRole("button", { name: "Go" }));
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("nope"));
   });
 
   it("DeleteConfirmationModal is built on ConfirmModal", () => {
-    render(<DeleteConfirmationModal isOpen onClose={() => {}} onDelete={async () => {}} title="Delete user" description="Sure?" itemName="Bob" />);
+    render(
+      <DeleteConfirmationModal
+        isOpen
+        onClose={() => {}}
+        onDelete={async () => {}}
+        title="Delete user"
+        description="Sure?"
+        itemName="Bob"
+      />,
+    );
     expect(screen.getByTestId("app-modal")).toBeInTheDocument();
     expect(screen.getByTestId("confirm-item")).toHaveTextContent("Bob");
   });

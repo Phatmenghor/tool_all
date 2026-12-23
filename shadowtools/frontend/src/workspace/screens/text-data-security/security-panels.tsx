@@ -24,7 +24,8 @@ import { ChoiceToggle, CopyButton, SecretInput, StrengthMeter, numberLocale, pas
 type Report = Record<string, unknown>;
 const str = (r: Report, k: string) => (typeof r[k] === "string" ? (r[k] as string) : "");
 const numOf = (r: Report, k: string) => (typeof r[k] === "number" ? (r[k] as number) : 0);
-const fieldOf = (props: LayoutProps, name: string): OptionField | undefined => (props.detail.definition.options ?? []).find((f) => f.name === name);
+const fieldOf = (props: LayoutProps, name: string): OptionField | undefined =>
+  (props.detail.definition.options ?? []).find((f) => f.name === name);
 
 /** The catalog pre-fills a well-known demo password so its sample runs. A real secret is never protected by it, so start empty. */
 function useClearDemoPassword(props: LayoutProps) {
@@ -50,7 +51,15 @@ function Note({ children, testId }: { children: React.ReactNode; testId?: string
 }
 
 /** Shared frame for a security result: empty / error / stale states around the tool's own content. */
-function SecretFrame({ props, actions, children }: { props: LayoutProps; actions?: React.ReactNode; children: (report: Report) => React.ReactNode }) {
+function SecretFrame({
+  props,
+  actions,
+  children,
+}: {
+  props: LayoutProps;
+  actions?: React.ReactNode;
+  children: (report: Report) => React.ReactNode;
+}) {
   const { engine, runner } = props;
   const { t, locale } = useOptionalI18n();
   const label = outputLabelOf(engine, locale, t);
@@ -59,24 +68,41 @@ function SecretFrame({ props, actions, children }: { props: LayoutProps; actions
     <PaneFrame label={label} testId="result-pane" actions={report && !runner.error ? actions : undefined}>
       {runner.error ? (
         <div className="p-3">
-          <div role="alert" data-testid="result-error" className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm font-medium text-destructive">
+          <div
+            role="alert"
+            data-testid="result-error"
+            className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm font-medium text-destructive"
+          >
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
             {runner.error}
           </div>
         </div>
       ) : !report ? (
-        <div className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground" data-testid="result-empty">
+        <div
+          className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground"
+          data-testid="result-empty"
+        >
           <KeyRound className="h-6 w-6 opacity-50" aria-hidden="true" />
-          <p className="max-w-xs">{runner.running ? t("workspace.processing") : t(props.shape.live ? "studio.empty.live" : "studio.empty.manual")}</p>
+          <p className="max-w-xs">
+            {runner.running ? t("workspace.processing") : t(props.shape.live ? "studio.empty.live" : "studio.empty.manual")}
+          </p>
         </div>
       ) : (
         <div className="flex h-full min-h-0 flex-col">
           {runner.stale && !runner.running && (
-            <p role="status" data-testid="stale-result-banner" className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300">
+            <p
+              role="status"
+              data-testid="stale-result-banner"
+              className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+            >
               {t("workspace.settingsChanged")}
             </p>
           )}
-          <div className={cn("min-h-0 flex-1 overflow-auto transition-opacity motion-reduce:transition-none", runner.running && "opacity-60")}>{children(report)}</div>
+          <div
+            className={cn("min-h-0 flex-1 overflow-auto transition-opacity motion-reduce:transition-none", runner.running && "opacity-60")}
+          >
+            {children(report)}
+          </div>
         </div>
       )}
     </PaneFrame>
@@ -106,12 +132,30 @@ export function AesInput(props: LayoutProps) {
   const encrypting = String(session.values.mode ?? "encrypt") === "encrypt";
   const password = String(session.values.password ?? "");
   const bits = passwordBits(password);
-  const label = (f: OptionField | undefined, fb: string) => (f ? ((kh && f.labelKh?.trim() ? f.labelKh : f.label) || fb) : fb);
+  const label = (f: OptionField | undefined, fb: string) => (f ? (kh && f.labelKh?.trim() ? f.labelKh : f.label) || fb : fb);
   return (
     <div className="flex h-full min-h-0 flex-col" data-testid="aes-input">
       <div className="shrink-0 space-y-3 border-b border-border/60 p-3">
-        {mode && <ChoiceToggle field={mode} value={String(session.values.mode ?? "encrypt")} onChange={(v) => session.setValue("mode", v)} disabled={runner.running} />}
-        <SecretInput id="aes-password" testId="password-input" label={label(pw, t("studio.input"))} value={password} onChange={(v) => { touch(); session.setValue("password", v); }} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
+        {mode && (
+          <ChoiceToggle
+            field={mode}
+            value={String(session.values.mode ?? "encrypt")}
+            onChange={(v) => session.setValue("mode", v)}
+            disabled={runner.running}
+          />
+        )}
+        <SecretInput
+          id="aes-password"
+          testId="password-input"
+          label={label(pw, t("studio.input"))}
+          value={password}
+          onChange={(v) => {
+            touch();
+            session.setValue("password", v);
+          }}
+          placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined}
+          disabled={runner.running}
+        />
         {encrypting && password && <StrengthMeter strength={strengthOf(bits)} bits={bits} testId="password-meter" />}
         <Note testId="local-only-note">{tds("localOnly")}</Note>
       </div>
@@ -124,7 +168,14 @@ export function AesInput(props: LayoutProps) {
             onChange={(v) => session.setInputText(spec.id, v)}
             language="text"
             placeholder={kh && textField.placeholderKh?.trim() ? textField.placeholderKh : textField.placeholder}
-            onSample={onSample ? () => { touch(); onSample(); } : undefined}
+            onSample={
+              onSample
+                ? () => {
+                    touch();
+                    onSample();
+                  }
+                : undefined
+            }
             maxChars={MAX_TEXT}
             disabled={runner.running}
           />
@@ -142,7 +193,10 @@ export function AesOutput(props: LayoutProps) {
       props={props}
       actions={
         <>
-          <CopyButton text={str(props.runner.output?.json ?? {}, "encryptedText") || str(props.runner.output?.json ?? {}, "decryptedText")} testId="result-copy" />
+          <CopyButton
+            text={str(props.runner.output?.json ?? {}, "encryptedText") || str(props.runner.output?.json ?? {}, "decryptedText")}
+            testId="result-copy"
+          />
           <PaneButton
             icon={<Download />}
             testId="result-download"
@@ -176,8 +230,13 @@ export function AesOutput(props: LayoutProps) {
               </div>
             </dl>
             <div>
-              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds(enc ? "encryptedText" : "decryptedText")}</h4>
-              <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-sm" data-testid="aes-output-text">
+              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {tds(enc ? "encryptedText" : "decryptedText")}
+              </h4>
+              <pre
+                className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-sm"
+                data-testid="aes-output-text"
+              >
                 {body}
               </pre>
             </div>
@@ -204,7 +263,14 @@ export function VaultInput(props: LayoutProps) {
   const bits = passwordBits(password);
   return (
     <div className="space-y-4" data-testid="vault-input">
-      {mode && <ChoiceToggle field={mode} value={String(session.values.mode ?? "encrypt")} onChange={(v) => session.setValue("mode", v)} disabled={runner.running} />}
+      {mode && (
+        <ChoiceToggle
+          field={mode}
+          value={String(session.values.mode ?? "encrypt")}
+          onChange={(v) => session.setValue("mode", v)}
+          disabled={runner.running}
+        />
+      )}
       <FileDropzone
         label={rules.label || t("workspace.selectLocalFile", { accept: rules.accept.join(", ") })}
         accept={rules.accept}
@@ -214,7 +280,18 @@ export function VaultInput(props: LayoutProps) {
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
       />
-      <SecretInput id="vault-password" testId="password-input" label={pw ? ((kh && pw.labelKh?.trim() ? pw.labelKh : pw.label) ?? "") : ""} value={password} onChange={(v) => { touch(); session.setValue("password", v); }} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} disabled={runner.running} />
+      <SecretInput
+        id="vault-password"
+        testId="password-input"
+        label={pw ? ((kh && pw.labelKh?.trim() ? pw.labelKh : pw.label) ?? "") : ""}
+        value={password}
+        onChange={(v) => {
+          touch();
+          session.setValue("password", v);
+        }}
+        placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined}
+        disabled={runner.running}
+      />
       {encrypting && password && <StrengthMeter strength={strengthOf(bits)} bits={bits} testId="password-meter" />}
       <Note testId="local-only-note">{tds("vaultNote")}</Note>
     </div>
@@ -238,7 +315,14 @@ export function SshInput(props: LayoutProps) {
   }, [session.values.passphrase]);
   return (
     <div className="space-y-4" data-testid="ssh-input">
-      {type && <ChoiceToggle field={type} value={String(session.values.type ?? "ed25519")} onChange={(v) => session.setValue("type", v)} disabled={runner.running} />}
+      {type && (
+        <ChoiceToggle
+          field={type}
+          value={String(session.values.type ?? "ed25519")}
+          onChange={(v) => session.setValue("type", v)}
+          disabled={runner.running}
+        />
+      )}
       <OptionsForm fields={shown} values={session.values} onChange={session.setValues} disabled={runner.running} hideFieldExamples />
       <Note testId="local-only-note">{tds("localOnly")}</Note>
     </div>
@@ -264,11 +348,15 @@ export function SshOutput(props: LayoutProps) {
             </p>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
               <dt className="text-muted-foreground">{tds("keyType")}</dt>
-              <dd className="font-medium" data-testid="ssh-type">{kind}</dd>
+              <dd className="font-medium" data-testid="ssh-type">
+                {kind}
+              </dd>
               <dt className="text-muted-foreground">{tds("keySize")}</dt>
               <dd className="font-medium">{bitsValue}</dd>
               <dt className="text-muted-foreground">{tds("fingerprint")}</dt>
-              <dd className="break-all font-mono" data-testid="ssh-fingerprint">{str(r, "fingerprintSha256")}</dd>
+              <dd className="break-all font-mono" data-testid="ssh-fingerprint">
+                {str(r, "fingerprintSha256")}
+              </dd>
             </dl>
             <section aria-label={tds("publicKey")} data-testid="ssh-public">
               <div className="mb-1 flex items-center justify-between gap-2">
@@ -280,13 +368,20 @@ export function SshOutput(props: LayoutProps) {
                   </PaneButton>
                 </div>
               </div>
-              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs">{pub}</pre>
+              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs">
+                {pub}
+              </pre>
             </section>
             <section aria-label={tds("privateKey")} data-testid="ssh-private">
               <div className="mb-1 flex items-center justify-between gap-2">
                 <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("privateKey")}</h4>
                 <div className="flex gap-0.5">
-                  <PaneButton icon={reveal ? <EyeOff /> : <Eye />} pressed={reveal} onClick={() => setReveal((v) => !v)} testId="ssh-reveal">
+                  <PaneButton
+                    icon={reveal ? <EyeOff /> : <Eye />}
+                    pressed={reveal}
+                    onClick={() => setReveal((v) => !v)}
+                    testId="ssh-reveal"
+                  >
                     {reveal ? tds("hideKey") : tds("revealKey")}
                   </PaneButton>
                   <CopyButton text={priv} testId="ssh-copy-private" />
@@ -295,11 +390,21 @@ export function SshOutput(props: LayoutProps) {
                   </PaneButton>
                 </div>
               </div>
-              <pre className={cn("max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs", !reveal && "select-none blur-sm")} aria-hidden={!reveal} data-testid="ssh-private-text">
+              <pre
+                className={cn(
+                  "max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs",
+                  !reveal && "select-none blur-sm",
+                )}
+                aria-hidden={!reveal}
+                data-testid="ssh-private-text"
+              >
                 {reveal ? priv : priv.replace(/[^\n]/g, "•").slice(0, 400)}
               </pre>
             </section>
-            <p className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200" data-testid="ssh-warning">
+            <p
+              className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200"
+              data-testid="ssh-warning"
+            >
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {tds("keepSecret")}
             </p>
@@ -329,8 +434,23 @@ export function TotpInput(props: LayoutProps) {
   return (
     <div className="space-y-4" data-testid="totp-input">
       <div className="space-y-2">
-        <SecretInput id="totp-secret" testId="secret-input" label={secret ? (kh && secret.labelKh?.trim() ? secret.labelKh : secret.label) : ""} value={String(session.values.secret ?? "")} onChange={(v) => session.setValue("secret", v)} placeholder={secret?.placeholder} disabled={runner.running && !props.shape.live} />
-        <AppButton type="button" size="sm" variant="outline" leftIcon={<Sparkles className="h-3.5 w-3.5" />} onClick={() => session.setValue("secret", randomBase32())} data-testid="totp-new-secret">
+        <SecretInput
+          id="totp-secret"
+          testId="secret-input"
+          label={secret ? (kh && secret.labelKh?.trim() ? secret.labelKh : secret.label) : ""}
+          value={String(session.values.secret ?? "")}
+          onChange={(v) => session.setValue("secret", v)}
+          placeholder={secret?.placeholder}
+          disabled={runner.running && !props.shape.live}
+        />
+        <AppButton
+          type="button"
+          size="sm"
+          variant="outline"
+          leftIcon={<Sparkles className="h-3.5 w-3.5" />}
+          onClick={() => session.setValue("secret", randomBase32())}
+          data-testid="totp-new-secret"
+        >
           {tds("newSecret")}
         </AppButton>
       </div>
@@ -357,7 +477,14 @@ function QrSvg({ text, label }: { text: string; label: string }) {
   if (!modules) return null;
   const size = modules.n + 8;
   return (
-    <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label} className="h-36 w-36 shrink-0 rounded-lg bg-white" shapeRendering="crispEdges" data-testid="totp-qr">
+    <svg
+      viewBox={`0 0 ${size} ${size}`}
+      role="img"
+      aria-label={label}
+      className="h-36 w-36 shrink-0 rounded-lg bg-white"
+      shapeRendering="crispEdges"
+      data-testid="totp-qr"
+    >
       <path d={modules.d} fill="#000" />
     </svg>
   );
@@ -396,7 +523,10 @@ export function TotpOutput(props: LayoutProps) {
     return () => window.clearInterval(timer);
   }, [report, output, fixedTime, run]);
 
-  const group = (code: string) => (code.length % 2 === 0 || code.length === 7 ? `${code.slice(0, Math.ceil(code.length / 2))} ${code.slice(Math.ceil(code.length / 2))}` : code);
+  const group = (code: string) =>
+    code.length % 2 === 0 || code.length === 7
+      ? `${code.slice(0, Math.ceil(code.length / 2))} ${code.slice(Math.ceil(code.length / 2))}`
+      : code;
   const fmt = (n: number) => n.toLocaleString(numberLocale(locale));
 
   return (
@@ -410,11 +540,28 @@ export function TotpOutput(props: LayoutProps) {
           <div className="space-y-4 p-3" data-testid="totp-result">
             <div className="rounded-xl border border-border/70 bg-muted/20 p-4 text-center">
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("currentCode")}</p>
-              <p className="my-1 font-mono text-4xl font-semibold tracking-widest tabular-nums sm:text-5xl" data-testid="totp-code" aria-live="off">
+              <p
+                className="my-1 font-mono text-4xl font-semibold tabular-nums tracking-widest sm:text-5xl"
+                data-testid="totp-code"
+                aria-live="off"
+              >
                 {group(str(r, "currentCode"))}
               </p>
-              <div className="mx-auto mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuemin={0} aria-valuemax={period} aria-valuenow={remaining} aria-label={tds("expiresIn", { seconds: fmt(remaining) })}>
-                <div className={cn("h-full rounded-full transition-[width] duration-200 motion-reduce:transition-none", remaining <= 5 ? "bg-red-500" : "bg-primary")} style={{ width: `${pct}%` }} />
+              <div
+                className="mx-auto mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-muted"
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={period}
+                aria-valuenow={remaining}
+                aria-label={tds("expiresIn", { seconds: fmt(remaining) })}
+              >
+                <div
+                  className={cn(
+                    "h-full rounded-full transition-[width] duration-200 motion-reduce:transition-none",
+                    remaining <= 5 ? "bg-red-500" : "bg-primary",
+                  )}
+                  style={{ width: `${pct}%` }}
+                />
               </div>
               <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" data-testid="totp-expires">
                 {tds("expiresIn", { seconds: fmt(remaining) })}
@@ -424,7 +571,10 @@ export function TotpOutput(props: LayoutProps) {
               </div>
             </div>
             <p className="text-center text-sm text-muted-foreground">
-              {tds("nextCode")}: <span className="font-mono font-medium tabular-nums text-foreground" data-testid="totp-next">{group(str(r, "nextCode"))}</span>
+              {tds("nextCode")}:{" "}
+              <span className="font-mono font-medium tabular-nums text-foreground" data-testid="totp-next">
+                {group(str(r, "nextCode"))}
+              </span>
             </p>
             {uri && (
               <section className="flex flex-wrap items-center gap-4 rounded-xl border border-border/70 p-3" aria-label={tds("setupLink")}>
@@ -461,10 +611,21 @@ export function EntropyInput(props: LayoutProps) {
   return (
     <div className="space-y-4" data-testid="entropy-input">
       <div className="space-y-2">
-        <SecretInput id="entropy-password" testId="password-input" label={tds("passwordBox")} value={password} onChange={(v) => session.setValue("password", v)} placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined} />
+        <SecretInput
+          id="entropy-password"
+          testId="password-input"
+          label={tds("passwordBox")}
+          value={password}
+          onChange={(v) => session.setValue("password", v)}
+          placeholder={pw ? (kh && pw.placeholderKh?.trim() ? pw.placeholderKh : pw.placeholder) : undefined}
+        />
         <StrengthMeter strength={strengthOf(passwordBits(password))} bits={passwordBits(password)} testId="password-meter" />
       </div>
-      <fieldset className={cn("space-y-3 rounded-xl border border-border/70 p-3", typed && "opacity-50")} disabled={typed || runner.running} data-testid="entropy-pattern">
+      <fieldset
+        className={cn("space-y-3 rounded-xl border border-border/70 p-3", typed && "opacity-50")}
+        disabled={typed || runner.running}
+        data-testid="entropy-pattern"
+      >
         <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("patternBox")}</legend>
         <OptionsForm fields={pattern} values={session.values} onChange={session.setValues} hideFieldExamples />
       </fieldset>
@@ -494,7 +655,9 @@ export function EntropyOutput(props: LayoutProps) {
           <div className="space-y-4 p-3" data-testid="entropy-result">
             <div className="rounded-xl border border-border/70 bg-muted/20 p-4">
               <p className="flex items-baseline gap-2">
-                <span className="text-4xl font-semibold tabular-nums" data-testid="entropy-bits">{bits.toLocaleString(numberLocale(locale), { maximumFractionDigits: 1 })}</span>
+                <span className="text-4xl font-semibold tabular-nums" data-testid="entropy-bits">
+                  {bits.toLocaleString(numberLocale(locale), { maximumFractionDigits: 1 })}
+                </span>
                 <span className="text-sm text-muted-foreground">{tds("bitsOfEntropy")}</span>
               </p>
               <div className="mt-3">
@@ -520,9 +683,15 @@ export function EntropyOutput(props: LayoutProps) {
                 <table className="w-full min-w-[28rem] text-left text-xs" data-testid="crack-table">
                   <thead className="bg-muted/50 text-muted-foreground">
                     <tr>
-                      <th scope="col" className="px-3 py-2 font-medium">{tds("crackAttack")}</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">{tds("crackSpeed")}</th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">{tds("crackTime")}</th>
+                      <th scope="col" className="px-3 py-2 font-medium">
+                        {tds("crackAttack")}
+                      </th>
+                      <th scope="col" className="px-3 py-2 text-right font-medium">
+                        {tds("crackSpeed")}
+                      </th>
+                      <th scope="col" className="px-3 py-2 text-right font-medium">
+                        {tds("crackTime")}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>

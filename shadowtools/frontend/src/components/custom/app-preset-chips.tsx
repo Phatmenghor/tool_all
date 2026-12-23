@@ -31,7 +31,9 @@ export function AppPresetChips({ presets, current, onPick, disabled = false, lab
             onClick={() => onPick(p.value)}
             className={cn(
               "h-7 rounded-full border px-2.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:cursor-not-allowed disabled:opacity-50",
-              active ? "border-primary/60 bg-primary/15 text-foreground" : "border-[var(--border-subtle-hex)] text-muted-foreground hover:border-border hover:bg-[var(--bg-surface-hover)] hover:text-foreground",
+              active
+                ? "border-primary/60 bg-primary/15 text-foreground"
+                : "border-[var(--border-subtle-hex)] text-muted-foreground hover:border-border hover:bg-[var(--bg-surface-hover)] hover:text-foreground",
             )}
           >
             {p.label ?? p.value}

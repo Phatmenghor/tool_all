@@ -31,7 +31,7 @@ export function rangeFromValues(cfg: TrimConfig, values: OptionValues, dur: numb
     if (Number.isFinite(e) && e > start) end = Math.min(e, dur);
   } else {
     const len = Number(values[cfg.end]);
-    const want = Number.isFinite(len) && len > 0 ? len : cfg.defaultLen ?? dur;
+    const want = Number.isFinite(len) && len > 0 ? len : (cfg.defaultLen ?? dur);
     end = Math.min(start + Math.min(want, cfg.maxLen ?? want), dur);
   }
   return { start, end };
@@ -68,7 +68,11 @@ export function withRanges(values: OptionValues, file: { name: string; size: num
 }
 
 /** Switches the boxes to another file's own part (a file nobody touched starts from the whole sound). */
-export function switchRangeFile(values: OptionValues, from: { name: string; size: number } | undefined, to: { name: string; size: number }): OptionValues {
+export function switchRangeFile(
+  values: OptionValues,
+  from: { name: string; size: number } | undefined,
+  to: { name: string; size: number },
+): OptionValues {
   const saved = withRanges(values, from, true);
   const all = readRanges(saved);
   const mine = all[rangeKey(to)];
@@ -89,7 +93,8 @@ export const clockLabel = (sec: number) => formatPrecise(Math.max(0, sec));
 export function ratioOf(text: string): number | null {
   const m = /^\s*(\d+(?:\.\d+)?)\s*[:xX/]\s*(\d+(?:\.\d+)?)\s*$/.exec(text);
   if (!m) return null;
-  const w = Number(m[1]), h = Number(m[2]);
+  const w = Number(m[1]),
+    h = Number(m[2]);
   return w > 0 && h > 0 ? w / h : null;
 }
 
@@ -119,6 +124,10 @@ export function sumSizes(files: { size: number }[]): number {
 
 /** Turns a summary key such as "loudnessBefore" into "Loudness before". */
 export function labelOfKey(key: string): string {
-  const spaced = key.replace(/([A-Z])/g, " $1").replace(/[_-]+/g, " ").trim().toLowerCase();
+  const spaced = key
+    .replace(/([A-Z])/g, " $1")
+    .replace(/[_-]+/g, " ")
+    .trim()
+    .toLowerCase();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }

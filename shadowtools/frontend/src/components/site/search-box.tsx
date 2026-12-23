@@ -30,10 +30,7 @@ export function SearchBox({ placeholder, size = "md", initial = "" }: { placehol
           maxLength={100}
           className="h-12 rounded-full border-0 bg-card pl-11 pr-28 text-base shadow-sm ring-1 ring-border/60 focus-visible:ring-2 focus-visible:ring-primary"
         />
-        <AppButton
-          type="submit"
-          className="absolute right-1.5 h-9 rounded-full px-5 text-sm"
-        >
+        <AppButton type="submit" className="absolute right-1.5 h-9 rounded-full px-5 text-sm">
           {t("common.search")}
         </AppButton>
       </form>

@@ -10,19 +10,20 @@ export const rolesTableColumns = (h: { onEdit: (r: RoleModel) => void; onDelete:
   {
     key: "name",
     label: "Name",
-    render: (r) => (
-      <span className="text-sm font-medium text-foreground">{r.name}</span>
-    ),
+    render: (r) => <span className="text-sm font-medium text-foreground">{r.name}</span>,
   },
   {
     key: "code",
     label: "Code",
-    render: (r) => (
-      <span className="text-xs font-mono text-muted-foreground">{r.code}</span>
-    ),
+    render: (r) => <span className="font-mono text-xs text-muted-foreground">{r.code}</span>,
   },
   { key: "userCount", label: "Users", render: (r) => <span className="text-sm">{r.userCount}</span> },
-  { key: "createdAt", label: "Created", sortable: true, render: (r) => <span className="text-sm text-muted-foreground">{dateTimeFormat(r.createdAt)}</span> },
+  {
+    key: "createdAt",
+    label: "Created",
+    sortable: true,
+    render: (r) => <span className="text-sm text-muted-foreground">{dateTimeFormat(r.createdAt)}</span>,
+  },
   {
     key: "actions",
     label: "Actions",

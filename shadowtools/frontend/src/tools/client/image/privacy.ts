@@ -3,7 +3,17 @@ import { compositeOver, tryCanvas2d, type RgbaImage } from "../shared/img-canvas
 import { xErr } from "../shared/xkit";
 import { exifOrientation, exifReport } from "../shared/exif";
 import { layoutWatermark, watermarkStyleById, type OverlayOp, type WatermarkFont } from "../../pdf/watermark-styles";
-import { RASTER_EXT, decodeImageEx, encodeImageEx, flipRgba, hexRgba, rotateArbitrary, runImageBatch, stemName, type ImgHandler } from "./common";
+import {
+  RASTER_EXT,
+  decodeImageEx,
+  encodeImageEx,
+  flipRgba,
+  hexRgba,
+  rotateArbitrary,
+  runImageBatch,
+  stemName,
+  type ImgHandler,
+} from "./common";
 
 interface TextLayerOpts {
   opacity?: number;
@@ -66,12 +76,7 @@ function wrapLines(text: string, maxChars: number): string[] {
   return out.length ? out : [""];
 }
 
-function renderTextLayer(
-  text: string,
-  pxSize: number,
-  color: [number, number, number, number],
-  opts: TextLayerOpts = {},
-): RgbaImage {
+function renderTextLayer(text: string, pxSize: number, color: [number, number, number, number], opts: TextLayerOpts = {}): RgbaImage {
   const opacity = Math.max(0, Math.min(1, opts.opacity ?? 1));
   const outline = Boolean(opts.outline);
   const outlineColor = opts.outlineColor ?? [0, 0, 0, 255];
@@ -88,23 +93,24 @@ function renderTextLayer(
   if (probe) {
     probe.ctx.font = `bold ${pxSize}px sans-serif`;
     // Re-wrap using exact canvas measurement when maxWidth is set
-    const measuredLines = maxWidth > 0
-      ? text.split(/\r?\n/).flatMap((para) => {
-          const words = para.split(" ");
-          const acc: string[] = [];
-          let cur = "";
-          for (const w of words) {
-            const trial = cur ? `${cur} ${w}` : w;
-            if (probe.ctx.measureText(trial).width <= maxWidth || !cur) cur = trial;
-            else {
-              acc.push(cur);
-              cur = w;
+    const measuredLines =
+      maxWidth > 0
+        ? text.split(/\r?\n/).flatMap((para) => {
+            const words = para.split(" ");
+            const acc: string[] = [];
+            let cur = "";
+            for (const w of words) {
+              const trial = cur ? `${cur} ${w}` : w;
+              if (probe.ctx.measureText(trial).width <= maxWidth || !cur) cur = trial;
+              else {
+                acc.push(cur);
+                cur = w;
+              }
             }
-          }
-          acc.push(cur);
-          return acc;
-        })
-      : lines;
+            acc.push(cur);
+            return acc;
+          })
+        : lines;
     const textW = Math.max(8, Math.ceil(Math.max(...measuredLines.map((l) => probe.ctx.measureText(l).width))));
     const lw = textW + pad * 2;
     const lh = measuredLines.length * lineH + pad * 2;
@@ -183,10 +189,7 @@ function placeBox(baseW: number, baseH: number, boxW: number, boxH: number, posi
     vert = "middle";
     horiz = position;
   }
-  return [
-    Math.max(0, xs[horiz] ?? xs.center),
-    Math.max(0, ys[vert] ?? ys.middle),
-  ];
+  return [Math.max(0, xs[horiz] ?? xs.center), Math.max(0, ys[vert] ?? ys.middle)];
 }
 
 function applyExifOrientation(im: RgbaImage, orient: number): RgbaImage {

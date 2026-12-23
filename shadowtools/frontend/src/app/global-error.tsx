@@ -5,13 +5,7 @@ import Link from "next/link";
 import { AlertCircle, Home, RotateCcw, ServerCrash } from "lucide-react";
 
 /** Root-level fallback rendered when an error escapes the root layout itself (must render its own <html> and <body>). */
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.warn("Root global error:", error?.digest || error?.message);
   }, [error]);
@@ -31,9 +25,7 @@ export default function GlobalError({
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             We hit an unexpected problem loading the application. Please try reloading the page.
           </p>
-          {error?.digest && (
-            <p className="mt-3 font-mono text-xs text-muted-foreground">Reference ID: {error.digest}</p>
-          )}
+          {error?.digest && <p className="mt-3 font-mono text-xs text-muted-foreground">Reference ID: {error.digest}</p>}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"

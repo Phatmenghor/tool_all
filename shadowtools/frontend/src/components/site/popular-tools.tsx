@@ -30,9 +30,27 @@ export interface PopularToolsProps {
 const growth = (g: number | null) => (g == null ? null : `${g > 0 ? "+" : ""}${Math.round(g)}%`);
 
 /** A card-ready tool for a usage item that no loaded list knows (English name from the usage API). */
-const synth = (p: PopularToolItem): ToolSummary => ({ id: p.slug, code: p.slug, name: p.name, slug: p.slug, catalogSlug: p.catalogSlug ?? "", catalogName: "", status: "READY" as ToolSummary["status"], usable: true });
+const synth = (p: PopularToolItem): ToolSummary => ({
+  id: p.slug,
+  code: p.slug,
+  name: p.name,
+  slug: p.slug,
+  catalogSlug: p.catalogSlug ?? "",
+  catalogName: "",
+  status: "READY" as ToolSummary["status"],
+  usable: true,
+});
 
-export function PopularTools({ variant = "popular", tools = [], fallback = [], days = 30, limit = 8, title, href, linkLabel }: PopularToolsProps) {
+export function PopularTools({
+  variant = "popular",
+  tools = [],
+  fallback = [],
+  days = 30,
+  limit = 8,
+  title,
+  href,
+  linkLabel,
+}: PopularToolsProps) {
   const { t, locale } = useOptionalI18n();
   const [items, setItems] = useState<PopularToolItem[] | null>(null);
   const [found, setFound] = useState<Record<string, ToolSummary>>({});
@@ -40,7 +58,9 @@ export function PopularTools({ variant = "popular", tools = [], fallback = [], d
   useEffect(() => {
     let live = true;
     (variant === "trending" ? fetchTrendingTools : fetchPopularTools)({ days, limit }).then((r) => live && setItems(r));
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, [variant, days, limit]);
 
   const known = useMemo(() => new Map([...fallback, ...tools].map((x) => [x.slug, x])), [fallback, tools]);
@@ -54,12 +74,18 @@ export function PopularTools({ variant = "popular", tools = [], fallback = [], d
     Promise.all(
       missing.map((p) =>
         axiosClient
-          .post<{ data: { content: ToolSummary[] } }>("/api/v1/public/tools/all", { search: p.slug, pageNo: 1, pageSize: 5 }, { params: { lang: locale } })
+          .post<{ data: { content: ToolSummary[] } }>(
+            "/api/v1/public/tools/all",
+            { search: p.slug, pageNo: 1, pageSize: 5 },
+            { params: { lang: locale } },
+          )
           .then((r) => r.data.data?.content.find((x) => x.slug === p.slug))
-          .catch(() => undefined)
-      )
+          .catch(() => undefined),
+      ),
     ).then((rs) => live && setFound((f) => ({ ...f, ...Object.fromEntries(rs.filter(Boolean).map((x) => [x!.slug, x!])) })));
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, [items, locale, known, found]);
 
   const trending = variant === "trending";
@@ -86,7 +112,9 @@ export function PopularTools({ variant = "popular", tools = [], fallback = [], d
             </div>
             <p className="px-2 text-xs text-muted-foreground">
               <span className="font-semibold text-foreground">#{p.rank}</span> · {t("home.views", { count: p.views.toLocaleString() })}
-              {trending && growth(p.growthPercent) ? <span className="ml-1.5 font-semibold text-emerald-700 dark:text-emerald-400">{growth(p.growthPercent)}</span> : null}
+              {trending && growth(p.growthPercent) ? (
+                <span className="ml-1.5 font-semibold text-emerald-700 dark:text-emerald-400">{growth(p.growthPercent)}</span>
+              ) : null}
             </p>
           </li>
         ))}

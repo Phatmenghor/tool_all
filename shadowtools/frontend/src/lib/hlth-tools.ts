@@ -5,18 +5,30 @@ export type HlthGroup = "fitness" | "nutrition" | "body";
 
 export const HLTH_GROUPS: Record<HlthGroup, readonly string[]> = {
   fitness: [
-    "running-pace-split-race-predictor", "heart-rate-training-zones-calculator", "one-rep-max-strength-calculator",
-    "vo2-max-fitness-estimator", "calories-burned-activity-calculator", "cycling-power-watts-ftp-zones-calculator",
-    "swim-pace-css-split-calculator", "target-steps-distance-calories-converter",
+    "running-pace-split-race-predictor",
+    "heart-rate-training-zones-calculator",
+    "one-rep-max-strength-calculator",
+    "vo2-max-fitness-estimator",
+    "calories-burned-activity-calculator",
+    "cycling-power-watts-ftp-zones-calculator",
+    "swim-pace-css-split-calculator",
+    "target-steps-distance-calories-converter",
   ],
   nutrition: [
-    "macro-nutrient-split-calculator", "daily-water-hydration-calculator", "tdee-daily-calorie-goal-calculator",
+    "macro-nutrient-split-calculator",
+    "daily-water-hydration-calculator",
+    "tdee-daily-calorie-goal-calculator",
     "protein-intake-goal-calculator",
   ],
   body: [
-    "ideal-body-weight-lean-mass-calculator", "waist-to-hip-height-ratio-calculator", "pregnancy-due-date-trimester-calculator",
-    "sleep-debt-caffeine-half-life-calculator", "blood-pressure-map-pp-classifier", "blood-alcohol-bac-estimator",
-    "body-surface-area-bsa-calculator", "sleep-efficiency-schedule-analyzer",
+    "ideal-body-weight-lean-mass-calculator",
+    "waist-to-hip-height-ratio-calculator",
+    "pregnancy-due-date-trimester-calculator",
+    "sleep-debt-caffeine-half-life-calculator",
+    "blood-pressure-map-pp-classifier",
+    "blood-alcohol-bac-estimator",
+    "body-surface-area-bsa-calculator",
+    "sleep-efficiency-schedule-analyzer",
   ],
 };
 

@@ -51,7 +51,11 @@ const dotted = (ext: string) => (/^[a-z0-9.]+$/i.test(ext) ? `.${ext.toUpperCase
 /** Format pills come straight from the tool definition (accepted files -> output). */
 export function formatPills(definition: ToolDefinitionJson) {
   const input = (definition.files?.accept ?? []).filter((a) => a !== "*").map((a) => a.toUpperCase());
-  const output = (definition.output ?? "").split("|").map((o) => o.trim().toLowerCase()).filter((o) => o && o !== "text" && o !== "file").map(dotted);
+  const output = (definition.output ?? "")
+    .split("|")
+    .map((o) => o.trim().toLowerCase())
+    .filter((o) => o && o !== "text" && o !== "file")
+    .map(dotted);
   return { input, output };
 }
 
@@ -77,8 +81,18 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
     const html = pick(isKh, s.bodyHtmlKh, s.bodyHtmlEn);
     if (!title && !html) return null;
     return (
-      <GuideCollapsible key={s.id} defaultOpen title={title || t("guide.aboutTitle")} icon={<Info className="h-4 w-4 text-primary" aria-hidden="true" />}>
-        {html && <div className="rt-content prose prose-sm max-w-none leading-relaxed text-muted-foreground dark:prose-invert" dangerouslySetInnerHTML={{ __html: html }} />}
+      <GuideCollapsible
+        key={s.id}
+        defaultOpen
+        title={title || t("guide.aboutTitle")}
+        icon={<Info className="h-4 w-4 text-primary" aria-hidden="true" />}
+      >
+        {html && (
+          <div
+            className="rt-content prose prose-sm dark:prose-invert max-w-none leading-relaxed text-muted-foreground"
+            dangerouslySetInnerHTML={{ __html: html }}
+          />
+        )}
       </GuideCollapsible>
     );
   };
@@ -92,26 +106,45 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
           {howToHtml && (
             <section aria-labelledby="guide-howto" className="space-y-3">
               <h2 id="guide-howto" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> {pick(isKh, howTo?.titleKh, howTo?.titleEn) || t("guide.howToTitle")}
+                <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" />{" "}
+                {pick(isKh, howTo?.titleKh, howTo?.titleEn) || t("guide.howToTitle")}
               </h2>
-              <div className="rt-content rt-steps text-sm leading-relaxed text-foreground/90" dangerouslySetInnerHTML={{ __html: howToHtml }} />
+              <div
+                className="rt-content rt-steps text-sm leading-relaxed text-foreground/90"
+                dangerouslySetInnerHTML={{ __html: howToHtml }}
+              />
             </section>
           )}
 
           {hasPills && (
-            <section aria-labelledby="guide-formats" className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-muted/50 px-4 py-3">
-              <h2 id="guide-formats" className="sr-only">{t("guide.formatsTitle")}</h2>
+            <section
+              aria-labelledby="guide-formats"
+              className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl bg-muted/50 px-4 py-3"
+            >
+              <h2 id="guide-formats" className="sr-only">
+                {t("guide.formatsTitle")}
+              </h2>
               {pills.input.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 text-xs text-muted-foreground">{t("guide.formatsIn")}</span>
-                  {pills.input.map((f) => <AppBadge key={f} variant="secondary">{f}</AppBadge>)}
+                  {pills.input.map((f) => (
+                    <AppBadge key={f} variant="secondary">
+                      {f}
+                    </AppBadge>
+                  ))}
                 </div>
               )}
-              {pills.input.length > 0 && pills.output.length > 0 && <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" aria-hidden="true" />}
+              {pills.input.length > 0 && pills.output.length > 0 && (
+                <ArrowRight className="h-4 w-4 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+              )}
               {pills.output.length > 0 && (
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="mr-1 text-xs text-muted-foreground">{t("guide.formatsOut")}</span>
-                  {pills.output.map((f) => <AppBadge key={f} variant="outline" className="border-primary/40 text-primary">{f}</AppBadge>)}
+                  {pills.output.map((f) => (
+                    <AppBadge key={f} variant="outline" className="border-primary/40 text-primary">
+                      {f}
+                    </AppBadge>
+                  ))}
                 </div>
               )}
             </section>
@@ -131,7 +164,10 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
               <div className="divide-y divide-border/60">
                 {faqs.map((f) => (
                   <GuideCollapsible key={f.id} variant="item" title={pick(isKh, f.questionKh, f.questionEn)}>
-                    <div className="rt-content prose prose-sm max-w-none text-muted-foreground dark:prose-invert" dangerouslySetInnerHTML={{ __html: pick(isKh, f.answerHtmlKh, f.answerHtmlEn) }} />
+                    <div
+                      className="rt-content prose prose-sm dark:prose-invert max-w-none text-muted-foreground"
+                      dangerouslySetInnerHTML={{ __html: pick(isKh, f.answerHtmlKh, f.answerHtmlEn) }}
+                    />
                   </GuideCollapsible>
                 ))}
               </div>

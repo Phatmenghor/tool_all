@@ -17,7 +17,9 @@ export default async function CatalogsPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">{t("nav.catalogs")}</h1>
-        <p className="mt-1 text-muted-foreground">{catalogs.length} {t("nav.catalogs").toLowerCase()}</p>
+        <p className="mt-1 text-muted-foreground">
+          {catalogs.length} {t("nav.catalogs").toLowerCase()}
+        </p>
       </div>
       <CatalogGrid catalogs={catalogs} />
     </div>

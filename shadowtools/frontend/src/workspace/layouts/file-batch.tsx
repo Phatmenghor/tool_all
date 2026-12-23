@@ -69,10 +69,25 @@ export function FileBatchLayout(props: LayoutProps) {
                 testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
               />
               {hasToolAssist(tool.slug) && (
-                <ToolAssist slug={tool.slug} fieldNames={(definition.options ?? []).map((f) => f.name)} files={session.files} values={session.values} onChange={session.setValues} disabled={runner.running} />
+                <ToolAssist
+                  slug={tool.slug}
+                  fieldNames={(definition.options ?? []).map((f) => f.name)}
+                  files={session.files}
+                  values={session.values}
+                  onChange={session.setValues}
+                  disabled={runner.running}
+                />
               )}
               {/* Required options stay visible so a file tool is never blocked by something hidden in a popover. */}
-              {shape.inlineFields.length > 0 && <OptionsForm fields={shape.inlineFields} values={session.values} onChange={session.setValues} disabled={runner.running} hideFieldExamples />}
+              {shape.inlineFields.length > 0 && (
+                <OptionsForm
+                  fields={shape.inlineFields}
+                  values={session.values}
+                  onChange={session.setValues}
+                  disabled={runner.running}
+                  hideFieldExamples
+                />
+              )}
             </>
           )}
         </div>

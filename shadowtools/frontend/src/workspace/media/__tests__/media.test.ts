@@ -40,7 +40,8 @@ describe("trim range helpers", () => {
     expect(rangeFromValues(ring, v, 60)).toEqual({ start: 2, end: 12 });
   });
   it("keeps each file's own part", () => {
-    const a = { name: "a.mp3", size: 1 }, b = { name: "b.mp3", size: 2 };
+    const a = { name: "a.mp3", size: 1 },
+      b = { name: "b.mp3", size: 2 };
     let v = withRanges({ start: "0:01", end: "0:02" }, a, true);
     v = switchRangeFile(v, a, b);
     expect(v.start).toBe("");
@@ -54,7 +55,11 @@ describe("trim range helpers", () => {
 describe("live preview helpers", () => {
   it("maps options to player effects", () => {
     expect(effectsFor("video-speed-changer", { speed: 2, audio: "mute" })).toMatchObject({ speed: 2, muted: true });
-    expect(effectsFor("video-rotate-flip-editor", { rotate: "90ccw", flip: "both" })).toMatchObject({ rotate: 270, flipH: true, flipV: true });
+    expect(effectsFor("video-rotate-flip-editor", { rotate: "90ccw", flip: "both" })).toMatchObject({
+      rotate: 270,
+      flipH: true,
+      flipV: true,
+    });
     expect(effectsFor("video-resizer-aspect-ratio-cropper", { ratio: "9:16", fit: "pad" }).crop).toEqual({ ratio: 9 / 16, fit: "pad" });
     expect(effectsFor("audio-volume-normalizer-booster", { mode: "loudnorm", gain_db: 6 }).gainDb).toBe(0);
   });

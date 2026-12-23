@@ -51,7 +51,10 @@ function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): 
   for (const f of files) {
     total += f.bytes.length;
     if (total > MAX_UNCOMPRESSED) {
-      throw xErr("ARCHIVE_TOO_LARGE", `The files add up to more than ${MAX_UNCOMPRESSED / 1048576} MB, which is the most one archive can hold here.`);
+      throw xErr(
+        "ARCHIVE_TOO_LARGE",
+        `The files add up to more than ${MAX_UNCOMPRESSED / 1048576} MB, which is the most one archive can hold here.`,
+      );
     }
     const base = cleanSegment((f.name || "file").replace(/\\/g, "/").split("/").pop() || "file");
     members.push({ name: uniqueMemberName(base, used), data: f.bytes });
@@ -59,7 +62,12 @@ function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): 
   return members;
 }
 
-async function extractHelper(members: ArchiveMember[], p: Record<string, unknown>, sourceName: string, level: number): Promise<FileOut | TextOut> {
+async function extractHelper(
+  members: ArchiveMember[],
+  p: Record<string, unknown>,
+  sourceName: string,
+  level: number,
+): Promise<FileOut | TextOut> {
   const entry = String(p.entry ?? "").trim();
   if (entry) {
     const m = findArchiveMember(members, entry);
@@ -82,7 +90,11 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
     const lvl = Number(p.level ?? 6);
     const out = await buildZipBytes(members, lvl);
     const name = archiveName(p.archiveName, "archive", [".zip"]);
-    const meta = { ...membersSummary(members), sizeAfter: out.length, note: "File dates are not stored, so the same files always give the same ZIP." };
+    const meta = {
+      ...membersSummary(members),
+      sizeAfter: out.length,
+      note: "File dates are not stored, so the same files always give the same ZIP.",
+    };
     return new FileOut(new Blob([out.slice().buffer], { type: ZIP_MIME }), `${name}.zip`, meta);
   },
 
@@ -98,7 +110,9 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
     const { entries, comment } = inspectZipCentralDir(up[0].bytes);
     const rows: Array<Record<string, unknown>> = [];
     const problems: string[] = [];
-    let folders = 0, encrypted = 0, totalUnpacked = 0;
+    let folders = 0,
+      encrypted = 0,
+      totalUnpacked = 0;
     for (const e of entries) {
       let kind = e.isDir ? "folder" : "file";
       if (e.problem?.includes("symbolic link")) kind = "link";
@@ -126,8 +140,10 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
       }
     }
     const reasons = problems.slice(0, 5);
-    if (entries.length > MAX_ENTRIES) reasons.push(`It has ${entries.length.toLocaleString("en-US")} entries (more than ${MAX_ENTRIES.toLocaleString("en-US")}).`);
-    if (totalUnpacked > MAX_UNCOMPRESSED) reasons.push(`It expands to ${humanSize(totalUnpacked)} (more than ${MAX_UNCOMPRESSED / 1048576} MB).`);
+    if (entries.length > MAX_ENTRIES)
+      reasons.push(`It has ${entries.length.toLocaleString("en-US")} entries (more than ${MAX_ENTRIES.toLocaleString("en-US")}).`);
+    if (totalUnpacked > MAX_UNCOMPRESSED)
+      reasons.push(`It expands to ${humanSize(totalUnpacked)} (more than ${MAX_UNCOMPRESSED / 1048576} MB).`);
     if (totalUnpacked > 10 * 1024 * 1024 && totalUnpacked / Math.max(up[0].bytes.length, 1) > MAX_RATIO) {
       reasons.push("It expands far more than a normal file would (ZIP bomb).");
     }
@@ -161,7 +177,11 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
     const lvl = Number(p.level ?? 6);
     const out = buildTarGzBytes(members, lvl);
     const name = archiveName(p.archiveName, "archive", [".tar.gz", ".tgz", ".tar"]);
-    const meta = { ...membersSummary(members), sizeAfter: out.length, note: "File dates and owners are not stored, so the same files always give the same archive." };
+    const meta = {
+      ...membersSummary(members),
+      sizeAfter: out.length,
+      note: "File dates and owners are not stored, so the same files always give the same archive.",
+    };
     return new FileOut(new Blob([out.slice().buffer], { type: TGZ_MIME }), `${name}.tar.gz`, meta);
   },
 
@@ -192,7 +212,8 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
   "gzip-decompress-file": async (_p, files) => {
     const up = await needInputs(files, 1, 1, [".gz", ".tgz"], "GZ file");
     const out = inflateGzipBytes(up[0].bytes);
-    const name = up[0].name, low = name.toLowerCase();
+    const name = up[0].name,
+      low = name.toLowerCase();
     let inner: string;
     if (low.endsWith(".tgz")) inner = `${asciiName(name.slice(0, -4), "archive")}.tar`;
     else if (low.endsWith(".gz") && name.length > 3) inner = asciiName(name.slice(0, -3), "decompressed");

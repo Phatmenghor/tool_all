@@ -5,17 +5,7 @@ import { strToU8 } from "fflate";
 import { FileOut, TextOut } from "../shared/report";
 import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
-import {
-  XLSX_MIME,
-  asciiSafe,
-  buildZipMap,
-  escXml,
-  openOfficeZip,
-  readCoreProps,
-  stemOf,
-  uniqueName,
-  type OfficeHandler,
-} from "./common";
+import { XLSX_MIME, asciiSafe, buildZipMap, escXml, openOfficeZip, readCoreProps, stemOf, uniqueName, type OfficeHandler } from "./common";
 
 type Book = Array<{ title: string; state: string; rows: unknown[][] }>;
 
@@ -118,10 +108,16 @@ function headerNames(rows: unknown[][], header: boolean): { names: string[]; bod
 }
 
 function toCsvText(rows: unknown[][]): string {
-  return `${rows.map((r) => r.map((v) => {
-    const s = cellText(v);
-    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  }).join(",")).join("\n")}\n`;
+  return `${rows
+    .map((r) =>
+      r
+        .map((v) => {
+          const s = cellText(v);
+          return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        })
+        .join(","),
+    )
+    .join("\n")}\n`;
 }
 
 function cleanCellStr(s: string, trim: boolean, collapse: boolean, inv: boolean, brks: boolean): string {
@@ -166,7 +162,11 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       }
       if (!outRows.length) throw xErr("EMPTY_TABLE", "These workbooks have no data to merge.");
       const bytes = await writeBook([{ title: "Merged", rows: outRows }], header, header);
-      return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", { workbooks: books.length, rows: outRows.length, sheets: 1 });
+      return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", {
+        workbooks: books.length,
+        rows: outRows.length,
+        sheets: 1,
+      });
     }
     const sheets: Array<{ title: string; rows: unknown[][] }> = [];
     for (const { name, book } of books) {
@@ -174,7 +174,10 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       for (const sh of book) sheets.push({ title: book.length === 1 ? st : `${st} - ${sh.title}`, rows: sh.rows });
     }
     const bytes = await writeBook(sheets);
-    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", { workbooks: books.length, sheets: sheets.length });
+    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", {
+      workbooks: books.length,
+      sheets: sheets.length,
+    });
   },
 
   "split-excel-sheets": async (p, files) => {
@@ -226,7 +229,10 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     const page = full
       ? `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">\n<title>${escXml(stemOf(up[0].name))}</title>\n<style>body{font-family:system-ui,'Noto Sans','Noto Sans Khmer',sans-serif;margin:1.5rem}table{border-collapse:collapse;margin:.5rem 0 2rem}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:#f2f2f2}</style>\n</head>\n<body>\n${bodyHtml}\n</body>\n</html>\n`
       : `${bodyHtml}\n`;
-    return new FileOut(new Blob([page], { type: "application/octet-stream" }), `${stemOf(up[0].name)}.html`, { sheets: parts.length, rows: shown });
+    return new FileOut(new Blob([page], { type: "application/octet-stream" }), `${stemOf(up[0].name)}.html`, {
+      sheets: parts.length,
+      rows: shown,
+    });
   },
 
   "excel-to-markdown": async (p, files) => {
@@ -234,7 +240,13 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     const book = await readBook(up[0].bytes, up[0].name);
     const header = Boolean(p.header ?? true);
     const multi = Boolean(p.allSheets);
-    const mdCell = (v: unknown) => cellText(v).replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r/g, "").replace(/([`*_[\]<>~])/g, "\\$1").replace(/\n/g, "<br>");
+    const mdCell = (v: unknown) =>
+      cellText(v)
+        .replace(/\\/g, "\\\\")
+        .replace(/\|/g, "\\|")
+        .replace(/\r/g, "")
+        .replace(/([`*_[\]<>~])/g, "\\$1")
+        .replace(/\n/g, "<br>");
     const parts: string[] = [];
     let shown = 0;
     for (const idx of pickSheets(book, p)) {
@@ -257,8 +269,10 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
   "clean-excel-whitespace": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".xlsx"], "Excel workbook");
     const book = await readBook(up[0].bytes, up[0].name);
-    const trim = Boolean(p.trim ?? true), collapse = Boolean(p.collapse ?? true);
-    const inv = Boolean(p.removeInvisible ?? true), brks = Boolean(p.removeLineBreaks);
+    const trim = Boolean(p.trim ?? true),
+      collapse = Boolean(p.collapse ?? true);
+    const inv = Boolean(p.removeInvisible ?? true),
+      brks = Boolean(p.removeLineBreaks);
     const selected = new Set(pickSheets(book, p, true));
     let changed = 0;
     const out = book.map((sh, idx) => {
@@ -276,14 +290,18 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       return { title: sh.title, rows };
     });
     const bytes = await writeBook(out);
-    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), `${stemOf(up[0].name)}-clean.xlsx`, { cellsChanged: changed, sheets: selected.size });
+    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), `${stemOf(up[0].name)}-clean.xlsx`, {
+      cellsChanged: changed,
+      sheets: selected.size,
+    });
   },
 
   "remove-duplicate-excel-rows": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".xlsx"], "Excel workbook");
     const book = await readBook(up[0].bytes, up[0].name);
     const header = Boolean(p.header ?? true);
-    const cs = Boolean(p.caseSensitive), trim = Boolean(p.trimSpaces ?? true);
+    const cs = Boolean(p.caseSensitive),
+      trim = Boolean(p.trimSpaces ?? true);
     const keep = String(p.keep ?? "first");
     const spec = String(p.columns ?? "").trim();
     const selected = new Set(pickSheets(book, p));
@@ -294,13 +312,17 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       const body = header ? sh.rows.slice(1) : sh.rows;
       const names = header ? sh.rows[0].map(cellText) : [];
       const cols: number[] = spec
-        ? spec.split(",").map((s) => s.trim()).filter(Boolean).map((part) => {
-            if (/^\d+$/.test(part)) return Number(part) - 1;
-            if (/^[A-Za-z]{1,3}$/.test(part)) return colLettersToIdx(part);
-            const found = names.findIndex((n) => n.trim().toLowerCase() === part.toLowerCase());
-            if (found < 0) throw xErr("COLUMN_NOT_FOUND", `There is no column '${part}'.`);
-            return found;
-          })
+        ? spec
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+            .map((part) => {
+              if (/^\d+$/.test(part)) return Number(part) - 1;
+              if (/^[A-Za-z]{1,3}$/.test(part)) return colLettersToIdx(part);
+              const found = names.findIndex((n) => n.trim().toLowerCase() === part.toLowerCase());
+              if (found < 0) throw xErr("COLUMN_NOT_FOUND", `There is no column '${part}'.`);
+              return found;
+            })
         : [];
       const rowKey = (r: unknown[]) => {
         const vals = cols.length ? cols.map((c) => r[c] ?? null) : [...r];
@@ -328,7 +350,10 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       return { title: sh.title, rows: [...head, ...kept] };
     });
     const bytes = await writeBook(out);
-    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), `${stemOf(up[0].name)}-unique.xlsx`, { rowsRemoved: removedTotal, sheets: selected.size });
+    return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), `${stemOf(up[0].name)}-unique.xlsx`, {
+      rowsRemoved: removedTotal,
+      sheets: selected.size,
+    });
   },
 
   "excel-formula-to-values": async (_p, files) => {
@@ -336,21 +361,27 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     await openOfficeZip(up[0].bytes, "xlsx");
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(up[0].bytes.slice().buffer);
-    let formulas = 0, missing = 0;
+    let formulas = 0,
+      missing = 0;
     const sheets = wb.worksheets.map((ws) => {
       const rows: unknown[][] = [];
       ws.eachRow({ includeEmpty: false }, (row, rowNumber) => {
         while (rows.length < rowNumber - 1) rows.push([]);
         const vals = Array.isArray(row.values) ? row.values.slice(1) : [];
-        rows.push(vals.map((v) => {
-          if (v && typeof v === "object" && "formula" in v) {
-            formulas++;
-            const res = (v as { result?: unknown }).result;
-            if (res === undefined || res === null) { missing++; return null; }
-            return res;
-          }
-          return cellVal(v);
-        }));
+        rows.push(
+          vals.map((v) => {
+            if (v && typeof v === "object" && "formula" in v) {
+              formulas++;
+              const res = (v as { result?: unknown }).result;
+              if (res === undefined || res === null) {
+                missing++;
+                return null;
+              }
+              return res;
+            }
+            return cellVal(v);
+          }),
+        );
       });
       return { title: ws.name, rows };
     });

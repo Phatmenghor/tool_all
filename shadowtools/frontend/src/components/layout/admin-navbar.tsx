@@ -32,9 +32,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
         </AppButton>
 
         {breadcrumbs.length > 0 && (
-          <span className="truncate text-sm font-semibold text-foreground sm:hidden">
-            {breadcrumbs[breadcrumbs.length - 1]?.label}
-          </span>
+          <span className="truncate text-sm font-semibold text-foreground sm:hidden">{breadcrumbs[breadcrumbs.length - 1]?.label}</span>
         )}
 
         <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">

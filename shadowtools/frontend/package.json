@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "specs:sync": "node scripts/sync-client-option-specs.mjs",
-    "specs:check": "node scripts/sync-client-option-specs.mjs --check"
+    "specs:check": "node scripts/sync-client-option-specs.mjs --check",
+    "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\""
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
@@ -122,6 +124,8 @@
     "eslint-config-next": "^16.4.6",
     "jsdom": "^29.1.1",
     "postcss": "^8",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^3.4.1",
     "tsx": "^4.19.2",
     "typescript": "^5",

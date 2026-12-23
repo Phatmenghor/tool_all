@@ -65,28 +65,41 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
   const shown = hover || rating;
 
   return (
-    <section id="feedback" aria-labelledby="feedback-title" className="scroll-mt-24 rounded-2xl border border-border bg-card p-4 shadow-2xs sm:p-6">
+    <section
+      id="feedback"
+      aria-labelledby="feedback-title"
+      className="shadow-2xs scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6"
+    >
       <div className="mb-4 flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
           <MessageSquareHeart className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 id="feedback-title" className="text-lg font-semibold sm:text-xl">{t("feedback.title")}</h2>
+          <h2 id="feedback-title" className="text-lg font-semibold sm:text-xl">
+            {t("feedback.title")}
+          </h2>
           <p className="text-sm text-muted-foreground">{t("feedback.subtitle", { tool: toolName })}</p>
         </div>
       </div>
 
       {sent ? (
-        <div role="status" className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8 text-center">
+        <div
+          role="status"
+          className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8 text-center"
+        >
           <CheckCircle2 className="h-10 w-10 text-green-600" aria-hidden="true" />
           <p className="font-medium">{t("feedback.thanks")}</p>
           <p className="max-w-md text-sm text-muted-foreground">{t("feedback.thanksHint")}</p>
-          <Button type="button" variant="outline" size="sm" onClick={reset}>{t("feedback.another")}</Button>
+          <Button type="button" variant="outline" size="sm" onClick={reset}>
+            {t("feedback.another")}
+          </Button>
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4" data-testid="feedback-form">
           <div className="space-y-2">
-            <span id="fb-rating" className="text-xs font-medium text-muted-foreground">{t("feedback.rating")}</span>
+            <span id="fb-rating" className="text-xs font-medium text-muted-foreground">
+              {t("feedback.rating")}
+            </span>
             <div className="flex items-center gap-1" role="radiogroup" aria-labelledby="fb-rating" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
@@ -99,10 +112,13 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
                   onClick={() => setRating(rating === n ? 0 : n)}
                   className="rounded p-0.5 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <Star className={cn("h-7 w-7", n <= shown ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40")} aria-hidden="true" />
+                  <Star
+                    className={cn("h-7 w-7", n <= shown ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40")}
+                    aria-hidden="true"
+                  />
                 </button>
               ))}
-              <span className="ml-2 text-sm text-muted-foreground tabular-nums">{rating ? `${rating}/5` : t("feedback.optional")}</span>
+              <span className="ml-2 text-sm tabular-nums text-muted-foreground">{rating ? `${rating}/5` : t("feedback.optional")}</span>
             </div>
           </div>
 
@@ -111,7 +127,9 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
               <Label htmlFor="fb-message" className="text-xs font-medium text-muted-foreground">
                 {t("feedback.message")} <span className="text-destructive">*</span>
               </Label>
-              <span className={cn("text-xs tabular-nums", message.length > MAX - 100 ? "text-destructive" : "text-muted-foreground")}>{message.length}/{MAX}</span>
+              <span className={cn("text-xs tabular-nums", message.length > MAX - 100 ? "text-destructive" : "text-muted-foreground")}>
+                {message.length}/{MAX}
+              </span>
             </div>
             <Textarea
               id="fb-message"
@@ -128,11 +146,22 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="fb-name" className="text-xs font-medium text-muted-foreground">{t("feedback.name")}</Label>
-              <Input id="fb-name" value={name} maxLength={100} autoComplete="name" onChange={(e) => setName(e.target.value)} placeholder={t("feedback.optional")} />
+              <Label htmlFor="fb-name" className="text-xs font-medium text-muted-foreground">
+                {t("feedback.name")}
+              </Label>
+              <Input
+                id="fb-name"
+                value={name}
+                maxLength={100}
+                autoComplete="name"
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t("feedback.optional")}
+              />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="fb-email" className="text-xs font-medium text-muted-foreground">{t("feedback.email")}</Label>
+              <Label htmlFor="fb-email" className="text-xs font-medium text-muted-foreground">
+                {t("feedback.email")}
+              </Label>
               <Input
                 id="fb-email"
                 type="email"
@@ -154,7 +183,11 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
             <input id="fb-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </div>
 
-          {errors.form && <p role="alert" className="text-sm text-destructive">{errors.form}</p>}
+          {errors.form && (
+            <p role="alert" className="text-sm text-destructive">
+              {errors.form}
+            </p>
+          )}
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground">{t("feedback.privacy")}</p>

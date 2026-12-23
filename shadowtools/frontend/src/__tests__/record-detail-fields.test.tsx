@@ -8,14 +8,26 @@ describe("RecordDetailModal fields", () => {
       <RecordDetailModal
         title="Feedback details"
         onClose={() => {}}
-        data={{ toolName: "Merge PDF", rating: 5, adminNote: "Shipped in v2", message: "Please add drag", createdAt: "2026-12-10T09:00:00" }}
-        fields={{ render: { rating: (v) => <span data-testid="stars">{`${v} stars`}</span> }, labels: { adminNote: "Note" }, last: ["adminNote"] }}
-      />
+        data={{
+          toolName: "Merge PDF",
+          rating: 5,
+          adminNote: "Shipped in v2",
+          message: "Please add drag",
+          createdAt: "2026-12-10T09:00:00",
+        }}
+        fields={{
+          render: { rating: (v) => <span data-testid="stars">{`${v} stars`}</span> },
+          labels: { adminNote: "Note" },
+          last: ["adminNote"],
+        }}
+      />,
     );
     expect(screen.getByTestId("stars")).toHaveTextContent("5 stars");
     expect(screen.queryByText("Admin Note")).not.toBeInTheDocument();
     const info = screen.getByText("Information").closest("section")!;
-    const labels = within(info).getAllByText(/^(Tool Name|Rating|Message|Note)$/).map((e) => e.textContent);
+    const labels = within(info)
+      .getAllByText(/^(Tool Name|Rating|Message|Note)$/)
+      .map((e) => e.textContent);
     expect(labels[labels.length - 1]).toBe("Note");
     expect(within(info).getByText("Shipped in v2")).toBeInTheDocument();
   });

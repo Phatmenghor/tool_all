@@ -23,7 +23,12 @@ type Entry = ToolScreen & { slugs: string[] };
 /** One group of tools that share a screen. */
 const group = (slugs: string[], screen: ToolScreen): Entry => ({ ...screen, slugs });
 
-const def = (inL: CodeLanguage, outL: CodeLanguage, basic: string[], extra: ToolScreen = {}): ToolScreen => ({ inputLanguage: inL, outputLanguage: outL, basicOptions: basic, ...extra });
+const def = (inL: CodeLanguage, outL: CodeLanguage, basic: string[], extra: ToolScreen = {}): ToolScreen => ({
+  inputLanguage: inL,
+  outputLanguage: outL,
+  basicOptions: basic,
+  ...extra,
+});
 
 /** JSON in, source code out. */
 const codegen = (slugs: string[], out: CodeLanguage, basic: string[]) => group(slugs, def(J, out, basic));
@@ -37,7 +42,24 @@ export const JSON_DEVELOPER_SCREENS: Entry[] = [
   codegen(["json-to-kotlin"], K, ["rootName", "library", "indent"]),
   codegen(["json-to-dart"], K, ["rootName", "nullSafety", "fromJson", "toJson", "dates"]),
   codegen(["json-to-csharp"], K, ["rootName", "namespace", "library", "record"]),
-  codegen(["json-to-cpp", "json-to-php", "json-to-swift", "json-to-rust", "json-to-scala", "json-to-objective-c", "json-to-groovy", "json-to-lua", "json-to-perl", "json-to-r", "json-to-haskell", "json-to-visual-basic"], K, ["rootName", "indent"]),
+  codegen(
+    [
+      "json-to-cpp",
+      "json-to-php",
+      "json-to-swift",
+      "json-to-rust",
+      "json-to-scala",
+      "json-to-objective-c",
+      "json-to-groovy",
+      "json-to-lua",
+      "json-to-perl",
+      "json-to-r",
+      "json-to-haskell",
+      "json-to-visual-basic",
+    ],
+    K,
+    ["rootName", "indent"],
+  ),
   codegen(["json-to-ruby"], K, ["rootName", "keywordInit", "indent"]),
   codegen(["json-to-elixir"], K, ["rootName", "module", "indent"]),
   codegen(["json-to-react-props", "json-to-angular-interface"], TS, ["rootName", "indent", "dates"]),
@@ -103,16 +125,25 @@ export const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["json-editor"], def(J, J, ["mode", "indent", "sortKeys"])),
   group(["json-validator"], def(J, X, [], { panels: { output: extraOutput("report", "studio.json.report") } })),
   group(["json-viewer", "json-tree-viewer"], def(J, X, ["depth"], { panels: { output: extraOutput("tree", "studio.view.tree") } })),
-  group(["json-table-viewer"], def(J, X, ["search", "sortBy", "order", "pageSize"], { panels: { output: extraOutput("table", "studio.view.table") } })),
+  group(
+    ["json-table-viewer"],
+    def(J, X, ["search", "sortBy", "order", "pageSize"], { panels: { output: extraOutput("table", "studio.view.table") } }),
+  ),
   group(["json-graph-viewer"], def(J, X, ["maxNodes"], { panels: { output: extraOutput("file", "studio.json.graph") } })),
-  group(["json-compare", "json-diff"], def(J, X, ["arrays", "arrayKey"], { panels: { output: extraOutput("report", "studio.json.changes") } })),
+  group(
+    ["json-compare", "json-diff"],
+    def(J, X, ["arrays", "arrayKey"], { panels: { output: extraOutput("report", "studio.json.changes") } }),
+  ),
   group(["json-schema-compare"], def(J, X, [], { panels: { output: extraOutput("report", "studio.json.changes") } })),
   group(["json-repair"], def(K, J, ["indent"])),
   group(["json-escape"], def(X, X, ["quotes"])),
   group(["json-unescape"], def(X, X, [])),
   group(["json-stringify"], def(J, X, ["mode", "sortKeys"])),
   group(["json-parse"], def(J, J, ["indent"])),
-  group(["json-size-calculator", "json-structure-analyzer", "json-statistics", "json-array-counter", "json-depth-calculator"], def(J, X, [])),
+  group(
+    ["json-size-calculator", "json-structure-analyzer", "json-statistics", "json-array-counter", "json-depth-calculator"],
+    def(J, X, []),
+  ),
   group(["json-key-counter"], def(J, X, ["limit"])),
   group(["json-schema-viewer"], def(J, X, [])),
   group(["json-schema-validator"], def(J, X, ["draft"], { panels: { output: extraOutput("report", "studio.json.report") } })),

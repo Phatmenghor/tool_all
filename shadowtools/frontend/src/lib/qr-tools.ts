@@ -6,11 +6,26 @@ export type QrGroup = "qr" | "barcode" | "scan" | "sheet";
 export const QR_GROUPS: Record<QrGroup, readonly string[]> = {
   /* QR code generators: Wi-Fi, contact, email, SMS, phone, location, event, WhatsApp, styled and bulk */
   qr: [
-    "wifi-qr-generator", "vcard-qr-generator", "email-qr-generator", "sms-qr-generator", "phone-qr-generator", "geo-location-qr-generator",
-    "calendar-event-qr-generator", "whatsapp-qr-generator", "styled-qr-code-generator", "bulk-qr-code-generator",
+    "wifi-qr-generator",
+    "vcard-qr-generator",
+    "email-qr-generator",
+    "sms-qr-generator",
+    "phone-qr-generator",
+    "geo-location-qr-generator",
+    "calendar-event-qr-generator",
+    "whatsapp-qr-generator",
+    "styled-qr-code-generator",
+    "bulk-qr-code-generator",
   ],
   /* 1D barcode generators */
-  barcode: ["barcode-generator", "ean13-barcode-generator", "upca-barcode-generator", "code128-barcode-generator", "isbn-barcode-generator", "bulk-barcode-generator"],
+  barcode: [
+    "barcode-generator",
+    "ean13-barcode-generator",
+    "upca-barcode-generator",
+    "code128-barcode-generator",
+    "isbn-barcode-generator",
+    "bulk-barcode-generator",
+  ],
   /* Reading codes and checking digits */
   scan: ["qr-code-scanner", "barcode-scanner", "qr-from-pdf-scanner", "barcode-check-digit-validator"],
   /* Printable PDF label sheets */

@@ -12,7 +12,11 @@ import { parseColor } from "@/lib/color";
 import { cn } from "@/lib/utils";
 
 /** "" = use the default (size, colour or bold). */
-export interface FontStyleValue { size: number | ""; color: string; bold?: boolean | "" }
+export interface FontStyleValue {
+  size: number | "";
+  color: string;
+  bold?: boolean | "";
+}
 
 export interface AppFontStyleInputProps {
   id?: string;
@@ -30,7 +34,18 @@ export interface AppFontStyleInputProps {
   className?: string;
 }
 
-export function AppFontStyleInput({ id, label = "Text", value, defaults, onChange, min = 6, max = 72, showHex, disabled, className }: AppFontStyleInputProps) {
+export function AppFontStyleInput({
+  id,
+  label = "Text",
+  value,
+  defaults,
+  onChange,
+  min = 6,
+  max = 72,
+  showHex,
+  disabled,
+  className,
+}: AppFontStyleInputProps) {
   const ownColor = parseColor(value.color);
   const shownColor = ownColor ?? defaults.color;
   // showHex (a full-width default style) matches regular inputs at h-10; per-item controls stay compact at h-9
@@ -47,9 +62,15 @@ export function AppFontStyleInput({ id, label = "Text", value, defaults, onChang
       aria-pressed={isBold}
       aria-label={`${label} bold`}
       title={isBold ? "Bold (click for regular)" : "Regular (click for bold)"}
-      className={cn("flex shrink-0 items-center justify-center rounded-lg border shadow-2xs", showHex ? "h-10 w-10" : "h-9 w-9", "transition disabled:cursor-not-allowed disabled:opacity-50",
-        isBold ? "border-primary/60 bg-primary/15 text-primary" : "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] text-muted-foreground hover:text-foreground",
-        !ownBold && !showHex && "border-dashed")}
+      className={cn(
+        "shadow-2xs flex shrink-0 items-center justify-center rounded-lg border",
+        showHex ? "h-10 w-10" : "h-9 w-9",
+        "transition disabled:cursor-not-allowed disabled:opacity-50",
+        isBold
+          ? "border-primary/60 bg-primary/15 text-primary"
+          : "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] text-muted-foreground hover:text-foreground",
+        !ownBold && !showHex && "border-dashed",
+      )}
       data-testid={id ? `${id}-bold` : "font-bold"}
     >
       <Bold className="h-4 w-4" strokeWidth={isBold ? 3 : 2} aria-hidden="true" />
@@ -68,8 +89,15 @@ export function AppFontStyleInput({ id, label = "Text", value, defaults, onChang
   };
 
   const sizeBox = (
-    <div className={cn("flex items-center rounded-lg border", h, "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-2 pr-2 shadow-2xs focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/20",
-      disabled && "opacity-50")} title="Font size">
+    <div
+      className={cn(
+        "flex items-center rounded-lg border",
+        h,
+        "shadow-2xs border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-2 pr-2 focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/20",
+        disabled && "opacity-50",
+      )}
+      title="Font size"
+    >
       <Type className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <Input
         id={id ? `${id}Size` : undefined}
@@ -95,7 +123,14 @@ export function AppFontStyleInput({ id, label = "Text", value, defaults, onChang
       <div className={cn("flex flex-wrap items-start gap-2", className)}>
         {sizeBox}
         {boldBtn}
-        <AppColorInput id={id ? `${id}Color` : undefined} value={shownColor} onChange={(hex) => onChange({ ...value, color: hex })} disabled={disabled} aria-label={`${label} colour`} className="min-w-[10rem] flex-1" />
+        <AppColorInput
+          id={id ? `${id}Color` : undefined}
+          value={shownColor}
+          onChange={(hex) => onChange({ ...value, color: hex })}
+          disabled={disabled}
+          aria-label={`${label} colour`}
+          className="min-w-[10rem] flex-1"
+        />
       </div>
     );
   }
@@ -105,12 +140,18 @@ export function AppFontStyleInput({ id, label = "Text", value, defaults, onChang
       {sizeBox}
       {boldBtn}
       <label
-        className={cn("relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border shadow-2xs transition hover:border-primary/60 focus-within:ring-2 focus-within:ring-primary/30",
+        className={cn(
+          "shadow-2xs relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border transition focus-within:ring-2 focus-within:ring-primary/30 hover:border-primary/60",
           ownColor ? "border-[var(--border-subtle-hex)]" : "border-dashed border-muted-foreground/40",
-          disabled && "cursor-not-allowed opacity-50")}
+          disabled && "cursor-not-allowed opacity-50",
+        )}
         title={ownColor ? `Colour ${ownColor}` : `Default colour ${defaults.color}`}
       >
-        <span className={cn("absolute inset-1 rounded-md", !ownColor && "opacity-45")} style={{ backgroundColor: shownColor }} aria-hidden="true" />
+        <span
+          className={cn("absolute inset-1 rounded-md", !ownColor && "opacity-45")}
+          style={{ backgroundColor: shownColor }}
+          aria-hidden="true"
+        />
         <input
           type="color"
           value={shownColor}

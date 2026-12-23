@@ -2,8 +2,13 @@ import { describe, expect, it } from "vitest";
 import { StreamStretcher, resample, timeStretch } from "../audio-stretch";
 
 const RATE = 48000;
-const sine = (hz: number, seconds: number) => Float32Array.from({ length: Math.round(RATE * seconds) }, (_, i) => Math.sin((2 * Math.PI * hz * i) / RATE) * 0.5);
-const crossings = (a: Float32Array) => { let n = 0; for (let i = 1; i < a.length; i++) if (a[i - 1] < 0 && a[i] >= 0) n++; return n; };
+const sine = (hz: number, seconds: number) =>
+  Float32Array.from({ length: Math.round(RATE * seconds) }, (_, i) => Math.sin((2 * Math.PI * hz * i) / RATE) * 0.5);
+const crossings = (a: Float32Array) => {
+  let n = 0;
+  for (let i = 1; i < a.length; i++) if (a[i - 1] < 0 && a[i] >= 0) n++;
+  return n;
+};
 
 describe("audio time stretch", () => {
   for (const speed of [0.5, 1.5, 2, 4]) {
@@ -21,12 +26,18 @@ describe("audio time stretch", () => {
     const whole = timeStretch([input], 2)[0];
     const st = new StreamStretcher(1, 2);
     const parts: Float32Array[] = [];
-    for (let i = 0; i < input.length; i += 7000) { st.push([input.subarray(i, i + 7000)]); parts.push(st.pull()[0]); }
+    for (let i = 0; i < input.length; i += 7000) {
+      st.push([input.subarray(i, i + 7000)]);
+      parts.push(st.pull()[0]);
+    }
     st.finish();
     parts.push(st.pull()[0]);
     const joined = new Float32Array(parts.reduce((s, p) => s + p.length, 0));
     let at = 0;
-    for (const p of parts) { joined.set(p, at); at += p.length; }
+    for (const p of parts) {
+      joined.set(p, at);
+      at += p.length;
+    }
     expect(Math.abs(joined.length - whole.length)).toBeLessThan(RATE * 0.05);
     expect(Math.max(...joined.map(Math.abs))).toBeLessThan(0.7);
   });

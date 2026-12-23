@@ -17,7 +17,12 @@ describe("File & Archive Tools classification", () => {
     expect(SLUGS).toHaveLength(28);
     expect(new Set(SLUGS).size).toBe(28);
     expect(FILE_TOOL_SLUGS.size).toBe(28);
-    expect(Object.fromEntries(Object.entries(FILE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ archives: 9, tabular: 6, inspect: 6, utilities: 7 });
+    expect(Object.fromEntries(Object.entries(FILE_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      archives: 9,
+      tabular: 6,
+      inspect: 6,
+      utilities: 7,
+    });
   });
 
   it("never overlaps PDF, Image, Developer or Text tools", () => {
@@ -96,12 +101,26 @@ describe("File & Archive Tools dropzone", () => {
 
 describe("File & Archive Tools results", () => {
   it("shows an archive inspection report with the entries in a real table", () => {
-    const { container } = render(<KeyValueReport data={{
-      safe: true, verdict: "OK", entries: 2,
-      list: [{ name: "a.txt", size: 5, compressed: 7 }, { name: "<b>dir</b>/b.txt", size: 9, compressed: 11 }],
-    }} {...reportStyleFor("zip-inspector")} />);
+    const { container } = render(
+      <KeyValueReport
+        data={{
+          safe: true,
+          verdict: "OK",
+          entries: 2,
+          list: [
+            { name: "a.txt", size: 5, compressed: 7 },
+            { name: "<b>dir</b>/b.txt", size: 9, compressed: 11 },
+          ],
+        }}
+        {...reportStyleFor("zip-inspector")}
+      />,
+    );
     const table = screen.getByRole("table");
-    expect(within(table).getAllByRole("columnheader").map((h) => h.textContent)).toEqual(["name", "size", "compressed"]);
+    expect(
+      within(table)
+        .getAllByRole("columnheader")
+        .map((h) => h.textContent),
+    ).toEqual(["name", "size", "compressed"]);
     expect(within(table).getAllByRole("row")).toHaveLength(3);
     expect(within(table).getByText("<b>dir</b>/b.txt")).toBeInTheDocument();
     expect(container.querySelector("table b")).toBeNull();

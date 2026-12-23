@@ -41,7 +41,9 @@ export function toTable(value: unknown, maxRows = 500): TableData | null {
   const columns: string[] = [];
   for (const r of value as Record<string, unknown>[]) for (const k of Object.keys(r)) if (!columns.includes(k)) columns.push(k);
   if (columns.length === 0 || columns.length > 40) return null;
-  const rows = (value as Record<string, unknown>[]).slice(0, maxRows).map((r) => Object.fromEntries(columns.map((c) => [c, c in r ? cell(r[c]) : ""])));
+  const rows = (value as Record<string, unknown>[])
+    .slice(0, maxRows)
+    .map((r) => Object.fromEntries(columns.map((c) => [c, c in r ? cell(r[c]) : ""])));
   return { columns, rows, truncated: value.length > maxRows };
 }
 
@@ -55,14 +57,21 @@ export function lineDiff(a: string, b: string, maxLines = 1500): DiffLine[] | nu
   const n = A.length;
   const m = B.length;
   const dp: Uint16Array[] = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
-  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  for (let i = n - 1; i >= 0; i--)
+    for (let j = m - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const out: DiffLine[] = [];
   let i = 0;
   let j = 0;
   while (i < n && j < m) {
-    if (A[i] === B[j]) { out.push({ type: "same", text: A[i] }); i++; j++; }
-    else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ type: "del", text: A[i++] }); }
-    else { out.push({ type: "add", text: B[j++] }); }
+    if (A[i] === B[j]) {
+      out.push({ type: "same", text: A[i] });
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      out.push({ type: "del", text: A[i++] });
+    } else {
+      out.push({ type: "add", text: B[j++] });
+    }
   }
   while (i < n) out.push({ type: "del", text: A[i++] });
   while (j < m) out.push({ type: "add", text: B[j++] });

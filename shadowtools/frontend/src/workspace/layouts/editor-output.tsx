@@ -45,7 +45,14 @@ export function EditorOutputLayout(props: LayoutProps) {
   const CustomOutput = screen?.panels?.output;
   const assist = hasToolAssist(detail.tool.slug) ? (
     <div className="shrink-0 overflow-auto border-b border-border/60 p-3" data-testid="tool-assist">
-      <ToolAssist slug={detail.tool.slug} fieldNames={(detail.definition.options ?? []).map((f) => f.name)} files={session.files} values={session.values} onChange={session.setValues} disabled={runner.running} />
+      <ToolAssist
+        slug={detail.tool.slug}
+        fieldNames={(detail.definition.options ?? []).map((f) => f.name)}
+        files={session.files}
+        values={session.values}
+        onChange={session.setValues}
+        disabled={runner.running}
+      />
     </div>
   ) : null;
 
@@ -54,33 +61,39 @@ export function EditorOutputLayout(props: LayoutProps) {
       {assist}
       {shape.inlineFields.length > 0 && (
         <div className="shrink-0 border-b border-border/60 p-3" data-testid="inline-fields">
-          <OptionsForm fields={shape.inlineFields} values={session.values} onChange={session.setValues} disabled={runner.running && !shape.live} hideFieldExamples />
+          <OptionsForm
+            fields={shape.inlineFields}
+            values={session.values}
+            onChange={session.setValues}
+            disabled={runner.running && !shape.live}
+            hideFieldExamples
+          />
         </div>
       )}
       <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60">
-        {CustomInput ? (
-          CustomInput(props)
-        ) : (
-          shape.inputs.map((spec, i) => (
-            <div key={spec.id} className="min-h-[7rem] flex-1">
-              <InputEditor
-                id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
-                label={inputLabel(i)}
-                value={session.inputText(spec.id)}
-                onChange={(v) => session.setInputText(spec.id, v)}
-                language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
-                placeholder={
-                  spec.kind === "field"
-                    ? (kh && spec.field.placeholderKh?.trim() ? spec.field.placeholderKh : spec.field.placeholder)
-                    : (dbPlaceholder ?? engine.inputPlaceholder ?? t("workspace.inputPlaceholder"))
-                }
-                onSample={i === 0 ? (onSample ?? undefined) : undefined}
-                maxChars={MAX_TEXT}
-                disabled={runner.running && !shape.live}
-              />
-            </div>
-          ))
-        )}
+        {CustomInput
+          ? CustomInput(props)
+          : shape.inputs.map((spec, i) => (
+              <div key={spec.id} className="min-h-[7rem] flex-1">
+                <InputEditor
+                  id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
+                  label={inputLabel(i)}
+                  value={session.inputText(spec.id)}
+                  onChange={(v) => session.setInputText(spec.id, v)}
+                  language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
+                  placeholder={
+                    spec.kind === "field"
+                      ? kh && spec.field.placeholderKh?.trim()
+                        ? spec.field.placeholderKh
+                        : spec.field.placeholder
+                      : (dbPlaceholder ?? engine.inputPlaceholder ?? t("workspace.inputPlaceholder"))
+                  }
+                  onSample={i === 0 ? (onSample ?? undefined) : undefined}
+                  maxChars={MAX_TEXT}
+                  disabled={runner.running && !shape.live}
+                />
+              </div>
+            ))}
       </div>
       {(!shape.live || shape.regenerate || runner.reason) && <RunBar shape={shape} session={session} runner={runner} />}
     </div>

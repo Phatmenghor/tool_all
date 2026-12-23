@@ -8,7 +8,11 @@ export class PyDict extends Map<string, PyVal> {}
 export type PyVal = null | boolean | string | number | bigint | PyFloat | PyVal[] | PyDict;
 
 export class JsonError extends Error {
-  constructor(readonly msg: string, readonly doc: string, readonly pos: number) {
+  constructor(
+    readonly msg: string,
+    readonly doc: string,
+    readonly pos: number,
+  ) {
     super(msg);
   }
   /** "Expecting value (line 1, column 1)" style text, with Python's code-point columns. */
@@ -136,9 +140,9 @@ export function loads(doc: string): PyVal {
         if (doc[i] === "]") fail("Illegal trailing comma before end of array", comma);
       }
     }
-    if (doc.startsWith("null", i)) return (i += 4), null;
-    if (doc.startsWith("true", i)) return (i += 4), true;
-    if (doc.startsWith("false", i)) return (i += 5), false;
+    if (doc.startsWith("null", i)) return ((i += 4), null);
+    if (doc.startsWith("true", i)) return ((i += 4), true);
+    if (doc.startsWith("false", i)) return ((i += 5), false);
     for (const k of ["NaN", "Infinity", "-Infinity"]) {
       if (doc.startsWith(k, i)) throw new ClientToolError("INVALID_JSON_CONST", `'${k}' is not valid JSON`);
     }
@@ -158,7 +162,6 @@ export function loads(doc: string): PyVal {
   return v;
 }
 
-
 const MAX_NODES = 200_000;
 const MAX_DEPTH = 200;
 
@@ -170,7 +173,8 @@ export function loadJson(text: string, what = "JSON"): PyVal {
   } catch (e) {
     if (e instanceof JsonError) throw new ClientToolError("INVALID_JSON", `Invalid ${what}: ${e.where()}.`);
     if (e instanceof RangeError) throw new ClientToolError("INVALID_JSON", `The ${what} is nested too deeply.`);
-    if (e instanceof ClientToolError && e.code === "INVALID_JSON_CONST") throw new ClientToolError("INVALID_JSON", `Invalid ${what}: ${e.message}.`);
+    if (e instanceof ClientToolError && e.code === "INVALID_JSON_CONST")
+      throw new ClientToolError("INVALID_JSON", `Invalid ${what}: ${e.message}.`);
     throw e;
   }
   checkSize(v);

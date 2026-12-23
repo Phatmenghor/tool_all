@@ -30,7 +30,7 @@ export default function DashboardPage() {
     dispatch(fetchAdminDashboardService());
     dispatch(fetchFeedbackStatsService());
   };
-  useEffect(refresh, [dispatch]);  
+  useEffect(refresh, [dispatch]);
 
   const m = useMemo(() => {
     if (!d) return null;
@@ -80,8 +80,20 @@ export default function DashboardPage() {
 
       {/* KPI tiles */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard icon={Users} label="Users" value={d.users.toLocaleString()} hint={`+${d.usersLast30d.toLocaleString()} in 30 days`} href={ROUTES.DASHBOARD.USERS} />
-        <StatCard icon={Wrench} label="Live tools" value={m.live.toLocaleString()} hint={`${m.building.toLocaleString()} in progress · ${m.planned.toLocaleString()} planned`} href={ROUTES.DASHBOARD.TOOLS} />
+        <StatCard
+          icon={Users}
+          label="Users"
+          value={d.users.toLocaleString()}
+          hint={`+${d.usersLast30d.toLocaleString()} in 30 days`}
+          href={ROUTES.DASHBOARD.USERS}
+        />
+        <StatCard
+          icon={Wrench}
+          label="Live tools"
+          value={m.live.toLocaleString()}
+          hint={`${m.building.toLocaleString()} in progress · ${m.planned.toLocaleString()} planned`}
+          href={ROUTES.DASHBOARD.TOOLS}
+        />
         <StatCard
           icon={MessageSquareText}
           label="Unread feedback"
@@ -156,9 +168,19 @@ export default function DashboardPage() {
 
       {/* Feedback lists */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title="Latest feedback" subtitle="The five newest messages" action={<AppLink href={ROUTES.DASHBOARD.FEEDBACK} className="text-xs text-primary hover:underline">View all</AppLink>}>
+        <ChartCard
+          title="Latest feedback"
+          subtitle="The five newest messages"
+          action={
+            <AppLink href={ROUTES.DASHBOARD.FEEDBACK} className="text-xs text-primary hover:underline">
+              View all
+            </AppLink>
+          }
+        >
           {!fb?.recent.length ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">No feedback yet. It appears here when visitors send it from a tool page.</p>
+            <p className="py-8 text-center text-sm text-muted-foreground">
+              No feedback yet. It appears here when visitors send it from a tool page.
+            </p>
           ) : (
             <ul className="divide-y divide-border">
               {fb.recent.map((f) => (
@@ -180,7 +202,11 @@ export default function DashboardPage() {
         <ChartCard
           title="Tools with the most feedback"
           subtitle="All time, with average rating"
-          table={fb ? { columns: ["Tool", "Messages", "Avg rating"], rows: fb.topTools.map((t) => [t.toolName, t.count, t.avgRating ?? "—"]) } : undefined}
+          table={
+            fb
+              ? { columns: ["Tool", "Messages", "Avg rating"], rows: fb.topTools.map((t) => [t.toolName, t.count, t.avgRating ?? "—"]) }
+              : undefined
+          }
         >
           <BarList
             emptyText="No feedback yet"

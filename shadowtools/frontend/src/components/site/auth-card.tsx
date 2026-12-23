@@ -27,12 +27,8 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
           >
             <Wrench className="h-5 w-5" strokeWidth={1.85} />
           </Link>
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            {title}
-          </h1>
-          {description && (
-            <p className="text-sm text-muted-foreground">{description}</p>
-          )}
+          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{title}</h1>
+          {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </AppCardHeader>
         <AppCardContent className="space-y-4">
           {children}

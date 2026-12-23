@@ -162,8 +162,10 @@ function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): 
     const num = typeof raw === "boolean" ? Number.NaN : Number(raw);
     const notNum = msg(i18n, "mustBeNumber", `${label} must be a number`, { label });
     let numSchema = z.number({ message: notNum }).finite(notNum);
-    if (f.min !== undefined) numSchema = numSchema.min(f.min, msg(i18n, "mustBeMin", `${label} must be at least ${f.min}`, { label, min: f.min }));
-    if (f.max !== undefined) numSchema = numSchema.max(f.max, msg(i18n, "mustBeMax", `${label} must be at most ${f.max}`, { label, max: f.max }));
+    if (f.min !== undefined)
+      numSchema = numSchema.min(f.min, msg(i18n, "mustBeMin", `${label} must be at least ${f.min}`, { label, min: f.min }));
+    if (f.max !== undefined)
+      numSchema = numSchema.max(f.max, msg(i18n, "mustBeMax", `${label} must be at most ${f.max}`, { label, max: f.max }));
     return { schema: numSchema, resolved: num };
   }
 
@@ -185,7 +187,9 @@ function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): 
   if (f.type === "select" && f.options?.length) {
     const allowed = new Set(f.options.map((o) => o.value));
     return {
-      schema: z.string().refine((v) => allowed.has(v), { message: msg(i18n, "invalidOption", `${label} has an invalid option`, { label }) }),
+      schema: z
+        .string()
+        .refine((v) => allowed.has(v), { message: msg(i18n, "invalidOption", `${label} has an invalid option`, { label }) }),
       resolved: str,
     };
   }
@@ -278,7 +282,16 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
     <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
       {visibleFields.map((f) => {
         if (toggleSet.has(f.name)) {
-          return f.name === firstToggle ? <OptionMultiSelect key="__toggles" fields={toggleFields} values={values} disabled={disabled} onToggle={markTouched} onChange={onChange} /> : null;
+          return f.name === firstToggle ? (
+            <OptionMultiSelect
+              key="__toggles"
+              fields={toggleFields}
+              values={values}
+              disabled={disabled}
+              onToggle={markTouched}
+              onChange={onChange}
+            />
+          ) : null;
         }
         const id = `opt-${f.name}`;
         const label = L(f.labelKh, f.label) ?? f.label;
@@ -292,7 +305,11 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
         const describedBy = [help ? `${id}-help` : null, showErr ? `${id}-error` : null].filter(Boolean).join(" ") || undefined;
 
         return (
-          <div key={f.name} data-testid={`opt-field-${f.name}`} className={wide ? "space-y-2 md:col-span-2" : f.type === "boolean" ? "flex flex-col space-y-2" : "space-y-2"}>
+          <div
+            key={f.name}
+            data-testid={`opt-field-${f.name}`}
+            className={wide ? "space-y-2 md:col-span-2" : f.type === "boolean" ? "flex flex-col space-y-2" : "space-y-2"}
+          >
             {f.type === "boolean" ? (
               <>
                 <AppCheckboxField
@@ -316,11 +333,14 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                     {label}
                     {f.required && <span className="text-destructive"> *</span>}
                   </Label>
-                  {!hideFieldExamples && example !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password") && !disabled && (
-                    <AppButton type="button" variant="link" size="sm" onClick={() => set(f.name, example)} className="h-auto p-0 text-xs">
-                      {t("workspace.tryExample")}
-                    </AppButton>
-                  )}
+                  {!hideFieldExamples &&
+                    example !== undefined &&
+                    (f.type === "textarea" || f.type === "text" || f.type === "password") &&
+                    !disabled && (
+                      <AppButton type="button" variant="link" size="sm" onClick={() => set(f.name, example)} className="h-auto p-0 text-xs">
+                        {t("workspace.tryExample")}
+                      </AppButton>
+                    )}
                 </div>
                 {f.type === "timezone" || f.type === "utcOffset" ? (
                   <AppTimezoneSelect
@@ -382,7 +402,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
                             placeholder ?? `Enter ${label.toLowerCase()}`,
                             t("workspace.defaultValue") === "workspace.defaultValue" ? "Default" : t("workspace.defaultValue"),
                           )
-                        : placeholder ?? `Enter ${label.toLowerCase()}`
+                        : (placeholder ?? `Enter ${label.toLowerCase()}`)
                     }
                     spellCheck={f.type === "password" || f.name !== "input" ? false : undefined}
                     value={String(values[f.name] ?? "")}

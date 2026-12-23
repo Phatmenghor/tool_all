@@ -11,7 +11,17 @@ import { getInitials } from "@/lib/access";
 import { mediaUrl, type ImageSize } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
-export function ProfileAvatar({ name, src, className, size = "sm" }: { name?: string | null; src?: string | null; className?: string; size?: ImageSize }) {
+export function ProfileAvatar({
+  name,
+  src,
+  className,
+  size = "sm",
+}: {
+  name?: string | null;
+  src?: string | null;
+  className?: string;
+  size?: ImageSize;
+}) {
   return (
     <Avatar className={cn("h-9 w-9 ring-2 ring-primary/20", className)}>
       {src ? <AvatarImage src={mediaUrl(src, size)} alt={name ?? ""} /> : null}
@@ -47,7 +57,10 @@ export function ProfileCard({
         </div>
       </DropdownMenuItem>
       <div className="mx-2 my-1 h-px bg-border" />
-      <DropdownMenuItem onSelect={onAction} className="justify-center rounded-xl py-2 text-sm font-semibold text-primary focus:text-primary">
+      <DropdownMenuItem
+        onSelect={onAction}
+        className="justify-center rounded-xl py-2 text-sm font-semibold text-primary focus:text-primary"
+      >
         {actionLabel}
       </DropdownMenuItem>
     </div>
@@ -73,7 +86,12 @@ export function MenuRow({
       onSelect={onSelect}
       className={cn("gap-3 rounded-xl px-2 py-2", danger && "text-destructive focus:bg-destructive/10 focus:text-destructive")}
     >
-      <span className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground", danger && "text-destructive")}>
+      <span
+        className={cn(
+          "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground",
+          danger && "text-destructive",
+        )}
+      >
         {icon}
       </span>
       <span className="flex-1 text-[15px] font-medium">{label}</span>
@@ -103,7 +121,7 @@ export function ThemeSegment() {
           }}
           className={cn(
             "flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition",
-            theme === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+            theme === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
           )}
         >
           <Icon className="h-3.5 w-3.5" />
@@ -131,7 +149,10 @@ export function LogoutConfirm({
     <ConfirmModal
       isOpen={open}
       onClose={() => onOpenChange(false)}
-      onConfirm={() => { onConfirm(); onOpenChange(false); }}
+      onConfirm={() => {
+        onConfirm();
+        onOpenChange(false);
+      }}
       title="Sign out"
       description={description}
       variant="warning"

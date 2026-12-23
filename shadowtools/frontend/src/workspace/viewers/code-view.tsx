@@ -17,7 +17,15 @@ export const Line = memo(function Line({ text, lang, tint }: { text: string; lan
   return (
     <>
       {tokens.length === 0 ? " " : null}
-      {tokens.map((t, i) => (t.kind === "plain" ? t.text : <span key={i} className={TOKEN_CLASS[t.kind]}>{t.text}</span>))}
+      {tokens.map((t, i) =>
+        t.kind === "plain" ? (
+          t.text
+        ) : (
+          <span key={i} className={TOKEN_CLASS[t.kind]}>
+            {t.text}
+          </span>
+        ),
+      )}
     </>
   );
 });
@@ -65,7 +73,10 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
       aria-label={ariaLabel}
       tabIndex={0}
       onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-      className={cn("relative h-full min-h-0 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40", className)}
+      className={cn(
+        "relative h-full min-h-0 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        className,
+      )}
       data-testid={rest["data-testid"] ?? "code-view"}
     >
       <div style={{ height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
@@ -78,7 +89,10 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
                 <span
                   aria-hidden="true"
                   style={{ minWidth: `${gutter + 2}ch` }}
-                  className={cn("sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground/70", bad && "bg-destructive/20 font-semibold text-destructive")}
+                  className={cn(
+                    "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground/70",
+                    bad && "bg-destructive/20 font-semibold text-destructive",
+                  )}
                 >
                   {n}
                 </span>

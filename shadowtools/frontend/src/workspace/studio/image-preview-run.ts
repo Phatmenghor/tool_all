@@ -38,7 +38,13 @@ interface Args {
 const fileKey = (f: File) => `${f.name}:${f.size}:${f.lastModified}`;
 
 export function usePreviewRun({ engine, slug, fields, values, files, enabled, delay = 260 }: Args): PreviewRun {
-  const [state, setState] = useState<PreviewRun & { forFiles: string }>({ result: null, running: false, error: null, ms: null, forFiles: "" });
+  const [state, setState] = useState<PreviewRun & { forFiles: string }>({
+    result: null,
+    running: false,
+    error: null,
+    ms: null,
+    forFiles: "",
+  });
   const filesKey = useMemo(() => files.map(fileKey).join("|"), [files]);
   const seq = useRef(0);
   const { t, locale } = useOptionalI18n();
@@ -52,7 +58,11 @@ export function usePreviewRun({ engine, slug, fields, values, files, enabled, de
   useEffect(() => {
     if (!enabled || files.length === 0 || invalid) {
       seq.current++;
-      setState((s) => (s.result === null && !s.running && s.error === null ? s : { result: null, running: false, error: invalid && files.length > 0 ? invalid : null, ms: null, forFiles: "" }));
+      setState((s) =>
+        s.result === null && !s.running && s.error === null
+          ? s
+          : { result: null, running: false, error: invalid && files.length > 0 ? invalid : null, ms: null, forFiles: "" },
+      );
       return;
     }
     const my = ++seq.current;
@@ -68,7 +78,13 @@ export function usePreviewRun({ engine, slug, fields, values, files, enabled, de
           throw new Error(failed?.error ?? "No result.");
         }
         setState({
-          result: { blob: item.blob, name: item.outputName ?? item.input, mime: item.mime ?? item.blob.type, size: item.blob.size, summary: item.summary },
+          result: {
+            blob: item.blob,
+            name: item.outputName ?? item.input,
+            mime: item.mime ?? item.blob.type,
+            size: item.blob.size,
+            summary: item.summary,
+          },
           running: false,
           error: null,
           ms: performance.now() - t0,
@@ -76,7 +92,13 @@ export function usePreviewRun({ engine, slug, fields, values, files, enabled, de
         });
       } catch (err) {
         if (my !== seq.current) return;
-        setState((s) => ({ result: s.result, running: false, error: err instanceof Error ? err.message : "Processing failed.", ms: null, forFiles: s.forFiles }));
+        setState((s) => ({
+          result: s.result,
+          running: false,
+          error: err instanceof Error ? err.message : "Processing failed.",
+          ms: null,
+          forFiles: s.forFiles,
+        }));
       }
     }, delay);
     return () => window.clearTimeout(timer);

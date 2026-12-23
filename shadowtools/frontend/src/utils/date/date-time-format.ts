@@ -10,10 +10,7 @@ function parseSafeDate(value: string | Date | null | undefined): Date | null {
 }
 
 /* Format ISO timestamp to "DD/MM/YYYY, h:mm AM/PM" in Cambodia time. */
-export function dateTimeFormat(
-  timestamp: string | Date | null | undefined,
-  timeZone: string = DEFAULT_TIMEZONE
-): string {
+export function dateTimeFormat(timestamp: string | Date | null | undefined, timeZone: string = DEFAULT_TIMEZONE): string {
   const date = parseSafeDate(timestamp);
   if (!date) return EMPTY_PLACEHOLDER;
 
@@ -31,15 +28,9 @@ export function dateTimeFormat(
 }
 
 /* Format date string (ISO or YYYY-MM-DD) to "DD-MM-YYYY". */
-export function formatDate(
-  dateStr: string | Date | null | undefined,
-  timeZone: string = DEFAULT_TIMEZONE
-): string {
+export function formatDate(dateStr: string | Date | null | undefined, timeZone: string = DEFAULT_TIMEZONE): string {
   if (!dateStr) return EMPTY_PLACEHOLDER;
-  const normalized =
-    typeof dateStr === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)
-      ? `${dateStr}T00:00:00Z`
-      : dateStr;
+  const normalized = typeof dateStr === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? `${dateStr}T00:00:00Z` : dateStr;
   const date = parseSafeDate(normalized);
   if (!date) return EMPTY_PLACEHOLDER;
 
@@ -53,10 +44,7 @@ export function formatDate(
 /* Format "HH:mm" time string to "h:mm AM/PM". */
 /* Format timestamp to short localized date "MM/DD/YYYY". */
 /* Format timestamp to "Dec 1" style short day + month label. */
-export function formatDayMonth(
-  timestamp: string | Date | null | undefined,
-  timeZone: string = DEFAULT_TIMEZONE
-): string {
+export function formatDayMonth(timestamp: string | Date | null | undefined, timeZone: string = DEFAULT_TIMEZONE): string {
   const date = parseSafeDate(timestamp);
   if (!date) return "—";
 

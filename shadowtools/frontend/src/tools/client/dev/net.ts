@@ -19,7 +19,8 @@ function parseOffsetMinutes(raw: string): number {
   if (["UTC", "Z", "GMT", ""].includes(s.toUpperCase())) return 0;
   const m = /^(?:UTC|GMT)?\s*([+-])(\d{1,2})(?::?(\d{2}))?$/i.exec(s);
   if (!m) throw E("INVALID_OPTION", "The time zone must be UTC or an offset such as +07:00 or -05:30.");
-  const h = Number(m[2]), mi = Number(m[3] || 0);
+  const h = Number(m[2]),
+    mi = Number(m[3] || 0);
   if (h > 14 || mi > 59) throw E("INVALID_OPTION", "The UTC offset must be between -14:00 and +14:00.");
   return (m[1] === "-" ? -1 : 1) * (h * 60 + mi);
 }
@@ -68,9 +69,13 @@ function splitMicros(micros: number): { y: number; m: number; d: number; hh: num
 function parseIsoDateTime(s: string, defaultOffsetMin: number): { micros: number; assumedTz: boolean } | null {
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d+))?)?)?(Z|[+-]\d{2}:?\d{2})?$/i.exec(s.trim());
   if (!m) return null;
-  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const y = Number(m[1]),
+    mo = Number(m[2]),
+    d = Number(m[3]);
   if (!parseIsoDate(`${m[1]}-${m[2]}-${m[3]}`)) return null;
-  const hh = Number(m[4] || 0), mm = Number(m[5] || 0), ss = Number(m[6] || 0);
+  const hh = Number(m[4] || 0),
+    mm = Number(m[5] || 0),
+    ss = Number(m[6] || 0);
   if (hh > 23 || mm > 59 || ss > 59) return null;
   const frac = (m[7] || "").slice(0, 6).padEnd(6, "0");
   const us = Number(frac);
@@ -81,7 +86,8 @@ function parseIsoDateTime(s: string, defaultOffsetMin: number): { micros: number
     if (m[8].toUpperCase() === "Z") offsetMin = 0;
     else {
       const om = /^([+-])(\d{2}):?(\d{2})$/.exec(m[8])!;
-      const oh = Number(om[2]), omi = Number(om[3]);
+      const oh = Number(om[2]),
+        omi = Number(om[3]);
       if (oh > 23 || omi > 59) return null;
       offsetMin = (om[1] === "-" ? -1 : 1) * (oh * 60 + omi);
     }
@@ -127,7 +133,11 @@ export function convertUnixTimestamp(
   let unit: "auto" | "s" | "ms" | "us" | "ns" = unitOpt;
   let micros = 0;
   let kind = "";
-  const badTs = () => E("INVALID_TIMESTAMP", "Enter a Unix timestamp (like 1700000000 or 1700000000000), an ISO date (2026-01-31T08:30:00Z), 'YYYY-MM-DD HH:MM:SS' or 'now'.");
+  const badTs = () =>
+    E(
+      "INVALID_TIMESTAMP",
+      "Enter a Unix timestamp (like 1700000000 or 1700000000000), an ISO date (2026-01-31T08:30:00Z), 'YYYY-MM-DD HH:MM:SS' or 'now'.",
+    );
 
   if (!raw) throw badTs();
   if (raw.toLowerCase() === "now") {
@@ -160,7 +170,7 @@ export function convertUnixTimestamp(
   const dowIdx = weekday(ymd);
   const dow = WEEKDAYS[dowIdx];
   const rfc2822Utc = `${DAYS_SHORT[dowIdx]}, ${isoPad(utc.d)} ${MONTHS_SHORT[utc.m - 1]} ${isoPad(utc.y, 4)} ${isoPad(utc.hh)}:${isoPad(utc.mm)}:${isoPad(utc.ss)} GMT`;
-  const unixSeconds = micros >= 0 ? Math.floor(micros / 1_000_000) : -Math.floor((-micros) / 1_000_000);
+  const unixSeconds = micros >= 0 ? Math.floor(micros / 1_000_000) : -Math.floor(-micros / 1_000_000);
   const out: UnixTimestampResult = {
     interpretedAs: kind,
     unixSeconds,
@@ -192,8 +202,20 @@ function unixTimestampConverter(o: Opts): TextOut {
 
 // ------------------------------------------------------------------------------------------------- URL parser
 const DEFAULT_PORTS: Record<string, number> = {
-  http: 80, https: 443, ftp: 21, ssh: 22, ws: 80, wss: 443, smtp: 25, imap: 143, ldap: 389,
-  postgres: 5432, postgresql: 5432, mysql: 3306, redis: 6379, mongodb: 27017,
+  http: 80,
+  https: 443,
+  ftp: 21,
+  ssh: 22,
+  ws: 80,
+  wss: 443,
+  smtp: 25,
+  imap: 143,
+  ldap: 389,
+  postgres: 5432,
+  postgresql: 5432,
+  mysql: 3306,
+  redis: 6379,
+  mongodb: 27017,
 };
 
 function parseQueryPairs(qs: string, maxFields = 1000): [string, string][] {
@@ -307,7 +329,8 @@ function urlParser(o: Opts): TextOut {
   };
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(outRaw)) {
-    if (v === null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length)) continue;
+    if (v === null || v === "" || (Array.isArray(v) && !v.length) || (typeof v === "object" && !Array.isArray(v) && !Object.keys(v).length))
+      continue;
     out[k] = v;
   }
   out.scheme = scheme;
@@ -415,7 +438,16 @@ function formatIp(v: Version, n: bigint): string {
   return v === 4 ? formatV4(n) : compressedV6(n);
 }
 
-function parseInterface(raw: string): { version: Version; ip: bigint; network: bigint; prefix: number; mask: bigint; hostMask: bigint; broadcast: bigint; total: bigint } {
+function parseInterface(raw: string): {
+  version: Version;
+  ip: bigint;
+  network: bigint;
+  prefix: number;
+  mask: bigint;
+  hostMask: bigint;
+  broadcast: bigint;
+  total: bigint;
+} {
   let s = raw.trim().replace(/\s*\/\s*/g, "/");
   const maskMatch = /^(\S+)\s+(\d{1,3}(?:\.\d{1,3}){3})$/.exec(s);
   if (maskMatch) {
@@ -467,7 +499,10 @@ function subnetCidrCalculator(o: Opts): TextOut {
   };
   if (v4) {
     out.wildcardMask = formatV4(iface.hostMask);
-    out.binaryNetmask = formatV4(iface.mask).split(".").map((x) => Number(x).toString(2).padStart(8, "0")).join(".");
+    out.binaryNetmask = formatV4(iface.mask)
+      .split(".")
+      .map((x) => Number(x).toString(2).padStart(8, "0"))
+      .join(".");
     out.broadcast = iface.prefix < 31 ? formatV4(iface.broadcast) : null;
     if (iface.prefix <= 30) {
       out.firstHost = formatV4(iface.network + 1n);
@@ -485,7 +520,8 @@ function subnetCidrCalculator(o: Opts): TextOut {
       out.note = "A /32 is a single host.";
     }
     const firstOctet = Number(formatV4(iface.ip).split(".")[0]);
-    out.ipClass = firstOctet < 128 ? "A" : firstOctet < 192 ? "B" : firstOctet < 224 ? "C" : firstOctet < 240 ? "D (multicast)" : "E (reserved)";
+    out.ipClass =
+      firstOctet < 128 ? "A" : firstOctet < 192 ? "B" : firstOctet < 224 ? "C" : firstOctet < 240 ? "D (multicast)" : "E (reserved)";
   } else {
     out.compressed = cidr;
     out.exploded = `${explodedV6(iface.network)}/${iface.prefix}`;
@@ -494,9 +530,7 @@ function subnetCidrCalculator(o: Opts): TextOut {
     out.usableHosts = iface.total.toString();
   }
   out.totalAddresses = iface.total > 2n ** 53n ? iface.total.toString() : Number(iface.total);
-  const linkLocal = v4
-    ? inNet(4, iface.ip, [4, parseV4("169.254.0.0")!, 16])
-    : inNet(6, iface.ip, [6, parseV6("fe80::")!, 10]);
+  const linkLocal = v4 ? inNet(4, iface.ip, [4, parseV4("169.254.0.0")!, 16]) : inNet(6, iface.ip, [6, parseV6("fe80::")!, 10]);
   const loopback = v4 ? inNet(4, iface.ip, [4, parseV4("127.0.0.0")!, 8]) : iface.ip === 1n;
   out.flags = {
     private: isPrivate(iface.version, iface.ip),
@@ -683,7 +717,11 @@ const STATUS_TABLE = `100|Continue|The server received the request headers; the 
 511|Network Authentication Required|The client must authenticate to gain network access (captive portals).|RFC 6585`;
 
 const STATUS_CLASSES: Record<string, string> = {
-  "1": "Informational", "2": "Success", "3": "Redirection", "4": "Client error", "5": "Server error",
+  "1": "Informational",
+  "2": "Success",
+  "3": "Redirection",
+  "4": "Client error",
+  "5": "Server error",
 };
 
 function httpStatusCodeLookup(o: Opts): TextOut {
@@ -696,11 +734,21 @@ function httpStatusCodeLookup(o: Opts): TextOut {
     const m = /^([1-5])xx$/.exec(q);
     if (/^\d{3}$/.test(q)) rows = rows.filter((r) => r.code === Number(q));
     else if (m) rows = rows.filter((r) => String(r.code).startsWith(m[1]));
-    else rows = rows.filter((r) => r.name.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.class.toLowerCase().includes(q));
-    if (!rows.length) throw E("NOT_FOUND", `No HTTP status code matches '${q.slice(0, 40)}'. Try a code like 404, a class like 4xx, or a word like redirect.`);
+    else
+      rows = rows.filter(
+        (r) => r.name.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.class.toLowerCase().includes(q),
+      );
+    if (!rows.length)
+      throw E(
+        "NOT_FOUND",
+        `No HTTP status code matches '${q.slice(0, 40)}'. Try a code like 404, a class like 4xx, or a word like redirect.`,
+      );
   }
   if (o.choice("format", ["json", "table"] as const, "json") === "table") {
-    const text = "| Code | Name | Class | Description |\n|---|---|---|---|\n" + rows.map((r) => `| ${r.code} | ${r.name} | ${r.class} | ${r.description} |`).join("\n") + "\n";
+    const text =
+      "| Code | Name | Class | Description |\n|---|---|---|---|\n" +
+      rows.map((r) => `| ${r.code} | ${r.name} | ${r.class} | ${r.description} |`).join("\n") +
+      "\n";
     return R(text, "http-status-codes.md", { matches: rows.length });
   }
   return R(dumpJson(rows) + "\n", "http-status-codes.json", { matches: rows.length });
@@ -796,12 +844,19 @@ function mimeTypeLookup(o: Opts): TextOut {
   if (q) {
     const qe = q.replace(/^\.+/, "");
     let hit = rows.filter((r) => r.mimeType === q || r.extensions.some((e) => e.slice(1) === qe));
-    if (!hit.length) hit = rows.filter((r) => r.mimeType.includes(q) || r.description.toLowerCase().includes(q) || r.extensions.some((e) => e.slice(1) === qe));
-    if (!hit.length) throw E("NOT_FOUND", `Nothing matches '${q.slice(0, 40)}'. Try an extension like .png, a type like image/png, or a word like video.`);
+    if (!hit.length)
+      hit = rows.filter(
+        (r) => r.mimeType.includes(q) || r.description.toLowerCase().includes(q) || r.extensions.some((e) => e.slice(1) === qe),
+      );
+    if (!hit.length)
+      throw E("NOT_FOUND", `Nothing matches '${q.slice(0, 40)}'. Try an extension like .png, a type like image/png, or a word like video.`);
     rows = hit;
   }
   if (o.choice("format", ["json", "table"] as const, "json") === "table") {
-    const text = "| MIME type | Extensions | Description |\n|---|---|---|\n" + rows.map((r) => `| ${r.mimeType} | ${r.extensions.join(", ")} | ${r.description} |`).join("\n") + "\n";
+    const text =
+      "| MIME type | Extensions | Description |\n|---|---|---|\n" +
+      rows.map((r) => `| ${r.mimeType} | ${r.extensions.join(", ")} | ${r.description} |`).join("\n") +
+      "\n";
     return R(text, "mime-types.md", { matches: rows.length });
   }
   return R(dumpJson(rows) + "\n", "mime-types.json", { matches: rows.length });
@@ -809,27 +864,59 @@ function mimeTypeLookup(o: Opts): TextOut {
 
 // ------------------------------------------------------------------------------------------------- user agent
 const BOTS: [string, RegExp][] = [
-  ["Googlebot", /Googlebot(?:-[A-Za-z]+)?\/([\d.]+)/], ["Bingbot", /bingbot\/([\d.]+)/], ["DuckDuckBot", /DuckDuckBot\/([\d.]+)/],
-  ["Baiduspider", /Baiduspider\/([\d.]+)/], ["YandexBot", /YandexBot\/([\d.]+)/], ["Applebot", /Applebot\/([\d.]+)/], ["Slurp", /Slurp/],
-  ["FacebookBot", /facebookexternalhit\/([\d.]+)/], ["Twitterbot", /Twitterbot\/([\d.]+)/], ["LinkedInBot", /LinkedInBot\/([\d.]+)/],
-  ["AhrefsBot", /AhrefsBot\/([\d.]+)/], ["SemrushBot", /SemrushBot\/([\d.]+)/], ["GPTBot", /GPTBot\/([\d.]+)/], ["ClaudeBot", /ClaudeBot\/([\d.]+)/],
-  ["curl", /^curl\/([\d.]+)/], ["Wget", /^Wget\/([\d.]+)/], ["python-requests", /python-requests\/([\d.]+)/],
-  ["Go-http-client", /Go-http-client\/([\d.]+)/], ["PostmanRuntime", /PostmanRuntime\/([\d.]+)/], ["HTTPie", /HTTPie\/([\d.]+)/],
-  ["Java", /^Java\/([\d._]+)/], ["axios", /^axios\/([\d.]+)/], ["node-fetch", /^node-fetch\/([\d.]+)/], ["okhttp", /^okhttp\/([\d.]+)/],
+  ["Googlebot", /Googlebot(?:-[A-Za-z]+)?\/([\d.]+)/],
+  ["Bingbot", /bingbot\/([\d.]+)/],
+  ["DuckDuckBot", /DuckDuckBot\/([\d.]+)/],
+  ["Baiduspider", /Baiduspider\/([\d.]+)/],
+  ["YandexBot", /YandexBot\/([\d.]+)/],
+  ["Applebot", /Applebot\/([\d.]+)/],
+  ["Slurp", /Slurp/],
+  ["FacebookBot", /facebookexternalhit\/([\d.]+)/],
+  ["Twitterbot", /Twitterbot\/([\d.]+)/],
+  ["LinkedInBot", /LinkedInBot\/([\d.]+)/],
+  ["AhrefsBot", /AhrefsBot\/([\d.]+)/],
+  ["SemrushBot", /SemrushBot\/([\d.]+)/],
+  ["GPTBot", /GPTBot\/([\d.]+)/],
+  ["ClaudeBot", /ClaudeBot\/([\d.]+)/],
+  ["curl", /^curl\/([\d.]+)/],
+  ["Wget", /^Wget\/([\d.]+)/],
+  ["python-requests", /python-requests\/([\d.]+)/],
+  ["Go-http-client", /Go-http-client\/([\d.]+)/],
+  ["PostmanRuntime", /PostmanRuntime\/([\d.]+)/],
+  ["HTTPie", /HTTPie\/([\d.]+)/],
+  ["Java", /^Java\/([\d._]+)/],
+  ["axios", /^axios\/([\d.]+)/],
+  ["node-fetch", /^node-fetch\/([\d.]+)/],
+  ["okhttp", /^okhttp\/([\d.]+)/],
 ];
 const BROWSERS: [string, RegExp][] = [
-  ["Edge", /(?:Edg|EdgA|EdgiOS)\/([\d.]+)/], ["Edge (legacy)", /Edge\/([\d.]+)/], ["Opera", /(?:OPR|OPiOS)\/([\d.]+)/],
-  ["Opera", /Opera\/([\d.]+)/], ["Samsung Internet", /SamsungBrowser\/([\d.]+)/], ["UC Browser", /UCBrowser\/([\d.]+)/],
-  ["Vivaldi", /Vivaldi\/([\d.]+)/], ["Firefox", /(?:Firefox|FxiOS)\/([\d.]+)/], ["Chrome", /(?:Chrome|CriOS)\/([\d.]+)/],
-  ["Internet Explorer", /MSIE ([\d.]+)/], ["Internet Explorer", /Trident\/.*?rv:([\d.]+)/], ["Safari", /Version\/([\d.]+).*Safari\//],
+  ["Edge", /(?:Edg|EdgA|EdgiOS)\/([\d.]+)/],
+  ["Edge (legacy)", /Edge\/([\d.]+)/],
+  ["Opera", /(?:OPR|OPiOS)\/([\d.]+)/],
+  ["Opera", /Opera\/([\d.]+)/],
+  ["Samsung Internet", /SamsungBrowser\/([\d.]+)/],
+  ["UC Browser", /UCBrowser\/([\d.]+)/],
+  ["Vivaldi", /Vivaldi\/([\d.]+)/],
+  ["Firefox", /(?:Firefox|FxiOS)\/([\d.]+)/],
+  ["Chrome", /(?:Chrome|CriOS)\/([\d.]+)/],
+  ["Internet Explorer", /MSIE ([\d.]+)/],
+  ["Internet Explorer", /Trident\/.*?rv:([\d.]+)/],
+  ["Safari", /Version\/([\d.]+).*Safari\//],
 ];
 const WIN_MAP: Record<string, string> = {
-  "10.0": "Windows 10 / 11", "6.3": "Windows 8.1", "6.2": "Windows 8", "6.1": "Windows 7",
-  "6.0": "Windows Vista", "5.1": "Windows XP", "5.2": "Windows XP x64",
+  "10.0": "Windows 10 / 11",
+  "6.3": "Windows 8.1",
+  "6.2": "Windows 8",
+  "6.1": "Windows 7",
+  "6.0": "Windows Vista",
+  "5.1": "Windows XP",
+  "5.2": "Windows XP x64",
 };
 
 function userAgentParser(o: Opts): TextOut {
-  const ua = textIn(o, "input", true, 2000, "a User-Agent string").trim().replace(/^"+|"+$/g, "");
+  const ua = textIn(o, "input", true, 2000, "a User-Agent string")
+    .trim()
+    .replace(/^"+|"+$/g, "");
   let bot: { name: string; version: string | null } | null = null;
   for (const [n, p] of BOTS) {
     const m = p.exec(ua);
@@ -853,10 +940,18 @@ function userAgentParser(o: Opts): TextOut {
   if (/Edge\//.test(ua)) engine = { name: "EdgeHTML" };
   else if (ua.includes("Trident/") || ua.includes("MSIE")) engine = { name: "Trident" };
   else if (/Gecko\/\d/.test(ua) && !ua.split("Gecko/")[0].slice(-6).includes("like Gecko")) engine = { name: "Gecko" };
-  else if (/Chrome\/|CriOS\/|EdgA?\/|OPR\/|SamsungBrowser\//.test(ua)) engine = { name: /CriOS|FxiOS|EdgiOS/.test(ua) ? "WebKit" : "Blink" };
+  else if (/Chrome\/|CriOS\/|EdgA?\/|OPR\/|SamsungBrowser\//.test(ua))
+    engine = { name: /CriOS|FxiOS|EdgiOS/.test(ua) ? "WebKit" : "Blink" };
   else if (ua.includes("AppleWebKit/")) engine = { name: "WebKit" };
   if (engine) {
-    const re = engine.name === "Gecko" ? /rv:([\d.]+)/ : engine.name === "Trident" ? /Trident\/([\d.]+)/ : engine.name === "EdgeHTML" ? /Edge\/([\d.]+)/ : /(?:Chrome|AppleWebKit)\/([\d.]+)/;
+    const re =
+      engine.name === "Gecko"
+        ? /rv:([\d.]+)/
+        : engine.name === "Trident"
+          ? /Trident\/([\d.]+)/
+          : engine.name === "EdgeHTML"
+            ? /Edge\/([\d.]+)/
+            : /(?:Chrome|AppleWebKit)\/([\d.]+)/;
     const m = re.exec(ua);
     engine.version = m ? m[1] : null;
   }
@@ -864,16 +959,32 @@ function userAgentParser(o: Opts): TextOut {
   let osn: string | null = null;
   let osv: string | null = null;
   let om: RegExpExecArray | null;
-  if ((om = /Windows NT ([\d.]+)/.exec(ua))) { osn = "Windows"; osv = WIN_MAP[om[1]] ?? om[1]; }
-  else if ((om = /Windows Phone (?:OS )?([\d.]+)/.exec(ua))) { osn = "Windows Phone"; osv = om[1]; }
-  else if ((om = /(?:iPhone|CPU) OS ([\d_]+)/.exec(ua))) { osn = "iOS"; osv = om[1].replace(/_/g, "."); }
-  else if (ua.includes("iPad")) { osn = "iPadOS"; }
-  else if ((om = /Android ([\d.]+)/.exec(ua))) { osn = "Android"; osv = om[1]; }
-  else if (ua.includes("Android")) { osn = "Android"; }
-  else if ((om = /Mac OS X ([\d_.]+)/.exec(ua))) { osn = "macOS"; osv = om[1].replace(/_/g, "."); }
-  else if (ua.includes("CrOS")) { osn = "Chrome OS"; }
-  else if ((om = /Ubuntu|Fedora|Debian|SUSE|Arch/.exec(ua))) { osn = `Linux (${om[0]})`; }
-  else if (ua.includes("Linux") || ua.includes("X11")) { osn = "Linux"; }
+  if ((om = /Windows NT ([\d.]+)/.exec(ua))) {
+    osn = "Windows";
+    osv = WIN_MAP[om[1]] ?? om[1];
+  } else if ((om = /Windows Phone (?:OS )?([\d.]+)/.exec(ua))) {
+    osn = "Windows Phone";
+    osv = om[1];
+  } else if ((om = /(?:iPhone|CPU) OS ([\d_]+)/.exec(ua))) {
+    osn = "iOS";
+    osv = om[1].replace(/_/g, ".");
+  } else if (ua.includes("iPad")) {
+    osn = "iPadOS";
+  } else if ((om = /Android ([\d.]+)/.exec(ua))) {
+    osn = "Android";
+    osv = om[1];
+  } else if (ua.includes("Android")) {
+    osn = "Android";
+  } else if ((om = /Mac OS X ([\d_.]+)/.exec(ua))) {
+    osn = "macOS";
+    osv = om[1].replace(/_/g, ".");
+  } else if (ua.includes("CrOS")) {
+    osn = "Chrome OS";
+  } else if ((om = /Ubuntu|Fedora|Debian|SUSE|Arch/.exec(ua))) {
+    osn = `Linux (${om[0]})`;
+  } else if (ua.includes("Linux") || ua.includes("X11")) {
+    osn = "Linux";
+  }
 
   let model: string | null = null;
   if ((om = /Android [\d.]+; ([^;)]+?)(?: Build\/[^;)]*)?[;)]/.exec(ua))) {
@@ -882,15 +993,29 @@ function userAgentParser(o: Opts): TextOut {
   } else if (ua.includes("iPhone")) model = "iPhone";
   else if (ua.includes("iPad")) model = "iPad";
 
-  const dtype = bot ? "bot"
-    : ua.includes("iPad") || ua.includes("Tablet") || (ua.includes("Android") && !ua.includes("Mobile")) ? "tablet"
-    : /Mobile|iPhone|iPod|Windows Phone|Opera Mini/.test(ua) ? "mobile"
-    : /SmartTV|Smart-TV|Tizen|HbbTV|AppleTV|Roku|BRAVIA/.test(ua) ? "tv"
-    : osn || browser ? "desktop" : "unknown";
-  const arch = /arm64|aarch64|ARM64/.test(ua) ? "arm64" : /x86_64|x64|Win64|WOW64|amd64|AMD64/.test(ua) ? "x64" : /i[3-6]86|x86/.test(ua) ? "x86" : null;
+  const dtype = bot
+    ? "bot"
+    : ua.includes("iPad") || ua.includes("Tablet") || (ua.includes("Android") && !ua.includes("Mobile"))
+      ? "tablet"
+      : /Mobile|iPhone|iPod|Windows Phone|Opera Mini/.test(ua)
+        ? "mobile"
+        : /SmartTV|Smart-TV|Tizen|HbbTV|AppleTV|Roku|BRAVIA/.test(ua)
+          ? "tv"
+          : osn || browser
+            ? "desktop"
+            : "unknown";
+  const arch = /arm64|aarch64|ARM64/.test(ua)
+    ? "arm64"
+    : /x86_64|x64|Win64|WOW64|amd64|AMD64/.test(ua)
+      ? "x64"
+      : /i[3-6]86|x86/.test(ua)
+        ? "x86"
+        : null;
   const notes: string[] = [];
-  if (osn === "macOS" && osv && osv.startsWith("10.15")) notes.push("Browsers freeze the macOS version at 10.15.7 in the User-Agent, so newer macOS versions look like 10.15.");
-  if (browser && browser.name === "Chrome" && /Chrome\/\d+\.0\.0\.0/.test(ua)) notes.push("Chrome reduces its version to MAJOR.0.0.0 in the User-Agent (UA reduction).");
+  if (osn === "macOS" && osv && osv.startsWith("10.15"))
+    notes.push("Browsers freeze the macOS version at 10.15.7 in the User-Agent, so newer macOS versions look like 10.15.");
+  if (browser && browser.name === "Chrome" && /Chrome\/\d+\.0\.0\.0/.test(ua))
+    notes.push("Chrome reduces its version to MAJOR.0.0.0 in the User-Agent (UA reduction).");
 
   const out: Record<string, unknown> = {
     userAgent: ua,

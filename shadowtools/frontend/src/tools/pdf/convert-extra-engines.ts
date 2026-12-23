@@ -8,18 +8,36 @@ import { styleTableSheet } from "@/lib/excel-style";
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "@cantoo/pdf-lib";
 import { encodePng, extractImagesFromPdf } from "./extract-images-engine";
 import { extractTablesFromPdf, DEFAULT_EXTRACT_TABLES_OPTIONS, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
-import { orientationFor, paperSize, extractPdfPagesText, pdfBlob, renderPdfPagesToImages, stemOf, type PaperSizePreset, type RenderedPageImage } from "./pdf-shared";
+import {
+  orientationFor,
+  paperSize,
+  extractPdfPagesText,
+  pdfBlob,
+  renderPdfPagesToImages,
+  stemOf,
+  type PaperSizePreset,
+  type RenderedPageImage,
+} from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 
 const readBytes = async (b: Blob): Promise<Uint8Array> => {
   if (typeof b.arrayBuffer === "function") return new Uint8Array(await b.arrayBuffer());
-  return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result as ArrayBuffer)); r.onerror = () => rej(r.error); r.readAsArrayBuffer(b); });
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(new Uint8Array(r.result as ArrayBuffer));
+    r.onerror = () => rej(r.error);
+    r.readAsArrayBuffer(b);
+  });
 };
 const readText = async (b: Blob): Promise<string> => new TextDecoder("utf-8").decode(await readBytes(b));
 
 // ───────────────────────── TIFF -> PDF ─────────────────────────
 
-export interface TiffFrame { width: number; height: number; png: Uint8Array }
+export interface TiffFrame {
+  width: number;
+  height: number;
+  png: Uint8Array;
+}
 
 /** Every frame (page) of a TIFF as a PNG. Multi-page TIFFs yield several frames. */
 export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
@@ -30,12 +48,17 @@ export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
   };
   const bytes = await readBytes(file);
   let ifds: ReturnType<typeof UTIF.decode>;
-  try { ifds = UTIF.decode(bytes); } catch { throw new Error("This file is not a valid TIFF image."); }
+  try {
+    ifds = UTIF.decode(bytes);
+  } catch {
+    throw new Error("This file is not a valid TIFF image.");
+  }
   const frames: TiffFrame[] = [];
   for (const ifd of ifds) {
     if (!ifd || !(ifd.t256 || ifd.width)) continue;
     UTIF.decodeImage(bytes, ifd);
-    const width = ifd.width, height = ifd.height;
+    const width = ifd.width,
+      height = ifd.height;
     if (!width || !height) continue;
     const rgba = UTIF.toRGBA8(ifd);
     frames.push({ width, height, png: await encodePng({ width, height, colorType: 6, bitDepth: 8, data: rgba }) });
@@ -56,10 +79,18 @@ export async function tiffToPdf(
     for (const src of sources) {
       for (const f of src.frames) {
         const img = await doc.embedPng(f.png);
-        const [pw, ph] = options.pageSize === "fit" ? [f.width + margin * 2, f.height + margin * 2] : paperSize(options.pageSize, orientationFor(options.orientation, f.width, f.height));
+        const [pw, ph] =
+          options.pageSize === "fit"
+            ? [f.width + margin * 2, f.height + margin * 2]
+            : paperSize(options.pageSize, orientationFor(options.orientation, f.width, f.height));
         const page = doc.addPage([pw, ph]);
         const scale = Math.min(Math.max(20, pw - margin * 2) / f.width, Math.max(20, ph - margin * 2) / f.height);
-        page.drawImage(img, { x: (pw - f.width * scale) / 2, y: (ph - f.height * scale) / 2, width: f.width * scale, height: f.height * scale });
+        page.drawImage(img, {
+          x: (pw - f.width * scale) / 2,
+          y: (ph - f.height * scale) / 2,
+          width: f.width * scale,
+          height: f.height * scale,
+        });
       }
     }
     return { filename: outName, blob: pdfBlob(await doc.save()), pageCount: doc.getPageCount() } as GeneratedPdfOutput;
@@ -77,48 +108,103 @@ export async function tiffToPdf(
 
 // ───────────────────────── Markdown -> PDF ─────────────────────────
 
-type MdToken = { type: string; raw?: string; text?: string; depth?: number; tokens?: MdToken[]; items?: MdToken[]; ordered?: boolean; start?: number | ""; lang?: string; href?: string; header?: { text: string }[]; rows?: { text: string }[][] };
-interface Run { text: string; bold?: boolean; italic?: boolean; code?: boolean }
+type MdToken = {
+  type: string;
+  raw?: string;
+  text?: string;
+  depth?: number;
+  tokens?: MdToken[];
+  items?: MdToken[];
+  ordered?: boolean;
+  start?: number | "";
+  lang?: string;
+  href?: string;
+  header?: { text: string }[];
+  rows?: { text: string }[][];
+};
+interface Run {
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  code?: boolean;
+}
 
 const WIN_ANSI = /[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g;
-const clean = (s: string) => needsUnicode(s) ? s : s.replace(/‘|’/g, "'").replace(/“|”/g, '"').replace(/–|—/g, "-").replace(/•/g, "*").replace(/…/g, "...").replace(WIN_ANSI, "?");
-const decodeEntities = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const clean = (s: string) =>
+  needsUnicode(s)
+    ? s
+    : s.replace(/‘|’/g, "'").replace(/“|”/g, '"').replace(/–|—/g, "-").replace(/•/g, "*").replace(/…/g, "...").replace(WIN_ANSI, "?");
+const decodeEntities = (s: string) =>
+  s
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
 
 function inlineRuns(tokens: MdToken[] | undefined, base: Omit<Run, "text"> = {}): Run[] {
   const runs: Run[] = [];
   for (const t of tokens ?? []) {
     switch (t.type) {
-      case "strong": runs.push(...inlineRuns(t.tokens, { ...base, bold: true })); break;
-      case "em": runs.push(...inlineRuns(t.tokens, { ...base, italic: true })); break;
-      case "codespan": runs.push({ text: decodeEntities(t.text ?? ""), ...base, code: true }); break;
-      case "link": runs.push(...inlineRuns(t.tokens, base), { text: ` (${t.href})`, ...base }); break;
-      case "br": runs.push({ text: "\n", ...base }); break;
-      case "image": runs.push({ text: `[image: ${t.text ?? ""}]`, ...base, italic: true }); break;
-      case "del": runs.push(...inlineRuns(t.tokens, base)); break;
-      default: runs.push({ text: decodeEntities(t.text ?? t.raw ?? ""), ...base });
+      case "strong":
+        runs.push(...inlineRuns(t.tokens, { ...base, bold: true }));
+        break;
+      case "em":
+        runs.push(...inlineRuns(t.tokens, { ...base, italic: true }));
+        break;
+      case "codespan":
+        runs.push({ text: decodeEntities(t.text ?? ""), ...base, code: true });
+        break;
+      case "link":
+        runs.push(...inlineRuns(t.tokens, base), { text: ` (${t.href})`, ...base });
+        break;
+      case "br":
+        runs.push({ text: "\n", ...base });
+        break;
+      case "image":
+        runs.push({ text: `[image: ${t.text ?? ""}]`, ...base, italic: true });
+        break;
+      case "del":
+        runs.push(...inlineRuns(t.tokens, base));
+        break;
+      default:
+        runs.push({ text: decodeEntities(t.text ?? t.raw ?? ""), ...base });
     }
   }
   return runs;
 }
 
-export async function markdownToPdf(source: { name: string; content: string }, options: { pageSize: Exclude<PaperSizePreset, "fit">; orientation?: string; fontSize: number }): Promise<GeneratedPdfOutput> {
+export async function markdownToPdf(
+  source: { name: string; content: string },
+  options: { pageSize: Exclude<PaperSizePreset, "fit">; orientation?: string; fontSize: number },
+): Promise<GeneratedPdfOutput> {
   const { marked } = await import("marked");
   const tokens = marked.lexer(source.content) as unknown as MdToken[];
   await loadFontsFor(source.content);
   const doc = await PDFDocument.create();
   const fonts = {
-    regular: await doc.embedFont(StandardFonts.Helvetica), bold: await doc.embedFont(StandardFonts.HelveticaBold),
-    italic: await doc.embedFont(StandardFonts.HelveticaOblique), boldItalic: await doc.embedFont(StandardFonts.HelveticaBoldOblique), mono: await doc.embedFont(StandardFonts.Courier),
+    regular: await doc.embedFont(StandardFonts.Helvetica),
+    bold: await doc.embedFont(StandardFonts.HelveticaBold),
+    italic: await doc.embedFont(StandardFonts.HelveticaOblique),
+    boldItalic: await doc.embedFont(StandardFonts.HelveticaBoldOblique),
+    mono: await doc.embedFont(StandardFonts.Courier),
   };
   const [pw, ph] = paperSize(options.pageSize, options.orientation);
-  const margin = 54, maxW = pw - margin * 2;
+  const margin = 54,
+    maxW = pw - margin * 2;
   const body = Math.max(8, Math.min(20, options.fontSize || 11));
   let page = doc.addPage([pw, ph]);
   let y = ph - margin;
   const ink = rgb(0.1, 0.1, 0.14);
   const uink = new UnicodeInk(doc);
-  const ensure = (h: number) => { if (y - h < margin) { page = doc.addPage([pw, ph]); y = ph - margin; } };
-  const fontOf = (r: Run): PDFFont => (r.code ? fonts.mono : r.bold && r.italic ? fonts.boldItalic : r.bold ? fonts.bold : r.italic ? fonts.italic : fonts.regular);
+  const ensure = (h: number) => {
+    if (y - h < margin) {
+      page = doc.addPage([pw, ph]);
+      y = ph - margin;
+    }
+  };
+  const fontOf = (r: Run): PDFFont =>
+    r.code ? fonts.mono : r.bold && r.italic ? fonts.boldItalic : r.bold ? fonts.bold : r.italic ? fonts.italic : fonts.regular;
 
   /** Word-wraps styled runs and draws them. `indent` shifts the left edge; returns nothing, moves `y`. */
   const paragraph = (runs: Run[], size: number, indent = 0, color = ink, bullet?: string) => {
@@ -129,25 +215,47 @@ export async function markdownToPdf(source: { name: string; content: string }, o
       const f = fontOf(r);
       if (needsUnicode(part)) {
         // languages written without spaces (Khmer, Thai, Chinese…) are cut between letters so they can wrap
-        const pieces = measureUnicode(part, size, { bold: r.bold, italic: r.italic }) > width ? wrapMeasured(part, width, (t) => measureUnicode(t, size, { bold: r.bold, italic: r.italic })) : [part];
+        const pieces =
+          measureUnicode(part, size, { bold: r.bold, italic: r.italic }) > width
+            ? wrapMeasured(part, width, (t) => measureUnicode(t, size, { bold: r.bold, italic: r.italic }))
+            : [part];
         pieces.forEach((pc, k) => {
           if (k) words.push({ text: "\n", font: f, w: 0 });
-          words.push({ text: pc, font: f, uni: true, bold: r.bold, italic: r.italic, w: measureUnicode(pc, size, { bold: r.bold, italic: r.italic }) });
+          words.push({
+            text: pc,
+            font: f,
+            uni: true,
+            bold: r.bold,
+            italic: r.italic,
+            w: measureUnicode(pc, size, { bold: r.bold, italic: r.italic }),
+          });
         });
       } else words.push({ text: part, font: f, w: f.widthOfTextAtSize(part, size) });
     };
-    for (const r of runs) for (const part of clean(r.text).split(/(\s+)/)) {
-      if (!part) continue;
-      if (part.includes("\n")) { words.push({ text: "\n", font: fontOf(r), w: 0 }); continue; }
-      pushWord(r, part);
-    }
+    for (const r of runs)
+      for (const part of clean(r.text).split(/(\s+)/)) {
+        if (!part) continue;
+        if (part.includes("\n")) {
+          words.push({ text: "\n", font: fontOf(r), w: 0 });
+          continue;
+        }
+        pushWord(r, part);
+      }
     const lines: Word[][] = [[]];
     let cur = 0;
     for (const w of words) {
-      if (w.text === "\n") { lines.push([]); cur = 0; continue; }
+      if (w.text === "\n") {
+        lines.push([]);
+        cur = 0;
+        continue;
+      }
       if (/^\s+$/.test(w.text) && cur === 0) continue;
-      if (cur + w.w > width && lines[lines.length - 1].length && !/^\s+$/.test(w.text)) { lines.push([]); cur = 0; }
-      lines[lines.length - 1].push(w); cur += w.w;
+      if (cur + w.w > width && lines[lines.length - 1].length && !/^\s+$/.test(w.text)) {
+        lines.push([]);
+        cur = 0;
+      }
+      lines[lines.length - 1].push(w);
+      cur += w.w;
     }
     const lh = size * 1.4;
     lines.forEach((ln, i) => {
@@ -155,60 +263,129 @@ export async function markdownToPdf(source: { name: string; content: string }, o
       y -= lh;
       let x = margin + indent;
       if (i === 0 && bullet) page.drawText(clean(bullet), { x: x - size * 1.4, y, size, font: fonts.regular, color });
-      for (const w of ln) { if (w.uni) uink.draw(page, w.text, { x, y, size, color, bold: w.bold, italic: w.italic }); else page.drawText(w.text, { x, y, size, font: w.font, color }); x += w.w; }
+      for (const w of ln) {
+        if (w.uni) uink.draw(page, w.text, { x, y, size, color, bold: w.bold, italic: w.italic });
+        else page.drawText(w.text, { x, y, size, font: w.font, color });
+        x += w.w;
+      }
     });
   };
-  const gap = (h: number) => { y -= h; };
+  const gap = (h: number) => {
+    y -= h;
+  };
 
   const block = (list: MdToken[], indent = 0) => {
     for (const t of list) {
       switch (t.type) {
         case "heading": {
           const size = [0, 22, 18, 15, 13, 12, 11][t.depth ?? 1] ?? 12;
-          ensure(size * 2); gap(size * 0.6);
+          ensure(size * 2);
+          gap(size * 0.6);
           paragraph(inlineRuns(t.tokens, { bold: true }), size, indent);
-          if ((t.depth ?? 1) <= 2) { page.drawLine({ start: { x: margin, y: y - 3 }, end: { x: pw - margin, y: y - 3 }, thickness: 0.5, color: rgb(0.8, 0.8, 0.84) }); gap(4); }
-          gap(size * 0.3); break;
+          if ((t.depth ?? 1) <= 2) {
+            page.drawLine({
+              start: { x: margin, y: y - 3 },
+              end: { x: pw - margin, y: y - 3 },
+              thickness: 0.5,
+              color: rgb(0.8, 0.8, 0.84),
+            });
+            gap(4);
+          }
+          gap(size * 0.3);
+          break;
         }
-        case "paragraph": paragraph(inlineRuns(t.tokens), body, indent); gap(body * 0.6); break;
-        case "text": paragraph(inlineRuns(t.tokens ?? [{ type: "text", text: t.text }]), body, indent); break;
-        case "space": gap(body * 0.4); break;
-        case "hr": ensure(12); gap(6); page.drawLine({ start: { x: margin, y }, end: { x: pw - margin, y }, thickness: 0.8, color: rgb(0.7, 0.7, 0.75) }); gap(8); break;
+        case "paragraph":
+          paragraph(inlineRuns(t.tokens), body, indent);
+          gap(body * 0.6);
+          break;
+        case "text":
+          paragraph(inlineRuns(t.tokens ?? [{ type: "text", text: t.text }]), body, indent);
+          break;
+        case "space":
+          gap(body * 0.4);
+          break;
+        case "hr":
+          ensure(12);
+          gap(6);
+          page.drawLine({ start: { x: margin, y }, end: { x: pw - margin, y }, thickness: 0.8, color: rgb(0.7, 0.7, 0.75) });
+          gap(8);
+          break;
         case "code": {
           const lines = clean(t.text ?? "").split("\n");
-          const size = body - 1, lh = size * 1.35;
+          const size = body - 1,
+            lh = size * 1.35;
           gap(2);
           for (const l of lines) {
-            ensure(lh); y -= lh;
+            ensure(lh);
+            y -= lh;
             page.drawRectangle({ x: margin + indent, y: y - 2.5, width: maxW - indent, height: lh, color: rgb(0.95, 0.95, 0.97) });
-            page.drawText(l.slice(0, Math.floor((maxW - indent - 8) / (size * 0.6))), { x: margin + indent + 4, y, size, font: fonts.mono, color: ink });
+            page.drawText(l.slice(0, Math.floor((maxW - indent - 8) / (size * 0.6))), {
+              x: margin + indent + 4,
+              y,
+              size,
+              font: fonts.mono,
+              color: ink,
+            });
           }
-          gap(body * 0.7); break;
+          gap(body * 0.7);
+          break;
         }
-        case "blockquote": block(t.tokens ?? [], indent + 14); break;
+        case "blockquote":
+          block(t.tokens ?? [], indent + 14);
+          break;
         case "list": {
           let n = typeof t.start === "number" ? t.start : 1;
           for (const item of t.items ?? []) {
             const label = t.ordered ? `${n++}.` : "-";
             const inner = (item.tokens ?? []).filter((x) => x.type !== "space");
             const first = inner[0] && (inner[0].type === "text" || inner[0].type === "paragraph") ? inner[0] : null;
-            paragraph(first ? inlineRuns(first.tokens ?? [{ type: "text", text: first.text }]) : [{ text: "" }], body, indent + 18, ink, label);
+            paragraph(
+              first ? inlineRuns(first.tokens ?? [{ type: "text", text: first.text }]) : [{ text: "" }],
+              body,
+              indent + 18,
+              ink,
+              label,
+            );
             block(inner.slice(first ? 1 : 0), indent + 18);
           }
-          gap(body * 0.4); break;
+          gap(body * 0.4);
+          break;
         }
         case "table": {
-          const header = (t.header ?? []).map((c) => c.text), rows = (t.rows ?? []).map((r) => r.map((c) => c.text));
-          const cols = Math.max(header.length, ...rows.map((r) => r.length), 1), cw = (maxW - indent) / cols, size = body - 1, lh = size * 1.5;
+          const header = (t.header ?? []).map((c) => c.text),
+            rows = (t.rows ?? []).map((r) => r.map((c) => c.text));
+          const cols = Math.max(header.length, ...rows.map((r) => r.length), 1),
+            cw = (maxW - indent) / cols,
+            size = body - 1,
+            lh = size * 1.5;
           const row = (cells: string[], bold: boolean) => {
-            ensure(lh); y -= lh;
-            cells.forEach((c, i) => page.drawText(clean(decodeEntities(c)).slice(0, Math.max(1, Math.floor(cw / (size * 0.5)))), { x: margin + indent + i * cw + 2, y, size, font: bold ? fonts.bold : fonts.regular, color: ink }));
-            page.drawLine({ start: { x: margin + indent, y: y - 3 }, end: { x: pw - margin, y: y - 3 }, thickness: 0.4, color: rgb(0.8, 0.8, 0.84) });
+            ensure(lh);
+            y -= lh;
+            cells.forEach((c, i) =>
+              page.drawText(clean(decodeEntities(c)).slice(0, Math.max(1, Math.floor(cw / (size * 0.5)))), {
+                x: margin + indent + i * cw + 2,
+                y,
+                size,
+                font: bold ? fonts.bold : fonts.regular,
+                color: ink,
+              }),
+            );
+            page.drawLine({
+              start: { x: margin + indent, y: y - 3 },
+              end: { x: pw - margin, y: y - 3 },
+              thickness: 0.4,
+              color: rgb(0.8, 0.8, 0.84),
+            });
           };
-          row(header, true); rows.forEach((r) => row(r, false)); gap(body * 0.6); break;
+          row(header, true);
+          rows.forEach((r) => row(r, false));
+          gap(body * 0.6);
+          break;
         }
-        case "html": break;
-        default: if (t.raw?.trim()) paragraph([{ text: t.raw }], body, indent);
+        case "html":
+          break;
+        default:
+          if (t.raw?.trim()) paragraph([{ text: t.raw }], body, indent);
       }
     }
   };
@@ -221,8 +398,14 @@ export async function markdownToPdf(source: { name: string; content: string }, o
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-export async function pdfToHtmlResult(file: File, options: { pages?: string; password?: string; includeImages?: boolean }, onProgress?: (pct: number) => void): Promise<{ filename: string; html: string; pageCount: number; images: number }> {
-  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, (p) => onProgress?.(Math.round(p * 0.7)));
+export async function pdfToHtmlResult(
+  file: File,
+  options: { pages?: string; password?: string; includeImages?: boolean },
+  onProgress?: (pct: number) => void,
+): Promise<{ filename: string; html: string; pageCount: number; images: number }> {
+  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, (p) =>
+    onProgress?.(Math.round(p * 0.7)),
+  );
   const byPage = new Map<number, string[]>();
   let imageCount = 0;
   if (options.includeImages !== false) {
@@ -233,21 +416,29 @@ export async function pdfToHtmlResult(file: File, options: { pages?: string; pas
         total += im.blob.size;
         if (total > 20 * 1024 * 1024) break;
         const bytes = await readBytes(im.blob);
-        let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+        let bin = "";
+        for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
         const mime = im.format === "jpg" ? "image/jpeg" : "image/png";
         if (im.format === "jp2") continue;
         const arr = byPage.get(im.pageNumber) ?? [];
-        arr.push(`<figure><img alt="${esc(im.filename)}" width="${im.width}" height="${im.height}" src="data:${mime};base64,${btoa(bin)}"></figure>`);
-        byPage.set(im.pageNumber, arr); imageCount++;
+        arr.push(
+          `<figure><img alt="${esc(im.filename)}" width="${im.width}" height="${im.height}" src="data:${mime};base64,${btoa(bin)}"></figure>`,
+        );
+        byPage.set(im.pageNumber, arr);
+        imageCount++;
       }
-    } catch { /* pictures are optional */ }
+    } catch {
+      /* pictures are optional */
+    }
   }
   const title = stemOf(file.name);
-  const sections = res.pages.map((p) => {
-    const heads = new Set(p.headings ?? []);
-    const body = p.lines.map((l) => (heads.has(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l)}</p>`)).join("\n    ");
-    return `  <section id="page-${p.page}" aria-label="Page ${p.page}">\n    <h3 class="pg">Page ${p.page}</h3>\n    ${body}\n    ${(byPage.get(p.page) ?? []).join("\n    ")}\n  </section>`;
-  }).join("\n");
+  const sections = res.pages
+    .map((p) => {
+      const heads = new Set(p.headings ?? []);
+      const body = p.lines.map((l) => (heads.has(l) ? `<h2>${esc(l)}</h2>` : `<p>${esc(l)}</p>`)).join("\n    ");
+      return `  <section id="page-${p.page}" aria-label="Page ${p.page}">\n    <h3 class="pg">Page ${p.page}</h3>\n    ${body}\n    ${(byPage.get(p.page) ?? []).join("\n    ")}\n  </section>`;
+    })
+    .join("\n");
   const html = `<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(title)}</title>\n<style>body{font:16px/1.6 system-ui,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;color:#1a1a22}section{border-top:1px solid #ddd;padding:1rem 0}.pg{color:#777;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}img{max-width:100%;height:auto}figure{margin:1rem 0}</style>\n</head>\n<body>\n  <h1>${esc(title)}</h1>\n${sections}\n</body>\n</html>\n`;
   onProgress?.(100);
   return { filename: `${title}.html`, html, pageCount: res.pageCount, images: imageCount };
@@ -255,7 +446,7 @@ export async function pdfToHtmlResult(file: File, options: { pages?: string; pas
 
 // ───────────────────────── PDF -> Excel ─────────────────────────
 
-const CURRENCY: Record<string, string> = { "$": '"$"', "€": '"€"', "£": '"£"', "¥": '"¥"', "៛": '"៛"' };
+const CURRENCY: Record<string, string> = { $: '"$"', "€": '"€"', "£": '"£"', "¥": '"¥"', "៛": '"៛"' };
 
 /** A table cell as Excel should store it: real numbers for amounts, money and percentages (with a matching format),
  *  text for everything else, including ids with leading zeros ("00123") and phone numbers ("+855..."). */
@@ -291,7 +482,11 @@ export async function tablesToXlsxBlob(tables: Pick<ExtractedPdfTable, "page" | 
     const ws = wb.addWorksheet(name);
     t.rows.forEach((r, ri) => {
       const row = ws.addRow(r.map((c) => (ri === 0 ? c : toExcelCell(c).value)));
-      if (ri > 0) r.forEach((c, ci) => { const f = toExcelCell(c).numFmt; if (f) row.getCell(ci + 1).numFmt = f; });
+      if (ri > 0)
+        r.forEach((c, ci) => {
+          const f = toExcelCell(c).numFmt;
+          if (f) row.getCell(ci + 1).numFmt = f;
+        });
     });
     styleTableSheet(ws);
   }
@@ -300,14 +495,30 @@ export async function tablesToXlsxBlob(tables: Pick<ExtractedPdfTable, "page" | 
   return new Blob([buf as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
 }
 
-export async function pdfToXlsxResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void): Promise<{ filename: string; blob: Blob; sheets: number; tables: number }> {
-  const extracted = await extractTablesFromPdf(file, { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" }, options.password, (p) => onProgress?.(Math.round(p * 0.7)));
+export async function pdfToXlsxResult(
+  file: File,
+  options: { pages?: string; password?: string },
+  onProgress?: (pct: number) => void,
+): Promise<{ filename: string; blob: Blob; sheets: number; tables: number }> {
+  const extracted = await extractTablesFromPdf(
+    file,
+    { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" },
+    options.password,
+    (p) => onProgress?.(Math.round(p * 0.7)),
+  );
   let tables: ExtractedPdfTable[] = extracted.tables;
   let fromText = false;
   if (tables.length === 0) {
     fromText = true;
     const txt = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true });
-    tables = txt.pages.filter((p) => p.lines.length).map((p, i) => ({ id: `p${p.page}-t${i + 1}`, page: p.page, table: 1, rows: p.lines.map((l) => l.split(/\s{2,}|\t/).map((c) => c.trim())) }));
+    tables = txt.pages
+      .filter((p) => p.lines.length)
+      .map((p, i) => ({
+        id: `p${p.page}-t${i + 1}`,
+        page: p.page,
+        table: 1,
+        rows: p.lines.map((l) => l.split(/\s{2,}|\t/).map((c) => c.trim())),
+      }));
   }
   if (tables.length === 0) throw new Error("No tables or text were found in this PDF.");
   const blob = await tablesToXlsxBlob(tables);
@@ -317,21 +528,38 @@ export async function pdfToXlsxResult(file: File, options: { pages?: string; pas
 
 // ───────────────────────── PDF -> PowerPoint ─────────────────────────
 
-const toDataUrl = (blob: Blob) => new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result as string); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+const toDataUrl = (blob: Blob) =>
+  new Promise<string>((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result as string);
+    r.onerror = () => rej(r.error);
+    r.readAsDataURL(blob);
+  });
 
 /** One slide per page, sized like the page, each showing the page as a crisp image (same approach as the server engine). */
 export async function pdfToPptxResult(
   file: File,
-  options: { dpi?: number; pages?: string; password?: string; render?: (file: File, o: { dpi: number; pages?: string; password?: string }) => Promise<RenderedPageImage[]> },
+  options: {
+    dpi?: number;
+    pages?: string;
+    password?: string;
+    render?: (file: File, o: { dpi: number; pages?: string; password?: string }) => Promise<RenderedPageImage[]>;
+  },
   onProgress?: (pct: number) => void,
 ): Promise<{ filename: string; blob: Blob; slides: number }> {
   const dpi = options.dpi ?? 150;
-  const render = options.render ?? ((f, o) => renderPdfPagesToImages(f, stemOf(f.name), { format: "png", dpi: o.dpi, pages: o.pages, password: o.password }, (p) => onProgress?.(Math.round(p * 0.8))));
+  const render =
+    options.render ??
+    ((f, o) =>
+      renderPdfPagesToImages(f, stemOf(f.name), { format: "png", dpi: o.dpi, pages: o.pages, password: o.password }, (p) =>
+        onProgress?.(Math.round(p * 0.8)),
+      ));
   const imgs = await render(file, { dpi, pages: options.pages, password: options.password });
   if (imgs.length === 0) throw new Error("This PDF has no pages to convert.");
   const PptxGen = (await import("pptxgenjs")).default;
   const pptx = new PptxGen();
-  const wIn = imgs[0].width / dpi, hIn = imgs[0].height / dpi;
+  const wIn = imgs[0].width / dpi,
+    hIn = imgs[0].height / dpi;
   pptx.defineLayout({ name: "PDFPAGE", width: wIn, height: hIn });
   pptx.layout = "PDFPAGE";
   for (const im of imgs) {
@@ -340,19 +568,25 @@ export async function pdfToPptxResult(
   }
   const out = (await pptx.write({ outputType: "arraybuffer" })) as ArrayBuffer;
   onProgress?.(100);
-  return { filename: `${stemOf(file.name)}.pptx`, blob: new Blob([out], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }), slides: imgs.length };
+  return {
+    filename: `${stemOf(file.name)}.pptx`,
+    blob: new Blob([out], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" }),
+    slides: imgs.length,
+  };
 }
 
 // ───────────────────────── PDF -> Word (.docx) ─────────────────────────
 
 const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
- 
+
 const CTRL_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f]/g;
 const escXml = (s: string) =>
   s.replace(CTRL_RE, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 function docxParagraph(text: string, style?: "Heading2"): string {
-  const pPr = style ? `<w:pPr><w:pStyle w:val="${style}"/><w:spacing w:before="160" w:after="80"/></w:pPr>` : `<w:pPr><w:spacing w:after="100"/></w:pPr>`;
+  const pPr = style
+    ? `<w:pPr><w:pStyle w:val="${style}"/><w:spacing w:before="160" w:after="80"/></w:pPr>`
+    : `<w:pPr><w:spacing w:after="100"/></w:pPr>`;
   const rPr = style ? `<w:rPr><w:b/><w:sz w:val="28"/><w:color w:val="1E293B"/></w:rPr>` : "";
   return `<w:p>${pPr}<w:r>${rPr}<w:t xml:space="preserve">${escXml(text)}</w:t></w:r></w:p>`;
 }
@@ -401,8 +635,11 @@ export async function pdfToDocxResult(
   const tablesByPage = new Map<number, ExtractedPdfTable[]>();
   let tableCount = 0;
   try {
-    const extTables = await extractTablesFromPdf(file, { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" }, options.password, (p) =>
-      onProgress?.(40 + Math.round(p * 0.2)),
+    const extTables = await extractTablesFromPdf(
+      file,
+      { ...DEFAULT_EXTRACT_TABLES_OPTIONS, pages: options.pages ?? "" },
+      options.password,
+      (p) => onProgress?.(40 + Math.round(p * 0.2)),
     );
     for (const t of extTables.tables) {
       if (!selectedSet.has(t.page) || t.rows.length === 0) continue;
@@ -411,9 +648,17 @@ export async function pdfToDocxResult(
       tablesByPage.set(t.page, arr);
       tableCount++;
     }
-  } catch { /* tables are optional */ }
+  } catch {
+    /* tables are optional */
+  }
 
-  interface ImgSlot { ext: "png" | "jpg"; bytes: Uint8Array; width: number; height: number; name: string }
+  interface ImgSlot {
+    ext: "png" | "jpg";
+    bytes: Uint8Array;
+    width: number;
+    height: number;
+    name: string;
+  }
   const imgsByPage = new Map<number, ImgSlot[]>();
   if (options.includeImages !== false) {
     try {
@@ -424,10 +669,18 @@ export async function pdfToDocxResult(
         if (totalImgBytes + im.blob.size > 25 * 1024 * 1024) break;
         totalImgBytes += im.blob.size;
         const arr = imgsByPage.get(im.pageNumber) ?? [];
-        arr.push({ ext: im.format === "jpg" ? "jpg" : "png", bytes: await readBytes(im.blob), width: im.width, height: im.height, name: im.filename });
+        arr.push({
+          ext: im.format === "jpg" ? "jpg" : "png",
+          bytes: await readBytes(im.blob),
+          width: im.width,
+          height: im.height,
+          name: im.filename,
+        });
         imgsByPage.set(im.pageNumber, arr);
       }
-    } catch { /* pictures are optional */ }
+    } catch {
+      /* pictures are optional */
+    }
   }
 
   // Scanned PDF fallback: render empty pages as crisp page images so nothing is lost.
@@ -436,11 +689,26 @@ export async function pdfToDocxResult(
       const hasContent = p.lines.length > 0 || (tablesByPage.get(p.page)?.length ?? 0) > 0 || (imgsByPage.get(p.page)?.length ?? 0) > 0;
       if (!hasContent) {
         try {
-          const [rendered] = await renderPdfPagesToImages(file, stemOf(file.name), { pages: String(p.page), dpi: 150, format: "png", password: options.password });
+          const [rendered] = await renderPdfPagesToImages(file, stemOf(file.name), {
+            pages: String(p.page),
+            dpi: 150,
+            format: "png",
+            password: options.password,
+          });
           if (rendered) {
-            imgsByPage.set(p.page, [{ ext: "png", bytes: await readBytes(rendered.blob), width: rendered.width, height: rendered.height, name: rendered.filename }]);
+            imgsByPage.set(p.page, [
+              {
+                ext: "png",
+                bytes: await readBytes(rendered.blob),
+                width: rendered.width,
+                height: rendered.height,
+                name: rendered.filename,
+              },
+            ]);
           }
-        } catch { /* ignore fallback failure on headless canvas */ }
+        } catch {
+          /* ignore fallback failure on headless canvas */
+        }
       }
     }
   }
@@ -503,9 +771,15 @@ export async function pdfToDocxResult(
   );
   const relItems = [
     `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`,
-    ...mediaRels.map((m) => `<Relationship Id="${m.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${m.target}"/>`),
+    ...mediaRels.map(
+      (m) =>
+        `<Relationship Id="${m.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${m.target}"/>`,
+    ),
   ].join("");
-  zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relItems}</Relationships>`);
+  zip.file(
+    "word/_rels/document.xml.rels",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relItems}</Relationships>`,
+  );
   zip.file(
     "word/document.xml",
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${bodyParts.join("")}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`,

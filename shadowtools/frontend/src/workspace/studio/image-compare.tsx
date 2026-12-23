@@ -32,10 +32,16 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
       <img src={beforeUrl} alt={beforeLabel} draggable={false} className={img} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={afterUrl} alt={afterLabel} draggable={false} className={img} style={{ clipPath: `inset(0 0 0 ${position}%)` }} />
-      <span style={{ transform: `scale(${inv})`, transformOrigin: "top left" }} className="pointer-events-none absolute left-2 top-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white">
+      <span
+        style={{ transform: `scale(${inv})`, transformOrigin: "top left" }}
+        className="pointer-events-none absolute left-2 top-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white"
+      >
         {beforeLabel}
       </span>
-      <span style={{ transform: `scale(${inv})`, transformOrigin: "top right" }} className="pointer-events-none absolute right-2 top-2 rounded bg-primary/90 px-1.5 py-0.5 text-[11px] font-medium text-primary-foreground">
+      <span
+        style={{ transform: `scale(${inv})`, transformOrigin: "top right" }}
+        className="pointer-events-none absolute right-2 top-2 rounded bg-primary/90 px-1.5 py-0.5 text-[11px] font-medium text-primary-foreground"
+      >
         {afterLabel}
       </span>
       <div
@@ -63,7 +69,10 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
           e.preventDefault();
         }}
       >
-        <span className="absolute left-1/2 top-0 h-full -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]" style={{ width: Math.max(1, 2 * inv) }} />
+        <span
+          className="absolute left-1/2 top-0 h-full -translate-x-1/2 bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.45)]"
+          style={{ width: Math.max(1, 2 * inv) }}
+        />
         <span
           className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full border border-black/30 bg-white text-[10px] font-bold text-zinc-800 shadow-lg"
           style={{ width: 30, height: 30, transform: `translate(-50%, -50%) scale(${inv})` }}

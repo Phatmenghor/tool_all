@@ -20,7 +20,11 @@ describe("Date & Time Tools classification", () => {
     expect(SLUGS).toHaveLength(30);
     expect(new Set(SLUGS).size).toBe(30);
     expect(TIME_TOOL_SLUGS.size).toBe(30);
-    expect(Object.fromEntries(Object.entries(TIME_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ zones: 9, schedules: 11, calendars: 10 });
+    expect(Object.fromEntries(Object.entries(TIME_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      zones: 9,
+      schedules: 11,
+      calendars: 10,
+    });
   });
 
   it("never overlaps PDF, Image, Developer, Text, File, Office, Data, QR or Calculator tools", () => {
@@ -78,10 +82,18 @@ describe("Date & Time Tools result panel", () => {
 
   it("shows the answer as a headline, readable names, Yes/No and a timezone table", async () => {
     report("timezone-converter", {
-        answer: "2026-12-04 09:00 in Asia/Phnom_Penh is 2026-12-03 21:00 in America/New_York", utc: "2026-12-04 02:00", fromOffset: "UTC+07:00", happensTwice: false,
-        usWeek: 49, isoWeek: 49, time24: "18:30",
-        conversions: [{ zone: "America/New_York", localTime: "2026-12-03 21:00", dayShift: "previous day" }, { zone: "Asia/Tokyo", localTime: "2026-12-04 11:00", dayShift: "same day" }],
-      });
+      answer: "2026-12-04 09:00 in Asia/Phnom_Penh is 2026-12-03 21:00 in America/New_York",
+      utc: "2026-12-04 02:00",
+      fromOffset: "UTC+07:00",
+      happensTwice: false,
+      usWeek: 49,
+      isoWeek: 49,
+      time24: "18:30",
+      conversions: [
+        { zone: "America/New_York", localTime: "2026-12-03 21:00", dayShift: "previous day" },
+        { zone: "Asia/Tokyo", localTime: "2026-12-04 11:00", dayShift: "same day" },
+      ],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("America/New_York");
     expect(screen.getByText("Happens twice")).toBeTruthy();
     expect(screen.getByText("No")).toBeTruthy();
@@ -95,7 +107,13 @@ describe("Date & Time Tools result panel", () => {
   });
 
   it("shows a calendar grid with day names as columns", async () => {
-    report("monthly-calendar-generator", { answer: "December 2026", calendar: [{ week: "2026-W49", Mon: "", Tue: 1, Wed: 2 }, { week: "2026-W50", Mon: 7, Tue: 8, Wed: 9 }] });
+    report("monthly-calendar-generator", {
+      answer: "December 2026",
+      calendar: [
+        { week: "2026-W49", Mon: "", Tue: 1, Wed: 2 },
+        { week: "2026-W50", Mon: 7, Tue: 8, Wed: 9 },
+      ],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("December 2026");
     expect(screen.getByRole("columnheader", { name: "Mon" })).toBeTruthy();
     expect(screen.getByRole("columnheader", { name: "Week" })).toBeTruthy();
@@ -104,10 +122,20 @@ describe("Date & Time Tools result panel", () => {
 
   it("shows the new schedule, sorter and season tables with readable headers", async () => {
     report("work-schedule-block-builder", {
-        answer: "4 work blocks from 09:00 to 12:50", workMinutes: 150, breakMinutes: 20, totalHours: 2.83, percentElapsed: 50.01, duplicatesRemoved: 1, toIsAhead: true, marchEquinoxUtc: "2026-03-20 14:45",
-        schedule: [{ no: 1, type: "Work 1", start: "09:00", end: "09:50", minutes: 50 }, { no: 2, type: "Break", start: "09:50", end: "10:00", minutes: 10 }],
-        events: [{ event: "March equinox", utc: "2026-03-20 14:45", northernHemisphere: "Spring starts" }],
-      });
+      answer: "4 work blocks from 09:00 to 12:50",
+      workMinutes: 150,
+      breakMinutes: 20,
+      totalHours: 2.83,
+      percentElapsed: 50.01,
+      duplicatesRemoved: 1,
+      toIsAhead: true,
+      marchEquinoxUtc: "2026-03-20 14:45",
+      schedule: [
+        { no: 1, type: "Work 1", start: "09:00", end: "09:50", minutes: 50 },
+        { no: 2, type: "Break", start: "09:50", end: "10:00", minutes: 10 },
+      ],
+      events: [{ event: "March equinox", utc: "2026-03-20 14:45", northernHemisphere: "Spring starts" }],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("4 work blocks");
     expect(screen.getByText("Work minutes")).toBeTruthy();
     expect(screen.getByText("To is ahead")).toBeTruthy();
@@ -124,4 +152,3 @@ describe("Date & Time Tools result panel", () => {
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();
   });
 });
-

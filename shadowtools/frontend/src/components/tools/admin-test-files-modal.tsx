@@ -97,8 +97,15 @@ export function AdminTestFilesModal({
           const picks = json.matched.length > 0 ? (multiple ? json.matched : json.matched.slice(0, 1)) : json.compatible.slice(0, 1);
           if (picks.length > 0) {
             void Promise.all(picks.map(fetchAsFile))
-              .then((files) => { if (active) { onSelectFiles(files); onOpenChange(false); } })
-              .catch(() => { if (active) setError(t("admin.testFiles.loadError")); });
+              .then((files) => {
+                if (active) {
+                  onSelectFiles(files);
+                  onOpenChange(false);
+                }
+              })
+              .catch(() => {
+                if (active) setError(t("admin.testFiles.loadError"));
+              });
           } else {
             onOpenChange(false);
             onBrowseLocal();
@@ -167,9 +174,7 @@ export function AdminTestFilesModal({
             <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>{t("admin.testFiles.title", { tool: toolName || toolSlug })}</span>
           </DialogTitle>
-          <DialogDescription className="text-xs sm:text-sm">
-            {t("admin.testFiles.subtitle")}
-          </DialogDescription>
+          <DialogDescription className="text-xs sm:text-sm">{t("admin.testFiles.subtitle")}</DialogDescription>
         </DialogHeader>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/25 px-5 py-2.5">
@@ -183,7 +188,7 @@ export function AdminTestFilesModal({
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 tab === "matched"
-                  ? "bg-primary text-primary-foreground shadow-xs"
+                  ? "shadow-xs bg-primary text-primary-foreground"
                   : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
               )}
             >
@@ -198,7 +203,7 @@ export function AdminTestFilesModal({
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 tab === "compatible"
-                  ? "bg-primary text-primary-foreground shadow-xs"
+                  ? "shadow-xs bg-primary text-primary-foreground"
                   : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
               )}
             >
@@ -213,7 +218,7 @@ export function AdminTestFilesModal({
               className={cn(
                 "rounded-full px-3 py-1 text-xs font-medium transition-colors",
                 tab === "negative"
-                  ? "bg-primary text-primary-foreground shadow-xs"
+                  ? "shadow-xs bg-primary text-primary-foreground"
                   : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
               )}
             >
@@ -253,7 +258,10 @@ export function AdminTestFilesModal({
 
         <div className="min-h-[220px] flex-1 overflow-y-auto p-5">
           {error && (
-            <div role="alert" className="mb-3 flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+            <div
+              role="alert"
+              className="mb-3 flex items-center gap-2 rounded-xl border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+            >
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -278,9 +286,7 @@ export function AdminTestFilesModal({
                     data-testid={`test-file-card-${item.name}`}
                     className={cn(
                       "group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-all",
-                      isSelected
-                        ? "border-primary ring-2 ring-primary/30"
-                        : "border-border/70 hover:border-primary/50 hover:shadow-sm",
+                      isSelected ? "border-primary ring-2 ring-primary/30" : "border-border/70 hover:border-primary/50 hover:shadow-sm",
                     )}
                   >
                     <button
@@ -381,13 +387,7 @@ export function AdminTestFilesModal({
                 {t("admin.testFiles.loadSelected", { count: selectedEntries.length })}
               </AppButton>
             )}
-            <AppButton
-              type="button"
-              variant="ghost"
-              size="sm"
-              disabled={busyLoadingFiles}
-              onClick={() => onOpenChange(false)}
-            >
+            <AppButton type="button" variant="ghost" size="sm" disabled={busyLoadingFiles} onClick={() => onOpenChange(false)}>
               {t("previewModal.close")}
             </AppButton>
           </div>

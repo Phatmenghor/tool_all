@@ -1,7 +1,24 @@
 /* Calculator Tools - money (10), ported from shadowtools-worker/app/tools/calc_finance.py.
  * Decimal maths, half-up rounding to cents, fixed two-decimal strings; schedules capped at 1,200 monthly rows. */
 import { ClientToolError, choice, noFiles, type Options, type ReportData, type ReportEngine } from "../shared/report";
-import { CEIL, D, HALF_UP, MAX_SCHEDULE, amount, dec, div, integral, money as M, need, num, pct, plain, q2, rate, type Dec } from "../shared/decimal";
+import {
+  CEIL,
+  D,
+  HALF_UP,
+  MAX_SCHEDULE,
+  amount,
+  dec,
+  div,
+  integral,
+  money as M,
+  need,
+  num,
+  pct,
+  plain,
+  q2,
+  rate,
+  type Dec,
+} from "../shared/decimal";
 
 const ZERO = new D(0);
 const sum = (xs: Dec[]) => xs.reduce((a, b) => a.add(b), ZERO);
@@ -55,7 +72,13 @@ export function amortize(p: Dec, annualPct: Dec, n: number, extra: Dec = ZERO): 
 
 function schedOut(rows: Row[], view: "yearly" | "monthly"): ReportData[] {
   if (view === "monthly") {
-    return rows.map((r) => ({ month: r.month, payment: M(r.payment), principal: M(r.principal), interest: M(r.interest), balance: M(r.balance) }));
+    return rows.map((r) => ({
+      month: r.month,
+      payment: M(r.payment),
+      principal: M(r.principal),
+      interest: M(r.interest),
+      balance: M(r.balance),
+    }));
   }
   const out: ReportData[] = [];
   for (let y = 0; y < rows.length; y += 12) {
@@ -115,7 +138,8 @@ export const mortgageCalculator: ReportEngine = ({ options: o, files }) => {
   if (dtype === "percent" && dv.gt(100)) throw new ClientToolError("INVALID_RANGE", "The down payment cannot be more than 100%.");
   if (down.gt(price)) throw new ClientToolError("INVALID_RANGE", "The down payment cannot be more than the home price.");
   const loan = price.sub(down);
-  if (loan.lte(0)) throw new ClientToolError("INVALID_RANGE", "The loan amount is 0, so there is nothing to calculate. Lower the down payment.");
+  if (loan.lte(0))
+    throw new ClientToolError("INVALID_RANGE", "The loan amount is 0, so there is nothing to calculate. Lower the down payment.");
   const ar = need(rate(o, "annualRate", "the yearly interest rate", { hi: 100 }), "the interest rate");
   const n = terms(o, 30);
   const tax = amount(o, "propertyTaxYearly", "the yearly property tax", { required: false, def: 0 }) ?? ZERO;
@@ -125,7 +149,11 @@ export const mortgageCalculator: ReportEngine = ({ options: o, files }) => {
   const [pay, rows, ti, tp] = amortize(loan, ar, n);
   const ltv = loan.div(price).mul(100);
   const pmi = ltv.gt(80) ? q2(loan.mul(pmiRate).div(100).div(12)) : ZERO;
-  const monthly = pay.add(q2(tax.div(12))).add(q2(ins.div(12))).add(q2(hoa)).add(pmi);
+  const monthly = pay
+    .add(q2(tax.div(12)))
+    .add(q2(ins.div(12)))
+    .add(q2(hoa))
+    .add(pmi);
   return {
     homePrice: M(price),
     downPayment: M(down),
@@ -152,7 +180,8 @@ export const compoundInterestCalculator: ReportEngine = ({ options: o, files }) 
   noFiles(files);
   const p = need(amount(o, "principal", "the starting amount", { required: false, def: 0 }), "the starting amount");
   const contrib = amount(o, "monthlyContribution", "the monthly contribution", { required: false, def: 0 }) ?? ZERO;
-  if (p.isZero() && contrib.isZero()) throw new ClientToolError("MISSING_OPTION", "Please enter a starting amount or a monthly contribution.");
+  if (p.isZero() && contrib.isZero())
+    throw new ClientToolError("MISSING_OPTION", "Please enter a starting amount or a monthly contribution.");
   const ar = need(rate(o, "annualRate", "the yearly interest rate", { hi: 100 }), "the interest rate");
   const years = need(dec(o, "years", { label: "the number of years", positive: true, hi: 100 }), "the number of years");
   const months = Math.max(1, integral(years.mul(12)).toNumber());
@@ -181,7 +210,13 @@ export const compoundInterestCalculator: ReportEngine = ({ options: o, files }) 
       totC = totC.add(contrib);
     }
     if (k % 12 === 0 || k === months) {
-      rows.push({ year: Math.floor((k + 11) / 12), startBalance: M(yStart), contributions: M(yContrib), interest: M(yInt), endBalance: M(bal) });
+      rows.push({
+        year: Math.floor((k + 11) / 12),
+        startBalance: M(yStart),
+        contributions: M(yContrib),
+        interest: M(yInt),
+        endBalance: M(bal),
+      });
       [yStart, yContrib, yInt] = [bal, ZERO, ZERO];
     }
   }
@@ -208,7 +243,13 @@ export const simpleInterestCalculator: ReportEngine = ({ options: o, files }) =>
   if (yrs.gt(1000)) throw new ClientToolError("INVALID_RANGE", "The time cannot be more than 1,000 years.");
   const perYear = p.mul(ar).div(100);
   const interest = perYear.mul(yrs);
-  const out: ReportData = { principal: M(p), interest: M(interest), totalAmount: M(p.add(interest)), timeInYears: num(yrs, 6), interestPerYear: M(perYear) };
+  const out: ReportData = {
+    principal: M(p),
+    interest: M(interest),
+    totalAmount: M(p.add(interest)),
+    timeInYears: num(yrs, 6),
+    interestPerYear: M(perYear),
+  };
   const rows: ReportData[] = [];
   for (let y = 1; yrs.gt(y - 1) && y <= 50; y++) {
     const part = D.min(1, yrs.sub(y - 1));

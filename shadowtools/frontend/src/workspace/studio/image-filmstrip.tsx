@@ -26,9 +26,25 @@ interface Props {
 export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, onAdd, items, stale, all }: Props) {
   const { t } = useOptionalI18n();
   return (
-    <div className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-white/[0.07] bg-[#11141a] px-2 py-2" role="listbox" aria-label={t("imageStudio.filmstrip")} data-testid="image-filmstrip">
+    <div
+      className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-white/[0.07] bg-[#11141a] px-2 py-2"
+      role="listbox"
+      aria-label={t("imageStudio.filmstrip")}
+      data-testid="image-filmstrip"
+    >
       {files.map((f, i) => (
-        <Thumb key={`${f.name}-${f.size}-${f.lastModified}-${i}`} file={f} index={i} total={files.length} active={all || i === selected} onSelect={() => onSelect(i)} onRemove={() => onRemove(i)} onMove={onMove} item={items?.[i]} stale={stale} />
+        <Thumb
+          key={`${f.name}-${f.size}-${f.lastModified}-${i}`}
+          file={f}
+          index={i}
+          total={files.length}
+          active={all || i === selected}
+          onSelect={() => onSelect(i)}
+          onRemove={() => onRemove(i)}
+          onMove={onMove}
+          item={items?.[i]}
+          stale={stale}
+        />
       ))}
       {onAdd && (
         <button
@@ -45,7 +61,27 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
   );
 }
 
-function Thumb({ file, index, total, active, onSelect, onRemove, onMove, item, stale }: { file: File; index: number; total: number; active: boolean; onSelect: () => void; onRemove: () => void; onMove?: Props["onMove"]; item?: ClientBatchItem; stale?: boolean }) {
+function Thumb({
+  file,
+  index,
+  total,
+  active,
+  onSelect,
+  onRemove,
+  onMove,
+  item,
+  stale,
+}: {
+  file: File;
+  index: number;
+  total: number;
+  active: boolean;
+  onSelect: () => void;
+  onRemove: () => void;
+  onMove?: Props["onMove"];
+  item?: ClientBatchItem;
+  stale?: boolean;
+}) {
   const { t } = useOptionalI18n();
   const { image } = useDisplayImage(file, file.name);
   const failed = item?.status === "error";
@@ -68,27 +104,47 @@ function Thumb({ file, index, total, active, onSelect, onRemove, onMove, item, s
           <span className="px-1 text-center text-[10px] leading-tight text-zinc-400">{file.name.split(".").pop()?.toUpperCase()}</span>
         )}
       </button>
-      <span className="pointer-events-none absolute left-1 top-1 rounded bg-black/70 px-1 text-[10px] font-medium text-white">{index + 1}</span>
+      <span className="pointer-events-none absolute left-1 top-1 rounded bg-black/70 px-1 text-[10px] font-medium text-white">
+        {index + 1}
+      </span>
       <button
         type="button"
         onClick={onRemove}
         aria-label={`${t("imageStudio.remove")}: ${file.name}`}
         data-testid={`filmstrip-remove-${index}`}
-        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
       >
         <X className="h-3 w-3" aria-hidden="true" />
       </button>
       {onMove && total > 1 && (
         <div className="absolute bottom-5 left-1 right-1 flex justify-between opacity-100 md:opacity-0 md:group-hover:opacity-100">
-          <button type="button" disabled={index === 0} onClick={() => onMove(index, index - 1)} aria-label={t("imageStudio.moveLeft")} className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+          <button
+            type="button"
+            disabled={index === 0}
+            onClick={() => onMove(index, index - 1)}
+            aria-label={t("imageStudio.moveLeft")}
+            className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+          >
             <ChevronLeft className="h-3 w-3" aria-hidden="true" />
           </button>
-          <button type="button" disabled={index === total - 1} onClick={() => onMove(index, index + 1)} aria-label={t("imageStudio.moveRight")} className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+          <button
+            type="button"
+            disabled={index === total - 1}
+            onClick={() => onMove(index, index + 1)}
+            aria-label={t("imageStudio.moveRight")}
+            className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+          >
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
           </button>
         </div>
       )}
-      <p className={cn("mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums", failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-400" : "text-emerald-400") : "text-zinc-400")} data-testid={`filmstrip-size-${index}`}>
+      <p
+        className={cn(
+          "mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums",
+          failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-400" : "text-emerald-400") : "text-zinc-400",
+        )}
+        data-testid={`filmstrip-size-${index}`}
+      >
         {failed ? t("imageStudio.failed") : item?.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : formatBytes(file.size)}
       </p>
     </div>

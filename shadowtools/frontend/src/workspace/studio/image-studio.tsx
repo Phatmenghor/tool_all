@@ -1,7 +1,33 @@
 "use client";
 
 /* The image studio: a dark full-screen canvas for every image tool. Stage (zoom, pan, fit, before / after), a thin tool rail, an options panel with live preview of the tool's own engine, a filmstrip of inputs and one-click download. */
-import { AlertTriangle, Archive, Crop, Download, FileOutput, ImagePlus, LayoutGrid, Loader2, Maximize, Minus, PaintBucket, Palette, Plus, RotateCcw, RotateCw, Scaling, SlidersHorizontal, SunMedium, Trash2, Type, Upload, Wand2, Blend, ScanSearch, type LucideIcon } from "lucide-react";
+import {
+  AlertTriangle,
+  Archive,
+  Crop,
+  Download,
+  FileOutput,
+  ImagePlus,
+  LayoutGrid,
+  Loader2,
+  Maximize,
+  Minus,
+  PaintBucket,
+  Palette,
+  Plus,
+  RotateCcw,
+  RotateCw,
+  Scaling,
+  SlidersHorizontal,
+  SunMedium,
+  Trash2,
+  Type,
+  Upload,
+  Wand2,
+  Blend,
+  ScanSearch,
+  type LucideIcon,
+} from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AppButton } from "@/components/custom";
@@ -130,7 +156,11 @@ export function ImageStudioLayout(props: LayoutProps) {
       const pasted = [...(e.clipboardData?.files ?? [])].filter((f) => f.type.startsWith("image/"));
       if (pasted.length === 0) return;
       e.preventDefault();
-      addFiles(pasted.map((f, i) => (/\.[a-z0-9]+$/i.test(f.name) ? f : new File([f], `pasted-${i + 1}.${f.type.split("/")[1] || "png"}`, { type: f.type }))));
+      addFiles(
+        pasted.map((f, i) =>
+          /\.[a-z0-9]+$/i.test(f.name) ? f : new File([f], `pasted-${i + 1}.${f.type.split("/")[1] || "png"}`, { type: f.type }),
+        ),
+      );
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
@@ -138,7 +168,14 @@ export function ImageStudioLayout(props: LayoutProps) {
 
   // Live preview --------------------------------------------------------------------------------------------------
   const previewFiles = useMemo(() => (collage ? files : selected ? [selected] : []), [collage, files, selected]);
-  const pr = usePreviewRun({ engine, slug, fields, values: session.values, files: previewFiles, enabled: previewFiles.length >= Math.max(1, rules.min) });
+  const pr = usePreviewRun({
+    engine,
+    slug,
+    fields,
+    values: session.values,
+    files: previewFiles,
+    enabled: previewFiles.length >= Math.max(1, rules.min),
+  });
   const orig = useDisplayImage(collage ? null : selected, selected?.name);
   const res = useDisplayImage(pr.result?.blob, pr.result?.name);
   const resImg = res.image;
@@ -198,7 +235,10 @@ export function ImageStudioLayout(props: LayoutProps) {
     setZipPending(false);
     if (out?.file && !runner.error) {
       try {
-        saveBlobAs(out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime }), out.file.name);
+        saveBlobAs(
+          out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime }),
+          out.file.name,
+        );
       } catch {
         toast.error(t("imageStudio.nothingToDownload"));
       }
@@ -207,7 +247,10 @@ export function ImageStudioLayout(props: LayoutProps) {
   const downloadAll = () => {
     if (out?.file && !runner.stale && !runner.running) {
       try {
-        saveBlobAs(out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime }), out.file.name);
+        saveBlobAs(
+          out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime }),
+          out.file.name,
+        );
       } catch {
         toast.error(t("imageStudio.nothingToDownload"));
       }
@@ -244,8 +287,17 @@ export function ImageStudioLayout(props: LayoutProps) {
             {base.frames.map((f) => (
               <figure key={f.size} className="flex flex-col items-center gap-1" style={{ width: f.size }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={f.url} alt={`${f.size}×${f.size}`} width={f.size} height={f.size} draggable={false} className="bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:8px_8px] [image-rendering:pixelated]" />
-                <figcaption className="whitespace-nowrap text-[13px] text-zinc-300">{f.size}×{f.size}</figcaption>
+                <img
+                  src={f.url}
+                  alt={`${f.size}×${f.size}`}
+                  width={f.size}
+                  height={f.size}
+                  draggable={false}
+                  className="bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:8px_8px] [image-rendering:pixelated]"
+                />
+                <figcaption className="whitespace-nowrap text-[13px] text-zinc-300">
+                  {f.size}×{f.size}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -253,9 +305,21 @@ export function ImageStudioLayout(props: LayoutProps) {
       );
     }
     return (
-      <div className="absolute inset-0 bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_40px_rgba(0,0,0,0.5)]" style={checker}>
+      <div
+        className="absolute inset-0 bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_40px_rgba(0,0,0,0.5)]"
+        style={checker}
+      >
         {mode === "compare" && orig.image && resImg ? (
-          <ImageCompare beforeUrl={orig.image.url} afterUrl={resImg.url} position={comparePos} onPosition={setComparePos} scale={scale} beforeLabel={t("imageStudio.before")} afterLabel={t("imageStudio.after")} pixelated={pix} />
+          <ImageCompare
+            beforeUrl={orig.image.url}
+            afterUrl={resImg.url}
+            position={comparePos}
+            onPosition={setComparePos}
+            scale={scale}
+            beforeLabel={t("imageStudio.before")}
+            afterLabel={t("imageStudio.after")}
+            pixelated={pix}
+          />
         ) : mode === "after" && resImg ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={resImg.url} alt={t("imageStudio.after")} draggable={false} className={imgCls} data-testid="stage-after" />
@@ -263,7 +327,16 @@ export function ImageStudioLayout(props: LayoutProps) {
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={base.url} alt={t("imageStudio.before")} draggable={false} className={imgCls} data-testid="stage-before" />
-            {crop && cropRect && origDims && <ImageCropBox rect={cropRect} image={origDims} aspect={aspect.ratio} scale={scale} onChange={setCropRect} label={t("imageStudio.cropBox")} />}
+            {crop && cropRect && origDims && (
+              <ImageCropBox
+                rect={cropRect}
+                image={origDims}
+                aspect={aspect.ratio}
+                scale={scale}
+                onChange={setCropRect}
+                label={t("imageStudio.cropBox")}
+              />
+            )}
           </>
         ) : null}
       </div>
@@ -289,11 +362,30 @@ export function ImageStudioLayout(props: LayoutProps) {
   const stage = (
     <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-[#0b0d11]">
       {empty ? (
-        <EmptyStage rules={rules} maxFiles={maxFiles} previewMode={previewMode} tool={{ catalogSlug: tool.catalogSlug, slug, name: tool.name }} onFiles={addFiles} onBrowse={() => picker.current?.click()} problem={problem} files={files} setFiles={session.setFiles} min={rules.min} />
+        <EmptyStage
+          rules={rules}
+          maxFiles={maxFiles}
+          previewMode={previewMode}
+          tool={{ catalogSlug: tool.catalogSlug, slug, name: tool.name }}
+          onFiles={addFiles}
+          onBrowse={() => picker.current?.click()}
+          problem={problem}
+          files={files}
+          setFiles={session.setFiles}
+          min={rules.min}
+        />
       ) : (
         <>
           {dims ? (
-            <StageViewport width={dims.w} height={dims.h} resetKey={`${selected?.name}|${mode}|${ico}`} label={t("imageStudio.stage")} apiRef={stageApi} onScale={(scale, fitted) => setZoom((z) => (z.scale === scale && z.fitted === fitted ? z : { scale, fitted }))} className="min-h-0 flex-1">
+            <StageViewport
+              width={dims.w}
+              height={dims.h}
+              resetKey={`${selected?.name}|${mode}|${ico}`}
+              label={t("imageStudio.stage")}
+              apiRef={stageApi}
+              onScale={(scale, fitted) => setZoom((z) => (z.scale === scale && z.fitted === fitted ? z : { scale, fitted }))}
+              className="min-h-0 flex-1"
+            >
               {renderStage}
             </StageViewport>
           ) : (
@@ -305,40 +397,75 @@ export function ImageStudioLayout(props: LayoutProps) {
           {/* overlays */}
           <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-2">
             {!collage && (
-              <div role="group" aria-label={t("imageStudio.view")} className="pointer-events-auto flex rounded-lg border border-white/10 bg-black/60 p-0.5 backdrop-blur" data-testid="view-modes">
+              <div
+                role="group"
+                aria-label={t("imageStudio.view")}
+                className="pointer-events-auto flex rounded-lg border border-white/10 bg-black/60 p-0.5 backdrop-blur"
+                data-testid="view-modes"
+              >
                 {modeButtons.map((m) => (
-                  <button key={m.id} type="button" disabled={m.disabled} aria-pressed={mode === m.id} data-testid={`view-${m.id}`} onClick={() => setViewMode(m.id)} className={cn("min-h-8 rounded-md px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40", mode === m.id ? "bg-white text-zinc-900" : "text-zinc-200 hover:bg-white/10")}>
+                  <button
+                    key={m.id}
+                    type="button"
+                    disabled={m.disabled}
+                    aria-pressed={mode === m.id}
+                    data-testid={`view-${m.id}`}
+                    onClick={() => setViewMode(m.id)}
+                    className={cn(
+                      "min-h-8 rounded-md px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40",
+                      mode === m.id ? "bg-white text-zinc-900" : "text-zinc-200 hover:bg-white/10",
+                    )}
+                  >
                     {m.label}
                   </button>
                 ))}
               </div>
             )}
             {pr.error && dims && (
-              <p role="alert" className="pointer-events-auto flex max-w-full items-start gap-2 rounded-lg border border-red-500/40 bg-red-950/80 px-3 py-2 text-xs text-red-100 backdrop-blur" data-testid="preview-error">
+              <p
+                role="alert"
+                className="pointer-events-auto flex max-w-full items-start gap-2 rounded-lg border border-red-500/40 bg-red-950/80 px-3 py-2 text-xs text-red-100 backdrop-blur"
+                data-testid="preview-error"
+              >
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {pr.error}
               </p>
             )}
             {isZip && !pr.error && (
-              <p className="pointer-events-auto rounded-lg border border-white/10 bg-black/65 px-3 py-1.5 text-xs text-zinc-200 backdrop-blur" data-testid="zip-note">
+              <p
+                className="pointer-events-auto rounded-lg border border-white/10 bg-black/65 px-3 py-1.5 text-xs text-zinc-200 backdrop-blur"
+                data-testid="zip-note"
+              >
                 {t("imageStudio.framesZip")}
               </p>
             )}
             {problem && (
-              <p role="alert" className="pointer-events-auto rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-1.5 text-xs text-amber-100 backdrop-blur" data-testid="file-problem">
+              <p
+                role="alert"
+                className="pointer-events-auto rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-1.5 text-xs text-amber-100 backdrop-blur"
+                data-testid="file-problem"
+              >
                 {problem}
               </p>
             )}
           </div>
           {pr.running && (
-            <span className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-zinc-200 backdrop-blur" data-testid="preview-busy">
+            <span
+              className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-zinc-200 backdrop-blur"
+              data-testid="preview-busy"
+            >
               <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
               {t("imageStudio.updating")}
             </span>
           )}
           {dims && (
             <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
-              <div className="pointer-events-auto flex items-center rounded-lg border border-white/10 bg-black/60 p-0.5 text-zinc-100 backdrop-blur" role="group" aria-label={t("imageStudio.zoom")} data-testid="zoom-controls">
+              <div
+                className="pointer-events-auto flex items-center rounded-lg border border-white/10 bg-black/60 p-0.5 text-zinc-100 backdrop-blur"
+                role="group"
+                aria-label={t("imageStudio.zoom")}
+                data-testid="zoom-controls"
+              >
                 <ZoomBtn label={t("imageStudio.zoomOut")} onClick={() => stageApi.current?.zoomBy(1 / 1.25)}>
                   <Minus className="h-4 w-4" aria-hidden="true" />
                 </ZoomBtn>
@@ -367,9 +494,18 @@ export function ImageStudioLayout(props: LayoutProps) {
   const controls = section ? (
     <div className="space-y-4" data-testid="studio-controls">
       {crop && <CropExtras aspectId={aspect.id} onAspect={onAspect} orig={origDims} cropRect={cropRect} onResetCrop={resetCrop} />}
-      {cfg.kind === "resize" && <ResizeExtras fields={fields} values={session.values} setValues={session.setValues as (v: OptionValues) => void} orig={origDims} />}
+      {cfg.kind === "resize" && (
+        <ResizeExtras fields={fields} values={session.values} setValues={session.setValues as (v: OptionValues) => void} orig={origDims} />
+      )}
       {cfg.kind === "strip" && <StripExtras file={selected} />}
-      <StudioControls fields={fields} names={section.fields} values={session.values} onChange={session.setValue} variants={cfg.variants} disabled={false} />
+      <StudioControls
+        fields={fields}
+        names={section.fields}
+        values={session.values}
+        onChange={session.setValue}
+        variants={cfg.variants}
+        disabled={false}
+      />
     </div>
   ) : null;
 
@@ -392,27 +528,58 @@ export function ImageStudioLayout(props: LayoutProps) {
 
   const downloads = (
     <div className="space-y-2" data-testid="studio-downloads">
-      <AppButton type="button" className="w-full" size="lg" disabled={!pr.result || pr.running} leftIcon={<Download className="h-4 w-4" />} onClick={saveResult} data-testid="studio-download">
+      <AppButton
+        type="button"
+        className="w-full"
+        size="lg"
+        disabled={!pr.result || pr.running}
+        leftIcon={<Download className="h-4 w-4" />}
+        onClick={saveResult}
+        data-testid="studio-download"
+      >
         {multi ? t("imageStudio.downloadThis") : t("imageStudio.download")}
         {pr.result ? ` · ${formatBytes(pr.result.size)}` : ""}
       </AppButton>
       {multi && (
-        <AppButton type="button" variant="outline" className="w-full border-white/15 bg-transparent text-zinc-100 hover:bg-white/10 hover:text-white" size="lg" loading={runner.running} loadingText={t("workspace.processing")} disabled={Boolean(runner.reason)} leftIcon={<Archive className="h-4 w-4" />} onClick={downloadAll} data-testid="studio-download-all">
+        <AppButton
+          type="button"
+          variant="outline"
+          className="w-full border-white/15 bg-transparent text-zinc-100 hover:bg-white/10 hover:text-white"
+          size="lg"
+          loading={runner.running}
+          loadingText={t("workspace.processing")}
+          disabled={Boolean(runner.reason)}
+          leftIcon={<Archive className="h-4 w-4" />}
+          onClick={downloadAll}
+          data-testid="studio-download-all"
+        >
           {t("imageStudio.downloadAll", { count: files.length })}
         </AppButton>
       )}
       {multi && runner.stale && out && <p className="text-[11px] text-amber-400">{t("imageStudio.outOfDate")}</p>}
-      {multi && runner.error && <p role="alert" className="text-[11px] text-red-400">{runner.error}</p>}
+      {multi && runner.error && (
+        <p role="alert" className="text-[11px] text-red-400">
+          {runner.error}
+        </p>
+      )}
     </div>
   );
 
   const header = (
     <div className="flex items-center justify-between gap-2">
       <h3 className="min-w-0 truncate text-sm font-semibold text-zinc-100">{section ? sectionLabel(section.id) : ""}</h3>
-      <button type="button" onClick={session.resetOptions} disabled={session.changedCount === 0} data-testid="studio-reset" className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs text-zinc-300 hover:bg-white/10 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+      <button
+        type="button"
+        onClick={session.resetOptions}
+        disabled={session.changedCount === 0}
+        data-testid="studio-reset"
+        className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs text-zinc-300 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
+      >
         <RotateCcw className="h-3 w-3" aria-hidden="true" />
         {t("studio.reset")}
-        {session.changedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>}
+        {session.changedCount > 0 && (
+          <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>
+        )}
       </button>
     </div>
   );
@@ -423,7 +590,18 @@ export function ImageStudioLayout(props: LayoutProps) {
         const Icon = SECTION_ICON[s.id];
         const on = s.id === section?.id;
         return (
-          <button key={s.id} type="button" role="tab" aria-selected={on} data-testid={`section-tab-${s.id}`} onClick={() => setSectionId(s.id)} className={cn("inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60", on ? "bg-primary/20 text-white" : "text-zinc-400 hover:bg-white/10")}>
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={on}
+            data-testid={`section-tab-${s.id}`}
+            onClick={() => setSectionId(s.id)}
+            className={cn(
+              "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+              on ? "bg-primary/20 text-white" : "text-zinc-400 hover:bg-white/10",
+            )}
+          >
             <Icon className="h-3.5 w-3.5" aria-hidden="true" />
             {sectionLabel(s.id)}
           </button>
@@ -469,7 +647,9 @@ export function ImageStudioLayout(props: LayoutProps) {
         {busy ? (
           <>
             <Loader2 className="h-3.5 w-3.5 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
-            <span className="text-primary">{runner.running ? (runner.detail ?? t("workspace.processing")) : t("imageStudio.updating")}</span>
+            <span className="text-primary">
+              {runner.running ? (runner.detail ?? t("workspace.processing")) : t("imageStudio.updating")}
+            </span>
           </>
         ) : pr.error ? (
           <span className="text-destructive">{t("studio.status.error")}</span>
@@ -484,7 +664,11 @@ export function ImageStudioLayout(props: LayoutProps) {
           {files.length} {t("studio.status.files")} · {formatBytes(files.reduce((n, f) => n + f.size, 0))}
         </span>
       )}
-      {base && <span className="tabular-nums">{ico && mode === "after" ? t("imageStudio.nSizes", { count: base.frames?.length ?? 0 }) : `${base.width} × ${base.height}`}</span>}
+      {base && (
+        <span className="tabular-nums">
+          {ico && mode === "after" ? t("imageStudio.nSizes", { count: base.frames?.length ?? 0 }) : `${base.width} × ${base.height}`}
+        </span>
+      )}
       <span className="ml-auto flex items-center gap-3 tabular-nums">
         {resBytes !== null && (
           <span data-testid="status-output-size">
@@ -497,12 +681,27 @@ export function ImageStudioLayout(props: LayoutProps) {
   );
 
   const rail = (
-    <nav aria-label={t("imageStudio.tools")} className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/[0.07] bg-[#0f1217] py-2" data-testid="tool-rail">
+    <nav
+      aria-label={t("imageStudio.tools")}
+      className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/[0.07] bg-[#0f1217] py-2"
+      data-testid="tool-rail"
+    >
       {sections.map((s) => {
         const Icon = SECTION_ICON[s.id];
         const on = s.id === section?.id;
         return (
-          <button key={s.id} type="button" aria-pressed={on} title={sectionLabel(s.id)} data-testid={`rail-${s.id}`} onClick={() => setSectionId(s.id)} className={cn("flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[9px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60", on ? "bg-primary/25 text-white" : "text-zinc-400 hover:bg-white/10 hover:text-white")}>
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={on}
+            title={sectionLabel(s.id)}
+            data-testid={`rail-${s.id}`}
+            onClick={() => setSectionId(s.id)}
+            className={cn(
+              "flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[9px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+              on ? "bg-primary/25 text-white" : "text-zinc-400 hover:bg-white/10 hover:text-white",
+            )}
+          >
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
             <span className="max-w-full truncate px-0.5">{sectionLabel(s.id)}</span>
           </button>
@@ -510,11 +709,30 @@ export function ImageStudioLayout(props: LayoutProps) {
       })}
       <div className="mt-auto flex flex-col items-center gap-1">
         {files.length < maxFiles && (
-          <button type="button" title={t("imageStudio.addImages")} aria-label={t("imageStudio.addImages")} data-testid="rail-add" onClick={() => picker.current?.click()} className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+          <button
+            type="button"
+            title={t("imageStudio.addImages")}
+            aria-label={t("imageStudio.addImages")}
+            data-testid="rail-add"
+            onClick={() => picker.current?.click()}
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          >
             <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
         )}
-        <button type="button" title={t("imageStudio.clearAll")} aria-label={t("imageStudio.clearAll")} data-testid="rail-clear" disabled={disabledAll} onClick={() => { session.resetAll(); setProblem(null); setSel(0); }} className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-red-500/20 hover:text-red-300 disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+        <button
+          type="button"
+          title={t("imageStudio.clearAll")}
+          aria-label={t("imageStudio.clearAll")}
+          data-testid="rail-clear"
+          disabled={disabledAll}
+          onClick={() => {
+            session.resetAll();
+            setProblem(null);
+            setSel(0);
+          }}
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+        >
           <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
         </button>
       </div>
@@ -537,15 +755,41 @@ export function ImageStudioLayout(props: LayoutProps) {
       {!optionsOpen && filmstrip}
       {!empty && (
         <div className="flex shrink-0 items-center gap-2 border-t border-white/[0.07] bg-[#0f1217] px-3 py-2">
-          <button type="button" onClick={() => setOptionsOpen((o) => !o)} aria-expanded={optionsOpen} data-testid="mobile-options" className={cn("inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60", optionsOpen ? "border-primary bg-primary/20 text-white" : "border-white/15 text-zinc-100")}>
+          <button
+            type="button"
+            onClick={() => setOptionsOpen((o) => !o)}
+            aria-expanded={optionsOpen}
+            data-testid="mobile-options"
+            className={cn(
+              "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+              optionsOpen ? "border-primary bg-primary/20 text-white" : "border-white/15 text-zinc-100",
+            )}
+          >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             {t("studio.options")}
-            {session.changedCount > 0 && <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>}
+            {session.changedCount > 0 && (
+              <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">
+                {session.changedCount}
+              </span>
+            )}
           </button>
-          <button type="button" aria-label={t("imageStudio.addImages")} onClick={() => picker.current?.click()} disabled={files.length >= maxFiles} className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-zinc-100 disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
+          <button
+            type="button"
+            aria-label={t("imageStudio.addImages")}
+            onClick={() => picker.current?.click()}
+            disabled={files.length >= maxFiles}
+            className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
+          >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
           </button>
-          <AppButton type="button" className="min-h-11 flex-1" disabled={!pr.result || pr.running} leftIcon={<Download className="h-4 w-4" />} onClick={multi ? downloadAll : saveResult} data-testid="studio-download-mobile">
+          <AppButton
+            type="button"
+            className="min-h-11 flex-1"
+            disabled={!pr.result || pr.running}
+            leftIcon={<Download className="h-4 w-4" />}
+            onClick={multi ? downloadAll : saveResult}
+            data-testid="studio-download-mobile"
+          >
             {multi ? t("imageStudio.zip") : t("imageStudio.download")}
           </AppButton>
         </div>
@@ -558,7 +802,11 @@ export function ImageStudioLayout(props: LayoutProps) {
         {stage}
         {filmstrip}
       </div>
-      <aside className="flex w-[17.5rem] shrink-0 flex-col border-l border-white/[0.07] bg-[#13161c] lg:w-80" aria-label={t("studio.options")} data-testid="studio-inspector">
+      <aside
+        className="flex w-[17.5rem] shrink-0 flex-col border-l border-white/[0.07] bg-[#13161c] lg:w-80"
+        aria-label={t("studio.options")}
+        data-testid="studio-inspector"
+      >
         <div className="space-y-3 border-b border-white/[0.07] px-3 py-3">
           {header}
           {sectionTabs}
@@ -622,15 +870,64 @@ export function ImageStudioLayout(props: LayoutProps) {
   );
 }
 
-function ZoomBtn({ children, label, onClick, active, testId }: { children: React.ReactNode; label: string; onClick: () => void; active?: boolean; testId?: string }) {
+function ZoomBtn({
+  children,
+  label,
+  onClick,
+  active,
+  testId,
+}: {
+  children: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  active?: boolean;
+  testId?: string;
+}) {
   return (
-    <button type="button" title={label} aria-label={label} aria-pressed={active} data-testid={testId} onClick={onClick} className={cn("flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-8 md:w-8", active && "bg-white/15")}>
+    <button
+      type="button"
+      title={label}
+      aria-label={label}
+      aria-pressed={active}
+      data-testid={testId}
+      onClick={onClick}
+      className={cn(
+        "flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-8 md:w-8",
+        active && "bg-white/15",
+      )}
+    >
       {children}
     </button>
   );
 }
 
-function Readout({ origBytes, origDims, resBytes, resDims, delta, summary, name, running, error, collage, count, ico }: { origBytes: number; origDims: { w: number; h: number } | null; resBytes: number | null; resDims: { w: number; h: number } | null; delta: number | null; summary?: string; name?: string; running: boolean; error: string | null; collage: boolean; count: number; ico: boolean }) {
+function Readout({
+  origBytes,
+  origDims,
+  resBytes,
+  resDims,
+  delta,
+  summary,
+  name,
+  running,
+  error,
+  collage,
+  count,
+  ico,
+}: {
+  origBytes: number;
+  origDims: { w: number; h: number } | null;
+  resBytes: number | null;
+  resDims: { w: number; h: number } | null;
+  delta: number | null;
+  summary?: string;
+  name?: string;
+  running: boolean;
+  error: string | null;
+  collage: boolean;
+  count: number;
+  ico: boolean;
+}) {
   const { t } = useOptionalI18n();
   const pct = delta === null ? null : Math.round(Math.abs(delta) * 100);
   return (
@@ -648,34 +945,97 @@ function Readout({ origBytes, origDims, resBytes, resDims, delta, summary, name,
           {resBytes !== null ? formatBytes(resBytes) : "—"}
           {resDims && !ico ? ` · ${resDims.w}×${resDims.h}` : ""}
           {pct !== null && (
-            <span className={cn("ml-1.5 rounded px-1 py-0.5 text-[10px] font-semibold", delta! < -0.005 ? "bg-emerald-500/20 text-emerald-300" : delta! > 0.005 ? "bg-amber-500/20 text-amber-300" : "bg-white/10 text-zinc-300")} data-testid="readout-delta">
-              {delta! < -0.005 ? t("imageStudio.smaller", { pct }) : delta! > 0.005 ? t("imageStudio.larger", { pct }) : t("imageStudio.sameSize")}
+            <span
+              className={cn(
+                "ml-1.5 rounded px-1 py-0.5 text-[10px] font-semibold",
+                delta! < -0.005
+                  ? "bg-emerald-500/20 text-emerald-300"
+                  : delta! > 0.005
+                    ? "bg-amber-500/20 text-amber-300"
+                    : "bg-white/10 text-zinc-300",
+              )}
+              data-testid="readout-delta"
+            >
+              {delta! < -0.005
+                ? t("imageStudio.smaller", { pct })
+                : delta! > 0.005
+                  ? t("imageStudio.larger", { pct })
+                  : t("imageStudio.sameSize")}
             </span>
           )}
         </span>
       </div>
-      {summary && <p className="mt-1 text-[11px] leading-snug text-zinc-400" data-testid="readout-summary">{summary}</p>}
-      {name && <p className="mt-0.5 truncate text-[11px] text-zinc-400" title={name}>{name}</p>}
-      {error && <p role="alert" className="mt-1 text-[11px] text-red-400" data-testid="readout-error">{error}</p>}
+      {summary && (
+        <p className="mt-1 text-[11px] leading-snug text-zinc-400" data-testid="readout-summary">
+          {summary}
+        </p>
+      )}
+      {name && (
+        <p className="mt-0.5 truncate text-[11px] text-zinc-400" title={name}>
+          {name}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-1 text-[11px] text-red-400" data-testid="readout-error">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
 
-function EmptyStage({ rules, maxFiles, previewMode, tool, onFiles, onBrowse, problem, files, setFiles, min }: { rules: { accept: string[]; label: string }; maxFiles: number; previewMode: boolean; tool: { catalogSlug: string; slug: string; name: string }; onFiles: (f: File[]) => void; onBrowse: () => void; problem: string | null; files: File[]; setFiles: (f: File[]) => void; min: number }) {
+function EmptyStage({
+  rules,
+  maxFiles,
+  previewMode,
+  tool,
+  onFiles,
+  onBrowse,
+  problem,
+  files,
+  setFiles,
+  min,
+}: {
+  rules: { accept: string[]; label: string };
+  maxFiles: number;
+  previewMode: boolean;
+  tool: { catalogSlug: string; slug: string; name: string };
+  onFiles: (f: File[]) => void;
+  onBrowse: () => void;
+  problem: string | null;
+  files: File[];
+  setFiles: (f: File[]) => void;
+  min: number;
+}) {
   const { t } = useOptionalI18n();
   void onFiles;
   return (
     <div className="flex min-h-0 flex-1 items-center justify-center overflow-y-auto p-4" data-testid="studio-empty">
       {previewMode ? (
         <div className="w-full max-w-md rounded-xl bg-background p-4 text-foreground">
-          <FileDropzone label={rules.label} accept={rules.accept} max={maxFiles} files={files} onChange={setFiles} maxFileMb={MAX_FILE_MB} testPicker={{ catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name }} />
+          <FileDropzone
+            label={rules.label}
+            accept={rules.accept}
+            max={maxFiles}
+            files={files}
+            onChange={setFiles}
+            maxFileMb={MAX_FILE_MB}
+            testPicker={{ catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name }}
+          />
         </div>
       ) : (
-        <button type="button" onClick={onBrowse} data-testid="studio-dropzone" className="group flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] px-6 py-10 text-center transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none">
+        <button
+          type="button"
+          onClick={onBrowse}
+          data-testid="studio-dropzone"
+          className="group flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] px-6 py-10 text-center transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none"
+        >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/20 text-primary">
             <Upload className="h-6 w-6" aria-hidden="true" />
           </span>
-          <span className="text-base font-semibold text-zinc-100">{maxFiles > 1 ? t("imageStudio.dropMany") : t("imageStudio.dropOne")}</span>
+          <span className="text-base font-semibold text-zinc-100">
+            {maxFiles > 1 ? t("imageStudio.dropMany") : t("imageStudio.dropOne")}
+          </span>
           <span className="text-xs leading-relaxed text-zinc-400">
             {t("imageStudio.formats", { accept: rules.accept.map((a) => a.replace(".", "").toUpperCase()).join(", ") })}
             {maxFiles > 1 && <> · {t("imageStudio.upTo", { max: maxFiles })}</>}
@@ -685,7 +1045,10 @@ function EmptyStage({ rules, maxFiles, previewMode, tool, onFiles, onBrowse, pro
         </button>
       )}
       {problem && (
-        <p role="alert" className="absolute inset-x-4 top-4 rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-2 text-xs text-amber-100">
+        <p
+          role="alert"
+          className="absolute inset-x-4 top-4 rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-2 text-xs text-amber-100"
+        >
           {problem}
         </p>
       )}

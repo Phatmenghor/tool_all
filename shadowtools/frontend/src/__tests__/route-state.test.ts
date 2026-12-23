@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { decodeRouteState, encodeRouteState, stateKey, stripDefaults } from "@/lib/route-state";
 
 const defaults = { search: "", pageNo: 1, pageSize: 15, role: "ALL", status: "ALL", authProvider: "ALL" };
-const full = { search: "ann@example.com", pageNo: 3, pageSize: 50, role: "ADMIN", status: "ACTIVE", authProvider: "GOOGLE", sortKey: "createdAt", sortOrder: "desc" };
+const full = {
+  search: "ann@example.com",
+  pageNo: 3,
+  pageSize: 50,
+  role: "ADMIN",
+  status: "ACTIVE",
+  authProvider: "GOOGLE",
+  sortKey: "createdAt",
+  sortOrder: "desc",
+};
 
 describe("route state", () => {
   it("round-trips search, filters, page, page size and sort", () => {

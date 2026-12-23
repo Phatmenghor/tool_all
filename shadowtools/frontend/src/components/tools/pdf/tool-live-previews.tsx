@@ -11,7 +11,12 @@ import { formatPageNumber, layoutPageNumber, layoutWatermark, watermarkStyleById
 import { PdfFileSwitcher } from "./pdf-file-switcher";
 import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
-export interface PreviewItem { id: string; name: string; file: File; pageCount: number }
+export interface PreviewItem {
+  id: string;
+  name: string;
+  file: File;
+  pageCount: number;
+}
 
 interface Common {
   items: PreviewItem[];
@@ -20,7 +25,8 @@ interface Common {
   disabled?: boolean;
 }
 
-const num = (v: unknown, d: number) => (typeof v === "number" && Number.isFinite(v) ? v : Number.isFinite(Number(v)) && v !== "" && v !== undefined && v !== null ? Number(v) : d);
+const num = (v: unknown, d: number) =>
+  typeof v === "number" && Number.isFinite(v) ? v : Number.isFinite(Number(v)) && v !== "" && v !== undefined && v !== null ? Number(v) : d;
 
 /** PDF picker + page state shared by both previews. */
 function usePreviewTarget(items: PreviewItem[]) {
@@ -29,7 +35,9 @@ function usePreviewTarget(items: PreviewItem[]) {
   const [page, setPage] = useState(1);
   const cur = items[Math.min(idx, Math.max(0, items.length - 1))];
   const pageCount = cur?.pageCount ?? 1;
-  useEffect(() => { setPage((p) => Math.min(Math.max(1, p), pageCount)); }, [pageCount]);
+  useEffect(() => {
+    setPage((p) => Math.min(Math.max(1, p), pageCount));
+  }, [pageCount]);
   const swap = (
     <PdfFileSwitcher
       compact
@@ -37,7 +45,10 @@ function usePreviewTarget(items: PreviewItem[]) {
       testId="preview-swap-pdf"
       items={items}
       index={Math.min(idx, Math.max(0, items.length - 1))}
-      onIndexChange={(v) => { setIdx(v); setPage(1); }}
+      onIndexChange={(v) => {
+        setIdx(v);
+        setPage(1);
+      }}
     />
   );
   return { cur, pageCount, page, setPage, swap };
@@ -46,7 +57,11 @@ function usePreviewTarget(items: PreviewItem[]) {
 export function WatermarkLivePreview({ items, values, setValues, disabled }: Common) {
   const tr = usePdfUi();
   const { cur, pageCount, page, setPage, swap } = usePreviewTarget(items);
-  const styleIds = (typeof values.styles === "string" && values.styles ? values.styles : typeof values.style === "string" ? values.style : "").split(",").filter(Boolean);
+  const styleIds = (
+    typeof values.styles === "string" && values.styles ? values.styles : typeof values.style === "string" ? values.style : ""
+  )
+    .split(",")
+    .filter(Boolean);
   const styles = (styleIds.length ? styleIds : [undefined]).map((id) => watermarkStyleById(id));
   const style = styles[styles.length - 1];
   const font = (typeof values.font === "string" ? values.font : "sans") as WatermarkFont;
@@ -75,16 +90,50 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
       toolbar={
         <>
           {swap}
-          <AppButton type="button" size="sm" variant={pages.trim() === "" ? "default" : "ghost"} disabled={disabled} aria-label={tr("Apply to all")} title={tr("Apply to all pages")} data-testid="wm-pdf-apply-all" leftIcon={<Files className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: "" })} className="h-7 px-2 text-xs">{tr("Apply to all")}</AppButton>
-          <AppButton type="button" size="sm" variant={only ? "default" : "ghost"} disabled={disabled} aria-label={tr("Only this page")} title={tr("Only this page")} data-testid="wm-pdf-only-page" leftIcon={<FileIcon className="h-3.5 w-3.5" />} onClick={() => setValues({ pages: String(page) })} className="h-7 px-2 text-xs">{tr("Only this page")}</AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant={pages.trim() === "" ? "default" : "ghost"}
+            disabled={disabled}
+            aria-label={tr("Apply to all")}
+            title={tr("Apply to all pages")}
+            data-testid="wm-pdf-apply-all"
+            leftIcon={<Files className="h-3.5 w-3.5" />}
+            onClick={() => setValues({ pages: "" })}
+            className="h-7 px-2 text-xs"
+          >
+            {tr("Apply to all")}
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant={only ? "default" : "ghost"}
+            disabled={disabled}
+            aria-label={tr("Only this page")}
+            title={tr("Only this page")}
+            data-testid="wm-pdf-only-page"
+            leftIcon={<FileIcon className="h-3.5 w-3.5" />}
+            onClick={() => setValues({ pages: String(page) })}
+            className="h-7 px-2 text-xs"
+          >
+            {tr("Only this page")}
+          </AppButton>
         </>
       }
       buildOps={(w, h) =>
         styles.flatMap((st) =>
           layoutWatermark({
-            text, style: st, baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))), opacity: normOpacity,
+            text,
+            style: st,
+            baseSize: Math.max(10, Math.min(120, num(values.fontSize, 44))),
+            opacity: normOpacity,
             angle: values.rotation === undefined || values.rotation === "" ? st.rotation : num(values.rotation, st.rotation),
-            color: String(values.colorHex ?? "#64748b"), font, offsetX: num(values.offsetX, 0), offsetY: num(values.offsetY, 0), pageW: w, pageH: h,
+            color: String(values.colorHex ?? "#64748b"),
+            font,
+            offsetX: num(values.offsetX, 0),
+            offsetY: num(values.offsetY, 0),
+            pageW: w,
+            pageH: h,
             measure: (sz) => measureText(text, font, sz),
           }),
         )
@@ -119,8 +168,16 @@ export function PageNumberLivePreview({ items, values, setValues, disabled }: Co
       hint={tr("This page's own number. Drag it anywhere on the page.")}
       buildOps={(w, h) =>
         layoutPageNumber({
-          text, position: (String(values.position ?? "bottom-center")) as "bottom-center", size: Math.max(6, Math.min(48, num(values.fontSize, 11))), margin: Math.max(8, Math.min(120, num(values.margin, 24))),
-          color: String(values.colorHex ?? "#2e2e38"), offsetX: num(values.offsetX, 0), offsetY: num(values.offsetY, 0), pageW: w, pageH: h, measure: (sz) => measureText(text, "sans", sz, false),
+          text,
+          position: String(values.position ?? "bottom-center") as "bottom-center",
+          size: Math.max(6, Math.min(48, num(values.fontSize, 11))),
+          margin: Math.max(8, Math.min(120, num(values.margin, 24))),
+          color: String(values.colorHex ?? "#2e2e38"),
+          offsetX: num(values.offsetX, 0),
+          offsetY: num(values.offsetY, 0),
+          pageW: w,
+          pageH: h,
+          measure: (sz) => measureText(text, "sans", sz, false),
         })
       }
     />

@@ -44,7 +44,9 @@ export function formatPrecise(sec: number): string {
   const tenths = Math.max(0, Math.round(sec * 10));
   const whole = Math.floor(tenths / 10);
   const frac = tenths % 10;
-  const h = Math.floor(whole / 3600), m = Math.floor((whole % 3600) / 60), s = whole % 60;
+  const h = Math.floor(whole / 3600),
+    m = Math.floor((whole % 3600) / 60),
+    s = whole % 60;
   const head = h ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
   return frac ? `${head}.${frac}` : head;
 }

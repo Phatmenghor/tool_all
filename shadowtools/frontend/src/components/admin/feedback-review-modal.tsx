@@ -69,7 +69,10 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
             ]}
           />
           <FieldShell label="Message">
-            <p data-testid="feedback-message" className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-muted/30 p-3 text-sm leading-relaxed">
+            <p
+              data-testid="feedback-message"
+              className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-muted/30 p-3 text-sm leading-relaxed"
+            >
               {f.message}
             </p>
           </FieldShell>
@@ -82,7 +85,16 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
             options={FEEDBACK_STATUS_OPTIONS}
             disabled={busy}
           />
-          <TextArea id="feedback-note" label="Internal note" value={note} onChange={setNote} disabled={busy} rows={3} max={1000} placeholder="Only staff can see this (what was done, link to a task...)" />
+          <TextArea
+            id="feedback-note"
+            label="Internal note"
+            value={note}
+            onChange={setNote}
+            disabled={busy}
+            rows={3}
+            max={1000}
+            placeholder="Only staff can see this (what was done, link to a task...)"
+          />
         </div>
       )}
     </EntityFormModal>

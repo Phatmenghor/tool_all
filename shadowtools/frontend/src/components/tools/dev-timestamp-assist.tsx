@@ -184,9 +184,7 @@ function isWordCountArray(arr: unknown[]): arr is { word: unknown; count: unknow
 
 function makeTextRow(key: string, label: string, value: string): SummaryRow {
   const isProse = PROSE_KEYS.has(key.split(".").pop() ?? key) || value.includes("\n") || value.length > 65;
-  return isProse
-    ? { key, label, value, kind: "prose", fullWidth: true }
-    : { key, label, value, kind: "stat" };
+  return isProse ? { key, label, value, kind: "prose", fullWidth: true } : { key, label, value, kind: "stat" };
 }
 
 /** Builds clean human-readable summary rows from a structured Developer Tools JSON result without truncation. */
@@ -199,9 +197,7 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
       const calendarValue = `${ts.dayOfWeek} · Day ${ts.dayOfYear} · W${ts.isoWeek}${leap ? " · Leap" : ""}`;
       const extraRows: SummaryRow[] = Object.entries(data)
         .filter(([k, v]) => !KNOWN_TIMESTAMP_KEYS.has(k) && v !== undefined && v !== null)
-        .map(([k, v]) =>
-          makeTextRow(`extra-${k}`, formatKeyLabel(k), typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v)),
-        );
+        .map(([k, v]) => makeTextRow(`extra-${k}`, formatKeyLabel(k), typeof v === "object" ? JSON.stringify(v) : formatPrimitiveValue(v)));
 
       return [
         makeTextRow("rfc2822Utc", "Date & Time (UTC)", ts.rfc2822Utc),
@@ -331,10 +327,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
   const isDiff = slug === "text-diff-checker";
 
   const summaryObj = useMemo(() => (isStructured ? parsePlainObject(text) : null), [isStructured, text]);
-  const summaryRows = useMemo(
-    () => (summaryObj ? buildReadableSummaryRows(slug, summaryObj) : []),
-    [summaryObj, slug],
-  );
+  const summaryRows = useMemo(() => (summaryObj ? buildReadableSummaryRows(slug, summaryObj) : []), [summaryObj, slug]);
   const parsedDiff = useMemo(() => (isDiff ? parseUnifiedDiff(text) : null), [isDiff, text]);
   const regexMatches = useMemo<RegexMatchSpan[]>(() => {
     if (slug !== "regex-tester" || !summaryObj || !Array.isArray(summaryObj.matches)) return [];
@@ -353,12 +346,11 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
   const exitFullscreen = useCallback(() => setFullscreen(false), []);
   useFullscreenOverlay(isFsOverlay, exitFullscreen);
 
-  const statusPill =
-    typeof summaryObj?.interpretedAs === "string"
-      ? summaryObj.interpretedAs
-      : filename;
+  const statusPill = typeof summaryObj?.interpretedAs === "string" ? summaryObj.interpretedAs : filename;
 
-  const targetFilename = filename || `${slug}.${lang === "yaml" ? "yaml" : lang === "csv" ? "csv" : lang === "sql" ? "sql" : lang === "diff" ? "diff" : lang === "json" ? "json" : "txt"}`;
+  const targetFilename =
+    filename ||
+    `${slug}.${lang === "yaml" ? "yaml" : lang === "csv" ? "csv" : lang === "sql" ? "sql" : lang === "diff" ? "diff" : lang === "json" ? "json" : "txt"}`;
 
   const handleCopy = async () => {
     const content = hasCustomView ? text : draftText;
@@ -376,7 +368,9 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
     <div
       className={cn(
         "overflow-hidden bg-muted/20",
-        isFsOverlay ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background shadow-2xl" : "rounded-2xl border border-border/70",
+        isFsOverlay
+          ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background shadow-2xl"
+          : "rounded-2xl border border-border/70",
       )}
       data-testid="ts-ide-preview"
     >
@@ -495,7 +489,13 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
         )}
       </div>
 
-      <div className={cn("p-2.5 sm:p-3", isFsOverlay && "min-h-0 flex-1 overflow-y-auto", hasCustomView && loading && "opacity-55 transition-opacity duration-150")}>
+      <div
+        className={cn(
+          "p-2.5 sm:p-3",
+          isFsOverlay && "min-h-0 flex-1 overflow-y-auto",
+          hasCustomView && loading && "opacity-55 transition-opacity duration-150",
+        )}
+      >
         {hasSummary ? (
           slug === "regex-tester" && sourceInput !== undefined && sourceInput.length > 0 ? (
             <div className="space-y-3">

@@ -3,8 +3,25 @@ import "../index";
 import { getToolScreen, usesWorkspace } from "../../registry";
 import { PDF_SCREEN_SLUGS } from "../pdf";
 
-const OFFICE = ["word-to-txt", "word-to-html", "word-to-markdown", "merge-word-documents", "merge-excel-workbooks", "split-excel-sheets", "powerpoint-to-images", "remove-office-metadata"];
-const ARCHIVE = ["create-zip-archive", "extract-zip-archive", "zip-inspector", "csv-to-excel", "excel-to-csv", "file-hash-generator", "file-checksum-verifier"];
+const OFFICE = [
+  "word-to-txt",
+  "word-to-html",
+  "word-to-markdown",
+  "merge-word-documents",
+  "merge-excel-workbooks",
+  "split-excel-sheets",
+  "powerpoint-to-images",
+  "remove-office-metadata",
+];
+const ARCHIVE = [
+  "create-zip-archive",
+  "extract-zip-archive",
+  "zip-inspector",
+  "csv-to-excel",
+  "excel-to-csv",
+  "file-hash-generator",
+  "file-checksum-verifier",
+];
 
 describe("PDF, office and archive screens", () => {
   it("every PDF tool resolves a file-batch screen", () => {

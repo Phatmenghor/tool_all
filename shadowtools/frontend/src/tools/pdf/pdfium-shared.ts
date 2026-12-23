@@ -18,7 +18,10 @@ export function getPdfium(wasmBinary?: ArrayBuffer | Uint8Array): Promise<Pdfium
       const p = await init({ wasmBinary: bin as ArrayBuffer });
       p.PDFiumExt_Init();
       return p;
-    })().catch((e) => { instance = null; throw e; });
+    })().catch((e) => {
+      instance = null;
+      throw e;
+    });
   }
   return instance;
 }
@@ -37,7 +40,13 @@ export function loadDocument(p: Pdfium, bytes: Uint8Array, password = ""): { doc
     const err = p.FPDF_GetLastError?.() ?? 0;
     throw new Error(err === 4 ? "This PDF is password protected or the password is wrong." : "This file could not be read as a PDF.");
   }
-  return { doc, free: () => { p.FPDF_CloseDocument(doc); p.pdfium.wasmExports.free(ptr); } };
+  return {
+    doc,
+    free: () => {
+      p.FPDF_CloseDocument(doc);
+      p.pdfium.wasmExports.free(ptr);
+    },
+  };
 }
 
 export function saveDocument(p: Pdfium, doc: number): Uint8Array {
@@ -50,5 +59,7 @@ export function saveDocument(p: Pdfium, doc: number): Uint8Array {
     const out = heapU8(p).slice(buf, buf + size);
     p.pdfium.wasmExports.free(buf);
     return out;
-  } finally { p.PDFiumExt_CloseFileWriter(writer); }
+  } finally {
+    p.PDFiumExt_CloseFileWriter(writer);
+  }
 }

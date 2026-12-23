@@ -43,7 +43,8 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
     const rate = elapsed > 0.5 ? sent / elapsed : 0;
     const left = rate > 0 ? (totalBytes - sent) / rate : null;
     transfer = [`${mb(sent)} / ${mb(totalBytes)}`, rate > 0 ? `${mb(rate)}/s` : null, left !== null && pct > 2 ? `~${secs(left)}` : null]
-      .filter(Boolean).join(" · ");
+      .filter(Boolean)
+      .join(" · ");
   }
 
   return (
@@ -51,7 +52,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
       role="status"
       aria-live="polite"
       className={cn(
-        "animate-in fade-in-0 duration-150 space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-3.5 py-3 sm:px-4",
+        "space-y-2 rounded-2xl border border-border/60 bg-muted/30 px-3.5 py-3 duration-150 animate-in fade-in-0 sm:px-4",
         className,
       )}
       data-testid="activity-progress"
@@ -67,7 +68,10 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
         </span>
         <div className="flex shrink-0 items-center gap-2.5">
           {elapsed >= 1 && (
-            <span className="inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground" aria-label={`Elapsed ${secs(elapsed)}`}>
+            <span
+              className="inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground"
+              aria-label={`Elapsed ${secs(elapsed)}`}
+            >
               <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed)}
             </span>
           )}

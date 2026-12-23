@@ -35,8 +35,22 @@ export function parseV4(s: string): bigint | null {
 
 export const formatV4 = (n: bigint) => [24n, 16n, 8n, 0n].map((s) => String((n >> s) & 255n)).join(".");
 
-const V4_PRIVATE = ["0.0.0.0/8", "10.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16", "172.16.0.0/12", "192.0.0.0/24", "192.0.0.170/31", "192.0.2.0/24", "192.168.0.0/16",
-  "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "240.0.0.0/4", "255.255.255.255/32"].map((t) => net(4, t));
+const V4_PRIVATE = [
+  "0.0.0.0/8",
+  "10.0.0.0/8",
+  "127.0.0.0/8",
+  "169.254.0.0/16",
+  "172.16.0.0/12",
+  "192.0.0.0/24",
+  "192.0.0.170/31",
+  "192.0.2.0/24",
+  "192.168.0.0/16",
+  "198.18.0.0/15",
+  "198.51.100.0/24",
+  "203.0.113.0/24",
+  "240.0.0.0/4",
+  "255.255.255.255/32",
+].map((t) => net(4, t));
 const V4_EXCEPTIONS = ["192.0.0.9/32", "192.0.0.10/32"].map((t) => net(4, t));
 const V4_SHARED = net(4, "100.64.0.0/10");
 
@@ -65,13 +79,16 @@ export function parseV6(s: string): bigint | null {
     if (!/^[0-9a-f]{1,4}$/.test(g)) return null;
     n = (n << 16n) | BigInt(parseInt(g, 16));
   }
-  if (tail.length) n = (n >> 32n << 32n) | (tail[0] << 16n) | tail[1];
+  if (tail.length) n = ((n >> 32n) << 32n) | (tail[0] << 16n) | tail[1];
   return n;
 }
 
 const hextets = (n: bigint) => Array.from({ length: 8 }, (_, i) => Number((n >> BigInt(112 - 16 * i)) & 0xffffn));
 
-export const explodedV6 = (n: bigint) => hextets(n).map((h) => h.toString(16).padStart(4, "0")).join(":");
+export const explodedV6 = (n: bigint) =>
+  hextets(n)
+    .map((h) => h.toString(16).padStart(4, "0"))
+    .join(":");
 
 /** Python `IPv6Address.compressed`: longest run (>1) of zero groups becomes "::" (first one on ties). */
 export function compressedV6(n: bigint): string {
@@ -96,8 +113,22 @@ export function compressedV6(n: bigint): string {
   return h.join(":");
 }
 
-const V6_PRIVATE = ["::1/128", "::/128", "::ffff:0:0/96", "64:ff9b:1::/48", "100::/64", "2001::/23", "2001:db8::/32", "2002::/16", "3fff::/20", "fc00::/7", "fe80::/10"].map((t) => net(6, t));
-const V6_EXCEPTIONS = ["2001:1::1/128", "2001:1::2/128", "2001:3::/32", "2001:4:112::/48", "2001:20::/28", "2001:30::/28"].map((t) => net(6, t));
+const V6_PRIVATE = [
+  "::1/128",
+  "::/128",
+  "::ffff:0:0/96",
+  "64:ff9b:1::/48",
+  "100::/64",
+  "2001::/23",
+  "2001:db8::/32",
+  "2002::/16",
+  "3fff::/20",
+  "fc00::/7",
+  "fe80::/10",
+].map((t) => net(6, t));
+const V6_EXCEPTIONS = ["2001:1::1/128", "2001:1::2/128", "2001:3::/32", "2001:4:112::/48", "2001:20::/28", "2001:30::/28"].map((t) =>
+  net(6, t),
+);
 
 /** IPv4-mapped (::ffff:a.b.c.d) inner address, or null. */
 export const ipv4Mapped = (n: bigint) => (n >> 32n === 0xffffn ? n & 0xffffffffn : null);

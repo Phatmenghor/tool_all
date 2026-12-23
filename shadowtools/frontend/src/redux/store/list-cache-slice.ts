@@ -9,7 +9,10 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
 export const CACHE_TTL_MS = 5 * 60 * 1000;
 
-interface CachedPage { data: unknown; at: number }
+interface CachedPage {
+  data: unknown;
+  at: number;
+}
 
 export interface ListCacheState {
   pages: Record<string, CachedPage>;
@@ -29,7 +32,10 @@ const listCacheSlice = createSlice({
       state.pages[action.payload.key] = { data: action.payload.data, at: Date.now() };
       const keys = Object.keys(state.pages);
       if (keys.length > MAX_PAGES) {
-        keys.sort((a, b) => state.pages[a].at - state.pages[b].at).slice(0, keys.length - MAX_PAGES).forEach((k) => delete state.pages[k]);
+        keys
+          .sort((a, b) => state.pages[a].at - state.pages[b].at)
+          .slice(0, keys.length - MAX_PAGES)
+          .forEach((k) => delete state.pages[k]);
       }
     },
     storeLastKey(state, action: PayloadAction<{ list: string; key: string }>) {

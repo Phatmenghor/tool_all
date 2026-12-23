@@ -4,7 +4,8 @@ import type { FieldVariant } from "./image-controls";
 
 export type StudioKind = "convert" | "compress" | "resize" | "crop" | "editor" | "watermark" | "collage" | "strip" | "ico" | "svg";
 
-export type SectionId = "settings" | "size" | "crop" | "transform" | "adjust" | "filter" | "effects" | "output" | "text" | "look" | "layout" | "background";
+export type SectionId =
+  "settings" | "size" | "crop" | "transform" | "adjust" | "filter" | "effects" | "output" | "text" | "look" | "layout" | "background";
 
 export interface SectionDef {
   id: SectionId;
@@ -20,7 +21,11 @@ export interface ImageToolConfig {
 /** Most files one run takes (the engines stop at 20). */
 export const MAX_STUDIO_FILES = 20;
 
-const CONVERT: ImageToolConfig = { kind: "convert", sections: [{ id: "settings", fields: ["quality", "lossless", "background", "frames"] }], variants: {} };
+const CONVERT: ImageToolConfig = {
+  kind: "convert",
+  sections: [{ id: "settings", fields: ["quality", "lossless", "background", "frames"] }],
+  variants: {},
+};
 
 const CONFIGS: Record<string, ImageToolConfig> = {
   "jpg-to-png": CONVERT,
@@ -33,7 +38,11 @@ const CONFIGS: Record<string, ImageToolConfig> = {
   "svg-to-png": { kind: "svg", sections: [{ id: "settings", fields: ["width"] }], variants: {} },
   "ico-converter": { kind: "ico", sections: [{ id: "settings", fields: ["sizes"] }], variants: { sizes: "chips" } },
   "compress-image": { kind: "compress", sections: [{ id: "settings", fields: ["quality", "format", "max_width"] }], variants: {} },
-  "resize-image": { kind: "resize", sections: [{ id: "size", fields: ["mode", "percent", "width", "height", "keep_aspect", "no_upscale"] }], variants: {} },
+  "resize-image": {
+    kind: "resize",
+    sections: [{ id: "size", fields: ["mode", "percent", "width", "height", "keep_aspect", "no_upscale"] }],
+    variants: {},
+  },
   "crop-image": { kind: "crop", sections: [{ id: "crop", fields: ["unit", "x", "y", "width", "height"] }], variants: {} },
   "image-editor": {
     kind: "editor",

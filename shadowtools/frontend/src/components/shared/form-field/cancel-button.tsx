@@ -11,13 +11,7 @@ interface CancelButtonProps {
   disabled?: boolean;
   text?: string;
   className?: string;
-  variant?:
-    | "default"
-    | "destructive"
-    | "outline"
-    | "secondary"
-    | "ghost"
-    | "link";
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost" | "link";
   showIcon?: boolean;
 }
 

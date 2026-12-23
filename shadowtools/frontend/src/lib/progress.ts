@@ -100,7 +100,10 @@ export function downloadUrlWithProgress(
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const smooth = createSmoothProgress(onProgress, { start: 1, ceiling: 90, intervalMs: 90 });
-    const fail = (message: string) => { smooth.stop(); reject(new Error(message)); };
+    const fail = (message: string) => {
+      smooth.stop();
+      reject(new Error(message));
+    };
     const xhr = new XMLHttpRequest();
     xhr.open("GET", url, true);
     xhr.responseType = "blob";

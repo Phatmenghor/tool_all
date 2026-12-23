@@ -31,24 +31,88 @@ const OUT_MIME: Record<string, string> = {
 };
 
 const RTF_SKIP = new Set([
-  "fonttbl", "colortbl", "stylesheet", "info", "pict", "object", "header", "headerl", "headerr", "headerf",
-  "footer", "footerl", "footerr", "footerf", "private", "themedata", "datastore", "latentstyles", "listtable",
-  "listoverridetable", "rsidtbl", "generator", "xmlnstbl", "fldinst", "filetbl", "revtbl", "pgptbl",
-  "colorschememapping", "falt", "panose", "bkmkstart", "bkmkend", "shpinst", "nonshppict", "blipuid",
-  "mmathPr", "wgrffmtfilter", "userprops", "xmlopen",
+  "fonttbl",
+  "colortbl",
+  "stylesheet",
+  "info",
+  "pict",
+  "object",
+  "header",
+  "headerl",
+  "headerr",
+  "headerf",
+  "footer",
+  "footerl",
+  "footerr",
+  "footerf",
+  "private",
+  "themedata",
+  "datastore",
+  "latentstyles",
+  "listtable",
+  "listoverridetable",
+  "rsidtbl",
+  "generator",
+  "xmlnstbl",
+  "fldinst",
+  "filetbl",
+  "revtbl",
+  "pgptbl",
+  "colorschememapping",
+  "falt",
+  "panose",
+  "bkmkstart",
+  "bkmkend",
+  "shpinst",
+  "nonshppict",
+  "blipuid",
+  "mmathPr",
+  "wgrffmtfilter",
+  "userprops",
+  "xmlopen",
 ]);
 
 const RTF_CHARS: Record<string, string> = {
-  par: "\n", line: "\n", sect: "\n\n", page: "\n\n", tab: "\t", cell: "\t", row: "\n",
-  emspace: " ", enspace: " ", qmspace: " ", lquote: "\u2018", rquote: "\u2019",
-  ldblquote: "\u201c", rdblquote: "\u201d", endash: "\u2013", emdash: "\u2014",
-  bullet: "\u2022", zwj: "\u200d", zwnj: "\u200c",
+  par: "\n",
+  line: "\n",
+  sect: "\n\n",
+  page: "\n\n",
+  tab: "\t",
+  cell: "\t",
+  row: "\n",
+  emspace: " ",
+  enspace: " ",
+  qmspace: " ",
+  lquote: "\u2018",
+  rquote: "\u2019",
+  ldblquote: "\u201c",
+  rdblquote: "\u201d",
+  endash: "\u2013",
+  emdash: "\u2014",
+  bullet: "\u2022",
+  zwj: "\u200d",
+  zwnj: "\u200c",
 };
 
 const CODEPAGES: Record<number, string> = {
-  437: "cp437", 850: "cp850", 874: "cp874", 932: "cp932", 936: "gbk", 949: "cp949", 950: "cp950",
-  1250: "cp1250", 1251: "cp1251", 1252: "cp1252", 1253: "cp1253", 1254: "cp1254", 1255: "cp1255",
-  1256: "cp1256", 1257: "cp1257", 1258: "cp1258", 10000: "macroman", 65001: "utf8",
+  437: "cp437",
+  850: "cp850",
+  874: "cp874",
+  932: "cp932",
+  936: "gbk",
+  949: "cp949",
+  950: "cp950",
+  1250: "cp1250",
+  1251: "cp1251",
+  1252: "cp1252",
+  1253: "cp1253",
+  1254: "cp1254",
+  1255: "cp1255",
+  1256: "cp1256",
+  1257: "cp1257",
+  1258: "cp1258",
+  10000: "macroman",
+  65001: "utf8",
 };
 
 function decodeCodepage(bytes: number[], codec: string): string {
@@ -108,10 +172,19 @@ export function rtfText(data: Uint8Array): string {
       else if (!skip) pending.push(parseInt(hexa, 16));
     } else if (sym) {
       if (sym === "*") skip = true;
-      else if ((sym === "\\" || sym === "{" || sym === "}") && !skip) { flush(); out.push(sym); }
-      else if (sym === "~" && !skip) { flush(); out.push("\u00a0"); }
-      else if (sym === "_" && !skip) { flush(); out.push("\u2011"); }
-      else if ((sym === "\r" || sym === "\n") && !skip) { flush(); out.push("\n"); }
+      else if ((sym === "\\" || sym === "{" || sym === "}") && !skip) {
+        flush();
+        out.push(sym);
+      } else if (sym === "~" && !skip) {
+        flush();
+        out.push("\u00a0");
+      } else if (sym === "_" && !skip) {
+        flush();
+        out.push("\u2011");
+      } else if ((sym === "\r" || sym === "\n") && !skip) {
+        flush();
+        out.push("\n");
+      }
     } else if (plain && !skip) {
       flush();
       let p = plain.replace(/[\r\n]/g, "");
@@ -124,7 +197,11 @@ export function rtfText(data: Uint8Array): string {
     }
   }
   flush();
-  return `${out.join("").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "")}\n`;
+  return `${out
+    .join("")
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/^\n+|\n+$/g, "")}\n`;
 }
 
 function collectOdfRuns(el: Element, out: Run[], depth = 0): void {
@@ -182,10 +259,12 @@ export async function readOdt(data: Uint8Array, budget: Budget): Promise<Block[]
           const cells: Run[][] = [];
           for (const tc of Array.from(tr.children).filter((x) => x.localName === "table-cell")) {
             const runs: Run[] = [];
-            Array.from(tc.getElementsByTagName("*")).filter((x) => x.localName === "p").forEach((p, k) => {
-              if (k) runs.push({ text: "", br: true });
-              collectOdfRuns(p, runs);
-            });
+            Array.from(tc.getElementsByTagName("*"))
+              .filter((x) => x.localName === "p")
+              .forEach((p, k) => {
+                if (k) runs.push({ text: "", br: true });
+                collectOdfRuns(p, runs);
+              });
             cells.push(runs);
           }
           if (cells.length) rows.push(cells.slice(0, 200));
@@ -220,15 +299,26 @@ export async function readOdt(data: Uint8Array, budget: Budget): Promise<Block[]
   return blocks;
 }
 
-const CORE_MIN = (title: string) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${title}</cp:coreProperties>`;
-const APP_MIN = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>';
-const CUSTOM_MIN = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"/>';
-const META_MIN = (title: string) => `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.3"><office:meta>${title}</office:meta></office:document-meta>`;
+const CORE_MIN = (title: string) =>
+  `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">${title}</cp:coreProperties>`;
+const APP_MIN =
+  '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"/>';
+const CUSTOM_MIN =
+  '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"/>';
+const META_MIN = (title: string) =>
+  `<?xml version="1.0" encoding="UTF-8"?>\n<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.3"><office:meta>${title}</office:meta></office:document-meta>`;
 
 const META_FIELDS: Array<[string, string]> = [
-  ["creator", "author"], ["lastModifiedBy", "last editor"], ["Company", "company"], ["Manager", "manager"],
-  ["title", "title"], ["subject", "subject"], ["keywords", "keywords"], ["description", "comments"],
-  ["Template", "template"], ["Application", "application"],
+  ["creator", "author"],
+  ["lastModifiedBy", "last editor"],
+  ["Company", "company"],
+  ["Manager", "manager"],
+  ["title", "title"],
+  ["subject", "subject"],
+  ["keywords", "keywords"],
+  ["description", "comments"],
+  ["Template", "template"],
+  ["Application", "application"],
 ];
 
 export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
@@ -267,7 +357,9 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
       const dst = new JSZip();
       const odf = kind in ODF_MIMES;
       const cleared: string[] = [];
-      const addCleared = (k: string) => { if (!cleared.includes(k)) cleared.push(k); };
+      const addCleared = (k: string) => {
+        if (!cleared.includes(k)) cleared.push(k);
+      };
 
       for (const [n, entry] of Object.entries(src.files)) {
         if (entry.dir) continue;
@@ -286,11 +378,21 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
           if (low.includes("custom.xml") && text.toLowerCase().includes("<property")) addCleared("custom properties");
           const tm = text.match(/<(?:dc:)?title[^>]*>([^<]+)</);
           const titleXml = tm && keepTitle ? `<dc:title>${tm[1]}</dc:title>` : "";
-          const outXml = odf ? META_MIN(titleXml) : low.endsWith("core.xml") ? CORE_MIN(titleXml) : low.endsWith("app.xml") ? APP_MIN : CUSTOM_MIN;
+          const outXml = odf
+            ? META_MIN(titleXml)
+            : low.endsWith("core.xml")
+              ? CORE_MIN(titleXml)
+              : low.endsWith("app.xml")
+                ? APP_MIN
+                : CUSTOM_MIN;
           blob = strToU8(outXml);
         } else if (low === "_rels/.rels" && !odf) {
           blob = strToU8(new TextDecoder().decode(blob).replace(/<Relationship\b[^>]*thumbnail[^>]*\/>/g, ""));
-        } else if (anonymize && low.endsWith(".xml") && (low.startsWith("word/") || low.startsWith("xl/comments") || low.startsWith("ppt/comment") || low === "content.xml")) {
+        } else if (
+          anonymize &&
+          low.endsWith(".xml") &&
+          (low.startsWith("word/") || low.startsWith("xl/comments") || low.startsWith("ppt/comment") || low === "content.xml")
+        ) {
           const txt = new TextDecoder("utf-8", { fatal: false }).decode(blob);
           const next = odf
             ? txt.replace(/<dc:creator>[^<]*<\/dc:creator>/g, "<dc:creator>Author</dc:creator>")

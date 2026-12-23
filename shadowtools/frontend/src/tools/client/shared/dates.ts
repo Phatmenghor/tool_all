@@ -75,6 +75,7 @@ export function dateIn(o: Options, name: string, label: string, required = true)
     return null;
   }
   const d = parseIsoDate(raw);
-  if (!d) throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
+  if (!d)
+    throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
   return d;
 }

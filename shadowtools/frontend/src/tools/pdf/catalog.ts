@@ -18,16 +18,8 @@ export interface PdfToolOptionField {
 }
 import { compressPdf, type CompressLevel } from "./compress-engine";
 import { COMMON_WATERMARK_STYLE_OPTIONS, PAGE_NUMBER_FORMATS, WATERMARK_FONT_OPTIONS, type WatermarkFont } from "./watermark-styles";
-import {
-  addPageNumbersToPdf,
-  addWatermarkToPdf,
-  signPdfWithStamps,
-} from "./annotate-engines";
-import {
-  compareTwoPdfs,
-  imagesToPdf,
-  pdfToImagesResult,
-} from "./extract-convert-engines";
+import { addPageNumbersToPdf, addWatermarkToPdf, signPdfWithStamps } from "./annotate-engines";
+import { compareTwoPdfs, imagesToPdf, pdfToImagesResult } from "./extract-convert-engines";
 import { pdfToDocxResult, pdfToPptxResult, pdfToXlsxResult } from "./convert-extra-engines";
 import {
   deletePdfPages,
@@ -49,10 +41,7 @@ import {
   type PaperSizePreset,
   type RenderedPageImage,
 } from "./pdf-shared";
-import {
-  protectPdfWithPassword,
-  unlockProtectedPdf,
-} from "./security-forms-engines";
+import { protectPdfWithPassword, unlockProtectedPdf } from "./security-forms-engines";
 
 export type PdfInputKind = "pdf" | "images" | "text" | "compare";
 
@@ -109,7 +98,7 @@ export type BatchResultItem =
       blob: Blob;
       sizeBytes: number;
     }
-    | {
+  | {
       id: string;
       kind: "tables";
       sourceName: string;
@@ -172,8 +161,7 @@ const num = (v: unknown, fb: number) => {
   const n = typeof v === "number" ? v : Number(v);
   return Number.isFinite(n) ? n : fb;
 };
-const bool = (v: unknown, fb = false) =>
-  typeof v === "boolean" ? v : v === "true" ? true : v === "false" ? false : fb;
+const bool = (v: unknown, fb = false) => (typeof v === "boolean" ? v : v === "true" ? true : v === "false" ? false : fb);
 
 function pdfOut(id: string, sourceName: string, out: GeneratedPdfOutput): BatchResultItem {
   return {
@@ -225,9 +213,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     minFiles: 2,
     maxFiles: 100,
     reorderable: true,
-    options: [
-      { key: "outputName", label: "Output filename", type: "text", default: "merged.pdf", placeholder: "merged.pdf" },
-    ],
+    options: [{ key: "outputName", label: "Output filename", type: "text", default: "merged.pdf", placeholder: "merged.pdf" }],
     runBatch: async ({ items, values, onProgress }) => {
       const out = await mergePdfs(items, str(values.outputName, "merged.pdf"), onProgress);
       return [pdfOut("merged", items.map((x) => x.file.name).join(" + "), out)];
@@ -250,7 +236,8 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         if (mode === "every-n") parts = await splitPdfByPageCount(entry.file, num(values.every, 2), entry.password);
         else if (mode === "parts") parts = await splitPdfIntoParts(entry.file, num(values.parts, 2), entry.password);
         else if (mode === "size") parts = await splitPdfByFileSize(entry.file, num(values.maxMb, 2), entry.password);
-        else if (mode === "ranges") parts = await splitPdf(entry.file, { mode: "ranges", ranges: str(values.ranges), password: entry.password });
+        else if (mode === "ranges")
+          parts = await splitPdf(entry.file, { mode: "ranges", ranges: str(values.ranges), password: entry.password });
         else parts = await splitPdf(entry.file, { mode: "every-page", password: entry.password });
         return parts.map((p, k) => pdfOut(`split-${idx}-${k}`, entry.file.name, p));
       }),
@@ -266,7 +253,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     options: [],
     runBatch: async ({ items, onProgress }) =>
-      mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`word2pdf-${idx}`, entry.file.name, await wordToPdf(entry.file, entry.file.name))),
+      mapPdfBatch(items, onProgress, async (entry, idx) =>
+        pdfOut(`word2pdf-${idx}`, entry.file.name, await wordToPdf(entry.file, entry.file.name)),
+      ),
   },
 
   "powerpoint-to-pdf": {
@@ -279,7 +268,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     options: [],
     runBatch: async ({ items, onProgress }) =>
-      mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`ppt2pdf-${idx}`, entry.file.name, await pptxToPdf(entry.file, entry.file.name))),
+      mapPdfBatch(items, onProgress, async (entry, idx) =>
+        pdfOut(`ppt2pdf-${idx}`, entry.file.name, await pptxToPdf(entry.file, entry.file.name)),
+      ),
   },
 
   "excel-to-pdf": {
@@ -292,7 +283,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     options: [],
     runBatch: async ({ items, onProgress }) =>
-      mapPdfBatch(items, onProgress, async (entry, idx) => pdfOut(`excel2pdf-${idx}`, entry.file.name, await excelToPdf(entry.file, entry.file.name))),
+      mapPdfBatch(items, onProgress, async (entry, idx) =>
+        pdfOut(`excel2pdf-${idx}`, entry.file.name, await excelToPdf(entry.file, entry.file.name)),
+      ),
   },
 
   "pdf-to-word": {
@@ -342,7 +335,16 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) => {
         const res = await pdfToXlsxResult(entry.file, { pages: str(values.pages), password: entry.password });
-        return { id: `xlsx-${idx}`, kind: "file", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, mimeLabel: "Excel", sizeBytes: res.blob.size, summary: `${res.sheets} sheet(s)` } as BatchResultItem;
+        return {
+          id: `xlsx-${idx}`,
+          kind: "file",
+          sourceName: entry.file.name,
+          outputName: res.filename,
+          blob: res.blob,
+          mimeLabel: "Excel",
+          sizeBytes: res.blob.size,
+          summary: `${res.sheets} sheet(s)`,
+        } as BatchResultItem;
       }),
   },
 
@@ -356,12 +358,31 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     maxFiles: 50,
     pagePicker: { mode: "select", key: "pages", verb: "convert", blankMeansAll: true },
     options: [
-      { key: "dpi", label: "Quality", type: "select", default: "150", options: [{ value: "100", label: "100 DPI (small)" }, { value: "150", label: "150 DPI" }, { value: "200", label: "200 DPI (sharp)" }] },
+      {
+        key: "dpi",
+        label: "Quality",
+        type: "select",
+        default: "150",
+        options: [
+          { value: "100", label: "100 DPI (small)" },
+          { value: "150", label: "150 DPI" },
+          { value: "200", label: "200 DPI (sharp)" },
+        ],
+      },
     ],
     runBatch: async ({ items, values, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) => {
         const res = await pdfToPptxResult(entry.file, { dpi: num(values.dpi, 150), pages: str(values.pages), password: entry.password });
-        return { id: `pptx-${idx}`, kind: "file", sourceName: entry.file.name, outputName: res.filename, blob: res.blob, mimeLabel: "PowerPoint", sizeBytes: res.blob.size, summary: `${res.slides} slide(s)` } as BatchResultItem;
+        return {
+          id: `pptx-${idx}`,
+          kind: "file",
+          sourceName: entry.file.name,
+          outputName: res.filename,
+          blob: res.blob,
+          mimeLabel: "PowerPoint",
+          sizeBytes: res.blob.size,
+          summary: `${res.slides} slide(s)`,
+        } as BatchResultItem;
       }),
   },
 
@@ -396,7 +417,15 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           password: entry.password,
         });
         const zipBlob = await buildZipArchive(imgs.map((im) => ({ name: im.filename, data: im.blob })));
-        return { id: `jpg-${idx}`, kind: "images", sourceName: entry.file.name, outputName: `${stemOf(entry.file.name)}_jpg.zip`, images: imgs, zipBlob, sizeBytes: zipBlob.size };
+        return {
+          id: `jpg-${idx}`,
+          kind: "images",
+          sourceName: entry.file.name,
+          outputName: `${stemOf(entry.file.name)}_jpg.zip`,
+          images: imgs,
+          zipBlob,
+          sizeBytes: zipBlob.size,
+        };
       }),
   },
 
@@ -431,7 +460,15 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           password: entry.password,
         });
         const zipBlob = await buildZipArchive(imgs.map((im) => ({ name: im.filename, data: im.blob })));
-        return { id: `png-${idx}`, kind: "images", sourceName: entry.file.name, outputName: `${stemOf(entry.file.name)}_png.zip`, images: imgs, zipBlob, sizeBytes: zipBlob.size };
+        return {
+          id: `png-${idx}`,
+          kind: "images",
+          sourceName: entry.file.name,
+          outputName: `${stemOf(entry.file.name)}_png.zip`,
+          images: imgs,
+          zipBlob,
+          sizeBytes: zipBlob.size,
+        };
       }),
   },
 
@@ -458,7 +495,12 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     runBatch: async ({ items, values, onProgress }) => {
       const outs = await imagesToPdf(
         items.map((x) => x.file),
-        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) },
+        {
+          pageSize: str(values.pageSize, "A4") as PaperSizePreset,
+          orientation: str(values.orientation, "auto"),
+          margin: num(values.margin, 16),
+          combine: bool(values.combine, true),
+        },
         onProgress,
       );
       return outs.map((o, idx) => pdfOut(`j2p-${idx}`, items[idx]?.file.name ?? "images", o));
@@ -488,7 +530,12 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     runBatch: async ({ items, values, onProgress }) => {
       const outs = await imagesToPdf(
         items.map((x) => x.file),
-        { pageSize: str(values.pageSize, "A4") as PaperSizePreset, orientation: str(values.orientation, "auto"), margin: num(values.margin, 16), combine: bool(values.combine, true) },
+        {
+          pageSize: str(values.pageSize, "A4") as PaperSizePreset,
+          orientation: str(values.orientation, "auto"),
+          margin: num(values.margin, 16),
+          combine: bool(values.combine, true),
+        },
         onProgress,
       );
       return outs.map((o, idx) => pdfOut(`p2p-${idx}`, items[idx]?.file.name ?? "images", o));
@@ -727,11 +774,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     options: [],
     runBatch: async ({ items, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
-        pdfOut(
-          `unlock-${idx}`,
-          entry.file.name,
-          await unlockProtectedPdf(entry.file, entry.password ?? ""),
-        ),
+        pdfOut(`unlock-${idx}`, entry.file.name, await unlockProtectedPdf(entry.file, entry.password ?? "")),
       ),
   },
 
@@ -762,7 +805,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         pdfOut(
           `compress-${idx}`,
           entry.file.name,
-          await compressPdf(entry.file, { level: (str(values.level, "balanced") as CompressLevel), password: entry.password }),
+          await compressPdf(entry.file, { level: str(values.level, "balanced") as CompressLevel, password: entry.password }),
         ),
       ),
   },
@@ -777,12 +820,18 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     needsSignature: true,
     options: [],
     runBatch: async ({ items, values, onProgress }) => {
-      const perFile = Array.isArray(values.signStamps) ? (values.signStamps as { page: number; x: number; y: number; w: number; ratio?: number; file: Blob }[][]) : [];
+      const perFile = Array.isArray(values.signStamps)
+        ? (values.signStamps as { page: number; x: number; y: number; w: number; ratio?: number; file: Blob }[][])
+        : [];
       return mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(
           `sign-${idx}`,
           entry.file.name,
-          await signPdfWithStamps(entry.file, (perFile[idx] ?? []).map((s) => ({ page: s.page, x: s.x, y: s.y, w: s.w, ratio: s.ratio, image: s.file })), entry.password),
+          await signPdfWithStamps(
+            entry.file,
+            (perFile[idx] ?? []).map((s) => ({ page: s.page, x: s.x, y: s.y, w: s.w, ratio: s.ratio, image: s.file })),
+            entry.password,
+          ),
         ),
       );
     },
@@ -823,10 +872,16 @@ export function buildMigratedClientTool(slug: string): ClientTool {
         return { file: { name: first.outputName, content: first.blob, mime: "application/json" }, text: first.text };
       }
       if (first.kind === "file") {
-        return { file: { name: first.outputName, content: first.blob, mime: first.blob.type || "application/octet-stream" }, text: `${first.outputName}${first.summary ? ` (${first.summary})` : ""}` };
+        return {
+          file: { name: first.outputName, content: first.blob, mime: first.blob.type || "application/octet-stream" },
+          text: `${first.outputName}${first.summary ? ` (${first.summary})` : ""}`,
+        };
       }
       if (first.kind === "images") {
-        return { file: { name: first.outputName, content: first.zipBlob, mime: "application/zip" }, text: `${first.images.length} image(s)` };
+        return {
+          file: { name: first.outputName, content: first.zipBlob, mime: "application/zip" },
+          text: `${first.images.length} image(s)`,
+        };
       }
       if (first.kind === "comparison") {
         return {

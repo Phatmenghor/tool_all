@@ -74,17 +74,34 @@ export function PageThumb({
   children,
   className,
   ...rest
-}: { file: Blob | null; page: number; width?: number; password?: string; rotation?: number; children?: ReactNode; className?: string } & HTMLAttributes<HTMLDivElement>) {
+}: {
+  file: Blob | null;
+  page: number;
+  width?: number;
+  password?: string;
+  rotation?: number;
+  children?: ReactNode;
+  className?: string;
+} & HTMLAttributes<HTMLDivElement>) {
   const { ref, img, failed } = usePageImage(file, page, width, { password, rotation });
   const ratio = img ? img.height / img.width : 1.414;
   return (
-    <div ref={ref} className={cn("relative w-full overflow-hidden rounded-md border border-border bg-white shadow-sm", className)} style={{ aspectRatio: `1 / ${ratio}` }} {...rest}>
+    <div
+      ref={ref}
+      className={cn("relative w-full overflow-hidden rounded-md border border-border bg-white shadow-sm", className)}
+      style={{ aspectRatio: `1 / ${ratio}` }}
+      {...rest}
+    >
       {img ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={img.url} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-          {failed ? <span className="text-[10px]">!</span> : <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
+          {failed ? (
+            <span className="text-[10px]">!</span>
+          ) : (
+            <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          )}
         </div>
       )}
       {children}

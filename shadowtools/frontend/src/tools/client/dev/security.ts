@@ -30,9 +30,24 @@ function crc32(msg: Uint8Array): Uint8Array {
   return new Uint8Array([v >>> 24, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]);
 }
 const HASHES: Record<string, Hash> = {
-  md5, sha1, sha224, sha256, sha384, sha512, "sha512-224": sha512_224, "sha512-256": sha512_256,
-  "sha3-224": sha3_224, "sha3-256": sha3_256, "sha3-384": sha3_384, "sha3-512": sha3_512, "keccak-256": keccak_256,
-  blake2b: (m) => blake2b(m), blake2s: (m) => blake2s(m), blake3: (m) => blake3(m), ripemd160, crc32,
+  md5,
+  sha1,
+  sha224,
+  sha256,
+  sha384,
+  sha512,
+  "sha512-224": sha512_224,
+  "sha512-256": sha512_256,
+  "sha3-224": sha3_224,
+  "sha3-256": sha3_256,
+  "sha3-384": sha3_384,
+  "sha3-512": sha3_512,
+  "keccak-256": keccak_256,
+  blake2b: (m) => blake2b(m),
+  blake2s: (m) => blake2s(m),
+  blake3: (m) => blake3(m),
+  ripemd160,
+  crc32,
 };
 const WEAK = new Set(["md5", "sha1", "ripemd160", "crc32"]);
 const encDigest = (d: Uint8Array, how: string, upper = false) => {
@@ -47,7 +62,10 @@ function hashGenerator(o: Opts): TextOut {
   const algo = o.choice("algorithm", ["all", ...Object.keys(HASHES)], "sha256");
   const how = o.choice("encoding", ["hex", "base64"] as const, "hex");
   const up = o.bool("uppercase", false);
-  const lines = algo === "all" ? Object.keys(HASHES).map((n) => `${n}: ${encDigest(HASHES[n](data), how, up)}`) : [encDigest(HASHES[algo](data), how, up)];
+  const lines =
+    algo === "all"
+      ? Object.keys(HASHES).map((n) => `${n}: ${encDigest(HASHES[n](data), how, up)}`)
+      : [encDigest(HASHES[algo](data), how, up)];
   const meta: Record<string, string | number> = { bytes: data.length };
   if (WEAK.has(algo)) meta.warning = `${algo.toUpperCase()} is not safe for passwords or signatures; use SHA-256 or better.`;
   return R(lines.join("\n") + "\n", "hash.txt", meta);
@@ -75,7 +93,10 @@ function withVersion(n: bigint, version: number): bigint {
   return n | (BigInt(version) << 76n);
 }
 const NAMESPACES: Record<string, string> = {
-  dns: "6ba7b8109dad11d180b400c04fd430c8", url: "6ba7b8119dad11d180b400c04fd430c8", oid: "6ba7b8129dad11d180b400c04fd430c8", x500: "6ba7b8149dad11d180b400c04fd430c8",
+  dns: "6ba7b8109dad11d180b400c04fd430c8",
+  url: "6ba7b8119dad11d180b400c04fd430c8",
+  oid: "6ba7b8129dad11d180b400c04fd430c8",
+  x500: "6ba7b8149dad11d180b400c04fd430c8",
 };
 let lastV1 = 0n;
 
@@ -154,13 +175,14 @@ const SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?/";
 const AMBIG = new Set("O0oIl1|`'\"");
 const PASSPHRASE_WORDS = Array.from(
   new Set(
-    "amber anchor apple apricot arrow atlas autumn badge bamboo beacon berry birch blade bloom board boulder breeze brick bridge bright bronze brook bucket budget canyon cedar chalk charm cherry chess chime cider citadel cloud clover cobalt comet coral cosmos cradle creek crest crystal current curve cypress dagger daisy dawn delta denim dewdrop diamond dolphin domino dragon dusk eagle earth echo eclipse ember emerald falcon feather fern festival fiddle fjord flame flint flower forest fossil fountain foxglove frost galaxy garden garnet gecko gentle geyser glacier glass glade globe granite grape gravel grove harbor harvest hazel heather helium hemlock horizon husky iceberg indigo iris island ivory jacket jasmine jester jewel journey juniper kayak kettle kestrel kingdom kiosk kiwi lagoon lantern lark laurel lava lemon lentil leopard lilac lily linden linen lion lotus lunar lynx magnet maple marble meadow melon memory meteor mint mirror mistral mocha moonbeam moss mountain muffin nebula nectar nettle nickel nightfall nimble nomad nutria oasis ocean ochre octave olive opal orbit orchid otter owl oyster paddle pagoda palm panther papaya parcel parrot pathfinder pearl pebble pelican pepper petal phoenix picnic pine pioneer pistachio pixel planet plaster plum plume pocket polar pond poplar poppy prairie prism puddle puffin pulse pumpkin quartz quest quiver rabbit radish raindrop raven reef ripple river robin rocket rose ruby rudder saffron sage sailfish salmon sapphire scarlet sconce scout sequoia shadow shamrock shelter shimmer sierra silk silver skyline slate smile smoke snowdrop solar sonnet sparrow sphinx spice spider spruce squirrel starlight steam stencil stone stork stream studio sugar summit sunbeam sundial sunset surf swallow swan sycamore tablet tangerine tango tapir tartan teapot tempest temple terracotta thistle thorn thrush thunder thyme tidewater tiger timber tinsel titanium topaz torch tornado tortoise tower trail treasure trellis trident tropic tulip tundra turbine turtle twilight typhoon umbrella urchin valley velvet veranda vertex vessel vibrant vine violet viper vista voyage walnut walrus waterfall wave weasel wheat whisker willow windfall window winter wisteria wizard wombat wonder woodlark woodland wren yacht yarrow yellow yew yonder zenith zephyr zinc zinnia zodiac"
-      .split(/\s+/),
+    "amber anchor apple apricot arrow atlas autumn badge bamboo beacon berry birch blade bloom board boulder breeze brick bridge bright bronze brook bucket budget canyon cedar chalk charm cherry chess chime cider citadel cloud clover cobalt comet coral cosmos cradle creek crest crystal current curve cypress dagger daisy dawn delta denim dewdrop diamond dolphin domino dragon dusk eagle earth echo eclipse ember emerald falcon feather fern festival fiddle fjord flame flint flower forest fossil fountain foxglove frost galaxy garden garnet gecko gentle geyser glacier glass glade globe granite grape gravel grove harbor harvest hazel heather helium hemlock horizon husky iceberg indigo iris island ivory jacket jasmine jester jewel journey juniper kayak kettle kestrel kingdom kiosk kiwi lagoon lantern lark laurel lava lemon lentil leopard lilac lily linden linen lion lotus lunar lynx magnet maple marble meadow melon memory meteor mint mirror mistral mocha moonbeam moss mountain muffin nebula nectar nettle nickel nightfall nimble nomad nutria oasis ocean ochre octave olive opal orbit orchid otter owl oyster paddle pagoda palm panther papaya parcel parrot pathfinder pearl pebble pelican pepper petal phoenix picnic pine pioneer pistachio pixel planet plaster plum plume pocket polar pond poplar poppy prairie prism puddle puffin pulse pumpkin quartz quest quiver rabbit radish raindrop raven reef ripple river robin rocket rose ruby rudder saffron sage sailfish salmon sapphire scarlet sconce scout sequoia shadow shamrock shelter shimmer sierra silk silver skyline slate smile smoke snowdrop solar sonnet sparrow sphinx spice spider spruce squirrel starlight steam stencil stone stork stream studio sugar summit sunbeam sundial sunset surf swallow swan sycamore tablet tangerine tango tapir tartan teapot tempest temple terracotta thistle thorn thrush thunder thyme tidewater tiger timber tinsel titanium topaz torch tornado tortoise tower trail treasure trellis trident tropic tulip tundra turbine turtle twilight typhoon umbrella urchin valley velvet veranda vertex vessel vibrant vine violet viper vista voyage walnut walrus waterfall wave weasel wheat whisker willow windfall window winter wisteria wizard wombat wonder woodlark woodland wren yacht yarrow yellow yew yonder zenith zephyr zinc zinnia zodiac".split(
+      /\s+/,
+    ),
   ),
 );
 
 function passwordGenerator(o: Opts): TextOut {
-  const mode = ((o.str("mode", "random") ?? "random").trim().toLowerCase() || "random");
+  const mode = (o.str("mode", "random") ?? "random").trim().toLowerCase() || "random";
   const count = o.int("count", 1, 1, 100) || 1;
   const rng = makeRng(null);
 
@@ -199,7 +221,12 @@ function passwordGenerator(o: Opts): TextOut {
       rng.shuffle(pool);
       return pool.slice(0, length).join("");
     });
-    return R(out.join("\n") + "\n", "passwords.txt", { mode: "pin", length, entropyBits: pyRound(length * Math.log2(10), 1), alphabetSize: 10 });
+    return R(out.join("\n") + "\n", "passwords.txt", {
+      mode: "pin",
+      length,
+      entropyBits: pyRound(length * Math.log2(10), 1),
+      alphabetSize: 10,
+    });
   }
 
   const length = o.int("length", 16, 4, 256) || 16;
@@ -212,14 +239,20 @@ function passwordGenerator(o: Opts): TextOut {
   const beginLetter = o.bool("beginWithLetter", false);
 
   const pools: string[] = [];
-  for (const [flag, chars] of [["lowercase", LOWER], ["uppercase", UPPER], ["digits", DIGITS], ["symbols", symPool]]) {
+  for (const [flag, chars] of [
+    ["lowercase", LOWER],
+    ["uppercase", UPPER],
+    ["digits", DIGITS],
+    ["symbols", symPool],
+  ]) {
     if (o.bool(flag, true)) {
       pools.push([...chars].filter((c) => !excludeSet.has(c)).join(""));
     }
   }
   const used = pools.filter(Boolean);
   if (!used.length) throw E("INVALID_OPTION", "Choose at least one kind of character.");
-  if (length < used.length) throw E("INVALID_OPTION", `The length must be at least ${used.length} to include every chosen kind of character.`);
+  if (length < used.length)
+    throw E("INVALID_OPTION", `The length must be at least ${used.length} to include every chosen kind of character.`);
   const all = Array.from(new Set(used.join(""))).join("");
   if (noDup && length > all.length) {
     throw E("INVALID_OPTION", `Cannot avoid repeated characters when length (${length}) exceeds available characters (${all.length}).`);
@@ -259,17 +292,31 @@ function passwordGenerator(o: Opts): TextOut {
     rng.shuffle(chars);
     return chars.join("");
   });
-  return R(out.join("\n") + "\n", "passwords.txt", { length, entropyBits: pyRound(length * Math.log2(all.length), 1), alphabetSize: all.length });
+  return R(out.join("\n") + "\n", "passwords.txt", {
+    length,
+    entropyBits: pyRound(length * Math.log2(all.length), 1),
+    alphabetSize: all.length,
+  });
 }
 
-const COMMON = new Set(`123456 password 123456789 12345678 12345 1234567 qwerty abc123 111111 password1 123123 iloveyou admin welcome login letmein monkey dragon
+const COMMON = new Set(
+  `123456 password 123456789 12345678 12345 1234567 qwerty abc123 111111 password1 123123 iloveyou admin welcome login letmein monkey dragon
 master sunshine princess football baseball shadow michael superman 1234 000000 qwerty123 passw0rd trustno1 654321 123321 666666 1q2w3e4r
 qazwsx zaq12wsx 1qaz2wsx password123 abc12345 asdfgh asdfghjkl zxcvbnm hello freedom whatever starwars computer 696969 batman soccer jordan
-hunter2 changeme secret test1234 qwertyuiop 1234567890 987654321 121212 flower hottie lovely ninja cheese cookie pokemon google master123`.split(/\s+/));
+hunter2 changeme secret test1234 qwertyuiop 1234567890 987654321 121212 flower hottie lovely ninja cheese cookie pokemon google master123`.split(
+    /\s+/,
+  ),
+);
 
 function humanTime(seconds: number): string {
   if (seconds < 1) return "instantly";
-  for (const [unit, size] of [["year", 31_557_600], ["day", 86_400], ["hour", 3_600], ["minute", 60], ["second", 1]] as [string, number][]) {
+  for (const [unit, size] of [
+    ["year", 31_557_600],
+    ["day", 86_400],
+    ["hour", 3_600],
+    ["minute", 60],
+    ["second", 1],
+  ] as [string, number][]) {
     if (seconds >= size) {
       const n = seconds / size;
       if (unit === "year" && n >= 1e9) return "billions of years";
@@ -291,8 +338,11 @@ function sequenceRuns(s: string): string {
 function passwordStrengthAnalyzer(o: Opts): TextOut {
   const pw = o.str("input", null, true, null, 1000) || "";
   const kinds: [string, boolean, number][] = [
-    ["lowercase", /[a-z]/.test(pw), 26], ["uppercase", /[A-Z]/.test(pw), 26], ["digits", /\d/u.test(pw), 10],
-    ["symbols", /[ -/:-@[-`{-~]/.test(pw), 33], ["other", /[^\x00-\x7f]/.test(pw), 100],
+    ["lowercase", /[a-z]/.test(pw), 26],
+    ["uppercase", /[A-Z]/.test(pw), 26],
+    ["digits", /\d/u.test(pw), 10],
+    ["symbols", /[ -/:-@[-`{-~]/.test(pw), 33],
+    ["other", /[^\x00-\x7f]/.test(pw), 100],
   ];
   const pool = kinds.filter(([, v]) => v).reduce((s, [, , n]) => s + n, 0) || 1;
   const len = cpLen(pw);
@@ -335,9 +385,18 @@ function passwordStrengthAnalyzer(o: Opts): TextOut {
   if (COMMON.has(low) || COMMON.has(stripped)) score = 0;
   const guesses = 2 ** Math.max(entropy - 1, 0);
   const report = new PyDict([
-    ["score", score], ["rating", ["Very weak", "Weak", "Fair", "Strong", "Very strong"][score]], ["length", len], ["characterTypes", kinds.filter(([, v]) => v).map(([k]) => k)],
+    ["score", score],
+    ["rating", ["Very weak", "Weak", "Fair", "Strong", "Very strong"][score]],
+    ["length", len],
+    ["characterTypes", kinds.filter(([, v]) => v).map(([k]) => k)],
     ["entropyBits", pf(pyRound(entropy, 1))],
-    ["estimatedCrackTime", new PyDict([["onlineThrottled (100 guesses/s)", humanTime(guesses / 100)], ["offlineFastHash (10 billion guesses/s)", humanTime(guesses / 1e10)]])],
+    [
+      "estimatedCrackTime",
+      new PyDict([
+        ["onlineThrottled (100 guesses/s)", humanTime(guesses / 100)],
+        ["offlineFastHash (10 billion guesses/s)", humanTime(guesses / 1e10)],
+      ]),
+    ],
     ["issues", issues.length ? issues : ["No obvious weaknesses found."]],
     ["note", "Analysed locally; the password is not stored or sent anywhere. This is an estimate, not a guarantee."],
   ] as [string, PyVal][]);
@@ -347,12 +406,18 @@ function passwordStrengthAnalyzer(o: Opts): TextOut {
 function basicAuthHeaderGenerator(o: Opts): TextOut {
   const user = o.str("username", null, true, null, 1000) || "";
   const pw = o.str("password", "", false, null, 1000) || "";
-  if (user.includes(":")) throw E("INVALID_OPTION", "A Basic Auth username cannot contain a colon (:) - the colon separates it from the password (RFC 7617).");
+  if (user.includes(":"))
+    throw E("INVALID_OPTION", "A Basic Auth username cannot contain a colon (:) - the colon separates it from the password (RFC 7617).");
   const token = b64encode(utf8(`${user}:${pw}`));
   const fmt = o.choice("format", ["header", "base64", "curl", "fetch"] as const, "header");
-  const out = fmt === "base64" ? token
-    : fmt === "curl" ? `curl -H "Authorization: Basic ${token}" https://example.com/api`
-      : fmt === "fetch" ? `fetch("https://example.com/api", {\n  headers: { Authorization: "Basic ${token}" }\n});` : `Authorization: Basic ${token}`;
+  const out =
+    fmt === "base64"
+      ? token
+      : fmt === "curl"
+        ? `curl -H "Authorization: Basic ${token}" https://example.com/api`
+        : fmt === "fetch"
+          ? `fetch("https://example.com/api", {\n  headers: { Authorization: "Basic ${token}" }\n});`
+          : `Authorization: Basic ${token}`;
   return R(out + "\n", "basic-auth.txt", { warning: "Basic Auth is only Base64 - always send it over HTTPS." });
 }
 
@@ -364,7 +429,8 @@ const toDer = (n: asn1js.BaseBlock) => new Uint8Array(n.toBER(false));
 
 /** RSAPrivateKey (PKCS#1) inside a PKCS#8 PrivateKeyInfo. */
 function pkcs8ToPkcs1(pkcs8: Uint8Array): Uint8Array {
-  const info = asn1js.fromBER(pkcs8.buffer.slice(pkcs8.byteOffset, pkcs8.byteOffset + pkcs8.byteLength) as ArrayBuffer).result as asn1js.Sequence;
+  const info = asn1js.fromBER(pkcs8.buffer.slice(pkcs8.byteOffset, pkcs8.byteOffset + pkcs8.byteLength) as ArrayBuffer)
+    .result as asn1js.Sequence;
   return new Uint8Array((info.valueBlock.value[2] as asn1js.OctetString).valueBlock.valueHexView);
 }
 
@@ -373,18 +439,36 @@ async function encryptPkcs8(der: Uint8Array, pass: string): Promise<Uint8Array> 
   const iv = randomBytes(16);
   const iterations = 600_000;
   const base = await crypto.subtle.importKey("raw", utf8(pass), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" }, base, { name: "AES-CBC", length: 256 }, false, ["encrypt"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+    base,
+    { name: "AES-CBC", length: 256 },
+    false,
+    ["encrypt"],
+  );
   const enc = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv }, key, der as Uint8Array<ArrayBuffer>));
   const oid = (id: string) => new asn1js.ObjectIdentifier({ value: id });
   const algo = new asn1js.Sequence({
-    value: [oid("1.2.840.113549.1.5.13"), new asn1js.Sequence({
-      value: [
-        new asn1js.Sequence({ value: [oid("1.2.840.113549.1.5.12"), new asn1js.Sequence({
-          value: [new asn1js.OctetString({ valueHex: salt }), new asn1js.Integer({ value: iterations }), new asn1js.Sequence({ value: [oid("1.2.840.113549.2.9"), new asn1js.Null()] })],
-        })] }),
-        new asn1js.Sequence({ value: [oid("2.16.840.1.101.3.4.1.42"), new asn1js.OctetString({ valueHex: iv })] }),
-      ],
-    })],
+    value: [
+      oid("1.2.840.113549.1.5.13"),
+      new asn1js.Sequence({
+        value: [
+          new asn1js.Sequence({
+            value: [
+              oid("1.2.840.113549.1.5.12"),
+              new asn1js.Sequence({
+                value: [
+                  new asn1js.OctetString({ valueHex: salt }),
+                  new asn1js.Integer({ value: iterations }),
+                  new asn1js.Sequence({ value: [oid("1.2.840.113549.2.9"), new asn1js.Null()] }),
+                ],
+              }),
+            ],
+          }),
+          new asn1js.Sequence({ value: [oid("2.16.840.1.101.3.4.1.42"), new asn1js.OctetString({ valueHex: iv })] }),
+        ],
+      }),
+    ],
   });
   return toDer(new asn1js.Sequence({ value: [algo, new asn1js.OctetString({ valueHex: enc })] }));
 }
@@ -408,7 +492,11 @@ async function rsaKeypairGenerator(o: Opts): Promise<TextOut> {
   const bits = Number(o.choice("keySize", ["2048", "3072", "4096"] as const, "2048"));
   const fmt = o.choice("privateFormat", ["pkcs8", "pkcs1"] as const, "pkcs8");
   const pass = o.str("passphrase", null, false, null, 1000);
-  const pair = (await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: bits, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"])) as CryptoKeyPair;
+  const pair = (await crypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: bits, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true,
+    ["sign", "verify"],
+  )) as CryptoKeyPair;
   const pkcs8 = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey));
   const spki = new Uint8Array(await crypto.subtle.exportKey("spki", pair.publicKey));
   let priv: string;
@@ -425,33 +513,98 @@ async function rsaKeypairGenerator(o: Opts): Promise<TextOut> {
 
 // ------------------------------------------------------------------------------------------------- X.509
 const NAME_ATTR: Record<string, string> = {
-  "2.5.4.3": "CN", "2.5.4.7": "L", "2.5.4.8": "ST", "2.5.4.10": "O", "2.5.4.11": "OU", "2.5.4.6": "C", "2.5.4.9": "STREET", "0.9.2342.19200300.100.1.25": "DC", "0.9.2342.19200300.100.1.1": "UID",
+  "2.5.4.3": "CN",
+  "2.5.4.7": "L",
+  "2.5.4.8": "ST",
+  "2.5.4.10": "O",
+  "2.5.4.11": "OU",
+  "2.5.4.6": "C",
+  "2.5.4.9": "STREET",
+  "0.9.2342.19200300.100.1.25": "DC",
+  "0.9.2342.19200300.100.1.1": "UID",
 };
 const SIG_ALGS: Record<string, string> = {
-  "1.2.840.113549.1.1.5": "sha1WithRSAEncryption", "1.2.840.113549.1.1.11": "sha256WithRSAEncryption", "1.2.840.113549.1.1.12": "sha384WithRSAEncryption",
-  "1.2.840.113549.1.1.13": "sha512WithRSAEncryption", "1.2.840.113549.1.1.14": "sha224WithRSAEncryption", "1.2.840.113549.1.1.4": "md5WithRSAEncryption",
-  "1.2.840.113549.1.1.10": "RSASSA-PSS", "1.2.840.10045.4.3.2": "ecdsa-with-SHA256", "1.2.840.10045.4.3.3": "ecdsa-with-SHA384", "1.2.840.10045.4.3.4": "ecdsa-with-SHA512",
-  "1.2.840.10045.4.3.1": "ecdsa-with-SHA224", "1.2.840.10045.4.1": "ecdsa-with-SHA1", "1.3.101.112": "ed25519", "1.3.101.113": "ed448",
-  "2.16.840.1.101.3.4.3.2": "dsa_with_sha256", "1.2.840.10040.4.3": "dsa-with-sha1",
+  "1.2.840.113549.1.1.5": "sha1WithRSAEncryption",
+  "1.2.840.113549.1.1.11": "sha256WithRSAEncryption",
+  "1.2.840.113549.1.1.12": "sha384WithRSAEncryption",
+  "1.2.840.113549.1.1.13": "sha512WithRSAEncryption",
+  "1.2.840.113549.1.1.14": "sha224WithRSAEncryption",
+  "1.2.840.113549.1.1.4": "md5WithRSAEncryption",
+  "1.2.840.113549.1.1.10": "RSASSA-PSS",
+  "1.2.840.10045.4.3.2": "ecdsa-with-SHA256",
+  "1.2.840.10045.4.3.3": "ecdsa-with-SHA384",
+  "1.2.840.10045.4.3.4": "ecdsa-with-SHA512",
+  "1.2.840.10045.4.3.1": "ecdsa-with-SHA224",
+  "1.2.840.10045.4.1": "ecdsa-with-SHA1",
+  "1.3.101.112": "ed25519",
+  "1.3.101.113": "ed448",
+  "2.16.840.1.101.3.4.3.2": "dsa_with_sha256",
+  "1.2.840.10040.4.3": "dsa-with-sha1",
 };
 const EXT_NAMES: Record<string, string> = {
-  "2.5.29.17": "subjectAltName", "2.5.29.19": "basicConstraints", "2.5.29.15": "keyUsage", "2.5.29.37": "extendedKeyUsage", "2.5.29.14": "subjectKeyIdentifier",
-  "2.5.29.35": "authorityKeyIdentifier", "1.3.6.1.5.5.7.1.1": "authorityInfoAccess", "2.5.29.31": "cRLDistributionPoints", "2.5.29.32": "certificatePolicies",
-  "1.3.6.1.4.1.11129.2.4.2": "signedCertificateTimestampList", "2.5.29.30": "nameConstraints", "2.5.29.18": "issuerAltName", "2.5.29.36": "policyConstraints",
-  "2.5.29.54": "inhibitAnyPolicy", "1.3.6.1.5.5.7.1.24": "TLSFeature", "2.5.29.46": "freshestCRL", "1.3.6.1.5.5.7.1.11": "subjectInfoAccess",
-  "1.3.6.1.4.1.11129.2.4.3": "CT Precertificate Poison", "2.5.29.20": "cRLNumber", "2.5.29.27": "deltaCRLIndicator", "1.3.6.1.5.5.7.48.1.5": "OCSPNoCheck",
+  "2.5.29.17": "subjectAltName",
+  "2.5.29.19": "basicConstraints",
+  "2.5.29.15": "keyUsage",
+  "2.5.29.37": "extendedKeyUsage",
+  "2.5.29.14": "subjectKeyIdentifier",
+  "2.5.29.35": "authorityKeyIdentifier",
+  "1.3.6.1.5.5.7.1.1": "authorityInfoAccess",
+  "2.5.29.31": "cRLDistributionPoints",
+  "2.5.29.32": "certificatePolicies",
+  "1.3.6.1.4.1.11129.2.4.2": "signedCertificateTimestampList",
+  "2.5.29.30": "nameConstraints",
+  "2.5.29.18": "issuerAltName",
+  "2.5.29.36": "policyConstraints",
+  "2.5.29.54": "inhibitAnyPolicy",
+  "1.3.6.1.5.5.7.1.24": "TLSFeature",
+  "2.5.29.46": "freshestCRL",
+  "1.3.6.1.5.5.7.1.11": "subjectInfoAccess",
+  "1.3.6.1.4.1.11129.2.4.3": "CT Precertificate Poison",
+  "2.5.29.20": "cRLNumber",
+  "2.5.29.27": "deltaCRLIndicator",
+  "1.3.6.1.5.5.7.48.1.5": "OCSPNoCheck",
 };
 const EKU: Record<string, string> = {
-  "1.3.6.1.5.5.7.3.1": "serverAuth", "1.3.6.1.5.5.7.3.2": "clientAuth", "1.3.6.1.5.5.7.3.3": "codeSigning", "1.3.6.1.5.5.7.3.4": "emailProtection",
-  "1.3.6.1.5.5.7.3.8": "timeStamping", "1.3.6.1.5.5.7.3.9": "OCSPSigning", "2.5.29.37.0": "anyExtendedKeyUsage", "1.3.6.1.4.1.311.20.2.2": "smartcardLogon",
-  "1.3.6.1.5.2.3.5": "kerberosPKINITKDC", "1.3.6.1.5.5.7.3.17": "ipsecIKE", "1.3.6.1.5.5.7.3.21": "sshClient", "1.3.6.1.5.5.7.3.22": "sshServer",
+  "1.3.6.1.5.5.7.3.1": "serverAuth",
+  "1.3.6.1.5.5.7.3.2": "clientAuth",
+  "1.3.6.1.5.5.7.3.3": "codeSigning",
+  "1.3.6.1.5.5.7.3.4": "emailProtection",
+  "1.3.6.1.5.5.7.3.8": "timeStamping",
+  "1.3.6.1.5.5.7.3.9": "OCSPSigning",
+  "2.5.29.37.0": "anyExtendedKeyUsage",
+  "1.3.6.1.4.1.311.20.2.2": "smartcardLogon",
+  "1.3.6.1.5.2.3.5": "kerberosPKINITKDC",
+  "1.3.6.1.5.5.7.3.17": "ipsecIKE",
+  "1.3.6.1.5.5.7.3.21": "sshClient",
+  "1.3.6.1.5.5.7.3.22": "sshServer",
 };
-const CURVES: Record<string, [string, number]> = { "1.2.840.10045.3.1.7": ["secp256r1", 256], "1.3.132.0.34": ["secp384r1", 384], "1.3.132.0.35": ["secp521r1", 521], "1.3.132.0.10": ["secp256k1", 256] };
-const KEY_USAGE = ["digital_signature", "content_commitment", "key_encipherment", "data_encipherment", "key_agreement", "key_cert_sign", "crl_sign"];
+const CURVES: Record<string, [string, number]> = {
+  "1.2.840.10045.3.1.7": ["secp256r1", 256],
+  "1.3.132.0.34": ["secp384r1", 384],
+  "1.3.132.0.35": ["secp521r1", 521],
+  "1.3.132.0.10": ["secp256k1", 256],
+};
+const KEY_USAGE = [
+  "digital_signature",
+  "content_commitment",
+  "key_encipherment",
+  "data_encipherment",
+  "key_agreement",
+  "key_cert_sign",
+  "crl_sign",
+];
 
 function escapeDn(val: string): string {
   if (!val) return "";
-  val = val.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\+/g, "\\+").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/</g, "\\<").replace(/>/g, "\\>").replace(/\0/g, "\\00");
+  val = val
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/\+/g, "\\+")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;")
+    .replace(/</g, "\\<")
+    .replace(/>/g, "\\>")
+    .replace(/\0/g, "\\00");
   if (val[0] === "#" || val[0] === " ") val = "\\" + val;
   if (val.endsWith(" ")) val = val.slice(0, -1) + "\\ ";
   return val;
@@ -464,25 +617,40 @@ function rdns(name: { typesAndValues: { type: string; value: { valueBlock: { val
     const rdn: Rdn = [];
     for (const atv of set.valueBlock.value as asn1js.Sequence[]) {
       const [t, v] = atv.valueBlock.value as [asn1js.ObjectIdentifier, asn1js.BaseStringBlock];
-      rdn.push([t.valueBlock.toString(), "getValue" in v ? (v as asn1js.BaseStringBlock).getValue() : String((v as { valueBlock: { value: unknown } }).valueBlock.value)]);
+      rdn.push([
+        t.valueBlock.toString(),
+        "getValue" in v ? (v as asn1js.BaseStringBlock).getValue() : String((v as { valueBlock: { value: unknown } }).valueBlock.value),
+      ]);
     }
     out.push(rdn);
   }
   void name;
   return out;
 }
-const rfc4514 = (r: Rdn[]) => [...r].reverse().map((rdn) => rdn.map(([t, v]) => `${NAME_ATTR[t] ?? t}=${escapeDn(v)}`).join("+")).join(",");
+const rfc4514 = (r: Rdn[]) =>
+  [...r]
+    .reverse()
+    .map((rdn) => rdn.map(([t, v]) => `${NAME_ATTR[t] ?? t}=${escapeDn(v)}`).join("+"))
+    .join(",");
 function nameDict(r: Rdn[]): PyDict {
   const groups = new Map<string, string[]>();
   for (const rdn of r) for (const [t, v] of rdn) groups.set(NAME_ATTR[t] ?? t, [...(groups.get(NAME_ATTR[t] ?? t) ?? []), v]);
   return new PyDict([...groups].map(([k, v]) => [k, v.length === 1 ? v[0] : v]));
 }
-const fmtUtc = (d: Date) => d.toISOString().replace("T", " ").replace(/\.\d+Z$/, " UTC");
+const fmtUtc = (d: Date) =>
+  d
+    .toISOString()
+    .replace("T", " ")
+    .replace(/\.\d+Z$/, " UTC");
 const colonHex = (b: Uint8Array) => hexOf(b, ":");
 
 function x509CertificateDecoder(o: Opts): TextOut {
   const text = textIn(o, "input", true, 200_000, "a PEM certificate").trim();
-  if (text.includes("PRIVATE KEY")) throw E("PRIVATE_KEY", "This looks like a private key. Never paste a private key into a website - paste the certificate (BEGIN CERTIFICATE) instead.");
+  if (text.includes("PRIVATE KEY"))
+    throw E(
+      "PRIVATE_KEY",
+      "This looks like a private key. Never paste a private key into a website - paste the certificate (BEGIN CERTIFICATE) instead.",
+    );
   const blocks = [...text.matchAll(/-----BEGIN CERTIFICATE-----([\s\S]*?)-----END CERTIFICATE-----/g)].map((m) => m[1]);
   const ders: Uint8Array[] = [];
   if (blocks.length) {
@@ -491,7 +659,8 @@ function x509CertificateDecoder(o: Opts): TextOut {
       if (!d) throw E("INVALID_PEM", "The certificate body is not valid Base64.");
       ders.push(d);
     }
-  } else if (text.includes("-----BEGIN")) throw E("INVALID_PEM", "Expected a '-----BEGIN CERTIFICATE-----' block (and a matching END line).");
+  } else if (text.includes("-----BEGIN"))
+    throw E("INVALID_PEM", "Expected a '-----BEGIN CERTIFICATE-----' block (and a matching END line).");
   else {
     const d = b64decodeStrict(text.replace(/\s+/g, ""));
     if (!d) throw E("INVALID_PEM", "Paste a PEM certificate that starts with -----BEGIN CERTIFICATE-----.");
@@ -517,11 +686,19 @@ function x509CertificateDecoder(o: Opts): TextOut {
       const [mod, exp] = rsa.valueBlock.value as [asn1js.Integer, asn1js.Integer];
       const m = mod.valueBlock.valueHexView;
       const bits = (m.length - (m[0] === 0 ? 1 : 0)) * 8 - Math.clz32(m[m[0] === 0 ? 1 : 0]) + 24;
-      pki = new PyDict([["type", "RSA"], ["bits", bits], ["exponent", Number(BigInt("0x" + hexOf(exp.valueBlock.valueHexView)))]]);
+      pki = new PyDict([
+        ["type", "RSA"],
+        ["bits", bits],
+        ["exponent", Number(BigInt("0x" + hexOf(exp.valueBlock.valueHexView)))],
+      ]);
     } else if (algo === "1.2.840.10045.2.1") {
       const curveOid = (spki.algorithm.algorithmParams as asn1js.ObjectIdentifier)?.valueBlock?.toString?.() ?? "";
       const [curve, bits] = CURVES[curveOid] ?? [curveOid, 0];
-      pki = new PyDict([["type", "EC"], ["curve", curve], ["bits", bits]] as [string, PyVal][]);
+      pki = new PyDict([
+        ["type", "EC"],
+        ["curve", curve],
+        ["bits", bits],
+      ] as [string, PyVal][]);
     } else if (algo === "1.3.101.112") pki = new PyDict([["type", "Ed25519"]]);
     else if (algo === "1.3.101.113") pki = new PyDict([["type", "Ed448"]]);
     else pki = new PyDict([["type", algo]]);
@@ -536,19 +713,43 @@ function x509CertificateDecoder(o: Opts): TextOut {
           const names = (v as { altNames: { type: number; value: unknown }[] }).altNames;
           const ip = (val: unknown) => {
             const b = (val as asn1js.OctetString).valueBlock.valueHexView;
-            return b.length === 4 ? Array.from(b).join(".") : (b.length === 16 ? (b.reduce((a, x, i) => a + (i % 2 ? x.toString(16).padStart(2, "0") : (i ? ":" : "") + x.toString(16)), "")) : hexOf(b));
+            return b.length === 4
+              ? Array.from(b).join(".")
+              : b.length === 16
+                ? b.reduce((a, x, i) => a + (i % 2 ? x.toString(16).padStart(2, "0") : (i ? ":" : "") + x.toString(16)), "")
+                : hexOf(b);
           };
-          ext.set(n, new PyDict([["dns", names.filter((x) => x.type === 2).map((x) => String(x.value))], ["ip", names.filter((x) => x.type === 7).map((x) => ip(x.value))], ["email", names.filter((x) => x.type === 1).map((x) => String(x.value))]] as [string, PyVal][]));
+          ext.set(
+            n,
+            new PyDict([
+              ["dns", names.filter((x) => x.type === 2).map((x) => String(x.value))],
+              ["ip", names.filter((x) => x.type === 7).map((x) => ip(x.value))],
+              ["email", names.filter((x) => x.type === 1).map((x) => String(x.value))],
+            ] as [string, PyVal][]),
+          );
         } else if (e.extnID === "2.5.29.19") {
           const bc = v as { cA?: boolean; pathLenConstraint?: number | asn1js.Integer };
           const pl = bc?.pathLenConstraint;
-          ext.set(n, new PyDict([["ca", !!bc?.cA], ["pathLength", pl === undefined ? null : typeof pl === "number" ? pl : pl.valueBlock.valueDec]] as [string, PyVal][]));
+          ext.set(
+            n,
+            new PyDict([
+              ["ca", !!bc?.cA],
+              ["pathLength", pl === undefined ? null : typeof pl === "number" ? pl : pl.valueBlock.valueDec],
+            ] as [string, PyVal][]),
+          );
         } else if (e.extnID === "2.5.29.15") {
           const bs = v as unknown as asn1js.BitString;
           const bytes = bs.valueBlock.valueHexView;
           const bit = (i: number) => !!(bytes[i >> 3] & (0x80 >> (i % 8)));
-          ext.set(n, KEY_USAGE.filter((_, i) => bit(i)));
-        } else if (e.extnID === "2.5.29.37") ext.set(n, ((v as { keyPurposes: string[] }).keyPurposes ?? []).map((p) => EKU[p] ?? p));
+          ext.set(
+            n,
+            KEY_USAGE.filter((_, i) => bit(i)),
+          );
+        } else if (e.extnID === "2.5.29.37")
+          ext.set(
+            n,
+            ((v as { keyPurposes: string[] }).keyPurposes ?? []).map((p) => EKU[p] ?? p),
+          );
         else if (e.extnID === "2.5.29.14") ext.set(n, colonHex((v as unknown as asn1js.OctetString).valueBlock.valueHexView));
         else if (e.extnID === "2.5.29.35") {
           const kid = (v as { keyIdentifier?: asn1js.OctetString }).keyIdentifier;
@@ -563,13 +764,37 @@ function x509CertificateDecoder(o: Opts): TextOut {
     const days = Math.floor((na.getTime() - now.getTime()) / 86_400_000);
     const serial = BigInt("0x" + (hexOf(c.serialNumber.valueBlock.valueHexView) || "0"));
     return new PyDict([
-      ["subject", rfc4514(subj)], ["subjectFields", nameDict(subj)], ["issuer", rfc4514(iss)], ["issuerFields", nameDict(iss)], ["selfSigned", derSubj === derIss],
-      ["version", `v${c.version + 1}`], ["serialNumber", serial.toString(16)], ["notBefore", fmtUtc(nb)], ["notAfter", fmtUtc(na)], ["expired", now > na], ["notYetValid", now < nb],
-      ["daysRemaining", days], ["signatureAlgorithm", SIG_ALGS[c.signatureAlgorithm.algorithmId] ?? c.signatureAlgorithm.algorithmId], ["publicKey", pki], ["extensions", ext],
-      ["fingerprints", new PyDict([["sha256", colonHex(sha256(der))], ["sha1", colonHex(sha1(der))]])],
+      ["subject", rfc4514(subj)],
+      ["subjectFields", nameDict(subj)],
+      ["issuer", rfc4514(iss)],
+      ["issuerFields", nameDict(iss)],
+      ["selfSigned", derSubj === derIss],
+      ["version", `v${c.version + 1}`],
+      ["serialNumber", serial.toString(16)],
+      ["notBefore", fmtUtc(nb)],
+      ["notAfter", fmtUtc(na)],
+      ["expired", now > na],
+      ["notYetValid", now < nb],
+      ["daysRemaining", days],
+      ["signatureAlgorithm", SIG_ALGS[c.signatureAlgorithm.algorithmId] ?? c.signatureAlgorithm.algorithmId],
+      ["publicKey", pki],
+      ["extensions", ext],
+      [
+        "fingerprints",
+        new PyDict([
+          ["sha256", colonHex(sha256(der))],
+          ["sha1", colonHex(sha1(der))],
+        ]),
+      ],
     ] as [string, PyVal][]);
   });
-  const out = certs.length === 1 ? certs[0] : new PyDict([["certificateCount", certs.length], ["certificates", certs]] as [string, PyVal][]);
+  const out =
+    certs.length === 1
+      ? certs[0]
+      : new PyDict([
+          ["certificateCount", certs.length],
+          ["certificates", certs],
+        ] as [string, PyVal][]);
   return R(dumpJson(out) + "\n", "certificate.json", { certificates: certs.length });
 }
 
@@ -597,7 +822,9 @@ function applyClause(mode: number, clause: string): number {
   const whos = who.includes("a") ? "ugo" : who;
   const shifts: Record<string, number> = { u: 6, g: 3, o: 0 };
   let bits = 0;
-  for (const w of whos) bits |= ((perms.includes("r") ? 4 : 0) | (perms.includes("w") ? 2 : 0) | (perms.includes("x") || perms.includes("X") ? 1 : 0)) << shifts[w];
+  for (const w of whos)
+    bits |=
+      ((perms.includes("r") ? 4 : 0) | (perms.includes("w") ? 2 : 0) | (perms.includes("x") || perms.includes("X") ? 1 : 0)) << shifts[w];
   if (perms.includes("s")) bits |= (whos.includes("u") ? 0o4000 : 0) | (whos.includes("g") ? 0o2000 : 0);
   if (perms.includes("t")) bits |= 0o1000;
   let clear = 0;
@@ -607,13 +834,15 @@ function applyClause(mode: number, clause: string): number {
 }
 
 function sym(mode: number): string {
-  return [6, 3, 0].map((shift, i) => {
-    const v = (mode >> shift) & 7;
-    let x = v & 1 ? "x" : "-";
-    const special = [mode & 0o4000, mode & 0o2000, mode & 0o1000][i];
-    if (special) x = i < 2 ? (v & 1 ? "s" : "S") : v & 1 ? "t" : "T";
-    return (v & 4 ? "r" : "-") + (v & 2 ? "w" : "-") + x;
-  }).join("");
+  return [6, 3, 0]
+    .map((shift, i) => {
+      const v = (mode >> shift) & 7;
+      let x = v & 1 ? "x" : "-";
+      const special = [mode & 0o4000, mode & 0o2000, mode & 0o1000][i];
+      if (special) x = i < 2 ? (v & 1 ? "s" : "S") : v & 1 ? "t" : "T";
+      return (v & 4 ? "r" : "-") + (v & 2 ? "w" : "-") + x;
+    })
+    .join("");
 }
 
 function chmodCalculator(o: Opts): TextOut {
@@ -628,7 +857,11 @@ function chmodCalculator(o: Opts): TextOut {
   }
   const parts = new PyDict();
   const sentences: string[] = [];
-  for (const [label, shift] of [["owner", 6], ["group", 3], ["others", 0]] as [string, number][]) {
+  for (const [label, shift] of [
+    ["owner", 6],
+    ["group", 3],
+    ["others", 0],
+  ] as [string, number][]) {
     const v = (mode >> shift) & 7;
     parts.set(label, new PyDict(PERM.map((n, i) => [n, !!(v & [4, 2, 1][i])])));
     const can = PERM.filter((_, i) => v & [4, 2, 1][i]);
@@ -638,9 +871,30 @@ function chmodCalculator(o: Opts): TextOut {
   const short = octal[0] === "0" ? octal.slice(1) : octal;
   const s = sym(mode);
   const report = new PyDict([
-    ["octal", octal], ["octalShort", short], ["symbolic", s], ["lsStyle", "-" + s], ["permissions", parts],
-    ["special", new PyDict([["setuid", !!(mode & 0o4000)], ["setgid", !!(mode & 0o2000)], ["sticky", !!(mode & 0o1000)]])],
-    ["summary", sentences], ["commands", new PyDict([["numeric", `chmod ${short} file`], ["symbolic", `chmod u=${s.slice(0, 3).replace(/-/g, "")},g=${s.slice(3, 6).replace(/-/g, "")},o=${s.slice(6, 9).replace(/-/g, "")} file`]])],
+    ["octal", octal],
+    ["octalShort", short],
+    ["symbolic", s],
+    ["lsStyle", "-" + s],
+    ["permissions", parts],
+    [
+      "special",
+      new PyDict([
+        ["setuid", !!(mode & 0o4000)],
+        ["setgid", !!(mode & 0o2000)],
+        ["sticky", !!(mode & 0o1000)],
+      ]),
+    ],
+    ["summary", sentences],
+    [
+      "commands",
+      new PyDict([
+        ["numeric", `chmod ${short} file`],
+        [
+          "symbolic",
+          `chmod u=${s.slice(0, 3).replace(/-/g, "")},g=${s.slice(3, 6).replace(/-/g, "")},o=${s.slice(6, 9).replace(/-/g, "")} file`,
+        ],
+      ]),
+    ],
   ] as [string, PyVal][]);
   const warns: string[] = [];
   if (mode & 0o002) warns.push("Everyone can write to this - rarely a good idea.");

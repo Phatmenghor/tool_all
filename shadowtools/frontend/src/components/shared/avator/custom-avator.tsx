@@ -13,12 +13,7 @@ interface CustomerAvatarProps {
   className?: string;
 }
 
-export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
-  imageUrl,
-  name,
-  size = "md",
-  className = "",
-}) => {
+export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, size = "md", className = "" }) => {
   const [showPreview, setShowPreview] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
   const openTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -81,22 +76,16 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
   return (
     <Dialog open={showPreview} onOpenChange={setShowPreview}>
       <DialogTrigger asChild>
-        <div
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          className="inline-block"
-        >
+        <div onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} className="inline-block">
           <Avatar
             className={`${
               sizeClasses[size].avatar
-            } border-2 border-background dark:border-card shadow-sm group-hover:border-primary/30 transition-all ${
+            } border-2 border-background shadow-sm transition-all group-hover:border-primary/30 dark:border-card ${
               imageUrl ? "cursor-pointer hover:scale-110" : ""
             } ${className}`}
           >
             <AvatarImage src={imageUrl || ""} alt={name || "User"} />
-            <AvatarFallback className="bg-primary/10 dark:bg-primary/20 text-primary font-semibold">
-              {fallbackText}
-            </AvatarFallback>
+            <AvatarFallback className="bg-primary/10 font-semibold text-primary dark:bg-primary/20">{fallbackText}</AvatarFallback>
           </Avatar>
         </div>
       </DialogTrigger>
@@ -104,20 +93,18 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
       {/* Large Preview */}
       {imageUrl && (
         <DialogContent
-          className="max-w-fit border-none bg-transparent shadow-none p-0"
+          className="max-w-fit border-none bg-transparent p-0 shadow-none"
           onMouseEnter={handlePreviewMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="relative bg-card text-card-foreground p-6 rounded-2xl shadow-2xl border border-border">
+          <div className="relative rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl">
             <div className="flex flex-col items-center gap-4">
               {/* Loading spinner */}
               {imageLoading && (
-                <div className="absolute inset-0 flex items-center justify-center bg-card/80 rounded-2xl z-10">
+                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-card/80">
                   <div className="flex flex-col items-center gap-3">
-                    <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
-                    <p className="text-sm text-muted-foreground">
-                      Loading image...
-                    </p>
+                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary/30 border-t-primary"></div>
+                    <p className="text-sm text-muted-foreground">Loading image...</p>
                   </div>
                 </div>
               )}
@@ -131,9 +118,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({
                 onLoad={() => setImageLoading(false)}
                 onError={() => setImageLoading(false)}
               />
-              <p className="text-lg font-semibold text-center text-foreground">
-                {name || "User"}
-              </p>
+              <p className="text-center text-lg font-semibold text-foreground">{name || "User"}</p>
             </div>
           </div>
         </DialogContent>

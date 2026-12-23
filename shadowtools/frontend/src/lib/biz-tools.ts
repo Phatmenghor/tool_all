@@ -5,17 +5,30 @@ export type BizGroup = "documents" | "inventory" | "pricing";
 
 export const BIZ_GROUPS: Record<BizGroup, readonly string[]> = {
   documents: [
-    "quotation-estimate-pdf-generator", "purchase-order-pdf-generator", "packing-slip-pdf-generator",
-    "warranty-return-policy-generator", "proforma-invoice-pdf-generator", "delivery-note-challan-pdf-generator",
+    "quotation-estimate-pdf-generator",
+    "purchase-order-pdf-generator",
+    "packing-slip-pdf-generator",
+    "warranty-return-policy-generator",
+    "proforma-invoice-pdf-generator",
+    "delivery-note-challan-pdf-generator",
   ],
   inventory: [
-    "sku-batch-code-generator", "inventory-reorder-eoq-calculator", "abc-inventory-classifier",
-    "shipping-dimensional-weight-calculator", "safety-stock-service-level-calculator",
+    "sku-batch-code-generator",
+    "inventory-reorder-eoq-calculator",
+    "abc-inventory-classifier",
+    "shipping-dimensional-weight-calculator",
+    "safety-stock-service-level-calculator",
   ],
   pricing: [
-    "marketplace-fee-profit-calculator", "unit-price-comparator", "tiered-bulk-discount-table-generator",
-    "customer-ltv-cac-payback-calculator", "subscription-mrr-arr-churn-calculator", "shopping-budget-split-planner",
-    "dropshipping-landed-cost-calculator", "bundle-pricing-margin-calculator", "customer-churn-cohort-retention-calculator",
+    "marketplace-fee-profit-calculator",
+    "unit-price-comparator",
+    "tiered-bulk-discount-table-generator",
+    "customer-ltv-cac-payback-calculator",
+    "subscription-mrr-arr-churn-calculator",
+    "shopping-budget-split-planner",
+    "dropshipping-landed-cost-calculator",
+    "bundle-pricing-margin-calculator",
+    "customer-churn-cohort-retention-calculator",
   ],
 };
 

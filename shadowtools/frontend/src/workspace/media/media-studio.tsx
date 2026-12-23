@@ -85,7 +85,10 @@ export function MediaStudio(props: LayoutProps) {
   const resultKey = runner.output;
   useEffect(() => {
     if (runner.output && rows.length > 0) {
-      const first = Math.max(0, rows.findIndex((r) => r.blob));
+      const first = Math.max(
+        0,
+        rows.findIndex((r) => r.blob),
+      );
       setView({ kind: "result", idx: first });
     } else {
       setView({ kind: "original" });
@@ -121,7 +124,10 @@ export function MediaStudio(props: LayoutProps) {
     },
     [trim, dur, update, values],
   );
-  const onInfo = useCallback((i: MediaInfo) => setInfo((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(i).filter(([, v]) => v !== undefined)) })), []);
+  const onInfo = useCallback(
+    (i: MediaInfo) => setInfo((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(i).filter(([, v]) => v !== undefined)) })),
+    [],
+  );
 
   const selectFile = (i: number) => {
     if (i === idx) return;
@@ -153,7 +159,8 @@ export function MediaStudio(props: LayoutProps) {
     for (const f of incoming) {
       const dot = f.name.lastIndexOf(".");
       const ext = dot > 0 ? f.name.slice(dot).toLowerCase() : "";
-      if (!accept.includes("*") && (!ext || !accept.includes(ext))) problems.push(tt("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
+      if (!accept.includes("*") && (!ext || !accept.includes(ext)))
+        problems.push(tt("workspace.notSupported", { name: f.name, accept: accept.join(", ") }));
       else if (f.size === 0) problems.push(tt("workspace.emptyFile", { name: f.name }));
       else if (f.size > MAX_LOCAL_FILE_MB * 1024 * 1024) problems.push(tt("workspace.tooLarge", { name: f.name, mb: MAX_LOCAL_FILE_MB }));
       else ok.push(f);
@@ -178,12 +185,22 @@ export function MediaStudio(props: LayoutProps) {
   const header = file ? (
     <div className="flex flex-wrap items-center gap-2" data-testid="media-header">
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-zinc-100" title={file.name}>{file.name}</p>
+        <p className="truncate text-sm font-semibold text-zinc-100" title={file.name}>
+          {file.name}
+        </p>
         <p className="flex flex-wrap gap-x-2 text-[11px] tabular-nums text-zinc-400" data-testid="media-info">
           <span>{formatBytes(file.size)}</span>
           {original && info.duration ? <span>{clockLabel(info.duration)}</span> : null}
-          {original && info.width && info.height ? <span>{info.width} × {info.height}</span> : null}
-          {original && info.sampleRate ? <span>{(info.sampleRate / 1000).toFixed(info.sampleRate % 1000 ? 1 : 0)} kHz · {info.channels === 1 ? t("mono") : t("stereo")}</span> : null}
+          {original && info.width && info.height ? (
+            <span>
+              {info.width} × {info.height}
+            </span>
+          ) : null}
+          {original && info.sampleRate ? (
+            <span>
+              {(info.sampleRate / 1000).toFixed(info.sampleRate % 1000 ? 1 : 0)} kHz · {info.channels === 1 ? t("mono") : t("stereo")}
+            </span>
+          ) : null}
         </p>
       </div>
       {runner.output && (
@@ -191,7 +208,31 @@ export function MediaStudio(props: LayoutProps) {
           {(["original", "result"] as const).map((k) => {
             const on = (k === "original") === original;
             return (
-              <button key={k} type="button" role="tab" aria-selected={on} onClick={() => setView(k === "original" ? { kind: "original" } : { kind: "result", idx: Math.max(0, rows.findIndex((r) => r.blob)) })} disabled={k === "result" && rows.every((r) => !r.blob)} className={cn("rounded-md px-3 py-1.5 font-medium transition", on ? "bg-violet-500 text-white" : "text-zinc-400 hover:text-zinc-100")} data-testid={`ab-${k}`}>
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() =>
+                  setView(
+                    k === "original"
+                      ? { kind: "original" }
+                      : {
+                          kind: "result",
+                          idx: Math.max(
+                            0,
+                            rows.findIndex((r) => r.blob),
+                          ),
+                        },
+                  )
+                }
+                disabled={k === "result" && rows.every((r) => !r.blob)}
+                className={cn(
+                  "rounded-md px-3 py-1.5 font-medium transition",
+                  on ? "bg-violet-500 text-white" : "text-zinc-400 hover:text-zinc-100",
+                )}
+                data-testid={`ab-${k}`}
+              >
                 {t(k)}
               </button>
             );
@@ -212,12 +253,24 @@ export function MediaStudio(props: LayoutProps) {
         data-testid="media-add-input"
       />
       {(rules.max > 1 ? files.length < rules.max : true) && (
-        <button type="button" disabled={runner.running} onClick={() => picker.current?.click()} className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50" data-testid="media-add">
+        <button
+          type="button"
+          disabled={runner.running}
+          onClick={() => picker.current?.click()}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-zinc-800 disabled:opacity-50"
+          data-testid="media-add"
+        >
           {rules.max > 1 ? <Plus className="h-3.5 w-3.5" aria-hidden /> : <RefreshCw className="h-3.5 w-3.5" aria-hidden />}
           {rules.max > 1 ? t("addFiles") : tt("workspace.replaceFile")}
         </button>
       )}
-      <button type="button" disabled={runner.running} onClick={session.resetAll} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-50" data-testid="workspace-clear">
+      <button
+        type="button"
+        disabled={runner.running}
+        onClick={session.resetAll}
+        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-50"
+        data-testid="workspace-clear"
+      >
         <X className="h-3.5 w-3.5" aria-hidden />
         {tt("workspace.clear")}
       </button>
@@ -233,25 +286,74 @@ export function MediaStudio(props: LayoutProps) {
             const on = i === idx;
             const Icon = cfg.kind === "video" ? FileVideo : FileAudio;
             return (
-              <li key={`${f.name}-${f.size}-${i}`} className={cn("flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs", on ? "border-violet-400 bg-violet-500/15" : "border-zinc-800 bg-zinc-900", cfg.merge ? "w-full" : "max-w-[16rem]")} data-testid={`media-file-${i}`}>
+              <li
+                key={`${f.name}-${f.size}-${i}`}
+                className={cn(
+                  "flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs",
+                  on ? "border-violet-400 bg-violet-500/15" : "border-zinc-800 bg-zinc-900",
+                  cfg.merge ? "w-full" : "max-w-[16rem]",
+                )}
+                data-testid={`media-file-${i}`}
+              >
                 {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-400">{i + 1}</span>}
-                <button type="button" onClick={() => selectFile(i)} className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400" aria-current={on}>
+                <button
+                  type="button"
+                  onClick={() => selectFile(i)}
+                  className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                  aria-current={on}
+                >
                   <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden />
-                  <span className="min-w-0 flex-1 truncate text-zinc-100" title={f.name}>{f.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-zinc-100" title={f.name}>
+                    {f.name}
+                  </span>
                   <span className="shrink-0 tabular-nums text-zinc-400">{formatBytes(f.size)}</span>
                 </button>
                 {cfg.merge && (
                   <>
-                    <button type="button" aria-label={t("moveEarlier")} title={t("moveEarlier")} disabled={i === 0 || runner.running} onClick={() => moveFile(i, -1)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-up-${i}`}><ArrowUp className="h-3.5 w-3.5" aria-hidden /></button>
-                    <button type="button" aria-label={t("moveLater")} title={t("moveLater")} disabled={i === files.length - 1 || runner.running} onClick={() => moveFile(i, 1)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-down-${i}`}><ArrowDown className="h-3.5 w-3.5" aria-hidden /></button>
+                    <button
+                      type="button"
+                      aria-label={t("moveEarlier")}
+                      title={t("moveEarlier")}
+                      disabled={i === 0 || runner.running}
+                      onClick={() => moveFile(i, -1)}
+                      className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                      data-testid={`media-up-${i}`}
+                    >
+                      <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={t("moveLater")}
+                      title={t("moveLater")}
+                      disabled={i === files.length - 1 || runner.running}
+                      onClick={() => moveFile(i, 1)}
+                      className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                      data-testid={`media-down-${i}`}
+                    >
+                      <ArrowDown className="h-3.5 w-3.5" aria-hidden />
+                    </button>
                   </>
                 )}
-                <button type="button" aria-label={`${t("remove")} ${f.name}`} title={t("remove")} disabled={runner.running} onClick={() => removeFile(i)} className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30" data-testid={`media-remove-${i}`}><X className="h-3.5 w-3.5" aria-hidden /></button>
+                <button
+                  type="button"
+                  aria-label={`${t("remove")} ${f.name}`}
+                  title={t("remove")}
+                  disabled={runner.running}
+                  onClick={() => removeFile(i)}
+                  className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                  data-testid={`media-remove-${i}`}
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden />
+                </button>
               </li>
             );
           })}
         </ul>
-        {cfg.merge && files.length > 0 && <p className="text-[11px] tabular-nums text-zinc-400">{t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}</p>}
+        {cfg.merge && files.length > 0 && (
+          <p className="text-[11px] tabular-nums text-zinc-400">
+            {t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}
+          </p>
+        )}
       </div>
     ) : null;
 
@@ -280,13 +382,21 @@ export function MediaStudio(props: LayoutProps) {
   );
 
   const stage = (
-    <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto bg-zinc-950 p-3 text-zinc-100 sm:p-4" data-testid="media-studio" data-slug={tool.slug}>
+    <div
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto bg-zinc-950 p-3 text-zinc-100 sm:p-4"
+      data-testid="media-studio"
+      data-slug={tool.slug}
+    >
       {files.length === 0 ? (
         empty
       ) : (
         <>
           {header}
-          {problem && <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-300" role="alert">{problem}</p>}
+          {problem && (
+            <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-300" role="alert">
+              {problem}
+            </p>
+          )}
           {rail}
           {source && (
             <div className="flex min-h-[440px] flex-1 flex-col">
@@ -301,7 +411,11 @@ export function MediaStudio(props: LayoutProps) {
                 onRange={onRange}
                 fade={
                   fade && range
-                    ? { inSec: Math.min(fade.inSec, range.end - range.start), outSec: Math.min(fade.outSec, range.end - range.start), onChange: (i, o) => update({ ...values, fade_in: i, fade_out: o }) }
+                    ? {
+                        inSec: Math.min(fade.inSec, range.end - range.start),
+                        outSec: Math.min(fade.outSec, range.end - range.start),
+                        onChange: (i, o) => update({ ...values, fade_in: i, fade_out: o }),
+                      }
                     : null
                 }
                 disabled={runner.running}
@@ -310,7 +424,17 @@ export function MediaStudio(props: LayoutProps) {
             </div>
           )}
           {runner.output && rows.length > 0 && (
-            <MediaResult t={t} tt={tt} output={runner.output} rows={rows} selected={view.kind === "result" ? view.idx : 0} onSelect={(i) => setView({ kind: "result", idx: i })} viewing={view.kind === "result"} doneSec={runner.doneSec} outDuration={outDuration} />
+            <MediaResult
+              t={t}
+              tt={tt}
+              output={runner.output}
+              rows={rows}
+              selected={view.kind === "result" ? view.idx : 0}
+              onSelect={(i) => setView({ kind: "result", idx: i })}
+              viewing={view.kind === "result"}
+              doneSec={runner.doneSec}
+              outDuration={outDuration}
+            />
           )}
         </>
       )}
@@ -321,22 +445,58 @@ export function MediaStudio(props: LayoutProps) {
     <div className="flex h-full min-h-0 flex-col">
       {stage}
       <div className="flex shrink-0 items-center gap-2 border-t border-border/70 bg-background p-2" data-testid="mobile-bar">
-        <AppButton type="button" variant="outline" leftIcon={<SlidersHorizontal className="h-4 w-4" />} onClick={() => setSheet(true)} data-testid="options-button">
+        <AppButton
+          type="button"
+          variant="outline"
+          leftIcon={<SlidersHorizontal className="h-4 w-4" />}
+          onClick={() => setSheet(true)}
+          data-testid="options-button"
+        >
           {tt("studio.options")}
-          {session.changedCount > 0 && <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>}
+          {session.changedCount > 0 && (
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+              {session.changedCount}
+            </span>
+          )}
         </AppButton>
         {runner.running ? (
-          <AppButton type="button" variant="outline" className="flex-1" leftIcon={<X className="h-4 w-4" />} onClick={runner.cancel} data-testid="workspace-cancel">
+          <AppButton
+            type="button"
+            variant="outline"
+            className="flex-1"
+            leftIcon={<X className="h-4 w-4" />}
+            onClick={runner.cancel}
+            data-testid="workspace-cancel"
+          >
             {tt("studio.cancel")} {Math.round(runner.progress)}%
           </AppButton>
         ) : (
-          <AppButton type="button" className="flex-1" disabled={Boolean(runner.reason) || runner.tooLong} leftIcon={<Sparkles className="h-4 w-4" />} onClick={runner.run} data-testid="workspace-run">
+          <AppButton
+            type="button"
+            className="flex-1"
+            disabled={Boolean(runner.reason) || runner.tooLong}
+            leftIcon={<Sparkles className="h-4 w-4" />}
+            onClick={runner.run}
+            data-testid="workspace-run"
+          >
             {files.length > 1 && !cfg.merge ? `${tt("workspace.run")} (${files.length})` : tt("workspace.run")}
           </AppButton>
         )}
       </div>
-      {runner.error && !runner.running && <p className="border-t border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive" role="alert" data-testid="run-error">{runner.error}</p>}
-      {runner.running && <p className="border-t border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground">{runner.detail ?? tt("workspace.processing")}</p>}
+      {runner.error && !runner.running && (
+        <p
+          className="border-t border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          role="alert"
+          data-testid="run-error"
+        >
+          {runner.error}
+        </p>
+      )}
+      {runner.running && (
+        <p className="border-t border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground">
+          {runner.detail ?? tt("workspace.processing")}
+        </p>
+      )}
       <Sheet open={sheet} onOpenChange={setSheet}>
         <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl" data-testid="options-sheet">
           <SheetHeader>
@@ -345,7 +505,9 @@ export function MediaStudio(props: LayoutProps) {
           </SheetHeader>
           <div className="pt-3">{panelBody}</div>
           <div className="pt-4">
-            <AppButton type="button" className="w-full" onClick={() => setSheet(false)} data-testid="options-done">{tt("studio.done")}</AppButton>
+            <AppButton type="button" className="w-full" onClick={() => setSheet(false)} data-testid="options-done">
+              {tt("studio.done")}
+            </AppButton>
           </div>
         </SheetContent>
       </Sheet>
@@ -353,8 +515,18 @@ export function MediaStudio(props: LayoutProps) {
   ) : (
     <div className="flex h-full min-h-0">
       {stage}
-      <aside className="flex w-72 shrink-0 flex-col border-l border-border/70 bg-background lg:w-80" aria-label={t("settings")} data-testid="media-panel">
-        <div className="min-h-0 flex-1 overflow-y-auto p-3">{files.length > 0 ? panelBody : <p className="text-xs text-muted-foreground">{cfg.merge ? t("nothingYetMerge") : t("nothingYet")}</p>}</div>
+      <aside
+        className="flex w-72 shrink-0 flex-col border-l border-border/70 bg-background lg:w-80"
+        aria-label={t("settings")}
+        data-testid="media-panel"
+      >
+        <div className="min-h-0 flex-1 overflow-y-auto p-3">
+          {files.length > 0 ? (
+            panelBody
+          ) : (
+            <p className="text-xs text-muted-foreground">{cfg.merge ? t("nothingYetMerge") : t("nothingYet")}</p>
+          )}
+        </div>
         <RunArea props={props} runLabelCount={files.length > 1 && !cfg.merge ? files.length : 1} />
       </aside>
     </div>

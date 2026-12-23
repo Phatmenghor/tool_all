@@ -168,7 +168,7 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
             state.selected = action.payload as never;
             if (state.data) {
               state.data.content = state.data.content.map((item) =>
-                item.id === (action.payload as T).id ? ({ ...item, ...(action.payload as object) } as never) : item
+                item.id === (action.payload as T).id ? ({ ...item, ...(action.payload as object) } as never) : item,
               );
             }
           })
@@ -234,9 +234,7 @@ export function createCrudSelectors<T, F extends BaseFilters>(key: string) {
 }
 
 /** `useXState()` hook factory, same return shape as E_MENU's `useProvinceState`. */
-export function createCrudStateHook<T, F extends BaseFilters>(
-  selectors: ReturnType<typeof createCrudSelectors<T, F>>
-) {
+export function createCrudStateHook<T, F extends BaseFilters>(selectors: ReturnType<typeof createCrudSelectors<T, F>>) {
   return function useCrudState() {
     const dispatch = useDispatch<AppDispatch>();
     return {

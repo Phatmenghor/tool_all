@@ -19,27 +19,23 @@ const appLinkVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 export interface AppLinkProps
-  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">,
-    LinkProps,
-    VariantProps<typeof appLinkVariants> {
+  extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, "href">, LinkProps, VariantProps<typeof appLinkVariants> {
   external?: boolean;
 }
 
 /* Application-level Link wrapping next/link with consistent variants and safe external-link defaults. */
-export const AppLink = React.forwardRef<HTMLAnchorElement, AppLinkProps>(
-  ({ className, variant, external = false, ...props }, ref) => {
-    return (
-      <Link
-        ref={ref}
-        className={cn(appLinkVariants({ variant, className }))}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        {...props}
-      />
-    );
-  }
-);
+export const AppLink = React.forwardRef<HTMLAnchorElement, AppLinkProps>(({ className, variant, external = false, ...props }, ref) => {
+  return (
+    <Link
+      ref={ref}
+      className={cn(appLinkVariants({ variant, className }))}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      {...props}
+    />
+  );
+});
 AppLink.displayName = "AppLink";

@@ -4,7 +4,13 @@
 import { useState } from "react";
 import { useRouter } from "@/hooks/use-router";
 import { LogOut, UserRound } from "lucide-react";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
@@ -40,13 +46,22 @@ export function AdminProfile() {
             <UserRound className="h-4 w-4" />
             Profile
           </DropdownMenuItem>
-          <DropdownMenuItem onSelect={() => setConfirm(true)} className="gap-2 rounded-xl text-destructive focus:bg-destructive/10 focus:text-destructive">
+          <DropdownMenuItem
+            onSelect={() => setConfirm(true)}
+            className="gap-2 rounded-xl text-destructive focus:bg-destructive/10 focus:text-destructive"
+          >
             <LogOut className="h-4 w-4" />
             Log out
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <LogoutConfirm open={confirm} onOpenChange={setConfirm} onConfirm={logout} description="Are you sure you want to sign out of the admin dashboard?" confirmLabel="Log out" />
+      <LogoutConfirm
+        open={confirm}
+        onOpenChange={setConfirm}
+        onConfirm={logout}
+        description="Are you sure you want to sign out of the admin dashboard?"
+        confirmLabel="Log out"
+      />
     </>
   );
 }

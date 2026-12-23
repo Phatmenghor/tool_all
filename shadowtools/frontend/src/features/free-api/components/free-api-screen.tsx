@@ -61,27 +61,56 @@ export default function FreeApiScreen({ tab, kh }: Props) {
     <section className="space-y-5 py-5">
       <nav className="flex gap-2 overflow-x-auto whitespace-nowrap" aria-label="Free API">
         {nav.map(([path, label]) => (
-          <Link className={tab === path ? primary : button} key={path} href={`/free-api${path ? `/${path}` : ""}${["docs", "playground"].includes(path) ? `?op=${op.id}` : ""}`}>
+          <Link
+            className={tab === path ? primary : button}
+            key={path}
+            href={`/free-api${path ? `/${path}` : ""}${["docs", "playground"].includes(path) ? `?op=${op.id}` : ""}`}
+          >
             {label}
           </Link>
         ))}
-        <Link className={button} href="/login">{t("Sign in", "ចូល")}</Link>
+        <Link className={button} href="/login">
+          {t("Sign in", "ចូល")}
+        </Link>
       </nav>
-      {live === false && <p role="alert">{t("API unavailable. Showing the saved contract.", "API មិនអាចប្រើបាន។ កំពុងបង្ហាញឯកសារដែលបានរក្សាទុក។")}</p>}
+      {live === false && (
+        <p role="alert">{t("API unavailable. Showing the saved contract.", "API មិនអាចប្រើបាន។ កំពុងបង្ហាញឯកសារដែលបានរក្សាទុក។")}</p>
+      )}
       {!tab && (
         <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
-            {[["E-commerce", DEFAULT_OPERATION, "Products · Categories · Orders"], ["Movie", "get_api_v1_movie_movies", "Movies · Actors · Genres"]].map(([title, id, subtitle]) => (
-              <Link className={panel} href={`/free-api/docs?op=${id}`} key={id}><strong className="text-xl">{title}</strong><p>{subtitle}</p></Link>
+            {[
+              ["E-commerce", DEFAULT_OPERATION, "Products · Categories · Orders"],
+              ["Movie", "get_api_v1_movie_movies", "Movies · Actors · Genres"],
+            ].map(([title, id, subtitle]) => (
+              <Link className={panel} href={`/free-api/docs?op=${id}`} key={id}>
+                <strong className="text-xl">{title}</strong>
+                <p>{subtitle}</p>
+              </Link>
             ))}
           </div>
-          <p>{t("Guest reads use shared samples. Keep your key on your server. Personal changes expire after 7 days by default.", "ភ្ញៀវអាចអានទិន្នន័យគំរូ។ រក្សាសោនៅម៉ាស៊ីនមេ។ ទិន្នន័យផ្ទាល់ខ្លួនផុតកំណត់ក្រោយ ៧ ថ្ងៃ។")}</p>
-          <Link className={primary} href="/free-api/playground">{t("Try API", "សាកល្បង API")}</Link>
+          <p>
+            {t(
+              "Guest reads use shared samples. Keep your key on your server. Personal changes expire after 7 days by default.",
+              "ភ្ញៀវអាចអានទិន្នន័យគំរូ។ រក្សាសោនៅម៉ាស៊ីនមេ។ ទិន្នន័យផ្ទាល់ខ្លួនផុតកំណត់ក្រោយ ៧ ថ្ងៃ។",
+            )}
+          </p>
+          <Link className={primary} href="/free-api/playground">
+            {t("Try API", "សាកល្បង API")}
+          </Link>
           <pre className={`${panel} overflow-auto`}>curl {freeApiOrigin}/api/v1/ecommerce/products</pre>
           <Tutorials t={t} />
         </div>
       )}
-      {tab === "my-keys" && <KeysPanel t={t} onUseKey={(secret) => { setApiKey(secret); router.push(`/free-api/playground?op=${op.id}`); }} />}
+      {tab === "my-keys" && (
+        <KeysPanel
+          t={t}
+          onUseKey={(secret) => {
+            setApiKey(secret);
+            router.push(`/free-api/playground?op=${op.id}`);
+          }}
+        />
+      )}
       {tab === "dashboard" && <DashboardPanel t={t} apiKey={apiKey} />}
       {(tab === "docs" || tab === "playground") && (
         <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
@@ -91,8 +120,14 @@ export default function FreeApiScreen({ tab, kh }: Props) {
             {history.length > 0 && (
               <details>
                 <summary>{t("History", "ប្រវត្តិ")}</summary>
-                <button className={button} onClick={() => dispatch(clearHistory())}>{t("Clear", "សម្អាត")}</button>
-                {history.map((h) => <p key={h.id} className="text-xs">{h.method} {h.url} · {h.status} · {h.millis} ms</p>)}
+                <button className={button} onClick={() => dispatch(clearHistory())}>
+                  {t("Clear", "សម្អាត")}
+                </button>
+                {history.map((h) => (
+                  <p key={h.id} className="text-xs">
+                    {h.method} {h.url} · {h.status} · {h.millis} ms
+                  </p>
+                ))}
               </details>
             )}
           </div>

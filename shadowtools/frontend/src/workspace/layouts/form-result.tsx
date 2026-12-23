@@ -65,9 +65,26 @@ export function FormResultLayout(props: LayoutProps) {
             </div>
           )}
           {hasToolAssist(detail.tool.slug) && (
-            <ToolAssist slug={detail.tool.slug} fieldNames={(detail.definition.options ?? []).map((f) => f.name)} files={session.files} values={session.values} onChange={session.setValues} disabled={runner.running} />
+            <ToolAssist
+              slug={detail.tool.slug}
+              fieldNames={(detail.definition.options ?? []).map((f) => f.name)}
+              files={session.files}
+              values={session.values}
+              onChange={session.setValues}
+              disabled={runner.running}
+            />
           )}
-          {CustomInput ? CustomInput(props) : <OptionsForm fields={shape.formFields} values={session.values} onChange={session.setValues} disabled={runner.running && !shape.live} hideFieldExamples />}
+          {CustomInput ? (
+            CustomInput(props)
+          ) : (
+            <OptionsForm
+              fields={shape.formFields}
+              values={session.values}
+              onChange={session.setValues}
+              disabled={runner.running && !shape.live}
+              hideFieldExamples
+            />
+          )}
         </div>
         {(!shape.live || shape.regenerate || runner.reason) && <RunBar shape={shape} session={session} runner={runner} />}
       </div>

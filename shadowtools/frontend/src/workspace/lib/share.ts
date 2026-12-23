@@ -15,7 +15,11 @@ export interface SharePayload {
 }
 
 const b64 = {
-  enc: (s: string) => btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""),
+  enc: (s: string) =>
+    btoa(String.fromCharCode(...new TextEncoder().encode(s)))
+      .replace(/\+/g, "-")
+      .replace(/\//g, "_")
+      .replace(/=+$/, ""),
   dec: (s: string) => {
     const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/"));
     return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
@@ -56,7 +60,11 @@ export function encodeShare(
 }
 
 /** Reads a share parameter back. Anything unexpected is ignored; values are checked against the tool's own fields. */
-export function decodeShare(param: string | null | undefined, fields: OptionField[], inputIds: string[]): { values: OptionValues; inputs: Record<string, string> } {
+export function decodeShare(
+  param: string | null | undefined,
+  fields: OptionField[],
+  inputIds: string[],
+): { values: OptionValues; inputs: Record<string, string> } {
   const out = { values: {} as OptionValues, inputs: {} as Record<string, string> };
   if (!param || param.length > SHARE_MAX_CHARS * 2) return out;
   let data: unknown;

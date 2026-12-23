@@ -89,8 +89,8 @@ export function GuideTab({
   }, [list, search, visibility]);
 
   const targetEdit = useMemo(
-    () => (modalMode === "edit" && editingId ? list.find((s) => (s.id ?? s.sectionKey) === editingId) ?? null : null),
-    [list, modalMode, editingId]
+    () => (modalMode === "edit" && editingId ? (list.find((s) => (s.id ?? s.sectionKey) === editingId) ?? null) : null),
+    [list, modalMode, editingId],
   );
   const modalOpen = modalMode === "create" || (modalMode === "edit" && !!targetEdit);
 
@@ -126,7 +126,14 @@ export function GuideTab({
   const move = (i: number, d: number) => {
     const next = moved(list, i, d);
     if (next === list) return;
-    void run(() => studioApi.reorderSections(toolId, next.map((s) => s.id as string)), t("admin.toolStudio.reordered"));
+    void run(
+      () =>
+        studioApi.reorderSections(
+          toolId,
+          next.map((s) => s.id as string),
+        ),
+      t("admin.toolStudio.reordered"),
+    );
   };
 
   const submitModal = async (e?: React.BaseSyntheticEvent) => {
@@ -157,10 +164,13 @@ export function GuideTab({
   const setField = <K extends keyof AdminSection>(k: K, v: AdminSection[K]) => setDraft((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <AppCard className="rounded-2xl border-border/80 shadow-2xs" data-testid="guide-tab">
+    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="guide-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <AppCardTitle className="text-base">{t("admin.toolStudio.sections.heading")} ({filtered.length}{isFiltered ? ` / ${list.length}` : ""})</AppCardTitle>
+          <AppCardTitle className="text-base">
+            {t("admin.toolStudio.sections.heading")} ({filtered.length}
+            {isFiltered ? ` / ${list.length}` : ""})
+          </AppCardTitle>
           <p className="text-xs text-muted-foreground">{t("admin.toolStudio.sections.intro")}</p>
         </div>
         <AppButton className="h-10 shrink-0" leftIcon={<Plus />} onClick={openCreate}>
@@ -180,7 +190,12 @@ export function GuideTab({
               leftIcon={<Search className="h-4 w-4" />}
               rightElement={
                 search ? (
-                  <button type="button" aria-label={t("admin.toolStudio.clearFilters")} onClick={() => setSearch("")} className="text-muted-foreground hover:text-foreground">
+                  <button
+                    type="button"
+                    aria-label={t("admin.toolStudio.clearFilters")}
+                    onClick={() => setSearch("")}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
                     <X className="h-4 w-4" />
                   </button>
                 ) : undefined
@@ -188,16 +203,16 @@ export function GuideTab({
             />
           </div>
           <div className="w-full sm:w-auto sm:[&_button[role=combobox]]:w-auto sm:[&_button[role=combobox]]:min-w-[9rem] sm:[&_button[role=combobox]]:max-w-[16rem]">
-          <CustomSelect
-            label={t("admin.toolStudio.visibilityFilter")}
-            value={visibility}
-            onValueChange={(v) => setVisibility(v as SectionVisibilityFilter)}
-            options={[
-              { value: "ALL", label: t("admin.toolStudio.filterAll") },
-              { value: "VISIBLE", label: t("admin.toolStudio.visible") },
-              { value: "HIDDEN", label: t("admin.toolStudio.hidden") },
-            ]}
-          />
+            <CustomSelect
+              label={t("admin.toolStudio.visibilityFilter")}
+              value={visibility}
+              onValueChange={(v) => setVisibility(v as SectionVisibilityFilter)}
+              options={[
+                { value: "ALL", label: t("admin.toolStudio.filterAll") },
+                { value: "VISIBLE", label: t("admin.toolStudio.visible") },
+                { value: "HIDDEN", label: t("admin.toolStudio.hidden") },
+              ]}
+            />
           </div>
           {isFiltered && (
             <AppButton
@@ -208,7 +223,10 @@ export function GuideTab({
               aria-label={t("admin.toolStudio.clearFilters")}
               title={t("admin.toolStudio.clearFilters")}
               data-testid="filters-clear"
-              onClick={() => { setSearch(""); setVisibility("ALL"); }}
+              onClick={() => {
+                setSearch("");
+                setVisibility("ALL");
+              }}
             >
               <FilterX className="h-4 w-4" />
             </AppButton>
@@ -229,26 +247,59 @@ export function GuideTab({
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                       <span className="font-mono text-xs text-muted-foreground">#{s.sortOrder}</span>
                       <span>{s.titleEn}</span>
-                      <span className="text-xs font-normal text-muted-foreground">{t(`admin.toolStudio.sections.types.${s.sectionType}`)}</span>
-                      <span className={`text-xs font-medium ${s.visible ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
+                      <span className="text-xs font-normal text-muted-foreground">
+                        {t(`admin.toolStudio.sections.types.${s.sectionType}`)}
+                      </span>
+                      <span
+                        className={`text-xs font-medium ${s.visible ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}
+                      >
                         {s.visible ? t("admin.toolStudio.visible") : t("admin.toolStudio.hidden")}
                       </span>
                     </p>
-                    {s.titleKh && <p lang="km" className="text-sm text-muted-foreground">{s.titleKh}</p>}
+                    {s.titleKh && (
+                      <p lang="km" className="text-sm text-muted-foreground">
+                        {s.titleKh}
+                      </p>
+                    )}
                     <p className="line-clamp-2 text-xs text-muted-foreground">{stripHtml(s.bodyHtmlEn)}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <ActionButton aria-label={t("admin.toolStudio.moveUp")} icon={<ArrowUp className="h-4 w-4" />} tooltip={t("admin.toolStudio.moveUp")} disabled={busy || isFiltered || fullIndex <= 0} onClick={() => move(fullIndex, -1)} />
-                    <ActionButton aria-label={t("admin.toolStudio.moveDown")} icon={<ArrowDown className="h-4 w-4" />} tooltip={t("admin.toolStudio.moveDown")} disabled={busy || isFiltered || fullIndex >= list.length - 1} onClick={() => move(fullIndex, 1)} />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.moveUp")}
+                      icon={<ArrowUp className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.moveUp")}
+                      disabled={busy || isFiltered || fullIndex <= 0}
+                      onClick={() => move(fullIndex, -1)}
+                    />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.moveDown")}
+                      icon={<ArrowDown className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.moveDown")}
+                      disabled={busy || isFiltered || fullIndex >= list.length - 1}
+                      onClick={() => move(fullIndex, 1)}
+                    />
                     <ActionButton
                       aria-label={s.visible ? t("admin.toolStudio.hide") : t("admin.toolStudio.show")}
                       icon={s.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                       tooltip={s.visible ? t("admin.toolStudio.hide") : t("admin.toolStudio.show")}
                       disabled={busy}
-                      onClick={() => void run(() => studioApi.saveSection(toolId, { ...s, visible: !s.visible }), t("admin.toolStudio.saved"))}
+                      onClick={() =>
+                        void run(() => studioApi.saveSection(toolId, { ...s, visible: !s.visible }), t("admin.toolStudio.saved"))
+                      }
                     />
-                    <ActionButton aria-label={t("admin.toolStudio.edit")} icon={<Pencil className="h-4 w-4" />} tooltip={t("admin.toolStudio.edit")} onClick={() => openEdit(s)} />
-                    <ActionButton aria-label={t("admin.toolStudio.delete")} icon={<Trash2 className="h-4 w-4" />} tooltip={t("admin.toolStudio.delete")} variant="destructive" onClick={() => setDelTarget(s)} />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.edit")}
+                      icon={<Pencil className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.edit")}
+                      onClick={() => openEdit(s)}
+                    />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.delete")}
+                      icon={<Trash2 className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.delete")}
+                      variant="destructive"
+                      onClick={() => setDelTarget(s)}
+                    />
                   </div>
                 </div>
               );
@@ -290,8 +341,22 @@ export function GuideTab({
               disabled={saving}
               options={SECTION_TYPES.map((x) => ({ value: x, label: t(`admin.toolStudio.sections.types.${x}`) }))}
             />
-            <TextInput id="s-title-en" label={t("admin.toolStudio.sections.titleEn")} value={draft.titleEn} onChange={(v) => setField("titleEn", v)} disabled={saving} required />
-            <TextInput id="s-title-kh" label={t("admin.toolStudio.sections.titleKh")} lang="km" value={draft.titleKh ?? ""} onChange={(v) => setField("titleKh", v)} disabled={saving} />
+            <TextInput
+              id="s-title-en"
+              label={t("admin.toolStudio.sections.titleEn")}
+              value={draft.titleEn}
+              onChange={(v) => setField("titleEn", v)}
+              disabled={saving}
+              required
+            />
+            <TextInput
+              id="s-title-kh"
+              label={t("admin.toolStudio.sections.titleKh")}
+              lang="km"
+              value={draft.titleKh ?? ""}
+              onChange={(v) => setField("titleKh", v)}
+              disabled={saving}
+            />
             <TextInput
               id="s-sort"
               type="number"
@@ -301,13 +366,25 @@ export function GuideTab({
               value={draft.sortOrder > 0 ? String(draft.sortOrder) : ""}
               onChange={(v) => setField("sortOrder", v === "" ? 0 : Math.max(1, parseInt(v, 10) || 1))}
               disabled={saving}
-              className="md:col-span-2 sm:max-w-[220px]"
+              className="sm:max-w-[220px] md:col-span-2"
             />
             <FieldShell label={t("admin.toolStudio.sections.bodyEn")} className="md:col-span-2">
-              <RichTextEditor label={t("admin.toolStudio.sections.bodyEn")} value={draft.bodyHtmlEn ?? ""} onChange={(v) => setField("bodyHtmlEn", v)} disabled={saving} minHeight={180} />
+              <RichTextEditor
+                label={t("admin.toolStudio.sections.bodyEn")}
+                value={draft.bodyHtmlEn ?? ""}
+                onChange={(v) => setField("bodyHtmlEn", v)}
+                disabled={saving}
+                minHeight={180}
+              />
             </FieldShell>
             <FieldShell label={t("admin.toolStudio.sections.bodyKh")} className="md:col-span-2">
-              <RichTextEditor label={t("admin.toolStudio.sections.bodyKh")} value={draft.bodyHtmlKh ?? ""} onChange={(v) => setField("bodyHtmlKh", v)} disabled={saving} minHeight={180} />
+              <RichTextEditor
+                label={t("admin.toolStudio.sections.bodyKh")}
+                value={draft.bodyHtmlKh ?? ""}
+                onChange={(v) => setField("bodyHtmlKh", v)}
+                disabled={saving}
+                minHeight={180}
+              />
             </FieldShell>
           </FormSection>
         </div>

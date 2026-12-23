@@ -40,13 +40,7 @@ function buildFallbackSummary(id: string): ToolSummary {
   };
 }
 
-export function FavoriteToolButton({
-  tool,
-  toolId,
-  compact = false,
-  iconOnly = false,
-  className,
-}: FavoriteToolButtonProps) {
+export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = false, className }: FavoriteToolButtonProps) {
   const reduxCtx = useContext(ReactReduxContext);
   const store = reduxCtx?.store;
   const targetId = tool?.id ?? toolId ?? "";
@@ -56,7 +50,7 @@ export function FavoriteToolButton({
 
   const favorites = useSyncExternalStore(
     store ? store.subscribe : noopSubscribe,
-    () => (store ? (store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES : EMPTY_FAVORITES),
+    () => (store ? ((store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES) : EMPTY_FAVORITES),
     () => EMPTY_FAVORITES,
   );
 
@@ -92,7 +86,11 @@ export function FavoriteToolButton({
         type="button"
         onClick={handleToggle}
         aria-pressed={saved}
-        aria-label={saved ? t("nav.removeNamedFromFavorites", { name: tool?.name ?? t("nav.thisTool") }) : t("nav.saveNamedToFavorites", { name: tool?.name ?? t("nav.thisTool") })}
+        aria-label={
+          saved
+            ? t("nav.removeNamedFromFavorites", { name: tool?.name ?? t("nav.thisTool") })
+            : t("nav.saveNamedToFavorites", { name: tool?.name ?? t("nav.thisTool") })
+        }
         title={saved ? t("nav.savedToFavorites") : t("nav.saveToFavorites")}
         className={cn(
           "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",

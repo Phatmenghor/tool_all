@@ -18,14 +18,41 @@ const shown = (n: number) => String(Math.round(n * 10) / 10);
 const clamp = (raw: string) => (raw.trim() === "" || !Number.isFinite(Number(raw)) ? 0 : Math.max(-100, Math.min(100, Number(raw))));
 
 /** One number box that can be cleared while typing: the text is kept as typed, and only a real change from outside (a drag on the preview) replaces it. */
-function OffsetBox({ id, label, placeholder, value, disabled, onValue }: { id: string; label: string; placeholder: string; value: number; disabled?: boolean; onValue: (n: number) => void }) {
+function OffsetBox({
+  id,
+  label,
+  placeholder,
+  value,
+  disabled,
+  onValue,
+}: {
+  id: string;
+  label: string;
+  placeholder: string;
+  value: number;
+  disabled?: boolean;
+  onValue: (n: number) => void;
+}) {
   const [draft, setDraft] = useState<string | null>(null);
   // an empty or half-typed box counts as 0; show the draft only while it still means the same number as the page does
   const text = draft !== null && clamp(draft) === value ? draft : shown(value);
   return (
-    <AppInput id={id} type="number" step="any" inputMode="decimal" aria-label={label} placeholder={placeholder} disabled={disabled} className="h-10" value={text}
-      onChange={(e) => { setDraft(e.target.value); onValue(clamp(e.target.value)); }}
-      onBlur={() => setDraft(null)} />
+    <AppInput
+      id={id}
+      type="number"
+      step="any"
+      inputMode="decimal"
+      aria-label={label}
+      placeholder={placeholder}
+      disabled={disabled}
+      className="h-10"
+      value={text}
+      onChange={(e) => {
+        setDraft(e.target.value);
+        onValue(clamp(e.target.value));
+      }}
+      onBlur={() => setDraft(null)}
+    />
   );
 }
 
@@ -35,9 +62,32 @@ export function PositionFields({ x, y, disabled, onChange }: Props) {
   return (
     <FieldShell id="opt-position-x" label={tr("Position (% of page)")}>
       <div className="flex items-center gap-2" data-testid="position-fields">
-        <OffsetBox id="opt-position-x" label={tr("Across (%)")} placeholder={tr("Across")} value={x} disabled={disabled} onValue={(n) => onChange({ x: n, y })} />
-        <OffsetBox id="opt-position-y" label={tr("Down (%)")} placeholder={tr("Down")} value={y} disabled={disabled} onValue={(n) => onChange({ x, y: n })} />
-        <AppButton type="button" variant="outline" size="icon" aria-label={tr("Reset position")} title={tr("Reset position")} disabled={disabled || (x === 0 && y === 0)} className="size-10 shrink-0" onClick={() => onChange({ x: 0, y: 0 })}>
+        <OffsetBox
+          id="opt-position-x"
+          label={tr("Across (%)")}
+          placeholder={tr("Across")}
+          value={x}
+          disabled={disabled}
+          onValue={(n) => onChange({ x: n, y })}
+        />
+        <OffsetBox
+          id="opt-position-y"
+          label={tr("Down (%)")}
+          placeholder={tr("Down")}
+          value={y}
+          disabled={disabled}
+          onValue={(n) => onChange({ x, y: n })}
+        />
+        <AppButton
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label={tr("Reset position")}
+          title={tr("Reset position")}
+          disabled={disabled || (x === 0 && y === 0)}
+          className="size-10 shrink-0"
+          onClick={() => onChange({ x: 0, y: 0 })}
+        >
           <RotateCcw className="size-4" aria-hidden />
         </AppButton>
       </div>

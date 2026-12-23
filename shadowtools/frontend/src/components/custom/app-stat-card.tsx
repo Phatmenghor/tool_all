@@ -34,5 +34,11 @@ export function StatCard({ icon, label, value, hint, href, iconClassName, classN
       </AppCardContent>
     </AppCard>
   );
-  return href ? <AppLink href={href} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-ring">{card}</AppLink> : card;
+  return href ? (
+    <AppLink href={href} className="block h-full rounded-2xl focus-visible:outline-2 focus-visible:outline-ring">
+      {card}
+    </AppLink>
+  ) : (
+    card
+  );
 }

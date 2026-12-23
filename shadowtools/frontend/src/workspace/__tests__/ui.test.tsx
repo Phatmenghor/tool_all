@@ -20,7 +20,9 @@ const store = () => configureStore({ reducer: { workspace: workspaceReducer } })
 describe("ResizablePanels", () => {
   const Harness = ({ stacked = false }: { stacked?: boolean }) => {
     const [split, setSplit] = useState(50);
-    return <ResizablePanels first={<p>one</p>} second={<p>two</p>} split={split} onSplit={setSplit} stacked={stacked} label="Resize panels" />;
+    return (
+      <ResizablePanels first={<p>one</p>} second={<p>two</p>} split={split} onSplit={setSplit} stacked={stacked} label="Resize panels" />
+    );
   };
   it("moves with the arrow keys within limits and resets on Enter", () => {
     render(<Harness />);
@@ -66,19 +68,49 @@ describe("viewers", () => {
   it("table sorts by a column", () => {
     render(<TableView data={{ columns: ["n"], rows: [{ n: "2" }, { n: "10" }, { n: "1" }], truncated: false }} />);
     fireEvent.click(screen.getByRole("button", { name: "n" }));
-    const cells = screen.getAllByRole("cell").filter((_, i) => i % 2 === 1).map((c) => c.textContent);
+    const cells = screen
+      .getAllByRole("cell")
+      .filter((_, i) => i % 2 === 1)
+      .map((c) => c.textContent);
     expect(cells).toEqual(["1", "2", "10"]);
   });
 });
 
 describe("OptionsPopover", () => {
   const fields: OptionField[] = [
-    { name: "kind", label: "Declare as", type: "select", default: "interface", options: [{ value: "interface", label: "interface" }, { value: "type", label: "type" }] },
-    { name: "indent", label: "Indent", type: "select", default: "2", options: [{ value: "2", label: "2" }, { value: "4", label: "4" }] },
+    {
+      name: "kind",
+      label: "Declare as",
+      type: "select",
+      default: "interface",
+      options: [
+        { value: "interface", label: "interface" },
+        { value: "type", label: "type" },
+      ],
+    },
+    {
+      name: "indent",
+      label: "Indent",
+      type: "select",
+      default: "2",
+      options: [
+        { value: "2", label: "2" },
+        { value: "4", label: "4" },
+      ],
+    },
   ];
   it("shows the changed count on the button and opens the form with Reset", () => {
     const onReset = vi.fn();
-    render(<OptionsPopover fields={fields} basicNames={["kind"]} values={{ kind: "type" }} onChange={() => undefined} onReset={onReset} changedCount={1} />);
+    render(
+      <OptionsPopover
+        fields={fields}
+        basicNames={["kind"]}
+        values={{ kind: "type" }}
+        onChange={() => undefined}
+        onReset={onReset}
+        changedCount={1}
+      />,
+    );
     expect(screen.getByTestId("options-badge")).toHaveTextContent("1");
     fireEvent.click(screen.getByTestId("options-button"));
     expect(screen.getByTestId("options-popover")).toBeInTheDocument();
@@ -87,7 +119,16 @@ describe("OptionsPopover", () => {
     expect(onReset).toHaveBeenCalled();
   });
   it("has no badge at defaults", () => {
-    render(<OptionsPopover fields={fields} basicNames={["kind"]} values={{}} onChange={() => undefined} onReset={() => undefined} changedCount={0} />);
+    render(
+      <OptionsPopover
+        fields={fields}
+        basicNames={["kind"]}
+        values={{}}
+        onChange={() => undefined}
+        onReset={() => undefined}
+        changedCount={0}
+      />,
+    );
     expect(screen.queryByTestId("options-badge")).toBeNull();
   });
 });
@@ -96,7 +137,18 @@ describe("WorkspaceShell", () => {
   it("renders both panes, the status bar and toggles focus mode", () => {
     render(
       <Provider store={store()}>
-        <WorkspaceShell slug="t" title="Tool" toolbar={<span>bar</span>} input={<p>in-pane</p>} output={<p>out-pane</p>} inputLabel="Input" outputLabel="Result" status={<span>ready</span>} mobilePane="input" onMobilePane={() => undefined} />
+        <WorkspaceShell
+          slug="t"
+          title="Tool"
+          toolbar={<span>bar</span>}
+          input={<p>in-pane</p>}
+          output={<p>out-pane</p>}
+          inputLabel="Input"
+          outputLabel="Result"
+          status={<span>ready</span>}
+          mobilePane="input"
+          onMobilePane={() => undefined}
+        />
       </Provider>,
     );
     expect(screen.getByText("in-pane")).toBeInTheDocument();

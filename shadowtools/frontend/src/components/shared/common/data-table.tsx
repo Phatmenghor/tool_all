@@ -112,7 +112,10 @@ export function DataTableWithPagination<T = unknown>({
 }: DataTableWithPaginationProps<T>) {
   const tableData: T[] = Array.isArray(data) ? data : [];
   // every page change brings the reader back to the top of the page
-  const goToPage = (p: number) => { onPageChange(p); scrollPageToTop(); };
+  const goToPage = (p: number) => {
+    onPageChange(p);
+    scrollPageToTop();
+  };
   const { t } = useOptionalI18n();
   const total = totalElements ?? tableData.length;
   const showPageSize = !!onPageSizeChange && total >= PAGE_SIZE_MIN_TOTAL;
@@ -121,15 +124,34 @@ export function DataTableWithPagination<T = unknown>({
   const lastRow = Math.min(total, (Math.max(1, currentPage) - 1) * pageSize + tableData.length);
 
   const eye = (item: T, index = 0) =>
-    onViewKeyChange && !onView ? <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onViewKeyChange(String(getRowKey(item, index)))} /> :
-    onView ? <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onView(item)} /> : <RowDetail data={item} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} />;
+    onViewKeyChange && !onView ? (
+      <ActionButton
+        icon={<Eye className="h-4 w-4" />}
+        tooltip="View details"
+        onClick={() => onViewKeyChange(String(getRowKey(item, index)))}
+      />
+    ) : onView ? (
+      <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onView(item)} />
+    ) : (
+      <RowDetail data={item} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} />
+    );
 
   // Every action cell starts with the eye (view details); tables without actions get an Actions column.
   const columns = useMemo<TableColumn<T>[]>(() => {
     // "#" always on the left (pages that define their own index column keep it)
     const withIndex: TableColumn<T>[] = baseColumns.some((c) => c.key === "index")
       ? baseColumns
-      : [{ key: "index", label: "#", width: "60px", render: (_: T, i: number) => <span className="font-medium text-muted-foreground">{(Math.max(1, currentPage) - 1) * pageSize + i + 1}</span> }, ...baseColumns];
+      : [
+          {
+            key: "index",
+            label: "#",
+            width: "60px",
+            render: (_: T, i: number) => (
+              <span className="font-medium text-muted-foreground">{(Math.max(1, currentPage) - 1) * pageSize + i + 1}</span>
+            ),
+          },
+          ...baseColumns,
+        ];
     if (!viewable) return withIndex;
     const actions = withIndex.find((c) => c.key === "actions");
     if (actions) {
@@ -144,7 +166,7 @@ export function DataTableWithPagination<T = unknown>({
                 </div>
               ),
             }
-          : c
+          : c,
       );
     }
     return [...withIndex, { key: "actions", label: "Actions", render: (item: T, index: number) => eye(item, index) }];
@@ -210,9 +232,9 @@ export function DataTableWithPagination<T = unknown>({
       <th
         key={column.key}
         className={cn(
-          "px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground border-b border-border/70 bg-muted/40 whitespace-nowrap",
+          "whitespace-nowrap border-b border-border/70 bg-muted/40 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground",
           column.isPinnedRight && "sticky right-0 z-10 bg-muted/80 backdrop-blur-sm",
-          column.className
+          column.className,
         )}
         style={{
           ...(column.width && { width: column.width }),
@@ -247,7 +269,7 @@ export function DataTableWithPagination<T = unknown>({
   if (loading) {
     return (
       <div className="space-y-3">
-        <div className={cn("overflow-x-auto rounded-2xl border border-border/80 bg-card shadow-2xs", className)}>
+        <div className={cn("shadow-2xs overflow-x-auto rounded-2xl border border-border/80 bg-card", className)}>
           <table className="w-full text-sm">
             <thead>
               <tr>{columns.map(renderHeaderCell)}</tr>
@@ -281,7 +303,7 @@ export function DataTableWithPagination<T = unknown>({
 
   return (
     <div className="space-y-3">
-      <div className={cn("overflow-hidden rounded-2xl border border-border/80 bg-card shadow-2xs", className)}>
+      <div className={cn("shadow-2xs overflow-hidden rounded-2xl border border-border/80 bg-card", className)}>
         {hasToolbar && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-4 py-2.5">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
@@ -332,10 +354,7 @@ export function DataTableWithPagination<T = unknown>({
             <tbody>
               {tableData.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={columns.length}
-                    className="px-4 py-10 text-center text-sm text-muted-foreground"
-                  >
+                  <td colSpan={columns.length} className="px-4 py-10 text-center text-sm text-muted-foreground">
                     {emptyMessage}
                   </td>
                 </tr>
@@ -344,15 +363,13 @@ export function DataTableWithPagination<T = unknown>({
                   <tr
                     key={getRowKey(item, index)}
                     className={cn(
-                      "border-b border-border/50 last:border-0 text-sm transition-colors hover:bg-muted/35",
-                      onRowClick && "cursor-pointer"
+                      "border-b border-border/50 text-sm transition-colors last:border-0 hover:bg-muted/35",
+                      onRowClick && "cursor-pointer",
                     )}
                     onClick={() => onRowClick?.(item)}
                   >
                     {columns.map((column) => {
-                      const cellContent = column.render
-                        ? column.render(item, index)
-                        : String(item[column.key as keyof T] ?? "---");
+                      const cellContent = column.render ? column.render(item, index) : String(item[column.key as keyof T] ?? "---");
 
                       return (
                         <td
@@ -360,7 +377,7 @@ export function DataTableWithPagination<T = unknown>({
                           className={cn(
                             "px-4 py-3",
                             column.isPinnedRight && "sticky right-0 bg-card/95 backdrop-blur-sm",
-                            column.className
+                            column.className,
                           )}
                           style={{
                             ...(column.width && { width: column.width }),
@@ -369,18 +386,9 @@ export function DataTableWithPagination<T = unknown>({
                           }}
                         >
                           <div
-                            className={cn(
-                              "whitespace-nowrap",
-                              column.truncate !== false && "truncate"
-                            )}
-                            style={
-                              column.maxWidth || column.width
-                                ? { maxWidth: column.maxWidth || column.width }
-                                : undefined
-                            }
-                            title={
-                              typeof cellContent === "string" ? cellContent : undefined
-                            }
+                            className={cn("whitespace-nowrap", column.truncate !== false && "truncate")}
+                            style={column.maxWidth || column.width ? { maxWidth: column.maxWidth || column.width } : undefined}
+                            title={typeof cellContent === "string" ? cellContent : undefined}
                           >
                             {cellContent}
                           </div>
@@ -409,65 +417,78 @@ export function DataTableWithPagination<T = unknown>({
                   className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring"
                 >
                   {sizeChoices.map((n) => (
-                    <option key={n} value={n}>{n}</option>
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
                   ))}
                 </select>
               </label>
             )}
-            {total > 0 && (
-              <span data-testid="showing-range">{t("table.showing", { from: firstRow, to: lastRow, total })}</span>
-            )}
+            {total > 0 && <span data-testid="showing-range">{t("table.showing", { from: firstRow, to: lastRow, total })}</span>}
             {totalPages > 1 && <span>{t("table.page", { page: currentPage, pages: totalPages })}</span>}
           </div>
           {totalPages > 1 && (
-          <div className="flex flex-wrap items-center justify-center gap-1">
-            <AppButton
-              variant="outline"
-              size="sm"
-              className={cn("rounded-xl", classes.button)}
-              disabled={currentPage <= 1}
-              onClick={() => goToPage(currentPage - 1)}
-            >
-              <ChevronLeft className={classes.icon} />
-              <span className="ml-1 hidden sm:inline">Previous</span>
-            </AppButton>
+            <div className="flex flex-wrap items-center justify-center gap-1">
+              <AppButton
+                variant="outline"
+                size="sm"
+                className={cn("rounded-xl", classes.button)}
+                disabled={currentPage <= 1}
+                onClick={() => goToPage(currentPage - 1)}
+              >
+                <ChevronLeft className={classes.icon} />
+                <span className="ml-1 hidden sm:inline">Previous</span>
+              </AppButton>
 
-            {getPaginationItems().map((item, idx) =>
-              item === "ellipsis" ? (
-                <span key={`e-${idx}`} className="px-2 text-xs text-muted-foreground">
-                  ...
-                </span>
-              ) : (
-                <AppButton
-                  key={item}
-                  variant={item === currentPage ? "default" : "outline"}
-                  size="sm"
-                  className={cn("rounded-xl", classes.pageButton)}
-                  onClick={() => goToPage(item)}
-                >
-                  {item}
-                </AppButton>
-              )
-            )}
+              {getPaginationItems().map((item, idx) =>
+                item === "ellipsis" ? (
+                  <span key={`e-${idx}`} className="px-2 text-xs text-muted-foreground">
+                    ...
+                  </span>
+                ) : (
+                  <AppButton
+                    key={item}
+                    variant={item === currentPage ? "default" : "outline"}
+                    size="sm"
+                    className={cn("rounded-xl", classes.pageButton)}
+                    onClick={() => goToPage(item)}
+                  >
+                    {item}
+                  </AppButton>
+                ),
+              )}
 
-            <AppButton
-              variant="outline"
-              size="sm"
-              className={cn("rounded-xl", classes.button)}
-              disabled={currentPage >= totalPages}
-              onClick={() => goToPage(currentPage + 1)}
-            >
-              <span className="mr-1 hidden sm:inline">Next</span>
-              <ChevronRight className={classes.icon} />
-            </AppButton>
-          </div>
+              <AppButton
+                variant="outline"
+                size="sm"
+                className={cn("rounded-xl", classes.button)}
+                disabled={currentPage >= totalPages}
+                onClick={() => goToPage(currentPage + 1)}
+              >
+                <span className="mr-1 hidden sm:inline">Next</span>
+                <ChevronRight className={classes.icon} />
+              </AppButton>
+            </div>
           )}
         </div>
       )}
-      {viewKey != null && onViewKeyChange && (() => {
-        const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
-        return i >= 0 ? <RecordDetailModal data={tableData[i]} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} onClose={() => onViewKeyChange(null)} onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined} extra={detailExtra?.(tableData[i])} fields={detailFields} /> : null;
-      })()}
+      {viewKey != null &&
+        onViewKeyChange &&
+        (() => {
+          const i = tableData.findIndex((r, idx) => String(getRowKey(r, idx)) === viewKey);
+          return i >= 0 ? (
+            <RecordDetailModal
+              data={tableData[i]}
+              hide={detailHide}
+              auditKeys={detailAudit}
+              title={tableTitle ? `${tableTitle} details` : "Details"}
+              onClose={() => onViewKeyChange(null)}
+              onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined}
+              extra={detailExtra?.(tableData[i])}
+              fields={detailFields}
+            />
+          ) : null;
+        })()}
     </div>
   );
 }

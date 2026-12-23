@@ -39,7 +39,10 @@ export const PPTX_HANDLERS: Record<string, OfficeHandler> = {
     }
 
     const members = await Promise.all(
-      result.images.map(async (img) => ({ name: `slide-${pad(img.number)}.${format}`, data: new Uint8Array(await img.blob.arrayBuffer()) })),
+      result.images.map(async (img) => ({
+        name: `slide-${pad(img.number)}.${format}`,
+        data: new Uint8Array(await img.blob.arrayBuffer()),
+      })),
     );
     const zip = buildZipMap(members);
     return new FileOut(new Blob([zip.slice().buffer], { type: "application/zip" }), `${stemOf(up[0].name)}-slides.zip`, {

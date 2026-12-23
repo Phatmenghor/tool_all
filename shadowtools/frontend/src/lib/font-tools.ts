@@ -6,18 +6,32 @@ export type FontGroup = "preview" | "css" | "files" | "math";
 export const FONT_GROUPS: Record<FontGroup, readonly string[]> = {
   /* Preview, testing and pairing */
   preview: [
-    "font-pairing-recommender", "font-specimen-waterfall-generator", "font-glyph-sheet-generator", "typography-scale-generator",
-    "fluid-typography-clamp-calculator", "line-height-measure-calculator", "variable-font-css-previewer",
+    "font-pairing-recommender",
+    "font-specimen-waterfall-generator",
+    "font-glyph-sheet-generator",
+    "typography-scale-generator",
+    "fluid-typography-clamp-calculator",
+    "line-height-measure-calculator",
+    "variable-font-css-previewer",
   ],
   /* CSS and web font generators */
   css: [
-    "css-font-face-rule-generator", "system-font-stack-generator", "google-fonts-import-snippet-generator", "css-text-shadow-stroke-generator",
-    "css-gradient-text-effects-generator", "opentype-feature-settings-builder", "font-unicode-range-generator",
+    "css-font-face-rule-generator",
+    "system-font-stack-generator",
+    "google-fonts-import-snippet-generator",
+    "css-text-shadow-stroke-generator",
+    "css-gradient-text-effects-generator",
+    "opentype-feature-settings-builder",
+    "font-unicode-range-generator",
   ],
   /* Font file inspection and conversion (one uploaded .ttf, .otf or .woff) */
   files: [
-    "font-metadata-license-inspector", "font-metrics-baseline-analyzer", "font-glyph-unicode-coverage-checker",
-    "font-file-converter", "font-subsetter", "font-base64-data-uri-encoder",
+    "font-metadata-license-inspector",
+    "font-metrics-baseline-analyzer",
+    "font-glyph-unicode-coverage-checker",
+    "font-file-converter",
+    "font-subsetter",
+    "font-base64-data-uri-encoder",
   ],
   /* Readability and type maths */
   math: ["font-size-contrast-readability-checker", "kerning-tracking-letter-spacing-calculator"],

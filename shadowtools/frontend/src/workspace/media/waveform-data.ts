@@ -17,7 +17,7 @@ export const MAX_WAVE_BYTES = 120 * 1024 * 1024;
 const cache = new WeakMap<Blob, WaveData>();
 
 export function useWaveform(blob: Blob | null, enabled = true): WaveData {
-  const [wave, setWave] = useState<WaveData>(() => (blob ? cache.get(blob) ?? { status: "idle" } : { status: "idle" }));
+  const [wave, setWave] = useState<WaveData>(() => (blob ? (cache.get(blob) ?? { status: "idle" }) : { status: "idle" }));
   useEffect(() => {
     if (!blob || !enabled) {
       setWave({ status: "idle" });
@@ -39,13 +39,22 @@ export function useWaveform(blob: Blob | null, enabled = true): WaveData {
     }
     setWave({ status: "loading" });
     (async () => {
-      const Ctx = typeof window !== "undefined" ? window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext : undefined;
+      const Ctx =
+        typeof window !== "undefined"
+          ? (window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)
+          : undefined;
       if (!Ctx) return done({ status: "none", reason: "failed" });
       const ctx = new Ctx();
       try {
         const buf = await ctx.decodeAudioData(await blob.arrayBuffer());
         const channels = Array.from({ length: buf.numberOfChannels }, (_, i) => buf.getChannelData(i));
-        done({ status: "ready", peaks: computePeaks(channels, BINS), duration: buf.duration, sampleRate: buf.sampleRate, channels: buf.numberOfChannels });
+        done({
+          status: "ready",
+          peaks: computePeaks(channels, BINS),
+          duration: buf.duration,
+          sampleRate: buf.sampleRate,
+          channels: buf.numberOfChannels,
+        });
       } catch {
         done({ status: "none", reason: "failed" });
       } finally {

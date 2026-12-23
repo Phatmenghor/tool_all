@@ -66,7 +66,11 @@ export function ResizablePanels({ first, second, split, onSplit, stacked, label,
   };
 
   return (
-    <div ref={box} className={cn("flex min-h-0 min-w-0 flex-1", stacked ? "flex-col" : "flex-row", className)} data-testid="resizable-panels">
+    <div
+      ref={box}
+      className={cn("flex min-h-0 min-w-0 flex-1", stacked ? "flex-col" : "flex-row", className)}
+      data-testid="resizable-panels"
+    >
       <div className="relative min-h-0 min-w-0 overflow-hidden" style={{ flexBasis: `${split}%`, flexGrow: 0, flexShrink: 0 }}>
         {first}
       </div>
@@ -87,7 +91,15 @@ export function ResizablePanels({ first, second, split, onSplit, stacked, label,
           stacked ? "h-1.5 cursor-row-resize" : "w-1.5 cursor-col-resize",
         )}
       >
-        <span aria-hidden="true" className={cn("absolute rounded-full bg-muted-foreground/40 group-hover:bg-primary-foreground/70", stacked ? "left-1/2 top-1/2 h-0.5 w-8 -translate-x-1/2 -translate-y-1/2" : "left-1/2 top-1/2 h-8 w-0.5 -translate-x-1/2 -translate-y-1/2")} />
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute rounded-full bg-muted-foreground/40 group-hover:bg-primary-foreground/70",
+            stacked
+              ? "left-1/2 top-1/2 h-0.5 w-8 -translate-x-1/2 -translate-y-1/2"
+              : "left-1/2 top-1/2 h-8 w-0.5 -translate-x-1/2 -translate-y-1/2",
+          )}
+        />
       </div>
       <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">{second}</div>
     </div>

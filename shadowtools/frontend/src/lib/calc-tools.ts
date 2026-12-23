@@ -5,18 +5,39 @@ export type CalcGroup = "math" | "money" | "date" | "health";
 
 export const CALC_GROUPS: Record<CalcGroup, readonly string[]> = {
   /* Maths: scientific, percentage, fractions and ratios, statistics, primes, quadratic equations */
-  math: ["scientific-calculator", "percentage-calculator", "fraction-ratio-calculator", "average-statistics-calculator", "prime-gcd-lcm-calculator", "quadratic-equation-solver"],
+  math: [
+    "scientific-calculator",
+    "percentage-calculator",
+    "fraction-ratio-calculator",
+    "average-statistics-calculator",
+    "prime-gcd-lcm-calculator",
+    "quadratic-equation-solver",
+  ],
   /* Money: loans, mortgage, interest, return, margin, discount, tax, tips, pay */
   money: [
-    "loan-emi-calculator", "mortgage-calculator", "compound-interest-calculator", "simple-interest-calculator", "roi-investment-calculator",
-    "profit-margin-markup-calculator", "discount-calculator", "sales-tax-vat-calculator", "tip-bill-split-calculator", "salary-hourly-converter",
+    "loan-emi-calculator",
+    "mortgage-calculator",
+    "compound-interest-calculator",
+    "simple-interest-calculator",
+    "roi-investment-calculator",
+    "profit-margin-markup-calculator",
+    "discount-calculator",
+    "sales-tax-vat-calculator",
+    "tip-bill-split-calculator",
+    "salary-hourly-converter",
   ],
   /* Dates, time and school */
   date: ["age-calculator", "date-difference-calculator", "time-duration-calculator", "gpa-grade-calculator"],
   /* Health, everyday, units and shapes */
   health: [
-    "bmi-calculator", "bmr-calorie-calculator", "body-fat-calculator", "unit-converter", "fuel-trip-cost-calculator", "electricity-cost-calculator",
-    "geometry-area-volume-calculator", "random-number-generator",
+    "bmi-calculator",
+    "bmr-calorie-calculator",
+    "body-fat-calculator",
+    "unit-converter",
+    "fuel-trip-cost-calculator",
+    "electricity-cost-calculator",
+    "geometry-area-volume-calculator",
+    "random-number-generator",
   ],
 };
 

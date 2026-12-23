@@ -61,16 +61,38 @@ function Row({ label, value }: { label: string; value?: ReactNode }) {
   );
 }
 
-const fmtDate = (v?: string | null) => (v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null);
+const fmtDate = (v?: string | null) =>
+  v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null;
 
 export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<typeof useAuthState>["currentUser"]> }) {
   const r = useSignInRows(user);
   return (
     <dl data-testid="signin-security">
       <Row label={r.t("signIn.method")} value={<SignInPill user={user} />} />
-      <Row label={r.t("signIn.emailStatus")} value={<Pill tone={r.verified ? "ok" : "warn"} testId="email-status">{r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}</Pill>} />
-      <Row label={r.t("signIn.googleAccount")} value={<Pill tone={r.linked ? "ok" : "muted"} testId="google-status">{r.linked ? r.t("signIn.connected") : r.t("signIn.notConnected")}</Pill>} />
-      <Row label={r.t("signIn.password")} value={<Pill tone={r.hasPassword ? "ok" : "warn"} testId="password-status">{r.hasPassword ? r.t("signIn.passwordSet") : r.t("signIn.passwordNone")}</Pill>} />
+      <Row
+        label={r.t("signIn.emailStatus")}
+        value={
+          <Pill tone={r.verified ? "ok" : "warn"} testId="email-status">
+            {r.verified ? r.t("signIn.verified") : r.t("signIn.unverified")}
+          </Pill>
+        }
+      />
+      <Row
+        label={r.t("signIn.googleAccount")}
+        value={
+          <Pill tone={r.linked ? "ok" : "muted"} testId="google-status">
+            {r.linked ? r.t("signIn.connected") : r.t("signIn.notConnected")}
+          </Pill>
+        }
+      />
+      <Row
+        label={r.t("signIn.password")}
+        value={
+          <Pill tone={r.hasPassword ? "ok" : "warn"} testId="password-status">
+            {r.hasPassword ? r.t("signIn.passwordSet") : r.t("signIn.passwordNone")}
+          </Pill>
+        }
+      />
     </dl>
   );
 }
@@ -90,7 +112,8 @@ export function ProfileForms() {
   });
   const passwordForm = useForm<ChangePasswordFormData>({
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: (values, context, options) => (zodResolver(hasPassword ? changePasswordSchema : setPasswordSchema) as any)(values, context, options),
+    resolver: (values, context, options) =>
+      (zodResolver(hasPassword ? changePasswordSchema : setPasswordSchema) as any)(values, context, options),
     defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
     mode: "onChange",
   });
@@ -124,7 +147,7 @@ export function ProfileForms() {
           phoneNumber: d.phoneNumber ?? "",
           website: d.website ?? "",
           birthDate: d.birthDate || undefined,
-        })
+        }),
       ).unwrap();
       showToast.success("Profile updated");
       setEditInfo(false);
@@ -135,7 +158,11 @@ export function ProfileForms() {
 
   const changePassword = async (d: ChangePasswordFormData) => {
     try {
-      await dispatch(changePasswordService(hasPassword ? { currentPassword: d.currentPassword, newPassword: d.newPassword } : { newPassword: d.newPassword })).unwrap();
+      await dispatch(
+        changePasswordService(
+          hasPassword ? { currentPassword: d.currentPassword, newPassword: d.newPassword } : { newPassword: d.newPassword },
+        ),
+      ).unwrap();
       showToast.success(hasPassword ? "Password changed" : t("auth.passwordSet"));
       if (!hasPassword) await dispatch(getProfileService());
       passwordForm.reset();
@@ -162,18 +189,58 @@ export function ProfileForms() {
       >
         {editInfo ? (
           <form onSubmit={profileForm.handleSubmit(saveProfile)} className="space-y-4" noValidate>
-            <TextField control={profileForm.control} name="fullName" label="Name" placeholder="Enter your name" required error={getFieldError(profileForm.formState.errors.fullName)} />
+            <TextField
+              control={profileForm.control}
+              name="fullName"
+              label="Name"
+              placeholder="Enter your name"
+              required
+              error={getFieldError(profileForm.formState.errors.fullName)}
+            />
             <div className="space-y-1.5">
               <Label>Email</Label>
               <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-sm">{currentUser.email}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextField control={profileForm.control} name="jobTitle" label="Job title" placeholder="Enter job title" error={getFieldError(profileForm.formState.errors.jobTitle)} />
-              <TextField control={profileForm.control} name="location" label="Location" placeholder="Enter location" error={getFieldError(profileForm.formState.errors.location)} />
-              <TextField control={profileForm.control} name="phoneNumber" label="Phone" type="tel" placeholder="Enter phone number" error={getFieldError(profileForm.formState.errors.phoneNumber)} />
-              <DateField control={profileForm.control} name="birthDate" label="Birthday" placeholder="Enter birthday" max={new Date().toISOString().slice(0, 10)} error={getFieldError(profileForm.formState.errors.birthDate)} />
+              <TextField
+                control={profileForm.control}
+                name="jobTitle"
+                label="Job title"
+                placeholder="Enter job title"
+                error={getFieldError(profileForm.formState.errors.jobTitle)}
+              />
+              <TextField
+                control={profileForm.control}
+                name="location"
+                label="Location"
+                placeholder="Enter location"
+                error={getFieldError(profileForm.formState.errors.location)}
+              />
+              <TextField
+                control={profileForm.control}
+                name="phoneNumber"
+                label="Phone"
+                type="tel"
+                placeholder="Enter phone number"
+                error={getFieldError(profileForm.formState.errors.phoneNumber)}
+              />
+              <DateField
+                control={profileForm.control}
+                name="birthDate"
+                label="Birthday"
+                placeholder="Enter birthday"
+                max={new Date().toISOString().slice(0, 10)}
+                error={getFieldError(profileForm.formState.errors.birthDate)}
+              />
             </div>
-            <TextField control={profileForm.control} name="website" label="Website" type="url" placeholder="Enter website (https://…)" error={getFieldError(profileForm.formState.errors.website)} />
+            <TextField
+              control={profileForm.control}
+              name="website"
+              label="Website"
+              type="url"
+              placeholder="Enter website (https://…)"
+              error={getFieldError(profileForm.formState.errors.website)}
+            />
             <div className="space-y-1.5">
               <Label htmlFor="description">Description</Label>
               <Textarea
@@ -191,8 +258,12 @@ export function ProfileForms() {
               </div>
             </div>
             <div className="flex justify-end gap-2">
-              <AppButton type="button" variant="secondary" onClick={() => setEditInfo(false)} disabled={profileForm.formState.isSubmitting}>Cancel</AppButton>
-              <AppButton type="submit" loading={profileForm.formState.isSubmitting} disabled={!dirty}>Save</AppButton>
+              <AppButton type="button" variant="secondary" onClick={() => setEditInfo(false)} disabled={profileForm.formState.isSubmitting}>
+                Cancel
+              </AppButton>
+              <AppButton type="submit" loading={profileForm.formState.isSubmitting} disabled={!dirty}>
+                Save
+              </AppButton>
             </div>
           </form>
         ) : (
@@ -213,7 +284,10 @@ export function ProfileForms() {
                 ) : null
               }
             />
-            <Row label="Description" value={currentUser.description ? <span className="whitespace-pre-line">{currentUser.description}</span> : null} />
+            <Row
+              label="Description"
+              value={currentUser.description ? <span className="whitespace-pre-line">{currentUser.description}</span> : null}
+            />
             <Row label="Role" value={currentUser.roleName ?? currentUser.role} />
             <Row label="Member since" value={currentUser.createdAt ? dateTimeFormat(currentUser.createdAt) : null} />
             <Row label="Last sign-in" value={currentUser.lastLoginAt ? dateTimeFormat(currentUser.lastLoginAt) : null} />
@@ -232,23 +306,69 @@ export function ProfileForms() {
       <Card
         title={hasPassword ? "Password" : t("auth.setPassword")}
         hint={editPassword ? "Press Enter to save." : hasPassword ? undefined : t("auth.setPasswordHint")}
-        action={!editPassword ? <EditButton onClick={() => setEditPassword(true)} label={hasPassword ? "Change" : t("auth.setPassword")} /> : undefined}
+        action={
+          !editPassword ? (
+            <EditButton onClick={() => setEditPassword(true)} label={hasPassword ? "Change" : t("auth.setPassword")} />
+          ) : undefined
+        }
       >
         {editPassword ? (
           <form onSubmit={passwordForm.handleSubmit(changePassword)} className="space-y-4" noValidate>
-            {hasPassword && <PasswordField control={passwordForm.control} name="currentPassword" label="Current password" placeholder="Enter your current password" required error={getFieldError(passwordForm.formState.errors.currentPassword)} />}
-            <PasswordField control={passwordForm.control} name="newPassword" label="New password" placeholder="Enter your new password" required error={getFieldError(passwordForm.formState.errors.newPassword)} />
-            <PasswordField control={passwordForm.control} name="confirmPassword" label="Confirm new password" placeholder="Confirm your new password" required error={getFieldError(passwordForm.formState.errors.confirmPassword)} />
+            {hasPassword && (
+              <PasswordField
+                control={passwordForm.control}
+                name="currentPassword"
+                label="Current password"
+                placeholder="Enter your current password"
+                required
+                error={getFieldError(passwordForm.formState.errors.currentPassword)}
+              />
+            )}
+            <PasswordField
+              control={passwordForm.control}
+              name="newPassword"
+              label="New password"
+              placeholder="Enter your new password"
+              required
+              error={getFieldError(passwordForm.formState.errors.newPassword)}
+            />
+            <PasswordField
+              control={passwordForm.control}
+              name="confirmPassword"
+              label="Confirm new password"
+              placeholder="Confirm your new password"
+              required
+              error={getFieldError(passwordForm.formState.errors.confirmPassword)}
+            />
             <div className="flex justify-end gap-2">
-              <AppButton type="button" variant="secondary" onClick={() => { passwordForm.reset(); setEditPassword(false); }} disabled={passwordForm.formState.isSubmitting}>Cancel</AppButton>
-              <AppButton type="submit" loading={passwordForm.formState.isSubmitting} disabled={!passwordForm.formState.isDirty}>{hasPassword ? "Change password" : t("auth.setPassword")}</AppButton>
+              <AppButton
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  passwordForm.reset();
+                  setEditPassword(false);
+                }}
+                disabled={passwordForm.formState.isSubmitting}
+              >
+                Cancel
+              </AppButton>
+              <AppButton type="submit" loading={passwordForm.formState.isSubmitting} disabled={!passwordForm.formState.isDirty}>
+                {hasPassword ? "Change password" : t("auth.setPassword")}
+              </AppButton>
             </div>
           </form>
         ) : (
           <dl>
             <Row label="Password" value={hasPassword ? <span className="tracking-widest">••••••••</span> : null} />
             {currentUser?.googleLinked && (
-              <Row label="Google" value={<span data-testid="google-connected" className="text-sm font-medium text-emerald-700 dark:text-emerald-400">{t("auth.googleConnected")}</span>} />
+              <Row
+                label="Google"
+                value={
+                  <span data-testid="google-connected" className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+                    {t("auth.googleConnected")}
+                  </span>
+                }
+              />
             )}
           </dl>
         )}

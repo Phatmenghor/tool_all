@@ -13,44 +13,49 @@ import type {
   ToolUsageStatsRequest,
   UpdateToolUsageRequest,
 } from "../models/request/tool-usage-request";
-import type { AllToolUsageResponseModel, PopularToolItem, ToolUsageLogResponse, ToolUsageStats } from "../models/response/tool-usage-response";
+import type {
+  AllToolUsageResponseModel,
+  PopularToolItem,
+  ToolUsageLogResponse,
+  ToolUsageStats,
+} from "../models/response/tool-usage-response";
 
 const BASE = "/api/v1/admin/tool-usage";
 
 export const fetchAllToolUsageService = createApiThunk<AllToolUsageResponseModel, AllToolUsageRequest>(
   "toolUsage/fetchAll",
-  async (params) => (await axiosClientWithAuth.post(`${BASE}/all`, params)).data.data
+  async (params) => (await axiosClientWithAuth.post(`${BASE}/all`, params)).data.data,
 );
 
 export const fetchToolUsageByIdService = createApiThunk<ToolUsageLogResponse, string>(
   "toolUsage/fetchById",
-  async (id) => (await axiosClientWithAuth.post(`${BASE}/get`, { id })).data.data
+  async (id) => (await axiosClientWithAuth.post(`${BASE}/get`, { id })).data.data,
 );
 
 export const createToolUsageService = createApiThunk<ToolUsageLogResponse, CreateToolUsageRequest>(
   "toolUsage/create",
-  async (body) => (await axiosClientWithAuth.post(`${BASE}/create`, body)).data.data
+  async (body) => (await axiosClientWithAuth.post(`${BASE}/create`, body)).data.data,
 );
 
 export const updateToolUsageService = createApiThunk<ToolUsageLogResponse, UpdateToolUsageRequest>(
   "toolUsage/update",
-  async (body) => (await axiosClientWithAuth.post(`${BASE}/update`, body)).data.data
+  async (body) => (await axiosClientWithAuth.post(`${BASE}/update`, body)).data.data,
 );
 
 export const deleteToolUsageService = createApiThunk<ToolUsageLogResponse, string>(
   "toolUsage/delete",
-  async (id) => (await axiosClientWithAuth.post(`${BASE}/delete`, { id })).data.data
+  async (id) => (await axiosClientWithAuth.post(`${BASE}/delete`, { id })).data.data,
 );
 
 /** Bulk delete by filter. The server refuses it without `confirm: true`. */
 export const deleteAllToolUsageService = createApiThunk<{ deleted: number }, DeleteAllToolUsageRequest>(
   "toolUsage/deleteAll",
-  async (body) => (await axiosClientWithAuth.post(`${BASE}/delete-all`, body)).data.data
+  async (body) => (await axiosClientWithAuth.post(`${BASE}/delete-all`, body)).data.data,
 );
 
 export const fetchToolUsageStatsService = createApiThunk<ToolUsageStats, ToolUsageStatsRequest | void>(
   "toolUsage/stats",
-  async (body) => (await axiosClientWithAuth.post(`${BASE}/stats`, body ?? {})).data.data
+  async (body) => (await axiosClientWithAuth.post(`${BASE}/stats`, body ?? {})).data.data,
 );
 
 /** CSV export of the filtered rows: returns the file as a Blob plus the server's suggested file name. */

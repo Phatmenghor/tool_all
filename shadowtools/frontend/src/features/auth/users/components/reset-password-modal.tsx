@@ -52,12 +52,24 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
       <AppModalHeader
         title="Reset password"
         description={user.email}
-        leading={newPassword ? <AppModalIcon tone="primary"><KeyRound /></AppModalIcon> : <AppModalIcon tone="warning"><KeyRound /></AppModalIcon>}
+        leading={
+          newPassword ? (
+            <AppModalIcon tone="primary">
+              <KeyRound />
+            </AppModalIcon>
+          ) : (
+            <AppModalIcon tone="warning">
+              <KeyRound />
+            </AppModalIcon>
+          )
+        }
       />
       <AppModalBody>
         {newPassword ? (
           <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">The password was reset. Share it with the user and ask them to change it after signing in.</p>
+            <p className="text-sm text-muted-foreground">
+              The password was reset. Share it with the user and ask them to change it after signing in.
+            </p>
             <DetailSection title="New password">
               <div className="flex items-center justify-between gap-3 py-3">
                 <code className="text-lg font-semibold tracking-wider">{newPassword}</code>
@@ -70,7 +82,8 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
         ) : (
           <div className="space-y-4">
             <p className="text-sm">
-              This sets <span className="font-semibold">{user.fullName}</span>&apos;s password to the <span className="font-semibold">default password</span>. Their current password will stop working immediately.
+              This sets <span className="font-semibold">{user.fullName}</span>&apos;s password to the{" "}
+              <span className="font-semibold">default password</span>. Their current password will stop working immediately.
             </p>
             <DetailSection title="User">
               <DetailItem label="Name" value={user.fullName} />

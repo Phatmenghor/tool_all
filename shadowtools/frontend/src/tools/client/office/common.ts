@@ -5,7 +5,10 @@ import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { asciiName, asciiStem } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 
-export type OfficeHandler = (p: Record<string, any>, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
+export type OfficeHandler = (
+  p: Record<string, any>,
+  files: File[],
+) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
 export const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 export const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -24,12 +27,7 @@ export function xmlText(s: string, limit = 1_000_000): string {
 }
 
 export function escXml(s: string): string {
-  return xmlText(s)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
+  return xmlText(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
 export function stemOf(name: string, def = "document"): string {
@@ -244,11 +242,7 @@ export function asciiSafe(name: string): string {
   return asciiName(name);
 }
 
-export async function readCoreProps(
-  zip: JSZip,
-  fields: Array<[string, string]>,
-  utcSuffix = "",
-): Promise<Record<string, string | number>> {
+export async function readCoreProps(zip: JSZip, fields: Array<[string, string]>, utcSuffix = ""): Promise<Record<string, string | number>> {
   const f = zip.file("docProps/core.xml");
   if (!f) return {};
   const doc = parseXmlDoc(await readZipBytes(zip, "docProps/core.xml"));

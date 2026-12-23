@@ -5,7 +5,12 @@ export interface GoogleCredentialResponse {
 }
 
 export interface GoogleIdApi {
-  initialize: (config: { client_id: string; callback: (r: GoogleCredentialResponse) => void; auto_select?: boolean; cancel_on_tap_outside?: boolean }) => void;
+  initialize: (config: {
+    client_id: string;
+    callback: (r: GoogleCredentialResponse) => void;
+    auto_select?: boolean;
+    cancel_on_tap_outside?: boolean;
+  }) => void;
   renderButton: (parent: HTMLElement, options: Record<string, string | number | boolean>) => void;
 }
 

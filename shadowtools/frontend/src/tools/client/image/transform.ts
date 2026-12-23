@@ -58,7 +58,8 @@ export const TRANSFORM_HANDLERS: Record<string, ImgHandler> = {
       const src = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
       const [tw, th] = computeResizeTarget(src.width, src.height, p);
       const out = resizeBilinear(src, tw, th);
-      const fmt = reqFmt === "same" || reqFmt === "keep" ? (dec.format.toLowerCase() === "jpeg" ? "jpg" : dec.format.toLowerCase()) : reqFmt;
+      const fmt =
+        reqFmt === "same" || reqFmt === "keep" ? (dec.format.toLowerCase() === "jpeg" ? "jpg" : dec.format.toLowerCase()) : reqFmt;
       const enc = await encodeImageEx(out, fmt, { quality: q });
       return {
         files: [{ name: `${stemName(f.name)}-resized.${enc.ext}`, bytes: enc.bytes, mime: enc.mime }],

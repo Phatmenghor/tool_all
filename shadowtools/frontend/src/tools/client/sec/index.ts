@@ -61,7 +61,10 @@ function randBytes(n: number): Uint8Array {
 
 function asciiStem(name: string, fallback = "file"): string {
   const base = name.split(/[/\\]/).pop() ?? fallback;
-  const stem = base.replace(/\.[^.]+$/, "").replace(/[^A-Za-z0-9._-]+/g, "_").replace(/^_+|_+$/g, "");
+  const stem = base
+    .replace(/\.[^.]+$/, "")
+    .replace(/[^A-Za-z0-9._-]+/g, "_")
+    .replace(/^_+|_+$/g, "");
   return (stem || fallback).slice(0, 60);
 }
 
@@ -101,7 +104,7 @@ interface Asn1Node {
   hdrLen: number;
   len: number;
   bytes: Uint8Array; // content bytes
-  raw: Uint8Array;   // full TLV
+  raw: Uint8Array; // full TLV
   children: Asn1Node[];
 }
 
@@ -214,10 +217,28 @@ function parseUtcOrGenTime(node: Asn1Node): Date {
     // YYMMDDHHMMSSZ
     const yy = parseInt(s.slice(0, 2), 10);
     const yyyy = yy >= 50 ? 1900 + yy : 2000 + yy;
-    return new Date(Date.UTC(yyyy, parseInt(s.slice(2, 4), 10) - 1, parseInt(s.slice(4, 6), 10), parseInt(s.slice(6, 8), 10), parseInt(s.slice(8, 10), 10), parseInt(s.slice(10, 12), 10)));
+    return new Date(
+      Date.UTC(
+        yyyy,
+        parseInt(s.slice(2, 4), 10) - 1,
+        parseInt(s.slice(4, 6), 10),
+        parseInt(s.slice(6, 8), 10),
+        parseInt(s.slice(8, 10), 10),
+        parseInt(s.slice(10, 12), 10),
+      ),
+    );
   }
   // YYYYMMDDHHMMSSZ
-  return new Date(Date.UTC(parseInt(s.slice(0, 4), 10), parseInt(s.slice(4, 6), 10) - 1, parseInt(s.slice(6, 8), 10), parseInt(s.slice(8, 10), 10), parseInt(s.slice(10, 12), 10), parseInt(s.slice(12, 14), 10)));
+  return new Date(
+    Date.UTC(
+      parseInt(s.slice(0, 4), 10),
+      parseInt(s.slice(4, 6), 10) - 1,
+      parseInt(s.slice(6, 8), 10),
+      parseInt(s.slice(8, 10), 10),
+      parseInt(s.slice(10, 12), 10),
+      parseInt(s.slice(12, 14), 10),
+    ),
+  );
 }
 
 const OID_NAMES: Record<string, string> = {
@@ -309,14 +330,18 @@ function rsaModBits(nBytes: Uint8Array): number {
 /* ---------------- Aes-GCM helper ---------------- */
 async function aesGcmEncrypt(keyBytes: Uint8Array, nonce: Uint8Array, plain: Uint8Array, aad?: Uint8Array): Promise<Uint8Array> {
   const key = await crypto.subtle.importKey("raw", keyBytes as BufferSource, "AES-GCM", false, ["encrypt"]);
-  const alg: AesGcmParams = aad ? { name: "AES-GCM", iv: nonce as BufferSource, additionalData: aad as BufferSource } : { name: "AES-GCM", iv: nonce as BufferSource };
+  const alg: AesGcmParams = aad
+    ? { name: "AES-GCM", iv: nonce as BufferSource, additionalData: aad as BufferSource }
+    : { name: "AES-GCM", iv: nonce as BufferSource };
   const ct = await crypto.subtle.encrypt(alg, key, plain as BufferSource);
   return new Uint8Array(ct);
 }
 
 async function aesGcmDecrypt(keyBytes: Uint8Array, nonce: Uint8Array, ct: Uint8Array, aad?: Uint8Array): Promise<Uint8Array> {
   const key = await crypto.subtle.importKey("raw", keyBytes as BufferSource, "AES-GCM", false, ["decrypt"]);
-  const alg: AesGcmParams = aad ? { name: "AES-GCM", iv: nonce as BufferSource, additionalData: aad as BufferSource } : { name: "AES-GCM", iv: nonce as BufferSource };
+  const alg: AesGcmParams = aad
+    ? { name: "AES-GCM", iv: nonce as BufferSource, additionalData: aad as BufferSource }
+    : { name: "AES-GCM", iv: nonce as BufferSource };
   const pt = await crypto.subtle.decrypt(alg, key, ct as BufferSource);
   return new Uint8Array(pt);
 }
@@ -383,7 +408,8 @@ const KEY_PATTERNS: Array<[string, RegExp]> = [
   ["npm token", /\bnpm_[A-Za-z0-9]{36}\b/g],
 ];
 
-const ASSIGN_RX = /\b([A-Za-z0-9_.-]*(?:secret|token|passw(?:or)?d|api[_-]?key|apikey|access[_-]?key|private[_-]?key|auth|credential)[A-Za-z0-9_.-]*)\s*[:=]\s*["']?([^\s"',;]{8,})/gi;
+const ASSIGN_RX =
+  /\b([A-Za-z0-9_.-]*(?:secret|token|passw(?:or)?d|api[_-]?key|apikey|access[_-]?key|private[_-]?key|auth|credential)[A-Za-z0-9_.-]*)\s*[:=]\s*["']?([^\s"',;]{8,})/gi;
 
 function shannonEntropy(s: string): number {
   const counts = new Map<string, number>();
@@ -501,10 +527,62 @@ const ZW_NAMES: Record<number, string> = {
 };
 
 const HOMO: Record<string, string> = {
-  "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "х": "x", "у": "y", "і": "i", "ј": "j", "ѕ": "s", "һ": "h", "ԁ": "d", "ɡ": "g",
-  "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P", "С": "C", "Т": "T", "Х": "X", "Ү": "Y", "І": "I", "Ј": "J", "Ѕ": "S",
-  "ο": "o", "ν": "v", "α": "a", "ε": "e", "ι": "i", "κ": "k", "ρ": "p", "τ": "t", "υ": "u", "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H", "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P", "Τ": "T", "Υ": "Y", "Χ": "X",
-  "Ꭺ": "A", "０": "0", "１": "1", "ℓ": "l", "ǀ": "l",
+  а: "a",
+  е: "e",
+  о: "o",
+  р: "p",
+  с: "c",
+  х: "x",
+  у: "y",
+  і: "i",
+  ј: "j",
+  ѕ: "s",
+  һ: "h",
+  ԁ: "d",
+  ɡ: "g",
+  А: "A",
+  В: "B",
+  Е: "E",
+  К: "K",
+  М: "M",
+  Н: "H",
+  О: "O",
+  Р: "P",
+  С: "C",
+  Т: "T",
+  Х: "X",
+  Ү: "Y",
+  І: "I",
+  Ј: "J",
+  Ѕ: "S",
+  ο: "o",
+  ν: "v",
+  α: "a",
+  ε: "e",
+  ι: "i",
+  κ: "k",
+  ρ: "p",
+  τ: "t",
+  υ: "u",
+  Α: "A",
+  Β: "B",
+  Ε: "E",
+  Ζ: "Z",
+  Η: "H",
+  Ι: "I",
+  Κ: "K",
+  Μ: "M",
+  Ν: "N",
+  Ο: "O",
+  Ρ: "P",
+  Τ: "T",
+  Υ: "Y",
+  Χ: "X",
+  Ꭺ: "A",
+  "０": "0",
+  "１": "1",
+  ℓ: "l",
+  ǀ: "l",
 };
 
 const isKhmer = (ch: string) => (ch >= "ក" && ch <= "៿") || (ch >= "᧠" && ch <= "᧿");
@@ -683,9 +761,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         const parts = h.split("$");
         if (parts.length !== 5) throw new Error();
         const kv = Object.fromEntries(parts[2].split(",").map((x) => x.split("=")));
-        const n = Number(kv.n), r = Number(kv.r), pp = Number(kv.p);
+        const n = Number(kv.n),
+          r = Number(kv.r),
+          pp = Number(kv.p);
         if (![4096, 8192, 16384, 32768].includes(n) || r < 1 || r > 16 || pp < 1 || pp > 4) {
-          throw xErr("UNSUPPORTED_COST", "This scrypt hash uses a cost that is too high for this tool (N up to 32,768, r up to 16, p up to 4).");
+          throw xErr(
+            "UNSUPPORTED_COST",
+            "This scrypt hash uses a cost that is too high for this tool (N up to 32,768, r up to 16, p up to 4).",
+          );
         }
         const salt = fromB64(parts[3]);
         const dk = scrypt(pwBytes, salt, { N: n, r, p: pp, dkLen: 32 });
@@ -761,7 +844,11 @@ export const SEC_ENGINES = xkitEngine(catalog, {
   },
 
   "ssh-public-key-inspector": (p) => {
-    const firstLine = String(p.key ?? "").trim().split(/\r?\n/)[0]?.trim() ?? "";
+    const firstLine =
+      String(p.key ?? "")
+        .trim()
+        .split(/\r?\n/)[0]
+        ?.trim() ?? "";
     const parts = firstLine ? firstLine.split(/\s+/) : [];
     if (parts.length < 2) throw xErr("INVALID_SSH_KEY", "The key must look like: ssh-ed25519 AAAA... comment");
     let blob: Uint8Array;
@@ -800,7 +887,8 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     }
     const shaFp = `SHA256:${toB64(sha256(blob)).replace(/=+$/, "")}`;
     const md5Fp = `MD5:${toHex(md5(blob)).match(/../g)!.join(":")}`;
-    const checks = parts[0] === "ssh-rsa" && bits < 2048 ? [{ check: "Strength", note: "RSA keys under 2048 bits are considered weak." }] : undefined;
+    const checks =
+      parts[0] === "ssh-rsa" && bits < 2048 ? [{ check: "Strength", note: "RSA keys under 2048 bits are considered weak." }] : undefined;
     return {
       answer: `${parts[0]} key, ${bits} bits`,
       type: parts[0],
@@ -861,11 +949,21 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     }
 
     const cn = String(p.cn ?? "").trim();
-    const country = String(p.country ?? "").trim().toUpperCase();
+    const country = String(p.country ?? "")
+      .trim()
+      .toUpperCase();
     const domainRx = /^(\*\.)?[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$/;
     if (!domainRx.test(cn)) throw xErr("INVALID_NAME", "The common name must be a domain name such as www.example.com.");
     if (country && !/^[A-Z]{2}$/.test(country)) throw xErr("INVALID_COUNTRY", "The country must be two letters, for example KH.");
-    const names = Array.from(new Set([cn, ...String(p.san ?? "").split(",").map((x) => x.trim()).filter(Boolean)]));
+    const names = Array.from(
+      new Set([
+        cn,
+        ...String(p.san ?? "")
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean),
+      ]),
+    );
     for (const n of names) {
       if (!domainRx.test(n)) throw xErr("INVALID_NAME", `'${n.slice(0, 50)}' is not a valid domain name.`);
     }
@@ -874,7 +972,12 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const kp = isP256
       ? await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])
       : await crypto.subtle.generateKey(
-          { name: "RSASSA-PKCS1-v1_5", modulusLength: Number(String(p.key).slice(3)), publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+          {
+            name: "RSASSA-PKCS1-v1_5",
+            modulusLength: Number(String(p.key).slice(3)),
+            publicExponent: new Uint8Array([1, 0, 1]),
+            hash: "SHA-256",
+          },
           true,
           ["sign", "verify"],
         );
@@ -922,7 +1025,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
   "totp-2fa-authenticator-helper": (p) => {
     const b32Alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    let raw = String(p.secret ?? "").toUpperCase().replace(/\s+/g, "").replace(/=+$/, "");
+    let raw = String(p.secret ?? "")
+      .toUpperCase()
+      .replace(/\s+/g, "")
+      .replace(/=+$/, "");
     let made = false;
     if (!raw) {
       made = true;
@@ -961,7 +1067,7 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       const digest = hmac(TOTP_ALGOS[algo], key, msg);
       const off = digest[digest.length - 1] & 0x0f;
       const binary = ((digest[off] & 0x7f) << 24) | (digest[off + 1] << 16) | (digest[off + 2] << 8) | digest[off + 3];
-      return String(binary % (10 ** d)).padStart(d, "0");
+      return String(binary % 10 ** d).padStart(d, "0");
     };
     const cur = hotp(counter);
     const nxt = hotp(counter + 1);
@@ -997,10 +1103,12 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       }
       parts.push(`${name} ${v}`);
       const toks = v.split(/\s+/);
-      if (toks.includes("'unsafe-inline'")) warns.push({ directive: name, warning: "'unsafe-inline' lets injected scripts or styles run. Use a nonce or hash instead." });
+      if (toks.includes("'unsafe-inline'"))
+        warns.push({ directive: name, warning: "'unsafe-inline' lets injected scripts or styles run. Use a nonce or hash instead." });
       if (toks.includes("'unsafe-eval'")) warns.push({ directive: name, warning: "'unsafe-eval' allows eval() and similar. Avoid it." });
       if (toks.includes("*")) warns.push({ directive: name, warning: "A bare * allows any source." });
-      if (toks.some((t) => t.startsWith("http:"))) warns.push({ directive: name, warning: "Plain http: sources can be changed on the way. Use https:." });
+      if (toks.some((t) => t.startsWith("http:")))
+        warns.push({ directive: name, warning: "Plain http: sources can be changed on the way. Use https:." });
       if ((name === "script-src" || name === "default-src") && toks.some((t) => t === "data:" || t === "blob:")) {
         warns.push({ directive: name, warning: "data: or blob: in a script source weakens the policy." });
       }
@@ -1027,27 +1135,49 @@ export const SEC_ENGINES = xkitEngine(catalog, {
   },
 
   "cors-policy-header-generator": (p) => {
-    const origins = String(p.origins ?? "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).slice(0, 50);
+    const origins = String(p.origins ?? "")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 50);
     if (!origins.length) throw xErr("EMPTY_INPUT", "Please enter at least one item.");
     for (const o of origins) {
       if (o !== "*" && !/^https?:\/\/[A-Za-z0-9.-]+(:\d{1,5})?$/.test(o)) {
-        throw xErr("INVALID_ORIGIN", `'${o.slice(0, 60)}' must be * or an origin such as https://app.example.com (no path, no trailing slash).`);
+        throw xErr(
+          "INVALID_ORIGIN",
+          `'${o.slice(0, 60)}' must be * or an origin such as https://app.example.com (no path, no trailing slash).`,
+        );
       }
     }
     if (origins.includes("*") && p.credentials) {
-      throw xErr("WILDCARD_WITH_CREDENTIALS", "A wildcard origin (*) cannot be used together with credentials. List the exact origins or turn credentials off.");
+      throw xErr(
+        "WILDCARD_WITH_CREDENTIALS",
+        "A wildcard origin (*) cannot be used together with credentials. List the exact origins or turn credentials off.",
+      );
     }
-    const methods = String(p.methods ?? "").split(",").map((m) => m.trim().toUpperCase()).filter(Boolean);
-    const hdrs = String(p.headers ?? "").split(",").map((h) => h.trim()).filter(Boolean);
+    const methods = String(p.methods ?? "")
+      .split(",")
+      .map((m) => m.trim().toUpperCase())
+      .filter(Boolean);
+    const hdrs = String(p.headers ?? "")
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean);
     if (!methods.length || methods.some((m) => !/^[A-Z]+$/.test(m))) {
       throw xErr("INVALID_METHODS", "Methods must be words like GET, POST, PUT, separated by commas.");
     }
     if (hdrs.some((h) => !/^[A-Za-z0-9-]+$/.test(h))) {
       throw xErr("INVALID_HEADERS", "Header names may only use letters, digits and hyphens.");
     }
-    const tm = String(p.test_method ?? "").trim().toUpperCase() || "GET";
+    const tm =
+      String(p.test_method ?? "")
+        .trim()
+        .toUpperCase() || "GET";
     const to = String(p.test_origin ?? "").trim();
-    const th = String(p.test_headers ?? "").split(",").map((h) => h.trim()).filter(Boolean);
+    const th = String(p.test_headers ?? "")
+      .split(",")
+      .map((h) => h.trim())
+      .filter(Boolean);
     const simpleH = new Set(["accept", "accept-language", "content-language"]);
     const hdrsLower = new Set(hdrs.map((x) => x.toLowerCase()));
     const originOk = origins.includes("*") || origins.includes(to);
@@ -1073,7 +1203,9 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       express: `const cors = require('cors');\napp.use(cors({\n  origin: [${olist}],\n  methods: [${methods.map((m) => `"${m}"`).join(", ")}],\n  allowedHeaders: [${hdrs.map((h) => `"${h}"`).join(", ")}],\n  credentials: ${Boolean(p.credentials)},\n  maxAge: ${p.max_age}\n}));`,
       spring: `@Bean\nCorsConfigurationSource corsConfigurationSource() {\n  CorsConfiguration c = new CorsConfiguration();\n  c.setAllowedOrigins(List.of(${olist}));\n  c.setAllowedMethods(List.of(${methods.map((m) => `"${m}"`).join(", ")}));\n  c.setAllowedHeaders(List.of(${hdrs.map((h) => `"${h}"`).join(", ")}));\n  c.setAllowCredentials(${Boolean(p.credentials)});\n  c.setMaxAge(${p.max_age}L);\n  UrlBasedCorsConfigurationSource s = new UrlBasedCorsConfigurationSource();\n  s.registerCorsConfiguration("/**", c);\n  return s;\n}`,
       nginx: [
-        origins.includes("*") ? 'add_header Access-Control-Allow-Origin "*" always;' : `add_header Access-Control-Allow-Origin "${origins.length === 1 ? origins[0] : "$http_origin"}" always;`,
+        origins.includes("*")
+          ? 'add_header Access-Control-Allow-Origin "*" always;'
+          : `add_header Access-Control-Allow-Origin "${origins.length === 1 ? origins[0] : "$http_origin"}" always;`,
         `add_header Access-Control-Allow-Methods "${methods.join(", ")}" always;`,
         `add_header Access-Control-Allow-Headers "${hdrs.join(", ")}" always;`,
         `add_header Access-Control-Max-Age ${p.max_age} always;`,
@@ -1279,7 +1411,8 @@ export const SEC_ENGINES = xkitEngine(catalog, {
         } else {
           const algOid = decodeOid(node.children[1].children[0].bytes);
           if (algOid === "1.2.840.113549.1.1.1") kt = "RSA";
-          else if (algOid === "1.2.840.10045.2.1") kt = `ECDSA ${CURVE_OIDS[decodeOid(node.children[1].children[1]?.bytes ?? new Uint8Array())] ?? ""}`.trim();
+          else if (algOid === "1.2.840.10045.2.1")
+            kt = `ECDSA ${CURVE_OIDS[decodeOid(node.children[1].children[1]?.bytes ?? new Uint8Array())] ?? ""}`.trim();
           else if (algOid === "1.3.101.112") kt = "Ed25519";
         }
       } catch {
@@ -1485,7 +1618,9 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     if (mode === "encrypt") {
       const iv = randBytes(16);
       const aesKey = await crypto.subtle.importKey("raw", encKey as BufferSource, "AES-CBC", false, ["encrypt"]);
-      const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv: iv as BufferSource }, aesKey, enc.encode(data) as BufferSource));
+      const ct = new Uint8Array(
+        await crypto.subtle.encrypt({ name: "AES-CBC", iv: iv as BufferSource }, aesKey, enc.encode(data) as BufferSource),
+      );
       const tsBuf = new Uint8Array(8);
       new DataView(tsBuf.buffer).setBigUint64(0, BigInt(now), false);
       const body = concatBytes(new Uint8Array([0x80]), tsBuf, iv, ct);
@@ -1576,7 +1711,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     } catch {
       throw xErr("INVALID_TOKEN", "The header or payload is not valid JSON.");
     }
-    if (!header || typeof header !== "object" || Array.isArray(header) || !payload || typeof payload !== "object" || Array.isArray(payload)) {
+    if (
+      !header ||
+      typeof header !== "object" ||
+      Array.isArray(header) ||
+      !payload ||
+      typeof payload !== "object" ||
+      Array.isArray(payload)
+    ) {
       throw xErr("INVALID_TOKEN", "The header and payload must be JSON objects.");
     }
     const alg = String(header.alg ?? "");
@@ -1601,7 +1743,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
 
     if (fam === "HS") {
       if (isPem) {
-        throw xErr("ALG_KEY_MISMATCH", "An HS token must be checked with a secret, not a PEM key. Using a public key as the HMAC secret is a known attack.");
+        throw xErr(
+          "ALG_KEY_MISMATCH",
+          "An HS token must be checked with a secret, not a PEM key. Using a public key as the HMAC secret is a known attack.",
+        );
       }
       const hFn = bits === "256" ? sha256 : bits === "384" ? sha384 : sha512;
       const expected = hmac(hFn, enc.encode(keyStr), msg);
@@ -1646,7 +1791,9 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           throw xErr("ALG_KEY_MISMATCH", "This is not an RSA key, but the token uses RS.");
         }
         try {
-          const ck = await crypto.subtle.importKey("spki", spkiDer as BufferSource, { name: "RSASSA-PKCS1-v1_5", hash: hashName }, false, ["verify"]);
+          const ck = await crypto.subtle.importKey("spki", spkiDer as BufferSource, { name: "RSASSA-PKCS1-v1_5", hash: hashName }, false, [
+            "verify",
+          ]);
           ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", ck, sig as BufferSource, msg as BufferSource);
         } catch {
           ok = false;
@@ -1656,14 +1803,17 @@ export const SEC_ENGINES = xkitEngine(catalog, {
           throw xErr("ALG_KEY_MISMATCH", "This is not an EC key, but the token uses ES.");
         }
         const curveOid = spkiNode.children[0].children[1] ? decodeOid(spkiNode.children[0].children[1].bytes) : "";
-        const curveName = curveOid === "1.2.840.10045.3.1.7" ? "P-256" : curveOid === "1.3.132.0.34" ? "P-384" : curveOid === "1.3.132.0.35" ? "P-521" : "";
+        const curveName =
+          curveOid === "1.2.840.10045.3.1.7" ? "P-256" : curveOid === "1.3.132.0.34" ? "P-384" : curveOid === "1.3.132.0.35" ? "P-521" : "";
         if (!curveName) throw xErr("INVALID_KEY", "The PEM public key could not be read.");
         const coordLen = curveName === "P-256" ? 32 : curveName === "P-384" ? 48 : 66;
         if (sig.length !== coordLen * 2) {
           ok = false;
         } else {
           try {
-            const ck = await crypto.subtle.importKey("spki", spkiDer as BufferSource, { name: "ECDSA", namedCurve: curveName }, false, ["verify"]);
+            const ck = await crypto.subtle.importKey("spki", spkiDer as BufferSource, { name: "ECDSA", namedCurve: curveName }, false, [
+              "verify",
+            ]);
             ok = await crypto.subtle.verify({ name: "ECDSA", hash: hashName }, ck, sig as BufferSource, msg as BufferSource);
           } catch {
             ok = false;
@@ -1714,7 +1864,10 @@ export const SEC_ENGINES = xkitEngine(catalog, {
     const n = Math.floor(Number(p.count));
     const bits = g * ln * Math.log2(alpha.length);
     if (bits < 30) {
-      throw xErr("TOO_WEAK", `Each code would have only ${pyFixed(bits, 0)} bits of randomness. Use at least 30 bits (more groups or characters).`);
+      throw xErr(
+        "TOO_WEAK",
+        `Each code would have only ${pyFixed(bits, 0)} bits of randomness. Use at least 30 bits (more groups or characters).`,
+      );
     }
     const set = new Set<string>();
     while (set.size < n) {
@@ -1786,13 +1939,14 @@ export const SEC_ENGINES = xkitEngine(catalog, {
       }
     }
     if (p.fix_homoglyphs) {
-      cleaned = cleaned.replace(/\S+/g, (w) =>
-        /[a-zA-Z]/.test(w) ? [...w].map((c) => HOMO[c] ?? c).join("") : w,
-      );
+      cleaned = cleaned.replace(/\S+/g, (w) => (/[a-zA-Z]/.test(w) ? [...w].map((c) => HOMO[c] ?? c).join("") : w));
     }
 
     let hidden = "";
-    const bits = [...s].filter((c) => c.charCodeAt(0) === 0x200b || c.charCodeAt(0) === 0x200c).map((c) => (c.charCodeAt(0) === 0x200b ? "0" : "1")).join("");
+    const bits = [...s]
+      .filter((c) => c.charCodeAt(0) === 0x200b || c.charCodeAt(0) === 0x200c)
+      .map((c) => (c.charCodeAt(0) === 0x200b ? "0" : "1"))
+      .join("");
     if (bits.length >= 8) {
       try {
         const bytes = new Uint8Array(Math.floor(bits.length / 8));

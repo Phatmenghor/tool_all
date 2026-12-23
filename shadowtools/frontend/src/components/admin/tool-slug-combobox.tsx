@@ -39,7 +39,11 @@ export function ToolSlugCombobox({
     const mine = ++request.current;
     setLoading(true);
     try {
-      const res = await axiosClient.post<{ data: { content: ToolHit[] } }>("/api/v1/public/tools/all", { search: query.trim(), pageNo: 1, pageSize: 20 });
+      const res = await axiosClient.post<{ data: { content: ToolHit[] } }>("/api/v1/public/tools/all", {
+        search: query.trim(),
+        pageNo: 1,
+        pageSize: 20,
+      });
       if (mine !== request.current) return;
       const content = res.data.data?.content ?? [];
       setHits(content);
@@ -63,13 +67,16 @@ export function ToolSlugCombobox({
         setKnown((k) => ({ ...k, ...Object.fromEntries(content.map((h) => [h.slug, h])) }));
       })
       .catch(() => undefined);
-    return () => { live = false; };
+    return () => {
+      live = false;
+    };
   }, []);
 
   const options = useMemo<ComboboxOption[]>(() => {
     const list = hits.map((h) => ({ value: h.slug, label: h.name, description: h.slug, searchText: `${h.name} ${h.slug}` }));
     // keep the chosen tool selectable even when the current search no longer lists it
-    if (value && !list.some((o) => o.value === value)) list.unshift({ value, label: known[value]?.name ?? valueLabel ?? value, description: value, searchText: value });
+    if (value && !list.some((o) => o.value === value))
+      list.unshift({ value, label: known[value]?.name ?? valueLabel ?? value, description: value, searchText: value });
     return list;
   }, [hits, value, known, valueLabel]);
 

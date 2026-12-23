@@ -5,17 +5,20 @@ export type LegalGroup = "draft" | "calc" | "pdf";
 
 export const LEGAL_GROUPS: Record<LegalGroup, readonly string[]> = {
   draft: [
-    "privacy-policy-generator", "terms-of-service-generator", "cookie-policy-consent-config-generator",
-    "dmca-takedown-notice-generator", "open-source-license-file-generator", "gdpr-dsr-response-template-generator",
-    "subprocessor-list-page-generator", "wcag-accessibility-statement-generator", "affiliate-disclosure-disclaimer-generator",
-    "data-retention-schedule-builder", "website-imprint-legal-notice-generator",
+    "privacy-policy-generator",
+    "terms-of-service-generator",
+    "cookie-policy-consent-config-generator",
+    "dmca-takedown-notice-generator",
+    "open-source-license-file-generator",
+    "gdpr-dsr-response-template-generator",
+    "subprocessor-list-page-generator",
+    "wcag-accessibility-statement-generator",
+    "affiliate-disclosure-disclaimer-generator",
+    "data-retention-schedule-builder",
+    "website-imprint-legal-notice-generator",
   ],
-  calc: [
-    "sla-uptime-downtime-calculator",
-  ],
-  pdf: [
-    "nda-agreement-pdf-generator", "freelance-service-contract-pdf",
-  ],
+  calc: ["sla-uptime-downtime-calculator"],
+  pdf: ["nda-agreement-pdf-generator", "freelance-service-contract-pdf"],
 };
 
 const GROUP_BY_SLUG = new Map<string, LegalGroup>(

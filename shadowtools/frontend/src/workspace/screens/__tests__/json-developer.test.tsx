@@ -18,7 +18,12 @@ import "../index";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
-interface SeedTool { slug: string; name: string; engineCode?: string; definition: { files: ToolDetail["definition"]["files"]; options: OptionField[] } }
+interface SeedTool {
+  slug: string;
+  name: string;
+  engineCode?: string;
+  definition: { files: ToolDetail["definition"]["files"]; options: OptionField[] };
+}
 const dir = join(__dirname, "../../../../../backend/seed-history/catalog");
 const load = (file: string): SeedTool[] => JSON.parse(readFileSync(join(dir, `${file}.json`), "utf8"));
 const FAMILY: { catalog: "json-tools" | "developer-tools"; tools: SeedTool[] }[] = [
@@ -27,7 +32,18 @@ const FAMILY: { catalog: "json-tools" | "developer-tools"; tools: SeedTool[] }[]
 ];
 const detailOf = (catalog: string, t: SeedTool) =>
   ({
-    tool: { id: t.slug, code: t.slug, name: t.name, slug: t.slug, catalogSlug: catalog, catalogName: catalog, status: "READY", usable: true, engineCode: t.engineCode || t.slug, strategy: "CLIENT_SIDE" },
+    tool: {
+      id: t.slug,
+      code: t.slug,
+      name: t.name,
+      slug: t.slug,
+      catalogSlug: catalog,
+      catalogName: catalog,
+      status: "READY",
+      usable: true,
+      engineCode: t.engineCode || t.slug,
+      strategy: "CLIENT_SIDE",
+    },
     definition: t.definition,
     canonicalUrl: "",
     version: "1",
@@ -71,7 +87,9 @@ describe("json and developer families", () => {
       for (const name of Object.keys(own?.fieldLanguages ?? {})) expect(textareas.has(name), `field language ${name}`).toBe(true);
       // Basic options are shown in the popover, so none may be an input or inline field.
       const popover = new Set(shape.optionFields.map((f) => f.name));
-      if (shape.layout === "editor-output") for (const name of own?.basicOptions ?? []) expect(popover.has(name) || shape.inlineFields.some((f) => f.name === name), name).toBe(true);
+      if (shape.layout === "editor-output")
+        for (const name of own?.basicOptions ?? [])
+          expect(popover.has(name) || shape.inlineFields.some((f) => f.name === name), name).toBe(true);
     });
 
     it("its engine runs on its own example input", async () => {

@@ -10,7 +10,14 @@ const X = DecimalBase.clone({ precision: 50, rounding: DecimalBase.ROUND_HALF_EV
 type Dec = InstanceType<typeof X>;
 
 type UnitRow = [string, string, string, string | null, string?];
-type Spec = { default: string[]; example?: unknown; positive?: boolean; nonneg?: boolean; kind?: string; quantities: Record<string, { base: string; units: UnitRow[] }> };
+type Spec = {
+  default: string[];
+  example?: unknown;
+  positive?: boolean;
+  nonneg?: boolean;
+  kind?: string;
+  quantities: Record<string, { base: string; units: UnitRow[] }>;
+};
 const DATA = RAW as unknown as {
   U: Record<string, Spec>;
   INGREDIENTS: Record<string, [string, string]>;
@@ -52,7 +59,12 @@ function parseNum(raw: unknown, label = "the value", lim: { lo?: number; hi?: nu
   return d;
 }
 
-function num(o: Options, name = "value", label = "the value", lim: { def?: number; lo?: number; hi?: number; integer?: boolean } = {}): Dec {
+function num(
+  o: Options,
+  name = "value",
+  label = "the value",
+  lim: { def?: number; lo?: number; hi?: number; integer?: boolean } = {},
+): Dec {
   const raw = o[name];
   if (raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "")) {
     if (lim.def !== undefined) return new X(String(lim.def));
@@ -68,7 +80,8 @@ function positive(o: Options, name: string, label: string, def?: number, hi?: nu
   return d;
 }
 
-const digits = (o: Options) => num(o, "digits", "the number of significant digits", { def: DEFAULT_DIGITS, lo: 3, hi: 30, integer: true }).toNumber();
+const digits = (o: Options) =>
+  num(o, "digits", "the number of significant digits", { def: DEFAULT_DIGITS, lo: 3, hi: 30, integer: true }).toNumber();
 
 /** `uc.fmt`: significant-digit text, scientific notation for tiny and huge values. */
 export function fmt(d: Dec, sig = DEFAULT_DIGITS): string {
@@ -120,7 +133,8 @@ function units(slug: string): Unit[] {
   if (!us) {
     us = [];
     for (const [qty, q] of Object.entries(DATA.U[slug].quantities)) {
-      for (const row of q.units) us.push({ qty, key: row[0], symbol: row[1], label: row[2], factor: row[3] ?? "", inv: row.length > 4 && row[4] === "inv" });
+      for (const row of q.units)
+        us.push({ qty, key: row[0], symbol: row[1], label: row[2], factor: row[3] ?? "", inv: row.length > 4 && row[4] === "inv" });
     }
     UNITS.set(slug, us);
   }
@@ -140,7 +154,10 @@ function findUnit(slug: string, text: unknown, which: string, pool?: Unit[]): Un
     const hit = us.filter(test);
     if (hit.length === 1) return hit[0];
     if (hit.length > 1) {
-      throw err("INVALID_UNIT", `The ${which} unit '${s}' is ambiguous (${hit.map((h) => h.symbol || h.key).join(", ")}). Use the exact unit name from the list.`);
+      throw err(
+        "INVALID_UNIT",
+        `The ${which} unit '${s}' is ambiguous (${hit.map((h) => h.symbol || h.key).join(", ")}). Use the exact unit name from the list.`,
+      );
     }
   }
   throw err("INVALID_UNIT", `Unknown ${which} unit '${s.slice(0, 20)}'. Pick one from the list.`);
@@ -158,12 +175,15 @@ const fromBase = (b: Dec, u: Unit) => (u.inv ? ev(u.factor).div(b) : b.div(ev(u.
 
 function checkSign(slug: string, v: Dec) {
   const sp = DATA.U[slug];
-  if (sp.positive && v.lte(0)) throw err("INVALID_RANGE", "The value must be greater than zero (a fuel economy of zero or less cannot be converted).");
+  if (sp.positive && v.lte(0))
+    throw err("INVALID_RANGE", "The value must be greater than zero (a fuel economy of zero or less cannot be converted).");
   if (sp.nonneg && v.lt(0)) throw err("INVALID_RANGE", "The value cannot be negative for this kind of measurement.");
 }
 
 const table = (slug: string, base: Dec, qty: string, sig: number) =>
-  units(slug).filter((u) => u.qty === qty).map((u) => ({ unit: u.label, symbol: u.symbol || "-", value: fmt(fromBase(base, u), sig) }));
+  units(slug)
+    .filter((u) => u.qty === qty)
+    .map((u) => ({ unit: u.label, symbol: u.symbol || "-", value: fmt(fromBase(base, u), sig) }));
 
 type Extra = (v: Dec, f: Unit, t: Unit, base: Dec, out: Dec, sig: number) => ReportData;
 
@@ -172,7 +192,11 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
   const sig = digits(o);
   const [f, t] = unitOpts(o, slug);
   if (f.qty !== t.qty) {
-    throw err("INVALID_UNIT", `Cannot convert ${f.qty.toLowerCase()} (${f.symbol}) to ${t.qty.toLowerCase()} (${t.symbol}): they measure different things. ` + (notes.mismatch ?? ""));
+    throw err(
+      "INVALID_UNIT",
+      `Cannot convert ${f.qty.toLowerCase()} (${f.symbol}) to ${t.qty.toLowerCase()} (${t.symbol}): they measure different things. ` +
+        (notes.mismatch ?? ""),
+    );
   }
   const v = num(o, "value", "the value");
   checkSign(slug, v);
@@ -189,7 +213,9 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
     from: unitName(f),
     to: unitName(t),
     converted: fmt(out, sig),
-    factor: !inv ? `1 ${f.symbol} = ${fmt(ratio, 15)} ${t.symbol}` : `Reciprocal units: ${f.symbol} and ${t.symbol} are converted through ${spec.base}`,
+    factor: !inv
+      ? `1 ${f.symbol} = ${fmt(ratio, 15)} ${t.symbol}`
+      : `Reciprocal units: ${f.symbol} and ${t.symbol} are converted through ${spec.base}`,
     formula: !inv
       ? `${fmt(v, sig)} ${f.symbol} × ${fmt(ratio, 15)} = ${fmt(out, sig)} ${t.symbol}`
       : t.inv
@@ -205,10 +231,12 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
 }
 
 /** Wrap a converter as a no-file engine. */
-const engine = (fn: (o: Options) => ReportData): ReportEngine => ({ options, files }) => {
-  noFiles(files);
-  return fn(options);
-};
+const engine =
+  (fn: (o: Options) => ReportData): ReportEngine =>
+  ({ options, files }) => {
+    noFiles(files);
+    return fn(options);
+  };
 const lin = (slug: string, notes?: Record<string, string>, extra?: Extra) => engine((o) => linear(slug, o, extra, notes));
 
 // ------------------------------------------------------------------------------------------------- temperature
@@ -228,13 +256,35 @@ const FROM_K: Record<string, (k: Dec) => Dec> = {
   R: (k) => k.mul(9).div(5),
   Re: (k) => k.sub(K).mul(4).div(5),
 };
-const TO_K_TEXT: Record<string, string> = { C: "K = °C + 273.15", F: "K = (°F + 459.67) × 5/9", K: "K = K", R: "K = °R × 5/9", Re: "K = °Ré × 5/4 + 273.15" };
-const FROM_K_TEXT: Record<string, string> = { C: "°C = K − 273.15", F: "°F = K × 9/5 − 459.67", K: "K = K", R: "°R = K × 9/5", Re: "°Ré = (K − 273.15) × 4/5" };
-const PAIR_TEXT: Record<string, string> = {
-  "C>F": "°F = °C × 9/5 + 32", "F>C": "°C = (°F − 32) × 5/9", "C>K": "K = °C + 273.15", "K>C": "°C = K − 273.15",
-  "F>K": "K = (°F − 32) × 5/9 + 273.15", "K>F": "°F = (K − 273.15) × 9/5 + 32",
+const TO_K_TEXT: Record<string, string> = {
+  C: "K = °C + 273.15",
+  F: "K = (°F + 459.67) × 5/9",
+  K: "K = K",
+  R: "K = °R × 5/9",
+  Re: "K = °Ré × 5/4 + 273.15",
 };
-const LANDMARKS: [string, string][] = [["Absolute zero", "-273.15"], ["Water freezes", "0"], ["Room temperature", "20"], ["Human body", "37"], ["Water boils (sea level)", "100"]];
+const FROM_K_TEXT: Record<string, string> = {
+  C: "°C = K − 273.15",
+  F: "°F = K × 9/5 − 459.67",
+  K: "K = K",
+  R: "°R = K × 9/5",
+  Re: "°Ré = (K − 273.15) × 4/5",
+};
+const PAIR_TEXT: Record<string, string> = {
+  "C>F": "°F = °C × 9/5 + 32",
+  "F>C": "°C = (°F − 32) × 5/9",
+  "C>K": "K = °C + 273.15",
+  "K>C": "°C = K − 273.15",
+  "F>K": "K = (°F − 32) × 5/9 + 273.15",
+  "K>F": "°F = (K − 273.15) × 9/5 + 32",
+};
+const LANDMARKS: [string, string][] = [
+  ["Absolute zero", "-273.15"],
+  ["Water freezes", "0"],
+  ["Room temperature", "20"],
+  ["Human body", "37"],
+  ["Water boils (sea level)", "100"],
+];
 
 const temperatureConverter = engine((o) => {
   const slug = "temperature-converter";
@@ -242,7 +292,11 @@ const temperatureConverter = engine((o) => {
   const [f, t] = unitOpts(o, slug);
   const v = num(o, "value", "the temperature");
   const k = TO_K[f.key](v);
-  if (k.lt(0)) throw err("BELOW_ABSOLUTE_ZERO", `${fmt(v, sig)} ${f.symbol} is below absolute zero (0 K = −273.15 °C = −459.67 °F), which cannot exist.`);
+  if (k.lt(0))
+    throw err(
+      "BELOW_ABSOLUTE_ZERO",
+      `${fmt(v, sig)} ${f.symbol} is below absolute zero (0 K = −273.15 °C = −459.67 °F), which cannot exist.`,
+    );
   const out = FROM_K[t.key](k);
   const data: ReportData = {
     answer: `${fmt(out, sig)} ${t.symbol}`,
@@ -270,7 +324,9 @@ const temperatureConverter = engine((o) => {
 // ------------------------------------------------------------------------------------------------- digital
 function standard(u: Unit): string {
   if (["bit", "nibble", "byte", "bps", "Bps"].includes(u.key)) return "Basic unit";
-  return u.key.includes("i") && (u.key.endsWith("iB") || u.key.endsWith("iBps")) ? "IEC binary (powers of 1,024)" : "SI decimal (powers of 1,000)";
+  return u.key.includes("i") && (u.key.endsWith("iB") || u.key.endsWith("iBps"))
+    ? "IEC binary (powers of 1,024)"
+    : "SI decimal (powers of 1,000)";
 }
 
 function cssPx(o: Options): [Record<string, Dec>, [Dec, Dec, Dec, Dec]] {
@@ -281,8 +337,20 @@ function cssPx(o: Options): [Record<string, Dec>, [Dec, Dec, Dec, Dec]] {
   const inch = new X(96);
   return [
     {
-      px: new X(1), pt: inch.div(72), pc: inch.div(6), in: inch, cm: inch.div("2.54"), mm: inch.div("25.4"), q: inch.div("101.6"),
-      em: parent, rem: root, pct: parent.div(100), vw: vw.div(100), vh: vh.div(100), vmin: X.min(vw, vh).div(100), vmax: X.max(vw, vh).div(100),
+      px: new X(1),
+      pt: inch.div(72),
+      pc: inch.div(6),
+      in: inch,
+      cm: inch.div("2.54"),
+      mm: inch.div("25.4"),
+      q: inch.div("101.6"),
+      em: parent,
+      rem: root,
+      pct: parent.div(100),
+      vw: vw.div(100),
+      vh: vh.div(100),
+      vmin: X.min(vw, vh).div(100),
+      vmax: X.max(vw, vh).div(100),
     },
     [root, parent, vw, vh],
   ];
@@ -312,7 +380,8 @@ const cssTypographyUnitConverter = engine((o) => {
     context: `rem = ${fmt(root)} px, em and % = ${fmt(parent)} px, viewport = ${fmt(vw)} × ${fmt(vh)} px`,
     note: "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.",
   };
-  if (optBool(o, "all_units", true)) data.allUnits = units(slug).map((u) => ({ unit: u.label, symbol: u.symbol, value: fmt(px.div(per[u.key]), sig) }));
+  if (optBool(o, "all_units", true))
+    data.allUnits = units(slug).map((u) => ({ unit: u.label, symbol: u.symbol, value: fmt(px.div(per[u.key]), sig) }));
   return data;
 });
 
@@ -327,18 +396,31 @@ const cssTypographyUnitConverter = engine((o) => {
 // ------------------------------------------------------------------------------------------------- paper
 
 // ------------------------------------------------------------------------------------------------- registry
-const storageExtra: Extra = (_v, f, t, base, _o, sig) => ({ fromStandard: standard(f), toStandard: standard(t), bits: fmt(base.mul(8), sig) });
+const storageExtra: Extra = (_v, f, t, base, _o, sig) => ({
+  fromStandard: standard(f),
+  toStandard: standard(t),
+  bits: fmt(base.mul(8), sig),
+});
 export const UNIT_ENGINES: Record<string, ReportEngine> = pickSlugs(
   {
     "length-distance-converter": lin("length-distance-converter"),
-    "weight-mass-converter": lin("weight-mass-converter", { Mass: "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems." }),
+    "weight-mass-converter": lin("weight-mass-converter", {
+      Mass: "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems.",
+    }),
     "temperature-converter": temperatureConverter,
     "area-converter": lin("area-converter"),
-    "volume-capacity-converter": lin("volume-capacity-converter", { Volume: "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled." }),
-    "speed-velocity-converter": lin("speed-velocity-converter", { Speed: "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude." }),
+    "volume-capacity-converter": lin("volume-capacity-converter", {
+      Volume: "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled.",
+    }),
+    "speed-velocity-converter": lin("speed-velocity-converter", {
+      Speed: "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude.",
+    }),
     "data-storage-converter": lin(
       "data-storage-converter",
-      { "Data size": "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB." },
+      {
+        "Data size":
+          "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB.",
+      },
       storageExtra,
     ),
     "css-typography-unit-converter": cssTypographyUnitConverter,

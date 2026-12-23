@@ -24,7 +24,13 @@ describe("SQL Formatter reads every common dialect", { timeout: 60000 }, () => {
     });
   }
   it("respects a chosen dialect and the new layout options", async () => {
-    const r = await run("sql-formatter", { input: "select a,b from t where x=1 and y=2", dialect: "postgresql", indentStyle: "tabularLeft", logicalOperatorNewline: "after", denseOperators: true });
+    const r = await run("sql-formatter", {
+      input: "select a,b from t where x=1 and y=2",
+      dialect: "postgresql",
+      indentStyle: "tabularLeft",
+      logicalOperatorNewline: "after",
+      denseOperators: true,
+    });
     expect(r.meta.dialect).toBe("postgresql");
     expect((await run("sql-formatter", { input: "select 1" })).meta.dialect).toBeUndefined();
     expect(r.text).toContain("x=1");

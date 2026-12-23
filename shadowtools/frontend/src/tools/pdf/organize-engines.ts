@@ -79,11 +79,7 @@ export async function splitPdf(
   return out;
 }
 
-export async function splitPdfByPageCount(
-  file: File,
-  pagesPerFile: number,
-  password?: string,
-): Promise<GeneratedPdfOutput[]> {
+export async function splitPdfByPageCount(file: File, pagesPerFile: number, password?: string): Promise<GeneratedPdfOutput[]> {
   const src = await loadPdfLibDocument(file, password);
   const total = src.getPageCount();
   const step = Math.max(1, Math.min(total, Math.floor(pagesPerFile) || 1));
@@ -114,11 +110,7 @@ export async function splitPdfIntoParts(file: File, parts: number, password?: st
   return splitPdfByPageCount(file, Math.ceil(total / n), password);
 }
 
-export async function splitPdfByFileSize(
-  file: File,
-  maxMb: number,
-  password?: string,
-): Promise<GeneratedPdfOutput[]> {
+export async function splitPdfByFileSize(file: File, maxMb: number, password?: string): Promise<GeneratedPdfOutput[]> {
   const src = await loadPdfLibDocument(file, password);
   const total = src.getPageCount();
   const limitBytes = Math.max(32 * 1024, Math.round((maxMb || 2) * 1024 * 1024));
@@ -156,11 +148,7 @@ async function saveIndices(src: PDFDocument, indices: number[]): Promise<Uint8Ar
   return next.save();
 }
 
-export async function deletePdfPages(
-  file: File,
-  pagesToDelete: string,
-  password?: string,
-): Promise<GeneratedPdfOutput> {
+export async function deletePdfPages(file: File, pagesToDelete: string, password?: string): Promise<GeneratedPdfOutput> {
   const src = await loadPdfLibDocument(file, password);
   const total = src.getPageCount();
   const toDelete = new Set(parsePageSelection(pagesToDelete, total));
@@ -172,22 +160,14 @@ export async function deletePdfPages(
   return { filename: `${stemOf(file.name)}_trimmed.pdf`, blob: pdfBlob(saved), pageCount: keep.length };
 }
 
-export async function extractPdfPages(
-  file: File,
-  pagesToKeep: string,
-  password?: string,
-): Promise<GeneratedPdfOutput> {
+export async function extractPdfPages(file: File, pagesToKeep: string, password?: string): Promise<GeneratedPdfOutput> {
   const src = await loadPdfLibDocument(file, password);
   const indices = parsePageSelection(pagesToKeep, src.getPageCount());
   const saved = await saveIndices(src, indices);
   return { filename: `${stemOf(file.name)}_extracted.pdf`, blob: pdfBlob(saved), pageCount: indices.length };
 }
 
-export async function rearrangePdfPages(
-  file: File,
-  orderSpec: string,
-  password?: string,
-): Promise<GeneratedPdfOutput> {
+export async function rearrangePdfPages(file: File, orderSpec: string, password?: string): Promise<GeneratedPdfOutput> {
   const src = await loadPdfLibDocument(file, password);
   const order = parseExplicitOrder(orderSpec, src.getPageCount());
   const saved = await saveIndices(src, order);
@@ -247,9 +227,7 @@ export async function resizePdfPages(
 
   for (const srcPage of pages) {
     const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape =
-      options.orientation === "landscape" ||
-      (options.orientation === "auto" && srcW > srcH);
+    const isLandscape = options.orientation === "landscape" || (options.orientation === "auto" && srcW > srcH);
     const targetW = isLandscape ? Math.max(baseW, baseH) : Math.min(baseW, baseH);
     const targetH = isLandscape ? Math.min(baseW, baseH) : Math.max(baseW, baseH);
 

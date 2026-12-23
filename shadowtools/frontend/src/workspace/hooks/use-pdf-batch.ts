@@ -52,7 +52,11 @@ function allDefaults(fields: PdfToolOptionField[]): Record<string, unknown> {
 }
 
 /** Extensions a tool accepts, from its accept string (".pdf,application/pdf" -> [".pdf"]). */
-export const acceptedExtensions = (accept: string) => accept.split(",").map((a) => a.trim().toLowerCase()).filter((a) => a.startsWith("."));
+export const acceptedExtensions = (accept: string) =>
+  accept
+    .split(",")
+    .map((a) => a.trim().toLowerCase())
+    .filter((a) => a.startsWith("."));
 
 export function usePdfBatch(slug: string) {
   const config: MigratedPdfToolConfig | undefined = MIGRATED_PDF_TOOLS[slug];
@@ -111,26 +115,56 @@ export function usePdfBatch(slug: string) {
 
   const patchItem = (id: string, patch: Partial<QueuedFile>) => setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, ...patch } : q)));
 
-  const inspectOne = useCallback(async (id: string, file: File, password?: string) => {
-    if (!isPdfInput) {
-      setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "ready", password } : q)));
-      return;
-    }
-    try {
-      const info = await inspectPdfSummary(file, password);
-      setQueue((prev) =>
-        prev.map((q) =>
-          q.id === id ? { ...q, status: "ready", pageCount: info.pageCount, dimensionsLabel: info.dimensionsLabel, password, error: undefined, unlocking: false, wrongPassword: false, unlocked: !!password } : q,
-        ),
-      );
-    } catch (err) {
-      if (err instanceof PdfPasswordRequiredError) {
-        setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "needsPassword", error: err.message, unlocking: false, wrongPassword: !!password } : q)));
-      } else {
-        setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "error", error: err instanceof Error ? err.message : tRef.current("workspace.couldNotRead"), unlocking: false } : q)));
+  const inspectOne = useCallback(
+    async (id: string, file: File, password?: string) => {
+      if (!isPdfInput) {
+        setQueue((prev) => prev.map((q) => (q.id === id ? { ...q, status: "ready", password } : q)));
+        return;
       }
-    }
-  }, [isPdfInput]);
+      try {
+        const info = await inspectPdfSummary(file, password);
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === id
+              ? {
+                  ...q,
+                  status: "ready",
+                  pageCount: info.pageCount,
+                  dimensionsLabel: info.dimensionsLabel,
+                  password,
+                  error: undefined,
+                  unlocking: false,
+                  wrongPassword: false,
+                  unlocked: !!password,
+                }
+              : q,
+          ),
+        );
+      } catch (err) {
+        if (err instanceof PdfPasswordRequiredError) {
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === id ? { ...q, status: "needsPassword", error: err.message, unlocking: false, wrongPassword: !!password } : q,
+            ),
+          );
+        } else {
+          setQueue((prev) =>
+            prev.map((q) =>
+              q.id === id
+                ? {
+                    ...q,
+                    status: "error",
+                    error: err instanceof Error ? err.message : tRef.current("workspace.couldNotRead"),
+                    unlocking: false,
+                  }
+                : q,
+            ),
+          );
+        }
+      }
+    },
+    [isPdfInput],
+  );
 
   /** Adds files (checks the type, the size and the limit, then reads each PDF for its page count). Returns once they are all read. */
   const addFiles = useCallback(
@@ -144,7 +178,8 @@ export function usePdfBatch(slug: string) {
       for (const f of incoming) {
         const okType = exts.length === 0 || exts.some((e) => f.name.toLowerCase().endsWith(e));
         if (!okType) skipped.push(tRef.current("workspace.notType", { name: f.name, types: exts.join(" / ") }));
-        else if (f.size > MAX_PDF_FILE_MB * 1024 * 1024) skipped.push(tRef.current("workspace.tooLarge", { name: f.name, mb: MAX_PDF_FILE_MB }));
+        else if (f.size > MAX_PDF_FILE_MB * 1024 * 1024)
+          skipped.push(tRef.current("workspace.tooLarge", { name: f.name, mb: MAX_PDF_FILE_MB }));
         else good.push(f);
       }
       // A one-file tool replaces its file; a multi-file tool appends until the limit.
@@ -259,7 +294,8 @@ export function usePdfBatch(slug: string) {
     setZipping(true);
     try {
       const entries = results.flatMap((res): { name: string; data: Blob }[] => {
-        if (res.kind === "images") return res.images.map((im) => ({ name: `${res.sourceName.replace(/\.[^.]+$/, "")}/${im.filename}`, data: im.blob }));
+        if (res.kind === "images")
+          return res.images.map((im) => ({ name: `${res.sourceName.replace(/\.[^.]+$/, "")}/${im.filename}`, data: im.blob }));
         if (res.kind === "tables") return [];
         return [{ name: res.outputName, data: res.blob }];
       });

@@ -6,7 +6,11 @@ import type { ClientTool } from "@/tools/types";
 
 /** Loads a tool's browser engine (code-split per tool). */
 export function useClientEngine(engineCode: string): { engine: ClientTool | null; error: string | null } {
-  const [state, setState] = useState<{ code: string; engine: ClientTool | null; error: string | null }>({ code: engineCode, engine: null, error: null });
+  const [state, setState] = useState<{ code: string; engine: ClientTool | null; error: string | null }>({
+    code: engineCode,
+    engine: null,
+    error: null,
+  });
   useEffect(() => {
     let cancelled = false;
     loadClientTool(engineCode)

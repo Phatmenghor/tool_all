@@ -3,20 +3,61 @@ import { fireEvent, render, screen } from "@testing-library/react";
 
 const state = vi.hoisted(() => {
   const day = (i: number) => `2026-12-${String(i + 1).padStart(2, "0")}`;
-  const item = (rank: number, slug: string, name: string, views: number, prev: number, g: number | null) => ({ rank, slug, name, catalogSlug: "pdf-tools", views, previousViews: prev, growthPercent: g });
+  const item = (rank: number, slug: string, name: string, views: number, prev: number, g: number | null) => ({
+    rank,
+    slug,
+    name,
+    catalogSlug: "pdf-tools",
+    views,
+    previousViews: prev,
+    growthPercent: g,
+  });
   return {
     toolUsage: {
-      days: 30, includeTest: false, isStatsLoading: false, statsError: null,
+      days: 30,
+      includeTest: false,
+      isStatsLoading: false,
+      statsError: null,
       stats: {
-        days: 30, includeTest: false, totalViews: 1234, viewsToday: 12, views7d: 88, views30d: 400, viewsInWindow: 400, registeredViews: 300, guestViews: 100,
-        uniqueUsers: 20, uniqueGuests: 55, testRecords: 7,
+        days: 30,
+        includeTest: false,
+        totalViews: 1234,
+        viewsToday: 12,
+        views7d: 88,
+        views30d: 400,
+        viewsInWindow: 400,
+        registeredViews: 300,
+        guestViews: 100,
+        uniqueUsers: 20,
+        uniqueGuests: 55,
+        testRecords: 7,
         daily: Array.from({ length: 30 }, (_, i) => ({ date: day(i), registered: i % 5, guest: i % 3, total: (i % 5) + (i % 3) })),
         popular: [item(1, "merge-pdf", "Merge PDF", 90, 40, 125), item(2, "json-formatter", "JSON Formatter", 50, 50, 0)],
         trending: [item(1, "compress-pdf", "Compress PDF", 30, 10, 200), item(2, "new-tool", "New Tool", 5, 0, null)],
         catalogs: [{ catalogSlug: "pdf-tools", views: 200 }],
         recent: [
-          { id: "r1", toolName: "Merge PDF", toolSlug: "merge-pdf", guest: true, guestKey: "abc1234567", userEmail: null, userName: null, test: false, occurredAt: "2026-12-22T09:30:00" },
-          { id: "r2", toolName: "Test Tool", toolSlug: "t", guest: false, guestKey: null, userEmail: "ann@example.com", userName: "Ann", test: true, occurredAt: "2026-12-22T09:31:00" },
+          {
+            id: "r1",
+            toolName: "Merge PDF",
+            toolSlug: "merge-pdf",
+            guest: true,
+            guestKey: "abc1234567",
+            userEmail: null,
+            userName: null,
+            test: false,
+            occurredAt: "2026-12-22T09:30:00",
+          },
+          {
+            id: "r2",
+            toolName: "Test Tool",
+            toolSlug: "t",
+            guest: false,
+            guestKey: null,
+            userEmail: "ann@example.com",
+            userName: "Ann",
+            test: true,
+            occurredAt: "2026-12-22T09:31:00",
+          },
         ],
       },
     },
@@ -25,7 +66,9 @@ const state = vi.hoisted(() => {
 
 const dispatch = vi.hoisted(() => vi.fn((a: unknown) => a));
 vi.mock("@/redux/store", () => ({ useAppDispatch: () => dispatch, useAppSelector: (sel: (s: unknown) => unknown) => sel(state) }));
-vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", () => ({ fetchToolUsageStatsService: (b: unknown) => ({ type: "stats", b }) }));
+vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", () => ({
+  fetchToolUsageStatsService: (b: unknown) => ({ type: "stats", b }),
+}));
 
 import { ToolUsageDashboard } from "@/components/admin/tool-usage-dashboard";
 

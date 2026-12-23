@@ -43,7 +43,11 @@ export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspace
 
 export function WorkspaceSkeleton() {
   return (
-    <div className="h-[calc(100dvh-5rem)] min-h-[520px] overflow-hidden rounded-2xl border border-border/80 bg-card" aria-busy="true" data-testid="workspace-skeleton">
+    <div
+      className="h-[calc(100dvh-5rem)] min-h-[520px] overflow-hidden rounded-2xl border border-border/80 bg-card"
+      aria-busy="true"
+      data-testid="workspace-skeleton"
+    >
       <AppSkeleton className="h-10 w-full rounded-none" />
       <div className="grid h-full grid-cols-1 md:grid-cols-2">
         <AppSkeleton className="m-3 h-[70%] rounded-xl" />
@@ -75,7 +79,12 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   const ws = definition.workspace;
   const examples = useMemo(() => {
     const db = (ws?.examples ?? []).filter((e) => e && e.text);
-    if (db.length > 0) return db.map((e) => ({ label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label, text: e.text, options: e.options as Record<string, unknown> | undefined }));
+    if (db.length > 0)
+      return db.map((e) => ({
+        label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label,
+        text: e.text,
+        options: e.options as Record<string, unknown> | undefined,
+      }));
     return (engine.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
   }, [ws, kh, engine]);
 

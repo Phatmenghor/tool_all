@@ -19,7 +19,9 @@ declare module "@tiptap/core" {
 export const RtSpan = Mark.create({
   name: "rtSpan",
   addAttributes() {
-    return { class: { default: null, parseHTML: (el) => el.getAttribute("class"), renderHTML: (a) => (a.class ? { class: a.class } : {}) } };
+    return {
+      class: { default: null, parseHTML: (el) => el.getAttribute("class"), renderHTML: (a) => (a.class ? { class: a.class } : {}) },
+    };
   },
   parseHTML() {
     return [{ tag: "span[class]", getAttrs: (el) => (/\brt-(text|size|font)-/.test((el as HTMLElement).className) ? null : false) }];

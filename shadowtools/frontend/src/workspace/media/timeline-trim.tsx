@@ -73,7 +73,21 @@ function useWidth(ref: React.RefObject<HTMLElement | null>) {
   return w;
 }
 
-export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, thumbs = [], gain = 1, fade, disabled, video, className }: Props) {
+export function TimelineTrim({
+  t,
+  duration,
+  now,
+  onSeek,
+  range,
+  onRange,
+  wave,
+  thumbs = [],
+  gain = 1,
+  fade,
+  disabled,
+  video,
+  className,
+}: Props) {
   const track = useRef<HTMLDivElement>(null);
   const width = useWidth(track);
   const dur = duration > 0 ? duration : 0;
@@ -126,7 +140,9 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
     if (disabled || !r || !latest.current.onRange || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
     e.preventDefault();
     const step = (e.shiftKey ? 1 : 0.1) * (e.key === "ArrowLeft" ? -1 : 1);
-    latest.current.onRange(...(mode === "start" ? dragStart(r.start + step, r.end, r) : dragEnd(r.end + step, r.start, latest.current.dur, r)));
+    latest.current.onRange(
+      ...(mode === "start" ? dragStart(r.start + step, r.end, r) : dragEnd(r.end + step, r.start, latest.current.dur, r)),
+    );
   };
 
   const ticks = useMemo(() => {
@@ -159,7 +175,11 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
         onPointerMove={move}
         onPointerUp={finish}
         onPointerCancel={finish}
-        className={cn("relative w-full touch-none overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-zinc-800", laneH, !disabled && "cursor-pointer")}
+        className={cn(
+          "relative w-full touch-none overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-zinc-800",
+          laneH,
+          !disabled && "cursor-pointer",
+        )}
         data-testid="timeline-track"
       >
         {showThumbs && (
@@ -171,7 +191,10 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
         )}
         {wave.status === "loading" && (
           <div className="pointer-events-none absolute inset-0 grid place-items-center text-xs text-zinc-400">
-            <span className="inline-flex items-center gap-1.5"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />{t("readingSound")}</span>
+            <span className="inline-flex items-center gap-1.5">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
+              {t("readingSound")}
+            </span>
           </div>
         )}
         {ready && (
@@ -182,18 +205,36 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
             </div>
           </div>
         )}
-        {!ready && wave.status !== "loading" && !showThumbs && <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-zinc-700" />}
+        {!ready && wave.status !== "loading" && !showThumbs && (
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-zinc-700" />
+        )}
 
         {range && dur > 0 && (
           <>
             <div className="pointer-events-none absolute inset-y-0 left-0 bg-black/60" style={{ width: `${pct(from)}%` }} />
             <div className="pointer-events-none absolute inset-y-0 right-0 bg-black/60" style={{ width: `${100 - pct(to)}%` }} />
-            <div className="pointer-events-none absolute inset-y-0 border-y-2 border-violet-400" style={{ left: `${pct(from)}%`, width: `${Math.max(0.4, pct(to) - pct(from))}%` }} data-testid="timeline-region" />
+            <div
+              className="pointer-events-none absolute inset-y-0 border-y-2 border-violet-400"
+              style={{ left: `${pct(from)}%`, width: `${Math.max(0.4, pct(to) - pct(from))}%` }}
+              data-testid="timeline-region"
+            />
             {fade && fade.inSec > 0 && (
-              <div className="pointer-events-none absolute inset-y-0 bg-black/50" style={{ left: `${pct(from)}%`, width: `${pct(from + fade.inSec) - pct(from)}%`, clipPath: "polygon(0 0, 100% 0, 0 100%)" }} data-testid="fade-in-shape" />
+              <div
+                className="pointer-events-none absolute inset-y-0 bg-black/50"
+                style={{ left: `${pct(from)}%`, width: `${pct(from + fade.inSec) - pct(from)}%`, clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
+                data-testid="fade-in-shape"
+              />
             )}
             {fade && fade.outSec > 0 && (
-              <div className="pointer-events-none absolute inset-y-0 bg-black/50" style={{ left: `${pct(to - fade.outSec)}%`, width: `${pct(to) - pct(to - fade.outSec)}%`, clipPath: "polygon(0 0, 100% 0, 100% 100%)" }} data-testid="fade-out-shape" />
+              <div
+                className="pointer-events-none absolute inset-y-0 bg-black/50"
+                style={{
+                  left: `${pct(to - fade.outSec)}%`,
+                  width: `${pct(to) - pct(to - fade.outSec)}%`,
+                  clipPath: "polygon(0 0, 100% 0, 100% 100%)",
+                }}
+                data-testid="fade-out-shape"
+              />
             )}
             <div
               role="presentation"
@@ -202,7 +243,10 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
               onPointerMove={move}
               onPointerUp={finish}
               onPointerCancel={finish}
-              className={cn("absolute top-0 z-10 flex h-3.5 items-center justify-center rounded-b-md bg-violet-500/90", !disabled && (active === "move" ? "cursor-grabbing" : "cursor-grab"))}
+              className={cn(
+                "absolute top-0 z-10 flex h-3.5 items-center justify-center rounded-b-md bg-violet-500/90",
+                !disabled && (active === "move" ? "cursor-grabbing" : "cursor-grab"),
+              )}
               style={{ left: `calc(${pct(from)}% + 10px)`, width: `max(8px, calc(${pct(to) - pct(from)}% - 20px))` }}
               data-testid="timeline-move"
             >
@@ -223,25 +267,55 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
                 onPointerUp={finish}
                 onPointerCancel={finish}
                 onKeyDown={key(mode)}
-                className={cn("group absolute inset-y-0 z-20 flex w-5 items-center outline-none", mode === "start" ? "justify-start" : "justify-end", !disabled && "cursor-ew-resize")}
+                className={cn(
+                  "group absolute inset-y-0 z-20 flex w-5 items-center outline-none",
+                  mode === "start" ? "justify-start" : "justify-end",
+                  !disabled && "cursor-ew-resize",
+                )}
                 style={{ left: `calc(${pct(mode === "start" ? from : to)}% - ${mode === "start" ? 0 : 20}px)` }}
                 data-testid={`timeline-handle-${mode}`}
               >
-                <span className={cn("flex h-full w-3 items-center justify-center bg-violet-400 transition group-focus-visible:ring-2 group-focus-visible:ring-white", mode === "start" ? "rounded-l-md" : "rounded-r-md", active === mode && "bg-violet-300")}>
+                <span
+                  className={cn(
+                    "flex h-full w-3 items-center justify-center bg-violet-400 transition group-focus-visible:ring-2 group-focus-visible:ring-white",
+                    mode === "start" ? "rounded-l-md" : "rounded-r-md",
+                    active === mode && "bg-violet-300",
+                  )}
+                >
                   <span className="h-5 w-0.5 rounded bg-zinc-900/70" />
                 </span>
               </div>
             ))}
             {fade && (
               <>
-                <FadeKnob label={t("fadeIn")} x={pct(from + fade.inSec)} onDown={begin("fin")} onMove={move} onUp={finish} disabled={disabled} testId="fade-in-handle" />
-                <FadeKnob label={t("fadeOut")} x={pct(to - fade.outSec)} onDown={begin("fout")} onMove={move} onUp={finish} disabled={disabled} testId="fade-out-handle" />
+                <FadeKnob
+                  label={t("fadeIn")}
+                  x={pct(from + fade.inSec)}
+                  onDown={begin("fin")}
+                  onMove={move}
+                  onUp={finish}
+                  disabled={disabled}
+                  testId="fade-in-handle"
+                />
+                <FadeKnob
+                  label={t("fadeOut")}
+                  x={pct(to - fade.outSec)}
+                  onDown={begin("fout")}
+                  onMove={move}
+                  onUp={finish}
+                  disabled={disabled}
+                  testId="fade-out-handle"
+                />
               </>
             )}
           </>
         )}
         {dur > 0 && (
-          <div className="pointer-events-none absolute inset-y-0 z-30 w-0.5 bg-white shadow-[0_0_4px_rgba(0,0,0,0.8)]" style={{ left: `${pct(now)}%` }} data-testid="timeline-playhead">
+          <div
+            className="pointer-events-none absolute inset-y-0 z-30 w-0.5 bg-white shadow-[0_0_4px_rgba(0,0,0,0.8)]"
+            style={{ left: `${pct(now)}%` }}
+            data-testid="timeline-playhead"
+          >
             <span className="absolute -top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-white" />
           </div>
         )}
@@ -250,7 +324,23 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
   );
 }
 
-function FadeKnob({ label, x, onDown, onMove, onUp, disabled, testId }: { label: string; x: number; onDown: (e: React.PointerEvent) => void; onMove: (e: React.PointerEvent) => void; onUp: () => void; disabled?: boolean; testId: string }) {
+function FadeKnob({
+  label,
+  x,
+  onDown,
+  onMove,
+  onUp,
+  disabled,
+  testId,
+}: {
+  label: string;
+  x: number;
+  onDown: (e: React.PointerEvent) => void;
+  onMove: (e: React.PointerEvent) => void;
+  onUp: () => void;
+  disabled?: boolean;
+  testId: string;
+}) {
   return (
     <div
       role="presentation"

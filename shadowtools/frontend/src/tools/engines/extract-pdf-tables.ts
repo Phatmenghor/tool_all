@@ -81,12 +81,7 @@ const stemOf = (name: string) => name.replace(/\.pdf$/i, "").trim() || "document
 function isPasswordError(err: unknown): boolean {
   if (!err || typeof err !== "object") return false;
   const e = err as { name?: string; message?: string; code?: number };
-  return (
-    e.name === "PasswordException" ||
-    e.code === 1 ||
-    e.code === 2 ||
-    /password|encrypted/i.test(e.message ?? "")
-  );
+  return e.name === "PasswordException" || e.code === 1 || e.code === 2 || /password|encrypted/i.test(e.message ?? "");
 }
 
 /**
@@ -191,9 +186,7 @@ function clusterValues(vals: number[], tol = 3.0): number[] {
 
 function normalizeGridRows(rows: string[][], trimMode: TableTrimMode): string[][] {
   if (rows.length === 0) return [];
-  const mapped = rows.map((r) =>
-    r.map((cell) => (trimMode === "clean" ? cell.replace(/\s+/g, " ").trim() : cell.trim())),
-  );
+  const mapped = rows.map((r) => r.map((cell) => (trimMode === "clean" ? cell.replace(/\s+/g, " ").trim() : cell.trim())));
   if (trimMode === "raw") return mapped;
 
   const nonEmptyRows = mapped.filter((r) => r.some((c) => c.length > 0));
@@ -464,8 +457,14 @@ function extractLatticeTables(
       }
     }
 
-    const xs = clusterValues(boxVs.map((v) => v.x), 3.0);
-    const ys = clusterValues(boxHs.map((h) => h.y), 3.0);
+    const xs = clusterValues(
+      boxVs.map((v) => v.x),
+      3.0,
+    );
+    const ys = clusterValues(
+      boxHs.map((h) => h.y),
+      3.0,
+    );
     if (xs.length >= 3 && ys.length >= 3) {
       boxes.push({
         x0: xs[0],
@@ -483,15 +482,19 @@ function extractLatticeTables(
   const rowsList: string[][][] = [];
 
   for (const box of boxes) {
-    const xs = clusterValues(box.vs.map((v) => v.x), 3.0);
-    const ys = clusterValues(box.hs.map((h) => h.y), 3.0);
+    const xs = clusterValues(
+      box.vs.map((v) => v.x),
+      3.0,
+    );
+    const ys = clusterValues(
+      box.hs.map((h) => h.y),
+      3.0,
+    );
     if (xs.length < 3 || ys.length < 3) continue;
 
     const rowCount = ys.length - 1;
     const colCount = xs.length - 1;
-    const grid: TextToken[][][] = Array.from({ length: rowCount }, () =>
-      Array.from({ length: colCount }, () => []),
-    );
+    const grid: TextToken[][][] = Array.from({ length: rowCount }, () => Array.from({ length: colCount }, () => []));
 
     for (const tok of tokens) {
       if (tok.cx < box.x0 - 2 || tok.cx > box.x1 + 2 || tok.cy < box.y0 - 2 || tok.cy > box.y1 + 2) {
@@ -519,9 +522,7 @@ function extractLatticeTables(
 
     const rawRows = grid.map((rowCells) =>
       rowCells.map((cellTokens) => {
-        const ordered = [...cellTokens].sort((a, b) =>
-          Math.abs(a.top - b.top) > a.fontSize * 0.5 ? a.top - b.top : a.x0 - b.x0,
-        );
+        const ordered = [...cellTokens].sort((a, b) => (Math.abs(a.top - b.top) > a.fontSize * 0.5 ? a.top - b.top : a.x0 - b.x0));
         return ordered.map((t) => t.text).join(" ");
       }),
     );
@@ -535,11 +536,7 @@ function extractLatticeTables(
   return { rowsList, consumed };
 }
 
-function extractStreamTables(
-  tokens: TextToken[],
-  consumed: Set<TextToken>,
-  trimMode: TableTrimMode,
-): string[][][] {
+function extractStreamTables(tokens: TextToken[], consumed: Set<TextToken>, trimMode: TableTrimMode): string[][][] {
   const remaining = tokens.filter((t) => !consumed.has(t));
   if (remaining.length < 4) return [];
 
@@ -654,9 +651,7 @@ export async function extractTablesFromPdf(
     const targetPages = parsePageRange(options.pages, totalPages);
     if (targetPages.length === 0) {
       throw new Error(
-        options.pages.trim()
-          ? `No valid page numbers matched "${options.pages}" (PDF has ${totalPages} pages).`
-          : "This PDF has no pages.",
+        options.pages.trim() ? `No valid page numbers matched "${options.pages}" (PDF has ${totalPages} pages).` : "This PDF has no pages.",
       );
     }
 
@@ -682,7 +677,7 @@ export async function extractTablesFromPdf(
         for (const tok of lattice.consumed) consumed.add(tok);
       }
 
-      if (options.detectionMode === "stream" || (options.detectionMode === "auto")) {
+      if (options.detectionMode === "stream" || options.detectionMode === "auto") {
         const streamRows = extractStreamTables(tokens, consumed, options.trimMode);
         for (const rows of streamRows) {
           extracted.push({
@@ -725,7 +720,10 @@ export function tableToCsv(rows: string[][]): string {
 
 /** Every table of one PDF in a single CSV: tables one after another, a blank line between them. */
 export function tablesToCombinedCsv(tables: Pick<ExtractedPdfTable, "rows">[]): string {
-  return tables.map((t) => tableToCsv(t.rows)).filter((csv) => csv.length > 0).join("\r\n\r\n");
+  return tables
+    .map((t) => tableToCsv(t.rows))
+    .filter((csv) => csv.length > 0)
+    .join("\r\n\r\n");
 }
 
 export function tableToTsv(rows: string[][]): string {
@@ -736,7 +734,11 @@ export function tableToMarkdown(rows: string[][]): string {
   if (rows.length === 0) return "";
   const colCount = Math.max(...rows.map((r) => r.length));
   const normalizeRow = (r: string[]) =>
-    Array.from({ length: colCount }, (_, c) => String(r[c] ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " "));
+    Array.from({ length: colCount }, (_, c) =>
+      String(r[c] ?? "")
+        .replace(/\|/g, "\\|")
+        .replace(/\r?\n/g, " "),
+    );
   const head = normalizeRow(rows[0]);
   const sep = Array.from({ length: colCount }, () => "---");
   const body = rows.slice(1).map(normalizeRow);
@@ -846,9 +848,7 @@ export const extractPdfTablesTool: ClientTool = {
         ? options.detectionMode
         : "auto") as TableDetectionMode,
       trimMode: (options.trimMode === "raw" ? "raw" : "clean") as TableTrimMode,
-      exportFormat: (["both", "csv", "json"].includes(String(options.exportFormat))
-        ? options.exportFormat
-        : "both") as TableExportFormat,
+      exportFormat: (["both", "csv", "json"].includes(String(options.exportFormat)) ? options.exportFormat : "both") as TableExportFormat,
     };
 
     const results: ProcessedTablePdfItem[] = [];

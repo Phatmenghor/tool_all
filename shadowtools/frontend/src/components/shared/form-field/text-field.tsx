@@ -35,7 +35,7 @@ export function TextField<T extends FieldValues = FieldValues>({
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
-        {label} {required && <span className="text-destructive ml-1">*</span>}
+        {label} {required && <span className="ml-1 text-destructive">*</span>}
       </Label>
       <Controller
         control={control}
@@ -49,9 +49,7 @@ export function TextField<T extends FieldValues = FieldValues>({
             placeholder={resolvedPlaceholder}
             disabled={disabled}
             autoComplete={autoComplete}
-            className={`transition-colors ${disabled ? "bg-muted/50" : ""} ${
-              error ? "border-destructive focus:border-destructive" : ""
-            }`}
+            className={`transition-colors ${disabled ? "bg-muted/50" : ""} ${error ? "border-destructive focus:border-destructive" : ""}`}
           />
         )}
       />

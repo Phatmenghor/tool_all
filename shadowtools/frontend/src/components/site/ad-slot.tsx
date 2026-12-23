@@ -16,16 +16,16 @@ export interface AdSlotProps {
  */
 export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
   const path = usePathname();
-  if (path?.startsWith("/free-api") && (placement === "header" || ["/free-api/playground", "/free-api/my-keys", "/free-api/dashboard"].includes(path))) return null;
+  if (
+    path?.startsWith("/free-api") &&
+    (placement === "header" || ["/free-api/playground", "/free-api/my-keys", "/free-api/dashboard"].includes(path))
+  )
+    return null;
   const trimmed = slotId?.trim();
   if (!enabled || !trimmed) return null;
 
   const sizeClass =
-    placement === "header"
-      ? "min-h-[90px] w-full"
-      : placement === "sidebar"
-        ? "min-h-[250px] w-full"
-        : "min-h-[100px] w-full";
+    placement === "header" ? "min-h-[90px] w-full" : placement === "sidebar" ? "min-h-[250px] w-full" : "min-h-[100px] w-full";
 
   return (
     <aside

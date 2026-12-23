@@ -51,7 +51,11 @@ describe("Office converters in the browser", () => {
 
   it("joins wrapped lines into paragraphs and keeps headings apart", () => {
     const r = joinLines(["Heading", "This is a sentence that", "continues here.", "Next one."], new Set(["Heading"]));
-    expect(r).toEqual([{ text: "Heading", heading: true }, { text: "This is a sentence that continues here.", heading: false }, { text: "Next one.", heading: false }]);
+    expect(r).toEqual([
+      { text: "Heading", heading: true },
+      { text: "This is a sentence that continues here.", heading: false },
+      { text: "Next one.", heading: false },
+    ]);
   });
 
   it("rejects files of the wrong type", async () => {

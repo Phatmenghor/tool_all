@@ -19,5 +19,8 @@ declare module "jpeg-js" {
     data: Uint8Array;
   }
   export function decode(jpegData: ArrayBuffer | Uint8Array, opts?: { useTArray?: boolean; formatAsRGBA?: boolean }): JpegData;
-  export function encode(imgData: { data: Uint8Array; width: number; height: number }, quality?: number): { data: Uint8Array; width: number; height: number };
+  export function encode(
+    imgData: { data: Uint8Array; width: number; height: number },
+    quality?: number,
+  ): { data: Uint8Array; width: number; height: number };
 }

@@ -16,10 +16,21 @@ export function SegmentedBar({ segments, emptyText = "Nothing yet" }: { segments
       {total === 0 ? (
         <div className="flex h-3 items-center justify-center rounded-full bg-muted" />
       ) : (
-        <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={segments.map((s) => `${s.label} ${s.value}`).join(", ")}>
-          {segments.filter((s) => s.value > 0).map((s) => (
-            <div key={s.key} className="h-full first:rounded-l-full last:rounded-r-full" style={{ width: `${(s.value / total) * 100}%`, background: s.color }} title={`${s.label}: ${s.value}`} />
-          ))}
+        <div
+          className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full"
+          role="img"
+          aria-label={segments.map((s) => `${s.label} ${s.value}`).join(", ")}
+        >
+          {segments
+            .filter((s) => s.value > 0)
+            .map((s) => (
+              <div
+                key={s.key}
+                className="h-full first:rounded-l-full last:rounded-r-full"
+                style={{ width: `${(s.value / total) * 100}%`, background: s.color }}
+                title={`${s.label}: ${s.value}`}
+              />
+            ))}
         </div>
       )}
       {total === 0 && <p className="text-center text-xs text-muted-foreground">{emptyText}</p>}

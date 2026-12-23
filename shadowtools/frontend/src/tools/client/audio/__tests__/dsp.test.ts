@@ -1,9 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { changeSpeed, denoise, fade, frames, gain, highpass, join, limit, loudnessLufs, lowpass, normalizePeak, peakOf, resamplePcm, seconds, slice, withChannels, type Pcm } from "../dsp";
+import {
+  changeSpeed,
+  denoise,
+  fade,
+  frames,
+  gain,
+  highpass,
+  join,
+  limit,
+  loudnessLufs,
+  lowpass,
+  normalizePeak,
+  peakOf,
+  resamplePcm,
+  seconds,
+  slice,
+  withChannels,
+  type Pcm,
+} from "../dsp";
 
 const RATE = 48000;
-const tone = (hz: number, s: number, amp = 0.5, rate = RATE): Pcm => ({ rate, ch: [Float32Array.from({ length: Math.round(rate * s) }, (_, i) => amp * Math.sin((2 * Math.PI * hz * i) / rate))] });
-const rms = (c: Float32Array, a = 0, b = c.length) => { let s = 0; for (let i = a; i < b; i++) s += c[i] * c[i]; return Math.sqrt(s / (b - a)); };
+const tone = (hz: number, s: number, amp = 0.5, rate = RATE): Pcm => ({
+  rate,
+  ch: [Float32Array.from({ length: Math.round(rate * s) }, (_, i) => amp * Math.sin((2 * Math.PI * hz * i) / rate))],
+});
+const rms = (c: Float32Array, a = 0, b = c.length) => {
+  let s = 0;
+  for (let i = a; i < b; i++) s += c[i] * c[i];
+  return Math.sqrt(s / (b - a));
+};
 const dbfs = (x: number) => 20 * Math.log10(x);
 
 describe("audio dsp", () => {
@@ -49,7 +74,10 @@ describe("audio dsp", () => {
   it("reduces steady hiss between sounds and keeps the sound", async () => {
     const n = RATE * 4;
     let seed = 7;
-    const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 - 0.5; };
+    const rnd = () => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647 - 0.5;
+    };
     // a tone that is on for the first half of every second, over constant hiss
     const base = Float32Array.from({ length: n }, (_, i) => ((i / RATE) % 1 < 0.5 ? 0.4 * Math.sin((2 * Math.PI * 500 * i) / RATE) : 0));
     const noisy = { rate: RATE, ch: [Float32Array.from(base, (v) => v + rnd() * 0.12)] };
@@ -65,7 +93,11 @@ describe("audio dsp", () => {
     expect(Math.abs(seconds(keep) - 2)).toBeLessThan(0.06);
     const change = changeSpeed(p, 2, false);
     expect(seconds(change)).toBeCloseTo(1.5, 2);
-    const zc = (c: Float32Array) => { let n = 0; for (let i = 1; i < c.length; i++) if (c[i - 1] < 0 && c[i] >= 0) n++; return n / (c.length / RATE); };
+    const zc = (c: Float32Array) => {
+      let n = 0;
+      for (let i = 1; i < c.length; i++) if (c[i - 1] < 0 && c[i] >= 0) n++;
+      return n / (c.length / RATE);
+    };
     expect(zc(keep.ch[0])).toBeGreaterThan(420);
     expect(zc(keep.ch[0])).toBeLessThan(460);
     expect(zc(change.ch[0])).toBeGreaterThan(860);

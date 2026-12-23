@@ -70,7 +70,11 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
   }, [sheet]);
 
   if (!sheet) {
-    return <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">This workbook has no sheets.</p>;
+    return (
+      <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+        This workbook has no sheets.
+      </p>
+    );
   }
   // like Excel, the empty grid continues past the data (display only)
   const cols = Math.max(sheet.colWidths.length, MIN_COLS);
@@ -79,81 +83,94 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
   const selected = sheet.rows[sel.r]?.[sel.c] ?? "";
 
   return (
-    <div className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#d4d4d4] bg-white text-[#1f1f1f]" data-testid="preview-sheets">
+    <div
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#d4d4d4] bg-white text-[#1f1f1f]"
+      data-testid="preview-sheets"
+    >
       {/* name box + value bar, as above Excel's grid */}
       <div className="flex items-center gap-2 border-b border-[#d4d4d4] bg-[#f8f8f8] px-2 py-1.5 text-xs">
-        <span className="w-14 shrink-0 rounded border border-[#d4d4d4] bg-white px-1.5 py-0.5 text-center font-medium tabular-nums" data-testid="name-box">
+        <span
+          className="w-14 shrink-0 rounded border border-[#d4d4d4] bg-white px-1.5 py-0.5 text-center font-medium tabular-nums"
+          data-testid="name-box"
+        >
           {columnLetter(sel.c)}
           {sel.r + 1}
         </span>
-        <span className="text-[#7a7a7a] italic">fx</span>
-        <span className="min-w-0 flex-1 truncate rounded border border-[#d4d4d4] bg-white px-2 py-0.5" title={selected} data-testid="value-bar">
+        <span className="italic text-[#7a7a7a]">fx</span>
+        <span
+          className="min-w-0 flex-1 truncate rounded border border-[#d4d4d4] bg-white px-2 py-0.5"
+          title={selected}
+          data-testid="value-bar"
+        >
           {selected}
         </span>
       </div>
 
       <div className="min-h-0 flex-1 overflow-auto">
-          <table className="border-separate border-spacing-0 text-[13px] leading-5" style={{ tableLayout: "fixed", width: 44 + widths.reduce((a, b) => a + b, 0) }}>
-            <colgroup>
-              <col style={{ width: 44 }} />
-              {widths.map((w, c) => (
-                <col key={c} style={{ width: w }} />
+        <table
+          className="border-separate border-spacing-0 text-[13px] leading-5"
+          style={{ tableLayout: "fixed", width: 44 + widths.reduce((a, b) => a + b, 0) }}
+        >
+          <colgroup>
+            <col style={{ width: 44 }} />
+            {widths.map((w, c) => (
+              <col key={c} style={{ width: w }} />
+            ))}
+          </colgroup>
+          <thead>
+            <tr>
+              <th className="sticky left-0 top-0 z-30 border-b border-r border-[#c8c8c8] bg-[#efefef]" />
+              {Array.from({ length: cols }, (_, c) => (
+                <th
+                  key={c}
+                  className={cn(
+                    "sticky top-0 z-20 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 py-0.5 text-center text-xs font-normal text-[#555]",
+                    c === sel.c && "bg-[#d3e3d9] font-semibold text-[#185c37]",
+                  )}
+                >
+                  {columnLetter(c)}
+                </th>
               ))}
-            </colgroup>
-            <thead>
-              <tr>
-                <th className="sticky left-0 top-0 z-30 border-b border-r border-[#c8c8c8] bg-[#efefef]" />
-                {Array.from({ length: cols }, (_, c) => (
-                  <th
-                    key={c}
-                    className={cn(
-                      "sticky top-0 z-20 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 py-0.5 text-center text-xs font-normal text-[#555]",
-                      c === sel.c && "bg-[#d3e3d9] font-semibold text-[#185c37]",
-                    )}
-                  >
-                    {columnLetter(c)}
-                  </th>
-                ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: rowCount }, (_, r) => sheet.cells[r] ?? []).map((row, r) => (
+              <tr key={r} className="h-[22px]">
+                <th
+                  className={cn(
+                    "sticky left-0 z-10 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 text-center text-xs font-normal tabular-nums text-[#555]",
+                    r === sel.r && "bg-[#d3e3d9] font-semibold text-[#185c37]",
+                  )}
+                >
+                  {r + 1}
+                </th>
+                {Array.from({ length: cols }, (_, c) => {
+                  const key = `${r}:${c}`;
+                  if (hidden.has(key)) return null;
+                  const span = spans.get(key);
+                  const cell = row[c];
+                  const isSel = sel.r === r && sel.c === c;
+                  return (
+                    <td
+                      key={c}
+                      rowSpan={span?.rowSpan}
+                      colSpan={span?.colSpan}
+                      onClick={() => setSel({ r, c })}
+                      title={cell?.text || undefined}
+                      className={cn(
+                        "cursor-cell overflow-hidden text-ellipsis border-b border-r border-[#e1e1e1] px-1.5 py-0 align-bottom",
+                        isSel && "outline outline-2 -outline-offset-1 outline-[#107c41]",
+                      )}
+                      style={cellStyle(cell)}
+                    >
+                      {cell?.text}
+                    </td>
+                  );
+                })}
               </tr>
-            </thead>
-            <tbody>
-              {Array.from({ length: rowCount }, (_, r) => sheet.cells[r] ?? []).map((row, r) => (
-                <tr key={r} className="h-[22px]">
-                  <th
-                    className={cn(
-                      "sticky left-0 z-10 border-b border-r border-[#c8c8c8] bg-[#efefef] px-1 text-center text-xs font-normal tabular-nums text-[#555]",
-                      r === sel.r && "bg-[#d3e3d9] font-semibold text-[#185c37]",
-                    )}
-                  >
-                    {r + 1}
-                  </th>
-                  {Array.from({ length: cols }, (_, c) => {
-                    const key = `${r}:${c}`;
-                    if (hidden.has(key)) return null;
-                    const span = spans.get(key);
-                    const cell = row[c];
-                    const isSel = sel.r === r && sel.c === c;
-                    return (
-                      <td
-                        key={c}
-                        rowSpan={span?.rowSpan}
-                        colSpan={span?.colSpan}
-                        onClick={() => setSel({ r, c })}
-                        title={cell?.text || undefined}
-                        className={cn(
-                          "cursor-cell overflow-hidden text-ellipsis border-b border-r border-[#e1e1e1] px-1.5 py-0 align-bottom",
-                          isSel && "outline outline-2 -outline-offset-1 outline-[#107c41]",
-                        )}
-                        style={cellStyle(cell)}
-                      >
-                        {cell?.text}
-                      </td>
-                    );
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       {(sheet.truncatedRows || sheet.truncatedCols) && (
@@ -163,7 +180,11 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       )}
 
       {/* sheet tabs, as at the bottom of Excel */}
-      <div className="flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1" role="tablist" aria-label="Sheets">
+      <div
+        className="flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1"
+        role="tablist"
+        aria-label="Sheets"
+      >
         {sheets.map((sh, i) => (
           <button
             key={sh.name + i}
@@ -176,7 +197,9 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
             }}
             className={cn(
               "shrink-0 rounded-t-md px-3 py-1 text-xs",
-              i === sheetIndex ? "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm" : "text-[#444] hover:bg-[#e6e6e6]",
+              i === sheetIndex
+                ? "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm"
+                : "text-[#444] hover:bg-[#e6e6e6]",
             )}
           >
             {sh.name}
@@ -200,7 +223,11 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
   }, [index]);
 
   if (slides.length === 0) {
-    return <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">This presentation has no slides.</p>;
+    return (
+      <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+        This presentation has no slides.
+      </p>
+    );
   }
   const slide = slides[index];
 
@@ -235,12 +262,19 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             aria-current={i === index}
             className="flex shrink-0 items-start gap-1.5 text-left"
           >
-            <span className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-[#c43e1c]" : "text-[#666]")}>{i + 1}</span>
+            <span
+              className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-[#c43e1c]" : "text-[#666]")}
+            >
+              {i + 1}
+            </span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={s.url}
               alt=""
-              className={cn("w-24 rounded-sm border bg-white sm:w-32", i === index ? "border-2 border-[#c43e1c]" : "border-[#cfcfcf] hover:border-[#999]")}
+              className={cn(
+                "w-24 rounded-sm border bg-white sm:w-32",
+                i === index ? "border-2 border-[#c43e1c]" : "border-[#cfcfcf] hover:border-[#999]",
+              )}
             />
           </button>
         ))}
@@ -262,10 +296,26 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             Slide {index + 1} of {slides.length}
           </span>
           <div className="flex items-center gap-1">
-            <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7 text-[#444]" onClick={() => go(index - 1)} disabled={index === 0} aria-label="Previous slide">
+            <AppButton
+              type="button"
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 text-[#444]"
+              onClick={() => go(index - 1)}
+              disabled={index === 0}
+              aria-label="Previous slide"
+            >
               <ChevronLeft className="h-4 w-4" />
             </AppButton>
-            <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7 text-[#444]" onClick={() => go(index + 1)} disabled={index === slides.length - 1} aria-label="Next slide">
+            <AppButton
+              type="button"
+              size="icon"
+              variant="ghost"
+              className="h-7 w-7 text-[#444]"
+              onClick={() => go(index + 1)}
+              disabled={index === slides.length - 1}
+              aria-label="Next slide"
+            >
               <ChevronRight className="h-4 w-4" />
             </AppButton>
           </div>
@@ -293,7 +343,10 @@ export function PageViewer({ pages, title }: { pages: PageImage[]; title: string
   };
 
   return (
-    <div className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e6e6e6]" data-testid="preview-pages">
+    <div
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e6e6e6]"
+      data-testid="preview-pages"
+    >
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-auto px-3 py-5 sm:px-8">
         <div className="mx-auto flex max-w-[820px] flex-col items-center gap-5">
           {pages.map((p, i) => (

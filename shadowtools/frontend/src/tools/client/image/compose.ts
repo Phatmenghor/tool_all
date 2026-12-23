@@ -23,7 +23,8 @@ export const COMPOSE_HANDLERS: Record<string, ImgHandler> = {
       imgs.push((await decodeImageEx(up[i].bytes, up[i].name)).frames[0]);
     }
     const rawCols = Math.round(Number(p.columns ?? 0));
-    const cols = rawCols <= 0 ? Math.max(1, Math.min(imgs.length, Math.round(Math.sqrt(imgs.length) + 0.3))) : Math.min(rawCols, imgs.length);
+    const cols =
+      rawCols <= 0 ? Math.max(1, Math.min(imgs.length, Math.round(Math.sqrt(imgs.length) + 0.3))) : Math.min(rawCols, imgs.length);
     const cell = Math.max(1, Math.round(Number(p.cell_size ?? 400)));
     const gap = Math.max(0, Math.round(Number(p.gap ?? 10)));
     const mode = String(p.mode ?? "fill");

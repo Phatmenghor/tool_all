@@ -1,5 +1,17 @@
 /* Application routes, grouped admin sidebar navigation, and breadcrumb helpers. */
-import { Activity, BarChart3, FolderTree, MessageSquareText, Megaphone, Settings, ShieldCheck, Users, Wrench, Home, LucideIcon } from "lucide-react";
+import {
+  Activity,
+  BarChart3,
+  FolderTree,
+  MessageSquareText,
+  Megaphone,
+  Settings,
+  ShieldCheck,
+  Users,
+  Wrench,
+  Home,
+  LucideIcon,
+} from "lucide-react";
 
 export const ROUTES = {
   PUBLIC: {
@@ -68,9 +80,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
   {
     title: "System",
     icon: Settings,
-    items: [
-      { title: "Settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone },
-    ],
+    items: [{ title: "Settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone }],
   },
   { title: "View website", href: ROUTES.PUBLIC.HOME, icon: Home },
 ];
@@ -99,7 +109,11 @@ export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   const editSlug = /^\/admin\/tools\/([^/]+)\/edit\/?$/.exec(pathname)?.[1];
   if (editSlug) {
     const slug = decodeURIComponent(editSlug);
-    crumbs.push({ label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS }, { label: slug, href: ROUTES.DASHBOARD.TOOL_PREVIEW(slug) }, { label: "Edit" });
+    crumbs.push(
+      { label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS },
+      { label: slug, href: ROUTES.DASHBOARD.TOOL_PREVIEW(slug) },
+      { label: "Edit" },
+    );
     return crumbs;
   }
   const toolSlug = /^\/admin\/tools\/([^/]+)\/?$/.exec(pathname)?.[1];
@@ -113,4 +127,3 @@ export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   }
   return crumbs;
 }
-

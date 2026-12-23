@@ -12,7 +12,17 @@ describe("tool assist helpers", () => {
     expect(parseClock("abc")).toBeNaN();
   });
   it("covers the trim and crop tools", () => {
-    for (const s of ["video-trimmer-cutter", "audio-trimmer-cutter", "audio-ringtone-maker", "video-to-gif-converter", "crop-image", "resize-image", "image-editor", "watermark-image"]) expect(hasToolAssist(s)).toBe(true);
+    for (const s of [
+      "video-trimmer-cutter",
+      "audio-trimmer-cutter",
+      "audio-ringtone-maker",
+      "video-to-gif-converter",
+      "crop-image",
+      "resize-image",
+      "image-editor",
+      "watermark-image",
+    ])
+      expect(hasToolAssist(s)).toBe(true);
     expect(hasToolAssist("merge-pdf")).toBe(false);
   });
 });
@@ -20,7 +30,11 @@ describe("tool assist helpers", () => {
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
 describe("csv preview", () => {
   it("parses quotes and detects the delimiter", () => {
-    expect(parseCsvPreview('a,b\n"x, y","he said ""hi"""\r\n1,2', ",")).toEqual([["a", "b"], ["x, y", 'he said "hi"'], ["1", "2"]]);
+    expect(parseCsvPreview('a,b\n"x, y","he said ""hi"""\r\n1,2', ",")).toEqual([
+      ["a", "b"],
+      ["x, y", 'he said "hi"'],
+      ["1", "2"],
+    ]);
     expect(detectDelimiter("a;b;c\n1;2;3")).toBe(";");
     expect(detectDelimiter("name\tage")).toBe("\t");
     expect(hasToolAssist("sort-csv-rows")).toBe(true);

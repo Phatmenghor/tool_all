@@ -3,14 +3,7 @@ import axios, { AxiosError, AxiosHeaders, type InternalAxiosRequestConfig } from
 
 vi.mock("sonner", () => ({ toast: { message: vi.fn(), error: vi.fn(), success: vi.fn() } }));
 
-import {
-  clearToken,
-  getRefreshToken,
-  getToken,
-  hasAuthSession,
-  storeRefreshToken,
-  storeToken,
-} from "@/utils/local-storage/token";
+import { clearToken, getRefreshToken, getToken, hasAuthSession, storeRefreshToken, storeToken } from "@/utils/local-storage/token";
 import { clearUserInfo, getUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
 import { AUTH_REFRESHED_EVENT, axiosClientWithAuth } from "@/utils/axios";
 
@@ -21,11 +14,19 @@ function ensureMemoryLocalStorage() {
     configurable: true,
     value: {
       getItem: (k: string) => (mem.has(k) ? mem.get(k)! : null),
-      setItem: (k: string, v: string) => { mem.set(k, String(v)); },
-      removeItem: (k: string) => { mem.delete(k); },
-      clear: () => { mem.clear(); },
+      setItem: (k: string, v: string) => {
+        mem.set(k, String(v));
+      },
+      removeItem: (k: string) => {
+        mem.delete(k);
+      },
+      clear: () => {
+        mem.clear();
+      },
       key: (i: number) => Array.from(mem.keys())[i] ?? null,
-      get length() { return mem.size; },
+      get length() {
+        return mem.size;
+      },
     },
   });
 }
@@ -110,7 +111,7 @@ describe("persistent token cookies and auto-refresh", () => {
           "401",
           config,
           {},
-          { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } }
+          { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } },
         );
       }
       return {
@@ -131,7 +132,7 @@ describe("persistent token cookies and auto-refresh", () => {
     expect(refreshSpy).toHaveBeenCalledWith(
       expect.stringContaining("/api/v1/auth/refresh"),
       { refreshToken: "valid-refresh" },
-      expect.any(Object)
+      expect.any(Object),
     );
     expect(apiAttempts).toBe(4); // 2 initial 401s + 2 retried 200s
     expect(r1.data).toEqual({ ok: true, usedAuth: "Bearer fresh-access" });
@@ -154,7 +155,7 @@ describe("persistent token cookies and auto-refresh", () => {
         "401",
         config,
         {},
-        { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } }
+        { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } },
       );
     };
 

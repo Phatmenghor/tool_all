@@ -22,7 +22,10 @@ export function formatValue(value: unknown, fmt: Fmt, intl: string): string {
   if (!Number.isFinite(n) || Math.abs(n) >= 1e15) return raw;
   const decimals = raw.includes(".") ? raw.split(".")[1].length : 0;
   const digits = fmt === "money" ? 2 : Math.min(decimals, 20);
-  const out = new Intl.NumberFormat(intl, { minimumFractionDigits: fmt === "money" ? 2 : Math.min(digits, decimals), maximumFractionDigits: fmt === "money" ? 2 : digits }).format(n);
+  const out = new Intl.NumberFormat(intl, {
+    minimumFractionDigits: fmt === "money" ? 2 : Math.min(digits, decimals),
+    maximumFractionDigits: fmt === "money" ? 2 : digits,
+  }).format(n);
   return fmt === "pct" ? `${out}%` : out;
 }
 
@@ -30,7 +33,12 @@ export function formatValue(value: unknown, fmt: Fmt, intl: string): string {
 export function useCopy(): { copied: string | null; copy: (text: string, id?: string) => void } {
   const [copied, setCopied] = useState<string | null>(null);
   const timer = useRef<number | null>(null);
-  useEffect(() => () => { if (timer.current) window.clearTimeout(timer.current); }, []);
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
+  );
   const copy = useCallback((text: string, id = "") => {
     const done = () => {
       setCopied(id || text);
@@ -52,23 +60,58 @@ export function CopyButton({ text, id, className, label }: { text: string; id?: 
       onClick={() => copy(text, id)}
       aria-label={label ?? m("u.copy")}
       title={on ? m("u.copied") : (label ?? m("u.copy"))}
-      className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none", className)}
+      className={cn(
+        "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
+        className,
+      )}
     >
-      {on ? <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
+      {on ? (
+        <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+      ) : (
+        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+      )}
     </button>
   );
 }
 
 /** The one big answer. */
-export function HeroCard({ label, value, sub, copyText, testId, tone, children }: { label: string; value: ReactNode; sub?: ReactNode; copyText?: string; testId?: string; tone?: "primary" | "good" | "warn" | "bad"; children?: ReactNode }) {
-  const ring = tone === "good" ? "border-emerald-500/40 bg-emerald-500/5" : tone === "warn" ? "border-amber-500/40 bg-amber-500/5" : tone === "bad" ? "border-destructive/40 bg-destructive/5" : "border-primary/30 bg-primary/5";
+export function HeroCard({
+  label,
+  value,
+  sub,
+  copyText,
+  testId,
+  tone,
+  children,
+}: {
+  label: string;
+  value: ReactNode;
+  sub?: ReactNode;
+  copyText?: string;
+  testId?: string;
+  tone?: "primary" | "good" | "warn" | "bad";
+  children?: ReactNode;
+}) {
+  const ring =
+    tone === "good"
+      ? "border-emerald-500/40 bg-emerald-500/5"
+      : tone === "warn"
+        ? "border-amber-500/40 bg-amber-500/5"
+        : tone === "bad"
+          ? "border-destructive/40 bg-destructive/5"
+          : "border-primary/30 bg-primary/5";
   return (
     <section aria-label={label} data-testid={testId ?? "result-hero"} className={cn("rounded-2xl border p-4 sm:p-5", ring)}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
         {copyText !== undefined && <CopyButton text={copyText} id="hero" className="-mr-1 -mt-1" />}
       </div>
-      <p className="mt-1 break-words text-3xl font-bold leading-tight tracking-tight text-foreground tabular-nums sm:text-4xl" data-testid="hero-value">{value}</p>
+      <p
+        className="mt-1 break-words text-3xl font-bold tabular-nums leading-tight tracking-tight text-foreground sm:text-4xl"
+        data-testid="hero-value"
+      >
+        {value}
+      </p>
       {sub && <p className="mt-1 break-words text-sm text-muted-foreground">{sub}</p>}
       {children}
     </section>
@@ -88,7 +131,10 @@ export function StatGrid({ items, testId = "result-stats", cols = 2 }: { items: 
   return (
     <dl data-testid={testId} className={cn("grid grid-cols-1 gap-2 min-[420px]:grid-cols-2", cols === 3 && "xl:grid-cols-3")}>
       {items.map((it) => (
-        <div key={it.label} className={cn("min-w-0 rounded-xl border border-border/70 bg-card px-3 py-2.5", it.wide && "min-[420px]:col-span-2")}>
+        <div
+          key={it.label}
+          className={cn("min-w-0 rounded-xl border border-border/70 bg-card px-3 py-2.5", it.wide && "min-[420px]:col-span-2")}
+        >
           <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{it.label}</dt>
           <dd className="mt-0.5 flex items-center justify-between gap-1 break-words text-base font-semibold tabular-nums text-foreground">
             <span className="min-w-0 break-words">{it.value}</span>
@@ -110,7 +156,25 @@ export interface Column {
 }
 
 /** A compact, scrollable table. */
-export function DataTable({ title, columns, rows, testId, caption, max = 400, rowClass, onRowClick }: { title?: string; columns: Column[]; rows: Rec[]; testId?: string; caption?: string; max?: number; rowClass?: (row: Rec, i: number) => string | undefined; onRowClick?: (row: Rec) => void }) {
+export function DataTable({
+  title,
+  columns,
+  rows,
+  testId,
+  caption,
+  max = 400,
+  rowClass,
+  onRowClick,
+}: {
+  title?: string;
+  columns: Column[];
+  rows: Rec[];
+  testId?: string;
+  caption?: string;
+  max?: number;
+  rowClass?: (row: Rec, i: number) => string | undefined;
+  onRowClick?: (row: Rec) => void;
+}) {
   const { m } = useMsg();
   const shown = rows.slice(0, max);
   return (
@@ -122,7 +186,16 @@ export function DataTable({ title, columns, rows, testId, caption, max = 400, ro
           <thead className="sticky top-0 z-10 bg-muted/80 backdrop-blur">
             <tr>
               {columns.map((c) => (
-                <th key={c.key} scope="col" className={cn("whitespace-nowrap px-3 py-2 text-xs font-semibold text-muted-foreground", c.align === "right" ? "text-right" : "text-left")}>{c.label}</th>
+                <th
+                  key={c.key}
+                  scope="col"
+                  className={cn(
+                    "whitespace-nowrap px-3 py-2 text-xs font-semibold text-muted-foreground",
+                    c.align === "right" ? "text-right" : "text-left",
+                  )}
+                >
+                  {c.label}
+                </th>
               ))}
             </tr>
           </thead>
@@ -131,10 +204,22 @@ export function DataTable({ title, columns, rows, testId, caption, max = 400, ro
               <tr
                 key={i}
                 onClick={onRowClick ? () => onRowClick(r) : undefined}
-                className={cn("border-t border-border/50", i % 2 === 1 && "bg-muted/20", onRowClick && "cursor-pointer hover:bg-primary/5", rowClass?.(r, i))}
+                className={cn(
+                  "border-t border-border/50",
+                  i % 2 === 1 && "bg-muted/20",
+                  onRowClick && "cursor-pointer hover:bg-primary/5",
+                  rowClass?.(r, i),
+                )}
               >
                 {columns.map((c) => (
-                  <td key={c.key} className={cn("px-3 py-1.5 align-top tabular-nums", c.align === "right" ? "text-right" : "text-left", c.mono && "font-mono text-xs")}>
+                  <td
+                    key={c.key}
+                    className={cn(
+                      "px-3 py-1.5 align-top tabular-nums",
+                      c.align === "right" ? "text-right" : "text-left",
+                      c.mono && "font-mono text-xs",
+                    )}
+                  >
                     {c.render ? c.render(r, i) : String(r[c.key] ?? "")}
                   </td>
                 ))}
@@ -143,7 +228,9 @@ export function DataTable({ title, columns, rows, testId, caption, max = 400, ro
           </tbody>
         </table>
       </div>
-      {rows.length > shown.length && <p className="text-xs text-muted-foreground">{m("u.showingRows", { shown: shown.length, total: rows.length })}</p>}
+      {rows.length > shown.length && (
+        <p className="text-xs text-muted-foreground">{m("u.showingRows", { shown: shown.length, total: rows.length })}</p>
+      )}
     </section>
   );
 }
@@ -155,16 +242,32 @@ export interface BarPart {
 }
 
 /** A stacked share bar with a legend (principal vs interest, monthly payment parts). */
-export function SplitBar({ parts, title, testId = "split-bar", fmtValue }: { parts: BarPart[]; title: string; testId?: string; fmtValue: (n: number) => string }) {
+export function SplitBar({
+  parts,
+  title,
+  testId = "split-bar",
+  fmtValue,
+}: {
+  parts: BarPart[];
+  title: string;
+  testId?: string;
+  fmtValue: (n: number) => string;
+}) {
   const total = parts.reduce((s, p) => s + Math.max(0, p.value), 0);
   if (total <= 0) return null;
   return (
     <figure data-testid={testId} className="space-y-2 rounded-xl border border-border/70 bg-card p-3">
       <figcaption className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</figcaption>
-      <div className="flex h-3 w-full overflow-hidden rounded-full bg-muted" role="img" aria-label={parts.map((p) => `${p.label} ${Math.round((Math.max(0, p.value) / total) * 100)}%`).join(", ")}>
-        {parts.filter((p) => p.value > 0).map((p) => (
-          <div key={p.label} className={p.className} style={{ width: `${(p.value / total) * 100}%` }} />
-        ))}
+      <div
+        className="flex h-3 w-full overflow-hidden rounded-full bg-muted"
+        role="img"
+        aria-label={parts.map((p) => `${p.label} ${Math.round((Math.max(0, p.value) / total) * 100)}%`).join(", ")}
+      >
+        {parts
+          .filter((p) => p.value > 0)
+          .map((p) => (
+            <div key={p.label} className={p.className} style={{ width: `${(p.value / total) * 100}%` }} />
+          ))}
       </div>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {parts.map((p) => (
@@ -181,7 +284,9 @@ export function SplitBar({ parts, title, testId = "split-bar", fmtValue }: { par
 }
 
 export function Note({ children }: { children: ReactNode }) {
-  return <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground">{children}</p>;
+  return (
+    <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground">{children}</p>
+  );
 }
 
 /** Leftover scalar values of a report that no card showed, so nothing the tool computed is hidden. */
@@ -190,7 +295,9 @@ export function MoreDetails({ data, skip, m, intl }: { data: Rec; skip: Set<stri
   if (!rows.length) return null;
   return (
     <details className="rounded-xl border border-border/70 bg-card px-3 py-2" data-testid="more-details">
-      <summary className="cursor-pointer select-none text-sm font-medium text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-primary/40">{m("u.moreDetails")}</summary>
+      <summary className="cursor-pointer select-none text-sm font-medium text-foreground/80 outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
+        {m("u.moreDetails")}
+      </summary>
       <dl className="mt-2 grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] gap-x-4 gap-y-1 text-sm">
         {rows.map(([k, v]) => (
           <div key={k} className="contents">

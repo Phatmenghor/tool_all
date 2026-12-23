@@ -29,7 +29,10 @@ describe("compress-pdf (browser)", () => {
   });
 
   it("runs through the batch API", async () => {
-    const res = await MIGRATED_PDF_TOOLS["compress-pdf"].runBatch({ items: [{ file: fixture("compress-pdf.pdf") }], values: { level: "balanced" } });
+    const res = await MIGRATED_PDF_TOOLS["compress-pdf"].runBatch({
+      items: [{ file: fixture("compress-pdf.pdf") }],
+      values: { level: "balanced" },
+    });
     expect(res[0].kind).toBe("pdf");
   });
 });

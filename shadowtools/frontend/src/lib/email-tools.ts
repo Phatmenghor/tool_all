@@ -4,17 +4,24 @@
 export type EmailGroup = "dns" | "compose" | "analyze";
 
 export const EMAIL_GROUPS: Record<EmailGroup, readonly string[]> = {
-  dns: [
-    "spf-dns-record-builder-checker", "dmarc-dns-record-builder-parser", "dkim-dns-record-formatter",
-  ],
+  dns: ["spf-dns-record-builder-checker", "dmarc-dns-record-builder-parser", "dkim-dns-record-formatter"],
   compose: [
-    "mailto-link-builder", "html-email-signature-generator", "transactional-email-inline-html-starter",
-    "ics-calendar-invite-generator-parser", "vcard-vcf-contact-generator-parser", "slack-discord-embed-block-builder",
-    "plain-text-to-html-email-converter", "professional-email-template-generator",
+    "mailto-link-builder",
+    "html-email-signature-generator",
+    "transactional-email-inline-html-starter",
+    "ics-calendar-invite-generator-parser",
+    "vcard-vcf-contact-generator-parser",
+    "slack-discord-embed-block-builder",
+    "plain-text-to-html-email-converter",
+    "professional-email-template-generator",
   ],
   analyze: [
-    "eml-raw-email-header-inspector", "email-subject-preheader-spam-checker", "batch-email-syntax-role-validator",
-    "email-campaign-deliverability-calculator", "newsletter-reading-time-link-auditor", "eml-attachment-text-extractor",
+    "eml-raw-email-header-inspector",
+    "email-subject-preheader-spam-checker",
+    "batch-email-syntax-role-validator",
+    "email-campaign-deliverability-calculator",
+    "newsletter-reading-time-link-auditor",
+    "eml-attachment-text-extractor",
     "email-list-domain-grouper-cleaner",
   ],
 };

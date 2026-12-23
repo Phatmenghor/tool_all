@@ -129,12 +129,18 @@ const fracOfDec = (d: Dec) => Fraction.parse(d.toFixed());
 
 export const fractionRatioCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
-  const mode = choice(o, "mode", ["add", "subtract", "multiply", "divide", "simplify", "toDecimal", "fromDecimal", "ratioSimplify", "ratioSplit"] as const, "add");
+  const mode = choice(
+    o,
+    "mode",
+    ["add", "subtract", "multiply", "divide", "simplify", "toDecimal", "fromDecimal", "ratioSimplify", "ratioSplit"] as const,
+    "add",
+  );
   if (mode === "ratioSimplify" || mode === "ratioSplit") {
     const raw = (optStr(o, "ratio", "", 200) ?? "").trim();
     if (!raw) throw new ClientToolError("MISSING_OPTION", "Please enter a ratio such as 12:18 or 2:3:5.");
     const terms = raw.split(/\s*[:/,;]\s*|\s+/).filter(Boolean);
-    if (terms.length < 2 || terms.length > 10) throw new ClientToolError("INVALID_OPTION", "A ratio needs 2 to 10 numbers, for example 12:18:30.");
+    if (terms.length < 2 || terms.length > 10)
+      throw new ClientToolError("INVALID_OPTION", "A ratio needs 2 to 10 numbers, for example 12:18:30.");
     const fr = terms.map((t) => parseFraction(t, "Each ratio part"));
     if (fr.some((x) => x.isNeg())) throw new ClientToolError("INVALID_RANGE", "Ratio parts cannot be negative.");
     const l = fr.reduce((acc, x) => blcm(acc, x.den), 1n);
@@ -185,7 +191,10 @@ const MAX_NUMBERS = 10_000;
 
 export function numbersIn(o: Options, name: string, label: string, minimum = 1, maximum = MAX_NUMBERS): Dec[] {
   const raw = optStr(o, name, "", 400_000) ?? "";
-  const toks = raw.trim().split(/[\s,;]+/).filter(Boolean);
+  const toks = raw
+    .trim()
+    .split(/[\s,;]+/)
+    .filter(Boolean);
   if (toks.length < minimum) {
     throw new ClientToolError("MISSING_OPTION", `Please enter ${label}` + (minimum > 1 ? ` (at least ${minimum}).` : "."));
   }
@@ -223,7 +232,13 @@ export const averageStatisticsCalculator: ReportEngine = ({ options: o, files })
   }
   const entries = [...counts.values()];
   const top = Math.max(...entries.map((e) => e.c));
-  const modes = top > 1 ? entries.filter((e) => e.c === top).map((e) => e.v).sort((a, b) => a.cmp(b)) : [];
+  const modes =
+    top > 1
+      ? entries
+          .filter((e) => e.c === top)
+          .map((e) => e.v)
+          .sort((a, b) => a.cmp(b))
+      : [];
   const q1 = quantile(s, new D("0.25"));
   const q3 = quantile(s, new D("0.75"));
   const allPos = xs.every((x) => x.gt(0));
@@ -232,7 +247,12 @@ export const averageStatisticsCalculator: ReportEngine = ({ options: o, files })
     sum: num(total, 8),
     mean: num(mean, 8),
     median: num(med, 8),
-    mode: modes.length ? modes.slice(0, 20).map((m) => plain(m)).join(", ") : "none (every value is different)",
+    mode: modes.length
+      ? modes
+          .slice(0, 20)
+          .map((m) => plain(m))
+          .join(", ")
+      : "none (every value is different)",
     min: num(s[0]),
     max: num(s[n - 1]),
     range: num(s[n - 1].sub(s[0]), 8),
@@ -243,7 +263,15 @@ export const averageStatisticsCalculator: ReportEngine = ({ options: o, files })
     q1: num(q1, 8),
     q3: num(q3, 8),
     iqr: num(q3.sub(q1), 8),
-    geometricMean: allPos ? num(xs.reduce((acc, x) => acc.add(x.ln()), new D(0)).div(n).exp(), 8) : null,
+    geometricMean: allPos
+      ? num(
+          xs
+            .reduce((acc, x) => acc.add(x.ln()), new D(0))
+            .div(n)
+            .exp(),
+          8,
+        )
+      : null,
     harmonicMean: allPos ? num(new D(n).div(xs.reduce((acc, x) => acc.add(new D(1).div(x)), new D(0))), 8) : null,
   };
   const out: ReportData = Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== null));
@@ -346,7 +374,8 @@ export function factorize(input: bigint): Map<bigint, number> {
 }
 
 /** A JSON number when it is exact in JavaScript, otherwise its exact digits as text. */
-const jsonInt = (n: bigint): number | string => (n <= BigInt(Number.MAX_SAFE_INTEGER) && n >= -BigInt(Number.MAX_SAFE_INTEGER) ? Number(n) : n.toString());
+const jsonInt = (n: bigint): number | string =>
+  n <= BigInt(Number.MAX_SAFE_INTEGER) && n >= -BigInt(Number.MAX_SAFE_INTEGER) ? Number(n) : n.toString();
 
 function intIn(o: Options, name: string, label: string, hi: bigint = MAX_PRIME_N, lo: bigint = 1n): bigint {
   const d = need(dec(o, name, { label, integer: true, cap: "1e19" }), label);
@@ -383,7 +412,13 @@ export const primeGcdLcmCalculator: ReportEngine = ({ options: o, files }) => {
     const ps: number[] = [];
     for (let i = 2; i <= n; i++) if (sieve[i]) ps.push(i);
     const shown = ps.slice(0, 2000);
-    return { upTo: n, primeCount: ps.length, largestPrime: ps[ps.length - 1], primes: shown.join(", ") + (ps.length > shown.length ? " …" : ""), shown: shown.length };
+    return {
+      upTo: n,
+      primeCount: ps.length,
+      largestPrime: ps[ps.length - 1],
+      primes: shown.join(", ") + (ps.length > shown.length ? " …" : ""),
+      shown: shown.length,
+    };
   }
   if (mode === "divisors") {
     const n = intIn(o, "number", "the number", 10n ** 12n);
@@ -465,4 +500,3 @@ export const quadraticEquationSolver: ReportEngine = ({ options: o, files }) => 
     opens: a.gt(0) ? "upwards (minimum)" : "downwards (maximum)",
   };
 };
-

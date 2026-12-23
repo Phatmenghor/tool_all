@@ -5,7 +5,12 @@
  */
 import { useEffect, useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { fetchApiKeyStatisticsService, fetchApiKeyUsageService, fetchApiKeysService, runApiKeyActionService } from "../store/thunks/free-api-thunks";
+import {
+  fetchApiKeyStatisticsService,
+  fetchApiKeyUsageService,
+  fetchApiKeysService,
+  runApiKeyActionService,
+} from "../store/thunks/free-api-thunks";
 import { PlaygroundResult, freeApiOrigin, sendPlaygroundRequest } from "../services/free-api.service";
 import { Translate, button, downloadText, expiryNotice, input, panel, remaining } from "./ui";
 
@@ -20,7 +25,9 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
   const [recordId, setRecordId] = useState("1");
 
   useEffect(() => {
-    dispatch(fetchApiKeysService()).unwrap().catch((e: string) => setMessage(String(e)));
+    dispatch(fetchApiKeysService())
+      .unwrap()
+      .catch((e: string) => setMessage(String(e)));
   }, [dispatch]);
 
   const selected = keyId ?? keys[0]?.id ?? null;
@@ -48,7 +55,13 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
       return null;
     }
     const op = { id: path, method, path, description: "", security: [], query: [], example: {}, upload: false };
-    return sendPlaygroundRequest({ op, url: freeApiOrigin + path, apiKey, practiceToken: "", body: body === undefined ? undefined : JSON.stringify(body) });
+    return sendPlaygroundRequest({
+      op,
+      url: freeApiOrigin + path,
+      apiKey,
+      practiceToken: "",
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
   }
 
   async function restore() {
@@ -72,7 +85,11 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
       ) : (
         <>
           <select className={input} aria-label="API key" value={selected ?? ""} onChange={(e) => setKeyId(Number(e.target.value))}>
-            {keys.map((k) => <option key={k.id} value={k.id}>{k.name} · {k.maskedKey}</option>)}
+            {keys.map((k) => (
+              <option key={k.id} value={k.id}>
+                {k.name} · {k.maskedKey}
+              </option>
+            ))}
           </select>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -105,27 +122,47 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
               </div>
               <div className={panel}>
                 <h3>{t("Most used endpoints", "API ដែលប្រើច្រើនបំផុត")}</h3>
-                {statistics.topEndpoints.map((e) => <p key={e.endpoint} className="break-all text-xs">{e.count} · {e.endpoint}</p>)}
+                {statistics.topEndpoints.map((e) => (
+                  <p key={e.endpoint} className="break-all text-xs">
+                    {e.count} · {e.endpoint}
+                  </p>
+                ))}
                 <h3>{t("Methods", "វិធីសាស្ត្រ")}</h3>
-                <p className="text-xs">{Object.entries(statistics.methods).map(([m, n]) => `${m} ${n}`).join(" · ")}</p>
+                <p className="text-xs">
+                  {Object.entries(statistics.methods)
+                    .map(([m, n]) => `${m} ${n}`)
+                    .join(" · ")}
+                </p>
                 <h3>{t("Status codes", "កូដស្ថានភាព")}</h3>
-                <p className="text-xs">{Object.entries(statistics.statuses).map(([s, n]) => `${s}: ${n}`).join(" · ")}</p>
+                <p className="text-xs">
+                  {Object.entries(statistics.statuses)
+                    .map(([s, n]) => `${s}: ${n}`)
+                    .join(" · ")}
+                </p>
               </div>
             </div>
           )}
           {keys.find((k) => k.id === selected)?.expiryWarning && (
-            <p role="alert" className="font-semibold text-orange-600">{expiryNotice(keys.find((k) => k.id === selected)?.expiryWarning, t)}</p>
+            <p role="alert" className="font-semibold text-orange-600">
+              {expiryNotice(keys.find((k) => k.id === selected)?.expiryWarning, t)}
+            </p>
           )}
           <div className={panel}>
             <h3>{t("Restore a default record", "ស្តារកំណត់ត្រាដើម")}</h3>
             <div className="flex flex-wrap gap-2">
               <input className={input} aria-label="Resource" value={resource} onChange={(e) => setResource(e.target.value)} />
               <input className={input} aria-label="Record ID" value={recordId} onChange={(e) => setRecordId(e.target.value)} />
-              <button className={button} onClick={restore}>{t("Restore", "ស្តារ")}</button>
-              <button className={button} onClick={exportData}>{t("Export my data", "នាំចេញទិន្នន័យ")}</button>
+              <button className={button} onClick={restore}>
+                {t("Restore", "ស្តារ")}
+              </button>
+              <button className={button} onClick={exportData}>
+                {t("Export my data", "នាំចេញទិន្នន័យ")}
+              </button>
             </div>
           </div>
-          <button className={button} onClick={resetData}>{t("Reset all sandbox data", "កំណត់ទិន្នន័យឡើងវិញ")}</button>
+          <button className={button} onClick={resetData}>
+            {t("Reset all sandbox data", "កំណត់ទិន្នន័យឡើងវិញ")}
+          </button>
         </>
       )}
     </section>

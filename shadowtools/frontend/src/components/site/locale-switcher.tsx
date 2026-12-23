@@ -3,12 +3,7 @@
 /** Locale switcher component (site area). */
 import { Check, ChevronDown, Globe } from "lucide-react";
 import { AppButton } from "@/components/custom";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { LOCALES, type Locale } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -53,23 +48,17 @@ export function LocaleSwitcher({
             variant === "outline"
               ? "h-10 gap-2 px-3 text-sm font-medium"
               : "gap-1.5 rounded-full px-2.5 text-muted-foreground hover:text-foreground",
-            className
+            className,
           )}
         >
           <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span className={showLabel ? "text-sm font-medium" : "hidden text-xs font-medium xl:inline"}>
-            {LABEL[active]}
-          </span>
+          <span className={showLabel ? "text-sm font-medium" : "hidden text-xs font-medium xl:inline"}>{LABEL[active]}</span>
           {variant === "outline" && <ChevronDown className="h-3.5 w-3.5 opacity-60" aria-hidden="true" />}
         </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
         {LOCALES.map((l) => (
-          <DropdownMenuItem
-            key={l}
-            onClick={() => handleSelect(l)}
-            className="flex items-center justify-between"
-          >
+          <DropdownMenuItem key={l} onClick={() => handleSelect(l)} className="flex items-center justify-between">
             <span>{LABEL[l]}</span>
             {active === l && <Check className="h-3.5 w-3.5 text-primary" />}
           </DropdownMenuItem>

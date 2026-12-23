@@ -23,7 +23,8 @@ interface Props {
   onError: (message: string) => void;
 }
 
-const outBlob = (r: BatchResultItem): Blob | null => (r.kind === "images" ? r.zipBlob : r.kind === "tables" || r.kind === "comparison" ? null : r.blob);
+const outBlob = (r: BatchResultItem): Blob | null =>
+  r.kind === "images" ? r.zipBlob : r.kind === "tables" || r.kind === "comparison" ? null : r.blob;
 const outSize = (r: BatchResultItem): number => (r.kind === "tables" ? 0 : r.sizeBytes);
 
 /** Total size of the inputs a result came from (Merge names every input, joined by " + "). */
@@ -43,7 +44,10 @@ function PdfViewer({ blob, name, pageCount }: { blob: Blob; name: string; pageCo
   const [page, setPage] = useState(1);
   const files = useMemo(() => [{ id: name, name, file, pageCount }], [file, name, pageCount]);
   return (
-    <div className="grid h-full min-h-0 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-1 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]" data-testid="result-pdf-viewer">
+    <div
+      className="grid h-full min-h-0 grid-rows-[minmax(0,3fr)_minmax(0,2fr)] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:grid-rows-1"
+      data-testid="result-pdf-viewer"
+    >
       <div className="min-h-0 border-b border-border/60 md:border-b-0 md:border-r">
         <PagesBigPreview file={file} name={name} pageCount={pageCount} page={page} onPage={setPage} />
       </div>
@@ -54,7 +58,19 @@ function PdfViewer({ blob, name, pageCount }: { blob: Blob; name: string; pageCo
   );
 }
 
-function ImageTile({ blob, name, page, onSave, saveLabel }: { blob: Blob; name: string; page: number; onSave: () => void; saveLabel: string }) {
+function ImageTile({
+  blob,
+  name,
+  page,
+  onSave,
+  saveLabel,
+}: {
+  blob: Blob;
+  name: string;
+  page: number;
+  onSave: () => void;
+  saveLabel: string;
+}) {
   const url = useObjectUrl(blob);
   return (
     <li className="min-w-0 space-y-1.5 rounded-xl border border-border/60 bg-background p-2">
@@ -63,8 +79,17 @@ function ImageTile({ blob, name, page, onSave, saveLabel }: { blob: Blob; name: 
         <img src={url} alt={name} className="w-full rounded-md border border-border object-contain" loading="lazy" />
       )}
       <div className="flex items-center justify-between gap-2 text-xs">
-        <span className="truncate font-medium">{name} · {formatBytes(blob.size)}</span>
-        <AppButton type="button" size="sm" variant="soft" leftIcon={<Download className="h-3 w-3" />} onClick={onSave} data-testid={`save-image-${page}`}>
+        <span className="truncate font-medium">
+          {name} · {formatBytes(blob.size)}
+        </span>
+        <AppButton
+          type="button"
+          size="sm"
+          variant="soft"
+          leftIcon={<Download className="h-3 w-3" />}
+          onClick={onSave}
+          data-testid={`save-image-${page}`}
+        >
           {saveLabel}
         </AppButton>
       </div>
@@ -94,13 +119,24 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
           {t(results.length === 1 ? "workspace.readyResultsOne" : "workspace.readyResults", { count: results.length })}
         </p>
         {results.length > 1 && (
-          <AppButton type="button" size="sm" loading={zipping} loadingText={t("workspace.downloading")} leftIcon={<Archive className="h-3.5 w-3.5" />} onClick={onDownloadAll} data-testid="download-all">
+          <AppButton
+            type="button"
+            size="sm"
+            loading={zipping}
+            loadingText={t("workspace.downloading")}
+            leftIcon={<Archive className="h-3.5 w-3.5" />}
+            onClick={onDownloadAll}
+            data-testid="download-all"
+          >
             {t("workspace.downloadAllZip", { count: results.length })}
           </AppButton>
         )}
       </div>
 
-      <ul className={cn("shrink-0 divide-y divide-border/50 overflow-auto", results.length > 3 ? "max-h-40" : "")} data-testid="batch-pdf-result-grid">
+      <ul
+        className={cn("shrink-0 divide-y divide-border/50 overflow-auto", results.length > 3 ? "max-h-40" : "")}
+        data-testid="batch-pdf-result-grid"
+      >
         {results.map((r, idx) => {
           const before = sourceBytes(r, sources);
           const size = outSize(r);
@@ -108,12 +144,26 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
           const blob = outBlob(r);
           const name = r.kind === "tables" ? `${r.baseName}.csv` : r.outputName;
           return (
-            <li key={r.id} className={cn("flex flex-wrap items-center gap-2 px-3 py-2", idx === selected && results.length > 1 && "bg-primary/5")} data-testid={`client-result-row-${idx}`}>
+            <li
+              key={r.id}
+              className={cn("flex flex-wrap items-center gap-2 px-3 py-2", idx === selected && results.length > 1 && "bg-primary/5")}
+              data-testid={`client-result-row-${idx}`}
+            >
               <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-              <button type="button" onClick={() => setSelected(idx)} className="min-w-0 flex-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40">
-                <p className="truncate text-sm font-medium" title={name}>{name}</p>
+              <button
+                type="button"
+                onClick={() => setSelected(idx)}
+                className="min-w-0 flex-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                <p className="truncate text-sm font-medium" title={name}>
+                  {name}
+                </p>
                 <p className="truncate text-xs tabular-nums text-muted-foreground" data-testid={`result-meta-${idx}`}>
-                  {before !== null && size > 0 ? `${formatBytes(before)} → ${formatBytes(size)}${delta !== null ? ` (${delta > 0 ? "+" : ""}${delta}%)` : ""}` : size > 0 ? formatBytes(size) : ""}
+                  {before !== null && size > 0
+                    ? `${formatBytes(before)} → ${formatBytes(size)}${delta !== null ? ` (${delta > 0 ? "+" : ""}${delta}%)` : ""}`
+                    : size > 0
+                      ? formatBytes(size)
+                      : ""}
                   {r.kind === "pdf" ? ` · ${t("pdfws.pagesCount", { count: r.pageCount })}${r.summary ? ` · ${r.summary}` : ""}` : ""}
                   {r.kind === "file" ? ` · ${r.mimeLabel}${r.summary ? ` · ${r.summary}` : ""}` : ""}
                   {r.kind === "images" ? ` · ${r.images.length} ${r.unitLabel ?? t("pdfws.renderedPages")}` : ""}
@@ -121,12 +171,26 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
               </button>
               <div className="flex shrink-0 items-center gap-1">
                 {r.kind === "file" && (
-                  <AppButton type="button" variant="ghost" size="sm" leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => setViewFile({ file: r.blob, filename: r.outputName })} data-testid={`client-result-preview-${idx}`}>
+                  <AppButton
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    leftIcon={<Eye className="h-3.5 w-3.5" />}
+                    onClick={() => setViewFile({ file: r.blob, filename: r.outputName })}
+                    data-testid={`client-result-preview-${idx}`}
+                  >
                     <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
                   </AppButton>
                 )}
                 {blob && (
-                  <AppButton type="button" variant="soft" size="sm" leftIcon={<Download className="h-3.5 w-3.5" />} onClick={() => save(blob, name)} data-testid={`client-result-download-${idx}`}>
+                  <AppButton
+                    type="button"
+                    variant="soft"
+                    size="sm"
+                    leftIcon={<Download className="h-3.5 w-3.5" />}
+                    onClick={() => save(blob, name)}
+                    data-testid={`client-result-download-${idx}`}
+                  >
                     <span className="sr-only sm:not-sr-only">{t("workspace.download")}</span>
                   </AppButton>
                 )}
@@ -139,18 +203,39 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
       <div className="min-h-0 flex-1 border-t border-border/60 bg-muted/10">
         {cur?.kind === "pdf" && <PdfViewer key={cur.id} blob={cur.blob} name={cur.outputName} pageCount={cur.pageCount} />}
         {cur?.kind === "images" && (
-          <ul className="grid h-full grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] content-start gap-3 overflow-y-auto p-3" data-testid="result-images">
+          <ul
+            className="grid h-full grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] content-start gap-3 overflow-y-auto p-3"
+            data-testid="result-images"
+          >
             {cur.images.map((im) => (
-              <ImageTile key={im.filename} blob={im.blob} name={im.filename} page={im.pageNumber} saveLabel={t("workspace.download")} onSave={() => save(im.blob, im.filename)} />
+              <ImageTile
+                key={im.filename}
+                blob={im.blob}
+                name={im.filename}
+                page={im.pageNumber}
+                saveLabel={t("workspace.download")}
+                onSave={() => save(im.blob, im.filename)}
+              />
             ))}
           </ul>
         )}
         {cur?.kind === "file" && (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
             <FileText className="h-12 w-12 text-primary" aria-hidden="true" />
-            <p className="max-w-full truncate text-sm font-medium" title={cur.outputName}>{cur.outputName}</p>
-            <p className="text-xs text-muted-foreground">{cur.mimeLabel} · {formatBytes(cur.sizeBytes)}{cur.summary ? ` · ${cur.summary}` : ""}</p>
-            <AppButton type="button" size="sm" variant="outline" leftIcon={<Eye className="h-3.5 w-3.5" />} onClick={() => setViewFile({ file: cur.blob, filename: cur.outputName })}>
+            <p className="max-w-full truncate text-sm font-medium" title={cur.outputName}>
+              {cur.outputName}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              {cur.mimeLabel} · {formatBytes(cur.sizeBytes)}
+              {cur.summary ? ` · ${cur.summary}` : ""}
+            </p>
+            <AppButton
+              type="button"
+              size="sm"
+              variant="outline"
+              leftIcon={<Eye className="h-3.5 w-3.5" />}
+              onClick={() => setViewFile({ file: cur.blob, filename: cur.outputName })}
+            >
               {t("nUp.previewFile")}
             </AppButton>
           </div>

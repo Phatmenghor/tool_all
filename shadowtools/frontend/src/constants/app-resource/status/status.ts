@@ -10,7 +10,6 @@ export enum ModalMode {
   UPDATE_MODE = "update",
 }
 
-
 export enum CatalogStatus {
   ALL = "ALL",
   ACTIVE = "ACTIVE",
@@ -26,4 +25,3 @@ export enum ToolStatus {
   READY = "READY",
   DISABLED = "DISABLED",
 }
-

@@ -1,11 +1,7 @@
 /** Redux slice for account state. */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { ToolSummary } from "@/features/catalogs";
-import {
-  addFavoriteToolService,
-  fetchFavoriteIdsService,
-  removeFavoriteToolService,
-} from "../thunks/account-thunks";
+import { addFavoriteToolService, fetchFavoriteIdsService, removeFavoriteToolService } from "../thunks/account-thunks";
 
 interface AccountState {
   favorites: ToolSummary[];
@@ -67,11 +63,5 @@ const accountSlice = createSlice({
   },
 });
 
-export const {
-  resetAccount,
-  optimisticAddFavorite,
-  optimisticRemoveFavorite,
-  reconcileFavorite,
-  rollbackFavorites,
-} = accountSlice.actions;
+export const { resetAccount, optimisticAddFavorite, optimisticRemoveFavorite, reconcileFavorite, rollbackFavorites } = accountSlice.actions;
 export default accountSlice.reducer;

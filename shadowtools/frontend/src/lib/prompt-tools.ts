@@ -5,16 +5,25 @@ export type PromptGroup = "estimate" | "build" | "check";
 
 export const PROMPT_GROUPS: Record<PromptGroup, readonly string[]> = {
   estimate: [
-    "llm-token-context-window-estimator", "llm-api-cost-throughput-calculator", "embedding-vector-storage-calculator",
+    "llm-token-context-window-estimator",
+    "llm-api-cost-throughput-calculator",
+    "embedding-vector-storage-calculator",
     "llm-context-price-comparison-matrix",
   ],
   build: [
-    "prompt-template-variable-expander", "chat-transcript-json-markdown-converter", "structured-output-json-schema-builder",
-    "xml-tag-prompt-wrapper", "rag-text-chunker-preview", "few-shot-example-formatter",
-    "csv-to-prompt-jsonl-builder", "prompt-whitespace-token-compressor",
+    "prompt-template-variable-expander",
+    "chat-transcript-json-markdown-converter",
+    "structured-output-json-schema-builder",
+    "xml-tag-prompt-wrapper",
+    "rag-text-chunker-preview",
+    "few-shot-example-formatter",
+    "csv-to-prompt-jsonl-builder",
+    "prompt-whitespace-token-compressor",
   ],
   check: [
-    "finetuning-jsonl-validator-counter", "prompt-ab-diff-comparator", "prompt-pii-secret-scrubber",
+    "finetuning-jsonl-validator-counter",
+    "prompt-ab-diff-comparator",
+    "prompt-pii-secret-scrubber",
     "tool-function-calling-schema-validator",
   ],
 };

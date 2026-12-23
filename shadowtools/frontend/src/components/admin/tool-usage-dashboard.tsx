@@ -29,7 +29,10 @@ function popularItems(list: PopularToolItem[], withGrowth = false) {
     title: p.slug,
     value: p.views,
     href: ROUTES.PUBLIC.TOOL(p.slug),
-    display: withGrowth && growthLabel(p.growthPercent) ? `${p.views.toLocaleString()} · ${growthLabel(p.growthPercent)}` : p.views.toLocaleString(),
+    display:
+      withGrowth && growthLabel(p.growthPercent)
+        ? `${p.views.toLocaleString()} · ${growthLabel(p.growthPercent)}`
+        : p.views.toLocaleString(),
   }));
 }
 
@@ -50,22 +53,35 @@ export function ToolUsageDashboard() {
     <section aria-labelledby="usage-heading" className="flex flex-col gap-4" data-testid="tool-usage-dashboard">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="usage-heading" className="text-lg font-semibold tracking-tight sm:text-xl">{t("admin.usage.stats.title")}</h2>
+          <h2 id="usage-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
+            {t("admin.usage.stats.title")}
+          </h2>
           <p className="text-sm text-muted-foreground">{t("admin.usage.stats.subtitle")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium">
-            <Checkbox checked={includeTest} onCheckedChange={(c) => dispatch(setUsageIncludeTest(c === true))} aria-label={t("admin.usage.stats.includeTest")} />
+            <Checkbox
+              checked={includeTest}
+              onCheckedChange={(c) => dispatch(setUsageIncludeTest(c === true))}
+              aria-label={t("admin.usage.stats.includeTest")}
+            />
             {t("admin.usage.stats.includeTest")}
           </label>
-          <div role="group" aria-label="days" className="inline-flex h-9 overflow-hidden rounded-full border border-border bg-card text-sm font-medium">
+          <div
+            role="group"
+            aria-label="days"
+            className="inline-flex h-9 overflow-hidden rounded-full border border-border bg-card text-sm font-medium"
+          >
             {WINDOWS.map((w) => (
               <button
                 key={w}
                 type="button"
                 aria-pressed={days === w}
                 onClick={() => dispatch(setUsageDays(w))}
-                className={cn("inline-flex items-center px-3 leading-none transition-colors", days === w ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
+                className={cn(
+                  "inline-flex items-center px-3 leading-none transition-colors",
+                  days === w ? "bg-primary text-primary-foreground" : "hover:bg-muted",
+                )}
               >
                 {w}d
               </button>
@@ -80,7 +96,10 @@ export function ToolUsageDashboard() {
           >
             <RefreshCw className={cn("h-4 w-4", isStatsLoading && "animate-spin")} aria-hidden="true" />
           </button>
-          <AppLink href={ROUTES.DASHBOARD.TOOL_USAGE} className="inline-flex h-9 items-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:opacity-90">
+          <AppLink
+            href={ROUTES.DASHBOARD.TOOL_USAGE}
+            className="inline-flex h-9 items-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+          >
             {t("admin.usage.stats.manage")}
           </AppLink>
         </div>
@@ -90,7 +109,9 @@ export function ToolUsageDashboard() {
 
       {!fresh ? (
         <div className="grid grid-cols-2 gap-4 xl:grid-cols-5" aria-busy="true">
-          {Array.from({ length: 5 }, (_, i) => <AppSkeleton key={i} className="h-24 w-full rounded-2xl" />)}
+          {Array.from({ length: 5 }, (_, i) => (
+            <AppSkeleton key={i} className="h-24 w-full rounded-2xl" />
+          ))}
         </div>
       ) : (
         <UsageBody stats={fresh} days={days} />
@@ -111,7 +132,16 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
   return (
     <>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <StatCard icon={Eye} label={t("admin.usage.stats.total")} value={stats.totalViews.toLocaleString()} hint={!stats.includeTest && stats.testRecords > 0 ? t("admin.usage.stats.testRecords", { count: stats.testRecords.toLocaleString() }) : undefined} />
+        <StatCard
+          icon={Eye}
+          label={t("admin.usage.stats.total")}
+          value={stats.totalViews.toLocaleString()}
+          hint={
+            !stats.includeTest && stats.testRecords > 0
+              ? t("admin.usage.stats.testRecords", { count: stats.testRecords.toLocaleString() })
+              : undefined
+          }
+        />
         <StatCard icon={CalendarDays} label={t("admin.usage.stats.today")} value={stats.viewsToday.toLocaleString()} />
         <StatCard icon={Activity} label={t("admin.usage.stats.last7")} value={stats.views7d.toLocaleString()} />
         <StatCard icon={TrendingUp} label={t("admin.usage.stats.last30")} value={stats.views30d.toLocaleString()} />
@@ -130,12 +160,32 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
           title={t("admin.usage.stats.daily")}
           subtitle={t("admin.usage.stats.dailySub", { days, count: windowViews.toLocaleString() })}
           legend={series}
-          table={{ columns: ["Day", series[0].label, series[1].label, "Total"], rows: daily.map((d) => [shortDate(d.date), d.registered, d.guest, d.total]) }}
+          table={{
+            columns: ["Day", series[0].label, series[1].label, "Total"],
+            rows: daily.map((d) => [shortDate(d.date), d.registered, d.guest, d.total]),
+          }}
         >
-          <StackedBarChart data={daily.map((d) => ({ date: d.date, values: { registered: d.registered, guest: d.guest } }))} series={series} height={240} emptyText={t("admin.usage.stats.noData")} />
+          <StackedBarChart
+            data={daily.map((d) => ({ date: d.date, values: { registered: d.registered, guest: d.guest } }))}
+            series={series}
+            height={240}
+            emptyText={t("admin.usage.stats.noData")}
+          />
         </ChartCard>
-        <ChartCard title={t("admin.usage.stats.catalogs")} subtitle={t("admin.usage.stats.catalogsSub", { days })} table={{ columns: ["Catalog", "Views"], rows: stats.catalogs.map((c) => [c.catalogSlug, c.views]) }}>
-          <BarList items={stats.catalogs.map((c) => ({ key: c.catalogSlug, label: c.catalogSlug, value: c.views, display: c.views.toLocaleString() }))} emptyText={t("admin.usage.stats.noData")} />
+        <ChartCard
+          title={t("admin.usage.stats.catalogs")}
+          subtitle={t("admin.usage.stats.catalogsSub", { days })}
+          table={{ columns: ["Catalog", "Views"], rows: stats.catalogs.map((c) => [c.catalogSlug, c.views]) }}
+        >
+          <BarList
+            items={stats.catalogs.map((c) => ({
+              key: c.catalogSlug,
+              label: c.catalogSlug,
+              value: c.views,
+              display: c.views.toLocaleString(),
+            }))}
+            emptyText={t("admin.usage.stats.noData")}
+          />
         </ChartCard>
       </div>
 
@@ -150,14 +200,25 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
         <ChartCard
           title={t("admin.usage.stats.trending")}
           subtitle={t("admin.usage.stats.trendingSub", { days })}
-          table={{ columns: ["Tool", "Views", "Previous", "Growth"], rows: stats.trending.map((p) => [p.name, p.views, p.previousViews, growthLabel(p.growthPercent) ?? "new"]) }}
+          table={{
+            columns: ["Tool", "Views", "Previous", "Growth"],
+            rows: stats.trending.map((p) => [p.name, p.views, p.previousViews, growthLabel(p.growthPercent) ?? "new"]),
+          }}
         >
           <BarList items={popularItems(stats.trending, true)} emptyText={t("admin.usage.stats.noData")} />
         </ChartCard>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <ChartCard title={t("admin.usage.stats.recent")} subtitle={t("admin.usage.stats.recentSub")} action={<AppLink href={ROUTES.DASHBOARD.TOOL_USAGE} className="text-xs text-primary hover:underline">{t("admin.usage.stats.viewAll")}</AppLink>}>
+        <ChartCard
+          title={t("admin.usage.stats.recent")}
+          subtitle={t("admin.usage.stats.recentSub")}
+          action={
+            <AppLink href={ROUTES.DASHBOARD.TOOL_USAGE} className="text-xs text-primary hover:underline">
+              {t("admin.usage.stats.viewAll")}
+            </AppLink>
+          }
+        >
           {!stats.recent.length ? (
             <p className="py-8 text-center text-sm text-muted-foreground">{t("admin.usage.stats.noRecent")}</p>
           ) : (
@@ -169,7 +230,9 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
                       {r.toolName}
                       {r.test && <TestBadge label={t("admin.usage.badges.test")} />}
                     </p>
-                    <div className="text-xs text-muted-foreground"><VisitorCell row={r} t={t} /></div>
+                    <div className="text-xs text-muted-foreground">
+                      <VisitorCell row={r} t={t} />
+                    </div>
                   </div>
                   <span className="shrink-0 whitespace-nowrap text-xs text-muted-foreground">{dateTimeFormat(r.occurredAt)}</span>
                 </li>
@@ -177,16 +240,30 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
             </ul>
           )}
         </ChartCard>
-        <ChartCard title={t("admin.usage.stats.visitors")} subtitle={t("admin.usage.stats.dailySub", { days, count: windowViews.toLocaleString() })}>
+        <ChartCard
+          title={t("admin.usage.stats.visitors")}
+          subtitle={t("admin.usage.stats.dailySub", { days, count: windowViews.toLocaleString() })}
+        >
           <SegmentedBar
             emptyText={t("admin.usage.stats.noData")}
             segments={[
-              { key: "registered", label: t("admin.usage.stats.registered"), value: stats.daily.reduce((a, d) => a + d.registered, 0), color: VIZ[0] },
+              {
+                key: "registered",
+                label: t("admin.usage.stats.registered"),
+                value: stats.daily.reduce((a, d) => a + d.registered, 0),
+                color: VIZ[0],
+              },
               { key: "guest", label: t("admin.usage.stats.guest"), value: stats.daily.reduce((a, d) => a + d.guest, 0), color: VIZ[1] },
             ]}
           />
           <div className="mt-4">
-            <AreaChart data={daily.map((d) => ({ date: d.date, count: d.total }))} label={t("admin.usage.stats.total")} color={VIZ[0]} height={140} emptyText={t("admin.usage.stats.noData")} />
+            <AreaChart
+              data={daily.map((d) => ({ date: d.date, count: d.total }))}
+              label={t("admin.usage.stats.total")}
+              color={VIZ[0]}
+              height={140}
+              emptyText={t("admin.usage.stats.noData")}
+            />
           </div>
         </ChartCard>
       </div>

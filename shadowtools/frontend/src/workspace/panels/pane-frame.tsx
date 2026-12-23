@@ -4,7 +4,21 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** One pane: a thin header (label left, actions right) over its content. */
-export function PaneFrame({ label, actions, children, className, testId, hideHeader }: { label: string; actions?: ReactNode; children: ReactNode; className?: string; testId?: string; hideHeader?: boolean }) {
+export function PaneFrame({
+  label,
+  actions,
+  children,
+  className,
+  testId,
+  hideHeader,
+}: {
+  label: string;
+  actions?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  testId?: string;
+  hideHeader?: boolean;
+}) {
   return (
     <div className={cn("flex h-full min-h-0 flex-col bg-background", className)} data-testid={testId}>
       {!hideHeader && (

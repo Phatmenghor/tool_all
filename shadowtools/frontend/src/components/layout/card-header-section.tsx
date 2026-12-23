@@ -1,12 +1,7 @@
 /* Admin page header card: title + New button on top, full-width search bar, and left-aligned collapsible filters. */
 "use client";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ArrowLeft, ChevronDown, FilterX, Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useId, useState } from "react";
 import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
@@ -55,7 +50,7 @@ const INLINE_FILTERS = 4;
 /** Children of `node`, with fragments unwrapped and empty values dropped. */
 function flattenChildren(node: React.ReactNode): React.ReactNode[] {
   return React.Children.toArray(node).flatMap((c) =>
-    React.isValidElement(c) && c.type === React.Fragment ? flattenChildren((c.props as { children?: React.ReactNode }).children) : [c]
+    React.isValidElement(c) && c.type === React.Fragment ? flattenChildren((c.props as { children?: React.ReactNode }).children) : [c],
   );
 }
 
@@ -109,7 +104,11 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                 </AppButton>
               </AppLink>
             </TooltipTrigger>
-            {buttonTooltip && <TooltipContent><p>{buttonTooltip}</p></TooltipContent>}
+            {buttonTooltip && (
+              <TooltipContent>
+                <p>{buttonTooltip}</p>
+              </TooltipContent>
+            )}
           </Tooltip>
         </TooltipProvider>
       )}
@@ -118,12 +117,21 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
-              <AppButton data-testid="new-button" variant="default" className="group h-10 shrink-0 gap-2 px-5 py-0 font-medium" onClick={openModal}>
+              <AppButton
+                data-testid="new-button"
+                variant="default"
+                className="group h-10 shrink-0 gap-2 px-5 py-0 font-medium"
+                onClick={openModal}
+              >
                 {buttonIcon && <span className="transition-transform duration-200 group-hover:scale-110">{buttonIcon}</span>}
                 {buttonText}
               </AppButton>
             </TooltipTrigger>
-            {buttonTooltip && <TooltipContent><p>{buttonTooltip}</p></TooltipContent>}
+            {buttonTooltip && (
+              <TooltipContent>
+                <p>{buttonTooltip}</p>
+              </TooltipContent>
+            )}
           </Tooltip>
         </TooltipProvider>
       )}
@@ -141,18 +149,33 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
 
   return (
     <div>
-      <AppCard className="rounded-2xl border-border/80 shadow-2xs">
+      <AppCard className="shadow-2xs rounded-2xl border-border/80">
         <AppCardContent className="space-y-3 py-4">
           {/* Title (left) + primary action (right): the New button never shares a row with search or filters */}
           {showTopRow && (
-            <div className={cn("flex min-w-0 flex-wrap items-center justify-between gap-4", hasBodyBelowTitle && "border-b border-border/60 pb-3")}>
+            <div
+              className={cn(
+                "flex min-w-0 flex-wrap items-center justify-between gap-4",
+                hasBodyBelowTitle && "border-b border-border/60 pb-3",
+              )}
+            >
               <div className="flex min-w-0 items-center gap-2">
                 {(back || isMobile) && (
-                  <ActionButton size="icon" icon={<ArrowLeft className="h-4 w-4" />} tooltip="Back" onClick={() => router.back()} variant="ghost" />
+                  <ActionButton
+                    size="icon"
+                    icon={<ArrowLeft className="h-4 w-4" />}
+                    tooltip="Back"
+                    onClick={() => router.back()}
+                    variant="ghost"
+                  />
                 )}
                 {title && <h1 className="truncate text-lg font-bold tracking-tight text-foreground">{title}</h1>}
               </div>
-              {hasNew && <div className="flex min-w-0 max-w-full items-center gap-2 max-sm:w-full max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1">{newButton}</div>}
+              {hasNew && (
+                <div className="flex min-w-0 max-w-full items-center gap-2 max-sm:w-full max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1">
+                  {newButton}
+                </div>
+              )}
             </div>
           )}
 
@@ -164,7 +187,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   onSubmit={submit}
                   className={cn(
                     "order-0 flex min-w-0 flex-1 items-center",
-                    filterItems.length ? "basis-[220px] lg:mr-auto lg:max-w-sm" : "w-full max-w-full lg:max-w-md"
+                    filterItems.length ? "basis-[220px] lg:mr-auto lg:max-w-sm" : "w-full max-w-full lg:max-w-md",
                   )}
                 >
                   <div className="relative min-w-0 flex-1">
@@ -174,7 +197,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                       enterKeyHint="search"
                       placeholder={searchPlaceholder}
                       aria-label={searchPlaceholder}
-                      className="h-10 min-w-0 w-full pl-9 pr-8 max-md:min-h-[44px]"
+                      className="h-10 w-full min-w-0 pl-9 pr-8 max-md:min-h-[44px]"
                       value={searchValue ?? ""}
                       onChange={onSearchChange}
                     />
@@ -207,9 +230,18 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   >
                     <SlidersHorizontal className="h-4 w-4" />
                     <span className="lg:hidden">{t("common.filters")}</span>
-                    {extraCount > 0 && <span className="hidden lg:inline">{t("common.more")} ({extraCount})</span>}
+                    {extraCount > 0 && (
+                      <span className="hidden lg:inline">
+                        {t("common.more")} ({extraCount})
+                      </span>
+                    )}
                     {activeFilterCount > 0 && (
-                      <span data-testid="filters-badge" className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground">{activeFilterCount}</span>
+                      <span
+                        data-testid="filters-badge"
+                        className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground"
+                      >
+                        {activeFilterCount}
+                      </span>
                     )}
                     <ChevronDown className={cn("h-4 w-4 transition-transform duration-200", open && "rotate-180")} />
                   </AppButton>
@@ -229,7 +261,9 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                             <FilterX className="h-4 w-4" />
                           </AppButton>
                         </TooltipTrigger>
-                        <TooltipContent><p>{t("common.clearFilters")}</p></TooltipContent>
+                        <TooltipContent>
+                          <p>{t("common.clearFilters")}</p>
+                        </TooltipContent>
                       </Tooltip>
                     </TooltipProvider>
                   )}
@@ -242,7 +276,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                     className={cn(
                       "order-5 grid w-full min-w-0 grid-cols-[repeat(auto-fill,minmax(min(100%,170px),1fr))] gap-3 rounded-xl border border-border/70 bg-muted/25 p-3.5",
                       "lg:contents",
-                      !open && "max-lg:hidden"
+                      !open && "max-lg:hidden",
                     )}
                   >
                     {filterItems.map((item, i) => {
@@ -254,7 +288,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                           className={cn(
                             "min-w-0 [&>*]:w-full",
                             "lg:w-auto lg:max-w-[16rem] lg:[&_button[role=combobox]]:w-auto lg:[&_button[role=combobox]]:min-w-[9rem] lg:[&_button[role=combobox]]:max-w-[16rem]",
-                            extra ? cn("lg:order-5", !open && "lg:hidden") : "lg:order-1"
+                            extra ? cn("lg:order-5", !open && "lg:hidden") : "lg:order-1",
                           )}
                         >
                           {item}
@@ -276,7 +310,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
         {/* Tabs Section */}
         {tabs && (
           <div className="border-t border-border bg-muted/30 px-6">
-            <div className="[&>*]:text-muted-foreground [&>*:hover]:text-foreground [&>*[data-state=active]]:border-primary [&>*[data-state=active]]:text-primary">
+            <div className="[&>*:hover]:text-foreground [&>*[data-state=active]]:border-primary [&>*[data-state=active]]:text-primary [&>*]:text-muted-foreground">
               {tabs}
             </div>
           </div>

@@ -18,7 +18,15 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       {!maintenance && <AnnouncementBanner message={settings["site.announcement"]} />}
       <PublicNavbar
         locale={locale}
-        labels={{ tools: t("nav.tools"), catalogs: t("nav.catalogs"), favorites: t("nav.favorites"), history: t("nav.history"), signIn: t("nav.signIn"), signOut: t("nav.signOut"), search: t("hero.searchPlaceholder") }}
+        labels={{
+          tools: t("nav.tools"),
+          catalogs: t("nav.catalogs"),
+          favorites: t("nav.favorites"),
+          history: t("nav.history"),
+          signIn: t("nav.signIn"),
+          signOut: t("nav.signOut"),
+          search: t("hero.searchPlaceholder"),
+        }}
       />
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         {maintenance ? (
@@ -27,11 +35,25 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <>
             <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.header"]} placement="header" className="mb-5" />
             {children}
-            <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.footer"] || settings["ads.slot.header"]} placement="inline" className="mt-8" />
+            <AdSlot
+              enabled={adsEnabled}
+              slotId={settings["ads.slot.footer"] || settings["ads.slot.header"]}
+              placement="inline"
+              className="mt-8"
+            />
           </>
         )}
       </main>
-      <SiteFooter labels={{ tagline: t("footer.tagline"), rights: t("footer.rights"), tools: t("nav.tools"), catalogs: t("nav.catalogs"), privacy: t("nav.privacy"), terms: t("nav.terms") }} />
+      <SiteFooter
+        labels={{
+          tagline: t("footer.tagline"),
+          rights: t("footer.rights"),
+          tools: t("nav.tools"),
+          catalogs: t("nav.catalogs"),
+          privacy: t("nav.privacy"),
+          terms: t("nav.terms"),
+        }}
+      />
     </div>
   );
 }

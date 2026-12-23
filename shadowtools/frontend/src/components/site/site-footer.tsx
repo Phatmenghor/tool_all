@@ -6,7 +6,14 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { SITE_NAME } from "@/lib/site";
 
-interface Labels { tagline: string; rights: string; tools: string; catalogs: string; privacy: string; terms: string }
+interface Labels {
+  tagline: string;
+  rights: string;
+  tools: string;
+  catalogs: string;
+  privacy: string;
+  terms: string;
+}
 
 /** Minimal footer: brand, four useful links, copyright. */
 export function SiteFooter({ labels }: { labels: Labels }) {
@@ -20,13 +27,23 @@ export function SiteFooter({ labels }: { labels: Labels }) {
           <p className="text-sm text-muted-foreground">{labels.tagline}</p>
         </div>
         <nav aria-label={t("nav.footerNav")} className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <Link href={ROUTES.PUBLIC.TOOLS} className={link}>{labels.tools}</Link>
-          <Link href={ROUTES.PUBLIC.CATALOGS} className={link}>{labels.catalogs}</Link>
-          <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>{labels.privacy}</Link>
-          <Link href={ROUTES.PUBLIC.TERMS} className={link}>{labels.terms}</Link>
+          <Link href={ROUTES.PUBLIC.TOOLS} className={link}>
+            {labels.tools}
+          </Link>
+          <Link href={ROUTES.PUBLIC.CATALOGS} className={link}>
+            {labels.catalogs}
+          </Link>
+          <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>
+            {labels.privacy}
+          </Link>
+          <Link href={ROUTES.PUBLIC.TERMS} className={link}>
+            {labels.terms}
+          </Link>
         </nav>
       </div>
-      <p className="pb-6 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} {SITE_NAME}. {labels.rights}</p>
+      <p className="pb-6 text-center text-xs text-muted-foreground">
+        © {new Date().getFullYear()} {SITE_NAME}. {labels.rights}
+      </p>
     </footer>
   );
 }

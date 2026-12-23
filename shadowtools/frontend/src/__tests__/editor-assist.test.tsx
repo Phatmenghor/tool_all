@@ -40,12 +40,7 @@ describe("EditorAssist under StrictMode", () => {
     const f1 = makePngFile("one.png");
     render(
       <StrictMode>
-        <ToolAssist
-          slug="image-editor"
-          files={[f1]}
-          values={{ rotate: "0", flip: "none", filter: "sepia" }}
-          onChange={vi.fn()}
-        />
+        <ToolAssist slug="image-editor" files={[f1]} values={{ rotate: "0", flip: "none", filter: "sepia" }} onChange={vi.fn()} />
       </StrictMode>,
     );
 

@@ -27,7 +27,10 @@ function withoutFocus(layouts: Persisted["layouts"] | undefined): Persisted["lay
 export function saveWorkspace(state: WorkspaceState): void {
   try {
     const { remember, options, layouts, recent, history } = state;
-    window.localStorage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify({ remember, options, layouts: withoutFocus(layouts), recent, history } satisfies Persisted));
+    window.localStorage.setItem(
+      WORKSPACE_STORAGE_KEY,
+      JSON.stringify({ remember, options, layouts: withoutFocus(layouts), recent, history } satisfies Persisted),
+    );
   } catch {
     /* storage full or blocked: the workspace still works, it just forgets */
   }

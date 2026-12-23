@@ -15,7 +15,12 @@ const fields: OptionField[] = [
 
 function Harness({ start }: { start: OptionValues }) {
   const [v, setV] = useState<OptionValues>(start);
-  return (<><OptionsForm fields={fields} values={v} onChange={setV} /><output data-testid="out">{JSON.stringify(v)}</output></>);
+  return (
+    <>
+      <OptionsForm fields={fields} values={v} onChange={setV} />
+      <output data-testid="out">{JSON.stringify(v)}</output>
+    </>
+  );
 }
 const out = () => JSON.parse(screen.getByTestId("out").textContent!);
 const openMulti = () => fireEvent.click(document.getElementById("opt-multi")!);

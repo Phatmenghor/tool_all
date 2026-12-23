@@ -5,18 +5,30 @@ export type SciGroup = "electrical" | "physics" | "chemistry";
 
 export const SCI_GROUPS: Record<SciGroup, readonly string[]> = {
   electrical: [
-    "ohms-law-electrical-power-calculator", "resistor-color-code-smd-decoder", "voltage-divider-led-resistor-calculator",
-    "rc-rl-lc-filter-frequency-calculator", "wire-gauge-awg-voltage-drop-calculator", "battery-runtime-solar-sizing-calculator",
-    "capacitor-series-parallel-reactance-calculator", "decibel-rf-link-budget-calculator", "transformer-turns-ratio-calculator",
+    "ohms-law-electrical-power-calculator",
+    "resistor-color-code-smd-decoder",
+    "voltage-divider-led-resistor-calculator",
+    "rc-rl-lc-filter-frequency-calculator",
+    "wire-gauge-awg-voltage-drop-calculator",
+    "battery-runtime-solar-sizing-calculator",
+    "capacitor-series-parallel-reactance-calculator",
+    "decibel-rf-link-budget-calculator",
+    "transformer-turns-ratio-calculator",
     "three-phase-power-factor-correction-calculator",
   ],
   physics: [
-    "physics-kinematics-projectile-calculator", "radioactive-half-life-decay-calculator", "gear-ratio-pulley-rpm-torque-calculator",
-    "fluid-reynolds-pipe-flow-calculator", "torque-horsepower-rpm-calculator",
+    "physics-kinematics-projectile-calculator",
+    "radioactive-half-life-decay-calculator",
+    "gear-ratio-pulley-rpm-torque-calculator",
+    "fluid-reynolds-pipe-flow-calculator",
+    "torque-horsepower-rpm-calculator",
   ],
   chemistry: [
-    "ideal-gas-law-calculator", "molar-mass-formula-parser", "chemistry-molarity-dilution-calculator",
-    "ph-poh-buffer-henderson-calculator", "stoichiometry-limiting-reactant-calculator",
+    "ideal-gas-law-calculator",
+    "molar-mass-formula-parser",
+    "chemistry-molarity-dilution-calculator",
+    "ph-poh-buffer-henderson-calculator",
+    "stoichiometry-limiting-reactant-calculator",
   ],
 };
 

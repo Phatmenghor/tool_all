@@ -13,15 +13,23 @@ export function ScrollToTopOnRouteChange() {
   const viaHistory = useRef(false);
 
   useEffect(() => {
-    const onPop = () => { viaHistory.current = true; };
+    const onPop = () => {
+      viaHistory.current = true;
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
   useBeforePaint(() => {
-    if (first.current) { first.current = false; return; }      // first load: the browser decides (anchors, reload)
-    if (viaHistory.current) { viaHistory.current = false; return; }
-    if (window.location.hash) return;                          // a link to a section on the new page
+    if (first.current) {
+      first.current = false;
+      return;
+    } // first load: the browser decides (anchors, reload)
+    if (viaHistory.current) {
+      viaHistory.current = false;
+      return;
+    }
+    if (window.location.hash) return; // a link to a section on the new page
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 

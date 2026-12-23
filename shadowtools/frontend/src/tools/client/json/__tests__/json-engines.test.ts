@@ -6,10 +6,29 @@ import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
 
 type Opt = { name: string; type: string; default?: unknown; example?: string; options?: { value: string }[] };
 type Tool = { slug: string; definition: { files: { min: number } | null; options: Opt[] } };
-const catalog: Tool[] = JSON.parse(readFileSync(path.resolve(__dirname, "../../../../../../backend/seed-history/catalog/json-tools.json"), "utf8"));
+const catalog: Tool[] = JSON.parse(
+  readFileSync(path.resolve(__dirname, "../../../../../../backend/seed-history/catalog/json-tools.json"), "utf8"),
+);
 
-const SAMPLE = JSON.stringify({ id: 1001, name: "Example User", nameKh: "អ្នកប្រើប្រាស់", active: true, balance: 1250.75, email: "example@example.com", address: { city: "Phnom Penh", country: "Cambodia" }, skills: ["Java", "Spring Boot", "Next.js"], accounts: [{ currency: "USD", amount: 500 }, { currency: "KHR", amount: 2000000 }], note: null });
-const LIST = JSON.stringify([{ id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, catalog: "book" }, { id: 2, name: "Dara", city: "Siem Reap", price: 7, catalog: "pen" }]);
+const SAMPLE = JSON.stringify({
+  id: 1001,
+  name: "Example User",
+  nameKh: "អ្នកប្រើប្រាស់",
+  active: true,
+  balance: 1250.75,
+  email: "example@example.com",
+  address: { city: "Phnom Penh", country: "Cambodia" },
+  skills: ["Java", "Spring Boot", "Next.js"],
+  accounts: [
+    { currency: "USD", amount: 500 },
+    { currency: "KHR", amount: 2000000 },
+  ],
+  note: null,
+});
+const LIST = JSON.stringify([
+  { id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, catalog: "book" },
+  { id: 2, name: "Dara", city: "Siem Reap", price: 7, catalog: "pen" },
+]);
 
 /** What the page sends when the visitor presses "Try an example" and then Run. */
 function exampleOptions(t: Tool): Record<string, unknown> {
@@ -57,7 +76,8 @@ describe("JSON tool behaviour", () => {
   });
 
   it("refuses trailing commas, single quotes and comments in the strict validator", async () => {
-    for (const bad of ['{"a":1,}', "{'a':1}", '{"a":1} // x', "[1,2,]"]) expect(await run("json-validator", { input: bad }), bad).toMatch(/^Invalid JSON/);
+    for (const bad of ['{"a":1,}', "{'a':1}", '{"a":1} // x', "[1,2,]"])
+      expect(await run("json-validator", { input: bad }), bad).toMatch(/^Invalid JSON/);
   });
 
   it("beautifies and sorts keys", async () => {
@@ -112,15 +132,34 @@ describe("JSON tool behaviour", () => {
   it("does not load external XML entities", async () => {
     const evil = '<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x SYSTEM "file:///etc/passwd">]><a>&x;</a>';
     let out = "";
-    try { out = await run("xml-to-json", { input: evil, attributes: true, autoTypes: true, indent: "2" }); } catch { out = "refused"; }
+    try {
+      out = await run("xml-to-json", { input: evil, attributes: true, autoTypes: true, indent: "2" });
+    } catch {
+      out = "refused";
+    }
     expect(out).not.toContain("root:");
   });
 
   it("generates code for the main languages", async () => {
-    const ts = await run("json-to-typescript", { input: SAMPLE, rootName: "User", indent: "2", kind: "interface", export: true, semicolons: true, nulls: "union" });
+    const ts = await run("json-to-typescript", {
+      input: SAMPLE,
+      rootName: "User",
+      indent: "2",
+      kind: "interface",
+      export: true,
+      semicolons: true,
+      nulls: "union",
+    });
     expect(ts).toContain("interface User");
     expect(ts).toMatch(/skills: string\[\]/);
-    const java = await run("json-to-java", { input: SAMPLE, rootName: "User", indent: "4", kind: "record", package: "com.example", jackson: true });
+    const java = await run("json-to-java", {
+      input: SAMPLE,
+      rootName: "User",
+      indent: "4",
+      kind: "record",
+      package: "com.example",
+      jackson: true,
+    });
     expect(java).toContain("record User");
     const py = await run("json-to-python", { input: SAMPLE, rootName: "User", indent: "4", kind: "dataclass" });
     expect(py).toContain("@dataclass");
@@ -129,12 +168,25 @@ describe("JSON tool behaviour", () => {
   });
 
   it("merges every list item when it infers types", async () => {
-    const ts = await run("json-to-typescript", { input: '[{"a":1,"b":"x"},{"a":2}]', rootName: "Row", indent: "2", kind: "interface", export: true, semicolons: true, nulls: "union" });
+    const ts = await run("json-to-typescript", {
+      input: '[{"a":1,"b":"x"},{"a":2}]',
+      rootName: "Row",
+      indent: "2",
+      kind: "interface",
+      export: true,
+      semicolons: true,
+      nulls: "union",
+    });
     expect(ts).toMatch(/b\?: string/);
   });
 
   it("validates against a JSON Schema and lists every error with its path", async () => {
-    const out = await run("json-schema-validator", { schema: '{"type":"object","required":["id","email"],"properties":{"id":{"type":"integer"},"email":{"type":"string","format":"email"}}}', input: '{"id":"1","email":"bad"}', draft: "2020-12" }).catch((e) => String(e.message));
+    const out = await run("json-schema-validator", {
+      schema:
+        '{"type":"object","required":["id","email"],"properties":{"id":{"type":"integer"},"email":{"type":"string","format":"email"}}}',
+      input: '{"id":"1","email":"bad"}',
+      draft: "2020-12",
+    }).catch((e) => String(e.message));
     expect(out).toContain("$.id");
     expect(out).toContain("$.email");
   });
@@ -146,11 +198,27 @@ describe("JSON tool behaviour", () => {
   });
 
   it("evaluates JSONPath, JMESPath, pointers and expressions without running code", async () => {
-    expect(JSON.parse(await run("jsonpath-tester", { input: SAMPLE, query: "$.accounts[?(@.amount > 1000)].currency", paths: false, unwrap: false, indent: "2" }))).toEqual(["KHR"]);
-    expect(JSON.parse(await run("jmespath-tester", { input: SAMPLE, query: "accounts[?amount > `1000`].currency", indent: "2" }))).toEqual(["KHR"]);
-    expect(await run("json-pointer-tester", { input: SAMPLE, pointer: "/address/city", listAll: false, indent: "2" })).toContain("Phnom Penh");
+    expect(
+      JSON.parse(
+        await run("jsonpath-tester", {
+          input: SAMPLE,
+          query: "$.accounts[?(@.amount > 1000)].currency",
+          paths: false,
+          unwrap: false,
+          indent: "2",
+        }),
+      ),
+    ).toEqual(["KHR"]);
+    expect(JSON.parse(await run("jmespath-tester", { input: SAMPLE, query: "accounts[?amount > `1000`].currency", indent: "2" }))).toEqual([
+      "KHR",
+    ]);
+    expect(await run("json-pointer-tester", { input: SAMPLE, pointer: "/address/city", listAll: false, indent: "2" })).toContain(
+      "Phnom Penh",
+    );
     expect(await run("json-expression-evaluator", { input: SAMPLE, expression: "len(skills) + 1", indent: "2" })).toContain("4");
-    await expect(run("json-expression-evaluator", { input: SAMPLE, expression: "constructor.constructor('return 1')()", indent: "2" })).rejects.toThrow();
+    await expect(
+      run("json-expression-evaluator", { input: SAMPLE, expression: "constructor.constructor('return 1')()", indent: "2" }),
+    ).rejects.toThrow();
   });
 
   it("applies and generates JSON Patch", async () => {
@@ -160,10 +228,18 @@ describe("JSON tool behaviour", () => {
   });
 
   it("anonymizes consistently and masks secrets", async () => {
-    const out = JSON.parse(await run("json-anonymizer", { input: '[{"name":"Sok"},{"name":"Sok"}]', fields: "name", salt: "s", indent: "2" }));
+    const out = JSON.parse(
+      await run("json-anonymizer", { input: '[{"name":"Sok"},{"name":"Sok"}]', fields: "name", salt: "s", indent: "2" }),
+    );
     expect(out[0].name).toBe(out[1].name);
     expect(out[0].name).not.toBe("Sok");
-    const masked = await run("json-mask-sensitive-data", { input: '{"password":"Secret123"}', style: "redact", fields: "", patterns: true, indent: "2" });
+    const masked = await run("json-mask-sensitive-data", {
+      input: '{"password":"Secret123"}',
+      style: "redact",
+      fields: "",
+      patterns: true,
+      indent: "2",
+    });
     expect(masked).not.toContain("Secret123");
   });
 

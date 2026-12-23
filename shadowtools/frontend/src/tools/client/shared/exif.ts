@@ -26,7 +26,8 @@ const ascii4 = (b: Uint8Array, o: number) => String.fromCharCode(b[o], b[o + 1],
 export function findTiff(b: Uint8Array): Uint8Array | null {
   const startsExif = (o: number) => ascii4(b, o) === "Exif" && b[o + 4] === 0 && b[o + 5] === 0;
   if (b.length < 8) return null;
-  if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0) || (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0 && b[3] === 0x2a)) return b;
+  if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0) || (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0 && b[3] === 0x2a))
+    return b;
   if (b[0] === 0xff && b[1] === 0xd8) {
     let o = 2;
     while (o + 4 <= b.length && b[o] === 0xff) {
@@ -87,17 +88,26 @@ export function readExif(bytes: Uint8Array): ExifData | null {
     const one = (i: number): ExifValue => {
       const o = at + i * size;
       switch (type) {
-        case 3: return u16(o);
-        case 4: case 13: return u32(o);
-        case 6: return dv.getInt8(o);
-        case 8: return dv.getInt16(o, le);
-        case 9: return dv.getInt32(o, le);
-        case 5: case 10: {
+        case 3:
+          return u16(o);
+        case 4:
+        case 13:
+          return u32(o);
+        case 6:
+          return dv.getInt8(o);
+        case 8:
+          return dv.getInt16(o, le);
+        case 9:
+          return dv.getInt32(o, le);
+        case 5:
+        case 10: {
           const [n, d] = type === 5 ? [u32(o), u32(o + 4)] : [dv.getInt32(o, le), dv.getInt32(o + 4, le)];
           return d === 0 ? null : pf(n / d);
         }
-        case 11: return pf(Number(dv.getFloat32(o, le).toPrecision(9)));
-        default: return pf(dv.getFloat64(o, le));
+        case 11:
+          return pf(Number(dv.getFloat32(o, le).toPrecision(9)));
+        default:
+          return pf(dv.getFloat64(o, le));
       }
     };
     if (count === 1) return one(0);

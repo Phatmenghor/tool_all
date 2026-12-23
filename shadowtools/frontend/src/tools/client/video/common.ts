@@ -59,13 +59,17 @@ export const num = (v: unknown, def: number) => {
   return Number.isFinite(n) && String(v ?? "").trim() !== "" ? n : def;
 };
 
-export const qualityOf = (mb: Mb, name: unknown) => (name === "high" ? mb.QUALITY_HIGH : name === "low" ? mb.QUALITY_LOW : mb.QUALITY_MEDIUM);
+export const qualityOf = (mb: Mb, name: unknown) =>
+  name === "high" ? mb.QUALITY_HIGH : name === "low" ? mb.QUALITY_LOW : mb.QUALITY_MEDIUM;
 
 /** Makes sure exactly the expected number of files was given and they look like video. */
 export function needFiles(files: File[] | undefined, min: number, max: number, label = "video"): File[] {
   const list = files ?? [];
   if (list.length < min || list.length > max) {
-    throw err("WRONG_FILE_COUNT", min === max ? `Upload ${min} ${label} file${min > 1 ? "s" : ""}.` : `Upload ${min} to ${max} ${label} files.`);
+    throw err(
+      "WRONG_FILE_COUNT",
+      min === max ? `Upload ${min} ${label} file${min > 1 ? "s" : ""}.` : `Upload ${min} to ${max} ${label} files.`,
+    );
   }
   return list;
 }
@@ -91,33 +95,70 @@ export async function openVideo(mb: Mb, file: File, needVideo = true): Promise<V
   const vt = await input.getPrimaryVideoTrack();
   const at = await input.getPrimaryAudioTrack();
   if (needVideo && !vt) throw err("NO_VIDEO", `${file.name} has no video picture.`);
-  if (vt && !(await vt.canDecode())) throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${vt.codec ?? "video"} picture in ${file.name}.`);
+  if (vt && !(await vt.canDecode()))
+    throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${vt.codec ?? "video"} picture in ${file.name}.`);
   const duration = await input.computeDuration();
-  if (duration > MAX_DURATION_S) throw err("MEDIA_TOO_LONG", `${file.name} is ${(duration / 60).toFixed(1)} minutes long. The limit is ${MAX_DURATION_S / 60} minutes.`);
+  if (duration > MAX_DURATION_S)
+    throw err("MEDIA_TOO_LONG", `${file.name} is ${(duration / 60).toFixed(1)} minutes long. The limit is ${MAX_DURATION_S / 60} minutes.`);
   const width = vt?.displayWidth ?? 0;
   const height = vt?.displayHeight ?? 0;
-  if (width > MAX_SIDE || height > MAX_SIDE) throw err("MEDIA_TOO_BIG", `${file.name} is ${width} x ${height}. The limit is ${MAX_SIDE} x ${MAX_SIDE} pixels.`);
+  if (width > MAX_SIDE || height > MAX_SIDE)
+    throw err("MEDIA_TOO_BIG", `${file.name} is ${width} x ${height}. The limit is ${MAX_SIDE} x ${MAX_SIDE} pixels.`);
   const name = format.name.toLowerCase();
-  const container = name.includes("webm") ? "webm" : name.includes("matroska") ? "mkv" : name.includes("quicktime") ? "mov" : name.includes("mp4") ? "mp4" : name.includes("transport") ? "ts" : "other";
+  const container = name.includes("webm")
+    ? "webm"
+    : name.includes("matroska")
+      ? "mkv"
+      : name.includes("quicktime")
+        ? "mov"
+        : name.includes("mp4")
+          ? "mp4"
+          : name.includes("transport")
+            ? "ts"
+            : "other";
   return { input, duration, width, height, hasAudio: !!at, container };
 }
 
 export type ContainerName = "mp4" | "mov" | "mkv" | "webm";
-const MIME: Record<string, string> = { mp4: "video/mp4", mov: "video/quicktime", mkv: "video/x-matroska", webm: "video/webm", m4v: "video/x-m4v", ts: "video/mp2t", m4a: "audio/mp4", mp3: "audio/mpeg", wav: "audio/wav", flac: "audio/flac", ogg: "audio/ogg", opus: "audio/ogg", gif: "image/gif" };
+const MIME: Record<string, string> = {
+  mp4: "video/mp4",
+  mov: "video/quicktime",
+  mkv: "video/x-matroska",
+  webm: "video/webm",
+  m4v: "video/x-m4v",
+  ts: "video/mp2t",
+  m4a: "audio/mp4",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  flac: "audio/flac",
+  ogg: "audio/ogg",
+  opus: "audio/ogg",
+  gif: "image/gif",
+};
 export const mimeOf = (ext: string) => MIME[ext] ?? "application/octet-stream";
 
 /** Output format object for a container name. */
 export function outputFormat(mb: Mb, ext: ContainerName | "m4v" | "ts" | "m4a" | "mp3" | "wav" | "flac" | "ogg" | "opus") {
   switch (ext) {
-    case "webm": return new mb.WebMOutputFormat();
-    case "mkv": return new mb.MkvOutputFormat();
-    case "mov": return new mb.MovOutputFormat();
-    case "ts": return new mb.MpegTsOutputFormat();
-    case "mp3": return new mb.Mp3OutputFormat();
-    case "wav": return new mb.WavOutputFormat();
-    case "flac": return new mb.FlacOutputFormat();
-    case "ogg": case "opus": return new mb.OggOutputFormat();
-    default: return new mb.Mp4OutputFormat();
+    case "webm":
+      return new mb.WebMOutputFormat();
+    case "mkv":
+      return new mb.MkvOutputFormat();
+    case "mov":
+      return new mb.MovOutputFormat();
+    case "ts":
+      return new mb.MpegTsOutputFormat();
+    case "mp3":
+      return new mb.Mp3OutputFormat();
+    case "wav":
+      return new mb.WavOutputFormat();
+    case "flac":
+      return new mb.FlacOutputFormat();
+    case "ogg":
+    case "opus":
+      return new mb.OggOutputFormat();
+    default:
+      return new mb.Mp4OutputFormat();
   }
 }
 
@@ -159,5 +200,6 @@ export async function convert(
 }
 
 export const outFile = (blob: Blob, name: string, summary: Record<string, unknown>) => new FileOut(blob, name, summary);
-export const sizeLabel = (bytes: number) => (bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
+export const sizeLabel = (bytes: number) =>
+  bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 export { err as videoError };

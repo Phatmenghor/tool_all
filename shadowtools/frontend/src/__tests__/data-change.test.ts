@@ -14,7 +14,8 @@ describe("data-change signal", () => {
     for (const read of ["get", "stats", "export", "all"]) expect(isDataWrite("post", `/api/v1/admin/tool-usage/${read}`)).toBe(false);
     expect(isDataWrite("post", "/api/v1/public/tool-usage/track")).toBe(false);
     expect(isDataWrite("post", "/api/v1/public/tool-usage/popular")).toBe(false);
-    for (const write of ["create", "update", "delete", "delete-all"]) expect(isDataWrite("post", `/api/v1/admin/tool-usage/${write}`)).toBe(true);
+    for (const write of ["create", "update", "delete", "delete-all"])
+      expect(isDataWrite("post", `/api/v1/admin/tool-usage/${write}`)).toBe(true);
   });
 
   it("notifies every listener until it unsubscribes", () => {

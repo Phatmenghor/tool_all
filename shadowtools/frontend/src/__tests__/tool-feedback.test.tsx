@@ -3,7 +3,10 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 const post = vi.fn();
 const authGet = vi.fn();
-vi.mock("@/utils/axios", () => ({ axiosClient: { post: (...a: unknown[]) => post(...a) }, axiosClientWithAuth: { get: (...a: unknown[]) => authGet(...a), post: vi.fn(), put: vi.fn(), delete: vi.fn() } }));
+vi.mock("@/utils/axios", () => ({
+  axiosClient: { post: (...a: unknown[]) => post(...a) },
+  axiosClientWithAuth: { get: (...a: unknown[]) => authGet(...a), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
+}));
 
 import { ToolFeedbackSection } from "@/components/site/tool-feedback-section";
 import { FeedbackReviewModal } from "@/components/admin/feedback-review-modal";
@@ -12,7 +15,9 @@ import { feedbackTableColumns } from "@/components/tables/feedback-table";
 import type { FeedbackResponseModel } from "@/features/feedback/store/models/response/feedback-response";
 
 describe("ToolFeedbackSection (public form)", () => {
-  beforeEach(() => { post.mockClear(); });
+  beforeEach(() => {
+    post.mockClear();
+  });
 
   it("validates the message and email before sending", async () => {
     render(<ToolFeedbackSection toolSlug="merge-pdf" toolName="Merge PDF" />);
@@ -32,15 +37,23 @@ describe("ToolFeedbackSection (public form)", () => {
     fireEvent.change(screen.getByLabelText(/Your message/), { target: { value: "  Fails on a 200 page file  " } });
     fireEvent.click(screen.getByRole("button", { name: /Send feedback/ }));
     await waitFor(() => expect(post).toHaveBeenCalledTimes(1));
-    expect(post).toHaveBeenCalledWith("/api/v1/public/feedback", expect.objectContaining({
-      toolSlug: "merge-pdf", rating: 4, message: "Fails on a 200 page file", website: "",
-    }));
+    expect(post).toHaveBeenCalledWith(
+      "/api/v1/public/feedback",
+      expect.objectContaining({
+        toolSlug: "merge-pdf",
+        rating: 4,
+        message: "Fails on a 200 page file",
+        website: "",
+      }),
+    );
     expect(post.mock.calls[0][1]).not.toHaveProperty("type");
     expect(await screen.findByText(/Your feedback was sent/)).toBeInTheDocument();
   });
 
   it("shows the server error and keeps the form", async () => {
-    post.mockImplementation(async () => { throw Object.assign(new Error("Request failed"), { response: { status: 404, data: { message: "Tool not found" } } }); });
+    post.mockImplementation(async () => {
+      throw Object.assign(new Error("Request failed"), { response: { status: 404, data: { message: "Tool not found" } } });
+    });
     render(<ToolFeedbackSection toolSlug="x" toolName="X" />);
     fireEvent.change(screen.getByLabelText(/Your message/), { target: { value: "Something long enough" } });
     fireEvent.click(screen.getByRole("button", { name: /Send feedback/ }));
@@ -50,8 +63,16 @@ describe("ToolFeedbackSection (public form)", () => {
 });
 
 const item: FeedbackResponseModel = {
-  id: "f1", toolSlug: "merge-pdf", toolName: "Merge PDF", rating: 5, message: "Add drag to reorder",
-  contactName: "Dara", contactEmail: "dara@example.com", status: "PENDING", isRead: true, createdAt: "2026-12-09T10:00:00",
+  id: "f1",
+  toolSlug: "merge-pdf",
+  toolName: "Merge PDF",
+  rating: 5,
+  message: "Add drag to reorder",
+  contactName: "Dara",
+  contactEmail: "dara@example.com",
+  status: "PENDING",
+  isRead: true,
+  createdAt: "2026-12-09T10:00:00",
 };
 
 describe("FeedbackReviewModal (admin, shared edit modal)", () => {
@@ -84,10 +105,14 @@ describe("FeedbackReviewModal (admin, shared edit modal)", () => {
 
 describe("FeedbackHistory (details dialog table)", () => {
   it("lists every status step in the data table, newest first, with who and the note", async () => {
-    authGet.mockResolvedValue({ data: { data: [
-      { id: "h2", fromStatus: "PENDING", toStatus: "DONE", note: "Shipped", actor: "admin@x.local", createdAt: "2026-12-10T09:00:00" },
-      { id: "h1", fromStatus: null, toStatus: "PENDING", note: null, actor: "visitor", createdAt: "2026-12-09T10:00:00" },
-    ] } });
+    authGet.mockResolvedValue({
+      data: {
+        data: [
+          { id: "h2", fromStatus: "PENDING", toStatus: "DONE", note: "Shipped", actor: "admin@x.local", createdAt: "2026-12-10T09:00:00" },
+          { id: "h1", fromStatus: null, toStatus: "PENDING", note: null, actor: "visitor", createdAt: "2026-12-09T10:00:00" },
+        ],
+      },
+    });
     render(<FeedbackHistory feedbackId="f1" />);
     await waitFor(() => expect(screen.getByText("Shipped")).toBeInTheDocument());
     expect(authGet).toHaveBeenCalledWith("/api/v1/admin/feedback/f1/history");

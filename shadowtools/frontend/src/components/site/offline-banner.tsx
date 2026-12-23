@@ -35,7 +35,7 @@ export function OfflineBanner() {
       <button
         type="button"
         onClick={() => window.location.reload()}
-        className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-current/25 px-2.5 py-0.5 text-xs font-semibold transition-opacity hover:opacity-80"
+        className="border-current/25 inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-0.5 text-xs font-semibold transition-opacity hover:opacity-80"
       >
         <RotateCcw className="h-3 w-3" aria-hidden="true" />
         <span>{t("common.retry")}</span>

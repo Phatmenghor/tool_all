@@ -45,7 +45,7 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
       <div className="flex items-stretch gap-2">
         <label
           className={cn(
-            "relative h-10 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] shadow-2xs transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
+            "shadow-2xs relative h-10 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
             disabled && "cursor-not-allowed opacity-60",
           )}
           title={t("colour.pick")}
@@ -54,7 +54,10 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
           <input
             type="color"
             value={typed ?? current}
-            onChange={(e) => { setDraft(e.target.value); onChange(e.target.value.toLowerCase()); }}
+            onChange={(e) => {
+              setDraft(e.target.value);
+              onChange(e.target.value.toLowerCase());
+            }}
             disabled={disabled}
             aria-label={`${aria["aria-label"] ?? t("colour.colour")}: ${t("colour.picker")}`}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
@@ -66,7 +69,10 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
           value={draft}
           onChange={(e) => onText(e.target.value)}
           onFocus={() => setFocused(true)}
-          onBlur={() => { setFocused(false); setDraft(typed ?? current); }}
+          onBlur={() => {
+            setFocused(false);
+            setDraft(typed ?? current);
+          }}
           disabled={disabled}
           spellCheck={false}
           autoComplete="off"
@@ -74,11 +80,18 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
           aria-invalid={invalid || undefined}
           aria-label={aria["aria-label"]}
           aria-describedby={[aria["aria-describedby"], invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined}
-          className={cn("h-10 flex-1 border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] font-mono text-sm", invalid && "border-destructive focus-visible:ring-destructive/30")}
+          className={cn(
+            "h-10 flex-1 border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] font-mono text-sm",
+            invalid && "border-destructive focus-visible:ring-destructive/30",
+          )}
           data-testid="color-text"
         />
       </div>
-      {invalid && <p id={errorId} className="text-xs text-destructive">{t("colour.invalid")}</p>}
+      {invalid && (
+        <p id={errorId} className="text-xs text-destructive">
+          {t("colour.invalid")}
+        </p>
+      )}
     </div>
   );
 }

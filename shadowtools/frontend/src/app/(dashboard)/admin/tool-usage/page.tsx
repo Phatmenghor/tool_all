@@ -57,7 +57,9 @@ function filterBody(params: Record<string, unknown>) {
 function DateFilter({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
   return (
     <div className="w-full min-w-0 space-y-1">
-      <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">{label}</Label>
+      <Label htmlFor={id} className="text-xs font-medium text-muted-foreground">
+        {label}
+      </Label>
       <AppInput id={id} type="datetime-local" value={value} onChange={(e) => onChange(e.target.value)} className="h-10" />
     </div>
   );
@@ -72,12 +74,14 @@ export default function AdminToolUsagePage() {
   const [deleting, setDeleting] = useState<ToolUsageLogResponse | null>(null);
   const [deletingAll, setDeletingAll] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const viewId = list.ui.action === "view" ? list.ui.id ?? null : null;
-  const editing = list.ui.action === "edit" ? list.items.find((x) => x.id === list.ui.id) ?? null : null;
+  const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
+  const editing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
 
   const refreshStats = useCallback(() => dispatch(fetchToolUsageStatsService({ includeTest: true, days: 7 })), [dispatch]);
-  useEffect(() => { refreshStats(); }, [refreshStats]);
+  useEffect(() => {
+    refreshStats();
+  }, [refreshStats]);
   const afterChange = () => {
     list.reload();
     refreshStats();
@@ -85,7 +89,7 @@ export default function AdminToolUsagePage() {
 
   const columns = useMemo(
     () => toolUsageTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: setDeleting }),
-    [t] // eslint-disable-line react-hooks/exhaustive-deps
+    [t], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const detailFields: DetailFields = useMemo(
@@ -107,7 +111,7 @@ export default function AdminToolUsagePage() {
         occurredAt: t("admin.usage.detail.occurredAt"),
       },
     }),
-    [t]
+    [t],
   );
 
   const selectOptions = (all: string, items: { value: string; label: string }[]) => [{ value: "ALL", label: all }, ...items];
@@ -137,7 +141,10 @@ export default function AdminToolUsagePage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: t("admin.usage.breadcrumb"), href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.usage.breadcrumb"), href: "" },
+        ]}
         title={t("admin.usage.title")}
         searchValue={list.search}
         searchPlaceholder={t("admin.usage.searchPlaceholder")}
@@ -145,11 +152,23 @@ export default function AdminToolUsagePage() {
         {...list.headerProps}
         customAddNewButton={
           <div className="flex flex-wrap items-center gap-2">
-            <AppButton variant="outline" className="h-10 gap-2 px-3 py-0" onClick={doExport} disabled={exporting} data-testid="usage-export">
+            <AppButton
+              variant="outline"
+              className="h-10 gap-2 px-3 py-0"
+              onClick={doExport}
+              disabled={exporting}
+              data-testid="usage-export"
+            >
               <Download className="h-4 w-4" aria-hidden="true" />
               {exporting ? t("admin.usage.exporting") : t("admin.usage.export")}
             </AppButton>
-            <AppButton variant="outline" className="h-10 gap-2 px-3 py-0 text-destructive hover:text-destructive" onClick={() => setDeletingAll(true)} disabled={list.totalElements === 0} data-testid="usage-delete-all">
+            <AppButton
+              variant="outline"
+              className="h-10 gap-2 px-3 py-0 text-destructive hover:text-destructive"
+              onClick={() => setDeletingAll(true)}
+              disabled={list.totalElements === 0}
+              data-testid="usage-delete-all"
+            >
               <Trash2 className="h-4 w-4" aria-hidden="true" />
               {t("admin.usage.deleteMatching")}
             </AppButton>
@@ -174,7 +193,10 @@ export default function AdminToolUsagePage() {
             </div>
             <CustomSelect
               label={t("admin.usage.filters.catalog")}
-              options={selectOptions(t("admin.usage.filters.allCatalogs"), catalogs.map((c) => ({ value: c.slug, label: c.name })))}
+              options={selectOptions(
+                t("admin.usage.filters.allCatalogs"),
+                catalogs.map((c) => ({ value: c.slug, label: c.name })),
+              )}
               value={list.filters.catalogSlug}
               onValueChange={(v) => list.setFilter("catalogSlug", v)}
             />
@@ -189,7 +211,10 @@ export default function AdminToolUsagePage() {
             />
             <CustomSelect
               label={t("admin.usage.filters.source")}
-              options={selectOptions(t("admin.usage.filters.allSources"), USAGE_SOURCES.map((s) => ({ value: s, label: t(`admin.usage.sources.${s}`) })))}
+              options={selectOptions(
+                t("admin.usage.filters.allSources"),
+                USAGE_SOURCES.map((s) => ({ value: s, label: t(`admin.usage.sources.${s}`) })),
+              )}
               value={list.filters.source}
               onValueChange={(v) => list.setFilter("source", v)}
             />
@@ -202,14 +227,32 @@ export default function AdminToolUsagePage() {
               value={list.filters.test}
               onValueChange={(v) => list.setFilter("test", v)}
             />
-            <DateFilter id="usage-from" label={t("admin.usage.filters.from")} value={list.filters.from} onChange={(v) => list.setFilter("from", v)} />
-            <DateFilter id="usage-to" label={t("admin.usage.filters.to")} value={list.filters.to} onChange={(v) => list.setFilter("to", v)} />
+            <DateFilter
+              id="usage-from"
+              label={t("admin.usage.filters.from")}
+              value={list.filters.from}
+              onChange={(v) => list.setFilter("from", v)}
+            />
+            <DateFilter
+              id="usage-to"
+              label={t("admin.usage.filters.to")}
+              value={list.filters.to}
+              onChange={(v) => list.setFilter("to", v)}
+            />
           </>
         }
       />
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-sm text-muted-foreground" data-testid="usage-summary">
-        <span className="inline-flex items-center gap-1.5"><Eye className="h-4 w-4" aria-hidden="true" />{t("admin.usage.summary", { total: list.totalElements.toLocaleString() })}</span>
-        {testCount > 0 && <span className="inline-flex items-center gap-1.5"><Users className="h-4 w-4" aria-hidden="true" />{t("admin.usage.summaryTest", { test: testCount.toLocaleString() })}</span>}
+        <span className="inline-flex items-center gap-1.5">
+          <Eye className="h-4 w-4" aria-hidden="true" />
+          {t("admin.usage.summary", { total: list.totalElements.toLocaleString() })}
+        </span>
+        {testCount > 0 && (
+          <span className="inline-flex items-center gap-1.5">
+            <Users className="h-4 w-4" aria-hidden="true" />
+            {t("admin.usage.summaryTest", { test: testCount.toLocaleString() })}
+          </span>
+        )}
       </p>
       <DataTableWithPagination
         tableTitle={t("admin.usage.tableTitle")}
@@ -260,7 +303,9 @@ export default function AdminToolUsagePage() {
         onClose={() => setDeleting(null)}
         title={t("admin.usage.delete.title")}
         description={t("admin.usage.delete.description")}
-        itemName={deleting ? `${deleting.toolName} · ${deleting.guest ? t("admin.usage.badges.guest") : deleting.userEmail ?? ""}` : undefined}
+        itemName={
+          deleting ? `${deleting.toolName} · ${deleting.guest ? t("admin.usage.badges.guest") : (deleting.userEmail ?? "")}` : undefined
+        }
         onDelete={async () => {
           try {
             await dispatch(deleteToolUsageService(deleting!.id)).unwrap();

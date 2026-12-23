@@ -8,7 +8,9 @@ export function StaticPage({ title, updated, children }: { title: string; update
       <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: title }]} />
       <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
       {updated && <p className="text-sm text-muted-foreground">Last updated: {updated}</p>}
-      <div className="space-y-5 leading-relaxed [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_a]:text-primary [&_a]:underline">{children}</div>
+      <div className="space-y-5 leading-relaxed [&_a]:text-primary [&_a]:underline [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-semibold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6">
+        {children}
+      </div>
     </article>
   );
 }

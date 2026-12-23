@@ -86,7 +86,7 @@ const FALLBACK_IANA_ZONES: readonly string[] = [
 ];
 
 const REGION_ALIASES: Record<string, string> = {
-  "UTC": "utc gmt greenwich universal coordinated time",
+  UTC: "utc gmt greenwich universal coordinated time",
   "Europe/London": "uk united kingdom britain england gmt",
   "Europe/Paris": "france cet",
   "Europe/Berlin": "germany munich frankfurt cet",
@@ -135,7 +135,7 @@ const REGION_ALIASES: Record<string, string> = {
 };
 
 const FEATURED_OFFSET_CITIES: Record<string, readonly string[]> = {
-  "UTC": ["London", "Dublin", "Lisbon", "Reykjavik", "Accra"],
+  UTC: ["London", "Dublin", "Lisbon", "Reykjavik", "Accra"],
   "-12:00": ["Baker Island"],
   "-11:00": ["Pago Pago", "Niue", "Midway"],
   "-10:00": ["Honolulu", "Tahiti"],
@@ -381,5 +381,7 @@ export function filterTimezoneOptions(options: readonly WorldTimezoneOption[], q
   const q = query.trim().toLowerCase();
   if (!q) return [...options];
   const terms = q.split(/\s+/).filter(Boolean);
-  return options.filter((o) => terms.every((t) => o.searchText.includes(t) || o.label.toLowerCase().includes(t) || o.value.toLowerCase().includes(t)));
+  return options.filter((o) =>
+    terms.every((t) => o.searchText.includes(t) || o.label.toLowerCase().includes(t) || o.value.toLowerCase().includes(t)),
+  );
 }

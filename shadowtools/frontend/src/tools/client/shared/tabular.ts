@@ -39,7 +39,10 @@ export function extOf(name: string): string {
 export function asciiName(name: string, fallback = "file", maxLen = 100): string {
   const base = (name || "").replace(/\\/g, "/").split("/").pop() ?? "";
   const folded = base.normalize("NFKD").replace(/[^\x00-\x7f]/g, "");
-  let cleaned = folded.replace(/[^A-Za-z0-9._-]+/g, "_").replace(/\.{2,}/g, ".").replace(/^[._-]+|[._-]+$/g, "");
+  let cleaned = folded
+    .replace(/[^A-Za-z0-9._-]+/g, "_")
+    .replace(/\.{2,}/g, ".")
+    .replace(/^[._-]+|[._-]+$/g, "");
   cleaned = cleaned.slice(0, maxLen).replace(/^[._-]+|[._-]+$/g, "");
   return cleaned || fallback;
 }
@@ -58,10 +61,7 @@ export async function needInputs(
   label = "file",
 ): Promise<UploadedFile[]> {
   if (files.length < nMin || files.length > nMax) {
-    throw xErr(
-      "WRONG_FILE_COUNT",
-      nMin === nMax ? `Upload ${nMin} ${label}(s).` : `Upload between ${nMin} and ${nMax} ${label}s.`,
-    );
+    throw xErr("WRONG_FILE_COUNT", nMin === nMax ? `Upload ${nMin} ${label}(s).` : `Upload between ${nMin} and ${nMax} ${label}s.`);
   }
   const out: UploadedFile[] = [];
   for (const f of files) {
@@ -78,7 +78,11 @@ export async function needInputs(
 
 export function looksBinary(data: Uint8Array): boolean {
   const head = data.subarray(0, 8192);
-  if ((head[0] === 0xff && head[1] === 0xfe) || (head[0] === 0xfe && head[1] === 0xff) || (head[0] === 0xef && head[1] === 0xbb && head[2] === 0xbf)) {
+  if (
+    (head[0] === 0xff && head[1] === 0xfe) ||
+    (head[0] === 0xfe && head[1] === 0xff) ||
+    (head[0] === 0xef && head[1] === 0xbb && head[2] === 0xbf)
+  ) {
     return false;
   }
   return head.includes(0);
@@ -108,12 +112,18 @@ export function decodeText(data: Uint8Array, encoding = "auto"): [string, string
   const label = map[encoding] ?? "utf-8";
   let text = new TextDecoder(label).decode(data);
   if (text.startsWith("\ufeff")) text = text.slice(1);
-  return [text, encoding === "utf-16" ? "utf-16" : encoding === "windows-1252" ? "cp1252" : encoding === "iso-8859-1" ? "latin-1" : encoding];
+  return [
+    text,
+    encoding === "utf-16" ? "utf-16" : encoding === "windows-1252" ? "cp1252" : encoding === "iso-8859-1" ? "latin-1" : encoding,
+  ];
 }
 
 export function detectDelimiter(text: string): string {
   const sample = text.slice(0, 65536);
-  let lines = sample.split(/\r?\n|\r/).filter((ln) => ln.trim()).slice(0, 30);
+  let lines = sample
+    .split(/\r?\n|\r/)
+    .filter((ln) => ln.trim())
+    .slice(0, 30);
   if (sample.length === 65536 && lines.length > 1) lines = lines.slice(0, -1);
   let best = ",";
   let bestRatio = 0.0;
@@ -246,11 +256,18 @@ export function colIndex(ref: string, header: string[]): number {
     if (n >= 1 && n <= header.length) return n - 1;
   }
   const preview = header.slice(0, 12).join(", ") + (header.length > 12 ? " ..." : "");
-  throw xErr("COLUMN_NOT_FOUND", `There is no column '${ref.slice(0, 40)}'. Use a header name, a number (1) or a letter (A). Columns here: ${preview}.`);
+  throw xErr(
+    "COLUMN_NOT_FOUND",
+    `There is no column '${ref.slice(0, 40)}'. Use a header name, a number (1) or a letter (A). Columns here: ${preview}.`,
+  );
 }
 
 export function resolveCols(spec: unknown, header: string[], required = false, label = "columns"): number[] {
-  const items = String(spec ?? "").split(/[,\n;]/).map((s) => s.trim()).filter(Boolean).slice(0, 500);
+  const items = String(spec ?? "")
+    .split(/[,\n;]/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 500);
   if (!items.length) {
     if (required) throw xErr("MISSING_OPTION", `Choose the ${label}.`);
     return [];
@@ -276,7 +293,9 @@ export function toDateMs(s: string): number | null {
     return validateDt(Number(m[1]), Number(m[2]), Number(m[3]), 0, 0, 0);
   }
   if ((m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t))) {
-    const a = Number(m[1]), b = Number(m[2]), y = Number(m[3]);
+    const a = Number(m[1]),
+      b = Number(m[2]),
+      y = Number(m[3]);
     if (b >= 1 && b <= 12) return validateDt(y, b, a, 0, 0, 0); // %d/%m/%Y
     if (a >= 1 && a <= 12) return validateDt(y, a, b, 0, 0, 0); // %m/%d/%Y
   }
@@ -305,7 +324,11 @@ export function fmtNum(v: number): string {
 
 export function cleanCell(s: string, trim = true, collapse = true, invisible = true): string {
   let out = s;
-  if (invisible) out = out.replace(INVISIBLE_RX, "").replace(CONTROL_RX, "").replace(/\u00a0/g, " ");
+  if (invisible)
+    out = out
+      .replace(INVISIBLE_RX, "")
+      .replace(CONTROL_RX, "")
+      .replace(/\u00a0/g, " ");
   if (collapse) out = out.replace(/[ \t\u2000-\u200a\u202f\u205f\u3000]+/g, " ");
   if (trim) out = out.trim();
   return out;
@@ -345,7 +368,7 @@ export function csvResult(
 ): TextOut {
   checkSize(rows, header.length);
   const choice = String(p.outDelimiter ?? "same");
-  const d = choice === "same" ? delim : DELIMS[choice] ?? delim;
+  const d = choice === "same" ? delim : (DELIMS[choice] ?? delim);
   const ext = d === "\t" ? ".tsv" : ".csv";
   const text = csvBytesText(hasHeader ? header : null, rows, p, d);
   return new TextOut(text, `${asciiStem(tName, "data")}-${suffix}${ext}`, "text/csv", {

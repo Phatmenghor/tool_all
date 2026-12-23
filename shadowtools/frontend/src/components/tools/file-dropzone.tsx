@@ -10,7 +10,8 @@ import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-are
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
-export const formatBytes = (n: number) => (n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`);
+export const formatBytes = (n: number) =>
+  n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
 
 interface Props {
   label: string;
@@ -48,7 +49,8 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
     for (const f of incoming) {
       const dot = f.name.lastIndexOf(".");
       const ext = dot > 0 ? f.name.slice(dot).toLowerCase() : "";
-      if (!anyType && (!ext || !normalizedAccept.includes(ext))) problems.push(t("workspace.notSupported", { name: f.name, accept: normalizedAccept.join(", ") }));
+      if (!anyType && (!ext || !normalizedAccept.includes(ext)))
+        problems.push(t("workspace.notSupported", { name: f.name, accept: normalizedAccept.join(", ") }));
       else if (f.size === 0) problems.push(t("workspace.emptyFile", { name: f.name }));
       else if (f.size > maxFileMb * 1024 * 1024) problems.push(t("workspace.tooLarge", { name: f.name, mb: maxFileMb }));
       else ok.push(f);
@@ -90,9 +92,11 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           title={multiple ? t("workspace.uploadTitleMany") : t("workspace.uploadTitleOne")}
           cta={multiple ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
           ariaLabel={`${label}: choose ${multiple ? "files" : "a file"} or drop here`}
-          hint={multiple
-            ? t("workspace.hintMulti", { max, accept: anyType ? t("workspace.anyFileType") : normalizedAccept.join(", "), mb: maxFileMb })
-            : `${anyType ? t("workspace.anyFileType") : normalizedAccept.join(", ")} · ${t("workspace.upToMb", { mb: maxFileMb })}`}
+          hint={
+            multiple
+              ? t("workspace.hintMulti", { max, accept: anyType ? t("workspace.anyFileType") : normalizedAccept.join(", "), mb: maxFileMb })
+              : `${anyType ? t("workspace.anyFileType") : normalizedAccept.join(", ")} · ${t("workspace.upToMb", { mb: maxFileMb })}`
+          }
           hintId={`${inputId}-hint`}
           compact={files.length > 0}
           compactTitle={multiple ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
@@ -101,7 +105,10 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           disabled={disabled}
           onOpen={openPicker}
           onKeyDown={onKey}
-          onDragOver={(e) => { e.preventDefault(); if (!disabled) setDragging(true); }}
+          onDragOver={(e) => {
+            e.preventDefault();
+            if (!disabled) setDragging(true);
+          }}
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
         >
@@ -140,41 +147,86 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         )}
       </div>
 
-      <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>{problem}</p>
+      <p role="alert" aria-live="polite" className={cn("text-sm text-destructive", !problem && "sr-only")}>
+        {problem}
+      </p>
 
       {files.length > 0 && (
         <div className="space-y-2.5" data-testid="file-queue">
           <p className="text-xs font-semibold text-foreground" aria-live="polite" data-testid="queue-summary">
             {t(files.length === 1 ? "workspace.filesReadyOne" : "workspace.filesReady", { count: files.length })}
-            <span className="font-normal text-muted-foreground"> · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}</span>
+            <span className="font-normal text-muted-foreground">
+              {" "}
+              · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}
+            </span>
           </p>
           <ul className="space-y-2" aria-label="Selected files">
             {files.map((f, i) => (
-                <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors hover:border-border sm:p-3">
-                  <FileTypeTile filename={f.name} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-foreground" title={f.name}>{f.name}</p>
-                    <p className="text-xs text-muted-foreground">{formatBytes(f.size)}</p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
-                    {multiple && files.length > 1 && (
-                      <>
-                        <AppButton type="button" variant="ghost" size="icon" className="inline-flex h-8 w-8" onClick={() => move(i, -1)} disabled={disabled || i === 0} aria-label={`Move ${f.name} up`}><ArrowUp className="h-4 w-4" /></AppButton>
-                        <AppButton type="button" variant="ghost" size="icon" className="inline-flex h-8 w-8" onClick={() => move(i, 1)} disabled={disabled || i === files.length - 1} aria-label={`Move ${f.name} down`}><ArrowDown className="h-4 w-4" /></AppButton>
-                      </>
-                    )}
-                    {isPreviewableFile(f.name) && (
-                      <AppButton type="button" variant="outline" size="sm" title={t("nUp.previewFile")} aria-label={`Preview ${f.name}`}
-                        className="h-8 w-8 gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3" leftIcon={<Eye className="h-3.5 w-3.5" />}
-                        onClick={() => setPreviewTarget({ file: f, filename: f.name })}>
-                        <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
+              <li
+                key={`${f.name}-${i}`}
+                className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors hover:border-border sm:p-3"
+              >
+                <FileTypeTile filename={f.name} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-foreground" title={f.name}>
+                    {f.name}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{formatBytes(f.size)}</p>
+                </div>
+                <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
+                  {multiple && files.length > 1 && (
+                    <>
+                      <AppButton
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="inline-flex h-8 w-8"
+                        onClick={() => move(i, -1)}
+                        disabled={disabled || i === 0}
+                        aria-label={`Move ${f.name} up`}
+                      >
+                        <ArrowUp className="h-4 w-4" />
                       </AppButton>
-                    )}
-                    <AppButton type="button" variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive" onClick={() => onChange(files.filter((_, k) => k !== i))} disabled={disabled} aria-label={`Remove ${f.name}`}>
-                      <Trash2 className="h-4 w-4" />
+                      <AppButton
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="inline-flex h-8 w-8"
+                        onClick={() => move(i, 1)}
+                        disabled={disabled || i === files.length - 1}
+                        aria-label={`Move ${f.name} down`}
+                      >
+                        <ArrowDown className="h-4 w-4" />
+                      </AppButton>
+                    </>
+                  )}
+                  {isPreviewableFile(f.name) && (
+                    <AppButton
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      title={t("nUp.previewFile")}
+                      aria-label={`Preview ${f.name}`}
+                      className="h-8 w-8 gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                      leftIcon={<Eye className="h-3.5 w-3.5" />}
+                      onClick={() => setPreviewTarget({ file: f, filename: f.name })}
+                    >
+                      <span className="sr-only sm:not-sr-only">{t("nUp.previewFile")}</span>
                     </AppButton>
-                  </div>
-                </li>
+                  )}
+                  <AppButton
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                    onClick={() => onChange(files.filter((_, k) => k !== i))}
+                    disabled={disabled}
+                    aria-label={`Remove ${f.name}`}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </AppButton>
+                </div>
+              </li>
             ))}
           </ul>
         </div>

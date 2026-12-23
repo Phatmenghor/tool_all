@@ -14,21 +14,25 @@ import { readDocxHtml, readPptxSlides, readXlsxSheets } from "@/tools/office/off
 const fixture = (name: string) => new Blob([readFileSync(resolve(process.cwd(), "../testing/pdfs", name))]);
 
 // 1×1 transparent PNG
-const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="), (c) => c.charCodeAt(0));
+const PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="), (c) =>
+  c.charCodeAt(0),
+);
 
 const rel = (id: string, target: string, type = "image") =>
   `<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${type}" Target="${target}"/>`;
-const rels = (...items: string[]) => `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items.join("")}</Relationships>`;
+const rels = (...items: string[]) =>
+  `<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items.join("")}</Relationships>`;
 
 async function zipBlob(files: Record<string, string | Uint8Array>): Promise<Blob> {
   const zip = new JSZip();
   for (const [name, data] of Object.entries(files)) zip.file(name, data);
-  return new Blob([await zip.generateAsync({ type: "uint8array" }) as BlobPart]);
+  return new Blob([(await zip.generateAsync({ type: "uint8array" })) as BlobPart]);
 }
 
 describe("isPreviewableFile", () => {
   it("lets every named file open the preview", () => {
-    for (const n of ["deck.pptx", "a.docx", "b.xlsx", "clip.mp4", "song.mp3", "app.exe", "photo.heic", "x.ts"]) expect(isPreviewableFile(n)).toBe(true);
+    for (const n of ["deck.pptx", "a.docx", "b.xlsx", "clip.mp4", "song.mp3", "app.exe", "photo.heic", "x.ts"])
+      expect(isPreviewableFile(n)).toBe(true);
     expect(isPreviewableFile("")).toBe(false);
     expect(isPreviewableFile(null)).toBe(false);
   });

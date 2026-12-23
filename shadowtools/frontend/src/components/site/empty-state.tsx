@@ -43,7 +43,7 @@ export function EmptyState({
       data-variant={variant}
       className={cn(
         "flex flex-col items-center justify-center gap-3.5 rounded-2xl border border-dashed border-border/80 bg-card px-6 py-12 text-center",
-        className
+        className,
       )}
     >
       <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", cfg.wrap)}>
@@ -51,11 +51,7 @@ export function EmptyState({
       </span>
       <div className="space-y-1">
         <p className="text-sm font-semibold text-foreground">{title}</p>
-        {description && (
-          <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">
-            {description}
-          </p>
-        )}
+        {description && <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">{description}</p>}
       </div>
       {(action || onRetry) && (
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">

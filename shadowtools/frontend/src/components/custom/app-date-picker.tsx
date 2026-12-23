@@ -34,7 +34,18 @@ export interface AppDatePickerProps {
 
 type View = "days" | "months" | "years";
 
-export function AppDatePicker({ value, onChange, placeholder = "Select date", min, max, disabled, clearable = true, invalid, id, className }: AppDatePickerProps) {
+export function AppDatePicker({
+  value,
+  onChange,
+  placeholder = "Select date",
+  min,
+  max,
+  disabled,
+  clearable = true,
+  invalid,
+  id,
+  className,
+}: AppDatePickerProps) {
   const selected = parse(value);
   const today = new Date();
   const [open, setOpen] = useState(false);
@@ -63,7 +74,9 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
     return out;
   }, [cursor]);
 
-  const label = selected ? new Date(selected.y, selected.m, selected.d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null;
+  const label = selected
+    ? new Date(selected.y, selected.m, selected.d).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })
+    : null;
   const todayKey = toKey(today.getFullYear(), today.getMonth(), today.getDate());
 
   const shiftMonth = (delta: number) => {
@@ -76,7 +89,8 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
     setOpen(false);
   };
 
-  const navBtn = "flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground";
+  const navBtn =
+    "flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -90,7 +104,7 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
             "flex h-10 w-full items-center gap-3 rounded-xl border bg-background px-3 text-left text-sm shadow-sm transition-colors",
             "hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
             invalid ? "border-destructive" : "border-input",
-            className
+            className,
           )}
         >
           <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>{label ?? placeholder}</span>
@@ -103,7 +117,14 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
       <PopoverContent align="start" className="w-[19.5rem] rounded-3xl p-3 shadow-xl">
         {/* header */}
         <div className="mb-2 flex items-center justify-between">
-          <button type="button" aria-label="Previous" className={navBtn} onClick={() => (view === "days" ? shiftMonth(-1) : view === "years" ? setYearPage((p) => p - 12) : setCursor((c) => ({ ...c, y: c.y - 1 })))}>
+          <button
+            type="button"
+            aria-label="Previous"
+            className={navBtn}
+            onClick={() =>
+              view === "days" ? shiftMonth(-1) : view === "years" ? setYearPage((p) => p - 12) : setCursor((c) => ({ ...c, y: c.y - 1 }))
+            }
+          >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <button
@@ -115,7 +136,14 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
             {view === "months" && cursor.y}
             {view === "years" && `${yearPage} – ${yearPage + 11}`}
           </button>
-          <button type="button" aria-label="Next" className={navBtn} onClick={() => (view === "days" ? shiftMonth(1) : view === "years" ? setYearPage((p) => p + 12) : setCursor((c) => ({ ...c, y: c.y + 1 })))}>
+          <button
+            type="button"
+            aria-label="Next"
+            className={navBtn}
+            onClick={() =>
+              view === "days" ? shiftMonth(1) : view === "years" ? setYearPage((p) => p + 12) : setCursor((c) => ({ ...c, y: c.y + 1 }))
+            }
+          >
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
@@ -124,7 +152,9 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
           <>
             <div className="grid grid-cols-7 text-center text-[11px] font-medium text-muted-foreground">
               {WEEKDAYS.map((d) => (
-                <span key={d} className="py-1">{d}</span>
+                <span key={d} className="py-1">
+                  {d}
+                </span>
               ))}
             </div>
             <div className="grid grid-cols-7 gap-y-0.5">
@@ -144,7 +174,7 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
                       "mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm transition",
                       isSel ? "bg-primary font-semibold text-primary-foreground shadow" : "hover:bg-muted",
                       !isSel && key === todayKey && "font-semibold text-primary ring-1 ring-primary/40",
-                      off && "cursor-not-allowed opacity-30 hover:bg-transparent"
+                      off && "cursor-not-allowed opacity-30 hover:bg-transparent",
                     )}
                   >
                     {d}
@@ -161,8 +191,14 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
               <button
                 key={m}
                 type="button"
-                onClick={() => { setCursor((c) => ({ ...c, m: i })); setView("days"); }}
-                className={cn("rounded-xl py-2.5 text-sm transition hover:bg-muted", cursor.m === i && "bg-primary/10 font-semibold text-primary")}
+                onClick={() => {
+                  setCursor((c) => ({ ...c, m: i }));
+                  setView("days");
+                }}
+                className={cn(
+                  "rounded-xl py-2.5 text-sm transition hover:bg-muted",
+                  cursor.m === i && "bg-primary/10 font-semibold text-primary",
+                )}
               >
                 {m.slice(0, 3)}
               </button>
@@ -176,8 +212,14 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
               <button
                 key={y}
                 type="button"
-                onClick={() => { setCursor((c) => ({ ...c, y })); setView("months"); }}
-                className={cn("rounded-xl py-2.5 text-sm transition hover:bg-muted", cursor.y === y && "bg-primary/10 font-semibold text-primary")}
+                onClick={() => {
+                  setCursor((c) => ({ ...c, y }));
+                  setView("months");
+                }}
+                className={cn(
+                  "rounded-xl py-2.5 text-sm transition hover:bg-muted",
+                  cursor.y === y && "bg-primary/10 font-semibold text-primary",
+                )}
               >
                 {y}
               </button>
@@ -187,11 +229,22 @@ export function AppDatePicker({ value, onChange, placeholder = "Select date", mi
 
         {/* footer */}
         <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
-          <button type="button" className="rounded-full px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary/10" onClick={() => !isDisabledDay(todayKey) && pick(todayKey)}>
+          <button
+            type="button"
+            className="rounded-full px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary/10"
+            onClick={() => !isDisabledDay(todayKey) && pick(todayKey)}
+          >
             Today
           </button>
           {clearable && value ? (
-            <button type="button" className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted" onClick={() => { onChange(""); setOpen(false); }}>
+            <button
+              type="button"
+              className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted"
+              onClick={() => {
+                onChange("");
+                setOpen(false);
+              }}
+            >
               <X className="h-3.5 w-3.5" /> Clear
             </button>
           ) : null}

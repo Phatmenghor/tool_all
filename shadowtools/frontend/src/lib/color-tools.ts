@@ -6,23 +6,37 @@ export type ColorGroup = "palettes" | "mixing" | "gradients" | "spaces";
 export const COLOR_GROUPS: Record<ColorGroup, readonly string[]> = {
   /* Palettes, accessibility and names */
   palettes: [
-    "color-harmony-generator", "tints-and-shades-generator", "color-blindness-simulator",
-    "accessible-text-color-finder", "css-named-color-lookup", "brand-palette-export-generator", "color-contrast-matrix-checker",
+    "color-harmony-generator",
+    "tints-and-shades-generator",
+    "color-blindness-simulator",
+    "accessible-text-color-finder",
+    "css-named-color-lookup",
+    "brand-palette-export-generator",
+    "color-contrast-matrix-checker",
   ],
   /* Mixing and adjusting a colour */
   mixing: [
-    "color-mixer-blender", "color-inverter-complement", "color-brightness-saturation-adjuster",
-    "color-temperature-kelvin-converter", "alpha-rgba-to-hex-flattener",
+    "color-mixer-blender",
+    "color-inverter-complement",
+    "color-brightness-saturation-adjuster",
+    "color-temperature-kelvin-converter",
+    "alpha-rgba-to-hex-flattener",
   ],
   /* Gradients and swatches */
   gradients: [
-    "css-gradient-generator", "gradient-midpoint-steps-generator", "css-mesh-gradient-generator",
-    "color-swatch-card-generator", "color-picker-inspector",
+    "css-gradient-generator",
+    "gradient-midpoint-steps-generator",
+    "css-mesh-gradient-generator",
+    "color-swatch-card-generator",
+    "color-picker-inspector",
   ],
   /* Colour spaces and print */
   spaces: [
-    "oklch-oklab-color-converter", "lab-lch-color-converter", "hsv-hsb-color-converter",
-    "cmyk-ink-coverage-calculator", "color-difference-delta-e-calculator",
+    "oklch-oklab-color-converter",
+    "lab-lch-color-converter",
+    "hsv-hsb-color-converter",
+    "cmyk-ink-coverage-calculator",
+    "color-difference-delta-e-calculator",
   ],
 };
 

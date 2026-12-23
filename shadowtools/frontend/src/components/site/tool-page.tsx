@@ -21,8 +21,6 @@ import { serverGet, serverGetOptional } from "@/lib/api-server";
 import { SITE_NAME, absoluteUrl, breadcrumbLd, clip, faqLd, softwareLd } from "@/lib/site";
 import { ToolDetail } from "@/features/catalogs";
 
-
-
 const VALID_SLUG = /^[a-z0-9-]+$/;
 const isLive = (s: string) => s === "IMPLEMENTED" || s === "TESTED" || s === "READY";
 
@@ -58,10 +56,17 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
   const { tool, definition } = d;
   const path = ROUTES.PUBLIC.TOOL(tool.slug);
   // Same FAQ the guide card shows (straight from the database), so the FAQPage JSON-LD always matches the visible content and language.
-  const stripTags = (h: string) => h.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+  const stripTags = (h: string) =>
+    h
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
   const faq = (content.faqs ?? [])
     .filter((f) => f.active !== false)
-    .map((f) => ({ q: pick(locale === "kh", f.questionKh, f.questionEn), a: stripTags(pick(locale === "kh", f.answerHtmlKh, f.answerHtmlEn)) }))
+    .map((f) => ({
+      q: pick(locale === "kh", f.questionKh, f.questionEn),
+      a: stripTags(pick(locale === "kh", f.answerHtmlKh, f.answerHtmlEn)),
+    }))
     .filter((f) => f.q && f.a);
   const live = isLive(tool.status);
   const visual = toolVisual(tool.slug);
@@ -71,11 +76,17 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
   return (
     <div className="space-y-5 sm:space-y-6">
       <ScrollToTop />
-      <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: tool.catalogName, path: ROUTES.PUBLIC.CATALOG(tool.catalogSlug) }, { name: tool.name, path }])} />
+      <JsonLd
+        data={breadcrumbLd([
+          { name: "Home", path: "/" },
+          { name: tool.catalogName, path: ROUTES.PUBLIC.CATALOG(tool.catalogSlug) },
+          { name: tool.name, path },
+        ])}
+      />
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 
-      <header className="flex items-center gap-2.5 rounded-2xl border border-border bg-card px-2.5 py-2 shadow-2xs sm:gap-4 sm:px-4 sm:py-3">
+      <header className="shadow-2xs flex items-center gap-2.5 rounded-2xl border border-border bg-card px-2.5 py-2 sm:gap-4 sm:px-4 sm:py-3">
         <AppLink
           href={backHref}
           title={backLabel}
@@ -94,15 +105,11 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1">
-            <h1 className="truncate text-sm font-bold leading-snug tracking-tight text-foreground sm:text-xl">
-              {tool.name}
-            </h1>
+            <h1 className="truncate text-sm font-bold leading-snug tracking-tight text-foreground sm:text-xl">{tool.name}</h1>
             {!live && <AppBadge variant="outline">{tool.status === "BLOCKED" ? "Unavailable" : "Coming soon"}</AppBadge>}
           </div>
           {tool.shortDescription && (
-            <p className="line-clamp-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">
-              {tool.shortDescription}
-            </p>
+            <p className="line-clamp-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{tool.shortDescription}</p>
           )}
         </div>
         <FavoriteToolButton tool={tool} compact />
@@ -113,21 +120,22 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
 
       <AdSlot enabled={adsEnabled} slotId={settings["ads.slot.sidebar"]} placement="inline" />
 
-      <ToolDetailsSection
-        locale={locale}
-        definition={definition}
-        content={content}
-      />
+      <ToolDetailsSection locale={locale} definition={definition} content={content} />
 
       <ToolFeedbackSection toolSlug={tool.slug} toolName={tool.name} />
 
       {d.related.length > 0 && (
         <section aria-labelledby="related" className="space-y-4">
-          <h2 id="related" className="text-2xl font-semibold">{t("tool.related")}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{d.related.map((r) => <ToolCard key={r.id} tool={r} />)}</div>
+          <h2 id="related" className="text-2xl font-semibold">
+            {t("tool.related")}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {d.related.map((r) => (
+              <ToolCard key={r.id} tool={r} />
+            ))}
+          </div>
         </section>
       )}
-
     </div>
   );
 }

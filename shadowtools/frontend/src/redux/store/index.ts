@@ -1,11 +1,7 @@
 /** Barrel file: one import point for store. */
 import { configureStore } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
-import {
-  authLoggingMiddleware,
-  userLoggingMiddleware,
-  errorLoggingMiddleware,
-} from "./middleware";
+import { authLoggingMiddleware, userLoggingMiddleware, errorLoggingMiddleware } from "./middleware";
 import { reducers } from "./reducers";
 import { listCacheActions } from "./list-cache-slice";
 import { onDataChanged } from "@/lib/data-change";
@@ -26,11 +22,7 @@ const store = configureStore({
         // Ignore these paths in the state
         ignoredPaths: ["users.data"],
       },
-    }).concat([
-      authLoggingMiddleware,
-      userLoggingMiddleware,
-      errorLoggingMiddleware,
-    ]),
+    }).concat([authLoggingMiddleware, userLoggingMiddleware, errorLoggingMiddleware]),
   devTools: process.env.NODE_ENV !== "production",
 });
 

@@ -1,12 +1,7 @@
 /* Unified error / status page component backed by AppStatusPage. */
 "use client";
 
-import {
-  AppStatusPage,
-  type AppStatusPageProps,
-  type StatusPageArea,
-  type StatusPageVariant,
-} from "@/components/custom/app-status-page";
+import { AppStatusPage, type AppStatusPageProps, type StatusPageArea, type StatusPageVariant } from "@/components/custom/app-status-page";
 
 export type ErrorVariant = StatusPageVariant;
 export type ErrorArea = StatusPageArea;

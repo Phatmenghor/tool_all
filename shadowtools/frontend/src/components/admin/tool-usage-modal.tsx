@@ -6,7 +6,11 @@ import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { CheckInput, FieldShell, SelectInput, TextInput } from "@/components/admin/entity-fields";
 import { ToolSlugCombobox } from "@/components/admin/tool-slug-combobox";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { USAGE_SOURCES, type ToolUsageLogResponse, type UsageSource } from "@/features/tool-usage/store/models/response/tool-usage-response";
+import {
+  USAGE_SOURCES,
+  type ToolUsageLogResponse,
+  type UsageSource,
+} from "@/features/tool-usage/store/models/response/tool-usage-response";
 import type { CreateToolUsageRequest, UpdateToolUsageRequest } from "@/features/tool-usage/store/models/request/tool-usage-request";
 
 type Props = {
@@ -76,20 +80,96 @@ export function ToolUsageModal({ open, record, onClose, onCreate, onUpdate }: Pr
 
   const dirty = isCreate
     ? !!toolSlug
-    : toolSlug !== record.toolSlug || source !== record.source || test !== record.test || clearUser || toInput(record.occurredAt) !== occurredAt || userId !== (record.userId ?? "") || guestKey !== (record.guestKey ?? "");
+    : toolSlug !== record.toolSlug ||
+      source !== record.source ||
+      test !== record.test ||
+      clearUser ||
+      toInput(record.occurredAt) !== occurredAt ||
+      userId !== (record.userId ?? "") ||
+      guestKey !== (record.guestKey ?? "");
 
   return (
-    <EntityFormModal isOpen={open} onClose={onClose} isCreate={isCreate} entityName={t("admin.usage.form.entity")} isSubmitting={busy} isDirty={dirty} error={error} onSubmit={submit} size="lg">
+    <EntityFormModal
+      isOpen={open}
+      onClose={onClose}
+      isCreate={isCreate}
+      entityName={t("admin.usage.form.entity")}
+      isSubmitting={busy}
+      isDirty={dirty}
+      error={error}
+      onSubmit={submit}
+      size="lg"
+    >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <FieldShell id="usage-tool" label={t("admin.usage.form.tool")} required className="sm:col-span-2" hint={<p className="text-xs text-muted-foreground">{t("admin.usage.form.toolHint")}</p>}>
-          <ToolSlugCombobox id="usage-tool" value={toolSlug} valueLabel={record?.toolSlug === toolSlug ? record.toolName : undefined} onValueChange={setToolSlug} placeholder={t("admin.usage.form.tool")} searchPlaceholder={t("admin.usage.filters.tool")} />
+        <FieldShell
+          id="usage-tool"
+          label={t("admin.usage.form.tool")}
+          required
+          className="sm:col-span-2"
+          hint={<p className="text-xs text-muted-foreground">{t("admin.usage.form.toolHint")}</p>}
+        >
+          <ToolSlugCombobox
+            id="usage-tool"
+            value={toolSlug}
+            valueLabel={record?.toolSlug === toolSlug ? record.toolName : undefined}
+            onValueChange={setToolSlug}
+            placeholder={t("admin.usage.form.tool")}
+            searchPlaceholder={t("admin.usage.filters.tool")}
+          />
         </FieldShell>
-        <TextInput id="usage-user" label={t("admin.usage.form.user")} value={userId} onChange={setUserId} disabled={busy || clearUser} placeholder="00000000-0000-0000-0000-000000000000" hint={t("admin.usage.form.userHint")} />
-        <TextInput id="usage-guest" label={t("admin.usage.form.guestKey")} value={guestKey} onChange={setGuestKey} disabled={busy} placeholder="guest-key" hint={t("admin.usage.form.guestHint")} />
-        <SelectInput id="usage-source" label={t("admin.usage.form.source")} value={source} onChange={(v) => setSource(v as UsageSource)} options={USAGE_SOURCES.map((s) => ({ value: s, label: t(`admin.usage.sources.${s}`) }))} disabled={busy} />
-        <TextInput id="usage-when" label={t("admin.usage.form.occurredAt")} type="datetime-local" value={occurredAt} onChange={setOccurredAt} disabled={busy} />
-        {!isCreate && record.userId && <CheckInput id="usage-clear-user" label={t("admin.usage.form.clearUser")} checked={clearUser} onChange={setClearUser} disabled={busy} className="sm:col-span-2" />}
-        <CheckInput id="usage-test" label={t("admin.usage.form.test")} hint={t("admin.usage.form.testHint")} checked={test} onChange={setTest} disabled={busy} className="sm:col-span-2" />
+        <TextInput
+          id="usage-user"
+          label={t("admin.usage.form.user")}
+          value={userId}
+          onChange={setUserId}
+          disabled={busy || clearUser}
+          placeholder="00000000-0000-0000-0000-000000000000"
+          hint={t("admin.usage.form.userHint")}
+        />
+        <TextInput
+          id="usage-guest"
+          label={t("admin.usage.form.guestKey")}
+          value={guestKey}
+          onChange={setGuestKey}
+          disabled={busy}
+          placeholder="guest-key"
+          hint={t("admin.usage.form.guestHint")}
+        />
+        <SelectInput
+          id="usage-source"
+          label={t("admin.usage.form.source")}
+          value={source}
+          onChange={(v) => setSource(v as UsageSource)}
+          options={USAGE_SOURCES.map((s) => ({ value: s, label: t(`admin.usage.sources.${s}`) }))}
+          disabled={busy}
+        />
+        <TextInput
+          id="usage-when"
+          label={t("admin.usage.form.occurredAt")}
+          type="datetime-local"
+          value={occurredAt}
+          onChange={setOccurredAt}
+          disabled={busy}
+        />
+        {!isCreate && record.userId && (
+          <CheckInput
+            id="usage-clear-user"
+            label={t("admin.usage.form.clearUser")}
+            checked={clearUser}
+            onChange={setClearUser}
+            disabled={busy}
+            className="sm:col-span-2"
+          />
+        )}
+        <CheckInput
+          id="usage-test"
+          label={t("admin.usage.form.test")}
+          hint={t("admin.usage.form.testHint")}
+          checked={test}
+          onChange={setTest}
+          disabled={busy}
+          className="sm:col-span-2"
+        />
       </div>
     </EntityFormModal>
   );

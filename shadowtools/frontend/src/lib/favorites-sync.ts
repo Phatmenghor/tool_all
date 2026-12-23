@@ -1,10 +1,6 @@
 /** Helpers for favorites sync. */
 import type { UnknownAction } from "@reduxjs/toolkit";
-import {
-  optimisticAddFavorite,
-  optimisticRemoveFavorite,
-  reconcileFavorite,
-} from "@/features/auth/account/store/slice/account-slice";
+import { optimisticAddFavorite, optimisticRemoveFavorite, reconcileFavorite } from "@/features/auth/account/store/slice/account-slice";
 import { getErrorMessage } from "@/lib/errors";
 import type { ToolSummary } from "@/features/catalogs";
 import { axiosClientWithAuth } from "@/utils/axios";
@@ -39,12 +35,7 @@ export interface ToggleFavoriteArgs {
  * If the user toggles on -> off (or off -> on) within the debounce window, zero API requests are fired.
  * Rolls back only that tool on server/network failure.
  */
-export function toggleFavoriteOptimistic({
-  dispatch,
-  favorites,
-  tool,
-  onError,
-}: ToggleFavoriteArgs): { nextSaved: boolean } {
+export function toggleFavoriteOptimistic({ dispatch, favorites, tool, onError }: ToggleFavoriteArgs): { nextSaved: boolean } {
   const currentlySaved = favorites.some((t) => t.id === tool.id);
   const nextSaved = !currentlySaved;
 
@@ -56,7 +47,7 @@ export function toggleFavoriteOptimistic({
 
   const existing = pending.get(tool.id);
   const baselineSaved = existing ? existing.baselineSaved : currentlySaved;
-  const previousTool = existing ? existing.previousTool : favorites.find((t) => t.id === tool.id) ?? null;
+  const previousTool = existing ? existing.previousTool : (favorites.find((t) => t.id === tool.id) ?? null);
 
   if (existing) {
     clearTimeout(existing.timer);

@@ -16,7 +16,12 @@ describe("Text Tools classification", () => {
     expect(SLUGS).toHaveLength(30);
     expect(new Set(SLUGS).size).toBe(30);
     expect(TEXT_TOOL_SLUGS.size).toBe(30);
-    expect(Object.fromEntries(Object.entries(TEXT_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ clean: 8, lines: 8, extract: 7, transform: 7 });
+    expect(Object.fromEntries(Object.entries(TEXT_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      clean: 8,
+      lines: 8,
+      extract: 7,
+      transform: 7,
+    });
   });
 
   it("never overlaps PDF, Image or Developer tools", () => {
@@ -63,8 +68,25 @@ describe("Text Tools icons", () => {
 
 describe("Text Tools options form", () => {
   const fields: OptionField[] = [
-    { name: "input", label: "Text", type: "textarea", required: true, placeholder: "Paste text with extra spaces here", example: "a    b", rows: 8 },
-    { name: "mode", label: "Mode", type: "select", default: "all", options: [{ value: "all", label: "All" }, { value: "collapse", label: "Collapse" }] },
+    {
+      name: "input",
+      label: "Text",
+      type: "textarea",
+      required: true,
+      placeholder: "Paste text with extra spaces here",
+      example: "a    b",
+      rows: 8,
+    },
+    {
+      name: "mode",
+      label: "Mode",
+      type: "select",
+      default: "all",
+      options: [
+        { value: "all", label: "All" },
+        { value: "collapse", label: "Collapse" },
+      ],
+    },
   ];
 
   function Harness() {

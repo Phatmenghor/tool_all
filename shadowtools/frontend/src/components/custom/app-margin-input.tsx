@@ -32,7 +32,20 @@ export interface AppMarginInputProps {
 const SIDES: MarginSide[] = ["top", "right", "bottom", "left"];
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
-export function AppMarginInput({ idPrefix, label = "Margins", value, defaults = {}, onChange, min = 0, max = 200, unit = "pt", disabled, className, presets, hint }: AppMarginInputProps) {
+export function AppMarginInput({
+  idPrefix,
+  label = "Margins",
+  value,
+  defaults = {},
+  onChange,
+  min = 0,
+  max = 200,
+  unit = "pt",
+  disabled,
+  className,
+  presets,
+  hint,
+}: AppMarginInputProps) {
   const allSame = SIDES.every((s) => value[s] === value.top);
   const [linked, setLinked] = React.useState(false);
 
@@ -44,7 +57,9 @@ export function AppMarginInput({ idPrefix, label = "Margins", value, defaults = 
 
   const box = (side: MarginSide, pos: string) => (
     <div className={cn("flex flex-col items-center gap-0.5", pos)}>
-      <label htmlFor={`${idPrefix}${cap(side)}`} className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">{cap(side)}</label>
+      <label htmlFor={`${idPrefix}${cap(side)}`} className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        {cap(side)}
+      </label>
       <Input
         id={`${idPrefix}${cap(side)}`}
         type="number"
@@ -64,11 +79,13 @@ export function AppMarginInput({ idPrefix, label = "Margins", value, defaults = 
 
   return (
     <fieldset className={cn("space-y-2", className)} disabled={disabled}>
-      <legend className="mb-1.5 text-sm font-medium">{label} <span className="font-normal text-muted-foreground">({unit})</span></legend>
+      <legend className="mb-1.5 text-sm font-medium">
+        {label} <span className="font-normal text-muted-foreground">({unit})</span>
+      </legend>
       <div className="grid grid-cols-[auto_1fr_auto] grid-rows-[auto_auto_auto] items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle-hex)] bg-muted/20 p-3 sm:max-w-sm">
         {box("top", "col-start-2 row-start-1")}
         {box("left", "col-start-1 row-start-2")}
-        <div className="col-start-2 row-start-2 flex min-h-16 items-center justify-center rounded-md border border-border bg-background shadow-2xs">
+        <div className="shadow-2xs col-start-2 row-start-2 flex min-h-16 items-center justify-center rounded-md border border-border bg-background">
           <button
             type="button"
             onClick={() => {
@@ -78,8 +95,10 @@ export function AppMarginInput({ idPrefix, label = "Margins", value, defaults = 
             }}
             aria-pressed={linked}
             title={linked ? "Unlink: set each side on its own" : "Link: one value for all sides"}
-            className={cn("flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-muted",
-              linked ? "text-primary" : "text-muted-foreground")}
+            className={cn(
+              "flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-muted",
+              linked ? "text-primary" : "text-muted-foreground",
+            )}
             data-testid="margin-link"
           >
             {linked ? <Link2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Link2Off className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -99,8 +118,12 @@ export function AppMarginInput({ idPrefix, label = "Margins", value, defaults = 
                 type="button"
                 onClick={() => onChange({ top: p.value, right: p.value, bottom: p.value, left: p.value })}
                 aria-pressed={active}
-                className={cn("rounded-full border px-2.5 py-1 text-xs transition",
-                  active ? "border-primary/60 bg-primary/15 text-primary" : "border-[var(--border-subtle-hex)] text-muted-foreground hover:border-primary/50 hover:text-foreground")}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 text-xs transition",
+                  active
+                    ? "border-primary/60 bg-primary/15 text-primary"
+                    : "border-[var(--border-subtle-hex)] text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                )}
                 data-testid={`margin-preset-${p.value}`}
               >
                 {p.label}

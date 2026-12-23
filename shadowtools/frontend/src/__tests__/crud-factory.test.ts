@@ -68,7 +68,13 @@ describe("createCrudSlice", () => {
 
   it("removes deleted items and recomputes paging flags", async () => {
     const { store, fetchAll, remove } = setup(
-      page([{ id: "1", name: "a" }, { id: "2", name: "b" }], { totalElements: 16, pageSize: 15, totalPages: 2, last: false, hasNext: true })
+      page(
+        [
+          { id: "1", name: "a" },
+          { id: "2", name: "b" },
+        ],
+        { totalElements: 16, pageSize: 15, totalPages: 2, last: false, hasNext: true },
+      ),
     );
     await store.dispatch(fetchAll({ search: "" }));
     await store.dispatch(remove("1"));

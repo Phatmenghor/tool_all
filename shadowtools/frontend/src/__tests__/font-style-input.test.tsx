@@ -23,7 +23,9 @@ describe("AppFontStyleInput", () => {
   });
   it("toggles bold from the default weight", () => {
     const onChange = vi.fn();
-    render(<AppFontStyleInput id="s" value={{ size: "", color: "", bold: "" }} defaults={{ ...defaults, bold: true }} onChange={onChange} />);
+    render(
+      <AppFontStyleInput id="s" value={{ size: "", color: "", bold: "" }} defaults={{ ...defaults, bold: true }} onChange={onChange} />,
+    );
     expect(screen.getByTestId("s-bold")).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByTestId("s-bold"));
     expect(onChange).toHaveBeenLastCalledWith({ size: "", color: "", bold: false });

@@ -14,7 +14,11 @@ function setup(over: Record<string, unknown> = {}) {
     onSearchSubmit: vi.fn(),
     buttonText: "New",
     openModal: vi.fn(),
-    customSelect: <select aria-label="Role"><option>ALL</option></select>,
+    customSelect: (
+      <select aria-label="Role">
+        <option>ALL</option>
+      </select>
+    ),
     activeFilterCount: 0,
     onClearFilters: vi.fn(),
     ...over,
@@ -112,7 +116,14 @@ describe("CardHeaderSection", () => {
   });
 
   it("with two filters or fewer the toggle is only for small screens", () => {
-    setup({ customSelect: <><select aria-label="A" /><select aria-label="B" /></> });
+    setup({
+      customSelect: (
+        <>
+          <select aria-label="A" />
+          <select aria-label="B" />
+        </>
+      ),
+    });
     expect(screen.queryAllByTestId("filter-extra")).toHaveLength(0);
     expect(screen.getByTestId("filters-toggle")).toHaveClass("lg:hidden");
   });
@@ -141,8 +152,12 @@ describe("CardHeaderSection", () => {
         onSearchChange={vi.fn()}
         buttonText="New"
         openModal={vi.fn()}
-        customSelect={<select aria-label="Role"><option>ALL</option></select>}
-      />
+        customSelect={
+          <select aria-label="Role">
+            <option>ALL</option>
+          </select>
+        }
+      />,
     );
     const form = screen.getByRole("search");
     expect(form).toHaveClass("flex-1", "lg:mr-auto", "lg:max-w-sm");

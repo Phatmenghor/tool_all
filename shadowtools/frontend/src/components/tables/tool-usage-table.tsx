@@ -8,7 +8,11 @@ import type { ToolUsageLogResponse } from "@/features/tool-usage/store/models/re
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
 export function TestBadge({ label }: { label: string }) {
-  return <span className="inline-flex shrink-0 items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">{label}</span>;
+  return (
+    <span className="inline-flex shrink-0 items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-400">
+      {label}
+    </span>
+  );
 }
 
 /** Who opened the tool: the signed-in user, or "Guest" with the short visitor key. */
@@ -49,10 +53,30 @@ export const toolUsageTableColumns = (h: {
       </div>
     ),
   },
-  { key: "catalogSlug", label: h.t("admin.usage.columns.catalog"), render: (r) => <span className="text-sm text-muted-foreground">{r.catalogSlug ?? "-"}</span> },
-  { key: "userEmail", label: h.t("admin.usage.columns.visitor"), sortable: true, maxWidth: "240px", render: (r) => <VisitorCell row={r} t={h.t} /> },
-  { key: "source", label: h.t("admin.usage.columns.source"), sortable: true, render: (r) => <span className="text-sm">{h.t(`admin.usage.sources.${r.source}`)}</span> },
-  { key: "occurredAt", label: h.t("admin.usage.columns.when"), sortable: true, render: (r) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(r.occurredAt)}</span> },
+  {
+    key: "catalogSlug",
+    label: h.t("admin.usage.columns.catalog"),
+    render: (r) => <span className="text-sm text-muted-foreground">{r.catalogSlug ?? "-"}</span>,
+  },
+  {
+    key: "userEmail",
+    label: h.t("admin.usage.columns.visitor"),
+    sortable: true,
+    maxWidth: "240px",
+    render: (r) => <VisitorCell row={r} t={h.t} />,
+  },
+  {
+    key: "source",
+    label: h.t("admin.usage.columns.source"),
+    sortable: true,
+    render: (r) => <span className="text-sm">{h.t(`admin.usage.sources.${r.source}`)}</span>,
+  },
+  {
+    key: "occurredAt",
+    label: h.t("admin.usage.columns.when"),
+    sortable: true,
+    render: (r) => <span className="whitespace-nowrap text-sm text-muted-foreground">{dateTimeFormat(r.occurredAt)}</span>,
+  },
   {
     key: "actions",
     label: h.t("admin.usage.columns.actions"),
@@ -60,7 +84,12 @@ export const toolUsageTableColumns = (h: {
     render: (r) => (
       <div className="flex items-center gap-2">
         <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={h.t("admin.usage.actions.edit")} onClick={() => h.onEdit(r)} />
-        <ActionButton icon={<Trash className="h-4 w-4" />} tooltip={h.t("admin.usage.actions.delete")} variant="destructive" onClick={() => h.onDelete(r)} />
+        <ActionButton
+          icon={<Trash className="h-4 w-4" />}
+          tooltip={h.t("admin.usage.actions.delete")}
+          variant="destructive"
+          onClick={() => h.onDelete(r)}
+        />
       </div>
     ),
   },

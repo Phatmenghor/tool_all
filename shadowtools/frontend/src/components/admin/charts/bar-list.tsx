@@ -20,7 +20,9 @@ export function BarList({ items, emptyText = "No data yet", max: forcedMax }: { 
         <li key={i.key} className="group" title={`${i.title ?? (typeof i.label === "string" ? i.label : i.key)}: ${i.display ?? i.value}`}>
           <div className="mb-1 flex items-baseline justify-between gap-3 text-sm">
             <span className="min-w-0 truncate text-foreground">{i.label}</span>
-            <span className="shrink-0 tabular-nums text-muted-foreground group-hover:text-foreground">{i.display ?? i.value.toLocaleString()}</span>
+            <span className="shrink-0 tabular-nums text-muted-foreground group-hover:text-foreground">
+              {i.display ?? i.value.toLocaleString()}
+            </span>
           </div>
           <div className="h-2 w-full rounded-full bg-muted">
             <div

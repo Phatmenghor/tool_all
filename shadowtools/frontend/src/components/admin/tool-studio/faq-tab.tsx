@@ -87,8 +87,8 @@ export function FaqTab({
   }, [list, search, status]);
 
   const targetEdit = useMemo(
-    () => (modalMode === "edit" && editingId ? list.find((f) => f.id === editingId) ?? null : null),
-    [list, modalMode, editingId]
+    () => (modalMode === "edit" && editingId ? (list.find((f) => f.id === editingId) ?? null) : null),
+    [list, modalMode, editingId],
   );
   const modalOpen = modalMode === "create" || (modalMode === "edit" && !!targetEdit);
 
@@ -124,7 +124,14 @@ export function FaqTab({
   const move = (i: number, d: number) => {
     const next = moved(list, i, d);
     if (next === list) return;
-    void run(() => studioApi.reorderFaqs(toolId, next.map((f) => f.id as string)), t("admin.toolStudio.reordered"));
+    void run(
+      () =>
+        studioApi.reorderFaqs(
+          toolId,
+          next.map((f) => f.id as string),
+        ),
+      t("admin.toolStudio.reordered"),
+    );
   };
 
   const submitModal = async (e?: React.BaseSyntheticEvent) => {
@@ -151,10 +158,13 @@ export function FaqTab({
   const setField = <K extends keyof AdminFaq>(k: K, v: AdminFaq[K]) => setDraft((prev) => ({ ...prev, [k]: v }));
 
   return (
-    <AppCard className="rounded-2xl border-border/80 shadow-2xs" data-testid="faq-tab">
+    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="faq-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <AppCardTitle className="text-base">{t("admin.toolStudio.faqs.heading")} ({filtered.length}{isFiltered ? ` / ${list.length}` : ""})</AppCardTitle>
+          <AppCardTitle className="text-base">
+            {t("admin.toolStudio.faqs.heading")} ({filtered.length}
+            {isFiltered ? ` / ${list.length}` : ""})
+          </AppCardTitle>
           <p className="text-xs text-muted-foreground">{t("admin.toolStudio.faqs.intro")}</p>
         </div>
         <AppButton className="h-10 shrink-0" leftIcon={<Plus />} onClick={openCreate}>
@@ -174,7 +184,12 @@ export function FaqTab({
               leftIcon={<Search className="h-4 w-4" />}
               rightElement={
                 search ? (
-                  <button type="button" aria-label={t("admin.toolStudio.clearFilters")} onClick={() => setSearch("")} className="text-muted-foreground hover:text-foreground">
+                  <button
+                    type="button"
+                    aria-label={t("admin.toolStudio.clearFilters")}
+                    onClick={() => setSearch("")}
+                    className="text-muted-foreground hover:text-foreground"
+                  >
                     <X className="h-4 w-4" />
                   </button>
                 ) : undefined
@@ -182,16 +197,16 @@ export function FaqTab({
             />
           </div>
           <div className="w-full sm:w-auto sm:[&_button[role=combobox]]:w-auto sm:[&_button[role=combobox]]:min-w-[9rem] sm:[&_button[role=combobox]]:max-w-[16rem]">
-          <CustomSelect
-            label={t("admin.toolStudio.statusFilter")}
-            value={status}
-            onValueChange={(v) => setStatus(v as FaqStatusFilter)}
-            options={[
-              { value: "ALL", label: t("admin.toolStudio.filterAll") },
-              { value: "ACTIVE", label: t("admin.toolStudio.active") },
-              { value: "INACTIVE", label: t("admin.toolStudio.inactive") },
-            ]}
-          />
+            <CustomSelect
+              label={t("admin.toolStudio.statusFilter")}
+              value={status}
+              onValueChange={(v) => setStatus(v as FaqStatusFilter)}
+              options={[
+                { value: "ALL", label: t("admin.toolStudio.filterAll") },
+                { value: "ACTIVE", label: t("admin.toolStudio.active") },
+                { value: "INACTIVE", label: t("admin.toolStudio.inactive") },
+              ]}
+            />
           </div>
           {isFiltered && (
             <AppButton
@@ -202,7 +217,10 @@ export function FaqTab({
               aria-label={t("admin.toolStudio.clearFilters")}
               title={t("admin.toolStudio.clearFilters")}
               data-testid="filters-clear"
-              onClick={() => { setSearch(""); setStatus("ALL"); }}
+              onClick={() => {
+                setSearch("");
+                setStatus("ALL");
+              }}
             >
               <FilterX className="h-4 w-4" />
             </AppButton>
@@ -223,16 +241,34 @@ export function FaqTab({
                     <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                       <span className="font-mono text-xs text-muted-foreground">#{f.sortOrder}</span>
                       <span>{f.questionEn}</span>
-                      <span className={`text-xs font-medium ${f.active ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}>
+                      <span
+                        className={`text-xs font-medium ${f.active ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}
+                      >
                         {f.active ? t("admin.toolStudio.active") : t("admin.toolStudio.inactive")}
                       </span>
                     </p>
-                    {f.questionKh && <p lang="km" className="text-sm text-muted-foreground">{f.questionKh}</p>}
+                    {f.questionKh && (
+                      <p lang="km" className="text-sm text-muted-foreground">
+                        {f.questionKh}
+                      </p>
+                    )}
                     <p className="line-clamp-2 text-xs text-muted-foreground">{stripHtml(f.answerHtmlEn)}</p>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <ActionButton aria-label={t("admin.toolStudio.moveUp")} icon={<ArrowUp className="h-4 w-4" />} tooltip={t("admin.toolStudio.moveUp")} disabled={busy || isFiltered || fullIndex <= 0} onClick={() => move(fullIndex, -1)} />
-                    <ActionButton aria-label={t("admin.toolStudio.moveDown")} icon={<ArrowDown className="h-4 w-4" />} tooltip={t("admin.toolStudio.moveDown")} disabled={busy || isFiltered || fullIndex >= list.length - 1} onClick={() => move(fullIndex, 1)} />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.moveUp")}
+                      icon={<ArrowUp className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.moveUp")}
+                      disabled={busy || isFiltered || fullIndex <= 0}
+                      onClick={() => move(fullIndex, -1)}
+                    />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.moveDown")}
+                      icon={<ArrowDown className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.moveDown")}
+                      disabled={busy || isFiltered || fullIndex >= list.length - 1}
+                      onClick={() => move(fullIndex, 1)}
+                    />
                     <ActionButton
                       aria-label={f.active ? t("admin.toolStudio.deactivate") : t("admin.toolStudio.activate")}
                       icon={f.active ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
@@ -240,8 +276,19 @@ export function FaqTab({
                       disabled={busy}
                       onClick={() => void run(() => studioApi.saveFaq(toolId, { ...f, active: !f.active }), t("admin.toolStudio.saved"))}
                     />
-                    <ActionButton aria-label={t("admin.toolStudio.edit")} icon={<Pencil className="h-4 w-4" />} tooltip={t("admin.toolStudio.edit")} onClick={() => openEdit(f)} />
-                    <ActionButton aria-label={t("admin.toolStudio.delete")} icon={<Trash2 className="h-4 w-4" />} tooltip={t("admin.toolStudio.delete")} variant="destructive" onClick={() => setDelTarget(f)} />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.edit")}
+                      icon={<Pencil className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.edit")}
+                      onClick={() => openEdit(f)}
+                    />
+                    <ActionButton
+                      aria-label={t("admin.toolStudio.delete")}
+                      icon={<Trash2 className="h-4 w-4" />}
+                      tooltip={t("admin.toolStudio.delete")}
+                      variant="destructive"
+                      onClick={() => setDelTarget(f)}
+                    />
                   </div>
                 </div>
               );
@@ -285,13 +332,39 @@ export function FaqTab({
               onChange={(v) => setField("sortOrder", v === "" ? 0 : Math.max(1, parseInt(v, 10) || 1))}
               disabled={saving}
             />
-            <TextInput id="q-en" label={t("admin.toolStudio.faqs.questionEn")} value={draft.questionEn} onChange={(v) => setField("questionEn", v)} disabled={saving} required />
-            <TextInput id="q-kh" label={t("admin.toolStudio.faqs.questionKh")} lang="km" value={draft.questionKh ?? ""} onChange={(v) => setField("questionKh", v)} disabled={saving} />
+            <TextInput
+              id="q-en"
+              label={t("admin.toolStudio.faqs.questionEn")}
+              value={draft.questionEn}
+              onChange={(v) => setField("questionEn", v)}
+              disabled={saving}
+              required
+            />
+            <TextInput
+              id="q-kh"
+              label={t("admin.toolStudio.faqs.questionKh")}
+              lang="km"
+              value={draft.questionKh ?? ""}
+              onChange={(v) => setField("questionKh", v)}
+              disabled={saving}
+            />
             <FieldShell label={t("admin.toolStudio.faqs.answerEn")} className="md:col-span-2">
-              <RichTextEditor label={t("admin.toolStudio.faqs.answerEn")} value={draft.answerHtmlEn} onChange={(v) => setField("answerHtmlEn", v)} disabled={saving} minHeight={160} />
+              <RichTextEditor
+                label={t("admin.toolStudio.faqs.answerEn")}
+                value={draft.answerHtmlEn}
+                onChange={(v) => setField("answerHtmlEn", v)}
+                disabled={saving}
+                minHeight={160}
+              />
             </FieldShell>
             <FieldShell label={t("admin.toolStudio.faqs.answerKh")} className="md:col-span-2">
-              <RichTextEditor label={t("admin.toolStudio.faqs.answerKh")} value={draft.answerHtmlKh ?? ""} onChange={(v) => setField("answerHtmlKh", v)} disabled={saving} minHeight={160} />
+              <RichTextEditor
+                label={t("admin.toolStudio.faqs.answerKh")}
+                value={draft.answerHtmlKh ?? ""}
+                onChange={(v) => setField("answerHtmlKh", v)}
+                disabled={saving}
+                minHeight={160}
+              />
             </FieldShell>
           </FormSection>
         </div>

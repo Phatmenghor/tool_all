@@ -5,15 +5,28 @@ export type SecGroup = "crypto" | "check";
 
 export const SEC_GROUPS: Record<SecGroup, readonly string[]> = {
   crypto: [
-    "aes-gcm-text-encryptor", "encrypted-file-vault", "pbkdf2-scrypt-password-hasher",
-    "ssh-keypair-generator", "ssh-public-key-inspector", "csr-generator-decoder",
-    "totp-2fa-authenticator-helper", "hkdf-key-derivation-tool", "fernet-token-encryptor-decryptor",
-    "ed25519-x25519-keypair-generator", "random-recovery-codes-generator",
+    "aes-gcm-text-encryptor",
+    "encrypted-file-vault",
+    "pbkdf2-scrypt-password-hasher",
+    "ssh-keypair-generator",
+    "ssh-public-key-inspector",
+    "csr-generator-decoder",
+    "totp-2fa-authenticator-helper",
+    "hkdf-key-derivation-tool",
+    "fernet-token-encryptor-decryptor",
+    "ed25519-x25519-keypair-generator",
+    "random-recovery-codes-generator",
   ],
   check: [
-    "csp-header-builder", "cors-policy-header-generator", "pii-secret-redactor",
-    "api-key-leak-scanner", "sri-subresource-integrity-generator", "pem-der-certificate-converter",
-    "password-entropy-crack-time-calculator", "jwt-signature-verifier", "zero-width-steganography-detector",
+    "csp-header-builder",
+    "cors-policy-header-generator",
+    "pii-secret-redactor",
+    "api-key-leak-scanner",
+    "sri-subresource-integrity-generator",
+    "pem-der-certificate-converter",
+    "password-entropy-crack-time-calculator",
+    "jwt-signature-verifier",
+    "zero-width-steganography-detector",
   ],
 };
 

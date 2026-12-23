@@ -5,18 +5,42 @@ export type RandomGroup = "tokens" | "identities" | "games" | "qa";
 
 export const RANDOM_GROUPS: Record<RandomGroup, readonly string[]> = {
   /* IDs, tokens, keys and passphrases */
-  tokens: ["guid-generator", "nanoid-generator", "api-key-secret-generator", "passphrase-generator", "pin-code-generator", "mac-address-generator"],
+  tokens: [
+    "guid-generator",
+    "nanoid-generator",
+    "api-key-secret-generator",
+    "passphrase-generator",
+    "pin-code-generator",
+    "mac-address-generator",
+  ],
   /* Names, people, handles and identities (all synthetic) */
   identities: [
-    "username-generator", "random-name-generator", "fake-profile-generator", "random-email-address-generator", "random-company-brand-name-generator", "random-address-generator",
+    "username-generator",
+    "random-name-generator",
+    "fake-profile-generator",
+    "random-email-address-generator",
+    "random-company-brand-name-generator",
+    "random-address-generator",
   ],
   /* Games, draws, teams and decisions */
   games: [
-    "dice-roller", "coin-flip-simulator", "lottery-number-generator", "playing-card-shuffler-drawer", "random-team-generator", "spin-wheel-decision-maker", "bingo-card-generator",
+    "dice-roller",
+    "coin-flip-simulator",
+    "lottery-number-generator",
+    "playing-card-shuffler-drawer",
+    "random-team-generator",
+    "spin-wheel-decision-maker",
+    "bingo-card-generator",
   ],
   /* Colours, network, strings and QA seeds */
   qa: [
-    "random-color-generator", "random-ip-address-generator", "random-date-time-generator", "random-string-generator", "random-word-generator", "random-hex-bytes-generator", "weighted-random-selector",
+    "random-color-generator",
+    "random-ip-address-generator",
+    "random-date-time-generator",
+    "random-string-generator",
+    "random-word-generator",
+    "random-hex-bytes-generator",
+    "weighted-random-selector",
   ],
 };
 

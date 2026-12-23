@@ -92,7 +92,10 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     return () => window.clearTimeout(timer);
   }, [dispatch, fields, hydrated, previewMode, remember, sensitive, slug, values]);
 
-  const setValue = useCallback((name: string, v: string | number | boolean | undefined) => setValues((prev) => ({ ...prev, [name]: v })), []);
+  const setValue = useCallback(
+    (name: string, v: string | number | boolean | undefined) => setValues((prev) => ({ ...prev, [name]: v })),
+    [],
+  );
 
   const resetOptions = useCallback(() => {
     // Inputs (textarea options) stay; only the settings go back to their defaults.
@@ -142,5 +145,19 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     return { url: url.toString(), inputsDropped };
   }, [fields, inputText, sensitive, shape.files, shape.inputs, values]);
 
-  return { text, setText, values, setValues, setValue, files, setFiles, resetAll, resetOptions, changedCount, buildShare, inputText, setInputText };
+  return {
+    text,
+    setText,
+    values,
+    setValues,
+    setValue,
+    files,
+    setFiles,
+    resetAll,
+    resetOptions,
+    changedCount,
+    buildShare,
+    inputText,
+    setInputText,
+  };
 }

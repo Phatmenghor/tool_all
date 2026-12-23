@@ -13,14 +13,7 @@ export interface PageHeaderProps {
 }
 
 /* Reusable page header combining Breadcrumbs, H1, optional icon, description, and action slot. */
-export function PageHeader({
-  title,
-  description,
-  icon,
-  breadcrumbs,
-  action,
-  className,
-}: PageHeaderProps) {
+export function PageHeader({ title, description, icon, breadcrumbs, action, className }: PageHeaderProps) {
   return (
     <div className={cn("space-y-4", className)}>
       {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
@@ -29,11 +22,7 @@ export function PageHeader({
           {icon}
           <span>{title}</span>
         </h1>
-        {description && (
-          <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">
-            {description}
-          </p>
-        )}
+        {description && <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>}
         {action && <div className="pt-1">{action}</div>}
       </header>
     </div>

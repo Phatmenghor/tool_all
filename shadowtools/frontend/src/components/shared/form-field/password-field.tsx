@@ -39,9 +39,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
               placeholder={resolvedPlaceholder}
               disabled={disabled}
               autoComplete="new-password"
-              className={`pr-12 transition-colors ${
-                error ? "border-destructive focus:border-destructive" : ""
-              }`}
+              className={`pr-12 transition-colors ${error ? "border-destructive focus:border-destructive" : ""}`}
             />
           )}
         />
@@ -50,13 +48,9 @@ export function PasswordField<T extends FieldValues = FieldValues>({
             type="button"
             onClick={onTogglePassword}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground transition-colors"
+            className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground transition-colors hover:text-foreground"
           >
-            {showPassword ? (
-              <EyeOff className="h-4 w-4" />
-            ) : (
-              <Eye className="h-4 w-4" />
-            )}
+            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         )}
       </div>

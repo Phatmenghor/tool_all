@@ -23,11 +23,7 @@ interface Props {
 }
 
 const num = (v: unknown, d: number) =>
-  typeof v === "number" && Number.isFinite(v)
-    ? v
-    : v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v))
-      ? Number(v)
-      : d;
+  typeof v === "number" && Number.isFinite(v) ? v : v !== undefined && v !== null && v !== "" && Number.isFinite(Number(v)) ? Number(v) : d;
 
 function useStrictObjectUrl(file: File | undefined) {
   const [url, setUrl] = useState<string | null>(null);
@@ -128,9 +124,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
   const sizePct = Math.max(1, Math.min(50, num(values.size, 8)));
   const opacityPct = Math.max(5, Math.min(100, num(values.opacity, Math.round((style.opacity ?? 0.35) * 100))));
   const angle =
-    values.angle === undefined || values.angle === ""
-      ? style.rotation
-      : Math.max(-180, Math.min(180, num(values.angle, style.rotation)));
+    values.angle === undefined || values.angle === "" ? style.rotation : Math.max(-180, Math.min(180, num(values.angle, style.rotation)));
   const offsetX = Math.max(-80, Math.min(80, num(values.offset_x, 0)));
   const offsetY = Math.max(-80, Math.min(80, num(values.offset_y, 0)));
   const shadow = values.shadow !== false;
@@ -225,188 +219,185 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
 
   return (
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="watermark-assist">
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {files.length > 1 && (
-              <div className="flex flex-wrap items-center gap-1.5" data-testid="wm-file-switcher">
-                {files.map((f, i) => (
-                  <AppButton
-                    key={`${f.name}-${i}`}
-                    type="button"
-                    size="sm"
-                    variant={i === idx ? "default" : "outline"}
-                    disabled={disabled}
-                    onClick={() => {
-                      setActiveIdx(i);
-                      if (values.apply_to === "current") onChange({ ...values, target_index: i });
-                    }}
-                    data-testid={`wm-file-pill-${i}`}
-                    className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
-                  >
-                    {f.name}
-                  </AppButton>
-                ))}
-              </div>
-            )}
-            <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="wm-dims">
-              {nat ? `${nat.w} × ${nat.h} px` : file?.name}
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5">
-            {files.length > 1 && (
-              <>
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {files.length > 1 && (
+            <div className="flex flex-wrap items-center gap-1.5" data-testid="wm-file-switcher">
+              {files.map((f, i) => (
                 <AppButton
+                  key={`${f.name}-${i}`}
                   type="button"
                   size="sm"
-                  variant={values.apply_to !== "current" ? "default" : "outline"}
+                  variant={i === idx ? "default" : "outline"}
                   disabled={disabled}
-                  onClick={() => onChange({ ...values, apply_to: "all" })}
-                  leftIcon={<Files className="h-3.5 w-3.5" />}
-                  data-testid="wm-apply-all"
-                  className="h-7 px-2.5 text-xs"
+                  onClick={() => {
+                    setActiveIdx(i);
+                    if (values.apply_to === "current") onChange({ ...values, target_index: i });
+                  }}
+                  data-testid={`wm-file-pill-${i}`}
+                  className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
                 >
-                  Apply to all
+                  {f.name}
                 </AppButton>
-                <AppButton
-                  type="button"
-                  size="sm"
-                  variant={values.apply_to === "current" ? "default" : "outline"}
-                  disabled={disabled}
-                  onClick={() => onChange({ ...values, apply_to: "current", target_index: idx })}
-                  leftIcon={<FileIcon className="h-3.5 w-3.5" />}
-                  data-testid="wm-only-current"
-                  className="h-7 px-2.5 text-xs"
-                >
-                  Only this image
-                </AppButton>
-              </>
-            )}
-            <AppButton
-              type="button"
-              size="sm"
-              variant={showGrid ? "default" : "outline"}
-              disabled={disabled}
-              onClick={() => setShowGrid((g) => !g)}
-              leftIcon={<Grid3X3 className="h-3.5 w-3.5" />}
-              data-testid="wm-grid-toggle"
-              className="h-7 px-2.5 text-xs"
-            >
-              Grid
-            </AppButton>
-            <AppButton
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={disabled}
-              aria-label="Rotate 15 degrees"
-              onClick={() =>
-                onChange({
-                  ...values,
-                  angle: ((((angle + 15 + 180) % 360) + 360) % 360) - 180,
-                })
-              }
-              leftIcon={<RotateCw className="h-3.5 w-3.5" />}
-              data-testid="wm-rotate-15"
-              className="h-7 px-2.5 text-xs"
-            >
-              +15°
-            </AppButton>
-            <AppButton
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={disabled || !moved}
-              onClick={() => onChange({ ...values, offset_x: 0, offset_y: 0 })}
-              leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
-              data-testid="wm-reset-pos"
-              className="h-7 px-2.5 text-xs"
-            >
-              Reset
-            </AppButton>
-          </div>
+              ))}
+            </div>
+          )}
+          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="wm-dims">
+            {nat ? `${nat.w} × ${nat.h} px` : file?.name}
+          </span>
         </div>
 
-        <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
-          <div
-            ref={boxRef}
-            data-testid="wm-preview-stage"
-            className={cn(
-              "relative mx-auto w-full select-none overflow-hidden rounded-lg bg-black/40",
-              !disabled && "cursor-move touch-none",
-            )}
-            style={nat ? { aspectRatio: `${nat.w} / ${nat.h}` } : undefined}
-            onPointerDown={noBox ? begin("move") : undefined}
-            onPointerMove={move}
-            onPointerUp={up}
-            onPointerCancel={up}
-          >
-            {url && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={url}
-                alt="Preview"
-                draggable={false}
-                className="pointer-events-none block w-full"
-                onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
-              />
-            )}
-
-            {showGrid && (
-              <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3" data-testid="wm-grid-overlay" aria-hidden="true">
-                {Array.from({ length: 9 }, (_, i) => (
-                  <div key={i} className="border border-dashed border-white/35" />
-                ))}
-              </div>
-            )}
-
-            <OverlaySvg
-              ops={ops}
-              pageW={pageW}
-              pageH={pageH}
-              shadow={shadow}
-              outline={outline}
-              outlineColor={outlineColor}
-            />
-
-            {!disabled && box && (
-              <div
-                data-testid="wm-drag-box"
-                onPointerDown={begin("move")}
-                className={cn(
-                  "absolute z-[5] rounded-sm border-2 border-dashed border-primary transition-colors",
-                  dragging ? "bg-primary/15" : "bg-transparent",
-                )}
-                style={{
-                  left: `${box.left}%`,
-                  top: `${box.top}%`,
-                  width: `${box.width}%`,
-                  height: `${box.height}%`,
-                  cursor: "move",
-                }}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {files.length > 1 && (
+            <>
+              <AppButton
+                type="button"
+                size="sm"
+                variant={values.apply_to !== "current" ? "default" : "outline"}
+                disabled={disabled}
+                onClick={() => onChange({ ...values, apply_to: "all" })}
+                leftIcon={<Files className="h-3.5 w-3.5" />}
+                data-testid="wm-apply-all"
+                className="h-7 px-2.5 text-xs"
               >
-                <span
-                  data-testid="wm-rotate-handle"
-                  title="Drag to rotate"
-                  onPointerDown={begin("rotate")}
-                  className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab rounded-full border-2 border-white bg-primary shadow touch-none"
-                />
-                <span
-                  data-testid="wm-resize-handle"
-                  title="Drag to resize"
-                  onPointerDown={begin("size")}
-                  className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize rounded-full border-2 border-white bg-primary shadow touch-none"
-                />
-              </div>
-            )}
-          </div>
+                Apply to all
+              </AppButton>
+              <AppButton
+                type="button"
+                size="sm"
+                variant={values.apply_to === "current" ? "default" : "outline"}
+                disabled={disabled}
+                onClick={() => onChange({ ...values, apply_to: "current", target_index: idx })}
+                leftIcon={<FileIcon className="h-3.5 w-3.5" />}
+                data-testid="wm-only-current"
+                className="h-7 px-2.5 text-xs"
+              >
+                Only this image
+              </AppButton>
+            </>
+          )}
+          <AppButton
+            type="button"
+            size="sm"
+            variant={showGrid ? "default" : "outline"}
+            disabled={disabled}
+            onClick={() => setShowGrid((g) => !g)}
+            leftIcon={<Grid3X3 className="h-3.5 w-3.5" />}
+            data-testid="wm-grid-toggle"
+            className="h-7 px-2.5 text-xs"
+          >
+            Grid
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            aria-label="Rotate 15 degrees"
+            onClick={() =>
+              onChange({
+                ...values,
+                angle: ((((angle + 15 + 180) % 360) + 360) % 360) - 180,
+              })
+            }
+            leftIcon={<RotateCw className="h-3.5 w-3.5" />}
+            data-testid="wm-rotate-15"
+            className="h-7 px-2.5 text-xs"
+          >
+            +15°
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled || !moved}
+            onClick={() => onChange({ ...values, offset_x: 0, offset_y: 0 })}
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            data-testid="wm-reset-pos"
+            className="h-7 px-2.5 text-xs"
+          >
+            Reset
+          </AppButton>
         </div>
+      </div>
 
-        <p className="text-center text-[11px] text-muted-foreground">
-          {noBox
-            ? "Drag anywhere on the image to shift the pattern offset."
-            : "Drag the box to place it, use the corner dot to resize, or drag the top handle to rotate."}
-        </p>
+      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
+        <div
+          ref={boxRef}
+          data-testid="wm-preview-stage"
+          className={cn(
+            "relative mx-auto w-full select-none overflow-hidden rounded-lg bg-black/40",
+            !disabled && "cursor-move touch-none",
+          )}
+          style={nat ? { aspectRatio: `${nat.w} / ${nat.h}` } : undefined}
+          onPointerDown={noBox ? begin("move") : undefined}
+          onPointerMove={move}
+          onPointerUp={up}
+          onPointerCancel={up}
+        >
+          {url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={url}
+              alt="Preview"
+              draggable={false}
+              className="pointer-events-none block w-full"
+              onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
+            />
+          )}
+
+          {showGrid && (
+            <div
+              className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3"
+              data-testid="wm-grid-overlay"
+              aria-hidden="true"
+            >
+              {Array.from({ length: 9 }, (_, i) => (
+                <div key={i} className="border border-dashed border-white/35" />
+              ))}
+            </div>
+          )}
+
+          <OverlaySvg ops={ops} pageW={pageW} pageH={pageH} shadow={shadow} outline={outline} outlineColor={outlineColor} />
+
+          {!disabled && box && (
+            <div
+              data-testid="wm-drag-box"
+              onPointerDown={begin("move")}
+              className={cn(
+                "absolute z-[5] rounded-sm border-2 border-dashed border-primary transition-colors",
+                dragging ? "bg-primary/15" : "bg-transparent",
+              )}
+              style={{
+                left: `${box.left}%`,
+                top: `${box.top}%`,
+                width: `${box.width}%`,
+                height: `${box.height}%`,
+                cursor: "move",
+              }}
+            >
+              <span
+                data-testid="wm-rotate-handle"
+                title="Drag to rotate"
+                onPointerDown={begin("rotate")}
+                className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-white bg-primary shadow"
+              />
+              <span
+                data-testid="wm-resize-handle"
+                title="Drag to resize"
+                onPointerDown={begin("size")}
+                className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
+              />
+            </div>
+          )}
+        </div>
+      </div>
+
+      <p className="text-center text-[11px] text-muted-foreground">
+        {noBox
+          ? "Drag anywhere on the image to shift the pattern offset."
+          : "Drag the box to place it, use the corner dot to resize, or drag the top handle to rotate."}
+      </p>
     </div>
   );
 }

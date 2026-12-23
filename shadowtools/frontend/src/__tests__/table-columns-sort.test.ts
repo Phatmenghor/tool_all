@@ -10,7 +10,10 @@ const TIME = new Set(["createdAt", "lastLoginAt", "updatedAt"]);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const tables: Record<string, { cols: any[]; sortable: string[] }> = {
-  users: { cols: usersTableColumns({ data: null, handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() } }), sortable: ["createdAt", "lastLoginAt"] },
+  users: {
+    cols: usersTableColumns({ data: null, handlers: { handleEdit: vi.fn(), handleDelete: vi.fn(), handleResetPassword: vi.fn() } }),
+    sortable: ["createdAt", "lastLoginAt"],
+  },
   tools: { cols: toolsTableColumns(h), sortable: ["createdAt"] },
   catalogs: { cols: catalogsTableColumns(h), sortable: ["createdAt"] },
   roles: { cols: rolesTableColumns(h), sortable: ["createdAt"] },

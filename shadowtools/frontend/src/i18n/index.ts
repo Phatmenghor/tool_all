@@ -25,9 +25,7 @@ export function toIntlLocale(locale: Locale): string {
 }
 
 function lookup(bundle: unknown, key: string): unknown {
-  return key
-    .split(".")
-    .reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), bundle);
+  return key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), bundle);
 }
 
 /** Dot-path lookup with English fallback and {{var}} interpolation. */

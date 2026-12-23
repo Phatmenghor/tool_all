@@ -26,7 +26,9 @@ export default function AdminToolsPage() {
   const catalogs = useAppSelector((s) => s.admin.catalogs);
   const [deleting, setDeleting] = useState<ToolSummary | null>(null);
 
-  useEffect(() => { dispatch(fetchAdminCatalogsService()); }, [dispatch]);
+  useEffect(() => {
+    dispatch(fetchAdminCatalogsService());
+  }, [dispatch]);
   const page = useCrudListPage<ToolSummary, typeof filters>({
     filters,
     defaults: TOOL_DEFAULT_FILTERS,
@@ -38,13 +40,17 @@ export default function AdminToolsPage() {
     setPageNo: toolsActions.setPageNo,
     hydrateFilters: toolsActions.hydrateFilters,
     fetchList: (f, search, sort) =>
-      dispatch(fetchAdminToolsService({
-        search, pageNo: f.pageNo, pageSize: f.pageSize,
-        catalogSlug: f.catalogSlug === "ALL" ? undefined : f.catalogSlug,
-        status: f.status === "ALL" ? undefined : f.status,
-        strategy: f.strategy === "ALL" ? undefined : f.strategy,
-        ...sort,
-      })),
+      dispatch(
+        fetchAdminToolsService({
+          search,
+          pageNo: f.pageNo,
+          pageSize: f.pageSize,
+          catalogSlug: f.catalogSlug === "ALL" ? undefined : f.catalogSlug,
+          status: f.status === "ALL" ? undefined : f.status,
+          strategy: f.strategy === "ALL" ? undefined : f.strategy,
+          ...sort,
+        }),
+      ),
     itemLabel: (t) => t.name,
     entityName: "Tool",
   });
@@ -52,19 +58,23 @@ export default function AdminToolsPage() {
   const openFullEdit = (t: ToolSummary) => router.push(ROUTES.DASHBOARD.TOOL_EDIT(t.slug));
 
   const columns = useMemo(
-    () => toolsTableColumns({
-      onEdit: openFullEdit,
-      onDelete: setDeleting,
-      onPreview: (t) => router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug)),
-    }),
+    () =>
+      toolsTableColumns({
+        onEdit: openFullEdit,
+        onDelete: setDeleting,
+        onPreview: (t) => router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug)),
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router]
+    [router],
   );
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Tool catalog", href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: "Tool catalog", href: "" },
+        ]}
         title="Tool catalog"
         {...page.headerProps}
         searchValue={filters.search}
@@ -72,22 +82,46 @@ export default function AdminToolsPage() {
         onSearchChange={(e) => dispatch(toolsActions.setSearchFilter(e.target.value))}
         customSelect={
           <>
-            <CustomSelect label="Catalog" value={filters.catalogSlug} onValueChange={(v) => dispatch(toolsActions.setFilters({ catalogSlug: v }))}
-              options={[{ value: "ALL", label: "All catalogs" }, ...catalogs.map((c) => ({ value: c.slug, label: c.name }))]} />
-            <CustomSelect label="Status" value={filters.status} onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
-              options={TOOL_STATUS_FILTER} />
-            <CustomSelect label="Runtime" value={filters.strategy} onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
-              options={TOOL_STRATEGY_FILTER} />
+            <CustomSelect
+              label="Catalog"
+              value={filters.catalogSlug}
+              onValueChange={(v) => dispatch(toolsActions.setFilters({ catalogSlug: v }))}
+              options={[{ value: "ALL", label: "All catalogs" }, ...catalogs.map((c) => ({ value: c.slug, label: c.name }))]}
+            />
+            <CustomSelect
+              label="Status"
+              value={filters.status}
+              onValueChange={(v) => dispatch(toolsActions.setFilters({ status: v }))}
+              options={TOOL_STATUS_FILTER}
+            />
+            <CustomSelect
+              label="Runtime"
+              value={filters.strategy}
+              onValueChange={(v) => dispatch(toolsActions.setFilters({ strategy: v }))}
+              options={TOOL_STRATEGY_FILTER}
+            />
           </>
         }
       />
-      <DataTableWithPagination tableTitle="Tools" detailHide={["code", "catalogSlug", "catalogIcon"]} totalElements={data?.totalElements} data={content} columns={columns} loading={isLoading} emptyMessage="No tools found" getRowKey={(t) => t.id}
-        pageSize={filters.pageSize} onPageSizeChange={(n) => dispatch(toolsActions.setPageSize(n))}
-        currentPage={filters.pageNo} totalPages={pagination.totalPages} onPageChange={page.handlePageChange}
-        viewKey={page.ui.action === "view" ? page.ui.id ?? null : null}
+      <DataTableWithPagination
+        tableTitle="Tools"
+        detailHide={["code", "catalogSlug", "catalogIcon"]}
+        totalElements={data?.totalElements}
+        data={content}
+        columns={columns}
+        loading={isLoading}
+        emptyMessage="No tools found"
+        getRowKey={(t) => t.id}
+        pageSize={filters.pageSize}
+        onPageSizeChange={(n) => dispatch(toolsActions.setPageSize(n))}
+        currentPage={filters.pageNo}
+        totalPages={pagination.totalPages}
+        onPageChange={page.handlePageChange}
+        viewKey={page.ui.action === "view" ? (page.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? page.handlers.openAction("view", k) : page.handlers.closeAction())}
         onEditRow={openFullEdit}
-        {...page.sortProps} />
+        {...page.sortProps}
+      />
       <DeleteConfirmationModal
         isOpen={!!deleting}
         onClose={() => setDeleting(null)}

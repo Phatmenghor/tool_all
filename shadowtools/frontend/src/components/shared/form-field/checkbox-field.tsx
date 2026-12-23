@@ -30,16 +30,8 @@ export function CheckboxField<T extends FieldValues>({
         name={name}
         render={({ field }) => (
           <div className="flex items-center space-x-2">
-            <Checkbox
-              id={name}
-              checked={field.value}
-              onCheckedChange={field.onChange}
-              disabled={disabled}
-            />
-            <Label
-              htmlFor={name}
-              className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
-            >
+            <Checkbox id={name} checked={field.value} onCheckedChange={field.onChange} disabled={disabled} />
+            <Label htmlFor={name} className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
               {label}
             </Label>
           </div>

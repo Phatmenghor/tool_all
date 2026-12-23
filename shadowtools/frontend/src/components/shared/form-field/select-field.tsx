@@ -4,13 +4,7 @@
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SelectFieldProps } from ".";
 
 export function SelectField<T extends FieldValues = FieldValues>({
@@ -35,9 +29,7 @@ export function SelectField<T extends FieldValues = FieldValues>({
         name={name}
         render={({ field }) => {
           // Handle array values (for roles field)
-          const currentValue = Array.isArray(field.value)
-            ? field.value[0] || ""
-            : field.value || "";
+          const currentValue = Array.isArray(field.value) ? field.value[0] || "" : field.value || "";
 
           return (
             <Select
@@ -51,11 +43,7 @@ export function SelectField<T extends FieldValues = FieldValues>({
               }}
               disabled={disabled}
             >
-              <SelectTrigger
-                className={`transition-colors ${
-                  error ? "border-red-500 focus:border-red-500" : ""
-                }`}
-              >
+              <SelectTrigger className={`transition-colors ${error ? "border-red-500 focus:border-red-500" : ""}`}>
                 <SelectValue placeholder={placeholder} />
               </SelectTrigger>
               <SelectContent>

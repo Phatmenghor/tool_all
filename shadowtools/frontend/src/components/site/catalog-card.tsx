@@ -18,7 +18,11 @@ export function CatalogCard({ catalog }: { catalog: CatalogSummary }) {
       href={ROUTES.PUBLIC.CATALOG(catalog.slug)}
       className="group relative flex items-center gap-5 overflow-hidden rounded-3xl bg-card p-5 ring-1 ring-border/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]"
     >
-      <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40" style={{ background: catalogGradient(catalog.slug) }} />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full opacity-20 blur-2xl transition-opacity duration-300 group-hover:opacity-40"
+        style={{ background: catalogGradient(catalog.slug) }}
+      />
       <span
         className="relative flex h-16 w-16 shrink-0 items-center justify-center rounded-[1.4rem] text-white"
         style={{ background: catalogGradient(catalog.slug), boxShadow: catalogGlow(catalog.slug) }}

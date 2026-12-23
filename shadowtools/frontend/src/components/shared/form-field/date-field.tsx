@@ -19,7 +19,18 @@ interface DateFieldProps<T extends FieldValues = FieldValues> {
 }
 
 /** react-hook-form date field backed by the custom AppDatePicker. */
-export function DateField<T extends FieldValues = FieldValues>({ name, label, control, error, disabled, required, placeholder, min, max, className = "" }: DateFieldProps<T>) {
+export function DateField<T extends FieldValues = FieldValues>({
+  name,
+  label,
+  control,
+  error,
+  disabled,
+  required,
+  placeholder,
+  min,
+  max,
+  className = "",
+}: DateFieldProps<T>) {
   return (
     <div className={`space-y-2 ${className}`}>
       <Label htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -29,7 +40,16 @@ export function DateField<T extends FieldValues = FieldValues>({ name, label, co
         control={control}
         name={name}
         render={({ field }) => (
-          <AppDatePicker id={name} value={field.value || ""} onChange={(v) => field.onChange(v)} placeholder={placeholder ?? `Enter ${label.toLowerCase()}`} min={min} max={max} disabled={disabled} invalid={!!error} />
+          <AppDatePicker
+            id={name}
+            value={field.value || ""}
+            onChange={(v) => field.onChange(v)}
+            placeholder={placeholder ?? `Enter ${label.toLowerCase()}`}
+            min={min}
+            max={max}
+            disabled={disabled}
+            invalid={!!error}
+          />
         )}
       />
       {error && <p className="text-xs text-destructive">{error.message}</p>}

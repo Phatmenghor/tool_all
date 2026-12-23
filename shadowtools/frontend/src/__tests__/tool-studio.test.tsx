@@ -8,15 +8,31 @@ import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
 import type { AdminFaq, AdminSection } from "@/features/catalogs/catalogs.model";
 
 const api = vi.hoisted(() => ({
-  saveSection: vi.fn(async () => ({})), deleteSection: vi.fn(async () => ({})), reorderSections: vi.fn(async () => ({})),
-  saveFaq: vi.fn(async () => ({})), deleteFaq: vi.fn(async () => ({})), reorderFaqs: vi.fn(async () => ({})),
+  saveSection: vi.fn(async () => ({})),
+  deleteSection: vi.fn(async () => ({})),
+  reorderSections: vi.fn(async () => ({})),
+  saveFaq: vi.fn(async () => ({})),
+  deleteFaq: vi.fn(async () => ({})),
+  reorderFaqs: vi.fn(async () => ({})),
   saveTranslations: vi.fn(async () => ({})),
 }));
-vi.mock("@/components/admin/tool-studio/studio-common", async (orig) => ({ ...(await orig<typeof import("@/components/admin/tool-studio/studio-common")>()), studioApi: api }));
+vi.mock("@/components/admin/tool-studio/studio-common", async (orig) => ({
+  ...(await orig<typeof import("@/components/admin/tool-studio/studio-common")>()),
+  studioApi: api,
+}));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
 const sections: AdminSection[] = [
-  { id: "s1", sectionKey: "how_to_use", sectionType: "STEPS", titleEn: "How to use", titleKh: "របៀបប្រើ", bodyHtmlEn: "<ol><li>One</li></ol>", sortOrder: 1, visible: true },
+  {
+    id: "s1",
+    sectionKey: "how_to_use",
+    sectionType: "STEPS",
+    titleEn: "How to use",
+    titleKh: "របៀបប្រើ",
+    bodyHtmlEn: "<ol><li>One</li></ol>",
+    sortOrder: 1,
+    visible: true,
+  },
   { id: "s2", sectionKey: "about", sectionType: "HTML", titleEn: "About", bodyHtmlEn: "<p>About text</p>", sortOrder: 2, visible: false },
 ];
 const faqs: AdminFaq[] = [
@@ -72,8 +88,8 @@ describe("Admin Tool Studio managers", () => {
     await waitFor(() =>
       expect(api.saveSection).toHaveBeenCalledWith(
         "T",
-        expect.objectContaining({ titleEn: "Good to know", sectionKey: "good_to_know", sortOrder: 4, visible: true })
-      )
+        expect.objectContaining({ titleEn: "Good to know", sectionKey: "good_to_know", sortOrder: 4, visible: true }),
+      ),
     );
   });
 
@@ -103,12 +119,15 @@ describe("Admin Tool Studio managers", () => {
     render(
       <TextTab
         toolId="T"
-        translations={{ en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" }, kh: {} }}
+        translations={{
+          en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" },
+          kh: {},
+        }}
         general={{ catalogId: "c1", slug: "json-formatter", status: "READY" }}
         catalogs={[{ id: "c1", name: "Dev Tools", slug: "dev-tools" } as never]}
         onSaveGeneral={onSaveGeneral}
         onChanged={onChanged}
-      />
+      />,
     );
     fireEvent.change(screen.getByLabelText("Name · Khmer"), { target: { value: "កម្មវិធីរៀបចំ JSON" } });
     fireEvent.change(screen.getByLabelText("Short description · Khmer"), { target: { value: "រៀបចំ JSON ស្អាត" } });
@@ -119,7 +138,7 @@ describe("Admin Tool Studio managers", () => {
       expect(api.saveTranslations).toHaveBeenCalledWith("T", {
         en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" },
         kh: { name: "កម្មវិធីរៀបចំ JSON", shortDescription: "រៀបចំ JSON ស្អាត", seoTitle: "រៀបចំ JSON SEO", seoDescription: "ពិពណ៌នា SEO" },
-      })
+      }),
     );
     expect(onSaveGeneral).not.toHaveBeenCalled();
     expect(onChanged).toHaveBeenCalled();
@@ -151,7 +170,7 @@ describe("no raw <select> in the studio forms", () => {
         catalogs={[{ id: "c1", name: "Cat", slug: "cat" } as never]}
         onSaveGeneral={async () => {}}
         onChanged={vi.fn()}
-      />
+      />,
     );
     expect(text.container.querySelectorAll('select:not([aria-hidden="true"])').length).toBe(0);
     text.unmount();

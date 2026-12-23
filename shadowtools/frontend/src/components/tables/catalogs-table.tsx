@@ -7,16 +7,45 @@ import { CatalogIcon } from "@/components/site/catalog-icon";
 import { getStatusColor } from "@/utils/styles/enum-style";
 import type { CatalogSummary } from "@/features/catalogs";
 
-export const catalogsTableColumns = (h: { onEdit: (c: CatalogSummary) => void; onDelete: (c: CatalogSummary) => void }): TableColumn<CatalogSummary>[] => [
+export const catalogsTableColumns = (h: {
+  onEdit: (c: CatalogSummary) => void;
+  onDelete: (c: CatalogSummary) => void;
+}): TableColumn<CatalogSummary>[] => [
   {
     key: "name",
     label: "Name",
-    render: (c) => <span className="flex items-center gap-2 text-sm font-medium"><CatalogIcon name={c.icon} className="h-4 w-4 text-primary" />{c.name}</span>,
+    render: (c) => (
+      <span className="flex items-center gap-2 text-sm font-medium">
+        <CatalogIcon name={c.icon} className="h-4 w-4 text-primary" />
+        {c.name}
+      </span>
+    ),
   },
   { key: "slug", label: "Slug", render: (c) => <span className="text-sm text-muted-foreground">/{c.slug}</span> },
-  { key: "tools", label: "Tools (live / planned)", render: (c) => <span className="text-sm font-medium">{c.implementedTools} / {c.plannedTools}</span> },
-  { key: "status", label: "Status", render: (c) => <span className={`text-sm ${getStatusColor(c.status === "ACTIVE" ? "ACTIVE" : c.status === "PLANNED" ? "DRAFT" : "INACTIVE")}`}>{c.status}</span> },
-  { key: "createdAt", label: "Created", sortable: true, render: (c) => <span className="text-sm text-muted-foreground">{dateTimeFormat(c.createdAt)}</span> },
+  {
+    key: "tools",
+    label: "Tools (live / planned)",
+    render: (c) => (
+      <span className="text-sm font-medium">
+        {c.implementedTools} / {c.plannedTools}
+      </span>
+    ),
+  },
+  {
+    key: "status",
+    label: "Status",
+    render: (c) => (
+      <span className={`text-sm ${getStatusColor(c.status === "ACTIVE" ? "ACTIVE" : c.status === "PLANNED" ? "DRAFT" : "INACTIVE")}`}>
+        {c.status}
+      </span>
+    ),
+  },
+  {
+    key: "createdAt",
+    label: "Created",
+    sortable: true,
+    render: (c) => <span className="text-sm text-muted-foreground">{dateTimeFormat(c.createdAt)}</span>,
+  },
   {
     key: "actions",
     label: "Actions",

@@ -34,7 +34,8 @@ const en: Dict = {
   "u.qrEmpty": "Fill in the form and your code appears here as you type.",
   "u.qrFixHint": "Fix the value above and the code appears again.",
   "u.scansBack": "Checked: a scanner can read this code back.",
-  "u.scansBackNo": "A scanner could not read this design back. Use square dots, a smaller logo, a bigger size or stronger error correction.",
+  "u.scansBackNo":
+    "A scanner could not read this design back. Use square dots, a smaller logo, a bigger size or stronger error correction.",
   "u.scanEmpty": "Add a picture and the codes found in it appear here.",
   "u.noCodeInFile": "No code was found in this picture.",
   "u.characters": "{{count}} characters",
@@ -305,7 +306,20 @@ const en: Dict = {
   "v.Human body": "Human body",
   "v.Water boils (sea level)": "Water boils (sea level)",
   /* ---- time words ---- */
-  "t.year": "year", "t.years": "years", "t.month": "month", "t.months": "months", "t.week": "week", "t.weeks": "weeks", "t.day": "day", "t.days": "days", "t.hour": "hour", "t.hours": "hours", "t.minute": "minute", "t.minutes": "minutes", "t.second": "second", "t.seconds": "seconds",
+  "t.year": "year",
+  "t.years": "years",
+  "t.month": "month",
+  "t.months": "months",
+  "t.week": "week",
+  "t.weeks": "weeks",
+  "t.day": "day",
+  "t.days": "days",
+  "t.hour": "hour",
+  "t.hours": "hours",
+  "t.minute": "minute",
+  "t.minutes": "minutes",
+  "t.second": "second",
+  "t.seconds": "seconds",
 };
 
 const kh: Dict = {
@@ -601,15 +615,57 @@ const kh: Dict = {
   "v.Room temperature": "សីតុណ្ហភាពបន្ទប់",
   "v.Human body": "រាងកាយមនុស្ស",
   "v.Water boils (sea level)": "ទឹកពុះ (កម្រិតទឹកសមុទ្រ)",
-  "t.year": "ឆ្នាំ", "t.years": "ឆ្នាំ", "t.month": "ខែ", "t.months": "ខែ", "t.week": "សប្តាហ៍", "t.weeks": "សប្តាហ៍", "t.day": "ថ្ងៃ", "t.days": "ថ្ងៃ", "t.hour": "ម៉ោង", "t.hours": "ម៉ោង", "t.minute": "នាទី", "t.minutes": "នាទី", "t.second": "វិនាទី", "t.seconds": "វិនាទី",
+  "t.year": "ឆ្នាំ",
+  "t.years": "ឆ្នាំ",
+  "t.month": "ខែ",
+  "t.months": "ខែ",
+  "t.week": "សប្តាហ៍",
+  "t.weeks": "សប្តាហ៍",
+  "t.day": "ថ្ងៃ",
+  "t.days": "ថ្ងៃ",
+  "t.hour": "ម៉ោង",
+  "t.hours": "ម៉ោង",
+  "t.minute": "នាទី",
+  "t.minutes": "នាទី",
+  "t.second": "វិនាទី",
+  "t.seconds": "វិនាទី",
 };
 
 /* Weekdays, BMI categories, colour roles and schemes, WCAG levels: values the engines write in English. */
-const WEEKDAYS: [string, string][] = [["Monday", "ច័ន្ទ"], ["Tuesday", "អង្គារ"], ["Wednesday", "ពុធ"], ["Thursday", "ព្រហស្បតិ៍"], ["Friday", "សុក្រ"], ["Saturday", "សៅរ៍"], ["Sunday", "អាទិត្យ"]];
+const WEEKDAYS: [string, string][] = [
+  ["Monday", "ច័ន្ទ"],
+  ["Tuesday", "អង្គារ"],
+  ["Wednesday", "ពុធ"],
+  ["Thursday", "ព្រហស្បតិ៍"],
+  ["Friday", "សុក្រ"],
+  ["Saturday", "សៅរ៍"],
+  ["Sunday", "អាទិត្យ"],
+];
 const ENUMS: [string, string][] = [
-  ["Underweight", "ស្គមពេក"], ["Healthy weight", "ទម្ងន់ធម្មតា"], ["Overweight", "លើសទម្ងន់"], ["Obese class I", "ធាត់ ថ្នាក់ទី ១"], ["Obese class II", "ធាត់ ថ្នាក់ទី ២"], ["Obese class III", "ធាត់ ថ្នាក់ទី ៣"],
-  ["Base", "មូលដ្ឋាន"], ["Complement", "ពណ៌បំពេញ"], ["Triad", "ត្រីកោណ"], ["Rectangle", "ចតុកោណ"], ["Square", "ការេ"], ["Split", "បំបែក"], ["Left", "ឆ្វេង"], ["Right", "ស្តាំ"], ["Lightness", "ភាពភ្លឺ"], ["Tint", "ពណ៌ស្រាល"], ["Shade", "ពណ៌ងងឹត"],
-  ["complementary", "ពណ៌បំពេញ"], ["analogous", "ពណ៌ជិតគ្នា"], ["triadic", "ត្រីកោណ"], ["tetradic", "ចតុកោណ"], ["square", "ការេ"], ["split-complementary", "ពណ៌បំពេញបំបែក"], ["monochromatic", "ពណ៌តែមួយ"],
+  ["Underweight", "ស្គមពេក"],
+  ["Healthy weight", "ទម្ងន់ធម្មតា"],
+  ["Overweight", "លើសទម្ងន់"],
+  ["Obese class I", "ធាត់ ថ្នាក់ទី ១"],
+  ["Obese class II", "ធាត់ ថ្នាក់ទី ២"],
+  ["Obese class III", "ធាត់ ថ្នាក់ទី ៣"],
+  ["Base", "មូលដ្ឋាន"],
+  ["Complement", "ពណ៌បំពេញ"],
+  ["Triad", "ត្រីកោណ"],
+  ["Rectangle", "ចតុកោណ"],
+  ["Square", "ការេ"],
+  ["Split", "បំបែក"],
+  ["Left", "ឆ្វេង"],
+  ["Right", "ស្តាំ"],
+  ["Lightness", "ភាពភ្លឺ"],
+  ["Tint", "ពណ៌ស្រាល"],
+  ["Shade", "ពណ៌ងងឹត"],
+  ["complementary", "ពណ៌បំពេញ"],
+  ["analogous", "ពណ៌ជិតគ្នា"],
+  ["triadic", "ត្រីកោណ"],
+  ["tetradic", "ចតុកោណ"],
+  ["square", "ការេ"],
+  ["split-complementary", "ពណ៌បំពេញបំបែក"],
+  ["monochromatic", "ពណ៌តែមួយ"],
 ];
 for (const [e] of WEEKDAYS) en[`v.${e}`] = e;
 for (const [e, k] of ENUMS) {
@@ -622,7 +678,10 @@ const BUNDLES: Record<string, Dict> = { en, kh };
 
 /** "totalInterest" -> "Total interest" for keys that have no translation. */
 export function friendlyKey(k: string): string {
-  const spaced = k.replace(/([A-Z])/g, " $1").trim().toLowerCase();
+  const spaced = k
+    .replace(/([A-Z])/g, " $1")
+    .trim()
+    .toLowerCase();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
 

@@ -32,7 +32,10 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
   return (
     <div
       data-testid="pdf-password-card"
-      className={cn("mt-1.5 rounded-xl border p-3 sm:p-3.5", bad ? "border-destructive/40 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5")}
+      className={cn(
+        "mt-1.5 rounded-xl border p-3 sm:p-3.5",
+        bad ? "border-destructive/40 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5",
+      )}
     >
       <div className="flex items-start gap-2.5">
         <span

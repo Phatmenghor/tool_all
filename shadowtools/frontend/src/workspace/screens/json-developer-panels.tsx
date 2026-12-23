@@ -21,7 +21,11 @@ export type ExtraKind = "tree" | "table" | "report" | "file";
 const firstInput = (p: LayoutProps) => (p.shape.inputs[0] ? p.session.inputText(p.shape.inputs[0].id) : "");
 
 function Note({ children }: { children: ReactNode }) {
-  return <p className="p-4 text-sm text-muted-foreground" role="status">{children}</p>;
+  return (
+    <p className="p-4 text-sm text-muted-foreground" role="status">
+      {children}
+    </p>
+  );
 }
 
 /** One status or change line is coloured by its first marker: + added, - removed, ~ changed, ! attention. */
@@ -55,7 +59,15 @@ export function ReportLines({ text }: { text: string }) {
             <div
               key={i}
               data-tone={status ? (valid ? "ok" : "bad") : lineTone(l, invalid)}
-              className={cn("whitespace-pre px-3 leading-6", TONE[lineTone(l, invalid)], status && (valid ? "bg-emerald-500/10 font-semibold text-emerald-800 dark:text-emerald-300" : "bg-destructive/10 font-semibold text-destructive"), i === 0 && !status && lineTone(l, invalid) === "plain" && "font-semibold")}
+              className={cn(
+                "whitespace-pre px-3 leading-6",
+                TONE[lineTone(l, invalid)],
+                status &&
+                  (valid
+                    ? "bg-emerald-500/10 font-semibold text-emerald-800 dark:text-emerald-300"
+                    : "bg-destructive/10 font-semibold text-destructive"),
+                i === 0 && !status && lineTone(l, invalid) === "plain" && "font-semibold",
+              )}
             >
               {l || " "}
             </div>
@@ -79,7 +91,11 @@ const cell = (v: unknown): string => (v === undefined || v === null ? "" : typeo
 
 /** The table of a JSON list the way the tool's own options describe it: nested keys as dotted columns, then search, sort and page. */
 export function buildTable(value: unknown, o: { search?: unknown; sortBy?: unknown; order?: unknown; pageSize?: unknown; page?: unknown }) {
-  const items: unknown[] = Array.isArray(value) ? value : isObj(value) ? Object.entries(value).map(([key, v]) => ({ key, value: v })) : [value];
+  const items: unknown[] = Array.isArray(value)
+    ? value
+    : isObj(value)
+      ? Object.entries(value).map(([key, v]) => ({ key, value: v }))
+      : [value];
   const columns: string[] = [];
   const rows = items.map((it) => {
     const f = isObj(it) ? flat(it) : { value: it };
@@ -112,7 +128,9 @@ function InputTable({ text, values }: { text: string; values: Record<string, unk
   if (!built || built.data.columns.length === 0) return <Note>{t("studio.json.needList")}</Note>;
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="min-h-0 flex-1"><TableView data={built.data} /></div>
+      <div className="min-h-0 flex-1">
+        <TableView data={built.data} />
+      </div>
       <p className="shrink-0 border-t border-border/60 px-3 py-1 text-xs tabular-nums text-muted-foreground" data-testid="table-rows">
         {t("studio.json.rows", { from: built.from, to: built.to, total: built.total, page: built.page, pages: built.pages })}
       </p>
@@ -130,33 +148,48 @@ function useExtraViews(p: LayoutProps, kind: ExtraKind, label: string): ExtraVie
   const values = p.session.values;
   return useMemo(() => {
     if (kind === "tree") {
-      return [{
-        id: "input-tree",
-        label,
-        first: true,
-        render: () => {
-          const parsed = tryParseJson(text);
-          return parsed.ok && typeof parsed.value === "object" && parsed.value !== null ? <TreeView value={parsed.value} openDepth={depth} /> : <Note>{t("studio.json.needObject")}</Note>;
+      return [
+        {
+          id: "input-tree",
+          label,
+          first: true,
+          render: () => {
+            const parsed = tryParseJson(text);
+            return parsed.ok && typeof parsed.value === "object" && parsed.value !== null ? (
+              <TreeView value={parsed.value} openDepth={depth} />
+            ) : (
+              <Note>{t("studio.json.needObject")}</Note>
+            );
+          },
         },
-      }];
+      ];
     }
     if (kind === "table") {
-      return [{
-        id: "input-table",
-        label,
-        first: true,
-        render: () => <InputTable text={text} values={values} />,
-      }];
+      return [
+        {
+          id: "input-table",
+          label,
+          first: true,
+          render: () => <InputTable text={text} values={values} />,
+        },
+      ];
     }
     if (kind === "report") {
       return [{ id: "report-lines", label, first: true, render: () => <ReportLines text={out?.text ?? ""} /> }];
     }
-    return [{
-      id: "file-view",
-      label,
-      first: true,
-      render: () => (out?.file && out.file.content instanceof Blob ? <FilePreview blob={out.file.content} name={out.file.name} mime={out.file.mime} /> : <Note>{t("studio.empty.manual")}</Note>),
-    }];
+    return [
+      {
+        id: "file-view",
+        label,
+        first: true,
+        render: () =>
+          out?.file && out.file.content instanceof Blob ? (
+            <FilePreview blob={out.file.content} name={out.file.name} mime={out.file.mime} />
+          ) : (
+            <Note>{t("studio.empty.manual")}</Note>
+          ),
+      },
+    ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind, label, text, out, depth, values]);
 }
@@ -222,7 +255,17 @@ export function BinaryTextInput(p: LayoutProps) {
         />
       </div>
       <div className="flex shrink-0 items-center gap-2 border-t border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
-        <input ref={fileRef} type="file" hidden accept={accept} data-testid="binary-file-input" onChange={(e) => { void open(e.target.files?.[0]); e.target.value = ""; }} />
+        <input
+          ref={fileRef}
+          type="file"
+          hidden
+          accept={accept}
+          data-testid="binary-file-input"
+          onChange={(e) => {
+            void open(e.target.files?.[0]);
+            e.target.value = "";
+          }}
+        />
         <button
           type="button"
           onClick={() => fileRef.current?.click()}

@@ -43,14 +43,21 @@ function encodeText(text: string, charset: string): Uint8Array {
   }
   if (charset === "utf-16le") {
     const out = new Uint8Array(text.length * 2);
-    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); out[2 * i] = c & 255; out[2 * i + 1] = c >> 8; }
+    for (let i = 0; i < text.length; i++) {
+      const c = text.charCodeAt(i);
+      out[2 * i] = c & 255;
+      out[2 * i + 1] = c >> 8;
+    }
     return out;
   }
   return utf8(text);
 }
 
 function base64Encoder(o: Opts): TextOut {
-  const raw = encodeText(textIn(o, "input", true, undefined, "some text"), o.choice("charset", ["utf-8", "latin-1", "utf-16le"] as const, "utf-8"));
+  const raw = encodeText(
+    textIn(o, "input", true, undefined, "some text"),
+    o.choice("charset", ["utf-8", "latin-1", "utf-16le"] as const, "utf-8"),
+  );
   let s = b64encode(raw, o.bool("urlSafe", false));
   if (!o.bool("padding", true)) s = s.replace(/=+$/, "");
   const wrap = o.choice("lineWrap", ["none", "64", "76"] as const, "none");
@@ -59,7 +66,11 @@ function base64Encoder(o: Opts): TextOut {
     s = (s.match(new RegExp(`.{1,${n}}`, "g")) ?? [""]).join("\n");
   }
   // optional "data:" prefix so the result can be pasted straight into HTML or CSS
-  const mime = o.choice("dataUri", ["none", "text/plain", "application/json", "text/html", "image/png", "image/jpeg", "image/svg+xml", "application/pdf"] as const, "none");
+  const mime = o.choice(
+    "dataUri",
+    ["none", "text/plain", "application/json", "text/html", "image/png", "image/jpeg", "image/svg+xml", "application/pdf"] as const,
+    "none",
+  );
   if (mime !== "none") s = `data:${mime};base64,${s.replace(/\n/g, "")}`;
   return R(s + "\n", "encoded.txt", { inputBytes: raw.length, outputChars: s.length });
 }
@@ -76,7 +87,8 @@ export function decodeBase64(text: string): Uint8Array {
   }
   let core = s.replace(/=+$/, "");
   if (core.includes("=")) throw E("INVALID_BASE64", "This is not valid Base64: '=' padding can only appear at the end.");
-  if (core.length % 4 === 1) throw E("INVALID_BASE64", "This is not valid Base64: the length is not possible for Base64 data (some characters are missing).");
+  if (core.length % 4 === 1)
+    throw E("INVALID_BASE64", "This is not valid Base64: the length is not possible for Base64 data (some characters are missing).");
   core = core.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (core.length % 4)) % 4);
   const out = b64decodeStrict(core);
   if (!out) throw E("INVALID_BASE64", "This is not valid Base64.");
@@ -87,7 +99,8 @@ function base64Decoder(o: Opts): TextOut {
   const raw = decodeBase64(textIn(o, "input", true, undefined, "some Base64"));
   const out = o.choice("output", ["text", "hex", "binary", "json"] as const, "text");
   if (out === "hex") return R(hexOf(raw, " ") + "\n", "decoded.txt", { bytes: raw.length });
-  if (out === "binary") return R(Array.from(raw, (x) => x.toString(2).padStart(8, "0")).join(" ") + "\n", "decoded.txt", { bytes: raw.length });
+  if (out === "binary")
+    return R(Array.from(raw, (x) => x.toString(2).padStart(8, "0")).join(" ") + "\n", "decoded.txt", { bytes: raw.length });
   const charset = o.choice("charset", ["utf-8", "latin-1", "ascii", "utf-16le"] as const, "utf-8");
   let text: string;
   try {
@@ -98,7 +111,10 @@ function base64Decoder(o: Opts): TextOut {
     } else if (charset === "utf-16le") text = new TextDecoder("utf-16le", { fatal: true }).decode(raw);
     else text = decodeUtf8(raw);
   } catch {
-    throw E("NOT_TEXT", `The decoded data (${raw.length} bytes) is not valid ${charset} text. Choose 'Hex' output to see the bytes, or another character set.`);
+    throw E(
+      "NOT_TEXT",
+      `The decoded data (${raw.length} bytes) is not valid ${charset} text. Choose 'Hex' output to see the bytes, or another character set.`,
+    );
   }
   if (out === "json") {
     try {
@@ -127,7 +143,9 @@ export const quotePlus = (s: string, safe = "") => (s.includes(" ") ? quote(s, s
 export function unquote(s: string): string {
   if (!s.includes("%")) return s;
   const parts = s.split(/((?:%[0-9A-Fa-f]{2})+)/);
-  return parts.map((p, i) => (i % 2 ? decodeUtf8(Uint8Array.from(p.match(/%([0-9A-Fa-f]{2})/g)!.map((h) => parseInt(h.slice(1), 16)))) : p)).join("");
+  return parts
+    .map((p, i) => (i % 2 ? decodeUtf8(Uint8Array.from(p.match(/%([0-9A-Fa-f]{2})/g)!.map((h) => parseInt(h.slice(1), 16)))) : p))
+    .join("");
 }
 
 function urlEncoder(o: Opts): TextOut {
@@ -140,7 +158,11 @@ function urlEncoder(o: Opts): TextOut {
 function urlDecoder(o: Opts): TextOut {
   const text = textIn(o, "input", true, undefined, "some URL-encoded text").replace(/^[\r\n]+|[\r\n]+$/g, "");
   const m = /%(?![0-9A-Fa-f]{2})/.exec(text);
-  if (m) throw E("INVALID_URL_ENCODING", `Malformed percent-encoding at position ${cpLen(text.slice(0, m.index)) + 1}: '%' must be followed by two hex digits.`);
+  if (m)
+    throw E(
+      "INVALID_URL_ENCODING",
+      `Malformed percent-encoding at position ${cpLen(text.slice(0, m.index)) + 1}: '%' must be followed by two hex digits.`,
+    );
   try {
     unquote(text);
   } catch {
@@ -167,7 +189,8 @@ function htmlEntityEncoder(o: Opts): TextOut {
   const out = cps(text).map((ch) => {
     const cp = ch.codePointAt(0)!;
     if (ch in named) return fmt === "named" ? named[ch] : numeric(cp);
-    if (cp > 127 || (mode === "all" && !"\n\r\t".includes(ch))) return fmt === "named" && String(cp) in CODEPOINT2NAME ? `&${CODEPOINT2NAME[String(cp)]};` : numeric(cp);
+    if (cp > 127 || (mode === "all" && !"\n\r\t".includes(ch)))
+      return fmt === "named" && String(cp) in CODEPOINT2NAME ? `&${CODEPOINT2NAME[String(cp)]};` : numeric(cp);
     return ch;
   });
   return R(out.join(""), "encoded.txt");
@@ -184,7 +207,10 @@ function b64uDecode(part: string, what: string): Uint8Array {
   return out;
 }
 export const b64u = (raw: Uint8Array) => b64encode(raw, true).replace(/=+$/, "");
-const HS: Record<string, Parameters<typeof hmac>[0]> = { HS256: sha256, HS384: sha384, HS512: sha512 } as Record<string, Parameters<typeof hmac>[0]>;
+const HS: Record<string, Parameters<typeof hmac>[0]> = { HS256: sha256, HS384: sha384, HS512: sha512 } as Record<
+  string,
+  Parameters<typeof hmac>[0]
+>;
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 function utcStamp(sec: number): string | null {
@@ -193,13 +219,17 @@ function utcStamp(sec: number): string | null {
   if (Number.isNaN(d.getTime()) || d.getUTCFullYear() < 1 || d.getUTCFullYear() > 9999) return null;
   return `${String(d.getUTCFullYear()).padStart(4, "0")}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())} UTC`;
 }
-const numOf = (v: PyVal): number | null => (typeof v === "number" ? v : typeof v === "bigint" ? Number(v) : v instanceof PyFloat ? v.v : null);
+const numOf = (v: PyVal): number | null =>
+  typeof v === "number" ? v : typeof v === "bigint" ? Number(v) : v instanceof PyFloat ? v.v : null;
 
 function ts(v: PyVal | undefined): PyDict | null {
   if (v === undefined) return null;
   const n = numOf(v);
   if (n === null) return null;
-  return new PyDict([["value", v], ["utc", Math.abs(n) > 253402300799 ? null : utcStamp(n)]]);
+  return new PyDict([
+    ["value", v],
+    ["utc", Math.abs(n) > 253402300799 ? null : utcStamp(n)],
+  ]);
 }
 
 function constantTimeEq(a: Uint8Array, b: Uint8Array) {
@@ -213,7 +243,8 @@ function jwtDecoder(o: Opts): TextOut {
   let token = textIn(o, "input", true, MAX_SMALL_CHARS * 5, "a JWT").trim();
   if (token.toLowerCase().startsWith("bearer ")) token = token.slice(7).trim();
   const parts = token.split(".");
-  if (![2, 3].includes(parts.length) || !parts[0] || !parts[1]) throw E("INVALID_JWT", "A JWT has three parts separated by dots (header.payload.signature).");
+  if (![2, 3].includes(parts.length) || !parts[0] || !parts[1])
+    throw E("INVALID_JWT", "A JWT has three parts separated by dots (header.payload.signature).");
   let header: PyVal;
   let payloadRaw: string;
   try {
@@ -236,7 +267,11 @@ function jwtDecoder(o: Opts): TextOut {
   const algV = header.get("alg");
   const alg = algV === undefined ? "" : typeof algV === "string" ? algV : String(algV);
   const secret = o.str("secret", null, false, null, 10_000);
-  const sig = new PyDict([["present", parts.length === 3 && !!parts[2]], ["algorithm", alg || null], ["verified", null]] as [string, PyVal][]);
+  const sig = new PyDict([
+    ["present", parts.length === 3 && !!parts[2]],
+    ["algorithm", alg || null],
+    ["verified", null],
+  ] as [string, PyVal][]);
   const warnings: string[] = [];
   if (payloadNote) warnings.push(payloadNote);
   if (alg.toLowerCase() === "none") warnings.push("The token uses alg 'none': it is unsigned and must never be trusted.");
@@ -245,10 +280,19 @@ function jwtDecoder(o: Opts): TextOut {
       const want = hmac(HS[alg], utf8(secret), utf8(`${parts[0]}.${parts[1]}`));
       sig.set("verified", constantTimeEq(want, b64uDecode(parts[2], "signature")));
       sig.set("note", `Checked with the secret you provided using ${alg}.`);
-    } else sig.set("note", "A secret was given but this token cannot be verified here (only HS256, HS384 and HS512 with a signature are supported).");
+    } else
+      sig.set(
+        "note",
+        "A secret was given but this token cannot be verified here (only HS256, HS384 and HS512 with a signature are supported).",
+      );
   } else sig.set("note", "Not verified: no secret was provided. The header and payload were only decoded - anyone can read or forge them.");
   const verified = sig.get("verified");
-  const notice = verified === true ? "Signature VERIFIED with the secret you provided." : verified === false ? "Signature check FAILED: the signature does not match this secret." : "Decoded only: this tool reads the header and payload. The signature has NOT been verified.";
+  const notice =
+    verified === true
+      ? "Signature VERIFIED with the secret you provided."
+      : verified === false
+        ? "Signature check FAILED: the signature does not match this secret."
+        : "Decoded only: this tool reads the header and payload. The signature has NOT been verified.";
   const claims = new PyDict();
   if (isDict(payload)) {
     for (const k of ["iat", "nbf", "exp"]) {
@@ -269,7 +313,14 @@ function jwtDecoder(o: Opts): TextOut {
       }
     }
   }
-  const report = new PyDict([["notice", notice], ["header", header], ["payload", payload], ["signature", sig], ["claims", claims], ["warnings", warnings]]);
+  const report = new PyDict([
+    ["notice", notice],
+    ["header", header],
+    ["payload", payload],
+    ["signature", sig],
+    ["claims", claims],
+    ["warnings", warnings],
+  ]);
   return R(dumpJson(report) + "\n", "jwt-decoded.json", { verified: verified as boolean | null, algorithm: alg });
 }
 
@@ -283,7 +334,10 @@ function signJwt(o: Opts, payloadText: string): TextOut {
   if (o.bool("issuedAt", true) && !payload.has("iat")) payload.set("iat", now);
   const mins = o.num("expiresInMinutes", null, 1, 60 * 24 * 3650);
   if (mins && !payload.has("exp")) payload.set("exp", now + Math.trunc(mins * 60));
-  const header = new PyDict([["alg", alg], ["typ", "JWT"]] as [string, PyVal][]);
+  const header = new PyDict([
+    ["alg", alg],
+    ["typ", "JWT"],
+  ] as [string, PyVal][]);
   const signing = b64u(utf8(dumpJson(header, null))) + "." + b64u(utf8(dumpJson(payload, null)));
   const sig = hmac(HS[alg], utf8(secret), utf8(signing));
   const meta: Record<string, string> = { algorithm: alg };
@@ -308,23 +362,36 @@ function escapeChar(cp: number, fmt: string): string {
   }
   return `\\u${hex(cp, 4)}`;
 }
-const UNESC = /\\u\{([0-9A-Fa-f]{1,6})\}|\\U([0-9A-Fa-f]{8})|\\u([0-9A-Fa-f]{4})|\\x([0-9A-Fa-f]{2})|U\+([0-9A-Fa-f]{4,6})|&#[xX]([0-9A-Fa-f]{1,6});|&#(\d{1,7});/g;
+const UNESC =
+  /\\u\{([0-9A-Fa-f]{1,6})\}|\\U([0-9A-Fa-f]{8})|\\u([0-9A-Fa-f]{4})|\\x([0-9A-Fa-f]{2})|U\+([0-9A-Fa-f]{4,6})|&#[xX]([0-9A-Fa-f]{1,6});|&#(\d{1,7});/g;
 
 function unicodeEscapeConverter(o: Opts): TextOut {
   const text = textIn(o, "input", true, undefined, "some text");
   if (o.choice("direction", ["escape", "unescape"] as const, "escape") === "escape") {
     const fmt = o.choice("format", ["js", "es6", "python", "u+", "html"] as const, "js");
     const only = o.bool("onlyNonAscii", true);
-    const res = fmt === "u+"
-      ? cps(text).filter((c) => !"\r\n".includes(c)).map((c) => `U+${hex(c.codePointAt(0)!, 4)}`).join(" ")
-      : cps(text).map((ch) => {
-          const cp = ch.codePointAt(0)!;
-          return (only && cp >= 32 && cp < 127) || "\n\r\t".includes(ch) ? ch : escapeChar(cp, fmt);
-        }).join("");
+    const res =
+      fmt === "u+"
+        ? cps(text)
+            .filter((c) => !"\r\n".includes(c))
+            .map((c) => `U+${hex(c.codePointAt(0)!, 4)}`)
+            .join(" ")
+        : cps(text)
+            .map((ch) => {
+              const cp = ch.codePointAt(0)!;
+              return (only && cp >= 32 && cp < 127) || "\n\r\t".includes(ch) ? ch : escapeChar(cp, fmt);
+            })
+            .join("");
     return R(res + (res.endsWith("\n") ? "" : "\n"), "escaped.txt");
   }
   const s = text.replace(UNESC, (...g: (string | undefined)[]) => {
-    const cp = g[7] !== undefined ? Number(g[7]) : parseInt(g.slice(1, 7).find((x) => x)!, 16);
+    const cp =
+      g[7] !== undefined
+        ? Number(g[7])
+        : parseInt(
+            g.slice(1, 7).find((x) => x)!,
+            16,
+          );
     if (cp > 0x10ffff) throw E("INVALID_ESCAPE", `Code point ${"0X" + cp.toString(16).toUpperCase()} is beyond U+10FFFF.`);
     return cp <= 0xffff ? String.fromCharCode(cp) : String.fromCodePoint(cp);
   });
@@ -347,7 +414,8 @@ function hexTextConverter(o: Opts): TextOut {
     return R((sep === "0x" ? digits.map((d) => "0x" + d).join(" ") : digits.join(HEX_SEPS[sep])) + "\n", "hex.txt", { bytes: raw.length });
   }
   const cleaned = text.replace(/0[xX]|\\x|[\s:,;\-]/g, "");
-  if (!cleaned || !/^[0-9A-Fa-f]+$/.test(cleaned)) throw E("INVALID_HEX", "This is not valid hex: use only 0-9 and A-F (spaces, colons, commas and 0x are fine).");
+  if (!cleaned || !/^[0-9A-Fa-f]+$/.test(cleaned))
+    throw E("INVALID_HEX", "This is not valid hex: use only 0-9 and A-F (spaces, colons, commas and 0x are fine).");
   if (cleaned.length % 2) throw E("INVALID_HEX", "The hex has an odd number of digits - every byte needs two.");
   const bytes = Uint8Array.from(cleaned.match(/../g)!.map((h) => parseInt(h, 16)));
   try {
@@ -365,8 +433,10 @@ function binaryTextConverter(o: Opts): TextOut {
     return R(Array.from(raw, (b) => b.toString(2).padStart(8, "0")).join(sep) + "\n", "binary.txt", { bytes: raw.length });
   }
   const cleaned = text.replace(/\s+/g, "");
-  if (!cleaned || !/^[01]+$/.test(cleaned)) throw E("INVALID_BINARY", "This is not valid binary: use only 0 and 1 (spaces between bytes are fine).");
-  if (cleaned.length % 8) throw E("INVALID_BINARY", `The binary has ${cleaned.length} digits - it must be a multiple of 8 (one byte = 8 bits).`);
+  if (!cleaned || !/^[01]+$/.test(cleaned))
+    throw E("INVALID_BINARY", "This is not valid binary: use only 0 and 1 (spaces between bytes are fine).");
+  if (cleaned.length % 8)
+    throw E("INVALID_BINARY", `The binary has ${cleaned.length} digits - it must be a multiple of 8 (one byte = 8 bits).`);
   const raw = Uint8Array.from(cleaned.match(/.{8}/g)!.map((x) => parseInt(x, 2)));
   try {
     return R(decodeUtf8(raw), "text.txt", { bytes: raw.length });
@@ -397,7 +467,11 @@ function jsonEscapeUnescape(o: Opts): TextOut {
   try {
     v = loads(s);
   } catch (e) {
-    if (e instanceof JsonError) throw E("INVALID_ESCAPE", `Could not unescape: ${e.msg} (position ${cpLen(s.slice(0, e.pos))}). Quotes inside the text must be written as \\".`);
+    if (e instanceof JsonError)
+      throw E(
+        "INVALID_ESCAPE",
+        `Could not unescape: ${e.msg} (position ${cpLen(s.slice(0, e.pos))}). Quotes inside the text must be written as \\".`,
+      );
     throw e;
   }
   return R(typeof v === "string" ? v : pyDumps(v), "unescaped.txt");

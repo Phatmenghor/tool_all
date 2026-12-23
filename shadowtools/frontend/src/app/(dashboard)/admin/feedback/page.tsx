@@ -41,11 +41,13 @@ export default function AdminFeedbackPage() {
   const stats = useAppSelector((s) => s.feedback.stats);
   const list = useServerList<FeedbackResponseModel, Filters>({ endpoint: "/api/v1/admin/feedback/all", filters: DEFAULTS });
   const [deleting, setDeleting] = useState<FeedbackResponseModel | null>(null);
-  const viewId = list.ui.action === "view" ? list.ui.id ?? null : null;
-  const reviewing = list.ui.action === "edit" ? list.items.find((x) => x.id === list.ui.id) ?? null : null;
+  const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
+  const reviewing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;
 
   const refreshStats = useCallback(() => dispatch(fetchFeedbackStatsService()), [dispatch]);
-  useEffect(() => { refreshStats(); }, [refreshStats]);
+  useEffect(() => {
+    refreshStats();
+  }, [refreshStats]);
 
   const afterChange = () => {
     list.reload();
@@ -57,21 +59,30 @@ export default function AdminFeedbackPage() {
     if (!viewId) return;
     const f = list.items.find((x) => x.id === viewId);
     if (!f || f.isRead) return;
-    dispatch(fetchFeedbackByIdService(viewId)).unwrap().then(afterChange).catch(() => {});
+    dispatch(fetchFeedbackByIdService(viewId))
+      .unwrap()
+      .then(afterChange)
+      .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewId]);
 
   const columns = useMemo(
     () => feedbackTableColumns({ onReview: (f) => list.openAction("edit", f.id), onDelete: setDeleting }),
-    [] // eslint-disable-line react-hooks/exhaustive-deps
+    [], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
-  const statusOptions = ["ALL", ...FEEDBACK_STATUSES].map((s) => ({ value: s, label: s === "ALL" ? "All status" : FEEDBACK_STATUS_META[s as FeedbackStatus].label }));
+  const statusOptions = ["ALL", ...FEEDBACK_STATUSES].map((s) => ({
+    value: s,
+    label: s === "ALL" ? "All status" : FEEDBACK_STATUS_META[s as FeedbackStatus].label,
+  }));
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Feedback", href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: "Feedback", href: "" },
+        ]}
         title="Tool feedback"
         searchValue={list.search}
         searchPlaceholder="Search message, tool, name or email..."
@@ -79,14 +90,32 @@ export default function AdminFeedbackPage() {
         {...list.headerProps}
         customSelect={
           <>
-            <CustomSelect label="Status" options={statusOptions} value={list.filters.status} onValueChange={(v) => list.setFilter("status", v)} />
-            <CustomSelect label="Read" options={FEEDBACK_READ_FILTER} value={list.filters.read} onValueChange={(v) => list.setFilter("read", v)} />
-            <CustomSelect label="Rating" options={FEEDBACK_RATING_FILTER} value={list.filters.rating} onValueChange={(v) => list.setFilter("rating", v)} />
+            <CustomSelect
+              label="Status"
+              options={statusOptions}
+              value={list.filters.status}
+              onValueChange={(v) => list.setFilter("status", v)}
+            />
+            <CustomSelect
+              label="Read"
+              options={FEEDBACK_READ_FILTER}
+              value={list.filters.read}
+              onValueChange={(v) => list.setFilter("read", v)}
+            />
+            <CustomSelect
+              label="Rating"
+              options={FEEDBACK_RATING_FILTER}
+              value={list.filters.rating}
+              onValueChange={(v) => list.setFilter("rating", v)}
+            />
           </>
         }
       />
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-sm text-muted-foreground" data-testid="feedback-summary">
-        <span className="inline-flex items-center gap-1.5"><MailWarning className="h-4 w-4" aria-hidden="true" />{stats?.unread ?? 0} unread</span>
+        <span className="inline-flex items-center gap-1.5">
+          <MailWarning className="h-4 w-4" aria-hidden="true" />
+          {stats?.unread ?? 0} unread
+        </span>
         <span className="inline-flex items-center gap-1.5">
           <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
           {stats?.avgRating != null ? `${stats.avgRating.toFixed(1)} average rating (${stats.ratingCount})` : "No ratings yet"}

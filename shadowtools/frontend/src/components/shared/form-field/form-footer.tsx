@@ -36,19 +36,10 @@ export function FormFooter({
   };
 
   return (
-    <div
-      className={cn(
-        "flex justify-between items-center px-6 py-4 border-t border-border/70 bg-muted/25 flex-shrink-0",
-        className
-      )}
-    >
-      <div className="text-xs sm:text-sm text-muted-foreground flex items-center gap-2">
-        {isSubmitting && (
-          <div className="h-2 w-2 rounded-full bg-primary animate-pulse" />
-        )}
-        {isDirty && !isSubmitting && (
-          <div className="h-2 w-2 rounded-full bg-amber-500" />
-        )}
+    <div className={cn("flex flex-shrink-0 items-center justify-between border-t border-border/70 bg-muted/25 px-6 py-4", className)}>
+      <div className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+        {isSubmitting && <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />}
+        {isDirty && !isSubmitting && <div className="h-2 w-2 rounded-full bg-amber-500" />}
         <span>{getStatusMessage()}</span>
       </div>
       <div className="flex gap-2.5">{children}</div>

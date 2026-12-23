@@ -26,7 +26,8 @@ import {
   type Run,
 } from "./common";
 
-const PAGE_CSS = "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Khmer',sans-serif;line-height:1.6;max-width:50rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #bbb;padding:.35rem .6rem;vertical-align:top}th{background:#f2f2f2}pre,code{font-family:ui-monospace,Consolas,monospace}pre{background:#f6f6f6;padding:.8rem;overflow:auto}blockquote{border-left:4px solid #ccc;margin-left:0;padding-left:1rem;color:#444}img{max-width:100%;height:auto}";
+const PAGE_CSS =
+  "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Khmer',sans-serif;line-height:1.6;max-width:50rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #bbb;padding:.35rem .6rem;vertical-align:top}th{background:#f2f2f2}pre,code{font-family:ui-monospace,Consolas,monospace}pre{background:#f6f6f6;padding:.8rem;overflow:auto}blockquote{border-left:4px solid #ccc;margin-left:0;padding-left:1rem;color:#444}img{max-width:100%;height:auto}";
 
 function toBase64(b: Uint8Array): string {
   let s = "";
@@ -73,7 +74,9 @@ function readNumOrdering(numXml: Uint8Array): Map<string, boolean> {
       const fmt = absFmt.get(aid) ?? "bullet";
       if (nid) ordered.set(nid, fmt !== "bullet" && fmt !== "none");
     }
-  } catch { /* ignore numbering errors */ }
+  } catch {
+    /* ignore numbering errors */
+  }
   return ordered;
 }
 
@@ -193,9 +196,13 @@ async function readDocx(data: Uint8Array, budget: Budget, wantImages = true): Pr
       }
     } else if (child.localName === "tbl") {
       const rows: Run[][][] = [];
-      for (const tr of Array.from(child.children).filter((c) => c.localName === "tr").slice(0, 2000)) {
+      for (const tr of Array.from(child.children)
+        .filter((c) => c.localName === "tr")
+        .slice(0, 2000)) {
         const rowCells: Run[][] = [];
-        for (const tc of Array.from(tr.children).filter((c) => c.localName === "tc").slice(0, 100)) {
+        for (const tc of Array.from(tr.children)
+          .filter((c) => c.localName === "tc")
+          .slice(0, 100)) {
           const cellRuns: Run[] = [];
           Array.from(tc.children)
             .filter((c) => c.localName === "p")
@@ -214,7 +221,12 @@ async function readDocx(data: Uint8Array, budget: Budget, wantImages = true): Pr
       }
     }
   }
-  while (blocks.length && blocks[blocks.length - 1].type === "para" && !(blocks[blocks.length - 1] as { runs: Run[] }).runs.length && (blocks[blocks.length - 1] as { kind: string }).kind === "p") {
+  while (
+    blocks.length &&
+    blocks[blocks.length - 1].type === "para" &&
+    !(blocks[blocks.length - 1] as { runs: Run[] }).runs.length &&
+    (blocks[blocks.length - 1] as { kind: string }).kind === "p"
+  ) {
     blocks.pop();
   }
   return blocks;
@@ -341,7 +353,10 @@ function writeMarkdownDoc(blocks: Block[], imagesMode: string): string {
       }
     } else if (b.type === "table") {
       const ncols = Math.max(0, ...b.rows.map((r) => r.length));
-      if (!ncols) { lines.pop(); continue; }
+      if (!ncols) {
+        lines.pop();
+        continue;
+      }
       const rows = b.rows.map((r) => r.map((c) => mdRuns(c, true)).concat(Array(Math.max(0, ncols - r.length)).fill("")));
       lines.push(`| ${rows[0].join(" | ")} |`, `| ${Array(ncols).fill("---").join(" | ")} |`);
       for (const r of rows.slice(1)) lines.push(`| ${r.join(" | ")} |`);
@@ -350,7 +365,10 @@ function writeMarkdownDoc(blocks: Block[], imagesMode: string): string {
       else lines.pop();
     }
   }
-  return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").replace(/^\n+|\n+$/g, "")}\n`;
+  return `${lines
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/^\n+|\n+$/g, "")}\n`;
 }
 
 function runToDocxXml(r: Run, linkRels: Array<{ id: string; target: string }>, forceBold = false): string {
@@ -388,7 +406,9 @@ async function buildDocxBytes(blocks: Block[], font = "Calibri", size = 11, titl
         bodyXml.push(`<w:p><w:pPr><w:pStyle w:val="Heading${b.kind[1]}"/></w:pPr>${runsXml}</w:p>`);
       } else if (b.kind === "li") {
         const numId = b.ordered ? 2 : 1;
-        bodyXml.push(`<w:p><w:pPr><w:numPr><w:ilvl w:val="${Math.min(b.level, 8)}"/><w:numId w:val="${numId}"/></w:numPr></w:pPr>${runsXml}</w:p>`);
+        bodyXml.push(
+          `<w:p><w:pPr><w:numPr><w:ilvl w:val="${Math.min(b.level, 8)}"/><w:numId w:val="${numId}"/></w:numPr></w:pPr>${runsXml}</w:p>`,
+        );
       } else {
         bodyXml.push(`<w:p>${runsXml}</w:p>`);
       }
@@ -424,9 +444,15 @@ async function buildDocxBytes(blocks: Block[], font = "Calibri", size = 11, titl
   const relEntries = [
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>',
     '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>',
-    ...linkRels.map((lr) => `<Relationship Id="${lr.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${escXml(lr.target)}" TargetMode="External"/>`),
+    ...linkRels.map(
+      (lr) =>
+        `<Relationship Id="${lr.id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${escXml(lr.target)}" TargetMode="External"/>`,
+    ),
   ].join("");
-  zip.file("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relEntries}</Relationships>`);
+  zip.file(
+    "word/_rels/document.xml.rels",
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${relEntries}</Relationships>`,
+  );
   zip.file(
     "word/styles.xml",
     `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${escXml(font)}" w:hAnsi="${escXml(font)}"/><w:sz w:val="${halfPt}"/></w:rPr></w:rPrDefault></w:docDefaults>${[1, 2, 3, 4, 5, 6].map((n) => `<w:style w:type="paragraph" w:styleId="Heading${n}"><w:name w:val="heading ${n}"/><w:rPr><w:b/><w:sz w:val="${Math.max(22, 36 - n * 2)}"/></w:rPr></w:style>`).join("")}</w:styles>`,
@@ -460,7 +486,10 @@ function readTxtBlocks(text: string, mode: string, budget: Budget): Block[] {
       const c = chunk.replace(/^\n+|\n+$/g, "");
       if (!c.trim()) continue;
       const runs: Run[] = [];
-      c.split("\n").forEach((ln, i) => { if (i) runs.push({ text: "", br: true }); runs.push({ text: ln }); });
+      c.split("\n").forEach((ln, i) => {
+        if (i) runs.push({ text: "", br: true });
+        runs.push({ text: ln });
+      });
       blocks.push({ type: "para", runs, kind: "p", level: 0, ordered: false });
       budget.block(c.length);
     }
@@ -481,14 +510,19 @@ function readMarkdownBlocks(text: string, budget: Budget): Block[] {
   let quote = 0;
   let inFirst = false;
 
-  const parseInline = (children: Array<{ type: string; content: string; attrGet?: (n: string) => string | number | null }> | null): Run[] => {
+  const parseInline = (
+    children: Array<{ type: string; content: string; attrGet?: (n: string) => string | number | null }> | null,
+  ): Run[] => {
     const out: Run[] = [];
-    let bold = 0, italic = 0, strike = 0;
+    let bold = 0,
+      italic = 0,
+      strike = 0;
     const links: Array<string | null> = [];
     for (const t of children ?? []) {
       const l = links.length ? links[links.length - 1] : null;
       if (t.type === "text") out.push({ text: xmlText(t.content), bold: bold > 0, italic: italic > 0, strike: strike > 0, link: l });
-      else if (t.type === "code_inline") out.push({ text: xmlText(t.content), bold: bold > 0, italic: italic > 0, strike: strike > 0, code: true, link: l });
+      else if (t.type === "code_inline")
+        out.push({ text: xmlText(t.content), bold: bold > 0, italic: italic > 0, strike: strike > 0, code: true, link: l });
       else if (t.type === "softbreak") out.push({ text: " " });
       else if (t.type === "hardbreak") out.push({ text: "", br: true });
       else if (t.type === "strong_open") bold++;
@@ -512,14 +546,26 @@ function readMarkdownBlocks(text: string, budget: Budget): Block[] {
     else if (t.type === "blockquote_close") quote = Math.max(0, quote - 1);
     else if (t.type === "heading_open") {
       const inline = tokens[i + 1];
-      blocks.push({ type: "para", runs: parseInline(inline.children), kind: `h${Math.min(6, Number(t.tag.slice(1)))}`, level: 0, ordered: false });
+      blocks.push({
+        type: "para",
+        runs: parseInline(inline.children),
+        kind: `h${Math.min(6, Number(t.tag.slice(1)))}`,
+        level: 0,
+        ordered: false,
+      });
       budget.block(inline.content.length);
       i += 2;
     } else if (t.type === "paragraph_open") {
       const inline = tokens[i + 1];
       const runs = parseInline(inline.children);
       if (lists.length) {
-        blocks.push({ type: "para", runs, kind: inFirst ? "li" : "p", level: Math.min(lists.length - 1, 8), ordered: lists[lists.length - 1] });
+        blocks.push({
+          type: "para",
+          runs,
+          kind: inFirst ? "li" : "p",
+          level: Math.min(lists.length - 1, 8),
+          ordered: lists[lists.length - 1],
+        });
         inFirst = false;
       } else {
         blocks.push({ type: "para", runs, kind: quote ? "quote" : "p", level: 0, ordered: false });
@@ -528,7 +574,13 @@ function readMarkdownBlocks(text: string, budget: Budget): Block[] {
       i += 2;
     } else if (t.type === "fence" || t.type === "code_block") {
       const runs: Run[] = [];
-      t.content.replace(/\n$/, "").split("\n").forEach((ln, k) => { if (k) runs.push({ text: "", br: true }); runs.push({ text: ln, code: true }); });
+      t.content
+        .replace(/\n$/, "")
+        .split("\n")
+        .forEach((ln, k) => {
+          if (k) runs.push({ text: "", br: true });
+          runs.push({ text: ln, code: true });
+        });
       blocks.push({ type: "para", runs, kind: "code", level: 0, ordered: false });
       budget.block(t.content.length);
     } else if (t.type === "hr") {
@@ -547,7 +599,10 @@ function readMarkdownBlocks(text: string, budget: Budget): Block[] {
         }
         j++;
       }
-      if (rows.length) { blocks.push({ type: "table", rows, header }); budget.block(); }
+      if (rows.length) {
+        blocks.push({ type: "table", rows, header });
+        budget.block();
+      }
       i = j;
     }
   }
@@ -562,7 +617,10 @@ function readHtmlBlocks(markup: string, budget: Budget): Block[] {
     for (const node of Array.from(root.childNodes)) {
       if (node.nodeType === 3) {
         const txt = (node.nodeValue ?? "").replace(/\s+/g, " ").trim();
-        if (txt) { blocks.push({ type: "para", runs: [{ text: xmlText(txt) }], kind: "p", level: 0, ordered: false }); budget.block(txt.length); }
+        if (txt) {
+          blocks.push({ type: "para", runs: [{ text: xmlText(txt) }], kind: "p", level: 0, ordered: false });
+          budget.block(txt.length);
+        }
       } else if (node.nodeType === 1) {
         const el = node as Element;
         const tag = el.tagName.toLowerCase();
@@ -572,7 +630,10 @@ function readHtmlBlocks(markup: string, budget: Budget): Block[] {
           budget.block(t.length);
         } else if (tag === "p" || tag === "blockquote") {
           const t = xmlText((el.textContent ?? "").trim());
-          if (t) { blocks.push({ type: "para", runs: [{ text: t }], kind: tag === "blockquote" ? "quote" : "p", level: 0, ordered: false }); budget.block(t.length); }
+          if (t) {
+            blocks.push({ type: "para", runs: [{ text: t }], kind: tag === "blockquote" ? "quote" : "p", level: 0, ordered: false });
+            budget.block(t.length);
+          }
         } else if (tag === "ul" || tag === "ol") {
           for (const li of Array.from(el.children).filter((c) => c.tagName.toLowerCase() === "li")) {
             const t = xmlText((li.textContent ?? "").trim());
@@ -580,12 +641,17 @@ function readHtmlBlocks(markup: string, budget: Budget): Block[] {
             budget.block(t.length);
           }
         } else if (tag === "table") {
-          const rows: Run[][][] = Array.from(el.querySelectorAll("tr")).map((tr) =>
-            Array.from(tr.children)
-              .filter((c) => c.tagName.toLowerCase() === "td" || c.tagName.toLowerCase() === "th")
-              .map((c) => [{ text: xmlText((c.textContent ?? "").trim()) }]),
-          ).filter((r) => r.length > 0);
-          if (rows.length) { blocks.push({ type: "table", rows, header: Boolean(el.querySelector("th")) }); budget.block(); }
+          const rows: Run[][][] = Array.from(el.querySelectorAll("tr"))
+            .map((tr) =>
+              Array.from(tr.children)
+                .filter((c) => c.tagName.toLowerCase() === "td" || c.tagName.toLowerCase() === "th")
+                .map((c) => [{ text: xmlText((c.textContent ?? "").trim()) }]),
+            )
+            .filter((r) => r.length > 0);
+          if (rows.length) {
+            blocks.push({ type: "table", rows, header: Boolean(el.querySelector("th")) });
+            budget.block();
+          }
         } else if (tag === "hr") {
           blocks.push({ type: "para", runs: [], kind: "hr", level: 0, ordered: false });
         } else {
@@ -608,13 +674,19 @@ export async function extractMedia(data: Uint8Array, kind: string, folder: strin
   for (const k of keys.slice(0, 2000)) {
     const dot = k.lastIndexOf(".");
     const ext = dot >= 0 ? k.slice(dot).toLowerCase() : "";
-    if (![".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"].includes(ext)) { skipped++; continue; }
+    if (![".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tif", ".tiff", ".webp"].includes(ext)) {
+      skipped++;
+      continue;
+    }
     const bytes = await zip.files[k].async("uint8array");
     found.push({ ext: ext.replace(".jpeg", ".jpg").replace(".tiff", ".tif"), bytes });
   }
   if (!found.length) throw xErr("NO_IMAGES", `No pictures were found in this ${label}.`);
   const used = new Set<string>();
-  const members = found.map((it, idx) => ({ name: uniqueName(`image-${String(idx + 1).padStart(3, "0")}${it.ext}`, used), data: it.bytes }));
+  const members = found.map((it, idx) => ({
+    name: uniqueName(`image-${String(idx + 1).padStart(3, "0")}${it.ext}`, used),
+    data: it.bytes,
+  }));
   return { members, skipped };
 }
 
@@ -652,7 +724,10 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
     const blocks = readTxtBlocks(text, String(p.mode ?? "paragraph"), budget);
     if (!blocks.length) throw xErr("EMPTY_TEXT", "The text file has no text in it.");
     const docx = await buildDocxBytes(blocks, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), stemOf(up[0].name));
-    return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), `${stemOf(up[0].name)}.docx`, { ...docMeta(blocks, budget), encoding: "utf-8" });
+    return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), `${stemOf(up[0].name)}.docx`, {
+      ...docMeta(blocks, budget),
+      encoding: "utf-8",
+    });
   },
 
   "markdown-to-word": async (p, files) => {
@@ -685,7 +760,10 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
       merged.push(...blocks);
     }
     const docx = await buildDocxBytes(merged, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), "Merged document");
-    return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), "merged-document.docx", { ...docMeta(merged, budget), documents: up.length });
+    return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), "merged-document.docx", {
+      ...docMeta(merged, budget),
+      documents: up.length,
+    });
   },
 
   "extract-images-from-word": async (_p, files) => {
@@ -737,7 +815,13 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
     );
     const outline = blocks
       .filter((b): b is Extract<Block, { type: "para" }> => b.type === "para" && /^h[1-6]$/.test(b.kind))
-      .map((b) => ({ level: Number(b.kind[1]), text: b.runs.map((r) => r.text).join("").slice(0, 120) }));
+      .map((b) => ({
+        level: Number(b.kind[1]),
+        text: b.runs
+          .map((r) => r.text)
+          .join("")
+          .slice(0, 120),
+      }));
     const pgSz = Array.from(docXml.getElementsByTagName("*")).find((e) => e.localName === "pgSz");
     const wTwips = Number(pgSz?.getAttribute("w:w") ?? pgSz?.getAttribute("w") ?? 0);
     const hTwips = Number(pgSz?.getAttribute("w:h") ?? pgSz?.getAttribute("h") ?? 0);
@@ -758,13 +842,14 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
         fonts: [...fontSet].sort().slice(0, 20),
       },
       outline: outline.slice(0, 60),
-      page: wTwips && hTwips
-        ? {
-            widthInches: Math.round((wTwips / 1440) * 100) / 100,
-            heightInches: Math.round((hTwips / 1440) * 100) / 100,
-            orientation: wTwips > hTwips ? "landscape" : "portrait",
-          }
-        : null,
+      page:
+        wTwips && hTwips
+          ? {
+              widthInches: Math.round((wTwips / 1440) * 100) / 100,
+              heightInches: Math.round((hTwips / 1440) * 100) / 100,
+              orientation: wTwips > hTwips ? "landscape" : "portrait",
+            }
+          : null,
       review: {
         trackedInsertions: Array.from(docXml.getElementsByTagName("*")).filter((e) => e.localName === "ins").length,
         trackedDeletions: Array.from(docXml.getElementsByTagName("*")).filter((e) => e.localName === "del").length,

@@ -32,7 +32,12 @@ const GOLDEN = Object.values(FILES);
 /** Same keys, recursively (values of volatile answers differ run to run). */
 function shape(v: unknown): unknown {
   if (Array.isArray(v)) return v.length ? [shape(v[0])] : [];
-  if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape((v as Record<string, unknown>)[k])]));
+  if (v && typeof v === "object")
+    return Object.fromEntries(
+      Object.keys(v)
+        .sort()
+        .map((k) => [k, shape((v as Record<string, unknown>)[k])]),
+    );
   return v === null ? null : typeof v;
 }
 
@@ -53,7 +58,8 @@ async function run(catalog: ClientCatalog, c: Case) {
   const engines = await loadCatalogEngines(catalog);
   try {
     const r = await engines[c.slug]({ text: "", options: c.options, files: toFiles(c.files) });
-    if (r instanceof TextOut) return { text: r.text, filename: r.filename, meta: JSON.parse(JSON.stringify(r.meta)) as Record<string, unknown> };
+    if (r instanceof TextOut)
+      return { text: r.text, filename: r.filename, meta: JSON.parse(JSON.stringify(r.meta)) as Record<string, unknown> };
     if (r instanceof FileOut) return { binary: { mime: r.blob.type, filename: r.filename } };
     return { ok: JSON.parse(JSON.stringify(r)) as Record<string, unknown> };
   } catch (e) {
@@ -74,7 +80,8 @@ for (const g of GOLDEN) {
       const engines = await loadCatalogEngines(g.catalog);
       expect(Object.keys(engines).sort()).toEqual([...CLIENT_CATALOG_SLUGS[g.catalog]].sort());
       const covered = new Set(g.cases.map((c) => c.slug));
-      for (const slug of CLIENT_CATALOG_SLUGS[g.catalog]) expect(covered.has(slug) || OWN_TEST.has(slug), `${slug} has no golden case`).toBe(true);
+      for (const slug of CLIENT_CATALOG_SLUGS[g.catalog])
+        expect(covered.has(slug) || OWN_TEST.has(slug), `${slug} has no golden case`).toBe(true);
     }, 60_000); // first lazy import of a heavy catalog (archive, accounting PDFs) can exceed 5s under full-suite load
 
     it.each(g.cases.map((c, i) => [`${i + 1}. ${c.slug} ${JSON.stringify(c.options).slice(0, 140)}`, c] as const))("%s", async (_n, c) => {

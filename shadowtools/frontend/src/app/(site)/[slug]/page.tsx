@@ -4,7 +4,9 @@ import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
 
 export const dynamic = "force-dynamic";
 
-interface Params { params: Promise<{ slug: string }> }
+interface Params {
+  params: Promise<{ slug: string }>;
+}
 
 /** Shortest URL: /merge-pdf. Fixed routes (/tools, /login, /admin …) win over this; unknown names 404 via the tool lookup. */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

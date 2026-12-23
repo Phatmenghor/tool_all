@@ -4,7 +4,9 @@ import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
 
 export const dynamic = "force-dynamic";
 
-interface Params { params: Promise<{ catalog: string }> }
+interface Params {
+  params: Promise<{ catalog: string }>;
+}
 
 /** The single segment is the tool slug (Next needs one param name per level). Short URL per tool: /tools/merge-pdf (same page as /tools/pdf-tools/merge-pdf, canonical points to the long one). */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

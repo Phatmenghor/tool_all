@@ -5,17 +5,30 @@ export type HomeGroup = "money" | "home" | "life";
 
 export const HOME_GROUPS: Record<HomeGroup, readonly string[]> = {
   money: [
-    "household-50-30-20-budget-planner", "group-expense-debt-settler", "multi-appliance-electricity-bill-estimator",
-    "water-usage-drip-leak-cost-calculator", "car-ev-vs-gas-cost-depreciation-calculator", "subscription-tracker-annual-cost-auditor",
-    "itemized-receipt-tax-tip-splitter", "emergency-fund-runway-calculator", "gift-event-budget-planner",
+    "household-50-30-20-budget-planner",
+    "group-expense-debt-settler",
+    "multi-appliance-electricity-bill-estimator",
+    "water-usage-drip-leak-cost-calculator",
+    "car-ev-vs-gas-cost-depreciation-calculator",
+    "subscription-tracker-annual-cost-auditor",
+    "itemized-receipt-tax-tip-splitter",
+    "emergency-fund-runway-calculator",
+    "gift-event-budget-planner",
   ],
   home: [
-    "ac-btu-room-cooling-calculator", "home-solar-backup-sizing-calculator", "moving-box-truck-volume-estimator",
-    "garden-soil-mulch-plant-spacing-calculator", "tire-size-speedometer-error-calculator",
+    "ac-btu-room-cooling-calculator",
+    "home-solar-backup-sizing-calculator",
+    "moving-box-truck-volume-estimator",
+    "garden-soil-mulch-plant-spacing-calculator",
+    "tire-size-speedometer-error-calculator",
   ],
   life: [
-    "laundry-care-symbol-stain-guide", "pet-age-calorie-feeding-calculator", "travel-packing-checklist-budget-pdf",
-    "roommate-chore-rotation-schedule-pdf", "home-maintenance-seasonal-checklist-pdf", "shoe-ring-clothing-gift-size-finder",
+    "laundry-care-symbol-stain-guide",
+    "pet-age-calorie-feeding-calculator",
+    "travel-packing-checklist-budget-pdf",
+    "roommate-chore-rotation-schedule-pdf",
+    "home-maintenance-seasonal-checklist-pdf",
+    "shoe-ring-clothing-gift-size-finder",
   ],
 };
 

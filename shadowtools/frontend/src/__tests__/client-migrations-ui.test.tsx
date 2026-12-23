@@ -14,10 +14,15 @@ beforeEach(() => {
   downloads = [];
   const blobs = new Map<string, Blob>();
   let n = 0;
-  URL.createObjectURL = vi.fn((b: Blob) => { const u = `blob:t/${++n}`; blobs.set(u, b); return u; });
+  URL.createObjectURL = vi.fn((b: Blob) => {
+    const u = `blob:t/${++n}`;
+    blobs.set(u, b);
+    return u;
+  });
   URL.revokeObjectURL = vi.fn();
   vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) {
-    const b = blobs.get(this.href); if (this.download) downloads.push({ name: this.download, size: b?.size ?? -1, type: b?.type ?? "", blob: b });
+    const b = blobs.get(this.href);
+    if (this.download) downloads.push({ name: this.download, size: b?.size ?? -1, type: b?.type ?? "", blob: b });
   });
 });
 afterEach(() => vi.restoreAllMocks());

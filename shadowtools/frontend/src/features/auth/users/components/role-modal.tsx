@@ -63,9 +63,28 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
     >
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <TextInput id="role-name" label="Name" required value={name} onChange={setName} disabled={busy} />
-        <TextInput id="role-code" label="Code" required value={code} onChange={(v) => setCode(v.toUpperCase())} disabled={busy || !isCreate} placeholder="Enter code (e.g. SUPPORT)" />
-        {!isCreate && <p className="text-xs text-muted-foreground md:col-span-2">The code is read-only: it is what users and permissions refer to.</p>}
-        <TextArea id="role-desc" label="Description" value={description} onChange={setDescription} disabled={busy} rows={3} max={500} className="md:col-span-2" />
+        <TextInput
+          id="role-code"
+          label="Code"
+          required
+          value={code}
+          onChange={(v) => setCode(v.toUpperCase())}
+          disabled={busy || !isCreate}
+          placeholder="Enter code (e.g. SUPPORT)"
+        />
+        {!isCreate && (
+          <p className="text-xs text-muted-foreground md:col-span-2">The code is read-only: it is what users and permissions refer to.</p>
+        )}
+        <TextArea
+          id="role-desc"
+          label="Description"
+          value={description}
+          onChange={setDescription}
+          disabled={busy}
+          rows={3}
+          max={500}
+          className="md:col-span-2"
+        />
       </div>
     </EntityFormModal>
   );

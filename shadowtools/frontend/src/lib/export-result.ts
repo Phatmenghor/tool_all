@@ -130,11 +130,7 @@ export function formatAsCsv(text?: string, data?: Record<string, unknown> | null
 }
 
 function escapeHtml(raw: string): string {
-  return raw
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
 export function formatAsHtml(text?: string, data?: Record<string, unknown> | null, title = "Result"): string {

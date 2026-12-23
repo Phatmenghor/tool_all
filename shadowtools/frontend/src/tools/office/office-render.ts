@@ -19,7 +19,12 @@ const heicCache = new WeakMap<Blob, Promise<Blob>>();
 
 async function convertOffice(file: Blob, filename: string, tool: string): Promise<Blob> {
   const { wordToPdf, pptxToPdf, excelToPdf } = await import("@/tools/pdf/office-to-pdf");
-  const out = tool === "word-to-pdf" ? await wordToPdf(file, filename) : tool === "powerpoint-to-pdf" ? await pptxToPdf(file, filename) : await excelToPdf(file, filename);
+  const out =
+    tool === "word-to-pdf"
+      ? await wordToPdf(file, filename)
+      : tool === "powerpoint-to-pdf"
+        ? await pptxToPdf(file, filename)
+        : await excelToPdf(file, filename);
   return out.blob.type === "application/pdf" ? out.blob : new Blob([out.blob], { type: "application/pdf" });
 }
 

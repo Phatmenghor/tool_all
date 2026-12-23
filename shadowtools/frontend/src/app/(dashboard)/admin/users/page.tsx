@@ -29,12 +29,15 @@ export default function UsersPage() {
   const { currentUser } = useAuthState();
   const { roleFilterOptions } = useRoles();
   const { t } = useOptionalI18n();
-  const authOptions = useMemo(() => [
-    { value: "ALL", label: t("signIn.filterAll") },
-    { value: "LOCAL", label: t("signIn.email") },
-    { value: "GOOGLE", label: t("signIn.google") },
-    { value: "BOTH", label: t("signIn.both") },
-  ], [t]);
+  const authOptions = useMemo(
+    () => [
+      { value: "ALL", label: t("signIn.filterAll") },
+      { value: "LOCAL", label: t("signIn.email") },
+      { value: "GOOGLE", label: t("signIn.google") },
+      { value: "BOTH", label: t("signIn.both") },
+    ],
+    [t],
+  );
 
   const page = useCrudListPage<AdminUserResponseModel, UserFilters>({
     filters,
@@ -56,40 +59,67 @@ export default function UsersPage() {
           status: f.status === "ALL" ? undefined : f.status,
           authProvider: f.authProvider === "ALL" ? undefined : f.authProvider,
           ...sort,
-        })
+        }),
       ),
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
     itemLabel: (u) => u.fullName,
     entityName: "User",
   });
 
-  const viewing = page.ui.action === "view" ? content.find((u) => u.id === page.ui.id) ?? null : null;
-  const resetting = page.ui.action === "resetPassword" ? content.find((u) => u.id === page.ui.id) ?? null : null;
+  const viewing = page.ui.action === "view" ? (content.find((u) => u.id === page.ui.id) ?? null) : null;
+  const resetting = page.ui.action === "resetPassword" ? (content.find((u) => u.id === page.ui.id) ?? null) : null;
 
   const columns = useMemo(
-    () => usersTableColumns({ data, currentUserId: currentUser?.id, handlers: { handleEdit: page.handlers.openEdit, handleDelete: page.handlers.openDelete, handleResetPassword: (u) => page.handlers.openAction("resetPassword", u.id) } }),
-    [data, currentUser?.id, page.handlers]
+    () =>
+      usersTableColumns({
+        data,
+        currentUserId: currentUser?.id,
+        handlers: {
+          handleEdit: page.handlers.openEdit,
+          handleDelete: page.handlers.openDelete,
+          handleResetPassword: (u) => page.handlers.openAction("resetPassword", u.id),
+        },
+      }),
+    [data, currentUser?.id, page.handlers],
   );
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <div className="space-y-4">
         <CardHeaderSection
-          breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Users", href: "" }]}
+          breadcrumbs={[
+            { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+            { label: "Users", href: "" },
+          ]}
           title="Users"
           searchValue={filters.search}
           searchPlaceholder="Search by name or email..."
           buttonTooltip="Create a user (e.g. an editor)"
-          buttonIcon={<Plus className="w-3 h-3" />}
+          buttonIcon={<Plus className="h-3 w-3" />}
           buttonText="New"
           onSearchChange={(e) => dispatch(setSearchFilter(e.target.value))}
           {...page.headerProps}
           openModal={page.handlers.openCreate}
           customSelect={
             <>
-              <CustomSelect label="Role" options={roleFilterOptions} value={filters.role} onValueChange={(v) => dispatch(setFilters({ role: v }))} />
-              <CustomSelect label="Status" options={STATUS_FILTER} value={filters.status} onValueChange={(v) => dispatch(setFilters({ status: v }))} />
-              <CustomSelect label={t("signIn.filterLabel")} options={authOptions} value={filters.authProvider} onValueChange={(v) => dispatch(setFilters({ authProvider: v }))} />
+              <CustomSelect
+                label="Role"
+                options={roleFilterOptions}
+                value={filters.role}
+                onValueChange={(v) => dispatch(setFilters({ role: v }))}
+              />
+              <CustomSelect
+                label="Status"
+                options={STATUS_FILTER}
+                value={filters.status}
+                onValueChange={(v) => dispatch(setFilters({ status: v }))}
+              />
+              <CustomSelect
+                label={t("signIn.filterLabel")}
+                options={authOptions}
+                value={filters.authProvider}
+                onValueChange={(v) => dispatch(setFilters({ authProvider: v }))}
+              />
             </>
           }
         />

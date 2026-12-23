@@ -24,9 +24,21 @@ const TEXT_RE =
 const VIDEO_RE = /\.(mp4|m4v|webm|ogv|mov|mkv)$/i;
 const AUDIO_RE = /\.(mp3|wav|ogg|oga|m4a|aac|flac|opus|weba)$/i;
 const MEDIA_MIME: Record<string, string> = {
-  mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", ogv: "video/ogg", mov: "video/quicktime", mkv: "video/x-matroska",
-  mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", oga: "audio/ogg", m4a: "audio/mp4", aac: "audio/aac", flac: "audio/flac",
-  opus: "audio/ogg", weba: "audio/webm",
+  mp4: "video/mp4",
+  m4v: "video/mp4",
+  webm: "video/webm",
+  ogv: "video/ogg",
+  mov: "video/quicktime",
+  mkv: "video/x-matroska",
+  mp3: "audio/mpeg",
+  wav: "audio/wav",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  m4a: "audio/mp4",
+  aac: "audio/aac",
+  flac: "audio/flac",
+  opus: "audio/ogg",
+  weba: "audio/webm",
 };
 
 /** Line / word / character counts for a text preview. */
@@ -97,9 +109,12 @@ type LoadedPreview =
   | { kind: "audio"; url: string }
   | { kind: "unsupported" };
 
-
 function safeSave(blob: Blob, filename: string) {
-  try { saveBlobAs(blob, filename); } catch (e) { showToast.error(e instanceof Error ? e.message : "Could not save the file."); }
+  try {
+    saveBlobAs(blob, filename);
+  } catch (e) {
+    showToast.error(e instanceof Error ? e.message : "Could not save the file.");
+  }
 }
 
 /** Same as safeSave, but lets the button show its loading spinner for a moment while the browser takes the file. */
@@ -191,7 +206,10 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       let list: PreviewStep[] = [];
       const step = {
         begin(label: string) {
-          list = [...list.map((s) => (s.status === "active" ? { ...s, status: "done" as const, pct: undefined } : s)), { label, status: "active" }];
+          list = [
+            ...list.map((s) => (s.status === "active" ? { ...s, status: "done" as const, pct: undefined } : s)),
+            { label, status: "active" },
+          ];
           if (!cancelled) setSteps(list);
         },
         progress(pct: number) {
@@ -242,7 +260,8 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         }
         if (!TIFF_RE.test(name) && file.type !== "image/tiff" && (IMAGE_RE.test(name) || file.type.startsWith("image/"))) {
           const ext = name.split(".").pop()?.toLowerCase() ?? "png";
-          const img = file.type ? file
+          const img = file.type
+            ? file
             : new Blob([file], { type: ext === "svg" ? "image/svg+xml" : `image/${ext === "jpg" ? "jpeg" : ext}` });
           const url = URL.createObjectURL(img);
           urlsToRevoke.push(url);
@@ -283,7 +302,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             step.begin(isDeck ? "Drawing slides" : "Drawing pages");
             step.progress(0);
             const { renderPdfPagesToImages } = await import("@/tools/pdf/pdf-shared");
-            const images = await renderPdfPagesToImages(pdf, "preview", { format: "jpeg", dpi: 110, quality: 85 }, (pct) => step.progress(pct));
+            const images = await renderPdfPagesToImages(pdf, "preview", { format: "jpeg", dpi: 110, quality: 85 }, (pct) =>
+              step.progress(pct),
+            );
             const pages: PageImage[] = images.map((img) => {
               const url = URL.createObjectURL(img.blob);
               urlsToRevoke.push(url);
@@ -308,7 +329,10 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           return;
         }
         if (DOCX_RE.test(name)) {
-          const [{ readDocxHtml }, { default: DOMPurify }] = await Promise.all([import("@/tools/office/office-preview"), import("dompurify")]);
+          const [{ readDocxHtml }, { default: DOMPurify }] = await Promise.all([
+            import("@/tools/office/office-preview"),
+            import("dompurify"),
+          ]);
           const doc = await readDocxHtml(file);
           const html = DOMPurify.sanitize(doc.html, { ALLOWED_URI_REGEXP: /^data:image\/(png|jpeg|gif|bmp|webp|svg\+xml);base64,/i });
           if (!cancelled) setLoaded({ kind: "docx", text: doc.text, html: markdownDoc(html), note: fallbackNote });
@@ -350,12 +374,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             let imageUrl: string | undefined;
             if (isImage) {
               const ext = base.split(".").pop()?.toLowerCase() ?? "png";
-              const mime =
-                ext === "svg"
-                  ? "image/svg+xml"
-                  : ext === "jpg" || ext === "jpeg"
-                  ? "image/jpeg"
-                  : `image/${ext}`;
+              const mime = ext === "svg" ? "image/svg+xml" : ext === "jpg" || ext === "jpeg" ? "image/jpeg" : `image/${ext}`;
               const typedBlob = blob.type ? blob : new Blob([blob], { type: mime });
               imageUrl = URL.createObjectURL(typedBlob);
               urlsToRevoke.push(imageUrl);
@@ -399,7 +418,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
   }, [active]);
 
   const title = active?.filename ?? "";
-  const subtitle = active ? active.subtitle ?? (file ? formatBytes(file.size) : undefined) : undefined;
+  const subtitle = active ? (active.subtitle ?? (file ? formatBytes(file.size) : undefined)) : undefined;
   const isFullHeightFrame =
     loaded?.kind === "pdf" ||
     loaded?.kind === "docx" ||
@@ -408,7 +427,9 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
     loaded?.kind === "pages" ||
     ((loaded?.kind === "html" || loaded?.kind === "markdown") && !htmlSourceMode);
   const counts =
-    loaded && (loaded.kind === "text" || loaded.kind === "markdown" || loaded.kind === "html" || loaded.kind === "docx") ? textCounts(loaded.text) : null;
+    loaded && (loaded.kind === "text" || loaded.kind === "markdown" || loaded.kind === "html" || loaded.kind === "docx")
+      ? textCounts(loaded.text)
+      : null;
   const fileExt = (active?.filename.includes(".") ? active.filename.split(".").pop() : "")?.toUpperCase() ?? "";
 
   return (
@@ -491,12 +512,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
     >
       {loading && active && <PreviewLoader filename={active.filename} steps={steps} />}
 
-      {loadError && (
-        <p className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{loadError}</p>
-      )}
+      {loadError && <p className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{loadError}</p>}
 
       {!loading && !loadError && loaded && "note" in loaded && loaded.note && (
-        <p className="mb-2 text-[11px] text-muted-foreground" data-testid="preview-note">{loaded.note}</p>
+        <p className="mb-2 text-[11px] text-muted-foreground" data-testid="preview-note">
+          {loaded.note}
+        </p>
       )}
 
       {!loading && !loadError && loaded?.kind === "pdf" && (
@@ -514,8 +535,10 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         </div>
       )}
 
-      {!loading && !loadError && loaded?.kind === "html" && (
-        htmlSourceMode ? (
+      {!loading &&
+        !loadError &&
+        loaded?.kind === "html" &&
+        (htmlSourceMode ? (
           <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
             {loaded.text}
           </pre>
@@ -526,19 +549,24 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             srcDoc={loaded.text}
             className="min-h-0 w-full flex-1 rounded-xl border border-border/60 bg-white"
           />
-        )
-      )}
+        ))}
 
       {!loading && !loadError && loaded?.kind === "frames" && (
         <div className="space-y-4" data-testid="preview-frames">
-          <p className="text-[11px] text-muted-foreground">{loaded.urls.length} page{loaded.urls.length === 1 ? "" : "s"}</p>
+          <p className="text-[11px] text-muted-foreground">
+            {loaded.urls.length} page{loaded.urls.length === 1 ? "" : "s"}
+          </p>
           {loaded.urls.map((url, i) => (
             <figure key={url} className="space-y-1.5">
               <div className="flex justify-center rounded-xl border border-border/60 bg-background/80 p-2 sm:p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={url} alt={`${title} page ${i + 1}`} className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm" />
+                <img
+                  src={url}
+                  alt={`${title} page ${i + 1}`}
+                  className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm"
+                />
               </div>
-              <figcaption className="text-center text-[11px] text-muted-foreground tabular-nums">
+              <figcaption className="text-center text-[11px] tabular-nums text-muted-foreground">
                 Page {i + 1} of {loaded.urls.length} · {loaded.sizes[i].width} × {loaded.sizes[i].height} px
               </figcaption>
             </figure>
@@ -547,13 +575,15 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       )}
 
       {!loading && !loadError && counts && (
-        <p className="mb-2 text-[11px] text-muted-foreground tabular-nums" data-testid="preview-counts">
+        <p className="mb-2 text-[11px] tabular-nums text-muted-foreground" data-testid="preview-counts">
           {counts.lines.toLocaleString()} lines · {counts.words.toLocaleString()} words · {counts.chars.toLocaleString()} characters
         </p>
       )}
 
-      {!loading && !loadError && loaded?.kind === "markdown" && (
-        htmlSourceMode ? (
+      {!loading &&
+        !loadError &&
+        loaded?.kind === "markdown" &&
+        (htmlSourceMode ? (
           <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
             {loaded.text}
           </pre>
@@ -565,8 +595,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             className="min-h-0 w-full flex-1 rounded-xl border border-border/60 bg-white"
             data-testid="markdown-frame"
           />
-        )
-      )}
+        ))}
 
       {!loading && !loadError && loaded?.kind === "text" && (
         <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
@@ -587,7 +616,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                   {loaded.entries
                     .filter((e) => e.isImage)
                     .map((entry) => (
-                      <div key={entry.name} className="space-y-2 rounded-xl border border-border/60 bg-background p-2.5 shadow-2xs">
+                      <div key={entry.name} className="shadow-2xs space-y-2 rounded-xl border border-border/60 bg-background p-2.5">
                         <button
                           type="button"
                           onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
@@ -691,15 +720,24 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "slides" && (
         <div className="space-y-4" data-testid="preview-slides">
           <p className="text-[11px] text-muted-foreground">
-            {loaded.slides.length} slide{loaded.slides.length === 1 ? "" : "s"} · text and pictures of each slide (layout and fonts are not reproduced)
+            {loaded.slides.length} slide{loaded.slides.length === 1 ? "" : "s"} · text and pictures of each slide (layout and fonts are not
+            reproduced)
           </p>
           {loaded.slides.length === 0 && (
-            <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">This presentation has no slides.</p>
+            <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+              This presentation has no slides.
+            </p>
           )}
           {loaded.slides.map((slide, i) => (
-            <section key={i} className="space-y-3 rounded-xl border border-border/60 bg-background p-4 shadow-2xs sm:p-5" aria-label={`Slide ${i + 1}`}>
+            <section
+              key={i}
+              className="shadow-2xs space-y-3 rounded-xl border border-border/60 bg-background p-4 sm:p-5"
+              aria-label={`Slide ${i + 1}`}
+            >
               <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Slide {i + 1}</p>
-              {slide.lines.length === 0 && slide.imageUrls.length === 0 && <p className="text-sm italic text-muted-foreground">(no text)</p>}
+              {slide.lines.length === 0 && slide.imageUrls.length === 0 && (
+                <p className="text-sm italic text-muted-foreground">(no text)</p>
+              )}
               {slide.lines.map((line, k) => (
                 <p key={k} className={k === 0 ? "text-base font-semibold text-foreground sm:text-lg" : "text-sm text-foreground/90"}>
                   {line}
@@ -729,9 +767,17 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && (loaded?.kind === "video" || loaded?.kind === "audio") && (
         <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 rounded-xl border border-border/60 bg-background/80 p-3 sm:p-6">
           {mediaError ? (
-            <p className="text-center text-sm text-muted-foreground">This browser cannot play this format. Use Download above to open it in a media player.</p>
+            <p className="text-center text-sm text-muted-foreground">
+              This browser cannot play this format. Use Download above to open it in a media player.
+            </p>
           ) : loaded.kind === "video" ? (
-            <video src={loaded.url} controls preload="metadata" className="max-h-[70dvh] w-full rounded-lg bg-black" onError={() => setMediaError(true)} />
+            <video
+              src={loaded.url}
+              controls
+              preload="metadata"
+              className="max-h-[70dvh] w-full rounded-lg bg-black"
+              onError={() => setMediaError(true)}
+            />
           ) : (
             <audio src={loaded.url} controls preload="metadata" className="w-full max-w-xl" onError={() => setMediaError(true)} />
           )}
@@ -739,7 +785,10 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       )}
 
       {!loading && !loadError && loaded?.kind === "unsupported" && active && (
-        <div className="flex flex-col items-center gap-3 rounded-xl border border-border/60 bg-background p-6 text-center sm:p-8" data-testid="preview-info">
+        <div
+          className="flex flex-col items-center gap-3 rounded-xl border border-border/60 bg-background p-6 text-center sm:p-8"
+          data-testid="preview-info"
+        >
           <FileQuestion className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
           <div className="space-y-1">
             <p className="break-all text-sm font-semibold text-foreground">{active.filename}</p>

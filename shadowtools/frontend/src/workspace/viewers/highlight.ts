@@ -29,9 +29,9 @@ const KEYWORDS = new Set(
 );
 
 const SQL_WORDS = new Set(
-  (
-    "SELECT FROM WHERE AND OR NOT NULL INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE ALTER DROP INDEX JOIN LEFT RIGHT INNER OUTER FULL ON AS GROUP BY ORDER HAVING LIMIT OFFSET UNION ALL DISTINCT CASE WHEN THEN ELSE END IN IS LIKE BETWEEN EXISTS PRIMARY KEY FOREIGN REFERENCES DEFAULT CONSTRAINT UNIQUE ASC DESC WITH"
-  ).split(" "),
+  "SELECT FROM WHERE AND OR NOT NULL INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE ALTER DROP INDEX JOIN LEFT RIGHT INNER OUTER FULL ON AS GROUP BY ORDER HAVING LIMIT OFFSET UNION ALL DISTINCT CASE WHEN THEN ELSE END IN IS LIKE BETWEEN EXISTS PRIMARY KEY FOREIGN REFERENCES DEFAULT CONSTRAINT UNIQUE ASC DESC WITH".split(
+    " ",
+  ),
 );
 
 const push = (out: Token[], text: string, kind: TokenKind) => {
@@ -58,7 +58,8 @@ function scan(line: string, re: RegExp, classify: (m: RegExpExecArray) => TokenK
 }
 
 const JSON_RE = /("(?:\\.|[^"\\])*")(\s*:)?|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b|[{}[\],:]/g;
-const CODE_RE = /(\/\/.*|#.*|--.*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b|([{}()[\];:,<>=+*/|&!?.-]+)/g;
+const CODE_RE =
+  /(\/\/.*|#.*|--.*)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_][A-Za-z0-9_]*)\b|([{}()[\];:,<>=+*/|&!?.-]+)/g;
 const YAML_KEY_RE = /^(\s*(?:-\s+)?)([^\s#:'"][^:#]*?)(:)(\s|$)/;
 const HTML_RE = /(<\/?[A-Za-z][\w:-]*)|(\s[\w:-]+)(=)|("[^"]*"|'[^']*')|(\/?>)/g;
 

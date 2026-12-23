@@ -6,18 +6,38 @@ export type UnitGroup = "physical" | "engineering" | "digital" | "everyday";
 export const UNIT_GROUPS: Record<UnitGroup, readonly string[]> = {
   /* Core physical and geometric units */
   physical: [
-    "length-distance-converter", "weight-mass-converter", "temperature-converter", "area-converter", "volume-capacity-converter", "speed-velocity-converter", "angle-converter",
+    "length-distance-converter",
+    "weight-mass-converter",
+    "temperature-converter",
+    "area-converter",
+    "volume-capacity-converter",
+    "speed-velocity-converter",
+    "angle-converter",
   ],
   /* Mechanics, physics and engineering */
   engineering: [
-    "pressure-converter", "energy-work-converter", "power-converter", "force-converter", "torque-converter", "density-converter", "flow-rate-converter", "frequency-converter", "fuel-economy-converter",
+    "pressure-converter",
+    "energy-work-converter",
+    "power-converter",
+    "force-converter",
+    "torque-converter",
+    "density-converter",
+    "flow-rate-converter",
+    "frequency-converter",
+    "fuel-economy-converter",
   ],
   /* Computing, digital and print */
   digital: ["data-storage-converter", "data-transfer-rate-converter", "css-typography-unit-converter", "resolution-dpi-ppi-converter"],
   /* Electricity, light, sound, radiation and everyday */
   everyday: [
-    "electrical-unit-converter", "luminance-illuminance-converter", "sound-decibel-converter", "radiation-dose-converter", "cooking-measurement-converter", "clothing-shoe-size-converter",
-    "paper-size-converter", "metric-si-prefix-converter",
+    "electrical-unit-converter",
+    "luminance-illuminance-converter",
+    "sound-decibel-converter",
+    "radiation-dose-converter",
+    "cooking-measurement-converter",
+    "clothing-shoe-size-converter",
+    "paper-size-converter",
+    "metric-si-prefix-converter",
   ],
 };
 

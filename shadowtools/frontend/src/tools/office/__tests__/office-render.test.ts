@@ -3,7 +3,11 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 const word = vi.fn();
 const pptx = vi.fn();
 const excel = vi.fn();
-vi.mock("@/tools/pdf/office-to-pdf", () => ({ wordToPdf: (...a: unknown[]) => word(...a), pptxToPdf: (...a: unknown[]) => pptx(...a), excelToPdf: (...a: unknown[]) => excel(...a) }));
+vi.mock("@/tools/pdf/office-to-pdf", () => ({
+  wordToPdf: (...a: unknown[]) => word(...a),
+  pptxToPdf: (...a: unknown[]) => pptx(...a),
+  excelToPdf: (...a: unknown[]) => excel(...a),
+}));
 
 import { officeRenderTool, renderOfficeAsPdf } from "@/tools/office/office-render";
 

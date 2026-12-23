@@ -4,9 +4,21 @@ import path from "node:path";
 
 /** Per-tool test inputs live in testing/images/<catalog-slug>. PDF tools use the larger testing/pdfs set. */
 export const TEST_CATALOG_FOLDERS = new Set([
-  "pdf-tools", "image-tools", "video-tools", "audio-tools", "text-tools",
-  "document-office-tools", "file-archive-tools", "data-csv-tools", "qr-barcode-tools", "developer-tools",
-  "calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "security-privacy-tools",
+  "pdf-tools",
+  "image-tools",
+  "video-tools",
+  "audio-tools",
+  "text-tools",
+  "document-office-tools",
+  "file-archive-tools",
+  "data-csv-tools",
+  "qr-barcode-tools",
+  "developer-tools",
+  "calculator-tools",
+  "unit-conversion-tools",
+  "date-time-tools",
+  "color-tools",
+  "security-privacy-tools",
 ]);
 /** Shared default samples (testing/fixtures) offered to any tool whose accept list fits. */
 const SAMPLE_FOLDERS: Record<string, string> = {
@@ -181,7 +193,10 @@ export function listTestFilesForTool({
       return true;
     });
   const matched = allEntries.filter((e) => matchesToolSlug(e.name, slug) && isAccepted(e.name));
-  const compatible = [...allEntries.filter((e) => !matchesToolSlug(e.name, slug) && isAccepted(e.name)), ...samples.filter((e) => isAccepted(e.name))];
+  const compatible = [
+    ...allEntries.filter((e) => !matchesToolSlug(e.name, slug) && isAccepted(e.name)),
+    ...samples.filter((e) => isAccepted(e.name)),
+  ];
   const negative = readFolderFiles(root, "negative-tests");
   if (matched.length + compatible.length === 0) return empty;
 

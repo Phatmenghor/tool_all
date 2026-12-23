@@ -13,7 +13,10 @@ import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { extOf, needInputs, type UploadedFile } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 
-export type ImgHandler = (p: Record<string, any>, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
+export type ImgHandler = (
+  p: Record<string, any>,
+  files: File[],
+) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
 let activeProgress: ((pct: number, detail?: string) => void) | undefined;
 
@@ -96,10 +99,7 @@ export async function runImageBatch(
   singleSummary?: ReportData,
 ): Promise<FileOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr(
-      "WRONG_FILE_COUNT",
-      maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`,
-    );
+    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);
@@ -206,10 +206,7 @@ export async function runImageTextBatch(
   combinedMime: string,
 ): Promise<TextOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr(
-      "WRONG_FILE_COUNT",
-      maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`,
-    );
+    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);
@@ -257,13 +254,7 @@ export async function runImageTextBatch(
 
   const isJson = combinedMime.includes("json");
   const combinedText = isJson ? JSON.stringify(jsonEntries, null, 2) : textSections.join("\n\n");
-  return new TextOut(
-    combinedText,
-    combinedFilename,
-    combinedMime,
-    { images: okCount, failed: files.length - okCount },
-    batchItems,
-  );
+  return new TextOut(combinedText, combinedFilename, combinedMime, { images: okCount, failed: files.length - okCount }, batchItems);
 }
 
 export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
@@ -275,7 +266,10 @@ export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
       const dx = horizontal ? w - 1 - x : x;
       const dy = horizontal ? y : h - 1 - y;
       const di = (dy * w + dx) * 4;
-      out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = rgba[si + 3];
+      out[di] = rgba[si];
+      out[di + 1] = rgba[si + 1];
+      out[di + 2] = rgba[si + 2];
+      out[di + 3] = rgba[si + 3];
     }
   }
   return { width: w, height: h, rgba: out };
@@ -298,7 +292,9 @@ export function checkDim(w: number, h: number): void {
 }
 
 export function hexRgba(value: unknown, def: RgbaTuple = [255, 255, 255, 255]): RgbaTuple {
-  const s = String(value ?? "").trim().replace(/^#/, "");
+  const s = String(value ?? "")
+    .trim()
+    .replace(/^#/, "");
   if (!s) return def;
   const h = s.length === 3 ? s[0] + s[0] + s[1] + s[1] + s[2] + s[2] : s;
   if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(h)) {
@@ -350,14 +346,30 @@ export function detectImageFmt(b: Uint8Array, nameHint = ""): string {
   if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return "png";
   if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
   if (b.length >= 6 && b[0] === 0x47 && b[1] === 0x49 && b[2] === 0x46) return "gif";
-  if (b.length >= 12 && b[0] === 0x52 && b[1] === 0x49 && b[2] === 0x46 && b[3] === 0x46 && b[8] === 0x57 && b[9] === 0x45 && b[10] === 0x42 && b[11] === 0x50) return "webp";
+  if (
+    b.length >= 12 &&
+    b[0] === 0x52 &&
+    b[1] === 0x49 &&
+    b[2] === 0x46 &&
+    b[3] === 0x46 &&
+    b[8] === 0x57 &&
+    b[9] === 0x45 &&
+    b[10] === 0x42 &&
+    b[11] === 0x50
+  )
+    return "webp";
   // HEIC / HEIF: an "ftyp" box naming a heic-family brand
   if (b.length >= 12 && b[4] === 0x66 && b[5] === 0x74 && b[6] === 0x79 && b[7] === 0x70) {
     const brand = String.fromCharCode(b[8], b[9], b[10], b[11]);
     if (/^(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(brand)) return "heic";
   }
   if (b.length >= 2 && b[0] === 0x42 && b[1] === 0x4d) return "bmp";
-  if (b.length >= 4 && ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0x00) || (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0x00 && b[3] === 0x2a))) return "tiff";
+  if (
+    b.length >= 4 &&
+    ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0x00) ||
+      (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0x00 && b[3] === 0x2a))
+  )
+    return "tiff";
   if (b.length >= 4 && b[0] === 0x00 && b[1] === 0x00 && b[2] === 0x01 && b[3] === 0x00) return "ico";
   const headText = new TextDecoder("utf-8", { fatal: false }).decode(b.subarray(0, Math.min(512, b.length))).trimStart();
   if (headText.startsWith("<svg") || (headText.startsWith("<?xml") && headText.includes("<svg"))) return "svg";
@@ -367,11 +379,21 @@ export function detectImageFmt(b: Uint8Array, nameHint = ""): string {
   return ext || "unknown";
 }
 
-function u16le(b: Uint8Array, o: number): number { return b[o] | (b[o + 1] << 8); }
-function u32le(b: Uint8Array, o: number): number { return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0; }
-function i32le(b: Uint8Array, o: number): number { return b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24); }
-function u16be(b: Uint8Array, o: number): number { return (b[o] << 8) | b[o + 1]; }
-function u32be(b: Uint8Array, o: number): number { return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+function u16le(b: Uint8Array, o: number): number {
+  return b[o] | (b[o + 1] << 8);
+}
+function u32le(b: Uint8Array, o: number): number {
+  return (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
+}
+function i32le(b: Uint8Array, o: number): number {
+  return b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24);
+}
+function u16be(b: Uint8Array, o: number): number {
+  return (b[o] << 8) | b[o + 1];
+}
+function u32be(b: Uint8Array, o: number): number {
+  return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0;
+}
 
 export function decodeBmp(b: Uint8Array): RgbaImage {
   if (b.length < 54 || b[0] !== 0x42 || b[1] !== 0x4d) throw xErr("INVALID_IMAGE", "Invalid BMP file.");
@@ -396,14 +418,23 @@ export function decodeBmp(b: Uint8Array): RgbaImage {
       const di = (y * w + x) * 4;
       if (bpp === 24) {
         const si = rowStart + x * 3;
-        out[di] = b[si + 2]; out[di + 1] = b[si + 1]; out[di + 2] = b[si]; out[di + 3] = 255;
+        out[di] = b[si + 2];
+        out[di + 1] = b[si + 1];
+        out[di + 2] = b[si];
+        out[di + 3] = 255;
       } else if (bpp === 32) {
         const si = rowStart + x * 4;
-        out[di] = b[si + 2]; out[di + 1] = b[si + 1]; out[di + 2] = b[si]; out[di + 3] = b[si + 3] ?? 255;
+        out[di] = b[si + 2];
+        out[di + 1] = b[si + 1];
+        out[di + 2] = b[si];
+        out[di + 3] = b[si + 3] ?? 255;
       } else {
         const idx = b[rowStart + x];
         const pi = paletteOffset + idx * 4;
-        out[di] = b[pi + 2]; out[di + 1] = b[pi + 1]; out[di + 2] = b[pi]; out[di + 3] = 255;
+        out[di] = b[pi + 2];
+        out[di + 1] = b[pi + 1];
+        out[di + 2] = b[pi];
+        out[di + 3] = 255;
       }
     }
   }
@@ -417,7 +448,8 @@ export function encodeBmp(img: RgbaImage): Uint8Array {
   const total = 54 + pxSize;
   const out = new Uint8Array(total);
   const dv = new DataView(out.buffer);
-  out[0] = 0x42; out[1] = 0x4d;
+  out[0] = 0x42;
+  out[1] = 0x4d;
   dv.setUint32(2, total, true);
   dv.setUint32(10, 54, true);
   dv.setUint32(14, 40, true);
@@ -469,7 +501,10 @@ export async function decodeIcoAll(b: Uint8Array): Promise<Array<{ size: number;
           for (let x = 0; x < iw; x++) {
             const si = pxStart + (sy * iw + x) * 4;
             const di = (y * iw + x) * 4;
-            out[di] = slice[si + 2]; out[di + 1] = slice[si + 1]; out[di + 2] = slice[si]; out[di + 3] = slice[si + 3];
+            out[di] = slice[si + 2];
+            out[di + 1] = slice[si + 1];
+            out[di + 2] = slice[si];
+            out[di + 3] = slice[si + 3];
           }
         }
       } else if (bpp === 24) {
@@ -480,7 +515,10 @@ export async function decodeIcoAll(b: Uint8Array): Promise<Array<{ size: number;
           for (let x = 0; x < iw; x++) {
             const si = pxStart + sy * rowStride + x * 3;
             const di = (y * iw + x) * 4;
-            out[di] = slice[si + 2]; out[di + 1] = slice[si + 1]; out[di + 2] = slice[si]; out[di + 3] = 255;
+            out[di] = slice[si + 2];
+            out[di + 1] = slice[si + 1];
+            out[di + 2] = slice[si];
+            out[di + 3] = 255;
           }
         }
       }
@@ -538,7 +576,13 @@ function readWebpDims(b: Uint8Array): [number, number] | null {
       const v = u32le(b, dataStart + 1);
       return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)];
     }
-    if (tag === "VP8 " && dataStart + 10 <= b.length && b[dataStart + 3] === 0x9d && b[dataStart + 4] === 0x01 && b[dataStart + 5] === 0x2a) {
+    if (
+      tag === "VP8 " &&
+      dataStart + 10 <= b.length &&
+      b[dataStart + 3] === 0x9d &&
+      b[dataStart + 4] === 0x01 &&
+      b[dataStart + 5] === 0x2a
+    ) {
       const w = u16le(b, dataStart + 6) & 0x3fff;
       const h = u16le(b, dataStart + 8) & 0x3fff;
       return [w, h];
@@ -610,7 +654,10 @@ export async function rasterizeSvg(bytes: Uint8Array, targetWidth?: number): Pro
       try {
         await new Promise<void>((resolve, reject) => {
           const img = new Image();
-          img.onload = () => { ctxInfo.ctx.drawImage(img, 0, 0, width, height); resolve(); };
+          img.onload = () => {
+            ctxInfo.ctx.drawImage(img, 0, 0, width, height);
+            resolve();
+          };
           img.onerror = () => reject(xErr("INVALID_IMAGE", "Could not render the SVG."));
           img.src = url;
         });
@@ -624,12 +671,15 @@ export async function rasterizeSvg(bytes: Uint8Array, targetWidth?: number): Pro
   // Headless Vitest fallback when DOM canvas is unavailable
   const img = makeRgbaImage(width, height, [255, 255, 255, 0]);
   const fillMatch = svgText.match(/\bfill=["'](#[0-9a-fA-F]{3,8})["']/i);
-  const fg = fillMatch ? hexRgba(fillMatch[1], [37, 99, 235, 255]) : [37, 99, 235, 255] as RgbaTuple;
+  const fg = fillMatch ? hexRgba(fillMatch[1], [37, 99, 235, 255]) : ([37, 99, 235, 255] as RgbaTuple);
   const pad = Math.floor(Math.min(width, height) * 0.15);
   for (let y = pad; y < height - pad; y++) {
     for (let x = pad; x < width - pad; x++) {
       const i = (y * width + x) * 4;
-      img.rgba[i] = fg[0]; img.rgba[i + 1] = fg[1]; img.rgba[i + 2] = fg[2]; img.rgba[i + 3] = fg[3];
+      img.rgba[i] = fg[0];
+      img.rgba[i + 1] = fg[1];
+      img.rgba[i + 2] = fg[2];
+      img.rgba[i + 3] = fg[3];
     }
   }
   return img;
@@ -703,7 +753,8 @@ type WebCodecsImageDecoder = {
 };
 
 async function decodeAnimatedWebpFrames(bytes: Uint8Array, maxFrames = 200): Promise<RgbaImage[] | null> {
-  const DecoderCtor = (globalThis as unknown as { ImageDecoder?: new (init: { data: Uint8Array; type: string }) => WebCodecsImageDecoder }).ImageDecoder;
+  const DecoderCtor = (globalThis as unknown as { ImageDecoder?: new (init: { data: Uint8Array; type: string }) => WebCodecsImageDecoder })
+    .ImageDecoder;
   if (!DecoderCtor) return null;
   let decoder: WebCodecsImageDecoder | null = null;
   try {
@@ -742,7 +793,11 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
       const dec = UPNG.decode(bytes);
       checkDim(dec.width, dec.height);
       const rgbaList = UPNG.toRGBA8(dec);
-      const frames = (allFrames ? rgbaList : [rgbaList[0]]).map((ab) => ({ width: dec.width, height: dec.height, rgba: new Uint8Array(ab) }));
+      const frames = (allFrames ? rgbaList : [rgbaList[0]]).map((ab) => ({
+        width: dec.width,
+        height: dec.height,
+        rgba: new Uint8Array(ab),
+      }));
       const modeMap: Record<number, string> = { 0: "L", 2: "RGB", 3: "P", 4: "LA", 6: "RGBA" };
       const mode = modeMap[dec.ctype] ?? "RGBA";
       const alpha = mode.includes("A") || frames.some(hasTransparency);
@@ -751,7 +806,13 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
     if (fmt === "jpg") {
       const dec = jpeg.decode(bytes, { useTArray: true, formatAsRGBA: true });
       checkDim(dec.width, dec.height);
-      return { frames: [{ width: dec.width, height: dec.height, rgba: new Uint8Array(dec.data) }], format: "JPEG", mode: "RGB", dpi: readJpgDpi(bytes), hasAlpha: false };
+      return {
+        frames: [{ width: dec.width, height: dec.height, rgba: new Uint8Array(dec.data) }],
+        format: "JPEG",
+        mode: "RGB",
+        dpi: readJpgDpi(bytes),
+        hasAlpha: false,
+      };
     }
     if (fmt === "bmp") {
       const img = decodeBmp(bytes);
@@ -766,11 +827,18 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
         checkDim(ifd.width, ifd.height);
         return { width: ifd.width, height: ifd.height, rgba: new Uint8Array(UTIF.toRGBA8(ifd)) };
       });
-      return { frames, format: "TIFF", mode: frames.some(hasTransparency) ? "RGBA" : "RGB", dpi: null, hasAlpha: frames.some(hasTransparency) };
+      return {
+        frames,
+        format: "TIFF",
+        mode: frames.some(hasTransparency) ? "RGBA" : "RGB",
+        dpi: null,
+        hasAlpha: frames.some(hasTransparency),
+      };
     }
     if (fmt === "gif") {
       const gif = parseGIF(bytes.slice().buffer);
-      const w = gif.lsd.width, h = gif.lsd.height;
+      const w = gif.lsd.width,
+        h = gif.lsd.height;
       checkDim(w, h);
       const parsed = decompressFrames(gif, true);
       if (!parsed.length) throw xErr("INVALID_IMAGE", "Empty GIF file.");
@@ -790,7 +858,10 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
             const si = (py * pf.dims.width + px) * 4;
             const di = (dy * w + dx) * 4;
             if (pf.patch[si + 3] > 0) {
-              canvas[di] = pf.patch[si]; canvas[di + 1] = pf.patch[si + 1]; canvas[di + 2] = pf.patch[si + 2]; canvas[di + 3] = pf.patch[si + 3];
+              canvas[di] = pf.patch[si];
+              canvas[di + 1] = pf.patch[si + 1];
+              canvas[di + 2] = pf.patch[si + 2];
+              canvas[di + 3] = pf.patch[si + 3];
             }
           }
         }
@@ -814,7 +885,9 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
     }
     if (fmt === "heic" || fmt === "heif") {
       // iPhone photos: decoded by a small WebAssembly build of libheif, loaded only when needed
-      const { default: decode } = (await import("heic-decode")) as unknown as { default: (o: { buffer: Uint8Array }) => Promise<{ width: number; height: number; data: Uint8ClampedArray }> };
+      const { default: decode } = (await import("heic-decode")) as unknown as {
+        default: (o: { buffer: Uint8Array }) => Promise<{ width: number; height: number; data: Uint8ClampedArray }>;
+      };
       let img;
       try {
         img = await decode({ buffer: bytes });
@@ -822,7 +895,15 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
         throw xErr("INVALID_IMAGE", "This HEIC file could not be read. It may be damaged or use an unsupported variant.");
       }
       checkDim(img.width, img.height);
-      return { frames: [{ width: img.width, height: img.height, rgba: new Uint8Array(img.data.buffer, img.data.byteOffset, img.data.byteLength).slice() }], format: "HEIC", mode: "RGB", dpi: null, hasAlpha: false };
+      return {
+        frames: [
+          { width: img.width, height: img.height, rgba: new Uint8Array(img.data.buffer, img.data.byteOffset, img.data.byteLength).slice() },
+        ],
+        format: "HEIC",
+        mode: "RGB",
+        dpi: null,
+        hasAlpha: false,
+      };
     }
     if (fmt === "ico") {
       const all = await decodeIcoAll(bytes);
@@ -854,7 +935,13 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
     }
     const img = await decodeImage(bytes);
     checkDim(img.width, img.height);
-    return { frames: [img], format: fmt.toUpperCase(), mode: hasTransparency(img) ? "RGBA" : "RGB", dpi: null, hasAlpha: hasTransparency(img) };
+    return {
+      frames: [img],
+      format: fmt.toUpperCase(),
+      mode: hasTransparency(img) ? "RGBA" : "RGB",
+      dpi: null,
+      hasAlpha: hasTransparency(img),
+    };
   } catch (e) {
     if (typeof (e as { code?: unknown })?.code === "string") throw e;
     throw xErr("INVALID_IMAGE", "The uploaded file is not a readable image.");
@@ -865,7 +952,7 @@ const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
   for (let n = 0; n < 256; n++) {
     let c = n;
-    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
     t[n] = c >>> 0;
   }
   return t;
@@ -905,7 +992,26 @@ export function injectJpgDpi(jpgBytes: Uint8Array, dpi: number): Uint8Array {
     dv.setUint16(16, dpi, false);
     return out;
   }
-  const app0 = new Uint8Array([0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46, 0x49, 0x46, 0x00, 0x01, 0x01, 0x01, (dpi >> 8) & 0xff, dpi & 0xff, (dpi >> 8) & 0xff, dpi & 0xff, 0x00, 0x00]);
+  const app0 = new Uint8Array([
+    0xff,
+    0xe0,
+    0x00,
+    0x10,
+    0x4a,
+    0x46,
+    0x49,
+    0x46,
+    0x00,
+    0x01,
+    0x01,
+    0x01,
+    (dpi >> 8) & 0xff,
+    dpi & 0xff,
+    (dpi >> 8) & 0xff,
+    dpi & 0xff,
+    0x00,
+    0x00,
+  ]);
   const out = new Uint8Array(jpgBytes.length + app0.length);
   out.set(jpgBytes.subarray(0, 2), 0);
   out.set(app0, 2);
@@ -970,7 +1076,11 @@ export async function encodeImageEx(
     const pal = quantize(img.rgba, 256, { format: hasHoles ? "rgba4444" : "rgb565", clearAlpha: hasHoles, clearAlphaThreshold: 128 });
     const index = applyPalette(img.rgba, pal, hasHoles ? "rgba4444" : "rgb565");
     const trIdx = hasHoles ? pal.findIndex((c) => c[3] === 0) : -1;
-    encoder.writeFrame(index, img.width, img.height, { palette: pal, transparent: trIdx >= 0, transparentIndex: trIdx >= 0 ? trIdx : undefined });
+    encoder.writeFrame(index, img.width, img.height, {
+      palette: pal,
+      transparent: trIdx >= 0,
+      transparentIndex: trIdx >= 0 ? trIdx : undefined,
+    });
     encoder.finish();
     return { bytes: new Uint8Array(encoder.bytes()), ext: "gif", mime: "image/gif" };
   }
@@ -992,7 +1102,11 @@ export async function encodeImageEx(
   return encodeImage(img, "png");
 }
 
-export function finishFiles(items: Array<{ name: string; bytes: Uint8Array; mime: string }>, zipFilename = "images.zip", extraMeta: Record<string, unknown> = {}): FileOut {
+export function finishFiles(
+  items: Array<{ name: string; bytes: Uint8Array; mime: string }>,
+  zipFilename = "images.zip",
+  extraMeta: Record<string, unknown> = {},
+): FileOut {
   if (items.length === 1) {
     return new FileOut(new Blob([items[0].bytes.slice().buffer], { type: items[0].mime }), items[0].name, extraMeta);
   }
@@ -1021,12 +1135,16 @@ export function rotateExact(img: RgbaImage, deg: 90 | 180 | 270): RgbaImage {
       for (let x = 0; x < w; x++) {
         const si = (y * w + x) * 4;
         const di = ((h - 1 - y) * w + (w - 1 - x)) * 4;
-        out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = rgba[si + 3];
+        out[di] = rgba[si];
+        out[di + 1] = rgba[si + 1];
+        out[di + 2] = rgba[si + 2];
+        out[di + 3] = rgba[si + 3];
       }
     }
     return { width: w, height: h, rgba: out };
   }
-  const nw = h, nh = w;
+  const nw = h,
+    nh = w;
   const out = new Uint8Array(nw * nh * 4);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
@@ -1034,7 +1152,10 @@ export function rotateExact(img: RgbaImage, deg: 90 | 180 | 270): RgbaImage {
       const nx = deg === 90 ? y : h - 1 - y;
       const ny = deg === 90 ? w - 1 - x : x;
       const di = (ny * nw + nx) * 4;
-      out[di] = rgba[si]; out[di + 1] = rgba[si + 1]; out[di + 2] = rgba[si + 2]; out[di + 3] = rgba[si + 3];
+      out[di] = rgba[si];
+      out[di + 1] = rgba[si + 1];
+      out[di + 2] = rgba[si + 2];
+      out[di + 3] = rgba[si + 3];
     }
   }
   return { width: nw, height: nh, rgba: out };
@@ -1047,22 +1168,33 @@ export function rotateArbitrary(img: RgbaImage, cwAngle: number, bg: RgbaTuple, 
   if (Math.abs(norm - 180) < 1e-6) return rotateExact(img, 180);
   if (Math.abs(norm - 270) < 1e-6) return rotateExact(img, 90);
   const rad = (cwAngle * Math.PI) / 180;
-  const cos = Math.cos(rad), sin = Math.sin(rad);
-  const w = img.width, h = img.height;
+  const cos = Math.cos(rad),
+    sin = Math.sin(rad);
+  const w = img.width,
+    h = img.height;
   const nw = expand ? Math.max(1, Math.ceil(Math.abs(w * cos) + Math.abs(h * sin))) : w;
   const nh = expand ? Math.max(1, Math.ceil(Math.abs(w * sin) + Math.abs(h * cos))) : h;
   checkDim(nw, nh);
   const out = makeRgbaImage(nw, nh, bg);
-  const cx = w / 2, cy = h / 2, ncx = nw / 2, ncy = nh / 2;
+  const cx = w / 2,
+    cy = h / 2,
+    ncx = nw / 2,
+    ncy = nh / 2;
   for (let y = 0; y < nh; y++) {
     for (let x = 0; x < nw; x++) {
-      const dx = x - ncx, dy = y - ncy;
+      const dx = x - ncx,
+        dy = y - ncy;
       const sx = cos * dx + sin * dy + cx;
       const sy = -sin * dx + cos * dy + cy;
       if (sx >= 0 && sx < w - 1 && sy >= 0 && sy < h - 1) {
-        const x0 = Math.floor(sx), y0 = Math.floor(sy);
-        const fx = sx - x0, fy = sy - y0;
-        const i00 = (y0 * w + x0) * 4, i10 = i00 + 4, i01 = i00 + w * 4, i11 = i01 + 4;
+        const x0 = Math.floor(sx),
+          y0 = Math.floor(sy);
+        const fx = sx - x0,
+          fy = sy - y0;
+        const i00 = (y0 * w + x0) * 4,
+          i10 = i00 + 4,
+          i01 = i00 + w * 4,
+          i11 = i01 + 4;
         const di = (y * nw + x) * 4;
         for (let c = 0; c < 4; c++) {
           const top = img.rgba[i00 + c] * (1 - fx) + img.rgba[i10 + c] * fx;
@@ -1091,29 +1223,47 @@ export function gaussianBlurRgba(img: RgbaImage, radius: number): RgbaImage {
   const tmp = new Float32Array(rgba.length);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      let c0 = 0, c1 = 0, c2 = 0, c3 = 0;
+      let c0 = 0,
+        c1 = 0,
+        c2 = 0,
+        c3 = 0;
       for (let k = -r; k <= r; k++) {
         const sx = Math.max(0, Math.min(w - 1, x + k));
         const si = (y * w + sx) * 4;
         const wt = kernel[k + r];
-        c0 += rgba[si] * wt; c1 += rgba[si + 1] * wt; c2 += rgba[si + 2] * wt; c3 += rgba[si + 3] * wt;
+        c0 += rgba[si] * wt;
+        c1 += rgba[si + 1] * wt;
+        c2 += rgba[si + 2] * wt;
+        c3 += rgba[si + 3] * wt;
       }
       const di = (y * w + x) * 4;
-      tmp[di] = c0; tmp[di + 1] = c1; tmp[di + 2] = c2; tmp[di + 3] = c3;
+      tmp[di] = c0;
+      tmp[di + 1] = c1;
+      tmp[di + 2] = c2;
+      tmp[di + 3] = c3;
     }
   }
   const out = new Uint8Array(rgba.length);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
-      let c0 = 0, c1 = 0, c2 = 0, c3 = 0;
+      let c0 = 0,
+        c1 = 0,
+        c2 = 0,
+        c3 = 0;
       for (let k = -r; k <= r; k++) {
         const sy = Math.max(0, Math.min(h - 1, y + k));
         const si = (sy * w + x) * 4;
         const wt = kernel[k + r];
-        c0 += tmp[si] * wt; c1 += tmp[si + 1] * wt; c2 += tmp[si + 2] * wt; c3 += tmp[si + 3] * wt;
+        c0 += tmp[si] * wt;
+        c1 += tmp[si + 1] * wt;
+        c2 += tmp[si + 2] * wt;
+        c3 += tmp[si + 3] * wt;
       }
       const di = (y * w + x) * 4;
-      out[di] = clampByte(c0); out[di + 1] = clampByte(c1); out[di + 2] = clampByte(c2); out[di + 3] = clampByte(c3);
+      out[di] = clampByte(c0);
+      out[di + 1] = clampByte(c1);
+      out[di + 2] = clampByte(c2);
+      out[di + 3] = clampByte(c3);
     }
   }
   return { width: w, height: h, rgba: out };

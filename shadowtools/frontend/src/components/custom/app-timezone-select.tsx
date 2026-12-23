@@ -4,12 +4,7 @@
 import { Globe, LocateFixed } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";
-import {
-  detectBrowserTimezone,
-  formatCurrentTimeForOffset,
-  getUtcOffsetOptions,
-  getWorldTimezones,
-} from "@/lib/timezones";
+import { detectBrowserTimezone, formatCurrentTimeForOffset, getUtcOffsetOptions, getWorldTimezones } from "@/lib/timezones";
 
 export interface AppTimezoneSelectProps {
   id?: string;
@@ -43,10 +38,7 @@ export function AppTimezoneSelect({
 }: AppTimezoneSelectProps) {
   const [open, setOpen] = useState(false);
 
-  const rawOptions = useMemo(
-    () => (mode === "offset" ? getUtcOffsetOptions() : getWorldTimezones()),
-    [mode],
-  );
+  const rawOptions = useMemo(() => (mode === "offset" ? getUtcOffsetOptions() : getWorldTimezones()), [mode]);
 
   // Refresh live clock hints whenever the dropdown opens (or initially mounts).
   const options = useMemo<ComboboxOption[]>(() => {

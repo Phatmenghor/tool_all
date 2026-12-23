@@ -5,8 +5,15 @@ export type ImageGroup = "convert" | "compress" | "geometry" | "filters" | "priv
 
 export const IMAGE_GROUPS: Record<ImageGroup, readonly string[]> = {
   convert: [
-    "jpg-to-png", "png-to-jpg", "webp-to-png", "png-to-webp", "webp-to-jpg", "jpg-to-webp",
-    "heic-to-jpg", "svg-to-png", "ico-converter",
+    "jpg-to-png",
+    "png-to-jpg",
+    "webp-to-png",
+    "png-to-webp",
+    "webp-to-jpg",
+    "jpg-to-webp",
+    "heic-to-jpg",
+    "svg-to-png",
+    "ico-converter",
   ],
   compress: ["compress-image"],
   geometry: ["resize-image", "crop-image"],

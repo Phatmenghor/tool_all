@@ -56,9 +56,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           action={
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <AppButton asChild size="default">
-                <AppLink href={`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(ROUTES.PUBLIC.FAVORITES)}`}>
-                  {t("nav.signIn")}
-                </AppLink>
+                <AppLink href={`${ROUTES.AUTH.LOGIN}?next=${encodeURIComponent(ROUTES.PUBLIC.FAVORITES)}`}>{t("nav.signIn")}</AppLink>
               </AppButton>
               <AppButton asChild variant="outline" size="default">
                 <AppLink href={ROUTES.PUBLIC.TOOLS}>{t("favorites.browseTools")}</AppLink>
@@ -77,7 +75,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("favorites.title")}</h1>
             {favoritesLoaded && (
-              <span className="rounded-full bg-primary/12 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
+              <span className="bg-primary/12 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
                 {favorites.length}
               </span>
             )}
@@ -109,7 +107,10 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
         <>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
               <AppInput
                 type="search"
                 value={query}
@@ -158,7 +159,14 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               title={t("favorites.noMatchTitle")}
               description={t("favorites.noMatchDescription")}
               action={
-                <AppButton variant="outline" size="sm" onClick={() => { setQuery(""); setCatalogFilter("ALL"); }}>
+                <AppButton
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setQuery("");
+                    setCatalogFilter("ALL");
+                  }}
+                >
                   {t("common.clearFilters")}
                 </AppButton>
               }

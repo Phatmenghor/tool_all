@@ -33,7 +33,9 @@ describe("FileDropzone", () => {
 
   it("rejects wrong extensions, empty and oversized files with an announced message", () => {
     const { onChange } = setup();
-    fireEvent.drop(screen.getByRole("button"), { dataTransfer: { files: [file("a.exe"), file("empty.pdf", 0), file("big.pdf", 2 * 1024 * 1024)] } });
+    fireEvent.drop(screen.getByRole("button"), {
+      dataTransfer: { files: [file("a.exe"), file("empty.pdf", 0), file("big.pdf", 2 * 1024 * 1024)] },
+    });
     expect(onChange).toHaveBeenCalledWith([]);
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent(/a\.exe" is not supported/);

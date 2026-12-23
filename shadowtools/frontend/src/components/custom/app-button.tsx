@@ -20,17 +20,12 @@ export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
     }
 
     return (
-      <Button
-        ref={ref}
-        loading={loading}
-        className={cn("leading-normal", className)}
-        {...props}
-      >
+      <Button ref={ref} loading={loading} className={cn("leading-normal", className)} {...props}>
         {!loading && leftIcon}
         {children}
         {!loading && rightIcon}
       </Button>
     );
-  }
+  },
 );
 AppButton.displayName = "AppButton";

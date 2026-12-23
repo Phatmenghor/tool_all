@@ -19,7 +19,7 @@ const API = "/api/v1/admin/roles";
 
 export default function AdminRolesPage() {
   const list = useServerList<RoleModel>({ endpoint: `${API}/all` });
-  const editing = list.ui.action === "edit" ? list.items.find((r) => r.id === list.ui.id) ?? null : null;
+  const editing = list.ui.action === "edit" ? (list.items.find((r) => r.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<RoleModel | null>(null);
 
@@ -34,7 +34,10 @@ export default function AdminRolesPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Roles", href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: "Roles", href: "" },
+        ]}
         title="Roles"
         searchValue={list.search}
         searchPlaceholder="Search roles..."
@@ -58,7 +61,7 @@ export default function AdminRolesPage() {
         pageSize={list.pageSize}
         onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
-        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(r) => list.openAction("edit", r.id)}
         {...list.sortProps}

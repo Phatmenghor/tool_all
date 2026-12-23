@@ -4,21 +4,29 @@
 export type VideoGroup = "convert" | "edit" | "export";
 
 export const VIDEO_GROUPS: Record<VideoGroup, readonly string[]> = {
-  convert: [
-    "video-format-converter", "video-compressor-target-size", "video-to-audio-extractor",
-  ],
+  convert: ["video-format-converter", "video-compressor-target-size", "video-to-audio-extractor"],
   edit: [
-    "video-trimmer-cutter", "video-merger-concatenator", "video-resizer-aspect-ratio-cropper",
-    "video-mute-remove-audio", "video-replace-add-audio-track", "video-speed-changer",
-    "video-rotate-flip-editor", "video-watermark-text-overlay", "video-crop-dimensions",
-    "video-loop-boomerang-maker", "video-reverse-clip", "video-fade-in-out-editor",
-    "video-brightness-contrast-filter", "video-grayscale-sepia-filter", "video-blur-pixelate-filter",
-    "video-fps-frame-rate-changer", "video-burn-srt-subtitles", "video-split-into-equal-segments",
+    "video-trimmer-cutter",
+    "video-merger-concatenator",
+    "video-resizer-aspect-ratio-cropper",
+    "video-mute-remove-audio",
+    "video-replace-add-audio-track",
+    "video-speed-changer",
+    "video-rotate-flip-editor",
+    "video-watermark-text-overlay",
+    "video-crop-dimensions",
+    "video-loop-boomerang-maker",
+    "video-reverse-clip",
+    "video-fade-in-out-editor",
+    "video-brightness-contrast-filter",
+    "video-grayscale-sepia-filter",
+    "video-blur-pixelate-filter",
+    "video-fps-frame-rate-changer",
+    "video-burn-srt-subtitles",
+    "video-split-into-equal-segments",
     "video-image-slideshow-maker",
   ],
-  export: [
-    "video-to-gif-converter", "video-frame-thumbnail-extractor", "video-metadata-inspector-stripper",
-  ],
+  export: ["video-to-gif-converter", "video-frame-thumbnail-extractor", "video-metadata-inspector-stripper"],
 };
 
 const GROUP_BY_SLUG = new Map<string, VideoGroup>(

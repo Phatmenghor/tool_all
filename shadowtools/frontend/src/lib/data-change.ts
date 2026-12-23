@@ -13,7 +13,11 @@ export function onDataChanged(fn: Listener): () => void {
 
 export function notifyDataChanged(): void {
   listeners.forEach((fn) => {
-    try { fn(); } catch { /* a listener must never break a request */ }
+    try {
+      fn();
+    } catch {
+      /* a listener must never break a request */
+    }
   });
 }
 
@@ -22,8 +26,8 @@ export function isDataWrite(method: string | undefined, url: string | undefined)
   const m = (method ?? "get").toLowerCase();
   if (m === "get" || m === "head" || m === "options") return false;
   const path = (url ?? "").split("?")[0];
-  if (/\/(all|search|list|get|stats|export|popular|trending)$/.test(path)) return false;                    // paged list queries are POSTs
+  if (/\/(all|search|list|get|stats|export|popular|trending)$/.test(path)) return false; // paged list queries are POSTs
   if (/\/auth\/(login|refresh|google|register|logout)/.test(path)) return false;
-  if (/\/public\/(jobs|tool-usage)/.test(path)) return false;                          // running a tool changes no admin list
+  if (/\/public\/(jobs|tool-usage)/.test(path)) return false; // running a tool changes no admin list
   return true;
 }

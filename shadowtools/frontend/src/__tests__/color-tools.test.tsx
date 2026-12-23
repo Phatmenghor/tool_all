@@ -23,7 +23,12 @@ describe("Color Tools classification", () => {
     expect(SLUGS).toHaveLength(22);
     expect(new Set(SLUGS).size).toBe(22);
     expect(COLOR_TOOL_SLUGS.size).toBe(22);
-    expect(Object.fromEntries(Object.entries(COLOR_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({ palettes: 7, mixing: 5, gradients: 5, spaces: 5 });
+    expect(Object.fromEntries(Object.entries(COLOR_GROUPS).map(([g, s]) => [g, s.length]))).toEqual({
+      palettes: 7,
+      mixing: 5,
+      gradients: 5,
+      spaces: 5,
+    });
   });
 
   it("never overlaps any other suite, including the older random colour generator", () => {
@@ -40,7 +45,8 @@ describe("Color Tools classification", () => {
       expect(unitGroupOf(slug), slug).toBeNull();
       expect(randomGroupOf(slug), slug).toBeNull();
     }
-    for (const old of ["random-color-generator", "color-converter", "password-generator", "merge-pdf"]) expect(colorGroupOf(old), old).toBeNull();
+    for (const old of ["random-color-generator", "color-converter", "password-generator", "merge-pdf"])
+      expect(colorGroupOf(old), old).toBeNull();
     expect(colorGroupOf("color-harmony-generator")).toBe("palettes");
     expect(colorGroupOf("color-mixer-blender")).toBe("mixing");
     expect(colorGroupOf("css-gradient-generator")).toBe("gradients");
@@ -79,7 +85,15 @@ describe("Color Tools result panel", () => {
   const report = (slug: string, data: Record<string, unknown>) => render(<KeyValueReport data={data} {...reportStyleFor(slug)} />);
 
   it("shows swatches for every colour in the headline and in the table, with readable column names", async () => {
-    report("color-harmony-generator", { answer: "#FF0000 #00FF00", scheme: "triadic", base: "#FF0000", palette: [{ role: "Base", hex: "#FF0000", rgb: "rgb(255, 0, 0)", hsl: "hsl(0, 100%, 50%)", nearestName: "red" }, { role: "Triad 2", hex: "#00FF00", rgb: "rgb(0, 255, 0)", hsl: "hsl(120, 100%, 50%)", nearestName: "lime" }] });
+    report("color-harmony-generator", {
+      answer: "#FF0000 #00FF00",
+      scheme: "triadic",
+      base: "#FF0000",
+      palette: [
+        { role: "Base", hex: "#FF0000", rgb: "rgb(255, 0, 0)", hsl: "hsl(0, 100%, 50%)", nearestName: "red" },
+        { role: "Triad 2", hex: "#00FF00", rgb: "rgb(0, 255, 0)", hsl: "hsl(120, 100%, 50%)", nearestName: "lime" },
+      ],
+    });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("#FF0000");
     // 2 in the headline + 1 for the single "Base" scalar + 2 in the table
     expect(screen.getAllByTestId("color-swatch")).toHaveLength(5);
@@ -90,7 +104,16 @@ describe("Color Tools result panel", () => {
   });
 
   it("writes colour spaces and WCAG levels as acronyms", async () => {
-    report("oklch-oklab-color-converter", { answer: "ok", oklch: "oklch(0.6 0.2 30)", oklab: "oklab(0.6 0.2 0.1)", cmykTotal: 200, hex8: "#FF000080", aaPairs: 2, aaaPairs: 1, wcagLevel: "AA" });
+    report("oklch-oklab-color-converter", {
+      answer: "ok",
+      oklch: "oklch(0.6 0.2 30)",
+      oklab: "oklab(0.6 0.2 0.1)",
+      cmykTotal: 200,
+      hex8: "#FF000080",
+      aaPairs: 2,
+      aaaPairs: 1,
+      wcagLevel: "AA",
+    });
     expect(await screen.findByText("OKLCH")).toBeTruthy();
     expect(screen.getByText("OKLab")).toBeTruthy();
     expect(screen.getByText("CMYK total")).toBeTruthy();
@@ -107,4 +130,3 @@ describe("Color Tools result panel", () => {
     expect(screen.queryByLabelText("Answer")).toBeNull();
   });
 });
-

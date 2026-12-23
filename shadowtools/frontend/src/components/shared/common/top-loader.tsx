@@ -20,13 +20,7 @@ export function TopLoader() {
       const target = (e.target as HTMLElement | null)?.closest("a");
       if (!target) return;
       const href = target.getAttribute("href");
-      if (
-        !href ||
-        href.startsWith("#") ||
-        href.startsWith("mailto:") ||
-        href.startsWith("tel:") ||
-        target.target === "_blank"
-      ) {
+      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || target.target === "_blank") {
         return;
       }
       try {

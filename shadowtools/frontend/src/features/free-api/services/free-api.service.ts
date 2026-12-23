@@ -49,7 +49,13 @@ export async function sendPlaygroundRequest(request: PlaygroundRequest): Promise
     headers["Content-Type"] = "application/json";
   }
   const started = performance.now();
-  const response = await freeApiClient.request<Blob>({ method: request.op.method, url: request.url, headers, data, signal: request.signal });
+  const response = await freeApiClient.request<Blob>({
+    method: request.op.method,
+    url: request.url,
+    headers,
+    data,
+    signal: request.signal,
+  });
   const blob = response.data;
   const isMedia = /^(image|video)\//.test(blob.type);
   return {

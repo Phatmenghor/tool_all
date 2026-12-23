@@ -5,7 +5,17 @@ import { registerCatalogScreen, registerToolScreen } from "../registry";
 import { registerSendTargets } from "../lib/send-to";
 import type { LayoutProps } from "../lib/types";
 import { CsvInput, CsvOutput } from "./text-data-security/csv-panels";
-import { AesInput, AesOutput, EntropyInput, EntropyOutput, SshInput, SshOutput, TotpInput, TotpOutput, VaultInput } from "./text-data-security/security-panels";
+import {
+  AesInput,
+  AesOutput,
+  EntropyInput,
+  EntropyOutput,
+  SshInput,
+  SshOutput,
+  TotpInput,
+  TotpOutput,
+  VaultInput,
+} from "./text-data-security/security-panels";
 import { CHIPS, WordFrequencyOutput, statsPanel } from "./text-data-security/text-panels";
 
 /** Turn a panel function into a real component so it can use hooks safely. */
@@ -76,12 +86,30 @@ registerCatalogScreen("data-csv-tools", {
   outputLanguage: "csv",
   panels: { input: panel(CsvInput), output: panel(CsvOutput) },
 });
-registerToolScreen("clean-csv-data", { basicOptions: ["trim", "collapse", "removeInvisible", "removeEmptyRows", "removeEmptyColumns", "nullTokens"] });
-registerToolScreen("deduplicate-csv-rows", { inlineOptions: ["columns", "keep"], basicOptions: ["caseSensitive", "trimSpaces", "header", "delimiter"] });
-registerToolScreen("filter-csv-rows", { inlineOptions: ["action", "operator", "value", "valueTo"], basicOptions: ["caseSensitive", "header", "delimiter", "column2"] });
-registerToolScreen("sort-csv-rows", { inlineOptions: ["order", "type"], basicOptions: ["header", "delimiter", "caseSensitive", "column2", "order2", "type2"] });
-registerToolScreen("split-csv-file", { inlineOptions: ["mode", "rowsPerFile", "parts", "column"], basicOptions: ["header", "repeatHeader", "delimiter"] });
-registerToolScreen("csv-to-sql-inserts", { inlineOptions: ["tableName", "dialect"], outputLanguage: "sql", basicOptions: ["createTable", "nullEmpty", "batchSize", "header"] });
+registerToolScreen("clean-csv-data", {
+  basicOptions: ["trim", "collapse", "removeInvisible", "removeEmptyRows", "removeEmptyColumns", "nullTokens"],
+});
+registerToolScreen("deduplicate-csv-rows", {
+  inlineOptions: ["columns", "keep"],
+  basicOptions: ["caseSensitive", "trimSpaces", "header", "delimiter"],
+});
+registerToolScreen("filter-csv-rows", {
+  inlineOptions: ["action", "operator", "value", "valueTo"],
+  basicOptions: ["caseSensitive", "header", "delimiter", "column2"],
+});
+registerToolScreen("sort-csv-rows", {
+  inlineOptions: ["order", "type"],
+  basicOptions: ["header", "delimiter", "caseSensitive", "column2", "order2", "type2"],
+});
+registerToolScreen("split-csv-file", {
+  inlineOptions: ["mode", "rowsPerFile", "parts", "column"],
+  basicOptions: ["header", "repeatHeader", "delimiter"],
+});
+registerToolScreen("csv-to-sql-inserts", {
+  inlineOptions: ["tableName", "dialect"],
+  outputLanguage: "sql",
+  basicOptions: ["createTable", "nullEmpty", "batchSize", "header"],
+});
 
 // ----------------------------------------------------------------------------------------------- security-privacy-tools (5)
 // These handle secrets: nothing they receive is remembered, shared, recorded in history or offered to "Send to".

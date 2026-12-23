@@ -152,9 +152,20 @@ export function cropRectFromValues(v: { unit?: unknown; x?: unknown; y?: unknown
 
 /** A pixel rectangle as crop option values in the chosen unit (percent keeps two decimals, pixels are whole). */
 export function cropValuesFromRect(rect: Rect, unit: CropUnit, img: Size): { x: number; y: number; width: number; height: number } {
-  if (unit === "pixels") return { x: Math.round(rect.x), y: Math.round(rect.y), width: Math.max(1, Math.round(rect.w)), height: Math.max(1, Math.round(rect.h)) };
+  if (unit === "pixels")
+    return {
+      x: Math.round(rect.x),
+      y: Math.round(rect.y),
+      width: Math.max(1, Math.round(rect.w)),
+      height: Math.max(1, Math.round(rect.h)),
+    };
   const r2 = (n: number) => Math.round(n * 100) / 100;
-  return { x: r2((rect.x / img.w) * 100), y: r2((rect.y / img.h) * 100), width: Math.max(0.01, r2((rect.w / img.w) * 100)), height: Math.max(0.01, r2((rect.h / img.h) * 100)) };
+  return {
+    x: r2((rect.x / img.w) * 100),
+    y: r2((rect.y / img.h) * 100),
+    width: Math.max(0.01, r2((rect.w / img.w) * 100)),
+    height: Math.max(0.01, r2((rect.h / img.h) * 100)),
+  };
 }
 
 export const formatPercent = (v: number) => `${Math.round(v * 100)}%`;

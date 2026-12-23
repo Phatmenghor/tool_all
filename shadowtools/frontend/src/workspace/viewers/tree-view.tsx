@@ -19,7 +19,13 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
   const complex = value !== null && typeof value === "object";
   const [open, setOpen] = useState(depth < openDepth);
   const [shown, setShown] = useState(PAGE);
-  const label = name !== undefined ? <span className={cn(TOKEN_CLASS.key, "mr-1.5")}>{name}<span className={TOKEN_CLASS.punct}>:</span></span> : null;
+  const label =
+    name !== undefined ? (
+      <span className={cn(TOKEN_CLASS.key, "mr-1.5")}>
+        {name}
+        <span className={TOKEN_CLASS.punct}>:</span>
+      </span>
+    ) : null;
 
   if (!complex) {
     return (
@@ -30,7 +36,9 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
     );
   }
   const isArr = Array.isArray(value);
-  const entries: [string, unknown][] = isArr ? (value as unknown[]).map((v, i) => [String(i), v]) : Object.entries(value as Record<string, unknown>);
+  const entries: [string, unknown][] = isArr
+    ? (value as unknown[]).map((v, i) => [String(i), v])
+    : Object.entries(value as Record<string, unknown>);
   const summary = isArr ? `[${entries.length}]` : `{${entries.length}}`;
   return (
     <div>
@@ -40,7 +48,10 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
         aria-expanded={open}
         className="flex w-full items-center gap-1 rounded py-0.5 text-left leading-5 hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
-        <ChevronRight className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-90")} aria-hidden="true" />
+        <ChevronRight
+          className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform motion-reduce:transition-none", open && "rotate-90")}
+          aria-hidden="true"
+        />
         {label}
         <span className="text-muted-foreground">{summary}</span>
       </button>
@@ -50,7 +61,11 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
             <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} />
           ))}
           {entries.length > shown && (
-            <button type="button" onClick={() => setShown((s) => s + PAGE)} className="py-1 pl-5 text-xs font-medium text-primary hover:underline">
+            <button
+              type="button"
+              onClick={() => setShown((s) => s + PAGE)}
+              className="py-1 pl-5 text-xs font-medium text-primary hover:underline"
+            >
               + {entries.length - shown}
             </button>
           )}

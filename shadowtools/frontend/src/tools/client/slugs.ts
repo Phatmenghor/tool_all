@@ -86,14 +86,7 @@ export const CLIENT_CATALOG_SLUGS = {
     "barcode-generator",
     "barcode-scanner",
   ],
-  "data-csv-tools": [
-    "clean-csv-data",
-    "deduplicate-csv-rows",
-    "filter-csv-rows",
-    "sort-csv-rows",
-    "split-csv-file",
-    "csv-to-sql-inserts",
-  ],
+  "data-csv-tools": ["clean-csv-data", "deduplicate-csv-rows", "filter-csv-rows", "sort-csv-rows", "split-csv-file", "csv-to-sql-inserts"],
   "file-archive-tools": [
     "create-zip-archive",
     "extract-zip-archive",

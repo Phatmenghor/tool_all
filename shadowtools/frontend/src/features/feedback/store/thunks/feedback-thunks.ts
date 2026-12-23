@@ -8,33 +8,33 @@ import { AllFeedbackResponseModel, FeedbackHistoryItem, FeedbackResponseModel, F
 
 export const fetchAllFeedbackService = createApiThunk<AllFeedbackResponseModel, AllFeedbackRequest>(
   "feedback/fetchAll",
-  async (params) => (await axiosClientWithAuth.post("/api/v1/admin/feedback/all", params)).data.data
+  async (params) => (await axiosClientWithAuth.post("/api/v1/admin/feedback/all", params)).data.data,
 );
 
 export const updateFeedbackService = createApiThunk<FeedbackResponseModel, UpdateFeedbackRequest>(
   "feedback/update",
-  async ({ id, ...body }) => (await axiosClientWithAuth.put(`/api/v1/admin/feedback/${id}`, body)).data.data
+  async ({ id, ...body }) => (await axiosClientWithAuth.put(`/api/v1/admin/feedback/${id}`, body)).data.data,
 );
 
 /** Detail API: opening a message's details marks it read on the server. */
 export const fetchFeedbackByIdService = createApiThunk<FeedbackResponseModel, string>(
   "feedback/fetchById",
-  async (id) => (await axiosClientWithAuth.get(`/api/v1/admin/feedback/${id}`)).data.data
+  async (id) => (await axiosClientWithAuth.get(`/api/v1/admin/feedback/${id}`)).data.data,
 );
 
 export const deleteFeedbackService = createApiThunk<FeedbackResponseModel, string>(
   "feedback/delete",
-  async (id) => (await axiosClientWithAuth.delete(`/api/v1/admin/feedback/${id}`)).data.data
+  async (id) => (await axiosClientWithAuth.delete(`/api/v1/admin/feedback/${id}`)).data.data,
 );
 
 export const fetchFeedbackStatsService = createApiThunk<FeedbackStats, void>(
   "feedback/stats",
-  async () => (await axiosClientWithAuth.get("/api/v1/admin/feedback/stats")).data.data
+  async () => (await axiosClientWithAuth.get("/api/v1/admin/feedback/stats")).data.data,
 );
 
 export const fetchFeedbackUnreadService = createApiThunk<number, void>(
   "feedback/unread",
-  async () => (await axiosClientWithAuth.get("/api/v1/admin/feedback/unread-count")).data.data
+  async () => (await axiosClientWithAuth.get("/api/v1/admin/feedback/unread-count")).data.data,
 );
 
 /** Status history of one message, newest first. */

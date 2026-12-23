@@ -11,7 +11,13 @@ vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: 
 
 const CATALOG = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, "../../../backend/seed-history/catalog/calculator-tools.json"), "utf8"),
-) as { slug: string; name: string; strategy: string; engineCode: string; definition: { files: null; options: OptionField[]; output: string } }[];
+) as {
+  slug: string;
+  name: string;
+  strategy: string;
+  engineCode: string;
+  definition: { files: null; options: OptionField[]; output: string };
+}[];
 const SLUGS = CLIENT_CATALOG_SLUGS["calculator-tools"];
 
 let fetchSpy: ReturnType<typeof vi.fn>;

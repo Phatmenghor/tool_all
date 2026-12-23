@@ -4,18 +4,26 @@
 export type DbGroup = "sqlite" | "sql" | "design";
 
 export const DB_GROUPS: Record<DbGroup, readonly string[]> = {
-  sqlite: [
-    "sqlite-readonly-query-runner", "sqlite-table-exporter", "sqlite-schema-diff-comparator",
-  ],
+  sqlite: ["sqlite-readonly-query-runner", "sqlite-table-exporter", "sqlite-schema-diff-comparator"],
   sql: [
-    "json-csv-to-sql-ddl-inserts", "sql-minifier-compressor", "sql-explain-plan-formatter",
-    "sql-mock-seed-data-generator", "sql-dialect-converter", "sql-index-advisor-checker",
-    "sql-in-clause-list-formatter", "jsonb-path-query-tester", "sql-insert-to-json-csv-converter",
+    "json-csv-to-sql-ddl-inserts",
+    "sql-minifier-compressor",
+    "sql-explain-plan-formatter",
+    "sql-mock-seed-data-generator",
+    "sql-dialect-converter",
+    "sql-index-advisor-checker",
+    "sql-in-clause-list-formatter",
+    "jsonb-path-query-tester",
+    "sql-insert-to-json-csv-converter",
     "sql-static-safety-lint-checker",
   ],
   design: [
-    "sql-create-table-ddl-builder", "sql-ddl-to-mermaid-erd", "db-connection-string-builder-parser",
-    "redis-memory-ttl-estimator", "mongodb-query-aggregation-builder", "db-backup-restore-command-builder",
+    "sql-create-table-ddl-builder",
+    "sql-ddl-to-mermaid-erd",
+    "db-connection-string-builder-parser",
+    "redis-memory-ttl-estimator",
+    "mongodb-query-aggregation-builder",
+    "db-backup-restore-command-builder",
     "database-storage-size-estimator",
   ],
 };

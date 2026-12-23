@@ -35,9 +35,7 @@ export function TextareaField<T extends FieldValues = FieldValues>({
             placeholder={resolvedPlaceholder}
             disabled={disabled}
             rows={rows}
-            className={`transition-colors resize-none ${
-              error ? "border-red-500 focus:border-red-500" : ""
-            }`}
+            className={`resize-none transition-colors ${error ? "border-red-500 focus:border-red-500" : ""}`}
           />
         )}
       />

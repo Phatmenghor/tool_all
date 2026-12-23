@@ -4,20 +4,23 @@
 export type AudioGroup = "convert" | "edit" | "analyze";
 
 export const AUDIO_GROUPS: Record<AudioGroup, readonly string[]> = {
-  convert: [
-    "audio-format-converter", "audio-compressor-size-reducer", "audio-channel-mono-stereo-converter",
-    "audio-ringtone-maker",
-  ],
+  convert: ["audio-format-converter", "audio-compressor-size-reducer", "audio-channel-mono-stereo-converter", "audio-ringtone-maker"],
   edit: [
-    "audio-trimmer-cutter", "audio-merger-joiner", "audio-volume-normalizer-booster",
-    "audio-speed-pitch-changer", "audio-reverse-loop-maker", "audio-silence-trimmer-splitter",
-    "audio-fade-in-out-editor", "audio-noise-reduction-highpass-filter", "audio-bass-treble-equalizer",
-    "audio-stereo-panner-balance", "audio-vocal-karaoke-reducer", "audio-split-into-equal-segments",
+    "audio-trimmer-cutter",
+    "audio-merger-joiner",
+    "audio-volume-normalizer-booster",
+    "audio-speed-pitch-changer",
+    "audio-reverse-loop-maker",
+    "audio-silence-trimmer-splitter",
+    "audio-fade-in-out-editor",
+    "audio-noise-reduction-highpass-filter",
+    "audio-bass-treble-equalizer",
+    "audio-stereo-panner-balance",
+    "audio-vocal-karaoke-reducer",
+    "audio-split-into-equal-segments",
     "audio-mix-voiceover-background",
   ],
-  analyze: [
-    "audio-waveform-spectrogram-image-generator", "audio-metadata-tag-editor", "audio-inspector-ffprobe",
-  ],
+  analyze: ["audio-waveform-spectrogram-image-generator", "audio-metadata-tag-editor", "audio-inspector-ffprobe"],
 };
 
 const GROUP_BY_SLUG = new Map<string, AudioGroup>(

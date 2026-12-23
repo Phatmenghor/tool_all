@@ -75,15 +75,20 @@ export async function encodePng(spec: PngSpec): Promise<Uint8Array> {
   for (let y = 0; y < height; y++) raw.set(data.subarray(y * rowBytes, (y + 1) * rowBytes), y * (rowBytes + 1) + 1);
   const ihdr = new Uint8Array(13);
   const dv = new DataView(ihdr.buffer);
-  dv.setUint32(0, width); dv.setUint32(4, height);
-  ihdr[8] = bitDepth; ihdr[9] = colorType;
+  dv.setUint32(0, width);
+  dv.setUint32(4, height);
+  ihdr[8] = bitDepth;
+  ihdr[9] = colorType;
   const parts = [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr)];
   if (colorType === 3 && palette) parts.push(chunk("PLTE", palette));
   parts.push(chunk("IDAT", deflate(raw, { level: 6 })), chunk("IEND", new Uint8Array(0)));
   const total = parts.reduce((n, p) => n + p.length, 0);
   const out = new Uint8Array(total);
   let off = 0;
-  for (const p of parts) { out.set(p, off); off += p.length; }
+  for (const p of parts) {
+    out.set(p, off);
+    off += p.length;
+  }
   return out;
 }
 
@@ -122,7 +127,13 @@ function filtersOf(PL: PdfLib, dict: Obj): string[] {
 
 const numOf = (PL: PdfLib, o: Obj, fallback: number) => (o instanceof PL.PDFNumber ? o.asNumber() : fallback);
 
-interface ColorInfo { kind: "gray" | "rgb" | "cmyk" | "indexed"; n: number; base?: ColorInfo; hival?: number; lookup?: Uint8Array }
+interface ColorInfo {
+  kind: "gray" | "rgb" | "cmyk" | "indexed";
+  n: number;
+  base?: ColorInfo;
+  hival?: number;
+  lookup?: Uint8Array;
+}
 
 function colorInfo(PL: PdfLib, dict: Obj, cs: Obj, depth = 0): ColorInfo | null {
   const ctx = dict.context;
@@ -214,12 +225,33 @@ async function imageStreamToPng(PL: PdfLib, stream: Obj): Promise<{ png: Uint8Ar
     const pal = new Uint8Array(count * 3);
     for (let i = 0; i < count; i++) {
       const L = cs!.lookup!;
-      if (base.kind === "rgb") { pal[i * 3] = L[i * 3] ?? 0; pal[i * 3 + 1] = L[i * 3 + 1] ?? 0; pal[i * 3 + 2] = L[i * 3 + 2] ?? 0; }
-      else if (base.kind === "gray") { const g = L[i] ?? 0; pal[i * 3] = pal[i * 3 + 1] = pal[i * 3 + 2] = g; }
-      else { const [r, g, b] = cmykToRgb(L[i * 4] ?? 0, L[i * 4 + 1] ?? 0, L[i * 4 + 2] ?? 0, L[i * 4 + 3] ?? 0); pal[i * 3] = r; pal[i * 3 + 1] = g; pal[i * 3 + 2] = b; }
+      if (base.kind === "rgb") {
+        pal[i * 3] = L[i * 3] ?? 0;
+        pal[i * 3 + 1] = L[i * 3 + 1] ?? 0;
+        pal[i * 3 + 2] = L[i * 3 + 2] ?? 0;
+      } else if (base.kind === "gray") {
+        const g = L[i] ?? 0;
+        pal[i * 3] = pal[i * 3 + 1] = pal[i * 3 + 2] = g;
+      } else {
+        const [r, g, b] = cmykToRgb(L[i * 4] ?? 0, L[i * 4 + 1] ?? 0, L[i * 4 + 2] ?? 0, L[i * 4 + 3] ?? 0);
+        pal[i * 3] = r;
+        pal[i * 3 + 1] = g;
+        pal[i * 3 + 2] = b;
+      }
     }
     const rowBytes = Math.ceil((width * bpc) / 8);
-    return { png: await encodePng({ width, height, colorType: 3, bitDepth: bpc as 1 | 2 | 4 | 8, data: data.slice(0, rowBytes * height), palette: pal }), width, height };
+    return {
+      png: await encodePng({
+        width,
+        height,
+        colorType: 3,
+        bitDepth: bpc as 1 | 2 | 4 | 8,
+        data: data.slice(0, rowBytes * height),
+        palette: pal,
+      }),
+      width,
+      height,
+    };
   }
 
   // everything else (CMYK, or any 8-bit space with alpha): expand to 8-bit RGB(A)
@@ -229,14 +261,23 @@ async function imageStreamToPng(PL: PdfLib, stream: Obj): Promise<{ png: Uint8Ar
   const out = new Uint8Array(px * (hasA ? 4 : 3));
   const get = (i: number): [number, number, number] => {
     switch (cs!.kind) {
-      case "gray": { const g = data[i] ?? 0; return [g, g, g]; }
-      case "rgb": return [data[i * 3] ?? 0, data[i * 3 + 1] ?? 0, data[i * 3 + 2] ?? 0];
-      case "cmyk": return cmykToRgb(data[i * 4] ?? 0, data[i * 4 + 1] ?? 0, data[i * 4 + 2] ?? 0, data[i * 4 + 3] ?? 0);
+      case "gray": {
+        const g = data[i] ?? 0;
+        return [g, g, g];
+      }
+      case "rgb":
+        return [data[i * 3] ?? 0, data[i * 3 + 1] ?? 0, data[i * 3 + 2] ?? 0];
+      case "cmyk":
+        return cmykToRgb(data[i * 4] ?? 0, data[i * 4 + 1] ?? 0, data[i * 4 + 2] ?? 0, data[i * 4 + 3] ?? 0);
       default: {
-        const idx = Math.min(data[i] ?? 0, (cs!.hival ?? 255));
-        const b = cs!.base!, L = cs!.lookup!;
+        const idx = Math.min(data[i] ?? 0, cs!.hival ?? 255);
+        const b = cs!.base!,
+          L = cs!.lookup!;
         if (b.kind === "rgb") return [L[idx * 3] ?? 0, L[idx * 3 + 1] ?? 0, L[idx * 3 + 2] ?? 0];
-        if (b.kind === "gray") { const g = L[idx] ?? 0; return [g, g, g]; }
+        if (b.kind === "gray") {
+          const g = L[idx] ?? 0;
+          return [g, g, g];
+        }
         return cmykToRgb(L[idx * 4] ?? 0, L[idx * 4 + 1] ?? 0, L[idx * 4 + 2] ?? 0, L[idx * 4 + 3] ?? 0);
       }
     }
@@ -244,7 +285,9 @@ async function imageStreamToPng(PL: PdfLib, stream: Obj): Promise<{ png: Uint8Ar
   const step = hasA ? 4 : 3;
   for (let i = 0; i < px; i++) {
     const [r, g, b] = get(i);
-    out[i * step] = r; out[i * step + 1] = g; out[i * step + 2] = b;
+    out[i * step] = r;
+    out[i * step + 1] = g;
+    out[i * step + 2] = b;
     if (hasA) out[i * 4 + 3] = alpha![i];
   }
   return { png: await encodePng({ width, height, colorType: hasA ? 6 : 2, bitDepth: 8, data: out }), width, height };
@@ -252,7 +295,10 @@ async function imageStreamToPng(PL: PdfLib, stream: Obj): Promise<{ png: Uint8Ar
 
 // ───────────────────────── main ─────────────────────────
 
-export async function extractImagesFromPdf(file: Blob & { name?: string }, options: ExtractImagesOptions = {}): Promise<ExtractImagesResult> {
+export async function extractImagesFromPdf(
+  file: Blob & { name?: string },
+  options: ExtractImagesOptions = {},
+): Promise<ExtractImagesResult> {
   const PL = await import("@cantoo/pdf-lib");
   const bytes = await readBytes(file);
   let doc: Awaited<ReturnType<typeof PL.PDFDocument.load>>;
@@ -280,20 +326,50 @@ export async function extractImagesFromPdf(file: Blob & { name?: string }, optio
     const idx = ++counter.n;
     const stem = `${base}_p${pageNumber}_${idx}`;
     if (last === "DCTDecode" && filters.length === 1) {
-      images.push({ filename: `${stem}.jpg`, blob: new Blob([stream.getContents()], { type: "image/jpeg" }), pageNumber, width: w, height: h, format: "jpg" });
+      images.push({
+        filename: `${stem}.jpg`,
+        blob: new Blob([stream.getContents()], { type: "image/jpeg" }),
+        pageNumber,
+        width: w,
+        height: h,
+        format: "jpg",
+      });
       return;
     }
     if (last === "JPXDecode" && filters.length === 1) {
-      images.push({ filename: `${stem}.jp2`, blob: new Blob([stream.getContents()], { type: "image/jp2" }), pageNumber, width: w, height: h, format: "jp2" });
+      images.push({
+        filename: `${stem}.jp2`,
+        blob: new Blob([stream.getContents()], { type: "image/jp2" }),
+        pageNumber,
+        width: w,
+        height: h,
+        format: "jp2",
+      });
       return;
     }
-    if (last === "CCITTFaxDecode" || last === "JBIG2Decode" || last === "JPXDecode" || last === "DCTDecode") { skipped++; counter.n--; return; }
+    if (last === "CCITTFaxDecode" || last === "JBIG2Decode" || last === "JPXDecode" || last === "DCTDecode") {
+      skipped++;
+      counter.n--;
+      return;
+    }
     try {
       const r = await imageStreamToPng(PL, stream);
-      if (!r) { skipped++; counter.n--; return; }
-      images.push({ filename: `${stem}.png`, blob: new Blob([r.png as BlobPart], { type: "image/png" }), pageNumber, width: r.width, height: r.height, format: "png" });
+      if (!r) {
+        skipped++;
+        counter.n--;
+        return;
+      }
+      images.push({
+        filename: `${stem}.png`,
+        blob: new Blob([r.png as BlobPart], { type: "image/png" }),
+        pageNumber,
+        width: r.width,
+        height: r.height,
+        format: "png",
+      });
     } catch {
-      skipped++; counter.n--;
+      skipped++;
+      counter.n--;
     }
   };
 
@@ -309,7 +385,8 @@ export async function extractImagesFromPdf(file: Blob & { name?: string }, optio
       if (!(obj instanceof PL.PDFRawStream)) continue;
       const sub = obj.dict.lookup(PL.PDFName.of("Subtype"));
       if (sub === PL.PDFName.of("Image")) await handleImage(obj, pageNumber, counter);
-      else if (sub === PL.PDFName.of("Form")) await walkResources(ctx.lookup(obj.dict.get(PL.PDFName.of("Resources"))), pageNumber, counter, depth + 1);
+      else if (sub === PL.PDFName.of("Form"))
+        await walkResources(ctx.lookup(obj.dict.get(PL.PDFName.of("Resources"))), pageNumber, counter, depth + 1);
     }
   };
 

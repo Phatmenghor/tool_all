@@ -26,14 +26,44 @@ function Section({ title, children, testId }: { title: string; children: React.R
   );
 }
 
-function Slider({ label, value, min, max, step, onChange, display, disabled, testId }: { label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; display: string; disabled?: boolean; testId?: string }) {
+function Slider({
+  label,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  display,
+  disabled,
+  testId,
+}: {
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (v: number) => void;
+  display: string;
+  disabled?: boolean;
+  testId?: string;
+}) {
   return (
     <label className="block space-y-1">
       <span className="flex items-center justify-between text-xs">
         <span className="text-foreground/80">{label}</span>
         <span className="font-medium tabular-nums text-foreground">{display}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} className="h-1.5 w-full accent-violet-500" data-testid={testId} />
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className="h-1.5 w-full accent-violet-500"
+        data-testid={testId}
+      />
     </label>
   );
 }
@@ -69,32 +99,127 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
         <div className="space-y-2">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("speed")}>
             {chips.map((c) => (
-              <button key={c} type="button" disabled={disabled} onClick={() => set({ speed: c })} aria-pressed={speed === c} className={cn("rounded-full border px-2.5 py-1 text-xs tabular-nums transition", speed === c ? "border-violet-500 bg-violet-500/15 font-semibold text-foreground" : "border-border/70 text-muted-foreground hover:text-foreground")} data-testid={`speed-chip-${c}`}>
+              <button
+                key={c}
+                type="button"
+                disabled={disabled}
+                onClick={() => set({ speed: c })}
+                aria-pressed={speed === c}
+                className={cn(
+                  "rounded-full border px-2.5 py-1 text-xs tabular-nums transition",
+                  speed === c
+                    ? "border-violet-500 bg-violet-500/15 font-semibold text-foreground"
+                    : "border-border/70 text-muted-foreground hover:text-foreground",
+                )}
+                data-testid={`speed-chip-${c}`}
+              >
                 {c}x
               </button>
             ))}
           </div>
-          <Slider label={t("speed")} value={speed} min={speedRange[0]} max={speedRange[1]} step={0.05} onChange={(v) => set({ speed: Math.round(v * 100) / 100 })} display={`${speed}x`} disabled={disabled} testId="speed-slider" />
+          <Slider
+            label={t("speed")}
+            value={speed}
+            min={speedRange[0]}
+            max={speedRange[1]}
+            step={0.05}
+            onChange={(v) => set({ speed: Math.round(v * 100) / 100 })}
+            display={`${speed}x`}
+            disabled={disabled}
+            testId="speed-slider"
+          />
         </div>
       )}
       {quick.includes("gain") && (
         <div className="space-y-1">
-          <Slider label={t("gain")} value={gain} min={-20} max={20} step={0.5} onChange={(v) => set({ gain_db: v })} display={`${gain > 0 ? "+" : ""}${gain} dB`} disabled={disabled || loud} testId="gain-slider" />
+          <Slider
+            label={t("gain")}
+            value={gain}
+            min={-20}
+            max={20}
+            step={0.5}
+            onChange={(v) => set({ gain_db: v })}
+            display={`${gain > 0 ? "+" : ""}${gain} dB`}
+            disabled={disabled || loud}
+            testId="gain-slider"
+          />
           {loud && <p className="text-[11px] text-muted-foreground">{t("gainOff")}</p>}
         </div>
       )}
       {quick.includes("rotate") && (
         <div className="grid grid-cols-2 gap-2" role="group">
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled} leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={() => set({ rotate: rotateStep(values.rotate, -1) })} data-testid="rotate-left">{t("rotateLeft")}</AppButton>
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled} leftIcon={<RotateCw className="h-3.5 w-3.5" />} onClick={() => set({ rotate: rotateStep(values.rotate, 1) })} data-testid="rotate-right">{t("rotateRight")}</AppButton>
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled} leftIcon={<FlipHorizontal2 className="h-3.5 w-3.5" />} onClick={() => set({ flip: flipToggle(values.flip, "h") })} aria-pressed={["h", "both"].includes(String(values.flip))} data-testid="flip-h">{t("flipH")}</AppButton>
-          <AppButton type="button" size="sm" variant="outline" disabled={disabled} leftIcon={<FlipVertical2 className="h-3.5 w-3.5" />} onClick={() => set({ flip: flipToggle(values.flip, "v") })} aria-pressed={["v", "both"].includes(String(values.flip))} data-testid="flip-v">{t("flipV")}</AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+            onClick={() => set({ rotate: rotateStep(values.rotate, -1) })}
+            data-testid="rotate-left"
+          >
+            {t("rotateLeft")}
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            leftIcon={<RotateCw className="h-3.5 w-3.5" />}
+            onClick={() => set({ rotate: rotateStep(values.rotate, 1) })}
+            data-testid="rotate-right"
+          >
+            {t("rotateRight")}
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            leftIcon={<FlipHorizontal2 className="h-3.5 w-3.5" />}
+            onClick={() => set({ flip: flipToggle(values.flip, "h") })}
+            aria-pressed={["h", "both"].includes(String(values.flip))}
+            data-testid="flip-h"
+          >
+            {t("flipH")}
+          </AppButton>
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            leftIcon={<FlipVertical2 className="h-3.5 w-3.5" />}
+            onClick={() => set({ flip: flipToggle(values.flip, "v") })}
+            aria-pressed={["v", "both"].includes(String(values.flip))}
+            data-testid="flip-v"
+          >
+            {t("flipV")}
+          </AppButton>
         </div>
       )}
       {showFades && (
         <div className="space-y-2">
-          <Slider label={t("fadeIn")} value={Math.min(fade.inSec, fadeMax)} min={0} max={fadeMax || 0.1} step={0.1} onChange={(v) => set({ fade_in: Math.round(v * 10) / 10, fade_out: Math.min(fade.outSec, Math.max(0, keepLength - v)) })} display={`${fade.inSec.toFixed(1)} s`} disabled={disabled || !keepLength} testId="fade-in-slider" />
-          <Slider label={t("fadeOut")} value={Math.min(fade.outSec, fadeMax)} min={0} max={fadeMax || 0.1} step={0.1} onChange={(v) => set({ fade_out: Math.round(v * 10) / 10, fade_in: Math.min(fade.inSec, Math.max(0, keepLength - v)) })} display={`${fade.outSec.toFixed(1)} s`} disabled={disabled || !keepLength} testId="fade-out-slider" />
+          <Slider
+            label={t("fadeIn")}
+            value={Math.min(fade.inSec, fadeMax)}
+            min={0}
+            max={fadeMax || 0.1}
+            step={0.1}
+            onChange={(v) => set({ fade_in: Math.round(v * 10) / 10, fade_out: Math.min(fade.outSec, Math.max(0, keepLength - v)) })}
+            display={`${fade.inSec.toFixed(1)} s`}
+            disabled={disabled || !keepLength}
+            testId="fade-in-slider"
+          />
+          <Slider
+            label={t("fadeOut")}
+            value={Math.min(fade.outSec, fadeMax)}
+            min={0}
+            max={fadeMax || 0.1}
+            step={0.1}
+            onChange={(v) => set({ fade_out: Math.round(v * 10) / 10, fade_in: Math.min(fade.inSec, Math.max(0, keepLength - v)) })}
+            display={`${fade.outSec.toFixed(1)} s`}
+            disabled={disabled || !keepLength}
+            testId="fade-out-slider"
+          />
         </div>
       )}
       <p className="text-[11px] text-muted-foreground">{t("previewNote")}</p>
@@ -112,7 +237,15 @@ function flipToggle(current: unknown, axis: "h" | "v"): string {
 }
 
 /** The tool's own option form, in one narrow column. */
-export function OptionsPanel({ props, values, onChange }: { props: LayoutProps; values: OptionValues; onChange: (v: OptionValues) => void }) {
+export function OptionsPanel({
+  props,
+  values,
+  onChange,
+}: {
+  props: LayoutProps;
+  values: OptionValues;
+  onChange: (v: OptionValues) => void;
+}) {
   const { t } = useOptionalI18n();
   const { detail, runner, session } = props;
   const fields = useMemo(() => detail.definition.options ?? [], [detail.definition.options]);
@@ -133,7 +266,15 @@ export function OptionsPanel({ props, values, onChange }: { props: LayoutProps; 
 function ResetButton({ onReset, count }: { onReset: () => void; count: number }) {
   const { t } = useOptionalI18n();
   return (
-    <AppButton type="button" variant="ghost" size="sm" leftIcon={<RotateCcw className="h-3.5 w-3.5" />} onClick={onReset} disabled={count === 0} data-testid="options-reset">
+    <AppButton
+      type="button"
+      variant="ghost"
+      size="sm"
+      leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+      onClick={onReset}
+      disabled={count === 0}
+      data-testid="options-reset"
+    >
       {t("studio.reset")}
     </AppButton>
   );
@@ -145,20 +286,44 @@ export function RunArea({ props, runLabelCount }: { props: LayoutProps; runLabel
   const { runner } = props;
   return (
     <div className="shrink-0 space-y-2 border-t border-border/70 bg-background p-3" data-testid="run-area">
-      {runner.running && <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />}
+      {runner.running && (
+        <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />
+      )}
       {runner.error && !runner.running && (
-        <div className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive" role="alert" data-testid="run-error">
+        <div
+          className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive"
+          role="alert"
+          data-testid="run-error"
+        >
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
           <span className="min-w-0 break-words">{runner.error}</span>
         </div>
       )}
-      {!runner.running && runner.reason && <p className="text-xs text-muted-foreground" data-testid="submit-hint">{runner.reason}</p>}
+      {!runner.running && runner.reason && (
+        <p className="text-xs text-muted-foreground" data-testid="submit-hint">
+          {runner.reason}
+        </p>
+      )}
       {runner.running ? (
-        <AppButton type="button" variant="outline" className="w-full" leftIcon={<X className="h-4 w-4" />} onClick={runner.cancel} data-testid="workspace-cancel">
+        <AppButton
+          type="button"
+          variant="outline"
+          className="w-full"
+          leftIcon={<X className="h-4 w-4" />}
+          onClick={runner.cancel}
+          data-testid="workspace-cancel"
+        >
           {t("studio.cancel")}
         </AppButton>
       ) : (
-        <AppButton type="button" className="w-full" disabled={Boolean(runner.reason) || runner.tooLong} leftIcon={<Sparkles className="h-4 w-4" />} onClick={runner.run} data-testid="workspace-run">
+        <AppButton
+          type="button"
+          className="w-full"
+          disabled={Boolean(runner.reason) || runner.tooLong}
+          leftIcon={<Sparkles className="h-4 w-4" />}
+          onClick={runner.run}
+          data-testid="workspace-run"
+        >
           {runLabelCount > 1 ? `${t("workspace.run")} (${runLabelCount})` : t("workspace.run")}
         </AppButton>
       )}

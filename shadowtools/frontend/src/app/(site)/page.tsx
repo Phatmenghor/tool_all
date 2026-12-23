@@ -1,18 +1,7 @@
 /** Page for the home route. */
 import type { Metadata } from "next";
 import { Globe, Lock, ShieldCheck, Zap } from "lucide-react";
-import {
-  AdSlot,
-  AppButton,
-  AppIcon,
-  AppImage,
-  AppLink,
-  FadeIn,
-  PageSection,
-  SearchBox,
-  Tilt3D,
-  ToolGrid,
-} from "@/components/custom";
+import { AdSlot, AppButton, AppIcon, AppImage, AppLink, FadeIn, PageSection, SearchBox, Tilt3D, ToolGrid } from "@/components/custom";
 import { JsonLd } from "@/components/site/json-ld";
 import { PopularTools, TrendingTools } from "@/components/site/popular-tools";
 import { ROUTES } from "@/constants";
@@ -54,14 +43,9 @@ export default async function HomePage() {
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="space-y-5 lg:col-span-7">
               <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-primary)]">
-                {t("hero.titlePrefix")}{" "}
-                <span className="text-[var(--brand-accent)]">
-                  {t("hero.titleHighlight")}
-                </span>
+                {t("hero.titlePrefix")} <span className="text-[var(--brand-accent)]">{t("hero.titleHighlight")}</span>
               </h1>
-              <p className="max-w-[62ch] text-[1.0625rem] font-normal leading-[1.7] text-[var(--text-secondary)]">
-                {t("hero.subtitle")}
-              </p>
+              <p className="max-w-[62ch] text-[1.0625rem] font-normal leading-[1.7] text-[var(--text-secondary)]">{t("hero.subtitle")}</p>
               <div className="max-w-xl">
                 <SearchBox size="lg" placeholder={t("hero.searchPlaceholder")} />
               </div>
@@ -107,14 +91,22 @@ export default async function HomePage() {
 
       {/* Every tool */}
       <FadeIn delay={0.05}>
-        <PageSection title={t("home.allTools")} description={`${all.length} tools`} href={ROUTES.PUBLIC.TOOLS} linkLabel={t("common.viewAll")}>
+        <PageSection
+          title={t("home.allTools")}
+          description={`${all.length} tools`}
+          href={ROUTES.PUBLIC.TOOLS}
+          linkLabel={t("common.viewAll")}
+        >
           <ToolGrid tools={all} />
         </PageSection>
       </FadeIn>
 
       {/* Private & Reliable Strip */}
       <FadeIn delay={0.05}>
-        <section className="rounded-2xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-6" aria-label={t("home.whyTitle")}>
+        <section
+          className="rounded-2xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] p-5 shadow-sm sm:p-6"
+          aria-label={t("home.whyTitle")}
+        >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-[1.25rem] font-bold leading-[1.45] tracking-tight text-[var(--text-primary)]">{t("home.whyTitle")}</h2>
             <AppButton asChild variant="outline" className="rounded-full">

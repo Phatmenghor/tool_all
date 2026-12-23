@@ -12,20 +12,23 @@ export function usePublicCatalogs() {
   const [loading, setLoading] = useState(true);
   const request = useRef(0);
 
-  const search = useCallback(async (query = "") => {
-    const id = ++request.current;
-    setLoading(true);
-    try {
-      const res = await axiosClient.get<{ data: CatalogSummary[] }>("/api/v1/public/catalogs", {
-        params: query ? { search: query, lang: locale } : { lang: locale },
-      });
-      if (id === request.current) setCatalogs(res.data.data ?? []);
-    } catch {
-      if (id === request.current) setCatalogs([]);
-    } finally {
-      if (id === request.current) setLoading(false);
-    }
-  }, [locale]);
+  const search = useCallback(
+    async (query = "") => {
+      const id = ++request.current;
+      setLoading(true);
+      try {
+        const res = await axiosClient.get<{ data: CatalogSummary[] }>("/api/v1/public/catalogs", {
+          params: query ? { search: query, lang: locale } : { lang: locale },
+        });
+        if (id === request.current) setCatalogs(res.data.data ?? []);
+      } catch {
+        if (id === request.current) setCatalogs([]);
+      } finally {
+        if (id === request.current) setLoading(false);
+      }
+    },
+    [locale],
+  );
 
   useEffect(() => {
     search("");

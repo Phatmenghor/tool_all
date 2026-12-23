@@ -1,15 +1,18 @@
 /* Raster & Vector Image Conversion tools (kept subset: jpg/png/webp pairs, svg-to-png, ico-converter). */
 import { resizeBilinear } from "../shared/img-canvas";
-import { RASTER_EXT, decodeImageEx, encodeIco, encodeImageEx, hexRgba, rasterizeSvg, runImageBatch, stemName, type ImgHandler } from "./common";
+import {
+  RASTER_EXT,
+  decodeImageEx,
+  encodeIco,
+  encodeImageEx,
+  hexRgba,
+  rasterizeSvg,
+  runImageBatch,
+  stemName,
+  type ImgHandler,
+} from "./common";
 
-function convertRaster(
-  files: File[],
-  allowed: string[],
-  label: string,
-  targetFmt: string,
-  p: Record<string, unknown>,
-  multiFrame = false,
-) {
+function convertRaster(files: File[], allowed: string[], label: string, targetFmt: string, p: Record<string, unknown>, multiFrame = false) {
   const q = Number(p.quality ?? 85);
   const encQ = targetFmt === "webp" && Boolean(p.lossless) ? 100 : q;
   const bg = hexRgba(p.background, [255, 255, 255, 255]);
@@ -55,17 +58,21 @@ export const CONVERT_HANDLERS: Record<string, ImgHandler> = {
   },
 
   "ico-converter": (p, files) => {
-    const preset = String(p.sizes ?? "web").trim().toLowerCase();
+    const preset = String(p.sizes ?? "web")
+      .trim()
+      .toLowerCase();
     const ICO_PRESETS: Record<string, number[]> = {
       web: [16, 32, 48, 64, 128, 256],
       classic: [16, 32, 48],
       small: [16, 32],
       large: [64, 128, 256],
     };
-    const sizes = ICO_PRESETS[preset] ?? preset
-      .split(",")
-      .map((s) => Math.max(16, Math.min(256, parseInt(s.trim(), 10) || 32)))
-      .filter((v, i, a) => a.indexOf(v) === i);
+    const sizes =
+      ICO_PRESETS[preset] ??
+      preset
+        .split(",")
+        .map((s) => Math.max(16, Math.min(256, parseInt(s.trim(), 10) || 32)))
+        .filter((v, i, a) => a.indexOf(v) === i);
     return runImageBatch(
       files,
       20,

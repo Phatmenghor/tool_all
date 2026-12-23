@@ -5,17 +5,30 @@ export type GeoGroup = "convert" | "measure" | "analyze";
 
 export const GEO_GROUPS: Record<GeoGroup, readonly string[]> = {
   convert: [
-    "coordinate-format-converter", "gpx-kml-geojson-converter", "geojson-validator-simplifier",
-    "batch-coordinate-parser-cleaner", "geohash-encoder-decoder", "dms-batch-coordinate-validator",
+    "coordinate-format-converter",
+    "gpx-kml-geojson-converter",
+    "geojson-validator-simplifier",
+    "batch-coordinate-parser-cleaner",
+    "geohash-encoder-decoder",
+    "dms-batch-coordinate-validator",
   ],
   measure: [
-    "geodesic-distance-bearing-calculator", "gps-polygon-area-perimeter-calculator", "geographic-midpoint-bounding-box",
-    "destination-point-bearing-calculator", "great-circle-flight-path-points", "antipode-point-calculator",
-    "map-scale-ground-distance-calculator", "elevation-slope-grade-calculator", "nautical-knots-distance-eta-calculator",
+    "geodesic-distance-bearing-calculator",
+    "gps-polygon-area-perimeter-calculator",
+    "geographic-midpoint-bounding-box",
+    "destination-point-bearing-calculator",
+    "great-circle-flight-path-points",
+    "antipode-point-calculator",
+    "map-scale-ground-distance-calculator",
+    "elevation-slope-grade-calculator",
+    "nautical-knots-distance-eta-calculator",
   ],
   analyze: [
-    "gpx-track-stats-analyzer", "magnetic-sun-azimuth-solar-noon-helper", "country-capital-timezone-lookup",
-    "sunrise-sunset-golden-hour-calculator", "geojson-bounding-box-centroid-extractor",
+    "gpx-track-stats-analyzer",
+    "magnetic-sun-azimuth-solar-noon-helper",
+    "country-capital-timezone-lookup",
+    "sunrise-sunset-golden-hour-calculator",
+    "geojson-bounding-box-centroid-extractor",
   ],
 };
 

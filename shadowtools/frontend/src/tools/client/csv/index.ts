@@ -43,11 +43,18 @@ const ND_EXT = [".ndjson", ".jsonl", ".json", ".txt"];
 const AGG_FUNCS = ["count", "sum", "avg", "min", "max", "median", "distinct", "first", "last"];
 
 function toHex(b: Uint8Array): string {
-  return Array.from(b).map((x) => x.toString(16).padStart(2, "0")).join("");
+  return Array.from(b)
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("");
 }
 
 function tokens(spec: unknown): Set<string> {
-  return new Set(String(spec ?? "").split(/[,\n]/).map((s) => s.trim().toLowerCase()).filter(Boolean));
+  return new Set(
+    String(spec ?? "")
+      .split(/[,\n]/)
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+  );
 }
 
 function uniqueFilename(name: string, used: Set<string>): string {
@@ -69,11 +76,20 @@ function escHtml(s: string): string {
 }
 
 function mdCell(v: string): string {
-  return v.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r/g, "").replace(/[`*_\[\]<>~]/g, (m) => `\\${m}`).replace(/\n/g, "<br>");
+  return v
+    .replace(/\\/g, "\\\\")
+    .replace(/\|/g, "\\|")
+    .replace(/\r/g, "")
+    .replace(/[`*_\[\]<>~]/g, (m) => `\\${m}`)
+    .replace(/\n/g, "<br>");
 }
 
 const QUOTE_STYLES: Record<string, [string, string]> = {
-  standard: ['"', '"'], postgres: ['"', '"'], sqlite: ['"', '"'], mysql: ["`", "`"], sqlserver: ["[", "]"],
+  standard: ['"', '"'],
+  postgres: ['"', '"'],
+  sqlite: ['"', '"'],
+  mysql: ["`", "`"],
+  sqlserver: ["[", "]"],
 };
 const SQL_TYPES: Record<string, Record<string, string>> = {
   postgres: { integer: "BIGINT", number: "DOUBLE PRECISION", date: "TIMESTAMP", text: "TEXT" },
@@ -86,7 +102,11 @@ const CTRL_RX = /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g;
 
 function sqlIdent(name: string, dialect: string): string {
   const [left, right] = QUOTE_STYLES[dialect];
-  const n = name.replace(CTRL_RX, "").replace(/[\n\r]/g, " ").trim() || "column";
+  const n =
+    name
+      .replace(CTRL_RX, "")
+      .replace(/[\n\r]/g, " ")
+      .trim() || "column";
   return `${left}${n.replaceAll(right, right + right)}${right}`;
 }
 
@@ -114,23 +134,78 @@ function readNdjson(text: string): unknown[] {
   return out;
 }
 
-const FIRST_EN = "James Mary Robert Patricia John Jennifer Michael Linda David Elizabeth William Barbara Richard Susan Joseph Jessica Thomas Sarah Daniel Karen Matthew Nancy Anthony Lisa Mark Betty Paul Emily Steven Anna".split(" ");
-const LAST_EN = "Smith Johnson Williams Brown Jones Garcia Miller Davis Martinez Lopez Wilson Anderson Taylor Thomas Moore Jackson Martin Lee Perez Thompson White Harris Clark Lewis Walker Hall Young King Wright Scott".split(" ");
-const FIRST_KH = "Sokha Sophea Dara Vannak Chantha Srey Rithy Bopha Sovann Kunthea Pisey Makara Vichea Sreyneang Channary Rotha Veasna Sothea Kosal Reaksmey Sreymom Vireak Sopheak Chenda Nary Piseth".split(" ");
+const FIRST_EN =
+  "James Mary Robert Patricia John Jennifer Michael Linda David Elizabeth William Barbara Richard Susan Joseph Jessica Thomas Sarah Daniel Karen Matthew Nancy Anthony Lisa Mark Betty Paul Emily Steven Anna".split(
+    " ",
+  );
+const LAST_EN =
+  "Smith Johnson Williams Brown Jones Garcia Miller Davis Martinez Lopez Wilson Anderson Taylor Thomas Moore Jackson Martin Lee Perez Thompson White Harris Clark Lewis Walker Hall Young King Wright Scott".split(
+    " ",
+  );
+const FIRST_KH =
+  "Sokha Sophea Dara Vannak Chantha Srey Rithy Bopha Sovann Kunthea Pisey Makara Vichea Sreyneang Channary Rotha Veasna Sothea Kosal Reaksmey Sreymom Vireak Sopheak Chenda Nary Piseth".split(
+    " ",
+  );
 const LAST_KH = "Chea Sok Kim Heng Meas Chan Ly Sao Keo Phan Seng Ouk Nhem Pich Lim Touch Yim Hun Mao Men".split(" ");
-const CITIES_EN = ["London", "New York", "Toronto", "Sydney", "Berlin", "Paris", "Tokyo", "Singapore", "Dubai", "Madrid", "Chicago", "Seattle"];
-const CITIES_KH = ["Phnom Penh", "Siem Reap", "Battambang", "Kampot", "Kep", "Sihanoukville", "Kampong Cham", "Kratie", "Pursat", "Takeo", "Kampong Thom", "Svay Rieng"];
-const COUNTRIES = ["Cambodia", "Thailand", "Vietnam", "Laos", "Singapore", "Japan", "Australia", "Canada", "Germany", "France", "Brazil", "India"];
-const WORDS = "river market bright signal garden window planet silver coffee rhythm anchor meadow lantern harbor canvas orbit pepper velvet quartz thunder ribbon summit marble breeze copper falcon island jungle kernel".split(" ");
+const CITIES_EN = [
+  "London",
+  "New York",
+  "Toronto",
+  "Sydney",
+  "Berlin",
+  "Paris",
+  "Tokyo",
+  "Singapore",
+  "Dubai",
+  "Madrid",
+  "Chicago",
+  "Seattle",
+];
+const CITIES_KH = [
+  "Phnom Penh",
+  "Siem Reap",
+  "Battambang",
+  "Kampot",
+  "Kep",
+  "Sihanoukville",
+  "Kampong Cham",
+  "Kratie",
+  "Pursat",
+  "Takeo",
+  "Kampong Thom",
+  "Svay Rieng",
+];
+const COUNTRIES = [
+  "Cambodia",
+  "Thailand",
+  "Vietnam",
+  "Laos",
+  "Singapore",
+  "Japan",
+  "Australia",
+  "Canada",
+  "Germany",
+  "France",
+  "Brazil",
+  "India",
+];
+const WORDS =
+  "river market bright signal garden window planet silver coffee rhythm anchor meadow lantern harbor canvas orbit pepper velvet quartz thunder ribbon summit marble breeze copper falcon island jungle kernel".split(
+    " ",
+  );
 const SUFFIX = ["Ltd", "Group", "Trading", "Holdings", "Partners", "Logistics", "Foods", "Systems"];
-const DEFAULT_COLUMNS = "id:sequence, firstName, lastName, email, phone, city, country, age:int(18-65), joined:date, active:bool, balance:decimal(0-5000)";
+const DEFAULT_COLUMNS =
+  "id:sequence, firstName, lastName, email, phone, city, country, age:int(18-65), joined:date, active:bool, balance:decimal(0-5000)";
 
 export const CSV_ENGINES = xkitEngine(catalog, {
   "clean-csv-data": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);
-    const trim = p.trim !== false, collapse = p.collapse !== false, invisible = p.removeInvisible !== false;
-    const dropRows = p.removeEmptyRows !== false, dropCols = Boolean(p.removeEmptyColumns);
+    const trim = p.trim !== false,
+      collapse = p.collapse !== false,
+      invisible = p.removeInvisible !== false;
+    const dropRows = p.removeEmptyRows !== false,
+      dropCols = Boolean(p.removeEmptyColumns);
     const nulls = tokens(p.nullTokens);
     let changed = 0;
     let rows = t.rows.map((r) =>
@@ -168,7 +243,9 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const t = loadTable(up[0], p);
     const resolved = resolveCols(p.columns, t.header, false, "columns");
     const cols = resolved.length ? resolved : t.header.map((_, i) => i);
-    const cs = Boolean(p.caseSensitive), trim = p.trimSpaces !== false, keepFirst = p.keep !== "last";
+    const cs = Boolean(p.caseSensitive),
+      trim = p.trimSpaces !== false,
+      keepFirst = p.keep !== "last";
     const key = (r: string[]) =>
       JSON.stringify(
         cols.map((i) => {
@@ -215,7 +292,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       const gaps = col.map((c, i) => (isMissing(c) ? i : -1)).filter((i) => i !== -1);
       if (!gaps.length) continue;
       if (method === "mean" || method === "median") {
-        const nums = col.filter((c) => !isMissing(c)).map(toNum).filter((n): n is number => n !== null);
+        const nums = col
+          .filter((c) => !isMissing(c))
+          .map(toNum)
+          .filter((n): n is number => n !== null);
         if (!nums.length) {
           skipped.push(t.header[ci]);
           continue;
@@ -233,7 +313,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         }
         const counts = new Map<string, number>();
         for (const v of present) counts.set(v, (counts.get(v) ?? 0) + 1);
-        let best = present[0], bestC = 0;
+        let best = present[0],
+          bestC = 0;
         for (const [k, v] of counts) {
           if (v > bestC) {
             best = k;
@@ -368,8 +449,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       const have = tagged.filter((x) => x[0] !== null);
       const gone = tagged.filter((x) => x[0] === null).map((x) => x[1]);
       have.sort((a, b) => {
-        const va = a[0]!, vb = b[0]!;
-        const cmp = typeof va === "number" && typeof vb === "number" ? va - vb : String(va) < String(vb) ? -1 : String(va) > String(vb) ? 1 : 0;
+        const va = a[0]!,
+          vb = b[0]!;
+        const cmp =
+          typeof va === "number" && typeof vb === "number" ? va - vb : String(va) < String(vb) ? -1 : String(va) > String(vb) ? 1 : 0;
         return desc ? -cmp : cmp;
       });
       rows = [...have.map((x) => x[1]), ...gone];
@@ -396,9 +479,13 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     }
     if (!order.length) throw xErr("EMPTY_TABLE", "That would remove every column.");
     const header = order.map((i) => t.header[i]);
-    for (const pair of String(p.rename ?? "").split(/[,\n]/).filter((x) => x.includes("=")).slice(0, 200)) {
+    for (const pair of String(p.rename ?? "")
+      .split(/[,\n]/)
+      .filter((x) => x.includes("="))
+      .slice(0, 200)) {
       const idx = pair.indexOf("=");
-      const oldN = pair.slice(0, idx).trim(), newN = pair.slice(idx + 1).trim();
+      const oldN = pair.slice(0, idx).trim(),
+        newN = pair.slice(idx + 1).trim();
       if (newN) header[colIndex(oldN, header)] = newN;
     }
     const rows = t.rows.map((r) => order.map((i) => r[i]));
@@ -435,14 +522,16 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       for (const r of t.rows) {
         const k = r[ci].trim() || "(empty)";
         if (!buckets.has(k)) {
-          if (buckets.size >= MAX_PARTS) throw xErr("TOO_MANY_PARTS", `That column has more than ${MAX_PARTS} different values, so it would make too many files.`);
+          if (buckets.size >= MAX_PARTS)
+            throw xErr("TOO_MANY_PARTS", `That column has more than ${MAX_PARTS} different values, so it would make too many files.`);
           buckets.set(k, []);
         }
         buckets.get(k)!.push(r);
       }
       groups = Array.from(buckets.entries());
     }
-    if (groups.length > MAX_PARTS) throw xErr("TOO_MANY_PARTS", `This would make ${groups.length} files. The most allowed is ${MAX_PARTS}. Use more rows per file.`);
+    if (groups.length > MAX_PARTS)
+      throw xErr("TOO_MANY_PARTS", `This would make ${groups.length} files. The most allowed is ${MAX_PARTS}. Use more rows per file.`);
     if (!groups.length) throw xErr("EMPTY_TABLE", "There are no data rows to split.");
     const ext = t.delim === "\t" ? ".tsv" : ".csv";
     const zip = new JSZip();
@@ -466,13 +555,23 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p, false);
     const rows = t.rows;
-    if (rows.length > 16384) throw xErr("TOO_MANY_COLUMNS", `Transposing would make ${commaNum(rows.length)} columns. A spreadsheet holds at most 16,384.`);
+    if (rows.length > 16384)
+      throw xErr("TOO_MANY_COLUMNS", `Transposing would make ${commaNum(rows.length)} columns. A spreadsheet holds at most 16,384.`);
     const ncols = rows[0]?.length ?? 0;
     const flipped = Array.from({ length: ncols }, (_, c) => rows.map((r) => r[c]));
-    return csvResult(t.name, Array.from({ length: rows.length }, (_, i) => `column_${i + 1}`), flipped, false, p, t.delim, "transposed", {
-      rowsBefore: rows.length,
-      columnsBefore: ncols,
-    });
+    return csvResult(
+      t.name,
+      Array.from({ length: rows.length }, (_, i) => `column_${i + 1}`),
+      flipped,
+      false,
+      p,
+      t.delim,
+      "transposed",
+      {
+        rowsBefore: rows.length,
+        columnsBefore: ncols,
+      },
+    );
   },
 
   "pivot-csv-table": async (p, files) => {
@@ -558,18 +657,24 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const rk = resolveCols(rkSpec, right.header, true, "key column(s) of file 2");
     if (lk.length !== rk.length) throw xErr("INVALID_OPTION", "Both files need the same number of key columns.");
     const kind = String(p.joinType ?? "inner");
-    const cs = p.caseSensitive !== false, trim = p.trimSpaces !== false;
+    const cs = p.caseSensitive !== false,
+      trim = p.trimSpaces !== false;
     const suffix = String(p.suffix ?? "_2") || "_2";
     const norm = (r: string[], cols: number[]) =>
-      JSON.stringify(cols.map((i) => {
-        const v = trim ? r[i].trim() : r[i];
-        return cs ? v : v.toLowerCase();
-      }));
+      JSON.stringify(
+        cols.map((i) => {
+          const v = trim ? r[i].trim() : r[i];
+          return cs ? v : v.toLowerCase();
+        }),
+      );
     const index = new Map<string, number[]>();
     right.rows.forEach((r, n) => {
       const k = norm(r, rk);
       let arr = index.get(k);
-      if (!arr) { arr = []; index.set(k, arr); }
+      if (!arr) {
+        arr = [];
+        index.set(k, arr);
+      }
       arr.push(n);
     });
     const rkSet = new Set(rk);
@@ -596,13 +701,19 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       } else if (kind === "left" || kind === "full") {
         out.push([...lrow, ...blankR]);
       }
-      if (out.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `The join would make more than ${commaNum(MAX_ROWS)} rows. Check that the key columns are really unique keys.`);
+      if (out.length > MAX_ROWS)
+        throw xErr(
+          "TOO_MANY_ROWS",
+          `The join would make more than ${commaNum(MAX_ROWS)} rows. Check that the key columns are really unique keys.`,
+        );
     }
     if (kind === "right" || kind === "full") {
       right.rows.forEach((rrow, n) => {
         if (used.has(n)) return;
         const row = [...blankL];
-        lk.forEach((a, idx) => { row[a] = rrow[rk[idx]]; });
+        lk.forEach((a, idx) => {
+          row[a] = rrow[rk[idx]];
+        });
         out.push([...row, ...rKeep.map((i) => rrow[i])]);
       });
     }
@@ -621,11 +732,18 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const by = resolveCols(p.groupBy, t.header, false, "group-by columns");
     const raw = String(p.aggregations ?? "count") || "count";
     const specs: Array<[number | null, string, string]> = [];
-    for (const item of raw.split(/[,\n;]/).map((s) => s.trim()).filter(Boolean).slice(0, 100)) {
+    for (const item of raw
+      .split(/[,\n;]/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 100)) {
       const m = /^(?:(.+?)\s*:\s*)?([A-Za-z]+)$/.exec(item);
       const fn = (m ? m[2] : "").toLowerCase();
       if (!m || !AGG_FUNCS.includes(fn)) {
-        throw xErr("INVALID_OPTION", `Could not read '${item.slice(0, 40)}'. Write it like Amount:sum or count. Functions: ${AGG_FUNCS.join(", ")}.`);
+        throw xErr(
+          "INVALID_OPTION",
+          `Could not read '${item.slice(0, 40)}'. Write it like Amount:sum or count. Functions: ${AGG_FUNCS.join(", ")}.`,
+        );
       }
       const col = m[1]?.trim();
       if (!col || col === "*") {
@@ -641,14 +759,18 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       const k = by.map((i) => r[i]);
       const ks = JSON.stringify(k);
       let g = groups.get(ks);
-      if (!g) { g = { key: k, rows: [] }; groups.set(ks, g); }
+      if (!g) {
+        g = { key: k, rows: [] };
+        groups.set(ks, g);
+      }
       g.rows.push(r);
     }
     const items = Array.from(groups.values());
     if (p.sortGroups !== false && by.length) {
       items.sort((a, b) => {
         for (let i = 0; i < a.key.length; i++) {
-          const sa = a.key[i].toLowerCase(), sb = b.key[i].toLowerCase();
+          const sa = a.key[i].toLowerCase(),
+            sb = b.key[i].toLowerCase();
           if (sa < sb) return -1;
           if (sa > sb) return 1;
         }
@@ -657,7 +779,14 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     }
     const out = items.map((g) => [
       ...g.key,
-      ...specs.map(([ci, fn]) => (ci === null ? String(g.rows.length) : aggregate(fn, g.rows.map((r) => r[ci])))),
+      ...specs.map(([ci, fn]) =>
+        ci === null
+          ? String(g.rows.length)
+          : aggregate(
+              fn,
+              g.rows.map((r) => r[ci]),
+            ),
+      ),
     ]);
     const header = uniqueHeaders([...by.map((i) => t.header[i]), ...specs.map((s) => s[2])]);
     return csvResult(t.name, header, out, true, p, t.delim, "grouped", { groups: out.length, rowsBefore: t.rows.length });
@@ -707,7 +836,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         if (nums.length > 1) desc.stdev = fmtNum(stdev(nums));
         prof.numbers = desc;
       } else if (kind === "date") {
-        const ds = filled.map(toDateMs).filter((d): d is number => d !== null).sort((a, b) => a - b);
+        const ds = filled
+          .map(toDateMs)
+          .filter((d): d is number => d !== null)
+          .sort((a, b) => a - b);
         const fmtIso = (ms: number) => new Date(ms).toISOString().replace("T", " ").slice(0, 19);
         prof.dates = { earliest: fmtIso(ds[0]), latest: fmtIso(ds[ds.length - 1]) };
       }
@@ -743,7 +875,11 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const d = DELIMS[dChoice] ?? detectDelimiter(text);
     const maxIssues = Math.floor(Number(p.maxIssues ?? 100));
     const expected = Math.floor(Number(p.expectedColumns ?? 0));
-    const required = String(p.requiredColumns ?? "").split(/[,\n]/).map((s) => s.trim()).filter(Boolean).slice(0, 200);
+    const required = String(p.requiredColumns ?? "")
+      .split(/[,\n]/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 200);
     const typeChecks: Record<string, (v: string) => boolean> = {
       integer: (v) => /^[+-]?\d+$/.test(v),
       number: (v) => toNum(v) !== null,
@@ -753,10 +889,18 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       text: () => true,
     };
     const typeRules: Record<string, string> = {};
-    for (const item of String(p.columnTypes ?? "").split(/[,\n]/).filter((s) => s.includes(":")).slice(0, 100)) {
+    for (const item of String(p.columnTypes ?? "")
+      .split(/[,\n]/)
+      .filter((s) => s.includes(":"))
+      .slice(0, 100)) {
       const idx = item.indexOf(":");
-      const col = item.slice(0, idx).trim(), kind = item.slice(idx + 1).trim().toLowerCase();
-      if (!(kind in typeChecks)) throw xErr("INVALID_OPTION", `Unknown type '${kind.slice(0, 20)}'. Use: ${Object.keys(typeChecks).join(", ")}.`);
+      const col = item.slice(0, idx).trim(),
+        kind = item
+          .slice(idx + 1)
+          .trim()
+          .toLowerCase();
+      if (!(kind in typeChecks))
+        throw xErr("INVALID_OPTION", `Unknown type '${kind.slice(0, 20)}'. Use: ${Object.keys(typeChecks).join(", ")}.`);
       typeRules[col] = kind;
     }
     const issues: Array<Record<string, unknown>> = [];
@@ -773,25 +917,36 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     }
     let header: string[] | null = null;
     const ruleCols = new Map<number, string>();
-    let rows = 0, padded = 0;
+    let rows = 0,
+      padded = 0;
     const seen = new Set<string>();
     parsed.forEach((row, idx) => {
       const line = idx + 1;
-      if (!row.length) { add(line, "blank_line", "Blank line."); return; }
+      if (!row.length) {
+        add(line, "blank_line", "Blank line.");
+        return;
+      }
       if (!header) {
         header = row;
         const names = header.map((h) => h.trim());
-        names.forEach((h, i) => { if (!h) add(line, "empty_header", `Column ${i + 1} has no name.`); });
+        names.forEach((h, i) => {
+          if (!h) add(line, "empty_header", `Column ${i + 1} has no name.`);
+        });
         const nc = new Map<string, number>();
         for (const h of names) if (h) nc.set(h.toLowerCase(), (nc.get(h.toLowerCase()) ?? 0) + 1);
         for (const [h, c] of nc) if (c > 1) add(line, "duplicate_header", `The column name '${h.slice(0, 40)}' appears ${c} times.`);
         const nameSet = new Set(names.map((h) => h.toLowerCase()));
-        for (const r of required) if (!nameSet.has(r.toLowerCase())) add(line, "missing_column", `Required column '${r.slice(0, 40)}' is missing.`);
+        for (const r of required)
+          if (!nameSet.has(r.toLowerCase())) add(line, "missing_column", `Required column '${r.slice(0, 40)}' is missing.`);
         for (const [col, kind] of Object.entries(typeRules)) {
-          try { ruleCols.set(colIndex(col, names), kind); }
-          catch { add(line, "missing_column", `Column '${col.slice(0, 40)}' (type rule) was not found.`); }
+          try {
+            ruleCols.set(colIndex(col, names), kind);
+          } catch {
+            add(line, "missing_column", `Column '${col.slice(0, 40)}' (type rule) was not found.`);
+          }
         }
-        if (expected && header.length !== expected) add(line, "column_count", `The header has ${header.length} columns but ${expected} were expected.`);
+        if (expected && header.length !== expected)
+          add(line, "column_count", `The header has ${header.length} columns but ${expected} were expected.`);
         return;
       }
       rows++;
@@ -799,7 +954,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       if (row.some((c) => c !== c.trim())) padded++;
       for (const [i, kind] of ruleCols) {
         const v = i < row.length ? row[i].trim() : "";
-        if (v && !typeChecks[kind](v)) add(line, "wrong_type", `'${v.slice(0, 30)}' in column '${header[i].trim().slice(0, 30)}' is not ${kind}.`);
+        if (v && !typeChecks[kind](v))
+          add(line, "wrong_type", `'${v.slice(0, 30)}' in column '${header[i].trim().slice(0, 30)}' is not ${kind}.`);
       }
       if (p.checkDuplicates) {
         const key = JSON.stringify(row);
@@ -811,13 +967,24 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const eol = text.slice(0, 100000).includes("\r\n") ? "CRLF" : text.slice(0, 100000).includes("\n") ? "LF" : "none";
     const dNames: Record<string, string> = { ",": "comma", ";": "semicolon", "\t": "tab", "|": "pipe" };
     const totalIssues = Object.values(counts).reduce((a, b) => a + b, 0);
-    const bom = (data[0] === 0xef && data[1] === 0xbb && data[2] === 0xbf) || (data[0] === 0xff && data[1] === 0xfe) || (data[0] === 0xfe && data[1] === 0xff);
+    const bom =
+      (data[0] === 0xef && data[1] === 0xbb && data[2] === 0xbf) ||
+      (data[0] === 0xff && data[1] === 0xfe) ||
+      (data[0] === 0xfe && data[1] === 0xff);
     const report = {
       file: asciiName(up[0].name),
       valid: totalIssues === 0,
       issueCount: totalIssues,
       issuesByType: counts,
-      summary: { rows, columns: (header as string[]).length, delimiter: dNames[d] ?? d, encoding: encName, byteOrderMark: bom, lineEndings: eol, rowsWithPaddingSpaces: padded },
+      summary: {
+        rows,
+        columns: (header as string[]).length,
+        delimiter: dNames[d] ?? d,
+        encoding: encName,
+        byteOrderMark: bom,
+        lineEndings: eol,
+        rowsWithPaddingSpaces: padded,
+      },
       issues,
       ...(totalIssues > issues.length ? { issuesShown: issues.length } : {}),
     };
@@ -831,8 +998,11 @@ export const CSV_ENGINES = xkitEngine(catalog, {
 
   "compare-csv-files": async (p, files) => {
     const up = await needInputs(files, 2, 2, CSV_EXT, "CSV file");
-    const a = loadTable(up[0], p), b = loadTable(up[1], p);
-    const cs = !p.ignoreCase, trim = p.trimSpaces !== false, cap = Math.floor(Number(p.maxExamples ?? 200));
+    const a = loadTable(up[0], p),
+      b = loadTable(up[1], p);
+    const cs = !p.ignoreCase,
+      trim = p.trimSpaces !== false,
+      cap = Math.floor(Number(p.maxExamples ?? 200));
     const seenA = new Set<number>();
     const common: Array<[number, number]> = [];
     a.header.forEach((h, i) => {
@@ -844,7 +1014,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       });
     });
     if (!common.length) throw xErr("NO_COMMON_COLUMNS", "The two files have no column names in common, so there is nothing to compare.");
-    const cA = new Set(common.map((x) => x[0])), cB = new Set(common.map((x) => x[1]));
+    const cA = new Set(common.map((x) => x[0])),
+      cB = new Set(common.map((x) => x[1]));
     const onlyA = a.header.filter((_, i) => !cA.has(i));
     const onlyB = b.header.filter((_, j) => !cB.has(j));
     const norm = (v: string) => {
@@ -855,8 +1026,13 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const rb = b.rows.map((r) => common.map(([, j]) => norm(r[j])));
     const names = common.map(([i]) => a.header[i]);
     const report: Record<string, unknown> = {
-      fileA: asciiName(a.name), fileB: asciiName(b.name), rowsA: a.rows.length, rowsB: b.rows.length,
-      columnsCompared: names, columnsOnlyInA: onlyA, columnsOnlyInB: onlyB,
+      fileA: asciiName(a.name),
+      fileB: asciiName(b.name),
+      rowsA: a.rows.length,
+      rowsB: b.rows.length,
+      columnsCompared: names,
+      columnsOnlyInA: onlyA,
+      columnsOnlyInB: onlyB,
     };
     const keySpec = String(p.key ?? "").trim();
     let meta: Record<string, unknown>;
@@ -878,25 +1054,44 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         }
         return [idx, dups] as const;
       };
-      const [ia, da] = index(ra), [ib, db] = index(rb);
-      const added = Array.from(ib.entries()).filter(([ks]) => !ia.has(ks)).map(([, v]) => v.k);
-      const removed = Array.from(ia.entries()).filter(([ks]) => !ib.has(ks)).map(([, v]) => v.k);
+      const [ia, da] = index(ra),
+        [ib, db] = index(rb);
+      const added = Array.from(ib.entries())
+        .filter(([ks]) => !ia.has(ks))
+        .map(([, v]) => v.k);
+      const removed = Array.from(ia.entries())
+        .filter(([ks]) => !ib.has(ks))
+        .map(([, v]) => v.k);
       const changed: unknown[] = [];
       let same = 0;
       for (const [ks, { k, r }] of ia) {
         const bEnt = ib.get(ks);
         if (!bEnt) continue;
-        const diff = names.map((nm, n) => (r[n] !== bEnt.r[n] ? { column: nm, from: r[n].slice(0, 100), to: bEnt.r[n].slice(0, 100) } : null)).filter(Boolean);
+        const diff = names
+          .map((nm, n) => (r[n] !== bEnt.r[n] ? { column: nm, from: r[n].slice(0, 100), to: bEnt.r[n].slice(0, 100) } : null))
+          .filter(Boolean);
         if (diff.length) changed.push({ key: k, changes: diff });
         else same++;
       }
       Object.assign(report, {
-        mode: "by key", key: kcols.map((k) => a.header[k]), identicalRows: same,
-        addedCount: added.length, removedCount: removed.length, changedCount: changed.length,
-        duplicateKeysInA: da, duplicateKeysInB: db,
-        added: added.slice(0, cap), removed: removed.slice(0, cap), changed: changed.slice(0, cap),
+        mode: "by key",
+        key: kcols.map((k) => a.header[k]),
+        identicalRows: same,
+        addedCount: added.length,
+        removedCount: removed.length,
+        changedCount: changed.length,
+        duplicateKeysInA: da,
+        duplicateKeysInB: db,
+        added: added.slice(0, cap),
+        removed: removed.slice(0, cap),
+        changed: changed.slice(0, cap),
       });
-      meta = { added: added.length, removed: removed.length, changed: changed.length, identical: !(added.length || removed.length || changed.length || onlyA.length || onlyB.length) };
+      meta = {
+        added: added.length,
+        removed: removed.length,
+        changed: changed.length,
+        identical: !(added.length || removed.length || changed.length || onlyA.length || onlyB.length),
+      };
     } else {
       const countMap = (rows: string[][]) => {
         const m = new Map<string, { r: string[]; c: number }>();
@@ -908,8 +1103,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         }
         return m;
       };
-      const ca = countMap(ra), cb = countMap(rb);
-      const removed: string[][] = [], added: string[][] = [];
+      const ca = countMap(ra),
+        cb = countMap(rb);
+      const removed: string[][] = [],
+        added: string[][] = [];
       let identicalRows = 0;
       for (const [ks, { r, c }] of ca) {
         const bc = cb.get(ks)?.c ?? 0;
@@ -921,8 +1118,12 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         for (let i = 0; i < Math.max(0, c - ac); i++) added.push(r);
       }
       Object.assign(report, {
-        mode: "whole rows", identicalRows, addedCount: added.length, removedCount: removed.length,
-        added: added.slice(0, cap), removed: removed.slice(0, cap),
+        mode: "whole rows",
+        identicalRows,
+        addedCount: added.length,
+        removedCount: removed.length,
+        added: added.slice(0, cap),
+        removed: removed.slice(0, cap),
       });
       meta = { added: added.length, removed: removed.length, identical: !(added.length || removed.length || onlyA.length || onlyB.length) };
     }
@@ -935,19 +1136,32 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const t = loadTable(up[0], p);
     const cols = resolveCols(p.columns, t.header, true, "columns to anonymize");
     const method = String(p.method ?? "hash");
-    const salt = String(p.salt ?? ""), hlen = Math.floor(Number(p.hashLength ?? 12));
-    const ks = Math.floor(Number(p.keepStart ?? 1)), ke = Math.floor(Number(p.keepEnd ?? 0));
+    const salt = String(p.salt ?? ""),
+      hlen = Math.floor(Number(p.hashLength ?? 12));
+    const ks = Math.floor(Number(p.keepStart ?? 1)),
+      ke = Math.floor(Number(p.keepEnd ?? 0));
     const ch = (String(p.maskChar ?? "*") || "*")[0];
-    const prefix = String(p.prefix ?? "ID-") || "ID-", label = String(p.redactText ?? "[REDACTED]") || "[REDACTED]";
+    const prefix = String(p.prefix ?? "ID-") || "ID-",
+      label = String(p.redactText ?? "[REDACTED]") || "[REDACTED]";
     const maskStr = (v: string, s: number, e: number) =>
       v.length <= s + e ? ch.repeat(v.length) : v.slice(0, s) + ch.repeat(v.length - s - e) + (e ? v.slice(-e) : "");
     if (method === "remove") {
       const gone = new Set(cols);
       const keep = t.header.map((_, i) => i).filter((i) => !gone.has(i));
       if (!keep.length) throw xErr("EMPTY_TABLE", "That would remove every column.");
-      return csvResult(t.name, keep.map((i) => t.header[i]), t.rows.map((r) => keep.map((i) => r[i])), t.hasHeader, p, t.delim, "anonymized", {
-        columnsAnonymized: cols.length, method,
-      });
+      return csvResult(
+        t.name,
+        keep.map((i) => t.header[i]),
+        t.rows.map((r) => keep.map((i) => r[i])),
+        t.hasHeader,
+        p,
+        t.delim,
+        "anonymized",
+        {
+          columnsAnonymized: cols.length,
+          method,
+        },
+      );
     }
     const enc = new TextEncoder();
     const pseudo = new Map<string, string>();
@@ -978,7 +1192,11 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       columnsAnonymized: cols.length,
       cellsChanged: changed,
       method,
-      ...(method === "hash" && !salt ? { note: "No salt was set. Short or guessable values (such as phone numbers) can be recovered by trying every possibility. Add a secret salt for stronger protection." } : {}),
+      ...(method === "hash" && !salt
+        ? {
+            note: "No salt was set. Short or guessable values (such as phone numbers) can be recovered by trying every possibility. Add a secret salt for stronger protection.",
+          }
+        : {}),
     });
   },
 
@@ -987,7 +1205,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const t = loadTable(up[0], p);
     const dialect = String(p.dialect ?? "standard");
     const rawTable = (String(p.tableName ?? "").trim() || asciiStem(t.name, "data").replace(/-/g, "_") || "data").trim();
-    const parts = rawTable.split(".").filter((x) => x.trim()).slice(0, 3);
+    const parts = rawTable
+      .split(".")
+      .filter((x) => x.trim())
+      .slice(0, 3);
     const table = (parts.length ? parts : ["data"]).map((x) => sqlIdent(x, dialect)).join(".");
     const batch = Math.floor(Number(p.batchSize ?? 100));
     const nullEmpty = p.nullEmpty !== false;
@@ -1016,7 +1237,10 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       out.push(`${head}\n  ${chunk.map((r) => `(${r.map((c, j) => valFn(j, c)).join(", ")})`).join(",\n  ")};`);
     }
     return new TextOut(out.join("\n") + "\n", `${asciiStem(t.name, "data")}.sql`, "text/plain", {
-      rows: t.rows.length, columns: cols.length, dialect, statements: Math.ceil(t.rows.length / batch),
+      rows: t.rows.length,
+      columns: cols.length,
+      dialect,
+      statements: Math.ceil(t.rows.length / batch),
     });
   },
 
@@ -1024,7 +1248,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);
     if (t.rows.length > 50_000) throw xErr("TOO_MANY_ROWS", "Markdown tables are limited to 50,000 rows. Split the file first.");
-    const align = String(p.align ?? "auto"), pretty = Boolean(p.pretty);
+    const align = String(p.align ?? "auto"),
+      pretty = Boolean(p.pretty);
     const head = t.header.map(mdCell);
     const body = t.rows.map((r) => r.map(mdCell));
     const marks = head.map((_, i) =>
@@ -1032,10 +1257,12 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     );
     const widths = head.map((h, i) => (pretty ? Math.max(3, h.length, ...body.map((r) => r[i].length)) : 3));
     const line = (cells: string[]) => `| ${cells.map((c, i) => c.padEnd(widths[i])).join(" | ")} |`;
-    const sep = (a: string, w: number) => (a === "left" ? ":" + "-".repeat(w - 1) : a === "right" ? "-".repeat(w - 1) + ":" : ":" + "-".repeat(w - 2) + ":");
+    const sep = (a: string, w: number) =>
+      a === "left" ? ":" + "-".repeat(w - 1) : a === "right" ? "-".repeat(w - 1) + ":" : ":" + "-".repeat(w - 2) + ":";
     const lines = [line(head), `| ${marks.map((a, i) => sep(a, widths[i])).join(" | ")} |`, ...body.map(line)];
     return new TextOut(lines.join("\n") + "\n", `${asciiStem(t.name, "data")}.md`, "text/markdown", {
-      rows: t.rows.length, columns: head.length,
+      rows: t.rows.length,
+      columns: head.length,
     });
   },
 
@@ -1050,18 +1277,21 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     for (const r of t.rows) parts.push(`<tr>${r.map((c) => `<td>${escHtml(c)}</td>`).join("")}</tr>`);
     parts.push("</tbody>", "</table>");
     const table = parts.join("\n");
-    const page = p.fullPage !== false
-      ? `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">\n<title>${escHtml(asciiStem(t.name, "data"))}</title>\n<style>body{font-family:system-ui,'Noto Sans','Noto Sans Khmer',sans-serif;margin:1.5rem}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:#f2f2f2}${p.zebra !== false ? "tbody tr:nth-child(even){background:#fafafa}" : ""}</style>\n</head>\n<body>\n${table}\n</body>\n</html>\n`
-      : table + "\n";
+    const page =
+      p.fullPage !== false
+        ? `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">\n<title>${escHtml(asciiStem(t.name, "data"))}</title>\n<style>body{font-family:system-ui,'Noto Sans','Noto Sans Khmer',sans-serif;margin:1.5rem}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:#f2f2f2}${p.zebra !== false ? "tbody tr:nth-child(even){background:#fafafa}" : ""}</style>\n</head>\n<body>\n${table}\n</body>\n</html>\n`
+        : table + "\n";
     return new FileOut(new Blob([page], { type: "application/octet-stream" }), `${asciiStem(t.name, "data")}.html`, {
-      rows: t.rows.length, columns: t.header.length,
+      rows: t.rows.length,
+      columns: t.header.length,
     });
   },
 
   "csv-to-ndjson": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);
-    const typed = p.types !== "text", emptyNull = Boolean(p.emptyAsNull);
+    const typed = p.types !== "text",
+      emptyNull = Boolean(p.emptyAsNull);
     const coerce = (v: string): unknown => {
       if (v === "" && emptyNull) return null;
       if (!typed) return v;
@@ -1074,7 +1304,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     if (!t.rows.length) throw xErr("EMPTY_TABLE", "There are no data rows to convert.");
     const lines = t.rows.map((r) => JSON.stringify(Object.fromEntries(t.header.map((h, i) => [h, coerce(r[i])]))));
     return new TextOut(lines.join("\n") + "\n", `${asciiStem(t.name, "data")}.ndjson`, "application/x-ndjson", {
-      rows: lines.length, columns: t.header.length,
+      rows: lines.length,
+      columns: t.header.length,
     });
   },
 
@@ -1120,7 +1351,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     checkSize(rows, cols.length);
     const ext = d === "\t" ? ".tsv" : ".csv";
     return new TextOut(csvBytesText(cols, rows, p, d), `${asciiStem(up[0].name, "data")}${ext}`, "text/csv", {
-      rows: rows.length, columns: cols.length,
+      rows: rows.length,
+      columns: cols.length,
     });
   },
 
@@ -1142,16 +1374,25 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         doc = obj[path];
       } else {
         const lists = Object.keys(obj).filter((k) => Array.isArray(obj[k]));
-        if (lists.length !== 1) throw xErr("NOT_TABULAR", "This JSON is not a list of records. Use a file that starts with [ ... ], or type the key that holds the list.");
+        if (lists.length !== 1)
+          throw xErr(
+            "NOT_TABULAR",
+            "This JSON is not a list of records. Use a file that starts with [ ... ], or type the key that holds the list.",
+          );
         doc = obj[lists[0]];
       }
     }
     if (!Array.isArray(doc)) throw xErr("NOT_TABULAR", "This JSON is not a list of records. Use a file that starts with [ ... ].");
     if (!doc.length) throw xErr("EMPTY_TABLE", "The list is empty.");
     if (doc.length > MAX_ROWS) throw xErr("TOO_MANY_ROWS", `This list has more than ${commaNum(MAX_ROWS)} records.`);
-    return new TextOut(doc.map((x) => JSON.stringify(x)).join("\n") + "\n", `${asciiStem(up[0].name, "data")}.ndjson`, "application/x-ndjson", {
-      records: doc.length,
-    });
+    return new TextOut(
+      doc.map((x) => JSON.stringify(x)).join("\n") + "\n",
+      `${asciiStem(up[0].name, "data")}.ndjson`,
+      "application/x-ndjson",
+      {
+        records: doc.length,
+      },
+    );
   },
 
   "ndjson-to-json": async (p, files) => {
@@ -1169,11 +1410,14 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const seed = Math.floor(Number(p.seed ?? 1));
     const khmer = p.nameStyle === "khmer";
     const rnd = new Rng(new PyRandom(seed), false);
-    const first = khmer ? FIRST_KH : FIRST_EN, last = khmer ? LAST_KH : LAST_EN, cities = khmer ? CITIES_KH : CITIES_EN;
+    const first = khmer ? FIRST_KH : FIRST_EN,
+      last = khmer ? LAST_KH : LAST_EN,
+      cities = khmer ? CITIES_KH : CITIES_EN;
 
     const spec = String(p.columns ?? DEFAULT_COLUMNS) || DEFAULT_COLUMNS;
     const items: string[] = [];
-    let depth = 0, cur = "";
+    let depth = 0,
+      cur = "";
     for (const ch of spec) {
       if (ch === "(") depth++;
       else if (ch === ")") depth = Math.max(0, depth - 1);
@@ -1190,18 +1434,22 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       if (!args || !args.trim()) return def;
       const m = /^\s*(-?\d+(?:\.\d+)?)\s*(?:-|\.\.|,)\s*(-?\d+(?:\.\d+)?)\s*(?:,\s*(\d+))?\s*$/.exec(args);
       if (!m) throw xErr("INVALID_OPTION", `Could not read the range '(${args.slice(0, 30)})'. Write it like int(1-100).`);
-      const a = Number(m[1]), b = Number(m[2]);
+      const a = Number(m[1]),
+        b = Number(m[2]);
       return [Math.min(a, b), Math.max(a, b)];
     };
     const parseDateRange = (args: string | undefined): [{ y: number; m: number; d: number }, number] => {
-      let d1 = { y: 2015, m: 1, d: 1 }, d2 = { y: 2025, m: 12, d: 31 };
+      let d1 = { y: 2015, m: 1, d: 1 },
+        d2 = { y: 2025, m: 12, d: 31 };
       if (args && args.trim()) {
         const m = /^\s*(\d{4})-(\d{2})-(\d{2})\s*(?:\.\.|,|to)\s*(\d{4})-(\d{2})-(\d{2})\s*$/.exec(args);
-        if (!m) throw xErr("INVALID_OPTION", `Could not read the dates '(${args.slice(0, 40)})'. Write it like date(2020-01-01..2024-12-31).`);
+        if (!m)
+          throw xErr("INVALID_OPTION", `Could not read the dates '(${args.slice(0, 40)})'. Write it like date(2020-01-01..2024-12-31).`);
         d1 = { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
         d2 = { y: Number(m[4]), m: Number(m[5]), d: Number(m[6]) };
       }
-      const ms1 = Date.UTC(d1.y, d1.m - 1, d1.d), ms2 = Date.UTC(d2.y, d2.m - 1, d2.d);
+      const ms1 = Date.UTC(d1.y, d1.m - 1, d1.d),
+        ms2 = Date.UTC(d2.y, d2.m - 1, d2.d);
       const lo = ms1 <= ms2 ? d1 : d2;
       const span = Math.round(Math.abs(ms2 - ms1) / 86400000);
       return [lo, span];
@@ -1212,17 +1460,25 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     for (const item of items) {
       const m = /^(?:([^:()]+?)\s*:\s*)?([A-Za-z]+)(?:\(([^)]*)\))?$/.exec(item);
       if (!m) throw xErr("INVALID_OPTION", `Could not read '${item.slice(0, 40)}'. Write it like age:int(18-65) or email.`);
-      const typ = m[2].toLowerCase(), args = m[3], name = (m[1] ?? m[2]).trim();
+      const typ = m[2].toLowerCase(),
+        args = m[3],
+        name = (m[1] ?? m[2]).trim();
       names.push(name);
       if (typ === "sequence" || typ === "id") {
-        let lo = 1, step = 1;
+        let lo = 1,
+          step = 1;
         if (args && args.trim()) {
           const bits = args.split(",").map((b) => Number(b.trim()));
           if (bits.some((x) => !Number.isInteger(x))) throw xErr("INVALID_OPTION", "sequence(start, step) needs whole numbers.");
-          lo = bits[0]; step = bits.length > 1 ? bits[1] : 1;
+          lo = bits[0];
+          step = bits.length > 1 ? bits[1] : 1;
         }
         let val = lo;
-        gens.push(() => { const s = String(val); val += step; return s; });
+        gens.push(() => {
+          const s = String(val);
+          val += step;
+          return s;
+        });
       } else if (typ === "uuid") {
         gens.push(() => {
           const x = rnd.getrandbits(128);
@@ -1255,7 +1511,8 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       } else if (typ === "firstname") gens.push(() => rnd.choice(first));
       else if (typ === "lastname") gens.push(() => rnd.choice(last));
       else if (typ === "fullname" || typ === "name") gens.push(() => `${rnd.choice(first)} ${rnd.choice(last)}`);
-      else if (typ === "email") gens.push(() => `${rnd.choice(first).toLowerCase()}.${rnd.choice(last).toLowerCase()}${rnd.randint(1, 99)}@example.com`);
+      else if (typ === "email")
+        gens.push(() => `${rnd.choice(first).toLowerCase()}.${rnd.choice(last).toLowerCase()}${rnd.randint(1, 99)}@example.com`);
       else if (typ === "phone") {
         gens.push(
           khmer
@@ -1273,11 +1530,17 @@ export const CSV_ENGINES = xkitEngine(catalog, {
           return s[0].toUpperCase() + s.slice(1) + ".";
         });
       } else if (typ === "choice") {
-        const opts = (args ?? "").split("|").map((x) => x.trim()).filter(Boolean);
+        const opts = (args ?? "")
+          .split("|")
+          .map((x) => x.trim())
+          .filter(Boolean);
         if (opts.length < 2) throw xErr("INVALID_OPTION", "choice(a|b|c) needs at least two options separated by |.");
         gens.push(() => rnd.choice(opts));
       } else {
-        throw xErr("INVALID_OPTION", `Unknown column type '${typ.slice(0, 30)}'. Types: sequence, uuid, int, decimal, bool, date, datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice.`);
+        throw xErr(
+          "INVALID_OPTION",
+          `Unknown column type '${typ.slice(0, 30)}'. Types: sequence, uuid, int, decimal, bool, date, datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice.`,
+        );
       }
     }
     if (n * gens.length > 2_000_000) throw xErr("TOO_MANY_ROWS", "That would make more than 2 million cells. Use fewer rows or columns.");
@@ -1286,7 +1549,9 @@ export const CSV_ENGINES = xkitEngine(catalog, {
     const ext = d === "\t" ? ".tsv" : ".csv";
     const outOpts = { protect: p.protect !== undefined ? Boolean(p.protect) : false, bom: p.bom !== undefined ? Boolean(p.bom) : true };
     return new TextOut(csvBytesText(uniqueHeaders(names), rows, outOpts, d), `mock-data${ext}`, "text/csv", {
-      rows: n, columns: gens.length, seed,
+      rows: n,
+      columns: gens.length,
+      seed,
     });
   },
 });

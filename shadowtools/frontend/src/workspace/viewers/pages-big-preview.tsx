@@ -45,13 +45,35 @@ export function PagesBigPreview({ file, name, password, pageCount, page, onPage,
   return (
     <div className={cn("flex h-full min-h-0 flex-col", className)} data-testid="pages-big-preview">
       <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border/50 px-2 py-1">
-        <p className="min-w-0 truncate text-xs text-muted-foreground" title={name}>{name}</p>
+        <p className="min-w-0 truncate text-xs text-muted-foreground" title={name}>
+          {name}
+        </p>
         <div className="flex shrink-0 items-center gap-1">
-          <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7" disabled={n <= 1} aria-label={t("pdfws.prevPage")} onClick={() => onPage(n - 1)} data-testid="big-prev">
+          <AppButton
+            type="button"
+            size="icon"
+            variant="ghost"
+            className="h-7 w-7"
+            disabled={n <= 1}
+            aria-label={t("pdfws.prevPage")}
+            onClick={() => onPage(n - 1)}
+            data-testid="big-prev"
+          >
             <ChevronLeft className="h-4 w-4" />
           </AppButton>
-          <span className="min-w-[4.5rem] text-center text-xs tabular-nums" data-testid="big-page-label">{t("pdfws.pageOf", { page: n, total: pageCount })}</span>
-          <AppButton type="button" size="icon" variant="ghost" className="h-7 w-7" disabled={n >= pageCount} aria-label={t("pdfws.nextPage")} onClick={() => onPage(n + 1)} data-testid="big-next">
+          <span className="min-w-[4.5rem] text-center text-xs tabular-nums" data-testid="big-page-label">
+            {t("pdfws.pageOf", { page: n, total: pageCount })}
+          </span>
+          <AppButton
+            type="button"
+            size="icon"
+            variant="ghost"
+            className="h-7 w-7"
+            disabled={n >= pageCount}
+            aria-label={t("pdfws.nextPage")}
+            onClick={() => onPage(n + 1)}
+            data-testid="big-next"
+          >
             <ChevronRight className="h-4 w-4" />
           </AppButton>
         </div>
@@ -59,7 +81,16 @@ export function PagesBigPreview({ file, name, password, pageCount, page, onPage,
       <div ref={box} className="relative flex min-h-0 flex-1 items-start justify-center overflow-auto bg-muted/30 p-3">
         {view ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={view.url} alt={t("pdfws.pageLabel", { page: n })} className={cn("max-w-full rounded-sm border border-border bg-white shadow-md transition-opacity motion-reduce:transition-none", img ? "opacity-100" : "opacity-60")} style={{ width: view.width / (typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1) }} data-testid="big-page-image" />
+          <img
+            src={view.url}
+            alt={t("pdfws.pageLabel", { page: n })}
+            className={cn(
+              "max-w-full rounded-sm border border-border bg-white shadow-md transition-opacity motion-reduce:transition-none",
+              img ? "opacity-100" : "opacity-60",
+            )}
+            style={{ width: view.width / (typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1) }}
+            data-testid="big-page-image"
+          />
         ) : failed ? (
           <p className="p-6 text-sm text-destructive">{t("pdfws.cannotDraw")}</p>
         ) : (

@@ -19,7 +19,7 @@ const API = "/api/v1/admin/settings";
 
 export default function AdminSettingsPage() {
   const list = useServerList<SiteSetting>({ endpoint: `${API}/all`, idKey: "key" });
-  const editing = list.ui.action === "edit" ? list.items.find((x) => x.key === list.ui.id) ?? null : null;
+  const editing = list.ui.action === "edit" ? (list.items.find((x) => x.key === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
   const [deleting, setDeleting] = useState<SiteSetting | null>(null);
 
@@ -28,7 +28,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[{ label: "Dashboard", href: ROUTES.DASHBOARD.INDEX }, { label: "Settings", href: "" }]}
+        breadcrumbs={[
+          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: "Settings", href: "" },
+        ]}
         title="Settings"
         searchValue={list.search}
         searchPlaceholder="Search settings..."
@@ -52,7 +55,7 @@ export default function AdminSettingsPage() {
         pageSize={list.pageSize}
         onPageSizeChange={list.setPageSize}
         onPageChange={list.setPage}
-        viewKey={list.ui.action === "view" ? list.ui.id ?? null : null}
+        viewKey={list.ui.action === "view" ? (list.ui.id ?? null) : null}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(r) => list.openAction("edit", r.key)}
         {...list.sortProps}

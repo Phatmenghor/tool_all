@@ -49,7 +49,7 @@ export function ChartCard({
 }) {
   const [view, setView] = useState<"chart" | "table">("chart");
   return (
-    <section className={cn("flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-2xs sm:p-5", className)}>
+    <section className={cn("shadow-2xs flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-5", className)}>
       <header className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="text-sm font-semibold text-foreground sm:text-base">{title}</h2>
@@ -76,12 +76,22 @@ export function ChartCard({
           <div className="max-h-72 overflow-auto rounded-lg border border-border">
             <table className="w-full text-sm">
               <thead className="sticky top-0 bg-muted/80 backdrop-blur">
-                <tr>{table.columns.map((c, i) => <th key={c} className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", i === 0 ? "text-left" : "text-right")}>{c}</th>)}</tr>
+                <tr>
+                  {table.columns.map((c, i) => (
+                    <th key={c} className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", i === 0 ? "text-left" : "text-right")}>
+                      {c}
+                    </th>
+                  ))}
+                </tr>
               </thead>
               <tbody>
                 {table.rows.map((r, ri) => (
                   <tr key={ri} className="border-t border-border">
-                    {r.map((v, i) => <td key={i} className={cn("px-3 py-1.5", i === 0 ? "text-left" : "text-right tabular-nums")}>{v}</td>)}
+                    {r.map((v, i) => (
+                      <td key={i} className={cn("px-3 py-1.5", i === 0 ? "text-left" : "text-right tabular-nums")}>
+                        {v}
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>

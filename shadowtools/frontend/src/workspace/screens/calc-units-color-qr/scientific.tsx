@@ -17,12 +17,48 @@ interface Key {
 }
 
 const KEYS: Key[][] = [
-  [{ label: "sin", insert: "sin(", kind: "fn" }, { label: "cos", insert: "cos(", kind: "fn" }, { label: "tan", insert: "tan(", kind: "fn" }, { label: "ln", insert: "ln(", kind: "fn" }, { label: "log", insert: "log10(", kind: "fn" }],
-  [{ label: "√", insert: "sqrt(", kind: "fn", aria: "sqrt" }, { label: "x²", insert: "^2", kind: "fn", aria: "square" }, { label: "xʸ", insert: "^", kind: "fn", aria: "power" }, { label: "n!", insert: "fact(", kind: "fn", aria: "factorial" }, { label: "|x|", insert: "abs(", kind: "fn", aria: "abs" }],
-  [{ label: "(", insert: "(", kind: "op" }, { label: ")", insert: ")", kind: "op" }, { label: "π", insert: "pi", kind: "fn", aria: "pi" }, { label: "e", insert: "e", kind: "fn" }, { label: "%", insert: "%", kind: "op" }],
-  [{ label: "7", insert: "7" }, { label: "8", insert: "8" }, { label: "9", insert: "9" }, { label: "÷", insert: "/", kind: "op", aria: "divide" }, { label: "×", insert: "*", kind: "op", aria: "multiply" }],
-  [{ label: "4", insert: "4" }, { label: "5", insert: "5" }, { label: "6", insert: "6" }, { label: "−", insert: "-", kind: "op", aria: "minus" }, { label: "+", insert: "+", kind: "op", aria: "plus" }],
-  [{ label: "1", insert: "1" }, { label: "2", insert: "2" }, { label: "3", insert: "3" }, { label: ".", insert: "." }, { label: "0", insert: "0" }],
+  [
+    { label: "sin", insert: "sin(", kind: "fn" },
+    { label: "cos", insert: "cos(", kind: "fn" },
+    { label: "tan", insert: "tan(", kind: "fn" },
+    { label: "ln", insert: "ln(", kind: "fn" },
+    { label: "log", insert: "log10(", kind: "fn" },
+  ],
+  [
+    { label: "√", insert: "sqrt(", kind: "fn", aria: "sqrt" },
+    { label: "x²", insert: "^2", kind: "fn", aria: "square" },
+    { label: "xʸ", insert: "^", kind: "fn", aria: "power" },
+    { label: "n!", insert: "fact(", kind: "fn", aria: "factorial" },
+    { label: "|x|", insert: "abs(", kind: "fn", aria: "abs" },
+  ],
+  [
+    { label: "(", insert: "(", kind: "op" },
+    { label: ")", insert: ")", kind: "op" },
+    { label: "π", insert: "pi", kind: "fn", aria: "pi" },
+    { label: "e", insert: "e", kind: "fn" },
+    { label: "%", insert: "%", kind: "op" },
+  ],
+  [
+    { label: "7", insert: "7" },
+    { label: "8", insert: "8" },
+    { label: "9", insert: "9" },
+    { label: "÷", insert: "/", kind: "op", aria: "divide" },
+    { label: "×", insert: "*", kind: "op", aria: "multiply" },
+  ],
+  [
+    { label: "4", insert: "4" },
+    { label: "5", insert: "5" },
+    { label: "6", insert: "6" },
+    { label: "−", insert: "-", kind: "op", aria: "minus" },
+    { label: "+", insert: "+", kind: "op", aria: "plus" },
+  ],
+  [
+    { label: "1", insert: "1" },
+    { label: "2", insert: "2" },
+    { label: "3", insert: "3" },
+    { label: ".", insert: "." },
+    { label: "0", insert: "0" },
+  ],
 ];
 
 export function ScientificInput(props: LayoutProps) {
@@ -64,7 +100,9 @@ export function ScientificInput(props: LayoutProps) {
   return (
     <div className="space-y-3" data-testid="scientific-input">
       <div className="space-y-1.5">
-        <Label htmlFor="sci-expression" className="block text-xs font-medium text-foreground/80">{(kh && expr?.labelKh?.trim()) || expr?.label} <span className="text-destructive">*</span></Label>
+        <Label htmlFor="sci-expression" className="block text-xs font-medium text-foreground/80">
+          {(kh && expr?.labelKh?.trim()) || expr?.label} <span className="text-destructive">*</span>
+        </Label>
         <AppInput
           id="sci-expression"
           ref={ref}
@@ -82,8 +120,16 @@ export function ScientificInput(props: LayoutProps) {
       </div>
       {angle && (
         <div className="max-w-xs space-y-1.5">
-          <Label htmlFor="sci-angle" className="block text-xs font-medium text-foreground/80">{(kh && angle.labelKh?.trim()) || angle.label}</Label>
-          <AppSelect id="sci-angle" value={String(session.values.angle ?? angle.default ?? "deg")} onValueChange={(v) => session.setValue("angle", v)} options={(angle.options ?? []).map((o) => ({ value: o.value, label: (kh && o.labelKh?.trim()) || o.label }))} className="w-full max-w-none" />
+          <Label htmlFor="sci-angle" className="block text-xs font-medium text-foreground/80">
+            {(kh && angle.labelKh?.trim()) || angle.label}
+          </Label>
+          <AppSelect
+            id="sci-angle"
+            value={String(session.values.angle ?? angle.default ?? "deg")}
+            onValueChange={(v) => session.setValue("angle", v)}
+            options={(angle.options ?? []).map((o) => ({ value: o.value, label: (kh && o.labelKh?.trim()) || o.label }))}
+            className="w-full max-w-none"
+          />
         </div>
       )}
       <div className="grid grid-cols-5 gap-1.5" role="group" aria-label={m("u.keypad")} data-testid="keypad">
@@ -96,17 +142,32 @@ export function ScientificInput(props: LayoutProps) {
             data-testid={`key-${k.aria ?? k.label}`}
             className={cn(
               "h-11 rounded-lg border text-base font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/50 motion-reduce:transition-none",
-              k.kind === "fn" ? "border-primary/25 bg-primary/10 text-primary hover:bg-primary/20" : k.kind === "op" ? "border-border bg-muted/50 hover:bg-muted" : "border-border bg-card hover:bg-muted",
+              k.kind === "fn"
+                ? "border-primary/25 bg-primary/10 text-primary hover:bg-primary/20"
+                : k.kind === "op"
+                  ? "border-border bg-muted/50 hover:bg-muted"
+                  : "border-border bg-card hover:bg-muted",
             )}
           >
             {k.label}
           </button>
         ))}
-        <button type="button" onClick={backspace} aria-label={m("u.backspace")} data-testid="key-backspace" className="col-span-2 flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/50 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/50">
+        <button
+          type="button"
+          onClick={backspace}
+          aria-label={m("u.backspace")}
+          data-testid="key-backspace"
+          className="col-span-2 flex h-11 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/50 text-sm font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/50"
+        >
           <Delete className="h-4 w-4" aria-hidden="true" />
           {m("u.backspace")}
         </button>
-        <button type="button" onClick={() => edit("", 0)} data-testid="key-clear" className="col-span-3 h-11 rounded-lg border border-destructive/30 bg-destructive/10 text-sm font-medium text-destructive outline-none hover:bg-destructive/20 focus-visible:ring-2 focus-visible:ring-destructive/40">
+        <button
+          type="button"
+          onClick={() => edit("", 0)}
+          data-testid="key-clear"
+          className="col-span-3 h-11 rounded-lg border border-destructive/30 bg-destructive/10 text-sm font-medium text-destructive outline-none hover:bg-destructive/20 focus-visible:ring-2 focus-visible:ring-destructive/40"
+        >
           {m("u.clearAll")}
         </button>
       </div>

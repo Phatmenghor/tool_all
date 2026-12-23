@@ -25,7 +25,8 @@ function body(o: Options): { units: "metric" | "imperial"; w: Dec; h: Dec } {
     h = ft.mul(12).add(inch).mul(IN);
     if (h.lte(0)) throw new ClientToolError("MISSING_OPTION", "Please enter the height in feet and inches.");
   }
-  if (h.lt(50) || h.gt(272)) throw new ClientToolError("INVALID_RANGE", "The height must be between 50 cm (1 ft 8 in) and 272 cm (8 ft 11 in).");
+  if (h.lt(50) || h.gt(272))
+    throw new ClientToolError("INVALID_RANGE", "The height must be between 50 cm (1 ft 8 in) and 272 cm (8 ft 11 in).");
   return { units, w, h };
 }
 
@@ -52,7 +53,11 @@ export const bmiCalculator: ReportEngine = ({ options: o, files }) => {
   if (bmi.lt(cuts[0])) out.toReachHealthy = `gain about ${kgText(lo.sub(w), units)}`;
   else if (bmi.gte(cuts[1])) out.toReachHealthy = `lose about ${kgText(w.sub(hi), units)}`;
   else out.toReachHealthy = "you are already in the healthy range";
-  out.ranges = names.map((n, i) => ({ catalog: n, bmiFrom: i === 0 ? "0" : cuts[i - 1].toString(), bmiTo: i < cuts.length ? cuts[i].toString() : "above" }));
+  out.ranges = names.map((n, i) => ({
+    catalog: n,
+    bmiFrom: i === 0 ? "0" : cuts[i - 1].toString(),
+    bmiTo: i < cuts.length ? cuts[i].toString() : "above",
+  }));
   out.note = "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice.";
   return out;
 };
@@ -68,7 +73,12 @@ export const bmrCalorieCalculator: ReportEngine = ({ options: o, files }) => {
   const formula = choice(o, "formula", ["mifflin", "harris"] as const, "mifflin");
   const act = choice(o, "activity", Object.keys(ACTIVITY) as Activity[], "light");
   let bmr: Dec;
-  if (formula === "mifflin") bmr = w.mul(10).add(h.mul("6.25")).sub(age.mul(5)).add(sex === "male" ? 5 : -161);
+  if (formula === "mifflin")
+    bmr = w
+      .mul(10)
+      .add(h.mul("6.25"))
+      .sub(age.mul(5))
+      .add(sex === "male" ? 5 : -161);
   else if (sex === "male") bmr = new D("88.362").add(w.mul("13.397")).add(h.mul("4.799")).sub(age.mul("5.677"));
   else bmr = new D("447.593").add(w.mul("9.247")).add(h.mul("3.098")).sub(age.mul("4.330"));
   const mult = new D(ACTIVITY[act]);
@@ -109,27 +119,54 @@ export const bodyFatCalculator: ReportEngine = ({ options: o, files }) => {
     } else {
       const hip = cm("hip", "the hip size");
       if (waist.add(hip).lte(neck)) throw new ClientToolError("INVALID_RANGE", "Waist plus hip must be larger than the neck.");
-      bf = new D(495).div(new D("1.29579").sub(new D("0.35004").mul(waist.add(hip).sub(neck).log(10))).add(new D("0.22100").mul(h.log(10)))).sub(450);
+      bf = new D(495)
+        .div(new D("1.29579").sub(new D("0.35004").mul(waist.add(hip).sub(neck).log(10))).add(new D("0.22100").mul(h.log(10))))
+        .sub(450);
     }
     const rawW = o.weight;
-    if (rawW !== undefined && rawW !== null && rawW !== "") w = (dec(o, "weight", { label: "the weight", positive: true, hi: 1500 }) as Dec).mul(wk);
+    if (rawW !== undefined && rawW !== null && rawW !== "")
+      w = (dec(o, "weight", { label: "the weight", positive: true, hi: 1500 }) as Dec).mul(wk);
   } else {
     const h = cm("height", "the height");
     w = need(dec(o, "weight", { label: "the weight", positive: true, hi: 1500 }), "the weight").mul(wk);
-    if (w.lt(2) || w.gt(650) || h.lt(50) || h.gt(272)) throw new ClientToolError("INVALID_RANGE", "The weight must be 2 to 650 kg and the height 50 to 272 cm.");
+    if (w.lt(2) || w.gt(650) || h.lt(50) || h.gt(272))
+      throw new ClientToolError("INVALID_RANGE", "The weight must be 2 to 650 kg and the height 50 to 272 cm.");
     const age = need(dec(o, "age", { label: "the age", integer: true, lo: 15, hi: 100 }), "the age");
     const bmi = w.div(h.div(100).pow(2));
-    bf = new D("1.20").mul(bmi).add(new D("0.23").mul(age)).sub(sex === "male" ? "10.8" : 0).sub("5.4");
+    bf = new D("1.20")
+      .mul(bmi)
+      .add(new D("0.23").mul(age))
+      .sub(sex === "male" ? "10.8" : 0)
+      .sub("5.4");
   }
   if (bf.lt(2) || bf.gt(75)) {
-    throw new ClientToolError("INVALID_RANGE", "These measurements give a body fat figure outside the normal range (2% to 75%). Please check them.");
+    throw new ClientToolError(
+      "INVALID_RANGE",
+      "These measurements give a body fat figure outside the normal range (2% to 75%). Please check them.",
+    );
   }
   const cuts: [number, string][] =
     sex === "male"
-      ? [[6, "Essential fat"], [14, "Athletes"], [18, "Fitness"], [25, "Average"], [101, "Above average"]]
-      : [[14, "Essential fat"], [21, "Athletes"], [25, "Fitness"], [32, "Average"], [101, "Above average"]];
+      ? [
+          [6, "Essential fat"],
+          [14, "Athletes"],
+          [18, "Fitness"],
+          [25, "Average"],
+          [101, "Above average"],
+        ]
+      : [
+          [14, "Essential fat"],
+          [21, "Athletes"],
+          [25, "Fitness"],
+          [32, "Average"],
+          [101, "Above average"],
+        ];
   const cat = cuts.find(([c]) => bf.lt(c))![1];
-  const out: ReportData = { bodyFatPercent: num(bf, 1), catalog: cat, method: method === "navy" ? "US Navy tape measure" : "BMI-based estimate" };
+  const out: ReportData = {
+    bodyFatPercent: num(bf, 1),
+    catalog: cat,
+    method: method === "navy" ? "US Navy tape measure" : "BMI-based estimate",
+  };
   if (w !== null) {
     out.fatMass = kgText(w.mul(bf).div(100), units);
     out.leanMass = kgText(w.mul(new D(1).sub(bf.div(100))), units);
@@ -145,56 +182,113 @@ const ratio = (a: number, b: number) => new Fraction(BigInt(a), BigInt(b));
 
 export const UNITS: Record<string, UnitTable> = {
   length: {
-    mm: [f("0.001"), ["millimeter", "millimetre", "millimeters", "millimetres"]], cm: [f("0.01"), ["centimeter", "centimetre", "centimeters", "centimetres"]],
-    m: [f(1), ["meter", "metre", "meters", "metres"]], km: [f(1000), ["kilometer", "kilometre", "kilometers", "kilometres"]],
-    in: [f("0.0254"), ["inch", "inches", '"']], ft: [f("0.3048"), ["foot", "feet", "'"]], yd: [f("0.9144"), ["yard", "yards"]],
-    mi: [f("1609.344"), ["mile", "miles"]], nmi: [f(1852), ["nauticalmile", "nauticalmiles"]], um: [f("0.000001"), ["micrometer", "micron", "µm"]],
+    mm: [f("0.001"), ["millimeter", "millimetre", "millimeters", "millimetres"]],
+    cm: [f("0.01"), ["centimeter", "centimetre", "centimeters", "centimetres"]],
+    m: [f(1), ["meter", "metre", "meters", "metres"]],
+    km: [f(1000), ["kilometer", "kilometre", "kilometers", "kilometres"]],
+    in: [f("0.0254"), ["inch", "inches", '"']],
+    ft: [f("0.3048"), ["foot", "feet", "'"]],
+    yd: [f("0.9144"), ["yard", "yards"]],
+    mi: [f("1609.344"), ["mile", "miles"]],
+    nmi: [f(1852), ["nauticalmile", "nauticalmiles"]],
+    um: [f("0.000001"), ["micrometer", "micron", "µm"]],
   },
   mass: {
-    mg: [f("0.000001"), ["milligram", "milligrams"]], g: [f("0.001"), ["gram", "grams"]], kg: [f(1), ["kilogram", "kilograms", "kilo", "kilos"]],
-    t: [f(1000), ["tonne", "tonnes", "metricton"]], oz: [f("0.028349523125"), ["ounce", "ounces"]], lb: [f("0.45359237"), ["lbs", "pound", "pounds"]],
-    st: [f("6.35029318"), ["stone", "stones"]], ton: [f("907.18474"), ["ustons", "shortton", "shorttons"]],
+    mg: [f("0.000001"), ["milligram", "milligrams"]],
+    g: [f("0.001"), ["gram", "grams"]],
+    kg: [f(1), ["kilogram", "kilograms", "kilo", "kilos"]],
+    t: [f(1000), ["tonne", "tonnes", "metricton"]],
+    oz: [f("0.028349523125"), ["ounce", "ounces"]],
+    lb: [f("0.45359237"), ["lbs", "pound", "pounds"]],
+    st: [f("6.35029318"), ["stone", "stones"]],
+    ton: [f("907.18474"), ["ustons", "shortton", "shorttons"]],
   },
   volume: {
-    ml: [f("0.001"), ["milliliter", "millilitre", "milliliters", "millilitres", "cc"]], l: [f(1), ["liter", "litre", "liters", "litres"]],
-    m3: [f(1000), ["cubicmeter", "cubicmetre"]], tsp: [f("0.00492892159375"), ["teaspoon", "teaspoons"]], tbsp: [f("0.01478676478125"), ["tablespoon", "tablespoons"]],
-    floz: [f("0.0295735295625"), ["fluidounce", "fluidounces", "usfloz"]], cup: [f("0.2365882365"), ["cups", "uscup"]], pt: [f("0.473176473"), ["pint", "pints"]],
-    qt: [f("0.946352946"), ["quart", "quarts"]], gal: [f("3.785411784"), ["gallon", "gallons", "usgallon"]], galuk: [f("4.54609"), ["ukgallon", "imperialgallon"]],
+    ml: [f("0.001"), ["milliliter", "millilitre", "milliliters", "millilitres", "cc"]],
+    l: [f(1), ["liter", "litre", "liters", "litres"]],
+    m3: [f(1000), ["cubicmeter", "cubicmetre"]],
+    tsp: [f("0.00492892159375"), ["teaspoon", "teaspoons"]],
+    tbsp: [f("0.01478676478125"), ["tablespoon", "tablespoons"]],
+    floz: [f("0.0295735295625"), ["fluidounce", "fluidounces", "usfloz"]],
+    cup: [f("0.2365882365"), ["cups", "uscup"]],
+    pt: [f("0.473176473"), ["pint", "pints"]],
+    qt: [f("0.946352946"), ["quart", "quarts"]],
+    gal: [f("3.785411784"), ["gallon", "gallons", "usgallon"]],
+    galuk: [f("4.54609"), ["ukgallon", "imperialgallon"]],
   },
   area: {
-    mm2: [f("0.000001"), []], cm2: [f("0.0001"), ["squarecentimeter"]], m2: [f(1), ["squaremeter", "sqm"]], ha: [f(10000), ["hectare", "hectares"]],
-    km2: [f(1000000), ["squarekilometer", "sqkm"]], in2: [f("0.00064516"), ["squareinch", "sqin"]], ft2: [f("0.09290304"), ["squarefoot", "squarefeet", "sqft"]],
-    yd2: [f("0.83612736"), ["squareyard", "sqyd"]], acre: [f("4046.8564224"), ["acres"]], mi2: [f("2589988.110336"), ["squaremile", "sqmi"]],
+    mm2: [f("0.000001"), []],
+    cm2: [f("0.0001"), ["squarecentimeter"]],
+    m2: [f(1), ["squaremeter", "sqm"]],
+    ha: [f(10000), ["hectare", "hectares"]],
+    km2: [f(1000000), ["squarekilometer", "sqkm"]],
+    in2: [f("0.00064516"), ["squareinch", "sqin"]],
+    ft2: [f("0.09290304"), ["squarefoot", "squarefeet", "sqft"]],
+    yd2: [f("0.83612736"), ["squareyard", "sqyd"]],
+    acre: [f("4046.8564224"), ["acres"]],
+    mi2: [f("2589988.110336"), ["squaremile", "sqmi"]],
   },
   speed: {
-    mps: [f(1), ["m/s", "meterpersecond"]], kph: [ratio(5, 18), ["km/h", "kmh", "kmph", "kilometerperhour"]], mph: [f("0.44704"), ["mi/h", "mileperhour", "milesperhour"]],
-    knot: [ratio(463, 900), ["knots", "kn", "kt"]], fps: [f("0.3048"), ["ft/s"]],
+    mps: [f(1), ["m/s", "meterpersecond"]],
+    kph: [ratio(5, 18), ["km/h", "kmh", "kmph", "kilometerperhour"]],
+    mph: [f("0.44704"), ["mi/h", "mileperhour", "milesperhour"]],
+    knot: [ratio(463, 900), ["knots", "kn", "kt"]],
+    fps: [f("0.3048"), ["ft/s"]],
   },
   time: {
-    ms: [f("0.001"), ["millisecond", "milliseconds"]], s: [f(1), ["sec", "second", "seconds"]], min: [f(60), ["minute", "minutes", "mins"]],
-    h: [f(3600), ["hr", "hour", "hours", "hrs"]], day: [f(86400), ["days", "d"]], week: [f(604800), ["weeks", "wk"]],
-    month: [f(2629746), ["months"]], year: [f(31556952), ["years", "yr", "yrs"]],
+    ms: [f("0.001"), ["millisecond", "milliseconds"]],
+    s: [f(1), ["sec", "second", "seconds"]],
+    min: [f(60), ["minute", "minutes", "mins"]],
+    h: [f(3600), ["hr", "hour", "hours", "hrs"]],
+    day: [f(86400), ["days", "d"]],
+    week: [f(604800), ["weeks", "wk"]],
+    month: [f(2629746), ["months"]],
+    year: [f(31556952), ["years", "yr", "yrs"]],
   },
   data: {
-    bit: [ratio(1, 8), ["bits"]], B: [f(1), ["byte", "bytes"]], KB: [f(1000), ["kilobyte", "kilobytes"]], MB: [f(10 ** 6), ["megabyte", "megabytes"]],
-    GB: [f(10 ** 9), ["gigabyte", "gigabytes"]], TB: [f(10 ** 12), ["terabyte", "terabytes"]], PB: [f(10 ** 15), ["petabyte", "petabytes"]],
-    KiB: [f(1024), ["kibibyte"]], MiB: [f(1024 ** 2), ["mebibyte"]], GiB: [f(1024 ** 3), ["gibibyte"]], TiB: [f(1024 ** 4), ["tebibyte"]],
+    bit: [ratio(1, 8), ["bits"]],
+    B: [f(1), ["byte", "bytes"]],
+    KB: [f(1000), ["kilobyte", "kilobytes"]],
+    MB: [f(10 ** 6), ["megabyte", "megabytes"]],
+    GB: [f(10 ** 9), ["gigabyte", "gigabytes"]],
+    TB: [f(10 ** 12), ["terabyte", "terabytes"]],
+    PB: [f(10 ** 15), ["petabyte", "petabytes"]],
+    KiB: [f(1024), ["kibibyte"]],
+    MiB: [f(1024 ** 2), ["mebibyte"]],
+    GiB: [f(1024 ** 3), ["gibibyte"]],
+    TiB: [f(1024 ** 4), ["tebibyte"]],
   },
   energy: {
-    J: [f(1), ["joule", "joules"]], kJ: [f(1000), ["kilojoule", "kilojoules"]], cal: [f("4.184"), ["calorie", "calories"]],
-    kcal: [f(4184), ["kilocalorie", "kilocalories", "Cal"]], Wh: [f(3600), ["watthour"]], kWh: [f(3600000), ["kilowatthour", "kilowatthours"]],
+    J: [f(1), ["joule", "joules"]],
+    kJ: [f(1000), ["kilojoule", "kilojoules"]],
+    cal: [f("4.184"), ["calorie", "calories"]],
+    kcal: [f(4184), ["kilocalorie", "kilocalories", "Cal"]],
+    Wh: [f(3600), ["watthour"]],
+    kWh: [f(3600000), ["kilowatthour", "kilowatthours"]],
     BTU: [f("1055.05585262"), ["btu"]],
   },
   pressure: {
-    Pa: [f(1), ["pascal", "pascals"]], kPa: [f(1000), ["kilopascal"]], bar: [f(100000), ["bars"]], psi: [f("6894.757293168"), ["poundpersquareinch"]],
-    atm: [f(101325), ["atmosphere", "atmospheres"]], mmHg: [f("133.322387415"), ["torr"]],
+    Pa: [f(1), ["pascal", "pascals"]],
+    kPa: [f(1000), ["kilopascal"]],
+    bar: [f(100000), ["bars"]],
+    psi: [f("6894.757293168"), ["poundpersquareinch"]],
+    atm: [f(101325), ["atmosphere", "atmospheres"]],
+    mmHg: [f("133.322387415"), ["torr"]],
   },
   temperature: { C: [f(1), ["celsius", "°c", "degc"]], F: [f(1), ["fahrenheit", "°f", "degf"]], K: [f(1), ["kelvin"]] },
 };
 
 const DEFAULT_PAIR: Record<string, [string, string]> = {
-  length: ["km", "mi"], mass: ["kg", "lb"], volume: ["l", "gal"], area: ["m2", "ft2"], speed: ["kph", "mph"], time: ["h", "min"],
-  data: ["GB", "MB"], energy: ["kWh", "kJ"], pressure: ["bar", "psi"], temperature: ["C", "F"],
+  length: ["km", "mi"],
+  mass: ["kg", "lb"],
+  volume: ["l", "gal"],
+  area: ["m2", "ft2"],
+  speed: ["kph", "mph"],
+  time: ["h", "min"],
+  data: ["GB", "MB"],
+  energy: ["kWh", "kJ"],
+  pressure: ["bar", "psi"],
+  temperature: ["C", "F"],
 };
 
 const normUnit = (s: string) => s.replace(/[\s._-]/g, "").toLowerCase();
@@ -212,7 +306,11 @@ function unitOf(cat: string, text: string): string {
   let key = amap.has(t) ? t : normUnit(t);
   if (!amap.has(key) && key.endsWith("s") && amap.has(key.slice(0, -1))) key = key.slice(0, -1);
   const hit = amap.get(key);
-  if (!hit) throw new ClientToolError("INVALID_OPTION", `'${t.slice(0, 30)}' is not a ${cat} unit I know. Try one of: ${Object.keys(UNITS[cat]).join(", ")}.`);
+  if (!hit)
+    throw new ClientToolError(
+      "INVALID_OPTION",
+      `'${t.slice(0, 30)}' is not a ${cat} unit I know. Try one of: ${Object.keys(UNITS[cat]).join(", ")}.`,
+    );
   return hit;
 }
 
@@ -221,7 +319,8 @@ const NINE_FIFTHS = ratio(9, 5);
 
 function temp(v: Fraction, a: string, b: string): Fraction {
   const c = a === "C" ? v : a === "F" ? v.sub(f(32)).mul(ratio(5, 9)) : v.sub(ABS_ZERO);
-  if (c.cmp(ABS_ZERO.neg()) < 0) throw new ClientToolError("INVALID_RANGE", "That is below absolute zero (-273.15 °C), which is not possible.");
+  if (c.cmp(ABS_ZERO.neg()) < 0)
+    throw new ClientToolError("INVALID_RANGE", "That is below absolute zero (-273.15 °C), which is not possible.");
   return b === "C" ? c : b === "F" ? c.mul(NINE_FIFTHS).add(f(32)) : c.add(ABS_ZERO);
 }
 
@@ -245,7 +344,14 @@ export const unitConverter: ReportEngine = ({ options: o, files }) => {
   const tbl = UNITS[cat];
   const conv = (x: Fraction, u: string, w: string) => (cat === "temperature" ? temp(x, u, w) : x.mul(tbl[u][0]).div(tbl[w][0]));
   const res = fracDec(conv(fv, a, b));
-  const out: ReportData = { catalog: cat, value: plain(v, 10), from: a, to: b, converted: sig(res), sentence: `${plain(v, 10)} ${a} = ${sig(res)} ${b}` };
+  const out: ReportData = {
+    catalog: cat,
+    value: plain(v, 10),
+    from: a,
+    to: b,
+    converted: sig(res),
+    sentence: `${plain(v, 10)} ${a} = ${sig(res)} ${b}`,
+  };
   if (cat !== "temperature") out.oneFromEquals = `1 ${a} = ${sig(fracDec(conv(f(1), a, b)))} ${b}`;
   out.allUnits = Object.keys(tbl).map((u) => ({ unit: u, value: sig(fracDec(conv(fv, a, u))) }));
   return out;
@@ -265,7 +371,8 @@ export const fuelTripCostCalculator: ReportEngine = ({ options: o, files }) => {
   const price = need(amount(o, "fuelPrice", "the fuel price"), "the fuel price");
   const punit = choice(o, "priceUnit", ["liter", "gallon"] as const, "liter");
   const rt = optBool(o, "roundTrip", false);
-  const people = (dec(o, "passengers", { label: "the number of people sharing", def: 1, integer: true, lo: 1, hi: 100 }) ?? new D(1)).toNumber() || 1;
+  const people =
+    (dec(o, "passengers", { label: "the number of people sharing", def: 1, integer: true, lo: 1, hi: 100 }) ?? new D(1)).toNumber() || 1;
   let km = dunit === "km" ? dist : dist.mul(MI);
   if (rt) km = km.mul(2);
   const liters = eunit === "l100km" ? km.mul(eff).div(100) : eunit === "kmpl" ? km.div(eff) : km.div(MI).div(eff).mul(GAL);
@@ -290,7 +397,8 @@ export const electricityCostCalculator: ReportEngine = ({ options: o, files }) =
   const hours = need(dec(o, "hoursPerDay", { label: "the hours used per day", positive: true, hi: 24 }), "the hours per day");
   const days = dec(o, "daysPerMonth", { label: "the days used per month", def: 30, positive: true, hi: 31 }) as Dec;
   const price = need(amount(o, "pricePerKwh", "the price per kWh"), "the price per kWh");
-  const qty = (dec(o, "quantity", { label: "the number of devices", def: 1, integer: true, lo: 1, hi: 100000 }) ?? new D(1)).toNumber() || 1;
+  const qty =
+    (dec(o, "quantity", { label: "the number of devices", def: 1, integer: true, lo: 1, hi: 100000 }) ?? new D(1)).toNumber() || 1;
   const kw = (punit === "W" ? power.div(1000) : power).mul(qty);
   const day = kw.mul(hours);
   const month = day.mul(days);
@@ -308,7 +416,23 @@ export const electricityCostCalculator: ReportEngine = ({ options: o, files }) =
 };
 
 // ------------------------------------------------------------------------------------------------- geometry
-const SHAPES = ["circle", "ellipse", "rectangle", "square", "triangle", "triangleSides", "trapezoid", "parallelogram", "regularPolygon", "sphere", "cube", "cuboid", "cylinder", "cone", "pyramid"] as const;
+const SHAPES = [
+  "circle",
+  "ellipse",
+  "rectangle",
+  "square",
+  "triangle",
+  "triangleSides",
+  "trapezoid",
+  "parallelogram",
+  "regularPolygon",
+  "sphere",
+  "cube",
+  "cuboid",
+  "cylinder",
+  "cone",
+  "pyramid",
+] as const;
 
 function g(x: number): number {
   if (!Number.isFinite(x)) throw tooBig();
@@ -345,7 +469,10 @@ export const geometryAreaVolumeCalculator: ReportEngine = ({ options: o, files }
     const b = n("side2", "side b");
     const c = n("side3", "side c");
     if (a + b <= c || a + c <= b || b + c <= a) {
-      throw new ClientToolError("INVALID_RANGE", "These three sides cannot make a triangle: each side must be shorter than the other two added together.");
+      throw new ClientToolError(
+        "INVALID_RANGE",
+        "These three sides cannot make a triangle: each side must be shorter than the other two added together.",
+      );
     }
     const s = (a + b + c) / 2;
     const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
@@ -414,7 +541,10 @@ export const randomNumberGenerator: ReportEngine = ({ options: o, files }) => {
   let vals: bigint[];
   if (unique) {
     if (BigInt(count) > span) {
-      throw new ClientToolError("INVALID_RANGE", `You asked for ${count} different numbers but the range only has ${span}. Widen the range or lower the count.`);
+      throw new ClientToolError(
+        "INVALID_RANGE",
+        `You asked for ${count} different numbers but the range only has ${span}. Widen the range or lower the count.`,
+      );
     }
     if (span <= 2_000_000n) {
       vals = sampleRange(rng, a, b, count);
@@ -444,4 +574,3 @@ export const randomNumberGenerator: ReportEngine = ({ options: o, files }) => {
   if (count === 1) out.number = fmt(nums[0]);
   return out;
 };
-

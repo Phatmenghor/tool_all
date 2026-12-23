@@ -26,8 +26,8 @@ export function ToolWorkspace({ detail, previewMode = false }: ToolWorkspaceProp
           {planned
             ? "We are building it. Nothing here processes files yet, so we do not show a fake upload box."
             : tool.status === "BLOCKED"
-            ? "It needs a component that is not enabled yet. Please try another tool in the meantime."
-            : "This tool is not available right now. Please try again in a few minutes."}
+              ? "It needs a component that is not enabled yet. Please try another tool in the meantime."
+              : "This tool is not available right now. Please try again in a few minutes."}
         </p>
       </AppCard>
     );
