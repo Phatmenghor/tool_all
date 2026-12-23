@@ -3,7 +3,20 @@
 /* Free API request/response panel for one endpoint. Send runs the real request; responses show as JSON, raw, headers or table. */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppCard, AppInput, AppSelect, AppTextarea } from "@/components/custom";
+import {
+  AppButton,
+  AppCard,
+  AppInput,
+  AppSelect,
+  AppTextarea,
+  AppImage,
+  AppTable,
+  AppTableBody,
+  AppTableCell,
+  AppTableHead,
+  AppTableHeaderCell,
+  AppTableRow,
+} from "@/components/custom";
 import { ConfirmModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
@@ -273,8 +286,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
             <p role="status">{message || t("freeApi.playground.ready")}</p>
             {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
             {/* a blob: URL cannot go through next/image */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            {result?.mediaUrl && !mediaIsVideo && <img src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
+            {result?.mediaUrl && !mediaIsVideo && <AppImage local src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
             {result && !result.mediaUrl && (
               <>
                 <AppSelect
@@ -286,26 +298,26 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
                 />
                 <div className="max-h-[60vh] overflow-auto text-xs">
                   {view === "table" && rows.length ? (
-                    <table>
-                      <thead>
-                        <tr>
+                    <AppTable>
+                      <AppTableHead>
+                        <AppTableRow>
                           {Object.keys(rows[0]).map((k) => (
-                            <th key={k}>{k}</th>
+                            <AppTableHeaderCell key={k}>{k}</AppTableHeaderCell>
                           ))}
-                        </tr>
-                      </thead>
-                      <tbody>
+                        </AppTableRow>
+                      </AppTableHead>
+                      <AppTableBody>
                         {rows.map((row, i) => (
-                          <tr key={i}>
+                          <AppTableRow key={i}>
                             {Object.keys(rows[0]).map((k) => (
-                              <td className="p-2" key={k}>
+                              <AppTableCell className="p-2" key={k}>
                                 {typeof row[k] === "object" ? JSON.stringify(row[k]) : String(row[k] ?? "")}
-                              </td>
+                              </AppTableCell>
                             ))}
-                          </tr>
+                          </AppTableRow>
                         ))}
-                      </tbody>
-                    </table>
+                      </AppTableBody>
+                    </AppTable>
                   ) : (
                     <pre>
                       {view === "headers" ? formatJson(result.headers) : view === "json" && parsed ? formatJson(parsed) : result.text}

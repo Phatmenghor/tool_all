@@ -3,10 +3,16 @@
 
 import type { ReactNode } from "react";
 import { AppInput } from "@/components/custom";
-import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
+import { AppCheckbox as Checkbox } from "@/components/custom/app-checkbox";
+import { AppLabel as Label } from "@/components/custom/app-label";
+import {
+  AppSelectRoot as Select,
+  AppSelectContent as SelectContent,
+  AppSelectItem as SelectItem,
+  AppSelectTrigger as SelectTrigger,
+  AppSelectValue as SelectValue,
+} from "@/components/custom/app-select-parts";
+import { AppTextarea as Textarea } from "@/components/custom/app-textarea";
 
 const labelCls = "text-xs font-medium text-foreground/80";
 

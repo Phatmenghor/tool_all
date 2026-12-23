@@ -3,7 +3,17 @@
 /* Panels for the CSV tools: pick or paste a file, see its first rows (click a column name to fill a setting), and read the result as a table. */
 import { Clipboard, Download, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppButton, AppTextarea, AppToggleButton } from "@/components/custom";
+import {
+  AppButton,
+  AppTextarea,
+  AppToggleButton,
+  AppTable,
+  AppTableBody,
+  AppTableCell,
+  AppTableHead,
+  AppTableHeaderCell,
+  AppTableRow,
+} from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
@@ -313,11 +323,11 @@ function CsvPreview({
         </div>
       )}
       <div className="overflow-x-auto rounded-lg border border-border/60 bg-background">
-        <table className="w-full text-left text-xs">
-          <thead>
-            <tr>
+        <AppTable className="w-full text-left text-xs">
+          <AppTableHead>
+            <AppTableRow>
               {Array.from({ length: cols }, (_, i) => (
-                <th key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
+                <AppTableHeaderCell key={i} className="whitespace-nowrap border-b border-border/60 p-1.5">
                   <AppButton
                     bare
                     type="button"
@@ -331,22 +341,22 @@ function CsvPreview({
                   >
                     {nameOf(i)}
                   </AppButton>
-                </th>
+                </AppTableHeaderCell>
               ))}
-            </tr>
-          </thead>
-          <tbody>
+            </AppTableRow>
+          </AppTableHead>
+          <AppTableBody>
             {body.map((r, ri) => (
-              <tr key={ri} className="odd:bg-muted/20">
+              <AppTableRow key={ri} className="odd:bg-muted/20">
                 {Array.from({ length: cols }, (_, i) => (
-                  <td key={i} className="max-w-[12rem] truncate whitespace-nowrap px-2.5 py-1 text-muted-foreground">
+                  <AppTableCell key={i} className="max-w-[12rem] truncate whitespace-nowrap px-2.5 py-1 text-muted-foreground">
                     {r[i] ?? ""}
-                  </td>
+                  </AppTableCell>
                 ))}
-              </tr>
+              </AppTableRow>
             ))}
-          </tbody>
-        </table>
+          </AppTableBody>
+        </AppTable>
       </div>
     </div>
   );

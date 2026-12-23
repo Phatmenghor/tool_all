@@ -1,11 +1,17 @@
 "use client";
 
 /* "Send to": hands the result to another compatible tool, which opens with it already filled in. */
+import {
+  AppDropdownMenu as DropdownMenu,
+  AppDropdownMenuContent as DropdownMenuContent,
+  AppDropdownMenuItem as DropdownMenuItem,
+  AppDropdownMenuLabel as DropdownMenuLabel,
+  AppDropdownMenuTrigger as DropdownMenuTrigger,
+} from "@/components/custom";
 import { Send } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { HANDOFF_MAX_CHARS, sendTargetsFor, stashHandoff, type ResultKind } from "../lib/send-to";
 import { PaneButton } from "./pane-frame";
 

@@ -2,7 +2,7 @@
 
 /* Dark studio controls generated from a tool's option schema: sliders for bounded numbers, segmented buttons and chips for choices, switches, colours. */
 import { RotateCcw } from "lucide-react";
-import { AppButton, AppColorInput, AppInput, AppSelect, AppSwitch } from "@/components/custom";
+import { AppButton, AppColorInput, AppInput, AppSelect, AppSwitch, AppSlider } from "@/components/custom";
 import { useId } from "react";
 import { isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -155,17 +155,17 @@ function FieldControl({
       <>
         {head(null)}
         <div className="flex items-center gap-3">
-          <input
-            type="range"
+          <AppSlider
+            fullWidth
             aria-label={L.label(f)}
             min={f.min}
             max={f.max}
             step={step}
             disabled={disabled}
-            value={Number.isFinite(num) ? Math.min(f.max!, Math.max(f.min!, num)) : f.min}
+            value={Number.isFinite(num) ? Math.min(f.max!, Math.max(f.min!, num)) : f.min!}
             data-testid={`slider-${f.name}`}
-            onChange={(e) => onChange(f.name, Number(e.target.value))}
-            className="h-6 min-w-0 flex-1 cursor-pointer accent-primary disabled:cursor-not-allowed"
+            onValueChange={(v) => onChange(f.name, v)}
+            inputClassName="h-6"
           />
           {input}
         </div>

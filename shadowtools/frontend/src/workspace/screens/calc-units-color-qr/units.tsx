@@ -3,9 +3,8 @@
 /* Unit converters: a value with a From and a To unit and a swap button, a big answer, and a live table of the value in every unit. */
 import { ArrowLeftRight, Search } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
-import { AppButton, AppInput, AppSelect } from "@/components/custom";
+import { AppButton, AppInput, AppSelect, AppLabel as Label } from "@/components/custom";
 import { OptionsForm } from "@/components/tools/options-form";
-import { Label } from "@/components/ui/label";
 import type { OptionField } from "@/features/catalogs";
 import type { LayoutProps } from "../../lib/types";
 import { compact, type ReportCtx } from "./ctx";

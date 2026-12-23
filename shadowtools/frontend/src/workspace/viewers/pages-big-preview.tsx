@@ -3,7 +3,7 @@
 /* The page you are looking at, large, with previous / next. Sized to its box and redrawn when the box or the turn changes. */
 import { ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppImage } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { usePageImage } from "./pages-thumb";
@@ -81,8 +81,8 @@ export function PagesBigPreview({ file, name, password, pageCount, page, onPage,
       </div>
       <div ref={box} className="relative flex min-h-0 flex-1 items-start justify-center overflow-auto bg-muted/30 p-3">
         {view ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <AppImage
+            local
             src={view.url}
             alt={t("pdfws.pageLabel", { page: n })}
             className={cn(

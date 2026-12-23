@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Download, Eye, Plus, Trash2, Users } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { AppButton } from "@/components/custom/app-button";
-import { AppInput } from "@/components/custom";
+import { AppInput, AppLabel as Label } from "@/components/custom";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { showToast } from "@/components/shared/common/show-toast";
@@ -13,7 +13,6 @@ import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confir
 import { ToolUsageModal } from "@/components/admin/tool-usage-modal";
 import { ToolSlugCombobox } from "@/components/admin/tool-slug-combobox";
 import { TestBadge, toolUsageTableColumns } from "@/components/tables/tool-usage-table";
-import { Label } from "@/components/ui/label";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { usePublicCatalogs } from "@/hooks/use-public-catalogs";

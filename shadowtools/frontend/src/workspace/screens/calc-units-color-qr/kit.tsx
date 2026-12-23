@@ -2,7 +2,7 @@
 
 /* Small building blocks shared by the calculator, converter, date/time, colour and QR screens: big result cards, stat tiles, tables, bars. */
 import { Check, Copy } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useMsg, type Msg } from "./messages";
@@ -183,12 +183,12 @@ export function DataTable({
     <section data-testid={testId} className="space-y-1.5">
       {title && <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h4>}
       <div className="max-h-[28rem] overflow-auto rounded-xl border border-border/70 bg-card">
-        <table className="w-full min-w-max border-collapse text-sm">
+        <AppTable className="w-full min-w-max border-collapse text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
-          <thead className="sticky top-0 z-10 bg-muted/80 backdrop-blur">
-            <tr>
+          <AppTableHead className="sticky top-0 z-10 bg-muted/80 backdrop-blur">
+            <AppTableRow>
               {columns.map((c) => (
-                <th
+                <AppTableHeaderCell
                   key={c.key}
                   scope="col"
                   className={cn(
@@ -197,13 +197,13 @@ export function DataTable({
                   )}
                 >
                   {c.label}
-                </th>
+                </AppTableHeaderCell>
               ))}
-            </tr>
-          </thead>
-          <tbody>
+            </AppTableRow>
+          </AppTableHead>
+          <AppTableBody>
             {shown.map((r, i) => (
-              <tr
+              <AppTableRow
                 key={i}
                 onClick={onRowClick ? () => onRowClick(r) : undefined}
                 className={cn(
@@ -214,7 +214,7 @@ export function DataTable({
                 )}
               >
                 {columns.map((c) => (
-                  <td
+                  <AppTableCell
                     key={c.key}
                     className={cn(
                       "px-3 py-1.5 align-top tabular-nums",
@@ -223,12 +223,12 @@ export function DataTable({
                     )}
                   >
                     {c.render ? c.render(r, i) : String(r[c.key] ?? "")}
-                  </td>
+                  </AppTableCell>
                 ))}
-              </tr>
+              </AppTableRow>
             ))}
-          </tbody>
-        </table>
+          </AppTableBody>
+        </AppTable>
       </div>
       {rows.length > shown.length && (
         <p className="text-xs text-muted-foreground">{m("u.showingRows", { shown: shown.length, total: rows.length })}</p>

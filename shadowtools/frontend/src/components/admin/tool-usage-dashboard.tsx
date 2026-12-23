@@ -8,7 +8,7 @@ import { AppLink, StatCard } from "@/components/custom";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { AreaChart, BarList, ChartCard, SegmentedBar, StackedBarChart, VIZ, shortDate } from "@/components/admin/charts";
 import { TestBadge, VisitorCell } from "@/components/tables/tool-usage-table";
-import { Checkbox } from "@/components/ui/checkbox";
+import { AppCheckbox as Checkbox } from "@/components/custom/app-checkbox";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";

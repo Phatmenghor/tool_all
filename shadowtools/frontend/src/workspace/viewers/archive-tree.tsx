@@ -15,7 +15,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { AppButton, AppInput } from "@/components/custom";
+import { AppButton, AppInput, AppCheckbox, AppImage } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
@@ -284,12 +284,11 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
               data-testid={node.dir ? "archive-folder" : "archive-file"}
             >
               {extract && (
-                <input
-                  type="checkbox"
+                <AppCheckbox
                   checked={ticked.has(node.path)}
-                  onChange={() => toggleTick(node)}
+                  onCheckedChange={() => toggleTick(node)}
                   aria-label={node.name}
-                  className="h-3.5 w-3.5 shrink-0 accent-primary"
+                  className="h-3.5 w-3.5 shrink-0"
                 />
               )}
               {node.dir ? (
@@ -405,8 +404,12 @@ function EntryPreview({ entry, read }: { entry: ZipCdEntry; read: (e: ZipCdEntry
       </p>
       {err ? <p className="text-xs text-destructive">{err}</p> : null}
       {isImage && url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={entry.filename} className="max-h-48 max-w-full rounded border border-border bg-white object-contain" />
+        <AppImage
+          local
+          src={url}
+          alt={entry.filename}
+          className="max-h-48 max-w-full rounded border border-border bg-white object-contain"
+        />
       )}
       {isText && text !== null && <pre className="whitespace-pre-wrap break-words font-mono text-xs">{text}</pre>}
       {!isImage && !isText && <p className="text-xs text-muted-foreground">{t("filews.noPreview")}</p>}

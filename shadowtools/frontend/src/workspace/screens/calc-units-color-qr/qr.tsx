@@ -3,7 +3,7 @@
 /* QR and barcode tools: a live preview with the size and colours you chose, PNG and SVG download, and readable scan results. */
 import { AlertTriangle, Check, Copy, Download, ImageIcon, Loader2, QrCode } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import { AppAlert, AppAlertTitle, AppButton } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppImage } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { withDefaults } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -159,8 +159,8 @@ export function QrPreviewOutput(props: LayoutProps) {
       <div className={cn("h-full space-y-3 overflow-auto p-3 sm:p-4", runner.running && "opacity-70")} data-testid="qr-result">
         <div className="flex items-center justify-center rounded-2xl border border-border/70 bg-[repeating-conic-gradient(#e4e4e7_0%_25%,#ffffff_0%_50%)] bg-[length:16px_16px] p-4 dark:bg-[repeating-conic-gradient(#3f3f46_0%_25%,#27272a_0%_50%)]">
           {url ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
+            <AppImage
+              local
               src={url}
               alt={m("u.qrAlt", { name: detail.tool.name })}
               data-testid="qr-image"

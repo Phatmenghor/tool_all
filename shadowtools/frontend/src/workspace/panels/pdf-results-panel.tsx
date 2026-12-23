@@ -3,7 +3,7 @@
 /* Results of a PDF tool: one row per output (size before and after, pages, Download), the selected PDF shown page by page, images as a gallery, Office files through the shared previewer. */
 import { Archive, CheckCircle2, Download, Eye, FileText } from "lucide-react";
 import { useMemo, useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppImage } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { FilePreviewModal, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -74,10 +74,7 @@ function ImageTile({
   const url = useObjectUrl(blob);
   return (
     <li className="min-w-0 space-y-1.5 rounded-xl border border-border/60 bg-background p-2">
-      {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt={name} className="w-full rounded-md border border-border object-contain" loading="lazy" />
-      )}
+      {url && <AppImage local src={url} alt={name} className="w-full rounded-md border border-border object-contain" loading="lazy" />}
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="truncate font-medium">
           {name} · {formatBytes(blob.size)}

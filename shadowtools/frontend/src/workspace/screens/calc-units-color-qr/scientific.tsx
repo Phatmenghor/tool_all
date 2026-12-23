@@ -3,8 +3,7 @@
 /* Scientific calculator input: the expression box (typing works as usual) plus a keypad that inserts at the cursor. */
 import { Delete } from "lucide-react";
 import { useRef } from "react";
-import { AppButton, AppInput, AppSelect } from "@/components/custom";
-import { Label } from "@/components/ui/label";
+import { AppButton, AppInput, AppSelect, AppLabel as Label } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import type { LayoutProps } from "../../lib/types";
 import { useMsg } from "./messages";

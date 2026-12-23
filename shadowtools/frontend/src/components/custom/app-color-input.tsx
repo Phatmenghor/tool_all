@@ -16,11 +16,24 @@ export interface AppColorInputProps {
   onChange: (hex: string) => void;
   disabled?: boolean;
   className?: string;
+  /** Show only the swatch (opens the system picker); no text box. */
+  swatchOnly?: boolean;
+  /** Swatch size classes, default "h-10 w-12". */
+  swatchClassName?: string;
   "aria-label"?: string;
   "aria-describedby"?: string;
 }
 
-export function AppColorInput({ id, value, onChange, disabled, className, ...aria }: AppColorInputProps) {
+export function AppColorInput({
+  id,
+  value,
+  onChange,
+  disabled,
+  className,
+  swatchOnly = false,
+  swatchClassName,
+  ...aria
+}: AppColorInputProps) {
   const { t } = useOptionalI18n();
   const current = parseColor(value) ?? "#000000";
   const [draft, setDraft] = React.useState(current);
@@ -45,7 +58,8 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
       <div className="flex items-stretch gap-2">
         <label
           className={cn(
-            "shadow-2xs relative h-10 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
+            "shadow-2xs relative shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
+            swatchClassName ?? "h-10 w-12",
             disabled && "cursor-not-allowed opacity-60",
           )}
           title={t("colour.pick")}
@@ -61,33 +75,35 @@ export function AppColorInput({ id, value, onChange, disabled, className, ...ari
             disabled={disabled}
             aria-label={`${aria["aria-label"] ?? t("colour.colour")}: ${t("colour.picker")}`}
             className="absolute inset-0 h-full w-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
-            data-testid="color-swatch"
+            data-testid={swatchOnly ? "color-native" : "color-swatch"}
           />
         </label>
-        <Input
-          id={id}
-          value={draft}
-          onChange={(e) => onText(e.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => {
-            setFocused(false);
-            setDraft(typed ?? current);
-          }}
-          disabled={disabled}
-          spellCheck={false}
-          autoComplete="off"
-          placeholder="#1d4ed8"
-          aria-invalid={invalid || undefined}
-          aria-label={aria["aria-label"]}
-          aria-describedby={[aria["aria-describedby"], invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined}
-          className={cn(
-            "h-10 flex-1 border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] font-mono text-sm",
-            invalid && "border-destructive focus-visible:ring-destructive/30",
-          )}
-          data-testid="color-text"
-        />
+        {!swatchOnly && (
+          <Input
+            id={id}
+            value={draft}
+            onChange={(e) => onText(e.target.value)}
+            onFocus={() => setFocused(true)}
+            onBlur={() => {
+              setFocused(false);
+              setDraft(typed ?? current);
+            }}
+            disabled={disabled}
+            spellCheck={false}
+            autoComplete="off"
+            placeholder="#1d4ed8"
+            aria-invalid={invalid || undefined}
+            aria-label={aria["aria-label"]}
+            aria-describedby={[aria["aria-describedby"], invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined}
+            className={cn(
+              "h-10 flex-1 border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] font-mono text-sm",
+              invalid && "border-destructive focus-visible:ring-destructive/30",
+            )}
+            data-testid="color-text"
+          />
+        )}
       </div>
-      {invalid && (
+      {invalid && !swatchOnly && (
         <p id={errorId} className="text-xs text-destructive">
           {t("colour.invalid")}
         </p>

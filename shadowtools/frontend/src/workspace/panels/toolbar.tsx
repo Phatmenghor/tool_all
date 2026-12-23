@@ -6,14 +6,15 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { AppButton } from "@/components/custom";
+  AppButton,
+  AppCheckboxField,
+  AppDropdownMenu as DropdownMenu,
+  AppDropdownMenuContent as DropdownMenuContent,
+  AppDropdownMenuItem as DropdownMenuItem,
+  AppDropdownMenuLabel as DropdownMenuLabel,
+  AppDropdownMenuSeparator as DropdownMenuSeparator,
+  AppDropdownMenuTrigger as DropdownMenuTrigger,
+} from "@/components/custom";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { optionSummary } from "../lib/options";
 import { isSensitiveTool } from "../lib/sensitive";
@@ -67,16 +68,13 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
           disabled={runner.running && !shape.live}
           footer={
             !sensitive && !previewMode ? (
-              <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => dispatch(workspaceActions.setRemember(e.target.checked))}
-                  className="h-3.5 w-3.5 accent-primary"
-                  data-testid="remember-options"
-                />
-                {t("studio.remember")}
-              </label>
+              <AppCheckboxField
+                inline
+                label={t("studio.remember")}
+                checked={remember}
+                onChange={(on) => dispatch(workspaceActions.setRemember(on))}
+                data-testid="remember-options"
+              />
             ) : null
           }
         />

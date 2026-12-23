@@ -1,6 +1,7 @@
 "use client";
 
 /* One PDF page as an image: loads when it scrolls into view, keeps its aspect ratio while loading, and frees its image when it goes away. */
+import { AppImage } from "@/components/custom";
 import { Loader2 } from "lucide-react";
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
@@ -93,8 +94,13 @@ export function PageThumb({
       {...rest}
     >
       {img ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={img.url} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+        <AppImage
+          local
+          src={img.url}
+          alt=""
+          draggable={false}
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+        />
       ) : (
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
           {failed ? (

@@ -7,7 +7,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import type { ClientBatchItem } from "@/tools/types";
 import { useDisplayImage } from "./image-display";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppIconButton, AppImage } from "@/components/custom";
 
 interface Props {
   files: File[];
@@ -102,8 +102,7 @@ function Thumb({
         )}
       >
         {image ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={image.url} alt="" draggable={false} className="h-full w-full object-cover" />
+          <AppImage local src={image.url} alt="" draggable={false} className="h-full w-full object-cover" />
         ) : (
           <span className="px-1 text-center text-[10px] leading-tight text-zinc-400">{file.name.split(".").pop()?.toUpperCase()}</span>
         )}
@@ -133,16 +132,15 @@ function Thumb({
           >
             <ChevronLeft className="h-3 w-3" aria-hidden="true" />
           </AppButton>
-          <AppButton
+          <AppIconButton
             bare
-            type="button"
+            label={t("imageStudio.moveRight")}
             disabled={index === total - 1}
             onClick={() => onMove(index, index + 1)}
-            aria-label={t("imageStudio.moveRight")}
             className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
-          </AppButton>
+          </AppIconButton>
         </div>
       )}
       <p
