@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientBatchItem, ClientTool, ClientToolOutput } from "@/tools/types";
 import type { ToolDetail } from "@/features/catalogs";
+import { LIVE_RUN_SLUGS, REGENERATE_SLUGS } from "@/workspace/lib/run-policy";
 
 /** Largest text a browser-only tool accepts in its main box (it never leaves the device, so this only protects the tab). */
 const MAX_TEXT = 2_000_000;
@@ -45,26 +46,6 @@ function mergeDefaults(fields: ToolDetail["definition"]["options"], presetOption
   }
   return merged;
 }
-
-/** Tools that answer instantly and keep nothing secret or random: results update as you type, with no Run click. */
-const LIVE_RUN_SLUGS = new Set([
-  // generators that redraw
-  "styled-qr-code-generator", "wifi-qr-generator", "vcard-qr-generator", "barcode-generator",
-  // text
-  "remove-extra-spaces", "remove-line-breaks", "remove-empty-lines", "find-and-replace-text", "compare-lists", "extract-emails", "extract-urls", "word-frequency-counter",
-  // converters (calculators keep an explicit Run, so required fields can block it)
-  "length-distance-converter", "weight-mass-converter", "temperature-converter", "area-converter", "volume-capacity-converter", "speed-velocity-converter", "data-storage-converter", "css-typography-unit-converter",
-  // colour
-  "color-picker-inspector", "color-harmony-generator", "tints-and-shades-generator", "css-gradient-generator", "color-contrast-matrix-checker",
-  // date and time
-  "timezone-converter", "world-clock-meeting-planner", "add-subtract-time-calculator", "working-days-calculator",
-  // developer
-  "json-formatter", "json-minifier", "json-to-yaml", "yaml-to-json", "json-to-csv", "csv-to-json", "sql-formatter", "base64-encoder", "base64-decoder", "url-encoder", "url-decoder", "jwt-decoder", "hash-generator", "uuid-generator", "password-generator", "regex-tester", "text-diff-checker", "case-converter", "word-char-byte-counter", "lorem-ipsum-generator", "unix-timestamp-converter", "cron-expression-parser",
-  "password-entropy-crack-time-calculator",
-]);
-
-/** Tools that update live on option changes AND keep an explicit Run button to generate fresh values on demand. */
-const REGENERATE_SLUGS = new Set(["lorem-ipsum-generator", "uuid-generator", "password-generator"]);
 
 export function ClientToolWorkspace({ detail, previewMode = false }: { detail: ToolDetail; previewMode?: boolean }) {
   const { t, locale } = useOptionalI18n();

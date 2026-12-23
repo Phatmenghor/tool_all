@@ -1,0 +1,44 @@
+"use client";
+
+/* "Send to": hands the result to another compatible tool, which opens with it already filled in. */
+import { Send } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { HANDOFF_MAX_CHARS, sendTargetsFor, stashHandoff, type ResultKind } from "../lib/send-to";
+import { PaneButton } from "./pane-frame";
+
+export function SendMenu({ slug, text, kind }: { slug: string; text: string; kind: ResultKind }) {
+  const { t } = useOptionalI18n();
+  const router = useRouter();
+  const targets = sendTargetsFor(kind, slug);
+  if (!text || targets.length === 0) return null;
+  const tooBig = text.length > HANDOFF_MAX_CHARS;
+
+  const go = (target: string) => {
+    if (!stashHandoff(target, text)) {
+      toast.error(t("studio.sendTooBig"));
+      return;
+    }
+    router.push(`/${target}`);
+  };
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <PaneButton icon={<Send />} disabled={tooBig} title={tooBig ? t("studio.sendTooBig") : undefined} testId="result-send">
+          {t("studio.sendTo")}
+        </PaneButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="min-w-52">
+        <DropdownMenuLabel className="text-xs text-muted-foreground">{t("studio.sendTo")}</DropdownMenuLabel>
+        {targets.map((x) => (
+          <DropdownMenuItem key={x.slug} onSelect={() => go(x.slug)} data-testid={`send-${x.slug}`}>
+            {x.label}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

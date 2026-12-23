@@ -1,0 +1,173 @@
+"use client";
+
+/* Loads the tool's engine and runs it: live as you type for cheap tools, on Run for the rest. Same rules as the previous page, so results are identical. */
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
+import type { ToolDetail } from "@/features/catalogs";
+import { createSmoothProgress } from "@/lib/progress";
+import type { ClientTool, ClientToolOutput } from "@/tools/types";
+import type { RunState, ToolSession, ToolShape } from "../lib/types";
+
+/** Longest text a browser-only tool accepts in its main box (it never leaves the device; this only protects the tab). */
+export const MAX_TEXT = 2_000_000;
+/** Pause before a live run: short for small inputs, longer for big ones so typing stays smooth. */
+export const liveDelay = (chars: number) => Math.min(400, 60 + Math.floor(chars / 4000));
+
+const waitForPaint = () =>
+  new Promise<void>((resolve) => {
+    setTimeout(resolve, 120);
+    if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+  });
+
+export function useToolRunner(detail: ToolDetail, engine: ClientTool, shape: ToolShape, session: ToolSession, missingFiles: string | null): RunState {
+  const { tool, definition } = detail;
+  const fields = useMemo(() => definition.options ?? [], [definition.options]);
+
+  const [output, setOutput] = useState<ClientToolOutput | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [running, setRunning] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [detailText, setDetailText] = useState<string | null>(null);
+  const [doneSec, setDoneSec] = useState<string | null>(null);
+  const [stale, setStale] = useState(false);
+  const seq = useRef(0);
+
+  // A different tool gets a clean slate.
+  useEffect(() => {
+    seq.current++;
+    setOutput(null);
+    setError(null);
+    setRunning(false);
+    setDoneSec(null);
+    setStale(false);
+  }, [tool.slug]);
+
+  const optReason = useMemo(() => validateOptions(fields, session.values), [fields, session.values]);
+  const tooLong = session.text.length > MAX_TEXT;
+  const reason = optReason ?? missingFiles;
+
+  const execute = useCallback(
+    async (live: boolean) => {
+      const invalid = validateOptions(fields, session.values);
+      if (invalid) {
+        seq.current++;
+        setOutput(null);
+        setDoneSec(null);
+        setError(invalid);
+        return;
+      }
+      const my = ++seq.current;
+      const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
+      setRunning(true);
+      setStale(false);
+      setError(null);
+      setDetailText(null);
+      setProgress(4);
+      const ctrl = createSmoothProgress((pct) => setProgress(pct), { start: 4, ceiling: 92, intervalMs: 160 });
+      try {
+        if (!live) await waitForPaint();
+        const res = await engine.run({
+          text: session.text,
+          options: withDefaults(fields, session.values),
+          files: session.files,
+          onProgress: (pct, d) => {
+            ctrl.set(pct);
+            if (d !== undefined) setDetailText(d);
+          },
+        });
+        ctrl.finish();
+        if (my !== seq.current) return;
+        const ms = Math.max(10, (typeof performance !== "undefined" ? performance.now() : Date.now()) - startedAt);
+        setDoneSec((ms / 1000).toFixed(ms < 1000 ? 2 : 1));
+        setOutput(res);
+      } catch (err) {
+        ctrl.stop();
+        if (my !== seq.current) return;
+        setOutput(null);
+        setDoneSec(null);
+        setError(err instanceof Error ? err.message : "Processing failed.");
+      } finally {
+        if (my === seq.current) {
+          setRunning(false);
+          setDetailText(null);
+        }
+      }
+    },
+    [engine, fields, session.files, session.text, session.values],
+  );
+
+  // Live mode: re-run shortly after every change; clear when there is nothing to run.
+  const liveOn = Boolean(engine.liveRun);
+  const hasFiles = Boolean(shape.files);
+  useEffect(() => {
+    if (!liveOn) return;
+    const nothingToRun = hasFiles ? session.files.length === 0 : !engine.hideTextInput && !session.text.trim();
+    if (nothingToRun || validateOptions(fields, session.values) || tooLong) {
+      seq.current++;
+      setOutput(null);
+      setError(null);
+      setRunning(false);
+      return;
+    }
+    const timer = window.setTimeout(() => void execute(true), liveDelay(session.text.length));
+    return () => window.clearTimeout(timer);
+  }, [liveOn, engine.hideTextInput, hasFiles, fields, session.text, session.files.length, session.values, tooLong, execute]);
+
+  // Manual mode: changing anything after a result marks it as out of date.
+  const firstRender = useRef(true);
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!liveOn && output) setStale(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [session.text, session.values, session.files]);
+
+  // Clearing the files clears their result.
+  useEffect(() => {
+    if (shape.files && session.files.length === 0) {
+      seq.current++;
+      setOutput(null);
+      setError(null);
+      setDoneSec(null);
+      setStale(false);
+      setRunning(false);
+    }
+  }, [shape.files, session.files.length]);
+
+  const run = useCallback(() => void execute(false), [execute]);
+  const cancel = useCallback(() => {
+    seq.current++;
+    setRunning(false);
+    setDetailText(null);
+  }, []);
+
+  // Anything the user clears (resetAll) leaves no result behind in manual mode.
+  const textEmpty = !session.text && session.files.length === 0;
+  useEffect(() => {
+    if (!liveOn && textEmpty) {
+      seq.current++;
+      setOutput(null);
+      setError(null);
+      setStale(false);
+      setDoneSec(null);
+    }
+  }, [liveOn, textEmpty]);
+
+  return {
+    output,
+    error,
+    running,
+    progress,
+    detail: detailText,
+    doneSec,
+    stale,
+    run,
+    cancel,
+    reason,
+    tooLong,
+  };
+}
+
+export type { OptionValues };

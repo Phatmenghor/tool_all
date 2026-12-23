@@ -8,6 +8,7 @@ import adminReducer from "@/features/catalogs/admin/store/slice/admin-slice";
 import feedbackReducer from "@/features/feedback/store/slice/feedback-slice";
 import { adminToolsReducer } from "@/features/catalogs/tooladmin/store/slice/tooladmin-slices";
 import freeApiReducer from "@/features/free-api/store/slice/free-api-slice";
+import workspaceReducer from "@/workspace/state/workspace-slice";
 import listCacheReducer from "./list-cache-slice";
 
 export const reducers = {
@@ -18,5 +19,6 @@ export const reducers = {
   feedback: feedbackReducer,
   adminTools: adminToolsReducer,
   freeApi: freeApiReducer,
+  workspace: workspaceReducer,
   listCache: listCacheReducer,
 };

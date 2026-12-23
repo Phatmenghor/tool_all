@@ -4,6 +4,10 @@ import { render, screen, waitFor } from "@testing-library/react";
 const replaceMock = vi.fn();
 let currentSearch = "";
 
+// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
+vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
+vi.mock("@/workspace/tracking/tool-open-tracker", () => ({ ToolOpenTracker: () => null }));
+
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: replaceMock, push: vi.fn() }),
   usePathname: () => "/tools",
