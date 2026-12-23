@@ -210,7 +210,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
             <span className="ml-auto" />
             <AppButton type="button" size="sm" variant="ghost" onClick={resetPad}>{tr("Clear")}</AppButton>
             <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>{tr("Cancel")}</AppButton>
-            <AppButton type="button" size="sm" data-testid="sign-add" onClick={() => void commit()}>Add to page {pageNo}</AppButton>
+            <AppButton type="button" size="sm" data-testid="sign-add" onClick={() => void commit()}>{tr("Add to page {{n}}", { n: pageNo })}</AppButton>
           </div>
         </div>
       )}
@@ -220,7 +220,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
           {swatches}
           <AppSelect size="sm" aria-label={tr("Signature font")} value={String(fontIdx)} onValueChange={(v) => setFontIdx(Number(v))} options={SIGN_FONTS.map((f, i) => ({ value: String(i), label: f.label }))} />
           <AppButton type="button" size="sm" variant="ghost" onClick={closePanel}>{tr("Cancel")}</AppButton>
-          <AppButton type="button" size="sm" onClick={() => void commit()}>Add to page {pageNo}</AppButton>
+          <AppButton type="button" size="sm" onClick={() => void commit()}>{tr("Add to page {{n}}", { n: pageNo })}</AppButton>
         </div>
       )}
       {error && <p role="alert" className="text-xs text-destructive">{error}</p>}

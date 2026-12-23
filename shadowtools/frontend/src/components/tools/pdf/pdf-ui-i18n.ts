@@ -121,6 +121,7 @@ export const PDF_UI_KH: Record<string, string> = {
   "Ink colour": "ពណ៌ទឹកថ្នាំ",
   "Page {{n}}, {{count}} signature": "ទំព័រ {{n}}, ហត្ថលេខា {{count}}",
   "Page {{n}}, {{count}} signatures": "ទំព័រ {{n}}, ហត្ថលេខា {{count}}",
+  "Add to page {{n}}": "បន្ថែមទៅទំព័រ {{n}}",
   "Draw": "គូរ",
   "Type": "វាយ",
   "Upload": "ផ្ទុកឡើង",
