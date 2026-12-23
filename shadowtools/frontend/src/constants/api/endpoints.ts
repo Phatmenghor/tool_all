@@ -29,7 +29,6 @@ export const API_ENDPOINTS = {
     TOOLS_ALL: "/api/v1/admin/tools/all",
     TOOL_BY_ID: (id: string) => `/api/v1/admin/tools/${id}`,
     TOOL_PREVIEW: (slug: string) => `/api/v1/admin/tools/preview/${slug}`,
-    TOOL_PREVIEW_JOBS: "/api/v1/admin/tools/preview/jobs",
     TOOL_TRANSLATIONS: (id: string) => `/api/v1/admin/tools/${id}/translations`,
     TOOL_SECTIONS: (id: string) => `/api/v1/admin/tools/${id}/sections`,
     TOOL_SECTION_BY_ID: (id: string, sectionId: string) => `/api/v1/admin/tools/${id}/sections/${sectionId}`,

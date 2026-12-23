@@ -5,9 +5,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import JSZip from "jszip";
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { ResultPanel } from "@/components/tools/result-panel";
 import { loadClientTool } from "@/tools/registry";
-import { getCustomToolUi } from "@/tools/ui-registry";
 import "@/workspace/screens";
 import { usesWorkspace } from "@/workspace/registry";
 import { PDF_SCREEN_SLUGS } from "@/workspace/screens/pdf";
@@ -60,7 +58,6 @@ describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () 
   it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and the full-screen workspace", async () => {
     expect(MIGRATED_PDF_SLUGS.length).toBe(22);
     for (const slug of MIGRATED_PDF_SLUGS) {
-      expect(getCustomToolUi(slug)).toBeFalsy();
       expect(usesWorkspace(slug, "pdf-tools")).toBe(true);
       const tool = await loadClientTool(slug);
       expect(tool).not.toBeNull();
@@ -205,7 +202,7 @@ describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () 
   });
 });
 
-describe("Unified FilePreviewModal for Dropzone and ResultPanel", () => {
+describe("FilePreviewModal from the FileDropzone", () => {
   beforeAll(() => {
     let seq = 0;
     if (typeof URL.createObjectURL !== "function") {
@@ -238,44 +235,5 @@ describe("Unified FilePreviewModal for Dropzone and ResultPanel", () => {
 
     const dialog = await waitFor(() => screen.getByRole("dialog"));
     expect(dialog.querySelector("iframe")).toBeTruthy();
-  });
-
-  it("unpacks ZIP archive outputs in ResultPanel and previews extracted image gallery", async () => {
-    const zip = new JSZip();
-    const tinyPng = new Uint8Array([
-      137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2, 0, 0, 0, 144,
-      119, 83, 222, 0, 0, 0, 12, 73, 68, 65, 84, 8, 215, 99, 248, 207, 192, 0, 0, 3, 1, 1, 0, 24, 221, 141, 176,
-      0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
-    ]);
-    zip.file("p1_1.png", tinyPng);
-    zip.file("p1_2.png", tinyPng);
-    const zipBlob = await zip.generateAsync({ type: "blob" });
-
-    const getSpy = vi.spyOn(axiosClient, "get").mockResolvedValueOnce({ data: zipBlob });
-
-    const result: JobResponse = {
-      id: "job-zip-1",
-      tool: "pdf-to-png",
-      status: "COMPLETED",
-      filename: "pdf-to-png_images.zip",
-      contentType: "application/zip",
-      sizeBytes: zipBlob.size,
-      downloadUrl: "/api/jobs/job-zip-1/download",
-      metaJson: JSON.stringify({ fileCount: 2 }),
-      durationMs: 1100,
-      createdAt: "2026-12-06T00:00:00Z",
-    };
-
-    render(<ResultPanel result={result} isJson={false} />);
-
-    const previewBtn = screen.getByTestId("result-preview-btn");
-    fireEvent.click(previewBtn);
-
-    await waitFor(() => expect(getSpy).toHaveBeenCalledWith("/api/jobs/job-zip-1/download", { responseType: "blob" }));
-    await waitFor(() => expect(screen.getByAltText("p1_1.png")).toBeInTheDocument());
-    expect(screen.getByAltText("p1_2.png")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Save/i }).length).toBeGreaterThanOrEqual(2);
-
-    getSpy.mockRestore();
   });
 });

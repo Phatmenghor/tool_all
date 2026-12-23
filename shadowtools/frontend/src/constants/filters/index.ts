@@ -28,9 +28,7 @@ export const TOOL_STATUS_FILTER = withAll("All statuses", TOOL_STATUS_OPTIONS);
 
 export const TOOL_STRATEGY_OPTIONS: FilterOption[] = [
   { value: "FRONTEND", label: "Frontend" },
-  { value: "PYTHON", label: "Python" },
-  { value: "SPRING", label: "Spring" },
-  { value: "HYBRID", label: "Frontend + Python" },
+  { value: "SERVER_API", label: "Server API" },
 ];
 export const TOOL_STRATEGY_FILTER = withAll("All runtimes", TOOL_STRATEGY_OPTIONS);
 

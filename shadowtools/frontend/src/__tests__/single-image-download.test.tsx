@@ -3,10 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { ArchiveGallery } from "@/components/tools/archive-gallery";
 import { FilePreviewModal } from "@/components/tools/file-preview-modal";
-import { ResultPanel } from "@/components/tools/result-panel";
 import { saveBlobAs, mimeForFilename } from "@/lib/download";
 import { downloadUrlWithProgress } from "@/lib/progress";
-import type { JobResponse } from "@/features/catalogs";
 
 const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("@/utils/axios", () => ({ axiosClient: { get } }));
@@ -78,34 +76,6 @@ describe("downloadUrlWithProgress always settles", () => {
     const b = downloadUrlWithProgress("/x", "pic.png", () => {});
     Object.assign(FakeXhr.last, { status: 200, response: new Blob([]) }); FakeXhr.last.onload!();
     await expect(b).rejects.toThrow(/empty/);
-  });
-});
-
-describe("ResultPanel single-image download", () => {
-  const job = { id: "j", tool: "extract-pdf-images", status: "COMPLETED", filename: "doc_p1_1.png", contentType: "image/png", sizeBytes: PNG.length, durationMs: 900, downloadUrl: "/api/v1/public/jobs/j/download", metaJson: null } as JobResponse;
-  class Xhr {
-    status = 200; response: Blob | null = new Blob([PNG]); timeout = 0; responseType = "";
-    onload?: () => void; onerror?: () => void; onprogress?: unknown; onabort?: unknown; ontimeout?: unknown;
-    open() {} setRequestHeader() {} send() { setTimeout(() => this.onload?.(), 0); }
-  }
-  it("downloads the blob and resets the loading state", async () => {
-    vi.stubGlobal("XMLHttpRequest", Xhr);
-    render(<ResultPanel result={job} isJson={false} />);
-    const link = screen.getByRole("link", { name: /download/i });
-    fireEvent.click(link);
-    await waitFor(() => expect(clicks.some((c) => c.download === "doc_p1_1.png")).toBe(true));
-    await waitFor(() => expect(link).not.toHaveAttribute("aria-busy"));
-    expect(blobsSeen[0].size).toBe(PNG.length);
-  });
-  it("shows an error and resets (no inline tab, no stuck spinner) when the request fails", async () => {
-    class Bad extends Xhr { send() { setTimeout(() => this.onerror?.(), 0); } }
-    vi.stubGlobal("XMLHttpRequest", Bad);
-    const open = vi.spyOn(window, "open").mockImplementation(() => null);
-    render(<ResultPanel result={job} isJson={false} />);
-    const link = screen.getByRole("link", { name: /download/i });
-    fireEvent.click(link);
-    await waitFor(() => expect(link).not.toHaveAttribute("aria-busy"));
-    expect(open).not.toHaveBeenCalled();
   });
 });
 

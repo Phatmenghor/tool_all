@@ -1,23 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { unzipSync } from "fflate";
 import jpeg from "jpeg-js";
 import UPNG from "upng-js";
-import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
 import { OptionsForm, isFieldHidden, serializeOptions } from "@/components/tools/options-form";
 import { IMAGE_ENGINES } from "@/tools/client/image";
 import { decodeImageEx } from "@/tools/client/image/common";
 import { exifOrientation, exifReport } from "@/tools/client/shared/exif";
 import { FileOut } from "@/tools/client/shared/report";
 import imageSpecs from "@/tools/client/specs/image-tools.json";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
-
-vi.mock("@/tools/registry", async () => {
-  const actual = await vi.importActual<typeof import("@/tools/registry")>("@/tools/registry");
-  return { ...actual, loadClientTool: vi.fn(actual.loadClientTool) };
-});
+import type { OptionField } from "@/features/catalogs";
 
 async function fileBytes(out: FileOut): Promise<Uint8Array> {
   return new Uint8Array(await out.blob.arrayBuffer());
@@ -264,7 +258,7 @@ describe("curated image-tools & unified image-editor", () => {
     expect(screen.getAllByLabelText(/Border colour/).length).toBeGreaterThan(0);
   });
 
-  it("strip-image-metadata losslessly removes EXIF/GPS, handles all formats & orientation 6, and surfaces summary in ClientToolWorkspace", async () => {
+  it("strip-image-metadata losslessly removes EXIF/GPS, handles all formats & orientation 6, and reports a summary", async () => {
     const rawExifJpg = buildExifGpsJpeg(32, 20, 1);
     const jpgFile = new File([rawExifJpg.slice().buffer], "camera.jpg", { type: "image/jpeg" });
     const keepOut = (await IMAGE_ENGINES["strip-image-metadata"]({
@@ -315,46 +309,6 @@ describe("curated image-tools & unified image-editor", () => {
       expect(exifReport(realClean).exif.size).toBe(0);
       expect(exifReport(realClean).gps.size).toBe(0);
     }
-
-    const stripDetail = {
-      tool: {
-        id: "strip-image-metadata",
-        code: "imgt_052",
-        name: "Strip Image Metadata",
-        slug: "strip-image-metadata",
-        catalogSlug: "image-tools",
-        catalogName: "Image Tools",
-        status: "READY",
-        usable: true,
-        strategy: "CLIENT_SIDE",
-        engineCode: "strip-image-metadata",
-      },
-      definition: {
-        files: { label: "Images", accept: [".jpg", ".jpeg", ".png", ".webp"], min: 1, max: 20 },
-        options: [
-          { name: "format", label: "Save as", type: "select", default: "keep", options: opts(["keep", "jpg", "png", "webp"]) },
-          { name: "quality", label: "Quality (1-100)", type: "number", min: 1, max: 100, default: 95 },
-        ],
-        output: "zip",
-      },
-      canonicalUrl: "https://x.test/strip-image-metadata",
-      version: "1",
-      related: [],
-    } as unknown as ToolDetail;
-
-    const { container } = render(<ClientToolWorkspace detail={stripDetail} />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    await act(async () => {
-      fireEvent.change(input, { target: { files: [jpgFile] } });
-    });
-    const runBtn = await screen.findByRole("button", { name: /^run$/i });
-    await waitFor(() => expect(runBtn).not.toBeDisabled());
-    await act(async () => {
-      fireEvent.click(runBtn);
-    });
-    const row = await screen.findByTestId("client-result-row-0");
-    expect(row).toHaveTextContent("camera-clean.jpg");
-    expect(row).toHaveTextContent(/Removed .*EXIF.*GPS location/i);
   });
 
   it("webp-to-png converts single-frame WebP with dimension summary and extracts all animated frames via ImageDecoder", async () => {

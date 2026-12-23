@@ -1,21 +1,10 @@
-/* Batch 1 browser migration: the 28 Calculator Tools run in ClientToolWorkspace with zero network calls,
- * required (*) fields block running, and the answer is shown with the same KeyValueReport as server reports. */
+/* Batch 1 browser migration: the 28 Calculator Tools run in the browser with zero network calls. */
 import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-import accountReducer from "@/features/auth/account/store/slice/account-slice";
-import { ClientToolWorkspace } from "@/components/tools/client-tool-workspace";
-import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
 import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
-import { axiosClient } from "@/utils/axios";
-
-// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
-vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
+import type { OptionField } from "@/features/catalogs";
 
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn(), post: vi.fn() } }));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
@@ -24,18 +13,6 @@ const CATALOG = JSON.parse(
   fs.readFileSync(path.resolve(__dirname, "../../../backend/seed-history/catalog/calculator-tools.json"), "utf8"),
 ) as { slug: string; name: string; strategy: string; engineCode: string; definition: { files: null; options: OptionField[]; output: string } }[];
 const SLUGS = CLIENT_CATALOG_SLUGS["calculator-tools"];
-
-const detail = (slug: string, override: Partial<OptionField>[] = []): ToolDetail => {
-  const entry = CATALOG.find((c) => c.slug === slug)!;
-  const options = entry.definition.options.map((o) => ({ ...o, ...(override.find((x) => x.name === o.name) ?? {}) }));
-  return {
-    tool: { id: slug, code: slug, name: entry.name, slug, catalogSlug: "calculator-tools", catalogName: "Calculator", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
-    definition: { ...entry.definition, options },
-    canonicalUrl: `http://x/${slug}`,
-    version: "1",
-    related: [],
-  } as unknown as ToolDetail;
-};
 
 let fetchSpy: ReturnType<typeof vi.fn>;
 beforeEach(() => {
@@ -78,51 +55,5 @@ describe("catalog + registry wiring", () => {
     expect(out.json, slug).toBeTruthy();
     expect(out.file?.name).toBe(`${slug}.json`);
     expect(JSON.parse(String(out.file?.content))).toEqual(out.json);
-  });
-});
-
-describe("ClientToolWorkspace with a calculator", () => {
-  it("ToolWorkspace routes a CLIENT_SIDE calculator to the browser workspace (no upload, no server job)", async () => {
-    const store = configureStore({
-      reducer: { account: accountReducer },
-      preloadedState: { account: { limits: { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false }, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true } },
-    });
-    render(<Provider store={store}><ToolWorkspace detail={detail("percentage-calculator")} /></Provider>);
-    expect(await screen.findByText(/Runs locally in your browser/)).toBeInTheDocument();
-    fireEvent.click(await screen.findByRole("button", { name: /run/i }));
-    const report = await screen.findByTestId("client-report");
-    expect(report).toHaveTextContent("30");
-    expect(axiosClient.post).not.toHaveBeenCalled();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  it("required (*) fields show the asterisk, block Run and explain why", async () => {
-    render(<ClientToolWorkspace detail={detail("scientific-calculator", [{ name: "expression", default: "" }])} />);
-    const run = await screen.findByRole("button", { name: /run/i });
-    await waitFor(() => expect(screen.getByTestId("submit-hint")).toHaveTextContent(/is required/));
-    expect(run).toBeDisabled();
-    const label = screen.getByText((_, el) => el?.tagName === "LABEL" && /\*/.test(el.textContent ?? "") && el.getAttribute("for") === "opt-expression");
-    expect(label).toBeInTheDocument();
-    fireEvent.change(document.getElementById("opt-expression")!, { target: { value: "2 + 3" } });
-    await waitFor(() => expect(run).toBeEnabled());
-    fireEvent.click(run);
-    const report = await screen.findByTestId("client-report");
-    expect(within(report).getAllByText("5").length).toBeGreaterThan(0);
-    expect(axiosClient.post).not.toHaveBeenCalled();
-    expect(fetchSpy).not.toHaveBeenCalled();
-  });
-
-  it("shows the worker's exact validation message when the maths is impossible", async () => {
-    render(<ClientToolWorkspace detail={detail("scientific-calculator", [{ name: "expression", default: "1/0" }])} />);
-    fireEvent.click(await screen.findByRole("button", { name: /run/i }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Division by zero: the divisor in your expression is 0.");
-  });
-
-  it("uses only shared controls: no raw <button>/<input>/<textarea> outside the shared components", async () => {
-    const { container } = render(<ClientToolWorkspace detail={detail("loan-emi-calculator")} />);
-    await screen.findByRole("button", { name: /run/i });
-    for (const input of container.querySelectorAll("input:not([type=hidden]), button[role=combobox]")) {
-      expect(input.className, input.outerHTML.slice(0, 80)).toMatch(/h-10|h-4|size-4|sr-only/);
-    }
   });
 });

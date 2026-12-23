@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
+import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -12,9 +12,6 @@ import { dataGroupOf } from "@/lib/data-tools";
 import { qrGroupOf } from "@/lib/qr-tools";
 import { CALC_GROUPS, CALC_TOOL_SLUGS, calcExtraKey, calcGroupOf } from "@/lib/calc-tools";
 import { toolVisual } from "@/lib/tool-visual";
-import { axiosClient } from "@/utils/axios";
-
-vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(CALC_GROUPS).flat();
 const KHMER = /[ក-៿]/;
@@ -77,16 +74,13 @@ describe("Calculator Tools icons", () => {
 });
 
 describe("Calculator Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "loan-emi-calculator", status: "SUCCEEDED", filename: "r.json", downloadUrl: "/d/1", ...over }) as JobResponse;
+  const report = (slug: string, data: Record<string, unknown>) => render(<KeyValueReport data={data} {...reportStyleFor(slug)} />);
 
   it("shows the answer as a headline, readable names, Yes/No and a schedule table", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: {
+    report("loan-emi-calculator", {
         answer: "15", expression: "(12+8)*3/4", isPrime: true, roiPercent: 50, kwhPerDay: 3, co2Kg: 55.4,
         schedule: [{ year: 1, startBalance: "1000.00", endBalance: "500.00" }, { year: 2, startBalance: "500.00", endBalance: "0.00" }],
-      },
     });
-    render(<ResultPanel result={job({})} isJson isText={false} />);
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("15");
     expect(screen.getByText("Is prime")).toBeTruthy();
     expect(screen.getByText("Yes")).toBeTruthy();
@@ -99,8 +93,7 @@ describe("Calculator Tools result panel", () => {
   });
 
   it("leaves other suites' JSON reports exactly as they were", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({ data: { answer: "x", valid: true, rows: [{ colName: 1 }] } });
-    render(<ResultPanel result={job({ tool: "validate-csv-structure" })} isJson isText={false} />);
+    report("validate-csv-structure", { answer: "x", valid: true, rows: [{ colName: 1 }] });
     expect(await screen.findByText("true")).toBeTruthy();
     expect(screen.queryByLabelText("Answer")).toBeNull();
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();

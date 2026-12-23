@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -72,34 +71,3 @@ describe("QR & Barcode Tools icons", () => {
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-qr-code");
   });
 });
-
-describe("QR & Barcode Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "x", status: "SUCCEEDED", ...over }) as JobResponse;
-
-  it("offers Preview button and Download without inline <img> for PNG/SVG outputs and names the result details", () => {
-    const meta = { version: 4, errorCorrection: "M", widthPx: 328, network: "Home", scansBack: true, checkDigit: "7", labels: 24, pagesScanned: 3, codes: 2, distinctCodes: 5 };
-    for (const filename of ["wifi-qr.png", "qr.svg"]) {
-      const { container, getByTestId, getByText, unmount } = render(<ResultPanel result={job({ filename, downloadUrl: "/d/1", metaJson: JSON.stringify(meta) })} isJson={false} isText={false} />);
-      expect(container.querySelector("img"), filename).toBeNull();
-      expect(getByTestId("result-preview-btn")).toBeTruthy();
-      expect(container.querySelector("a[download]"), filename).toBeTruthy();
-      expect(getByText("QR version:")).toBeTruthy();
-      expect(getByText("Read back by our scanner:")).toBeTruthy();
-      expect(getByText("Check digit:")).toBeTruthy();
-      expect(getByText("Labels:")).toBeTruthy();
-      expect(getByText("Codes found:")).toBeTruthy();
-      unmount();
-    }
-  });
-
-  it("offers a PDF label sheet and a ZIP batch for download, without a preview", () => {
-    for (const filename of ["qr-labels.pdf", "qr-codes.zip"]) {
-      const { container, unmount } = render(<ResultPanel result={job({ filename, downloadUrl: "/d/2" })} isJson={false} isText={false} />);
-      expect(container.querySelector("a[download]"), filename).toBeTruthy();
-      expect(container.querySelector("img"), filename).toBeNull();
-      expect(container.querySelector("iframe"), filename).toBeNull();
-      unmount();
-    }
-  });
-});
-

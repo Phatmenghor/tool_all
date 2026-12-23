@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
+import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -16,9 +16,6 @@ import { unitGroupOf } from "@/lib/unit-tools";
 import { randomGroupOf } from "@/lib/random-tools";
 import { COLOR_GROUPS, COLOR_TOOL_SLUGS, colorExtraKey, colorGroupOf } from "@/lib/color-tools";
 import { toolVisual } from "@/lib/tool-visual";
-import { axiosClient } from "@/utils/axios";
-
-vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(COLOR_GROUPS).flat();
 const KHMER = /[ក-៿]/;
@@ -88,13 +85,10 @@ describe("Color Tools icons", () => {
 });
 
 describe("Color Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "color-harmony-generator", status: "SUCCEEDED", filename: "r.json", downloadUrl: "/d/1", ...over }) as JobResponse;
+  const report = (slug: string, data: Record<string, unknown>) => render(<KeyValueReport data={data} {...reportStyleFor(slug)} />);
 
   it("shows swatches for every colour in the headline and in the table, with readable column names", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: { answer: "#FF0000 #00FF00", scheme: "triadic", base: "#FF0000", palette: [{ role: "Base", hex: "#FF0000", rgb: "rgb(255, 0, 0)", hsl: "hsl(0, 100%, 50%)", nearestName: "red" }, { role: "Triad 2", hex: "#00FF00", rgb: "rgb(0, 255, 0)", hsl: "hsl(120, 100%, 50%)", nearestName: "lime" }] },
-    });
-    render(<ResultPanel result={job({})} isJson isText={false} />);
+    report("color-harmony-generator", { answer: "#FF0000 #00FF00", scheme: "triadic", base: "#FF0000", palette: [{ role: "Base", hex: "#FF0000", rgb: "rgb(255, 0, 0)", hsl: "hsl(0, 100%, 50%)", nearestName: "red" }, { role: "Triad 2", hex: "#00FF00", rgb: "rgb(0, 255, 0)", hsl: "hsl(120, 100%, 50%)", nearestName: "lime" }] });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("#FF0000");
     // 2 in the headline + 1 for the single "Base" scalar + 2 in the table
     expect(screen.getAllByTestId("color-swatch")).toHaveLength(5);
@@ -105,8 +99,7 @@ describe("Color Tools result panel", () => {
   });
 
   it("writes colour spaces and WCAG levels as acronyms", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({ data: { answer: "ok", oklch: "oklch(0.6 0.2 30)", oklab: "oklab(0.6 0.2 0.1)", cmykTotal: 200, hex8: "#FF000080", aaPairs: 2, aaaPairs: 1, wcagLevel: "AA" } });
-    render(<ResultPanel result={job({ tool: "oklch-oklab-color-converter" })} isJson isText={false} />);
+    report("oklch-oklab-color-converter", { answer: "ok", oklch: "oklch(0.6 0.2 30)", oklab: "oklab(0.6 0.2 0.1)", cmykTotal: 200, hex8: "#FF000080", aaPairs: 2, aaaPairs: 1, wcagLevel: "AA" });
     expect(await screen.findByText("OKLCH")).toBeTruthy();
     expect(screen.getByText("OKLab")).toBeTruthy();
     expect(screen.getByText("CMYK total")).toBeTruthy();
@@ -116,15 +109,8 @@ describe("Color Tools result panel", () => {
     expect(screen.getByText("WCAG level")).toBeTruthy();
   });
 
-  it("previews a PNG result in a picture instead of reading it as JSON", async () => {
-    vi.mocked(axiosClient.get).mockClear();
-    render(<ResultPanel result={job({ tool: "css-gradient-generator", filename: "gradient.png" })} isJson={false} isText={false} />);
-    expect(axiosClient.get).not.toHaveBeenCalled();
-  });
-
   it("does not turn hex-looking text into swatches for other suites", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({ data: { answer: "x", rows: [{ colour: "#112233" }] } });
-    render(<ResultPanel result={job({ tool: "validate-csv-structure" })} isJson isText={false} />);
+    report("validate-csv-structure", { answer: "x", rows: [{ colour: "#112233" }] });
     expect(await screen.findByText("#112233")).toBeTruthy();
     expect(screen.queryByTestId("color-swatch")).toBeNull();
     expect(screen.queryByLabelText("Answer")).toBeNull();

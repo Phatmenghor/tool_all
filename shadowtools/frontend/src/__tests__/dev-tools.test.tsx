@@ -1,19 +1,11 @@
 import { useState } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
+import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
-import { ResultPanel } from "@/components/tools/result-panel";
-import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/features/auth/account/store/slice/account-slice";
-import type { JobResponse, OptionField, PlanLimits, ToolDefinitionJson, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDefinitionJson } from "@/features/catalogs";
 import { DEV_GROUPS, DEV_TOOL_SLUGS, devExtraKey, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
-
-const get = vi.hoisted(() => vi.fn());
-vi.mock("@/utils/axios", () => ({ axiosClient: { get } }));
 
 const SLUGS = Object.values(DEV_GROUPS).flat();
 const KHMER = /[ក-៿]/;
@@ -85,84 +77,5 @@ describe("Developer Tools options form", () => {
     const pw = screen.getByLabelText("Secret");
     expect(pw).toHaveAttribute("type", "password");
     expect(pw).toHaveAttribute("autocomplete", "off");
-  });
-});
-
-describe("Developer Tools in the workspace", () => {
-  const LIMITS: PlanLimits = { maxFileMb: 15, maxPages: 50, batchEnabled: false, authenticated: false };
-  const detail = (over: Partial<ToolDetail["definition"]> = {}): ToolDetail => ({
-    tool: { id: "1", code: "devt_001", name: "JSON Formatter", slug: "json-formatter", catalogSlug: "developer-tools", catalogName: "Developer Tools", status: "READY", usable: true },
-    definition: textDef(over), canonicalUrl: "https://x.test/json-formatter", version: "1.0.0", related: [],
-  });
-  const renderTool = (d: ToolDetail) => {
-    const store = configureStore({ reducer: { account: accountReducer }, preloadedState: { account: { limits: LIMITS, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true } } });
-    return render(<Provider store={store}><ToolWorkspace detail={d} /></Provider>);
-  };
-
-  it("shows a text box, no upload area and no PDF-style limits line", () => {
-    renderTool(detail());
-    expect(screen.getByLabelText(/JSON/)).toBeInTheDocument();
-    expect(screen.queryByText(/pages/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/drop/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Run" })).toBeDisabled();
-  });
-
-  it("enables Run after typing and explains what is missing before", () => {
-    renderTool(detail());
-    expect(screen.getByText("JSON is required")).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText(/JSON/), { target: { value: '{"a":1}' } });
-    expect(screen.getByRole("button", { name: "Run" })).toBeEnabled();
-  });
-});
-
-describe("Developer Tools results", () => {
-  const job = (over: Partial<JobResponse> = {}): JobResponse => ({ id: "j1", tool: "json-formatter", status: "COMPLETED", filename: "result.json", contentType: "application/json", sizeBytes: 12, downloadUrl: "/api/v1/public/jobs/j1/download?token=t", durationMs: 300, createdAt: "2026-12-04T00:00:00Z", ...over });
-
-  beforeEach(() => {
-    get.mockReset();
-    Object.assign(navigator, { clipboard: { writeText: vi.fn().mockResolvedValue(undefined) } });
-  });
-
-  it("shows the text result in a code block with Copy and Download", async () => {
-    get.mockResolvedValue({ data: '{\n  "a": 1\n}' });
-    render(<ResultPanel result={job()} isJson={false} isText />);
-    const pre = await screen.findByTestId("text-result");
-    expect(pre.tagName).toBe("PRE");
-    expect(pre.textContent).toBe('{\n  "a": 1\n}');
-    const dl = screen.getByRole("link", { name: /download/i });
-    expect(dl).toHaveAttribute("download", "result.json");
-    expect(dl.getAttribute("href")).toContain("/api/v1/public/jobs/j1/download?token=t");
-    fireEvent.click(screen.getByRole("button", { name: /copy/i }));
-    await waitFor(() => expect(navigator.clipboard.writeText).toHaveBeenCalledWith('{\n  "a": 1\n}'));
-    expect(await screen.findByRole("button", { name: /copied/i })).toBeInTheDocument();
-  });
-
-  it("never turns HTML or script results into DOM", async () => {
-    get.mockResolvedValue({ data: '<script>window.__pwned = 1</script><img src=x onerror="window.__pwned=1">' });
-    const { container } = render(<ResultPanel result={job({ filename: "result.html" })} isJson={false} isText />);
-    const pre = await screen.findByTestId("text-result");
-    expect(pre.textContent).toContain("<script>window.__pwned = 1</script>");
-    expect(container.querySelector("script")).toBeNull();
-    expect(container.querySelector("img")).toBeNull();
-    expect((window as unknown as { __pwned?: number }).__pwned).toBeUndefined();
-  });
-
-  it("explains a load failure instead of showing an empty box", async () => {
-    get.mockRejectedValue(new Error("boom"));
-    render(<ResultPanel result={job()} isJson={false} isText />);
-    expect(await screen.findByText(/could not be loaded/i)).toBeInTheDocument();
-  });
-
-  it("offers Preview and Download for a PNG image result without inline <img>", () => {
-    render(<ResultPanel result={job({ tool: "qr-code-generator", filename: "qr-code.png", contentType: "image/png" })} isJson={false} />);
-    expect(screen.queryByRole("img", { name: "qr-code.png" })).not.toBeInTheDocument();
-    expect(screen.getByTestId("result-preview-btn")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^download$/i })).toHaveAttribute("download", "qr-code.png");
-  });
-
-  it("keeps the PDF result panel working", () => {
-    render(<ResultPanel result={job({ tool: "merge-pdf", filename: "merged.pdf", contentType: "application/pdf" })} isJson={false} />);
-    expect(screen.getByRole("link", { name: /^download$/i })).toHaveAttribute("download", "merged.pdf");
-    expect(screen.queryByTestId("text-result")).not.toBeInTheDocument();
   });
 });

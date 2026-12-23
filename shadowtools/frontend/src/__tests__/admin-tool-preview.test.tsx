@@ -1,57 +1,16 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import accountReducer from "@/features/auth/account/store/slice/account-slice";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render } from "@testing-library/react";
 import { getAdminBreadcrumbs, ROUTES } from "@/constants/app-routes/routes";
 import { toolsTableColumns } from "@/components/tables/tools-table";
 import type { ToolDetail } from "@/features/catalogs";
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
-    tool: { id: "1", code: "x", name: "Text Cleaner", slug: "remove-extra-spaces", catalogSlug: "text", catalogName: "Text", status: "PLANNED", usable: false, strategy: "SERVER", engineCode: "remove-extra-spaces", ...over },
+    tool: { id: "1", code: "x", name: "Text Cleaner", slug: "remove-extra-spaces", catalogSlug: "text", catalogName: "Text", status: "PLANNED", usable: false, strategy: "CLIENT_SIDE", engineCode: "remove-extra-spaces", ...over },
     definition: { files: null, options: [], output: "text" },
     canonicalUrl: "https://x.test/remove-extra-spaces", version: "1.0.0", related: [],
   };
 }
-
-function renderTool(props: Partial<React.ComponentProps<typeof ToolWorkspace>> & { detail: ToolDetail }) {
-  const store = configureStore({ reducer: { account: accountReducer }, preloadedState: { account: { limits: null, favorites: [], favoritesLoaded: false, history: null, isHistoryLoading: true } } });
-  return render(<Provider store={store}><ToolWorkspace {...props} /></Provider>);
-}
-
-describe("ToolWorkspace previewMode", () => {
-  const opens: string[] = [];
-  class FakeXhr {
-    upload = {} as Record<string, unknown>;
-    open(_m: string, url: string) { opens.push(url); }
-    setRequestHeader() {}
-    send() {}
-    abort() {}
-  }
-  afterEach(() => { opens.length = 0; vi.unstubAllGlobals(); });
-
-  it("renders the real workspace for a PLANNED, non-usable tool and posts to the preview endpoint", () => {
-    vi.stubGlobal("XMLHttpRequest", FakeXhr);
-    renderTool({ detail: detail(), previewMode: true, submitEndpoint: "/api/v1/admin/tools/preview/jobs", engineAvailable: true });
-    expect(screen.queryByText("This tool is coming soon")).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /run/i }));
-    expect(opens).toEqual(["/api/v1/admin/tools/preview/jobs"]);
-  });
-
-  it("shows the engine-missing notice but still renders the form", () => {
-    renderTool({ detail: detail(), previewMode: true, engineAvailable: false });
-    expect(screen.getByTestId("engine-missing-notice")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /run/i })).toBeInTheDocument();
-  });
-
-  it("without previewMode a non-usable tool still shows Coming soon (public behaviour unchanged)", () => {
-    renderTool({ detail: detail() });
-    expect(screen.getByText("This tool is coming soon")).toBeInTheDocument();
-    expect(screen.queryByTestId("engine-missing-notice")).not.toBeInTheDocument();
-  });
-});
 
 describe("admin routes and table links", () => {
   it("builds the preview breadcrumbs", () => {
@@ -93,23 +52,20 @@ describe("admin routes and table links", () => {
     expect(onPreview).toHaveBeenCalledWith(row);
   });
 
-  it("renders Python, Spring, Frontend, and Hybrid runtime pills in the admin tools table", () => {
+  it("renders Frontend, Server API and Custom runtime pills in the admin tools table", () => {
     const cols = toolsTableColumns({ onEdit: vi.fn(), onDelete: vi.fn() });
     const runtimeCol = cols.find((c) => c.key === "strategy");
     expect(runtimeCol).toBeDefined();
     expect(runtimeCol?.label).toBe("Runtime");
 
     const base = { ...detail().tool, createdAt: "2026-01-01T00:00:00Z" } as ToolDetail["tool"];
-    const { rerender, getByTestId } = render(<div>{runtimeCol!.render!({ ...base, strategy: "SERVER_WORKER" }, 0)}</div>);
-    expect(getByTestId("runtime-python")).toHaveTextContent("Python");
-
-    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "JAVA_BACKEND" }, 0)}</div>);
-    expect(getByTestId("runtime-spring")).toHaveTextContent("Spring");
-
-    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "CLIENT_SIDE" }, 0)}</div>);
+    const { rerender, getByTestId } = render(<div>{runtimeCol!.render!({ ...base, strategy: "CLIENT_SIDE" }, 0)}</div>);
     expect(getByTestId("runtime-frontend")).toHaveTextContent("Frontend");
 
-    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "HYBRID" }, 0)}</div>);
-    expect(getByTestId("runtime-hybrid")).toHaveTextContent("Frontend + Python");
+    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "SERVER_API" }, 0)}</div>);
+    expect(getByTestId("runtime-spring")).toHaveTextContent("Spring");
+
+    rerender(<div>{runtimeCol!.render!({ ...base, strategy: "CUSTOM" }, 0)}</div>);
+    expect(getByTestId("runtime-custom")).toHaveTextContent("Custom");
   });
 });

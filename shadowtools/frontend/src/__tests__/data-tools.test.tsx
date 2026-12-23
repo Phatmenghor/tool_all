@@ -1,8 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -69,27 +68,3 @@ describe("Data & CSV Tools icons", () => {
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-database");
   });
 });
-
-describe("Data & CSV Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "x", status: "SUCCEEDED", ...over }) as JobResponse;
-
-  it("offers data files for download and names the new result details", () => {
-    const meta = { rowsKept: 8, cellsFilled: 3, groups: 4, pivotColumns: 6, statements: 2, dialect: "postgres", issues: 1, joinType: "left" };
-    for (const filename of ["out.csv", "out.sql", "out.ndjson", "out.md", "out.zip"]) {
-      const { container, getByText, unmount } = render(<ResultPanel result={job({ filename, downloadUrl: "/d/1", metaJson: JSON.stringify(meta) })} isJson={false} isText={false} />);
-      expect(container.querySelector("a[download]"), filename).toBeTruthy();
-      expect(getByText("Rows kept:")).toBeTruthy();
-      expect(getByText("Cells filled:")).toBeTruthy();
-      expect(getByText("SQL statements:")).toBeTruthy();
-      expect(getByText("Join type:")).toBeTruthy();
-      unmount();
-    }
-  });
-
-  it("never renders an HTML table result inside the page", () => {
-    const { container } = render(<ResultPanel result={job({ filename: "table.html", downloadUrl: "/d/2" })} isJson={false} isText={false} />);
-    expect(container.querySelector("iframe")).toBeNull();
-    expect(container.querySelector("a[download]")).toBeTruthy();
-  });
-});
-

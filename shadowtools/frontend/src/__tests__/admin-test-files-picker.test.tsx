@@ -1,20 +1,15 @@
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { Provider } from "react-redux";
-import { configureStore } from "@reduxjs/toolkit";
-import { ToolWorkspace } from "@/components/tools/tool-workspace";
+import { useState } from "react";
+import { FileDropzone } from "@/components/tools/file-dropzone";
 import { I18nProvider } from "@/context/i18n-provider";
 import {
   getTestImagesRoot,
   listTestFilesForTool,
   resolveSafeTestFilePath,
 } from "@/lib/admin-test-files";
-import accountReducer from "@/features/auth/account/store/slice/account-slice";
 import type { ToolDetail } from "@/features/catalogs";
-
-// These tests cover the previous (legacy) client workspace page, which stays available as a fallback; the new workspace has its own tests under src/workspace/__tests__.
-vi.mock("@/workspace", () => ({ usesWorkspace: () => false, ToolWorkspaceHost: () => null }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ replace: vi.fn(), push: vi.fn(), refresh: vi.fn() }),
@@ -26,7 +21,6 @@ function makeDetail(
   min = 1,
   max = 20,
   catalogSlug = "image-tools",
-  strategy: "CLIENT_SIDE" | "SERVER_WORKER" = "CLIENT_SIDE",
 ): ToolDetail {
   return {
     tool: {
@@ -38,7 +32,7 @@ function makeDetail(
       catalogName: catalogSlug,
       status: "READY",
       usable: true,
-      strategy,
+      strategy: "CLIENT_SIDE",
       engineCode: slug,
     },
     definition: {
@@ -52,25 +46,28 @@ function makeDetail(
   };
 }
 
+function Harness({ detail, previewMode }: { detail: ToolDetail; previewMode: boolean }) {
+  const [files, setFiles] = useState<File[]>([]);
+  const rules = detail.definition.files!;
+  const { tool } = detail;
+  return (
+    <FileDropzone
+      label={rules.label}
+      accept={rules.accept}
+      max={rules.max}
+      files={files}
+      onChange={setFiles}
+      maxFileMb={50}
+      testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+    />
+  );
+}
+
 function renderWorkspace(detail: ToolDetail, previewMode: boolean) {
-  const store = configureStore({
-    reducer: { account: accountReducer },
-    preloadedState: {
-      account: {
-        limits: { maxFileMb: 50, maxPages: 100, batchEnabled: true, authenticated: true },
-        favorites: [],
-        favoritesLoaded: false,
-        history: null,
-        isHistoryLoading: false,
-      },
-    },
-  });
   return render(
-    <Provider store={store}>
-      <I18nProvider initialLocale="en">
-        <ToolWorkspace detail={detail} previewMode={previewMode} />
-      </I18nProvider>
-    </Provider>,
+    <I18nProvider initialLocale="en">
+      <Harness detail={detail} previewMode={previewMode} />
+    </I18nProvider>,
   );
 }
 
@@ -268,7 +265,7 @@ describe("AdminTestFilesModal integration via FileDropzone", () => {
     );
     const inputClickSpy = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
 
-    renderWorkspace(makeDetail("audio-format-converter", [".mp3", ".wav"], 1, 1, "audio-tools", "SERVER_WORKER"), true);
+    renderWorkspace(makeDetail("audio-format-converter", [".mp3", ".wav"], 1, 1, "audio-tools"), true);
     fireEvent.click(screen.getByRole("button", { name: /Images: choose a file or drop here/i }));
 
     expect(await screen.findByTestId("admin-test-files-modal")).toBeInTheDocument();

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { ResultPanel } from "@/components/tools/result-panel";
+import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { JobResponse, ToolDefinitionJson } from "@/features/catalogs";
+import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -14,9 +14,6 @@ import { calcGroupOf } from "@/lib/calc-tools";
 import { timeGroupOf } from "@/lib/time-tools";
 import { UNIT_GROUPS, UNIT_TOOL_SLUGS, unitExtraKey, unitGroupOf } from "@/lib/unit-tools";
 import { toolVisual } from "@/lib/tool-visual";
-import { axiosClient } from "@/utils/axios";
-
-vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(UNIT_GROUPS).flat();
 const KHMER = /[ក-៿]/;
@@ -86,16 +83,13 @@ describe("Unit Conversion Tools icons", () => {
 });
 
 describe("Unit Conversion Tools result panel", () => {
-  const job = (over: Partial<JobResponse>): JobResponse => ({ id: "j", tool: "length-distance-converter", status: "SUCCEEDED", filename: "r.json", downloadUrl: "/d/1", ...over }) as JobResponse;
+  const report = (slug: string, data: Record<string, unknown>) => render(<KeyValueReport data={data} {...reportStyleFor(slug)} />);
 
   it("shows the converted value as a headline, readable names and the all-units table", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: {
+    report("length-distance-converter", {
         answer: "2.54 cm", summary: "1 in = 2.54 cm", quantity: "Length", factor: "1 in = 2.54 cm", baseUnit: "metre (m)", inBaseUnit: "0.0254 metre (m)",
         allUnits: [{ unit: "Centimetre", symbol: "cm", value: "2.54" }, { unit: "Inch", symbol: "in", value: "1" }],
-      },
-    });
-    render(<ResultPanel result={job({})} isJson isText={false} />);
+      });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("2.54 cm");
     expect(screen.getByText("Base unit")).toBeTruthy();
     expect(screen.getByText("In base unit")).toBeTruthy();
@@ -105,10 +99,7 @@ describe("Unit Conversion Tools result panel", () => {
   });
 
   it("writes DPI, PPI and CSS as acronyms, and shows size tables", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({
-      data: { answer: "91.7877987534 PPI", ppi: "91.78", dpi: "300", cssNote: "x", pixelPitchMm: "0.2767", fromStandard: "IEC binary (powers of 1,024)", allSizes: [{ system: "US", size: "9" }, { system: "EU", size: "42" }] },
-    });
-    render(<ResultPanel result={job({ tool: "resolution-dpi-ppi-converter" })} isJson isText={false} />);
+    report("resolution-dpi-ppi-converter", { answer: "91.7877987534 PPI", ppi: "91.78", dpi: "300", cssNote: "x", pixelPitchMm: "0.2767", fromStandard: "IEC binary (powers of 1,024)", allSizes: [{ system: "US", size: "9" }, { system: "EU", size: "42" }] });
     expect(await screen.findByLabelText("Answer")).toHaveTextContent("PPI");
     expect(screen.getByText("PPI")).toBeTruthy();
     expect(screen.getByText("DPI")).toBeTruthy();
@@ -119,8 +110,7 @@ describe("Unit Conversion Tools result panel", () => {
   });
 
   it("leaves other suites' JSON reports exactly as they were", async () => {
-    vi.mocked(axiosClient.get).mockResolvedValueOnce({ data: { answer: "x", valid: true, rows: [{ colName: 1 }] } });
-    render(<ResultPanel result={job({ tool: "validate-csv-structure" })} isJson isText={false} />);
+    report("validate-csv-structure", { answer: "x", valid: true, rows: [{ colName: 1 }] });
     expect(await screen.findByText("true")).toBeTruthy();
     expect(screen.queryByLabelText("Answer")).toBeNull();
     expect(screen.getByRole("columnheader", { name: "colName" })).toBeTruthy();
