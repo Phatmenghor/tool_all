@@ -3,7 +3,7 @@
 /** Favorites view component (site area). */
 import { useMemo, useState } from "react";
 import { Heart, Search } from "lucide-react";
-import { AppButton, AppGridSkeleton, AppInput, AppLink, EmptyState } from "@/components/custom";
+import { AppButton, AppGridSkeleton, AppInput, AppLink, AppToggleButton, EmptyState } from "@/components/custom";
 import { ToolCard } from "@/components/site/tool-card";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -123,32 +123,26 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
 
             {catalogs.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5">
-                <button
-                  type="button"
+                <AppToggleButton
+                  active={catalogFilter === "ALL"}
                   onClick={() => setCatalogFilter("ALL")}
-                  className={cn(
-                    "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                    catalogFilter === "ALL"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )}
+                  className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+                  activeClassName="bg-primary text-primary-foreground"
+                  inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   {t("favorites.allCatalogs")}
-                </button>
+                </AppToggleButton>
                 {catalogs.map((c) => (
-                  <button
+                  <AppToggleButton
                     key={c.slug}
-                    type="button"
+                    active={catalogFilter === c.slug}
                     onClick={() => setCatalogFilter(c.slug)}
-                    className={cn(
-                      "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
-                      catalogFilter === c.slug
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground",
-                    )}
+                    className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+                    activeClassName="bg-primary text-primary-foreground"
+                    inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                   >
                     {c.name}
-                  </button>
+                  </AppToggleButton>
                 ))}
               </div>
             )}

@@ -3,7 +3,10 @@
 /** Password field component (form field area). */
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
-import { Input } from "@/components/ui/input";
+import { AppIconButton } from "@/components/custom/app-icon-button";
+import { AppInput } from "@/components/custom/app-input";
+import { useOptionalI18n } from "@/context/i18n-provider";
+
 import { Label } from "@/components/ui/label";
 import { Eye, EyeOff } from "lucide-react";
 import { PasswordFieldProps } from ".";
@@ -20,6 +23,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   showPassword = false,
   className = "",
 }: PasswordFieldProps<T>) {
+  const { t } = useOptionalI18n();
   const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : "Enter password");
   return (
     <div className={`space-y-2 ${className}`}>
@@ -31,7 +35,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
           control={control}
           name={name}
           render={({ field }) => (
-            <Input
+            <AppInput
               {...field}
               value={field.value || ""}
               id={name}
@@ -44,14 +48,14 @@ export function PasswordField<T extends FieldValues = FieldValues>({
           )}
         />
         {onTogglePassword && (
-          <button
-            type="button"
+          <AppIconButton
+            bare
             onClick={onTogglePassword}
-            aria-label={showPassword ? "Hide password" : "Show password"}
+            label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
             className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground transition-colors hover:text-foreground"
           >
             {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
+          </AppIconButton>
         )}
       </div>
       {error && <p className="text-sm text-destructive">{error.message}</p>}

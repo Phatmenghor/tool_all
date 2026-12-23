@@ -4,7 +4,7 @@
 import { ChevronRight, Menu } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useRouter } from "@/hooks/use-router";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppLinkButton } from "@/components/custom";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { AdminProfile } from "@/components/profile/admin-profile";
 import { getAdminBreadcrumbs } from "@/constants/app-routes/routes";
@@ -42,13 +42,9 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
               <div key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
                 {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />}
                 {crumb.href && !isLast ? (
-                  <button
-                    type="button"
-                    onClick={() => router.push(crumb.href!)}
-                    className="truncate text-muted-foreground transition-colors hover:text-foreground"
-                  >
+                  <AppLinkButton onClick={() => router.push(crumb.href!)} className="truncate">
                     {crumb.label}
-                  </button>
+                  </AppLinkButton>
                 ) : (
                   <span className="truncate font-semibold text-foreground">{crumb.label}</span>
                 )}

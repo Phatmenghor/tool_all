@@ -3,7 +3,7 @@
 /* Split PDF planner: pick how to cut with icon cards, fill the ONE input that mode needs, and see the files it will make. */
 import { useState } from "react";
 import { Files, FileText, Ruler, Scissors, SplitSquareHorizontal } from "lucide-react";
-import { AppInput } from "@/components/custom";
+import { AppInput, AppToggleButton } from "@/components/custom";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
@@ -98,11 +98,10 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
         {MODES.map(({ id, label, hint, Icon }) => {
           const on = mode === id;
           return (
-            <button
+            <AppToggleButton
               key={id}
-              type="button"
+              active={on}
               role="radio"
-              aria-checked={on}
               disabled={disabled}
               data-testid={`split-mode-${id}`}
               onClick={() => setValues({ mode: id })}
@@ -114,7 +113,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               <Icon className={cn("h-5 w-5", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
               <span className={cn("text-sm font-medium", on && "text-primary")}>{tr(label)}</span>
               <span className="text-[11px] text-muted-foreground">{tr(hint)}</span>
-            </button>
+            </AppToggleButton>
           );
         })}
       </div>

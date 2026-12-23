@@ -4,7 +4,7 @@
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { ArrowLeft, ChevronDown, FilterX, Search, SlidersHorizontal, X } from "lucide-react";
 import React, { useId, useState } from "react";
-import { AppButton, AppCard, AppCardContent, AppInput, AppLink } from "@/components/custom";
+import { AppButton, AppCard, AppCardContent, AppIconButton, AppInput, AppLink } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { cn } from "@/lib/utils";
@@ -202,15 +202,16 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                       onChange={onSearchChange}
                     />
                     {!!searchValue && (
-                      <button
-                        type="button"
-                        aria-label={t("common.clear")}
+                      <AppIconButton
+                        bare
+                        label={t("common.clear")}
+                        title={t("common.clear")}
                         data-testid="search-clear"
                         onClick={clearSearch}
                         className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                       >
                         <X className="h-3.5 w-3.5" />
-                      </button>
+                      </AppIconButton>
                     )}
                   </div>
                 </form>

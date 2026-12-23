@@ -2,6 +2,7 @@
 
 import { type ReactNode, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { AppButton } from "@/components/custom/app-button";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,8 +28,8 @@ export function GuideCollapsible({
   return (
     <div>
       <h3 className="m-0">
-        <button
-          type="button"
+        <AppButton
+          bare
           id={`${id}-trigger`}
           aria-expanded={open}
           aria-controls={`${id}-panel`}
@@ -49,7 +50,7 @@ export function GuideCollapsible({
             )}
             aria-hidden="true"
           />
-        </button>
+        </AppButton>
       </h3>
       <div
         id={`${id}-panel`}

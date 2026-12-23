@@ -1,6 +1,8 @@
 /** Custom pagination component (common area). */
 import { useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { AppButton } from "@/components/custom/app-button";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { scrollPageToTop } from "@/lib/scroll";
 
 interface CustomPaginationProps {
@@ -36,6 +38,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
     },
   };
 
+  const { t } = useOptionalI18n();
   const classes = sizeClasses[size];
 
   const handlePreviousPage = useCallback(() => {
@@ -100,7 +103,8 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
   return (
     <div className={`flex items-center justify-end gap-2 p-4 ${className}`}>
       {/* Previous Button */}
-      <button
+      <AppButton
+        bare
         onClick={handlePreviousPage}
         disabled={currentPage === 1}
         className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
@@ -110,8 +114,8 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
         } `}
       >
         <ChevronLeft className={classes.icon} />
-        <span className="hidden sm:inline">Previous</span>
-      </button>
+        <span className="hidden sm:inline">{t("common.previous")}</span>
+      </AppButton>
 
       {/* Page Numbers */}
       <div className="flex items-center gap-1">
@@ -125,7 +129,8 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
           }
 
           return (
-            <button
+            <AppButton
+              bare
               key={item}
               onClick={() => {
                 onPageChange(item);
@@ -138,13 +143,14 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
               } `}
             >
               {item}
-            </button>
+            </AppButton>
           );
         })}
       </div>
 
       {/* Next Button */}
-      <button
+      <AppButton
+        bare
         onClick={handleNextPage}
         disabled={currentPage === totalPages}
         className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
@@ -153,9 +159,9 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
             : "hover:border-border-strong border-border text-foreground hover:bg-muted"
         } `}
       >
-        <span className="hidden sm:inline">Next</span>
+        <span className="hidden sm:inline">{t("common.next")}</span>
         <ChevronRight className={classes.icon} />
-      </button>
+      </AppButton>
     </div>
   );
 };

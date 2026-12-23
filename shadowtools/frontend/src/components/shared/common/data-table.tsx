@@ -4,6 +4,7 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { AppButton } from "@/components/custom";
+import { AppNativeSelect } from "@/components/custom/app-native-select";
 import { cn } from "@/lib/utils";
 import { Eye } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
@@ -243,8 +244,8 @@ export function DataTableWithPagination<T = unknown>({
         }}
       >
         {sortable ? (
-          <button
-            type="button"
+          <AppButton
+            bare
             onClick={() => onSortChange(sortField)}
             className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -258,7 +259,7 @@ export function DataTableWithPagination<T = unknown>({
             ) : (
               <ArrowUpDown className="h-3 w-3 opacity-50" />
             )}
-          </button>
+          </AppButton>
         ) : (
           column.label
         )}
@@ -409,19 +410,13 @@ export function DataTableWithPagination<T = unknown>({
             {showPageSize && (
               <label className="flex items-center gap-2">
                 <span>{t("table.rowsPerPage")}</span>
-                <select
+                <AppNativeSelect
                   data-testid="page-size-select"
                   aria-label={t("table.rowsPerPage")}
                   value={pageSize}
                   onChange={(e) => onPageSizeChange?.(Number(e.target.value))}
-                  className="h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring"
-                >
-                  {sizeChoices.map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
+                  options={sizeChoices.map((n) => ({ value: n }))}
+                />
               </label>
             )}
             {total > 0 && <span data-testid="showing-range">{t("table.showing", { from: firstRow, to: lastRow, total })}</span>}

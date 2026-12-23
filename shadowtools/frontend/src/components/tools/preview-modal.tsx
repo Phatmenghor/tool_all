@@ -5,7 +5,7 @@ import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Maximize2, Minimize2, X } from "lucide-react";
 
-import { AppButton } from "@/components/custom";
+import { AppButton, AppIconButton } from "@/components/custom";
 import { DialogOverlay, DialogPortal } from "@/components/ui/dialog";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -149,18 +149,17 @@ export function PreviewModal({
                     <span className="sr-only md:not-sr-only">{fullscreenLabel}</span>
                   </AppButton>
                 )}
-                <button
-                  type="button"
+                <AppIconButton
+                  bare
                   onClick={() => onOpenChange(false)}
-                  title={closeLabel}
-                  aria-label={closeLabel}
+                  label={closeLabel}
                   className="inline-flex h-9 items-center justify-center rounded-xl px-2 text-[15px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:w-9 sm:px-0 sm:text-muted-foreground sm:hover:bg-muted sm:hover:text-foreground"
                 >
                   <span className="sm:hidden" aria-hidden="true">
                     {t("previewModal.done")}
                   </span>
                   <X className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-                </button>
+                </AppIconButton>
               </div>
             </div>
           </div>
