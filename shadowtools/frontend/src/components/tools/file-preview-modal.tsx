@@ -422,7 +422,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       cancelled = true;
       urlsToRevoke.forEach((u) => URL.revokeObjectURL(u));
     };
-  }, [active]);
+  }, [active, tRef]);
 
   const title = active?.filename ?? "";
   const subtitle = active ? (active.subtitle ?? (file ? formatBytes(file.size) : undefined)) : undefined;
