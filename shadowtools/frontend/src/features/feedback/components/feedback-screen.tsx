@@ -17,9 +17,9 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { FEEDBACK_RATING_FILTER, FEEDBACK_READ_FILTER } from "@/constants/filters";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
-import { FEEDBACK_STATUS_META } from "@/lib/feedback";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
-import { FEEDBACK_STATUSES, FeedbackResponseModel, FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
+import { FEEDBACK_STATUSES, FeedbackResponseModel } from "@/features/feedback/store/models/response/feedback-response";
 import {
   deleteFeedbackService,
   fetchFeedbackStatsService,
@@ -38,6 +38,7 @@ const DEFAULTS: Filters = { status: "ALL", read: "ALL", rating: "ALL" };
 
 /** The feedback screen (rendered by its route). */
 export function FeedbackScreen() {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const stats = useAppSelector((s) => s.feedback.stats);
   const list = useServerList<FeedbackResponseModel, Filters>({ endpoint: "/api/v1/admin/feedback/all", filters: DEFAULTS });
@@ -68,43 +69,43 @@ export function FeedbackScreen() {
   }, [viewId]);
 
   const columns = useMemo(
-    () => feedbackTableColumns({ onReview: (f) => list.openAction("edit", f.id), onDelete: setDeleting }),
-    [], // eslint-disable-line react-hooks/exhaustive-deps
+    () => feedbackTableColumns({ t, onReview: (f) => list.openAction("edit", f.id), onDelete: setDeleting }),
+    [t], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const statusOptions = ["ALL", ...FEEDBACK_STATUSES].map((s) => ({
     value: s,
-    label: s === "ALL" ? "All status" : FEEDBACK_STATUS_META[s as FeedbackStatus].label,
+    label: s === "ALL" ? t("admin.feedback.allStatus") : t(`admin.feedback.status.${s}`),
   }));
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[
-          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
-          { label: "Feedback", href: "" },
+          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.feedback.breadcrumb"), href: "" },
         ]}
-        title="Tool feedback"
+        title={t("admin.feedback.title")}
         searchValue={list.search}
-        searchPlaceholder="Search message, tool, name or email..."
+        searchPlaceholder={t("admin.feedback.search")}
         onSearchChange={(e) => list.setSearch(e.target.value)}
         {...list.headerProps}
         customSelect={
           <>
             <CustomSelect
-              label="Status"
+              label={t("admin.common.status")}
               options={statusOptions}
               value={list.filters.status}
               onValueChange={(v) => list.setFilter("status", v)}
             />
             <CustomSelect
-              label="Read"
+              label={t("admin.feedback.read")}
               options={FEEDBACK_READ_FILTER}
               value={list.filters.read}
               onValueChange={(v) => list.setFilter("read", v)}
             />
             <CustomSelect
-              label="Rating"
+              label={t("admin.feedback.rating")}
               options={FEEDBACK_RATING_FILTER}
               value={list.filters.rating}
               onValueChange={(v) => list.setFilter("rating", v)}
@@ -115,22 +116,24 @@ export function FeedbackScreen() {
       <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-sm text-muted-foreground" data-testid="feedback-summary">
         <span className="inline-flex items-center gap-1.5">
           <MailWarning className="h-4 w-4" aria-hidden="true" />
-          {stats?.unread ?? 0} unread
+          {t("admin.feedback.unread", { count: stats?.unread ?? 0 })}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-          {stats?.avgRating != null ? `${stats.avgRating.toFixed(1)} average rating (${stats.ratingCount})` : "No ratings yet"}
+          {stats?.avgRating != null
+            ? t("admin.feedback.average", { avg: stats.avgRating.toFixed(1), count: stats.ratingCount })
+            : t("admin.feedback.noRatings")}
         </span>
       </p>
       <DataTableWithPagination
-        tableTitle="Feedback"
+        tableTitle={t("admin.feedback.tableTitle")}
         detailHide={["id", "userId", "toolSlug"]}
         detailAudit={["createdAt", "updatedAt", "updatedBy"]}
         totalElements={list.totalElements}
         data={list.items}
         columns={columns}
         loading={list.loading}
-        emptyMessage="No feedback found"
+        emptyMessage={t("admin.feedback.empty")}
         getRowKey={(f) => f.id}
         currentPage={list.page}
         totalPages={list.totalPages}
@@ -140,7 +143,7 @@ export function FeedbackScreen() {
         viewKey={viewId}
         onViewKeyChange={(k) => (k ? list.openAction("view", k) : list.closeAction())}
         onEditRow={(f) => list.openAction("edit", f.id)}
-        detailFields={DETAIL_FIELDS}
+        detailFields={{ ...DETAIL_FIELDS, labels: { adminNote: t("admin.feedback.note") } }}
         detailExtra={(f) => <FeedbackHistory feedbackId={f.id} refreshKey={f.updatedAt} />}
         {...list.sortProps}
       />
@@ -151,25 +154,25 @@ export function FeedbackScreen() {
           try {
             await dispatch(updateFeedbackService({ id: reviewing!.id, status, adminNote })).unwrap();
           } catch (e) {
-            throw getErrorMessage(e, "Could not save the review");
+            throw getErrorMessage(e, t("admin.feedback.reviewFailed"));
           }
-          showToast.success(`Marked as ${FEEDBACK_STATUS_META[status].label.toLowerCase()}`);
+          showToast.success(t("admin.feedback.markedAs", { status: t(`admin.feedback.status.${status}`).toLowerCase() }));
           afterChange();
         }}
       />
       <DeleteConfirmationModal
         isOpen={!!deleting}
         onClose={() => setDeleting(null)}
-        title="Delete feedback"
-        description="The message is removed from the inbox and the stats."
+        title={t("admin.feedback.deleteTitle")}
+        description={t("admin.feedback.deleteDescription")}
         itemName={deleting ? `${deleting.toolName}: ${deleting.message.slice(0, 60)}` : undefined}
         onDelete={async () => {
           try {
             await dispatch(deleteFeedbackService(deleting!.id)).unwrap();
-            showToast.success("Feedback deleted successfully");
+            showToast.success(t("admin.feedback.deleted"));
             afterChange();
           } catch (e) {
-            showToast.error(getErrorMessage(e, "Could not delete the feedback"));
+            showToast.error(getErrorMessage(e, t("admin.feedback.deleteFailed")));
           } finally {
             setDeleting(null);
           }

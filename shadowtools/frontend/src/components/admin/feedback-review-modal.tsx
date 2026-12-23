@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { FieldShell, SelectInput, SummaryCard, TextArea } from "@/components/admin/entity-fields";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
@@ -17,6 +18,7 @@ type Props = {
 };
 
 export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
+  const { t } = useOptionalI18n();
   const [status, setStatus] = useState<FeedbackStatus>("PENDING");
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -39,7 +41,7 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
       await onSave(status, note.trim());
       onClose();
     } catch (err) {
-      setError(getErrorMessage(err, "Could not save the review"));
+      setError(getErrorMessage(err, t("admin.feedback.reviewFailed")));
     } finally {
       setBusy(false);
     }
@@ -51,9 +53,9 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
       onClose={onClose}
       isCreate={false}
       entityName="feedback"
-      title="Review feedback"
+      title={t("admin.feedback.review")}
       description={f ? `${f.toolName} · ${dateTimeFormat(f.createdAt)}` : undefined}
-      submitLabel="Save review"
+      submitLabel={t("admin.feedback.saveReview")}
       isSubmitting={busy}
       isDirty={dirty}
       error={error}
@@ -64,12 +66,12 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
         <div className="grid grid-cols-1 gap-4">
           <SummaryCard
             items={[
-              { label: "Rating", value: <StarRating value={f.rating} /> },
-              { label: "From", value: f.contactName || f.contactEmail || "Anonymous" },
-              { label: "Current status", value: <FeedbackStatusBadge status={f.status} /> },
+              { label: t("admin.feedback.rating"), value: <StarRating value={f.rating} /> },
+              { label: t("admin.feedback.from"), value: f.contactName || f.contactEmail || t("admin.feedback.anonymous") },
+              { label: t("admin.feedback.currentStatus"), value: <FeedbackStatusBadge status={f.status} /> },
             ]}
           />
-          <FieldShell label="Message">
+          <FieldShell label={t("admin.feedback.message")}>
             <p
               data-testid="feedback-message"
               className="max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-muted/30 p-3 text-sm leading-relaxed"
@@ -79,7 +81,7 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
           </FieldShell>
           <SelectInput
             id="feedback-status"
-            label="Status"
+            label={t("admin.common.status")}
             required
             value={status}
             onChange={(v) => setStatus(v as FeedbackStatus)}
@@ -88,13 +90,13 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
           />
           <TextArea
             id="feedback-note"
-            label="Internal note"
+            label={t("admin.feedback.internalNote")}
             value={note}
             onChange={setNote}
             disabled={busy}
             rows={3}
             max={1000}
-            placeholder="Only staff can see this (what was done, link to a task...)"
+            placeholder={t("admin.feedback.notePlaceholder")}
           />
         </div>
       )}
