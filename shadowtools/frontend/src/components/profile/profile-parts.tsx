@@ -9,6 +9,7 @@ import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { useTheme, type ThemeMode } from "@/context/theme-provider";
 import { getInitials } from "@/lib/access";
 import { mediaUrl, type ImageSize } from "@/lib/media";
+import { AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 
 export function ProfileAvatar({
@@ -112,21 +113,20 @@ export function ThemeSegment() {
   return (
     <div className="mx-1 my-1 flex rounded-xl bg-muted p-1" onKeyDown={(e) => e.stopPropagation()}>
       {THEMES.map(({ value, icon: Icon, label }) => (
-        <button
+        <AppToggleButton
           key={value}
-          type="button"
+          active={theme === value}
           onClick={(e) => {
             e.stopPropagation();
             setTheme(value);
           }}
-          className={cn(
-            "flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition",
-            theme === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
-          )}
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition"
+          activeClassName="bg-card text-foreground shadow-sm"
+          inactiveClassName="text-muted-foreground hover:text-foreground"
         >
           <Icon className="h-3.5 w-3.5" />
           {label}
-        </button>
+        </AppToggleButton>
       ))}
     </div>
   );

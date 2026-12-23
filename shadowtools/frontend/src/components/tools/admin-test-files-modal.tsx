@@ -2,8 +2,8 @@
 
 /** Admin test files modal component (tools area). */
 import { useEffect, useMemo, useState } from "react";
-import { AlertCircle, Check, FolderOpen, Layers, Loader2, Search, Sparkles } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AlertCircle, Check, FolderOpen, Layers, Loader2, Sparkles } from "lucide-react";
+import { AppButton, AppSearchInput, AppToggleButton } from "@/components/custom";
 import { FileTypeTile } from "@/components/tools/upload-drop-area";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -179,51 +179,24 @@ export function AdminTestFilesModal({
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/25 px-5 py-2.5">
           <div className="flex flex-wrap items-center gap-1.5" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "matched"}
-              data-testid="test-tab-matched"
-              onClick={() => setTab("matched")}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-                tab === "matched"
-                  ? "shadow-xs bg-primary text-primary-foreground"
-                  : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
-              )}
-            >
-              {t("admin.testFiles.tabMatched", { count: data?.matched.length ?? 0 })}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "compatible"}
-              data-testid="test-tab-compatible"
-              onClick={() => setTab("compatible")}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-                tab === "compatible"
-                  ? "shadow-xs bg-primary text-primary-foreground"
-                  : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
-              )}
-            >
-              {t("admin.testFiles.tabCompatible", { count: data?.compatible.length ?? 0 })}
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={tab === "negative"}
-              data-testid="test-tab-negative"
-              onClick={() => setTab("negative")}
-              className={cn(
-                "rounded-full px-3 py-1 text-xs font-medium transition-colors",
-                tab === "negative"
-                  ? "shadow-xs bg-primary text-primary-foreground"
-                  : "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground",
-              )}
-            >
-              {t("admin.testFiles.tabNegative", { count: data?.negative.length ?? 0 })}
-            </button>
+            {(
+              [
+                ["matched", "tabMatched", data?.matched.length],
+                ["compatible", "tabCompatible", data?.compatible.length],
+                ["negative", "tabNegative", data?.negative.length],
+              ] as const
+            ).map(([id, key, count]) => (
+              <AppToggleButton
+                key={id}
+                look="pill"
+                role="tab"
+                active={tab === id}
+                data-testid={`test-tab-${id}`}
+                onClick={() => setTab(id)}
+              >
+                {t(`admin.testFiles.${key}`, { count: count ?? 0 })}
+              </AppToggleButton>
+            ))}
           </div>
 
           {multiple && tab === "matched" && (data?.matched.length ?? 0) > 1 && (
@@ -243,14 +216,12 @@ export function AdminTestFilesModal({
         {(tab === "compatible" || tab === "negative") && (
           <div className="border-b border-border/50 px-5 py-2.5">
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
-                type="search"
+              <AppSearchInput
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 data-testid="test-files-search"
                 placeholder={t("admin.testFiles.searchPlaceholder")}
-                className="h-9 w-full rounded-xl border border-border/70 bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20"
+                className="h-9 text-sm"
               />
             </div>
           </div>
@@ -289,8 +260,8 @@ export function AdminTestFilesModal({
                       isSelected ? "border-primary ring-2 ring-primary/30" : "border-border/70 hover:border-primary/50 hover:shadow-sm",
                     )}
                   >
-                    <button
-                      type="button"
+                    <AppButton
+                      bare
                       disabled={busyLoadingFiles}
                       onClick={() => {
                         if (singleClickLoads) {
@@ -325,7 +296,7 @@ export function AdminTestFilesModal({
                           <Check className="h-3 w-3" />
                         </span>
                       )}
-                    </button>
+                    </AppButton>
 
                     <div className="flex items-center justify-between gap-2 border-t border-border/50 px-3 py-2">
                       <div className="min-w-0 flex-1">

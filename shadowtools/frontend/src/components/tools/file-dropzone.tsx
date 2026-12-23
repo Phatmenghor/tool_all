@@ -3,7 +3,7 @@
 /** File dropzone component (tools area). */
 import { DragEvent, KeyboardEvent, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, RotateCcw, Trash2 } from "lucide-react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppFileInput } from "@/components/custom";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
@@ -112,19 +112,14 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
           onDragLeave={() => setDragging(false)}
           onDrop={onDrop}
         >
-          <input
+          <AppFileInput
             ref={inputRef}
             id={inputId}
-            type="file"
-            className="sr-only"
             tabIndex={-1}
             accept={anyType ? undefined : normalizedAccept.join(",")}
             multiple={multiple}
             disabled={disabled}
-            onChange={(e) => {
-              add(Array.from(e.target.files ?? []));
-              e.target.value = "";
-            }}
+            onFiles={add}
           />
         </UploadDropArea>
         {files.length > 0 && !dragging && (

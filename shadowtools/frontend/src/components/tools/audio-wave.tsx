@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { OptionValues } from "@/components/tools/options-form";
 import { rangeKey } from "@/tools/client/shared/batch";
 import { barsOf, clamp, computePeaks, dragEnd, dragMove, dragStart, formatPrecise, roundTenth, type WaveRange } from "@/lib/audio-wave";
+import { AppIconButton, AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 
 /** Tools whose wave carries a part to keep, and how that part is stored in the options. */
@@ -333,16 +334,16 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
         className="hidden"
       />
       <div className="mb-2 flex items-center gap-3">
-        <button
-          type="button"
+        <AppIconButton
+          bare
           onClick={toggle}
           disabled={disabled || !dur}
-          aria-label={playing ? "Pause" : sel ? "Play the part to keep" : "Play"}
+          label={playing ? "Pause" : sel ? "Play the part to keep" : "Play"}
           className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm transition hover:opacity-90 disabled:opacity-50"
           data-testid="wave-play"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}
-        </button>
+        </AppIconButton>
         <div className="min-w-0 flex-1">
           {title && <p className="truncate text-xs font-medium text-foreground">{title}</p>}
           <p className="text-xs tabular-nums text-muted-foreground" data-testid="wave-time">
@@ -496,19 +497,16 @@ export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Pro
       {files.length > 1 && (
         <div className="flex flex-wrap items-center gap-1.5" data-testid="audio-wave-files">
           {files.map((f, i) => (
-            <button
+            <AppToggleButton
               key={`${f.name}-${i}`}
-              type="button"
+              active={i === Math.min(active, files.length - 1)}
               onClick={() => setActive(i)}
-              className={cn(
-                "max-w-[14rem] truncate rounded-full border px-3 py-1 text-xs transition",
-                i === Math.min(active, files.length - 1)
-                  ? "border-primary bg-primary/10 text-foreground"
-                  : "border-border/60 text-muted-foreground hover:text-foreground",
-              )}
+              className="max-w-[14rem] truncate rounded-full border px-3 py-1 text-xs transition"
+              activeClassName="border-primary bg-primary/10 text-foreground"
+              inactiveClassName="border-border/60 text-muted-foreground hover:text-foreground"
             >
               {f.name}
-            </button>
+            </AppToggleButton>
           ))}
         </div>
       )}

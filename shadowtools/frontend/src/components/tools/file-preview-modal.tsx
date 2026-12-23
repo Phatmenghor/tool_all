@@ -617,14 +617,14 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                     .filter((e) => e.isImage)
                     .map((entry) => (
                       <div key={entry.name} className="shadow-2xs space-y-2 rounded-xl border border-border/60 bg-background p-2.5">
-                        <button
-                          type="button"
+                        <AppButton
+                          bare
                           onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                           className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-border/40 bg-muted/20"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img src={entry.imageUrl} alt={entry.name} className="max-h-full max-w-full object-contain" />
-                        </button>
+                        </AppButton>
                         <div className="flex items-center justify-between gap-2 text-xs">
                           <span className="truncate font-medium" title={entry.name}>
                             {entry.name.split("/").pop()}

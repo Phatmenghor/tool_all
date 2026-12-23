@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { ReactReduxContext } from "react-redux";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppIconButton } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { toggleFavoriteOptimistic } from "@/lib/favorites-sync";
@@ -82,11 +82,11 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
 
   if (iconOnly) {
     return (
-      <button
-        type="button"
+      <AppIconButton
+        bare
         onClick={handleToggle}
         aria-pressed={saved}
-        aria-label={
+        label={
           saved
             ? t("nav.removeNamedFromFavorites", { name: tool?.name ?? t("nav.thisTool") })
             : t("nav.saveNamedToFavorites", { name: tool?.name ?? t("nav.thisTool") })
@@ -101,7 +101,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
         )}
       >
         <Heart className={cn("h-4 w-4 transition-transform duration-150", saved && "scale-110 fill-current")} aria-hidden="true" />
-      </button>
+      </AppIconButton>
     );
   }
 

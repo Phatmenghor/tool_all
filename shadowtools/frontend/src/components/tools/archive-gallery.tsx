@@ -212,15 +212,15 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                   data-testid="archive-image"
                 >
                   <div className="relative">
-                    <button
-                      type="button"
+                    <AppButton
+                      bare
                       className="block aspect-[4/3] w-full bg-[repeating-conic-gradient(var(--muted)_0%_25%,transparent_0%_50%)] bg-[length:16px_16px]"
                       onClick={() => onPreview({ file: i.blob, filename: i.name, subtitle: i.path !== i.name ? i.path : undefined })}
                       aria-label={`${t("workspace.previewItem")} ${i.name}`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img src={i.url} alt={i.name} loading="lazy" className="h-full w-full object-contain" />
-                    </button>
+                    </AppButton>
                     <span
                       className="pointer-events-none absolute right-1.5 top-1.5 rounded-full bg-background/90 p-1 text-muted-foreground opacity-0 shadow-sm transition group-hover:opacity-100"
                       aria-hidden="true"

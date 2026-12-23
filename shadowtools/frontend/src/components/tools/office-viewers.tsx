@@ -12,7 +12,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-import { AppButton } from "@/components/custom";
+import { AppButton, AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
 
@@ -186,11 +186,10 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
         aria-label="Sheets"
       >
         {sheets.map((sh, i) => (
-          <button
+          <AppToggleButton
             key={sh.name + i}
-            type="button"
+            active={i === sheetIndex}
             role="tab"
-            aria-selected={i === sheetIndex}
             onClick={() => {
               setSheetIndex(i);
               setSel({ r: 0, c: 0 });
@@ -203,7 +202,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
             )}
           >
             {sh.name}
-          </button>
+          </AppToggleButton>
         ))}
       </div>
     </div>
@@ -251,12 +250,12 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
       {/* thumbnail rail (left on desktop, bottom strip on phones) */}
       <div className="order-2 flex shrink-0 gap-2 overflow-auto border-t border-[#cfcfcf] bg-[#f3f3f3] p-2 sm:order-1 sm:w-44 sm:flex-col sm:border-r sm:border-t-0">
         {slides.map((s, i) => (
-          <button
+          <AppButton
+            bare
             key={s.url}
             ref={(el) => {
               thumbRefs.current[i] = el;
             }}
-            type="button"
             onClick={() => go(i)}
             aria-label={`Slide ${i + 1}`}
             aria-current={i === index}
@@ -276,7 +275,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
                 i === index ? "border-2 border-[#c43e1c]" : "border-[#cfcfcf] hover:border-[#999]",
               )}
             />
-          </button>
+          </AppButton>
         ))}
       </div>
 

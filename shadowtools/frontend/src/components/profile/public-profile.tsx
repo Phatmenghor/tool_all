@@ -2,6 +2,8 @@
 "use client";
 
 import { useState } from "react";
+import { AppIconButton } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRouter } from "@/hooks/use-router";
 import { Heart, History, LayoutDashboard, LogOut } from "lucide-react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -20,6 +22,7 @@ export interface PublicProfileLabels {
 }
 
 export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
+  const { t } = useOptionalI18n();
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
   const favoriteCount = useAppSelector(selectFavorites).length;
@@ -38,9 +41,9 @@ export function PublicProfile({ labels }: { labels?: PublicProfileLabels }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="Account menu" className="rounded-full p-0.5 hover:bg-muted">
+          <AppIconButton bare label={t("profile.accountMenu")} className="rounded-full p-0.5 hover:bg-muted">
             <ProfileAvatar name={name} src={currentUser?.avatarUrl} />
-          </button>
+          </AppIconButton>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"

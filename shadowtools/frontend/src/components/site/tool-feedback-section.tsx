@@ -6,7 +6,7 @@ import { CheckCircle2, Loader2, MessageSquareHeart, Send, Star } from "lucide-re
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { AppButton, AppInput, AppToggleButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 import { cn } from "@/lib/utils";
@@ -90,9 +90,9 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
           <CheckCircle2 className="h-10 w-10 text-green-600" aria-hidden="true" />
           <p className="font-medium">{t("feedback.thanks")}</p>
           <p className="max-w-md text-sm text-muted-foreground">{t("feedback.thanksHint")}</p>
-          <Button type="button" variant="outline" size="sm" onClick={reset}>
+          <AppButton type="button" variant="outline" size="sm" onClick={reset}>
             {t("feedback.another")}
-          </Button>
+          </AppButton>
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4" data-testid="feedback-form">
@@ -102,11 +102,10 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
             </span>
             <div className="flex items-center gap-1" role="radiogroup" aria-labelledby="fb-rating" onMouseLeave={() => setHover(0)}>
               {[1, 2, 3, 4, 5].map((n) => (
-                <button
+                <AppToggleButton
                   key={n}
-                  type="button"
                   role="radio"
-                  aria-checked={rating === n}
+                  active={rating === n}
                   aria-label={t("feedback.stars", { n })}
                   onMouseEnter={() => setHover(n)}
                   onClick={() => setRating(rating === n ? 0 : n)}
@@ -116,7 +115,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
                     className={cn("h-7 w-7", n <= shown ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40")}
                     aria-hidden="true"
                   />
-                </button>
+                </AppToggleButton>
               ))}
               <span className="ml-2 text-sm tabular-nums text-muted-foreground">{rating ? `${rating}/5` : t("feedback.optional")}</span>
             </div>
@@ -180,7 +179,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
           {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
             <label htmlFor="fb-website">Website</label>
-            <input id="fb-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+            <AppInput id="fb-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </div>
 
           {errors.form && (
@@ -191,10 +190,10 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground">{t("feedback.privacy")}</p>
-            <Button type="submit" disabled={sending} className="gap-2 sm:min-w-36">
+            <AppButton type="submit" disabled={sending} className="gap-2 sm:min-w-36">
               {sending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
               {sending ? t("feedback.sending") : t("feedback.send")}
-            </Button>
+            </AppButton>
           </div>
         </form>
       )}

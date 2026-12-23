@@ -4,7 +4,11 @@
 
 import { useRef } from "react";
 import { Camera, Loader2 } from "lucide-react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppImage } from "@/components/custom/app-image";
+import { AppButton } from "@/components/custom/app-button";
+import { AppFileInput } from "@/components/custom/app-file-input";
+import { AppIconButton } from "@/components/custom/app-icon-button";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
 import { useProfileImages } from "@/components/profile/use-profile-images";
@@ -19,6 +23,7 @@ function coverFallback(seed: string) {
 }
 
 export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bottom" | "all"; className?: string }) {
+  const { t } = useOptionalI18n();
   const { currentUser } = useAuthState();
   const { busy, progress, change } = useProfileImages();
   const coverInput = useRef<HTMLInputElement>(null);
@@ -37,32 +42,23 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
       >
         <AppImage
           src={currentUser.coverUrl}
-          alt="Cover photo"
+          alt={t("profile.coverAlt")}
           responsive
           sizes="(min-width: 1024px) 1024px, 100vw"
           className={cn("h-full w-full", !currentUser.coverUrl && "hidden")}
         />
-        <button
-          type="button"
+        <AppButton
+          bare
           onClick={() => coverInput.current?.click()}
           disabled={busy === "coverUrl"}
           className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-semibold shadow-lg ring-1 ring-border hover:bg-muted"
         >
           {busy === "coverUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
           <span className="hidden sm:inline">
-            {busy === "coverUrl" ? `${progress}%` : currentUser.coverUrl ? "Edit cover photo" : "Add cover photo"}
+            {busy === "coverUrl" ? `${progress}%` : currentUser.coverUrl ? t("profile.editCover") : t("profile.addCover")}
           </span>
-        </button>
-        <input
-          ref={coverInput}
-          type="file"
-          accept="image/*"
-          hidden
-          onChange={(e) => {
-            change("coverUrl", e.target.files?.[0]);
-            e.target.value = "";
-          }}
-        />
+        </AppButton>
+        <AppFileInput ref={coverInput} accept="image/*" hidden onFiles={([f]) => change("coverUrl", f)} />
       </div>
 
       {/* avatar + name */}
@@ -74,25 +70,16 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
             size="md"
             className="h-28 w-28 ring-4 ring-background sm:h-40 sm:w-40 [&_span]:text-4xl sm:[&_span]:text-6xl"
           />
-          <button
-            type="button"
-            aria-label="Change profile photo"
+          <AppIconButton
+            bare
+            label={t("profile.changePhoto")}
             onClick={() => avatarInput.current?.click()}
             disabled={busy === "avatarUrl"}
             className="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-muted shadow-md ring-2 ring-background hover:bg-accent"
           >
             {busy === "avatarUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
-          </button>
-          <input
-            ref={avatarInput}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={(e) => {
-              change("avatarUrl", e.target.files?.[0]);
-              e.target.value = "";
-            }}
-          />
+          </AppIconButton>
+          <AppFileInput ref={avatarInput} accept="image/*" hidden onFiles={([f]) => change("avatarUrl", f)} />
         </div>
         <div className="min-w-0 pb-2">
           <h1 className="truncate text-3xl font-bold tracking-tight">{name}</h1>
@@ -104,7 +91,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
       </header>
       {busy && progress > 0 && (
         <div className="mt-3 px-4 sm:px-0">
-          <ActivityProgress label={busy === "avatarUrl" ? "Uploading profile photo…" : "Uploading cover photo…"} percent={progress} />
+          <ActivityProgress label={busy === "avatarUrl" ? t("profile.uploadingAvatar") : t("profile.uploadingCover")} percent={progress} />
         </div>
       )}
     </div>

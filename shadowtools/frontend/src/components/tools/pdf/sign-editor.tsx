@@ -4,7 +4,7 @@
  * then drag each signature where it belongs. Switch pages and PDFs freely: every PDF keeps its own signatures. */
 import { Loader2, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppInput, AppSegmentBar, AppSelect, AppSlider, AppSwatchPicker } from "@/components/custom";
+import { AppButton, AppFileInput, AppInput, AppSegmentBar, AppSelect, AppSlider, AppSwatchPicker } from "@/components/custom";
 import { usePdfPagePreview, clamp } from "@/components/tools/pdf/use-pdf-page-preview";
 import {
   INK_COLORS,
@@ -304,16 +304,12 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
         <AppButton type="button" size="sm" variant="outline" disabled={disabled} onClick={() => uploadRef.current?.click()}>
           {tr("Upload")}
         </AppButton>
-        <input
+        <AppFileInput
           ref={uploadRef}
-          type="file"
           accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
-          className="sr-only"
           data-testid="sign-upload"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
+          onFiles={([f]) => {
             if (f) void addStamp(f);
-            e.target.value = "";
           }}
         />
         {selected && list.some((s) => s.id === selected) && (
