@@ -10,6 +10,7 @@ import { rangeKey } from "@/tools/client/shared/batch";
 import { barsOf, clamp, computePeaks, dragEnd, dragMove, dragStart, formatPrecise, roundTenth, type WaveRange } from "@/lib/audio-wave";
 import { AppIconButton, AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 /** Tools whose wave carries a part to keep, and how that part is stored in the options. */
 const SELECT: Record<string, { end: "end" | "length"; range: WaveRange; defaultLen?: number }> = {
@@ -469,6 +470,7 @@ interface Props {
 }
 
 export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Props) {
+  const { t } = useOptionalI18n();
   const [active, setActive] = useState(0);
   const places = useRef(new WeakMap<File, number>());
   if (!files.length) return null;
@@ -521,9 +523,7 @@ export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Pro
         resumeAt={places.current.get(file) ?? 0}
         onLeave={(t) => places.current.set(file, t)}
       />
-      {files.length > 1 && SELECT[slug] && (
-        <p className="text-[11px] text-muted-foreground">Each file keeps its own part. A file you do not touch uses the default.</p>
-      )}
+      {files.length > 1 && SELECT[slug] && <p className="text-[11px] text-muted-foreground">{t("toolUi.eachFilePart")}</p>}
     </div>
   );
 }

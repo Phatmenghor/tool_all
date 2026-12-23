@@ -172,6 +172,7 @@ export function KeyValueReport({
   friendly?: boolean;
   swatches?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   if ("result" in data && typeof data.result === "string") {
     const meta = Object.entries(data).filter(([k, v]) => k !== "result" && k !== "structured" && v !== null && v !== undefined);
     return (
@@ -197,7 +198,10 @@ export function KeyValueReport({
   return (
     <div className="space-y-4">
       {headline && (
-        <p className="break-words rounded-xl border bg-background px-4 py-3 text-2xl font-bold tracking-tight" aria-label="Answer">
+        <p
+          className="break-words rounded-xl border bg-background px-4 py-3 text-2xl font-bold tracking-tight"
+          aria-label={t("toolUi.answer")}
+        >
           {swatches && HEX_LIST.test(headline) ? (
             <span className="flex flex-wrap gap-x-5 gap-y-2">
               {headline.split(/\s+/).map((h, i) => (

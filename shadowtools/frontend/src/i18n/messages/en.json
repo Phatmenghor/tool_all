@@ -105,7 +105,9 @@
     "howTo": "How to use",
     "faq": "Frequently asked questions",
     "related": "Related tools",
-    "formats": "Supported formats"
+    "formats": "Supported formats",
+    "runTool": "Run",
+    "requiredField": "{{label}} is required"
   },
   "footer": {
     "tagline": "Online tools for documents, images, developers and more.",
@@ -319,7 +321,8 @@
     "downloadFailed": "Could not download the file. Please try again.",
     "downloadZip": "Download ZIP",
     "downloadPdf": "Download PDF",
-    "downloadFile": "Download result"
+    "downloadFile": "Download result",
+    "optionsChips": "Options"
   },
   "guide": {
     "title": "Tool guide",
@@ -2524,5 +2527,45 @@
     "text": "We hit an unexpected problem loading the application. Please try reloading the page.",
     "reference": "Reference ID: {{id}}",
     "tryAgain": "Try again"
+  },
+  "toolUi": {
+    "noSheets": "This workbook has no sheets.",
+    "sheets": "Sheets",
+    "noSlides": "This presentation has no slides.",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "eachFilePart": "Each file keeps its own part. A file you do not touch uses the default.",
+    "applyAll": "Apply to all",
+    "onlyThisImage": "Only this image",
+    "rotate15": "Rotate 15 degrees",
+    "reset": "Reset",
+    "preview": "Preview",
+    "dragRotate": "Drag to rotate",
+    "dragResize": "Drag to resize",
+    "answer": "Answer",
+    "backToZip": "Back to ZIP",
+    "zipEmpty": "This ZIP archive is empty.",
+    "cannotPlay": "This browser cannot play this format. Use Download above to open it in a media player.",
+    "startHere": "Start here",
+    "trimSubtitle": "Play to the moment you want, then set the start and end",
+    "cropAlt": "Picture to crop",
+    "resetEdits": "Reset edits",
+    "fileEmpty": "The file looks empty.",
+    "commonPreset": "Common preset",
+    "choosePreset": "Choose a common preset…",
+    "noPreset": "No matching preset",
+    "commonRegexPreset": "Common regex preset",
+    "chooseRegexPreset": "Choose a common regex preset…",
+    "resizeImageAlt": "Image to resize",
+    "resizedPreview": "Resized preview",
+    "dragWidth": "Drag to resize width",
+    "dragHeight": "Drag to resize height",
+    "dragCorner": "Drag corner to resize",
+    "selectedFiles": "Selected files",
+    "chooseOptions": "Choose options…",
+    "result": "Result",
+    "identical": "Identical",
+    "settings": "Settings",
+    "chooseSettings": "Choose settings…"
   }
 }

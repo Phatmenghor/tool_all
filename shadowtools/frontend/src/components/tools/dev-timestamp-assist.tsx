@@ -23,6 +23,7 @@ import {
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
 import type { UnixTimestampResult } from "@/tools/client/dev/net";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export { parseUnifiedDiff, type DiffRow, type ParsedDiff, type SummaryChip, type SummaryRow };
 
@@ -313,6 +314,7 @@ export function buildReadableSummaryRows(slug: string, data: Record<string, unkn
 
 /** Unified responsive result container for Developer Tools: 2-per-row Summary preview for structured reports, full-width code editor for code/text tools. */
 export function DevResultView({ slug, text, filename, doneBadge, loading = false, onClear, sourceInput }: DevResultViewProps) {
+  const { t } = useOptionalI18n();
   const [draftText, setDraftText] = useState(text);
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -377,7 +379,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3 py-2 text-xs sm:px-3.5 sm:py-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-2 leading-none">
           <Terminal className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-          <span className="font-semibold text-foreground">Result</span>
+          <span className="font-semibold text-foreground">{t("toolUi.result")}</span>
           {doneBadge}
           {parsedDiff ? (
             parsedDiff.identical ? (
@@ -386,7 +388,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 data-testid="diff-badge-identical"
                 className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
               >
-                Identical
+                {t("toolUi.identical")}
               </AppBadge>
             ) : (
               <>
@@ -439,12 +441,12 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 size="sm"
                 variant="outline"
                 data-testid="ts-clear-result"
-                title="Clear"
+                title={t("common.clear")}
                 onClick={onClear}
                 leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
                 className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
               >
-                <span className="sr-only sm:not-sr-only">Clear</span>
+                <span className="sr-only sm:not-sr-only">{t("common.clear")}</span>
               </AppButton>
             )}
             <AppButton

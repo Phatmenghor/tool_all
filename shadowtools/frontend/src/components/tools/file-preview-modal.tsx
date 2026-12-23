@@ -452,7 +452,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
                 onClick={() => setDrillTarget(null)}
               >
-                <span className="hidden sm:inline">Back to ZIP</span>
+                <span className="hidden sm:inline">{t("toolUi.backToZip")}</span>
               </AppButton>
             )}
             {(loaded?.kind === "html" || loaded?.kind === "markdown") && (
@@ -607,7 +607,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         <div className="space-y-4">
           {loaded.entries.length === 0 ? (
             <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
-              This ZIP archive is empty.
+              {t("toolUi.zipEmpty")}
             </p>
           ) : (
             <>
@@ -681,7 +681,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               leftIcon={<Eye className="h-3.5 w-3.5" />}
                               onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                             >
-                              Preview
+                              {t("toolUi.preview")}
                             </AppButton>
                           )}
                           <AppButton
@@ -724,7 +724,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           </p>
           {loaded.slides.length === 0 && (
             <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
-              This presentation has no slides.
+              {t("toolUi.noSlides")}
             </p>
           )}
           {loaded.slides.map((slide, i) => (
@@ -770,9 +770,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && (loaded?.kind === "video" || loaded?.kind === "audio") && (
         <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 rounded-xl border border-border/60 bg-background/80 p-3 sm:p-6">
           {mediaError ? (
-            <p className="text-center text-sm text-muted-foreground">
-              This browser cannot play this format. Use Download above to open it in a media player.
-            </p>
+            <p className="text-center text-sm text-muted-foreground">{t("toolUi.cannotPlay")}</p>
           ) : loaded.kind === "video" ? (
             <video
               src={loaded.url}

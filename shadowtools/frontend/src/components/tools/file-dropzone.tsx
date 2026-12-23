@@ -155,7 +155,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
               · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}
             </span>
           </p>
-          <ul className="space-y-2" aria-label="Selected files">
+          <ul className="space-y-2" aria-label={t("toolUi.selectedFiles")}>
             {files.map((f, i) => (
               <li
                 key={`${f.name}-${i}`}
