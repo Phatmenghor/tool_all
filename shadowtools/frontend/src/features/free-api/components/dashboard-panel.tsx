@@ -1,9 +1,12 @@
 "use client";
 
-/**
- * Free API - student dashboard: usage, request statistics and reset buttons for the chosen key.
- */
+/* Free API student dashboard: usage, request statistics and reset buttons for the chosen key. */
+import { Activity, CalendarDays, CheckCircle2, Clock, Database, HardDrive, Hourglass, XCircle } from "lucide-react";
 import { useEffect, useState } from "react";
+import { AppButton, AppCard, AppInput, AppProgress, AppSelect, StatCard } from "@/components/custom";
+import { ConfirmModal } from "@/components/shared/modal";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { getErrorMessage } from "@/lib/errors";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import {
   fetchApiKeyStatisticsService,
@@ -12,17 +15,20 @@ import {
   runApiKeyActionService,
 } from "../store/thunks/free-api-thunks";
 import { PlaygroundResult, freeApiOrigin, sendPlaygroundRequest } from "../services/free-api.service";
-import { Translate, button, downloadText, expiryNotice, input, panel, remaining } from "./ui";
+import { downloadText, expiryNotice, panel, remaining } from "./ui";
 
 const megabytes = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 
-export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: string }) {
+/** Usage numbers, charts and sandbox tools for the selected key. */
+export default function DashboardPanel({ apiKey }: { apiKey: string }) {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { keys, usage, statistics } = useAppSelector((s) => s.freeApi);
   const [keyId, setKeyId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [resource, setResource] = useState("ecommerce/products");
   const [recordId, setRecordId] = useState("1");
+  const [confirmReset, setConfirmReset] = useState(false);
 
   useEffect(() => {
     dispatch(fetchApiKeysService())
@@ -38,20 +44,20 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
   }, [dispatch, selected]);
 
   async function resetData() {
-    if (selected === null || !confirm(t("Reset all personal data of this key?", "កំណត់ទិន្នន័យទាំងអស់ឡើងវិញ?"))) return;
+    if (selected === null) return;
     try {
       await dispatch(runApiKeyActionService({ id: selected, action: "reset" })).unwrap();
       dispatch(fetchApiKeyUsageService(selected));
-      setMessage(t("Data reset", "បានកំណត់ឡើងវិញ"));
+      setMessage(t("freeApi.dashboard.dataReset"));
     } catch (e) {
-      setMessage(String(e));
+      setMessage(getErrorMessage(e));
     }
   }
 
   /** Runs a sandbox call with the key typed in the playground (the key list never holds secrets). */
   async function sandboxCall(method: "GET" | "POST", path: string, body?: unknown): Promise<PlaygroundResult | null> {
     if (!apiKey) {
-      setMessage(t("Enter your API key in the playground first.", "សូមបញ្ចូលសោ API ក្នុងកន្លែងសាកល្បងជាមុន។"));
+      setMessage(t("freeApi.dashboard.needKey"));
       return null;
     }
     const op = { id: path, method, path, description: "", security: [], query: [], example: {}, upload: false };
@@ -65,9 +71,9 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
   }
 
   async function restore() {
-    if (!/^[1-9]\d*$/.test(recordId)) return setMessage("Invalid ID");
+    if (!/^[1-9]\d*$/.test(recordId)) return setMessage(t("freeApi.common.invalidId"));
     const answer = await sandboxCall("POST", "/api/v1/sandbox/restore", { resource, id: Number(recordId) });
-    if (answer) setMessage(answer.status === 200 ? t("Default record restored", "បានស្តារកំណត់ត្រាដើម") : `${answer.status}`);
+    if (answer) setMessage(answer.status === 200 ? t("freeApi.dashboard.restored") : `${answer.status}`);
   }
 
   async function exportData() {
@@ -77,92 +83,120 @@ export default function DashboardPanel({ t, apiKey }: { t: Translate; apiKey: st
   }
 
   const max = Math.max(1, ...(statistics?.daily.map((d) => d.count) ?? [1]));
+  const warning = keys.find((k) => k.id === selected)?.expiryWarning;
+  const tiles = [
+    [Activity, t("freeApi.dashboard.totalRequests"), statistics?.totalRequests],
+    [CalendarDays, t("freeApi.dashboard.today"), statistics?.requestsToday],
+    [CheckCircle2, t("freeApi.dashboard.successful"), statistics?.successful],
+    [XCircle, t("freeApi.dashboard.failed"), statistics?.failed],
+    [Clock, t("freeApi.dashboard.avgResponse"), statistics ? `${statistics.averageResponseMs} ms` : undefined],
+    [Database, t("freeApi.dashboard.personalRecords"), usage ? `${usage.records} / ${usage.maxRecords}` : undefined],
+    [
+      HardDrive,
+      t("freeApi.dashboard.uploadStorage"),
+      usage ? `${megabytes(usage.uploadBytes)} / ${megabytes(usage.maxUploadBytes)}` : undefined,
+    ],
+    [Hourglass, t("freeApi.dashboard.timeLeft"), usage ? remaining(usage.remainingHours) : undefined],
+  ] as const;
+
   return (
     <section className="space-y-4">
       <p role="status">{message}</p>
       {keys.length === 0 ? (
-        <p className={panel}>{t("Create an API key first.", "សូមបង្កើតសោ API មុន។")}</p>
+        <AppCard className={panel}>
+          <p>{t("freeApi.dashboard.createFirst")}</p>
+        </AppCard>
       ) : (
         <>
-          <select className={input} aria-label="API key" value={selected ?? ""} onChange={(e) => setKeyId(Number(e.target.value))}>
-            {keys.map((k) => (
-              <option key={k.id} value={k.id}>
-                {k.name} · {k.maskedKey}
-              </option>
-            ))}
-          </select>
+          <AppSelect
+            aria-label={t("freeApi.dashboard.keyLabel")}
+            className="w-full max-w-none"
+            value={String(selected ?? "")}
+            onValueChange={(v) => setKeyId(Number(v))}
+            options={keys.map((k) => ({ value: String(k.id), label: `${k.name} · ${k.maskedKey}` }))}
+          />
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              [t("Total requests", "សំណើសរុប"), statistics?.totalRequests],
-              [t("Today", "ថ្ងៃនេះ"), statistics?.requestsToday],
-              [t("Successful", "ជោគជ័យ"), statistics?.successful],
-              [t("Failed", "បរាជ័យ"), statistics?.failed],
-              [t("Average response", "ពេលឆ្លើយមធ្យម"), statistics ? `${statistics.averageResponseMs} ms` : undefined],
-              [t("Personal records", "កំណត់ត្រាផ្ទាល់ខ្លួន"), usage ? `${usage.records} / ${usage.maxRecords}` : undefined],
-              [t("Upload storage", "ទំហំរក្សាទុក"), usage ? `${megabytes(usage.uploadBytes)} / ${megabytes(usage.maxUploadBytes)}` : undefined],
-              [t("Time left", "ពេលនៅសល់"), usage ? remaining(usage.remainingHours) : undefined],
-            ].map(([label, value]) => (
-              <div className={panel} key={String(label)}>
-                <p className="text-sm">{label}</p>
-                <strong className="text-2xl">{value ?? "–"}</strong>
-              </div>
+            {tiles.map(([icon, label, value]) => (
+              <StatCard key={label} icon={icon} label={label} value={String(value ?? "–")} />
             ))}
           </div>
           {statistics && (
             <div className="grid gap-4 lg:grid-cols-2">
-              <div className={panel}>
-                <h3>{t("Daily requests", "សំណើប្រចាំថ្ងៃ")}</h3>
+              <AppCard className={panel}>
+                <h3>{t("freeApi.dashboard.daily")}</h3>
                 {statistics.daily.map((d) => (
                   <div key={d.date} className="flex items-center gap-2 text-xs">
                     <span className="w-24">{d.date}</span>
-                    <span className="h-3 rounded bg-primary" style={{ width: `${(d.count / max) * 100}%` }} />
+                    <AppProgress className="h-3 flex-1" value={(d.count / max) * 100} />
                     <span>{d.count}</span>
                   </div>
                 ))}
-              </div>
-              <div className={panel}>
-                <h3>{t("Most used endpoints", "API ដែលប្រើច្រើនបំផុត")}</h3>
+              </AppCard>
+              <AppCard className={panel}>
+                <h3>{t("freeApi.dashboard.topEndpoints")}</h3>
                 {statistics.topEndpoints.map((e) => (
                   <p key={e.endpoint} className="break-all text-xs">
                     {e.count} · {e.endpoint}
                   </p>
                 ))}
-                <h3>{t("Methods", "វិធីសាស្ត្រ")}</h3>
+                <h3>{t("freeApi.dashboard.methods")}</h3>
                 <p className="text-xs">
                   {Object.entries(statistics.methods)
                     .map(([m, n]) => `${m} ${n}`)
                     .join(" · ")}
                 </p>
-                <h3>{t("Status codes", "កូដស្ថានភាព")}</h3>
+                <h3>{t("freeApi.dashboard.statuses")}</h3>
                 <p className="text-xs">
                   {Object.entries(statistics.statuses)
                     .map(([s, n]) => `${s}: ${n}`)
                     .join(" · ")}
                 </p>
-              </div>
+              </AppCard>
             </div>
           )}
-          {keys.find((k) => k.id === selected)?.expiryWarning && (
+          {warning && (
             <p role="alert" className="font-semibold text-orange-600">
-              {expiryNotice(keys.find((k) => k.id === selected)?.expiryWarning, t)}
+              {expiryNotice(warning, t)}
             </p>
           )}
-          <div className={panel}>
-            <h3>{t("Restore a default record", "ស្តារកំណត់ត្រាដើម")}</h3>
+          <AppCard className={panel}>
+            <h3>{t("freeApi.dashboard.restoreTitle")}</h3>
             <div className="flex flex-wrap gap-2">
-              <input className={input} aria-label="Resource" value={resource} onChange={(e) => setResource(e.target.value)} />
-              <input className={input} aria-label="Record ID" value={recordId} onChange={(e) => setRecordId(e.target.value)} />
-              <button className={button} onClick={restore}>
-                {t("Restore", "ស្តារ")}
-              </button>
-              <button className={button} onClick={exportData}>
-                {t("Export my data", "នាំចេញទិន្នន័យ")}
-              </button>
+              <AppInput
+                className="w-auto"
+                aria-label={t("freeApi.dashboard.resource")}
+                value={resource}
+                onChange={(e) => setResource(e.target.value)}
+              />
+              <AppInput
+                className="w-auto"
+                aria-label={t("freeApi.dashboard.recordId")}
+                value={recordId}
+                onChange={(e) => setRecordId(e.target.value)}
+              />
+              <AppButton variant="outline" size="sm" onClick={restore}>
+                {t("freeApi.dashboard.restore")}
+              </AppButton>
+              <AppButton variant="outline" size="sm" onClick={exportData}>
+                {t("freeApi.dashboard.export")}
+              </AppButton>
             </div>
-          </div>
-          <button className={button} onClick={resetData}>
-            {t("Reset all sandbox data", "កំណត់ទិន្នន័យឡើងវិញ")}
-          </button>
+          </AppCard>
+          <AppButton variant="outline" size="sm" onClick={() => setConfirmReset(true)}>
+            {t("freeApi.dashboard.resetAll")}
+          </AppButton>
+          <ConfirmModal
+            isOpen={confirmReset}
+            onClose={() => setConfirmReset(false)}
+            onConfirm={async () => {
+              setConfirmReset(false);
+              await resetData();
+            }}
+            variant="warning"
+            title={t("freeApi.dashboard.resetConfirm")}
+            confirmLabel={t("freeApi.keys.confirmAction")}
+            cancelLabel={t("freeApi.common.cancel")}
+          />
         </>
       )}
     </section>

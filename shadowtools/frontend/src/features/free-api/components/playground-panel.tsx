@@ -1,18 +1,18 @@
 "use client";
 
-/**
- * Free API - the request/response panel for one endpoint.
- * Every Send runs the real request; nothing is faked. Responses can be viewed as JSON, raw text,
- * headers or a table, and images or videos play inline.
- */
+/* Free API request/response panel for one endpoint. Send runs the real request; responses show as JSON, raw, headers or table. */
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { AppButton, AppCard, AppInput, AppSelect, AppTextarea } from "@/components/custom";
+import { ConfirmModal } from "@/components/shared/modal";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { getErrorMessage } from "@/lib/errors";
 import { getToken } from "@/utils/local-storage/token";
 import { useAppDispatch } from "@/redux/store";
 import { Operation } from "../store/models/free-api-models";
 import { addHistory } from "../store/slice/free-api-slice";
 import { PlaygroundResult, freeApiOrigin, platformOrigin, sendPlaygroundRequest } from "../services/free-api.service";
-import { Translate, button, downloadText, formatJson, input, methodColors, panel, primary, sampleFrom } from "./ui";
+import { downloadText, formatJson, methodColors, panel, sampleFrom } from "./ui";
 import DocsSnippets from "./docs-snippets";
 
 interface Props {
@@ -21,12 +21,13 @@ interface Props {
   docs: boolean;
   apiKey: string;
   onApiKey: (value: string) => void;
-  t: Translate;
 }
 
-const VIEWS = ["JSON", "Raw", "Headers", "Table"] as const;
+const VIEWS = ["json", "raw", "headers", "table"] as const;
 
-export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props) {
+/** Request form plus response viewer (or code samples in docs mode). */
+export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [id, setId] = useState("1");
   const [params, setParams] = useState<Record<string, string>>({});
@@ -35,8 +36,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
   const [files, setFiles] = useState<FileList | null>(null);
   const [result, setResult] = useState<PlaygroundResult | null>(null);
   const [message, setMessage] = useState("");
-  const [view, setView] = useState<(typeof VIEWS)[number]>("JSON");
+  const [view, setView] = useState<(typeof VIEWS)[number]>("json");
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
@@ -46,6 +48,10 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
     },
     [result],
   );
+
+  /** Our own validation errors keep their text; anything else goes through the shared friendly message. */
+  const describe = (e: unknown) =>
+    e instanceof Error && e.name === "Error" ? e.message : getErrorMessage(e, t("freeApi.common.unavailable"));
 
   /** API key management lives on the platform and needs the signed-in account, not an API key. */
   const accountOnly = op.path.startsWith("/api/v1/api-keys");
@@ -63,21 +69,21 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
   const rows: Record<string, unknown>[] =
     parsed && typeof parsed === "object" && "data" in parsed && Array.isArray(parsed.data) ? parsed.data : [];
 
-  async function send() {
+  async function send(confirmed = false) {
     if (busy) return;
-    if (op.method === "DELETE" && !confirm(t("Delete this record?", "លុបទិន្នន័យនេះ?"))) return;
+    if (op.method === "DELETE" && !confirmed) return setConfirmDelete(true);
     setBusy(true);
     setMessage("…");
     setResult(null);
     abort.current = new AbortController();
     try {
-      if (op.path.includes("{id}") && !/^[1-9]\d*$/.test(id)) throw Error("Invalid ID");
+      if (op.path.includes("{id}") && !/^[1-9]\d*$/.test(id)) throw Error(t("freeApi.common.invalidId"));
       let bearer = token;
       if (accountOnly) {
         bearer = getToken() ?? "";
-        if (!bearer) throw Error("Sign in");
+        if (!bearer) throw Error(t("freeApi.playground.needSignIn"));
       }
-      if (op.upload && !files?.length) throw Error("Choose a PNG or JPEG");
+      if (op.upload && !files?.length) throw Error(t("freeApi.playground.needImage"));
       const answer = await sendPlaygroundRequest({
         op,
         url,
@@ -101,7 +107,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
         }),
       );
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Unavailable");
+      setMessage(describe(e));
     } finally {
       setBusy(false);
     }
@@ -118,7 +124,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
     setBusy(true);
     setMessage("…");
     try {
-      if (!/^[1-9]\d*$/.test(id)) throw Error("Invalid ID");
+      if (!/^[1-9]\d*$/.test(id)) throw Error(t("freeApi.common.invalidId"));
       const answer = await sendPlaygroundRequest({ op: { ...op, method: "GET" }, url, apiKey, practiceToken: token });
       const record = JSON.parse(answer.text)?.data;
       if (answer.status !== 200 || !record) throw Error(`${answer.status}`);
@@ -127,9 +133,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
       void createdAt;
       void updatedAt;
       setBody(formatJson(editable));
-      setMessage(t("Record loaded", "បានទាញកំណត់ត្រា"));
+      setMessage(t("freeApi.playground.recordLoaded"));
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : "Unavailable");
+      setMessage(describe(e));
     } finally {
       setBusy(false);
     }
@@ -164,76 +170,75 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
       <h2 className="break-all font-mono">
         <b className={methodColors[op.method]}>{op.method}</b> {url}
       </h2>
-      <button className={button} onClick={() => navigator.clipboard.writeText(url)}>
-        {t("Copy URL", "ចម្លង URL")}
-      </button>
+      <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(url)}>
+        {t("freeApi.playground.copyUrl")}
+      </AppButton>
       <p>{op.description}</p>
       <div className="grid gap-4 xl:grid-cols-2">
-        <div className={panel}>
+        <AppCard className={panel}>
           {!docs && !accountOnly && (
             <>
-              <strong>{apiKey ? t("Personal sandbox", "ទិន្នន័យផ្ទាល់ខ្លួន") : t("Guest mode", "ភ្ញៀវ")}</strong>
-              <input
+              <strong>{apiKey ? t("freeApi.playground.personal") : t("freeApi.playground.guest")}</strong>
+              <AppInput
                 type="password"
                 autoComplete="off"
-                className={input}
                 value={apiKey}
-                placeholder="X-API-Key"
-                aria-label="API key"
+                placeholder={t("freeApi.playground.apiKeyPlaceholder")}
+                aria-label={t("freeApi.playground.apiKeyLabel")}
                 onChange={(e) => onApiKey(e.target.value)}
               />
-              <input
+              <AppInput
                 type="password"
                 autoComplete="off"
-                className={input}
                 value={token}
-                placeholder="Practice bearer token"
-                aria-label="Practice token"
+                placeholder={t("freeApi.playground.tokenPlaceholder")}
+                aria-label={t("freeApi.playground.tokenLabel")}
                 onChange={(e) => setToken(e.target.value)}
               />
             </>
           )}
           {op.path.includes("{id}") && (
-            <label>
-              ID *<input className={input} value={id} onChange={(e) => setId(e.target.value)} />
+            <label className="block space-y-1 text-sm">
+              {t("freeApi.playground.idLabel")}
+              <AppInput value={id} onChange={(e) => setId(e.target.value)} />
             </label>
           )}
           <div className="grid grid-cols-2 gap-2">
             {op.query.map((k) => (
-              <label key={k} className="text-xs">
+              <label key={k} className="space-y-1 text-xs">
                 {k}
-                <input className={input} value={params[k] || ""} onChange={(e) => setParams({ ...params, [k]: e.target.value })} />
+                <AppInput value={params[k] || ""} onChange={(e) => setParams({ ...params, [k]: e.target.value })} />
               </label>
             ))}
           </div>
           {sendsJson && (
             <>
-              <textarea
-                aria-label="Request JSON"
-                className={`${input} min-h-56 font-mono text-sm`}
+              <AppTextarea
+                aria-label={t("freeApi.playground.bodyLabel")}
+                className="min-h-56 font-mono text-sm"
                 readOnly={docs}
                 value={body}
                 onChange={(e) => setBody(e.target.value)}
               />
               {!docs && (
                 <div className="flex flex-wrap gap-2">
-                  <button className={button} onClick={generate}>
-                    {t("Generate sample data", "បង្កើតទិន្នន័យគំរូ")}
-                  </button>
+                  <AppButton variant="outline" size="sm" onClick={generate}>
+                    {t("freeApi.playground.generate")}
+                  </AppButton>
                   {op.path.includes("{id}") && ["PUT", "PATCH"].includes(op.method) && (
-                    <button className={button} disabled={busy} onClick={loadExisting}>
-                      {t("Load existing record", "ទាញកំណត់ត្រាដែលមាន")}
-                    </button>
+                    <AppButton variant="outline" size="sm" disabled={busy} onClick={loadExisting}>
+                      {t("freeApi.playground.loadExisting")}
+                    </AppButton>
                   )}
-                  <button className={button} onClick={() => setBody(formatJson(op.example))}>
-                    {t("Reset example", "ឧទាហរណ៍ដើម")}
-                  </button>
+                  <AppButton variant="outline" size="sm" onClick={() => setBody(formatJson(op.example))}>
+                    {t("freeApi.playground.resetExample")}
+                  </AppButton>
                 </div>
               )}
             </>
           )}
           {op.upload && (
-            <input
+            <AppInput
               type="file"
               accept="image/png,image/jpeg"
               multiple={path.endsWith("multiple")}
@@ -241,49 +246,46 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
             />
           )}
           {docs ? (
-            <Link className={primary} href={`/free-api/playground?op=${op.id}`}>
-              {t("Try API", "សាកល្បង API")}
-            </Link>
+            <AppButton asChild>
+              <Link href={`/free-api/playground?op=${op.id}`}>{t("freeApi.overview.tryApi")}</Link>
+            </AppButton>
           ) : (
             <div className="flex flex-wrap gap-2">
-              <button disabled={busy} className={primary} onClick={send}>
-                {t("Send", "ផ្ញើ")}
-              </button>
+              <AppButton disabled={busy} onClick={() => send()}>
+                {t("freeApi.playground.send")}
+              </AppButton>
               {busy && (
-                <button className={button} onClick={() => abort.current?.abort()}>
-                  {t("Cancel", "បោះបង់")}
-                </button>
+                <AppButton variant="outline" onClick={() => abort.current?.abort()}>
+                  {t("freeApi.common.cancel")}
+                </AppButton>
               )}
-              <button className={button} onClick={reset}>
-                {t("Reset", "កំណត់ឡើងវិញ")}
-              </button>
-              <span className="self-center text-xs">{t("Ctrl+Enter to send, Esc to cancel", "Ctrl+Enter ដើម្បីផ្ញើ, Esc ដើម្បីបោះបង់")}</span>
+              <AppButton variant="outline" onClick={reset}>
+                {t("freeApi.playground.reset")}
+              </AppButton>
+              <span className="self-center text-xs">{t("freeApi.playground.hint")}</span>
             </div>
           )}
-        </div>
+        </AppCard>
         {docs ? (
-          <DocsSnippets op={op} url={url} json={sendsJson} t={t} />
+          <DocsSnippets op={op} url={url} json={sendsJson} />
         ) : (
-          <div className={`${panel} resize overflow-auto`}>
-            <p role="status">{message || t("Ready to send", "រួចរាល់")}</p>
+          <AppCard className={`${panel} resize overflow-auto`}>
+            <p role="status">{message || t("freeApi.playground.ready")}</p>
             {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
             {/* a blob: URL cannot go through next/image */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {result?.mediaUrl && !mediaIsVideo && <img src={result.mediaUrl} alt="API response" />}
+            {result?.mediaUrl && !mediaIsVideo && <img src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}
             {result && !result.mediaUrl && (
               <>
-                <select
-                  className={input}
-                  aria-label="View"
+                <AppSelect
+                  aria-label={t("freeApi.playground.viewLabel")}
+                  className="w-full max-w-none"
                   value={view}
-                  onChange={(e) => setView(e.target.value as (typeof VIEWS)[number])}
-                >
-                  {VIEWS.map((x) => (
-                    <option key={x}>{x}</option>
-                  ))}
-                </select>
+                  onValueChange={(v) => setView(v as (typeof VIEWS)[number])}
+                  options={VIEWS.map((x) => ({ value: x, label: t(`freeApi.playground.views.${x}`) }))}
+                />
                 <div className="max-h-[60vh] overflow-auto text-xs">
-                  {view === "Table" && rows.length ? (
+                  {view === "table" && rows.length ? (
                     <table>
                       <thead>
                         <tr>
@@ -306,25 +308,37 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey, t }: Props
                     </table>
                   ) : (
                     <pre>
-                      {view === "Headers" ? formatJson(result.headers) : view === "JSON" && parsed ? formatJson(parsed) : result.text}
+                      {view === "headers" ? formatJson(result.headers) : view === "json" && parsed ? formatJson(parsed) : result.text}
                     </pre>
                   )}
                 </div>
                 {!accountOnly && !path.includes("/auth/") && (
-                  <>
-                    <button className={button} onClick={() => navigator.clipboard.writeText(result.text)}>
-                      {t("Copy", "ចម្លង")}
-                    </button>
-                    <button className={button} onClick={() => downloadText("response.json", result.text)}>
-                      {t("Download", "ទាញយក")}
-                    </button>
-                  </>
+                  <div className="flex flex-wrap gap-2">
+                    <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(result.text)}>
+                      {t("freeApi.common.copy")}
+                    </AppButton>
+                    <AppButton variant="outline" size="sm" onClick={() => downloadText("response.json", result.text)}>
+                      {t("freeApi.common.download")}
+                    </AppButton>
+                  </div>
                 )}
               </>
             )}
-          </div>
+          </AppCard>
         )}
       </div>
+      <ConfirmModal
+        isOpen={confirmDelete}
+        onClose={() => setConfirmDelete(false)}
+        onConfirm={async () => {
+          setConfirmDelete(false);
+          await send(true);
+        }}
+        variant="danger"
+        title={t("freeApi.playground.deleteTitle")}
+        confirmLabel={t("freeApi.playground.deleteConfirm")}
+        cancelLabel={t("freeApi.common.cancel")}
+      />
     </div>
   );
 }

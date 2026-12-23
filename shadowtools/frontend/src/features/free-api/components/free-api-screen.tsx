@@ -1,12 +1,12 @@
 "use client";
 
-/**
- * Free API - the page shell: top navigation, overview, docs, playground, keys, dashboard and admin.
- * The tab comes from the route (/free-api/[tab]); the selected endpoint from ?op=.
- */
+/* Free API page shell: navigation, overview, docs, playground, keys, dashboard and admin. The tab comes from the route, the endpoint from ?op=. */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { AppButton, AppCard, AppLink } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import contract from "../free-api-contract.json";
 import { clearHistory } from "../store/slice/free-api-slice";
@@ -17,15 +17,17 @@ import EndpointSidebar from "./endpoint-sidebar";
 import KeysPanel from "./keys-panel";
 import PlaygroundPanel from "./playground-panel";
 import Tutorials from "./tutorials";
-import { DEFAULT_OPERATION, Translate, button, panel, primary } from "./ui";
+import { DEFAULT_OPERATION, panel } from "./ui";
 
 interface Props {
   tab: string;
-  kh: boolean;
+  /** Not used: the language comes from the i18n provider. */
+  kh?: boolean;
 }
 
-export default function FreeApiScreen({ tab, kh }: Props) {
-  const t: Translate = (en, km) => (kh ? km : en);
+/** The Free API screen for the given route tab. */
+export default function FreeApiScreen({ tab }: Props) {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const history = useAppSelector((s) => s.freeApi.history);
@@ -44,11 +46,11 @@ export default function FreeApiScreen({ tab, kh }: Props) {
 
   const op = contract.find((x) => x.id === selected) || contract.find((x) => x.id === DEFAULT_OPERATION)!;
   const nav = [
-    ["", t("Overview", "ទិដ្ឋភាពទូទៅ")],
-    ["docs", t("Documentation", "ឯកសារ")],
-    ["playground", t("Playground", "សាកល្បង")],
-    ["my-keys", t("My API Keys", "សោ API របស់ខ្ញុំ")],
-    ["dashboard", t("Dashboard", "ផ្ទាំងព័ត៌មាន")],
+    ["", t("freeApi.nav.overview")],
+    ["docs", t("freeApi.nav.docs")],
+    ["playground", t("freeApi.nav.playground")],
+    ["my-keys", t("freeApi.nav.myKeys")],
+    ["dashboard", t("freeApi.nav.dashboard")],
   ];
 
   function select(id: string) {
@@ -56,73 +58,71 @@ export default function FreeApiScreen({ tab, kh }: Props) {
     setSelected(id);
   }
 
-  if (tab === "admin") return <AdminPanel t={t} />;
+  if (tab === "admin") return <AdminPanel />;
   return (
     <section className="space-y-5 py-5">
-      <nav className="flex gap-2 overflow-x-auto whitespace-nowrap" aria-label="Free API">
+      <nav className="flex gap-2 overflow-x-auto whitespace-nowrap" aria-label={t("freeApi.nav.label")}>
         {nav.map(([path, label]) => (
-          <Link
-            className={tab === path ? primary : button}
+          <AppLink
+            variant="nav"
+            className={cn("border", tab === path && "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground")}
+            aria-current={tab === path ? "page" : undefined}
             key={path}
             href={`/free-api${path ? `/${path}` : ""}${["docs", "playground"].includes(path) ? `?op=${op.id}` : ""}`}
           >
             {label}
-          </Link>
+          </AppLink>
         ))}
-        <Link className={button} href="/login">
-          {t("Sign in", "ចូល")}
-        </Link>
+        <AppLink variant="nav" className="border" href="/login">
+          {t("freeApi.nav.signIn")}
+        </AppLink>
       </nav>
-      {live === false && (
-        <p role="alert">{t("API unavailable. Showing the saved contract.", "API មិនអាចប្រើបាន។ កំពុងបង្ហាញឯកសារដែលបានរក្សាទុក។")}</p>
-      )}
+      {live === false && <p role="alert">{t("freeApi.unavailable")}</p>}
       {!tab && (
         <div className="space-y-4">
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              ["E-commerce", DEFAULT_OPERATION, "Products · Categories · Orders"],
-              ["Movie", "get_api_v1_movie_movies", "Movies · Actors · Genres"],
+              [t("freeApi.overview.ecommerce"), DEFAULT_OPERATION, t("freeApi.overview.ecommerceSub")],
+              [t("freeApi.overview.movie"), "get_api_v1_movie_movies", t("freeApi.overview.movieSub")],
             ].map(([title, id, subtitle]) => (
-              <Link className={panel} href={`/free-api/docs?op=${id}`} key={id}>
-                <strong className="text-xl">{title}</strong>
-                <p>{subtitle}</p>
-              </Link>
+              <AppLink className="block" href={`/free-api/docs?op=${id}`} key={id}>
+                <AppCard className={panel}>
+                  <strong className="text-xl">{title}</strong>
+                  <p>{subtitle}</p>
+                </AppCard>
+              </AppLink>
             ))}
           </div>
-          <p>
-            {t(
-              "Guest reads use shared samples. Keep your key on your server. Personal changes expire after 7 days by default.",
-              "ភ្ញៀវអាចអានទិន្នន័យគំរូ។ រក្សាសោនៅម៉ាស៊ីនមេ។ ទិន្នន័យផ្ទាល់ខ្លួនផុតកំណត់ក្រោយ ៧ ថ្ងៃ។",
-            )}
-          </p>
-          <Link className={primary} href="/free-api/playground">
-            {t("Try API", "សាកល្បង API")}
-          </Link>
-          <pre className={`${panel} overflow-auto`}>curl {freeApiOrigin}/api/v1/ecommerce/products</pre>
-          <Tutorials t={t} />
+          <p>{t("freeApi.overview.note")}</p>
+          <AppButton asChild>
+            <Link href="/free-api/playground">{t("freeApi.overview.tryApi")}</Link>
+          </AppButton>
+          <AppCard className={cn(panel, "overflow-auto")}>
+            <pre>curl {freeApiOrigin}/api/v1/ecommerce/products</pre>
+          </AppCard>
+          <Tutorials />
         </div>
       )}
       {tab === "my-keys" && (
         <KeysPanel
-          t={t}
           onUseKey={(secret) => {
             setApiKey(secret);
             router.push(`/free-api/playground?op=${op.id}`);
           }}
         />
       )}
-      {tab === "dashboard" && <DashboardPanel t={t} apiKey={apiKey} />}
+      {tab === "dashboard" && <DashboardPanel apiKey={apiKey} />}
       {(tab === "docs" || tab === "playground") && (
         <div className="grid items-start gap-4 lg:grid-cols-[260px_minmax(0,1fr)]">
-          <EndpointSidebar selected={op} search={search} onSearch={setSearch} onSelect={select} t={t} />
+          <EndpointSidebar selected={op} search={search} onSearch={setSearch} onSelect={select} />
           <div className="min-w-0 space-y-4">
-            <PlaygroundPanel key={op.id} op={op} docs={tab === "docs"} apiKey={apiKey} onApiKey={setApiKey} t={t} />
+            <PlaygroundPanel key={op.id} op={op} docs={tab === "docs"} apiKey={apiKey} onApiKey={setApiKey} />
             {history.length > 0 && (
               <details>
-                <summary>{t("History", "ប្រវត្តិ")}</summary>
-                <button className={button} onClick={() => dispatch(clearHistory())}>
-                  {t("Clear", "សម្អាត")}
-                </button>
+                <summary>{t("freeApi.history.title")}</summary>
+                <AppButton variant="outline" size="sm" onClick={() => dispatch(clearHistory())}>
+                  {t("freeApi.history.clear")}
+                </AppButton>
                 {history.map((h) => (
                   <p key={h.id} className="text-xs">
                     {h.method} {h.url} · {h.status} · {h.millis} ms

@@ -1644,5 +1644,174 @@
       "outputLength": "រយៈពេលថ្មី",
       "preset": "ការកំណត់ជាមុន"
     }
+  },
+  "freeApi": {
+    "nav": {
+      "label": "Free API",
+      "overview": "ទិដ្ឋភាពទូទៅ",
+      "docs": "ឯកសារ",
+      "playground": "សាកល្បង",
+      "myKeys": "សោ API របស់ខ្ញុំ",
+      "dashboard": "ផ្ទាំងព័ត៌មាន",
+      "signIn": "ចូល"
+    },
+    "unavailable": "API មិនអាចប្រើបាន។ កំពុងបង្ហាញឯកសារដែលបានរក្សាទុក។",
+    "overview": {
+      "ecommerce": "ពាណិជ្ជកម្មអេឡិចត្រូនិក",
+      "ecommerceSub": "ផលិតផល · ប្រភេទ · ការបញ្ជាទិញ",
+      "movie": "ភាពយន្ត",
+      "movieSub": "ភាពយន្ត · តារាសម្តែង · ប្រភេទ",
+      "note": "ភ្ញៀវអាចអានទិន្នន័យគំរូ។ រក្សាសោនៅម៉ាស៊ីនមេ។ ទិន្នន័យផ្ទាល់ខ្លួនផុតកំណត់ក្រោយ ៧ ថ្ងៃ។",
+      "tryApi": "សាកល្បង API"
+    },
+    "history": {
+      "title": "ប្រវត្តិ",
+      "clear": "សម្អាត"
+    },
+    "common": {
+      "saved": "បានរក្សាទុក",
+      "save": "រក្សាទុក",
+      "copy": "ចម្លង",
+      "download": "ទាញយក",
+      "cancel": "បោះបង់",
+      "confirm": "បញ្ជាក់",
+      "requests": "សំណើ",
+      "records": "កំណត់ត្រា",
+      "days": "ថ្ងៃ",
+      "name": "ឈ្មោះ",
+      "invalidId": "លេខសម្គាល់មិនត្រឹមត្រូវ",
+      "unavailable": "មិនអាចប្រើបាន"
+    },
+    "expiry": {
+      "in1Hour": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ១ ម៉ោង",
+      "in1Day": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ១ ថ្ងៃ",
+      "in3Days": "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ៣ ថ្ងៃ"
+    },
+    "tutorials": {
+      "title": "មេរៀន",
+      "items": {
+        "products": "របៀបទាញយកផលិតផល",
+        "productsPaged": "ទាញយកផលិតផលជាទំព័រ",
+        "productsAll": "ទាញយកផលិតផលទាំងអស់",
+        "search": "ស្វែងរកផលិតផល",
+        "createKey": "បង្កើតសោ API",
+        "createProduct": "បង្កើតផលិតផល",
+        "updateProduct": "កែប្រែផលិតផល",
+        "deleteProduct": "លុបផលិតផល",
+        "register": "ចុះឈ្មោះអ្នកប្រើ",
+        "login": "ចូលគណនី",
+        "createRoles": "បង្កើតតួនាទី",
+        "assignRoles": "កំណត់តួនាទី",
+        "upload": "ផ្ទុកឡើងរូបភាព",
+        "cart": "បង្កើតកន្ត្រកទិញ",
+        "order": "បង្កើតការបញ្ជាទិញ",
+        "movie": "បង្កើតភាពយន្ត",
+        "watchlist": "បន្ថែមភាពយន្តទៅបញ្ជីមើល",
+        "extend": "បន្ថែមរយៈពេលរក្សាទិន្នន័យ",
+        "reset": "កំណត់ទិន្នន័យគំរូឡើងវិញ"
+      }
+    },
+    "keys": {
+      "title": "សោ API របស់ខ្ញុំ",
+      "summary": "{{keys}} សោ · {{active}} សកម្ម · {{expiring}} ជិតផុតកំណត់ · {{expired}} ផុតកំណត់ · {{requests}} សំណើ · {{records}} កំណត់ត្រា",
+      "retentionNote": "ទិន្នន័យផ្ទាល់ខ្លួនរក្សាទុក ៧ ថ្ងៃតាមលំនាំដើម។ អ្នកអាចបន្ថែមមុនផុតកំណត់។",
+      "nameLabel": "ឈ្មោះ",
+      "namePlaceholder": "ឈ្មោះសោ",
+      "descriptionLabel": "ការពិពណ៌នា",
+      "retentionLabel": "រយៈពេលរក្សាទុក",
+      "daysOption": "{{days}} ថ្ងៃ",
+      "expiresOn": "ផុតកំណត់នៅ {{date}}",
+      "create": "បង្កើតសោ",
+      "secretOnce": "ចម្លងឥឡូវ។ សោនេះបង្ហាញតែម្តង។",
+      "openPlayground": "បើកកន្លែងសាកល្បង",
+      "dismiss": "បិទ",
+      "lastUsed": "ប្រើចុងក្រោយ",
+      "renameTitle": "ប្តូរឈ្មោះសោ",
+      "confirmTitle": "{{action}} សោនេះ?",
+      "confirmAction": "បញ្ជាក់",
+      "actions": {
+        "edit": "កែប្រែ",
+        "extend": "បន្ថែមពេល",
+        "regenerate": "បង្កើតថ្មី",
+        "enable": "បើក",
+        "disable": "បិទ",
+        "reset": "កំណត់ឡើងវិញ",
+        "revoke": "ដកហូត",
+        "delete": "លុប"
+      }
+    },
+    "playground": {
+      "copyUrl": "ចម្លង URL",
+      "personal": "ទិន្នន័យផ្ទាល់ខ្លួន",
+      "guest": "ភ្ញៀវ",
+      "apiKeyLabel": "សោ API",
+      "apiKeyPlaceholder": "X-API-Key",
+      "tokenLabel": "តូខឹនសាកល្បង",
+      "tokenPlaceholder": "តូខឹន Bearer សម្រាប់សាកល្បង",
+      "idLabel": "លេខសម្គាល់ *",
+      "bodyLabel": "JSON នៃសំណើ",
+      "generate": "បង្កើតទិន្នន័យគំរូ",
+      "loadExisting": "ទាញកំណត់ត្រាដែលមាន",
+      "resetExample": "ឧទាហរណ៍ដើម",
+      "recordLoaded": "បានទាញកំណត់ត្រា",
+      "send": "ផ្ញើ",
+      "reset": "កំណត់ឡើងវិញ",
+      "hint": "Ctrl+Enter ដើម្បីផ្ញើ, Esc ដើម្បីបោះបង់",
+      "ready": "រួចរាល់",
+      "responseAlt": "ចម្លើយពី API",
+      "viewLabel": "ទិដ្ឋភាព",
+      "views": {
+        "json": "JSON",
+        "raw": "ដើម",
+        "headers": "ក្បាលសំណើ",
+        "table": "តារាង"
+      },
+      "deleteTitle": "លុបទិន្នន័យនេះ?",
+      "deleteConfirm": "លុប",
+      "needSignIn": "សូមចូលគណនី",
+      "needImage": "សូមជ្រើសរើស PNG ឬ JPEG"
+    },
+    "docs": {
+      "languageLabel": "ភាសា",
+      "copyRequest": "ចម្លងសំណើ",
+      "s200": "ជោគជ័យ",
+      "s400": "ទិន្នន័យមិនត្រឹមត្រូវ",
+      "s401": "ត្រូវការសោ API",
+      "s404": "រកមិនឃើញ",
+      "s429": "លើសកម្រិតកំណត់"
+    },
+    "sidebar": {
+      "search": "ស្វែងរក API"
+    },
+    "dashboard": {
+      "keyLabel": "សោ API",
+      "createFirst": "សូមបង្កើតសោ API មុន។",
+      "totalRequests": "សំណើសរុប",
+      "today": "ថ្ងៃនេះ",
+      "successful": "ជោគជ័យ",
+      "failed": "បរាជ័យ",
+      "avgResponse": "ពេលឆ្លើយមធ្យម",
+      "personalRecords": "កំណត់ត្រាផ្ទាល់ខ្លួន",
+      "uploadStorage": "ទំហំរក្សាទុក",
+      "timeLeft": "ពេលនៅសល់",
+      "daily": "សំណើប្រចាំថ្ងៃ",
+      "topEndpoints": "API ដែលប្រើច្រើនបំផុត",
+      "methods": "វិធីសាស្ត្រ",
+      "statuses": "កូដស្ថានភាព",
+      "restoreTitle": "ស្តារកំណត់ត្រាដើម",
+      "resource": "ធនធាន",
+      "recordId": "លេខសម្គាល់កំណត់ត្រា",
+      "restore": "ស្តារ",
+      "export": "នាំចេញទិន្នន័យ",
+      "resetAll": "កំណត់ទិន្នន័យឡើងវិញ",
+      "resetConfirm": "កំណត់ទិន្នន័យទាំងអស់ឡើងវិញ?",
+      "dataReset": "បានកំណត់ឡើងវិញ",
+      "needKey": "សូមបញ្ចូលសោ API ក្នុងកន្លែងសាកល្បងជាមុន។",
+      "restored": "បានស្តារកំណត់ត្រាដើម"
+    },
+    "admin": {
+      "title": "ការគ្រប់គ្រង Free API",
+      "listing": "ភាពមើលឃើញ និងលំដាប់នៃបញ្ជី"
+    }
   }
 }

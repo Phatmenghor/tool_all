@@ -1,12 +1,7 @@
-/**
- * Free API - shared styles and small helpers used by every panel.
- */
+/* Free API: shared card style and small helpers used by every panel. */
 
-export const panel = "min-w-0 rounded-2xl border bg-card p-5 space-y-4";
-export const button =
-  "inline-block rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50";
-export const primary = "inline-block rounded-lg bg-primary px-4 py-2 text-primary-foreground font-semibold disabled:opacity-50";
-export const input = "w-full rounded-lg border bg-background p-2";
+/** Spacing and radius added to AppCard for every Free API panel. */
+export const panel = "min-w-0 space-y-4 rounded-2xl p-5";
 
 /** Method colours: GET green, POST blue, PUT orange, PATCH purple, DELETE red. */
 export const methodColors: Record<string, string> = {
@@ -20,8 +15,8 @@ export const methodColors: Record<string, string> = {
 /** The first endpoint opened in the playground. */
 export const DEFAULT_OPERATION = "get_api_v1_ecommerce_products";
 
-/** Picks the English or Khmer text. */
-export type Translate = (en: string, km: string) => string;
+/** Translates a message key (from `useOptionalI18n().t`). */
+export type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
 export const formatJson = (value: unknown) => JSON.stringify(value, null, 2);
 
@@ -41,9 +36,9 @@ export function remaining(hours: number) {
 
 /** Warning text for a key that is close to expiring. */
 export function expiryNotice(warning: string | null | undefined, t: Translate) {
-  if (warning === "IN_1_HOUR") return t("Expires in less than 1 hour", "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ១ ម៉ោង");
-  if (warning === "IN_1_DAY") return t("Expires in less than 1 day", "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ១ ថ្ងៃ");
-  if (warning === "IN_3_DAYS") return t("Expires in less than 3 days", "ផុតកំណត់ក្នុងរយៈពេលតិចជាង ៣ ថ្ងៃ");
+  if (warning === "IN_1_HOUR") return t("freeApi.expiry.in1Hour");
+  if (warning === "IN_1_DAY") return t("freeApi.expiry.in1Day");
+  if (warning === "IN_3_DAYS") return t("freeApi.expiry.in3Days");
   return "";
 }
 

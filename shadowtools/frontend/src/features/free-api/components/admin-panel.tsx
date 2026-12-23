@@ -1,15 +1,17 @@
 "use client";
 
-/**
- * Free API - admin page for the platform-wide limits (retention, rate limits, modules).
- */
+/* Free API admin page for the platform-wide limits (retention, rate limits, modules). */
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AppButton, AppCard, AppCheckboxField, AppInput } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
-import { Translate, button, input, panel, primary } from "./ui";
+import { panel } from "./ui";
 
-export default function AdminPanel({ t }: { t: Translate }) {
+/** Editable platform limits with a save button. */
+export default function AdminPanel() {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [policy, setPolicy] = useState<FreeApiPolicy>({});
   const [message, setMessage] = useState("");
@@ -24,40 +26,35 @@ export default function AdminPanel({ t }: { t: Translate }) {
   async function save() {
     try {
       setPolicy(await dispatch(saveFreeApiPolicyService(policy)).unwrap());
-      setMessage(t("Saved", "បានរក្សាទុក"));
+      setMessage(t("freeApi.common.saved"));
     } catch (e) {
       setMessage(String(e));
     }
   }
 
   return (
-    <section className={panel}>
-      <h2 className="text-xl font-semibold">Free API Management</h2>
+    <AppCard className={panel}>
+      <h2 className="text-xl font-semibold">{t("freeApi.admin.title")}</h2>
       <p role="status">{message}</p>
-      <Link className={button} href="/admin/tools/free-api/edit">
-        Listing visibility and ordering
-      </Link>
-      {Object.entries(policy).map(([k, v]) => (
-        <label className="block" key={k}>
-          {k.replaceAll("_", " ")}{" "}
-          {typeof v === "boolean" ? (
-            <input type="checkbox" checked={v} onChange={(e) => setPolicy({ ...policy, [k]: e.target.checked })} />
-          ) : (
-            <input
-              type="number"
-              className={input}
-              value={v}
-              min={1}
-              onChange={(e) => setPolicy({ ...policy, [k]: Number(e.target.value) })}
-            />
-          )}
-        </label>
-      ))}
-      {Object.keys(policy).length > 0 && (
-        <button className={primary} onClick={save}>
-          {t("Save", "រក្សាទុក")}
-        </button>
+      <AppButton variant="outline" size="sm" asChild>
+        <Link href="/admin/tools/free-api/edit">{t("freeApi.admin.listing")}</Link>
+      </AppButton>
+      {Object.entries(policy).map(([k, v]) =>
+        typeof v === "boolean" ? (
+          <AppCheckboxField
+            key={k}
+            label={k.replaceAll("_", " ")}
+            checked={v}
+            onChange={(checked) => setPolicy({ ...policy, [k]: checked })}
+          />
+        ) : (
+          <label className="block space-y-1 text-sm" key={k}>
+            {k.replaceAll("_", " ")}
+            <AppInput type="number" value={v} min={1} onChange={(e) => setPolicy({ ...policy, [k]: Number(e.target.value) })} />
+          </label>
+        ),
       )}
-    </section>
+      {Object.keys(policy).length > 0 && <AppButton onClick={save}>{t("freeApi.common.save")}</AppButton>}
+    </AppCard>
   );
 }

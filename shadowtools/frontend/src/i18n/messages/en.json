@@ -1644,5 +1644,174 @@
       "outputLength": "New length",
       "preset": "Presets"
     }
+  },
+  "freeApi": {
+    "nav": {
+      "label": "Free API",
+      "overview": "Overview",
+      "docs": "Documentation",
+      "playground": "Playground",
+      "myKeys": "My API Keys",
+      "dashboard": "Dashboard",
+      "signIn": "Sign in"
+    },
+    "unavailable": "API unavailable. Showing the saved contract.",
+    "overview": {
+      "ecommerce": "E-commerce",
+      "ecommerceSub": "Products · Categories · Orders",
+      "movie": "Movie",
+      "movieSub": "Movies · Actors · Genres",
+      "note": "Guest reads use shared samples. Keep your key on your server. Personal changes expire after 7 days by default.",
+      "tryApi": "Try API"
+    },
+    "history": {
+      "title": "History",
+      "clear": "Clear"
+    },
+    "common": {
+      "saved": "Saved",
+      "save": "Save",
+      "copy": "Copy",
+      "download": "Download",
+      "cancel": "Cancel",
+      "confirm": "Confirm",
+      "requests": "requests",
+      "records": "records",
+      "days": "days",
+      "name": "Name",
+      "invalidId": "Invalid ID",
+      "unavailable": "Unavailable"
+    },
+    "expiry": {
+      "in1Hour": "Expires in less than 1 hour",
+      "in1Day": "Expires in less than 1 day",
+      "in3Days": "Expires in less than 3 days"
+    },
+    "tutorials": {
+      "title": "Tutorials",
+      "items": {
+        "products": "How to get products",
+        "productsPaged": "How to get products with pagination",
+        "productsAll": "How to get all products without pagination",
+        "search": "How to search products",
+        "createKey": "How to create an API key",
+        "createProduct": "How to create a product",
+        "updateProduct": "How to update a product",
+        "deleteProduct": "How to delete a product",
+        "register": "How to register an application user",
+        "login": "How to log in",
+        "createRoles": "How to create roles",
+        "assignRoles": "How to assign roles",
+        "upload": "How to upload images",
+        "cart": "How to create a shopping cart",
+        "order": "How to create an order",
+        "movie": "How to create a movie",
+        "watchlist": "How to add movies to a watchlist",
+        "extend": "How to extend data retention",
+        "reset": "How to reset sample data"
+      }
+    },
+    "keys": {
+      "title": "My API Keys",
+      "summary": "{{keys}} keys · {{active}} active · {{expiring}} expiring · {{expired}} expired · {{requests}} requests · {{records}} records",
+      "retentionNote": "Your personal data will be stored for 7 days by default. You can extend the storage period before expiration.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Key name",
+      "descriptionLabel": "Description",
+      "retentionLabel": "Retention",
+      "daysOption": "{{days}} days",
+      "expiresOn": "Expires on {{date}}",
+      "create": "Create API Key",
+      "secretOnce": "Copy now. This secret appears once.",
+      "openPlayground": "Open Playground",
+      "dismiss": "Dismiss",
+      "lastUsed": "last used",
+      "renameTitle": "Rename key",
+      "confirmTitle": "{{action}} this key?",
+      "confirmAction": "Confirm",
+      "actions": {
+        "edit": "Edit",
+        "extend": "Extend",
+        "regenerate": "Regenerate",
+        "enable": "Enable",
+        "disable": "Disable",
+        "reset": "Reset",
+        "revoke": "Revoke",
+        "delete": "Delete"
+      }
+    },
+    "playground": {
+      "copyUrl": "Copy URL",
+      "personal": "Personal sandbox",
+      "guest": "Guest mode",
+      "apiKeyLabel": "API key",
+      "apiKeyPlaceholder": "X-API-Key",
+      "tokenLabel": "Practice token",
+      "tokenPlaceholder": "Practice bearer token",
+      "idLabel": "ID *",
+      "bodyLabel": "Request JSON",
+      "generate": "Generate sample data",
+      "loadExisting": "Load existing record",
+      "resetExample": "Reset example",
+      "recordLoaded": "Record loaded",
+      "send": "Send",
+      "reset": "Reset",
+      "hint": "Ctrl+Enter to send, Esc to cancel",
+      "ready": "Ready to send",
+      "responseAlt": "API response",
+      "viewLabel": "View",
+      "views": {
+        "json": "JSON",
+        "raw": "Raw",
+        "headers": "Headers",
+        "table": "Table"
+      },
+      "deleteTitle": "Delete this record?",
+      "deleteConfirm": "Delete",
+      "needSignIn": "Sign in",
+      "needImage": "Choose a PNG or JPEG"
+    },
+    "docs": {
+      "languageLabel": "Language",
+      "copyRequest": "Copy request",
+      "s200": "Success",
+      "s400": "Invalid input",
+      "s401": "API key or credentials required",
+      "s404": "Not found",
+      "s429": "Rate limit reached"
+    },
+    "sidebar": {
+      "search": "Search endpoints"
+    },
+    "dashboard": {
+      "keyLabel": "API key",
+      "createFirst": "Create an API key first.",
+      "totalRequests": "Total requests",
+      "today": "Today",
+      "successful": "Successful",
+      "failed": "Failed",
+      "avgResponse": "Average response",
+      "personalRecords": "Personal records",
+      "uploadStorage": "Upload storage",
+      "timeLeft": "Time left",
+      "daily": "Daily requests",
+      "topEndpoints": "Most used endpoints",
+      "methods": "Methods",
+      "statuses": "Status codes",
+      "restoreTitle": "Restore a default record",
+      "resource": "Resource",
+      "recordId": "Record ID",
+      "restore": "Restore",
+      "export": "Export my data",
+      "resetAll": "Reset all sandbox data",
+      "resetConfirm": "Reset all personal data of this key?",
+      "dataReset": "Data reset",
+      "needKey": "Enter your API key in the playground first.",
+      "restored": "Default record restored"
+    },
+    "admin": {
+      "title": "Free API Management",
+      "listing": "Listing visibility and ordering"
+    }
   }
 }

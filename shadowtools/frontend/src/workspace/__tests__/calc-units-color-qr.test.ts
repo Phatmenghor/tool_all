@@ -78,7 +78,8 @@ describe("calc/units/date-time/colour/qr family", () => {
       for (const mt of src.matchAll(/\bm\("([a-z]\.[A-Za-z]+)"/g)) used.add(mt[1]);
     }
     const has = (tree: unknown, key: string) =>
-      key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), tree) !== undefined;
+      key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), tree) !==
+      undefined;
     for (const key of used) {
       expect(has(en.screens.calc, key), `en ${key}`).toBe(true);
       expect(has(kh.screens.calc, key), `kh ${key}`).toBe(true);
