@@ -16,7 +16,7 @@ import {
   PdfPasswordRequiredError,
   inspectPdfSummary,
 } from "@/tools/pdf";
-import type { JobResponse, ToolDetail } from "@/features/catalogs";
+import type { ToolDetail } from "@/features/catalogs";
 
 vi.mock("@/components/shared/common/show-toast", () => ({
   showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },

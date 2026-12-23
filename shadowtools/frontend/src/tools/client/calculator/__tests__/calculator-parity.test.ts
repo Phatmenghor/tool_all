@@ -1,5 +1,5 @@
-/* Server parity for the 28 browser Calculator Tools.
- * calculator-golden.json is produced by the REAL Python worker engines
+/* Parity of the 28 browser Calculator Tools with the former Python worker (removed; git tag `worker-final`).
+ * calculator-golden.json was produced by the REAL Python worker engines
  *   (shadowtools-worker: python scripts/export_client_golden.py <cases.json> <golden.json>)
  * and every case must give exactly the same JSON report - or the same error code and message - in the browser. */
 import { describe, expect, it } from "vitest";

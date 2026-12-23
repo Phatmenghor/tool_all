@@ -152,13 +152,6 @@ export interface MigratedPdfToolConfig {
   minFiles?: number;
   maxFiles?: number;
   reorderable?: boolean;
-  needsOverlayImage?: boolean;
-  /** Shows the on-page text placer (drag to position, corner to size) for the text / xPercent / yPercent / fontSize options. */
-  needsTextPlacer?: boolean;
-  /** Shows the header / footer page preview with draggable top / bottom / left / right margin guides. */
-  needsHeaderFooterPlacer?: boolean;
-  /** Shows the crop page preview (top / right / bottom / left keys) with draggable edges. */
-  needsCropPlacer?: boolean;
   /** Shows the watermark style gallery (mini pages) above the options. */
   needsWatermarkStyles?: boolean;
   /** Shows the split planner (mode cards, one focused input, live "will create" summary). */
@@ -168,7 +161,6 @@ export interface MigratedPdfToolConfig {
   /** Shows the real-page live preview with the page number (drag to place, any page). */
   needsPageNumberPreview?: boolean;
   needsSignature?: boolean;
-  needsFormFields?: boolean;
   allowsPastedText?: boolean;
   options: PdfToolOptionField[];
   runBatch: (ctx: BatchExecutionContext) => Promise<BatchResultItem[]>;

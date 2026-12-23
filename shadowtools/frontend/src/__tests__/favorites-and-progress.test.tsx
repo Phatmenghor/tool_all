@@ -80,7 +80,6 @@ function makeStore(favorites: ToolSummary[] = [], favoritesLoaded = true) {
     reducer: { account: accountReducer },
     preloadedState: {
       account: {
-        limits: null,
         favorites,
         favoritesLoaded,
         history: null,

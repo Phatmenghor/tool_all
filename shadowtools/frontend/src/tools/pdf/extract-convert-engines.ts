@@ -223,7 +223,7 @@ export async function textToPdf(
   return { filename: `${stemOf(source.name)}.pdf`, blob: pdfBlob(saved), pageCount: doc.getPageCount() };
 }
 
-/** Simple Myers-style line diff matching worker's `ComparisonReport` payload cleanly. */
+/** Simple Myers-style line diff producing the comparison report. */
 export async function compareTwoPdfs(
   fileA: File,
   fileB: File,

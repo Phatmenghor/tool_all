@@ -9,7 +9,6 @@ export type ToolStatus =
   | "BLOCKED";
 
 export type CatalogStatus = "PLANNED" | "ACTIVE" | "DISABLED";
-export type JobStatus = "QUEUED" | "PROCESSING" | "COMPLETED" | "FAILED" | "EXPIRED";
 
 export interface CatalogSummary {
   id: string;
@@ -57,7 +56,7 @@ export interface OptionField {
   default?: string | number | boolean;
   min?: number;
   max?: number;
-  /** Quick-pick values under a number box; leave out to use the shared list for the field name. */
+  /** Quick-pick values under a number box (image studio). */
   presets?: { value: number; label?: string }[];
   help?: string;
   /** Khmer copy (falls back to the English field when blank). */
@@ -110,29 +109,6 @@ export interface CatalogDetail {
   catalog: CatalogSummary;
   tools: ToolSummary[];
   relatedCatalogs: CatalogSummary[];
-}
-
-export interface PlanLimits {
-  maxFileMb: number;
-  maxPages: number;
-  batchEnabled: boolean;
-  authenticated: boolean;
-}
-
-export interface JobResponse {
-  id: string;
-  tool: string;
-  status: JobStatus;
-  filename?: string | null;
-  contentType?: string | null;
-  sizeBytes?: number | null;
-  metaJson?: string | null;
-  downloadUrl?: string | null;
-  expiresAt?: string | null;
-  errorCode?: string | null;
-  errorMessage?: string | null;
-  durationMs?: number | null;
-  createdAt: string;
 }
 
 export interface AdminToolPreview {

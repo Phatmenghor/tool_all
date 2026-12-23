@@ -140,7 +140,7 @@ const FILE_ICONS: Record<string, LucideIcon> = {
   "file-encoding-converter": Languages, "sqlite-db-inspector": Database,
 };
 
-/* Document & Office Tools: one icon per tool, one colour family per group (Word = blue, LibreOffice conversions = teal, Excel = green,
+/* Document & Office Tools: one icon per tool, one colour family per group (Word = blue, format conversions = teal, Excel = green,
  * PowerPoint = orange, text and reading = violet, privacy = rose). The hue shifts a little per tool so neighbours differ. */
 const OFFICE_HUE: Record<OfficeGroup, number> = { word: 217, convert: 175, excel: 142, ppt: 22, text: 268, privacy: 340 };
 

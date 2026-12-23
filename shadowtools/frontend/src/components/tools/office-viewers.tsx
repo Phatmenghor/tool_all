@@ -6,7 +6,7 @@
  *    a name box + value bar for the selected cell, sheet tabs at the bottom).
  *  - SlideViewer: a PowerPoint-style slide show (thumbnail rail, big slide, previous / next, arrow keys).
  *  - PageViewer: a Word-style page view (white pages on a grey desk, page counter).
- * Slides and pages are images of the real pages (rendered by the server's LibreOffice, then by pdf.js).
+ * Slides and pages are images of the real pages (drawn in the browser).
  * The grid and desk use fixed light colours, like the real apps, in both site themes.
  */
 import * as React from "react";

@@ -6,7 +6,7 @@ import { ArrowDownUp, Ban, Check, FlipHorizontal2, RotateCcw } from "lucide-reac
 import { useEffect, useMemo, useState } from "react";
 import { AppButton, AppInput } from "@/components/custom";
 import { PdfFileSwitcher } from "@/components/tools/pdf/pdf-file-switcher";
-import { pagesToSpec } from "@/components/tools/pdf/page-picker";
+import { pagesToSpec } from "@/components/tools/pdf/pages-spec";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";

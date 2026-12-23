@@ -5,10 +5,10 @@ import EditPage from "@/app/(dashboard)/admin/tools/[slug]/edit/page";
 
 const preview = vi.hoisted(() => ({
   detail: {
-    tool: { id: "t1", code: "x", name: "Retention Builder", slug: "retention-builder", catalogSlug: "data", catalogName: "Data", status: "READY", usable: true, strategy: "SERVER_WORKER", engineCode: "retention-builder" },
+    tool: { id: "t1", code: "x", name: "Retention Builder", slug: "retention-builder", catalogSlug: "data", catalogName: "Data", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: "retention-builder" },
     definition: { files: null, options: [], output: "text" }, canonicalUrl: "", version: "1.0.0", related: [],
   },
-  engineAvailable: true, publiclyVisible: true, effectiveEngineCode: "retention-builder", effectiveStrategy: "SERVER_WORKER",
+  engineAvailable: true, publiclyVisible: true, effectiveEngineCode: "retention-builder", effectiveStrategy: "CLIENT_SIDE",
   content: { sections: [{ id: "s1", sectionKey: "about", sectionType: "HTML", titleEn: "About", bodyHtmlEn: "<p>x</p>", sortOrder: 1, visible: true }], faqs: [] },
   translations: { en: { name: "Retention Builder" }, kh: { name: "អ្នកបង្កើត" } },
 }));

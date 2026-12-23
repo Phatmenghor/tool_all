@@ -8,7 +8,7 @@ export const OFFICE_GROUPS: Record<OfficeGroup, readonly string[]> = {
   word: [
     "word-to-txt", "word-to-html", "word-to-markdown", "txt-to-word", "markdown-to-word", "html-to-word", "merge-word-documents", "extract-images-from-word",
   ],
-  /* LibreOffice conversions: RTF, ODT, ODS, ODP and slides to pictures */
+  /* OpenDocument and RTF conversions: RTF, ODT, ODS, ODP and slides to pictures */
   convert: [
     "word-to-rtf", "word-to-odt", "odt-to-word", "rtf-to-word", "excel-to-ods", "ods-to-excel", "powerpoint-to-odp", "odp-to-powerpoint", "powerpoint-to-images",
   ],

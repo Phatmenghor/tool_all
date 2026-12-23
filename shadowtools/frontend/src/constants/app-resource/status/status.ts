@@ -27,11 +27,3 @@ export enum ToolStatus {
   DISABLED = "DISABLED",
 }
 
-export enum JobStatus {
-  ALL = "ALL",
-  QUEUED = "QUEUED",
-  PROCESSING = "PROCESSING",
-  COMPLETED = "COMPLETED",
-  FAILED = "FAILED",
-}
-
