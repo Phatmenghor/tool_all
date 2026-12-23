@@ -1,3 +1,4 @@
+import type { ToolParams } from "../shared/params";
 /* File inspection, checksums & comparison tools (port of file_inspect.py). */
 import { blake2b } from "@noble/hashes/blake2.js";
 import { md5, sha1 } from "@noble/hashes/legacy.js";
@@ -460,7 +461,7 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
   return out;
 }
 
-export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: Record<string, any>, files: File[]) => Promise<TextOut>> = {
+export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: File[]) => Promise<TextOut>> = {
   "file-hash-generator": async (p, files) => {
     const up = await needInputs(files, 1, 10, ANY, "Files");
     const algo = String(p.algorithm ?? "sha256");

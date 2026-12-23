@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import type { MediaT } from "./media-i18n";
 import { clamp, clockLabel, roundTenth, tickStep } from "./media-utils";
 import type { WaveData } from "./waveform-data";
+import { useLatest } from "@/hooks/use-latest";
 
 export interface TimelineRange extends WaveRange {
   start: number;
@@ -93,8 +94,7 @@ export function TimelineTrim({
   const width = useWidth(track);
   const dur = duration > 0 ? duration : 0;
   const pct = (x: number) => (dur ? clamp((x / dur) * 100, 0, 100) : 0);
-  const latest = useRef({ range, dur, fade, onRange, onSeek });
-  latest.current = { range, dur, fade, onRange, onSeek };
+  const latest = useLatest({ range, dur, fade, onRange, onSeek });
 
   const timeAt = (clientX: number) => {
     const r = track.current?.getBoundingClientRect();
@@ -115,22 +115,25 @@ export function TimelineTrim({
     if (mode === "scrub") latest.current.onSeek(timeAt(e.clientX));
   };
 
-  const move = useCallback((e: React.PointerEvent) => {
-    const d = drag.current;
-    if (!d) return;
-    const { range: r, dur: total, fade: f, onRange: set, onSeek: seek } = latest.current;
-    const tm = timeAt(e.clientX);
-    if (d.mode === "scrub") return seek(tm);
-    if (!r || !set) return;
-    if (d.mode === "start") return set(...dragStart(tm, r.end, r));
-    if (d.mode === "end") return set(...dragEnd(tm, r.start, total, r));
-    if (d.mode === "move") return set(...dragMove(tm - d.grab, r.start, r.end, total));
-    if (f) {
-      const len = r.end - r.start;
-      if (d.mode === "fin") f.onChange(clamp(roundTenth(tm - r.start), 0, Math.max(0, len - f.outSec)), f.outSec);
-      else f.onChange(f.inSec, clamp(roundTenth(r.end - tm), 0, Math.max(0, len - f.inSec)));
-    }
-  }, []);
+  const move = useCallback(
+    (e: React.PointerEvent) => {
+      const d = drag.current;
+      if (!d) return;
+      const { range: r, dur: total, fade: f, onRange: set, onSeek: seek } = latest.current;
+      const tm = timeAt(e.clientX);
+      if (d.mode === "scrub") return seek(tm);
+      if (!r || !set) return;
+      if (d.mode === "start") return set(...dragStart(tm, r.end, r));
+      if (d.mode === "end") return set(...dragEnd(tm, r.start, total, r));
+      if (d.mode === "move") return set(...dragMove(tm - d.grab, r.start, r.end, total));
+      if (f) {
+        const len = r.end - r.start;
+        if (d.mode === "fin") f.onChange(clamp(roundTenth(tm - r.start), 0, Math.max(0, len - f.outSec)), f.outSec);
+        else f.onChange(f.inSec, clamp(roundTenth(r.end - tm), 0, Math.max(0, len - f.inSec)));
+      }
+    },
+    [latest, timeAt],
+  );
   const finish = () => {
     drag.current = null;
     setActive(null);

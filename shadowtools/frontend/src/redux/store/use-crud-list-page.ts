@@ -1,7 +1,7 @@
 "use client";
 
 /** Redux store setup: use crud list page. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useLayoutEffect } from "react";
 import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import { ModalMode } from "@/constants/app-resource/status/status";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
@@ -74,7 +74,9 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const restored = initial ?? (savedView ? ({ ...defaults, ...savedView } as RouteShape<F>) : null);
   const start = (restored ?? defaults) as RouteShape<F>;
   const uiState = useListUiState(start, countActiveFilters(start, o.defaults) > 0);
-  uiRef.current = uiState;
+  useLayoutEffect(() => {
+    uiRef.current = uiState;
+  });
 
   // restore the view (from ?q=, else the last view kept in Redux) before the first fetch
   const [ready, setReady] = useState(false);

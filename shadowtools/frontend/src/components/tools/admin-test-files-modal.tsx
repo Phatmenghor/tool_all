@@ -133,6 +133,8 @@ export function AdminTestFilesModal({
     return () => {
       active = false;
     };
+    // Callbacks (onSelectFiles, t) are intentionally not deps: re-fetching on every parent render would reload the list.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, catalogSlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
 
   const list = useMemo(() => {
@@ -277,7 +279,6 @@ export function AdminTestFilesModal({
                       className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden bg-muted/30 p-2 focus:outline-none"
                     >
                       {item.previewable ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
                         <AppImage
                           local
                           src={item.url}

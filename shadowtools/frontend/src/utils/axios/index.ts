@@ -439,6 +439,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         const protectedArea = path.startsWith("/admin") || path.startsWith("/account");
         if (protectedArea) {
           toast.message(tError("errors.friendly.401"));
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload outside React, resets client state
           window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
         }
       }

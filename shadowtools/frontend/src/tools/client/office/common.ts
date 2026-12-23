@@ -1,3 +1,4 @@
+import type { ToolParams } from "../shared/params";
 /* Shared OOXML/ODF/RTF helpers, ZIP security checks, block IR & DOCX writer for document-office-tools. */
 import { zipSync } from "fflate";
 import JSZip from "jszip";
@@ -5,10 +6,7 @@ import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { asciiName, asciiStem } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 
-export type OfficeHandler = (
-  p: Record<string, any>,
-  files: File[],
-) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
+export type OfficeHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
 export const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 export const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";

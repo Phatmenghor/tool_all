@@ -1,3 +1,4 @@
+import type { ToolParams } from "../shared/params";
 /* Client Image Tools. */
 import catalog from "../specs/image-tools.json";
 import { xkitEngine } from "../shared/xkit";
@@ -21,7 +22,7 @@ const RAW_IMAGE_HANDLERS = {
 const IMAGE_HANDLERS = Object.fromEntries(
   Object.entries(RAW_IMAGE_HANDLERS).map(([slug, fn]) => [
     slug,
-    (p: Record<string, any>, files: File[], onProgress?: (pct: number, detail?: string) => void) =>
+    (p: ToolParams, files: File[], onProgress?: (pct: number, detail?: string) => void) =>
       runWithImageProgress(onProgress, () => fn(p, files)),
   ]),
 );

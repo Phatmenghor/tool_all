@@ -279,6 +279,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
               key={node.path + (node.dir ? "/" : "")}
               role="treeitem"
               aria-expanded={node.dir ? isOpen : undefined}
+              aria-selected={picked === node.path}
               className={cn("flex items-center gap-1.5 px-2 py-0.5 hover:bg-muted/50", picked === node.path && "bg-primary/10")}
               style={{ paddingLeft: 8 + depth * 16 }}
               data-testid={node.dir ? "archive-folder" : "archive-file"}

@@ -1,3 +1,4 @@
+import type { ToolParams } from "./params";
 /* Shared helper for all xkit-based client tools (port of shadowtools-worker/app/tools/xkit.py). */
 import Decimal from "decimal.js";
 import { ClientToolError, FileOut, TextOut, type ReportData, type ReportEngine } from "./report";
@@ -100,7 +101,7 @@ export function xkitEngine(
   handlers: Record<
     string,
     (
-      p: Record<string, any>,
+      p: ToolParams,
       files: File[],
       onProgress?: (percent: number, detail?: string) => void,
     ) => ReportData | TextOut | FileOut | Promise<ReportData | TextOut | FileOut>

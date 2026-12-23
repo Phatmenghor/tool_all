@@ -11,6 +11,7 @@ import { barsOf, clamp, computePeaks, dragEnd, dragMove, dragStart, formatPrecis
 import { AppIconButton, AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { useLatest } from "@/hooks/use-latest";
 
 /** Tools whose wave carries a part to keep, and how that part is stored in the options. */
 const SELECT: Record<string, { end: "end" | "length"; range: WaveRange; defaultLen?: number }> = {
@@ -132,17 +133,15 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
   const width = useWidth(trackRef);
   const [metaDur, setMetaDur] = useState(0);
   const [now, setNow] = useState(resumeAt);
-  const nowRef = useRef(resumeAt);
-  nowRef.current = now;
-  const leave = useRef(onLeave);
-  leave.current = onLeave;
+  const nowRef = useLatest(now);
+  const leave = useLatest(onLeave);
   // each file keeps its own place: leaving it stops the sound and remembers the playhead
   useEffect(
     () => () => {
       audioRef.current?.pause();
       leave.current?.(nowRef.current);
     },
-    [],
+    [leave, nowRef],
   );
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);
@@ -177,8 +176,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     a.volume = clamp(Math.pow(10, Math.min(0, gainDb) / 20), 0, 1);
   }, [speed, gainDb, url]);
 
-  const latest = useRef({ values, onChange, dur, start, end });
-  latest.current = { values, onChange, dur, start, end };
+  const latest = useLatest({ values, onChange, dur, start, end });
 
   // Each file keeps its own part. A file that was never touched starts from the whole sound; the boxes show the open file's part.
   const rKey = rangeKey(file);
@@ -222,7 +220,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
       else next.length = roundTenth(e - s);
       cb(next);
     },
-    [sel],
+    [sel, latest],
   );
 
   // ── playing the kept part ──
@@ -238,7 +236,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
       return;
     }
     raf.current = requestAnimationFrame(tick);
-  }, []);
+  }, [latest]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const toggle = () => {

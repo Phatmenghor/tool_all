@@ -10,6 +10,7 @@ import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { getErrorMessage } from "@/lib/errors";
+import { useLatest } from "@/hooks/use-latest";
 
 /** "or" divider + the official Google button. Renders nothing when NEXT_PUBLIC_GOOGLE_CLIENT_ID is not set. */
 export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuthResponseModel) => void }) {
@@ -18,8 +19,7 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
   const { dispatch } = useAuthState();
   const holder = useRef<HTMLDivElement>(null);
   // always call the latest handlers without re-initialising Google on every render
-  const handlers = useRef({ onSuccess, dispatch, t });
-  handlers.current = { onSuccess, dispatch, t };
+  const handlers = useLatest({ onSuccess, dispatch, t });
 
   useEffect(() => {
     if (!clientId) return;
@@ -57,7 +57,7 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
     return () => {
       cancelled = true;
     };
-  }, [clientId]);
+  }, [clientId, handlers]);
 
   if (!clientId) return null;
   return (

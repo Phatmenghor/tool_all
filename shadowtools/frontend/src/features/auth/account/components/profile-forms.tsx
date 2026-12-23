@@ -3,7 +3,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Pencil } from "lucide-react";
 import { AppButton } from "@/components/custom";
@@ -116,10 +116,14 @@ export function ProfileForms() {
     defaultValues: { fullName: "", description: "", jobTitle: "", location: "", phoneNumber: "", website: "", birthDate: "" },
     mode: "onChange",
   });
+  const description = useWatch({ control: profileForm.control, name: "description" });
   const passwordForm = useForm<ChangePasswordFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     resolver: (values, context, options) =>
-      (zodResolver(hasPassword ? changePasswordSchema : setPasswordSchema) as any)(values, context, options),
+      (zodResolver(hasPassword ? changePasswordSchema : setPasswordSchema) as unknown as Resolver<ChangePasswordFormData>)(
+        values,
+        context,
+        options,
+      ),
     defaultValues: { currentPassword: "", newPassword: "", confirmPassword: "" },
     mode: "onChange",
   });
@@ -261,7 +265,7 @@ export function ProfileForms() {
               />
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span className="text-destructive">{descErr}</span>
-                <span>{(profileForm.watch("description") ?? "").length}/500</span>
+                <span>{(description ?? "").length}/500</span>
               </div>
             </div>
             <div className="flex justify-end gap-2">

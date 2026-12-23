@@ -1,3 +1,4 @@
+import type { ToolParams } from "../shared/params";
 /* Spreadsheet & CSV conversion tools (port of file_tabular.py). */
 import ExcelJS from "exceljs";
 import { styleTableSheet } from "@/lib/excel-style";
@@ -238,7 +239,7 @@ function readCsvInput(
   return { rows, delim: d, encoding: enc };
 }
 
-export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: Record<string, any>, files: File[]) => Promise<FileOut | TextOut>> = {
+export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: File[]) => Promise<FileOut | TextOut>> = {
   "csv-to-excel": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const { rows, delim, encoding } = readCsvInput(up[0].name, up[0].bytes, p);

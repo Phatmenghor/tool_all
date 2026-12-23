@@ -43,8 +43,9 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const defaults = useMemo(
     () =>
       ({ search: "", pageNo: 1, pageSize: defaultPageSize, ...(initialFilters ?? {}), ...ROUTE_UI_DEFAULTS }) as Base & F & RouteUiState,
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- defaults are read once on mount
     [],
-  ); // eslint-disable-line react-hooks/exhaustive-deps
+  );
   const committed = useRef<string>("");
   const uiRef = useRef<ReturnType<typeof useListUiState> | null>(null);
 
@@ -89,7 +90,9 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
 
   const activeFilterCount = countActiveFilters(filters, initialFilters ?? {});
   const uiState = useListUiState(start.ui, activeFilterCount > 0);
-  uiRef.current = uiState;
+  useLayoutEffect(() => {
+    uiRef.current = uiState;
+  });
 
   useEffect(() => {
     const view = { search: trimmed, pageNo: page, pageSize, ...filters, ...uiState.routeState } as Base & F & RouteUiState;
@@ -98,13 +101,14 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trimmed, page, pageSize, filters, uiState.routeState]);
 
+  const sortKey = JSON.stringify(uiState.sort ?? null);
   const params = useMemo(() => {
     const p: Record<string, unknown> = { search: trimmed, pageNo: page, pageSize };
     for (const [k, v] of Object.entries(filters)) p[k] = filterParam(v);
     if (uiState.sort) Object.assign(p, uiState.sort);
     return mapParams ? mapParams(p) : p;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trimmed, page, pageSize, filters, JSON.stringify(uiState.sort ?? null)]);
+  }, [trimmed, page, pageSize, filters, sortKey]);
 
   const load = useCallback(async () => {
     const id = ++requestId.current;
@@ -120,7 +124,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     } finally {
       if (id === requestId.current) setLoading(false);
     }
-  }, [endpoint, params]);
+  }, [endpoint, params, dispatch]);
 
   // strict dedupe: fetch only when the normalized request key differs from the last one sent; reload() always fetches
   const paramsKey = JSON.stringify([endpoint, params]);

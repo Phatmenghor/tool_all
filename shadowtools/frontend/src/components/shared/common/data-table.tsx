@@ -180,6 +180,7 @@ export function DataTableWithPagination<T = unknown>({
       );
     }
     return [...withIndex, { key: "actions", label: t("table.actions"), render: (item: T, index: number) => eye(item, index) }];
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `eye` is rebuilt each render from exactly the props listed here
   }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize, t]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);

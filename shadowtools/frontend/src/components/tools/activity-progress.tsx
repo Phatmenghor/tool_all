@@ -2,7 +2,7 @@
 
 /** Activity progress component (tools area). */
 import { CheckCircle2, Clock, Loader2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { AppProgress } from "@/components/custom";
 import { clampPercent } from "@/lib/progress";
 import { cn } from "@/lib/utils";
@@ -26,7 +26,7 @@ const secs = (s: number) => (s < 60 ? `${Math.max(1, Math.round(s))} s` : `${Mat
 export function ActivityProgress({ label, detail, percent, totalBytes, className }: ActivityProgressProps) {
   const pct = clampPercent(percent, 1, 100);
   const done = pct >= 100;
-  const startRef = useRef(Date.now());
+  const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
   const hasTransfer = Boolean(totalBytes && totalBytes > 0);
 
@@ -36,7 +36,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
     return () => window.clearInterval(id);
   }, [done, hasTransfer]);
 
-  const elapsed = (now - startRef.current) / 1000;
+  const elapsed = (now - startedAt) / 1000;
   let transfer: string | null = null;
   if (totalBytes && totalBytes > 0 && !done) {
     const sent = (totalBytes * pct) / 100;
