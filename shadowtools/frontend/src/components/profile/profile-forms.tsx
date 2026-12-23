@@ -26,6 +26,7 @@ import {
   profileSchema,
 } from "@/features/auth/store/models/schema/auth-schema";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
+import { getErrorMessage } from "@/lib/errors";
 
 function Card({ title, hint, action, children }: { title: string; hint?: string; action?: ReactNode; children: ReactNode }) {
   return (
@@ -152,7 +153,7 @@ export function ProfileForms() {
       showToast.success("Profile updated");
       setEditInfo(false);
     } catch (e) {
-      showToast.error((e as string) || "Could not update profile");
+      showToast.error(getErrorMessage(e, "Could not update profile"));
     }
   };
 
@@ -168,7 +169,7 @@ export function ProfileForms() {
       passwordForm.reset();
       setEditPassword(false);
     } catch (e) {
-      showToast.error((e as string) || "Could not change password");
+      showToast.error(getErrorMessage(e, "Could not change password"));
     }
   };
 

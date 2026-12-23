@@ -9,6 +9,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { googleLoginService } from "@/features/auth/store/thunks/auth-thunks";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
+import { getErrorMessage } from "@/lib/errors";
 
 /** "or" divider + the official Google button. Renders nothing when NEXT_PUBLIC_GOOGLE_CLIENT_ID is not set. */
 export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuthResponseModel) => void }) {
@@ -36,7 +37,7 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
               const result = await h.dispatch(googleLoginService(response.credential)).unwrap();
               h.onSuccess(result);
             } catch (error) {
-              showToast.error((error as string) || h.t("auth.googleFailed"));
+              showToast.error(getErrorMessage(error, h.t("auth.googleFailed")));
             }
           },
         });
