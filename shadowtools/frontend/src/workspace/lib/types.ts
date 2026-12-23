@@ -101,7 +101,7 @@ export interface ToolScreen {
   }>;
   /** Option names to show first in the popover (the rest go under "More options"). */
   basicOptions?: string[];
-  /** Options shown inline above the editor or files instead of in the popover (for the settings that decide what the tool does). */
+  /** Options shown inline above the editor or files instead of in the popover (for the settings that decide what the tool does, such as a query or pointer). */
   inlineOptions?: string[];
   /** Options rendered by this screen's own panels: kept out of the popover and the inline block. */
   panelOptions?: string[];
@@ -112,8 +112,6 @@ export interface ToolScreen {
   live?: boolean;
   /** Keep a Regenerate button next to live results (random output). Defaults to the slug-based guess. */
   regenerate?: boolean;
-  /** Options that must stay in view above the editor (a query, a pointer) even though they are not required. Editor layout only. */
-  inlineOptions?: string[];
   /** Treat the tool as a text tool even when its definition lists an optional file: the pasted text is the input. */
   textOnly?: boolean;
   /** Fall back to the previous page instead of the new workspace (use only while a family is not migrated). */
