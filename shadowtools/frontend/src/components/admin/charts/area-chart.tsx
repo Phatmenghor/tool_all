@@ -3,6 +3,7 @@
 /* Single-series line + soft area over days, with a crosshair and tooltip that follow the pointer. */
 import { MouseEvent, useId, useState } from "react";
 import { compact, niceScale, shortDate, useElementWidth } from "./chart-utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface AreaChartProps {
   data: { date: string; count: number }[];
@@ -14,7 +15,9 @@ export interface AreaChartProps {
 
 const M = { top: 10, right: 8, bottom: 22, left: 30 };
 
-export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, emptyText = "No data yet" }: AreaChartProps) {
+export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, emptyText }: AreaChartProps) {
+  const { t } = useOptionalI18n();
+  const emptyLabel = emptyText ?? t("admin.usage.stats.noData");
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const gid = useId().replace(/:/g, "");
@@ -108,7 +111,7 @@ export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, e
       )}
       {empty && width > 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-          {emptyText}
+          {emptyLabel}
         </div>
       )}
       {tip && hover !== null && (

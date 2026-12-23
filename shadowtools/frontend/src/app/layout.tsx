@@ -1,4 +1,4 @@
-// src/app/layout.tsx
+/* Root layout: html shell, fonts, providers and site-wide metadata. */
 import type { Metadata, Viewport } from "next";
 import "../styles/globals.css";
 import { ReactNode, Suspense } from "react";
@@ -10,14 +10,18 @@ import { getLocale } from "@/i18n/server";
 import { toHtmlLang, translator } from "@/i18n";
 import { notoSansKhmer, plusJakartaSans } from "@/i18n/fonts";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: { template: `%s | ${SITE_NAME}`, default: `${SITE_NAME} - Free online PDF tools` },
-  description: "Merge, split, compress, convert and protect PDFs online. Fast, private and free to start.",
-  applicationName: SITE_NAME,
-  openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
-  twitter: { card: "summary_large_image" },
-};
+/** Site-wide metadata in the visitor's language. */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = translator(await getLocale());
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: { template: `%s | ${SITE_NAME}`, default: t("meta.siteTitle", { site: SITE_NAME }) },
+    description: t("meta.siteDescription"),
+    applicationName: SITE_NAME,
+    openGraph: { type: "website", siteName: SITE_NAME, url: SITE_URL },
+    twitter: { card: "summary_large_image" },
+  };
+}
 
 // Zooming is never disabled: pinch-zoom is an accessibility requirement.
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };

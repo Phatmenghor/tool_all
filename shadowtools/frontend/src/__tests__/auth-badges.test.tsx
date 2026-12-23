@@ -7,7 +7,7 @@ vi.mock("@/features/auth/store/state/auth-state", () => ({ useAuthState: () => (
 import { usersTableColumns } from "@/components/tables/users-table";
 import type { AdminUserResponseModel } from "@/features/auth/users/store/models/response/users-response";
 import { UserDetailModal } from "@/features/auth/users/components/user-detail-modal";
-import { SignInSecuritySummary } from "@/components/profile/profile-forms";
+import { SignInSecuritySummary } from "@/features/auth/account/components/profile-forms";
 
 const base = {
   id: "1",

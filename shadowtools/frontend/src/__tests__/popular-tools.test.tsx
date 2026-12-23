@@ -8,7 +8,7 @@ const lookup = vi.hoisted(() => vi.fn());
 vi.mock("@/utils/axios", () => ({ axiosClient: { post: lookup } }));
 vi.mock("@/components/site/favorite-tool-button", () => ({ FavoriteToolButton: () => null }));
 
-import { PopularTools, TrendingTools } from "@/components/site/popular-tools";
+import { PopularTools, TrendingTools } from "@/features/tool-usage/components/popular-tools";
 
 const tool = (slug: string, name: string) =>
   ({

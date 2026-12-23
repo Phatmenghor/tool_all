@@ -1,12 +1,13 @@
 /** Page for the favorites route. */
 import type { Metadata } from "next";
-import { FavoritesView } from "@/components/site/favorites-view";
+import { FavoritesView } from "@/features/auth/account/components/favorites-view";
+import { getT } from "@/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Favorite tools",
-  description: "Quickly access your saved ShadowTools tools in one place.",
-  alternates: { canonical: "/favorites" },
-};
+/** Translated title and description for the favorites page. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("favorites.title"), description: t("meta.favoritesDescription"), alternates: { canonical: "/favorites" } };
+}
 
 export default function PublicFavoritesPage() {
   return <FavoritesView mode="public" />;

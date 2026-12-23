@@ -1,8 +1,13 @@
 /* Route file: forgot-password page (not indexed). */
 import type { Metadata } from "next";
+import { getT } from "@/i18n/server";
 import { ForgotPasswordScreen } from "@/features/auth/components/forgot-password-screen";
 
-export const metadata: Metadata = { title: "Forgot password", robots: { index: false } };
+/** Translated title for the forgot-password page (not indexed). */
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("meta.forgotTitle"), robots: { index: false } };
+}
 
 export default function ForgotPasswordPage() {
   return <ForgotPasswordScreen />;

@@ -11,6 +11,7 @@ import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiStat
 import { AppDispatch, useAppSelector } from "@/redux/store";
 import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 import type { BaseFilters } from "@/redux/store/crud-factory";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface ListSort {
   sortBy: string;
@@ -49,6 +50,7 @@ type RouteShape<F> = F & RouteUiState;
  * Delete confirmations stay transient on purpose. A refresh, shared link or Back/Forward restores the exact view.
  */
 export function useCrudListPage<T extends { id: string }, F extends BaseFilters>(o: Options<T, F>) {
+  const { t } = useOptionalI18n();
   const debouncedSearch = useDebounce(o.filters.search, SEARCH_DEBOUNCE_MS);
   const [del, setDel] = useState<{ isOpen: boolean; item: T | null }>({ isOpen: false, item: null });
   const [isDeleting, setIsDeleting] = useState(false);
@@ -181,11 +183,11 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
     setIsDeleting(true);
     try {
       await o.remove(del.item.id);
-      showToast.success(`${o.entityName} "${o.itemLabel(del.item)}" deleted successfully`);
+      showToast.success(t("crud.deleted", { entity: o.entityName, name: o.itemLabel(del.item) }));
       handlers.closeDelete();
       if (o.contentLength === 1 && o.pagination.currentPage > 1) o.dispatch(o.setPageNo(o.pagination.currentPage - 1));
     } catch (error) {
-      showToast.error((error as string) || `Failed to delete ${o.entityName.toLowerCase()}`);
+      showToast.error((error as string) || t("crud.deleteFailed", { entity: o.entityName.toLowerCase() }));
     } finally {
       setIsDeleting(false);
     }

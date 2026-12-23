@@ -11,7 +11,7 @@ import { AppFileInput } from "@/components/custom/app-file-input";
 import { AppIconButton } from "@/components/custom/app-icon-button";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
-import { useProfileImages } from "@/components/profile/use-profile-images";
+import { useProfileImages } from "@/features/auth/account/hooks/use-profile-images";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { cn } from "@/lib/utils";
 

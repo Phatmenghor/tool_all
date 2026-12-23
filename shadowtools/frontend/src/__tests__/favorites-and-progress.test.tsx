@@ -6,7 +6,7 @@ import { Provider } from "react-redux";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { PublicProfile } from "@/components/profile/public-profile";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
-import { FavoritesView } from "@/components/site/favorites-view";
+import { FavoritesView } from "@/features/auth/account/components/favorites-view";
 import { clampPercent, createSmoothProgress } from "@/lib/progress";
 import { FAVORITE_DEBOUNCE_MS, resetFavoritesSyncForTests, toggleFavoriteOptimistic } from "@/lib/favorites-sync";
 import accountReducer from "@/features/auth/account/store/slice/account-slice";

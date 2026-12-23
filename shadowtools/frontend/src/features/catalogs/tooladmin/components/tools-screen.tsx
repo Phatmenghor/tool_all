@@ -56,7 +56,7 @@ export function ToolsScreen() {
         }),
       ),
     itemLabel: (t) => t.name,
-    entityName: "Tool",
+    entityName: t("entities.toolTitle"),
   });
   const reload = page.reload;
   const openFullEdit = (t: ToolSummary) => router.push(ROUTES.DASHBOARD.TOOL_EDIT(t.slug));

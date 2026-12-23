@@ -5,11 +5,11 @@ import { getT } from "@/i18n/server";
 import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Tool catalogs",
-  description: "Browse every ShadowTools PDF catalog and open the tools inside.",
-  alternates: { canonical: "/catalogs" },
-};
+/** Translated title and description for the catalogs page. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("meta.catalogsTitle"), description: t("meta.catalogsDescription"), alternates: { canonical: "/catalogs" } };
+}
 
 export default async function CatalogsPage() {
   const [{ t }, catalogs] = await Promise.all([getT(), catalogServerService.getCatalogs(0)]);

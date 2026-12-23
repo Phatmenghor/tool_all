@@ -64,7 +64,7 @@ export function UsersScreen() {
       ),
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
     itemLabel: (u) => u.fullName,
-    entityName: "User",
+    entityName: t("entities.userTitle"),
   });
 
   const viewing = page.ui.action === "view" ? (content.find((u) => u.id === page.ui.id) ?? null) : null;

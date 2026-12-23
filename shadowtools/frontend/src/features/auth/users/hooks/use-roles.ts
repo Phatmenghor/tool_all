@@ -4,11 +4,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import * as rolesService from "../services/roles.service";
 import type { RoleModel, RolePayload } from "../store/models/type/roles-type";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 
 /** Loads roles once and exposes mutations that refresh the list. */
 export function useRoles() {
+  const { t } = useOptionalI18n();
   const [roles, setRoles] = useState<RoleModel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -40,7 +42,7 @@ export function useRoles() {
   };
 
   const roleOptions = useMemo(() => roles.map((r) => ({ value: r.code, label: r.name })), [roles]);
-  const roleFilterOptions = useMemo(() => [{ value: "ALL", label: "All roles" }, ...roleOptions], [roleOptions]);
+  const roleFilterOptions = useMemo(() => [{ value: "ALL", label: t("admin.users.allRoles") }, ...roleOptions], [roleOptions, t]);
 
   return { roles, roleOptions, roleFilterOptions, isLoading, refresh, createRole, updateRole, deleteRole };
 }

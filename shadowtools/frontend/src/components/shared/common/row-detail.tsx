@@ -7,8 +7,11 @@ import { ActionButton } from "@/components/button/action-button";
 import { AppImage } from "@/components/custom/app-image";
 import { AuditSection, DetailItem, DetailModal, DetailSection } from "@/components/shared/modal/detail-modal";
 import type { AppModalSize } from "@/components/custom/app-modal";
+import { translator, DEFAULT_LOCALE } from "@/i18n";
+import type { Translate } from "@/constants/filters";
 import { isMediaPath } from "@/lib/media";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 const HIDDEN_KEYS = new Set(["password", "version", "isDeleted", "deletedAt", "deletedBy", "passwordHash", "tokenHash", "authority"]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -91,14 +94,16 @@ function tryJson(v: string): unknown | undefined {
   }
 }
 
+const defaultT = translator(DEFAULT_LOCALE);
+
 /** Formats one field. `wide` = give it the full modal width. */
-export function formatValue(key: string, value: unknown): { node: ReactNode; wide: boolean } {
+export function formatValue(key: string, value: unknown, t: Translate = defaultT): { node: ReactNode; wide: boolean } {
   if (value === null || value === undefined || value === "") return { node: <span className="text-muted-foreground">—</span>, wide: false };
   if (typeof value === "boolean") {
     return {
       node: (
         <ConditionText tone={value ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}>
-          {value ? "Yes" : "No"}
+          {value ? t("table.yes") : t("table.no")}
         </ConditionText>
       ),
       wide: false,
@@ -130,7 +135,7 @@ export function formatValue(key: string, value: unknown): { node: ReactNode; wid
   if (Array.isArray(value) && value.every((v) => typeof v !== "object" || v === null)) {
     return value.length
       ? { node: value.join(", "), wide: value.join(", ").length > 80 }
-      : { node: <span className="text-muted-foreground">None</span>, wide: false };
+      : { node: <span className="text-muted-foreground">{t("table.none")}</span>, wide: false };
   }
   return { node: <CodeBlock text={JSON.stringify(value, null, 2)} />, wide: true };
 }
@@ -169,6 +174,7 @@ export function RecordDetailModal({
   /** Page-specific section shown after Information (e.g. a history table). */ extra?: ReactNode;
   fields?: DetailFields;
 }) {
+  const { t } = useOptionalI18n();
   if (!data || typeof data !== "object") return null;
   const record = data as Record<string, unknown>;
   // database ids are never shown: hide id fields (id, userId, ...) and any UUID value
@@ -195,10 +201,10 @@ export function RecordDetailModal({
       }
     >
       <div className="space-y-4">
-        <DetailSection title="Information" columns={2}>
+        <DetailSection title={t("table.information")} columns={2}>
           {info.map(([key, value]) => {
             const custom = fields?.render?.[key];
-            const f = custom ? { node: custom(value), wide: last.includes(key) } : formatValue(key, value);
+            const f = custom ? { node: custom(value), wide: last.includes(key) } : formatValue(key, value, t);
             return (
               <DetailItem key={key} label={fields?.labels?.[key] ?? humanize(key)} value={f.node} wide={f.wide || last.includes(key)} />
             );

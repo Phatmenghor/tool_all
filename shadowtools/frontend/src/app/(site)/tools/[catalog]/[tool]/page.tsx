@@ -1,6 +1,6 @@
 /** Page for the tools/[catalog]/[tool] route. */
 import type { Metadata } from "next";
-import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
+import { ToolPageView, toolMetadata } from "@/features/catalogs/components/tool-page";
 
 export const dynamic = "force-dynamic";
 

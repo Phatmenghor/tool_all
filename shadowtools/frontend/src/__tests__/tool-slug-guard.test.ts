@@ -22,7 +22,7 @@ vi.mock("@/i18n/server", () => ({
   getT: async () => ({ t: (k: string) => k, locale: "en" }),
 }));
 
-import { ToolPageView, toolMetadata } from "@/components/site/tool-page";
+import { ToolPageView, toolMetadata } from "@/features/catalogs/components/tool-page";
 
 describe("tool-page slug guard", () => {
   const fetchSpy = vi.fn();

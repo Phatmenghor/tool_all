@@ -33,7 +33,11 @@
     "cannotUndo": "This action cannot be undone.",
     "enter": "Enter {{label}}",
     "enterPassword": "Enter password",
-    "selectOption": "Select an option"
+    "selectOption": "Select an option",
+    "loadingImage": "Loading image...",
+    "user": "User",
+    "back": "Back",
+    "total": "Total"
   },
   "nav": {
     "saveTool": "Save tool",
@@ -80,7 +84,8 @@
     "fastSecure": "Fast & Secure",
     "freeToStart": "100% Free",
     "worksEverywhere": "Works Everywhere",
-    "browse": "Browse all tools"
+    "browse": "Browse all tools",
+    "imageAlt": "ShadowTools 3D floating tool icons"
   },
   "home": {
     "popular": "Popular tools",
@@ -110,7 +115,8 @@
     "favorites": "Saved tools",
     "tabInfo": "Information",
     "tabFavorites": "Favorites",
-    "tabHistory": "History"
+    "tabHistory": "History",
+    "navLabel": "Account"
   },
   "favorites": {
     "title": "Favorite tools",
@@ -593,7 +599,18 @@
   "table": {
     "rowsPerPage": "Rows per page",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
-    "page": "Page {{page}} of {{pages}}"
+    "page": "Page {{page}} of {{pages}}",
+    "viewDetails": "View details",
+    "details": "Details",
+    "detailsOf": "{{title}} details",
+    "actions": "Actions",
+    "scrollLeft": "Scroll table left",
+    "scrollRight": "Scroll table right",
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "information": "Information",
+    "audit": "Audit"
   },
   "admin": {
     "toolPreview": {
@@ -1030,7 +1047,8 @@
       "createdBy": "Created by",
       "updatedAt": "Updated at",
       "updatedBy": "Updated by",
-      "lastSignIn": "Last sign-in"
+      "lastSignIn": "Last sign-in",
+      "allRoles": "All roles"
     },
     "feedback": {
       "title": "Tool feedback",
@@ -2382,7 +2400,9 @@
     "catalog": "catalog",
     "setting": "setting",
     "faq": "FAQ",
-    "section": "section"
+    "section": "section",
+    "userTitle": "User",
+    "toolTitle": "Tool"
   },
   "validation": {
     "emailRequired": "Email is required",
@@ -2473,5 +2493,36 @@
       "paidHeading": "Paid plans",
       "paid": "Online payments are not enabled yet. Any paid access is arranged directly with us."
     }
+  },
+  "crud": {
+    "deleted": "{{entity}} \"{{name}}\" deleted successfully",
+    "deleteFailed": "Failed to delete {{entity}}"
+  },
+  "meta": {
+    "homeTitle": "{{site}} — All-in-One Online Tools",
+    "homeDescription": "Fast, private online PDF and productivity tools. Merge, split, compress, convert and edit documents online.",
+    "siteTitle": "{{site}} - Free online PDF tools",
+    "siteDescription": "Merge, split, compress, convert and protect PDFs online. Fast, private and free to start.",
+    "toolsTitle": "All online tools",
+    "toolsDescription": "Every ShadowTools tool you can use right now. Search by name or pick a catalog.",
+    "catalogsTitle": "Tool catalogs",
+    "catalogsDescription": "Browse every ShadowTools PDF catalog and open the tools inside.",
+    "favoritesDescription": "Quickly access your saved ShadowTools tools in one place.",
+    "forbiddenTitle": "Access Denied",
+    "maintenanceTitle": "Scheduled Maintenance",
+    "forgotTitle": "Forgot password"
+  },
+  "loading": {
+    "home": "Loading home page",
+    "tools": "Loading tools",
+    "catalogTools": "Loading catalog tools",
+    "catalogs": "Loading catalogs"
+  },
+  "globalError": {
+    "badge": "500 · Server Error",
+    "title": "Oops, something went wrong",
+    "text": "We hit an unexpected problem loading the application. Please try reloading the page.",
+    "reference": "Reference ID: {{id}}",
+    "tryAgain": "Try again"
   }
 }

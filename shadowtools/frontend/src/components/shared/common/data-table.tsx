@@ -128,13 +128,18 @@ export function DataTableWithPagination<T = unknown>({
     onViewKeyChange && !onView ? (
       <ActionButton
         icon={<Eye className="h-4 w-4" />}
-        tooltip="View details"
+        tooltip={t("table.viewDetails")}
         onClick={() => onViewKeyChange(String(getRowKey(item, index)))}
       />
     ) : onView ? (
-      <ActionButton icon={<Eye className="h-4 w-4" />} tooltip="View details" onClick={() => onView(item)} />
+      <ActionButton icon={<Eye className="h-4 w-4" />} tooltip={t("table.viewDetails")} onClick={() => onView(item)} />
     ) : (
-      <RowDetail data={item} hide={detailHide} auditKeys={detailAudit} title={tableTitle ? `${tableTitle} details` : "Details"} />
+      <RowDetail
+        data={item}
+        hide={detailHide}
+        auditKeys={detailAudit}
+        title={tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details")}
+      />
     );
 
   // Every action cell starts with the eye (view details); tables without actions get an Actions column.
@@ -170,8 +175,8 @@ export function DataTableWithPagination<T = unknown>({
           : c,
       );
     }
-    return [...withIndex, { key: "actions", label: "Actions", render: (item: T, index: number) => eye(item, index) }];
-  }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize]);
+    return [...withIndex, { key: "actions", label: t("table.actions"), render: (item: T, index: number) => eye(item, index) }];
+  }, [baseColumns, viewable, tableTitle, onView, detailHide, detailAudit, currentPage, pageSize, t]);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
@@ -326,7 +331,7 @@ export function DataTableWithPagination<T = unknown>({
                     className="h-7 w-7 rounded-lg"
                     disabled={!canScrollLeft}
                     onClick={() => scrollByAmount(-240)}
-                    aria-label="Scroll table left"
+                    aria-label={t("table.scrollLeft")}
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </AppButton>
@@ -337,7 +342,7 @@ export function DataTableWithPagination<T = unknown>({
                     className="h-7 w-7 rounded-lg"
                     disabled={!canScrollRight}
                     onClick={() => scrollByAmount(240)}
-                    aria-label="Scroll table right"
+                    aria-label={t("table.scrollRight")}
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </AppButton>
@@ -432,7 +437,7 @@ export function DataTableWithPagination<T = unknown>({
                 onClick={() => goToPage(currentPage - 1)}
               >
                 <ChevronLeft className={classes.icon} />
-                <span className="ml-1 hidden sm:inline">Previous</span>
+                <span className="ml-1 hidden sm:inline">{t("common.previous")}</span>
               </AppButton>
 
               {getPaginationItems().map((item, idx) =>
@@ -460,7 +465,7 @@ export function DataTableWithPagination<T = unknown>({
                 disabled={currentPage >= totalPages}
                 onClick={() => goToPage(currentPage + 1)}
               >
-                <span className="mr-1 hidden sm:inline">Next</span>
+                <span className="mr-1 hidden sm:inline">{t("common.next")}</span>
                 <ChevronRight className={classes.icon} />
               </AppButton>
             </div>
@@ -476,7 +481,7 @@ export function DataTableWithPagination<T = unknown>({
               data={tableData[i]}
               hide={detailHide}
               auditKeys={detailAudit}
-              title={tableTitle ? `${tableTitle} details` : "Details"}
+              title={tableTitle ? t("table.detailsOf", { title: tableTitle }) : t("table.details")}
               onClose={() => onViewKeyChange(null)}
               onEdit={onEditRow ? () => onEditRow(tableData[i]) : undefined}
               extra={detailExtra?.(tableData[i])}

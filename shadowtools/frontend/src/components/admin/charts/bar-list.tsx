@@ -1,5 +1,6 @@
 /* Ranked horizontal bars (label, bar, value). Hover shows the exact value; long labels truncate with a title. */
 import { ReactNode } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface BarListItem {
   key: string;
@@ -11,8 +12,9 @@ export interface BarListItem {
   href?: string;
 }
 
-export function BarList({ items, emptyText = "No data yet", max: forcedMax }: { items: BarListItem[]; emptyText?: string; max?: number }) {
-  if (!items.length) return <p className="py-8 text-center text-sm text-muted-foreground">{emptyText}</p>;
+export function BarList({ items, emptyText, max: forcedMax }: { items: BarListItem[]; emptyText?: string; max?: number }) {
+  const { t } = useOptionalI18n();
+  if (!items.length) return <p className="py-8 text-center text-sm text-muted-foreground">{emptyText ?? t("admin.usage.stats.noData")}</p>;
   const max = Math.max(1, forcedMax ?? Math.max(...items.map((i) => i.value)));
   return (
     <ul className="space-y-2.5">

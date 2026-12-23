@@ -143,7 +143,7 @@ export function ToolUsageScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
         breadcrumbs={[
-          { label: "Dashboard", href: ROUTES.DASHBOARD.INDEX },
+          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
           { label: t("admin.usage.breadcrumb"), href: "" },
         ]}
         title={t("admin.usage.title")}

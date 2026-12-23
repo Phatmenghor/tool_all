@@ -164,7 +164,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   <ActionButton
                     size="icon"
                     icon={<ArrowLeft className="h-4 w-4" />}
-                    tooltip="Back"
+                    tooltip={t("common.back")}
                     onClick={() => router.back()}
                     variant="ghost"
                   />

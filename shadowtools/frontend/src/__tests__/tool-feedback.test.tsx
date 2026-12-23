@@ -9,7 +9,7 @@ vi.mock("@/utils/axios", () => ({
   axiosClientWithAuth: { get: (...a: unknown[]) => authGet(...a), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
 
-import { ToolFeedbackSection } from "@/components/site/tool-feedback-section";
+import { ToolFeedbackSection } from "@/features/feedback/components/tool-feedback-section";
 import { FeedbackReviewModal } from "@/components/admin/feedback-review-modal";
 import { FeedbackHistory } from "@/components/admin/feedback-history";
 import { feedbackTableColumns } from "@/components/tables/feedback-table";

@@ -8,6 +8,7 @@ import { Pencil } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
 import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, type AppModalSize } from "@/components/custom/app-modal";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 export interface DetailModalProps {
   isOpen: boolean;
@@ -100,6 +101,7 @@ const isLongText = (v: unknown) => typeof v === "string" && (v.length > 80 || v.
 
 /** One label / value row. Empty values render a muted "Not set". `wide` (or a long string) = full width, stacked. */
 export function DetailItem({ label, value, className, wide }: { label: string; value?: ReactNode; className?: string; wide?: boolean }) {
+  const { t } = useOptionalI18n();
   const empty = value === null || value === undefined || value === "";
   const full = wide ?? isLongText(value);
   return (
@@ -113,7 +115,7 @@ export function DetailItem({ label, value, className, wide }: { label: string; v
     >
       <dt className="text-muted-foreground">{label}</dt>
       <dd className={cn("min-w-0 break-words", empty ? "text-muted-foreground" : full ? "" : "font-medium")}>
-        {empty ? "Not set" : value}
+        {empty ? t("admin.common.notSet") : value}
       </dd>
     </div>
   );
@@ -121,8 +123,9 @@ export function DetailItem({ label, value, className, wide }: { label: string; v
 
 /** The one Audit block every detail modal uses: Created at/by, Updated at/by (+ Last sign-in when given), same lines as the other sections. */
 export function AuditSection({ items, className }: { items: { label: string; value?: ReactNode }[]; className?: string }) {
+  const { t } = useOptionalI18n();
   return (
-    <DetailSection title="Audit" columns={2} className={className}>
+    <DetailSection title={t("table.audit")} columns={2} className={className}>
       {items.map((i) => (
         <DetailItem key={i.label} label={i.label} value={i.value} wide={false} />
       ))}
