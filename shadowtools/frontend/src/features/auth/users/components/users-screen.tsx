@@ -4,7 +4,7 @@
 import { useMemo } from "react";
 import { Plus } from "lucide-react";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { STATUS_FILTER } from "@/constants/filters";
+import { getStatusFilter } from "@/constants/filters";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRoles } from "@/features/auth/users/hooks/use-roles";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
@@ -64,7 +64,7 @@ export function UsersScreen() {
       ),
     remove: (id) => dispatch(deleteUserService(id)).unwrap(),
     itemLabel: (u) => u.fullName,
-    entityName: "User",
+    entityName: t("entities.userTitle"),
   });
 
   const viewing = page.ui.action === "view" ? (content.find((u) => u.id === page.ui.id) ?? null) : null;
@@ -112,7 +112,7 @@ export function UsersScreen() {
               />
               <CustomSelect
                 label={t("admin.common.status")}
-                options={STATUS_FILTER}
+                options={getStatusFilter(t)}
                 value={filters.status}
                 onValueChange={(v) => dispatch(setFilters({ status: v }))}
               />

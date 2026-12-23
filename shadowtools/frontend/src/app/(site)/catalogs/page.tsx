@@ -4,13 +4,15 @@ import { CatalogGrid } from "@/components/site/catalog-grid";
 import { getT } from "@/i18n/server";
 import { catalogServerService } from "@/features/catalogs/catalogs.service";
 
+/** Render on every request (data is not cached). */
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  title: "Tool catalogs",
-  description: "Browse every ShadowTools PDF catalog and open the tools inside.",
-  alternates: { canonical: "/catalogs" },
-};
+/** Translated title and description for the catalogs page. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getT();
+  return { title: t("meta.catalogsTitle"), description: t("meta.catalogsDescription"), alternates: { canonical: "/catalogs" } };
+}
 
+/** Route component: catalogs page. */
 export default async function CatalogsPage() {
   const [{ t }, catalogs] = await Promise.all([getT(), catalogServerService.getCatalogs(0)]);
   return (

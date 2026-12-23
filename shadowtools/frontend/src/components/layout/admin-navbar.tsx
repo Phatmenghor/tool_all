@@ -1,4 +1,4 @@
-/* AdminNavbar: admin dashboard top navbar with breadcrumbs, theme toggle, and profile dropdown (English-only). */
+/* AdminNavbar: admin dashboard top bar with breadcrumbs, theme toggle and profile menu. */
 "use client";
 
 import { ChevronRight, Menu } from "lucide-react";
@@ -7,16 +7,19 @@ import { useRouter } from "@/hooks/use-router";
 import { AppButton, AppLinkButton } from "@/components/custom";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { AdminProfile } from "@/components/profile/admin-profile";
-import { getAdminBreadcrumbs } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { ADMIN_LABEL_KEYS, getAdminBreadcrumbs } from "@/constants/app-routes/routes";
 
 interface AdminNavbarProps {
   onMenuClick?: () => void;
 }
 
+/** Sticky admin top bar (menu button, translated breadcrumbs, theme toggle, profile). */
 export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
+  const { t } = useOptionalI18n();
   const pathname = usePathname();
   const router = useRouter();
-  const breadcrumbs = getAdminBreadcrumbs(pathname);
+  const breadcrumbs = getAdminBreadcrumbs(pathname).map((c) => ({ ...c, label: t(ADMIN_LABEL_KEYS[c.label] ?? c.label) }));
 
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:gap-3 sm:px-6">
@@ -26,7 +29,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
           size="icon"
           onClick={onMenuClick}
           className="h-8 w-8 shrink-0 rounded-lg hover:bg-primary/10 hover:text-primary md:hidden"
-          aria-label="Toggle menu"
+          aria-label={t("adminNav.toggleMenu")}
         >
           <Menu className="h-4 w-4" />
         </AppButton>
@@ -35,7 +38,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
           <span className="truncate text-sm font-semibold text-foreground sm:hidden">{breadcrumbs[breadcrumbs.length - 1]?.label}</span>
         )}
 
-        <nav aria-label="Breadcrumb" className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
+        <nav aria-label={t("adminNav.breadcrumb")} className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (

@@ -6,7 +6,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { FieldShell, SelectInput, SummaryCard, TextArea } from "@/components/admin/entity-fields";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
-import { FEEDBACK_STATUS_OPTIONS } from "@/constants/filters";
+import { getFeedbackStatusOptions } from "@/constants/filters";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { FeedbackResponseModel, FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
 import { getErrorMessage } from "@/lib/errors";
@@ -17,6 +17,7 @@ type Props = {
   onSave: (status: FeedbackStatus, adminNote: string) => Promise<void>;
 };
 
+/** Dialog to set the status and internal note of a feedback message. */
 export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const [status, setStatus] = useState<FeedbackStatus>("PENDING");
@@ -52,7 +53,7 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
       isOpen={!!f}
       onClose={onClose}
       isCreate={false}
-      entityName="feedback"
+      entityName={t("entities.feedback")}
       title={t("admin.feedback.review")}
       description={f ? `${f.toolName} · ${dateTimeFormat(f.createdAt)}` : undefined}
       submitLabel={t("admin.feedback.saveReview")}
@@ -85,7 +86,7 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
             required
             value={status}
             onChange={(v) => setStatus(v as FeedbackStatus)}
-            options={FEEDBACK_STATUS_OPTIONS}
+            options={getFeedbackStatusOptions(t)}
             disabled={busy}
           />
           <TextArea

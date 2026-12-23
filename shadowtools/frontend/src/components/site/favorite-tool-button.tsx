@@ -16,6 +16,7 @@ import type { RootState } from "@/redux/store";
 import type { ToolSummary } from "@/features/catalogs";
 import { getToken } from "@/utils/local-storage/token";
 
+/** Props of FavoriteToolButton. */
 export interface FavoriteToolButtonProps {
   tool?: ToolSummary;
   toolId?: string;
@@ -27,11 +28,11 @@ export interface FavoriteToolButtonProps {
 const EMPTY_FAVORITES: ToolSummary[] = [];
 const noopSubscribe = () => () => {};
 
-function buildFallbackSummary(id: string): ToolSummary {
+function buildFallbackSummary(id: string, savedToolName: string): ToolSummary {
   return {
     id,
     code: id,
-    name: "Saved tool",
+    name: savedToolName,
     slug: id,
     catalogSlug: "tools",
     catalogName: "Tools",
@@ -40,6 +41,7 @@ function buildFallbackSummary(id: string): ToolSummary {
   };
 }
 
+/** Heart button that saves or removes a tool from the favorites. */
 export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = false, className }: FavoriteToolButtonProps) {
   const reduxCtx = useContext(ReactReduxContext);
   const store = reduxCtx?.store;
@@ -69,7 +71,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
     if (!store) return;
 
     const latestFavorites = (store.getState() as RootState).account?.favorites ?? EMPTY_FAVORITES;
-    const summary = tool ?? buildFallbackSummary(targetId);
+    const summary = tool ?? buildFallbackSummary(targetId, t("site.savedTool"));
 
     const { nextSaved } = toggleFavoriteOptimistic({
       dispatch: store.dispatch,

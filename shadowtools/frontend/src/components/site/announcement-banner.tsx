@@ -1,13 +1,16 @@
 /** Announcement banner component (site area). */
 import { Megaphone } from "lucide-react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Site-wide announcement strip (renders nothing when empty). */
 export function AnnouncementBanner({ message }: { message?: string | null }) {
+  const { t } = useOptionalI18n();
   const text = message?.trim();
   if (!text) return null;
   return (
     <div
       role="region"
-      aria-label="Site announcement"
+      aria-label={t("site.announcement")}
       className="border-b bg-primary/10 px-4 py-2 text-center text-xs font-medium text-foreground"
     >
       <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">

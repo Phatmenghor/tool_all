@@ -8,8 +8,11 @@ import type { FeedbackStatus } from "@/features/feedback/store/models/response/f
 /** Status text in its condition colour. */
 export function FeedbackStatusBadge({ status, className }: { status: FeedbackStatus; className?: string }) {
   const { t } = useOptionalI18n();
-  const m = FEEDBACK_STATUS_META[status];
-  return <span className={cn("text-sm font-medium", m.className, className)}>{t(`admin.feedback.status.${status}`)}</span>;
+  return (
+    <span className={cn("text-sm font-medium", FEEDBACK_STATUS_META[status].className, className)}>
+      {t(`admin.feedback.status.${status}`)}
+    </span>
+  );
 }
 
 /** Five-star rating, or a muted "No rating". */

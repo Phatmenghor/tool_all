@@ -9,7 +9,7 @@ import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { catalogsTableColumns } from "@/components/tables";
-import { CATALOG_STATUS_FILTER } from "@/constants/filters";
+import { getCatalogStatusFilter } from "@/constants/filters";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
@@ -52,7 +52,7 @@ export function CatalogsScreen() {
         customSelect={
           <CustomSelect
             label={t("admin.common.status")}
-            options={CATALOG_STATUS_FILTER}
+            options={getCatalogStatusFilter(t)}
             value={list.filters.status}
             onValueChange={(v) => list.setFilter("status", v)}
           />

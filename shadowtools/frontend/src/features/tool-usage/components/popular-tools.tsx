@@ -14,6 +14,7 @@ import { fetchPopularTools, fetchTrendingTools } from "@/features/tool-usage/sto
 import type { PopularToolItem } from "@/features/tool-usage/store/models/response/tool-usage-response";
 import { searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
 
+/** Props of PopularTools. */
 export interface PopularToolsProps {
   variant?: "popular" | "trending";
   /** Tools the page already loaded: used to localize names and descriptions. */
@@ -41,6 +42,7 @@ const synth = (p: PopularToolItem): ToolSummary => ({
   usable: true,
 });
 
+/** Most used tools, from real usage with a fallback list. */
 export function PopularTools({
   variant = "popular",
   tools = [],
@@ -118,6 +120,7 @@ export function PopularTools({
   );
 }
 
+/** Fastest growing tools (hidden until there is data). */
 export function TrendingTools(props: Omit<PopularToolsProps, "variant">) {
   return <PopularTools {...props} variant="trending" />;
 }

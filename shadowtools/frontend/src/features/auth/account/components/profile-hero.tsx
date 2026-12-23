@@ -11,7 +11,7 @@ import { AppFileInput } from "@/components/custom/app-file-input";
 import { AppIconButton } from "@/components/custom/app-icon-button";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { ProfileAvatar } from "@/components/profile/profile-parts";
-import { useProfileImages } from "@/components/profile/use-profile-images";
+import { useProfileImages } from "@/features/auth/account/hooks/use-profile-images";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,7 @@ function coverFallback(seed: string) {
   return { background: `linear-gradient(120deg, hsl(${h} 80% 55%), hsl(${(h + 60) % 360} 80% 50%) 55%, hsl(${(h + 130) % 360} 75% 45%))` };
 }
 
+/** Cover photo, avatar and name header of a profile. */
 export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bottom" | "all"; className?: string }) {
   const { t } = useOptionalI18n();
   const { currentUser } = useAuthState();

@@ -27,6 +27,7 @@ import {
 } from "@/features/auth/store/models/schema/auth-schema";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getErrorMessage } from "@/lib/errors";
+import { toIntlLocale, type Locale } from "@/i18n";
 
 function Card({ title, hint, action, children }: { title: string; hint?: string; action?: ReactNode; children: ReactNode }) {
   return (
@@ -43,28 +44,31 @@ function Card({ title, hint, action, children }: { title: string; hint?: string;
   );
 }
 
-function EditButton({ onClick, label = "Edit" }: { onClick: () => void; label?: string }) {
+function EditButton({ onClick, label }: { onClick: () => void; label?: string }) {
+  const { t } = useOptionalI18n();
   return (
     <AppButton type="button" variant="outline" size="sm" className="shrink-0 gap-1.5 rounded-full" onClick={onClick}>
       <Pencil className="h-3.5 w-3.5" />
-      {label}
+      {label ?? t("profile.form.edit")}
     </AppButton>
   );
 }
 
 function Row({ label, value }: { label: string; value?: ReactNode }) {
+  const { t } = useOptionalI18n();
   const empty = value === null || value === undefined || value === "";
   return (
     <div className="grid gap-0.5 border-b border-border/60 py-3 text-sm last:border-0 sm:grid-cols-[9rem_1fr] sm:gap-4">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className={empty ? "text-muted-foreground" : "min-w-0 break-words font-medium"}>{empty ? "Not set" : value}</dd>
+      <dd className={empty ? "text-muted-foreground" : "min-w-0 break-words font-medium"}>{empty ? t("admin.common.notSet") : value}</dd>
     </div>
   );
 }
 
-const fmtDate = (v?: string | null) =>
-  v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null;
+const fmtDate = (v: string | null | undefined, locale: Locale) =>
+  v ? new Date(v + "T00:00:00").toLocaleDateString(toIntlLocale(locale), { day: "numeric", month: "long", year: "numeric" }) : null;
 
+/** Summary of sign-in method, email, Google and password status. */
 export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<typeof useAuthState>["currentUser"]> }) {
   const r = useSignInRows(user);
   return (
@@ -98,11 +102,12 @@ export function SignInSecuritySummary({ user }: { user: NonNullable<ReturnType<t
   );
 }
 
+/** Profile information and password cards (view and edit modes). */
 export function ProfileForms() {
   const { currentUser, dispatch } = useAuthState();
   const [editInfo, setEditInfo] = useState(false);
   const [editPassword, setEditPassword] = useState(false);
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   // Google-only accounts have no password yet: they set a first one without a "current password"
   const hasPassword = currentUser?.hasPassword !== false;
 
@@ -150,10 +155,10 @@ export function ProfileForms() {
           birthDate: d.birthDate || undefined,
         }),
       ).unwrap();
-      showToast.success("Profile updated");
+      showToast.success(t("profile.form.updated"));
       setEditInfo(false);
     } catch (e) {
-      showToast.error(getErrorMessage(e, "Could not update profile"));
+      showToast.error(getErrorMessage(e, t("profile.form.updateFailed")));
     }
   };
 
@@ -164,17 +169,18 @@ export function ProfileForms() {
           hasPassword ? { currentPassword: d.currentPassword, newPassword: d.newPassword } : { newPassword: d.newPassword },
         ),
       ).unwrap();
-      showToast.success(hasPassword ? "Password changed" : t("auth.passwordSet"));
+      showToast.success(hasPassword ? t("profile.form.passwordChanged") : t("auth.passwordSet"));
       if (!hasPassword) await dispatch(getProfileService());
       passwordForm.reset();
       setEditPassword(false);
     } catch (e) {
-      showToast.error(getErrorMessage(e, "Could not change password"));
+      showToast.error(getErrorMessage(e, t("profile.form.changeFailed")));
     }
   };
 
   if (!currentUser) return null;
-  const descErr = profileForm.formState.errors.description?.message;
+  const descErrKey = profileForm.formState.errors.description?.message;
+  const descErr = descErrKey ? t(descErrKey) : undefined;
   const dirty = profileForm.formState.isDirty;
   const submitOnCtrlEnter = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) profileForm.handleSubmit(saveProfile)();
@@ -184,8 +190,8 @@ export function ProfileForms() {
     <div className="grid items-start gap-6 md:grid-cols-2">
       {/* ───── Information ───── */}
       <Card
-        title="Information"
-        hint={editInfo ? "Press Enter to save. Your email is your unique account ID and cannot be changed." : undefined}
+        title={t("profile.form.information")}
+        hint={editInfo ? t("profile.form.editHint") : undefined}
         action={!editInfo ? <EditButton onClick={() => setEditInfo(true)} /> : undefined}
       >
         {editInfo ? (
@@ -193,43 +199,43 @@ export function ProfileForms() {
             <TextField
               control={profileForm.control}
               name="fullName"
-              label="Name"
-              placeholder="Enter your name"
+              label={t("profile.form.name")}
+              placeholder={t("profile.form.namePh")}
               required
               error={getFieldError(profileForm.formState.errors.fullName)}
             />
             <div className="space-y-1.5">
-              <AppLabel>Email</AppLabel>
+              <AppLabel>{t("profile.form.email")}</AppLabel>
               <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-sm">{currentUser.email}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <TextField
                 control={profileForm.control}
                 name="jobTitle"
-                label="Job title"
-                placeholder="Enter job title"
+                label={t("profile.form.jobTitle")}
+                placeholder={t("profile.form.jobTitlePh")}
                 error={getFieldError(profileForm.formState.errors.jobTitle)}
               />
               <TextField
                 control={profileForm.control}
                 name="location"
-                label="Location"
-                placeholder="Enter location"
+                label={t("profile.form.location")}
+                placeholder={t("profile.form.locationPh")}
                 error={getFieldError(profileForm.formState.errors.location)}
               />
               <TextField
                 control={profileForm.control}
                 name="phoneNumber"
-                label="Phone"
+                label={t("profile.form.phone")}
                 type="tel"
-                placeholder="Enter phone number"
+                placeholder={t("profile.form.phonePh")}
                 error={getFieldError(profileForm.formState.errors.phoneNumber)}
               />
               <DateField
                 control={profileForm.control}
                 name="birthDate"
-                label="Birthday"
-                placeholder="Enter birthday"
+                label={t("profile.form.birthday")}
+                placeholder={t("profile.form.birthdayPh")}
                 max={new Date().toISOString().slice(0, 10)}
                 error={getFieldError(profileForm.formState.errors.birthDate)}
               />
@@ -237,18 +243,18 @@ export function ProfileForms() {
             <TextField
               control={profileForm.control}
               name="website"
-              label="Website"
+              label={t("profile.form.website")}
               type="url"
-              placeholder="Enter website (https://…)"
+              placeholder={t("profile.form.websitePh")}
               error={getFieldError(profileForm.formState.errors.website)}
             />
             <div className="space-y-1.5">
-              <AppLabel htmlFor="description">Description</AppLabel>
+              <AppLabel htmlFor="description">{t("profile.form.description")}</AppLabel>
               <AppTextarea
                 id="description"
                 rows={4}
                 maxLength={500}
-                placeholder="Enter description (Ctrl/Cmd + Enter to save)"
+                placeholder={t("profile.form.descriptionPh")}
                 className="rounded-xl"
                 onKeyDown={submitOnCtrlEnter}
                 {...profileForm.register("description")}
@@ -260,23 +266,23 @@ export function ProfileForms() {
             </div>
             <div className="flex justify-end gap-2">
               <AppButton type="button" variant="secondary" onClick={() => setEditInfo(false)} disabled={profileForm.formState.isSubmitting}>
-                Cancel
+                {t("common.cancel")}
               </AppButton>
               <AppButton type="submit" loading={profileForm.formState.isSubmitting} disabled={!dirty}>
-                Save
+                {t("profile.form.save")}
               </AppButton>
             </div>
           </form>
         ) : (
           <dl>
-            <Row label="Name" value={currentUser.fullName} />
-            <Row label="Email" value={currentUser.email} />
-            <Row label="Job title" value={currentUser.jobTitle} />
-            <Row label="Location" value={currentUser.location} />
-            <Row label="Phone" value={currentUser.phoneNumber} />
-            <Row label="Birthday" value={fmtDate(currentUser.birthDate)} />
+            <Row label={t("profile.form.name")} value={currentUser.fullName} />
+            <Row label={t("profile.form.email")} value={currentUser.email} />
+            <Row label={t("profile.form.jobTitle")} value={currentUser.jobTitle} />
+            <Row label={t("profile.form.location")} value={currentUser.location} />
+            <Row label={t("profile.form.phone")} value={currentUser.phoneNumber} />
+            <Row label={t("profile.form.birthday")} value={fmtDate(currentUser.birthDate, locale)} />
             <Row
-              label="Website"
+              label={t("profile.form.website")}
               value={
                 currentUser.website ? (
                   <a href={currentUser.website} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
@@ -286,12 +292,12 @@ export function ProfileForms() {
               }
             />
             <Row
-              label="Description"
+              label={t("profile.form.description")}
               value={currentUser.description ? <span className="whitespace-pre-line">{currentUser.description}</span> : null}
             />
-            <Row label="Role" value={currentUser.roleName ?? currentUser.role} />
-            <Row label="Member since" value={currentUser.createdAt ? dateTimeFormat(currentUser.createdAt) : null} />
-            <Row label="Last sign-in" value={currentUser.lastLoginAt ? dateTimeFormat(currentUser.lastLoginAt) : null} />
+            <Row label={t("profile.form.role")} value={currentUser.roleName ?? currentUser.role} />
+            <Row label={t("profile.form.memberSince")} value={currentUser.createdAt ? dateTimeFormat(currentUser.createdAt) : null} />
+            <Row label={t("profile.form.lastSignIn")} value={currentUser.lastLoginAt ? dateTimeFormat(currentUser.lastLoginAt) : null} />
           </dl>
         )}
       </Card>
@@ -305,11 +311,11 @@ export function ProfileForms() {
 
       {/* ───── Password ───── */}
       <Card
-        title={hasPassword ? "Password" : t("auth.setPassword")}
-        hint={editPassword ? "Press Enter to save." : hasPassword ? undefined : t("auth.setPasswordHint")}
+        title={hasPassword ? t("profile.form.password") : t("auth.setPassword")}
+        hint={editPassword ? t("profile.form.passwordHint") : hasPassword ? undefined : t("auth.setPasswordHint")}
         action={
           !editPassword ? (
-            <EditButton onClick={() => setEditPassword(true)} label={hasPassword ? "Change" : t("auth.setPassword")} />
+            <EditButton onClick={() => setEditPassword(true)} label={hasPassword ? t("profile.form.change") : t("auth.setPassword")} />
           ) : undefined
         }
       >
@@ -319,8 +325,8 @@ export function ProfileForms() {
               <PasswordField
                 control={passwordForm.control}
                 name="currentPassword"
-                label="Current password"
-                placeholder="Enter your current password"
+                label={t("profile.form.currentPassword")}
+                placeholder={t("profile.form.currentPasswordPh")}
                 required
                 error={getFieldError(passwordForm.formState.errors.currentPassword)}
               />
@@ -328,16 +334,16 @@ export function ProfileForms() {
             <PasswordField
               control={passwordForm.control}
               name="newPassword"
-              label="New password"
-              placeholder="Enter your new password"
+              label={t("profile.form.newPassword")}
+              placeholder={t("profile.form.newPasswordPh")}
               required
               error={getFieldError(passwordForm.formState.errors.newPassword)}
             />
             <PasswordField
               control={passwordForm.control}
               name="confirmPassword"
-              label="Confirm new password"
-              placeholder="Confirm your new password"
+              label={t("profile.form.confirmPassword")}
+              placeholder={t("profile.form.confirmPasswordPh")}
               required
               error={getFieldError(passwordForm.formState.errors.confirmPassword)}
             />
@@ -351,19 +357,19 @@ export function ProfileForms() {
                 }}
                 disabled={passwordForm.formState.isSubmitting}
               >
-                Cancel
+                {t("common.cancel")}
               </AppButton>
               <AppButton type="submit" loading={passwordForm.formState.isSubmitting} disabled={!passwordForm.formState.isDirty}>
-                {hasPassword ? "Change password" : t("auth.setPassword")}
+                {hasPassword ? t("profile.form.changePassword") : t("auth.setPassword")}
               </AppButton>
             </div>
           </form>
         ) : (
           <dl>
-            <Row label="Password" value={hasPassword ? <span className="tracking-widest">••••••••</span> : null} />
+            <Row label={t("profile.form.password")} value={hasPassword ? <span className="tracking-widest">••••••••</span> : null} />
             {currentUser?.googleLinked && (
               <Row
-                label="Google"
+                label={t("profile.form.google")}
                 value={
                   <span data-testid="google-connected" className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
                     {t("auth.googleConnected")}

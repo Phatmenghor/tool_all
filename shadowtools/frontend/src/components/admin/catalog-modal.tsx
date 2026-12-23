@@ -19,6 +19,7 @@ type Props = {
   onSave: (id: string | null, payload: Record<string, unknown>) => Promise<void>;
 };
 
+/** Create / edit dialog for a tool catalog. */
 export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
   const { t } = useOptionalI18n();
   const isCreate = !catalog;
@@ -74,7 +75,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
       isOpen={open}
       onClose={onClose}
       isCreate={isCreate}
-      entityName="catalog"
+      entityName={t("entities.catalog")}
       isSubmitting={busy}
       isDirty={JSON.stringify(form) !== initial}
       error={error}

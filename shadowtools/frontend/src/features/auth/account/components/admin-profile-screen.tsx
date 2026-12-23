@@ -1,8 +1,8 @@
 /* Admin profile page (admin console only). Customers have their own profile on the public site. */
 "use client";
 
-import { ProfileForms } from "@/components/profile/profile-forms";
-import { ProfileHero } from "@/components/profile/profile-hero";
+import { ProfileForms } from "@/features/auth/account/components/profile-forms";
+import { ProfileHero } from "@/features/auth/account/components/profile-hero";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 
 /** The admin profile screen (rendered by its route). */

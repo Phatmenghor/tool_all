@@ -9,7 +9,7 @@ import { AppButton, AppCard, AppLink, AppSkeleton } from "@/components/custom";
 import { AppStatusPage } from "@/components/custom/app-status-page";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
-import { ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
+import { ToolContentPayload, ToolDetailsSection } from "@/features/catalogs/components/tool-details-section";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { I18nPreviewScope, useOptionalI18n } from "@/context/i18n-provider";

@@ -15,6 +15,7 @@ import {
   type OverlayOp,
   type WatermarkFont,
 } from "@/tools/pdf/watermark-styles";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface Props {
   files: File[];
@@ -81,6 +82,7 @@ function boxOf(ops: OverlayOp[], pageW: number, pageH: number) {
 
 /** Interactive image watermark studio: 24 PDF-parity styles, drag/resize/rotate handles, 3x3 alignment grid, and multi-image preview. */
 export function ImageWatermarkAssist({ files, values, onChange, disabled }: Props) {
+  const { t } = useOptionalI18n();
   const [activeIdx, setActiveIdx] = useState(0);
   const idx = activeIdx < files.length ? activeIdx : 0;
   const file = files[idx];
@@ -261,7 +263,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
                 data-testid="wm-apply-all"
                 className="h-7 px-2.5 text-xs"
               >
-                Apply to all
+                {t("toolUi.applyAll")}
               </AppButton>
               <AppButton
                 type="button"
@@ -273,7 +275,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
                 data-testid="wm-only-current"
                 className="h-7 px-2.5 text-xs"
               >
-                Only this image
+                {t("toolUi.onlyThisImage")}
               </AppButton>
             </>
           )}
@@ -294,7 +296,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             size="sm"
             variant="outline"
             disabled={disabled}
-            aria-label="Rotate 15 degrees"
+            aria-label={t("toolUi.rotate15")}
             onClick={() =>
               onChange({
                 ...values,
@@ -317,7 +319,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             data-testid="wm-reset-pos"
             className="h-7 px-2.5 text-xs"
           >
-            Reset
+            {t("toolUi.reset")}
           </AppButton>
         </div>
       </div>
@@ -340,7 +342,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             <AppImage
               local
               src={url}
-              alt="Preview"
+              alt={t("toolUi.preview")}
               draggable={false}
               className="pointer-events-none block w-full"
               onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
@@ -379,13 +381,13 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             >
               <span
                 data-testid="wm-rotate-handle"
-                title="Drag to rotate"
+                title={t("toolUi.dragRotate")}
                 onPointerDown={begin("rotate")}
                 className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-white bg-primary shadow"
               />
               <span
                 data-testid="wm-resize-handle"
-                title="Drag to resize"
+                title={t("toolUi.dragResize")}
                 onPointerDown={begin("size")}
                 className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
               />

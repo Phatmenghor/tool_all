@@ -18,6 +18,7 @@ import { exifOrientation } from "@/tools/client/shared/exif";
 import type { RgbaImage } from "@/tools/client/shared/img-canvas";
 import { AUDIO_TOOL_SLUGS } from "@/lib/audio-tools";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface Props {
   slug: string;
@@ -37,6 +38,7 @@ const TRIM: Record<string, { kind: "video"; end: "end" | "duration" }> = {
 
 const CSV_TOOLS = new Set(["filter-csv-rows", "sort-csv-rows", "deduplicate-csv-rows", "split-csv-file"]);
 
+/** True when a tool has an assist panel. */
 export const hasToolAssist = (slug: string) =>
   slug in TRIM ||
   AUDIO_TOOL_SLUGS.has(slug) ||
@@ -94,6 +96,7 @@ function TrimPlayer({
   onChange: (v: OptionValues) => void;
   disabled?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   const cfg = TRIM[slug];
   const url = useObjectUrl(file);
   const ref = useRef<HTMLVideoElement & HTMLAudioElement>(null);
@@ -153,7 +156,7 @@ function TrimPlayer({
               leftIcon={<Flag className="h-4 w-4" />}
               data-testid="trim-set-start"
             >
-              Start here
+              {t("toolUi.startHere")}
             </AppButton>
             <AppButton
               type="button"
@@ -193,6 +196,7 @@ function TrimAssist({
   onChange: (v: OptionValues) => void;
   disabled?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   const cfg = TRIM[slug];
   const [open, setOpen] = useState(false);
   const start = parseClock(values.start ?? "0:00");
@@ -224,7 +228,7 @@ function TrimAssist({
         open={open}
         onOpenChange={setOpen}
         title={file.name}
-        subtitle="Play to the moment you want, then set the start and end"
+        subtitle={t("toolUi.trimSubtitle")}
         allowFullscreenToggle={false}
         className="sm:h-auto sm:max-w-3xl"
         bodyClassName="p-4"
@@ -246,6 +250,7 @@ function CropAssist({
   onChange: (v: OptionValues) => void;
   disabled?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   const url = useObjectUrl(file);
   const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -333,7 +338,7 @@ function CropAssist({
           <AppImage
             local
             src={url}
-            alt="Picture to crop"
+            alt={t("toolUi.cropAlt")}
             className="block w-full"
             draggable={false}
             onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
@@ -375,6 +380,7 @@ function EditorAssist({
   onChange: (v: OptionValues) => void;
   disabled?: boolean;
 }) {
+  const { t } = useOptionalI18n();
   const [activeIdx, setActiveIdx] = useState(0);
   const idx = activeIdx < files.length ? activeIdx : 0;
   const file = files[idx];
@@ -567,7 +573,7 @@ function EditorAssist({
             data-testid="editor-reset-btn"
             className="h-7 px-2.5 text-xs"
           >
-            Reset edits
+            {t("toolUi.resetEdits")}
           </AppButton>
         </div>
       </div>
@@ -592,7 +598,7 @@ function EditorAssist({
             <AppImage
               local
               src={url}
-              alt="Preview"
+              alt={t("toolUi.preview")}
               draggable={false}
               className="block max-h-64 max-w-full"
               style={css ? { filter: css } : undefined}
@@ -653,6 +659,7 @@ export function parseCsvPreview(text: string, delimiter: string, maxRows = 6): s
   }
   return rows;
 }
+/** Guesses the CSV delimiter from the first lines. */
 export function detectDelimiter(text: string): string {
   const line = text.split(/\r?\n/, 1)[0] ?? "";
   const best = [",", ";", "\t", "|"].map((d) => [d, line.split(d).length] as const).sort((a, b) => b[1] - a[1])[0];
@@ -673,6 +680,7 @@ function CsvAssist({
   disabled?: boolean;
   fieldNames?: string[];
 }) {
+  const { t } = useOptionalI18n();
   const [rows, setRows] = useState<string[][] | null>(null);
   const targets = ["column", "column2", "columns"].filter((n) => fieldNames.includes(n));
   const [target, setTarget] = useState(targets[0] ?? "column");
@@ -694,7 +702,7 @@ function CsvAssist({
     };
   }, [file, delimOpt]);
   if (!rows) return null;
-  if (!rows.length) return <p className="text-xs text-muted-foreground">The file looks empty.</p>;
+  if (!rows.length) return <p className="text-xs text-muted-foreground">{t("toolUi.fileEmpty")}</p>;
   const cols = Math.max(...rows.map((r) => r.length));
   const head = hasHeader ? rows[0] : Array.from({ length: cols }, (_, i) => String.fromCharCode(65 + (i % 26)));
   const body = (hasHeader ? rows.slice(1) : rows).slice(0, 5);
@@ -787,12 +795,13 @@ const CRON_PRESETS: ComboboxOption[] = [
 ];
 
 function CronAssist({ values, onChange, disabled }: { values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+  const { t } = useOptionalI18n();
   const cur = String(values.input ?? "").trim();
   const matched = CRON_PRESETS.some((p) => p.value === cur) ? cur : "";
   return (
     <div className="space-y-1.5" data-testid="cron-assist">
       <label htmlFor="cron-preset-select" className="block text-xs font-medium text-foreground/80">
-        Common preset
+        {t("toolUi.commonPreset")}
       </label>
       <AppCombobox
         id="cron-preset-select"
@@ -801,14 +810,14 @@ function CronAssist({ values, onChange, disabled }: { values: OptionValues; onCh
         options={CRON_PRESETS}
         value={matched}
         onValueChange={(expr) => onChange({ ...values, input: expr })}
-        placeholder="Choose a common preset…"
+        placeholder={t("toolUi.choosePreset")}
         searchPlaceholder="Search schedule presets…"
-        emptyText="No matching preset"
+        emptyText={t("toolUi.noPreset")}
         disabled={disabled}
         leadingIcon={<Clock className="h-4 w-4" aria-hidden="true" />}
         triggerTestId="cron-preset-select"
         searchInputTestId="cron-preset-search"
-        aria-label="Common preset"
+        aria-label={t("toolUi.commonPreset")}
       />
     </div>
   );
@@ -878,12 +887,13 @@ const REGEX_PRESETS: Array<ComboboxOption & { sample: string }> = [
 ];
 
 function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onChange: (v: OptionValues) => void; disabled?: boolean }) {
+  const { t } = useOptionalI18n();
   const cur = String(values.pattern ?? "");
   const matched = REGEX_PRESETS.some((p) => p.value === cur) ? cur : "";
   return (
     <div className="space-y-1.5" data-testid="regex-assist">
       <label htmlFor="regex-preset-select" className="block text-xs font-medium text-foreground/80">
-        Common regex preset
+        {t("toolUi.commonRegexPreset")}
       </label>
       <AppCombobox
         id="regex-preset-select"
@@ -900,19 +910,20 @@ function RegexAssist({ values, onChange, disabled }: { values: OptionValues; onC
             ...(preset && !hasText ? { input: preset.sample } : {}),
           });
         }}
-        placeholder="Choose a common regex preset…"
+        placeholder={t("toolUi.chooseRegexPreset")}
         searchPlaceholder="Search regex presets…"
-        emptyText="No matching preset"
+        emptyText={t("toolUi.noPreset")}
         disabled={disabled}
         leadingIcon={<Regex className="h-4 w-4" aria-hidden="true" />}
         triggerTestId="regex-preset-select"
         searchInputTestId="regex-preset-search"
-        aria-label="Common regex preset"
+        aria-label={t("toolUi.commonRegexPreset")}
       />
     </div>
   );
 }
 
+/** Per-tool helper panel (presets, previews, trim and crop helpers). */
 export function ToolAssist({ slug, files, values, onChange, disabled, fieldNames }: Props) {
   if (slug === "cron-expression-parser") return <CronAssist values={values} onChange={onChange} disabled={disabled} />;
   if (slug === "regex-tester") return <RegexAssist values={values} onChange={onChange} disabled={disabled} />;

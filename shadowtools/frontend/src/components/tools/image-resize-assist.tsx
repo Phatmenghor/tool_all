@@ -8,6 +8,7 @@ import { AppButton } from "@/components/custom";
 import type { OptionValues } from "@/components/tools/options-form";
 import { computeResizeTarget } from "@/tools/client/image/transform";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface Props {
   files: File[];
@@ -36,6 +37,7 @@ const PRESET_SCALES = [25, 50, 75, 100] as const;
 
 /** Interactive drag-to-resize visual preview for resize-image (corner/edge drag handles, presets, and aspect lock). */
 export function ImageResizeAssist({ files, values, onChange, disabled }: Props) {
+  const { t } = useOptionalI18n();
   const [activeIdx, setActiveIdx] = useState(0);
   const idx = activeIdx < files.length ? activeIdx : 0;
   const file = files[idx];
@@ -215,7 +217,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
             data-testid="resize-reset"
             className="h-7 px-2.5 text-xs"
           >
-            Reset
+            {t("toolUi.reset")}
           </AppButton>
         </div>
       </div>
@@ -234,7 +236,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
             <AppImage
               local
               src={url}
-              alt="Image to resize"
+              alt={t("toolUi.resizeImageAlt")}
               draggable={false}
               className="pointer-events-none block w-full opacity-30"
               onLoad={(e) => setNat({ w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight })}
@@ -253,7 +255,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               <AppImage
                 local
                 src={url}
-                alt="Resized preview"
+                alt={t("toolUi.resizedPreview")}
                 draggable={false}
                 className="pointer-events-none block h-full w-full object-fill"
               />
@@ -261,19 +263,19 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
 
             <span
               data-testid="resize-handle-e"
-              title="Drag to resize width"
+              title={t("toolUi.dragWidth")}
               onPointerDown={begin("e")}
               className="absolute -right-2 top-1/2 h-5 w-3 -translate-y-1/2 cursor-ew-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />
             <span
               data-testid="resize-handle-s"
-              title="Drag to resize height"
+              title={t("toolUi.dragHeight")}
               onPointerDown={begin("s")}
               className="absolute -bottom-2 left-1/2 h-3 w-5 -translate-x-1/2 cursor-ns-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />
             <span
               data-testid="resize-handle-se"
-              title="Drag corner to resize"
+              title={t("toolUi.dragCorner")}
               onPointerDown={begin("se")}
               className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
             />

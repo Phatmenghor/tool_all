@@ -14,6 +14,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import type { AdminSection } from "@/features/catalogs/catalogs.model";
 import { SECTION_TYPES, errMsg, moved, stripHtml, studioApi, toKey } from "./studio-common";
 
+/** Visibility filter values of the guide sections list. */
 export type SectionVisibilityFilter = "ALL" | "VISIBLE" | "HIDDEN";
 
 interface Props {
@@ -43,6 +44,7 @@ const blank = (n: number): AdminSection => ({
   visible: true,
 });
 
+/** Studio tab to manage the guide sections of a tool. */
 export function GuideTab({
   toolId,
   sections,
@@ -313,7 +315,7 @@ export function GuideTab({
         isOpen={modalOpen}
         onClose={closeModal}
         isCreate={modalMode === "create"}
-        entityName="section"
+        entityName={t("entities.section")}
         size="2xl"
         isSubmitting={saving}
         isDirty={JSON.stringify(draft) !== initialSnap}

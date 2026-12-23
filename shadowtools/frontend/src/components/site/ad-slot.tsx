@@ -1,8 +1,11 @@
 "use client";
 
+/* Ad slot: a labelled placeholder container for ads, shown only when ads are enabled in the site settings. */
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of AdSlot. */
 export interface AdSlotProps {
   enabled: boolean;
   slotId?: string | null;
@@ -15,6 +18,7 @@ export interface AdSlotProps {
  * (the platform is free for everyone, so there is no per-visitor ad switch).
  */
 export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
+  const { t } = useOptionalI18n();
   const path = usePathname();
   if (
     path?.startsWith("/free-api") &&
@@ -29,7 +33,7 @@ export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
 
   return (
     <aside
-      aria-label="Sponsored placement"
+      aria-label={t("site.sponsored")}
       data-ad-placement={placement}
       data-ad-slot={trimmed}
       className={cn(
@@ -38,7 +42,9 @@ export function AdSlot({ enabled, slotId, placement, className }: AdSlotProps) {
         className,
       )}
     >
-      <span>Advertisement · {trimmed}</span>
+      <span>
+        {t("site.advertisement")} · {trimmed}
+      </span>
     </aside>
   );
 }

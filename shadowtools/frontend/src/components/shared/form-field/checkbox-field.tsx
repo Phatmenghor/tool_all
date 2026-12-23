@@ -5,6 +5,7 @@ import React from "react";
 import { Controller, Control, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppCheckbox } from "@/components/custom/app-checkbox";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface CheckboxFieldProps<T extends FieldValues> {
   name: Path<T>;
@@ -15,6 +16,7 @@ interface CheckboxFieldProps<T extends FieldValues> {
   className?: string;
 }
 
+/** Checkbox bound to a react-hook-form control. */
 export function CheckboxField<T extends FieldValues>({
   name,
   label,
@@ -23,6 +25,7 @@ export function CheckboxField<T extends FieldValues>({
   disabled = false,
   className = "",
 }: CheckboxFieldProps<T>) {
+  const { t } = useOptionalI18n();
   return (
     <div className={`space-y-2 ${className}`}>
       <Controller
@@ -37,7 +40,7 @@ export function CheckboxField<T extends FieldValues>({
           </div>
         )}
       />
-      {error && <p className="text-xs text-red-500">{error.message}</p>}
+      {error && <p className="text-xs text-red-500">{t(error.message ?? "")}</p>}
     </div>
   );
 }

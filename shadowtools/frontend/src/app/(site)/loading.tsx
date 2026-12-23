@@ -1,9 +1,12 @@
 /* Full animated loading skeleton for the public Home page. */
+import { getT } from "@/i18n/server";
 import { AppSkeleton, HeroSkeleton, ToolGridSkeleton } from "@/components/custom";
 
-export default function HomeLoading() {
+/** Route component: home loading. */
+export default async function HomeLoading() {
+  const { t } = await getT();
   return (
-    <div className="space-y-8" aria-busy="true" aria-label="Loading home page">
+    <div className="space-y-8" aria-busy="true" aria-label={t("loading.home")}>
       <HeroSkeleton />
 
       <section className="space-y-4">

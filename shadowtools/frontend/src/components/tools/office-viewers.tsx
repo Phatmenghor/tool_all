@@ -25,7 +25,9 @@ import {
 } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** One rendered page or slide image. */
 export interface PageImage {
   url: string;
   width: number;
@@ -34,6 +36,7 @@ export interface PageImage {
 
 // ─────────────────────────────── Excel ───────────────────────────────
 
+/** Spreadsheet column letter for a zero-based index (0 = A). */
 export function columnLetter(index: number): string {
   let n = index + 1;
   let s = "";
@@ -62,7 +65,9 @@ function cellStyle(c: CellPreview | undefined): React.CSSProperties {
 const MIN_COLS = 12;
 const MIN_ROWS = 30;
 
+/** Sheet tabs plus a scrollable cell grid. */
 export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
+  const { t } = useOptionalI18n();
   const [sheetIndex, setSheetIndex] = React.useState(0);
   const [sel, setSel] = React.useState<{ r: number; c: number }>({ r: 0, c: 0 });
   const sheet = sheets[sheetIndex];
@@ -82,7 +87,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
   if (!sheet) {
     return (
       <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
-        This workbook has no sheets.
+        {t("toolUi.noSheets")}
       </p>
     );
   }
@@ -193,7 +198,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       <div
         className="flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1"
         role="tablist"
-        aria-label="Sheets"
+        aria-label={t("toolUi.sheets")}
       >
         {sheets.map((sh, i) => (
           <AppToggleButton
@@ -221,7 +226,9 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
 
 // ─────────────────────────────── PowerPoint ───────────────────────────────
 
+/** Slide viewer with previous / next controls. */
 export function SlideViewer({ slides, title }: { slides: PageImage[]; title: string }) {
+  const { t } = useOptionalI18n();
   const [index, setIndex] = React.useState(0);
   const rootRef = React.useRef<HTMLDivElement>(null);
   const thumbRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
@@ -234,7 +241,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
   if (slides.length === 0) {
     return (
       <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
-        This presentation has no slides.
+        {t("toolUi.noSlides")}
       </p>
     );
   }
@@ -312,7 +319,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               className="h-7 w-7 text-[#444]"
               onClick={() => go(index - 1)}
               disabled={index === 0}
-              aria-label="Previous slide"
+              aria-label={t("toolUi.prevSlide")}
             >
               <ChevronLeft className="h-4 w-4" />
             </AppButton>
@@ -323,7 +330,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               className="h-7 w-7 text-[#444]"
               onClick={() => go(index + 1)}
               disabled={index === slides.length - 1}
-              aria-label="Next slide"
+              aria-label={t("toolUi.nextSlide")}
             >
               <ChevronRight className="h-4 w-4" />
             </AppButton>
@@ -336,6 +343,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
 
 // ─────────────────────────────── Word ───────────────────────────────
 
+/** Scrollable viewer for rendered pages. */
 export function PageViewer({ pages, title }: { pages: PageImage[]; title: string }) {
   const [current, setCurrent] = React.useState(1);
   const scrollRef = React.useRef<HTMLDivElement>(null);

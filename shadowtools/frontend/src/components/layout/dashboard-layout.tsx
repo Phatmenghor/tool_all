@@ -10,12 +10,15 @@ import { AppButton } from "@/components/custom";
 import { DashboardSidebar } from "@/components/layout/dashboard-sidebar";
 import { AdminNavbar } from "./admin-navbar";
 import { useIsMobile } from "@/redux/store/use-mobile";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Admin shell: sidebar, top bar, content area and a scroll-to-top button. */
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [collapsed, setCollapsed] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
+  const { t } = useOptionalI18n();
   const isMobile = useIsMobile();
   const pathname = usePathname();
 
@@ -57,7 +60,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           variant="secondary"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className="fixed bottom-6 right-6 z-30 h-10 w-10 rounded-full border border-border/70 shadow-lg"
-          aria-label="Scroll to top"
+          aria-label={t("adminNav.scrollTop")}
         >
           <ChevronUp className="h-4 w-4" />
         </AppButton>

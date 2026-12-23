@@ -12,6 +12,7 @@ import { useAppSelector } from "@/redux/store";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";
 
+/** Favorite tools list with search and catalog filter. */
 export function FavoritesView({ mode = "public" }: { mode?: "public" | "account" }) {
   const { t } = useOptionalI18n();
   const { isAuthenticated } = useAuthState();

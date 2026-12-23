@@ -16,6 +16,7 @@ interface BreadcrumbItemType {
   href?: string;
 }
 
+/** Props of CardHeaderSection. */
 export interface CardHeaderSectionProps {
   breadcrumbs?: BreadcrumbItemType[];
   title?: string;
@@ -54,6 +55,7 @@ function flattenChildren(node: React.ReactNode): React.ReactNode[] {
   );
 }
 
+/** List page header: breadcrumbs, title, search, filters and the create button. */
 export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
   title,
   searchPlaceholder = "Search...",
@@ -164,7 +166,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   <ActionButton
                     size="icon"
                     icon={<ArrowLeft className="h-4 w-4" />}
-                    tooltip="Back"
+                    tooltip={t("common.back")}
                     onClick={() => router.back()}
                     variant="ghost"
                   />

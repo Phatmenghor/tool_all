@@ -32,7 +32,7 @@ export function OptionMultiSelect({ fields, values, disabled, onToggle, onChange
         id="opt-multi"
         optionIdPrefix="opt-"
         disabled={disabled}
-        placeholder="Choose options…"
+        placeholder={t("toolUi.chooseOptions")}
         options={fields.map((f) => ({ value: f.name, label: nameOf(f) }))}
         value={fields.filter((f) => values[f.name] === true).map((f) => f.name)}
         onChange={(next) => {

@@ -5,6 +5,7 @@ import React from "react";
 import { Control, Controller, FieldError, FieldValues, Path } from "react-hook-form";
 import { AppInput } from "@/components/custom/app-input";
 import { AppLabel } from "@/components/custom/app-label";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
 interface TextFieldProps<T extends FieldValues = FieldValues> {
   name: Path<T>;
@@ -19,6 +20,7 @@ interface TextFieldProps<T extends FieldValues = FieldValues> {
   className?: string;
 }
 
+/** Text input bound to a react-hook-form control. */
 export function TextField<T extends FieldValues = FieldValues>({
   name,
   label,
@@ -31,7 +33,8 @@ export function TextField<T extends FieldValues = FieldValues>({
   autoComplete = "off",
   className = "",
 }: TextFieldProps<T>) {
-  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
+  const { t } = useOptionalI18n();
+  const resolvedPlaceholder = placeholder ?? (label ? t("common.enter", { label: label.toLowerCase() }) : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -53,7 +56,7 @@ export function TextField<T extends FieldValues = FieldValues>({
           />
         )}
       />
-      {error && <p className="text-xs text-destructive">{error.message}</p>}
+      {error && <p className="text-xs text-destructive">{t(error.message ?? "")}</p>}
     </div>
   );
 }

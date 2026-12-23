@@ -10,6 +10,7 @@ import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-are
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
+/** Formats a byte count as B / KB / MB. */
 export const formatBytes = (n: number) =>
   n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
 
@@ -155,7 +156,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
               · {t("workspace.totalSize", { size: formatBytes(files.reduce((n, f) => n + f.size, 0)) })}
             </span>
           </p>
-          <ul className="space-y-2" aria-label="Selected files">
+          <ul className="space-y-2" aria-label={t("toolUi.selectedFiles")}>
             {files.map((f, i) => (
               <li
                 key={`${f.name}-${i}`}

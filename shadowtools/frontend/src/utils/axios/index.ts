@@ -5,6 +5,7 @@ import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } 
 import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
+import { tError } from "@/lib/errors";
 import { isDataWrite, notifyDataChanged } from "@/lib/data-change";
 
 // Define types
@@ -21,6 +22,7 @@ declare module "axios" {
   }
 }
 
+/** Window event fired after the access token is refreshed. */
 export const AUTH_REFRESHED_EVENT = "st:auth-refreshed";
 
 const SKIP_REFRESH_PATHS = ["/api/v1/auth/login", "/api/v1/auth/google", "/api/v1/auth/refresh", "/api/v1/auth/logout"];
@@ -436,7 +438,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         clearUserInfo();
         const protectedArea = path.startsWith("/admin") || path.startsWith("/account");
         if (protectedArea) {
-          toast.message("Please sign in to continue");
+          toast.message(tError("errors.friendly.401"));
           window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
         }
       }
@@ -541,6 +543,7 @@ export function findRequestBodyLogs(): LogEntry[] {
 
 // Export axios instances
 export const axiosClientWithAuth = createAxiosInstance(true);
+/** Public axios client (no auth header). */
 export const axiosClient = createAxiosInstance(false);
 
 // Export logger and utilities

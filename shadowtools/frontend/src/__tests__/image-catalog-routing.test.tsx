@@ -43,7 +43,7 @@ vi.mock("@/components/tools/tool-workspace", () => ({
 vi.mock("@/components/site/favorite-tool-button", () => ({
   FavoriteToolButton: () => null,
 }));
-vi.mock("@/components/site/tool-feedback-section", () => ({
+vi.mock("@/features/feedback/components/tool-feedback-section", () => ({
   ToolFeedbackSection: () => null,
 }));
 vi.mock("@/components/site/scroll-to-top", () => ({
@@ -52,14 +52,14 @@ vi.mock("@/components/site/scroll-to-top", () => ({
 vi.mock("@/components/site/ad-slot", () => ({
   AdSlot: () => null,
 }));
-vi.mock("@/components/site/tool-details-section", () => ({
+vi.mock("@/features/catalogs/components/tool-details-section", () => ({
   pick: (_kh: boolean, kh: string, en: string) => en || kh,
   ToolDetailsSection: () => null,
 }));
 
 import { CatalogCard } from "@/components/site/catalog-card";
-import { ToolsExplorer } from "@/components/site/tools-explorer";
-import { ToolPageView } from "@/components/site/tool-page";
+import { ToolsExplorer } from "@/features/catalogs/components/tools-explorer";
+import { ToolPageView } from "@/features/catalogs/components/tool-page";
 import { I18nProvider } from "@/context/i18n-provider";
 import { ROUTES } from "@/constants/app-routes/routes";
 

@@ -14,6 +14,7 @@ import { submitFeedback } from "@/features/feedback/store/thunks/feedback-thunks
 const MAX = 2000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/** Public feedback card on a tool page: rating, message, optional contact. */
 export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; toolName: string }) {
   const { t, locale } = useOptionalI18n();
   const [rating, setRating] = useState(0);
@@ -177,7 +178,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
 
           {/* Honeypot: hidden from people and screen readers, bots tend to fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-            <label htmlFor="fb-website">Website</label>
+            <label htmlFor="fb-website">{t("site.honeypotWebsite")}</label>
             <AppInput id="fb-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
           </div>
 

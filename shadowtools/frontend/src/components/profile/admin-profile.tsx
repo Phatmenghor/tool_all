@@ -18,12 +18,13 @@ import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
 import { LogoutConfirm, ProfileAvatar } from "./profile-parts";
 
+/** Admin top-bar profile menu with a sign-out confirmation. */
 export function AdminProfile() {
   const { t } = useOptionalI18n();
   const router = useRouter();
   const { currentUser, dispatch } = useAuthState();
   const [confirm, setConfirm] = useState(false);
-  const name = currentUser?.fullName || "Administrator";
+  const name = currentUser?.fullName || t("profile.administrator");
 
   const logout = async () => {
     setConfirm(false);
@@ -47,14 +48,14 @@ export function AdminProfile() {
           <AppDropdownMenuSeparator />
           <AppDropdownMenuItem onSelect={() => router.push(ROUTES.DASHBOARD.PROFILE)} className="gap-2 rounded-xl">
             <UserRound className="h-4 w-4" />
-            Profile
+            {t("profile.profileItem")}
           </AppDropdownMenuItem>
           <AppDropdownMenuItem
             onSelect={() => setConfirm(true)}
             className="gap-2 rounded-xl text-destructive focus:bg-destructive/10 focus:text-destructive"
           >
             <LogOut className="h-4 w-4" />
-            Log out
+            {t("profile.logOut")}
           </AppDropdownMenuItem>
         </AppDropdownMenuContent>
       </AppDropdownMenu>
@@ -62,8 +63,8 @@ export function AdminProfile() {
         open={confirm}
         onOpenChange={setConfirm}
         onConfirm={logout}
-        description="Are you sure you want to sign out of the admin dashboard?"
-        confirmLabel="Log out"
+        description={t("profile.signOutAdmin")}
+        confirmLabel={t("profile.logOut")}
       />
     </>
   );

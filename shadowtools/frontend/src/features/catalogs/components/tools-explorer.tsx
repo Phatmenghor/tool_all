@@ -23,6 +23,7 @@ import type { Paged, ToolSummary } from "@/features/catalogs";
 
 const PAGE_SIZE = 15;
 
+/** Searchable tool list with catalog and group filters. */
 export function ToolsExplorer({
   initialCatalog = "",
   initialGroup = "",
@@ -285,12 +286,7 @@ export function ToolsExplorer({
       {loading ? (
         <ToolGridSkeleton count={PAGE_SIZE} />
       ) : (
-        <ToolGrid
-          tools={data?.content ?? []}
-          showCatalog
-          emptyTitle="No tools found"
-          emptyDescription="Try a different word or pick another catalog."
-        />
+        <ToolGrid tools={data?.content ?? []} showCatalog emptyTitle={t("site.noToolsTitle")} emptyDescription={t("site.noToolsHint")} />
       )}
 
       {data && data.totalPages > 1 && (

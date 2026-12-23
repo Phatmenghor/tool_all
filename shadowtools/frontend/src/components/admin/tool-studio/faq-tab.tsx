@@ -14,6 +14,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import type { AdminFaq } from "@/features/catalogs/catalogs.model";
 import { errMsg, moved, stripHtml, studioApi } from "./studio-common";
 
+/** Status filter values of the FAQ list. */
 export type FaqStatusFilter = "ALL" | "ACTIVE" | "INACTIVE";
 
 interface Props {
@@ -41,6 +42,7 @@ const blank = (n: number): AdminFaq => ({
   active: true,
 });
 
+/** Studio tab to manage the FAQs of a tool. */
 export function FaqTab({
   toolId,
   faqs,
@@ -302,7 +304,7 @@ export function FaqTab({
         isOpen={modalOpen}
         onClose={closeModal}
         isCreate={modalMode === "create"}
-        entityName="FAQ"
+        entityName={t("entities.faq")}
         size="2xl"
         isSubmitting={saving}
         isDirty={JSON.stringify(draft) !== initialSnap}

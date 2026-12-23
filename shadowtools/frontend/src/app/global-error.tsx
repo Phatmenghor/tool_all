@@ -1,17 +1,30 @@
 "use client";
 
-import { useEffect } from "react";
+/* Root-level fallback for errors that escape the root layout; renders its own html/body and picks the language from the cookie. */
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, Home, RotateCcw, ServerCrash } from "lucide-react";
+import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, toHtmlLang, translator, type Locale } from "@/i18n";
+
+/** Reads the saved language from the locale cookie (falls back to English). */
+function readLocale(): Locale {
+  const match = document.cookie.split("; ").find((c) => c.startsWith(`${LOCALE_COOKIE}=`));
+  const value = match?.split("=")[1];
+  return isLocale(value) ? value : DEFAULT_LOCALE;
+}
 
 /** Root-level fallback rendered when an error escapes the root layout itself (must render its own <html> and <body>). */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const [locale, setLocale] = useState<Locale>(DEFAULT_LOCALE);
+  const t = translator(locale);
+
   useEffect(() => {
     console.warn("Root global error:", error?.digest || error?.message);
+    setLocale(readLocale());
   }, [error]);
 
   return (
-    <html lang="en">
+    <html lang={toHtmlLang(locale)}>
       <body className="flex min-h-screen items-center justify-center bg-background px-4 py-12 font-sans text-foreground antialiased">
         <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
           <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
@@ -20,12 +33,12 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               <AlertCircle className="h-4 w-4 text-destructive" aria-hidden="true" />
             </span>
           </div>
-          <p className="text-xs font-bold uppercase tracking-widest text-destructive">500 · Server Error</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight">Oops, something went wrong</h1>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            We hit an unexpected problem loading the application. Please try reloading the page.
-          </p>
-          {error?.digest && <p className="mt-3 font-mono text-xs text-muted-foreground">Reference ID: {error.digest}</p>}
+          <p className="text-xs font-bold uppercase tracking-widest text-destructive">{t("globalError.badge")}</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight">{t("globalError.title")}</h1>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("globalError.text")}</p>
+          {error?.digest && (
+            <p className="mt-3 font-mono text-xs text-muted-foreground">{t("globalError.reference", { id: error.digest })}</p>
+          )}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
@@ -33,14 +46,14 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
               className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Try again
+              {t("globalError.tryAgain")}
             </button>
             <Link
               href="/"
               className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-input bg-secondary px-5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-secondary/80"
             >
               <Home className="h-4 w-4" aria-hidden="true" />
-              Home
+              {t("nav.home")}
             </Link>
           </div>
         </div>

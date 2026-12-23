@@ -6,7 +6,9 @@ import { Controller, FieldValues } from "react-hook-form";
 import { AppLabel } from "@/components/custom/app-label";
 import { AppTextarea } from "@/components/custom/app-textarea";
 import { TextareaFieldProps } from ".";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Textarea bound to a react-hook-form control. */
 export function TextareaField<T extends FieldValues = FieldValues>({
   name,
   label,
@@ -18,7 +20,8 @@ export function TextareaField<T extends FieldValues = FieldValues>({
   rows = 3,
   className = "",
 }: TextareaFieldProps<T>) {
-  const resolvedPlaceholder = placeholder ?? (label ? `Enter ${label.toLowerCase()}` : undefined);
+  const { t } = useOptionalI18n();
+  const resolvedPlaceholder = placeholder ?? (label ? t("common.enter", { label: label.toLowerCase() }) : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -39,7 +42,7 @@ export function TextareaField<T extends FieldValues = FieldValues>({
           />
         )}
       />
-      {error && <p className="text-sm text-red-600">{error.message}</p>}
+      {error && <p className="text-sm text-red-600">{t(error.message ?? "")}</p>}
     </div>
   );
 }

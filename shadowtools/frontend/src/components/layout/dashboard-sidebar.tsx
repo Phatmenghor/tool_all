@@ -8,6 +8,7 @@ import { AppButton, AppLink } from "@/components/custom";
 import { AppScrollArea } from "@/components/custom/app-scroll-area";
 import { cn } from "@/lib/utils";
 import { ROUTES, SIDEBAR_MENU } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useIsMobile } from "@/redux/store/use-mobile";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { fetchFeedbackUnreadService } from "@/features/feedback/store/thunks/feedback-thunks";
@@ -19,7 +20,9 @@ interface DashboardSidebarProps {
   onToggle: () => void;
 }
 
+/** Collapsible admin sidebar with grouped navigation. */
 export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle }: DashboardSidebarProps) {
+  const { t } = useOptionalI18n();
   const pathname = usePathname();
   const isMobile = useIsMobile();
   const isCollapsed = !isMobile && collapsed;
@@ -65,7 +68,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
       {isMobile && isOpen && <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" onClick={onToggle} />}
 
       <aside
-        aria-label="Admin sidebar"
+        aria-label={t("adminNav.sidebar")}
         className={cn(
           "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))] transition-all duration-300 ease-out",
           isCollapsed ? "w-16" : "w-60",
@@ -80,7 +83,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-bold leading-tight tracking-tight text-foreground">ShadowTools</span>
-                <span className="text-[11px] font-medium text-muted-foreground">Admin Console</span>
+                <span className="text-[11px] font-medium text-muted-foreground">{t("adminNav.console")}</span>
               </div>
             </AppLink>
           )}
@@ -90,7 +93,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
               size="icon"
               onClick={onToggleCollapse}
               className={cn("h-8 w-8 rounded-full hover:bg-accent", isCollapsed && "mx-auto")}
-              aria-label="Toggle sidebar"
+              aria-label={t("adminNav.toggleSidebar")}
             >
               <ChevronLeft className={cn("h-4 w-4 transition-transform duration-200", isCollapsed && "rotate-180")} />
             </AppButton>
@@ -121,7 +124,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                               "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))]",
                           )}
                         >
-                          <AppLink href={sub.href || "#"} title={sub.title} className="flex items-center justify-center">
+                          <AppLink href={sub.href || "#"} title={t(sub.titleKey)} className="flex items-center justify-center">
                             {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
                           </AppLink>
                         </AppButton>
@@ -144,7 +147,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                     >
                       <span className="flex items-center gap-2.5">
                         {route.icon && <route.icon className="pointer-events-none h-3.5 w-3.5 shrink-0" />}
-                        <span>{route.title}</span>
+                        <span>{t(route.titleKey)}</span>
                       </span>
                       <ChevronDown
                         className={cn(
@@ -176,7 +179,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                             >
                               <AppLink href={sub.href || "#"} onClick={() => isMobile && onToggle()} className="flex items-center gap-2.5">
                                 {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
-                                <span className="truncate">{sub.title}</span>
+                                <span className="truncate">{t(sub.titleKey)}</span>
                               </AppLink>
                             </AppButton>
                           ))}
@@ -203,7 +206,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                     href={route.href || "#"}
                     onClick={() => isMobile && onToggle()}
                     className={cn("flex w-full items-center gap-2.5", isCollapsed && "justify-center")}
-                    title={isCollapsed ? route.title : undefined}
+                    title={isCollapsed ? t(route.titleKey) : undefined}
                   >
                     <span className="relative shrink-0">
                       {route.icon && <route.icon className="h-4 w-4" />}
@@ -211,11 +214,11 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                         <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                       )}
                     </span>
-                    {!isCollapsed && <span className="truncate text-sm">{route.title}</span>}
+                    {!isCollapsed && <span className="truncate text-sm">{t(route.titleKey)}</span>}
                     {!isCollapsed && badgeValue(route.badge) > 0 && (
                       <span
                         className="ml-auto rounded-full bg-primary px-1.5 py-px text-[11px] font-semibold tabular-nums text-primary-foreground"
-                        aria-label={`${badgeValue(route.badge)} unread`}
+                        aria-label={t("admin.feedback.unread", { count: badgeValue(route.badge) })}
                       >
                         {badgeValue(route.badge) > 99 ? "99+" : badgeValue(route.badge)}
                       </span>

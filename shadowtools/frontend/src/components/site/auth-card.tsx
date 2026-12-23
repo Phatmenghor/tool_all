@@ -6,7 +6,9 @@ import Link from "next/link";
 import { Wrench } from "lucide-react";
 import { AppCard, AppCardContent, AppCardHeader } from "@/components/custom/app-card";
 import { FadeIn } from "@/components/site/motion-primitives";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Props of AuthCard. */
 export interface AuthCardProps {
   title: string;
   description?: string;
@@ -16,13 +18,14 @@ export interface AuthCardProps {
 
 /** Shared authentication card shell with brand icon, title, subtitle, and footer links. */
 export function AuthCard({ title, description, children, footer }: AuthCardProps) {
+  const { t } = useOptionalI18n();
   return (
     <FadeIn className="w-full max-w-md">
       <AppCard className="w-full rounded-2xl border-border bg-card shadow-xl">
         <AppCardHeader className="space-y-2.5 text-center">
           <Link
             href="/"
-            aria-label="Home"
+            aria-label={t("nav.home")}
             className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm transition hover:bg-primary/90"
           >
             <Wrench className="h-5 w-5" strokeWidth={1.85} />

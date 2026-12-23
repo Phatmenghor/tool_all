@@ -3,13 +3,16 @@
 /* Daily stacked bars (one bar per day, segments per series) with a per-day hover tooltip. */
 import { useState } from "react";
 import { compact, niceScale, shortDate, topRoundedBar, useElementWidth } from "./chart-utils";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** One stacked series (key, label, colour). */
 export interface StackSeries {
   key: string;
   label: string;
   color: string;
 }
 
+/** Props of StackedBarChart. */
 export interface StackedBarChartProps {
   data: { date: string; values: Record<string, number> }[];
   series: StackSeries[];
@@ -20,7 +23,10 @@ export interface StackedBarChartProps {
 const M = { top: 8, right: 4, bottom: 22, left: 34 };
 const GAP = 2;
 
-export function StackedBarChart({ data, series, height = 220, emptyText = "No data yet" }: StackedBarChartProps) {
+/** Stacked bar chart with a hover tooltip. */
+export function StackedBarChart({ data, series, height = 220, emptyText }: StackedBarChartProps) {
+  const { t } = useOptionalI18n();
+  const emptyLabel = emptyText ?? t("admin.usage.stats.noData");
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const totals = data.map((d) => series.reduce((a, s) => a + (d.values[s.key] ?? 0), 0));
@@ -101,7 +107,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText = "No da
       )}
       {empty && width > 0 && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-muted-foreground">
-          {emptyText}
+          {emptyLabel}
         </div>
       )}
       {tip && !empty && (
@@ -121,7 +127,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText = "No da
             </div>
           ))}
           <div className="mt-1 flex justify-between border-t border-border pt-1 font-medium text-foreground">
-            <span>Total</span>
+            <span>{t("common.total")}</span>
             <span className="tabular-nums">{totals[hover!]}</span>
           </div>
         </div>

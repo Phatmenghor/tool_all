@@ -8,12 +8,12 @@ import { ToolOpenTracker } from "@/workspace/tracking/tool-open-tracker";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
 import { AppBadge, AppLink } from "@/components/custom";
-import { pick, ToolContentPayload, ToolDetailsSection } from "@/components/site/tool-details-section";
+import { pick, ToolContentPayload, ToolDetailsSection } from "@/features/catalogs/components/tool-details-section";
 import { toolVisual } from "@/lib/tool-visual";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { AdSlot } from "@/components/site/ad-slot";
-import { ToolFeedbackSection } from "@/components/site/tool-feedback-section";
+import { ToolFeedbackSection } from "@/features/feedback/components/tool-feedback-section";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import { getT } from "@/i18n/server";
@@ -43,6 +43,7 @@ export async function toolMetadata(catalog: string | undefined, tool: string): P
   };
 }
 
+/** Public tool page (server component). */
 export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; toolSlug: string }) {
   if (!VALID_SLUG.test(toolSlug) || (catalog && !VALID_SLUG.test(catalog))) notFound();
   const { t, locale } = await getT();
@@ -78,7 +79,7 @@ export async function ToolPageView({ catalog, toolSlug }: { catalog?: string; to
       <ScrollToTop />
       <JsonLd
         data={breadcrumbLd([
-          { name: "Home", path: "/" },
+          { name: t("nav.home"), path: "/" },
           { name: tool.catalogName, path: ROUTES.PUBLIC.CATALOG(tool.catalogSlug) },
           { name: tool.name, path },
         ])}

@@ -12,7 +12,9 @@ import {
   AppSelectValue as SelectValue,
 } from "@/components/custom/app-select-parts";
 import { SelectFieldProps } from ".";
+import { useOptionalI18n } from "@/context/i18n-provider";
 
+/** Select bound to a react-hook-form control. */
 export function SelectField<T extends FieldValues = FieldValues>({
   name,
   label,
@@ -21,10 +23,11 @@ export function SelectField<T extends FieldValues = FieldValues>({
   disabled = false,
   required = false,
   options,
-  placeholder = "Select an option",
+  placeholder,
   onValueChange,
   className = "",
 }: SelectFieldProps<T>) {
+  const { t } = useOptionalI18n();
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
@@ -50,7 +53,7 @@ export function SelectField<T extends FieldValues = FieldValues>({
               disabled={disabled}
             >
               <SelectTrigger className={`transition-colors ${error ? "border-red-500 focus:border-red-500" : ""}`}>
-                <SelectValue placeholder={placeholder} />
+                <SelectValue placeholder={placeholder ?? t("common.selectOption")} />
               </SelectTrigger>
               <SelectContent>
                 {options.map((option) => (
@@ -63,7 +66,7 @@ export function SelectField<T extends FieldValues = FieldValues>({
           );
         }}
       />
-      {error && <p className="text-sm text-red-600">{error?.message}</p>}
+      {error && <p className="text-sm text-red-600">{t(error.message ?? "")}</p>}
     </div>
   );
 }

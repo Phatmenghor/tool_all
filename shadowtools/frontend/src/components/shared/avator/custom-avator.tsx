@@ -2,6 +2,7 @@
 
 /** Custom avator component (avator area). */
 import { useState, useRef } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppAvatar, AppAvatarFallback, AppAvatarImage } from "@/components/custom/app-avatar";
 import { AppImage } from "@/components/custom/app-image";
 import { AppDialog, AppDialogContent, AppDialogTrigger } from "@/components/custom/app-dialog";
@@ -13,7 +14,9 @@ interface CustomerAvatarProps {
   className?: string;
 }
 
+/** Avatar that opens a larger preview on hover. */
 export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, size = "md", className = "" }) => {
+  const { t } = useOptionalI18n();
   const [showPreview, setShowPreview] = useState(false);
   const [imageLoading, setImageLoading] = useState(true);
   const openTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -84,7 +87,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
               imageUrl ? "cursor-pointer hover:scale-110" : ""
             } ${className}`}
           >
-            <AppAvatarImage src={imageUrl || ""} alt={name || "User"} />
+            <AppAvatarImage src={imageUrl || ""} alt={name || t("common.user")} />
             <AppAvatarFallback className="bg-primary/10 font-semibold text-primary dark:bg-primary/20">{fallbackText}</AppAvatarFallback>
           </AppAvatar>
         </div>
@@ -104,14 +107,14 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
                 <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-card/80">
                   <div className="flex flex-col items-center gap-3">
                     <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary/30 border-t-primary"></div>
-                    <p className="text-sm text-muted-foreground">Loading image...</p>
+                    <p className="text-sm text-muted-foreground">{t("common.loadingImage")}</p>
                   </div>
                 </div>
               )}
 
               <AppImage
                 src={imageUrl}
-                alt={name || "User"}
+                alt={name || t("common.user")}
                 size="o"
                 objectFit="contain"
                 className="max-h-[70vh] w-auto max-w-[70vw] rounded-lg"

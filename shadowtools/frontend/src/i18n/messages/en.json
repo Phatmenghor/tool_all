@@ -12,7 +12,32 @@
     "previous": "Previous",
     "next": "Next",
     "showPassword": "Show password",
-    "hidePassword": "Hide password"
+    "hidePassword": "Hide password",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "deletePermanently": "Delete permanently",
+    "deleting": "Deleting...",
+    "create": "Create",
+    "update": "Update",
+    "creating": "Creating...",
+    "updating": "Updating...",
+    "unsavedChanges": "You have unsaved changes",
+    "noChanges": "No changes made",
+    "badgeNew": "New",
+    "badgeEditing": "Editing",
+    "typeToConfirmBefore": "Type",
+    "typeToConfirmAfter": "to confirm:",
+    "typeToConfirmPh": "Type to confirm",
+    "somethingWrong": "Something went wrong",
+    "cannotUndo": "This action cannot be undone.",
+    "enter": "Enter {{label}}",
+    "enterPassword": "Enter password",
+    "selectOption": "Select an option",
+    "loadingImage": "Loading image...",
+    "user": "User",
+    "back": "Back",
+    "total": "Total"
   },
   "nav": {
     "saveTool": "Save tool",
@@ -47,7 +72,8 @@
     "label": "Theme",
     "light": "Light",
     "dark": "Dark",
-    "system": "System"
+    "system": "System",
+    "auto": "Auto"
   },
   "hero": {
     "titlePrefix": "All-in-One",
@@ -58,7 +84,8 @@
     "fastSecure": "Fast & Secure",
     "freeToStart": "100% Free",
     "worksEverywhere": "Works Everywhere",
-    "browse": "Browse all tools"
+    "browse": "Browse all tools",
+    "imageAlt": "ShadowTools 3D floating tool icons"
   },
   "home": {
     "popular": "Popular tools",
@@ -78,7 +105,9 @@
     "howTo": "How to use",
     "faq": "Frequently asked questions",
     "related": "Related tools",
-    "formats": "Supported formats"
+    "formats": "Supported formats",
+    "runTool": "Run",
+    "requiredField": "{{label}} is required"
   },
   "footer": {
     "tagline": "Online tools for documents, images, developers and more.",
@@ -88,7 +117,8 @@
     "favorites": "Saved tools",
     "tabInfo": "Information",
     "tabFavorites": "Favorites",
-    "tabHistory": "History"
+    "tabHistory": "History",
+    "navLabel": "Account"
   },
   "favorites": {
     "title": "Favorite tools",
@@ -139,7 +169,24 @@
     },
     "goBack": "Go back",
     "browseTools": "Browse tools",
-    "stillStuck": "Still stuck? Try refreshing the page."
+    "stillStuck": "Still stuck? Try refreshing the page.",
+    "friendly": {
+      "400": "Something in that request doesn't look right. Please check it and try again.",
+      "401": "Please sign in to continue.",
+      "403": "You don't have permission to do that.",
+      "404": "We couldn't find what you were looking for.",
+      "408": "That took too long. Please try again.",
+      "409": "That conflicts with something that already exists.",
+      "413": "That file is too big. Please choose a smaller one.",
+      "422": "We couldn't do that with the information provided.",
+      "429": "You're going a little fast. Please wait a moment and try again.",
+      "500": "Something went wrong on our side. Please try again in a moment.",
+      "502": "Our service is restarting. Please try again in a moment.",
+      "503": "Our service is temporarily unavailable. Please try again in a moment.",
+      "504": "That took too long. Please try again.",
+      "network": "We can't reach the server right now. Please check your connection and try again.",
+      "generic": "Something went wrong. Please try again."
+    }
   },
   "catalog": {
     "loading": "Loading…",
@@ -274,7 +321,8 @@
     "downloadFailed": "Could not download the file. Please try again.",
     "downloadZip": "Download ZIP",
     "downloadPdf": "Download PDF",
-    "downloadFile": "Download result"
+    "downloadFile": "Download result",
+    "optionsChips": "Options"
   },
   "guide": {
     "title": "Tool guide",
@@ -364,7 +412,60 @@
     "addCover": "Add cover photo",
     "editCover": "Edit cover photo",
     "uploadingAvatar": "Uploading profile photo…",
-    "uploadingCover": "Uploading cover photo…"
+    "uploadingCover": "Uploading cover photo…",
+    "form": {
+      "information": "Information",
+      "editHint": "Press Enter to save. Your email is your unique account ID and cannot be changed.",
+      "name": "Name",
+      "namePh": "Enter your name",
+      "email": "Email",
+      "jobTitle": "Job title",
+      "jobTitlePh": "Enter job title",
+      "location": "Location",
+      "locationPh": "Enter location",
+      "phone": "Phone",
+      "phonePh": "Enter phone number",
+      "birthday": "Birthday",
+      "birthdayPh": "Enter birthday",
+      "website": "Website",
+      "websitePh": "Enter website (https://…)",
+      "description": "Description",
+      "descriptionPh": "Enter description (Ctrl/Cmd + Enter to save)",
+      "save": "Save",
+      "edit": "Edit",
+      "role": "Role",
+      "memberSince": "Member since",
+      "lastSignIn": "Last sign-in",
+      "password": "Password",
+      "change": "Change",
+      "changePassword": "Change password",
+      "passwordHint": "Press Enter to save.",
+      "currentPassword": "Current password",
+      "currentPasswordPh": "Enter your current password",
+      "newPassword": "New password",
+      "newPasswordPh": "Enter your new password",
+      "confirmPassword": "Confirm new password",
+      "confirmPasswordPh": "Confirm your new password",
+      "google": "Google",
+      "updated": "Profile updated",
+      "updateFailed": "Could not update profile",
+      "passwordChanged": "Password changed",
+      "changeFailed": "Could not change password"
+    },
+    "administrator": "Administrator",
+    "account": "Account",
+    "profileItem": "Profile",
+    "seeProfile": "See your profile",
+    "adminConsole": "Admin console",
+    "logOut": "Log out",
+    "signOutTitle": "Sign out",
+    "signOutPublic": "Are you sure you want to sign out of your account?",
+    "signOutAdmin": "Are you sure you want to sign out of the admin dashboard?",
+    "staySignedIn": "Stay signed in",
+    "myHistory": "My history",
+    "photoUpdated": "Profile photo updated",
+    "coverUpdated": "Cover photo updated",
+    "uploadFailed": "Could not upload the image"
   },
   "pdfUi": {
     "everyPage": "Every page",
@@ -501,7 +602,18 @@
   "table": {
     "rowsPerPage": "Rows per page",
     "showing": "Showing {{from}}–{{to}} of {{total}}",
-    "page": "Page {{page}} of {{pages}}"
+    "page": "Page {{page}} of {{pages}}",
+    "viewDetails": "View details",
+    "details": "Details",
+    "detailsOf": "{{title}} details",
+    "actions": "Actions",
+    "scrollLeft": "Scroll table left",
+    "scrollRight": "Scroll table right",
+    "yes": "Yes",
+    "no": "No",
+    "none": "None",
+    "information": "Information",
+    "audit": "Audit"
   },
   "admin": {
     "toolPreview": {
@@ -938,7 +1050,8 @@
       "createdBy": "Created by",
       "updatedAt": "Updated at",
       "updatedBy": "Updated by",
-      "lastSignIn": "Last sign-in"
+      "lastSignIn": "Last sign-in",
+      "allRoles": "All roles"
     },
     "feedback": {
       "title": "Tool feedback",
@@ -2247,5 +2360,212 @@
       "title": "Free API Management",
       "listing": "Listing visibility and ordering"
     }
+  },
+  "filters": {
+    "allStatus": "All status",
+    "allStatuses": "All statuses",
+    "allRuntimes": "All runtimes",
+    "readAndUnread": "Read and unread",
+    "anyRating": "Any rating",
+    "starCount": "{{count}} star",
+    "starsCount": "{{count}} stars",
+    "status": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "PLANNED": "Planned",
+      "DISABLED": "Disabled",
+      "DESIGNED": "Designed",
+      "IN_PROGRESS": "In progress",
+      "IMPLEMENTED": "Implemented",
+      "TESTED": "Tested",
+      "READY": "Ready",
+      "BLOCKED": "Blocked"
+    },
+    "strategy": {
+      "FRONTEND": "Frontend",
+      "SERVER_API": "Server API"
+    }
+  },
+  "modal": {
+    "createTitle": "Create new {{entity}}",
+    "updateTitle": "Update {{entity}}",
+    "createDescription": "Fill out the form to create a new {{entity}}",
+    "updateDescription": "Update the {{entity}} information below",
+    "creatingEntity": "Creating {{entity}}...",
+    "updatingEntity": "Updating {{entity}}...",
+    "createSubmit": "Create {{entity}}",
+    "updateSubmit": "Update {{entity}}"
+  },
+  "entities": {
+    "user": "user",
+    "role": "role",
+    "feedback": "feedback",
+    "catalog": "catalog",
+    "setting": "setting",
+    "faq": "FAQ",
+    "section": "section",
+    "userTitle": "User",
+    "toolTitle": "Tool"
+  },
+  "validation": {
+    "emailRequired": "Email is required",
+    "emailInvalid": "Enter a valid email",
+    "nameRequired": "Name is required",
+    "passwordRequired": "Password is required",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordConfirm": "Please confirm your password",
+    "passwordConfirmNew": "Please confirm the new password",
+    "passwordMismatch": "Passwords do not match",
+    "currentPasswordRequired": "Current password is required",
+    "passwordDifferent": "Choose a different password",
+    "roleRequired": "Role is required",
+    "max500": "Max 500 characters",
+    "max255": "Max 255 characters",
+    "max120": "Max 120 characters",
+    "max100": "Max 100 characters",
+    "phoneInvalid": "Enter a valid phone number",
+    "websiteInvalid": "Start with http:// or https://"
+  },
+  "adminNav": {
+    "dashboard": "Dashboard",
+    "usersRoles": "Users & Roles",
+    "roles": "Roles",
+    "users": "Users",
+    "catalog": "Catalog",
+    "catalogs": "Catalogs",
+    "freeApi": "Free API Management",
+    "toolCatalog": "Tool catalog",
+    "toolUsage": "Tool usage",
+    "feedback": "Feedback",
+    "system": "System",
+    "settings": "Settings",
+    "viewWebsite": "View website",
+    "toolUsageLogs": "Tool usage logs",
+    "myProfile": "My profile",
+    "edit": "Edit",
+    "console": "Admin Console",
+    "sidebar": "Admin sidebar",
+    "toggleSidebar": "Toggle sidebar",
+    "toggleMenu": "Toggle menu",
+    "breadcrumb": "Breadcrumb",
+    "scrollTop": "Scroll to top"
+  },
+  "files": {
+    "notImage": "Please choose an image file",
+    "imageTooBig": "Image must be {{mb}} MB or smaller"
+  },
+  "site": {
+    "sponsored": "Sponsored placement",
+    "advertisement": "Advertisement",
+    "announcement": "Site announcement",
+    "retry": "Retry",
+    "lastUpdated": "Last updated: {{date}}",
+    "honeypotWebsite": "Website",
+    "noToolsTitle": "No tools found",
+    "noToolsHint": "Try a different word or pick another catalog.",
+    "savedTool": "Saved tool"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How ShadowTools handles uploaded files, accounts, cookies and usage data.",
+      "intro": "This policy describes what the service actually does today. It is a plain-language summary and should be reviewed by legal counsel before commercial launch.",
+      "filesHeading": "Files you upload",
+      "files1": "Files are sent over an encrypted connection, checked, and processed by our own servers.",
+      "files2": "Results are stored in private storage and are only downloadable with a one-time secret link shown to you.",
+      "files3": "Results are deleted automatically after a short retention period (30 minutes by default). Original uploads are not kept after processing.",
+      "files4": "We never read your documents and never send them to third-party AI providers.",
+      "files5": "Passwords you enter for protecting or unlocking a PDF are used only for that operation and are not stored or logged.",
+      "accountHeading": "Account and usage data",
+      "account1": "If you register we store your email, display name and a salted password hash.",
+      "account2": "For daily limits we record how many files you processed per day. Visitors without an account are counted using a salted hash of their IP address; the raw address is not stored with the count.",
+      "account3": "Processing history keeps metadata only (tool, size, time, status), never file contents.",
+      "choicesHeading": "Your choices",
+      "choices": "You can delete your processing history on request. Ask the site administrator."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "description": "The rules for using ShadowTools.",
+      "intro": "These terms are a plain-language starting point and should be reviewed by legal counsel before commercial launch.",
+      "usingHeading": "Using the service",
+      "using1": "Only upload files you own or are allowed to process.",
+      "using2": "The Unlock PDF tool removes a password you already know. It is not a password-cracking tool and you must be authorised to open the file.",
+      "using3": "Do not use the service to break the law, attack the service, or bypass its limits.",
+      "limitsHeading": "Limits and availability",
+      "limits": "The service is free and has file-size and page limits. We may change limits and may suspend accounts that abuse the service. The service is provided as is; conversions between formats cannot always be perfect and each tool page lists its known limitations.",
+      "paidHeading": "Paid plans",
+      "paid": "Online payments are not enabled yet. Any paid access is arranged directly with us."
+    }
+  },
+  "crud": {
+    "deleted": "{{entity}} \"{{name}}\" deleted successfully",
+    "deleteFailed": "Failed to delete {{entity}}"
+  },
+  "meta": {
+    "homeTitle": "{{site}} — All-in-One Online Tools",
+    "homeDescription": "Fast, private online PDF and productivity tools. Merge, split, compress, convert and edit documents online.",
+    "siteTitle": "{{site}} - Free online PDF tools",
+    "siteDescription": "Merge, split, compress, convert and protect PDFs online. Fast, private and free to start.",
+    "toolsTitle": "All online tools",
+    "toolsDescription": "Every ShadowTools tool you can use right now. Search by name or pick a catalog.",
+    "catalogsTitle": "Tool catalogs",
+    "catalogsDescription": "Browse every ShadowTools PDF catalog and open the tools inside.",
+    "favoritesDescription": "Quickly access your saved ShadowTools tools in one place.",
+    "forbiddenTitle": "Access Denied",
+    "maintenanceTitle": "Scheduled Maintenance",
+    "forgotTitle": "Forgot password"
+  },
+  "loading": {
+    "home": "Loading home page",
+    "tools": "Loading tools",
+    "catalogTools": "Loading catalog tools",
+    "catalogs": "Loading catalogs"
+  },
+  "globalError": {
+    "badge": "500 · Server Error",
+    "title": "Oops, something went wrong",
+    "text": "We hit an unexpected problem loading the application. Please try reloading the page.",
+    "reference": "Reference ID: {{id}}",
+    "tryAgain": "Try again"
+  },
+  "toolUi": {
+    "noSheets": "This workbook has no sheets.",
+    "sheets": "Sheets",
+    "noSlides": "This presentation has no slides.",
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "eachFilePart": "Each file keeps its own part. A file you do not touch uses the default.",
+    "applyAll": "Apply to all",
+    "onlyThisImage": "Only this image",
+    "rotate15": "Rotate 15 degrees",
+    "reset": "Reset",
+    "preview": "Preview",
+    "dragRotate": "Drag to rotate",
+    "dragResize": "Drag to resize",
+    "answer": "Answer",
+    "backToZip": "Back to ZIP",
+    "zipEmpty": "This ZIP archive is empty.",
+    "cannotPlay": "This browser cannot play this format. Use Download above to open it in a media player.",
+    "startHere": "Start here",
+    "trimSubtitle": "Play to the moment you want, then set the start and end",
+    "cropAlt": "Picture to crop",
+    "resetEdits": "Reset edits",
+    "fileEmpty": "The file looks empty.",
+    "commonPreset": "Common preset",
+    "choosePreset": "Choose a common preset…",
+    "noPreset": "No matching preset",
+    "commonRegexPreset": "Common regex preset",
+    "chooseRegexPreset": "Choose a common regex preset…",
+    "resizeImageAlt": "Image to resize",
+    "resizedPreview": "Resized preview",
+    "dragWidth": "Drag to resize width",
+    "dragHeight": "Drag to resize height",
+    "dragCorner": "Drag corner to resize",
+    "selectedFiles": "Selected files",
+    "chooseOptions": "Choose options…",
+    "result": "Result",
+    "identical": "Identical",
+    "settings": "Settings",
+    "chooseSettings": "Choose settings…"
   }
 }
