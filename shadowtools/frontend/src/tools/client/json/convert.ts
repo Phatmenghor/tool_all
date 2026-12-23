@@ -198,8 +198,15 @@ const excelToJson: Fn = async (o, files) => {
     throw E("INVALID_FILE", "This is not a readable .xlsx file. Older .xls files are not supported.");
   }
   const want = (o.str("sheet", "") ?? "").trim();
-  const ws = (want ? wb.getWorksheet(want) : wb.worksheets[0]) ?? wb.worksheets[0];
-  if (!ws) throw E("EMPTY", "This workbook has no sheets.");
+  if (!wb.worksheets.length) throw E("EMPTY", "This workbook has no sheets.");
+  const ws = want ? wb.worksheets.find((s) => s.name.toLowerCase() === want.toLowerCase()) : wb.worksheets[0];
+  if (!ws) {
+    const avail = wb.worksheets
+      .slice(0, 10)
+      .map((s) => s.name)
+      .join(", ");
+    throw E("SHEET_NOT_FOUND", `No sheet called '${want.slice(0, 40)}'. This workbook has: ${avail}.`);
+  }
   const plainCell = (v: unknown): J => {
     if (v === null || v === undefined) return null;
     if (v instanceof Date) return v.toISOString();

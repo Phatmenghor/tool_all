@@ -309,6 +309,18 @@ describe("converters round-trip", () => {
       { a: 4, b: 5, sum: "=A3+B3" },
     ]);
   }, 30000);
+  it("Excel to JSON: picks a named sheet (any case) and rejects an unknown sheet instead of silently using the first", async () => {
+    const wb = new ExcelJS.Workbook();
+    wb.addWorksheet("Sales").addRow(["x"]);
+    const people = wb.addWorksheet("People");
+    people.addRow(["Name"]);
+    people.addRow(["Alice"]);
+    const buf = await wb.xlsx.writeBuffer();
+    const files = [new File([buf], "b.xlsx")];
+    const ok = (await raw("excel-to-json", { sheet: "people", header: true, indent: "2" }, files)) as { text: string };
+    expect(JSON.parse(ok.text)).toEqual([{ Name: "Alice" }]);
+    await expect(raw("excel-to-json", { sheet: "Nope", header: true, indent: "2" }, files)).rejects.toThrow(/Nope/);
+  }, 30000);
   it("PDF is a real PDF", async () => {
     const res = (await raw("json-to-pdf", { input: S, fontSize: 9 })) as { blob: Blob };
     const head = new TextDecoder().decode(new Uint8Array(await res.blob.arrayBuffer()).slice(0, 5));
