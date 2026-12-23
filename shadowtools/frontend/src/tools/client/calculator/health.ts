@@ -140,10 +140,7 @@ export const bodyFatCalculator: ReportEngine = ({ options: o, files }) => {
       .sub("5.4");
   }
   if (bf.lt(2) || bf.gt(75)) {
-    throw new ClientToolError(
-      "INVALID_RANGE",
-      "These measurements give a body fat figure outside the normal range (2% to 75%). Please check them.",
-    );
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theseMeasurementsGiveABody"));
   }
   const cuts: [number, string][] =
     sex === "male"
@@ -309,7 +306,7 @@ function unitOf(cat: string, text: string): string {
   if (!hit)
     throw new ClientToolError(
       "INVALID_OPTION",
-      `'${t.slice(0, 30)}' is not a ${cat} unit I know. Try one of: ${Object.keys(UNITS[cat]).join(", ")}.`,
+      runtimeT("engineErrors.calc.isNotAUnitI", { t: t.slice(0, 30), cat, cat2: Object.keys(UNITS[cat]).join(", ") }),
     );
   return hit;
 }
@@ -468,10 +465,7 @@ export const geometryAreaVolumeCalculator: ReportEngine = ({ options: o, files }
     const b = n("side2", "side b");
     const c = n("side3", "side c");
     if (a + b <= c || a + c <= b || b + c <= a) {
-      throw new ClientToolError(
-        "INVALID_RANGE",
-        "These three sides cannot make a triangle: each side must be shorter than the other two added together.",
-      );
+      throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theseThreeSidesCannotMake"));
     }
     const s = (a + b + c) / 2;
     const area = Math.sqrt(Math.max(0, s * (s - a) * (s - b) * (s - c)));
@@ -540,10 +534,7 @@ export const randomNumberGenerator: ReportEngine = ({ options: o, files }) => {
   let vals: bigint[];
   if (unique) {
     if (BigInt(count) > span) {
-      throw new ClientToolError(
-        "INVALID_RANGE",
-        `You asked for ${count} different numbers but the range only has ${span}. Widen the range or lower the count.`,
-      );
+      throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.youAskedForDifferentNumbers", { count, span }));
     }
     if (span <= 2_000_000n) {
       vals = sampleRange(rng, a, b, count);

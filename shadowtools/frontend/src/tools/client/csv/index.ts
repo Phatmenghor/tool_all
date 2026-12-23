@@ -703,10 +703,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         out.push([...lrow, ...blankR]);
       }
       if (out.length > MAX_ROWS)
-        throw xErr(
-          "TOO_MANY_ROWS",
-          `The join would make more than ${commaNum(MAX_ROWS)} rows. Check that the key columns are really unique keys.`,
-        );
+        throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.theJoinWouldMakeMore", { MAX_ROWS: commaNum(MAX_ROWS) }));
     }
     if (kind === "right" || kind === "full") {
       right.rows.forEach((rrow, n) => {
@@ -743,7 +740,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
       if (!m || !AGG_FUNCS.includes(fn)) {
         throw xErr(
           "INVALID_OPTION",
-          `Could not read '${item.slice(0, 40)}'. Write it like Amount:sum or count. Functions: ${AGG_FUNCS.join(", ")}.`,
+          runtimeT("engineErrors.csv.couldNotReadWriteIt2", { item: item.slice(0, 40), AGG_FUNCS: AGG_FUNCS.join(", ") }),
         );
       }
       const col = m[1]?.trim();
@@ -1378,11 +1375,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         doc = obj[path];
       } else {
         const lists = Object.keys(obj).filter((k) => Array.isArray(obj[k]));
-        if (lists.length !== 1)
-          throw xErr(
-            "NOT_TABULAR",
-            "This JSON is not a list of records. Use a file that starts with [ ... ], or type the key that holds the list.",
-          );
+        if (lists.length !== 1) throw xErr("NOT_TABULAR", runtimeT("engineErrors.csv.thisJsonIsNotA2"));
         doc = obj[lists[0]];
       }
     }
@@ -1542,10 +1535,7 @@ export const CSV_ENGINES = xkitEngine(catalog, {
         if (opts.length < 2) throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.choiceABCNeeds"));
         gens.push(() => rnd.choice(opts));
       } else {
-        throw xErr(
-          "INVALID_OPTION",
-          `Unknown column type '${typ.slice(0, 30)}'. Types: sequence, uuid, int, decimal, bool, date, datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice.`,
-        );
+        throw xErr("INVALID_OPTION", runtimeT("engineErrors.csv.unknownColumnTypeTypesSequence", { typ: typ.slice(0, 30) }));
       }
     }
     if (n * gens.length > 2_000_000) throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.csv.thatWouldMakeMoreThan"));

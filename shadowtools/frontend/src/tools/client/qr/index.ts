@@ -191,10 +191,7 @@ function makeQr(text: string, ec: "L" | "M" | "Q" | "H" = "M"): QrMatrix {
     }
     return { version: Math.round((n - 17) / 4), n, matrix };
   } catch {
-    throw xErr(
-      "INPUT_TOO_LARGE",
-      "This text is too long for a QR code at this error-correction level. Shorten it or choose a lower level.",
-    );
+    throw xErr("INPUT_TOO_LARGE", runtimeT("engineErrors.qr.thisTextIsTooLong"));
   }
 }
 
@@ -331,7 +328,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     if (s.length !== n - 1 && s.length !== n) {
       throw xErr(
         "INVALID_BARCODE",
-        `${kind.toUpperCase()} needs ${n - 1} digits (the check digit is added for you) or all ${n} digits. You entered ${s.length}.`,
+        runtimeT("engineErrors.qr.needsDigitsTheCheckDigit", { toUpperCase: kind.toUpperCase(), n: n - 1, n2: n, s: s.length }),
       );
     }
     if (kind === "isbn13" && !s.startsWith("978") && !s.startsWith("979")) {
@@ -341,10 +338,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const check = String(eanCheck(body));
     const computed = s.length === n - 1;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr(
-        "INVALID_CHECKSUM",
-        `The check digit is wrong: ${s} ends in ${s[s.length - 1]} but should end in ${check}. Remove the last digit to have it added for you.`,
-      );
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.qr.theCheckDigitIsWrong", { s, s2: s[s.length - 1], check }));
     }
     const full = body + check;
     const fmt = kind === "ean8" ? "EAN8" : kind === "upca" ? "UPC" : "EAN13";
@@ -356,10 +350,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const check = isbn10Check(body);
     const computed = s.length === 9;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr(
-        "INVALID_CHECKSUM",
-        `The ISBN-10 check digit is wrong: it should be ${check}. Remove the last character to have it added for you.`,
-      );
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.qr.theIsbn10CheckDigit", { check }));
     }
     const isbn13Body = "978" + body;
     const c13 = String(eanCheck(isbn13Body));
@@ -400,10 +391,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
   }
   // code128
   if (/[^\x00-\x7f]/.test(raw)) {
-    throw xErr(
-      "INVALID_BARCODE",
-      "Code 128 can hold standard keyboard characters (ASCII) only. Khmer and accented letters need a QR code instead.",
-    );
+    throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.code128CanHoldStandard"));
   }
   if ([...raw].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127)) {
     throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.code128TextCannotContain"));
@@ -1254,18 +1242,12 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr(
-        "TOO_MANY_ITEMS",
-        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
-      );
+      throw xErr("TOO_MANY_ITEMS", runtimeT("engineErrors.qr.thatMakesLabelsTheLimit", { labels: labels.length, MAX_LABELS }));
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr(
-        "TOO_MANY_PAGES",
-        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
-      );
+      throw xErr("TOO_MANY_PAGES", runtimeT("engineErrors.qr.thatWouldNeedPagesThe", { pages, MAX_PAGES }));
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");
@@ -1361,18 +1343,12 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr(
-        "TOO_MANY_ITEMS",
-        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
-      );
+      throw xErr("TOO_MANY_ITEMS", runtimeT("engineErrors.qr.thatMakesLabelsTheLimit", { labels: labels.length, MAX_LABELS }));
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr(
-        "TOO_MANY_PAGES",
-        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
-      );
+      throw xErr("TOO_MANY_PAGES", runtimeT("engineErrors.qr.thatWouldNeedPagesThe", { pages, MAX_PAGES }));
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");

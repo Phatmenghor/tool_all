@@ -2970,7 +2970,8 @@
       "stopPositionsMustBeBetween0": "ទីតាំងចំណុចត្រូវនៅចន្លោះ 0% និង 100%។",
       "stopPositionsMustGoUpFrom": "ទីតាំងចំណុចត្រូវកើនឡើងពីលើទៅក្រោម (ម្នាក់ៗយ៉ាងហោចណាស់ស្មើនឹងមុន)។",
       "thePictureCanHaveAtMost": "រូបភាពអាចមានយ៉ាងច្រើន 1,000,000 ភីកសែល (ឧទាហរណ៍ 1000 x 1000)។ អ្នកបានស្នើ {{w}}។",
-      "thatCardSheetWouldBeToo": "សន្លឹកកាតនោះនឹងធំពេក។ សូមប្រើពណ៌តិចជាង ឬប្រអប់តូចជាង។"
+      "thatCardSheetWouldBeToo": "សន្លឹកកាតនោះនឹងធំពេក។ សូមប្រើពណ៌តិចជាង ឬប្រអប់តូចជាង។",
+      "pleaseEnterAtLeastOne": "សូមបញ្ចូល {{label}}{{s}} យ៉ាងហោចណាស់ {{minN}} (មួយក្នុងមួយជួរ)។"
     },
     "dev": {
       "externalReferencesAreNotAllowedRef": "មិនអនុញ្ញាតឱ្យមានការយោងខាងក្រៅទេ ($ref \"{{v}}\")។ សូមប្រើការយោងក្នុងមូលដ្ឋានដែលចាប់ផ្តើមដោយ #។",
@@ -3334,7 +3335,12 @@
       "needsNumbers": "{{fn}}() ត្រូវការលេខ {{count}}។",
       "rangeLoToHi": "{{lo}} ដល់ {{hi}}",
       "pleaseEnterAtLeast": "សូមបញ្ចូល {{label}} (យ៉ាងហោចណាស់ {{minimum}})។",
-      "pleaseEnterLabel": "សូមបញ្ចូល {{label}}។"
+      "pleaseEnterLabel": "សូមបញ្ចូល {{label}}។",
+      "theseMeasurementsGiveABody": "ការវាស់វែងទាំងនេះផ្តល់ភាគរយខ្លាញ់រាងកាយនៅក្រៅដែនធម្មតា (2% ដល់ 75%)។ សូមពិនិត្យឡើងវិញ។",
+      "isNotAUnitI": "'{{t}}' មិនមែនជាឯកតា {{cat}} ដែលស្គាល់ទេ។ សូមសាកល្បងមួយក្នុងចំណោម៖ {{cat2}}។",
+      "theseThreeSidesCannotMake": "ជ្រុងទាំងបីនេះមិនអាចបង្កើតត្រីកោណបានទេ៖ ជ្រុងនីមួយៗត្រូវខ្លីជាងផលបូកនៃជ្រុងពីរផ្សេងទៀត។",
+      "youAskedForDifferentNumbers": "អ្នកបានស្នើលេខខុសគ្នា {{count}} ប៉ុន្តែចន្លោះមានតែ {{span}}។ សូមពង្រីកចន្លោះ ឬបន្ថយចំនួន។",
+      "lineGradeIsNotOn": "ជួរទី {{i}}៖ និទ្ទេស '{{grade}}' មិនមានក្នុងមាត្រដ្ឋាននេះទេ។ សូមប្រើមួយក្នុងចំណោម៖ {{table}}។"
     },
     "archive": {
       "thisIsNotAnXlsx": "នេះមិនមែនជាសៀវភៅការងារ .xlsx ទេ (ឬជាឯកសារ .xls ចាស់)។",
@@ -3384,7 +3390,11 @@
       "unsupportedAlgorithm": "Algorithm '{{algo}}' មិនគាំទ្រទេ។",
       "pasteTheExpectedChecksum": "សូមបិទភ្ជាប់ checksum ដែលរំពឹងទុក។",
       "aValueHasADifferent": "តម្លៃ {{chosen}} មានប្រវែងខុសពី checksum ដែលអ្នកបានបិទភ្ជាប់។",
-      "thisZipArchiveIsDamaged2": "ប័ណ្ណសារ ZIP នេះខូច។"
+      "thisZipArchiveIsDamaged2": "ប័ណ្ណសារ ZIP នេះខូច។",
+      "theHeaderRowOfIs": "ជួរក្បាលនៃ '{{fn}}' ខុសពីឯកសារទីមួយ។ សូមប្រើ 'Match columns by name' ដើម្បីបញ្ចូលឯកសារដែលមានជួរឈរខុសគ្នា។",
+      "thisArchiveIsLargerThan2": "ប័ណ្ណសារនេះធំជាងដែនកំណត់នៅទីនេះ (យ៉ាងច្រើន {{US}} ធាតុ ឬ {{MAX_UNCOMPRESSED}} MB)។",
+      "theFilesAddUpTo": "ឯកសាររួមគ្នាលើសពី {{MAX_UNCOMPRESSED}} MB ដែលជាអតិបរមាដែលប័ណ្ណសារមួយអាចផ្ទុកបាននៅទីនេះ។",
+      "pasteAChecksumWrittenIn": "សូមបិទភ្ជាប់ checksum ដែលសរសេរជា hexadecimal (តម្លៃ MD5, SHA-1, SHA-256 ឬ SHA-512 ឬជួរពីឯកសារ .sha256)។"
     },
     "office": {
       "mustBeAWholeNumber": "{{label}} ត្រូវតែជាចំនួនគត់ពី {{min}} ដល់ {{max}}។",
@@ -3510,7 +3520,10 @@
       "dateOutsideYearsWithZone": "កាលបរិច្ឆេទនោះនៅក្រៅឆ្នាំដែលគាំទ្រ (1 ដល់ 9999) បន្ទាប់ពីអនុវត្តល្វែងម៉ោង។",
       "uploadExactly": "សូមផ្ទុកឡើង {{label}} {{nMin}}។",
       "uploadBetween": "សូមផ្ទុកឡើង {{label}} ពី {{nMin}} ដល់ {{nMax}}។",
-      "linePrefix": "ជួរទី {{n}}៖ {{message}}"
+      "linePrefix": "ជួរទី {{n}}៖ {{message}}",
+      "mustBeANumberSuch": "{{label}} ត្រូវតែជាលេខដូចជា 1250.50 (មិនអនុញ្ញាតអក្សរ NaN និង Infinity ទេ)។",
+      "theTextCannotBeRead": "មិនអាចអានអក្សរជាជួរឈរបានទេ៖ ឃើញតួអក្សរបន្ទាត់ថ្មីក្នុងវាលដែលគ្មានសញ្ញាសម្រង់ - តើអ្នកត្រូវបើកឯកសារដោយ newline='' ឬ?",
+      "thereIsNoColumnUse": "គ្មានជួរឈរ '{{ref}}' ទេ។ សូមប្រើឈ្មោះក្បាល លេខ (1) ឬអក្សរ (A)។ ជួរឈរនៅទីនេះ៖ {{preview}}។"
     },
     "image": {
       "pleaseEnterWatermarkText": "សូមបញ្ចូលអក្សរសញ្ញាទឹក។",
@@ -3582,7 +3595,14 @@
       "theLengthDoesNotMatch": "ប្រវែងមិនត្រូវនឹង EAN-8, UPC-A, EAN-13, ISBN-10 ឬ ISBN-13 ទេ។",
       "enterDigitsWithoutTheCheck": "សូមបញ្ចូល {{bodyLen}} ខ្ទង់ដោយគ្មានខ្ទង់ត្រួតពិនិត្យ។",
       "aCodeHasCharacters": "កូដ {{toUpperCase}} មាន {{bodyLen}} តួអក្សរ។",
-      "invertedCode": "កូដភ្លឺជាងផ្ទៃខាងក្រោយរបស់វា (ត្រឡប់ពណ៌)។ ឧបករណ៍ស្កេនជាច្រើនមិនអាចអានកូដត្រឡប់ពណ៌បានទេ។"
+      "invertedCode": "កូដភ្លឺជាងផ្ទៃខាងក្រោយរបស់វា (ត្រឡប់ពណ៌)។ ឧបករណ៍ស្កេនជាច្រើនមិនអាចអានកូដត្រឡប់ពណ៌បានទេ។",
+      "thisTextIsTooLong": "អក្សរនេះវែងពេកសម្រាប់កូដ QR នៅកម្រិតកែកំហុសនេះ។ សូមធ្វើឱ្យខ្លី ឬជ្រើសរើសកម្រិតទាបជាងនេះ។",
+      "needsDigitsTheCheckDigit": "{{toUpperCase}} ត្រូវការ {{n}} ខ្ទង់ (ខ្ទង់ត្រួតពិនិត្យត្រូវបានបន្ថែមឱ្យអ្នក) ឬ {{n2}} ខ្ទង់ទាំងអស់។ អ្នកបានបញ្ចូល {{s}}។",
+      "theCheckDigitIsWrong": "ខ្ទង់ត្រួតពិនិត្យខុស៖ {{s}} បញ្ចប់ដោយ {{s2}} ប៉ុន្តែគួរបញ្ចប់ដោយ {{check}}។ សូមលុបខ្ទង់ចុងក្រោយ ដើម្បីឱ្យវាត្រូវបានបន្ថែមឱ្យអ្នក។",
+      "theIsbn10CheckDigit": "ខ្ទង់ត្រួតពិនិត្យ ISBN-10 ខុស៖ វាគួរតែជា {{check}}។ សូមលុបតួអក្សរចុងក្រោយ ដើម្បីឱ្យវាត្រូវបានបន្ថែមឱ្យអ្នក។",
+      "code128CanHoldStandard": "Code 128 អាចផ្ទុកតួអក្សរក្តារចុចស្តង់ដារ (ASCII) តែប៉ុណ្ណោះ។ អក្សរខ្មែរ និងអក្សរមានសញ្ញាត្រូវប្រើកូដ QR ជំនួសវិញ។",
+      "thatMakesLabelsTheLimit": "នោះបង្កើតបាន {{labels}} ស្លាក។ ដែនកំណត់គឺ {{MAX_LABELS}} ក្នុងមួយសន្លឹក។ សូមបន្ថយចំនួនចម្លង ឬបំបែកបញ្ជី។",
+      "thatWouldNeedPagesThe": "នោះត្រូវការ {{pages}} ទំព័រ។ ដែនកំណត់គឺ {{MAX_PAGES}}។ សូមប្រើជួរឈរ ឬជួរដេកច្រើនជាងនេះ ឬបំបែកបញ្ជី។"
     },
     "csv": {
       "lineIsNotValidJson": "ជួរទី {{idx}} មិនមែនជា JSON ត្រឹមត្រូវទេ។",
@@ -3630,7 +3650,11 @@
       "couldNotReadWriteIt": "មិនអាចអាន '{{item}}' បានទេ។ សូមសរសេរដូច age:int(18-65) ឬ email។",
       "sequenceStartStepNeedsWhole": "sequence(start, step) ត្រូវការចំនួនគត់។",
       "choiceABCNeeds": "choice(a|b|c) ត្រូវការយ៉ាងហោចណាស់ពីរជម្រើសដែលញែកដោយ |។",
-      "thatWouldMakeMoreThan": "នោះនឹងបង្កើតក្រឡាលើសពី 2 លាន។ សូមប្រើជួរដេក ឬជួរឈរតិចជាងនេះ។"
+      "thatWouldMakeMoreThan": "នោះនឹងបង្កើតក្រឡាលើសពី 2 លាន។ សូមប្រើជួរដេក ឬជួរឈរតិចជាងនេះ។",
+      "theJoinWouldMakeMore": "ការភ្ជាប់នឹងបង្កើតជួរដេកលើសពី {{MAX_ROWS}}។ សូមពិនិត្យថាជួរឈរសោពិតជាសោមិនជាន់គ្នា។",
+      "couldNotReadWriteIt2": "មិនអាចអាន '{{item}}' បានទេ។ សូមសរសេរដូច Amount:sum ឬ count។ អនុគមន៍៖ {{AGG_FUNCS}}។",
+      "thisJsonIsNotA2": "JSON នេះមិនមែនជាបញ្ជីកំណត់ត្រាទេ។ សូមប្រើឯកសារដែលចាប់ផ្តើមដោយ [ ... ] ឬវាយសោដែលផ្ទុកបញ្ជី។",
+      "unknownColumnTypeTypesSequence": "មិនស្គាល់ប្រភេទជួរឈរ '{{typ}}'។ ប្រភេទ៖ sequence, uuid, int, decimal, bool, date, datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice។"
     },
     "json": {
       "unexpectedCharacter": "តួអក្សរមិនរំពឹងទុក \"{{i}}\"",

@@ -499,10 +499,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
       128: ["sha512", "blake2b"],
     };
     if (!m || !(m[0].length in CANDS)) {
-      throw xErr(
-        "INVALID_CHECKSUM",
-        "Paste a checksum written in hexadecimal (an MD5, SHA-1, SHA-256 or SHA-512 value, or a line from a .sha256 file).",
-      );
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.archive.pasteAChecksumWrittenIn"));
     }
     const expected = m[0].toLowerCase();
     const chosen = String(p.algorithm ?? "auto");

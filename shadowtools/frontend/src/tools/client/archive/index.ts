@@ -52,10 +52,7 @@ function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): 
   for (const f of files) {
     total += f.bytes.length;
     if (total > MAX_UNCOMPRESSED) {
-      throw xErr(
-        "ARCHIVE_TOO_LARGE",
-        `The files add up to more than ${MAX_UNCOMPRESSED / 1048576} MB, which is the most one archive can hold here.`,
-      );
+      throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theFilesAddUpTo", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }));
     }
     const base = cleanSegment((f.name || "file").replace(/\\/g, "/").split("/").pop() || "file");
     members.push({ name: uniqueMemberName(base, used), data: f.bytes });

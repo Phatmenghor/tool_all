@@ -2970,7 +2970,8 @@
       "stopPositionsMustBeBetween0": "Stop positions must be between 0% and 100%.",
       "stopPositionsMustGoUpFrom": "Stop positions must go up from top to bottom (each one at least as big as the one before).",
       "thePictureCanHaveAtMost": "The picture can have at most 1,000,000 pixels (for example 1000 x 1000). You asked for {{w}}.",
-      "thatCardSheetWouldBeToo": "That card sheet would be too large. Use fewer colours or smaller tiles."
+      "thatCardSheetWouldBeToo": "That card sheet would be too large. Use fewer colours or smaller tiles.",
+      "pleaseEnterAtLeastOne": "Please enter at least {{minN}} {{label}}{{s}} (one per line)."
     },
     "dev": {
       "externalReferencesAreNotAllowedRef": "External references are not allowed ($ref \"{{v}}\"). Use local references that start with #.",
@@ -3334,7 +3335,12 @@
       "needsNumbers": "{{fn}}() needs {{count}} number(s).",
       "rangeLoToHi": "{{lo}} to {{hi}}",
       "pleaseEnterAtLeast": "Please enter {{label}} (at least {{minimum}}).",
-      "pleaseEnterLabel": "Please enter {{label}}."
+      "pleaseEnterLabel": "Please enter {{label}}.",
+      "theseMeasurementsGiveABody": "These measurements give a body fat figure outside the normal range (2% to 75%). Please check them.",
+      "isNotAUnitI": "'{{t}}' is not a {{cat}} unit I know. Try one of: {{cat2}}.",
+      "theseThreeSidesCannotMake": "These three sides cannot make a triangle: each side must be shorter than the other two added together.",
+      "youAskedForDifferentNumbers": "You asked for {{count}} different numbers but the range only has {{span}}. Widen the range or lower the count.",
+      "lineGradeIsNotOn": "Line {{i}}: grade '{{grade}}' is not on this scale. Use one of: {{table}}."
     },
     "archive": {
       "thisIsNotAnXlsx": "This is not an .xlsx workbook (or it is an older .xls file).",
@@ -3384,7 +3390,11 @@
       "unsupportedAlgorithm": "Unsupported algorithm '{{algo}}'.",
       "pasteTheExpectedChecksum": "Paste the expected checksum.",
       "aValueHasADifferent": "A {{chosen}} value has a different length from the checksum you pasted.",
-      "thisZipArchiveIsDamaged2": "This ZIP archive is damaged."
+      "thisZipArchiveIsDamaged2": "This ZIP archive is damaged.",
+      "theHeaderRowOfIs": "The header row of '{{fn}}' is different from the first file's. Use 'Match columns by name' to merge files with different columns.",
+      "thisArchiveIsLargerThan2": "This archive is larger than the limits here (at most {{US}} entries or {{MAX_UNCOMPRESSED}} MB).",
+      "theFilesAddUpTo": "The files add up to more than {{MAX_UNCOMPRESSED}} MB, which is the most one archive can hold here.",
+      "pasteAChecksumWrittenIn": "Paste a checksum written in hexadecimal (an MD5, SHA-1, SHA-256 or SHA-512 value, or a line from a .sha256 file)."
     },
     "office": {
       "mustBeAWholeNumber": "{{label}} must be a whole number from {{min}} to {{max}}.",
@@ -3510,7 +3520,10 @@
       "dateOutsideYearsWithZone": "That date is outside the supported years (1 to 9999) once the time zone is applied.",
       "uploadExactly": "Upload {{nMin}} {{label}}(s).",
       "uploadBetween": "Upload between {{nMin}} and {{nMax}} {{label}}s.",
-      "linePrefix": "Line {{n}}: {{message}}"
+      "linePrefix": "Line {{n}}: {{message}}",
+      "mustBeANumberSuch": "{{label}} must be a number such as 1250.50 (letters, NaN and Infinity are not allowed).",
+      "theTextCannotBeRead": "The text cannot be read as columns: new-line character seen in unquoted field - do you need to open the file with newline=''?.",
+      "thereIsNoColumnUse": "There is no column '{{ref}}'. Use a header name, a number (1) or a letter (A). Columns here: {{preview}}."
     },
     "image": {
       "pleaseEnterWatermarkText": "Please enter watermark text.",
@@ -3582,7 +3595,14 @@
       "theLengthDoesNotMatch": "The length does not match EAN-8, UPC-A, EAN-13, ISBN-10 or ISBN-13.",
       "enterDigitsWithoutTheCheck": "Enter {{bodyLen}} digits without the check digit.",
       "aCodeHasCharacters": "A {{toUpperCase}} code has {{bodyLen}} characters.",
-      "invertedCode": "The code is lighter than its background (inverted). Many scanners cannot read inverted codes."
+      "invertedCode": "The code is lighter than its background (inverted). Many scanners cannot read inverted codes.",
+      "thisTextIsTooLong": "This text is too long for a QR code at this error-correction level. Shorten it or choose a lower level.",
+      "needsDigitsTheCheckDigit": "{{toUpperCase}} needs {{n}} digits (the check digit is added for you) or all {{n2}} digits. You entered {{s}}.",
+      "theCheckDigitIsWrong": "The check digit is wrong: {{s}} ends in {{s2}} but should end in {{check}}. Remove the last digit to have it added for you.",
+      "theIsbn10CheckDigit": "The ISBN-10 check digit is wrong: it should be {{check}}. Remove the last character to have it added for you.",
+      "code128CanHoldStandard": "Code 128 can hold standard keyboard characters (ASCII) only. Khmer and accented letters need a QR code instead.",
+      "thatMakesLabelsTheLimit": "That makes {{labels}} labels. The limit is {{MAX_LABELS}} per sheet. Lower the copies or split the list.",
+      "thatWouldNeedPagesThe": "That would need {{pages}} pages. The limit is {{MAX_PAGES}}. Use more columns or rows, or split the list."
     },
     "csv": {
       "lineIsNotValidJson": "Line {{idx}} is not valid JSON.",
@@ -3630,7 +3650,11 @@
       "couldNotReadWriteIt": "Could not read '{{item}}'. Write it like age:int(18-65) or email.",
       "sequenceStartStepNeedsWhole": "sequence(start, step) needs whole numbers.",
       "choiceABCNeeds": "choice(a|b|c) needs at least two options separated by |.",
-      "thatWouldMakeMoreThan": "That would make more than 2 million cells. Use fewer rows or columns."
+      "thatWouldMakeMoreThan": "That would make more than 2 million cells. Use fewer rows or columns.",
+      "theJoinWouldMakeMore": "The join would make more than {{MAX_ROWS}} rows. Check that the key columns are really unique keys.",
+      "couldNotReadWriteIt2": "Could not read '{{item}}'. Write it like Amount:sum or count. Functions: {{AGG_FUNCS}}.",
+      "thisJsonIsNotA2": "This JSON is not a list of records. Use a file that starts with [ ... ], or type the key that holds the list.",
+      "unknownColumnTypeTypesSequence": "Unknown column type '{{typ}}'. Types: sequence, uuid, int, decimal, bool, date, datetime, firstName, lastName, fullName, email, phone, city, country, company, word, sentence, choice."
     },
     "json": {
       "unexpectedCharacter": "unexpected character \"{{i}}\"",

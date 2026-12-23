@@ -426,7 +426,8 @@ export function linesIn(o: Opts, name: string, label: string, minN = 1, maxN = 5
     .split(/\r?\n/)
     .map((s) => s.trim())
     .filter(Boolean);
-  if (out.length < minN) throw err("EMPTY_LIST", `Please enter at least ${minN} ${label}${minN > 1 ? "s" : ""} (one per line).`);
+  if (out.length < minN)
+    throw err("EMPTY_LIST", runtimeT("engineErrors.color.pleaseEnterAtLeastOne", { minN, label, s: minN > 1 ? "s" : "" }));
   if (out.length > maxN) throw err("INVALID_RANGE", runtimeT("engineErrors.color.tooManySMaximumIs", { label, maxN }));
   return out;
 }

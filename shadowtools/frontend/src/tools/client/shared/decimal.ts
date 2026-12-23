@@ -81,10 +81,7 @@ export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
     throw new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.shared.isTooLongToBe", { label: cap(label) }));
   }
   if (!NUM_RE.test(s)) {
-    throw new ClientToolError(
-      "INVALID_OPTION",
-      `${cap(label)} must be a number such as 1250.50 (letters, NaN and Infinity are not allowed).`,
-    );
+    throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumberSuch", { label: cap(label) }));
   }
   let d: Dec;
   try {

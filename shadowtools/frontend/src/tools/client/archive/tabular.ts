@@ -404,10 +404,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
       merged = [addSource ? [...first, "source_file"] : first];
       for (const [fn, rows] of parsed) {
         if (JSON.stringify(rows[0].map((h) => h.trim())) !== JSON.stringify(first.map((h) => h.trim()))) {
-          throw xErr(
-            "HEADER_MISMATCH",
-            `The header row of '${fn}' is different from the first file's. Use 'Match columns by name' to merge files with different columns.`,
-          );
+          throw xErr("HEADER_MISMATCH", runtimeT("engineErrors.archive.theHeaderRowOfIs", { fn }));
         }
         for (const r of rows.slice(1)) merged.push(addSource ? [...r, fn] : r);
       }

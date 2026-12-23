@@ -266,10 +266,7 @@ export function colIndex(ref: string, header: string[]): number {
     if (n >= 1 && n <= header.length) return n - 1;
   }
   const preview = header.slice(0, 12).join(", ") + (header.length > 12 ? " ..." : "");
-  throw xErr(
-    "COLUMN_NOT_FOUND",
-    `There is no column '${ref.slice(0, 40)}'. Use a header name, a number (1) or a letter (A). Columns here: ${preview}.`,
-  );
+  throw xErr("COLUMN_NOT_FOUND", runtimeT("engineErrors.shared.thereIsNoColumnUse", { ref: ref.slice(0, 40), preview }));
 }
 
 export function resolveCols(spec: unknown, header: string[], required = false, label = "columns"): number[] {

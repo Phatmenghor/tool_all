@@ -296,7 +296,10 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
   if (entries.length > MAX_ENTRIES) {
     throw xErr(
       "ARCHIVE_TOO_LARGE",
-      `This archive is larger than the limits here (at most ${MAX_ENTRIES.toLocaleString("en-US")} entries or ${MAX_UNCOMPRESSED / 1048576} MB).`,
+      runtimeT("engineErrors.archive.thisArchiveIsLargerThan2", {
+        US: MAX_ENTRIES.toLocaleString("en-US"),
+        MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576,
+      }),
     );
   }
   for (const e of entries) {

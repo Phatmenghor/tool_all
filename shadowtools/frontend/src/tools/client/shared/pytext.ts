@@ -1,6 +1,7 @@
 /* Python text semantics for the browser ports: code-point lengths, unicodedata catalogs, grapheme splitting, textwrap.wrap,
  * the csv module (excel dialect reader / QUOTE_MINIMAL writer) and Python-regex -> JS RegExp translation with m.expand() templates. */
 import { ClientToolError } from "./report";
+import { runtimeT } from "@/i18n/runtime";
 
 // ------------------------------------------------------------------------------------------------- strings
 /** Python `len(s)` (code points, not UTF-16 units). */
@@ -201,10 +202,7 @@ export function csvRead(text: string, delimiter = ",", quotechar = '"'): string[
           state = "SR";
           return true;
         }
-        throw new ClientToolError(
-          "INVALID_INPUT",
-          "The text cannot be read as columns: new-line character seen in unquoted field - do you need to open the file with newline=''?.",
-        );
+        throw new ClientToolError("INVALID_INPUT", runtimeT("engineErrors.shared.theTextCannotBeRead"));
     }
     return false;
   };

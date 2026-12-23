@@ -278,7 +278,7 @@ export const gpaGradeCalculator: ReportEngine = ({ options: o, files }) => {
       if (!(letter in table)) {
         throw new ClientToolError(
           "INVALID_OPTION",
-          `Line ${i}: grade '${grade}' is not on this scale. Use one of: ${Object.keys(table).join(", ")}.`,
+          runtimeT("engineErrors.calc.lineGradeIsNotOn", { i, grade, table: Object.keys(table).join(", ") }),
         );
       }
       gp = new D(table[letter]);
