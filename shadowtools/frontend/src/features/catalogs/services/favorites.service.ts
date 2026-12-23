@@ -14,3 +14,8 @@ export async function addFavorite(toolId: string): Promise<ToolSummary | undefin
 export async function removeFavorite(toolId: string): Promise<void> {
   await axiosClientWithAuth.delete(`${API}/${toolId}`);
 }
+
+/** The signed-in user's favorite tools. */
+export async function fetchFavorites(): Promise<ToolSummary[]> {
+  return (await axiosClientWithAuth.get(API)).data.data;
+}
