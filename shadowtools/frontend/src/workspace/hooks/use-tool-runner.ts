@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
 import type { ToolDetail } from "@/features/catalogs";
+import { runtimeT } from "@/i18n/runtime";
 import { createSmoothProgress } from "@/lib/progress";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
 import type { RunState, ToolSession, ToolShape } from "../lib/types";
@@ -96,7 +97,7 @@ export function useToolRunner(
         if (my !== seq.current) return;
         setOutput(null);
         setDoneSec(null);
-        setError(err instanceof Error ? err.message : "Processing failed.");
+        setError(err instanceof Error ? err.message : runtimeT("engineErrors.common.processingFailed"));
       } finally {
         if (my === seq.current) {
           setRunning(false);

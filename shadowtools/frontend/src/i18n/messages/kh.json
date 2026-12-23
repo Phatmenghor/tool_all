@@ -2923,5 +2923,10 @@
     "reason": "មូលហេតុ",
     "category": "ប្រភេទ",
     "tags": "ស្លាក"
+  },
+  "engineErrors": {
+    "common": {
+      "processingFailed": "ដំណើរការបរាជ័យ។"
+    }
   }
 }

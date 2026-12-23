@@ -2923,5 +2923,10 @@
     "reason": "Reason",
     "category": "Category",
     "tags": "Tags"
+  },
+  "engineErrors": {
+    "common": {
+      "processingFailed": "Processing failed."
+    }
   }
 }
