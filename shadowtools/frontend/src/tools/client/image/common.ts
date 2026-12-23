@@ -13,6 +13,7 @@ import { decodeImage, encodeImage, makeRgbaImage, resizeBilinear, tryCanvas2d, t
 import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { extOf, needInputs, type UploadedFile } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 export type ImgHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
@@ -74,10 +75,13 @@ function dedupeKey(candidate: string, seen: Set<string>): string {
 async function readOneUploadedFile(f: File, accept: string[] | "*"): Promise<UploadedFile> {
   const ext = extOf(f.name);
   if (accept !== "*" && !accept.includes(ext)) {
-    throw xErr("UNSUPPORTED_TYPE", `Unsupported file type '${ext || "unknown"}'. Accepted: ${accept.join(", ")}.`);
+    throw xErr(
+      "UNSUPPORTED_TYPE",
+      runtimeT("engineErrors.image.unsupportedFileTypeAccepted", { unknown: ext || "unknown", accept: accept.join(", ") }),
+    );
   }
   const bytes = new Uint8Array(await f.arrayBuffer());
-  if (!bytes.length) throw xErr("EMPTY_FILE", "The uploaded file is empty.");
+  if (!bytes.length) throw xErr("EMPTY_FILE", runtimeT("engineErrors.image.theUploadedFileIsEmpty"));
   return { name: f.name, bytes };
 }
 
@@ -97,7 +101,12 @@ export async function runImageBatch(
   singleSummary?: ReportData,
 ): Promise<FileOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1
+        ? runtimeT("engineErrors.shared.uploadExactly", { nMin: 1, label })
+        : runtimeT("engineErrors.shared.uploadBetween", { nMin: 1, nMax: maxFiles, label }),
+    );
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);
@@ -204,7 +213,12 @@ export async function runImageTextBatch(
   combinedMime: string,
 ): Promise<TextOut> {
   if (files.length < 1 || files.length > maxFiles) {
-    throw xErr("WRONG_FILE_COUNT", maxFiles === 1 ? `Upload 1 ${label}(s).` : `Upload between 1 and ${maxFiles} ${label}s.`);
+    throw xErr(
+      "WRONG_FILE_COUNT",
+      maxFiles === 1
+        ? runtimeT("engineErrors.shared.uploadExactly", { nMin: 1, label })
+        : runtimeT("engineErrors.shared.uploadBetween", { nMin: 1, nMax: maxFiles, label }),
+    );
   }
   if (files.length === 1) {
     reportImageProgress(15, files[0].name);
@@ -285,7 +299,7 @@ export type RgbaTuple = [number, number, number, number];
 
 export function checkDim(w: number, h: number): void {
   if (w < 1 || h < 1 || w > MAX_SIDE || h > MAX_SIDE || w * h > MAX_PX) {
-    throw xErr("IMAGE_TOO_LARGE", `Image dimensions ${w}x${h} exceed the allowed limit.`);
+    throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.image.imageDimensionsXExceedThe", { w, h }));
   }
 }
 
@@ -296,7 +310,7 @@ export function hexRgba(value: unknown, def: RgbaTuple = [255, 255, 255, 255]): 
   if (!s) return def;
   const h = s.length === 3 ? s[0] + s[0] + s[1] + s[1] + s[2] + s[2] : s;
   if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(h)) {
-    throw xErr("INVALID_COLOR", `'${String(value).slice(0, 20)}' is not a valid HEX colour.`);
+    throw xErr("INVALID_COLOR", runtimeT("engineErrors.image.isNotAValidHex", { value: String(value).slice(0, 20) }));
   }
   return [
     parseInt(h.slice(0, 2), 16),
@@ -394,7 +408,7 @@ function u32be(b: Uint8Array, o: number): number {
 }
 
 export function decodeBmp(b: Uint8Array): RgbaImage {
-  if (b.length < 54 || b[0] !== 0x42 || b[1] !== 0x4d) throw xErr("INVALID_IMAGE", "Invalid BMP file.");
+  if (b.length < 54 || b[0] !== 0x42 || b[1] !== 0x4d) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.invalidBmpFile"));
   const pxOffset = u32le(b, 10);
   const w = i32le(b, 18);
   const rawH = i32le(b, 22);
@@ -402,8 +416,8 @@ export function decodeBmp(b: Uint8Array): RgbaImage {
   const bpp = u16le(b, 28);
   const comp = u32le(b, 30);
   checkDim(w, h);
-  if (comp !== 0 && comp !== 3) throw xErr("INVALID_IMAGE", "Compressed BMP formats are not supported.");
-  if (bpp !== 24 && bpp !== 32 && bpp !== 8) throw xErr("INVALID_IMAGE", "Unsupported BMP bit depth.");
+  if (comp !== 0 && comp !== 3) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.compressedBmpFormatsAreNot"));
+  if (bpp !== 24 && bpp !== 32 && bpp !== 8) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.unsupportedBmpBitDepth"));
   const topDown = rawH < 0;
   const out = new Uint8Array(w * h * 4);
   const rowStride = Math.floor((bpp * w + 31) / 32) * 4;
@@ -471,9 +485,9 @@ export function encodeBmp(img: RgbaImage): Uint8Array {
 }
 
 export async function decodeIcoAll(b: Uint8Array): Promise<Array<{ size: number; img: RgbaImage }>> {
-  if (b.length < 6 || u16le(b, 0) !== 0 || u16le(b, 2) !== 1) throw xErr("INVALID_IMAGE", "Invalid ICO file.");
+  if (b.length < 6 || u16le(b, 0) !== 0 || u16le(b, 2) !== 1) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.invalidIcoFile"));
   const count = u16le(b, 4);
-  if (count < 1 || b.length < 6 + count * 16) throw xErr("INVALID_IMAGE", "Invalid ICO directory.");
+  if (count < 1 || b.length < 6 + count * 16) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.invalidIcoDirectory"));
   const results: Array<{ size: number; img: RgbaImage }> = [];
   for (let i = 0; i < count; i++) {
     const off = 6 + i * 16;
@@ -523,7 +537,7 @@ export async function decodeIcoAll(b: Uint8Array): Promise<Array<{ size: number;
       results.push({ size: Math.max(iw, ih), img: { width: iw, height: ih, rgba: out } });
     }
   }
-  if (!results.length) throw xErr("INVALID_IMAGE", "No readable icon images inside ICO.");
+  if (!results.length) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.noReadableIconImagesInside"));
   results.sort((a, z) => z.size - a.size);
   return results;
 }
@@ -642,7 +656,7 @@ function parseSvgSize(svgText: string, reqWidth?: number): { width: number; heig
 
 export async function rasterizeSvg(bytes: Uint8Array, targetWidth?: number): Promise<RgbaImage> {
   const svgText = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
-  if (!svgText.includes("<svg")) throw xErr("INVALID_IMAGE", "The file does not look like an SVG image.");
+  if (!svgText.includes("<svg")) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.theFileDoesNotLook"));
   const { width, height } = parseSvgSize(svgText, targetWidth);
   checkDim(width, height);
   if (typeof document !== "undefined" && typeof Image !== "undefined") {
@@ -656,7 +670,7 @@ export async function rasterizeSvg(bytes: Uint8Array, targetWidth?: number): Pro
             ctxInfo.ctx.drawImage(img, 0, 0, width, height);
             resolve();
           };
-          img.onerror = () => reject(xErr("INVALID_IMAGE", "Could not render the SVG."));
+          img.onerror = () => reject(xErr("INVALID_IMAGE", runtimeT("engineErrors.image.couldNotRenderTheSvg")));
           img.src = url;
         });
         const data = ctxInfo.ctx.getImageData(0, 0, width, height).data;
@@ -818,7 +832,7 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
     }
     if (fmt === "tiff") {
       const ifds = UTIF.decode(bytes);
-      if (!ifds.length) throw xErr("INVALID_IMAGE", "Empty TIFF file.");
+      if (!ifds.length) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.emptyTiffFile"));
       const picked = allFrames ? ifds : [ifds[0]];
       const frames = picked.map((ifd) => {
         UTIF.decodeImage(bytes, ifd);
@@ -839,7 +853,7 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
         h = gif.lsd.height;
       checkDim(w, h);
       const parsed = decompressFrames(gif, true);
-      if (!parsed.length) throw xErr("INVALID_IMAGE", "Empty GIF file.");
+      if (!parsed.length) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.emptyGifFile"));
       const frames: RgbaImage[] = [];
       const canvas = new Uint8Array(w * h * 4);
       let backup: Uint8Array | null = null;
@@ -890,7 +904,7 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
       try {
         img = await decode({ buffer: bytes });
       } catch {
-        throw xErr("INVALID_IMAGE", "This HEIC file could not be read. It may be damaged or use an unsupported variant.");
+        throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.thisHeicFileCouldNot"));
       }
       checkDim(img.width, img.height);
       return {
@@ -929,7 +943,7 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
           return { frames: [fallback], format: "WEBP", mode: "RGB", dpi: null, hasAlpha: false };
         }
       }
-      throw xErr("INVALID_IMAGE", "The WebP image could not be decoded.");
+      throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.theWebpImageCouldNot"));
     }
     const img = await decodeImage(bytes);
     checkDim(img.width, img.height);
@@ -942,7 +956,7 @@ export async function decodeImageEx(bytes: Uint8Array, nameHint = "", allFrames 
     };
   } catch (e) {
     if (typeof (e as { code?: unknown })?.code === "string") throw e;
-    throw xErr("INVALID_IMAGE", "The uploaded file is not a readable image.");
+    throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.theUploadedFileIsNot"));
   }
 }
 

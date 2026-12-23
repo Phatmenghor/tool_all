@@ -7,6 +7,7 @@ import { PyFloat, pyDumps } from "../shared/py";
 import { JsonError, PyDict, isDict, loadJson, loads, type PyVal } from "../shared/pyjson";
 import { CODEPOINT2NAME, escapeHtml, unescapeHtml } from "../shared/html";
 import { cpLen, cps } from "../shared/pytext";
+import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const enc = new TextEncoder();
@@ -38,7 +39,7 @@ export function b64decodeStrict(s: string): Uint8Array | null {
 function encodeText(text: string, charset: string): Uint8Array {
   if (charset === "latin-1") {
     const bad = cps(text).find((c) => c.codePointAt(0)! > 255);
-    if (bad) throw E("INVALID_OPTION", `The character '${bad}' cannot be written in Latin-1. Choose UTF-8.`);
+    if (bad) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.theCharacterCannotBeWrittenIn", { bad }));
     return Uint8Array.from(text, (c) => c.charCodeAt(0));
   }
   if (charset === "utf-16le") {
@@ -80,7 +81,7 @@ export function decodeBase64(text: string): Uint8Array {
   const m = /^data:[^,;]*(;[^,]*)?,/i.exec(s);
   if (m) s = s.slice(m[0].length);
   s = s.replace(/\s+/g, "");
-  if (!s) throw E("MISSING_OPTION", "Paste some Base64 first.");
+  if (!s) throw E("MISSING_OPTION", runtimeT("engineErrors.dev.pasteSomeBase64First"));
   if (!/^[A-Za-z0-9+/_\-]*={0,2}$/.test(s)) {
     const bad = cps(s).find((c) => !/[A-Za-z0-9+/_=\-]/.test(c)) ?? "?";
     throw E("INVALID_BASE64", `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`);
@@ -111,16 +112,13 @@ function base64Decoder(o: Opts): TextOut {
     } else if (charset === "utf-16le") text = new TextDecoder("utf-16le", { fatal: true }).decode(raw);
     else text = decodeUtf8(raw);
   } catch {
-    throw E(
-      "NOT_TEXT",
-      `The decoded data (${raw.length} bytes) is not valid ${charset} text. Choose 'Hex' output to see the bytes, or another character set.`,
-    );
+    throw E("NOT_TEXT", runtimeT("engineErrors.dev.theDecodedDataBytesIsNot", { raw: raw.length, charset }));
   }
   if (out === "json") {
     try {
       text = JSON.stringify(JSON.parse(text), null, 2);
     } catch {
-      throw E("INVALID_JSON", "The decoded text is not valid JSON. Choose 'Text' output to see it as it is.");
+      throw E("INVALID_JSON", runtimeT("engineErrors.dev.theDecodedTextIsNotValid"));
     }
   }
   return R(text, "decoded.txt", { bytes: raw.length });
@@ -161,19 +159,19 @@ function urlDecoder(o: Opts): TextOut {
   if (m)
     throw E(
       "INVALID_URL_ENCODING",
-      `Malformed percent-encoding at position ${cpLen(text.slice(0, m.index)) + 1}: '%' must be followed by two hex digits.`,
+      runtimeT("engineErrors.dev.malformedPercentEncodingAtPositionMust", { cpLen: cpLen(text.slice(0, m.index)) + 1 }),
     );
   try {
     unquote(text);
   } catch {
-    throw E("INVALID_URL_ENCODING", "The percent-encoded bytes are not valid UTF-8 text.");
+    throw E("INVALID_URL_ENCODING", runtimeT("engineErrors.dev.thePercentEncodedBytesAreNot"));
   }
   const form = o.choice("mode", ["component", "form"] as const, "component") === "form";
   let out: string;
   try {
     out = unquote(form ? text.replace(/\+/g, " ") : text);
   } catch {
-    throw E("INVALID_URL_ENCODING", "The percent-encoded bytes are not valid UTF-8 text.");
+    throw E("INVALID_URL_ENCODING", runtimeT("engineErrors.dev.thePercentEncodedBytesAreNot"));
   }
   return R(out + "\n", "decoded.txt");
 }
@@ -200,10 +198,10 @@ const htmlEntityDecoder = (o: Opts) => R(unescapeHtml(textIn(o, "input", true, u
 
 // ------------------------------------------------------------------------------------------------- JWT
 function b64uDecode(part: string, what: string): Uint8Array {
-  if (!/^[A-Za-z0-9_\-]*$/.test(part)) throw E("INVALID_JWT", `The ${what} is not valid Base64URL.`);
+  if (!/^[A-Za-z0-9_\-]*$/.test(part)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
   const pad = part + "=".repeat((4 - (part.length % 4)) % 4);
   const out = b64decodeStrict(pad.replace(/-/g, "+").replace(/_/g, "/"));
-  if (!out) throw E("INVALID_JWT", `The ${what} is not valid Base64URL.`);
+  if (!out) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
   return out;
 }
 export const b64u = (raw: Uint8Array) => b64encode(raw, true).replace(/=+$/, "");
@@ -244,7 +242,7 @@ function jwtDecoder(o: Opts): TextOut {
   if (token.toLowerCase().startsWith("bearer ")) token = token.slice(7).trim();
   const parts = token.split(".");
   if (![2, 3].includes(parts.length) || !parts[0] || !parts[1])
-    throw E("INVALID_JWT", "A JWT has three parts separated by dots (header.payload.signature).");
+    throw E("INVALID_JWT", runtimeT("engineErrors.dev.aJwtHasThreePartsSeparated"));
   let header: PyVal;
   let payloadRaw: string;
   try {
@@ -252,7 +250,7 @@ function jwtDecoder(o: Opts): TextOut {
     payloadRaw = decodeUtf8(b64uDecode(parts[1], "payload"));
   } catch (e) {
     if (e instanceof ClientToolError && e.code === "INVALID_JWT") throw e;
-    throw E("INVALID_JWT", "The header is not valid JSON.");
+    throw E("INVALID_JWT", runtimeT("engineErrors.dev.theHeaderIsNotValidJson"));
   }
   let payload: PyVal;
   let payloadNote: string | null = null;
@@ -263,7 +261,7 @@ function jwtDecoder(o: Opts): TextOut {
     payload = new PyDict([["_raw", payloadRaw]]);
     payloadNote = "The payload is not JSON; the raw text is shown.";
   }
-  if (!isDict(header)) throw E("INVALID_JWT", "The header must be a JSON object.");
+  if (!isDict(header)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theHeaderMustBeAJson"));
   const algV = header.get("alg");
   const alg = algV === undefined ? "" : typeof algV === "string" ? algV : String(algV);
   const secret = o.str("secret", null, false, null, 10_000);
@@ -274,7 +272,7 @@ function jwtDecoder(o: Opts): TextOut {
   ] as [string, PyVal][]);
   const warnings: string[] = [];
   if (payloadNote) warnings.push(payloadNote);
-  if (alg.toLowerCase() === "none") warnings.push("The token uses alg 'none': it is unsigned and must never be trusted.");
+  if (alg.toLowerCase() === "none") warnings.push(runtimeT("engineErrors.dev.theTokenUsesAlgNoneIt"));
   if (secret) {
     if (alg in HS && sig.get("present")) {
       const want = hmac(HS[alg], utf8(secret), utf8(`${parts[0]}.${parts[1]}`));
@@ -304,12 +302,12 @@ function jwtDecoder(o: Opts): TextOut {
       if (claims.has("exp")) {
         const expired = now >= numOf(payload.get("exp")!)!;
         (claims.get("exp") as PyDict).set("expired", expired);
-        if (expired) warnings.push("The token has expired (exp is in the past).");
+        if (expired) warnings.push(runtimeT("engineErrors.dev.theTokenHasExpiredExpIs"));
       }
       if (claims.has("nbf")) {
         const active = now >= numOf(payload.get("nbf")!)!;
         (claims.get("nbf") as PyDict).set("active", active);
-        if (!active) warnings.push("The token is not valid yet (nbf is in the future).");
+        if (!active) warnings.push(runtimeT("engineErrors.dev.theTokenIsNotValidYet"));
       }
     }
   }
@@ -392,11 +390,12 @@ function unicodeEscapeConverter(o: Opts): TextOut {
             g.slice(1, 7).find((x) => x)!,
             16,
           );
-    if (cp > 0x10ffff) throw E("INVALID_ESCAPE", `Code point ${"0X" + cp.toString(16).toUpperCase()} is beyond U+10FFFF.`);
+    if (cp > 0x10ffff)
+      throw E("INVALID_ESCAPE", runtimeT("engineErrors.dev.codePointIsBeyondU10ffff", { X: "0X" + cp.toString(16).toUpperCase() }));
     return cp <= 0xffff ? String.fromCharCode(cp) : String.fromCodePoint(cp);
   });
   if (/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/.test(s)) {
-    throw E("INVALID_ESCAPE", "The text has a lone surrogate (\\uD800-\\uDFFF without its partner).");
+    throw E("INVALID_ESCAPE", runtimeT("engineErrors.dev.theTextHasALoneSurrogate"));
   }
   return R(s, "unescaped.txt");
 }
@@ -414,14 +413,13 @@ function hexTextConverter(o: Opts): TextOut {
     return R((sep === "0x" ? digits.map((d) => "0x" + d).join(" ") : digits.join(HEX_SEPS[sep])) + "\n", "hex.txt", { bytes: raw.length });
   }
   const cleaned = text.replace(/0[xX]|\\x|[\s:,;\-]/g, "");
-  if (!cleaned || !/^[0-9A-Fa-f]+$/.test(cleaned))
-    throw E("INVALID_HEX", "This is not valid hex: use only 0-9 and A-F (spaces, colons, commas and 0x are fine).");
-  if (cleaned.length % 2) throw E("INVALID_HEX", "The hex has an odd number of digits - every byte needs two.");
+  if (!cleaned || !/^[0-9A-Fa-f]+$/.test(cleaned)) throw E("INVALID_HEX", runtimeT("engineErrors.dev.thisIsNotValidHexUse"));
+  if (cleaned.length % 2) throw E("INVALID_HEX", runtimeT("engineErrors.dev.theHexHasAnOddNumber"));
   const bytes = Uint8Array.from(cleaned.match(/../g)!.map((h) => parseInt(h, 16)));
   try {
     return R(decodeUtf8(bytes), "text.txt", { bytes: bytes.length });
   } catch {
-    throw E("NOT_TEXT", "These bytes are not valid UTF-8 text.");
+    throw E("NOT_TEXT", runtimeT("engineErrors.dev.theseBytesAreNotValidUtf"));
   }
 }
 
@@ -433,15 +431,13 @@ function binaryTextConverter(o: Opts): TextOut {
     return R(Array.from(raw, (b) => b.toString(2).padStart(8, "0")).join(sep) + "\n", "binary.txt", { bytes: raw.length });
   }
   const cleaned = text.replace(/\s+/g, "");
-  if (!cleaned || !/^[01]+$/.test(cleaned))
-    throw E("INVALID_BINARY", "This is not valid binary: use only 0 and 1 (spaces between bytes are fine).");
-  if (cleaned.length % 8)
-    throw E("INVALID_BINARY", `The binary has ${cleaned.length} digits - it must be a multiple of 8 (one byte = 8 bits).`);
+  if (!cleaned || !/^[01]+$/.test(cleaned)) throw E("INVALID_BINARY", runtimeT("engineErrors.dev.thisIsNotValidBinaryUse"));
+  if (cleaned.length % 8) throw E("INVALID_BINARY", runtimeT("engineErrors.dev.theBinaryHasDigitsItMust", { cleaned: cleaned.length }));
   const raw = Uint8Array.from(cleaned.match(/.{8}/g)!.map((x) => parseInt(x, 2)));
   try {
     return R(decodeUtf8(raw), "text.txt", { bytes: raw.length });
   } catch {
-    throw E("NOT_TEXT", "These bytes are not valid UTF-8 text.");
+    throw E("NOT_TEXT", runtimeT("engineErrors.dev.theseBytesAreNotValidUtf"));
   }
 }
 
@@ -470,7 +466,7 @@ function jsonEscapeUnescape(o: Opts): TextOut {
     if (e instanceof JsonError)
       throw E(
         "INVALID_ESCAPE",
-        `Could not unescape: ${e.msg} (position ${cpLen(s.slice(0, e.pos))}). Quotes inside the text must be written as \\".`,
+        runtimeT("engineErrors.dev.couldNotUnescapePositionQuotesInside", { e: e.msg, cpLen: cpLen(s.slice(0, e.pos)) }),
       );
     throw e;
   }

@@ -8,6 +8,6 @@ export function runtimeLocale(): Locale {
 }
 
 /** Looks up a message key in the current page language. */
-export function runtimeT(key: string, vars?: Record<string, string | number>): string {
+export function runtimeT(key: string, vars?: Record<string, string | number | bigint | null | undefined>): string {
   return translator(runtimeLocale())(key, vars);
 }

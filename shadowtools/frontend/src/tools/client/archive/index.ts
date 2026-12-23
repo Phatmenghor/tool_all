@@ -26,6 +26,7 @@ import {
 } from "./common";
 import { ARCHIVE_INSPECT_HANDLERS } from "./inspect";
 import { ARCHIVE_TABULAR_HANDLERS } from "./tabular";
+import { runtimeT } from "@/i18n/runtime";
 
 const ANY = "*" as const;
 const ZIP_MIME = "application/zip";
@@ -51,10 +52,7 @@ function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): 
   for (const f of files) {
     total += f.bytes.length;
     if (total > MAX_UNCOMPRESSED) {
-      throw xErr(
-        "ARCHIVE_TOO_LARGE",
-        `The files add up to more than ${MAX_UNCOMPRESSED / 1048576} MB, which is the most one archive can hold here.`,
-      );
+      throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theFilesAddUpTo", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }));
     }
     const base = cleanSegment((f.name || "file").replace(/\\/g, "/").split("/").pop() || "file");
     members.push({ name: uniqueMemberName(base, used), data: f.bytes });
@@ -76,7 +74,7 @@ async function extractHelper(
     return smartFileOrText(data, fname, safeMime(fname), { files: 1, bytes: data.length });
   }
   if (!members.some((m) => m.data !== null)) {
-    throw xErr("ARCHIVE_EMPTY", "This archive has no files in it.");
+    throw xErr("ARCHIVE_EMPTY", runtimeT("engineErrors.archive.thisArchiveHasNoFiles"));
   }
   const out = await buildZipBytes(members, level);
   const meta = { ...membersSummary(members), sizeAfter: out.length };
@@ -196,7 +194,7 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
     const up = await needInputs(files, 1, 1, ANY, "File");
     const data = up[0].bytes;
     if (data.length > MAX_UNCOMPRESSED) {
-      throw xErr("FILE_TOO_LARGE", `Files up to ${MAX_UNCOMPRESSED / 1048576} MB can be compressed here.`);
+      throw xErr("FILE_TOO_LARGE", runtimeT("engineErrors.archive.filesUpToMbCan", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }));
     }
     const lvl = Number(p.level ?? 6);
     const inner = asciiName(up[0].name, "file");
@@ -225,7 +223,7 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
   "zip-to-tar-gz": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".zip"], "ZIP file");
     const members = await readZipMembers(up[0].bytes, p.skipJunk !== false);
-    if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", "This ZIP has no files in it.");
+    if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", runtimeT("engineErrors.archive.thisZipHasNoFiles"));
     const out = buildTarGzBytes(members, Number(p.level ?? 6));
     return new FileOut(new Blob([out.slice().buffer], { type: TGZ_MIME }), `${asciiStem(up[0].name, "archive")}.tar.gz`, {
       ...membersSummary(members),
@@ -236,7 +234,7 @@ export const ARCHIVE_ENGINES = xkitEngine(catalog, {
   "tar-gz-to-zip": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".gz", ".tgz", ".tar"], "TAR.GZ, TGZ or TAR file");
     const members = readTarMembers(up[0].bytes, p.skipJunk !== false);
-    if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", "This archive has no files in it.");
+    if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", runtimeT("engineErrors.archive.thisArchiveHasNoFiles"));
     const out = await buildZipBytes(members, Number(p.level ?? 6));
     const base = up[0].name.toLowerCase().endsWith(".tar.gz") ? up[0].name.slice(0, -7) : up[0].name;
     return new FileOut(new Blob([out.slice().buffer], { type: ZIP_MIME }), `${asciiStem(base, "archive")}.zip`, {

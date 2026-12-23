@@ -6,6 +6,7 @@ import { FileOut, TextOut } from "../shared/report";
 import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { XLSX_MIME, asciiSafe, buildZipMap, escXml, openOfficeZip, readCoreProps, stemOf, uniqueName, type OfficeHandler } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 type Book = Array<{ title: string; state: string; rows: unknown[][] }>;
 
@@ -52,7 +53,7 @@ async function readBook(data: Uint8Array, name = "workbook.xlsx"): Promise<Book>
   try {
     await wb.xlsx.load(data.slice().buffer);
   } catch {
-    throw xErr("XLSX_INVALID", `The workbook '${name}' could not be read.`);
+    throw xErr("XLSX_INVALID", runtimeT("engineErrors.office.theWorkbookCouldNotBe", { name }));
   }
   return wb.worksheets.map((ws) => {
     const rows: unknown[][] = [];
@@ -90,11 +91,11 @@ function pickSheets(book: Book, p: Record<string, unknown>, defaultAll = false):
   if (!spec) return [0];
   if (/^\d+$/.test(spec)) {
     const idx = Number(spec) - 1;
-    if (idx < 0 || idx >= book.length) throw xErr("SHEET_NOT_FOUND", `There is no sheet #${spec}.`);
+    if (idx < 0 || idx >= book.length) throw xErr("SHEET_NOT_FOUND", runtimeT("engineErrors.office.thereIsNoSheet", { spec }));
     return [idx];
   }
   const idx = book.findIndex((s) => s.title.toLowerCase() === spec.toLowerCase());
-  if (idx < 0) throw xErr("SHEET_NOT_FOUND", `Sheet '${spec}' was not found.`);
+  if (idx < 0) throw xErr("SHEET_NOT_FOUND", runtimeT("engineErrors.office.sheetWasNotFound", { spec }));
   return [idx];
 }
 
@@ -160,7 +161,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
           }
         }
       }
-      if (!outRows.length) throw xErr("EMPTY_TABLE", "These workbooks have no data to merge.");
+      if (!outRows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.office.theseWorkbooksHaveNoData"));
       const bytes = await writeBook([{ title: "Merged", rows: outRows }], header, header);
       return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", {
         workbooks: books.length,
@@ -223,7 +224,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       parts.push(html);
       shown += body.length;
     }
-    if (!parts.length) throw xErr("EMPTY_TABLE", "There is no data in the chosen sheet.");
+    if (!parts.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.office.thereIsNoDataIn"));
     const bodyHtml = parts.join("\n");
     const full = Boolean(p.fullPage ?? true);
     const page = full
@@ -262,7 +263,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
       parts.push(lines.join("\n"));
       shown += body.length;
     }
-    if (!parts.length) throw xErr("EMPTY_TABLE", "There is no data in the chosen sheet.");
+    if (!parts.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.office.thereIsNoDataIn"));
     return new TextOut(`${parts.join("\n\n")}\n`, `${stemOf(up[0].name)}.md`, "text/markdown", { sheets: parts.length, rows: shown });
   },
 
@@ -320,7 +321,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
               if (/^\d+$/.test(part)) return Number(part) - 1;
               if (/^[A-Za-z]{1,3}$/.test(part)) return colLettersToIdx(part);
               const found = names.findIndex((n) => n.trim().toLowerCase() === part.toLowerCase());
-              if (found < 0) throw xErr("COLUMN_NOT_FOUND", `There is no column '${part}'.`);
+              if (found < 0) throw xErr("COLUMN_NOT_FOUND", runtimeT("engineErrors.office.thereIsNoColumn", { part }));
               return found;
             })
         : [];

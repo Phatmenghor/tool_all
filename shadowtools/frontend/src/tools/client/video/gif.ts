@@ -4,6 +4,7 @@ import { applyPalette, GIFEncoder, quantize } from "gifenc";
 import { choice } from "../shared/report";
 import type { ReportEngine } from "../shared/report";
 import { fmtTime, loadMedia, needFiles, num, openVideo, outFile, parseTime, sizeLabel, stem, videoError } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const MAX_FRAMES = 450;
 
@@ -106,7 +107,7 @@ export const videoToGif: ReportEngine = async ({ options: o, files, onProgress }
   const info = await openVideo(mb, file);
   const start = parseTime(o.start, "Start time", 0) ?? 0;
   if (start >= info.duration)
-    throw videoError("INVALID_RANGE", `The start time is after the end of the video (${fmtTime(info.duration)}).`);
+    throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theStartTimeIsAfterThe", { fmtTime: fmtTime(info.duration) }));
   const length = Math.min(Math.max(0.5, num(o.duration, 5)), 30, info.duration - start);
   const speed = Math.min(4, Math.max(0.25, num(o.speed, 1)));
   const look = LOOKS[String(o.preset ?? "custom")];
@@ -116,7 +117,7 @@ export const videoToGif: ReportEngine = async ({ options: o, files, onProgress }
   if (frames > MAX_FRAMES)
     throw videoError(
       "TOO_MANY_FRAMES",
-      `${fps} fps for ${outLength.toFixed(1)} s is ${frames} frames. The limit is ${MAX_FRAMES}. Lower the frame rate or the length.`,
+      runtimeT("engineErrors.video.fpsForSIsFramesThe", { fps, outLength: outLength.toFixed(1), frames, MAX_FRAMES }),
     );
   const crop = RATIOS[String(o.crop ?? "original")];
   const srcRatio = crop ?? info.width / info.height;
@@ -145,7 +146,7 @@ export const videoToGif: ReportEngine = async ({ options: o, files, onProgress }
     } else if (rgbaFrames.length) rgbaFrames.push(rgbaFrames[rgbaFrames.length - 1]);
     onProgress?.(Math.round((++i / frames) * 55), "reading frames");
   }
-  if (!rgbaFrames.length) throw videoError("NO_FRAMES", "No pictures could be read from that part of the video.");
+  if (!rgbaFrames.length) throw videoError("NO_FRAMES", runtimeT("engineErrors.video.noPicturesCouldBeReadFrom"));
 
   // one palette for the whole GIF (built from up to 8 evenly spaced frames) keeps colours steady between frames
   const pick = Array.from(

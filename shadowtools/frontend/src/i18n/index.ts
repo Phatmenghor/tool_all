@@ -30,7 +30,7 @@ function lookup(bundle: unknown, key: string): unknown {
 
 /** Dot-path lookup with English fallback and {{var}} interpolation. */
 export function translator(locale: Locale) {
-  return (key: string, vars?: Record<string, string | number>): string => {
+  return (key: string, vars?: Record<string, string | number | bigint | null | undefined>): string => {
     const raw = lookup(BUNDLES[locale], key) ?? lookup(BUNDLES.en, key);
     if (typeof raw !== "string") return key;
     if (!vars) return raw;

@@ -3,6 +3,7 @@
 import { ClientToolError } from "../shared/report";
 import { ensureAudioEncoder } from "../video/common";
 import { resamplePcm, seconds, type Pcm } from "./dsp";
+import { runtimeT } from "@/i18n/runtime";
 
 export type AudioExt = "mp3" | "wav" | "flac" | "ogg" | "opus" | "m4a" | "aac" | "m4r";
 export const MAX_AUDIO_S = 1800; // 30 minutes: the whole sound is held in memory
@@ -41,7 +42,7 @@ export function extOf(name: string): AudioExt | null {
 
 export async function loadAudioLib() {
   if (typeof globalThis.AudioEncoder === "undefined" || typeof globalThis.AudioBuffer === "undefined") {
-    throw err("UNSUPPORTED_BROWSER", "This browser cannot process audio. Use a recent Chrome, Edge, Firefox or Safari.");
+    throw err("UNSUPPORTED_BROWSER", runtimeT("engineErrors.audio.thisBrowserCannotProcessAudioUse"));
   }
   return import("mediabunny");
 }
@@ -53,18 +54,21 @@ export async function decodeFile(file: File, maxSeconds = MAX_AUDIO_S): Promise<
   try {
     await input.getFormat();
   } catch {
-    throw err(
-      "INVALID_FILE",
-      `${file.name} is not an audio file this browser can read. MP3, WAV, FLAC, OGG, OPUS, M4A and AAC files work; WMA does not.`,
-    );
+    throw err("INVALID_FILE", runtimeT("engineErrors.audio.isNotAnAudioFileThis", { file: file.name }));
   }
   const track = await input.getPrimaryAudioTrack();
-  if (!track) throw err("NO_AUDIO", `${file.name} has no sound.`);
+  if (!track) throw err("NO_AUDIO", runtimeT("engineErrors.audio.hasNoSound", { file: file.name }));
   if (!(await track.canDecode()))
-    throw err("UNSUPPORTED_CODEC", `This browser cannot read the ${track.codec ?? "audio"} sound in ${file.name}.`);
+    throw err(
+      "UNSUPPORTED_CODEC",
+      runtimeT("engineErrors.audio.thisBrowserCannotReadTheSound", { track: track.codec ?? "audio", file: file.name }),
+    );
   const dur = await input.computeDuration();
   if (dur > maxSeconds)
-    throw err("MEDIA_TOO_LONG", `${file.name} is ${(dur / 60).toFixed(1)} minutes long. The limit is ${maxSeconds / 60} minutes.`);
+    throw err(
+      "MEDIA_TOO_LONG",
+      runtimeT("engineErrors.audio.isMinutesLongTheLimitIs", { file: file.name, dur: (dur / 60).toFixed(1), maxSeconds: maxSeconds / 60 }),
+    );
   const sink = new mb.AudioBufferSink(track);
   const parts: Float32Array[][] = [[], []];
   let rate = track.sampleRate;
@@ -77,7 +81,7 @@ export async function decodeFile(file: File, maxSeconds = MAX_AUDIO_S): Promise<
     parts[1].push(r ?? new Float32Array(0));
     total += l.length;
   }
-  if (!total) throw err("INVALID_MEDIA", `${file.name} has no sound samples.`);
+  if (!total) throw err("INVALID_MEDIA", runtimeT("engineErrors.audio.hasNoSoundSamples", { file: file.name }));
   const stereo = track.numberOfChannels > 1;
   const join = (list: Float32Array[]) => {
     const x = new Float32Array(total);
@@ -126,7 +130,7 @@ export async function encodePcm(pcm: Pcm, ext: AudioExt, kbps: number, onProgres
   }
   await output.finalize();
   const bytes = output.target.buffer;
-  if (!bytes || !bytes.byteLength) throw err("ENCODE_FAILED", "The sound could not be saved in that format.");
+  if (!bytes || !bytes.byteLength) throw err("ENCODE_FAILED", runtimeT("engineErrors.audio.theSoundCouldNotBeSaved"));
   return new Blob([bytes], { type: MIME[ext] });
 }
 

@@ -25,6 +25,7 @@ import {
   type OfficeHandler,
   type Run,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const PAGE_CSS =
   "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans','Noto Sans Khmer',sans-serif;line-height:1.6;max-width:50rem;margin:2rem auto;padding:0 1rem;color:#1a1a1a}table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #bbb;padding:.35rem .6rem;vertical-align:top}th{background:#f2f2f2}pre,code{font-family:ui-monospace,Consolas,monospace}pre{background:#f6f6f6;padding:.8rem;overflow:auto}blockquote{border-left:4px solid #ccc;margin-left:0;padding-left:1rem;color:#444}img{max-width:100%;height:auto}";
@@ -681,7 +682,7 @@ export async function extractMedia(data: Uint8Array, kind: string, folder: strin
     const bytes = await zip.files[k].async("uint8array");
     found.push({ ext: ext.replace(".jpeg", ".jpg").replace(".tiff", ".tif"), bytes });
   }
-  if (!found.length) throw xErr("NO_IMAGES", `No pictures were found in this ${label}.`);
+  if (!found.length) throw xErr("NO_IMAGES", runtimeT("engineErrors.office.noPicturesWereFoundIn", { label }));
   const used = new Set<string>();
   const members = found.map((it, idx) => ({
     name: uniqueName(`image-${String(idx + 1).padStart(3, "0")}${it.ext}`, used),
@@ -722,7 +723,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
     const text = new TextDecoder("utf-8", { fatal: false }).decode(up[0].bytes);
     const budget = new Budget();
     const blocks = readTxtBlocks(text, String(p.mode ?? "paragraph"), budget);
-    if (!blocks.length) throw xErr("EMPTY_TEXT", "The text file has no text in it.");
+    if (!blocks.length) throw xErr("EMPTY_TEXT", runtimeT("engineErrors.office.theTextFileHasNo"));
     const docx = await buildDocxBytes(blocks, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), stemOf(up[0].name));
     return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), `${stemOf(up[0].name)}.docx`, {
       ...docMeta(blocks, budget),
@@ -735,7 +736,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
     const text = new TextDecoder("utf-8", { fatal: false }).decode(up[0].bytes);
     const budget = new Budget();
     const blocks = readMarkdownBlocks(text, budget);
-    if (!blocks.length) throw xErr("EMPTY_TEXT", "The Markdown file has no text in it.");
+    if (!blocks.length) throw xErr("EMPTY_TEXT", runtimeT("engineErrors.office.theMarkdownFileHasNo"));
     const docx = await buildDocxBytes(blocks, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), stemOf(up[0].name));
     return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), `${stemOf(up[0].name)}.docx`, docMeta(blocks, budget));
   },
@@ -745,7 +746,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
     const text = new TextDecoder("utf-8", { fatal: false }).decode(up[0].bytes);
     const budget = new Budget();
     const blocks = readHtmlBlocks(text, budget);
-    if (!blocks.length) throw xErr("EMPTY_TEXT", "The HTML page has no readable text in it.");
+    if (!blocks.length) throw xErr("EMPTY_TEXT", runtimeT("engineErrors.office.theHtmlPageHasNo"));
     const docx = await buildDocxBytes(blocks, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), stemOf(up[0].name));
     return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), `${stemOf(up[0].name)}.docx`, docMeta(blocks, budget));
   },

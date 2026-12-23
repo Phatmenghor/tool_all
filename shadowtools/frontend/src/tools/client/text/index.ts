@@ -4,6 +4,7 @@ import { Opts, R, MAX_INPUT_CHARS, dumpJson, textIn } from "../shared/opts";
 import { commaNum, pf, pyFixed, pyRound } from "../shared/py";
 import { casefold, cpLen, pyExpand, pyLstrip, pyRegex, pyStrip } from "../shared/pytext";
 import DATA from "./text-data.json";
+import { runtimeT } from "@/i18n/runtime";
 
 const T = DATA as unknown as { stop: string[] };
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
@@ -20,7 +21,8 @@ function splitLines(s: string): string[] {
 }
 
 function compileUserRegex(pattern: string, opts: { ignoreCase?: boolean; multiline?: boolean }): RegExp {
-  if (pattern.length > MAX_REGEX_PATTERN) throw E("PATTERN_TOO_LONG", `The pattern is longer than ${MAX_REGEX_PATTERN} characters.`);
+  if (pattern.length > MAX_REGEX_PATTERN)
+    throw E("PATTERN_TOO_LONG", runtimeT("engineErrors.text.thePatternIsLongerThanCharacters", { MAX_REGEX_PATTERN }));
   let re: RegExp;
   try {
     re = pyRegex(pattern, opts);
@@ -31,7 +33,7 @@ function compileUserRegex(pattern: string, opts: { ignoreCase?: boolean; multili
     );
   }
   const groups = (new RegExp(`${re.source}|`, re.flags).exec("")?.length ?? 1) - 1;
-  if (groups > 50) throw E("PATTERN_TOO_COMPLEX", "The pattern has more than 50 capture groups.");
+  if (groups > 50) throw E("PATTERN_TOO_COMPLEX", runtimeT("engineErrors.text.thePatternHasMoreThan50"));
   return re;
 }
 
@@ -39,7 +41,7 @@ function checkRegexSubject(s: string) {
   if (s.length > MAX_REGEX_SUBJECT) {
     throw E(
       "REGEX_INPUT_TOO_LONG",
-      `Regular-expression mode accepts up to ${commaNum(MAX_REGEX_SUBJECT)} characters of text. Use plain text mode for longer text.`,
+      runtimeT("engineErrors.text.regularExpressionModeAcceptsUpTo", { commaNum: commaNum(MAX_REGEX_SUBJECT) }),
     );
   }
 }
@@ -141,7 +143,7 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/-]/g, "\\$&");
 function findAndReplaceText(o: Opts): TextOut {
   const s = textIn(o);
   const find = o.str("find", null, true, null, 1001) || "";
-  if (find.length > 1000) throw E("PATTERN_TOO_LONG", "The text to find is longer than 1,000 characters.");
+  if (find.length > 1000) throw E("PATTERN_TOO_LONG", runtimeT("engineErrors.text.theTextToFindIsLonger"));
   const repl = o.str("replace", "", false, null, 5000) || "";
   const mode = o.choice("mode", ["plain", "word", "regex"] as const, "plain");
   const ic = !o.bool("caseSensitive", true);
@@ -155,7 +157,7 @@ function findAndReplaceText(o: Opts): TextOut {
       try {
         return pyExpand(repl, m);
       } catch {
-        throw E("INVALID_REPLACEMENT", "The replacement refers to a group that does not exist (use \\1 or \\g<name>).");
+        throw E("INVALID_REPLACEMENT", runtimeT("engineErrors.text.theReplacementRefersToAGroup"));
       }
     };
   } else {
@@ -179,7 +181,7 @@ function findAndReplaceText(o: Opts): TextOut {
     const p = piece(m);
     out.push(p);
     size += cpLen(s.slice(pos, m.index)) + cpLen(p);
-    if (size > MAX_RESULT_CHARS) throw E("RESULT_TOO_LARGE", "The result would be too large. Use a shorter replacement or fewer matches.");
+    if (size > MAX_RESULT_CHARS) throw E("RESULT_TOO_LARGE", runtimeT("engineErrors.text.theResultWouldBeTooLarge"));
     pos = m.index + m[0].length;
     count += 1;
     if (limit && count >= limit) break;
@@ -193,7 +195,7 @@ function findAndReplaceText(o: Opts): TextOut {
 function compareLists(o: Opts): TextOut {
   const aText = textIn(o, "input", true, MAX_INPUT_CHARS, "List A");
   const bText = textIn(o, "listB", true, MAX_INPUT_CHARS, "List B");
-  if (aText.length + bText.length > MAX_INPUT_CHARS) throw E("INVALID_OPTION", "The two lists together are too long.");
+  if (aText.length + bText.length > MAX_INPUT_CHARS) throw E("INVALID_OPTION", runtimeT("engineErrors.text.theTwoListsTogetherAreToo"));
   const trim = o.bool("trim", true);
   const cs = o.bool("caseSensitive", false);
   const skipEmpty = o.bool("skipEmpty", true);

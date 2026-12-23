@@ -4,6 +4,7 @@ import { dec } from "../shared/decimal";
 import { WEEKDAYS as WD, addDays, daysInMonth, isValidYmd, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { naiveOf, tzIn, type Naive, type Zone } from "../shared/tz";
 import { splitLines } from "../shared/py";
+import { runtimeT } from "@/i18n/runtime";
 
 export const MAX_DATES = 500;
 export const MAX_HOLIDAYS = 200;
@@ -33,18 +34,18 @@ export function zonesIn(raw: string, label: string, lo = 1, hi = MAX_ZONES): [st
     .split(/[\n;,]+/)
     .map((p) => p.trim())
     .filter(Boolean);
-  if (parts.length < lo) throw new ClientToolError("MISSING_OPTION", `Please enter at least ${lo} ${label}.`);
-  if (parts.length > hi) throw new ClientToolError("INVALID_RANGE", `Please enter at most ${hi} ${label}.`);
+  if (parts.length < lo) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.datetime.pleaseEnterAtLeast", { lo, label }));
+  if (parts.length > hi) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.datetime.pleaseEnterAtMost", { hi, label }));
   return parts.map((p) => tzIn(p));
 }
 
 export function parseDate(s: string, label = "the date"): Ymd {
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec((s ?? "").trim());
-  if (!m)
-    throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD, for example 2026-12-31 (it must be a real date).`);
+  if (!m) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.pleaseEnterAsYyyyMm", { label }));
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", `The year in ${label} must be between 1 and 9999.`);
-  if (!isValidYmd(y, mo, d)) throw new ClientToolError("INVALID_DATE", `${cap(label)} '${s.trim()}' is not a real calendar date.`);
+  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.theYearInMustBe", { label }));
+  if (!isValidYmd(y, mo, d))
+    throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.isNotARealCalendar", { label: cap(label), trim: s.trim() }));
   return { y, m: mo, d };
 }
 
@@ -53,22 +54,23 @@ export type Time = [number, number, number];
 
 export function parseTime(s: string, label = "the time"): Time {
   const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec((s ?? "").trim());
-  if (!m) throw new ClientToolError("INVALID_TIME", `Please enter ${label} as HH:MM or HH:MM:SS on a 24-hour clock, for example 17:45.`);
+  if (!m) throw new ClientToolError("INVALID_TIME", runtimeT("engineErrors.datetime.pleaseEnterAsHhMm", { label }));
   const [h, mi, se] = [Number(m[1]), Number(m[2]), Number(m[3] ?? 0)];
-  if (h > 23 || mi > 59 || se > 59) throw new ClientToolError("INVALID_TIME", `${cap(label)} '${s.trim()}' is not a real time of day.`);
+  if (h > 23 || mi > 59 || se > 59)
+    throw new ClientToolError("INVALID_TIME", runtimeT("engineErrors.datetime.isNotARealTime", { label: cap(label), trim: s.trim() }));
   return [h, mi, se];
 }
 
 /** 'YYYY-MM-DD', 'YYYY-MM-DD HH:MM[:SS]' or with a T. A date alone uses `defaultTime`. */
 export function parseDt(s: string, label = "the date and time", defaultTime: Time | null = [0, 0, 0]): Naive {
   const t = (s ?? "").trim().replace(/T/g, " ").replace(/\s+/g, " ");
-  if (!t) throw new ClientToolError("MISSING_OPTION", `Please enter ${label}, for example 2026-12-31 09:30.`);
-  if (t.length > 40) throw new ClientToolError("INVALID_DATE", `${cap(label)} is too long.`);
+  if (!t) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.datetime.pleaseEnterForExample2026", { label }));
+  if (t.length > 40) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.isTooLong", { label: cap(label) }));
   const parts = t.split(" ");
-  if (parts.length > 2) throw new ClientToolError("INVALID_DATE", `Please enter ${label} as YYYY-MM-DD HH:MM.`);
+  if (parts.length > 2) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.pleaseEnterAsYyyyMm2", { label }));
   const d = parseDate(parts[0], label);
   if (parts.length === 1) {
-    if (!defaultTime) throw new ClientToolError("INVALID_TIME", `Please add a time to ${label}, for example 2026-12-31 09:30.`);
+    if (!defaultTime) throw new ClientToolError("INVALID_TIME", runtimeT("engineErrors.datetime.pleaseAddATimeTo", { label }));
     return naiveOf(d, ...defaultTime);
   }
   return naiveOf(d, ...parseTime(parts[1], label));
@@ -93,7 +95,7 @@ export const yearIn = (o: Options, name = "year", label = "the year", def: numbe
 export function addMonths(d: Ymd, n: number): Ymd {
   const t = d.y * 12 + d.m - 1 + n;
   const y = Math.floor(t / 12);
-  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", "That date is outside the supported years (1 to 9999).");
+  if (y < 1 || y > 9999) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.thatDateIsOutsideThe"));
   const m = t - y * 12 + 1;
   return { y, m, d: Math.min(d.d, daysInMonth(y, m)) };
 }
@@ -102,7 +104,8 @@ export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ym
   const lines = splitLines(raw ?? "")
     .map((l) => l.trim())
     .filter(Boolean);
-  if (lines.length > hi) throw new ClientToolError("INVALID_RANGE", `Please enter at most ${hi} ${label} dates.`);
+  if (lines.length > hi)
+    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.datetime.pleaseEnterAtMostDates", { hi, label }));
   const out = new Map<number, Ymd>();
   lines.forEach((ln, i) => {
     const tok = ln.split(/[\s,;]+/)[0];
@@ -110,7 +113,8 @@ export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ym
       const d = parseDate(tok, `${label} on line ${i + 1}`);
       out.set(toOrdinal(d), d);
     } catch (e) {
-      if (e instanceof ClientToolError) throw new ClientToolError(e.code, `Line ${i + 1}: ${e.message}`);
+      if (e instanceof ClientToolError)
+        throw new ClientToolError(e.code, runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: e.message }));
       throw e;
     }
   });

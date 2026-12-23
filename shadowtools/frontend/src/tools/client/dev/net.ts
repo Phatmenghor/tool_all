@@ -5,6 +5,7 @@ import { WEEKDAYS, dayOfYear, parseIsoDate, toOrdinal, weekday, type Ymd } from 
 import { compressedV6, explodedV6, formatV4, inNet, isGlobal, isMulticast, isPrivate, parseV4, parseV6, type Version } from "../shared/ip";
 import { loadJson } from "../shared/pyjson";
 import { quote, unquote } from "./encoding";
+import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const unquotePlus = (s: string) => unquote(s.replace(/\+/g, " "));
@@ -18,10 +19,10 @@ function parseOffsetMinutes(raw: string): number {
   const s = (raw || "UTC").trim();
   if (["UTC", "Z", "GMT", ""].includes(s.toUpperCase())) return 0;
   const m = /^(?:UTC|GMT)?\s*([+-])(\d{1,2})(?::?(\d{2}))?$/i.exec(s);
-  if (!m) throw E("INVALID_OPTION", "The time zone must be UTC or an offset such as +07:00 or -05:30.");
+  if (!m) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.theTimeZoneMustBeUtc"));
   const h = Number(m[2]),
     mi = Number(m[3] || 0);
-  if (h > 14 || mi > 59) throw E("INVALID_OPTION", "The UTC offset must be between -14:00 and +14:00.");
+  if (h > 14 || mi > 59) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.theUtcOffsetMustBeBetween"));
   return (m[1] === "-" ? -1 : 1) * (h * 60 + mi);
 }
 
@@ -133,11 +134,7 @@ export function convertUnixTimestamp(
   let unit: "auto" | "s" | "ms" | "us" | "ns" = unitOpt;
   let micros = 0;
   let kind = "";
-  const badTs = () =>
-    E(
-      "INVALID_TIMESTAMP",
-      "Enter a Unix timestamp (like 1700000000 or 1700000000000), an ISO date (2026-01-31T08:30:00Z), 'YYYY-MM-DD HH:MM:SS' or 'now'.",
-    );
+  const badTs = () => E("INVALID_TIMESTAMP", runtimeT("engineErrors.dev.enterAUnixTimestampLike1700000000"));
 
   if (!raw) throw badTs();
   if (raw.toLowerCase() === "now") {
@@ -162,7 +159,7 @@ export function convertUnixTimestamp(
   }
 
   const utc = splitMicros(micros);
-  if (utc.y < 1 || utc.y > 9999) throw E("INVALID_TIMESTAMP", "That date is outside the supported range (years 1-9999).");
+  if (utc.y < 1 || utc.y > 9999) throw E("INVALID_TIMESTAMP", runtimeT("engineErrors.dev.thatDateIsOutsideTheSupported"));
   const isoPad = (n: number, w = 2) => String(n).padStart(w, "0");
   const usPart = utc.us ? `.${isoPad(utc.us, 6).replace(/0+$/, "")}` : "";
   const isoUtc = `${isoPad(utc.y, 4)}-${isoPad(utc.m)}-${isoPad(utc.d)}T${isoPad(utc.hh)}:${isoPad(utc.mm)}:${isoPad(utc.ss)}${usPart}Z`;
@@ -221,7 +218,7 @@ const DEFAULT_PORTS: Record<string, number> = {
 function parseQueryPairs(qs: string, maxFields = 1000): [string, string][] {
   if (!qs) return [];
   const rawPairs = qs.split("&").filter((p) => p.length > 0);
-  if (rawPairs.length > maxFields) throw E("INPUT_TOO_LARGE", `The query string has more than ${maxFields} parameters.`);
+  if (rawPairs.length > maxFields) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theQueryStringHasMoreThan", { maxFields }));
   return rawPairs.map((part) => {
     const eq = part.indexOf("=");
     const k = eq === -1 ? part : part.slice(0, eq);
@@ -241,7 +238,7 @@ function collectPairs(pairs: [string, string][]): Record<string, unknown> {
 
 function urlParser(o: Opts): TextOut {
   const raw = textIn(o, "input", true, 8000, "a URL").trim();
-  if (/[\x00-\x1f\x7f]/.test(raw)) throw E("INVALID_URL", "The URL contains control characters.");
+  if (/[\x00-\x1f\x7f]/.test(raw)) throw E("INVALID_URL", runtimeT("engineErrors.dev.theUrlContainsControlCharacters"));
   const notes: string[] = [];
   let urlStr = raw;
   if (!/^[A-Za-z][A-Za-z0-9+.\-]*:/.test(raw) || /^[A-Za-z0-9.\-]+:\d+(\/|$)/.test(raw)) {
@@ -249,7 +246,7 @@ function urlParser(o: Opts): TextOut {
     notes.push("No scheme was found, so https:// was assumed.");
   }
   const m = /^([A-Za-z][A-Za-z0-9+.\-]*):(?:\/\/([^/?#]*))?([^?#]*)(?:\?([^#]*))?(?:#(.*))?$/.exec(urlStr);
-  if (!m) throw E("INVALID_URL", "This is not a valid URL.");
+  if (!m) throw E("INVALID_URL", runtimeT("engineErrors.dev.thisIsNotAValidUrl"));
   const scheme = m[1].toLowerCase();
   const authority = m[2] ?? "";
   const path = m[3] ?? "";
@@ -278,13 +275,13 @@ function urlParser(o: Opts): TextOut {
   if (hostPart) {
     if (hostPart.startsWith("[")) {
       const end = hostPart.indexOf("]");
-      if (end === -1) throw E("INVALID_URL", "Invalid IPv6 host in URL.");
+      if (end === -1) throw E("INVALID_URL", runtimeT("engineErrors.dev.invalidIpv6HostInUrl"));
       hostname = hostPart.slice(1, end).toLowerCase();
       const rest = hostPart.slice(end + 1);
       if (rest.startsWith(":")) {
         const ps = rest.slice(1);
         if (ps) {
-          if (!/^\d+$/.test(ps) || Number(ps) > 65535) throw E("INVALID_URL", "Port out of range 0-65535.");
+          if (!/^\d+$/.test(ps) || Number(ps) > 65535) throw E("INVALID_URL", runtimeT("engineErrors.dev.portOutOfRange065535"));
           port = Number(ps);
         }
       }
@@ -294,7 +291,7 @@ function urlParser(o: Opts): TextOut {
         hostname = hostPart.slice(0, colon).toLowerCase();
         const ps = hostPart.slice(colon + 1);
         if (ps) {
-          if (!/^\d+$/.test(ps) || Number(ps) > 65535) throw E("INVALID_URL", "Port out of range 0-65535.");
+          if (!/^\d+$/.test(ps) || Number(ps) > 65535) throw E("INVALID_URL", runtimeT("engineErrors.dev.portOutOfRange065535"));
           port = Number(ps);
         }
       } else {
@@ -303,7 +300,7 @@ function urlParser(o: Opts): TextOut {
     }
   }
   if (!hostname && !["mailto", "tel", "data", "file", "javascript", "urn"].includes(scheme)) {
-    throw E("INVALID_URL", "No host name was found in this URL.");
+    throw E("INVALID_URL", runtimeT("engineErrors.dev.noHostNameWasFoundIn"));
   }
   if (["javascript", "data", "vbscript"].includes(scheme)) {
     notes.push(`The '${scheme}:' scheme can run or embed code - treat this link as untrusted.`);
@@ -360,7 +357,7 @@ function setNested(root: Record<string, unknown>, key: string, value: unknown, d
     return;
   }
   const path = [m[1], ...Array.from(m[2].matchAll(/\[([^\[\]]*)\]/g), (x) => x[1])];
-  if (path.length > 10) throw E("INPUT_TOO_LARGE", "A key is nested more than 10 levels deep.");
+  if (path.length > 10) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.aKeyIsNestedMoreThan"));
   let cur: unknown = root;
   for (let i = 0; i < path.length; i++) {
     const p = path[i];
@@ -376,22 +373,22 @@ function setNested(root: Record<string, unknown>, key: string, value: unknown, d
         }
         continue;
       }
-      throw E("INVALID_QUERY", "Mixed array and object keys cannot be combined.");
+      throw E("INVALID_QUERY", runtimeT("engineErrors.dev.mixedArrayAndObjectKeysCannot"));
     }
     const obj = cur as Record<string, unknown>;
     if (last) {
-      if (p === "") throw E("INVALID_QUERY", "A key cannot end with an empty [] outside an array.");
+      if (p === "") throw E("INVALID_QUERY", runtimeT("engineErrors.dev.aKeyCannotEndWithAn"));
       putKey(obj, p, value, dup);
     } else {
       if (!(p in obj) || typeof obj[p] !== "object" || obj[p] === null) obj[p] = nxt === "" ? [] : {};
       cur = obj[p];
-      if (Array.isArray(cur) && nxt !== "") throw E("INVALID_QUERY", "Mixed array and object keys cannot be combined.");
+      if (Array.isArray(cur) && nxt !== "") throw E("INVALID_QUERY", runtimeT("engineErrors.dev.mixedArrayAndObjectKeysCannot"));
     }
   }
 }
 
 function toQs(obj: unknown, prefix: string, out: string[], style: string, depth = 0): void {
-  if (depth > 10) throw E("INPUT_TOO_LARGE", "The JSON is nested too deeply.");
+  if (depth > 10) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theJsonIsNestedTooDeeply"));
   const enc = (s: string) => quote(s, "");
   if (obj && typeof obj === "object" && !Array.isArray(obj)) {
     for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
@@ -419,7 +416,7 @@ function queryStringToJson(o: Opts): TextOut {
   if (text.includes("?")) text = text.split("?").slice(1).join("?");
   text = text.split("#")[0].replace(/^[?&]+/, "");
   const pairs = parseQueryPairs(text, 1000);
-  if (!pairs.length) throw E("INVALID_QUERY", "No key=value pairs were found.");
+  if (!pairs.length) throw E("INVALID_QUERY", runtimeT("engineErrors.dev.noKeyValuePairsWereFound"));
   const dup = o.choice("duplicates", ["array", "last", "first"] as const, "array");
   const typed = o.bool("parseValues", false);
   const nested = o.bool("nested", false);
@@ -453,9 +450,9 @@ function parseInterface(raw: string): {
   if (maskMatch) {
     const host = parseV4(maskMatch[1]);
     const mask = parseV4(maskMatch[2]);
-    if (host === null || mask === null) throw E("INVALID_CIDR", "The subnet mask is not valid (for example 255.255.255.0).");
+    if (host === null || mask === null) throw E("INVALID_CIDR", runtimeT("engineErrors.dev.theSubnetMaskIsNotValid"));
     const bits = mask.toString(2).padStart(32, "0");
-    if (bits.includes("01")) throw E("INVALID_CIDR", "The subnet mask is not valid (for example 255.255.255.0).");
+    if (bits.includes("01")) throw E("INVALID_CIDR", runtimeT("engineErrors.dev.theSubnetMaskIsNotValid"));
     s = `${formatV4(host)}/${bits.split("1").length - 1}`;
   }
   const slash = s.indexOf("/");
@@ -463,7 +460,7 @@ function parseInterface(raw: string): {
   const v4 = parseV4(addrPart);
   const v6 = v4 === null ? parseV6(addrPart) : null;
   if (v4 === null && v6 === null) {
-    throw E("INVALID_CIDR", `'${raw.slice(0, 60)}' is not a valid IP address with a prefix (for example 10.0.0.0/8 or 2001:db8::/32).`);
+    throw E("INVALID_CIDR", runtimeT("engineErrors.dev.isNotAValidIpAddress", { raw: raw.slice(0, 60) }));
   }
   const version: Version = v4 !== null ? 4 : 6;
   const maxBits = version === 4 ? 32 : 128;
@@ -471,9 +468,10 @@ function parseInterface(raw: string): {
   let prefix = maxBits;
   if (slash !== -1) {
     const pStr = s.slice(slash + 1);
-    if (!/^\d+$/.test(pStr)) throw E("INVALID_CIDR", `'${raw.slice(0, 60)}' is not a valid IP address with a prefix.`);
+    if (!/^\d+$/.test(pStr)) throw E("INVALID_CIDR", runtimeT("engineErrors.dev.isNotAValidIpAddress2", { raw: raw.slice(0, 60) }));
     prefix = Number(pStr);
-    if (prefix < 0 || prefix > maxBits) throw E("INVALID_CIDR", `'${raw.slice(0, 60)}' has a prefix outside 0-${maxBits}.`);
+    if (prefix < 0 || prefix > maxBits)
+      throw E("INVALID_CIDR", runtimeT("engineErrors.dev.hasAPrefixOutside0", { raw: raw.slice(0, 60), maxBits }));
   }
   const allOnes = (1n << BigInt(maxBits)) - 1n;
   const hostMask = prefix === maxBits ? 0n : (1n << BigInt(maxBits - prefix)) - 1n;
@@ -543,10 +541,10 @@ function subnetCidrCalculator(o: Opts): TextOut {
   if (split) {
     const maxBits = v4 ? 32 : 128;
     if (split <= iface.prefix || split > maxBits) {
-      throw E("INVALID_OPTION", `The split prefix must be larger than /${iface.prefix} and at most /${maxBits}.`);
+      throw E("INVALID_OPTION", runtimeT("engineErrors.dev.theSplitPrefixMustBeLarger", { iface: iface.prefix, maxBits }));
     }
     if (split - iface.prefix > 10) {
-      throw E("INVALID_OPTION", "That would create more than 1,024 subnets. Use a split prefix at most 10 bits larger.");
+      throw E("INVALID_OPTION", runtimeT("engineErrors.dev.thatWouldCreateMoreThan1"));
     }
     const count = 1 << (split - iface.prefix);
     const step = 1n << BigInt(maxBits - split);
@@ -605,25 +603,25 @@ function numberBaseConverter(o: Opts): TextOut {
     } else if (/^[0-9]+$/.test(body)) {
       base = 10;
     } else if (/^[0-9a-fA-F]+$/.test(body)) {
-      throw E("INVALID_NUMBER", "Letters were found. Add a 0x prefix, or choose 'Hexadecimal' as the input base.");
+      throw E("INVALID_NUMBER", runtimeT("engineErrors.dev.lettersWereFoundAddA0x"));
     }
   } else {
     base = Number(baseS);
     const pm: Record<number, string> = { 16: "0x", 2: "0b", 8: "0o" };
     if (base in pm && body.slice(0, 2).toLowerCase() === pm[base]) body = body.slice(2);
   }
-  if (!body) throw E("INVALID_NUMBER", "Enter a whole number.");
-  if (body.includes(".")) throw E("INVALID_NUMBER", "Only whole numbers (integers) are supported.");
-  if (body.length > 2000) throw E("INPUT_TOO_LARGE", "The number has more than 2,000 digits.");
+  if (!body) throw E("INVALID_NUMBER", runtimeT("engineErrors.dev.enterAWholeNumber"));
+  if (body.includes(".")) throw E("INVALID_NUMBER", runtimeT("engineErrors.dev.onlyWholeNumbersIntegersAreSupported"));
+  if (body.length > 2000) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theNumberHasMoreThan2"));
   const allowed = DIGITS.slice(0, base);
   for (const c of body) {
-    if (!allowed.includes(c.toLowerCase())) throw E("INVALID_NUMBER", `'${c}' is not a valid digit in base ${base}.`);
+    if (!allowed.includes(c.toLowerCase())) throw E("INVALID_NUMBER", runtimeT("engineErrors.dev.isNotAValidDigitIn", { c, base }));
   }
   let n = parseBigIntBase(body, base);
   if (neg) n = -n;
   const absN = n < 0n ? -n : n;
   const bitLen = absN === 0n ? 0 : absN.toString(2).length;
-  if (bitLen > 6000) throw E("INPUT_TOO_LARGE", "The number is too large (more than 6,000 bits).");
+  if (bitLen > 6000) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theNumberIsTooLargeMore"));
   const b = toBase(absN, 2);
   const padded = b.padStart(Math.ceil(b.length / 4) * 4, "0");
   const groups = padded.match(/.{4}/g) ?? [padded];
@@ -738,11 +736,7 @@ function httpStatusCodeLookup(o: Opts): TextOut {
       rows = rows.filter(
         (r) => r.name.toLowerCase().includes(q) || r.description.toLowerCase().includes(q) || r.class.toLowerCase().includes(q),
       );
-    if (!rows.length)
-      throw E(
-        "NOT_FOUND",
-        `No HTTP status code matches '${q.slice(0, 40)}'. Try a code like 404, a class like 4xx, or a word like redirect.`,
-      );
+    if (!rows.length) throw E("NOT_FOUND", runtimeT("engineErrors.dev.noHttpStatusCodeMatchesTry", { q: q.slice(0, 40) }));
   }
   if (o.choice("format", ["json", "table"] as const, "json") === "table") {
     const text =
@@ -848,8 +842,7 @@ function mimeTypeLookup(o: Opts): TextOut {
       hit = rows.filter(
         (r) => r.mimeType.includes(q) || r.description.toLowerCase().includes(q) || r.extensions.some((e) => e.slice(1) === qe),
       );
-    if (!hit.length)
-      throw E("NOT_FOUND", `Nothing matches '${q.slice(0, 40)}'. Try an extension like .png, a type like image/png, or a word like video.`);
+    if (!hit.length) throw E("NOT_FOUND", runtimeT("engineErrors.dev.nothingMatchesTryAnExtensionLike", { q: q.slice(0, 40) }));
     rows = hit;
   }
   if (o.choice("format", ["json", "table"] as const, "json") === "table") {

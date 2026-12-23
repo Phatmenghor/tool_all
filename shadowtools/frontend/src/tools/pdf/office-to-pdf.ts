@@ -9,6 +9,7 @@ import { readXlsxSheets } from "@/tools/office/office-preview";
 import { stemOf } from "./pdf-shared";
 import { FONT_STACK, loadFontsFor } from "./unicode-text";
 import type { GeneratedPdfOutput } from "./organize-engines";
+import { runtimeT } from "@/i18n/runtime";
 
 const MAX_PAGES = 80;
 const NON_LATIN = /[^\u0000-ɏ -⁯₠-⃏]/;
@@ -18,8 +19,7 @@ const NON_LATIN = /[^\u0000-ɏ -⁯₠-⃏]/;
 export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = await file.arrayBuffer();
   const head = new Uint8Array(buf.slice(0, 2));
-  if (head[0] !== 0x50 || head[1] !== 0x4b)
-    throw new Error("This does not look like a Word (.docx) file. Older .doc files are not supported here.");
+  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error(runtimeT("engineErrors.pdf.thisDoesNotLookLike"));
 
   const [{ renderAsync }, { default: html2canvas }, { jsPDF }] = await Promise.all([
     import("docx-preview"),
@@ -42,7 +42,7 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
         renderFootnotes: true,
       });
     } catch {
-      throw new Error("This Word file could not be read. It may be damaged or password protected.");
+      throw new Error(runtimeT("engineErrors.pdf.thisWordFileCouldNot"));
     }
     // any language: add the bundled fonts behind each font the document names, then wait for them
     host.querySelectorAll<HTMLElement>("*").forEach((el) => {
@@ -51,8 +51,8 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
     host.style.fontFamily = FONT_STACK;
     await loadFontsFor(host.textContent ?? "");
     const pages = Array.from(host.querySelectorAll<HTMLElement>("section.docx"));
-    if (!pages.length) throw new Error("This Word file has no pages to convert.");
-    if (pages.length > MAX_PAGES) throw new Error(`This document has ${pages.length} pages. The limit in the browser is ${MAX_PAGES}.`);
+    if (!pages.length) throw new Error(runtimeT("engineErrors.pdf.thisWordFileHasNo"));
+    if (pages.length > MAX_PAGES) throw new Error(runtimeT("engineErrors.pdf.thisDocumentHasPagesThe", { pages: pages.length, MAX_PAGES }));
     if (document.fonts?.ready) await document.fonts.ready;
 
     let pdf: InstanceType<typeof jsPDF> | undefined;
@@ -83,8 +83,7 @@ const SLIDE_PX = 1280; // render width; the slide height follows the deck's own 
 export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = await file.arrayBuffer();
   const head = new Uint8Array(buf.slice(0, 2));
-  if (head[0] !== 0x50 || head[1] !== 0x4b)
-    throw new Error("This does not look like a PowerPoint (.pptx) file. Older .ppt files are not supported here.");
+  if (head[0] !== 0x50 || head[1] !== 0x4b) throw new Error(runtimeT("engineErrors.pdf.thisDoesNotLookLike2"));
 
   const [{ init }, { default: html2canvas }, { jsPDF }] = await Promise.all([
     import("pptx-preview"),
@@ -103,7 +102,7 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
     try {
       await viewer.preview(buf);
     } catch {
-      throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
+      throw new Error(runtimeT("engineErrors.pdf.thisPowerpointFileCouldNot"));
     }
     host.querySelectorAll<HTMLElement>("*").forEach((el) => {
       if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`;
@@ -111,9 +110,9 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
     await loadFontsFor(host.textContent ?? "");
     if (document.fonts?.ready) await document.fonts.ready;
     const slides = Array.from(host.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper"));
-    if (!slides.length) throw new Error("This presentation has no slides.");
+    if (!slides.length) throw new Error(runtimeT("engineErrors.pdf.thisPresentationHasNoSlides"));
     if (slides.length > MAX_PAGES)
-      throw new Error(`This presentation has ${slides.length} slides. The limit in the browser is ${MAX_PAGES}.`);
+      throw new Error(runtimeT("engineErrors.pdf.thisPresentationHasSlidesThe", { slides: slides.length, MAX_PAGES }));
     // charts draw after the first frame
     await new Promise((r) => setTimeout(r, 400));
 
@@ -170,7 +169,7 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
     try {
       await viewer.preview(buf);
     } catch {
-      throw new Error("This PowerPoint file could not be read. It may be damaged or password protected.");
+      throw new Error(runtimeT("engineErrors.pdf.thisPowerpointFileCouldNot"));
     }
     host.querySelectorAll<HTMLElement>("*").forEach((el) => {
       if (el.style.fontFamily) el.style.fontFamily = `${el.style.fontFamily}, ${FONT_STACK}`;
@@ -180,20 +179,19 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
 
     const slides = Array.from(host.querySelectorAll<HTMLElement>(".pptx-preview-slide-wrapper"));
     const total = slides.length;
-    if (!total) throw new Error("This presentation has no slides.");
-    if (total > PPTX_MAX_SLIDES) throw new Error(`This presentation has more than ${PPTX_MAX_SLIDES} slides.`);
+    if (!total) throw new Error(runtimeT("engineErrors.pdf.thisPresentationHasNoSlides"));
+    if (total > PPTX_MAX_SLIDES) throw new Error(runtimeT("engineErrors.pdf.thisPresentationHasMoreThan", { PPTX_MAX_SLIDES }));
 
     // the slide range, checked against the per-run cap
     const first = Math.max(1, opt.firstSlide);
     const last = Math.min(opt.lastSlide || total, total);
-    if (first > last) throw new Error(`This presentation has ${total} slides; the first slide must not come after the last.`);
-    if (last - first + 1 > PPTX_MAX_PER_JOB)
-      throw new Error(`Convert at most ${PPTX_MAX_PER_JOB} slides at a time. Use the first / last slide options for the rest.`);
+    if (first > last) throw new Error(runtimeT("engineErrors.pdf.thisPresentationHasSlidesThe2", { total }));
+    if (last - first + 1 > PPTX_MAX_PER_JOB) throw new Error(runtimeT("engineErrors.pdf.convertAtMostSlidesAt", { PPTX_MAX_PER_JOB }));
 
     // dpi is pixels per inch of the real slide; the slide is drawn SLIDE_PX wide
     const widthPx = size.inches * opt.dpi;
     if (widthPx > PPTX_MAX_EDGE_PX || widthPx * size.ratio > PPTX_MAX_EDGE_PX)
-      throw new Error("These slides are too large to draw at this resolution. Lower the DPI.");
+      throw new Error(runtimeT("engineErrors.pdf.theseSlidesAreTooLarge"));
     const scale = widthPx / SLIDE_PX;
 
     // charts draw after the first frame
@@ -205,7 +203,7 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
       const canvas = await html2canvas(slides[n - 1], { scale, backgroundColor: "#ffffff", logging: false });
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, 0.88));
       canvas.width = canvas.height = 0; // release the bitmap
-      if (!blob) throw new Error("A slide could not be turned into a picture.");
+      if (!blob) throw new Error(runtimeT("engineErrors.pdf.aSlideCouldNotBe"));
       images.push({ number: n, blob });
     }
     return { total, images };
@@ -269,15 +267,14 @@ function textImage(text: string, fontPx: number, bold: boolean, colour: string, 
 
 export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdfOutput> {
   const buf = new Uint8Array(await file.slice(0, 2).arrayBuffer());
-  if (buf[0] !== 0x50 || buf[1] !== 0x4b)
-    throw new Error("This does not look like an Excel (.xlsx) file. Older .xls files are not supported here.");
+  if (buf[0] !== 0x50 || buf[1] !== 0x4b) throw new Error(runtimeT("engineErrors.pdf.thisDoesNotLookLike3"));
   let sheets;
   try {
     sheets = await readXlsxSheets(file, 5000, 40);
   } catch {
-    throw new Error("This Excel file could not be read. It may be damaged or password protected.");
+    throw new Error(runtimeT("engineErrors.pdf.thisExcelFileCouldNot"));
   }
-  if (!sheets.length) throw new Error("This workbook has no sheets.");
+  if (!sheets.length) throw new Error(runtimeT("engineErrors.pdf.thisWorkbookHasNoSheets"));
 
   await loadFontsFor(sheets.map((sh) => sh.name + " " + sh.rows.map((r) => r.join(" ")).join(" ")).join(" "));
   const [{ jsPDF }, { autoTable }] = await Promise.all([import("jspdf"), import("jspdf-autotable")]);

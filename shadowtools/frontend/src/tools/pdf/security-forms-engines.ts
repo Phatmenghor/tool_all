@@ -1,6 +1,7 @@
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { loadPdfLibDocument, pdfBlob, stemOf } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
+import { runtimeT } from "@/i18n/runtime";
 
 export async function protectPdfWithPassword(
   file: File,
@@ -15,7 +16,7 @@ export async function protectPdfWithPassword(
 ): Promise<GeneratedPdfOutput> {
   const pwd = options.userPassword ?? "";
   if (!pwd) {
-    throw new Error("Please enter a user password to protect this PDF.");
+    throw new Error(runtimeT("engineErrors.pdf.pleaseEnterAUserPassword"));
   }
   const doc = await loadPdfLibDocument(file, options.sourcePassword);
   await doc.encrypt({

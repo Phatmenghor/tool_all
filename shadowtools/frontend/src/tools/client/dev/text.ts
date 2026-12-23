@@ -8,6 +8,7 @@ import { SequenceMatcher } from "../shared/difflib";
 import { cpLen, cps, csvRow, pyExpand, pyRegex, pySplit, pyStrip } from "../shared/pytext";
 import { b64encode } from "./encoding";
 import LATIN1 from "./latin1-names.json";
+import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const linesOf = (t: string) => t.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
@@ -56,7 +57,7 @@ function normalizeReplacementTemplate(tpl: string): string {
 
 function regexTester(o: Opts): TextOut {
   const pattern = o.str("pattern", null, true, null, 1001) || "";
-  if (pattern.length > 1000) throw E("PATTERN_TOO_LONG", "The pattern is longer than 1000 characters.");
+  if (pattern.length > 1000) throw E("PATTERN_TOO_LONG", runtimeT("engineErrors.dev.thePatternIsLongerThan1000"));
   const subject = o.str("input", "", false, null, 200_000) || "";
   const globalMatch = o.bool("global", true);
   const ic = o.bool("ignoreCase", false);
@@ -65,9 +66,7 @@ function regexTester(o: Opts): TextOut {
   const maxMatches = o.int("maxMatches", 500, 1, 5000) || 500;
   const warnings: string[] = [];
   if (NESTED_QUANT.test(pattern)) {
-    warnings.push(
-      "This pattern has a quantified group that contains its own quantifier, which can be extremely slow on some inputs (catastrophic backtracking). It was run with a strict time limit.",
-    );
+    warnings.push(runtimeT("engineErrors.dev.thisPatternHasAQuantifiedGroup"));
   }
   let re: RegExp;
   try {
@@ -79,7 +78,7 @@ function regexTester(o: Opts): TextOut {
     );
   }
   const groupCount = (new RegExp(`${re.source}|`, re.flags).exec("")?.length ?? 1) - 1;
-  if (groupCount > 50) throw E("PATTERN_TOO_COMPLEX", "The pattern has more than 50 capture groups.");
+  if (groupCount > 50) throw E("PATTERN_TOO_COMPLEX", runtimeT("engineErrors.dev.thePatternHasMoreThan50"));
   const named = /\(\?<[A-Za-z_]/.test(re.source);
   const cpIndex = (i: number) => cpLen(subject.slice(0, i));
   const matches: PyVal[] = [];
@@ -104,7 +103,7 @@ function regexTester(o: Opts): TextOut {
     }
     if (!globalMatch) break;
     if (total >= 50_000) {
-      warnings.push("Stopped counting after 50,000 matches.");
+      warnings.push(runtimeT("engineErrors.dev.stoppedCountingAfter50000Matches"));
       break;
     }
     if (m[0] === "") re.lastIndex += 1;
@@ -128,7 +127,7 @@ function regexTester(o: Opts): TextOut {
         })
         .slice(0, 400_000);
     } catch {
-      throw E("INVALID_REPLACEMENT", "The replacement text refers to a group that does not exist (use \\1, \\g<name>, $1, or $<name>).");
+      throw E("INVALID_REPLACEMENT", runtimeT("engineErrors.dev.theReplacementTextRefersToA"));
     }
   }
   const report = new PyDict([
@@ -154,9 +153,9 @@ const key = (line: string, ws: boolean, kase: boolean, trim: boolean) => {
 function textDiffChecker(o: Opts): TextOut {
   const a = textIn(o, "original", false, undefined, "the original text");
   const b = textIn(o, "modified", false, undefined, "the changed text");
-  if (!a.trim() && !b.trim()) throw E("MISSING_OPTION", "Paste the original and the changed text.");
+  if (!a.trim() && !b.trim()) throw E("MISSING_OPTION", runtimeT("engineErrors.dev.pasteTheOriginalAndTheChanged"));
   let [la, lb] = [linesOf(a), linesOf(b)];
-  if (la.length > 10_000 || lb.length > 10_000) throw E("INPUT_TOO_LARGE", "Each text can have at most 10,000 lines.");
+  if (la.length > 10_000 || lb.length > 10_000) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.eachTextCanHaveAtMost"));
   const ws = o.bool("ignoreWhitespace", false);
   const kase = o.bool("ignoreCase", false);
   const trim = o.bool("trimLines", false);
@@ -219,7 +218,7 @@ function pyEq(a: PyVal, b: PyVal): boolean {
 
 function diff(a: PyVal, b: PyVal, path: string, out: PyDict[], unordered: boolean, depth = 0) {
   if (out.length >= 2000) return;
-  if (depth > 100) throw E("INPUT_TOO_LARGE", "The JSON is nested too deeply.");
+  if (depth > 100) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theJsonIsNestedTooDeeply"));
   const [ka, kb] = [kind(a), kind(b)];
   const ch = (entries: [string, PyVal][]) => out.push(new PyDict(entries));
   if (ka !== kb)
@@ -419,11 +418,7 @@ function slugGenerator(o: Opts): TextOut {
   };
   const lines = o.bool("perLine", true) ? linesOf(text) : [text];
   const out = lines.map(one);
-  if (!out.some(Boolean))
-    throw E(
-      "EMPTY_RESULT",
-      "No usable characters were left. Turn on 'Keep letters from other scripts' to keep non-Latin text such as Khmer.",
-    );
+  if (!out.some(Boolean)) throw E("EMPTY_RESULT", runtimeT("engineErrors.dev.noUsableCharactersWereLeftTurn"));
   return R(out.join("\n") + "\n", "slug.txt");
 }
 
@@ -712,13 +707,13 @@ function curlToFetchConverter(o: Opts): TextOut {
   try {
     toks = shlexSplit(cmd);
   } catch {
-    throw E("INVALID_CURL", "The command has an unclosed quote.");
+    throw E("INVALID_CURL", runtimeT("engineErrors.dev.theCommandHasAnUnclosedQuote"));
   }
-  if (toks.length > 1000) throw E("INPUT_TOO_LARGE", "The command is too long.");
+  if (toks.length > 1000) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theCommandIsTooLong"));
   if (toks[0] === "$") toks = toks.slice(1);
   if (toks[0] === "curl") toks = toks.slice(1);
   else if (toks.length && !toks[0].startsWith("-") && !toks[0].startsWith("http"))
-    throw E("INVALID_CURL", "The command should start with 'curl'.");
+    throw E("INVALID_CURL", runtimeT("engineErrors.dev.theCommandShouldStartWithCurl"));
   let url: string | null = null;
   let method: string | null = null;
   const headers: [string, string][] = [];
@@ -730,7 +725,7 @@ function curlToFetchConverter(o: Opts): TextOut {
   let i = 0;
   const need = (flag: string) => {
     i += 1;
-    if (i >= toks.length) throw E("INVALID_CURL", `The option ${flag} needs a value.`);
+    if (i >= toks.length) throw E("INVALID_CURL", runtimeT("engineErrors.dev.theOptionNeedsAValue", { flag }));
     return toks[i];
   };
   while (i < toks.length) {
@@ -738,7 +733,7 @@ function curlToFetchConverter(o: Opts): TextOut {
     if (t === "-X" || t === "--request") method = need(t).toUpperCase();
     else if (t === "-H" || t === "--header") {
       const h = need(t);
-      if (!h.includes(":")) throw E("INVALID_CURL", `The header '${h.slice(0, 40)}' needs a colon (Name: value).`);
+      if (!h.includes(":")) throw E("INVALID_CURL", runtimeT("engineErrors.dev.theHeaderNeedsAColonName", { h: h.slice(0, 40) }));
       const at = h.indexOf(":");
       headers.push([h.slice(0, at).trim(), h.slice(at + 1).trim()]);
     } else if (DATA_FLAGS.has(t)) data.push(need(t));
@@ -767,9 +762,9 @@ function curlToFetchConverter(o: Opts): TextOut {
     } else url = url ?? t;
     i += 1;
   }
-  if (!url) throw E("INVALID_CURL", "No URL was found in the command.");
+  if (!url) throw E("INVALID_CURL", runtimeT("engineErrors.dev.noUrlWasFoundInThe"));
   if (!/^https?:\/\//i.test(url)) url = url.includes("://") ? url : "https://" + url;
-  if (!/^https?:\/\//i.test(url)) throw E("INVALID_CURL", "Only http and https URLs are supported.");
+  if (!/^https?:\/\//i.test(url)) throw E("INVALID_CURL", runtimeT("engineErrors.dev.onlyHttpAndHttpsUrlsAre"));
   let body: string | null = null;
   if (data.length) {
     let joined = data.join("&");
@@ -879,9 +874,9 @@ const FIELD_SPEC: Spec[] = [
 function cronNum(tok: string, lo: number, hi: number, names: string[] | null, field: string): number {
   const t = tok.toLowerCase();
   if (names && names.includes(t)) return names.indexOf(t) + (field === "month" ? 1 : 0);
-  if (!/^\d{1,3}$/.test(t)) throw E("INVALID_CRON", `Field '${field}': '${tok}' is not a valid value.`);
+  if (!/^\d{1,3}$/.test(t)) throw E("INVALID_CRON", runtimeT("engineErrors.dev.fieldIsNotAValidValue", { field, tok }));
   const n = Number(t);
-  if (n < lo || n > hi) throw E("INVALID_CRON", `Field '${field}': ${n} is out of range (${lo}-${hi}).`);
+  if (n < lo || n > hi) throw E("INVALID_CRON", runtimeT("engineErrors.dev.fieldIsOutOfRange", { field, n, lo, hi }));
   return n;
 }
 
@@ -889,11 +884,10 @@ function parseField(s: string, [field, lo, hi, names]: Spec): Set<number> {
   if (s === "?") s = "*";
   let values = new Set<number>();
   for (const part of s.split(",")) {
-    if (!part) throw E("INVALID_CRON", `Field '${field}': empty list item.`);
+    if (!part) throw E("INVALID_CRON", runtimeT("engineErrors.dev.fieldEmptyListItem", { field }));
     const at = part.indexOf("/");
     const [rng, slash, stepS] = at < 0 ? [part, false, ""] : [part.slice(0, at), true, part.slice(at + 1)];
-    if (slash && !/^[1-9]\d{0,2}$/.test(stepS))
-      throw E("INVALID_CRON", `Field '${field}': the step '/${stepS}' must be a positive number.`);
+    if (slash && !/^[1-9]\d{0,2}$/.test(stepS)) throw E("INVALID_CRON", runtimeT("engineErrors.dev.fieldTheStepMustBeA", { field, stepS }));
     const step = slash ? Number(stepS) : 1;
     let a: number;
     let b: number;
@@ -904,7 +898,7 @@ function parseField(s: string, [field, lo, hi, names]: Spec): Set<number> {
       const k = rng.indexOf("-");
       a = cronNum(rng.slice(0, k), lo, hi, names, field);
       b = cronNum(rng.slice(k + 1), lo, hi, names, field);
-      if (a > b) throw E("INVALID_CRON", `Field '${field}': the range ${rng} runs backwards.`);
+      if (a > b) throw E("INVALID_CRON", runtimeT("engineErrors.dev.fieldTheRangeRunsBackwards", { field, rng }));
     } else {
       a = cronNum(rng, lo, hi, names, field);
       b = slash ? hi : a;
@@ -976,10 +970,7 @@ function cronExpressionParser(o: Opts): TextOut {
     [secField, ...fields] = fields;
     secs = parseField(secField, ["second", 0, 59, null]);
   } else if (fields.length !== 5) {
-    throw E(
-      "INVALID_CRON",
-      `Expected 5 fields (minute hour day-of-month month day-of-week) or 6 fields (with leading seconds), but found ${fields.length}.`,
-    );
+    throw E("INVALID_CRON", runtimeT("engineErrors.dev.expected5FieldsMinuteHourDay", { fields: fields.length }));
   }
   const sets = fields.map((f, i) => parseField(f, FIELD_SPEC[i]));
   const stars = fields.map((f) => f === "*" || f === "?" || f === "*/1");
@@ -989,7 +980,7 @@ function cronExpressionParser(o: Opts): TextOut {
   if (startS) {
     const t = startS.trim().replace("Z", "+00:00").replace(" ", "T");
     const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2})(?::(\d{2})(?::(\d{2})(?:\.\d+)?)?)?)?([+-]\d{2}:?\d{2})?$/.exec(t);
-    if (!m) throw E("INVALID_OPTION", "'Start from' must be a date such as 2026-01-31 or 2026-01-31 08:30 (UTC).");
+    if (!m) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.startFromMustBeADate"));
     let ms = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0), +(m[6] ?? 0));
     if (m[7]) {
       const sign = m[7][0] === "-" ? -1 : 1;
@@ -1059,11 +1050,7 @@ type Sv = [number, number, number, string[], string[]];
 function parseSemver(s: string, label: string): Sv {
   s = s.trim();
   const m = s.length <= 256 ? SEMVER.exec(s) : null;
-  if (!m)
-    throw E(
-      "INVALID_SEMVER",
-      `${label} '${s.slice(0, 40)}' is not a valid semantic version (expected MAJOR.MINOR.PATCH, e.g. 1.4.2 or 2.0.0-beta.1).`,
-    );
+  if (!m) throw E("INVALID_SEMVER", runtimeT("engineErrors.dev.isNotAValidSemanticVersion", { label, s: s.slice(0, 40) }));
   return [Number(m[1]), Number(m[2]), Number(m[3]), m[4] ? m[4].split(".") : [], m[5] ? m[5].split(".") : []];
 }
 
@@ -1091,7 +1078,7 @@ const fmtSv = (v: Sv) => `${v[0]}.${v[1]}.${v[2]}` + (v[3].length ? "-" + v[3].j
 type Comp = [string, Sv];
 function partial(tok: string): [(number | null)[], string[]] {
   const m = /^[v=]?(\d+|[xX*])(?:\.(\d+|[xX*]))?(?:\.(\d+|[xX*]))?(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/.exec(tok);
-  if (!m) throw E("INVALID_SEMVER", `'${tok.slice(0, 40)}' is not a valid version range part.`);
+  if (!m) throw E("INVALID_SEMVER", runtimeT("engineErrors.dev.isNotAValidVersionRange", { tok: tok.slice(0, 40) }));
   return [[m[1], m[2], m[3]].map((g) => (g === undefined || "xX*".includes(g) ? null : Number(g))), m[4] ? m[4].split(".") : []];
 }
 const sv = (a: number, b: number, c: number, pre: string[] = []): Sv => [a, b, c, pre, []];
@@ -1232,7 +1219,7 @@ function semverComparator(o: Opts): TextOut {
   const bk = o.choice("bump", ["none", "major", "minor", "patch", "prerelease"] as const, "none");
   if (bk !== "none") {
     const pid = (o.str("prereleaseId", "", false, null, 40) || "").trim();
-    if (pid && !/^[0-9A-Za-z-]+$/.test(pid)) throw E("INVALID_OPTION", "The pre-release label can only use letters, numbers and hyphens.");
+    if (pid && !/^[0-9A-Za-z-]+$/.test(pid)) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.thePreReleaseLabelCanOnly"));
     report.set(
       "bump",
       new PyDict([
@@ -1309,7 +1296,7 @@ function asciiTableGenerator(o: Opts): TextOut {
   const start = o.int("start", 0, 0, 255) || 0;
   const e = o.int("end", 127, 0, 255);
   const end = e === null ? 127 : e;
-  if (start > end) throw E("INVALID_OPTION", "'From' must not be greater than 'To'.");
+  if (start > end) throw E("INVALID_OPTION", runtimeT("engineErrors.dev.fromMustNotBeGreaterThan"));
   const head = ["Dec", "Hex", "Oct", "Binary", "Char", "Description"];
   const rows = Array.from({ length: end - start + 1 }, (_, i) => asciiRow(start + i));
   const fmt = o.choice("format", ["table", "markdown", "csv", "json"] as const, "table");

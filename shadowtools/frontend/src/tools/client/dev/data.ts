@@ -10,6 +10,7 @@ import { Opts, R, dumpJson, textIn } from "../shared/opts";
 import { PyFloat, pyFloatRepr } from "../shared/py";
 import { PyDict, checkSize, isDict, loadJson, type PyVal } from "../shared/pyjson";
 import { csvRead, csvRow } from "../shared/pytext";
+import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const DELIMS: Record<string, string> = { comma: ",", semicolon: ";", tab: "\t", pipe: "|" };
@@ -83,15 +84,12 @@ function checkSchemaSafe(schema: PyVal) {
     if (isDict(x)) {
       for (const [k, v] of x) {
         if (["$ref", "$dynamicRef", "$recursiveRef"].includes(k) && typeof v === "string" && !v.startsWith("#")) {
-          throw E(
-            "UNSAFE_SCHEMA",
-            `External references are not allowed ($ref "${v.slice(0, 60)}"). Use local references that start with #.`,
-          );
+          throw E("UNSAFE_SCHEMA", runtimeT("engineErrors.dev.externalReferencesAreNotAllowedRef", { v: v.slice(0, 60) }));
         }
         if (k === "pattern" && typeof v === "string" && (v.length > 500 || NESTED_QUANT.test(v)))
-          throw E("UNSAFE_SCHEMA", "A 'pattern' in the schema is too long or too complex to run safely.");
+          throw E("UNSAFE_SCHEMA", runtimeT("engineErrors.dev.aPatternInTheSchemaIs"));
         if (k === "patternProperties" && isDict(v) && [...v.keys()].some((p) => p.length > 500 || NESTED_QUANT.test(p))) {
-          throw E("UNSAFE_SCHEMA", "A 'patternProperties' expression is too long or too complex to run safely.");
+          throw E("UNSAFE_SCHEMA", runtimeT("engineErrors.dev.aPatternpropertiesExpressionIsTooLong"));
         }
         stack.push(v);
       }
@@ -102,7 +100,7 @@ function checkSchemaSafe(schema: PyVal) {
 function jsonSchemaValidator(o: Opts): TextOut {
   const doc = loadJson(textIn(o, "input", true, undefined, "the JSON document to check"), "JSON document");
   const schema = loadJson(textIn(o, "schema", true, undefined, "a JSON Schema"), "JSON Schema");
-  if (!isDict(schema) && typeof schema !== "boolean") throw E("INVALID_SCHEMA", "A JSON Schema must be an object (or true / false).");
+  if (!isDict(schema) && typeof schema !== "boolean") throw E("INVALID_SCHEMA", runtimeT("engineErrors.dev.aJsonSchemaMustBeAn"));
   checkSchemaSafe(schema);
   const ajv = new Ajv2020({ allErrors: true, strict: false, validateFormats: false });
   let validate;
@@ -110,9 +108,8 @@ function jsonSchemaValidator(o: Opts): TextOut {
     validate = ajv.compile(toPlain(schema) as object);
   } catch (e) {
     const msg = e instanceof Error ? e.message : "invalid";
-    if (/can't resolve reference|resolve/i.test(msg))
-      throw E("UNSAFE_SCHEMA", "The schema uses a reference that cannot be resolved locally.");
-    throw E("INVALID_SCHEMA", `The schema itself is not valid: ${msg.slice(0, 300)}`);
+    if (/can't resolve reference|resolve/i.test(msg)) throw E("UNSAFE_SCHEMA", runtimeT("engineErrors.dev.theSchemaUsesAReferenceThat"));
+    throw E("INVALID_SCHEMA", runtimeT("engineErrors.dev.theSchemaItselfIsNotValid", { msg: msg.slice(0, 300) }));
   }
   validate(toPlain(doc));
   const found = (validate.errors ?? []).map((e) => ({
@@ -154,7 +151,7 @@ function loadYamlAll(text: string): PyVal[] {
   } catch (e) {
     const m = e as { reason?: string; mark?: { line: number; column: number } };
     const where = m.mark ? ` (line ${m.mark.line + 1}, column ${m.mark.column + 1})` : "";
-    throw E("INVALID_YAML", `Invalid YAML: ${m.reason ?? "invalid YAML"}${where}.`);
+    throw E("INVALID_YAML", runtimeT("engineErrors.dev.invalidYaml", { m: m.reason ?? "invalid YAML", where }));
   }
   const out = docs.map(fromPlain);
   out.forEach((d) => checkSize(d));
@@ -168,14 +165,14 @@ function jsonToYaml(o: Opts): TextOut {
 
 function yamlToJson(o: Opts): TextOut {
   const docs = loadYamlAll(textIn(o, "input", true, undefined, "some YAML"));
-  if (!docs.length) throw E("INVALID_YAML", "The YAML has no content.");
+  if (!docs.length) throw E("INVALID_YAML", runtimeT("engineErrors.dev.theYamlHasNoContent"));
   const value = docs.length === 1 ? docs[0] : docs;
   return R(dumpJson(value, indentOption(o), o.bool("sortKeys", false)) + "\n", "converted.json", { documents: docs.length });
 }
 
 function yamlFormatter(o: Opts): TextOut {
   const docs = loadYamlAll(textIn(o, "input", true, undefined, "some YAML"));
-  if (!docs.length) throw E("INVALID_YAML", "The YAML has no content.");
+  if (!docs.length) throw E("INVALID_YAML", runtimeT("engineErrors.dev.theYamlHasNoContent"));
   const ind = Number(o.choice("indent", ["2", "4"] as const, "2"));
   const srt = o.bool("sortKeys", false);
   const out = docs.length > 1 ? docs.map((d) => dumpYaml(d, ind, srt)).join("---\n") : dumpYaml(docs[0], ind, srt);
@@ -205,7 +202,7 @@ function jsonToCsv(o: Opts): TextOut {
   const guard = o.bool("escapeFormulas", false);
   const flat = o.bool("flatten", true);
   if (isDict(data)) data = [data];
-  if (!Array.isArray(data) || !data.length) throw E("INVALID_JSON", "CSV needs a JSON array (a list of objects or a list of lists).");
+  if (!Array.isArray(data) || !data.length) throw E("INVALID_JSON", runtimeT("engineErrors.dev.csvNeedsAJsonArrayA"));
   const w = (cells: string[]) => csvRow(cells, delim, "\n") + "\n";
   if (data.every((r) => Array.isArray(r)))
     return R(data.map((r) => w((r as PyVal[]).map((c) => cell(c, guard)))).join(""), "converted.csv", { rows: data.length });
@@ -216,7 +213,7 @@ function jsonToCsv(o: Opts): TextOut {
       flatten("", r, d);
       return d;
     }
-    if (Array.isArray(r)) throw E("INVALID_JSON", "Mixed lists and objects cannot be turned into one CSV table.");
+    if (Array.isArray(r)) throw E("INVALID_JSON", runtimeT("engineErrors.dev.mixedListsAndObjectsCannotBe"));
     return new PyDict([["value", r]]);
   });
   const cols: string[] = [];
@@ -227,7 +224,7 @@ function jsonToCsv(o: Opts): TextOut {
         seen.add(k);
         cols.push(k);
       }
-  if (cols.length > 5000) throw E("INPUT_TOO_LARGE", "Too many different columns.");
+  if (cols.length > 5000) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.tooManyDifferentColumns"));
   const out = w(cols.map((c) => cell(c, guard))) + rows.map((r) => w(cols.map((c) => cell(r.get(c), guard)))).join("");
   return R(out, "converted.csv", { rows: rows.length, columns: cols.length });
 }
@@ -264,7 +261,7 @@ function csvToJson(o: Opts): TextOut {
   const choiceD = o.choice("delimiter", ["auto", ...Object.keys(DELIMS)], "auto");
   const delim = choiceD === "auto" ? sniffDelimiter(linesOf(text).slice(0, 10).join("\n")) : DELIMS[choiceD];
   let rows = csvRead(text, delim).filter((r) => r.length && r.some((c) => c.trim()));
-  if (!rows.length) throw E("INVALID_CSV", "The CSV has no rows.");
+  if (!rows.length) throw E("INVALID_CSV", runtimeT("engineErrors.dev.theCsvHasNoRows"));
   const conv = o.bool("inferTypes", false) ? infer : (c: string): PyVal => c;
   if (!o.bool("header", true))
     return R(
@@ -320,7 +317,7 @@ function xmlText(v: PyVal | undefined): string {
 }
 
 function toXml(name: string, v: PyVal, item: string, step: string, level: number, out: string[], depth = 0) {
-  if (depth > 100) throw E("INPUT_TOO_LARGE", "The data is nested too deeply.");
+  if (depth > 100) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theDataIsNestedTooDeeply"));
   const pad = step.repeat(level);
   const tag = xmlName(name);
   if (Array.isArray(v)) {
@@ -379,7 +376,7 @@ function jsonToXml(o: Opts): TextOut {
 export function parseXml(text: string): Element {
   const up = text.toUpperCase();
   if (up.includes("<!DOCTYPE") || up.includes("<!ENTITY")) {
-    throw E("UNSAFE_XML", "DOCTYPE and ENTITY declarations are not allowed (they can be used for XXE attacks). Remove them and try again.");
+    throw E("UNSAFE_XML", runtimeT("engineErrors.dev.doctypeAndEntityDeclarationsAreNot"));
   }
   const doc = new DOMParser().parseFromString(text.replace(/^\s*<\?xml[^>]*\?>/, ""), "application/xml");
   const err = doc.getElementsByTagName("parsererror")[0];
@@ -409,7 +406,7 @@ function etree(el: Element): [string, [Element, string][]] {
 }
 
 function fromXml(el: Element, attrs: boolean, parse: boolean, depth = 0): PyVal {
-  if (depth > 100) throw E("INPUT_TOO_LARGE", "The XML is nested too deeply.");
+  if (depth > 100) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.theXmlIsNestedTooDeeply"));
   const [rawText, kids] = etree(el);
   const text = rawText.trim();
   const tailText = kids.map(([, t]) => t.trim()).join("");
@@ -512,7 +509,7 @@ function dropNulls(v: PyVal): PyVal {
 
 function jsonToToml(o: Opts): TextOut {
   let value = loadJson(textIn(o, "input", true, undefined, "a JSON object"));
-  if (!isDict(value)) throw E("INVALID_JSON", "TOML needs a JSON object at the top level ({ ... }).");
+  if (!isDict(value)) throw E("INVALID_JSON", runtimeT("engineErrors.dev.tomlNeedsAJsonObjectAt"));
   if (o.bool("skipNulls", true)) value = dropNulls(value);
   try {
     const hasNull = (v: PyVal): boolean =>
@@ -725,10 +722,7 @@ function sqlFormatter(o: Opts): TextOut {
     }
   }
   const where = firstError ? ` The reader stopped at: ${firstError}` : "";
-  throw E(
-    "INVALID_SQL",
-    `This SQL could not be formatted. Check for unbalanced quotes or brackets, or pick the right SQL dialect.${where}`,
-  );
+  throw E("INVALID_SQL", runtimeT("engineErrors.dev.thisSqlCouldNotBeFormatted", { where }));
 }
 
 // ------------------------------------------------------------------------------------------------- .env
@@ -747,19 +741,19 @@ function envValue(rest: string, n: number): string {
       }
       if (c === '"') {
         const tail = rest.slice(i + 1).trim();
-        if (tail && !tail.startsWith("#")) throw E("INVALID_ENV", `Line ${n}: unexpected text after the closing quote.`);
+        if (tail && !tail.startsWith("#")) throw E("INVALID_ENV", runtimeT("engineErrors.dev.lineUnexpectedTextAfterTheClosing", { n }));
         return out;
       }
       out += c;
       i += 1;
     }
-    throw E("INVALID_ENV", `Line ${n}: the double quote is never closed.`);
+    throw E("INVALID_ENV", runtimeT("engineErrors.dev.lineTheDoubleQuoteIsNever", { n }));
   }
   if (rest.startsWith("'")) {
     const end = rest.indexOf("'", 1);
-    if (end < 0) throw E("INVALID_ENV", `Line ${n}: the single quote is never closed.`);
+    if (end < 0) throw E("INVALID_ENV", runtimeT("engineErrors.dev.lineTheSingleQuoteIsNever", { n }));
     const tail = rest.slice(end + 1).trim();
-    if (tail && !tail.startsWith("#")) throw E("INVALID_ENV", `Line ${n}: unexpected text after the closing quote.`);
+    if (tail && !tail.startsWith("#")) throw E("INVALID_ENV", runtimeT("engineErrors.dev.lineUnexpectedTextAfterTheClosing", { n }));
     return rest.slice(1, end);
   }
   const m = /[ \t]+#/.exec(rest);
@@ -782,12 +776,12 @@ function envToJson(o: Opts): TextOut {
     if (!line || line.startsWith("#")) return;
     if (line.startsWith("export ")) line = line.slice(7).trimStart();
     const m = ENV_LINE.exec(line);
-    if (!m) throw E("INVALID_ENV", `Line ${idx + 1}: expected KEY=value.`);
+    if (!m) throw E("INVALID_ENV", runtimeT("engineErrors.dev.lineExpectedKeyValue", { idx: idx + 1 }));
     const val = envValue(m[2].trim(), idx + 1);
     if (out.has(m[1])) dupes += 1;
     out.set(m[1], o.bool("parseTypes", false) && !["'", '"'].includes(m[2].trim().slice(0, 1)) ? typed(val) : val);
   });
-  if (!out.size) throw E("INVALID_ENV", "No KEY=value lines were found.");
+  if (!out.size) throw E("INVALID_ENV", runtimeT("engineErrors.dev.noKeyValueLinesWereFound"));
   return R(dumpJson(out, indentOption(o), o.bool("sortKeys", false)) + "\n", "env.json", { variables: out.size, duplicates: dupes });
 }
 

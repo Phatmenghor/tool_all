@@ -2,6 +2,7 @@ import type { ToolParams } from "./params";
 /* Shared helper for all xkit-based client tools (port of shadowtools-worker/app/tools/xkit.py). */
 import Decimal from "decimal.js";
 import { ClientToolError, FileOut, TextOut, type ReportData, type ReportEngine } from "./report";
+import { runtimeT } from "@/i18n/runtime";
 
 export const MAX_TEXT = 2_000;
 export const MAX_AREA = 200_000;
@@ -26,14 +27,14 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
   const blank = raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "");
   if (t === "number") {
     if (blank) return spec.default;
-    if (typeof raw === "boolean") throw xErr("INVALID_NUMBER", `${cap(label)} must be a number.`);
+    if (typeof raw === "boolean") throw xErr("INVALID_NUMBER", runtimeT("engineErrors.shared.mustBeANumber2", { label: cap(label) }));
     let d: Decimal;
     try {
       d = new Decimal(String(raw).trim().replace(/,/g, ""));
     } catch {
-      throw xErr("INVALID_NUMBER", `${cap(label)} must be a number, not '${String(raw).slice(0, 20)}'.`);
+      throw xErr("INVALID_NUMBER", runtimeT("engineErrors.shared.mustBeANumberNot", { label: cap(label), raw: String(raw).slice(0, 20) }));
     }
-    if (!d.isFinite()) throw xErr("INVALID_NUMBER", `${cap(label)} must be a finite number.`);
+    if (!d.isFinite()) throw xErr("INVALID_NUMBER", runtimeT("engineErrors.shared.mustBeAFiniteNumber", { label: cap(label) }));
     if (spec.min !== undefined && d.lt(spec.min)) {
       throw xErr(
         "INVALID_RANGE",
@@ -56,7 +57,7 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
       (spec.min === undefined || Number.isInteger(spec.min)) &&
       (spec.max === undefined || Number.isInteger(spec.max));
     if (isIntSpec) {
-      if (!d.isInteger()) throw xErr("INVALID_NUMBER", `${cap(label)} must be a whole number.`);
+      if (!d.isInteger()) throw xErr("INVALID_NUMBER", runtimeT("engineErrors.shared.mustBeAWholeNumber", { label: cap(label) }));
       return d.toNumber();
     }
     return d.toNumber();
@@ -65,7 +66,8 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
     if (blank) return spec.default;
     const v = String(raw);
     const allowed = (spec.options ?? []).map((c) => c.value);
-    if (!allowed.includes(v)) throw xErr("INVALID_OPTION", `${cap(label)} must be one of: ${allowed.join(", ")}.`);
+    if (!allowed.includes(v))
+      throw xErr("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeOneOf2", { label: cap(label), allowed: allowed.join(", ") }));
     return v;
   }
   if (t === "boolean") {
@@ -76,8 +78,10 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
   if (raw === undefined || raw === null) return spec.default ?? "";
   const v = String(raw);
   const maxLen = t === "textarea" ? MAX_AREA : MAX_TEXT;
-  if (v.length > maxLen) throw xErr("TEXT_TOO_LONG", `${cap(label)} is too long (at most ${maxLen.toLocaleString("en-US")} characters).`);
-  if (t === "textarea" && spec.required && v.trim() === "") throw xErr("EMPTY_INPUT", `Please fill in: ${label}.`);
+  if (v.length > maxLen)
+    throw xErr("TEXT_TOO_LONG", runtimeT("engineErrors.shared.isTooLongAtMost", { label: cap(label), US: maxLen.toLocaleString("en-US") }));
+  if (t === "textarea" && spec.required && v.trim() === "")
+    throw xErr("EMPTY_INPUT", runtimeT("engineErrors.shared.pleaseFillIn", { label }));
   return v;
 }
 
@@ -92,7 +96,8 @@ export function linesOf(s: string, capLines = 5000, keepBlank = false): string[]
     .split("\n")
     .map((ln) => ln.replace(/\r$/, ""));
   const out = keepBlank ? raw : raw.map((ln) => ln.trim()).filter(Boolean);
-  if (out.length > capLines) throw xErr("TOO_MANY_LINES", `Too many lines (at most ${capLines.toLocaleString("en-US")}).`);
+  if (out.length > capLines)
+    throw xErr("TOO_MANY_LINES", runtimeT("engineErrors.shared.tooManyLinesAtMost", { US: capLines.toLocaleString("en-US") }));
   return out;
 }
 

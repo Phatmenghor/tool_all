@@ -14,6 +14,7 @@ import {
   stemName,
   type ImgHandler,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 interface TextLayerOpts {
   opacity?: number;
@@ -444,7 +445,7 @@ function renderStyledWatermark(
 export const PRIVACY_HANDLERS: Record<string, ImgHandler> = {
   "watermark-image": (p, files) => {
     const txt = String(p.text ?? "").trim();
-    if (!txt) throw xErr("EMPTY_INPUT", "Please enter watermark text.");
+    if (!txt) throw xErr("EMPTY_INPUT", runtimeT("engineErrors.image.pleaseEnterWatermarkText"));
     const pct = Math.max(1, Math.min(50, Number(p.size ?? 8)));
     const hasStyle = typeof p.style === "string" && p.style.trim().length > 0;
     const reqFmt = String(p.format ?? "keep");

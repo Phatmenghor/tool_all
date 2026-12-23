@@ -11,6 +11,7 @@ import { decodeImage, encodeImage, fillRect, makeRgbaImage, resizeBilinear, tryC
 import { pyFixed } from "../shared/py";
 import { FileOut, TextOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 const enc = new TextEncoder();
 qrcode.stringToBytes = (s: string) => Array.from(enc.encode(s));
@@ -23,7 +24,7 @@ const MAX_SCAN_PAGES = 50;
 const MAX_LABELS = 1000;
 
 function rejectFiles(files: File[]) {
-  if (files.length) throw xErr("WRONG_FILE_COUNT", "This tool does not take files.");
+  if (files.length) throw xErr("WRONG_FILE_COUNT", runtimeT("engineErrors.qr.thisToolDoesNotTake"));
 }
 
 function asciiStem(name: string, fallback = "item"): string {
@@ -45,9 +46,12 @@ function cleanLine(s: unknown, label = "value", maxLen = 500, required = false):
     .replace(/[\r\n\u2028\u2029]+/g, " ")
     .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
     .trim();
-  if (required && !out) throw xErr("MISSING_OPTION", `Please fill in ${label}.`);
+  if (required && !out) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.pleaseFillIn", { label }));
   if (out.length > maxLen)
-    throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
+    throw xErr(
+      "INVALID_OPTION",
+      runtimeT("engineErrors.qr.isTooLongAtMost", { label: label.slice(0, 1).toUpperCase() + label.slice(1), maxLen }),
+    );
   return out;
 }
 
@@ -59,13 +63,16 @@ function cleanBlock(s: unknown, label = "text", maxLen = 1000): string {
     .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "")
     .trim();
   if (out.length > maxLen)
-    throw xErr("INVALID_OPTION", `${label.slice(0, 1).toUpperCase() + label.slice(1)} is too long (at most ${maxLen} characters).`);
+    throw xErr(
+      "INVALID_OPTION",
+      runtimeT("engineErrors.qr.isTooLongAtMost", { label: label.slice(0, 1).toUpperCase() + label.slice(1), maxLen }),
+    );
   return out;
 }
 
 function hexColor(p: Record<string, unknown>, name: string, def: string): string {
   const v = String(p[name] ?? def).trim() || def;
-  if (!/^#[0-9a-fA-F]{6}$/.test(v)) throw xErr("INVALID_OPTION", `The ${name} colour must be a hex colour like ${def}.`);
+  if (!/^#[0-9a-fA-F]{6}$/.test(v)) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.theColourMustBeA", { name, def }));
   return v.toLowerCase();
 }
 
@@ -85,9 +92,8 @@ function checkColors(dark: string, light: string): string | null {
   const la = lum(dark),
     lb = lum(light);
   const ratio = (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
-  if (ratio < 2.5)
-    throw xErr("LOW_CONTRAST", "The two colours are too close, so the code could not be scanned. Use a dark colour on a light background.");
-  if (la > lb) return "The code is lighter than its background (inverted). Many scanners cannot read inverted codes.";
+  if (ratio < 2.5) throw xErr("LOW_CONTRAST", runtimeT("engineErrors.qr.theTwoColoursAreToo"));
+  if (la > lb) return runtimeT("engineErrors.qr.invertedCode");
   return null;
 }
 
@@ -99,9 +105,9 @@ function linesIn(p: Record<string, unknown>, name: string, label: string, maxIte
     .split("\n")
     .map((ln) => cleanLine(ln, label, maxLine))
     .filter(Boolean);
-  if (!out.length) throw xErr("MISSING_OPTION", `Please enter at least one ${label}, one per line.`);
+  if (!out.length) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.pleaseEnterAtLeastOne", { label }));
   if (out.length > maxItems)
-    throw xErr("TOO_MANY_ITEMS", `You entered ${out.length} lines. The limit is ${maxItems} per batch. Split the list and run it again.`);
+    throw xErr("TOO_MANY_ITEMS", runtimeT("engineErrors.qr.youEnteredLinesTheLimit", { out: out.length, maxItems }));
   return out;
 }
 
@@ -136,7 +142,7 @@ function phoneNumber(s: unknown, label = "phone number", minDigits = 5, maxDigit
   const plus = cleaned.startsWith("+");
   const digits = cleaned.replace(/\D/g, "");
   if (!/^[+\d\s().-]+$/.test(cleaned) || digits.length < minDigits || digits.length > maxDigits) {
-    throw xErr("INVALID_OPTION", `Please enter a valid ${label} with ${minDigits}-${maxDigits} digits, for example +85512345678.`);
+    throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.pleaseEnterAValidWith", { label, minDigits, maxDigits }));
   }
   return (plus ? "+" : "") + digits;
 }
@@ -144,14 +150,14 @@ function phoneNumber(s: unknown, label = "phone number", minDigits = 5, maxDigit
 const EMAIL_RX = /^[^\s@<>\"',;:\\]+@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
 function emailAddr(s: unknown, label = "email address", required = true): string {
   const c = cleanLine(s, label, 254, required);
-  if (c && !EMAIL_RX.test(c)) throw xErr("INVALID_OPTION", `Please enter a valid ${label}, for example name@example.com.`);
+  if (c && !EMAIL_RX.test(c)) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.pleaseEnterAValidFor", { label }));
   return c;
 }
 
 function webUrl(s: unknown, label = "web address", required = false): string {
   const c = cleanLine(s, label, 1500, required);
   if (c && !/^https?:\/\/[^\s<>\"']+$/i.test(c)) {
-    throw xErr("INVALID_OPTION", `The ${label} must start with http:// or https:// and contain no spaces.`);
+    throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.theMustStartWithHttp", { label }));
   }
   return c;
 }
@@ -168,9 +174,9 @@ interface QrMatrix {
 }
 
 function makeQr(text: string, ec: "L" | "M" | "Q" | "H" = "M"): QrMatrix {
-  if (!text) throw xErr("MISSING_OPTION", "There is nothing to encode.");
+  if (!text) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.thereIsNothingToEncode"));
   if (enc.encode(text).length > MAX_QR_BYTES) {
-    throw xErr("INPUT_TOO_LARGE", "A QR code can hold about 2,000 characters at most. Shorten the text.");
+    throw xErr("INPUT_TOO_LARGE", runtimeT("engineErrors.qr.aQrCodeCanHold"));
   }
   try {
     const qr = qrcode(0, ec);
@@ -185,10 +191,7 @@ function makeQr(text: string, ec: "L" | "M" | "Q" | "H" = "M"): QrMatrix {
     }
     return { version: Math.round((n - 17) / 4), n, matrix };
   } catch {
-    throw xErr(
-      "INPUT_TOO_LARGE",
-      "This text is too long for a QR code at this error-correction level. Shorten it or choose a lower level.",
-    );
+    throw xErr("INPUT_TOO_LARGE", runtimeT("engineErrors.qr.thisTextIsTooLong"));
   }
 }
 
@@ -242,7 +245,7 @@ async function qrResult(
   const warn = checkColors(dark, light);
   const qr = makeQr(text, ec);
   const side = (qr.n + 2 * border) * scale;
-  if (side * side > 60_000_000) throw xErr("IMAGE_TOO_LARGE", "The picture would be too large. Lower the size per square.");
+  if (side * side > 60_000_000) throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.qr.thePictureWouldBeToo"));
   const m: Record<string, unknown> = {
     version: qr.version,
     errorCorrection: ec,
@@ -290,29 +293,32 @@ function jsbBits(format: string, value: string): string {
   try {
     JsBarcode(holder, value, { format, displayValue: false, flat: true });
   } catch (e) {
-    throw xErr("INVALID_BARCODE", `This value cannot be encoded as ${format}: ${String((e as Error)?.message ?? e).slice(0, 160)}`);
+    throw xErr(
+      "INVALID_BARCODE",
+      runtimeT("engineErrors.qr.thisValueCannotBeEncoded", { format, e: String((e as Error)?.message ?? e).slice(0, 160) }),
+    );
   }
   const bits = (holder.encodings ?? []).map((e) => e.data).join("");
-  if (!bits) throw xErr("INVALID_BARCODE", `This value cannot be encoded as ${format}.`);
+  if (!bits) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.thisValueCannotBeEncoded2", { format }));
   return bits;
 }
 
 function buildCode(kind: string, rawInput: string): BarcodeModel {
-  if (!(KINDS as readonly string[]).includes(kind)) throw xErr("INVALID_OPTION", `Unknown barcode type '${kind}'.`);
+  if (!(KINDS as readonly string[]).includes(kind)) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.unknownBarcodeType", { kind }));
   const raw = rawInput.trim();
-  if (!raw) throw xErr("MISSING_OPTION", "Please enter the value to encode.");
+  if (!raw) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.pleaseEnterTheValueTo"));
 
   const normDigits = (k: string) => {
     let s = raw.replace(/[\s-]/g, "");
     if (k === "isbn10") {
       s = s.toUpperCase();
       if (!/^\d{9}[\dX]$|^\d{9}$/.test(s)) {
-        throw xErr("INVALID_BARCODE", "An ISBN-10 has 9 digits plus a check digit (0-9 or X). Spaces and hyphens are ignored.");
+        throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.anIsbn10Has9"));
       }
       return s;
     }
     if (!/^\d+$/.test(s))
-      throw xErr("INVALID_BARCODE", `${k.toUpperCase()} codes contain digits only (0-9). Spaces and hyphens are ignored.`);
+      throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.codesContainDigitsOnly0", { toUpperCase: k.toUpperCase() }));
     return s;
   };
 
@@ -322,20 +328,17 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     if (s.length !== n - 1 && s.length !== n) {
       throw xErr(
         "INVALID_BARCODE",
-        `${kind.toUpperCase()} needs ${n - 1} digits (the check digit is added for you) or all ${n} digits. You entered ${s.length}.`,
+        runtimeT("engineErrors.qr.needsDigitsTheCheckDigit", { toUpperCase: kind.toUpperCase(), n: n - 1, n2: n, s: s.length }),
       );
     }
     if (kind === "isbn13" && !s.startsWith("978") && !s.startsWith("979")) {
-      throw xErr("INVALID_BARCODE", "An ISBN-13 starts with 978 or 979.");
+      throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.anIsbn13StartsWith"));
     }
     const body = s.slice(0, n - 1);
     const check = String(eanCheck(body));
     const computed = s.length === n - 1;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr(
-        "INVALID_CHECKSUM",
-        `The check digit is wrong: ${s} ends in ${s[s.length - 1]} but should end in ${check}. Remove the last digit to have it added for you.`,
-      );
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.qr.theCheckDigitIsWrong", { s, s2: s[s.length - 1], check }));
     }
     const full = body + check;
     const fmt = kind === "ean8" ? "EAN8" : kind === "upca" ? "UPC" : "EAN13";
@@ -347,10 +350,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     const check = isbn10Check(body);
     const computed = s.length === 9;
     if (!computed && s[s.length - 1] !== check) {
-      throw xErr(
-        "INVALID_CHECKSUM",
-        `The ISBN-10 check digit is wrong: it should be ${check}. Remove the last character to have it added for you.`,
-      );
+      throw xErr("INVALID_CHECKSUM", runtimeT("engineErrors.qr.theIsbn10CheckDigit", { check }));
     }
     const isbn13Body = "978" + body;
     const c13 = String(eanCheck(isbn13Body));
@@ -371,15 +371,15 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
       s = "0" + s;
       note = "ITF needs an even number of digits, so a leading 0 was added.";
     }
-    if (s.length > 80) throw xErr("INVALID_BARCODE", "An ITF barcode can hold at most 80 digits.");
+    if (s.length > 80) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.anItfBarcodeCanHold"));
     return { kind, text: s, bits: jsbBits("ITF", s), note, checkDigit: null, computed: false };
   }
   if (kind === "code39") {
     const s = raw.toUpperCase();
     if (!/^[0-9A-Z \-.$/+%]+$/.test(s)) {
-      throw xErr("INVALID_BARCODE", "Code 39 can hold digits, capital letters, space and - . $ / + % only.");
+      throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.code39CanHoldDigits"));
     }
-    if (s.length > 80) throw xErr("INVALID_BARCODE", "A Code 39 barcode can hold at most 80 characters.");
+    if (s.length > 80) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.aCode39BarcodeCan"));
     return {
       kind,
       text: s,
@@ -391,15 +391,12 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
   }
   // code128
   if (/[^\x00-\x7f]/.test(raw)) {
-    throw xErr(
-      "INVALID_BARCODE",
-      "Code 128 can hold standard keyboard characters (ASCII) only. Khmer and accented letters need a QR code instead.",
-    );
+    throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.code128CanHoldStandard"));
   }
   if ([...raw].some((c) => c.charCodeAt(0) < 32 || c.charCodeAt(0) === 127)) {
-    throw xErr("INVALID_BARCODE", "Code 128 text cannot contain control characters or line breaks.");
+    throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.code128TextCannotContain"));
   }
-  if (raw.length > 80) throw xErr("INVALID_BARCODE", "A Code 128 barcode can hold at most 80 characters.");
+  if (raw.length > 80) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.aCode128BarcodeCan"));
   return { kind, text: raw, bits: jsbBits("CODE128", raw), note: null, checkDigit: null, computed: false };
 }
 
@@ -439,7 +436,7 @@ async function barcodeFile(
   const textH = showText ? Math.max(14, modW * 7) : 0;
   const w = (n + 2 * quiet) * modW;
   const h = height + textH + (showText ? modW * 2 : 0) + modW * 2;
-  if (w * h > 40_000_000) throw xErr("IMAGE_TOO_LARGE", "The picture would be too large. Lower the bar width or the height.");
+  if (w * h > 40_000_000) throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.qr.thePictureWouldBeToo2"));
 
   const m: Record<string, unknown> = {
     type: code.kind,
@@ -649,10 +646,10 @@ function sheetLayout(p: Record<string, unknown>) {
   const lw = (pw - 2 * margin - gap * (cols - 1)) / cols;
   const lh = (ph - 2 * margin - gap * (rows - 1)) / rows;
   if (lw < 12 || lh < 12) {
-    throw xErr("INVALID_OPTION", "The labels would be smaller than 12 mm. Use fewer columns or rows, or smaller margins.");
+    throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.theLabelsWouldBeSmaller"));
   }
   if (skip >= cols * rows) {
-    throw xErr("INVALID_OPTION", `You can skip at most ${cols * rows - 1} labels on a page of ${cols * rows}.`);
+    throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.youCanSkipAtMost", { rows: cols * rows - 1, rows2: cols * rows }));
   }
   return { page, pw, ph, cols, rows, margin, gap, copies, skip, lw, lh, border: Boolean(p.outline), caption: p.showText !== false };
 }
@@ -665,14 +662,14 @@ export const QR_ENGINES = xkitEngine(catalog, {
   "wifi-qr-generator": async (p, files) => {
     rejectFiles(files);
     const ssid = cleanLine(p.ssid, "the network name", 64, true);
-    if (enc.encode(ssid).length > 32) throw xErr("INVALID_OPTION", "A Wi-Fi network name can be 32 bytes at most.");
+    if (enc.encode(ssid).length > 32) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.aWiFiNetworkName"));
     const sec = String(p.security ?? "WPA");
     const pw = cleanLine(p.password, "the password", 100);
     if (sec === "WPA" && (pw.length < 8 || pw.length > 63)) {
-      throw xErr("INVALID_PASSWORD", "A WPA / WPA2 / WPA3 password must be 8 to 63 characters.");
+      throw xErr("INVALID_PASSWORD", runtimeT("engineErrors.qr.aWpaWpa2Wpa3Password"));
     }
     if (sec === "WEP" && !([5, 13].includes(pw.length) || ([10, 26].includes(pw.length) && /^[0-9a-fA-F]+$/.test(pw)))) {
-      throw xErr("INVALID_PASSWORD", "A WEP key is 5 or 13 characters, or 10 or 26 hexadecimal digits.");
+      throw xErr("INVALID_PASSWORD", runtimeT("engineErrors.qr.aWepKeyIs5"));
     }
     const hidden = Boolean(p.hidden);
     const field = (v: string) => (v && /^[0-9a-fA-F]+$/.test(v) ? `"${escWifi(v)}"` : escWifi(v));
@@ -693,7 +690,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const last = cleanLine(p.lastName, "the last name", 100);
     const org = cleanLine(p.organization, "the organization", 150);
     const title = cleanLine(p.jobTitle, "the job title", 150);
-    if (!first && !last && !org) throw xErr("MISSING_OPTION", "Please fill in at least a name or an organization.");
+    if (!first && !last && !org) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.pleaseFillInAtLeast"));
     const phone = String(p.phone ?? "").trim() ? phoneNumber(p.phone, "phone number", 5) : "";
     const mobile = String(p.mobile ?? "").trim() ? phoneNumber(p.mobile, "phone number", 5) : "";
     const email = emailAddr(p.email, "email address", false);
@@ -758,10 +755,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const raw = String(p[name] ?? "")
         .trim()
         .replace(",", ".");
-      if (!raw) throw xErr("INVALID_COORDINATES", `Please enter the ${label}.`);
+      if (!raw) throw xErr("INVALID_COORDINATES", runtimeT("engineErrors.qr.pleaseEnterThe", { label }));
       const v = Number(raw);
       if (!Number.isFinite(v) || v < lo || v > hi) {
-        throw xErr("INVALID_COORDINATES", `The ${label} must be between ${lo} and ${hi}.`);
+        throw xErr("INVALID_COORDINATES", runtimeT("engineErrors.qr.theMustBeBetweenAnd", { label, lo, hi }));
       }
       return v;
     };
@@ -783,10 +780,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const allDay = Boolean(p.allDay);
     const tz = p.timezone === "utc" ? "utc" : "floating";
     const sd = parseIsoDate(String(p.startDate ?? "").trim());
-    if (!sd) throw xErr("INVALID_DATE", "Please enter the start date as YYYY-MM-DD, for example 2026-12-31.");
+    if (!sd) throw xErr("INVALID_DATE", runtimeT("engineErrors.qr.pleaseEnterTheStartDate"));
     const edRaw = String(p.endDate ?? "").trim() || iso(sd);
     const ed = parseIsoDate(edRaw);
-    if (!ed) throw xErr("INVALID_DATE", "Please enter the end date as YYYY-MM-DD, for example 2026-12-31.");
+    if (!ed) throw xErr("INVALID_DATE", runtimeT("engineErrors.qr.pleaseEnterTheEndDate"));
 
     const ymdStr = (d: { y: number; m: number; d: number }) =>
       `${String(d.y).padStart(4, "0")}${String(d.m).padStart(2, "0")}${String(d.d).padStart(2, "0")}`;
@@ -795,7 +792,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
       end = "",
       stamp = "";
     if (allDay) {
-      if (iso(ed) < iso(sd)) throw xErr("INVALID_DATE", "The end date cannot be before the start date.");
+      if (iso(ed) < iso(sd)) throw xErr("INVALID_DATE", runtimeT("engineErrors.qr.theEndDateCannotBe"));
       start = `DTSTART;VALUE=DATE:${ymdStr(sd)}`;
       end = `DTEND;VALUE=DATE:${ymdStr(addDays(ed, 1))}`;
       stamp = `${ymdStr(sd)}T000000Z`;
@@ -803,7 +800,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const parseTm = (s: string, label: string) => {
         const m = /^(\d{2}):(\d{2})(?::(\d{2}))?$/.exec((s || "00:00").trim());
         if (!m || Number(m[1]) > 23 || Number(m[2]) > 59)
-          throw xErr("INVALID_DATE", `Please enter the ${label} as HH:MM, for example 14:30.`);
+          throw xErr("INVALID_DATE", runtimeT("engineErrors.qr.pleaseEnterTheAsHh", { label }));
         return [Number(m[1]), Number(m[2])] as const;
       };
       const [sh, sm] = parseTm(String(p.startTime ?? ""), "start time");
@@ -813,7 +810,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
       );
       const sIso = `${iso(sd)}T${String(sh).padStart(2, "0")}${String(sm).padStart(2, "0")}00`;
       const eIso = `${iso(ed)}T${String(eh).padStart(2, "0")}${String(em).padStart(2, "0")}00`;
-      if (eIso < sIso) throw xErr("INVALID_DATE", "The event cannot end before it starts.");
+      if (eIso < sIso) throw xErr("INVALID_DATE", runtimeT("engineErrors.qr.theEventCannotEndBefore"));
       const z = tz === "utc" ? "Z" : "";
       start = `DTSTART:${ymdStr(sd)}T${String(sh).padStart(2, "0")}${String(sm).padStart(2, "0")}00${z}`;
       end = `DTEND:${ymdStr(ed)}T${String(eh).padStart(2, "0")}${String(em).padStart(2, "0")}00${z}`;
@@ -846,7 +843,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
     rejectFiles(files);
     const num = phoneNumber(p.number, "WhatsApp number", 7).replace(/^\+/, "");
     if (num.startsWith("0")) {
-      throw xErr("INVALID_OPTION", "Write the number with its country code and without a leading 0, for example 85512345678 for Cambodia.");
+      throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.writeTheNumberWithIts"));
     }
     const msg = cleanBlock(p.message, "the message", 500);
     return qrResult(`https://wa.me/${num}${msg ? `?text=${pyQuote(msg)}` : ""}`, p, "whatsapp-qr", { number: num });
@@ -854,7 +851,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
 
   "styled-qr-code-generator": async (p, files) => {
     const text = cleanBlock(p.text, "the text or link", MAX_QR_BYTES);
-    if (!text) throw xErr("MISSING_OPTION", "Please enter the text or link to encode.");
+    if (!text) throw xErr("MISSING_OPTION", runtimeT("engineErrors.qr.pleaseEnterTheTextOr"));
     const shape = String(p.shape ?? "rounded");
     const dark = hexColor(p, "dark", "#111827");
     const dark2 = String(p.dark2 ?? "").trim() ? hexColor(p, "dark2", dark) : dark;
@@ -864,12 +861,12 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const scale = Math.floor(Number(p.scale ?? 12));
     const border = Math.floor(Number(p.border ?? 4));
     let ec = String(p.errorCorrection ?? (files.length ? "H" : "M")) as "L" | "M" | "Q" | "H";
-    if (files.length > 1) throw xErr("WRONG_FILE_COUNT", "Upload at most one logo picture.");
+    if (files.length > 1) throw xErr("WRONG_FILE_COUNT", runtimeT("engineErrors.qr.uploadAtMostOneLogo"));
     const logo = files.length ? await decodeImage(files[0]) : null;
     if (logo && ec !== "Q" && ec !== "H") ec = "H";
     const qr = makeQr(text, ec);
     const side = (qr.n + 2 * border) * scale;
-    if (side * side * 4 > 90_000_000) throw xErr("IMAGE_TOO_LARGE", "The picture would be too large. Lower the size per square.");
+    if (side * side * 4 > 90_000_000) throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.qr.thePictureWouldBeToo"));
 
     const [lr, lg, lb] = hexToRgb(light);
     const [r1, g1, b1] = hexToRgb(dark);
@@ -967,7 +964,10 @@ export const QR_ENGINES = xkitEngine(catalog, {
       try {
         qr = makeQr(text, ec);
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"), `Line ${i + 1}: ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"),
+          runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: (e as Error).message }),
+        );
       }
       let name = `${prefix}-${String(i + 1).padStart(3, "0")}-${asciiStem(text.slice(0, 30), "item")}.${kind}`;
       let idx = 2;
@@ -1053,7 +1053,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
   },
 
   "qr-code-scanner": async (p, files) => {
-    if (!files.length || files.length > MAX_SCAN_FILES) throw xErr("WRONG_FILE_COUNT", `Please upload 1 to ${MAX_SCAN_FILES} image files.`);
+    if (!files.length || files.length > MAX_SCAN_FILES)
+      throw xErr("WRONG_FILE_COUNT", runtimeT("engineErrors.qr.pleaseUpload1ToImage", { MAX_SCAN_FILES }));
     const hard = p.tryHarder !== false;
     const report: Array<Record<string, unknown>> = [];
     let total = 0;
@@ -1075,7 +1076,8 @@ export const QR_ENGINES = xkitEngine(catalog, {
   },
 
   "barcode-scanner": async (p, files) => {
-    if (!files.length || files.length > MAX_SCAN_FILES) throw xErr("WRONG_FILE_COUNT", `Please upload 1 to ${MAX_SCAN_FILES} image files.`);
+    if (!files.length || files.length > MAX_SCAN_FILES)
+      throw xErr("WRONG_FILE_COUNT", runtimeT("engineErrors.qr.pleaseUpload1ToImage", { MAX_SCAN_FILES }));
     const hard = p.tryHarder !== false;
     const includeQr = Boolean(p.includeQr);
     const report: Array<Record<string, unknown>> = [];
@@ -1099,17 +1101,17 @@ export const QR_ENGINES = xkitEngine(catalog, {
 
   "qr-from-pdf-scanner": async (p, files) => {
     const file = files[0];
-    if (!file) throw xErr("MISSING_FILES", "Please choose a PDF file.");
+    if (!file) throw xErr("MISSING_FILES", runtimeT("engineErrors.qr.pleaseChooseAPdfFile"));
     const pdfjs = await import("pdfjs-dist");
     const data = new Uint8Array(await file.arrayBuffer());
     if (data.length < 5 || String.fromCharCode(...data.subarray(0, 5)) !== "%PDF-") {
-      throw xErr("CONTENT_MISMATCH", "The file content does not match its extension.");
+      throw xErr("CONTENT_MISMATCH", runtimeT("engineErrors.qr.theFileContentDoesNot"));
     }
     let pdfDoc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
     try {
       pdfDoc = await pdfjs.getDocument({ data, disableWorker: true } as unknown as Parameters<typeof pdfjs.getDocument>[0]).promise;
     } catch {
-      throw xErr("INVALID_PDF", "The file could not be opened as a PDF.");
+      throw xErr("INVALID_PDF", runtimeT("engineErrors.qr.theFileCouldNotBe"));
     }
     const totalPages = pdfDoc.numPages;
     const limit = Math.floor(Number(p.maxPages ?? 20));
@@ -1182,11 +1184,15 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const k = kind !== "auto" ? kind : detect(s);
       const row: Record<string, unknown> = { input: raw };
       try {
-        if (!k) throw xErr("INVALID_BARCODE", "The length does not match EAN-8, UPC-A, EAN-13, ISBN-10 or ISBN-13.");
+        if (!k) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.theLengthDoesNotMatch"));
         const bodyLen = ({ ean13: 12, ean8: 7, upca: 11, isbn13: 12, isbn10: 9 } as Record<string, number>)[k];
-        if (mode === "calculate" && s.length !== bodyLen) throw xErr("INVALID_BARCODE", `Enter ${bodyLen} digits without the check digit.`);
+        if (mode === "calculate" && s.length !== bodyLen)
+          throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.enterDigitsWithoutTheCheck", { bodyLen }));
         if (mode === "validate" && s.length !== bodyLen + 1)
-          throw xErr("INVALID_BARCODE", `A ${k.toUpperCase()} code has ${bodyLen + 1} characters.`);
+          throw xErr(
+            "INVALID_BARCODE",
+            runtimeT("engineErrors.qr.aCodeHasCharacters", { toUpperCase: k.toUpperCase(), bodyLen: bodyLen + 1 }),
+          );
         const code = buildCode(k, s);
         row.type = k;
         row.valid = true;
@@ -1228,23 +1234,20 @@ export const QR_ENGINES = xkitEngine(catalog, {
       try {
         cache.set(items[i], makeQr(items[i], ec));
       } catch (e) {
-        throw xErr(String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"), `Line ${i + 1}: ${(e as Error).message}`);
+        throw xErr(
+          String((e as { code?: string }).code ?? "INPUT_TOO_LARGE"),
+          runtimeT("engineErrors.shared.linePrefix", { n: i + 1, message: (e as Error).message }),
+        );
       }
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr(
-        "TOO_MANY_ITEMS",
-        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
-      );
+      throw xErr("TOO_MANY_ITEMS", runtimeT("engineErrors.qr.thatMakesLabelsTheLimit", { labels: labels.length, MAX_LABELS }));
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr(
-        "TOO_MANY_PAGES",
-        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
-      );
+      throw xErr("TOO_MANY_PAGES", runtimeT("engineErrors.qr.thatWouldNeedPagesThe", { pages, MAX_PAGES }));
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");
@@ -1340,18 +1343,12 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     const labels = items.flatMap((it) => Array.from({ length: lay.copies }, () => it));
     if (labels.length > MAX_LABELS) {
-      throw xErr(
-        "TOO_MANY_ITEMS",
-        `That makes ${labels.length} labels. The limit is ${MAX_LABELS} per sheet. Lower the copies or split the list.`,
-      );
+      throw xErr("TOO_MANY_ITEMS", runtimeT("engineErrors.qr.thatMakesLabelsTheLimit", { labels: labels.length, MAX_LABELS }));
     }
     const per = lay.cols * lay.rows;
     const pages = Math.ceil((labels.length + lay.skip) / per);
     if (pages > MAX_PAGES) {
-      throw xErr(
-        "TOO_MANY_PAGES",
-        `That would need ${pages} pages. The limit is ${MAX_PAGES}. Use more columns or rows, or split the list.`,
-      );
+      throw xErr("TOO_MANY_PAGES", runtimeT("engineErrors.qr.thatWouldNeedPagesThe", { pages, MAX_PAGES }));
     }
     const pdf = await PDFDocument.create();
     pdf.setTitle("Label sheet");

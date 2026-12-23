@@ -8,6 +8,7 @@ import {
   stemOf,
   type PaperSizePreset,
 } from "./pdf-shared";
+import { runtimeT } from "@/i18n/runtime";
 
 export interface GeneratedPdfOutput {
   filename: string;
@@ -154,7 +155,7 @@ export async function deletePdfPages(file: File, pagesToDelete: string, password
   const toDelete = new Set(parsePageSelection(pagesToDelete, total));
   const keep = Array.from({ length: total }, (_, i) => i).filter((i) => !toDelete.has(i));
   if (keep.length === 0) {
-    throw new Error("Cannot delete every page of the PDF; at least 1 page must remain.");
+    throw new Error(runtimeT("engineErrors.pdf.cannotDeleteEveryPageOf"));
   }
   const saved = await saveIndices(src, keep);
   return { filename: `${stemOf(file.name)}_trimmed.pdf`, blob: pdfBlob(saved), pageCount: keep.length };

@@ -41,6 +41,7 @@ import {
   from01,
   type Color,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const roundN = (v: number, n = 0) => (n === 0 ? Math.round(v) : Number(pyRound(v, n)));
 const roundPy = (v: number, n = 0) => Number(pyRound(v, n));
@@ -277,7 +278,7 @@ function cssNamedColorLookup(o: Opts) {
         .map((k) => ({ name: k, hex: hexOf(NAMED[k]), rgb: rgbStr(NAMED[k]) }));
       return { answer: `${rows.length} CSS colour names`, count: rows.length, names: rows };
     }
-    throw err("INVALID_COLOR", "Type a CSS colour name (like tomato) or any colour (like #FF6347) to look up.");
+    throw err("INVALID_COLOR", runtimeT("engineErrors.color.typeACssColourNameLike"));
   }
   const low = q.trim().toLowerCase();
   if (low in NAMED) {
@@ -558,7 +559,7 @@ function colorTemperatureKelvinConverter(o: Opts) {
     return m[0] * lin[0] + m[1] * lin[1] + m[2] * lin[2];
   });
   const tot = x + y + z;
-  if (tot <= 0) throw err("INVALID_COLOR", "Black has no colour temperature. Pick a lighter colour.");
+  if (tot <= 0) throw err("INVALID_COLOR", runtimeT("engineErrors.color.blackHasNoColourTemperaturePick"));
   const xc = x / tot,
     yc = y / tot,
     n = (xc - 0.332) / (0.1858 - yc);
@@ -620,8 +621,8 @@ function parseStops(o: Opts): [Color, number][] {
   }
   let prev = -1;
   for (const [, p] of out) {
-    if (p! < 0 || p! > 100) throw err("INVALID_RANGE", "Stop positions must be between 0% and 100%.");
-    if (p! < prev) throw err("INVALID_RANGE", "Stop positions must go up from top to bottom (each one at least as big as the one before).");
+    if (p! < 0 || p! > 100) throw err("INVALID_RANGE", runtimeT("engineErrors.color.stopPositionsMustBeBetween0"));
+    if (p! < prev) throw err("INVALID_RANGE", runtimeT("engineErrors.color.stopPositionsMustGoUpFrom"));
     prev = p!;
   }
   return out as [Color, number][];
@@ -642,10 +643,7 @@ function sizeOpt(o: Opts, wDef = 800, hDef = 400): [number, number] {
   const w = o.int("width", wDef, 16, 2000)!;
   const h = o.int("height", hDef, 16, 2000)!;
   if (w * h > 1_000_000)
-    throw err(
-      "INVALID_RANGE",
-      `The picture can have at most 1,000,000 pixels (for example 1000 x 1000). You asked for ${(w * h).toLocaleString("en-US")}.`,
-    );
+    throw err("INVALID_RANGE", runtimeT("engineErrors.color.thePictureCanHaveAtMost", { w: (w * h).toLocaleString("en-US") }));
   return [w, h];
 }
 
@@ -827,7 +825,7 @@ function colorSwatchCardGenerator(o: Opts) {
     labelH = labels ? 44 : 0;
   const W = pad + colsN * (size + pad),
     H = pad + rowsN * (size + labelH + pad);
-  if (W * H > 4_000_000) throw err("INVALID_RANGE", "That card sheet would be too large. Use fewer colours or smaller tiles.");
+  if (W * H > 4_000_000) throw err("INVALID_RANGE", runtimeT("engineErrors.color.thatCardSheetWouldBeToo"));
   const rgba = new Uint8Array(W * H * 4);
   rgba.fill(255);
   items.forEach(([, c], idx) => {

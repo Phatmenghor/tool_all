@@ -5,6 +5,7 @@
 import { ClientToolError } from "../shared/report";
 import { D, HALF_EVEN } from "../shared/decimal";
 import { babs, bfloordiv, bgcd, bmod } from "../shared/fraction";
+import { runtimeT } from "@/i18n/runtime";
 
 export type Val = bigint | number;
 
@@ -18,8 +19,8 @@ const MAX_FACT = 1_500;
 const CONST: Record<string, number> = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI };
 
 const bad = (msg: string) => new ClientToolError("INVALID_EXPRESSION", msg);
-const big = () => new ClientToolError("NUMBER_TOO_LARGE", "The result is too large to calculate safely. Try smaller numbers or exponents.");
-const divZero = (msg = "Division by zero.") => new ClientToolError("DIVISION_BY_ZERO", msg);
+const big = () => new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.calc.theResultIsTooLarge"));
+const divZero = (msg = runtimeT("engineErrors.calc.divisionByZero")) => new ClientToolError("DIVISION_BY_ZERO", msg);
 /** Raised by a function when Python would raise ValueError (the caller turns it into a friendly message). */
 class DomainError extends Error {}
 
@@ -52,23 +53,23 @@ function pow(a: Val, b: Val): Val {
   }
   if ((isInt(b) ? babs(b) : Math.abs(b)) > MAX_FLOAT_EXP) throw big();
   if ((isInt(a) ? a === 0n : a === 0) && (isInt(b) ? b < 0n : b < 0)) {
-    throw divZero("0 cannot be raised to a negative power (that is a division by zero).");
+    throw divZero(runtimeT("engineErrors.calc.0CannotBeRaisedTo"));
   }
   const r = toF(a) ** toF(b);
-  if (Number.isNaN(r)) throw bad("A negative number raised to a fractional power has no real answer.");
+  if (Number.isNaN(r)) throw bad(runtimeT("engineErrors.calc.aNegativeNumberRaisedTo"));
   if (!Number.isFinite(r)) throw big();
   return r;
 }
 
 function intArg(x: Val, name: string): bigint {
   if (isInt(x)) return x;
-  if (!Number.isInteger(x)) throw bad(`${name} needs whole numbers.`);
+  if (!Number.isInteger(x)) throw bad(runtimeT("engineErrors.calc.needsWholeNumbers", { name }));
   return BigInt(x);
 }
 
 function factorial(x: Val): bigint {
   const n = intArg(x, "factorial");
-  if (n < 0n) throw bad("Factorial needs a number that is 0 or more.");
+  if (n < 0n) throw bad(runtimeT("engineErrors.calc.factorialNeedsANumberThat"));
   if (n > BigInt(MAX_FACT)) throw big();
   let r = 1n;
   for (let i = 2n; i <= n; i++) r *= i;
@@ -78,7 +79,7 @@ function factorial(x: Val): bigint {
 function comb(nv: Val, kv: Val): bigint {
   const n = intArg(nv, "comb");
   const k = intArg(kv, "comb");
-  if (n < 0n || k < 0n) throw bad("comb(n, k) needs whole numbers that are 0 or more.");
+  if (n < 0n || k < 0n) throw bad(runtimeT("engineErrors.calc.combNKNeedsWhole"));
   if (n > 5000n) throw big();
   if (k > n) return 0n;
   const kk = k < n - k ? k : n - k;
@@ -90,7 +91,7 @@ function comb(nv: Val, kv: Val): bigint {
 function perm(nv: Val, kv: Val): bigint {
   const n = intArg(nv, "perm");
   const k = intArg(kv, "perm");
-  if (n < 0n || k < 0n) throw bad("perm(n, k) needs whole numbers that are 0 or more.");
+  if (n < 0n || k < 0n) throw bad(runtimeT("engineErrors.calc.permNKNeedsWhole"));
   if (n > 2000n) throw big();
   if (k > n) return 0n;
   let r = 1n;
@@ -110,9 +111,9 @@ function ln(x: Val): number {
 }
 
 function log(x: Val, base?: Val): number {
-  if (x <= 0) throw bad("A logarithm needs a number greater than 0.");
+  if (x <= 0) throw bad(runtimeT("engineErrors.calc.aLogarithmNeedsANumber"));
   if (base === undefined) return ln(x);
-  if (base <= 0 || base === 1 || base === 1n) throw bad("A logarithm base must be greater than 0 and not 1.");
+  if (base <= 0 || base === 1 || base === 1n) throw bad(runtimeT("engineErrors.calc.aLogarithmBaseMustBe"));
   return ln(x) / ln(base);
 }
 
@@ -125,7 +126,7 @@ function roundFloat(x: number, nd: number): number {
 
 function round(x: Val, ndv?: Val): Val {
   const nd = ndv === undefined ? 0n : intArg(ndv, "round");
-  if (nd < -15n || nd > 15n) throw bad("round(x, digits) needs digits between -15 and 15.");
+  if (nd < -15n || nd > 15n) throw bad(runtimeT("engineErrors.calc.roundXDigitsNeedsDigits"));
   if (nd === 0n) return isInt(x) ? x : BigInt(roundFloat(x, 0));
   if (isInt(x)) {
     if (nd > 0n) return x;
@@ -139,7 +140,7 @@ function round(x: Val, ndv?: Val): Val {
 }
 
 const sqrt = (x: Val) => {
-  if (x < 0) throw bad("The square root of a negative number is not a real number.");
+  if (x < 0) throw bad(runtimeT("engineErrors.calc.theSquareRootOfA"));
   return Math.sqrt(toF(x));
 };
 
@@ -150,7 +151,7 @@ function functions(angle: "deg" | "rad"): Record<string, Fn> {
   const tr = (x: Val) => (deg ? (toF(x) * Math.PI) / 180 : toF(x));
   const fr = (x: number) => (deg ? (x * 180) / Math.PI : x);
   const dom = (f: (x: number) => number, lo: number, hi: number, nm: string) => (x: Val) => {
-    if (!(lo <= x && x <= hi)) throw bad(`${nm} needs a number between ${lo} and ${hi}.`);
+    if (!(lo <= x && x <= hi)) throw bad(runtimeT("engineErrors.calc.needsANumberBetweenAnd", { nm, lo, hi }));
     return fr(f(toF(x)));
   };
   const capped = (f: (x: number) => number, ok: (x: number) => boolean) => (x: Val) => {
@@ -217,7 +218,7 @@ type Node =
 
 type Tok = { k: "num" | "name" | "op"; s: string };
 
-const syntax = () => bad("That is not a valid calculation. Check the brackets and operators.");
+const syntax = () => bad(runtimeT("engineErrors.calc.thatIsNotAValid"));
 
 function tokenize(s: string): Tok[] {
   const out: Tok[] = [];
@@ -326,14 +327,14 @@ function parse(tokens: Tok[]): Node {
 
 function walk(node: Node, fns: Record<string, Fn>, depth: number, counter: { n: number }): Val {
   counter.n += 1;
-  if (counter.n > MAX_NODES) throw bad(`The expression is too complicated (more than ${MAX_NODES} parts).`);
-  if (depth > MAX_DEPTH) throw bad(`The expression is nested too deeply (more than ${MAX_DEPTH} levels).`);
+  if (counter.n > MAX_NODES) throw bad(runtimeT("engineErrors.calc.theExpressionIsTooComplicated", { MAX_NODES }));
+  if (depth > MAX_DEPTH) throw bad(runtimeT("engineErrors.calc.theExpressionIsNestedToo", { MAX_DEPTH }));
   switch (node.t) {
     case "num":
       return guard(node.v);
     case "name":
       if (node.id in CONST) return CONST[node.id];
-      throw bad(`'${node.id}' is not allowed. You can use the constants pi, e and tau and the listed functions.`);
+      throw bad(runtimeT("engineErrors.calc.isNotAllowedYouCan", { id: node.id }));
     case "unary": {
       const v = walk(node.a, fns, depth + 1, counter);
       return guard(node.op === "-" ? (isInt(v) ? -v : -v) : v);
@@ -345,16 +346,21 @@ function walk(node: Node, fns: Record<string, Fn>, depth: number, counter: { n: 
     }
     case "call": {
       const spec = fns[node.fn];
-      if (!spec) throw bad("Only the listed maths functions can be used, for example sqrt(16) or sin(30).");
+      if (!spec) throw bad(runtimeT("engineErrors.calc.onlyTheListedMathsFunctions"));
       const [f, lo, hi] = spec;
       if (node.args.length < lo || node.args.length > hi) {
-        throw bad(`${node.fn}() needs ${lo === hi ? lo : `${lo} to ${hi}`} number(s).`);
+        throw bad(
+          runtimeT("engineErrors.calc.needsNumbers", {
+            fn: node.fn,
+            count: lo === hi ? lo : runtimeT("engineErrors.calc.rangeLoToHi", { lo, hi }),
+          }),
+        );
       }
       const args = node.args.map((a) => walk(a, fns, depth + 1, counter));
       try {
         return guard(f(...args));
       } catch (e) {
-        if (e instanceof DomainError) throw bad(`${node.fn}() cannot be calculated for that number.`);
+        if (e instanceof DomainError) throw bad(runtimeT("engineErrors.calc.cannotBeCalculatedForThat", { fn: node.fn }));
         throw e;
       }
     }
@@ -364,7 +370,7 @@ function walk(node: Node, fns: Record<string, Fn>, depth: number, counter: { n: 
 function binary(op: string, a: Val, b: Val): Val {
   const zero = isInt(b) ? b === 0n : b === 0;
   if (op === "**") return pow(a, b);
-  if ((op === "/" || op === "//" || op === "%") && zero) throw divZero("Division by zero: the divisor in your expression is 0.");
+  if ((op === "/" || op === "//" || op === "%") && zero) throw divZero(runtimeT("engineErrors.calc.divisionByZeroTheDivisor"));
   if (isInt(a) && isInt(b)) {
     switch (op) {
       case "+":
@@ -406,10 +412,10 @@ function binary(op: string, a: Val, b: Val): Val {
 /** Evaluate `expr` with the allow-list evaluator. */
 export function safeEval(expr: string, angle: "deg" | "rad" = "deg"): Val {
   let s = expr.trim();
-  if (!s) throw new ClientToolError("MISSING_OPTION", "Please type an expression, for example (12 + 8) * 3 / 4.");
-  if (s.length > MAX_EXPR_LEN) throw bad(`The expression is too long (the limit is ${MAX_EXPR_LEN} characters).`);
+  if (!s) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.calc.pleaseTypeAnExpressionFor"));
+  if (s.length > MAX_EXPR_LEN) throw bad(runtimeT("engineErrors.calc.theExpressionIsTooLong", { MAX_EXPR_LEN }));
   s = s.replace(/\^/g, "**").replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-");
-  if (s.includes("__") || /[[\]{}'"`;:\\@#$&|~=<>!]/.test(s)) throw bad("That expression contains characters that are not allowed.");
+  if (s.includes("__") || /[[\]{}'"`;:\\@#$&|~=<>!]/.test(s)) throw bad(runtimeT("engineErrors.calc.thatExpressionContainsCharactersThat"));
   const tree = parse(tokenize(s));
   // the Python walker counts the root `Expression` node too
   return walk(tree, functions(angle), 1, { n: 1 });

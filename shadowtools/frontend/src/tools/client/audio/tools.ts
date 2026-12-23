@@ -23,6 +23,7 @@ import {
   type DenoiseLevel,
   type Pcm,
 } from "./dsp";
+import { runtimeT } from "@/i18n/runtime";
 
 const err = (code: string, message: string) => new ClientToolError(code, message);
 const ALL_EXT = ["mp3", "wav", "flac", "ogg", "m4a", "opus", "aac"] as const;
@@ -61,12 +62,15 @@ export const audioTrimmer: ReportEngine = async ({ options: o, files, onProgress
   const dur = seconds(pcm);
   const start = parseTime(o.start, "Start time", 0) ?? 0;
   const end = Math.min(parseTime(o.end, "End time", null) ?? dur, dur);
-  if (start >= dur) throw err("INVALID_RANGE", `The start time is after the end of the audio (${lengthLabel(pcm)}).`);
-  if (end <= start) throw err("INVALID_RANGE", `The end must be after the start. The file is ${lengthLabel(pcm)} long.`);
+  if (start >= dur) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theStartTimeIsAfterThe", { lengthLabel: lengthLabel(pcm) }));
+  if (end <= start) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theEndMustBeAfterThe", { lengthLabel: lengthLabel(pcm) }));
   const fin = num(o.fade_in ?? o.fade, 0),
     fout = num(o.fade_out ?? o.fade, 0);
   if (fin + fout > end - start)
-    throw err("FADE_TOO_LONG", `The fades (${fin + fout} s together) are longer than the audio (${(end - start).toFixed(2)} s).`);
+    throw err(
+      "FADE_TOO_LONG",
+      runtimeT("engineErrors.audio.theFadesSTogetherAreLonger", { fin: fin + fout, end: (end - start).toFixed(2) }),
+    );
   const out = fade(slice(pcm, start, end), fin, fout);
   const blob = await encodePcm(out, to, 192, onProgress);
   return fileOut(blob, outName(file.name, "-trimmed", to), {
@@ -93,7 +97,8 @@ export const audioMerger: ReportEngine = async ({ options: o, files, onProgress 
   const nch = clips.some((c) => c.ch.length > 1) ? 2 : 1;
   const same = clips.map((c) => withChannels(resamplePcm(c, rate), nch as 1 | 2));
   same.forEach((c, i) => {
-    if (cf > 0 && seconds(c) < cf * 2) throw err("CROSSFADE_TOO_LONG", `Track ${i + 1} is too short for a ${cf} second crossfade.`);
+    if (cf > 0 && seconds(c) < cf * 2)
+      throw err("CROSSFADE_TOO_LONG", runtimeT("engineErrors.audio.trackIsTooShortForA", { i: i + 1, cf }));
   });
   const merged = join(same, cf);
   const blob = await encodePcm(merged, to, kbpsOf(o.bitrate), (p) => onProgress?.(45 + Math.round(p * 0.55), "saving"));
@@ -122,7 +127,7 @@ export const audioCompressor: ReportEngine = async ({ options: o, files, onProgr
     const targetMb = num(o.target_mb, 1);
     kbps = Math.floor((targetMb * 1024 * 1024 * 8 * 0.95) / dur / 1000);
     if (kbps < 8)
-      throw err("TARGET_TOO_SMALL", `${targetMb} MB is too small for ${(dur / 60).toFixed(1)} minutes of audio. Choose a larger size.`);
+      throw err("TARGET_TOO_SMALL", runtimeT("engineErrors.audio.mbIsTooSmallForMinutes", { targetMb, dur: (dur / 60).toFixed(1) }));
     kbps = Math.min(320, kbps);
     mono = kbps <= 40;
     rate = kbps < 48 ? 22050 : 44100;
@@ -153,10 +158,10 @@ export const audioVolume: ReportEngine = async ({ options: o, files, onProgress 
     out = gain(pcm, g);
     if (o.limit !== false && o.limit !== "false" && g > 0) out = limit(out, 0.97);
   } else if (mode === "loudnorm") {
-    if (!Number.isFinite(before)) throw err("SILENT_AUDIO", "The audio is silent, so it cannot be normalised.");
+    if (!Number.isFinite(before)) throw err("SILENT_AUDIO", runtimeT("engineErrors.audio.theAudioIsSilentSoIt"));
     out = limit(gain(pcm, num(o.target_lufs, -16) - before), 10 ** (-1.5 / 20)); // keep peaks 1.5 dB under full scale
   } else {
-    if (peakOf(pcm) === 0) throw err("SILENT_AUDIO", "The audio is silent, so it cannot be normalised.");
+    if (peakOf(pcm) === 0) throw err("SILENT_AUDIO", runtimeT("engineErrors.audio.theAudioIsSilentSoIt"));
     out = normalizePeak(pcm, num(o.peak_db, -1));
   }
   const blob = await encodePcm(out, to, 192, onProgress);
@@ -172,7 +177,7 @@ export const audioSpeedPitch: ReportEngine = async ({ options: o, files, onProgr
   const file = FILE(files);
   const to = pickExt(o.to, file);
   const speed = num(o.speed, 1);
-  if (speed < 0.5 || speed > 2) throw err("INVALID_NUMBER", "Speed must be between 0.5 and 2.");
+  if (speed < 0.5 || speed > 2) throw err("INVALID_NUMBER", runtimeT("engineErrors.audio.speedMustBeBetween05"));
   if (speed === 1 && to === extOf(file.name)) return unchanged(file);
   const keep = choice(o, "pitch", ["keep", "change"] as const, "keep") === "keep";
   const out = changeSpeed(await decodeFile(file), speed, keep);
@@ -191,7 +196,8 @@ export const audioRingtone: ReportEngine = async ({ options: o, files, onProgres
   const pcm = await decodeFile(file);
   const dur = seconds(pcm);
   const start = parseTime(o.start, "Start time", 0) ?? 0;
-  if (start >= dur - 0.2) throw err("INVALID_RANGE", `The start is past the end of the file (${lengthLabel(pcm)}).`);
+  if (start >= dur - 0.2)
+    throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theStartIsPastTheEnd", { lengthLabel: lengthLabel(pcm) }));
   const len = Math.min(num(o.length, 30), 40, dur - start);
   const f = Math.min(num(o.fade, 1), len / 2);
   const out = fade(slice(pcm, start, start + len), f, f);
@@ -209,8 +215,8 @@ export const audioNoiseReduction: ReportEngine = async ({ options: o, files, onP
   const hp = num(o.highpass, 80),
     lp = num(o.lowpass, 0);
   const level = String(o.denoise ?? "light");
-  if (lp > 0 && hp >= lp && hp > 0) throw err("INVALID_RANGE", "The low-pass frequency must be higher than the high-pass frequency.");
-  if (hp <= 0 && lp <= 0 && level === "off") throw err("NO_FILTER", "Turn on at least one of the high-pass, low-pass or hiss reduction.");
+  if (lp > 0 && hp >= lp && hp > 0) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theLowPassFrequencyMustBe"));
+  if (hp <= 0 && lp <= 0 && level === "off") throw err("NO_FILTER", runtimeT("engineErrors.audio.turnOnAtLeastOneOf"));
   let pcm = await decodeFile(file);
   onProgress?.(15, "filtering");
   if (hp > 0) pcm = highpass(pcm, hp);

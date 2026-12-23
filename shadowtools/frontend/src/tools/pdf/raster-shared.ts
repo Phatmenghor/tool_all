@@ -1,5 +1,6 @@
 /** Renders PDF pages to raw RGBA pixels with pdf.js. The canvas factory is injectable so the same engines run in the browser and in Node tests. */
 import { loadPdfJsDocument, parsePageSelection } from "./pdf-shared";
+import { runtimeT } from "@/i18n/runtime";
 
 export interface CanvasLike {
   width: number;
@@ -52,7 +53,7 @@ export async function forEachPageRaster(
       const viewport = page.getViewport({ scale });
       const w = Math.max(1, Math.round(viewport.width)),
         h = Math.max(1, Math.round(viewport.height));
-      if (w * h > 90_000_000) throw new Error("A page is too large to process at this quality. Choose a lower DPI.");
+      if (w * h > 90_000_000) throw new Error(runtimeT("engineErrors.pdf.aPageIsTooLarge"));
       const canvas = make(w, h);
       const ctx = canvas.getContext("2d") as CanvasRenderingContext2D;
       ctx.fillStyle = "#ffffff";

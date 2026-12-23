@@ -19,6 +19,7 @@ import {
   type RenderedPageImage,
 } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
+import { runtimeT } from "@/i18n/runtime";
 
 const readBytes = async (b: Blob): Promise<Uint8Array> => {
   if (typeof b.arrayBuffer === "function") return new Uint8Array(await b.arrayBuffer());
@@ -51,7 +52,7 @@ export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
   try {
     ifds = UTIF.decode(bytes);
   } catch {
-    throw new Error("This file is not a valid TIFF image.");
+    throw new Error(runtimeT("engineErrors.pdf.thisFileIsNotA"));
   }
   const frames: TiffFrame[] = [];
   for (const ifd of ifds) {
@@ -63,7 +64,7 @@ export async function decodeTiffFrames(file: Blob): Promise<TiffFrame[]> {
     const rgba = UTIF.toRGBA8(ifd);
     frames.push({ width, height, png: await encodePng({ width, height, colorType: 6, bitDepth: 8, data: rgba }) });
   }
-  if (frames.length === 0) throw new Error("No readable pages were found in this TIFF.");
+  if (frames.length === 0) throw new Error(runtimeT("engineErrors.pdf.noReadablePagesWereFound"));
   return frames;
 }
 
@@ -520,7 +521,7 @@ export async function pdfToXlsxResult(
         rows: p.lines.map((l) => l.split(/\s{2,}|\t/).map((c) => c.trim())),
       }));
   }
-  if (tables.length === 0) throw new Error("No tables or text were found in this PDF.");
+  if (tables.length === 0) throw new Error(runtimeT("engineErrors.pdf.noTablesOrTextWere"));
   const blob = await tablesToXlsxBlob(tables);
   onProgress?.(100);
   return { filename: `${stemOf(file.name)}.xlsx`, blob, sheets: tables.length, tables: fromText ? 0 : tables.length };
@@ -555,7 +556,7 @@ export async function pdfToPptxResult(
         onProgress?.(Math.round(p * 0.8)),
       ));
   const imgs = await render(file, { dpi, pages: options.pages, password: options.password });
-  if (imgs.length === 0) throw new Error("This PDF has no pages to convert.");
+  if (imgs.length === 0) throw new Error(runtimeT("engineErrors.pdf.thisPdfHasNoPages"));
   const PptxGen = (await import("pptxgenjs")).default;
   const pptx = new PptxGen();
   const wIn = imgs[0].width / dpi,
@@ -629,7 +630,7 @@ export async function pdfToDocxResult(
   const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, (p) =>
     onProgress?.(Math.round(p * 0.4)),
   );
-  if (res.pages.length === 0) throw new Error("This PDF has no pages to convert.");
+  if (res.pages.length === 0) throw new Error(runtimeT("engineErrors.pdf.thisPdfHasNoPages"));
 
   const selectedSet = new Set(res.pages.map((p) => p.page));
   const tablesByPage = new Map<number, ExtractedPdfTable[]>();

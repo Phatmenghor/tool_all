@@ -1,3 +1,4 @@
+import { runtimeT } from "@/i18n/runtime";
 /** Lazy PDFium (WASM) loader + tiny heap helpers. Imported only by the engines that need it. */
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 export type Pdfium = Any;
@@ -12,7 +13,7 @@ export function getPdfium(wasmBinary?: ArrayBuffer | Uint8Array): Promise<Pdfium
       let bin: ArrayBuffer | Uint8Array | undefined = wasmBinary;
       if (!bin) {
         const res = await fetch(PDFIUM_WASM_URL);
-        if (!res.ok) throw new Error("The PDF engine could not be loaded.");
+        if (!res.ok) throw new Error(runtimeT("engineErrors.pdf.thePdfEngineCouldNot"));
         bin = await res.arrayBuffer();
       }
       const p = await init({ wasmBinary: bin as ArrayBuffer });
@@ -38,7 +39,7 @@ export function loadDocument(p: Pdfium, bytes: Uint8Array, password = ""): { doc
   if (!doc) {
     p.pdfium.wasmExports.free(ptr);
     const err = p.FPDF_GetLastError?.() ?? 0;
-    throw new Error(err === 4 ? "This PDF is password protected or the password is wrong." : "This file could not be read as a PDF.");
+    throw new Error(err === 4 ? runtimeT("engineErrors.pdf.passwordProtectedOrWrong") : runtimeT("engineErrors.pdf.thisFileCouldNotBe"));
   }
   return {
     doc,
@@ -52,7 +53,7 @@ export function loadDocument(p: Pdfium, bytes: Uint8Array, password = ""): { doc
 export function saveDocument(p: Pdfium, doc: number): Uint8Array {
   const writer = p.PDFiumExt_OpenFileWriter();
   try {
-    if (!p.PDFiumExt_SaveAsCopy(doc, writer)) throw new Error("The PDF could not be saved.");
+    if (!p.PDFiumExt_SaveAsCopy(doc, writer)) throw new Error(runtimeT("engineErrors.pdf.thePdfCouldNotBe"));
     const size = p.PDFiumExt_GetFileWriterSize(writer);
     const buf = p.pdfium.wasmExports.malloc(size);
     p.PDFiumExt_GetFileWriterData(writer, buf, size);

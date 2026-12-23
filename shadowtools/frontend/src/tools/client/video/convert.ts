@@ -20,6 +20,7 @@ import {
   videoError,
   MAX_SIDE,
 } from "./common";
+import { runtimeT } from "@/i18n/runtime";
 
 const heightOf = (v: unknown, source: number): number | undefined => {
   const h = num(v, 0);
@@ -95,7 +96,7 @@ export const videoCompressor: ReportEngine = async ({ options: o, files, onProgr
   if (videoBps < 40_000) {
     throw videoError(
       "TARGET_TOO_SMALL",
-      `${targetMb} MB is too small for ${Math.round(info.duration)} seconds of video. Choose a larger size or trim the video first.`,
+      runtimeT("engineErrors.video.mbIsTooSmallForSeconds", { targetMb, round: Math.round(info.duration) }),
     );
   }
   // never ask for more than the video already uses: a bigger target must not make the file bigger
@@ -156,8 +157,8 @@ export const videoTrimmer: ReportEngine = async ({ options: o, files, onProgress
   const start = parseTime(o.start, "Start time", 0) ?? 0;
   const end = parseTime(o.end, "End time", null);
   if (start >= info.duration)
-    throw videoError("INVALID_RANGE", `The start time is after the end of the video (${fmtTime(info.duration)}).`);
-  if (end !== null && end <= start) throw videoError("INVALID_RANGE", "The end time must be after the start time.");
+    throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theStartTimeIsAfterThe", { fmtTime: fmtTime(info.duration) }));
+  if (end !== null && end <= start) throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theEndTimeMustBeAfter"));
   const exact = choice(o, "mode", ["fast", "accurate"] as const, "accurate") === "accurate";
   const ext = pickExt(o.to, info.container);
   const { intro, outro } = edgesOf(o);
@@ -201,7 +202,7 @@ export const videoResizer: ReportEngine = async ({ options: o, files, onProgress
   const ratio = String(o.ratio ?? "original");
   const fit = choice(o, "fit", ["crop", "pad", "stretch"] as const, "crop");
   const picked = ratio === "custom" ? parseRatio(String(o.custom_ratio ?? "")) : ratio === "original" ? null : parseRatio(ratio);
-  if (ratio === "custom" && !picked) throw videoError("INVALID_RATIO", "Type the custom ratio as width:height, for example 5:7 or 2.39:1.");
+  if (ratio === "custom" && !picked) throw videoError("INVALID_RATIO", runtimeT("engineErrors.video.typeTheCustomRatioAsWidth"));
   const keepShape = ratio === "original" || !picked;
   const aspect = keepShape ? info.width / info.height : picked![0] / picked![1];
   // "1080p" means the shorter side is 1080 pixels, so a tall 9:16 video at 1080p is 1080 x 1920
@@ -216,8 +217,7 @@ export const videoResizer: ReportEngine = async ({ options: o, files, onProgress
     height = even(height * k);
     capped = true;
   }
-  if (width < 16 || height < 16)
-    throw videoError("INVALID_SIZE", `The result would be ${width} x ${height}. Sizes must be at least 16 pixels.`);
+  if (width < 16 || height < 16) throw videoError("INVALID_SIZE", runtimeT("engineErrors.video.theResultWouldBeXSizes", { width, height }));
   const bar = /^#?[0-9a-f]{6}$/i.test(String(o.bar_color ?? "").trim()) ? `#${String(o.bar_color).trim().replace("#", "")}` : "#000000";
   const common = { quality: qualityOf(mb, o.quality), forceTranscode: true };
   let video: Record<string, unknown>;
@@ -263,15 +263,16 @@ export const videoToAudio: ReportEngine = async ({ options: o, files, onProgress
   const [file] = needFiles(files, 1, 1);
   const mb = await loadMedia();
   const info = await openVideo(mb, file, false);
-  if (!info.hasAudio) throw videoError("NO_AUDIO", "This video has no audio track.");
+  if (!info.hasAudio) throw videoError("NO_AUDIO", runtimeT("engineErrors.video.thisVideoHasNoAudioTrack"));
   const to = choice(o, "to", ["mp3", "wav", "flac", "ogg", "opus", "m4a"] as const, "mp3") as AudioExt;
   if (to === "mp3" || to === "flac") await ensureAudioEncoder(to);
   const channels = num(o.channels, 0);
   const rate = num(o.sample_rate, 0);
   const from = parseTime(o.start, "Start time", 0) ?? 0;
   const until = parseTime(o.end, "End time", null);
-  if (from >= info.duration) throw videoError("INVALID_RANGE", `The start time is after the end of the video (${fmtTime(info.duration)}).`);
-  if (until !== null && until <= from) throw videoError("INVALID_RANGE", "The end time must be after the start time.");
+  if (from >= info.duration)
+    throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theStartTimeIsAfterThe", { fmtTime: fmtTime(info.duration) }));
+  if (until !== null && until <= from) throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theEndTimeMustBeAfter"));
   const lossless = to === "wav" || to === "flac";
   const blob = await convert(
     mb,
@@ -301,7 +302,7 @@ export const videoMute: ReportEngine = async ({ options: o, files, onProgress })
   const [file] = needFiles(files, 1, 1);
   const mb = await loadMedia();
   const info = await openVideo(mb, file);
-  if (!info.hasAudio) throw videoError("NO_AUDIO", "This video already has no audio track.");
+  if (!info.hasAudio) throw videoError("NO_AUDIO", runtimeT("engineErrors.video.thisVideoAlreadyHasNoAudio"));
   const ext = pickExt(o.to, info.container);
   const blob = await convert(mb, file, ext, { audio: { discard: true } }, onProgress);
   return outFile(blob, `${stem(file.name)}-muted.${ext}`, { picture: "unchanged", size: sizeLabel(blob.size) });

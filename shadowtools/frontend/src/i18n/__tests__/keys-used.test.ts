@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../messages/en.json";
+import kh from "../messages/kh.json";
 
 const lookup = (key: string): unknown =>
   key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), en);
@@ -21,7 +22,7 @@ describe("translation keys used in source", () => {
     const missing: string[] = [];
     for (const file of sources(join(process.cwd(), "src"))) {
       const text = readFileSync(file, "utf8");
-      for (const m of text.matchAll(/\bt\(\s*"([a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)+)"/g)) {
+      for (const m of text.matchAll(/\b(?:t|runtimeT|tError)\(\s*"([a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)+)"/g)) {
         if (typeof lookup(m[1]) !== "string") missing.push(`${m[1]} (${file.replace(process.cwd(), "")})`);
       }
     }
@@ -39,5 +40,16 @@ describe("translation keys used in source", () => {
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it("every engineErrors key exists in both languages", () => {
+    const flat = (o: unknown, prefix = ""): string[] =>
+      o && typeof o === "object"
+        ? Object.entries(o as Record<string, unknown>).flatMap(([k, v]) => flat(v, prefix ? `${prefix}.${k}` : k))
+        : [prefix];
+    const enKeys = flat((en as Record<string, unknown>).engineErrors, "engineErrors").sort();
+    const khKeys = flat((kh as Record<string, unknown>).engineErrors, "engineErrors").sort();
+    expect(enKeys.length).toBeGreaterThan(0);
+    expect(khKeys).toEqual(enKeys);
   });
 });

@@ -3,6 +3,7 @@
  * and a scanned PDF with no selectable text cannot be converted. */
 import JSZip from "jszip";
 import { extractPdfPagesText, stemOf } from "./pdf-shared";
+import { runtimeT } from "@/i18n/runtime";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const para = (text: string, style?: string) =>
@@ -37,7 +38,7 @@ export async function pdfToWord(
       paragraphs++;
     }
   });
-  if (!paragraphs) throw new Error("No selectable text was found. This looks like a scanned PDF, which needs OCR first.");
+  if (!paragraphs) throw new Error(runtimeT("engineErrors.pdf.noSelectableTextWasFound"));
 
   const zip = new JSZip();
   zip.file(

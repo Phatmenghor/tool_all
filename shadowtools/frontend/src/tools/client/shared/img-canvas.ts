@@ -3,6 +3,7 @@ import { decode as decodeFastPng } from "fast-png";
 import jpeg from "jpeg-js";
 import UPNG from "upng-js";
 import { xErr } from "./xkit";
+import { runtimeT } from "@/i18n/runtime";
 
 export interface RgbaImage {
   width: number;
@@ -40,12 +41,12 @@ export function makeRgbaImage(width: number, height: number, fill: Rgba = [0, 0,
 
 export async function decodeImage(input: File | Uint8Array): Promise<RgbaImage> {
   const bytes = input instanceof Uint8Array ? input : new Uint8Array(await input.arrayBuffer());
-  if (bytes.length < 8) throw xErr("INVALID_IMAGE", "The file is not a valid PNG, JPG, WebP or GIF image.");
+  if (bytes.length < 8) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.shared.theFileIsNotA"));
   // PNG
   if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) {
     try {
       const dec = UPNG.decode(bytes);
-      if (dec.width * dec.height > 16_000_000) throw xErr("IMAGE_TOO_LARGE", "The image is larger than 16 million pixels.");
+      if (dec.width * dec.height > 16_000_000) throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.shared.theImageIsLargerThan"));
       if (dec.depth < 8 && dec.ctype === 0) {
         const fdec = decodeFastPng(bytes);
         const rgba = new Uint8Array(fdec.width * fdec.height * 4);
@@ -69,18 +70,18 @@ export async function decodeImage(input: File | Uint8Array): Promise<RgbaImage> 
       return { width: dec.width, height: dec.height, rgba: new Uint8Array(frames[0]) };
     } catch (e) {
       if (e && typeof (e as { code?: unknown }).code === "string") throw e;
-      throw xErr("INVALID_IMAGE", "The PNG image could not be decoded.");
+      throw xErr("INVALID_IMAGE", runtimeT("engineErrors.shared.thePngImageCouldNot"));
     }
   }
   // JPEG
   if (bytes[0] === 0xff && bytes[1] === 0xd8) {
     try {
       const dec = jpeg.decode(bytes, { useTArray: true, formatAsRGBA: true });
-      if (dec.width * dec.height > 16_000_000) throw xErr("IMAGE_TOO_LARGE", "The image is larger than 16 million pixels.");
+      if (dec.width * dec.height > 16_000_000) throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.shared.theImageIsLargerThan"));
       return { width: dec.width, height: dec.height, rgba: new Uint8Array(dec.data) };
     } catch (e) {
       if (e && typeof (e as { code?: unknown }).code === "string") throw e;
-      throw xErr("INVALID_IMAGE", "The JPEG image could not be decoded.");
+      throw xErr("INVALID_IMAGE", runtimeT("engineErrors.shared.theJpegImageCouldNot"));
     }
   }
   // Browser fallback (WebP, GIF, BMP, SVG, etc.) via createImageBitmap
@@ -89,7 +90,7 @@ export async function decodeImage(input: File | Uint8Array): Promise<RgbaImage> 
       const bmp = await createImageBitmap(new Blob([bytes as BlobPart]));
       if (bmp.width * bmp.height > 16_000_000) {
         bmp.close();
-        throw xErr("IMAGE_TOO_LARGE", "The image is larger than 16 million pixels.");
+        throw xErr("IMAGE_TOO_LARGE", runtimeT("engineErrors.shared.theImageIsLargerThan"));
       }
       const canvas = document.createElement("canvas");
       canvas.width = bmp.width;
@@ -104,7 +105,7 @@ export async function decodeImage(input: File | Uint8Array): Promise<RgbaImage> 
       if (e && typeof (e as { code?: unknown }).code === "string") throw e;
     }
   }
-  throw xErr("INVALID_IMAGE", "The file is not a valid PNG, JPG, WebP or GIF image.");
+  throw xErr("INVALID_IMAGE", runtimeT("engineErrors.shared.theFileIsNotA"));
 }
 
 export async function encodeImage(

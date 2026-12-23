@@ -2,6 +2,7 @@ import JSZip from "jszip";
 import { clampPercent } from "@/lib/progress";
 import { PdfPasswordRequiredError } from "@/tools/pdf/pdf-shared";
 import type { ClientTool } from "@/tools/types";
+import { runtimeT } from "@/i18n/runtime";
 
 export type TableDetectionMode = "auto" | "lattice" | "stream";
 export type TableTrimMode = "clean" | "raw";
@@ -132,7 +133,7 @@ async function openPdfJsDocument(file: File, password?: string) {
     if (isPasswordError(err)) {
       throw new PdfPasswordRequiredError();
     }
-    throw new Error("Could not read this file as a valid PDF.");
+    throw new Error(runtimeT("engineErrors.engines.couldNotReadThisFile"));
   }
 }
 
@@ -651,7 +652,9 @@ export async function extractTablesFromPdf(
     const targetPages = parsePageRange(options.pages, totalPages);
     if (targetPages.length === 0) {
       throw new Error(
-        options.pages.trim() ? `No valid page numbers matched "${options.pages}" (PDF has ${totalPages} pages).` : "This PDF has no pages.",
+        options.pages.trim()
+          ? runtimeT("engineErrors.engines.noValidPageNumbers", { pages: options.pages, totalPages })
+          : runtimeT("engineErrors.engines.thisPdfHasNoPages"),
       );
     }
 
@@ -840,7 +843,7 @@ export const extractPdfTablesTool: ClientTool = {
   outputLabel: "Extracted Tables (JSON)",
   async run({ options, files }) {
     if (!files || files.length === 0) {
-      throw new Error("Select at least one PDF file.");
+      throw new Error(runtimeT("engineErrors.engines.selectAtLeastOnePdf"));
     }
     const resolved: ExtractTablesOptions = {
       pages: String(options.pages ?? ""),

@@ -42,6 +42,7 @@ import {
   type RenderedPageImage,
 } from "./pdf-shared";
 import { protectPdfWithPassword, unlockProtectedPdf } from "./security-forms-engines";
+import { runtimeT } from "@/i18n/runtime";
 
 export type PdfInputKind = "pdf" | "images" | "text" | "compare";
 
@@ -198,7 +199,7 @@ async function mapPdfBatch(
 
 function requirePages(v: unknown): string {
   const s = str(v).trim();
-  if (!s) throw new Error("Pick at least one page first.");
+  if (!s) throw new Error(runtimeT("engineErrors.pdf.pickAtLeastOnePage"));
   return s;
 }
 
@@ -850,7 +851,7 @@ export function buildMigratedClientTool(slug: string): ClientTool {
     run: async ({ files, text, options }) => {
       const list = files ?? [];
       if (list.length === 0 && !cfg.allowsPastedText) {
-        throw new Error("Please choose a file first.");
+        throw new Error(runtimeT("engineErrors.pdf.pleaseChooseAFileFirst"));
       }
       const out = await cfg.runBatch({
         items: list.map((file) => ({ file })),

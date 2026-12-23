@@ -10,6 +10,7 @@ import { StandardFonts, degrees, rgb } from "@cantoo/pdf-lib";
 import { embedRasterImage, loadPdfLibDocument, parseHexColor, parsePageSelection, pdfBlob, stemOf } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode } from "./unicode-text";
+import { runtimeT } from "@/i18n/runtime";
 
 const winAnsiSafe = (txt: string) => txt.replace(/[^\x20-\x7e\xa0-\xff]/g, " ");
 
@@ -445,7 +446,7 @@ export async function signPdfWithStamps(
   }[],
   password?: string,
 ): Promise<GeneratedPdfOutput> {
-  if (stamps.length === 0) throw new Error("Add at least one signature to the page first.");
+  if (stamps.length === 0) throw new Error(runtimeT("engineErrors.pdf.addAtLeastOneSignature"));
   const doc = await loadPdfLibDocument(file, password);
   const total = doc.getPageCount();
   const cache = new Map<Blob, Awaited<ReturnType<typeof embedRasterImage>>>();
