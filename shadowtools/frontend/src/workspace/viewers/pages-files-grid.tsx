@@ -3,7 +3,7 @@
 /* Files as cards in the order they will be joined (Merge PDF, JPG / PNG to PDF). Drag a card, or use the arrows, to change the order. */
 import { ArrowLeft, ArrowRight, GripVertical, Lock, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppImage } from "@/components/custom";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
@@ -33,10 +33,7 @@ function ImageThumb({ file }: { file: File }) {
   const url = useObjectUrl(file);
   return (
     <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-border bg-white shadow-sm">
-      {url && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain" />
-      )}
+      {url && <AppImage local src={url} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain" />}
     </div>
   );
 }

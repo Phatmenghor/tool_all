@@ -1,6 +1,7 @@
 "use client";
 
 /* Before / after slider drawn inside the stage: both images share one box, the "after" one is revealed to the right of the handle. */
+import { AppImage } from "@/components/custom";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 
@@ -29,10 +30,8 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
   const img = cn("absolute inset-0 h-full w-full object-contain", pixelated && "[image-rendering:pixelated]");
   return (
     <div ref={box} className="absolute inset-0" data-testid="image-compare">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={beforeUrl} alt={beforeLabel} draggable={false} className={img} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={afterUrl} alt={afterLabel} draggable={false} className={img} style={{ clipPath: `inset(0 0 0 ${position}%)` }} />
+      <AppImage local src={beforeUrl} alt={beforeLabel} draggable={false} className={img} />
+      <AppImage local src={afterUrl} alt={afterLabel} draggable={false} className={img} style={{ clipPath: `inset(0 0 0 ${position}%)` }} />
       <span
         style={{ transform: `scale(${inv})`, transformOrigin: "top left" }}
         className="pointer-events-none absolute left-2 top-2 rounded bg-black/65 px-1.5 py-0.5 text-[11px] font-medium text-white"

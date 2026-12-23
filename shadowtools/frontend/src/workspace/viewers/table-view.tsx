@@ -5,7 +5,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { TableData } from "../lib/json-views";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
 
 /** Sortable table view of tabular results. */
 export function TableView({ data, className }: { data: TableData; className?: string }) {
@@ -22,14 +22,17 @@ export function TableView({ data, className }: { data: TableData; className?: st
 
   return (
     <div className={cn("h-full overflow-auto bg-background", className)} data-testid="table-view">
-      <table className="w-max min-w-full border-separate border-spacing-0 text-left text-[13px]">
-        <thead>
-          <tr>
-            <th scope="col" className="sticky top-0 z-[1] border-b bg-muted px-3 py-2 text-xs font-medium text-muted-foreground">
+      <AppTable className="w-max min-w-full border-separate border-spacing-0 text-left text-[13px]">
+        <AppTableHead>
+          <AppTableRow>
+            <AppTableHeaderCell
+              scope="col"
+              className="sticky top-0 z-[1] border-b bg-muted px-3 py-2 text-xs font-medium text-muted-foreground"
+            >
               #
-            </th>
+            </AppTableHeaderCell>
             {data.columns.map((c) => (
-              <th
+              <AppTableHeaderCell
                 key={c}
                 scope="col"
                 aria-sort={sort?.col === c ? (sort.dir === 1 ? "ascending" : "descending") : "none"}
@@ -49,23 +52,23 @@ export function TableView({ data, className }: { data: TableData; className?: st
                       <ArrowDown className="h-3 w-3" aria-hidden="true" />
                     ))}
                 </AppButton>
-              </th>
+              </AppTableHeaderCell>
             ))}
-          </tr>
-        </thead>
-        <tbody>
+          </AppTableRow>
+        </AppTableHead>
+        <AppTableBody>
           {rows.map((r, i) => (
-            <tr key={i} className="odd:bg-muted/20 hover:bg-muted/50">
-              <td className="border-b border-border/40 px-3 py-1.5 tabular-nums text-muted-foreground">{i + 1}</td>
+            <AppTableRow key={i} className="odd:bg-muted/20 hover:bg-muted/50">
+              <AppTableCell className="border-b border-border/40 px-3 py-1.5 tabular-nums text-muted-foreground">{i + 1}</AppTableCell>
               {data.columns.map((c) => (
-                <td key={c} className="max-w-[28rem] truncate border-b border-border/40 px-3 py-1.5" title={r[c]}>
+                <AppTableCell key={c} className="max-w-[28rem] truncate border-b border-border/40 px-3 py-1.5" title={r[c]}>
                   {r[c]}
-                </td>
+                </AppTableCell>
               ))}
-            </tr>
+            </AppTableRow>
           ))}
-        </tbody>
-      </table>
+        </AppTableBody>
+      </AppTable>
       {data.truncated && <p className="p-3 text-xs text-muted-foreground">500+</p>}
     </div>
   );

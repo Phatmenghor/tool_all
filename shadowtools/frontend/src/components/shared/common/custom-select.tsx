@@ -1,5 +1,11 @@
 /** Custom select component (common area). */
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  AppSelectRoot as Select,
+  AppSelectContent as SelectContent,
+  AppSelectItem as SelectItem,
+  AppSelectTrigger as SelectTrigger,
+  AppSelectValue as SelectValue,
+} from "@/components/custom/app-select-parts";
 import { AppLabel } from "@/components/custom/app-label";
 
 export interface SelectOption {

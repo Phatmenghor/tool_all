@@ -2,6 +2,8 @@
  * Everything goes through the API: searching, picking a catalog and changing page each call it. */
 "use client";
 
+import { AppButton } from "@/components/custom/app-button";
+import { AppInput } from "@/components/custom/app-input";
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Loader2, Search, X } from "lucide-react";
@@ -197,18 +199,19 @@ export function ToolsExplorer({
           <form role="search" onSubmit={submitSearch} className="flex items-center gap-2 sm:w-96">
             <div className="relative min-w-0 flex-1">
               <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <input
+              <AppInput
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("catalog.searchTools")}
                 aria-label={t("catalog.searchTools")}
                 maxLength={100}
-                className="h-11 w-full rounded-full bg-card pl-11 pr-10 text-sm outline-none ring-1 ring-border/70 transition placeholder:text-muted-foreground focus:ring-2 focus:ring-primary"
+                className="h-11 w-full rounded-full border-0 bg-card pl-11 pr-10 text-sm shadow-none outline-none ring-1 ring-border/70 transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary"
               />
               {loading ? (
                 <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
               ) : query ? (
-                <button
+                <AppButton
+                  bare
                   type="button"
                   aria-label={t("catalog.clearSearch")}
                   onClick={() => {
@@ -218,16 +221,17 @@ export function ToolsExplorer({
                   className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent"
                 >
                   <X className="h-3 w-3" />
-                </button>
+                </AppButton>
               ) : null}
             </div>
-            <button
+            <AppButton
+              bare
               type="submit"
               data-testid="catalog-search-submit"
               className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
             >
               {t("common.search")}
-            </button>
+            </AppButton>
           </form>
         </div>
       </div>
@@ -241,7 +245,8 @@ export function ToolsExplorer({
       ) : (
         groups.length > 0 && (
           <div className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("catalog.allGroups")}>
-            <button
+            <AppButton
+              bare
               type="button"
               onClick={() => {
                 setGroup("");
@@ -254,9 +259,10 @@ export function ToolsExplorer({
               }`}
             >
               {t("catalog.allGroups")}
-            </button>
+            </AppButton>
             {groups.map((g) => (
-              <button
+              <AppButton
+                bare
                 key={g.id}
                 type="button"
                 onClick={() => {
@@ -270,7 +276,7 @@ export function ToolsExplorer({
                 }`}
               >
                 {g.name}
-              </button>
+              </AppButton>
             ))}
           </div>
         )

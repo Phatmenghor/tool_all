@@ -3,7 +3,7 @@
 /** Studio common component (tool studio area). */
 import { FieldShell } from "@/components/admin/entity-fields";
 import { AppInput } from "@/components/custom";
-import { Textarea } from "@/components/ui/textarea";
+import { AppTextarea as Textarea } from "@/components/custom/app-textarea";
 import { getErrorMessage } from "@/lib/errors";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { studioApi } from "@/features/catalogs/tooladmin/services/tool-studio.service";

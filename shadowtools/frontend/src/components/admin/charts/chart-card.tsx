@@ -1,6 +1,7 @@
 "use client";
 
 /* Card around a chart: title, subtitle, optional legend and a Chart/Table switch (the table is the accessible view). */
+import { AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow, AppButton } from "@/components/custom";
 import { ReactNode, useState } from "react";
 import { BarChart3, Table2 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -58,7 +59,8 @@ export function ChartCard({
         <div className="flex shrink-0 items-center gap-1">
           {action}
           {table && (
-            <button
+            <AppButton
+              bare
               type="button"
               onClick={() => setView(view === "chart" ? "table" : "chart")}
               className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
@@ -66,7 +68,7 @@ export function ChartCard({
               aria-label={view === "chart" ? "Show as table" : "Show as chart"}
             >
               {view === "chart" ? <Table2 className="h-4 w-4" /> : <BarChart3 className="h-4 w-4" />}
-            </button>
+            </AppButton>
           )}
         </div>
       </header>
@@ -74,28 +76,31 @@ export function ChartCard({
       <div className="min-w-0 flex-1">
         {view === "table" && table ? (
           <div className="max-h-72 overflow-auto rounded-lg border border-border">
-            <table className="w-full text-sm">
-              <thead className="sticky top-0 bg-muted/80 backdrop-blur">
-                <tr>
+            <AppTable className="w-full text-sm">
+              <AppTableHead className="sticky top-0 bg-muted/80 backdrop-blur">
+                <AppTableRow>
                   {table.columns.map((c, i) => (
-                    <th key={c} className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", i === 0 ? "text-left" : "text-right")}>
+                    <AppTableHeaderCell
+                      key={c}
+                      className={cn("px-3 py-2 text-xs font-medium text-muted-foreground", i === 0 ? "text-left" : "text-right")}
+                    >
                       {c}
-                    </th>
+                    </AppTableHeaderCell>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
+                </AppTableRow>
+              </AppTableHead>
+              <AppTableBody>
                 {table.rows.map((r, ri) => (
-                  <tr key={ri} className="border-t border-border">
+                  <AppTableRow key={ri} className="border-t border-border">
                     {r.map((v, i) => (
-                      <td key={i} className={cn("px-3 py-1.5", i === 0 ? "text-left" : "text-right tabular-nums")}>
+                      <AppTableCell key={i} className={cn("px-3 py-1.5", i === 0 ? "text-left" : "text-right tabular-nums")}>
                         {v}
-                      </td>
+                      </AppTableCell>
                     ))}
-                  </tr>
+                  </AppTableRow>
                 ))}
-              </tbody>
-            </table>
+              </AppTableBody>
+            </AppTable>
           </div>
         ) : (
           children

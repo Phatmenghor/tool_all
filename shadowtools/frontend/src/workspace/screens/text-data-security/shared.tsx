@@ -2,12 +2,20 @@
 
 /* Small building blocks shared by the text, CSV and security screens. */
 import { Check, Copy, Eye, EyeOff, Send } from "lucide-react";
-import { AppButton, AppInput, AppToggleButton } from "@/components/custom";
+import {
+  AppButton,
+  AppInput,
+  AppToggleButton,
+  AppLabel as Label,
+  AppDropdownMenu as DropdownMenu,
+  AppDropdownMenuContent as DropdownMenuContent,
+  AppDropdownMenuItem as DropdownMenuItem,
+  AppDropdownMenuLabel as DropdownMenuLabel,
+  AppDropdownMenuTrigger as DropdownMenuTrigger,
+} from "@/components/custom";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Label } from "@/components/ui/label";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { OptionField } from "@/features/catalogs";
 import { cn } from "@/lib/utils";

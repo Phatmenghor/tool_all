@@ -1,7 +1,7 @@
 "use client";
 /** Account history: the recent results kept on this device by the tool workspace. Nothing here is sent to the server. */
 import { Trash2 } from "lucide-react";
-import { AppButton, AppLink, EmptyState } from "@/components/custom";
+import { AppButton, AppLink, AppSimpleTable, EmptyState } from "@/components/custom";
 import { ActionButton } from "@/components/button/action-button";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppDispatch } from "@/redux/store";
@@ -30,31 +30,56 @@ export function HistoryScreen() {
       {history.length === 0 ? (
         <EmptyState title={t("studio.history")} />
       ) : (
-        <div className="overflow-x-auto rounded-xl border bg-card">
-          <table className="w-full text-sm">
-            <tbody>
-              {history.map((h) => (
-                <tr key={h.id} className="border-b last:border-0">
-                  <td className="p-3 font-medium">
-                    <AppLink href={`/${h.slug}`}>{h.name}</AppLink>
-                  </td>
-                  <td className="p-3 text-muted-foreground">{dateTimeFormat(new Date(h.at).toISOString())}</td>
-                  <td className="max-w-[24ch] truncate p-3 text-muted-foreground" title={h.preview}>
-                    {h.preview}
-                  </td>
-                  <td className="p-3 text-muted-foreground">{h.size ? formatBytes(h.size) : "—"}</td>
-                  <td className="p-3 text-right">
-                    <ActionButton
-                      icon={<Trash2 className="h-4 w-4" />}
-                      tooltip={t("studio.clearHistory")}
-                      onClick={() => dispatch(workspaceActions.removeHistory(h.id))}
-                    />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <AppSimpleTable
+          className="rounded-xl border bg-card"
+          rows={history}
+          getRowKey={(h) => h.id}
+          ariaLabel={t("studio.history")}
+          columns={[
+            {
+              key: "tool",
+              header: t("studio.history"),
+              headerClassName: "sr-only",
+              className: "p-3 font-medium",
+              render: (h) => <AppLink href={`/${h.slug}`}>{h.name}</AppLink>,
+            },
+            {
+              key: "at",
+              header: t("studio.history"),
+              headerClassName: "sr-only",
+              className: "p-3 text-muted-foreground",
+              render: (h) => dateTimeFormat(new Date(h.at).toISOString()),
+            },
+            {
+              key: "preview",
+              header: t("studio.history"),
+              headerClassName: "sr-only",
+              className: "max-w-[24ch] truncate p-3 text-muted-foreground",
+              title: (h) => h.preview,
+              render: (h) => h.preview,
+            },
+            {
+              key: "size",
+              header: t("studio.history"),
+              headerClassName: "sr-only",
+              className: "p-3 text-muted-foreground",
+              render: (h) => (h.size ? formatBytes(h.size) : "—"),
+            },
+            {
+              key: "remove",
+              header: t("studio.clearHistory"),
+              headerClassName: "sr-only",
+              className: "p-3 text-right",
+              render: (h) => (
+                <ActionButton
+                  icon={<Trash2 className="h-4 w-4" />}
+                  tooltip={t("studio.clearHistory")}
+                  onClick={() => dispatch(workspaceActions.removeHistory(h.id))}
+                />
+              ),
+            },
+          ]}
+        />
       )}
     </div>
   );

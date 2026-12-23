@@ -3,7 +3,7 @@
 /* The settings side of the studio: live-preview controls, the tool's own option form, and the Run / progress area. */
 import { AlertTriangle, FlipHorizontal2, FlipVertical2, RotateCcw, RotateCw, Sparkles, X } from "lucide-react";
 import { useMemo } from "react";
-import { AppButton, AppToggleButton } from "@/components/custom";
+import { AppButton, AppToggleButton, AppSlider } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { OptionsForm, withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -53,15 +53,16 @@ function Slider({
         <span className="text-foreground/80">{label}</span>
         <span className="font-medium tabular-nums text-foreground">{display}</span>
       </span>
-      <input
-        type="range"
+      <AppSlider
+        fullWidth
+        aria-label={label}
         min={min}
         max={max}
         step={step}
         value={value}
         disabled={disabled}
-        onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1.5 w-full accent-violet-500"
+        onValueChange={onChange}
+        inputClassName="h-1.5 accent-violet-500"
         data-testid={testId}
       />
     </label>

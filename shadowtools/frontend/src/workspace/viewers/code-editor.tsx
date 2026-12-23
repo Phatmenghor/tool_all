@@ -1,7 +1,8 @@
 "use client";
 
-/* Editable code box: a plain textarea over a tinted copy of its text, with line numbers and an error-line marker. No editor library. */
+/* Editable code box: a kit textarea over a tinted copy of its text, with line numbers and an error-line marker. No editor library. */
 import { useEffect, useMemo, useRef } from "react";
+import { AppTextarea } from "@/components/custom/app-textarea";
 import { cn } from "@/lib/utils";
 import type { CodeLanguage } from "../lib/types";
 import { LINE_HEIGHT, Line, HIGHLIGHT_LIMIT } from "./code-view";
@@ -115,7 +116,7 @@ export function CodeEditor({
             </div>
           </div>
         )}
-        <textarea
+        <AppTextarea
           ref={area}
           id={id}
           value={value}
@@ -134,7 +135,7 @@ export function CodeEditor({
           aria-describedby={aria["aria-describedby"]}
           style={{ lineHeight: `${LINE_HEIGHT}px` }}
           className={cn(
-            "absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent px-3 py-2 font-mono text-[13px] outline-none placeholder:text-muted-foreground/60 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40",
+            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto whitespace-pre rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground/60 hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
             tint ? "text-transparent caret-foreground selection:bg-primary/25 selection:text-transparent" : "text-foreground",
           )}
           data-testid="code-editor-input"

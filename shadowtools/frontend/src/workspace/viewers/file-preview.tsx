@@ -1,6 +1,7 @@
 "use client";
 
 /* Preview for a file result or an uploaded file: image, PDF, audio, video, or an icon card for the rest. */
+import { AppImage } from "@/components/custom";
 import { FileIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -39,8 +40,8 @@ export function FilePreview({ blob, name, mime, className }: { blob: Blob; name:
       data-testid="file-preview"
     >
       {url && kind === "image" && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <AppImage
+          local
           src={url}
           alt={name}
           className="max-h-full max-w-full rounded-lg border bg-[repeating-conic-gradient(var(--muted)_0%_25%,transparent_0%_50%)] bg-[length:16px_16px] object-contain"

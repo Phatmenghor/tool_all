@@ -9,6 +9,7 @@ export { AppInput, type AppInputProps } from "./app-input";
 export { AppColorInput, type AppColorInputProps } from "./app-color-input";
 export { AppFontStyleInput, type AppFontStyleInputProps, type FontStyleValue } from "./app-font-style-input";
 export { AppMarginInput, type AppMarginInputProps, type MarginValues } from "./app-margin-input";
+export * from "./app-select-parts";
 export { AppSelect, type AppSelectProps, type AppSelectOption } from "./app-select";
 export { AppSlider, type AppSliderProps } from "./app-slider";
 export { AppSwatchPicker, type AppSwatchPickerProps } from "./app-swatch-picker";
@@ -98,6 +99,7 @@ export {
   AppDialogOverlay,
   AppDialogPortal,
 } from "./app-dialog";
+export { AppPopover, AppPopoverTrigger, AppPopoverContent, AppPopoverAnchor } from "./app-popover";
 export { AppSheet, AppSheetTrigger, AppSheetContent, AppSheetHeader, AppSheetTitle, AppSheetDescription } from "./app-sheet";
 export { AppTooltip, AppTooltipRoot, AppTooltipTrigger, AppTooltipContent, AppTooltipProvider, type AppTooltipProps } from "./app-tooltip";
 

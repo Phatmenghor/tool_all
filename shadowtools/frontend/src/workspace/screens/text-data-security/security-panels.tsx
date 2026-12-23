@@ -5,7 +5,7 @@
 import { AlertTriangle, Download, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -689,30 +689,32 @@ export function EntropyOutput(props: LayoutProps) {
             <section>
               <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("crackHeading")}</h4>
               <div className="overflow-x-auto rounded-lg border border-border/60">
-                <table className="w-full min-w-[28rem] text-left text-xs" data-testid="crack-table">
-                  <thead className="bg-muted/50 text-muted-foreground">
-                    <tr>
-                      <th scope="col" className="px-3 py-2 font-medium">
+                <AppTable className="w-full min-w-[28rem] text-left text-xs" data-testid="crack-table">
+                  <AppTableHead className="bg-muted/50 text-muted-foreground">
+                    <AppTableRow>
+                      <AppTableHeaderCell scope="col" className="px-3 py-2 font-medium">
                         {tds("crackAttack")}
-                      </th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">
+                      </AppTableHeaderCell>
+                      <AppTableHeaderCell scope="col" className="px-3 py-2 text-right font-medium">
                         {tds("crackSpeed")}
-                      </th>
-                      <th scope="col" className="px-3 py-2 text-right font-medium">
+                      </AppTableHeaderCell>
+                      <AppTableHeaderCell scope="col" className="px-3 py-2 text-right font-medium">
                         {tds("crackTime")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
+                      </AppTableHeaderCell>
+                    </AppTableRow>
+                  </AppTableHead>
+                  <AppTableBody>
                     {rows.map((row) => (
-                      <tr key={row.attack} className="border-t border-border/40 odd:bg-muted/20">
-                        <td className="px-3 py-2">{row.attack}</td>
-                        <td className="px-3 py-2 text-right tabular-nums">{row["guesses per second"]}</td>
-                        <td className="px-3 py-2 text-right font-medium tabular-nums">{row["average time to guess"]}</td>
-                      </tr>
+                      <AppTableRow key={row.attack} className="border-t border-border/40 odd:bg-muted/20">
+                        <AppTableCell className="px-3 py-2">{row.attack}</AppTableCell>
+                        <AppTableCell className="px-3 py-2 text-right tabular-nums">{row["guesses per second"]}</AppTableCell>
+                        <AppTableCell className="px-3 py-2 text-right font-medium tabular-nums">
+                          {row["average time to guess"]}
+                        </AppTableCell>
+                      </AppTableRow>
                     ))}
-                  </tbody>
-                </table>
+                  </AppTableBody>
+                </AppTable>
               </div>
             </section>
           </div>

@@ -3,10 +3,18 @@
 /* Options live behind one button. Desktop: a popover. Phone: a bottom sheet. The form is generated from the tool's option schema. */
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
-import { AppButton } from "@/components/custom";
+import {
+  AppButton,
+  AppPopover as Popover,
+  AppPopoverContent as PopoverContent,
+  AppPopoverTrigger as PopoverTrigger,
+  AppSheet as Sheet,
+  AppSheetContent as SheetContent,
+  AppSheetDescription as SheetDescription,
+  AppSheetHeader as SheetHeader,
+  AppSheetTitle as SheetTitle,
+} from "@/components/custom";
 import { OptionsForm, isFieldHidden, type OptionValues } from "@/components/tools/options-form";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { OptionField } from "@/features/catalogs";
 import { cn } from "@/lib/utils";

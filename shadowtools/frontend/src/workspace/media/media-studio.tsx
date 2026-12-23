@@ -4,10 +4,18 @@
  * On a phone the settings open in a bottom sheet and Run sits in a bar under the stage. */
 import { ArrowDown, ArrowUp, FileAudio, FileVideo, Plus, RefreshCw, SlidersHorizontal, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
+import {
+  AppButton,
+  AppFileInput,
+  AppToggleButton,
+  AppSheet as Sheet,
+  AppSheetContent as SheetContent,
+  AppSheetDescription as SheetDescription,
+  AppSheetHeader as SheetHeader,
+  AppSheetTitle as SheetTitle,
+} from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";

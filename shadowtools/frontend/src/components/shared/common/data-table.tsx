@@ -1,6 +1,7 @@
 /* Dynamic data table with optional toolbar header, sortable columns, scroll controls, and pagination. */
 "use client";
 
+import { AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom/app-table";
 import { ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { AppButton, AppSkeleton } from "@/components/custom";
@@ -230,7 +231,7 @@ export function DataTableWithPagination<T = unknown>({
     const sortable = column.sortable && onSortChange;
 
     return (
-      <th
+      <AppTableHeaderCell
         key={column.key}
         className={cn(
           "whitespace-nowrap border-b border-border/70 bg-muted/40 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground",
@@ -263,7 +264,7 @@ export function DataTableWithPagination<T = unknown>({
         ) : (
           column.label
         )}
-      </th>
+      </AppTableHeaderCell>
     );
   };
 
@@ -271,15 +272,15 @@ export function DataTableWithPagination<T = unknown>({
     return (
       <div className="space-y-3">
         <div className={cn("shadow-2xs overflow-x-auto rounded-2xl border border-border/80 bg-card", className)}>
-          <table className="w-full text-sm">
-            <thead>
-              <tr>{columns.map(renderHeaderCell)}</tr>
-            </thead>
-            <tbody>
+          <AppTable className="w-full text-sm">
+            <AppTableHead>
+              <AppTableRow>{columns.map(renderHeaderCell)}</AppTableRow>
+            </AppTableHead>
+            <AppTableBody>
               {Array.from({ length: Math.max(1, pageSize) }, (_, i) => (
-                <tr key={i} data-testid="skeleton-row" className="border-b border-border/40 last:border-0">
+                <AppTableRow key={i} data-testid="skeleton-row" className="border-b border-border/40 last:border-0">
                   {columns.map((column) => (
-                    <td
+                    <AppTableCell
                       key={column.key}
                       className="px-4 py-3"
                       style={{
@@ -289,12 +290,12 @@ export function DataTableWithPagination<T = unknown>({
                       }}
                     >
                       <AppSkeleton className="h-4 rounded-md" />
-                    </td>
+                    </AppTableCell>
                   ))}
-                </tr>
+                </AppTableRow>
               ))}
-            </tbody>
-          </table>
+            </AppTableBody>
+          </AppTable>
         </div>
       </div>
     );
@@ -348,20 +349,20 @@ export function DataTableWithPagination<T = unknown>({
         )}
 
         <div ref={scrollRef} onScroll={checkScroll} className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr>{columns.map(renderHeaderCell)}</tr>
-            </thead>
-            <tbody>
+          <AppTable className="w-full text-sm">
+            <AppTableHead>
+              <AppTableRow>{columns.map(renderHeaderCell)}</AppTableRow>
+            </AppTableHead>
+            <AppTableBody>
               {tableData.length === 0 ? (
-                <tr>
-                  <td colSpan={columns.length} className="px-4 py-10 text-center text-sm text-muted-foreground">
+                <AppTableRow>
+                  <AppTableCell colSpan={columns.length} className="px-4 py-10 text-center text-sm text-muted-foreground">
                     {emptyMessage}
-                  </td>
-                </tr>
+                  </AppTableCell>
+                </AppTableRow>
               ) : (
                 tableData.map((item, index) => (
-                  <tr
+                  <AppTableRow
                     key={getRowKey(item, index)}
                     className={cn(
                       "border-b border-border/50 text-sm transition-colors last:border-0 hover:bg-muted/35",
@@ -373,7 +374,7 @@ export function DataTableWithPagination<T = unknown>({
                       const cellContent = column.render ? column.render(item, index) : String(item[column.key as keyof T] ?? "---");
 
                       return (
-                        <td
+                        <AppTableCell
                           key={column.key}
                           className={cn(
                             "px-4 py-3",
@@ -393,14 +394,14 @@ export function DataTableWithPagination<T = unknown>({
                           >
                             {cellContent}
                           </div>
-                        </td>
+                        </AppTableCell>
                       );
                     })}
-                  </tr>
+                  </AppTableRow>
                 ))
               )}
-            </tbody>
-          </table>
+            </AppTableBody>
+          </AppTable>
         </div>
       </div>
 

@@ -15,6 +15,9 @@ import {
   AppSearchInput,
   AppSwitch,
   AppToggleButton,
+  AppSlider,
+  AppCheckboxField,
+  AppColorInput,
 } from "@/components/custom";
 
 describe("shared UI kit buttons and inputs", () => {
@@ -156,5 +159,45 @@ describe("shared UI kit buttons and inputs", () => {
     );
     expect(screen.getByText("on")).toBeInTheDocument();
     expect(screen.getByText("off")).toBeInTheDocument();
+  });
+});
+
+describe("shared UI kit extended props", () => {
+  it("AppSlider applies inputClassName and fullWidth and reports numbers", () => {
+    const onValueChange = vi.fn();
+    render(
+      <AppSlider
+        aria-label="Vol"
+        data-testid="s"
+        value={3}
+        onValueChange={onValueChange}
+        fullWidth
+        inputClassName="h-1 accent-violet-400"
+      />,
+    );
+    const input = screen.getByTestId("s");
+    expect(input.className).toContain("accent-violet-400");
+    expect(input.className).toContain("w-full");
+    expect(input.className).not.toContain("accent-primary");
+    fireEvent.change(input, { target: { value: "7" } });
+    expect(onValueChange).toHaveBeenCalledWith(7);
+  });
+  it("AppSlider keeps the compact default width", () => {
+    render(<AppSlider aria-label="Vol" data-testid="s" value={1} onValueChange={() => {}} />);
+    expect(screen.getByTestId("s").className).toContain("w-24");
+  });
+  it("AppCheckboxField inline renders box and label together and toggles", () => {
+    const onChange = vi.fn();
+    render(<AppCheckboxField inline label="Remember" checked={false} onChange={onChange} data-testid="rem" />);
+    fireEvent.click(screen.getByTestId("rem"));
+    expect(onChange).toHaveBeenCalledWith(true);
+    expect(screen.getByText("Remember")).toBeInTheDocument();
+  });
+  it("AppColorInput swatchOnly hides the text box and keeps the native picker", () => {
+    const onChange = vi.fn();
+    render(<AppColorInput swatchOnly value="#ff0000" onChange={onChange} />);
+    expect(screen.queryByTestId("color-text")).toBeNull();
+    fireEvent.change(screen.getByTestId("color-native"), { target: { value: "#00ff00" } });
+    expect(onChange).toHaveBeenCalledWith("#00ff00");
   });
 });

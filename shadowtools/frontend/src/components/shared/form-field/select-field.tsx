@@ -4,7 +4,13 @@
 import React from "react";
 import { Controller, FieldValues } from "react-hook-form";
 import { AppLabel } from "@/components/custom/app-label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  AppSelectRoot as Select,
+  AppSelectContent as SelectContent,
+  AppSelectItem as SelectItem,
+  AppSelectTrigger as SelectTrigger,
+  AppSelectValue as SelectValue,
+} from "@/components/custom/app-select-parts";
 import { SelectFieldProps } from ".";
 
 export function SelectField<T extends FieldValues = FieldValues>({

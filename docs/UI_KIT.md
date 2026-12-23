@@ -26,12 +26,13 @@ Import from `@/components/custom` (inside `components/shared` or `custom` itself
 | `AppNativeSelect` | Compact native select (page size). | `<AppNativeSelect value={n} onChange={onChange} options={[{ value: 10 }]} />` |
 | `AppCombobox` | Searchable single select. | `<AppCombobox options={opts} value={v} onValueChange={setV} />` |
 | `AppMultiSelect` | Searchable multi select. | `<AppMultiSelect options={opts} value={vs} onChange={setVs} />` |
-| `AppCheckboxField` | Labelled checkbox. | `<AppCheckboxField label="Remember" checked={c} onChange={setC} />` |
-| `AppSlider` | Numeric range. | `<AppSlider value={v} onValueChange={setV} min={0} max={100} />` |
+| `AppCheckboxField` | Labelled checkbox. `inline` gives a compact box with the label beside it. Bare box: `AppCheckbox` (`onCheckedChange`, add `aria-label`). | `<AppCheckboxField inline label="Remember" checked={c} onChange={setC} />` |
+| `AppSlider` | Numeric range. `fullWidth` stretches it; `inputClassName` styles the range input (height, accent colour). | `<AppSlider value={v} onValueChange={setV} min={0} max={100} />` |
 | `AppDatePicker` | Date field. | `<AppDatePicker value={d} onChange={setD} />` |
-| `AppColorInput`, `AppSwatchPicker`, `AppFontStyleInput`, `AppMarginInput`, `AppTimezoneSelect` | Specialised pickers. | `<AppColorInput value={c} onChange={setC} />` |
+| `AppColorInput` | Swatch + hex text. `swatchOnly` shows just the swatch (`data-testid="color-native"`), `swatchClassName` sizes it. | `<AppColorInput swatchOnly value={c} onChange={setC} />` |
+| `AppSwatchPicker`, `AppFontStyleInput`, `AppMarginInput`, `AppTimezoneSelect` | Specialised pickers. | `<AppColorInput value={c} onChange={setC} />` |
 | `AppFileInput` | Hidden file picker opened via ref; returns `File[]` and resets. | `<AppFileInput ref={ref} accept="image/*" onFiles={add} />` |
-| `AppCodeEditor` | Code editing area. | `<AppCodeEditor value={code} onChange={setCode} language="json" />` |
+| `AppCodeEditor` | Code editing area with toolbar. The workspace `viewers/code-editor.tsx` (tinted overlay over `AppTextarea`) stays separate because it depends on the workspace highlighter. | `<AppCodeEditor value={code} onChange={setCode} language="json" />` |
 | `TextField`, `NumberField`, `PasswordField`, `SelectField`, `TextAreaField`, `CheckboxField`, `DateField` (`shared/form-field`) | react-hook-form fields with label and error. | `<TextField control={control} name="email" label="Email" error={errors.email} />` |
 
 ## Feedback, layout and content
@@ -53,6 +54,8 @@ Import from `@/components/custom` (inside `components/shared` or `custom` itself
 | `AppTable*`, `AppSimpleTable` | Table primitives and a typed-column table (`compact`, `striped`, `stickyHeader`, `ariaLabel`). | `<AppSimpleTable compact columns={[{ key: "n", header: "Name", render: (r) => r.name }]} rows={rows} />` |
 | `AppTooltip` | Hover/focus hint around one element. | `<AppTooltip content="Copy"><AppIconButton label="Copy">...</AppIconButton></AppTooltip>` |
 | `AppDropdownMenu*` | Action and settings menus (Trigger, Content, Item, Label, Separator, Group). | `<AppDropdownMenu><AppDropdownMenuTrigger asChild>...</AppDropdownMenuTrigger><AppDropdownMenuContent>...</AppDropdownMenuContent></AppDropdownMenu>` |
+| `AppPopover*` | Small floating panel (Trigger, Content, Anchor). | `<AppPopover><AppPopoverTrigger asChild>...</AppPopoverTrigger><AppPopoverContent>...</AppPopoverContent></AppPopover>` |
+| `AppSelectRoot`, `AppSelectTrigger`, `AppSelectContent`, `AppSelectItem`, `AppSelectValue` | Select parts for composed form fields; use `AppSelect` first. | `<AppSelectRoot>...</AppSelectRoot>` |
 | `AppDialog*`, `AppSheet*` | Low-level dialog and side-sheet parts when AppModal does not fit. | `<AppSheet><AppSheetTrigger asChild>...</AppSheetTrigger><AppSheetContent>...</AppSheetContent></AppSheet>` |
 | `AppLabel`, `AppCheckbox`, `AppAvatar*`, `AppScrollArea` | Primitive parts. | `<AppLabel htmlFor="n">Name</AppLabel>` |
 | `AppDownloadMenu` | Export format dropdown. | `<AppDownloadMenu text={result} filename="result" />` |
@@ -60,4 +63,6 @@ Import from `@/components/custom` (inside `components/shared` or `custom` itself
 | `DataTableWithPagination` (`shared/common/data-table`) | Server-paged tables with sort, page size, row actions. | `<DataTableWithPagination data={rows} columns={cols} getRowKey={(r) => r.id} currentPage={p} totalPages={n} onPageChange={setP} />` |
 | `CustomPagination` (`shared/common/custom-pagination`) | Stand-alone pager. | `<CustomPagination currentPage={p} totalPages={n} onPageChange={setP} />` |
 
-Raw `<button>`, `<input>`, `<select>`, `<textarea>` belong only in `components/custom` and `components/ui`.
+Raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>` and `<img>` belong only in `components/custom` and `components/ui`. Tab bars are `AppToggleButton role="tab"` inside a `role="tablist"` container.
+
+Documented exceptions to "import `components/ui` only from `components/custom`": `components/button/index.ts` (the `Button` wrapper itself), `components/ui/*` (internal imports) and the hidden file input behind a dropzone.

@@ -184,14 +184,15 @@ export function FaqTab({
               leftIcon={<Search className="h-4 w-4" />}
               rightElement={
                 search ? (
-                  <button
+                  <AppButton
+                    bare
                     type="button"
                     aria-label={t("admin.toolStudio.clearFilters")}
                     onClick={() => setSearch("")}
                     className="text-muted-foreground hover:text-foreground"
                   >
                     <X className="h-4 w-4" />
-                  </button>
+                  </AppButton>
                 ) : undefined
               }
             />

@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
+import { AppButton, AppFileInput, AppToggleButton, AppIconButton, AppImage } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -287,8 +287,8 @@ export function ImageStudioLayout(props: LayoutProps) {
           <div className="flex h-full items-end gap-[28px]" data-testid="ico-sheet">
             {base.frames.map((f) => (
               <figure key={f.size} className="flex flex-col items-center gap-1" style={{ width: f.size }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <AppImage
+                  local
                   src={f.url}
                   alt={`${f.size}×${f.size}`}
                   width={f.size}
@@ -322,12 +322,10 @@ export function ImageStudioLayout(props: LayoutProps) {
             pixelated={pix}
           />
         ) : mode === "after" && resImg ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={resImg.url} alt={t("imageStudio.after")} draggable={false} className={imgCls} data-testid="stage-after" />
+          <AppImage local src={resImg.url} alt={t("imageStudio.after")} draggable={false} className={imgCls} data-testid="stage-after" />
         ) : base ? (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={base.url} alt={t("imageStudio.before")} draggable={false} className={imgCls} data-testid="stage-before" />
+            <AppImage local src={base.url} alt={t("imageStudio.before")} draggable={false} className={imgCls} data-testid="stage-before" />
             {crop && cropRect && origDims && (
               <ImageCropBox
                 rect={cropRect}
@@ -718,11 +716,9 @@ export function ImageStudioLayout(props: LayoutProps) {
             <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
           </AppButton>
         )}
-        <AppButton
+        <AppIconButton
           bare
-          type="button"
-          title={t("imageStudio.clearAll")}
-          aria-label={t("imageStudio.clearAll")}
+          label={t("imageStudio.clearAll")}
           data-testid="rail-clear"
           disabled={disabledAll}
           onClick={() => {
@@ -733,7 +729,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
         >
           <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
-        </AppButton>
+        </AppIconButton>
       </div>
     </nav>
   );
@@ -885,11 +881,9 @@ function ZoomBtn({
   testId?: string;
 }) {
   return (
-    <AppButton
+    <AppIconButton
       bare
-      type="button"
-      title={label}
-      aria-label={label}
+      label={label}
       aria-pressed={active}
       data-testid={testId}
       onClick={onClick}
@@ -899,7 +893,7 @@ function ZoomBtn({
       )}
     >
       {children}
-    </AppButton>
+    </AppIconButton>
   );
 }
 

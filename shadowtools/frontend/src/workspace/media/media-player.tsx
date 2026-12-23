@@ -11,7 +11,7 @@ import { clamp, clockLabel } from "./media-utils";
 import { TimelineTrim, type TimelineFade } from "./timeline-trim";
 import { useFilmstrip } from "./timeline-filmstrip";
 import { useWaveform } from "./waveform-data";
-import { AppButton, AppToggleButton } from "@/components/custom";
+import { AppButton, AppToggleButton, AppSlider, AppIconButton, AppImage } from "@/components/custom";
 
 export interface PreviewEffects {
   speed: number;
@@ -355,8 +355,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         data-testid="stage-view"
       >
         {isImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={source.url} alt={source.name} className="max-h-full max-w-full object-contain" data-testid="stage-image" />
+          <AppImage local src={source.url} alt={source.name} className="max-h-full max-w-full object-contain" data-testid="stage-image" />
         ) : isVideo ? (
           <div className={cn("relative overflow-hidden", fx.crop && "ring-1 ring-violet-400/70")} style={frame}>
             <video
@@ -398,18 +397,16 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
 
       {!isImage && (
         <div className="flex items-center gap-2 rounded-xl bg-zinc-900 px-2.5 py-1.5" data-testid="transport">
-          <AppButton
+          <AppIconButton
             bare
-            type="button"
+            label={playing ? t("pause") : activeRange ? t("playSelection") : t("play")}
             onClick={toggle}
             disabled={disabled || !dur}
-            aria-label={playing ? t("pause") : activeRange ? t("playSelection") : t("play")}
-            title={playing ? t("pause") : activeRange ? t("playSelection") : t("play")}
             className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-violet-500 text-white shadow transition hover:bg-violet-400 disabled:opacity-40"
             data-testid="stage-play"
           >
             {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
-          </AppButton>
+          </AppIconButton>
           <p className="min-w-0 text-xs tabular-nums text-zinc-300" data-testid="stage-time">
             {clockLabel(shown)} <span className="text-zinc-400">/ {dur ? clockLabel(dur) : "–"}</span>
           </p>
@@ -446,18 +443,18 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             >
               {mutedNow ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
             </AppToggleButton>
-            <input
-              type="range"
+            <AppSlider
               min={0}
               max={1}
               step={0.05}
               value={userMuted ? 0 : volume}
-              onChange={(e) => {
-                setVolume(Number(e.target.value));
+              onValueChange={(v) => {
+                setVolume(v);
                 setUserMuted(false);
               }}
               aria-label={t("volume")}
-              className="hidden h-1 w-20 accent-violet-400 sm:block"
+              className="hidden sm:inline-flex"
+              inputClassName="h-1 w-20 accent-violet-400"
             />
           </div>
         </div>
