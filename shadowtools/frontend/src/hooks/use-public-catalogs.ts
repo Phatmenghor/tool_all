@@ -3,7 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/context/i18n-provider";
-import { axiosClient } from "@/utils/axios";
+import { fetchPublicCatalogs } from "@/features/catalogs/services/public-catalog.service";
 import type { CatalogSummary } from "@/features/catalogs";
 
 export function usePublicCatalogs() {
@@ -17,10 +17,8 @@ export function usePublicCatalogs() {
       const id = ++request.current;
       setLoading(true);
       try {
-        const res = await axiosClient.get<{ data: CatalogSummary[] }>("/api/v1/public/catalogs", {
-          params: query ? { search: query, lang: locale } : { lang: locale },
-        });
-        if (id === request.current) setCatalogs(res.data.data ?? []);
+        const list = await fetchPublicCatalogs(locale, query);
+        if (id === request.current) setCatalogs(list);
       } catch {
         if (id === request.current) setCatalogs([]);
       } finally {

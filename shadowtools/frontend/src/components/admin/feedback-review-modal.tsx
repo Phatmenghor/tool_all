@@ -8,6 +8,7 @@ import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-bad
 import { FEEDBACK_STATUS_OPTIONS } from "@/constants/filters";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { FeedbackResponseModel, FeedbackStatus } from "@/features/feedback/store/models/response/feedback-response";
+import { getErrorMessage } from "@/lib/errors";
 
 type Props = {
   feedback: FeedbackResponseModel | null;
@@ -38,7 +39,7 @@ export function FeedbackReviewModal({ feedback: f, onClose, onSave }: Props) {
       await onSave(status, note.trim());
       onClose();
     } catch (err) {
-      setError((err as string) || "Could not save the review");
+      setError(getErrorMessage(err, "Could not save the review"));
     } finally {
       setBusy(false);
     }

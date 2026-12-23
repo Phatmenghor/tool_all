@@ -12,6 +12,7 @@ import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import { loginService, registerService } from "@/features/auth/store/thunks/auth-thunks";
 import { RegisterFormData, registerSchema } from "@/features/auth/store/models/schema/auth-schema";
+import { getErrorMessage } from "@/lib/errors";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -36,7 +37,7 @@ export default function RegisterPage() {
       showToast.success("Account created. Welcome!");
       router.replace(ROUTES.PUBLIC.HOME);
     } catch (error) {
-      showToast.error((error as string) || "Something went wrong. Please try again.");
+      showToast.error(getErrorMessage(error, "Something went wrong. Please try again."));
     } finally {
       setSubmitting(false);
     }

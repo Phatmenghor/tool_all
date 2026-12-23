@@ -4,24 +4,15 @@
 import { FieldShell } from "@/components/admin/entity-fields";
 import { AppInput } from "@/components/custom";
 import { Textarea } from "@/components/ui/textarea";
-import { API_ENDPOINTS } from "@/constants/api/endpoints";
+import { getErrorMessage } from "@/lib/errors";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { axiosClientWithAuth } from "@/utils/axios";
+import { studioApi } from "@/features/catalogs/tooladmin/services/tool-studio.service";
 
-export const errMsg = (e: unknown, fallback: string) =>
-  (e as { response?: { data?: { message?: string } } })?.response?.data?.message || (e instanceof Error ? e.message : fallback);
+/** Friendly message for a failed studio call (kept for existing call sites). */
+export const errMsg = (e: unknown, fallback: string) => getErrorMessage(e, fallback);
 
-export const studioApi = {
-  saveSection: <T,>(toolId: string, body: unknown) => axiosClientWithAuth.put<{ data: T }>(API_ENDPOINTS.ADMIN.TOOL_SECTIONS(toolId), body),
-  deleteSection: (toolId: string, id: string) => axiosClientWithAuth.delete(API_ENDPOINTS.ADMIN.TOOL_SECTION_BY_ID(toolId, id)),
-  reorderSections: (toolId: string, orderedIds: string[]) =>
-    axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_SECTIONS_REORDER(toolId), { orderedIds }),
-  saveFaq: <T,>(toolId: string, body: unknown) => axiosClientWithAuth.put<{ data: T }>(API_ENDPOINTS.ADMIN.TOOL_FAQS(toolId), body),
-  deleteFaq: (toolId: string, id: string) => axiosClientWithAuth.delete(API_ENDPOINTS.ADMIN.TOOL_FAQ_BY_ID(toolId, id)),
-  reorderFaqs: (toolId: string, orderedIds: string[]) =>
-    axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_FAQS_REORDER(toolId), { orderedIds }),
-  saveTranslations: (toolId: string, body: unknown) => axiosClientWithAuth.put(API_ENDPOINTS.ADMIN.TOOL_TRANSLATIONS(toolId), body),
-};
+/** Studio write calls live in the tool-studio service. */
+export { studioApi };
 
 /** Bilingual EN + KH field pair. Renders two FieldShells (a fragment) so it lays out 2-per-row inside a FormSection grid. */
 export function Pair({

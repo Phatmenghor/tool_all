@@ -12,7 +12,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolSummary } from "@/features/catalogs";
 import { fetchPopularTools, fetchTrendingTools } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
 import type { PopularToolItem } from "@/features/tool-usage/store/models/response/tool-usage-response";
-import { axiosClient } from "@/utils/axios";
+import { searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
 
 export interface PopularToolsProps {
   variant?: "popular" | "trending";
@@ -73,13 +73,8 @@ export function PopularTools({
     let live = true;
     Promise.all(
       missing.map((p) =>
-        axiosClient
-          .post<{ data: { content: ToolSummary[] } }>(
-            "/api/v1/public/tools/all",
-            { search: p.slug, pageNo: 1, pageSize: 5 },
-            { params: { lang: locale } },
-          )
-          .then((r) => r.data.data?.content.find((x) => x.slug === p.slug))
+        searchPublicTools({ search: p.slug, pageNo: 1, pageSize: 5 }, locale)
+          .then((r) => r?.content.find((x) => x.slug === p.slug))
           .catch(() => undefined),
       ),
     ).then((rs) => live && setFound((f) => ({ ...f, ...Object.fromEntries(rs.filter(Boolean).map((x) => [x!.slug, x!])) })));
