@@ -73,6 +73,20 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
   }
 
+  // A screen can pull settings out of the popover: inline (the layout renders them) or into its own panels.
+  const inlineNames = new Set(screen?.inlineOptions ?? []);
+  const panelNames = new Set(screen?.panelOptions ?? []);
+  if (inlineNames.size > 0 && layout !== "form-result") {
+    const moved = optionFields.filter((f) => inlineNames.has(f.name));
+    inlineFields = [...inlineFields, ...moved].sort((a, b) => fields.indexOf(a) - fields.indexOf(b));
+    optionFields = optionFields.filter((f) => !inlineNames.has(f.name));
+  }
+  if (panelNames.size > 0) {
+    formFields = formFields.filter((f) => !panelNames.has(f.name));
+    inlineFields = inlineFields.filter((f) => !panelNames.has(f.name));
+    optionFields = optionFields.filter((f) => !panelNames.has(f.name));
+  }
+
   const langs = languagesFor(tool.slug);
   const basicNames = screen?.basicOptions ?? optionFields.slice(0, BASIC_COUNT).map((f) => f.name);
 

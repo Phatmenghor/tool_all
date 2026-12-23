@@ -101,6 +101,10 @@ export interface ToolScreen {
   }>;
   /** Option names to show first in the popover (the rest go under "More options"). */
   basicOptions?: string[];
+  /** Options shown inline above the editor or files instead of in the popover (for the settings that decide what the tool does). */
+  inlineOptions?: string[];
+  /** Options rendered by this screen's own panels: kept out of the popover and the inline block. */
+  panelOptions?: string[];
   inputLanguage?: CodeLanguage;
   outputLanguage?: CodeLanguage;
   live?: boolean;
