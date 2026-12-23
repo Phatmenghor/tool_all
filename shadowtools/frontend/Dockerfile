@@ -30,6 +30,8 @@ RUN addgroup -S app && adduser -S app -G app
 COPY --from=build /app/.next/standalone ./
 COPY --from=build /app/.next/static ./.next/static
 COPY --from=build /app/public ./public
+# Next.js writes its prerender cache here at runtime; the app user must own it.
+RUN mkdir -p .next/cache && chown -R app:app .next
 USER app
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --retries=5 CMD wget -qO- http://127.0.0.1:3000/ >/dev/null || exit 1
