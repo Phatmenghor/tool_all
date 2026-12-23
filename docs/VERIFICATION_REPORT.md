@@ -60,3 +60,12 @@ Docker frontend build failure (renamed constant in the manifest script); free-ap
 - **External image and video providers** (movie backend, PeerTube): not tested; no credentials or running movie stack.
 - **Backend dependency versions:** the update check produced no output, so I did not upgrade the backend.
 - The `legacy` flag in `src/workspace/registry.ts` and its test assertions can still be removed (kept so other tests did not need changing).
+
+## Frontend standardization round (2026-12-23)
+
+- Prettier added and applied to the whole frontend; standards in `docs/FRONTEND_STANDARDS.md`, component list in `docs/UI_KIT.md`.
+- Services/thunks/models for every feature, thin pages, shared kit replaces raw form elements, ~700+ strings moved to `en.json`/`kh.json` (parity and used-keys tests).
+- Checks on the merged result: `tsc` clean, 1,546 frontend tests pass, eslint 0 errors, production Docker build OK, page-load sweep of all 292 tools (desktop + phone) 584 loads / 0 problems.
+- Bug found by the rebuilt site only (not by unit tests) and fixed: six components using the i18n hook were missing `"use client"` and crashed server rendering with a 500.
+- Not re-done this round: per-tool result check, hand checks in Khmer/tablet/dark, backend tests (backend unchanged).
+- Known leftovers: some tool-specific English in assist panels, `humanize()` labels in row detail, a few raw buttons in `tools-explorer`, `app/global-error.tsx` raw button (intentional), `AppCodeEditor` overlay kept in workspace.
