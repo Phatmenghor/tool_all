@@ -42,6 +42,7 @@ export function ToolUsageModal({ open, record, onClose, onCreate, onUpdate }: Pr
 
   useEffect(() => {
     if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setToolSlug(record?.toolSlug ?? "");
     setUserId(record?.userId ?? "");
     setClearUser(false);

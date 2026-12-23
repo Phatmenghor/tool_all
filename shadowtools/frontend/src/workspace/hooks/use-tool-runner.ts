@@ -43,6 +43,7 @@ export function useToolRunner(
   // A different tool gets a clean slate.
   useEffect(() => {
     seq.current++;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setOutput(null);
     setError(null);
     setRunning(false);
@@ -115,6 +116,7 @@ export function useToolRunner(
     const nothingToRun = hasFiles ? session.files.length === 0 : !engine.hideTextInput && !session.text.trim();
     if (nothingToRun || validateOptions(fields, session.values, vi) || tooLong) {
       seq.current++;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setOutput(null);
       setError(null);
       setRunning(false);
@@ -131,6 +133,7 @@ export function useToolRunner(
       firstRender.current = false;
       return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (!liveOn && output) setStale(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.text, session.values, session.files]);
@@ -139,6 +142,7 @@ export function useToolRunner(
   useEffect(() => {
     if ((shape.files?.min ?? 0) > 0 && session.files.length === 0) {
       seq.current++;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setOutput(null);
       setError(null);
       setDoneSec(null);
@@ -159,6 +163,7 @@ export function useToolRunner(
   useEffect(() => {
     if (!liveOn && textEmpty) {
       seq.current++;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setOutput(null);
       setError(null);
       setStale(false);

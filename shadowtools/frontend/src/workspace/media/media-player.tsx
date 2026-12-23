@@ -11,7 +11,8 @@ import { clamp, clockLabel } from "./media-utils";
 import { TimelineTrim, type TimelineFade } from "./timeline-trim";
 import { useFilmstrip } from "./timeline-filmstrip";
 import { useWaveform } from "./waveform-data";
-import { AppButton, AppToggleButton, AppSlider, AppIconButton, AppImage } from "@/components/custom";
+import { AppToggleButton, AppSlider, AppIconButton, AppImage } from "@/components/custom";
+import { useLatest } from "@/hooks/use-latest";
 
 export interface PreviewEffects {
   speed: number;
@@ -175,11 +176,11 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
   const dur = metaDur > 0 ? metaDur : wave.status === "ready" ? wave.duration : 0;
   const thumbs = useFilmstrip(source.url, dur, 12, isVideo && source.blob.size < 400 * 1024 * 1024);
 
-  const latest = useRef({ range, loop, onDuration });
-  latest.current = { range, loop, onDuration };
+  const latest = useLatest({ range, loop, onDuration });
 
   // A new source starts from the beginning.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setMetaDur(0);
     setNatural({ w: 0, h: 0 });
     setNow(0);
@@ -235,8 +236,9 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         return;
       }
     }
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     raf.current = requestAnimationFrame(tick);
-  }, []);
+  }, [latest]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
   useEffect(() => {
     const el = mediaRef.current;
@@ -273,7 +275,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         raf.current = requestAnimationFrame(tick);
       })
       .catch(() => setPlaying(false));
-  }, [dur, fx.gainDb, fx.highpassHz, isImage, source.kind, tick]);
+  }, [dur, fx.gainDb, fx.highpassHz, isImage, source.kind, tick, latest]);
 
   const seek = useCallback(
     (tm: number) => {

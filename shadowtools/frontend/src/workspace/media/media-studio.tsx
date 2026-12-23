@@ -7,7 +7,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AppButton,
   AppFileInput,
-  AppToggleButton,
+  AppTabs,
   AppSheet as Sheet,
   AppSheetContent as SheetContent,
   AppSheetDescription as SheetDescription,
@@ -80,10 +80,12 @@ export function MediaStudio(props: LayoutProps) {
   // A new file in the stage starts a clean info card.
   const fileKey = file ? `${file.name}|${file.size}|${file.lastModified}` : "";
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setInfo({});
   }, [fileKey]);
   useEffect(() => {
     if (files.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setView({ kind: "original" });
       setActive(0);
     }
@@ -98,6 +100,7 @@ export function MediaStudio(props: LayoutProps) {
         0,
         rows.findIndex((r) => r.blob),
       );
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setView({ kind: "result", idx: first });
     } else {
       setView({ kind: "original" });
@@ -105,6 +108,7 @@ export function MediaStudio(props: LayoutProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultKey]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (runner.stale) setView({ kind: "original" });
   }, [runner.stale]);
 
@@ -213,40 +217,31 @@ export function MediaStudio(props: LayoutProps) {
         </p>
       </div>
       {runner.output && (
-        <div className="inline-flex rounded-lg bg-zinc-900 p-0.5 text-xs" role="tablist" aria-label={t("viewing")} data-testid="ab-toggle">
-          {(["original", "result"] as const).map((k) => {
-            const on = (k === "original") === original;
-            return (
-              <AppToggleButton
-                key={k}
-                type="button"
-                role="tab"
-                active={on}
-                onClick={() =>
-                  setView(
-                    k === "original"
-                      ? { kind: "original" }
-                      : {
-                          kind: "result",
-                          idx: Math.max(
-                            0,
-                            rows.findIndex((r) => r.blob),
-                          ),
-                        },
-                  )
-                }
-                disabled={k === "result" && rows.every((r) => !r.blob)}
-                className={cn(
-                  "rounded-md px-3 py-1.5 font-medium transition",
-                  on ? "bg-violet-500 text-white" : "text-zinc-400 hover:text-zinc-100",
-                )}
-                data-testid={`ab-${k}`}
-              >
-                {t(k)}
-              </AppToggleButton>
-            );
-          })}
-        </div>
+        <AppTabs
+          look="segmented"
+          aria-label={t("viewing")}
+          data-testid="ab-toggle"
+          value={original ? "original" : "result"}
+          onValueChange={(k) =>
+            setView(
+              k === "original"
+                ? { kind: "original" }
+                : {
+                    kind: "result",
+                    idx: Math.max(
+                      0,
+                      rows.findIndex((r) => r.blob),
+                    ),
+                  },
+            )
+          }
+          items={(["original", "result"] as const).map((k) => ({
+            value: k,
+            label: t(k),
+            disabled: k === "result" && rows.every((r) => !r.blob),
+            "data-testid": `ab-${k}`,
+          }))}
+        />
       )}
       <AppFileInput
         ref={picker}

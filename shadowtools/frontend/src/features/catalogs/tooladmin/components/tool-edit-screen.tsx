@@ -8,7 +8,7 @@ import { FaqTab, type FaqStatusFilter } from "@/components/admin/tool-studio/faq
 import { GuideTab, type SectionVisibilityFilter } from "@/components/admin/tool-studio/guide-tab";
 import { TextTab, type ToolHeaderGeneral } from "@/components/admin/tool-studio/text-tab";
 import { useAdminTool } from "@/components/admin/tool-studio/use-admin-tool";
-import { AppButton, AppLink, AppSkeleton } from "@/components/custom";
+import { AppButton, AppLink, AppSkeleton, AppTabs } from "@/components/custom";
 import { AppStatusPage } from "@/components/custom/app-status-page";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { ROUTES } from "@/constants/app-routes/routes";
@@ -62,6 +62,7 @@ export function ToolEditScreen() {
   const { initial, write } = useEncryptedRouteState<EditRouteState>(DEFAULTS, (next) => setRouteState(next));
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (initial) setRouteState(initial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -79,6 +80,7 @@ export function ToolEditScreen() {
     if (state.kind !== "ok") return;
     if (routeState.modal === "edit-section") {
       const exists = state.data.content.sections.some((s) => (s.id ?? s.sectionKey) === routeState.modalId);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       if (!exists) setRouteState((p) => ({ ...p, modal: "", modalId: "" }));
     } else if (routeState.modal === "edit-faq") {
       const exists = state.data.content.faqs.some((f) => f.id === routeState.modalId);
@@ -152,24 +154,20 @@ export function ToolEditScreen() {
           </div>
         }
         tabs={
-          <div role="tablist" aria-label={t("admin.toolStudio.title")} className="-mb-px flex flex-wrap gap-1">
-            {TABS.map((k) => (
-              <AppButton
-                bare
-                key={k}
-                role="tab"
-                type="button"
-                id={`edit-tab-${k}`}
-                aria-selected={tab === k}
-                aria-controls={`edit-panel-${k}`}
-                data-state={tab === k ? "active" : "inactive"}
-                onClick={() => patchRoute({ tab: k })}
-                className="min-h-0 border-b-2 border-transparent px-4 py-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[state=active]:border-primary data-[state=active]:text-primary"
-              >
-                {t(`admin.toolStudio.tabs.${k}`)}
-              </AppButton>
-            ))}
-          </div>
+          <AppTabs
+            look="underline"
+            aria-label={t("admin.toolStudio.title")}
+            className="-mb-px flex-wrap gap-1 border-b-0 bg-transparent px-0"
+            tabClassName="h-auto min-h-0 px-4 py-3 text-sm"
+            value={tab}
+            onValueChange={(k) => patchRoute({ tab: k })}
+            items={TABS.map((k) => ({
+              value: k,
+              label: t(`admin.toolStudio.tabs.${k}`),
+              id: `edit-tab-${k}`,
+              controls: `edit-panel-${k}`,
+            }))}
+          />
         }
       />
 

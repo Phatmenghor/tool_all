@@ -43,6 +43,7 @@ export function CatalogModal({ open, catalog, onClose, onSave }: Props) {
           introContent: catalog.introContent ?? "",
         }
       : EMPTY;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setForm(next);
     setInitial(JSON.stringify(next));
     setSlugTouched(false);

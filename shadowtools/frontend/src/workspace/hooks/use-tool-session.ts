@@ -42,6 +42,7 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
   const appliedFor = useRef<string | null>(null);
   useEffect(() => {
     appliedFor.current = null;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setText("");
     setFiles([]);
     setValues(mergeDefaults(fields, presetOptions));

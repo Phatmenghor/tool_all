@@ -38,6 +38,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null;
     const initial: ThemeMode = saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setThemeState(initial);
     setResolvedTheme(applyTheme(initial));
   }, []);

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { decodeRouteState, encodeRouteState, ROUTE_STATE_PARAM, stateKey, type RouteState } from "@/lib/route-state";
+import { useLatest } from "@/hooks/use-latest";
 
 /** `legacyParams`: plain query params the page used before encrypted state (e.g. ?catalog=); they are removed on the first write. */
 export function useEncryptedRouteState<S extends RouteState>(
@@ -18,12 +19,12 @@ export function useEncryptedRouteState<S extends RouteState>(
   const token = searchParams.get(ROUTE_STATE_PARAM);
 
   const defaultsRef = useRef(defaults);
-  const cbRef = useRef(onExternalChange);
-  cbRef.current = onExternalChange;
+  const cbRef = useLatest(onExternalChange);
 
   /** State found in the URL when the page first rendered (null = default view). Stable for the life of the page. */
   const initial = useMemo(() => {
     const d = decodeRouteState<S>(token);
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     return d ? ({ ...defaultsRef.current, ...d } as S) : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -56,7 +57,7 @@ export function useEncryptedRouteState<S extends RouteState>(
       lastKey.current = key;
       cbRef.current?.(next);
     }
-  }, [token]);
+  }, [token, cbRef]);
 
   return { initial, write };
 }

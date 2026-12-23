@@ -28,6 +28,7 @@ export default function RoleModal({ isOpen, role, onClose, onSave }: Props) {
 
   useEffect(() => {
     if (!isOpen) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setName(role?.name ?? "");
     setCode(role?.code ?? "");
     setDescription(role?.description ?? "");

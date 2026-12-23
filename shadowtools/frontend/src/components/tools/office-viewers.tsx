@@ -21,7 +21,7 @@ import {
   AppTableHead,
   AppTableHeaderCell,
   AppTableRow,
-  AppToggleButton,
+  AppTabs,
 } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import type { CellPreview, SheetPreview } from "@/tools/office/office-preview";
@@ -195,31 +195,16 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       )}
 
       {/* sheet tabs, as at the bottom of Excel */}
-      <div
-        className="flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1"
-        role="tablist"
+      <AppTabs
+        look="sheet"
         aria-label={t("toolUi.sheets")}
-      >
-        {sheets.map((sh, i) => (
-          <AppToggleButton
-            key={sh.name + i}
-            active={i === sheetIndex}
-            role="tab"
-            onClick={() => {
-              setSheetIndex(i);
-              setSel({ r: 0, c: 0 });
-            }}
-            className={cn(
-              "shrink-0 rounded-t-md px-3 py-1 text-xs",
-              i === sheetIndex
-                ? "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm"
-                : "text-[#444] hover:bg-[#e6e6e6]",
-            )}
-          >
-            {sh.name}
-          </AppToggleButton>
-        ))}
-      </div>
+        value={String(sheetIndex)}
+        onValueChange={(k) => {
+          setSheetIndex(Number(k));
+          setSel({ r: 0, c: 0 });
+        }}
+        items={sheets.map((sh, i) => ({ value: String(i), label: sh.name }))}
+      />
     </div>
   );
 }

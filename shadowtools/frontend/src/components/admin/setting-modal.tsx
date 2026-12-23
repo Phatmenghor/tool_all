@@ -28,6 +28,7 @@ export function SettingModal({ open, setting, onClose, onSave }: Props) {
 
   useEffect(() => {
     if (!open) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setKey(setting?.key ?? "");
     setValue(setting?.value ?? "");
     setDescription(setting?.description ?? "");

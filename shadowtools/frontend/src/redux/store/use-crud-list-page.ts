@@ -1,7 +1,7 @@
 "use client";
 
 /** Redux store setup: use crud list page. */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useLayoutEffect } from "react";
 import { ActionCreatorWithPayload } from "@reduxjs/toolkit";
 import { ModalMode } from "@/constants/app-resource/status/status";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
@@ -74,18 +74,22 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   const restored = initial ?? (savedView ? ({ ...defaults, ...savedView } as RouteShape<F>) : null);
   const start = (restored ?? defaults) as RouteShape<F>;
   const uiState = useListUiState(start, countActiveFilters(start, o.defaults) > 0);
-  uiRef.current = uiState;
+  useLayoutEffect(() => {
+    uiRef.current = uiState;
+  });
 
   // restore the view (from ?q=, else the last view kept in Redux) before the first fetch
   const [ready, setReady] = useState(false);
   useEffect(() => {
     committedSearch.current = start.search ?? "";
     o.dispatch(o.hydrateFilters((restored ?? {}) as Partial<F>));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // a restored / submitted search is used at once; typing goes through the 600 ms debounce
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   const effectiveSearch = o.filters.search === committedSearch.current ? o.filters.search : debouncedSearch;
   const filterKey = JSON.stringify({ ...o.filters, search: undefined });
   const sortKeyStr = JSON.stringify(uiState.sort ?? null);

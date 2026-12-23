@@ -36,6 +36,7 @@ function usePreviewTarget(items: PreviewItem[]) {
   const cur = items[Math.min(idx, Math.max(0, items.length - 1))];
   const pageCount = cur?.pageCount ?? 1;
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setPage((p) => Math.min(Math.max(1, p), pageCount));
   }, [pageCount]);
   const swap = (

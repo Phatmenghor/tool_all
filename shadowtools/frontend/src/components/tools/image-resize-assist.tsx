@@ -21,6 +21,7 @@ function useStrictObjectUrl(file: File | undefined) {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!file) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setUrl(null);
       return;
     }
@@ -54,6 +55,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
   } | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setNat(null);
   }, [file]);
 
@@ -93,6 +95,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
     } catch {
       // ignore in environments without pointer capture
     }
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     dragRef.current = { dir, sx: e.clientX, sy: e.clientY, startW: targetW, startH: targetH };
     setDragging(true);
   };

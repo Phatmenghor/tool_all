@@ -118,6 +118,7 @@ export function AppCombobox({
         <button
           id={id}
           type="button"
+          // eslint-disable-next-line jsx-a11y/role-has-required-aria-props -- Radix PopoverTrigger adds aria-controls at runtime
           role="combobox"
           aria-expanded={isOpen}
           aria-label={ariaLabel}

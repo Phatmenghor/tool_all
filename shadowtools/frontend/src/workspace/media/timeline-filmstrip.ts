@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 export function useFilmstrip(url: string | null, duration: number, count: number, enabled: boolean): string[] {
   const [frames, setFrames] = useState<string[]>([]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setFrames([]);
     if (!enabled || !url || !duration || typeof document === "undefined") return;
     let alive = true;

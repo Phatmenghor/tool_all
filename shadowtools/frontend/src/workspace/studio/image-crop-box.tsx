@@ -32,6 +32,7 @@ export function ImageCropBox({ rect, image, aspect, scale, onChange, label }: Pr
   const begin = (handle: CropHandle) => (e: React.PointerEvent) => {
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = { handle, x: e.clientX, y: e.clientY, start: rect };
   };
   const move = (e: React.PointerEvent) => {

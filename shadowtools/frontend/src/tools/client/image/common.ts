@@ -1,3 +1,4 @@
+import type { ToolParams } from "../shared/params";
 /* Shared decode/encode & pixel operations for image-tools (port of image_common.py). */
 import { applyPalette, GIFEncoder, quantize } from "gifenc";
 import { readExif } from "../shared/exif";
@@ -13,10 +14,7 @@ import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { extOf, needInputs, type UploadedFile } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 
-export type ImgHandler = (
-  p: Record<string, any>,
-  files: File[],
-) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
+export type ImgHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
 let activeProgress: ((pct: number, detail?: string) => void) | undefined;
 

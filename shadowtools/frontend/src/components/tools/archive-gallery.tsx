@@ -88,6 +88,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
 
   useEffect(() => {
     if (!blob) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setState(null);
       return;
     }

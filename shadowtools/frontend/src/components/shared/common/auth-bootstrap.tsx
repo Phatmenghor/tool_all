@@ -43,6 +43,7 @@ export function AuthBootstrap() {
           dispatch(logout());
           const path = window.location.pathname;
           if (path.startsWith("/admin") || path.startsWith("/account")) {
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- full reload resets the signed-out client state
             window.location.href = `/login?next=${encodeURIComponent(path + window.location.search)}`;
           }
         }

@@ -21,6 +21,7 @@ export function usePdfPagePreview(pdf: File | null, pageNo: number): { page: Pag
   const [error, setError] = useState(false);
   useEffect(() => {
     if (!pdf) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setPage(null);
       return;
     }

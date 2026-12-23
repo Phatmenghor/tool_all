@@ -1,7 +1,7 @@
 "use client";
 
 /** Theme toggle component (site area). */
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Check, Monitor, Moon, Sun } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import {
@@ -22,11 +22,12 @@ const OPTIONS: { value: ThemeMode; labelKey: string; icon: typeof Sun }[] = [
 export function ThemeToggle() {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const { t } = useI18n();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  // false while server-rendering / hydrating, true afterwards (avoids a theme icon mismatch)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const ActiveIcon = !mounted ? Sun : resolvedTheme === "dark" ? Moon : Sun;
 

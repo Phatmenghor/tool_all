@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react";
 import { cn } from "@/lib/utils";
 import { clampZoom, fitScale, pinchView, zoomAt, type Size, type View } from "./image-view-math";
+import { useLatest } from "@/hooks/use-latest";
 
 export interface StageApi {
   fit: () => void;
@@ -49,6 +50,7 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
   }, []);
 
   // A different image or size starts at Fit.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
   useEffect(() => setFitted(true), [resetKey, width, height]);
 
   const fit = fitScale(box, { w: width, h: height });
@@ -64,8 +66,8 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
     setView(v);
   }, []);
 
-  const current = useRef(shown);
-  current.current = shown;
+  const current = useLatest(shown);
+  const fittedRef = useLatest(fitted);
 
   useImperativeHandle(
     apiRef,
@@ -74,7 +76,7 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
       actual: () => commit({ scale: 1, x: 0, y: 0 }),
       zoomBy: (f: number) => commit(zoomAt(current.current, current.current.scale * f, 0, 0)),
     }),
-    [commit],
+    [commit, current],
   );
 
   // The wheel needs a non-passive listener to stop the page scrolling while zooming.
@@ -96,9 +98,7 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [commit]);
-  const fittedRef = useRef(fitted);
-  fittedRef.current = fitted;
+  }, [commit, current, fittedRef]);
 
   const onPointerDown = (e: React.PointerEvent) => {
     if ((e.target as HTMLElement).closest("[data-stage-nopan]")) return;

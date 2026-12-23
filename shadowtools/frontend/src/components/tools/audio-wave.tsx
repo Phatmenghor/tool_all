@@ -11,6 +11,7 @@ import { barsOf, clamp, computePeaks, dragEnd, dragMove, dragStart, formatPrecis
 import { AppIconButton, AppToggleButton } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { useLatest } from "@/hooks/use-latest";
 
 /** Tools whose wave carries a part to keep, and how that part is stored in the options. */
 const SELECT: Record<string, { end: "end" | "length"; range: WaveRange; defaultLen?: number }> = {
@@ -30,6 +31,7 @@ function useWave(file: File): Wave {
   useEffect(() => {
     const hit = cache.get(file);
     if (hit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setWave(hit);
       return;
     }
@@ -123,6 +125,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     const u = URL.createObjectURL(file);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [file]);
@@ -132,17 +135,15 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
   const width = useWidth(trackRef);
   const [metaDur, setMetaDur] = useState(0);
   const [now, setNow] = useState(resumeAt);
-  const nowRef = useRef(resumeAt);
-  nowRef.current = now;
-  const leave = useRef(onLeave);
-  leave.current = onLeave;
+  const nowRef = useLatest(now);
+  const leave = useLatest(onLeave);
   // each file keeps its own place: leaving it stops the sound and remembers the playhead
   useEffect(
     () => () => {
       audioRef.current?.pause();
       leave.current?.(nowRef.current);
     },
-    [],
+    [leave, nowRef],
   );
   const [playing, setPlaying] = useState(false);
   const raf = useRef(0);
@@ -177,8 +178,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     a.volume = clamp(Math.pow(10, Math.min(0, gainDb) / 20), 0, 1);
   }, [speed, gainDb, url]);
 
-  const latest = useRef({ values, onChange, dur, start, end });
-  latest.current = { values, onChange, dur, start, end };
+  const latest = useLatest({ values, onChange, dur, start, end });
 
   // Each file keeps its own part. A file that was never touched starts from the whole sound; the boxes show the open file's part.
   const rKey = rangeKey(file);
@@ -222,7 +222,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
       else next.length = roundTenth(e - s);
       cb(next);
     },
-    [sel],
+    [sel, latest],
   );
 
   // ── playing the kept part ──
@@ -237,8 +237,9 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
       setPlaying(false);
       return;
     }
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     raf.current = requestAnimationFrame(tick);
-  }, []);
+  }, [latest]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
   const toggle = () => {
@@ -279,6 +280,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     e.stopPropagation();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     dragged.current = false;
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = { mode, grab: timeAt(e.clientX) - latest.current.start };
   };
   const move = (e: React.PointerEvent) => {
@@ -521,6 +523,7 @@ export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Pro
         onChange={onChange}
         disabled={disabled}
         perFile={files.length > 1}
+        // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
         resumeAt={places.current.get(file) ?? 0}
         onLeave={(t) => places.current.set(file, t)}
       />

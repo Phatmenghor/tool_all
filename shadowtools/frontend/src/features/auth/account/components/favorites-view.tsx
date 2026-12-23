@@ -7,7 +7,6 @@ import { AppButton, AppGridSkeleton, AppInput, AppLink, AppToggleButton, EmptySt
 import { ToolCard } from "@/components/site/tool-card";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { cn } from "@/lib/utils";
 import { useAppSelector } from "@/redux/store";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";

@@ -44,6 +44,7 @@ export function AppColorInput({
 
   // follow outside changes (picker, reset, preset) while the user is not typing
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (!focused) setDraft(current);
   }, [current, focused]);
 

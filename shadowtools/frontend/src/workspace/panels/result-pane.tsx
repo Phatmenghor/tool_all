@@ -3,7 +3,7 @@
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import { AppAlert, AppAlertTitle, AppDownloadMenu, AppToggleButton } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabs } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
@@ -183,28 +183,13 @@ export function ResultPane({
   ) : null;
 
   const tabs = views.length > 1 && (
-    <div
-      role="tablist"
+    <AppTabs
+      look="underline"
       aria-label={t("studio.views")}
-      className="flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2"
-    >
-      {views.map((v) => (
-        <AppToggleButton
-          key={v.id}
-          type="button"
-          role="tab"
-          active={view === v.id}
-          onClick={() => setView(v.id)}
-          data-testid={`view-tab-${v.id}`}
-          className={cn(
-            "h-8 border-b-2 px-3 text-xs font-medium outline-none transition-colors focus-visible:bg-muted motion-reduce:transition-none",
-            view === v.id ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground",
-          )}
-        >
-          {v.label}
-        </AppToggleButton>
-      ))}
-    </div>
+      value={view}
+      onValueChange={setView}
+      items={views.map((v) => ({ value: v.id, label: v.label, "data-testid": `view-tab-${v.id}` }))}
+    />
   );
 
   let body: React.ReactNode;

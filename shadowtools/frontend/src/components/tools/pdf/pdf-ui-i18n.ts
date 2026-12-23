@@ -17,13 +17,12 @@ export type PdfUiT = ((en: string, vars?: Record<string, string | number>) => st
 export function usePdfUi(): PdfUiT {
   const { locale, t } = useOptionalI18n();
   return useMemo(() => {
-    const tr = ((line: string, vars?: Record<string, string | number>) => {
+    const translate = ((line: string, vars?: Record<string, string | number>) => {
       const id = KEY_OF[line];
       if (id) return t(`pdfUi.${id}`, vars);
       const text = line.startsWith("verb:") ? line.slice(5) : line;
       return vars ? text.replace(/\{\{(\w+)\}\}/g, (_, k: string) => (k in vars ? String(vars[k]) : `{{${k}}}`)) : text;
     }) as PdfUiT;
-    tr.kh = locale === "kh";
-    return tr;
+    return Object.assign(translate, { kh: locale === "kh" });
   }, [locale, t]);
 }

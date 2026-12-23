@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 
 const Progress = React.forwardRef<
   React.ElementRef<typeof ProgressPrimitive.Root>,
-  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root>
->(({ className, value, ...props }, ref) => {
+  React.ComponentPropsWithoutRef<typeof ProgressPrimitive.Root> & { /** Extra classes for the filled bar. */ indicatorClassName?: string }
+>(({ className, value, indicatorClassName, ...props }, ref) => {
   const pct = Math.max(0, Math.min(100, value || 0));
   const active = pct > 0 && pct < 100;
   const done = pct >= 100;
@@ -25,6 +25,7 @@ const Progress = React.forwardRef<
           "relative h-full w-full flex-1 overflow-hidden transition-transform duration-200 ease-linear will-change-transform motion-reduce:transition-none",
           done ? "bg-emerald-500" : "bg-primary",
           active && "progress-sheen",
+          indicatorClassName,
         )}
         style={{ transform: `translateX(-${100 - pct}%)` }}
       />
