@@ -17,7 +17,7 @@ import { saveBlobAs } from "@/lib/download";
 import { BatchResults } from "./batch-results";
 import { PaneFrame } from "./pane-frame";
 import { ResultPane } from "./result-pane";
-import { AppButton, AppToggleButton } from "@/components/custom";
+import { AppToggleButton } from "@/components/custom";
 
 export type FileToolsMode =
   /** The zip you drop is the thing to look at (ZIP Inspector, Extract ZIP): the tree shows it before you run. */

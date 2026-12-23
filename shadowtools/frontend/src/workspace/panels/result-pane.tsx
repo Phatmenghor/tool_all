@@ -3,7 +3,7 @@
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import { AppAlert, AppAlertTitle, AppButton, AppDownloadMenu, AppToggleButton } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppDownloadMenu, AppToggleButton } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
