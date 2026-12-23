@@ -7,6 +7,7 @@ import { Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { clamp, firstPageOf, usePdfPagePreview } from "@/components/tools/pdf/image-placer";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface CropTrim { top: number; right: number; bottom: number; left: number }
 
@@ -24,6 +25,7 @@ const MIN_KEEP = 20;                       // the engine never keeps less than 2
 const mm = (pt: number) => Math.round(pt * 25.4 / 72);
 
 export function CropPlacer({ pdf, pages, trim, disabled, onChange }: Props) {
+  const tr = usePdfUi();
   const boxRef = useRef<HTMLDivElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
   const drag = useRef<{ side: Side; x: number; y: number; start: number } | null>(null);
@@ -39,8 +41,8 @@ export function CropPlacer({ pdf, pages, trim, disabled, onChange }: Props) {
     return () => ro.disconnect();
   }, [page]);
 
-  if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to see what will be kept.</p>;
-  if (error) return <p className="text-xs text-destructive">This page could not be shown. You can still use the fields.</p>;
+  if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to see what will be kept.")}</p>;
+  if (error) return <p className="text-xs text-destructive">{tr("This page could not be shown. You can still use the fields.")}</p>;
   if (!page) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Loading page {pageNo}…</p>;
 
   const W = page.widthPt;
@@ -79,7 +81,7 @@ export function CropPlacer({ pdf, pages, trim, disabled, onChange }: Props) {
 
   // kept rectangle in px
   const box = { top: trim.top * k, left: trim.left * k, width: keptW * k, height: keptH * k };
-  const label = { top: "Top", right: "Right", bottom: "Bottom", left: "Left" };
+  const label = { top: tr("Top"), right: tr("Right"), bottom: tr("Bottom"), left: tr("Left") };
 
   const handle = (side: Side) => {
     const horizontal = side === "top" || side === "bottom";
@@ -93,7 +95,7 @@ export function CropPlacer({ pdf, pages, trim, disabled, onChange }: Props) {
         key={side}
         role="slider"
         tabIndex={disabled ? -1 : 0}
-        aria-label={`${label[side]} trim: drag or use the arrow keys`}
+        aria-label={tr("{{label}} trim: drag or use the arrow keys", { label: label[side] })}
         aria-valuemin={0}
         aria-valuenow={trim[side]}
         aria-valuetext={`${label[side]} trim ${trim[side]} pt`}
@@ -117,7 +119,7 @@ export function CropPlacer({ pdf, pages, trim, disabled, onChange }: Props) {
         <div ref={boxRef} className="relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm"
           style={{ aspectRatio: `1 / ${page.ratio}` }} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.url} alt={`Page ${pageNo}`} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
+          <img src={page.url} alt={tr("Page {{n}}", { n: pageNo })} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
           {k > 0 && (
             <>
               {/* kept area: a huge shadow dims everything outside it */}

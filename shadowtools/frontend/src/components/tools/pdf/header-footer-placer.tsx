@@ -9,6 +9,7 @@ import { Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { clamp, firstPageOf, usePdfPagePreview } from "@/components/tools/pdf/image-placer";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface Margins { marginTop: number; marginBottom: number; marginLeft: number; marginRight: number }
 export interface HeaderFooterTexts {
@@ -43,6 +44,7 @@ type Side = keyof Margins;
 const stem = (name: string) => name.replace(/\.[^.]+$/, "");
 
 export function HeaderFooterPlacer({ pdf, pageCount, texts, fontSize, color, styles = {}, bold = false, pages, margins, disabled, onChange, idPrefix = "opt-" }: Props) {
+  const tr = usePdfUi();
   const boxRef = useRef<HTMLDivElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
   const drag = useRef<{ side: Side; startX: number; startY: number; start: number } | null>(null);
@@ -58,8 +60,8 @@ export function HeaderFooterPlacer({ pdf, pageCount, texts, fontSize, color, sty
     return () => ro.disconnect();
   }, [page]);
 
-  if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to preview the headers and footers here.</p>;
-  if (error) return <p className="text-xs text-destructive">This page could not be shown. You can still use the fields below.</p>;
+  if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to preview the headers and footers here.")}</p>;
+  if (error) return <p className="text-xs text-destructive">{tr("This page could not be shown. You can still use the fields below.")}</p>;
   if (!page) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Loading page {pageNo}…</p>;
 
   const widthPt = page.widthPt;
@@ -124,7 +126,7 @@ export function HeaderFooterPlacer({ pdf, pageCount, texts, fontSize, color, sty
         key={key}
         type="button"
         tabIndex={-1}
-        title="Edit this text"
+        title={tr("Edit this text")}
         onClick={() => document.getElementById(`${idPrefix}${key}`)?.focus()}
         className="absolute cursor-text whitespace-pre rounded-sm hover:bg-primary/10 hover:outline hover:outline-1 hover:outline-primary/50"
         style={{ top, ...pos }}
@@ -142,13 +144,13 @@ export function HeaderFooterPlacer({ pdf, pageCount, texts, fontSize, color, sty
       side === "marginBottom" ? { bottom: margins.marginBottom * k, left: 0, right: 0 } :
       side === "marginLeft" ? { left: innerLeft, top: 0, bottom: 0 } :
       { right: innerRight, top: 0, bottom: 0 };
-    const label = { marginTop: "Top", marginBottom: "Bottom", marginLeft: "Left", marginRight: "Right" }[side];
+    const label = tr({ marginTop: "Top", marginBottom: "Bottom", marginLeft: "Left", marginRight: "Right" }[side]);
     return (
       <div
         key={side}
         role="slider"
         tabIndex={disabled ? -1 : 0}
-        aria-label={`${label} margin: drag or use the arrow keys`}
+        aria-label={tr("{{label}} margin: drag or use the arrow keys", { label })}
         aria-valuemin={0}
         aria-valuemax={MAX_MARGIN}
         aria-valuenow={margins[side]}
@@ -178,7 +180,7 @@ export function HeaderFooterPlacer({ pdf, pageCount, texts, fontSize, color, sty
         <div ref={boxRef} className="relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm"
           style={{ aspectRatio: `1 / ${page.ratio}` }} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.url} alt={`Page ${pageNo}`} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
+          <img src={page.url} alt={tr("Page {{n}}", { n: pageNo })} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
           {k > 0 && (
             <>
               {slot("headerLeft", "header", "left")}

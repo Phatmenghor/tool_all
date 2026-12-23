@@ -7,6 +7,7 @@ import { AppInput } from "@/components/custom";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
+import { usePdfUi } from "./pdf-ui-i18n";
 
 interface SplitItem {
   id: string;
@@ -56,6 +57,7 @@ export function planSplit(values: Record<string, unknown>, total: number): strin
 }
 
 export function SplitPlanner({ values, setValues, pageCount, items = [], fileCount, disabled }: Props) {
+  const tr = usePdfUi();
   const [pdfIdx, setPdfIdx] = useState(0);
   const safeIdx = Math.min(pdfIdx, Math.max(0, items.length - 1));
   const activeItem = items[safeIdx];
@@ -73,41 +75,41 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
 
   return (
     <div className="space-y-4" data-testid="split-planner">
-      <div role="radiogroup" aria-label="Split mode" className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <div role="radiogroup" aria-label={tr("Split mode")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {MODES.map(({ id, label, hint, Icon }) => {
           const on = mode === id;
           return (
             <button key={id} type="button" role="radio" aria-checked={on} disabled={disabled} data-testid={`split-mode-${id}`} onClick={() => setValues({ mode: id })}
               className={cn("flex flex-col items-center gap-1 rounded-xl border p-3 text-center transition", on ? "border-primary bg-primary/10 ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50 hover:bg-muted/40")}>
               <Icon className={cn("h-5 w-5", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-              <span className={cn("text-sm font-medium", on && "text-primary")}>{label}</span>
-              <span className="text-[11px] text-muted-foreground">{hint}</span>
+              <span className={cn("text-sm font-medium", on && "text-primary")}>{tr(label)}</span>
+              <span className="text-[11px] text-muted-foreground">{tr(hint)}</span>
             </button>
           );
         })}
       </div>
 
       <div className="min-h-9">
-        {mode === "every-n" && num("every", "Pages per file", 1, 500, 2, "pages")}
-        {mode === "parts" && num("parts", "Split into", 2, 100, 2, "files")}
-        {mode === "size" && num("maxMb", "Max size", 0.1, 100, 2, "MB", 0.5)}
+        {mode === "every-n" && num("every", tr("Pages per file"), 1, 500, 2, tr("pages"))}
+        {mode === "parts" && num("parts", tr("Split into"), 2, 100, 2, tr("files"))}
+        {mode === "size" && num("maxMb", tr("Max size"), 0.1, 100, 2, "MB", 0.5)}
         {mode === "ranges" && (
           <div className="space-y-1.5">
-            <AppInput value={String(values.ranges ?? "")} disabled={disabled} placeholder="1-3; 4; 5-last" aria-label="Page ranges" data-testid="split-ranges" onChange={(e) => setValues({ ranges: e.target.value })} className="rounded-lg" />
-            <p className="text-[11px] text-muted-foreground">Each group between “;” becomes its own file. Use commas inside a group (1-2, 5) to join pages.</p>
+            <AppInput value={String(values.ranges ?? "")} disabled={disabled} placeholder="1-3; 4; 5-last" aria-label={tr("Page ranges")} data-testid="split-ranges" onChange={(e) => setValues({ ranges: e.target.value })} className="rounded-lg" />
+            <p className="text-[11px] text-muted-foreground">{tr("Each group between “;” becomes its own file. Use commas inside a group (1-2, 5) to join pages.")}</p>
           </div>
         )}
-        {mode === "every-page" && <p className="text-sm text-muted-foreground">Every page is saved as its own PDF.</p>}
+        {mode === "every-page" && <p className="text-sm text-muted-foreground">{tr("Every page is saved as its own PDF.")}</p>}
       </div>
 
       <div className="rounded-xl border border-border/60 bg-muted/30 p-3 text-sm" data-testid="split-summary" aria-live="polite">
         {!total ? (
-          <span className="text-muted-foreground">Add a PDF to see what it will make.</span>
+          <span className="text-muted-foreground">{tr("Add a PDF to see what it will make.")}</span>
         ) : (
           <div className="space-y-2">
             <PdfFileSwitcher
-              label="Preview PDF:"
-              ariaLabel="Select PDF to preview split"
+              label={tr("Preview PDF:")}
+              ariaLabel={tr("Select PDF to preview split")}
               testId="split-planner-pdf-select"
               showCount={false}
               className="border-0 bg-transparent p-0"
@@ -116,15 +118,15 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               onIndexChange={setPdfIdx}
             />
             {plan === null ? (
-              <span>Splits into files of up to <b>{String(values.maxMb ?? 2)} MB</b>, keeping whole pages together.</span>
+              <span>{tr("Splits into files of up to {{mb}} MB, keeping whole pages together.", { mb: String(values.maxMb ?? 2) })}</span>
             ) : plan.length === 0 ? (
-              <span className="text-muted-foreground">Type the pages for each file to see the result.</span>
+              <span className="text-muted-foreground">{tr("Type the pages for each file to see the result.")}</span>
             ) : (
               <>
-                <p><b>{plan.length}</b> file{plan.length === 1 ? "" : "s"} from {total} pages{fileCount > 1 ? ` · Previewing ${activeItem?.name ?? "PDF"}; ${fileCount} PDFs total` : ""}</p>
+                <p><b>{tr(plan.length === 1 ? "{{count}} file from {{total}} pages" : "{{count}} files from {{total}} pages", { count: plan.length, total })}</b>{fileCount > 1 ? tr(" · Previewing {{name}}; {{count}} PDFs total", { name: activeItem?.name ?? "PDF", count: fileCount }) : ""}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {plan.slice(0, 24).map((g, i) => <span key={i} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs tabular-nums">{g}</span>)}
-                  {plan.length > 24 && <span className="text-xs text-muted-foreground">+{plan.length - 24} more</span>}
+                  {plan.length > 24 && <span className="text-xs text-muted-foreground">{tr("+{{n}} more", { n: plan.length - 24 })}</span>}
                 </div>
               </>
             )}

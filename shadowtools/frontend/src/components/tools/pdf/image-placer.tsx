@@ -7,6 +7,7 @@ import { Loader2, Move } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { renderPdfPagesToImages, roundImageCorners } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface Placement { xPercent: number; yPercent: number; widthPercent: number }
 
@@ -64,6 +65,7 @@ export function usePdfPagePreview(pdf: File | null, pageNo: number): { page: Pag
 }
 
 export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPercent = 0, disabled, autoPlace = false, onChange }: Props) {
+  const tr = usePdfUi();
   const boxRef = useRef<HTMLDivElement>(null);
   const [img, setImg] = useState<{ url: string; ratio: number } | null>(null);
   const drag = useRef<{ mode: "move" | "resize"; startX: number; startY: number; start: Placement } | null>(null);
@@ -102,8 +104,8 @@ export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPerce
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlace, img, page]);
 
-  if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to place the image on its page.</p>;
-  if (pageError) return <p className="text-xs text-destructive">This page could not be shown. You can still use the number fields below.</p>;
+  if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to place the image on its page.")}</p>;
+  if (pageError) return <p className="text-xs text-destructive">{tr("This page could not be shown. You can still use the number fields below.")}</p>;
   if (!page) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Loading page {pageNo}…</p>;
 
   // image height as % of the page height
@@ -143,12 +145,12 @@ export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPerce
 
   return (
     <div className="space-y-2.5" data-testid="image-placer">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick positions">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Quick positions")}>
         {PRESETS.map((p) => (
-          <button key={p.label} type="button" disabled={disabled || !img}
+          <button key={tr(p.label)} type="button" disabled={disabled || !img}
             className="rounded-full border border-border/70 bg-background px-2.5 py-1 text-xs font-medium transition hover:border-primary/60 hover:text-primary disabled:opacity-50"
             onClick={() => onChange(fit({ ...placement, xPercent: p.x(placement.widthPercent), yPercent: p.y(heightPct) }))}>
-            {p.label}
+            {tr(p.label)}
           </button>
         ))}
       </div>
@@ -156,12 +158,12 @@ export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPerce
         <div ref={boxRef} className="relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm"
           style={{ aspectRatio: `1 / ${page.ratio}` }} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.url} alt={`Page ${pageNo}`} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
+          <img src={page.url} alt={tr("Page {{n}}", { n: pageNo })} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
           {img ? (
             <div
               role="slider"
               tabIndex={disabled ? -1 : 0}
-              aria-label="Image position: drag to move, arrow keys to nudge"
+              aria-label={tr("Image position: drag to move, arrow keys to nudge")}
               aria-valuetext={`${placement.xPercent}% from left, ${placement.yPercent}% from top, ${placement.widthPercent}% wide`}
               className={cn("absolute cursor-move touch-none outline-2 outline-offset-1 outline-primary ring-2 ring-primary/70 focus-visible:outline", disabled && "cursor-not-allowed")}
               style={{ left: `${placement.xPercent}%`, top: `${placement.yPercent}%`, width: `${placement.widthPercent}%`, height: `${heightPct}%` }}
@@ -180,7 +182,7 @@ export function ImagePlacer({ pdf, image, pages, placement, opacity, radiusPerce
               />
             </div>
           ) : (
-            <p className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">Choose the image above to place it here.</p>
+            <p className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">{tr("Choose the image above to place it here.")}</p>
           )}
         </div>
       </div>

@@ -7,6 +7,7 @@ import { AppButton, AppInput } from "@/components/custom";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface PagePickerFileItem {
   id: string;
@@ -61,6 +62,7 @@ export function PagePicker({
   disabled,
   autoSelectAll,
 }: PagePickerProps) {
+  const tr = usePdfUi();
   const pdfItems = useMemo<PagePickerFileItem[]>(() => {
     if (items && items.length > 0) return items;
     if (file) return [{ id: "0", name: file.name, file, pageCount }];
@@ -108,7 +110,7 @@ export function PagePicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, autoSelectAll, activeFile, activePageCount]);
 
-  if (!activeFile) return <p className="text-xs text-muted-foreground">Add a PDF above to pick its pages here.</p>;
+  if (!activeFile) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to pick its pages here.")}</p>;
 
   const all = Array.from({ length: activePageCount }, (_, i) => i + 1);
   const setSel = (p: number[]) => onChange(pagesToSpec(p));
@@ -119,9 +121,9 @@ export function PagePicker({
     setSel([...s]);
   };
   const tool = (label: string, icon: React.ReactNode, fn: () => void) => (
-    <AppButton key={label} type="button" size="sm" variant="ghost" disabled={disabled} aria-label={label} title={label} onClick={fn} className="gap-1.5">
+    <AppButton key={label} type="button" size="sm" variant="ghost" disabled={disabled} aria-label={tr(label)} title={tr(label)} onClick={fn} className="gap-1.5">
       {icon}
-      <span className="hidden sm:inline">{label}</span>
+      <span className="hidden sm:inline">{tr(label)}</span>
     </AppButton>
   );
   const move = (from: number, to: number) => {
@@ -144,9 +146,9 @@ export function PagePicker({
   const listSource = mode === "select" ? all : order;
   const summary = mode === "select"
     ? selected.size === 0
-      ? blankMeansAll ? `No page picked, so every page will be ${verb}d.` : `Tap the pages you want to ${verb}.`
-      : `${selected.size} of ${activePageCount} page${activePageCount === 1 ? "" : "s"} to ${verb}`
-    : "Drag a page to a new spot.";
+      ? blankMeansAll ? (tr.kh ? tr("No page picked, so every page will be {{verb}}d.", { verb: tr(`verb:${verb}`) }) : `No page picked, so every page will be ${verb}d.`) : tr("Tap the pages you want to {{verb}}.", { verb: tr(`verb:${verb}`) })
+      : tr.kh ? tr("{{n}} of {{total}} pages to {{verb}}", { n: selected.size, total: activePageCount, verb: tr(`verb:${verb}`) }) : `${selected.size} of ${activePageCount} page${activePageCount === 1 ? "" : "s"} to ${verb}`
+    : tr("Drag a page to a new spot.");
 
   return (
     <div className="space-y-3" data-testid="page-picker">
@@ -185,7 +187,7 @@ export function PagePicker({
         />
       </div>
 
-      <div role={mode === "select" ? "group" : "list"} aria-label="Pages" className="flex flex-wrap gap-2">
+      <div role={mode === "select" ? "group" : "list"} aria-label={tr("Pages")} className="flex flex-wrap gap-2">
         {listSource.slice(0, limit).map((n, idx) => {
           const on = selected.has(n);
           return mode === "select" ? (
@@ -194,7 +196,7 @@ export function PagePicker({
               type="button"
               disabled={disabled}
               aria-pressed={on}
-              aria-label={`Page ${n}`}
+              aria-label={tr("Page {{n}}", { n })}
               data-testid={`pick-page-${n}`}
               onClick={() => toggle(n)}
               className={cn(

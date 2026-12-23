@@ -8,6 +8,7 @@ import { Loader2, Move } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { clamp, firstPageOf, usePdfPagePreview } from "@/components/tools/pdf/image-placer";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 export interface TextPlacement { xPercent: number; yPercent: number; fontSize: number }
 
@@ -41,6 +42,7 @@ const TEXT_PRESETS: Preset[] = [
 ];
 
 export function TextPlacer({ pdf, text, color, pages, placement, disabled, autoPlace = false, onChange }: Props) {
+  const tr = usePdfUi();
   const boxRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
   const [boxWidth, setBoxWidth] = useState(0);
@@ -48,7 +50,7 @@ export function TextPlacer({ pdf, text, color, pages, placement, disabled, autoP
   const drag = useRef<{ mode: "move" | "resize"; startX: number; startY: number; start: TextPlacement } | null>(null);
   const pageNo = firstPageOf(pages);
   const { page, error } = usePdfPagePreview(pdf, pageNo);
-  const shown = (text || "").trim() ? text : "Your text";
+  const shown = (text || "").trim() ? text : tr("Your text");
 
   // follow the preview's on-screen width: font px = pt * (screen px per PDF point)
   useEffect(() => {
@@ -82,8 +84,8 @@ export function TextPlacer({ pdf, text, color, pages, placement, disabled, autoP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [autoPlace, page, textSize.w, textSize.h]);
 
-  if (!pdf) return <p className="text-xs text-muted-foreground">Add a PDF above to place the text on its page.</p>;
-  if (error) return <p className="text-xs text-destructive">This page could not be shown. You can still use the number fields below.</p>;
+  if (!pdf) return <p className="text-xs text-muted-foreground">{tr("Add a PDF above to place the text on its page.")}</p>;
+  if (error) return <p className="text-xs text-destructive">{tr("This page could not be shown. You can still use the number fields below.")}</p>;
   if (!page) return <p className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Loading page {pageNo}…</p>;
 
   const fit = (p: TextPlacement): TextPlacement => {
@@ -137,12 +139,12 @@ export function TextPlacer({ pdf, text, color, pages, placement, disabled, autoP
 
   return (
     <div className="space-y-2.5" data-testid="text-placer">
-      <div className="flex flex-wrap gap-1.5" role="group" aria-label="Quick positions">
+      <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Quick positions")}>
         {TEXT_PRESETS.map((p) => (
-          <button key={p.label} type="button" disabled={disabled}
+          <button key={tr(p.label)} type="button" disabled={disabled}
             className="rounded-full border border-border/70 bg-background px-2.5 py-1 text-xs font-medium transition hover:border-primary/60 hover:text-primary disabled:opacity-50"
             onClick={() => onChange(fit({ ...placement, xPercent: p.x(textSize.w), yPercent: p.y(textSize.h) }))}>
-            {p.label}
+            {tr(p.label)}
           </button>
         ))}
       </div>
@@ -150,12 +152,12 @@ export function TextPlacer({ pdf, text, color, pages, placement, disabled, autoP
         <div ref={boxRef} className="relative w-full select-none overflow-hidden rounded-lg border border-border bg-white shadow-sm"
           style={{ aspectRatio: `1 / ${page.ratio}` }} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={page.url} alt={`Page ${pageNo}`} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
+          <img src={page.url} alt={tr("Page {{n}}", { n: pageNo })} className="pointer-events-none absolute inset-0 h-full w-full" draggable={false} />
           {fontPx > 0 && (
             <div
               role="slider"
               tabIndex={disabled ? -1 : 0}
-              aria-label="Text position: drag to move, arrow keys to nudge, + and - change the size"
+              aria-label={tr("Text position: drag to move, arrow keys to nudge, + and - change the size")}
               aria-valuetext={`${placement.xPercent}% from left, ${placement.yPercent}% from top, ${placement.fontSize} pt`}
               className={cn("absolute cursor-move touch-none rounded-sm ring-2 ring-primary/70 ring-offset-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary", disabled && "cursor-not-allowed")}
               style={{ left: `${placement.xPercent}%`, top: `${placement.yPercent}%` }}

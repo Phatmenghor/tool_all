@@ -4,6 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { useState } from "react";
 import { AppButton, AppInput } from "@/components/custom";
 import { FieldShell } from "@/components/admin/entity-fields";
+import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 interface Props {
   /** Offset from the standard place, in % of the page (x to the right, y down). Follows dragging on the preview. */
@@ -30,12 +31,13 @@ function OffsetBox({ id, label, placeholder, value, disabled, onValue }: { id: s
 
 /** Two number boxes that mirror where the stamp sits on the preview: drag the stamp and they update, type here and it moves. */
 export function PositionFields({ x, y, disabled, onChange }: Props) {
+  const tr = usePdfUi();
   return (
-    <FieldShell id="opt-position-x" label="Position (% of page)">
+    <FieldShell id="opt-position-x" label={tr("Position (% of page)")}>
       <div className="flex items-center gap-2" data-testid="position-fields">
-        <OffsetBox id="opt-position-x" label="Across (%)" placeholder="Across" value={x} disabled={disabled} onValue={(n) => onChange({ x: n, y })} />
-        <OffsetBox id="opt-position-y" label="Down (%)" placeholder="Down" value={y} disabled={disabled} onValue={(n) => onChange({ x, y: n })} />
-        <AppButton type="button" variant="outline" size="icon" aria-label="Reset position" title="Reset position" disabled={disabled || (x === 0 && y === 0)} className="size-10 shrink-0" onClick={() => onChange({ x: 0, y: 0 })}>
+        <OffsetBox id="opt-position-x" label={tr("Across (%)")} placeholder={tr("Across")} value={x} disabled={disabled} onValue={(n) => onChange({ x: n, y })} />
+        <OffsetBox id="opt-position-y" label={tr("Down (%)")} placeholder={tr("Down")} value={y} disabled={disabled} onValue={(n) => onChange({ x, y: n })} />
+        <AppButton type="button" variant="outline" size="icon" aria-label={tr("Reset position")} title={tr("Reset position")} disabled={disabled || (x === 0 && y === 0)} className="size-10 shrink-0" onClick={() => onChange({ x: 0, y: 0 })}>
           <RotateCcw className="size-4" aria-hidden />
         </AppButton>
       </div>

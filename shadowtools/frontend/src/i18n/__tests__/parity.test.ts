@@ -3,6 +3,7 @@ import en from "../messages/en.json";
 import kh from "../messages/kh.json";
 import { allKeys } from "@/workspace/screens/calc-units-color-qr/messages";
 import { TDS_TEXT } from "@/workspace/screens/text-data-security/i18n";
+import { PDF_UI_KH } from "@/components/tools/pdf/pdf-ui-i18n";
 import { MEDIA_STRINGS } from "@/workspace/media/media-i18n";
 
 type Tree = { [k: string]: string | Tree };
@@ -50,5 +51,10 @@ describe("family message bundles", () => {
 
   it("media studio: same keys", () => {
     expect(Object.keys(MEDIA_STRINGS.kh).sort()).toEqual(Object.keys(MEDIA_STRINGS.en).sort());
+  });
+
+  it("PDF page tools: Khmer lines keep the English {{placeholders}}", () => {
+    const bad = Object.entries(PDF_UI_KH).filter(([en, kh]) => vars(en).join() !== vars(kh).join() && !en.startsWith("verb:"));
+    expect(bad.map(([en]) => en)).toEqual([]);
   });
 });
