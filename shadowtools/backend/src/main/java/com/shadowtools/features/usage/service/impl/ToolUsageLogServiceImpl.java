@@ -187,7 +187,7 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
 
         out.write(BOM);
         out.write(
-                "id,occurredAt,toolSlug,toolName,catalog,actor,userEmail,userName,guestKey,"
+                "id,occurredAt,toolSlug,toolName,category,actor,userEmail,userName,guestKey,"
                         + "source,test,openId\r\n");
 
         // Chunk by chunk, so a large export never sits in memory.
@@ -206,7 +206,7 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
                                 cell(r.getOccurredAt()),
                                 cell(r.getToolSlug()),
                                 cell(r.getToolName()),
-                                cell(r.getCatalogSlug()),
+                                cell(r.getCategorySlug()),
                                 cell(r.isGuest() ? "GUEST" : "REGISTERED"),
                                 cell(r.getUserEmail()),
                                 cell(r.getUserName()),

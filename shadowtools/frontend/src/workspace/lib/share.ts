@@ -1,5 +1,5 @@
 /* Share links: a small, safe snapshot of a tool's options and text inputs in the URL hash-free query (?s=). Never files, never secrets. */
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import type { OptionValues } from "@/components/tools/options-form";
 import { isSensitiveField } from "./sensitive";
 
@@ -7,7 +7,7 @@ import { isSensitiveField } from "./sensitive";
 export const SHARE_MAX_CHARS = 3000;
 export const SHARE_PARAM = "s";
 
-export interface SharePayload {
+interface SharePayload {
   /** Option values that differ from the default (never textarea or secret fields). */
   o?: Record<string, string | number | boolean>;
   /** Text inputs, keyed by input id ("text" or "field:<name>"). */
@@ -93,13 +93,4 @@ export function decodeShare(
     }
   }
   return out;
-}
-
-/** The full link for the current page. */
-export function shareUrl(param: string): string {
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = "";
-  if (param) url.searchParams.set(SHARE_PARAM, param);
-  return url.toString();
 }

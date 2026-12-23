@@ -1,4 +1,4 @@
-/* JSON Tools: converters between JSON and other formats (group B of the catalog). */
+/* JSON Tools: converters between JSON and other formats (group B of the category). */
 import JSON5 from "json5";
 import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { Opts } from "../shared/opts";

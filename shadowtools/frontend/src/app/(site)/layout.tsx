@@ -6,11 +6,11 @@ import { AdSlot } from "@/components/site/ad-slot";
 import { AnnouncementBanner } from "@/components/site/announcement-banner";
 import { ErrorState } from "@/components/site/error-state";
 import { getT } from "@/i18n/server";
-import { catalogServerService } from "@/features/catalogs/catalogs.service";
+import { categoryServerService } from "@/features/categories/categories.service";
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const { t, locale } = await getT();
-  const settings = await catalogServerService.getPublicSettings(30);
+  const settings = await categoryServerService.getPublicSettings(30);
   const maintenance = settings["site.maintenance"] === "true";
   const adsEnabled = settings["ads.enabled"] === "true";
   return (
@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         locale={locale}
         labels={{
           tools: t("nav.tools"),
-          catalogs: t("nav.catalogs"),
+          categories: t("nav.categories"),
           favorites: t("nav.favorites"),
           history: t("nav.history"),
           signIn: t("nav.signIn"),
@@ -49,7 +49,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           tagline: t("footer.tagline"),
           rights: t("footer.rights"),
           tools: t("nav.tools"),
-          catalogs: t("nav.catalogs"),
+          categories: t("nav.categories"),
           privacy: t("nav.privacy"),
           terms: t("nav.terms"),
         }}

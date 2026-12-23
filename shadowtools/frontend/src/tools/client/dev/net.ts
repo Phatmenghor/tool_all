@@ -124,7 +124,7 @@ export interface UnixTimestampResult {
   localDateTime?: string;
 }
 
-export function convertUnixTimestamp(
+function convertUnixTimestamp(
   rawInput: string,
   unitOpt: "auto" | "s" | "ms" | "us" | "ns" = "auto",
   timezoneOpt = "UTC",
@@ -241,11 +241,11 @@ function urlParser(o: Opts): TextOut {
   if (/[\x00-\x1f\x7f]/.test(raw)) throw E("INVALID_URL", runtimeT("engineErrors.dev.theUrlContainsControlCharacters"));
   const notes: string[] = [];
   let urlStr = raw;
-  if (!/^[A-Za-z][A-Za-z0-9+.\-]*:/.test(raw) || /^[A-Za-z0-9.\-]+:\d+(\/|$)/.test(raw)) {
+  if (!/^[A-Za-z][A-Za-z0-9+.-]*:/.test(raw) || /^[A-Za-z0-9.-]+:\d+(\/|$)/.test(raw)) {
     urlStr = raw.startsWith("//") ? `https:${raw}` : `https://${raw}`;
     notes.push("No scheme was found, so https:// was assumed.");
   }
-  const m = /^([A-Za-z][A-Za-z0-9+.\-]*):(?:\/\/([^/?#]*))?([^?#]*)(?:\?([^#]*))?(?:#(.*))?$/.exec(urlStr);
+  const m = /^([A-Za-z][A-Za-z0-9+.-]*):(?:\/\/([^/?#]*))?([^?#]*)(?:\?([^#]*))?(?:#(.*))?$/.exec(urlStr);
   if (!m) throw E("INVALID_URL", runtimeT("engineErrors.dev.thisIsNotAValidUrl"));
   const scheme = m[1].toLowerCase();
   const authority = m[2] ?? "";
@@ -351,12 +351,12 @@ function putKey(d: Record<string, unknown>, k: string, v: unknown, dup: string):
 }
 
 function setNested(root: Record<string, unknown>, key: string, value: unknown, dup: string): void {
-  const m = /^([^\[\]]+)((?:\[[^\[\]]*\])*)$/.exec(key);
+  const m = /^([^[\]]+)((?:\[[^[\]]*\])*)$/.exec(key);
   if (!m || !m[2]) {
     putKey(root, key, value, dup);
     return;
   }
-  const path = [m[1], ...Array.from(m[2].matchAll(/\[([^\[\]]*)\]/g), (x) => x[1])];
+  const path = [m[1], ...Array.from(m[2].matchAll(/\[([^[\]]*)\]/g), (x) => x[1])];
   if (path.length > 10) throw E("INPUT_TOO_LARGE", runtimeT("engineErrors.dev.aKeyIsNestedMoreThan"));
   let cur: unknown = root;
   for (let i = 0; i < path.length; i++) {

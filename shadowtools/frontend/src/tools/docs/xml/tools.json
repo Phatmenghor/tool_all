@@ -1,0 +1,1386 @@
+{
+  "xml-formatter": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Formatter",
+      "kh": "ឧបករណ៍រៀបចំទម្រង់ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 8
+      },
+      {
+        "name": "sortAttributes",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "preserveCdata",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "stripLayout",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "xml-beautifier": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Beautifier",
+      "kh": "ឧបករណ៍រៀបចំ XML ឱ្យងាយអាន"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 8
+      },
+      {
+        "name": "sortAttributes",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "preserveCdata",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "stripLayout",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "xml-minifier": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Minifier",
+      "kh": "ឧបករណ៍បង្រួម XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "stripLayout",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "xml-editor": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Editor",
+      "kh": "កម្មវិធីកែសម្រួល XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 8
+      },
+      {
+        "name": "sortAttributes",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "preserveCdata",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "stripLayout",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "xml-viewer": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Viewer",
+      "kh": "កម្មវិធីមើល XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-tree-viewer": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Tree Viewer",
+      "kh": "កម្មវិធីមើលមែកធាង XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-syntax-highlighter": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Syntax Highlighter",
+      "kh": "ឧបករណ៍រំលេចវាក្យសម្ពន្ធ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-comment-remover": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Comment Remover",
+      "kh": "ឧបករណ៍លុបមតិយោបល់ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-namespace-editor": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Namespace Editor",
+      "kh": "កម្មវិធីកែ namespace របស់ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "prefix",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-attribute-editor": {
+    "group": "formatting-and-editing",
+    "title": {
+      "en": "XML Attribute Editor",
+      "kh": "កម្មវិធីកែគុណលក្ខណៈ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "attribute",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xml-validator": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-syntax-checker": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Syntax Checker",
+      "kh": "ឧបករណ៍ពិនិត្យវាក្យសម្ពន្ធ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-namespace-validator": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Namespace Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ namespace របស់ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-structure-analyzer": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Structure Analyzer",
+      "kh": "ឧបករណ៍វិភាគរចនាសម្ព័ន្ធ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-statistics-analyzer": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Statistics Analyzer",
+      "kh": "ឧបករណ៍វិភាគស្ថិតិ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-encoding-checker": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Encoding Checker",
+      "kh": "ឧបករណ៍ពិនិត្យកូដអក្សរ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-duplicate-element-finder": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Duplicate Element Finder",
+      "kh": "ឧបករណ៍ស្វែងរកធាតុ XML ស្ទួន"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-json": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to JSON",
+      "kh": "បម្លែង XML ទៅ JSON"
+    },
+    "options": [
+      {
+        "name": "source"
+      },
+      {
+        "name": "attributes",
+        "default": true
+      },
+      {
+        "name": "autoTypes",
+        "default": true
+      },
+      {
+        "name": "indent",
+        "default": 2
+      }
+    ]
+  },
+  "json-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "JSON to XML",
+      "kh": "បម្លែង JSON ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "source"
+      },
+      {
+        "name": "root",
+        "default": "root"
+      },
+      {
+        "name": "indent",
+        "default": 2
+      },
+      {
+        "name": "declaration",
+        "default": true
+      }
+    ]
+  },
+  "xml-to-yaml": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to YAML",
+      "kh": "បម្លែង XML ទៅ YAML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "yaml-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "YAML to XML",
+      "kh": "បម្លែង YAML ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-csv": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to CSV",
+      "kh": "បម្លែង XML ទៅ CSV"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "protect",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "csv-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "CSV to XML",
+      "kh": "បម្លែង CSV ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "root",
+        "type": "text",
+        "default": "rows"
+      },
+      {
+        "name": "row",
+        "type": "text",
+        "default": "row"
+      }
+    ]
+  },
+  "xml-to-excel": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Excel",
+      "kh": "បម្លែង XML ទៅ Excel"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-html": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to HTML",
+      "kh": "បម្លែង XML ទៅ HTML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-toml": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to TOML",
+      "kh": "បម្លែង XML ទៅ TOML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "toml-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "TOML to XML",
+      "kh": "បម្លែង TOML ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-plain-text": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Plain Text",
+      "kh": "បម្លែង XML ទៅអត្ថបទធម្មតា"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-to-java": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Java",
+      "kh": "បង្កើតគំរូ Java ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-typescript": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to TypeScript",
+      "kh": "បង្កើតគំរូ TypeScript ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-python": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Python",
+      "kh": "បង្កើតគំរូ Python ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-c-sharp": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to C#",
+      "kh": "បង្កើតគំរូ C# ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-kotlin": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Kotlin",
+      "kh": "បង្កើតគំរូ Kotlin ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-go": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to Go",
+      "kh": "បង្កើតគំរូ Go ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xml-to-php": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to PHP",
+      "kh": "បង្កើតគំរូ PHP ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "XmlModel"
+      }
+    ]
+  },
+  "xpath-tester": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XPath Tester",
+      "kh": "ឧបករណ៍សាកល្បង XPath"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "expression",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xpath-generator": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XPath Generator",
+      "kh": "ឧបករណ៍បង្កើត XPath"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xpath-extractor": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XPath Extractor",
+      "kh": "ឧបករណ៍ស្រង់ទិន្នន័យដោយ XPath"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "expression",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-element-extractor": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Element Extractor",
+      "kh": "ឧបករណ៍ស្រង់ធាតុ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-attribute-extractor": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Attribute Extractor",
+      "kh": "ឧបករណ៍ស្រង់គុណលក្ខណៈ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "attribute",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-search-and-replace": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Search & Replace",
+      "kh": "ស្វែងរក និងជំនួសក្នុង XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "search",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xml-node-filter": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Node Filter",
+      "kh": "ឧបករណ៍ច្រោះ node XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-node-sorter": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Node Sorter",
+      "kh": "ឧបករណ៍តម្រៀប node XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "attribute",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xml-node-remover": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XML Node Remover",
+      "kh": "ឧបករណ៍លុប node XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-generator": {
+    "group": "generation",
+    "title": {
+      "en": "XML Generator",
+      "kh": "ឧបករណ៍បង្កើត XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "root",
+        "type": "text",
+        "default": "root"
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "default": "item"
+      }
+    ]
+  },
+  "xml-sitemap-generator": {
+    "group": "generation",
+    "title": {
+      "en": "XML Sitemap Generator",
+      "kh": "ឧបករណ៍បង្កើតប្លង់វេបសាយ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "rss-feed-generator": {
+    "group": "generation",
+    "title": {
+      "en": "RSS Feed Generator",
+      "kh": "ឧបករណ៍បង្កើតមតិព័ត៌មាន RSS"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "link",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "atom-feed-generator": {
+    "group": "generation",
+    "title": {
+      "en": "Atom Feed Generator",
+      "kh": "ឧបករណ៍បង្កើតមតិព័ត៌មាន Atom"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "link",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "author",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "updated",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "soap-request-generator": {
+    "group": "generation",
+    "title": {
+      "en": "SOAP Request Generator",
+      "kh": "ឧបករណ៍បង្កើតសំណើ SOAP"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "soapVersion",
+        "type": "text",
+        "default": "1.2"
+      }
+    ]
+  },
+  "soap-response-generator": {
+    "group": "generation",
+    "title": {
+      "en": "SOAP Response Generator",
+      "kh": "ឧបករណ៍បង្កើតចម្លើយ SOAP"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "soapVersion",
+        "type": "text",
+        "default": "1.2"
+      }
+    ]
+  },
+  "xml-diff-checker": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Diff Checker",
+      "kh": "ឧបករណ៍ពិនិត្យភាពខុសគ្នារវាងឯកសារ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-semantic-comparison": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Semantic Comparison",
+      "kh": "ឧបករណ៍ប្រៀបធៀបខ្លឹមសារ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-merge": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Merge",
+      "kh": "ផ្សំឯកសារ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-splitter": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Splitter",
+      "kh": "បំបែកឯកសារ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-flattener": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Flattener",
+      "kh": "បម្លែង XML ទៅបញ្ជីផ្លូវ"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-duplicate-remover": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Duplicate Remover",
+      "kh": "ឧបករណ៍លុបទិន្នន័យ XML ស្ទួន"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-canonicalization": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Canonicalization",
+      "kh": "បម្លែងទៅទម្រង់ Canonical XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "comments",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "xml-escape": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Escape",
+      "kh": "បម្លែងតួអក្សរពិសេស XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-unescape": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML Unescape",
+      "kh": "ស្ដារតួអក្សរពិសេស XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-cdata-generator": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML CDATA Generator",
+      "kh": "ឧបករណ៍បង្កើត CDATA ក្នុង XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-cdata-extractor": {
+    "group": "comparison-and-processing",
+    "title": {
+      "en": "XML CDATA Extractor",
+      "kh": "ឧបករណ៍ស្រង់ CDATA ពី XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-security-analyzer": {
+    "group": "security",
+    "title": {
+      "en": "XML Security Analyzer",
+      "kh": "ឧបករណ៍វិភាគសុវត្ថិភាព XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-xxe-risk-analyzer": {
+    "group": "security",
+    "title": {
+      "en": "XML XXE Risk Analyzer",
+      "kh": "ឧបករណ៍វិភាគហានិភ័យ XXE ក្នុង XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-encryption": {
+    "group": "security",
+    "title": {
+      "en": "XML Encryption",
+      "kh": "អ៊ិនគ្រីប XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "encryptionKey",
+        "type": "password",
+        "required": true
+      }
+    ]
+  },
+  "xml-decryption": {
+    "group": "security",
+    "title": {
+      "en": "XML Decryption",
+      "kh": "ឌិគ្រីប XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "encryptionKey",
+        "type": "password",
+        "required": true
+      }
+    ]
+  },
+  "xml-sensitive-data-masking": {
+    "group": "security",
+    "title": {
+      "en": "XML Sensitive Data Masking",
+      "kh": "បិទបាំងទិន្នន័យរសើបក្នុង XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "names",
+        "type": "text",
+        "default": "password,token,secret"
+      },
+      {
+        "name": "value",
+        "type": "text",
+        "default": "[redacted]"
+      }
+    ]
+  },
+  "soap-api-tester": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "SOAP API Tester",
+      "kh": "ឧបករណ៍សាកល្បង SOAP API"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "endpoint",
+        "type": "text",
+        "default": "https://example.com/soap"
+      },
+      {
+        "name": "response",
+        "type": "textarea"
+      }
+    ]
+  },
+  "soap-xml-formatter": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "SOAP XML Formatter",
+      "kh": "ឧបករណ៍រៀបចំទម្រង់ SOAP XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "soap-fault-analyzer": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "SOAP Fault Analyzer",
+      "kh": "ឧបករណ៍វិភាគកំហុស SOAP"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "wsdl-viewer": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "WSDL Viewer",
+      "kh": "កម្មវិធីមើល WSDL"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-rpc-request-generator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "XML-RPC Request Generator",
+      "kh": "ឧបករណ៍បង្កើតសំណើ XML-RPC"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "method",
+        "type": "text",
+        "required": true
+      }
+    ]
+  },
+  "xml-rpc-response-parser": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "XML-RPC Response Parser",
+      "kh": "ឧបករណ៍ញែកចម្លើយ XML-RPC"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "rss-feed-validator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "RSS Feed Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់មតិព័ត៌មាន RSS"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "atom-feed-validator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "Atom Feed Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់មតិព័ត៌មាន Atom"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-sitemap-validator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "XML Sitemap Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ប្លង់វេបសាយ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "svg-xml-validator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "SVG XML Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ SVG XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  }
+}

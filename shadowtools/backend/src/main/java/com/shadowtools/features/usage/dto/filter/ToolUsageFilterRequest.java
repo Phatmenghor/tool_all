@@ -23,7 +23,7 @@ public class ToolUsageFilterRequest extends BaseFilterRequest {
     @Size(max = 300, message = "Too many tools")
     private List<String> toolSlugs;
 
-    private String catalogSlug;
+    private String categorySlug;
 
     /** REGISTERED (signed-in users only), GUEST (guests only) or empty for both. */
     @Pattern(regexp = "^(?i)(REGISTERED|GUEST)?$", message = "Actor must be REGISTERED or GUEST")

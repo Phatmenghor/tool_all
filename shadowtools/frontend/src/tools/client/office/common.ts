@@ -12,9 +12,9 @@ export type OfficeHandler = (p: ToolParams, files: File[]) => FileOut | ReportDa
 export const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 export const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 export const PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
-export const ODT_MIME = "application/vnd.oasis.opendocument.text";
-export const ODS_MIME = "application/vnd.oasis.opendocument.spreadsheet";
-export const ODP_MIME = "application/vnd.oasis.opendocument.presentation";
+const ODT_MIME = "application/vnd.oasis.opendocument.text";
+const ODS_MIME = "application/vnd.oasis.opendocument.spreadsheet";
+const ODP_MIME = "application/vnd.oasis.opendocument.presentation";
 
 export const ODF_MIMES: Record<string, string> = { odt: ODT_MIME, ods: ODS_MIME, odp: ODP_MIME };
 
@@ -183,7 +183,7 @@ export class Budget {
   }
 }
 
-export function blockText(b: Block): string {
+function blockText(b: Block): string {
   if (b.type === "para") return b.runs.map((r) => (r.br ? "\n" : r.text)).join("");
   if (b.type === "table") return b.rows.map((r) => r.map((c) => c.map((x) => x.text).join("")).join(" ")).join(" ");
   return "";

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
-import en from "../messages/en.json";
-import kh from "../messages/kh.json";
+import { MESSAGES } from "../index";
+
+const en = MESSAGES.en;
+const kh = MESSAGES.kh;
 
 type Tree = { [k: string]: string | Tree };
 

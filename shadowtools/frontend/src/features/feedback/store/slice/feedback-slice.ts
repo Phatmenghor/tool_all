@@ -6,7 +6,7 @@ import { createSlice } from "@reduxjs/toolkit";
 import { FeedbackStats } from "../models/response/feedback-response";
 import { fetchFeedbackStatsService, fetchFeedbackUnreadService } from "../thunks/feedback-thunks";
 
-export interface FeedbackMetaState {
+interface FeedbackMetaState {
   unread: number;
   stats: FeedbackStats | null;
   isStatsLoading: boolean;

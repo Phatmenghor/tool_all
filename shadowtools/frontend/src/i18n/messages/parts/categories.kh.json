@@ -1,0 +1,38 @@
+{
+  "category": {
+    "tools": "ឧបករណ៍",
+    "browse": "រកមើលប្រភេទ",
+    "treeLabel": "ការរុករកប្រភេទ",
+    "breadcrumb": "ផ្លូវរុករក",
+    "subcategories": "ប្រភេទរង",
+    "noSubcategories": "មិនទាន់មានប្រភេទរងទេ",
+    "allSubcategories": "ប្រភេទរងទាំងអស់",
+    "groupIndex": "ក្រុមនៅលើទំព័រនេះ",
+    "otherTools": "ឧបករណ៍ផ្សេងៗ",
+    "countOf": "{{shown}} ក្នុងចំណោម {{total}}",
+    "backToTop": "ត្រឡប់ទៅលើ",
+    "popular": "ឧបករណ៍ពេញនិយម",
+    "featured": "ឧបករណ៍ពិសេស",
+    "related": "ប្រភេទពាក់ព័ន្ធ",
+    "searchIn": "ស្វែងរកក្នុង {{name}}",
+    "onlyFeatured": "ពិសេស",
+    "onlyPopular": "ពេញនិយម",
+    "clearFilters": "សម្អាតតម្រង",
+    "noMatch": "គ្មានឧបករណ៍ត្រូវនឹងការស្វែងរករបស់អ្នកទេ",
+    "noMatchHint": "សាកល្បងពាក្យខ្លីជាងនេះ ឬសម្អាតតម្រង។",
+    "loadFailed": "មិនអាចផ្ទុកទំព័រនេះបានទេ",
+    "indexSummary": "{{categories}} ប្រភេទ, {{tools}} ឧបករណ៍",
+    "allIn": "ទាំងអស់ក្នុង {{name}}",
+    "menuUnavailable": "ម៉ឺនុយប្រភេទមិនអាចប្រើបានឥឡូវនេះទេ។",
+    "kind": {
+      "label": "ប្រភេទឧបករណ៍",
+      "all": "គ្រប់ប្រភេទ",
+      "generator": "ឧបករណ៍បង្កើត",
+      "analyzer": "ឧបករណ៍វិភាគ",
+      "checker": "ឧបករណ៍ពិនិត្យ"
+    }
+  },
+  "home": {
+    "browseCategories": "រកមើលតាមប្រភេទ"
+  }
+}

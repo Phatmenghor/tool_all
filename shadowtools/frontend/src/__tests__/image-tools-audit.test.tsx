@@ -11,7 +11,7 @@ import { decodeImageEx } from "@/tools/client/image/common";
 import { exifOrientation, exifReport } from "@/tools/client/shared/exif";
 import { FileOut } from "@/tools/client/shared/report";
 import imageSpecs from "@/tools/client/specs/image-tools.json";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 
 async function fileBytes(out: FileOut): Promise<Uint8Array> {
   return new Uint8Array(await out.blob.arrayBuffer());

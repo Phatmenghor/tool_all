@@ -1,7 +1,7 @@
 /* What the media studio knows about each audio / video tool: what kind of media it takes, which part-to-keep boxes it has,
  * and which options can be heard or seen live in the player. Everything else comes from the tool's own option list. */
 
-export type MediaKind = "audio" | "video";
+type MediaKind = "audio" | "video";
 
 /** How the part to keep is stored in the options. */
 export interface TrimConfig {
@@ -14,7 +14,7 @@ export interface TrimConfig {
   fades?: boolean;
 }
 
-export type QuickControl = "speed" | "gain" | "rotate";
+type QuickControl = "speed" | "gain" | "rotate";
 
 export interface MediaConfig {
   kind: MediaKind;
@@ -47,8 +47,6 @@ export const MEDIA_CONFIG: Record<string, MediaConfig> = {
   "video-speed-changer": { kind: "video", quick: ["speed"], speedRange: [0.25, 4] },
   "video-rotate-flip-editor": { kind: "video", quick: ["rotate"] },
 };
-
-export const MEDIA_CATALOGS = ["audio-tools", "video-tools"] as const;
 
 /** Returns the media studio settings for a tool slug. */
 export const configFor = (slug: string): MediaConfig | undefined => MEDIA_CONFIG[slug];

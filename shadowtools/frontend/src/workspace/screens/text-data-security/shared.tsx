@@ -17,9 +17,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { cn } from "@/lib/utils";
-import type { ClientToolOutput } from "@/tools/types";
 import { HANDOFF_MAX_CHARS, stashHandoff } from "../../lib/send-to";
 import type { LayoutProps } from "../../lib/types";
 import { PaneButton } from "../../panels/pane-frame";
@@ -330,5 +329,3 @@ export function SendToMenu({ text, targets }: { text: string; targets: SendChoic
     </DropdownMenu>
   );
 }
-
-export type { ClientToolOutput };

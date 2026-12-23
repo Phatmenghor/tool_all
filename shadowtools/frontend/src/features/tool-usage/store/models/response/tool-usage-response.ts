@@ -1,5 +1,5 @@
 /** Response types for tool usage logs (admin CRUD, stats) and the public popular / trending lists. */
-export const USAGE_SOURCES = ["DIRECT", "CATALOG", "SEARCH", "SHARE", "RELATED", "MANUAL"] as const;
+export const USAGE_SOURCES = ["DIRECT", "CATEGORY", "SEARCH", "SHARE", "RELATED", "MANUAL"] as const;
 export type UsageSource = (typeof USAGE_SOURCES)[number];
 
 export interface ToolUsageLogResponse {
@@ -7,7 +7,7 @@ export interface ToolUsageLogResponse {
   toolId: string;
   toolSlug: string;
   toolName: string;
-  catalogSlug: string | null;
+  categorySlug: string | null;
   userId: string | null;
   userEmail: string | null;
   userName: string | null;
@@ -37,21 +37,21 @@ export interface PopularToolItem {
   rank: number;
   slug: string;
   name: string;
-  catalogSlug: string | null;
+  categorySlug: string | null;
   views: number;
   previousViews: number;
   growthPercent: number | null;
 }
 
-export interface UsageDailyPoint {
+interface UsageDailyPoint {
   date: string;
   registered: number;
   guest: number;
   total: number;
 }
 
-export interface UsageCatalogViews {
-  catalogSlug: string;
+interface UsageCategoryViews {
+  categorySlug: string;
   views: number;
 }
 
@@ -71,6 +71,6 @@ export interface ToolUsageStats {
   daily: UsageDailyPoint[];
   popular: PopularToolItem[];
   trending: PopularToolItem[];
-  catalogs: UsageCatalogViews[];
+  categories: UsageCategoryViews[];
   recent: ToolUsageLogResponse[];
 }

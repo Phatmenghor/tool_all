@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 export type MarginSide = "top" | "right" | "bottom" | "left";
-export type MarginValues = Record<MarginSide, number | "">;
+type MarginValues = Record<MarginSide, number | "">;
 
 export interface AppMarginInputProps {
   /** Ids are `${idPrefix}Top`, `${idPrefix}Right`, … (e.g. "opt-margin" → "opt-marginTop"). */

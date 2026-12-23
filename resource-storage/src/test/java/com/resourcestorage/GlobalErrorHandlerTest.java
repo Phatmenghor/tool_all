@@ -9,7 +9,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.resourcestorage.exception.ErrorPathController;
 import com.resourcestorage.exception.GlobalExceptionHandler;
-import com.resourcestorage.exception.GlobalExceptionHandler;
 import com.resourcestorage.exception.ApiException;
 import com.resourcestorage.exception.HttpErrorCode;
 

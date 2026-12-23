@@ -28,14 +28,14 @@ class AdminListingsApiTest extends AbstractApiTest {
     }
 
     @Test
-    void catalogsSearchIsAdminOnly() throws Exception {
+    void categoriesSearchIsAdminOnly() throws Exception {
         mvc.perform(
-                        admin(post("/api/v1/admin/catalogs/all"))
+                        admin(post("/api/v1/admin/categories/all"))
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{}"))
                 .andExpect(status().isOk());
         mvc.perform(
-                        bearer(post("/api/v1/admin/catalogs/all"), newUser().get("token"))
+                        bearer(post("/api/v1/admin/categories/all"), newUser().get("token"))
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{}"))
                 .andExpect(status().isForbidden());

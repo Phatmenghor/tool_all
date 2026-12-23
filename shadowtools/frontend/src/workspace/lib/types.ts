@@ -1,10 +1,10 @@
 /* Shared types for the tool workspace. */
 import type { ReactNode } from "react";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDetail } from "@/features/categories";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
 import type { OptionValues } from "@/components/tools/options-form";
 
-export type LayoutId = "editor-output" | "form-result" | "file-batch";
+type LayoutId = "editor-output" | "form-result" | "file-batch";
 
 /** What an input editor edits: the engine's main text, or one of the tool's textarea options. */
 export type InputSpec = { id: string; kind: "text" } | { id: string; kind: "field"; field: OptionField };
@@ -16,7 +16,7 @@ export interface FileRules {
   max: number;
 }
 
-/** Everything the workspace needs to know about a tool, worked out once from its catalog definition and engine. */
+/** Everything the workspace needs to know about a tool, worked out once from its category definition and engine. */
 export interface ToolShape {
   layout: LayoutId;
   inputs: InputSpec[];

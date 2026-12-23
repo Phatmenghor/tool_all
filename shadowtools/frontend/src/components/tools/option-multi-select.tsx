@@ -4,7 +4,7 @@
 import { AppMultiSelect } from "@/components/custom";
 import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import type { OptionValues } from "./options-form";
 
 interface Props {

@@ -3,16 +3,16 @@
 /* Shared loader + status row for the admin Preview and Full Edit tool pages. */
 import { useCallback, useEffect, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { AdminToolPreview } from "@/features/catalogs/catalogs.model";
-import { fetchToolPreview } from "@/features/catalogs/tooladmin/services/tool-studio.service";
+import type { AdminToolPreview } from "@/features/categories/categories.model";
+import { fetchToolPreview } from "@/features/categories/tooladmin/services/tool-studio.service";
 
 export type LoadState = { kind: "loading" } | { kind: "ok"; data: AdminToolPreview } | { kind: "notFound" } | { kind: "error" };
 
 /** Text-colour-only status styling (no coloured pill backgrounds), high contrast in light (-700) and dark (-400). */
-export const GOOD = "text-emerald-700 dark:text-emerald-400";
-export const WARN = "text-amber-700 dark:text-amber-400";
-export const BAD = "text-red-700 dark:text-red-400";
-export const statusTone = (s: string) => (["IMPLEMENTED", "TESTED", "READY"].includes(s) ? GOOD : s === "BLOCKED" ? BAD : WARN);
+const GOOD = "text-emerald-700 dark:text-emerald-400";
+const WARN = "text-amber-700 dark:text-amber-400";
+const BAD = "text-red-700 dark:text-red-400";
+const statusTone = (s: string) => (["IMPLEMENTED", "TESTED", "READY"].includes(s) ? GOOD : s === "BLOCKED" ? BAD : WARN);
 
 export function useAdminTool(slug: string) {
   const { locale } = useOptionalI18n();

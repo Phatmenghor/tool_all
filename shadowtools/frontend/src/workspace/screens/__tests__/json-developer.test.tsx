@@ -4,9 +4,9 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDetail } from "@/features/categories";
 import { loadClientTool } from "@/tools/registry";
-import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
+import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import workspaceReducer from "../../state/workspace-slice";
 import { ToolWorkspaceHost } from "../../host";
 import { inferShape } from "../../lib/infer";
@@ -24,21 +24,21 @@ interface SeedTool {
   engineCode?: string;
   definition: { files: ToolDetail["definition"]["files"]; options: OptionField[] };
 }
-const dir = join(__dirname, "../../../../../backend/seed-history/catalog");
+const dir = join(__dirname, "../../../../../backend/seed-history/category");
 const load = (file: string): SeedTool[] => JSON.parse(readFileSync(join(dir, `${file}.json`), "utf8"));
-const FAMILY: { catalog: "json-tools" | "developer-tools"; tools: SeedTool[] }[] = [
-  { catalog: "json-tools", tools: load("json-tools") },
-  { catalog: "developer-tools", tools: load("developer-tools").filter((t) => t.slug !== "free-api") },
+const FAMILY: { category: "json-tools" | "developer-tools"; tools: SeedTool[] }[] = [
+  { category: "json-tools", tools: load("json-tools") },
+  { category: "developer-tools", tools: load("developer-tools").filter((t) => t.slug !== "free-api") },
 ];
-const detailOf = (catalog: string, t: SeedTool) =>
+const detailOf = (category: string, t: SeedTool) =>
   ({
     tool: {
       id: t.slug,
       code: t.slug,
       name: t.name,
       slug: t.slug,
-      catalogSlug: catalog,
-      catalogName: catalog,
+      categorySlug: category,
+      categoryName: category,
       status: "READY",
       usable: true,
       engineCode: t.engineCode || t.slug,
@@ -50,12 +50,12 @@ const detailOf = (catalog: string, t: SeedTool) =>
     related: [],
   }) as unknown as ToolDetail;
 
-const all = FAMILY.flatMap((f) => f.tools.map((t) => ({ catalog: f.catalog, t })));
+const all = FAMILY.flatMap((f) => f.tools.map((t) => ({ category: f.category, t })));
 
 describe("json and developer families", () => {
-  it("cover every browser slug of both catalogs (free-api keeps its own page)", () => {
+  it("cover every browser slug of both categories (free-api keeps its own page)", () => {
     const seeded = all.map((x) => x.t.slug).sort();
-    const wanted = [...CLIENT_CATALOG_SLUGS["json-tools"], ...CLIENT_CATALOG_SLUGS["developer-tools"]].sort();
+    const wanted = [...CLIENT_CATEGORY_SLUGS["json-tools"], ...CLIENT_CATEGORY_SLUGS["developer-tools"]].sort();
     expect(seeded).toEqual(wanted);
     expect(all.length).toBe(167);
   });
@@ -66,21 +66,21 @@ describe("json and developer families", () => {
     expect(JSON_DEVELOPER_SLUGS.length).toBe(new Set(JSON_DEVELOPER_SLUGS).size);
   });
 
-  describe.each(all.map((x) => [x.t.slug, x] as const))("%s", (_slug, { catalog, t }) => {
+  describe.each(all.map((x) => [x.t.slug, x] as const))("%s", (_slug, { category, t }) => {
     const names = new Set(t.definition.options.map((f) => f.name));
     const textareas = new Set(t.definition.options.filter((f) => f.type === "textarea").map((f) => f.name));
 
     it("resolves a screen and infers a layout", async () => {
-      const own = getToolScreen(t.slug, catalog);
+      const own = getToolScreen(t.slug, category);
       expect(own).toBeDefined();
       expect(own?.legacy).not.toBe(true);
       const engine = await loadClientTool(t.engineCode || t.slug);
       expect(engine).not.toBeNull();
-      const shape = inferShape(detailOf(catalog, t), engine, own);
+      const shape = inferShape(detailOf(category, t), engine, own);
       if (t.slug === "excel-to-json") expect(shape.layout).toBe("file-batch");
       else if (shape.inputs.length > 0) expect(shape.layout).toBe("editor-output");
       else expect(shape.layout).toBe("form-result");
-      if (catalog === "json-tools" && t.slug !== "excel-to-json") expect(shape.inputs.length).toBeGreaterThan(0);
+      if (category === "json-tools" && t.slug !== "excel-to-json") expect(shape.inputs.length).toBeGreaterThan(0);
       for (const name of own?.basicOptions ?? []) expect(names.has(name), `basic option ${name}`).toBe(true);
       expect((own?.basicOptions ?? []).length).toBeLessThanOrEqual(6);
       for (const name of own?.inlineOptions ?? []) expect(names.has(name) && !textareas.has(name), `inline option ${name}`).toBe(true);
@@ -136,7 +136,7 @@ const host = (slug: string) => {
   const found = all.find((x) => x.t.slug === slug)!;
   render(
     <Provider store={store()}>
-      <ToolWorkspaceHost detail={detailOf(found.catalog, found.t)} />
+      <ToolWorkspaceHost detail={detailOf(found.category, found.t)} />
     </Provider>,
   );
 };

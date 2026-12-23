@@ -34,7 +34,7 @@ const blobOf = (f: NonNullable<ClientToolOutput["file"]>): Blob =>
   f.content instanceof Blob ? f.content : new Blob([f.content], { type: f.mime });
 
 /** The first ZIP in an output (the file, or an item), with its name. */
-export function zipOf(out: ClientToolOutput | null): { blob: Blob; name: string } | null {
+function zipOf(out: ClientToolOutput | null): { blob: Blob; name: string } | null {
   if (!out) return null;
   if (out.file && /\.zip$/i.test(out.file.name)) return { blob: blobOf(out.file), name: out.file.name };
   const it = out.items?.find((i) => i.status === "ok" && i.blob && /\.zip$/i.test(i.outputName ?? ""));
@@ -42,7 +42,7 @@ export function zipOf(out: ClientToolOutput | null): { blob: Blob; name: string 
 }
 
 /** Bytes of what the tool produced, or null when it made no file or text. */
-export function outputBytes(out: ClientToolOutput | null): number | null {
+function outputBytes(out: ClientToolOutput | null): number | null {
   if (!out) return null;
   if (out.items && out.items.length > 0) {
     const ok = out.items.filter((i) => i.status === "ok");

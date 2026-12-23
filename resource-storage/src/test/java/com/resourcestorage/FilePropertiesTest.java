@@ -2,8 +2,6 @@ package com.resourcestorage;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.shared.enums.StorageMode;
@@ -16,7 +14,6 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Configuration;
 
 class FilePropertiesTest {
-    private static final String TEST_KEY = "bootstrap-project-key-for-configuration-test";
 
     @Test
     void localProfileStoresImagesInTheDatabase() {

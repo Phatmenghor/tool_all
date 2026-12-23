@@ -1,7 +1,7 @@
 "use client";
 
 /* Panels for the security tools. Secrets live only in this component tree's state: nothing here writes to storage, the address bar or history,
- * and results never offer "Send to" (the workspace also keeps the whole security catalog out of share links, remembered options and history). */
+ * and results never offer "Send to" (the workspace also keeps the whole security category out of share links, remembered options and history). */
 import { AlertTriangle, Download, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
@@ -18,7 +18,7 @@ import {
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { outputLabelOf } from "../../lib/labels";
@@ -36,7 +36,7 @@ const numOf = (r: Report, k: string) => (typeof r[k] === "number" ? (r[k] as num
 const fieldOf = (props: LayoutProps, name: string): OptionField | undefined =>
   (props.detail.definition.options ?? []).find((f) => f.name === name);
 
-/** The catalog pre-fills a well-known demo password so its sample runs. A real secret is never protected by it, so start empty. */
+/** The category pre-fills a well-known demo password so its sample runs. A real secret is never protected by it, so start empty. */
 function useClearDemoPassword(props: LayoutProps) {
   const { setValue, values } = props.session;
   const demo = fieldOf(props, "password")?.default;

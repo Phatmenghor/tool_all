@@ -8,11 +8,11 @@ import com.shadowtools.features.masterdata.dto.response.SectionDto;
 import com.shadowtools.features.masterdata.dto.response.ToolContentResponse;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
-import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
+import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
 import com.shadowtools.features.masterdata.repository.ToolContentSectionRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.repository.ToolTranslationRepository;
-import com.shadowtools.features.masterdata.service.CatalogService;
+import com.shadowtools.features.masterdata.service.CategoryService;
 import com.shadowtools.features.masterdata.service.ToolContentService;
 import com.shadowtools.shared.security.HtmlSanitizerService;
 import com.shadowtools.support.AbstractApiTest;
@@ -29,9 +29,9 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
     @Autowired private ToolContentService contentService;
     @Autowired private ToolContentSectionRepository sectionRepository;
     @Autowired private ToolDefinitionRepository toolRepository;
-    @Autowired private ToolCatalogRepository catalogRepository;
+    @Autowired private ToolCategoryRepository categoryRepository;
     @Autowired private ToolTranslationRepository translationRepository;
-    @Autowired private CatalogService catalogService;
+    @Autowired private CategoryService categoryService;
     @Autowired private CacheManager cacheManager;
 
     private void clearToolCache() {
@@ -123,7 +123,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
             clearToolCache();
             mvc.perform(get("/api/v1/public/tools/merge-pdf")).andExpect(status().isNotFound());
             assertThat(
-                            catalogService.getSitemapEntries().stream()
+                            categoryService.getSitemapEntries().stream()
                                     .anyMatch(e -> e.getPath().equals("/merge-pdf")))
                     .isFalse();
 
@@ -151,13 +151,18 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
 
     @Test
     void sixteenPdfGroupsAndRealKhmerTranslationsAreSeeded() throws Exception {
-        long topCatalogs =
-                catalogRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
+        long topCategories =
+                categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                         .filter(c -> Integer.valueOf(0).equals(c.getLevel()))
                         .count();
-        assertThat(topCatalogs).isEqualTo(16);
+        assertThat(topCategories).isEqualTo(6); // categories; the old 16 are now subcategories
+        long subcategories =
+                categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
+                        .filter(c -> Integer.valueOf(1).equals(c.getLevel()))
+                        .count();
+        assertThat(subcategories).isEqualTo(22); // incl. Nginx Tools
         var activeTools = toolRepository.findAllActive();
-        assertThat(activeTools).hasSize(292);
+        assertThat(activeTools).hasSize(407); // 292 + 115 Nginx tools
         var activeIds =
                 activeTools.stream()
                         .map(ToolDefinition::getId)
@@ -172,7 +177,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                                 && t.getName() != null
                                                 && !t.getName().isBlank())
                         .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(292);
+        assertThat(realKh).isGreaterThanOrEqualTo(407);
         long placeholderKh =
                 translationRepository.findAll().stream()
                         .filter(
@@ -182,7 +187,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                                 && Boolean.TRUE.equals(t.getNeedsReview())
                                                 && t.getName() == null)
                         .count();
-        assertThat(realKh + placeholderKh).isEqualTo(292);
+        assertThat(realKh + placeholderKh).isEqualTo(407);
     }
 
     @Test

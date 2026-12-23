@@ -8,6 +8,7 @@ import { FileDropzone } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { toolBackPath } from "@/lib/category-path";
 import { outputLabelOf } from "../lib/labels";
 import type { LayoutProps } from "../lib/types";
 import { BatchResults } from "../panels/batch-results";
@@ -67,7 +68,7 @@ export function FileBatchLayout(props: LayoutProps) {
                 onChange={session.setFiles}
                 disabled={runner.running}
                 maxFileMb={MAX_LOCAL_FILE_MB}
-                testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+                testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
               />
               {hasToolAssist(tool.slug) && (
                 <ToolAssist
@@ -111,7 +112,7 @@ export function FileBatchLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={tool.slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATALOG(tool.catalogSlug)}
+      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} />}
       input={input}
       output={output}

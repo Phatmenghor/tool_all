@@ -44,7 +44,7 @@ const MEDIA_MIME: Record<string, string> = {
 };
 
 /** Line / word / character counts for a text preview. */
-export function textCounts(text: string) {
+function textCounts(text: string) {
   return { lines: text ? text.split(/\r?\n/).length : 0, words: (text.match(/\S+/g) ?? []).length, chars: text.length };
 }
 

@@ -23,7 +23,7 @@ interface Props {
   disabled?: boolean;
   maxFileMb: number;
   testPicker?: {
-    catalogSlug: string;
+    categorySlug: string;
     toolSlug: string;
     toolName?: string;
   };
@@ -232,7 +232,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
         <AdminTestFilesModal
           open={testPickerOpen}
           onOpenChange={setTestPickerOpen}
-          catalogSlug={testPicker.catalogSlug}
+          categorySlug={testPicker.categorySlug}
           toolSlug={testPicker.toolSlug}
           toolName={testPicker.toolName}
           accept={normalizedAccept}

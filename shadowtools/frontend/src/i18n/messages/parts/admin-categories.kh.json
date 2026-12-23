@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "subcategory": "ប្រភេទរង",
+    "group": "ក្រុម"
+  },
+  "admin": {
+    "categories": {
+      "levelCategory": "ប្រភេទ",
+      "levelSubcategory": "ប្រភេទរង",
+      "levelGroup": "ក្រុម",
+      "collapse": "បង្រួម {{name}}",
+      "expand": "ពង្រីក {{name}}",
+      "counts": "{{tools}} ដំណើរការ / {{planned}} គ្រោងទុក",
+      "countsHint": "ឧបករណ៍ដែលដំណើរការ / ឧបករណ៍ទាំងអស់ក្នុងថ្នាំងនេះ និងខាងក្រោម",
+      "activeToggle": "បង្ហាញ {{name}} លើគេហទំព័រ",
+      "feature": "ធ្វើឲ្យ {{name}} ពិសេស",
+      "unfeature": "ដក {{name}} ចេញពីពិសេស",
+      "moveUp": "រំកិលឡើងលើ",
+      "moveDown": "រំកិលចុះក្រោម",
+      "addSubcategory": "បន្ថែមប្រភេទរង",
+      "addGroup": "បន្ថែមក្រុម",
+      "move": "ផ្លាស់ទី",
+      "moveTitle": "ផ្លាស់ទី {{name}}",
+      "newParent": "ឪពុកថ្មី",
+      "pickParent": "ជ្រើសរើសឪពុកថ្មី",
+      "moved": "បានផ្លាស់ទី {{name}}",
+      "moveFailed": "មិនអាចផ្លាស់ទីបានទេ",
+      "loadFailed": "មិនអាចផ្ទុកប្រភេទបានទេ",
+      "insideOf": "នៅក្នុង {{name}}",
+      "featured": "បង្ហាញពិសេសលើទំព័រដើម",
+      "texts": "អត្ថបទ"
+    },
+    "toolStudio": {
+      "general": {
+        "subcategory": "ប្រភេទរង",
+        "selectSubcategory": "ជ្រើសរើសប្រភេទរង",
+        "group": "ក្រុម",
+        "noGroup": "គ្មានក្រុម"
+      },
+      "links": {
+        "title": "បង្ហាញនៅក្នុងផងដែរ",
+        "hint": "ឧបករណ៍បង្ហាញក្នុងថ្នាំងទាំងនេះដោយមិនស្ទួន។",
+        "none": "មិនបានភ្ជាប់ទៅកន្លែងផ្សេងទេ",
+        "pick": "ជ្រើសរើសប្រភេទ ប្រភេទរង ឬក្រុម",
+        "add": "បន្ថែមតំណ",
+        "remove": "ដកតំណទៅ {{name}}",
+        "added": "បានបន្ថែមតំណ",
+        "removed": "បានដកតំណ",
+        "failed": "មិនអាចប្តូរតំណបានទេ"
+      }
+    }
+  }
+}

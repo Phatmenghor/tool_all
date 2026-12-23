@@ -2,7 +2,7 @@
 import { getApiBaseUrl } from "@/config/env";
 import { getToken } from "@/utils/local-storage/token";
 
-export const TRACK_PATH = "/api/v1/public/tool-usage/track";
+const TRACK_PATH = "/api/v1/public/tool-usage/track";
 const SESSION_KEY = "st.track.last";
 /** A second mount of the same tool inside this window is a re-render or reload, not a new open. */
 export const DEDUPE_WINDOW_MS = 2000;

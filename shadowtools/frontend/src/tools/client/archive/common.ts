@@ -9,7 +9,7 @@ import { runtimeT } from "@/i18n/runtime";
 export const MAX_UNCOMPRESSED = 64 * 1024 * 1024;
 export const MAX_ENTRIES = 2000;
 export const MAX_RATIO = 100;
-export const RATIO_FLOOR = 1024 * 1024;
+const RATIO_FLOOR = 1024 * 1024;
 
 export interface ArchiveMember {
   name: string;
@@ -118,14 +118,14 @@ export function cleanSegment(seg: string): string {
   return cleaned.slice(0, 80) || "item";
 }
 
-export function isJunkPath(path: string): boolean {
+function isJunkPath(path: string): boolean {
   const parts = path.split("/");
   if (parts.includes("__MACOSX")) return true;
   const leaf = parts[parts.length - 1];
   return leaf.startsWith("._") || leaf.toLowerCase() === ".ds_store" || leaf.toLowerCase() === "thumbs.db";
 }
 
-export function cleanMemberPath(raw: string): string {
+function cleanMemberPath(raw: string): string {
   const s = raw.replace(/\\/g, "/").replace(/\x00/g, "");
   if (s.startsWith("/") || /^[A-Za-z]:/.test(s)) {
     throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsAnUnsafe"));
@@ -213,7 +213,7 @@ function u32(b: Uint8Array, off: number): number {
   return (b[off] | (b[off + 1] << 8) | (b[off + 2] << 16) | (b[off + 3] << 24)) >>> 0;
 }
 
-export function zipEntryProblem(e: { filename: string; flagBits: number; externalAttr: number; createSystem: number }): string | null {
+function zipEntryProblem(e: { filename: string; flagBits: number; externalAttr: number; createSystem: number }): string | null {
   if (e.flagBits & 0x1) return "password protected";
   if (e.createSystem === 3) {
     const mode = (e.externalAttr >>> 16) & 0o170000;

@@ -23,6 +23,6 @@ public class UsageStatsResponse {
     List<DailyUsage> daily;
     List<ToolRank> popular;
     List<ToolRank> trending;
-    List<CatalogViews> catalogs;
+    List<CategoryViews> categories;
     List<ToolUsageLogResponse> recent;
 }

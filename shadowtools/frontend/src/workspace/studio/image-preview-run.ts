@@ -4,11 +4,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
 import { batchItemsOf } from "../panels/batch-results";
 
-export interface PreviewResult {
+interface PreviewResult {
   blob: Blob;
   name: string;
   mime: string;

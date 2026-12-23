@@ -42,8 +42,11 @@ public class SeedRepository {
 
     SeedRepository(ObjectMapper mapper, ResourceCatalog catalog) throws Exception {
         this.catalog = catalog;
-        var counts = mapper.readTree(getClass().getResourceAsStream("/counts.json"));
-        counts.fields().forEachRemaining(entry -> seedResource(mapper, entry));
+        JsonNode counts;
+        try (var in = getClass().getResourceAsStream("/counts.json")) {
+            counts = mapper.readTree(in);
+        }
+        counts.properties().forEach(entry -> seedResource(mapper, entry));
         for (String resource : data.keySet()) {
             catalog.get(resource)
                     .getRelations()

@@ -1,7 +1,7 @@
 /* Account feature: Redux thunks over the favorites service (saved tools). */
 import { createApiThunk } from "@/utils/axios/apiWrapper";
-import type { ToolSummary } from "@/features/catalogs";
-import { addFavorite, fetchFavorites, removeFavorite } from "@/features/catalogs/services/favorites.service";
+import type { ToolSummary } from "@/features/categories";
+import { addFavorite, fetchFavorites, removeFavorite } from "@/features/categories/services/favorites.service";
 
 export const fetchFavoriteIdsService = createApiThunk<ToolSummary[], void>("account/favorites", () => fetchFavorites(), {
   logError: false,

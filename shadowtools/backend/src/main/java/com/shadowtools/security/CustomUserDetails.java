@@ -10,6 +10,8 @@ import java.util.Collection;
 
 /** Principal carrying the already-loaded {@link User} so services never re-query it. */
 public class CustomUserDetails implements UserDetails {
+    private static final long serialVersionUID = 1L;
+
 
     @Getter private final User user;
     private final Collection<? extends GrantedAuthority> authorities;

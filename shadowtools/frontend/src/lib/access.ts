@@ -14,8 +14,8 @@ export const canAccessAdmin = (user: AccessUser): boolean => !!user?.adminAccess
 export const isStaffRole = (code?: string | null): boolean => !!code && code.toUpperCase() !== CUSTOMER_ROLE;
 
 /* ── status conditions (text colours only, no borders / backgrounds) ── */
-export const isActiveStatus = (status?: string | null) => ["ACTIVE", "PUBLISHED"].includes(status?.toUpperCase() ?? "");
-export const isWarningStatus = (status?: string | null) => status?.toUpperCase() === "DRAFT";
+const isActiveStatus = (status?: string | null) => ["ACTIVE", "PUBLISHED"].includes(status?.toUpperCase() ?? "");
+const isWarningStatus = (status?: string | null) => status?.toUpperCase() === "DRAFT";
 
 export const statusTextClass = (status?: string | null): string => {
   if (isActiveStatus(status)) return "text-success";

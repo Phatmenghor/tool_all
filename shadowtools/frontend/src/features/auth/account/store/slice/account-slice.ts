@@ -1,6 +1,6 @@
 /** Redux slice for account state. */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { ToolSummary } from "@/features/catalogs";
+import { ToolSummary } from "@/features/categories";
 import { addFavoriteToolService, fetchFavoriteIdsService, removeFavoriteToolService } from "../thunks/account-thunks";
 
 interface AccountState {

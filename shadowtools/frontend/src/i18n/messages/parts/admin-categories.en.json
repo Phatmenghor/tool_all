@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "subcategory": "subcategory",
+    "group": "group"
+  },
+  "admin": {
+    "categories": {
+      "levelCategory": "Category",
+      "levelSubcategory": "Subcategory",
+      "levelGroup": "Group",
+      "collapse": "Collapse {{name}}",
+      "expand": "Expand {{name}}",
+      "counts": "{{tools}} live / {{planned}} planned",
+      "countsHint": "Live tools / all tools in this node and below",
+      "activeToggle": "Show {{name}} on the site",
+      "feature": "Feature {{name}}",
+      "unfeature": "Remove {{name}} from featured",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "addSubcategory": "Add subcategory",
+      "addGroup": "Add group",
+      "move": "Move",
+      "moveTitle": "Move {{name}}",
+      "newParent": "New parent",
+      "pickParent": "Pick the new parent",
+      "moved": "{{name}} moved",
+      "moveFailed": "Could not move it",
+      "loadFailed": "Could not load the categories",
+      "insideOf": "Inside {{name}}",
+      "featured": "Featured on the home page",
+      "texts": "Texts"
+    },
+    "toolStudio": {
+      "general": {
+        "subcategory": "Subcategory",
+        "selectSubcategory": "Select a subcategory",
+        "group": "Group",
+        "noGroup": "No group"
+      },
+      "links": {
+        "title": "Also shown in",
+        "hint": "The tool appears in these nodes without being duplicated.",
+        "none": "Not linked anywhere else",
+        "pick": "Pick a category, subcategory or group",
+        "add": "Add link",
+        "remove": "Remove link to {{name}}",
+        "added": "Link added",
+        "removed": "Link removed",
+        "failed": "Could not change the links"
+      }
+    }
+  }
+}

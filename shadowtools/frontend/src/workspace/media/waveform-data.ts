@@ -12,7 +12,7 @@ export type WaveData =
 
 const BINS = 1200;
 /** A wave of anything larger would hold too much memory while decoding. */
-export const MAX_WAVE_BYTES = 120 * 1024 * 1024;
+const MAX_WAVE_BYTES = 120 * 1024 * 1024;
 
 const cache = new WeakMap<Blob, WaveData>();
 

@@ -1,9 +1,9 @@
 /* The 20 Printing & Scanning Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/printing-scanning-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/printing-scanning-tools.json); this file only classifies slugs. */
 
 export type PrtGroup = "sheets" | "scan" | "calc";
 
-export const PRT_GROUPS: Record<PrtGroup, readonly string[]> = {
+const PRT_GROUPS: Record<PrtGroup, readonly string[]> = {
   sheets: [
     "id-passport-photo-sheet-maker",
     "address-shipping-label-sheet-pdf",
@@ -36,13 +36,6 @@ const GROUP_BY_SLUG = new Map<string, PrtGroup>(
   (Object.entries(PRT_GROUPS) as [PrtGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const PRT_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function prtGroupOf(slug: string): PrtGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "id-passport-photo-sheet-maker" -> "idPassportPhotoSheetMaker": the key stem used for per-tool extra guide copy (guide.prt.x.<stem>). */
-export function prtExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

@@ -6,24 +6,9 @@ import { naiveOf, tzIn, type Naive, type Zone } from "../shared/tz";
 import { splitLines } from "../shared/py";
 import { runtimeT } from "@/i18n/runtime";
 
-export const MAX_DATES = 500;
-export const MAX_HOLIDAYS = 200;
-export const MAX_ZONES = 24;
+const MAX_HOLIDAYS = 200;
+const MAX_ZONES = 24;
 export const WEEKDAYS = [...WD];
-export const MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
@@ -89,9 +74,6 @@ export function intOpt(
   return d === null ? null : d.toNumber();
 }
 
-export const yearIn = (o: Options, name = "year", label = "the year", def: number | null = null) =>
-  intOpt(o, name, label, def, 1, 9999, true) as number;
-
 export function addMonths(d: Ymd, n: number): Ymd {
   const t = d.y * 12 + d.m - 1 + n;
   const y = Math.floor(t / 12);
@@ -122,21 +104,12 @@ export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ym
 }
 
 /** ISO calendar (year, week, weekday 1-7). */
-export function isoCalendar(d: Ymd): [number, number, number] {
+function isoCalendar(d: Ymd): [number, number, number] {
   const dow = weekday(d) + 1;
   const thursday = addDays(d, 4 - dow);
   const jan1 = { y: thursday.y, m: 1, d: 1 };
   const week = Math.floor((toOrdinal(thursday) - toOrdinal(jan1)) / 7) + 1;
   return [thursday.y, week, dow];
-}
-
-/** `date.fromisocalendar(year, week, day)` (null when the week does not exist). */
-export function fromIsoCalendar(year: number, week: number, day: number): Ymd | null {
-  if (week < 1 || week > 53) return null;
-  const jan4 = { y: year, m: 1, d: 4 };
-  const week1Monday = addDays(jan4, -weekday(jan4));
-  const d = addDays(week1Monday, (week - 1) * 7 + day - 1);
-  return isoCalendar(d)[0] === year ? d : null;
 }
 
 export const isoWeekLabel = (d: Ymd) => {

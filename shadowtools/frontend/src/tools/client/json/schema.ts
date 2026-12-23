@@ -18,7 +18,7 @@ const DRAFTS: Record<string, string> = {
   "2019-09": "https://json-schema.org/draft/2019-09/schema",
   "draft-07": "http://json-schema.org/draft-07/schema#",
 };
-export function schemaOf(c: Ctx, o: Opts): JObj {
+function schemaOf(c: Ctx, o: Opts): JObj {
   const classes = new Map(c.m.classes.map((cl) => [cl.name, cl]));
   const strict = o.bool("additionalPropertiesFalse", false),
     allReq = o.bool("requireAll", false),
@@ -61,7 +61,7 @@ const toSchema: Fn = (o) => {
 };
 
 // ------------------------------------------------------------------------------------------ JSON from a schema
-export function sampleOf(schema: J, root: J, depth = 0): J {
+function sampleOf(schema: J, root: J, depth = 0): J {
   if (depth > 12 || !isObj(schema)) return null;
   if ("$ref" in schema && typeof schema.$ref === "string") {
     const steps = schema.$ref
@@ -134,7 +134,7 @@ const fromSchema: Fn = (o) => {
 };
 
 // ------------------------------------------------------------------------------------------ validator
-export function makeAjv(draft: string) {
+function makeAjv(draft: string) {
   const a =
     draft === "draft-07"
       ? new Ajv({ allErrors: true, strict: false })
@@ -636,7 +636,7 @@ const sqlType = (t: TRef, d: Dialect, varchar: number) => {
   };
   return m[d][t.k === "string" || t.k === "int" || t.k === "float" || t.k === "bool" || t.k === "date" ? t.k : "json"];
 };
-export function sqlLit(v: J | undefined, d: Dialect): string {
+function sqlLit(v: J | undefined, d: Dialect): string {
   if (v === undefined || v === null) return "NULL";
   if (typeof v === "boolean") return d === "postgresql" ? (v ? "TRUE" : "FALSE") : v ? "1" : "0";
   if (typeof v === "number") return String(v);

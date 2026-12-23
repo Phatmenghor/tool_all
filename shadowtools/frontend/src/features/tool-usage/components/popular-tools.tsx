@@ -9,10 +9,10 @@ import { ToolCard } from "@/components/site/tool-card";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { AppIcon } from "@/components/custom/app-icon";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { ToolSummary } from "@/features/catalogs";
+import type { ToolSummary } from "@/features/categories";
 import { fetchPopularTools, fetchTrendingTools } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
 import type { PopularToolItem } from "@/features/tool-usage/store/models/response/tool-usage-response";
-import { searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
+import { searchPublicTools } from "@/features/categories/services/public-category.service";
 
 /** Props of PopularTools. */
 export interface PopularToolsProps {
@@ -36,8 +36,8 @@ const synth = (p: PopularToolItem): ToolSummary => ({
   code: p.slug,
   name: p.name,
   slug: p.slug,
-  catalogSlug: p.catalogSlug ?? "",
-  catalogName: "",
+  categorySlug: p.categorySlug ?? "",
+  categoryName: "",
   status: "READY" as ToolSummary["status"],
   usable: true,
 });

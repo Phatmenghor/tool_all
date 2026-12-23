@@ -3,6 +3,7 @@
 /** App timezone select component (custom area). */
 import { Globe, LocateFixed } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";
 import { detectBrowserTimezone, formatCurrentTimeForOffset, getUtcOffsetOptions, getWorldTimezones } from "@/lib/timezones";
 
@@ -36,6 +37,7 @@ export function AppTimezoneSelect({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
 }: AppTimezoneSelectProps) {
+  const { t } = useOptionalI18n();
   const [open, setOpen] = useState(false);
 
   const rawOptions = useMemo(() => (mode === "offset" ? getUtcOffsetOptions() : getWorldTimezones()), [mode]);
@@ -71,7 +73,7 @@ export function AppTimezoneSelect({
     >
       <LocateFixed className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">
-        <span className="font-medium text-foreground">Use my timezone: </span>
+        <span className="font-medium text-foreground">{t("timezoneSelect.useMine")}</span>
         <span className="text-muted-foreground">{localLabel}</span>
       </span>
     </button>
@@ -87,9 +89,9 @@ export function AppTimezoneSelect({
       options={options}
       value={effectiveValue}
       onValueChange={onChange}
-      placeholder={placeholder ?? (mode === "offset" ? "Select UTC offset…" : "Select time zone…")}
-      searchPlaceholder="Search city, country, zone, or UTC+7…"
-      emptyText="No matching timezone found"
+      placeholder={placeholder ?? t(mode === "offset" ? "timezoneSelect.selectOffset" : "timezoneSelect.selectZone")}
+      searchPlaceholder={t("timezoneSelect.search")}
+      emptyText={t("timezoneSelect.empty")}
       disabled={disabled}
       className={className}
       leadingIcon={<Globe className="h-4 w-4" aria-hidden="true" />}

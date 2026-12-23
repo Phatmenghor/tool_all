@@ -24,10 +24,10 @@ public class ClientManifestService {
 
     @PostConstruct
     void init() {
-        ClassPathResource res = new ClassPathResource("catalog/client-manifest.json");
+        ClassPathResource res = new ClassPathResource("category/client-manifest.json");
         if (!res.exists()) {
             log.warn(
-                    "catalog/client-manifest.json not found on classpath; no CLIENT_SIDE tools will"
+                    "category/client-manifest.json not found on classpath; no CLIENT_SIDE tools will"
                             + " be marked usable");
             codes = Set.of();
             return;
@@ -36,10 +36,10 @@ public class ClientManifestService {
             List<String> list = mapper.readValue(in, new TypeReference<>() {});
             codes = Collections.unmodifiableSet(new LinkedHashSet<>(list));
             log.info(
-                    "Loaded {} client-side tool engines from catalog/client-manifest.json",
+                    "Loaded {} client-side tool engines from category/client-manifest.json",
                     codes.size());
         } catch (Exception e) {
-            throw new IllegalStateException("Failed to load catalog/client-manifest.json", e);
+            throw new IllegalStateException("Failed to load category/client-manifest.json", e);
         }
     }
 

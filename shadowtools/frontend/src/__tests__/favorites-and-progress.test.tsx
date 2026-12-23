@@ -10,7 +10,7 @@ import { FavoritesView } from "@/features/auth/account/components/favorites-view
 import { clampPercent, createSmoothProgress } from "@/lib/progress";
 import { FAVORITE_DEBOUNCE_MS, resetFavoritesSyncForTests, toggleFavoriteOptimistic } from "@/lib/favorites-sync";
 import accountReducer from "@/features/auth/account/store/slice/account-slice";
-import type { ToolSummary } from "@/features/catalogs";
+import type { ToolSummary } from "@/features/categories";
 import { axiosClientWithAuth } from "@/utils/axios";
 
 const pushMock = vi.fn();
@@ -63,13 +63,13 @@ vi.mock("@/utils/axios", () => ({
   },
 }));
 
-const sampleTool = (id: string, slug: string, name: string, catalogSlug = "pdf-tools", catalogName = "PDF Tools"): ToolSummary => ({
+const sampleTool = (id: string, slug: string, name: string, categorySlug = "pdf-tools", categoryName = "PDF Tools"): ToolSummary => ({
   id,
   code: slug,
   slug,
   name,
-  catalogSlug,
-  catalogName,
+  categorySlug,
+  categoryName,
   shortDescription: `${name} description`,
   status: "READY",
   usable: true,

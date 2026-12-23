@@ -47,7 +47,7 @@ function jsonMinifier(o: Opts): TextOut {
 }
 
 /** PyVal -> plain JS value (for libraries); floats become numbers, big ints stay bigint-free strings of digits. */
-export function toPlain(v: PyVal): unknown {
+function toPlain(v: PyVal): unknown {
   if (v instanceof PyFloat) return v.v;
   if (typeof v === "bigint") return Number(v);
   if (Array.isArray(v)) return v.map(toPlain);
@@ -56,7 +56,7 @@ export function toPlain(v: PyVal): unknown {
 }
 
 /** plain JS value (from a library parser) -> PyVal, so it is written the way Python would write it. */
-export function fromPlain(v: unknown): PyVal {
+function fromPlain(v: unknown): PyVal {
   if (v === null || v === undefined) return null;
   if (typeof v === "number") return Number.isInteger(v) && !Object.is(v, -0) ? v : new PyFloat(v);
   if (typeof v === "bigint" || typeof v === "string" || typeof v === "boolean") return v;
@@ -229,7 +229,7 @@ function jsonToCsv(o: Opts): TextOut {
   return R(out, "converted.csv", { rows: rows.length, columns: cols.length });
 }
 
-export function infer(s: string): PyVal {
+function infer(s: string): PyVal {
   const t = s.trim();
   if (t === "") return s;
   if (t === "true" || t === "false") return t === "true";
@@ -373,7 +373,7 @@ function jsonToXml(o: Opts): TextOut {
 }
 
 /** `dev_common.parse_xml` with the browser's XML parser (DOCTYPE / ENTITY refused first, like defusedxml). */
-export function parseXml(text: string): Element {
+function parseXml(text: string): Element {
   const up = text.toUpperCase();
   if (up.includes("<!DOCTYPE") || up.includes("<!ENTITY")) {
     throw E("UNSAFE_XML", runtimeT("engineErrors.dev.doctypeAndEntityDeclarationsAreNot"));
@@ -726,7 +726,7 @@ function sqlFormatter(o: Opts): TextOut {
 }
 
 // ------------------------------------------------------------------------------------------------- .env
-const ENV_LINE = /^([A-Za-z_][A-Za-z0-9_.\-]*)[ \t]*=[ \t]*(.*)$/;
+const ENV_LINE = /^([A-Za-z_][A-Za-z0-9_.-]*)[ \t]*=[ \t]*(.*)$/;
 const ESC: Record<string, string> = { n: "\n", t: "\t", r: "\r", '"': '"', "\\": "\\", $: "$" };
 
 function envValue(rest: string, n: number): string {
@@ -803,15 +803,3 @@ export const DATA_TOOLS: Record<string, (o: Opts) => TextOut> = {
   "sql-formatter": sqlFormatter,
   "env-to-json": envToJson,
 };
-
-/** Tools whose text layout comes from a different (JS) library than the worker's: golden tests compare their meaning, not every byte. */
-export const DATA_SEMANTIC = [
-  "json-schema-validator",
-  "json-to-yaml",
-  "yaml-to-json",
-  "yaml-formatter",
-  "json-to-toml",
-  "toml-to-json",
-  "sql-formatter",
-  "xml-formatter",
-];

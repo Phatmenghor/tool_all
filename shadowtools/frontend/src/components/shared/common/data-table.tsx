@@ -14,9 +14,9 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { scrollPageToTop } from "@/lib/scroll";
 
 /** Page sizes offered by the table footer. */
-export const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
+const DEFAULT_PAGE_SIZE_OPTIONS = [5, 10, 15, 25, 50, 100];
 /** The page-size selector only appears once there are at least this many rows in total. */
-export const PAGE_SIZE_MIN_TOTAL = 5;
+const PAGE_SIZE_MIN_TOTAL = 5;
 
 /** One column of the data table. */
 export interface TableColumn<T = unknown> {

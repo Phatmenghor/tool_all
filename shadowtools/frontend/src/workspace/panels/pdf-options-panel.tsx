@@ -6,7 +6,7 @@ import { AppCheckboxField, AppColorInput } from "@/components/custom";
 import { PdfOptionMultiSelect, isToggleOption } from "@/components/tools/pdf/pdf-option-multi-select";
 import { PositionFields } from "@/components/tools/pdf/position-fields";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { localizeCatalogText } from "@/i18n/catalog-text";
+import { localizeCategoryText } from "@/i18n/category-text";
 import { numberPlaceholder } from "@/lib/option-defaults";
 import type { MigratedPdfToolConfig } from "@/tools/pdf";
 import { WATERMARK_STYLES, watermarkStyleById } from "@/tools/pdf/watermark-styles";
@@ -22,7 +22,7 @@ interface Props {
 /** Option form for a PDF tool. */
 export function PdfOptionsPanel({ config, values, effective, setValue, disabled }: Props) {
   const { t } = useOptionalI18n();
-  const L = <T extends string | undefined>(text: T) => localizeCatalogText(t, text);
+  const L = <T extends string | undefined>(text: T) => localizeCategoryText(t, text);
   const watermark = Boolean(config.needsWatermarkStyles);
   const toggles = config.options.filter(isToggleOption);
 

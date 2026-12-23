@@ -1,5 +1,5 @@
 /* All 28 File & Archive Tools (100% browser-side, port of file_archive / file_tabular / file_inspect / file_utils). */
-import catalog from "../specs/file-archive-tools.json";
+import category from "../specs/file-archive-tools.json";
 import { FileOut, TextOut } from "../shared/report";
 import { asciiName, asciiStem, needInputs } from "../shared/tabular";
 import { xErr, xkitEngine } from "../shared/xkit";
@@ -81,7 +81,7 @@ async function extractHelper(
   return new FileOut(new Blob([out.slice().buffer], { type: ZIP_MIME }), `${asciiStem(sourceName, "archive")}-extracted.zip`, meta);
 }
 
-export const ARCHIVE_ENGINES = xkitEngine(catalog, {
+export const ARCHIVE_ENGINES = xkitEngine(category, {
   "create-zip-archive": async (p, files) => {
     const up = await needInputs(files, 1, 50, ANY, "Files to zip");
     const members = membersFromUploads(up);

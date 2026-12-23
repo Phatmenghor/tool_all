@@ -24,14 +24,14 @@ export interface PagedData<T> extends Pagination {
   content: T[];
 }
 
-export interface CrudOperationStates {
+interface CrudOperationStates {
   isCreating: boolean;
   isUpdating: boolean;
   isDeleting: boolean;
   isFetchingDetail: boolean;
 }
 
-export interface CrudState<T, F extends BaseFilters> {
+interface CrudState<T, F extends BaseFilters> {
   data: PagedData<T> | null;
   selected: T | null;
   isLoading: boolean;
@@ -90,7 +90,7 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
       hydrateFilters: (state, action: PayloadAction<Partial<F>>) => {
         state.filters = { ...initialFilters, ...action.payload } as never;
       },
-      /** Merge extra filter fields (status, catalogId ...) and go back to page 1. */
+      /** Merge extra filter fields (status, categoryId ...) and go back to page 1. */
       setFilters: (state, action: PayloadAction<Partial<F>>) => {
         state.filters = { ...state.filters, ...action.payload, pageNo: 1 };
       },

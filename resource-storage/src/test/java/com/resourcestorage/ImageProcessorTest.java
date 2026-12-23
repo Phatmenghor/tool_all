@@ -107,7 +107,7 @@ class ImageProcessorTest {
     }
 
     @Test
-    void rejectsImageFormatsThatAreNotAllowed() throws IOException {
+    void rejectsImageFormatsThatAreNotAllowed() {
         var error =
                 assertThrows(
                         ApiException.class,
@@ -117,7 +117,7 @@ class ImageProcessorTest {
     }
 
     @Test
-    void rejectsImagesWithTooManyPixels() throws IOException {
+    void rejectsImagesWithTooManyPixels() {
         var small = processor(1, 100);
 
         var error =

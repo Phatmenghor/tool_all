@@ -29,7 +29,7 @@ export interface ClientToolInput {
   onProgress?: (percent: number, detail?: string) => void;
 }
 
-export interface ClientToolExample {
+interface ClientToolExample {
   label: string;
   text: string;
   options?: Record<string, unknown>;

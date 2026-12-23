@@ -9,7 +9,7 @@ public class ToolRank {
     int rank;
     String slug;
     String name;
-    String catalogSlug;
+    String categorySlug;
     long views;
     /** Views in the window before this one (trending only, otherwise 0). */
     long previousViews;

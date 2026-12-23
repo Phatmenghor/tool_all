@@ -12,7 +12,7 @@ import com.shadowtools.features.auth.dto.request.UserUpdateRequest;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
-import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.features.auth.service.UserService;
 import com.shadowtools.features.auth.specification.UserSpecification;
 import com.shadowtools.features.middleware.files.service.MediaService;
@@ -44,7 +44,7 @@ public class UserServiceImpl implements UserService {
     private final PasswordEncoder passwordEncoder;
     private final SecurityUtils securityUtils;
     private final MediaService mediaService;
-    private final RoleCatalog roleCatalog;
+    private final RoleRegistry roleRegistry;
 
     @Override
     @Transactional(readOnly = true)
@@ -67,7 +67,7 @@ public class UserServiceImpl implements UserService {
         }
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
-        user.setRole(roleCatalog.require(request.getRole()));
+        user.setRole(roleRegistry.require(request.getRole()));
         User saved = userRepository.save(user);
         return userMapper.toResponse(saved);
     }
@@ -83,7 +83,7 @@ public class UserServiceImpl implements UserService {
             throw BusinessException.badRequest(
                     "You cannot change your own role or deactivate yourself");
         }
-        if (request.getRole() != null) request.setRole(roleCatalog.require(request.getRole()));
+        if (request.getRole() != null) request.setRole(roleRegistry.require(request.getRole()));
         String oldAvatar = user.getAvatarUrl();
         String oldCover = user.getCoverUrl();
         userMapper.updateEntity(request, user);

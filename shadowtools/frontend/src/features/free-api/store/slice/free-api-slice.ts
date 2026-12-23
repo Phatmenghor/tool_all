@@ -15,7 +15,7 @@ import {
 
 const HISTORY_LIMIT = 20;
 
-export interface FreeApiState {
+interface FreeApiState {
   keys: ApiKey[];
   isLoading: boolean;
   /** A freshly created or regenerated secret; cleared when dismissed. */

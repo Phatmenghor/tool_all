@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class EditId implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private long boxId;
     private String resource;
     private long recordId;

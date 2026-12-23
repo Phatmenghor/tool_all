@@ -8,7 +8,7 @@ import type { Locale } from "@/i18n";
 type Vars = Record<string, string | number>;
 
 /** "totalInterest" -> "Total interest" for keys that have no translation. */
-export function friendlyKey(k: string): string {
+function friendlyKey(k: string): string {
   const spaced = k
     .replace(/([A-Z])/g, " $1")
     .trim()
@@ -25,7 +25,7 @@ export interface Msg {
 }
 
 /** Builds the screen translator from the app's `t`. */
-export function makeMsg(t: (key: string, vars?: Vars) => string): Msg {
+function makeMsg(t: (key: string, vars?: Vars) => string): Msg {
   const find = (key: string): string | undefined => {
     const full = `screens.calc.${key}`;
     const out = t(full);

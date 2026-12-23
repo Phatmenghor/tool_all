@@ -41,7 +41,7 @@ const toBlob = (o: ClientToolOutput, fallbackMime = "text/plain;charset=utf-8"):
 };
 
 /** Returns the text of a result, or an empty string. */
-export function resultText(o: ClientToolOutput | null): string {
+function resultText(o: ClientToolOutput | null): string {
   if (!o) return "";
   if (o.text !== undefined) return o.text;
   if (o.json) return JSON.stringify(o.json, null, 2);
@@ -131,7 +131,7 @@ export function ResultPane({
 
   const reportStyle = useMemo(() => reportStyleFor(tool.slug), [tool.slug]);
   const useDevView =
-    tool.catalogSlug === "developer-tools" && hasText && (STRUCTURED_REPORT_SLUGS.has(tool.slug) || tool.slug === "text-diff-checker");
+    tool.categorySlug === "developer-tools" && hasText && (STRUCTURED_REPORT_SLUGS.has(tool.slug) || tool.slug === "text-diff-checker");
   const fileOnly = Boolean(output?.file) && !hasText;
   const downloadName = output?.file?.name ?? engine.downloadFilename ?? `${tool.slug}.${parsed.ok ? "json" : "txt"}`;
 
@@ -147,7 +147,7 @@ export function ResultPane({
           {copied ? t("workspace.copied") : t("workspace.copy")}
         </PaneButton>
       )}
-      {(hasText || report) && !isSensitiveTool(tool.slug, tool.catalogSlug) && (
+      {(hasText || report) && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug) && (
         <SendMenu slug={tool.slug} text={resultText(output)} kind={outputKind(resultText(output))} />
       )}
       {fileOnly ? (

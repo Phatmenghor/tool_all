@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { showToast } from "@/components/shared/common/show-toast";
 import { TextArea, TextInput } from "@/components/admin/entity-fields";
-import type { SiteSetting } from "@/features/catalogs/admin/store/models/settings";
+import type { SiteSetting } from "@/features/categories/admin/store/models/settings";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
 

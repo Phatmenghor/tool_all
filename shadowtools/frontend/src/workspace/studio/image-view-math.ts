@@ -17,8 +17,8 @@ export interface View {
   y: number;
 }
 
-export const MIN_ZOOM = 0.02;
-export const MAX_ZOOM = 32;
+const MIN_ZOOM = 0.02;
+const MAX_ZOOM = 32;
 
 /** Keeps a number between a minimum and a maximum. */
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));

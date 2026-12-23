@@ -1,11 +1,11 @@
 package com.shadowtools.features.masterdata.component;
 
-import com.shadowtools.enums.CatalogStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
-/** Evaluates catalog visibility and engine availability. */
+/** Evaluates category visibility and engine availability. */
 @Component
 @RequiredArgsConstructor
 public class ToolUsability {
@@ -20,7 +20,11 @@ public class ToolUsability {
         if (!Boolean.TRUE.equals(t.getEnabled())) return false;
         if (!Boolean.TRUE.equals(t.getPublished())) return false;
         if (Boolean.TRUE.equals(t.getArchived())) return false;
-        if (t.getCatalog() == null || t.getCatalog().getStatus() == CatalogStatus.DISABLED)
+        if (t.getCategory() == null || t.getCategory().getStatus() == CategoryStatus.DISABLED)
+            return false;
+        if (t.getSubcategory() != null
+                && t.getSubcategory().getStatus() == CategoryStatus.DISABLED) return false;
+        if (t.getGroup() != null && t.getGroup().getStatus() == CategoryStatus.DISABLED)
             return false;
         if (t.getStatus() == null || !t.getStatus().isUsable()) return false;
         if (ToolStrategies.CLIENT_SIDE.equals(effectiveStrategy(t))) {

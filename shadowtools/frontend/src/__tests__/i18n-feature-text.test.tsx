@@ -76,12 +76,12 @@ describe("validation messages", () => {
 describe("shared modals", () => {
   it("EntityFormModal builds its text from keys and the entity name", () => {
     render(
-      <EntityFormModal isOpen onClose={() => {}} isCreate entityName="catalog" isSubmitting={false} isDirty={false} onSubmit={() => {}}>
+      <EntityFormModal isOpen onClose={() => {}} isCreate entityName="category" isSubmitting={false} isDirty={false} onSubmit={() => {}}>
         x
       </EntityFormModal>,
     );
-    expect(screen.getByText(tEn("modal.createTitle", { entity: "catalog" }))).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: tEn("modal.createSubmit", { entity: "catalog" }) })).toBeInTheDocument();
+    expect(screen.getByText(tEn("modal.createTitle", { entity: "category" }))).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: tEn("modal.createSubmit", { entity: "category" }) })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: en.common.cancel })).toBeInTheDocument();
   });
 

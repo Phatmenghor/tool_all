@@ -9,7 +9,7 @@ import {
   validateOptionsMap,
   withDefaults,
 } from "@/components/tools/options-form";
-import { OptionField } from "@/features/catalogs";
+import { OptionField } from "@/features/categories";
 
 const FIELDS: OptionField[] = [
   { name: "pages", label: "Pages", type: "pageRange", required: true },
@@ -29,7 +29,7 @@ const FIELDS: OptionField[] = [
 ];
 
 describe("option validation (mirrors server rules, never replaces them)", () => {
-  it("applies catalog defaults: number fields start empty and fall back to their default when run", () => {
+  it("applies category defaults: number fields start empty and fall back to their default when run", () => {
     expect(defaultsFor(FIELDS)).toEqual({ mode: "a" });
     expect(withDefaults(FIELDS, defaultsFor(FIELDS))).toMatchObject({ dpi: 150, mode: "a" });
     expect(withDefaults(FIELDS, { dpi: "" })).toMatchObject({ dpi: 150 });

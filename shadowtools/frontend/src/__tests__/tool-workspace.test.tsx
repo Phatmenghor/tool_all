@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
-import type { ToolDetail, ToolStatus } from "@/features/catalogs";
+import type { ToolDetail, ToolStatus } from "@/features/categories";
 
 // The shared workspace has its own tests under src/workspace/__tests__; here only the entry-point routing is checked.
 vi.mock("@/workspace", () => ({ ToolWorkspaceHost: () => <div data-testid="workspace-host" /> }));
@@ -13,8 +13,8 @@ function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
       code: "pdf_024",
       name: "Compress PDF",
       slug: "compress-pdf",
-      catalogSlug: "pdf-tools",
-      catalogName: "PDF Tools",
+      categorySlug: "pdf-tools",
+      categoryName: "PDF Tools",
       strategy: "CLIENT_SIDE",
       status: "IMPLEMENTED",
       usable: true,

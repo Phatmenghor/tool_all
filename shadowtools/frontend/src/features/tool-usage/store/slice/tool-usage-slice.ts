@@ -6,7 +6,7 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { ToolUsageStats } from "../models/response/tool-usage-response";
 import { fetchToolUsageStatsService } from "../thunks/tool-usage-thunks";
 
-export interface ToolUsageState {
+interface ToolUsageState {
   stats: ToolUsageStats | null;
   isStatsLoading: boolean;
   statsError: string | null;

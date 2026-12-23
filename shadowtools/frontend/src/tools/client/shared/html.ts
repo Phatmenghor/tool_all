@@ -2,7 +2,7 @@
 import TABLES from "./html-entities.json";
 
 const T = TABLES as unknown as { html5: Record<string, string>; codepoint2name: Record<string, string> };
-export const HTML5 = T.html5;
+const HTML5 = T.html5;
 export const CODEPOINT2NAME = T.codepoint2name;
 
 const INVALID_CHARREFS: Record<number, number> = {

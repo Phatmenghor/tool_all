@@ -6,7 +6,7 @@ import { md5, sha1 } from "@noble/hashes/legacy.js";
 import { pbkdf2 } from "@noble/hashes/pbkdf2.js";
 import { scrypt } from "@noble/hashes/scrypt.js";
 import { sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
-import catalog from "../specs/security-privacy-tools.json";
+import category from "../specs/security-privacy-tools.json";
 import { commaNum, pyFixed, pyRound } from "../shared/py";
 import { FileOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
@@ -597,7 +597,7 @@ function secureRandBelow(max: number): number {
   }
 }
 
-export const SEC_ENGINES = xkitEngine(catalog, {
+export const SEC_ENGINES = xkitEngine(category, {
   "aes-gcm-text-encryptor": async (p) => {
     const pw = String(p.password ?? "");
     if (!pw) throw xErr("MISSING_PASSWORD", runtimeT("engineErrors.sec.pleaseEnterAPassword"));

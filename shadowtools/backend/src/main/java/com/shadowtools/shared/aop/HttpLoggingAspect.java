@@ -23,7 +23,6 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.lang.reflect.Modifier;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
@@ -164,9 +163,7 @@ public class HttpLoggingAspect {
 
     private static void mask(JsonNode node) {
         if (node instanceof ObjectNode o) {
-            Iterator<Map.Entry<String, JsonNode>> it = o.fields();
-            while (it.hasNext()) {
-                Map.Entry<String, JsonNode> e = it.next();
+            for (Map.Entry<String, JsonNode> e : o.properties()) {
                 String key = e.getKey();
                 if (SECRET.matcher(key).matches() && !e.getValue().isNull()) {
                     e.setValue(TextNode.valueOf(MASK));

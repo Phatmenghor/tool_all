@@ -1,6 +1,6 @@
 import type { ToolParams } from "../shared/params";
 /* Client Image Tools. */
-import catalog from "../specs/image-tools.json";
+import category from "../specs/image-tools.json";
 import { xkitEngine } from "../shared/xkit";
 import { runWithImageProgress } from "./common";
 import { COMPRESS_HANDLERS } from "./compress";
@@ -27,4 +27,4 @@ const IMAGE_HANDLERS = Object.fromEntries(
   ]),
 );
 
-export const IMAGE_ENGINES = xkitEngine(catalog, IMAGE_HANDLERS);
+export const IMAGE_ENGINES = xkitEngine(category, IMAGE_HANDLERS);

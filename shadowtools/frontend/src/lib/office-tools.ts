@@ -1,5 +1,5 @@
 /* The 34 Document & Office Tools, grouped the way people think about office files. Used for icons/colours (tool-visual) and for the friendly guide
- * copy (tool-guide). The catalog itself lives in the backend (catalog/document-office-tools.json); this file only classifies slugs. */
+ * copy (tool-guide). The category itself lives in the backend (category/document-office-tools.json); this file only classifies slugs. */
 
 export type OfficeGroup = "word" | "convert" | "excel" | "ppt" | "text" | "privacy";
 

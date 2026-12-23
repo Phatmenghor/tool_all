@@ -176,7 +176,7 @@ const FEATURED_OFFSET_CITIES: Record<string, readonly string[]> = {
   "+14:00": ["Kiritimati (Line Islands)"],
 };
 
-export function formatOffsetMinutes(mins: number): { offset: string; offsetLabel: string } {
+function formatOffsetMinutes(mins: number): { offset: string; offsetLabel: string } {
   const rounded = Math.trunc(mins);
   if (rounded === 0) return { offset: "UTC", offsetLabel: "UTC+00:00" };
   const sign = rounded >= 0 ? "+" : "-";
@@ -203,7 +203,7 @@ function shortOffsetVariants(offset: string, offsetMinutes: number): string[] {
 }
 
 /** Computes the current UTC offset of an IANA time zone using Intl. */
-export function offsetForIana(iana: string, date: Date = new Date()): { offset: string; offsetLabel: string; offsetMinutes: number } {
+function offsetForIana(iana: string, date: Date = new Date()): { offset: string; offsetLabel: string; offsetMinutes: number } {
   if (!iana || iana.toUpperCase() === "UTC" || iana.toUpperCase() === "ETC/UTC" || iana.toUpperCase() === "ETC/GMT") {
     return { offset: "UTC", offsetLabel: "UTC+00:00", offsetMinutes: 0 };
   }

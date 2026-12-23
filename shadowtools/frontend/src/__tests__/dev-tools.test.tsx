@@ -2,7 +2,7 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { DEV_GROUPS, DEV_TOOL_SLUGS, devExtraKey, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";

@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
 /** Visual variant of an empty state. */
-export type EmptyStateVariant = "default" | "search" | "error" | "offline";
+type EmptyStateVariant = "default" | "search" | "error" | "offline";
 
 /** Props of EmptyState. */
 export interface EmptyStateProps {

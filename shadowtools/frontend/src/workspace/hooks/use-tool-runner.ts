@@ -3,8 +3,8 @@
 /* Loads the tool's engine and runs it: live as you type for cheap tools, on Run for the rest. Same rules as the previous page, so results are identical. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { validateOptions, withDefaults, type OptionValues } from "@/components/tools/options-form";
-import type { ToolDetail } from "@/features/catalogs";
+import { validateOptions, withDefaults } from "@/components/tools/options-form";
+import type { ToolDetail } from "@/features/categories";
 import { runtimeT } from "@/i18n/runtime";
 import { createSmoothProgress } from "@/lib/progress";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
@@ -13,7 +13,7 @@ import type { RunState, ToolSession, ToolShape } from "../lib/types";
 /** Longest text a browser-only tool accepts in its main box (it never leaves the device; this only protects the tab). */
 export const MAX_TEXT = 2_000_000;
 /** Pause before a live run: short for small inputs, longer for big ones so typing stays smooth. */
-export const liveDelay = (chars: number) => Math.min(400, 60 + Math.floor(chars / 4000));
+const liveDelay = (chars: number) => Math.min(400, 60 + Math.floor(chars / 4000));
 
 const waitForPaint = () =>
   new Promise<void>((resolve) => {
@@ -186,5 +186,3 @@ export function useToolRunner(
     tooLong,
   };
 }
-
-export type { OptionValues };

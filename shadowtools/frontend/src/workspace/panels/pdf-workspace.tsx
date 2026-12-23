@@ -3,7 +3,7 @@
 /* The full-screen workspace of the PDF tools (and Word / Excel / PowerPoint to PDF).
  * Left: files, their passwords, settings and Run. Right: Pages (a thumbnail grid you can pick from, reorder or just look at, and a large page) and Result.
  * Every engine is the same one the previous page used, so output is identical. */
-import { localizeCatalogText } from "@/i18n/catalog-text";
+import { localizeCategoryText } from "@/i18n/category-text";
 import { AlertTriangle, ArrowDown, ArrowUp, Eye, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
 import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppTabs } from "@/components/custom";
@@ -18,6 +18,7 @@ import { PageNumberLivePreview, WatermarkLivePreview } from "@/components/tools/
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { toolBackPath } from "@/lib/category-path";
 import { cn } from "@/lib/utils";
 import type { MigratedPdfToolConfig } from "@/tools/pdf";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
@@ -35,7 +36,7 @@ import { PdfResultsPanel } from "./pdf-results-panel";
 type PagesView = "select" | "order" | "files" | "split" | "watermark" | "pagenum" | "sign" | "look";
 
 /** What the Pages tab shows for a tool. */
-export function pagesViewOf(cfg: MigratedPdfToolConfig): PagesView {
+function pagesViewOf(cfg: MigratedPdfToolConfig): PagesView {
   if (cfg.pagePicker) return cfg.pagePicker.mode;
   if (cfg.needsSplitPlanner) return "split";
   if (cfg.needsWatermarkStyles) return "watermark";
@@ -147,10 +148,10 @@ export function PdfWorkspace(props: LayoutProps) {
       <div className="flex h-full min-h-0 flex-col">
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-4">
           <UploadDropArea
-            title={localizeCatalogText(t, config.dropPrompt)}
+            title={localizeCategoryText(t, config.dropPrompt)}
             cta={b.maxFiles > 1 ? t("workspace.chooseFilesBtn") : t("workspace.chooseFileBtn")}
-            ariaLabel={localizeCatalogText(t, config.dropPrompt)}
-            hint={localizeCatalogText(t, config.dropHint)}
+            ariaLabel={localizeCategoryText(t, config.dropPrompt)}
+            hint={localizeCategoryText(t, config.dropHint)}
             hintId={`${slug}-hint`}
             compact={b.queue.length > 0}
             compactTitle={b.maxFiles > 1 ? t("workspace.addMoreFiles") : t("workspace.replaceFile")}
@@ -180,7 +181,7 @@ export function PdfWorkspace(props: LayoutProps) {
             <AdminTestFilesModal
               open={testPickerOpen}
               onOpenChange={setTestPickerOpen}
-              catalogSlug={detail.tool.catalogSlug}
+              categorySlug={detail.tool.categorySlug}
               toolSlug={detail.tool.slug}
               toolName={detail.tool.name}
               accept={config.accept
@@ -573,7 +574,7 @@ export function PdfWorkspace(props: LayoutProps) {
       <WorkspaceShell
         slug={detail.tool.slug}
         title={detail.tool.name}
-        backHref={ROUTES.PUBLIC.CATALOG(detail.tool.catalogSlug)}
+        backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(detail.tool))}
         toolbar={null}
         input={input}
         output={output}

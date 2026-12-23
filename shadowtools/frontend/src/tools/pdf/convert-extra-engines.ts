@@ -1,5 +1,5 @@
 /**
- * Browser-side converters for the remaining PDF catalog tools: TIFF -> PDF, Markdown -> PDF, PDF -> HTML,
+ * Browser-side converters for the remaining PDF category tools: TIFF -> PDF, Markdown -> PDF, PDF -> HTML,
  * PDF -> Excel, PDF -> PowerPoint. Heavy libraries (utif2, marked, exceljs, pptxgenjs, pako) are imported lazily
  * inside each function so they never reach the initial page bundle.
  */

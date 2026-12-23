@@ -6,7 +6,7 @@ import { compact, niceScale, shortDate, topRoundedBar, useElementWidth } from ".
 import { useOptionalI18n } from "@/context/i18n-provider";
 
 /** One stacked series (key, label, colour). */
-export interface StackSeries {
+interface StackSeries {
   key: string;
   label: string;
   color: string;

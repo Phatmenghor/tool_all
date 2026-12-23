@@ -98,7 +98,7 @@ function tryJson(v: string): unknown | undefined {
 const defaultT = translator(DEFAULT_LOCALE);
 
 /** Formats one field. `wide` = give it the full modal width. */
-export function formatValue(key: string, value: unknown, t: Translate = defaultT): { node: ReactNode; wide: boolean } {
+function formatValue(key: string, value: unknown, t: Translate = defaultT): { node: ReactNode; wide: boolean } {
   if (value === null || value === undefined || value === "") return { node: <span className="text-muted-foreground">—</span>, wide: false };
   if (typeof value === "boolean") {
     return {
@@ -142,7 +142,7 @@ export function formatValue(key: string, value: unknown, t: Translate = defaultT
 }
 
 /** Picks the modal width from the content: nested data / long text / many fields get more room. */
-export function detailSizeFor(entries: [string, unknown][]): AppModalSize {
+function detailSizeFor(entries: [string, unknown][]): AppModalSize {
   const nested =
     entries.some(([, v]) => typeof v === "object" && v !== null) ||
     entries.some(([, v]) => typeof v === "string" && tryJson(v) !== undefined);

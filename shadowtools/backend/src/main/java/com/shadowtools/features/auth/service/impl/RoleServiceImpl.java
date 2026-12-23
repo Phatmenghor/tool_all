@@ -8,7 +8,7 @@ import com.shadowtools.features.auth.dto.response.RoleResponse;
 import com.shadowtools.features.auth.mapper.RoleMapper;
 import com.shadowtools.features.auth.models.Role;
 import com.shadowtools.features.auth.repository.RoleRepository;
-import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.features.auth.service.RoleService;
 import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.PaginationResponse;
@@ -27,7 +27,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class RoleServiceImpl implements RoleService {
 
     private final RoleRepository roleRepository;
-    private final RoleCatalog roleCatalog;
+    private final RoleRegistry roleRegistry;
     private final PaginationMapper paginationMapper;
     private final RoleMapper roleMapper;
 
@@ -65,7 +65,7 @@ public class RoleServiceImpl implements RoleService {
         Role role = roleMapper.toEntity(req);
         role.setCode(code);
         Role saved = roleRepository.save(role);
-        roleCatalog.evict();
+        roleRegistry.evict();
         return toResponse(saved);
     }
 
@@ -74,7 +74,7 @@ public class RoleServiceImpl implements RoleService {
         Role role = find(id);
         roleMapper.updateEntity(req, role);
         Role saved = roleRepository.save(role);
-        roleCatalog.evict();
+        roleRegistry.evict();
         return toResponse(saved);
     }
 
@@ -90,7 +90,7 @@ public class RoleServiceImpl implements RoleService {
         role.softDelete();
         role.setCode(role.getCode() + "_DELETED_" + System.currentTimeMillis());
         roleRepository.save(role);
-        roleCatalog.evict();
+        roleRegistry.evict();
     }
 
     private Role find(UUID id) {

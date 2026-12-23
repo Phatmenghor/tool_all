@@ -18,7 +18,7 @@ import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { outputLabelOf } from "../../lib/labels";
@@ -84,7 +84,7 @@ const NEXT_STEPS: { slug: string; key: TdsKey }[] = [
 ];
 
 /** Which inline settings matter for what the visitor has chosen so far. */
-export function isRelevant(slug: string, f: OptionField, v: Record<string, unknown>): boolean {
+function isRelevant(slug: string, f: OptionField, v: Record<string, unknown>): boolean {
   if (slug === "filter-csv-rows") {
     const op = String(v.operator ?? "equals");
     if (f.name === "value") return op !== "empty" && op !== "notEmpty";
@@ -374,7 +374,7 @@ const CSV_CHIPS: ChipSpec[] = [
 ];
 
 /** Result rows as a table; headerless results get A, B, C column names. */
-export function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_ROWS): TableData | null {
+function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_ROWS): TableData | null {
   const clean = text.replace(/^\ufeff/, "");
   const rows = parseCsvPreview(clean, detectDelimiter(clean), maxRows + 2);
   if (rows.length === 0) return null;

@@ -38,7 +38,6 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.lang.reflect.Proxy;
 import java.util.Base64;
-import java.util.List;
 import java.util.Optional;
 
 class ProjectKeyTest {

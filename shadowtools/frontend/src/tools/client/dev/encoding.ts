@@ -76,14 +76,14 @@ function base64Encoder(o: Opts): TextOut {
   return R(s + "\n", "encoded.txt", { inputBytes: raw.length, outputChars: s.length });
 }
 
-export function decodeBase64(text: string): Uint8Array {
+function decodeBase64(text: string): Uint8Array {
   let s = text.trim();
   const m = /^data:[^,;]*(;[^,]*)?,/i.exec(s);
   if (m) s = s.slice(m[0].length);
   s = s.replace(/\s+/g, "");
   if (!s) throw E("MISSING_OPTION", runtimeT("engineErrors.dev.pasteSomeBase64First"));
-  if (!/^[A-Za-z0-9+/_\-]*={0,2}$/.test(s)) {
-    const bad = cps(s).find((c) => !/[A-Za-z0-9+/_=\-]/.test(c)) ?? "?";
+  if (!/^[A-Za-z0-9+/_-]*={0,2}$/.test(s)) {
+    const bad = cps(s).find((c) => !/[A-Za-z0-9+/_=-]/.test(c)) ?? "?";
     throw E("INVALID_BASE64", `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`);
   }
   let core = s.replace(/=+$/, "");
@@ -135,7 +135,7 @@ export function quote(s: string, safe = "/"): string {
   }
   return out;
 }
-export const quotePlus = (s: string, safe = "") => (s.includes(" ") ? quote(s, safe + " ").replace(/ /g, "+") : quote(s, safe));
+const quotePlus = (s: string, safe = "") => (s.includes(" ") ? quote(s, safe + " ").replace(/ /g, "+") : quote(s, safe));
 
 /** Python `unquote(s, errors="strict")`. */
 export function unquote(s: string): string {
@@ -198,13 +198,13 @@ const htmlEntityDecoder = (o: Opts) => R(unescapeHtml(textIn(o, "input", true, u
 
 // ------------------------------------------------------------------------------------------------- JWT
 function b64uDecode(part: string, what: string): Uint8Array {
-  if (!/^[A-Za-z0-9_\-]*$/.test(part)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
+  if (!/^[A-Za-z0-9_-]*$/.test(part)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
   const pad = part + "=".repeat((4 - (part.length % 4)) % 4);
   const out = b64decodeStrict(pad.replace(/-/g, "+").replace(/_/g, "/"));
   if (!out) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
   return out;
 }
-export const b64u = (raw: Uint8Array) => b64encode(raw, true).replace(/=+$/, "");
+const b64u = (raw: Uint8Array) => b64encode(raw, true).replace(/=+$/, "");
 const HS: Record<string, Parameters<typeof hmac>[0]> = { HS256: sha256, HS384: sha384, HS512: sha512 } as Record<
   string,
   Parameters<typeof hmac>[0]
@@ -412,7 +412,7 @@ function hexTextConverter(o: Opts): TextOut {
     const sep = o.choice("separator", ["space", "none", "colon", "comma", "0x"] as const, "space");
     return R((sep === "0x" ? digits.map((d) => "0x" + d).join(" ") : digits.join(HEX_SEPS[sep])) + "\n", "hex.txt", { bytes: raw.length });
   }
-  const cleaned = text.replace(/0[xX]|\\x|[\s:,;\-]/g, "");
+  const cleaned = text.replace(/0[xX]|\\x|[\s:,;-]/g, "");
   if (!cleaned || !/^[0-9A-Fa-f]+$/.test(cleaned)) throw E("INVALID_HEX", runtimeT("engineErrors.dev.thisIsNotValidHexUse"));
   if (cleaned.length % 2) throw E("INVALID_HEX", runtimeT("engineErrors.dev.theHexHasAnOddNumber"));
   const bytes = Uint8Array.from(cleaned.match(/../g)!.map((h) => parseInt(h, 16)));
@@ -443,7 +443,7 @@ function binaryTextConverter(o: Opts): TextOut {
 
 // ------------------------------------------------------------------------------------------------- JSON string escaping
 /** Python `json.dumps(str, ensure_ascii=...)`. */
-export function jsonStr(s: string, ascii: boolean): string {
+function jsonStr(s: string, ascii: boolean): string {
   const base = JSON.stringify(s);
   if (!ascii) return base;
   return base.replace(/[\u007f-￿]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));

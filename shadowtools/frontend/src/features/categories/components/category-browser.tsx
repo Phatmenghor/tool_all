@@ -1,0 +1,78 @@
+/* Categories index: every category with its subcategories as cards, searchable, with breadcrumbs. */
+"use client";
+
+import { useMemo, useState } from "react";
+import { AppLink } from "@/components/custom/app-link";
+import { AppSearchInput } from "@/components/custom/app-search-input";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { CategoryIcon } from "@/components/site/category-icon";
+import { EmptyState } from "@/components/site/empty-state";
+import { ROUTES } from "@/constants/app-routes/routes";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { categoryGlow, categoryGradient } from "@/lib/category-tone";
+import { filterTree } from "@/lib/category-path";
+import { ChildGrid } from "./node-overview";
+import type { CategoryNode } from "@/features/categories";
+
+/** The /categories screen body. */
+export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
+  const { t } = useOptionalI18n();
+  const [query, setQuery] = useState("");
+  const shown = useMemo(() => filterTree(tree, query), [tree, query]);
+  const toolsLabel = t("category.tools");
+  return (
+    <div className="space-y-6">
+      <Breadcrumbs
+        label={t("category.breadcrumb")}
+        items={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("nav.categories"), href: ROUTES.PUBLIC.CATEGORIES },
+        ]}
+      />
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">{t("nav.categories")}</h1>
+          <p className="mt-1 text-muted-foreground">
+            {t("category.indexSummary", { categories: tree.length, tools: tree.reduce((n, c) => n + c.implementedTools, 0) })}
+          </p>
+        </div>
+        <div className="sm:w-80">
+          <AppSearchInput
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onClear={() => setQuery("")}
+            clearLabel={t("category.clearSearch")}
+            placeholder={t("category.searchCategories")}
+            aria-label={t("category.searchCategories")}
+            className="h-10"
+          />
+        </div>
+      </div>
+
+      {shown.length === 0 ? (
+        <EmptyState variant="search" title={t("category.noCategoryFound")} />
+      ) : (
+        shown.map((c) => (
+          <section key={c.id} aria-labelledby={`cat-${c.slug}`} data-testid={`category-${c.slug}`} className="space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <h2 id={`cat-${c.slug}`} className="flex items-center gap-3 text-xl font-bold tracking-tight">
+                <span
+                  className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
+                  style={{ background: categoryGradient(c.slug), boxShadow: categoryGlow(c.slug) }}
+                >
+                  <CategoryIcon name={c.icon} className="h-5 w-5" />
+                </span>
+                {c.name}
+                <span className="text-sm font-medium text-muted-foreground">{`${c.implementedTools} ${toolsLabel.toLowerCase()}`}</span>
+              </h2>
+              <AppLink href={ROUTES.PUBLIC.CATEGORY(c.path)} className="text-sm font-medium text-primary hover:underline">
+                {t("common.viewAll")}
+              </AppLink>
+            </div>
+            <ChildGrid nodes={c.children} tone={c.slug} toolsLabel={toolsLabel} />
+          </section>
+        ))
+      )}
+    </div>
+  );
+}

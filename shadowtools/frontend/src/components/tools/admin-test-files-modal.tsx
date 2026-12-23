@@ -27,7 +27,7 @@ const formatSize = (n: number) =>
 export interface AdminTestFilesModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  catalogSlug: string;
+  categorySlug: string;
   toolSlug: string;
   toolName?: string;
   accept: string[];
@@ -50,7 +50,7 @@ async function fetchAsFile(entry: TestFileEntry, failedMessage: (name: string, s
 export function AdminTestFilesModal({
   open,
   onOpenChange,
-  catalogSlug,
+  categorySlug,
   toolSlug,
   toolName,
   accept,
@@ -85,7 +85,7 @@ export function AdminTestFilesModal({
     setError(null);
 
     const qs = new URLSearchParams({
-      catalog: catalogSlug,
+      category: categorySlug,
       slug: toolSlug,
       accept: acceptKey,
     });
@@ -137,7 +137,7 @@ export function AdminTestFilesModal({
     };
     // Callbacks (onSelectFiles, t) are intentionally not deps: re-fetching on every parent render would reload the list.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, catalogSlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
+  }, [open, categorySlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
 
   const list = useMemo(() => {
     if (!data) return [];

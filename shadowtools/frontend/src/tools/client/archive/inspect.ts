@@ -42,7 +42,7 @@ function toHex(b: Uint8Array): string {
   return s;
 }
 
-export function digestBytes(algo: string, data: Uint8Array): string {
+function digestBytes(algo: string, data: Uint8Array): string {
   switch (algo) {
     case "crc32":
       return crc32(data).toString(16).padStart(8, "0");
@@ -255,7 +255,7 @@ function textKind(data: Uint8Array): [string, string, string[], string, Record<s
   return [label, mime, exts, "text", { encoding: enc }];
 }
 
-export function detectFileType(name: string, data: Uint8Array): Record<string, unknown> {
+function detectFileType(name: string, data: Uint8Array): Record<string, unknown> {
   const head = data.subarray(0, 2048);
   const ascii4 = (a: number, b: number) => new TextDecoder("latin1").decode(head.subarray(a, b));
   let label: string | null = null;

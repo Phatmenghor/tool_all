@@ -74,7 +74,7 @@ function add(s: Shape, v: J, depth: number): void {
   }
 }
 
-export const singular = (w: string) =>
+const singular = (w: string) =>
   /ies$/i.test(w)
     ? w.replace(/ies$/i, "y")
     : /(ss|us|is)$/i.test(w)
@@ -84,12 +84,12 @@ export const singular = (w: string) =>
         : /s$/i.test(w) && w.length > 3
           ? w.slice(0, -1)
           : w;
-export const wordsOf = (s: string): string[] =>
+const wordsOf = (s: string): string[] =>
   s
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
-export const pascal = (s: string) =>
+const pascal = (s: string) =>
   wordsOf(s)
     .map((w) => w[0].toUpperCase() + w.slice(1))
     .join("");
@@ -154,7 +154,7 @@ export function inferModel(value: J, opt: InferOptions): Model {
   return { root: root.t, classes };
 }
 
-export const RESERVED: Record<string, string[]> = {
+const RESERVED: Record<string, string[]> = {
   ts: "break case catch class const continue debugger default delete do else enum export extends false finally for function if import in instanceof new null return super switch this throw true try typeof var void while with let static yield await implements interface package private protected public".split(
     " ",
   ),

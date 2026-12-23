@@ -1,5 +1,5 @@
 /* Helpers over a tool's option fields: what changed from the default, one-line summaries, and what may be remembered. */
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { defaultsFor, isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { isSensitiveField } from "./sensitive";
 
@@ -12,7 +12,7 @@ export function changedFields(fields: OptionField[], values: OptionValues): Opti
 }
 
 /** Short, readable text for one option value ("2 spaces", "on", "interface"). */
-export function displayValue(f: OptionField, v: unknown, locale: string, onLabel = "on", offLabel = "off"): string {
+function displayValue(f: OptionField, v: unknown, locale: string, onLabel = "on", offLabel = "off"): string {
   if (typeof v === "boolean") return v ? onLabel : offLabel;
   if (f.type === "select") {
     const o = f.options?.find((x) => x.value === String(v));

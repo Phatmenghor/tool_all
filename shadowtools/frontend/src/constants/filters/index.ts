@@ -31,13 +31,13 @@ export const getStatusOptions = (t: Translate): FilterOption[] => keyed(t, "filt
 /** Status filter with an "All status" entry. */
 export const getStatusFilter = (t: Translate): FilterOption[] => withAll(t("filters.allStatus"), getStatusOptions(t));
 
-/* catalogs */
+/* categories */
 
-/** Catalog status choices. */
-export const getCatalogStatusOptions = (t: Translate): FilterOption[] => keyed(t, "filters.status", ["ACTIVE", "PLANNED", "DISABLED"]);
+/** Category status choices. */
+export const getCategoryStatusOptions = (t: Translate): FilterOption[] => keyed(t, "filters.status", ["ACTIVE", "PLANNED", "DISABLED"]);
 
-/** Catalog status filter with an "All status" entry. */
-export const getCatalogStatusFilter = (t: Translate): FilterOption[] => withAll(t("filters.allStatus"), getCatalogStatusOptions(t));
+/** Category status filter with an "All status" entry. */
+export const getCategoryStatusFilter = (t: Translate): FilterOption[] => withAll(t("filters.allStatus"), getCategoryStatusOptions(t));
 
 /* tools */
 

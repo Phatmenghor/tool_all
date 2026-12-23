@@ -14,7 +14,7 @@ export const PPTX_RE = /\.(pptx|pptm|potx)$/i;
 
 const XML_ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 
-export function decodeXml(s: string): string {
+function decodeXml(s: string): string {
   return s.replace(/&(#x?[0-9a-fA-F]+|\w+);/g, (m, e: string) => {
     if (e[0] === "#") {
       const code = e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
@@ -41,7 +41,7 @@ export interface CellPreview {
   numeric?: boolean;
 }
 
-export interface MergePreview {
+interface MergePreview {
   row: number;
   col: number;
   rowSpan: number;
@@ -227,12 +227,12 @@ const WEB_IMAGE_MIME: Record<string, string> = {
   svg: "image/svg+xml",
 };
 
-export function attr(tag: string, name: string): string | undefined {
+function attr(tag: string, name: string): string | undefined {
   return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 }
 
 /** Resolve "../media/image1.png" against the folder of the part that references it. */
-export function resolvePath(baseDir: string, target: string): string {
+function resolvePath(baseDir: string, target: string): string {
   const parts = (target.startsWith("/") ? target.slice(1) : `${baseDir}/${target}`).split("/");
   const out: string[] = [];
   for (const p of parts) {
@@ -243,7 +243,7 @@ export function resolvePath(baseDir: string, target: string): string {
 }
 
 /** rId -> zip path of every relationship of one part (e.g. ppt/slides/_rels/slide1.xml.rels). */
-export async function readRels(zip: JSZip, relsPath: string, baseDir: string): Promise<Map<string, string>> {
+async function readRels(zip: JSZip, relsPath: string, baseDir: string): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   const rels = zip.files[relsPath];
   if (!rels) return map;
@@ -256,7 +256,7 @@ export async function readRels(zip: JSZip, relsPath: string, baseDir: string): P
   return map;
 }
 
-export async function readPicture(zip: JSZip, path: string | undefined): Promise<Blob | null> {
+async function readPicture(zip: JSZip, path: string | undefined): Promise<Blob | null> {
   if (!path || !zip.files[path]) return null;
   const mime = WEB_IMAGE_MIME[path.split(".").pop()?.toLowerCase() ?? ""];
   if (!mime) return null;
@@ -272,7 +272,7 @@ export interface SlidePreview {
 }
 
 /** Slide part names in presentation order (presentation.xml's slide list), falling back to slide number order. */
-export async function slideOrder(zip: JSZip): Promise<string[]> {
+async function slideOrder(zip: JSZip): Promise<string[]> {
   const numbered = Object.keys(zip.files)
     .filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))
     .sort((a, b) => Number(a.match(/(\d+)/)![1]) - Number(b.match(/(\d+)/)![1]));
@@ -316,7 +316,7 @@ export async function readPptxSlides(file: Blob): Promise<SlidePreview[]> {
 
 const PARA_RE = /<w:p\b[^>]*\/>|<w:p\b[^>]*>[\s\S]*?<\/w:p>/g;
 
-export async function readDocxText(file: Blob): Promise<string> {
+async function readDocxText(file: Blob): Promise<string> {
   const zip = await JSZip.loadAsync(await file.arrayBuffer());
   const doc = zip.files["word/document.xml"];
   if (!doc) return "";

@@ -1,24 +1,7 @@
 /* Calculator Tools - money (10), ported from shadowtools-worker/app/tools/calc_finance.py.
  * Decimal maths, half-up rounding to cents, fixed two-decimal strings; schedules capped at 1,200 monthly rows. */
 import { ClientToolError, choice, noFiles, type Options, type ReportData, type ReportEngine } from "../shared/report";
-import {
-  CEIL,
-  D,
-  HALF_UP,
-  MAX_SCHEDULE,
-  amount,
-  dec,
-  div,
-  integral,
-  money as M,
-  need,
-  num,
-  pct,
-  plain,
-  q2,
-  rate,
-  type Dec,
-} from "../shared/decimal";
+import { CEIL, D, HALF_UP, MAX_SCHEDULE, amount, dec, div, integral, money as M, need, pct, q2, rate, type Dec } from "../shared/decimal";
 import { runtimeT } from "@/i18n/runtime";
 
 const ZERO = new D(0);
@@ -50,7 +33,7 @@ interface Row {
 }
 
 /** Returns (scheduled payment, monthly rows, total interest, total paid). Interest is rounded to cents every month. */
-export function amortize(p: Dec, annualPct: Dec, n: number, extra: Dec = ZERO): [Dec, Row[], Dec, Dec] {
+function amortize(p: Dec, annualPct: Dec, n: number, extra: Dec = ZERO): [Dec, Row[], Dec, Dec] {
   const r = annualPct.div(1200);
   const pay = q2(emi(p, r, n));
   let bal = p;
@@ -232,89 +215,6 @@ export const compoundInterestCalculator: ReportEngine = ({ options: o, files }) 
   };
 };
 
-export const simpleInterestCalculator: ReportEngine = ({ options: o, files }) => {
-  noFiles(files);
-  const p = need(amount(o, "principal", "the amount", { positive: true }), "the amount");
-  const ar = need(rate(o, "annualRate", "the yearly interest rate", { hi: 1000 }), "the interest rate");
-  const t = need(dec(o, "time", { label: "the time", positive: true, hi: 100000 }), "the time");
-  const unit = choice(o, "timeUnit", ["years", "months", "days"] as const, "years");
-  const yrs = unit === "years" ? t : unit === "months" ? t.div(12) : t.div(365);
-  if (yrs.gt(1000)) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.theTimeCannotBeMore"));
-  const perYear = p.mul(ar).div(100);
-  const interest = perYear.mul(yrs);
-  const out: ReportData = {
-    principal: M(p),
-    interest: M(interest),
-    totalAmount: M(p.add(interest)),
-    timeInYears: num(yrs, 6),
-    interestPerYear: M(perYear),
-  };
-  const rows: ReportData[] = [];
-  for (let y = 1; yrs.gt(y - 1) && y <= 50; y++) {
-    const part = D.min(1, yrs.sub(y - 1));
-    rows.push({ year: y, interestThisYear: M(perYear.mul(part)), totalSoFar: M(p.add(perYear.mul(D.min(y, yrs)))) });
-  }
-  if (rows.length) out.yearByYear = rows;
-  return out;
-};
-
-export const roiInvestmentCalculator: ReportEngine = ({ options: o, files }) => {
-  noFiles(files);
-  const inv = need(amount(o, "initialInvestment", "the amount invested", { positive: true }), "the amount invested");
-  const fin = need(amount(o, "finalValue", "the final value"), "the final value");
-  const costs = amount(o, "extraCosts", "the extra costs", { required: false, def: 0 }) ?? ZERO;
-  const yrs = dec(o, "years", { label: "the number of years", positive: true, hi: 200 });
-  const cost = inv.add(costs);
-  const gain = fin.sub(cost);
-  const out: ReportData = {
-    totalCost: M(cost),
-    finalValue: M(fin),
-    netProfit: M(gain),
-    roiPercent: pct(gain.div(cost).mul(100), 4),
-    multiple: num(fin.div(cost), 4),
-    result: gain.gt(0) ? "profit" : gain.lt(0) ? "loss" : "break-even",
-  };
-  if (yrs !== null) {
-    if (fin.gt(0)) out.annualisedReturnPercent = pct(fin.div(cost).pow(new D(1).div(yrs)).sub(1).mul(100), 4);
-    out.years = num(yrs, 4);
-    out.profitPerYear = M(gain.div(yrs));
-  }
-  return out;
-};
-
-export const profitMarginMarkupCalculator: ReportEngine = ({ options: o, files }) => {
-  noFiles(files);
-  const mode = choice(o, "mode", ["fromCostPrice", "fromCostMargin", "fromCostMarkup", "fromPriceMargin"] as const, "fromCostPrice");
-  let cost: Dec;
-  let price: Dec;
-  const costIn = () => need(amount(o, "cost", "the cost", { positive: true }), "the cost");
-  const priceIn = () => need(amount(o, "sellingPrice", "the selling price", { positive: true }), "the selling price");
-  const marginIn = () => need(dec(o, "marginPercent", { label: "the profit margin %", lo: 0, hi: 99.99 }), "the profit margin %");
-  if (mode === "fromCostPrice") {
-    cost = costIn();
-    price = priceIn();
-  } else if (mode === "fromCostMargin") {
-    cost = costIn();
-    price = cost.div(new D(1).sub(marginIn().div(100)));
-  } else if (mode === "fromCostMarkup") {
-    cost = costIn();
-    const mk = need(dec(o, "markupPercent", { label: "the markup %", lo: 0, hi: 100000 }), "the markup %");
-    price = cost.mul(mk.div(100).add(1));
-  } else {
-    price = priceIn();
-    cost = price.mul(new D(1).sub(marginIn().div(100)));
-  }
-  const profit = price.sub(cost);
-  return {
-    cost: M(cost),
-    sellingPrice: M(price),
-    profit: M(profit),
-    marginPercent: pct(profit.div(price).mul(100), 4),
-    markupPercent: pct(div(profit, cost, "the cost").mul(100), 4),
-    note: "Margin is profit as a share of the selling price. Markup is profit as a share of the cost.",
-  };
-};
-
 export const discountCalculator: ReportEngine = ({ options: o, files }) => {
   noFiles(files);
   const price = need(amount(o, "originalPrice", "the original price"), "the original price");
@@ -385,33 +285,5 @@ export const tipBillSplitCalculator: ReportEngine = ({ options: o, files }) => {
     tipPerPerson: M(tip.div(people)),
     totalPaidAfterRounding: M(grand),
     extraTipFromRounding: M(grand.sub(total)),
-  };
-};
-
-export const salaryHourlyConverter: ReportEngine = ({ options: o, files }) => {
-  noFiles(files);
-  const amt = need(amount(o, "amount", "the amount", { positive: true }), "the amount");
-  const frm = choice(o, "from", ["hourly", "daily", "weekly", "monthly", "yearly"] as const, "hourly");
-  const hpw = dec(o, "hoursPerWeek", { label: "the hours per week", def: 40, positive: true, hi: 168 }) as Dec;
-  const dpw = dec(o, "daysPerWeek", { label: "the days per week", def: 5, positive: true, hi: 7 }) as Dec;
-  const wpy = dec(o, "weeksPerYear", { label: "the paid weeks per year", def: 52, positive: true, hi: 52 }) as Dec;
-  if (hpw.div(dpw).gt(24)) {
-    throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.calc.thatIsMoreThan24"));
-  }
-  const year = {
-    hourly: amt.mul(hpw).mul(wpy),
-    daily: amt.mul(dpw).mul(wpy),
-    weekly: amt.mul(wpy),
-    monthly: amt.mul(12),
-    yearly: amt,
-  }[frm];
-  return {
-    hourly: M(year.div(hpw.mul(wpy))),
-    daily: M(year.div(dpw.mul(wpy))),
-    weekly: M(year.div(wpy)),
-    everyTwoWeeks: M(year.div(wpy).mul(2)),
-    monthly: M(year.div(12)),
-    yearly: M(year),
-    basis: `${plain(hpw, 2)} hours a week, ${plain(dpw, 2)} days a week, ${plain(wpy, 2)} paid weeks a year`,
   };
 };

@@ -7,7 +7,7 @@ import { isFieldHidden, OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { exportResultFile } from "@/lib/export-result";
 import { loadClientTool } from "@/tools/registry";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 
 describe("Developer Tools IDE assists & smart options", () => {
   const writeText = vi.fn(async () => undefined);

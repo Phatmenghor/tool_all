@@ -196,79 +196,6 @@ export async function runImageBatch(
   );
 }
 
-/** Shared multi-file batch runner for text/JSON image tools (image-to-base64, image-metadata-viewer, color-palette-extractor). */
-export async function runImageTextBatch(
-  files: File[],
-  maxFiles: number,
-  accept: string[],
-  label: string,
-  processOne: (f: UploadedFile) => Promise<{
-    outputName: string;
-    mime: string;
-    text: string;
-    jsonEntry?: unknown;
-    meta?: ReportData;
-  }>,
-  combinedFilename: string,
-  combinedMime: string,
-): Promise<TextOut> {
-  if (files.length < 1 || files.length > maxFiles) {
-    throw xErr(
-      "WRONG_FILE_COUNT",
-      maxFiles === 1
-        ? runtimeT("engineErrors.shared.uploadExactly", { nMin: 1, label })
-        : runtimeT("engineErrors.shared.uploadBetween", { nMin: 1, nMax: maxFiles, label }),
-    );
-  }
-  if (files.length === 1) {
-    reportImageProgress(15, files[0].name);
-    await yieldToBrowser();
-    const up = await needInputs(files, 1, maxFiles, accept, label);
-    const single = await processOne(up[0]);
-    reportImageProgress(90);
-    return new TextOut(single.text, single.outputName, single.mime, single.meta ?? {});
-  }
-
-  const batchItems: ClientBatchItem[] = [];
-  const seenNames = new Set<string>();
-  const jsonEntries: unknown[] = [];
-  const textSections: string[] = [];
-  let okCount = 0;
-
-  for (let i = 0; i < files.length; i++) {
-    const f = files[i];
-    reportImageProgress(Math.round(8 + (i / files.length) * 84), `${i + 1} / ${files.length} · ${f.name}`);
-    await yieldToBrowser();
-    try {
-      const up = await readOneUploadedFile(f, accept);
-      const res = await processOne(up);
-      const outName = dedupeKey(res.outputName, seenNames);
-      const blob = new Blob([res.text], { type: res.mime });
-      batchItems.push({
-        input: f.name,
-        status: "ok",
-        outputName: outName,
-        mime: res.mime,
-        sizeBytes: blob.size,
-        blob,
-        text: res.text,
-      });
-      if (res.jsonEntry !== undefined) jsonEntries.push(res.jsonEntry);
-      textSections.push(`=== ${f.name} ===\n${res.text}`);
-      okCount++;
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Could not process the image.";
-      batchItems.push({ input: f.name, status: "error", error: message });
-      jsonEntries.push({ file: f.name, error: message });
-      textSections.push(`=== ${f.name} (Error) ===\n${message}`);
-    }
-  }
-
-  const isJson = combinedMime.includes("json");
-  const combinedText = isJson ? JSON.stringify(jsonEntries, null, 2) : textSections.join("\n\n");
-  return new TextOut(combinedText, combinedFilename, combinedMime, { images: okCount, failed: files.length - okCount }, batchItems);
-}
-
 export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
   const { width: w, height: h, rgba } = img;
   const out = new Uint8Array(rgba.length);
@@ -287,13 +214,11 @@ export function flipRgba(img: RgbaImage, horizontal: boolean): RgbaImage {
   return { width: w, height: h, rgba: out };
 }
 
-export const MAX_SIDE = 10_000;
-export const MAX_PX = 40_000_000;
+const MAX_SIDE = 10_000;
+const MAX_PX = 40_000_000;
 
 export const RASTER_EXT = [".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".gif"];
 export const WEB_IMAGE_EXT = [".jpg", ".jpeg", ".png", ".webp"];
-export const MULTI_FRAME_EXT = [".webp", ".tiff", ".tif", ".gif"];
-export const CONVERT_TARGET_EXT = [".png", ".jpg", ".jpeg", ".webp", ".bmp", ".tiff", ".tif", ".gif"];
 
 export type RgbaTuple = [number, number, number, number];
 
@@ -326,7 +251,7 @@ export function stemName(name: string): string {
   return dot > 0 ? base.slice(0, dot) : base || "image";
 }
 
-export function extOfName(name: string): string {
+function extOfName(name: string): string {
   const dot = name.lastIndexOf(".");
   return dot >= 0 ? name.slice(dot + 1).toLowerCase() : "";
 }
@@ -335,14 +260,14 @@ export function clampByte(v: number): number {
   return v <= 0 ? 0 : v >= 255 ? 255 : Math.round(v);
 }
 
-export function hasTransparency(img: RgbaImage): boolean {
+function hasTransparency(img: RgbaImage): boolean {
   for (let i = 3; i < img.rgba.length; i += 4) {
     if (img.rgba[i] < 255) return true;
   }
   return false;
 }
 
-export function flattenOnBg(img: RgbaImage, bg: RgbaTuple = [255, 255, 255, 255]): RgbaImage {
+function flattenOnBg(img: RgbaImage, bg: RgbaTuple = [255, 255, 255, 255]): RgbaImage {
   const out = new Uint8Array(img.rgba.length);
   for (let i = 0; i < img.rgba.length; i += 4) {
     const a = img.rgba[i + 3] / 255;
@@ -407,7 +332,7 @@ function u32be(b: Uint8Array, o: number): number {
   return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0;
 }
 
-export function decodeBmp(b: Uint8Array): RgbaImage {
+function decodeBmp(b: Uint8Array): RgbaImage {
   if (b.length < 54 || b[0] !== 0x42 || b[1] !== 0x4d) throw xErr("INVALID_IMAGE", runtimeT("engineErrors.image.invalidBmpFile"));
   const pxOffset = u32le(b, 10);
   const w = i32le(b, 18);
@@ -453,7 +378,7 @@ export function decodeBmp(b: Uint8Array): RgbaImage {
   return { width: w, height: h, rgba: out };
 }
 
-export function encodeBmp(img: RgbaImage): Uint8Array {
+function encodeBmp(img: RgbaImage): Uint8Array {
   const flat = flattenOnBg(img);
   const rowStride = Math.floor((24 * img.width + 31) / 32) * 4;
   const pxSize = rowStride * img.height;
@@ -620,7 +545,7 @@ function encodeWebpFallbackContainer(w: number, h: number): Uint8Array {
   return out;
 }
 
-export async function decodeBrowserBitmap(bytes: Uint8Array, mime: string): Promise<RgbaImage | null> {
+async function decodeBrowserBitmap(bytes: Uint8Array, mime: string): Promise<RgbaImage | null> {
   if (typeof createImageBitmap !== "undefined") {
     try {
       const bmp = await createImageBitmap(new Blob([bytes.slice().buffer], { type: mime }));
@@ -976,7 +901,7 @@ function crc32(buf: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-export function injectPngPhys(pngBytes: Uint8Array, dpi: number): Uint8Array {
+function injectPngPhys(pngBytes: Uint8Array, dpi: number): Uint8Array {
   const ppm = Math.max(1, Math.round(dpi / 0.0254));
   const chunk = new Uint8Array(21);
   const dv = new DataView(chunk.buffer);
@@ -995,7 +920,7 @@ export function injectPngPhys(pngBytes: Uint8Array, dpi: number): Uint8Array {
   return out;
 }
 
-export function injectJpgDpi(jpgBytes: Uint8Array, dpi: number): Uint8Array {
+function injectJpgDpi(jpgBytes: Uint8Array, dpi: number): Uint8Array {
   if (jpgBytes.length >= 20 && jpgBytes[2] === 0xff && jpgBytes[3] === 0xe0 && jpgBytes[6] === 0x4a) {
     const out = new Uint8Array(jpgBytes);
     const dv = new DataView(out.buffer);
@@ -1114,7 +1039,7 @@ export async function encodeImageEx(
   return encodeImage(img, "png");
 }
 
-export function finishFiles(
+function finishFiles(
   items: Array<{ name: string; bytes: Uint8Array; mime: string }>,
   zipFilename = "images.zip",
   extraMeta: Record<string, unknown> = {},

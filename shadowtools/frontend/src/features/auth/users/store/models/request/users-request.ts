@@ -20,7 +20,7 @@ export interface CreateUserRequest {
   birthDate?: string;
 }
 
-export interface UpdateUserRequest {
+interface UpdateUserRequest {
   fullName?: string;
   role?: string;
   status?: string;

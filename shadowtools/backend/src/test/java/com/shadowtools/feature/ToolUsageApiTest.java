@@ -40,7 +40,8 @@ class ToolUsageApiTest extends AbstractApiTest {
         if (slugs != null) return;
         MvcResult r =
                 mvc.perform(
-                                admin(post("/api/v1/admin/tools/all"))
+                                // only tools visitors can open (planned Nginx engines are not tracked)
+                                post("/api/v1/public/tools/all")
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content("{\"pageSize\":100,\"sortBy\":\"slug\"}"))
                         .andReturn();
@@ -234,7 +235,7 @@ class ToolUsageApiTest extends AbstractApiTest {
         String id = created.path("id").asText();
         assertThat(created.path("source").asText()).isEqualTo("MANUAL");
         assertThat(created.path("userEmail").asText()).isEqualTo(user.get("email"));
-        assertThat(created.path("catalogSlug").asText()).isNotBlank();
+        assertThat(created.path("categorySlug").asText()).isNotBlank();
         assertThat(useCount(a)).isEqualTo(usesA + 1);
 
         JsonNode got = adminPost("get", filter("id", id));
@@ -279,7 +280,7 @@ class ToolUsageApiTest extends AbstractApiTest {
         String slug = slugs.get(16);
         Map<String, String> user = newUser();
         // Five rows on different days; two belong to the user.
-        for (int i = 1; i <= 3; i++) create(filter("toolSlug", slug, "occurredAt", ago(i * 3L), "source", "CATALOG"));
+        for (int i = 1; i <= 3; i++) create(filter("toolSlug", slug, "occurredAt", ago(i * 3L), "source", "CATEGORY"));
         for (int i = 1; i <= 2; i++) create(filter("toolSlug", slug, "userId", user.get("id"), "occurredAt", ago(i), "source", "SHARE"));
         create(filter("toolSlug", slug, "occurredAt", ago(2), "test", true));
 
@@ -296,12 +297,12 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(total(filter("toolSlugs", List.of(slug), "test", false, "from", ago(2).substring(0, 10) + "T00:00:00"))).isEqualTo(2);
         assertThat(total(filter("toolSlugs", List.of(slug), "test", false, "to", ago(5)))).isEqualTo(2);
 
-        // Search by tool slug, by the user's email and by catalog.
+        // Search by tool slug, by the user's email and by category.
         assertThat(total(filter("search", slug, "test", false))).isEqualTo(5);
         assertThat(total(filter("search", user.get("email")))).isEqualTo(2);
         assertThat(total(filter("search", "zzz-no-match-" + uid()))).isEqualTo(0);
-        String catalog = create(filter("toolSlug", slug, "test", true)).path("catalogSlug").asText();
-        assertThat(total(filter("catalogSlug", catalog, "toolSlugs", List.of(slug), "test", false))).isEqualTo(5);
+        String category = create(filter("toolSlug", slug, "test", true)).path("categorySlug").asText();
+        assertThat(total(filter("categorySlug", category, "toolSlugs", List.of(slug), "test", false))).isEqualTo(5);
 
         // Sorting and paging.
         JsonNode page1 = adminPost("all", filter("toolSlugs", List.of(slug), "test", false, "sortBy", "occurredAt", "sortDirection", "ASC", "pageSize", 2, "pageNo", 1));
@@ -354,7 +355,7 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(r.getResponse().getContentType()).startsWith("text/csv");
         assertThat(r.getResponse().getHeader("Content-Disposition")).contains("attachment").contains(".csv");
         String csv = r.getResponse().getContentAsString();
-        assertThat(csv).contains("id,occurredAt,toolSlug,toolName,catalog,actor");
+        assertThat(csv).contains("id,occurredAt,toolSlug,toolName,category,actor");
         assertThat(csv.lines().filter(l -> l.contains("\"" + slug + "\"")).count()).isEqualTo(2);
         assertThat(csv).contains("\"'=cmd|calc\"").doesNotContain(",\"=cmd");
 
@@ -422,7 +423,7 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(trending.path("views").asLong()).isEqualTo(5);
         assertThat(trending.path("previousViews").asLong()).isEqualTo(2);
         assertThat(trending.path("growthPercent").asDouble()).isEqualTo(150.0);
-        assertThat(after.path("catalogs")).isNotEmpty();
+        assertThat(after.path("categories")).isNotEmpty();
         assertThat(after.path("recent")).isNotEmpty();
         after.path("recent").forEach(row -> assertThat(row.path("test").asBoolean()).isFalse());
     }

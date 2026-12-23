@@ -3,8 +3,8 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { ScrollToTop } from "@/components/site/scroll-to-top";
 import { GuideCollapsible } from "@/components/site/guide-collapsible";
-import { ToolDetailsSection } from "@/features/catalogs/components/tool-details-section";
-import type { ToolDefinitionJson } from "@/features/catalogs";
+import { ToolDetailsSection } from "@/features/categories/components/tool-details-section";
+import type { ToolDefinitionJson } from "@/features/categories";
 
 const pdfToWord: ToolDefinitionJson = {
   files: { label: "PDF file", accept: [".pdf"], min: 1, max: 1 },
@@ -68,8 +68,8 @@ describe("GuideCollapsible default state", () => {
 });
 
 const sec = (
-  o: Partial<import("@/features/catalogs/components/tool-details-section").ToolSectionItem> & { id: string; sectionKey: string },
-) => ({ sectionType: "HTML", titleEn: "T", ...o }) as import("@/features/catalogs/components/tool-details-section").ToolSectionItem;
+  o: Partial<import("@/features/categories/components/tool-details-section").ToolSectionItem> & { id: string; sectionKey: string },
+) => ({ sectionType: "HTML", titleEn: "T", ...o }) as import("@/features/categories/components/tool-details-section").ToolSectionItem;
 
 const db = {
   sections: [

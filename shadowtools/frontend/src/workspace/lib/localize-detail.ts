@@ -1,16 +1,17 @@
-/* Fills missing Khmer copy of a tool's option fields from the catalogText translations. */
-import type { OptionField, ToolDefinitionJson, ToolDetail } from "@/features/catalogs";
-import { catalogTextKey } from "@/i18n/catalog-text";
+/* Fills missing Khmer copy of a tool's option fields from the categoryText translations. */
+import type { OptionField, ToolDefinitionJson, ToolDetail } from "@/features/categories";
+import { lookupCategoryText } from "@/i18n/category-text";
 
 type Translate = (key: string) => string;
 
-/** The Khmer text for English `en`, or `existing` when it is set, or undefined when there is none. */
+/** True when a Khmer field really holds Khmer (a Khmer field that repeats English text is a leftover of the data). */
+const hasKhmer = (text: string) => /[\u1780-\u17ff]/.test(text);
+
+/** The Khmer text for English `en`: the data's Khmer when it has Khmer script, else the lookup, else whatever the data has. */
 function pick(t: Translate, existing: string | null | undefined, en: string | undefined): string | undefined {
-  if (existing?.trim()) return existing;
-  if (!en) return undefined;
-  const key = `catalogText.${catalogTextKey(en)}`;
-  const out = t(key);
-  return out === key ? undefined : out;
+  const kh = existing?.trim();
+  if (kh && hasKhmer(kh)) return existing ?? undefined;
+  return lookupCategoryText(t, en) ?? lookupCategoryText(t, kh) ?? (kh ? existing! : undefined);
 }
 
 /** One option field with its Khmer label, help, placeholder, example and choices filled in. */
@@ -26,10 +27,14 @@ function localizeField(t: Translate, f: OptionField): OptionField {
 }
 
 /** The definition with every option field and workspace label localised. */
-function localizeDefinition(t: Translate, d: ToolDefinitionJson): ToolDefinitionJson {
+function localizeDefinition(t: Translate, d: ToolDefinitionJson, khmer: boolean): ToolDefinitionJson {
   const ws = d.workspace;
+  // The file boxes have no Khmer field in the data, so their English label is swapped at render time.
+  const boxLabel = (label: string) => (khmer ? (lookupCategoryText(t, label) ?? label) : label);
   return {
     ...d,
+    files: d.files && { ...d.files, label: boxLabel(d.files.label) },
+    extraFile: d.extraFile && { ...d.extraFile, label: boxLabel(d.extraFile.label) },
     options: (d.options ?? []).map((f) => localizeField(t, f)),
     workspace: ws && {
       ...ws,
@@ -40,7 +45,7 @@ function localizeDefinition(t: Translate, d: ToolDefinitionJson): ToolDefinition
   };
 }
 
-/** A tool detail whose option fields carry Khmer copy even when the catalog data has none. */
-export function localizeToolDetail(t: Translate, detail: ToolDetail): ToolDetail {
-  return { ...detail, definition: localizeDefinition(t, detail.definition) };
+/** A tool detail whose option fields carry Khmer copy even when the category data has none. */
+export function localizeToolDetail(t: Translate, detail: ToolDetail, khmer = false): ToolDetail {
+  return { ...detail, definition: localizeDefinition(t, detail.definition, khmer) };
 }

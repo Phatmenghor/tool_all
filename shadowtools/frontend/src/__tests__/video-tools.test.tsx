@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -69,26 +69,26 @@ describe("Video Tools icons", () => {
     expect(toolVisual("merge-pdf").Icon).toBe(toolVisual("combine-pdf").Icon);
   });
 
-  it("shows the catalog icon", () => {
-    const { container } = render(<CatalogIcon name="Video" />);
+  it("shows the category icon", () => {
+    const { container } = render(<CategoryIcon name="Video" />);
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 
   it("sets video-speed-changer default speed to 1x with a sound choice, and keeps only the common GIF options", () => {
-    const specPath = resolve(__dirname, "../../../backend/seed-history/catalog/video-tools.json");
+    const specPath = resolve(__dirname, "../../../backend/seed-history/category/video-tools.json");
     expect(existsSync(specPath)).toBe(true);
-    const catalog = JSON.parse(readFileSync(specPath, "utf8")) as {
+    const category = JSON.parse(readFileSync(specPath, "utf8")) as {
       slug: string;
       definition: { options: { name: string; default?: unknown; min?: number; max?: number }[] };
     }[];
-    const speedTool = catalog.find((t) => t.slug === "video-speed-changer");
+    const speedTool = category.find((t) => t.slug === "video-speed-changer");
     expect(speedTool).toBeTruthy();
     const byName = Object.fromEntries(speedTool!.definition.options.map((o) => [o.name, o]));
     expect(byName.speed).toMatchObject({ default: 1, min: 0.25, max: 4 });
     expect(byName.audio.default).toBe("keep");
     expect(Object.keys(byName)).toEqual(["speed", "audio"]);
 
-    const gifTool = catalog.find((t) => t.slug === "video-to-gif-converter");
+    const gifTool = category.find((t) => t.slug === "video-to-gif-converter");
     expect(gifTool).toBeTruthy();
     const gifByName = Object.fromEntries(gifTool!.definition.options.map((o) => [o.name, o]));
     expect(gifByName.start.default).toBe("0:00");

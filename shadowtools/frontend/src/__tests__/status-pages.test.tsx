@@ -29,7 +29,7 @@ describe("AppStatusPage / ErrorState", () => {
     const dashLinks = screen.getAllByRole("link", { name: /Dashboard/i });
     expect(dashLinks[0]).toHaveAttribute("href", "/admin");
     expect(screen.getByRole("link", { name: /Users/i })).toHaveAttribute("href", "/admin/users");
-    expect(screen.getByRole("link", { name: /Tool catalog/i })).toHaveAttribute("href", "/admin/tools");
+    expect(screen.getByRole("link", { name: /Tool category/i })).toHaveAttribute("href", "/admin/tools");
   });
 
   it("renders error digest reference and calls onRetry", () => {

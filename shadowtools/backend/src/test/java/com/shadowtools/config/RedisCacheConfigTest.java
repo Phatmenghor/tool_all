@@ -6,9 +6,10 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.enums.CatalogStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
+import com.shadowtools.features.masterdata.dto.response.CategoryCrumb;
+import com.shadowtools.features.masterdata.dto.response.CategorySummary;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import org.junit.jupiter.api.Test;
@@ -26,23 +27,27 @@ class RedisCacheConfigTest {
     private final ObjectMapper om = RedisCacheConfig.cacheMapper();
 
     private static ToolSummary tool(String slug) {
-        return new ToolSummary(
-                UUID.randomUUID(),
-                "T_" + slug,
-                "Tool " + slug,
-                slug,
-                "cat-a",
-                "Cat A",
-                "Table2",
-                "Short text",
-                "CLIENT_SIDE",
-                "engine-" + slug,
-                ToolStatus.READY,
-                true,
-                LocalDateTime.of(2026, 12, 5, 10, 30, 15),
-                LocalDateTime.of(2026, 12, 5, 11, 0),
-                null,
-                null);
+        return ToolSummary.builder()
+                .id(UUID.randomUUID())
+                .code("T_" + slug)
+                .name("Tool " + slug)
+                .slug(slug)
+                .categorySlug("cat-a")
+                .categoryName("Cat A")
+                .categoryIcon("Table2")
+                .subcategorySlug("sub-a")
+                .subcategoryName("Sub A")
+                .path("cat-a/sub-a")
+                .shortDescription("Short text")
+                .strategy("CLIENT_SIDE")
+                .engineCode("engine-" + slug)
+                .status(ToolStatus.READY)
+                .usable(true)
+                .featured(true)
+                .sortOrder(3)
+                .createdAt(LocalDateTime.of(2026, 12, 5, 10, 30, 15))
+                .updatedAt(LocalDateTime.of(2026, 12, 5, 11, 0))
+                .build();
     }
 
     @SuppressWarnings("unchecked")
@@ -54,27 +59,34 @@ class RedisCacheConfigTest {
     }
 
     @Test
-    void catalogListRoundTrips() {
-        List<CatalogSummary> in =
+    void categoryListRoundTrips() {
+        List<CategorySummary> in =
                 List.of(
-                        new CatalogSummary(
-                                UUID.randomUUID(),
-                                "cat_db",
-                                "Database Tools",
-                                "database-tools",
-                                "Table2",
-                                "desc",
-                                CatalogStatus.ACTIVE,
-                                20,
-                                20,
-                                "seo",
-                                "seo desc",
-                                "intro",
-                                LocalDateTime.of(2026, 12, 1, 8, 0),
-                                null,
-                                null,
-                                null));
-        JavaType t = om.getTypeFactory().constructCollectionType(List.class, CatalogSummary.class);
+                        CategorySummary.builder()
+                                .id(UUID.randomUUID())
+                                .code("cat_db")
+                                .name("Database Tools")
+                                .slug("database-tools")
+                                .path("database-tools")
+                                .icon("Table2")
+                                .description("desc")
+                                .status(CategoryStatus.ACTIVE)
+                                .childCount(1)
+                                .plannedTools(20)
+                                .implementedTools(20)
+                                .seoTitle("seo")
+                                .seoDescription("seo desc")
+                                .introContent("intro")
+                                .createdAt(LocalDateTime.of(2026, 12, 1, 8, 0))
+                                .children(
+                                        List.of(
+                                                CategorySummary.builder()
+                                                        .name("Sub")
+                                                        .slug("sub")
+                                                        .level(1)
+                                                        .build()))
+                                .build());
+        JavaType t = om.getTypeFactory().constructCollectionType(List.class, CategorySummary.class);
         assertEquals(in, roundTrip(t, in));
     }
 
@@ -92,7 +104,9 @@ class RedisCacheConfigTest {
                         "1.0",
                         null,
                         om.readTree("{\"mode\":\"fast\"}"),
-                        List.of(tool("b"), tool("c")));
+                        List.of(tool("b"), tool("c")),
+                        List.of(new CategoryCrumb("Cat A", "cat-a", "cat-a", 0)),
+                        List.of());
         ToolDetail out = roundTrip(om.constructType(ToolDetail.class), in);
         assertEquals(in, out);
         assertEquals(3, out.getDefinition().get("options").get(0).get("default").asInt());

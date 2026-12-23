@@ -5,7 +5,7 @@ import { FaqTab } from "@/components/admin/tool-studio/faq-tab";
 import { TextTab } from "@/components/admin/tool-studio/text-tab";
 import { moved, toKey } from "@/components/admin/tool-studio/studio-common";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
-import type { AdminFaq, AdminSection } from "@/features/catalogs/catalogs.model";
+import type { AdminFaq, AdminSection } from "@/features/categories/categories.model";
 
 const api = vi.hoisted(() => ({
   saveSection: vi.fn(async () => ({})),
@@ -113,7 +113,7 @@ describe("Admin Tool Studio managers", () => {
     expect(sortInput.type).toBe("number");
   });
 
-  it("saves clean EN/KH header (name, shortDescription, seoTitle, seoDescription) and catalog settings", async () => {
+  it("saves clean EN/KH header (name, shortDescription, seoTitle, seoDescription) and category settings", async () => {
     const onSaveGeneral = vi.fn(async () => {});
     const onChanged = vi.fn();
     render(
@@ -123,8 +123,10 @@ describe("Admin Tool Studio managers", () => {
           en: { name: "JSON Formatter", shortDescription: "Beautify JSON.", seoTitle: "JSON SEO", seoDescription: "JSON Desc" },
           kh: {},
         }}
-        general={{ catalogId: "c1", slug: "json-formatter", status: "READY" }}
-        catalogs={[{ id: "c1", name: "Dev Tools", slug: "dev-tools" } as never]}
+        general={{ subcategoryId: "s1", groupId: "", slug: "json-formatter", status: "READY" }}
+        tree={[
+          { id: "c1", name: "Dev Tools", slug: "dev-tools", children: [{ id: "s1", name: "JSON", slug: "json", children: [] }] } as never,
+        ]}
         onSaveGeneral={onSaveGeneral}
         onChanged={onChanged}
       />,
@@ -166,8 +168,8 @@ describe("no raw <select> in the studio forms", () => {
       <TextTab
         toolId="T"
         translations={{ en: { name: "T" }, kh: {} }}
-        general={{ catalogId: "c1", slug: "t", status: "READY" }}
-        catalogs={[{ id: "c1", name: "Cat", slug: "cat" } as never]}
+        general={{ subcategoryId: "s1", groupId: "", slug: "t", status: "READY" }}
+        tree={[{ id: "c1", name: "Cat", slug: "cat", children: [{ id: "s1", name: "Sub", slug: "sub", children: [] }] } as never]}
         onSaveGeneral={async () => {}}
         onChanged={vi.fn()}
       />,

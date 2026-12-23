@@ -6,7 +6,7 @@ import { useCallback, useMemo } from "react";
 import { AppAlert, AppAlertTitle, AppSkeleton } from "@/components/custom";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { ToolDetail } from "@/features/catalogs";
+import type { ToolDetail } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
 import { useClientEngine } from "./hooks/use-engine";
 import { useHistoryRecorder } from "./hooks/use-history-recorder";
@@ -43,7 +43,7 @@ export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspace
 }
 
 /** Placeholder shown while the workspace loads. */
-export function WorkspaceSkeleton() {
+function WorkspaceSkeleton() {
   return (
     <div
       className="h-[calc(100dvh-5rem)] min-h-[520px] overflow-hidden rounded-2xl border border-border/80 bg-card"
@@ -64,7 +64,7 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   const kh = locale === "kh";
   const { tool, definition, presetOptions } = detail;
   const fields = useMemo(() => definition.options ?? [], [definition.options]);
-  const screen = useMemo(() => getToolScreen(tool.slug, tool.catalogSlug), [tool.slug, tool.catalogSlug]);
+  const screen = useMemo(() => getToolScreen(tool.slug, tool.categorySlug), [tool.slug, tool.categorySlug]);
   const shape = useMemo(() => inferShape(detail, loaded, screen), [detail, loaded, screen]);
   const engine = useMemo(() => (shape.live && !loaded.liveRun ? { ...loaded, liveRun: true } : loaded), [loaded, shape.live]);
 
@@ -120,7 +120,7 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
     name: tool.name,
     output: runner.output,
     firstInput: shape.inputs[0] ? session.inputText(shape.inputs[0].id) : "",
-    enabled: !previewMode && !isSensitiveTool(tool.slug, tool.catalogSlug),
+    enabled: !previewMode && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug),
   });
 
   const props: LayoutProps = { detail, engine, shape, session, runner, examples, onSample, applyExample, screen, previewMode };

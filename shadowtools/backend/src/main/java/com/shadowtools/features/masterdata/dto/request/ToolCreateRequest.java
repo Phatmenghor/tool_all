@@ -7,11 +7,15 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 import lombok.Data;
 
-/** Metadata required to create a planned tool in a catalog. */
+/** Metadata required to create a planned tool inside a subcategory. */
 @Data
 public class ToolCreateRequest {
 
-    @NotNull private UUID catalogId;
+    /** Required: a tool always lives in exactly one subcategory. */
+    @NotNull private UUID subcategoryId;
+
+    /** Optional group of that subcategory. */
+    private UUID groupId;
 
     @NotBlank
     @Size(min = 2, max = 160)

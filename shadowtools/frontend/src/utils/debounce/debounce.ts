@@ -25,14 +25,5 @@ export function useDebounce<T>(value: T, delay: number): T {
   return debouncedValue;
 }
 
-export function debounce<T extends (...args: Parameters<T>) => void | Promise<void>>(func: T, delay: number = 400) {
-  let timeoutId: ReturnType<typeof setTimeout> | null = null;
-
-  return function (...args: Parameters<T>) {
-    if (timeoutId) clearTimeout(timeoutId);
-    timeoutId = setTimeout(() => func(...args), delay);
-  };
-}
-
 /** Delay (ms) before a typed search is sent to the API. */
 export const SEARCH_DEBOUNCE_MS = 600;

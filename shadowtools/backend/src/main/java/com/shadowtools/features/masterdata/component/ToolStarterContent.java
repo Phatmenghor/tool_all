@@ -18,7 +18,7 @@ import java.util.Map;
 
 /**
  * Starter guide (English + Khmer) for a tool created in the admin site, read from {@code
- * catalog/tool-starter-content.json}. {name} and {description} are replaced with the tool's own
+ * category/tool-starter-content.json}. {name} and {description} are replaced with the tool's own
  * text.
  */
 @Component
@@ -60,7 +60,7 @@ public class ToolStarterContent {
     }
 
     private List<Map<String, String>> templates() {
-        try (InputStream in = new ClassPathResource("catalog/tool-starter-content.json").getInputStream()) {
+        try (InputStream in = new ClassPathResource("category/tool-starter-content.json").getInputStream()) {
             return mapper.readValue(in, new TypeReference<>() {});
         } catch (IOException e) {
             throw new UncheckedIOException(e);

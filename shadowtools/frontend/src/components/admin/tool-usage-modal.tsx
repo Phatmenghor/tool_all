@@ -1,4 +1,4 @@
-/* Create / edit one usage record (admin). Same modal pattern as the setting and catalog modals. */
+/* Create / edit one usage record (admin). Same modal pattern as the setting and category modals. */
 "use client";
 
 import { useEffect, useState } from "react";

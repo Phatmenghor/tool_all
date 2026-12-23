@@ -1,6 +1,6 @@
 package com.shadowtools.features.masterdata.component;
 
-/** Execution strategy identifiers stored in the catalog and exposed through the API. */
+/** Execution strategy identifiers stored in the category and exposed through the API. */
 public final class ToolStrategies {
 
     private ToolStrategies() {}

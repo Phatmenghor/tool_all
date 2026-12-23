@@ -30,6 +30,7 @@ public class RequestIdFilter extends OncePerRequestFilter {
 
     private static final String REQUEST_ID_HEADER = "X-Request-ID";
     private static final String TRACE_ID_HEADER = "X-Trace-ID";
+    private static final java.util.regex.Pattern SAFE_ID = java.util.regex.Pattern.compile("[A-Za-z0-9._-]{1,64}");
 
     // Skip noisy health/metrics probes from access logs
     private static final Set<String> SKIP_PATHS =
@@ -104,6 +105,8 @@ public class RequestIdFilter extends OncePerRequestFilter {
 
     private String resolveOrGenerate(HttpServletRequest request) {
         String incoming = request.getHeader(REQUEST_ID_HEADER);
-        return (incoming != null && !incoming.isBlank()) ? incoming : UUID.randomUUID().toString();
+        // The id is echoed in headers and written to logs, so only a short plain token is accepted
+        // (a client could otherwise forge log lines or terminal escape sequences).
+        return (incoming != null && SAFE_ID.matcher(incoming).matches()) ? incoming : UUID.randomUUID().toString();
     }
 }

@@ -13,7 +13,7 @@ export class PdfPasswordRequiredError extends Error {
 
 export type PaperSizePreset = "A4" | "Letter" | "Legal" | "A3" | "A5" | "A6" | "B4" | "B5" | "Tabloid" | "Executive" | "HalfLetter" | "fit";
 
-export const PAPER_SIZES: Record<Exclude<PaperSizePreset, "fit">, [number, number]> = {
+const PAPER_SIZES: Record<Exclude<PaperSizePreset, "fit">, [number, number]> = {
   A4: [595.28, 841.89],
   Letter: [612, 792],
   Legal: [612, 1008],
@@ -56,8 +56,6 @@ export const PAGE_SIZE_OPTIONS: { value: Exclude<PaperSizePreset, "fit">; label:
 /** Lower-case size keys ("a4", "tabloid", …) used by tools that also offer "source". */
 export type PaperKey = Lowercase<Exclude<PaperSizePreset, "fit">>;
 export const isPaperKey = (v: unknown): v is PaperKey => Object.keys(PAPER_SIZES).some((k) => k.toLowerCase() === String(v).toLowerCase());
-/** PAGE_SIZE_OPTIONS with lower-case values. */
-export const PAGE_SIZE_OPTIONS_LOWER = PAGE_SIZE_OPTIONS.map((o) => ({ value: o.value.toLowerCase() as PaperKey, label: o.label }));
 
 /** For pictures: "auto" turns each page to match the picture's own shape. */
 export const IMAGE_ORIENTATION_OPTIONS: { value: PageOrientation | "auto"; label: string }[] = [
@@ -69,12 +67,7 @@ export const IMAGE_ORIENTATION_OPTIONS: { value: PageOrientation | "auto"; label
 export const orientationFor = (orientation: string | undefined, width: number, height: number) =>
   orientation === "auto" ? (width > height ? "landscape" : "portrait") : orientation;
 
-export const ORIENTATION_OPTIONS: { value: PageOrientation; label: string }[] = [
-  { value: "portrait", label: "Portrait (tall)" },
-  { value: "landscape", label: "Landscape (wide)" },
-];
-
-export interface InspectedFormField {
+interface InspectedFormField {
   name: string;
   kind: "text" | "checkbox" | "dropdown" | "radio";
   value: string | boolean;
@@ -101,7 +94,7 @@ export interface InspectedPdfSummary {
 type PdfJsModule = typeof import("pdfjs-dist/legacy/build/pdf.mjs");
 let cachedPdfJs: PdfJsModule | null = null;
 
-export async function loadPdfJs(): Promise<PdfJsModule> {
+async function loadPdfJs(): Promise<PdfJsModule> {
   if (cachedPdfJs) return cachedPdfJs;
   const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
   const isVitest = typeof process !== "undefined" && Boolean(process.env?.VITEST);
@@ -114,7 +107,7 @@ export async function loadPdfJs(): Promise<PdfJsModule> {
 
 export const stemOf = (name: string) => name.replace(/\.[^.]+$/, "").trim() || "document";
 
-export function isPdfPasswordError(err: unknown): boolean {
+function isPdfPasswordError(err: unknown): boolean {
   const msg = String((err as { message?: string; name?: string } | null)?.message ?? err ?? "").toLowerCase();
   const name = String((err as { name?: string } | null)?.name ?? "").toLowerCase();
   return name.includes("password") || msg.includes("encrypted") || msg.includes("password");
@@ -155,7 +148,7 @@ export async function loadPdfJsDocument(file: Blob | ArrayBuffer, password?: str
   }
 }
 
-export function extractFormFields(doc: PDFDocument): InspectedFormField[] {
+function extractFormFields(doc: PDFDocument): InspectedFormField[] {
   try {
     const form = doc.getForm();
     const fields = form.getFields();
@@ -529,45 +522,4 @@ export function pdfBlob(bytes: Uint8Array): Blob {
   const copy = new Uint8Array(bytes.byteLength);
   copy.set(bytes);
   return new Blob([copy], { type: "application/pdf" });
-}
-
-/**
- * Returns the image as a PNG with rounded (transparent) corners. radiusPercent is a share of the shorter side:
- * 0 keeps the image as it is, 50 makes a square image a circle. Used both for the on-page preview and for the
- * PDF output, so the two always match.
- */
-export async function roundImageCorners(image: Blob, radiusPercent: number): Promise<Blob> {
-  const pct = Math.max(0, Math.min(50, radiusPercent || 0));
-  if (pct === 0 || typeof document === "undefined") return image;
-  const url = URL.createObjectURL(image);
-  try {
-    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const el = new Image();
-      el.onload = () => resolve(el);
-      el.onerror = () => reject(new Error(runtimeT("engineErrors.pdf.theImageCouldNotBe")));
-      el.src = url;
-    });
-    const w = img.naturalWidth,
-      h = img.naturalHeight;
-    const r = (Math.min(w, h) * pct) / 100;
-    const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return image;
-    ctx.beginPath();
-    ctx.moveTo(r, 0);
-    ctx.arcTo(w, 0, w, h, r);
-    ctx.arcTo(w, h, 0, h, r);
-    ctx.arcTo(0, h, 0, 0, r);
-    ctx.arcTo(0, 0, w, 0, r);
-    ctx.closePath();
-    ctx.clip();
-    ctx.drawImage(img, 0, 0, w, h);
-    return await new Promise<Blob>((resolve, reject) =>
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(runtimeT("engineErrors.pdf.theImageCouldNotBe2")))), "image/png"),
-    );
-  } finally {
-    URL.revokeObjectURL(url);
-  }
 }

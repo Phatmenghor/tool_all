@@ -1,7 +1,7 @@
 /* Reads and writes the workspace slice in localStorage. Safe on the server and when storage is blocked. */
 import type { WorkspaceState } from "./workspace-slice";
 
-export const WORKSPACE_STORAGE_KEY = "st.workspace.v1";
+const WORKSPACE_STORAGE_KEY = "st.workspace.v1";
 
 type Persisted = Pick<WorkspaceState, "remember" | "options" | "layouts" | "recent" | "history">;
 
@@ -26,7 +26,7 @@ function withoutFocus(layouts: Persisted["layouts"] | undefined): Persisted["lay
 }
 
 /** Saves the workspace state on this device. */
-export function saveWorkspace(state: WorkspaceState): void {
+function saveWorkspace(state: WorkspaceState): void {
   try {
     const { remember, options, layouts, recent, history } = state;
     window.localStorage.setItem(

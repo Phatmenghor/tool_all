@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { textGroupOf } from "@/lib/text-tools";
@@ -62,8 +62,8 @@ describe("File & Archive Tools icons", () => {
     expect(toolVisual("reverse-text").Icon).toBeTruthy();
   });
 
-  it("shows the File & Archive catalog with its own icon", () => {
-    const { container } = render(<CatalogIcon name="FolderArchive" />);
+  it("shows the File & Archive category with its own icon", () => {
+    const { container } = render(<CategoryIcon name="FolderArchive" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-folder-archive");
   });
 });

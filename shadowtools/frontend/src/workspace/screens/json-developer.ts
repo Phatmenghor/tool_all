@@ -1,12 +1,12 @@
 /* JSON Tools (144) and Developer Tools (23, without free-api). JSON Tools are text in on the left, result on the right; Developer Tools keep the layout inferred for each tool.
- * Catalog defaults first, then one small entry per tool: the 3-6 options worth showing first, the syntax tint of the input and the result,
+ * Category defaults first, then one small entry per tool: the 3-6 options worth showing first, the syntax tint of the input and the result,
  * and the few tools that get a tree, table, change report or file preview. */
-import { registerCatalogScreen, registerToolScreen } from "../registry";
+import { registerCategoryScreen, registerToolScreen } from "../registry";
 import { registerSendTargets } from "../lib/send-to";
 import type { CodeLanguage, ToolScreen } from "../lib/types";
 import { BinaryTextInput, extraOutput } from "./json-developer-panels";
 
-registerCatalogScreen("json-tools", { layout: "editor-output" });
+registerCategoryScreen("json-tools", { layout: "editor-output" });
 
 const J: CodeLanguage = "json";
 const X: CodeLanguage = "text";
@@ -33,7 +33,7 @@ const def = (inL: CodeLanguage, outL: CodeLanguage, basic: string[], extra: Tool
 /** JSON in, source code out. */
 const codegen = (slugs: string[], out: CodeLanguage, basic: string[]) => group(slugs, def(J, out, basic));
 
-export const JSON_DEVELOPER_SCREENS: Entry[] = [
+const JSON_DEVELOPER_SCREENS: Entry[] = [
   // ---- JSON to source code ----
   codegen(["json-to-javascript"], K, ["rootName", "kind", "declaration", "indent"]),
   codegen(["json-to-java"], K, ["rootName", "kind", "package", "jackson", "builder"]),

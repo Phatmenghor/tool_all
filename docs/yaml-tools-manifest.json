@@ -1,0 +1,1032 @@
+{
+ "category": "developer-tools",
+ "subcategory": "yaml-tools",
+ "tools": [
+  {
+   "order": 1,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Formatter",
+   "slug": "yaml-formatter"
+  },
+  {
+   "order": 2,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Minifier",
+   "slug": "yaml-minifier"
+  },
+  {
+   "order": 3,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Editor",
+   "slug": "yaml-editor"
+  },
+  {
+   "order": 4,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Viewer",
+   "slug": "yaml-viewer"
+  },
+  {
+   "order": 5,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Tree Viewer",
+   "slug": "yaml-tree-viewer"
+  },
+  {
+   "order": 6,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Syntax Highlighter",
+   "slug": "yaml-syntax-highlighter"
+  },
+  {
+   "order": 7,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Comment Remover",
+   "slug": "yaml-comment-remover"
+  },
+  {
+   "order": 8,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Indentation Fixer",
+   "slug": "yaml-indentation-fixer"
+  },
+  {
+   "order": 9,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Key Sorter",
+   "slug": "yaml-key-sorter"
+  },
+  {
+   "order": 10,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "YAML Anchor and Alias Editor",
+   "slug": "yaml-anchor-and-alias-editor"
+  },
+  {
+   "order": 11,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Validator",
+   "slug": "yaml-validator"
+  },
+  {
+   "order": 12,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Syntax Checker",
+   "slug": "yaml-syntax-checker"
+  },
+  {
+   "order": 13,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Schema Validator",
+   "slug": "yaml-schema-validator"
+  },
+  {
+   "order": 14,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Linter",
+   "slug": "yaml-linter"
+  },
+  {
+   "order": 15,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Structure Analyzer",
+   "slug": "yaml-structure-analyzer"
+  },
+  {
+   "order": 16,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Statistics Analyzer",
+   "slug": "yaml-statistics-analyzer"
+  },
+  {
+   "order": 17,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Duplicate Key Finder",
+   "slug": "yaml-duplicate-key-finder"
+  },
+  {
+   "order": 18,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Data Type Analyzer",
+   "slug": "yaml-data-type-analyzer"
+  },
+  {
+   "order": 19,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Indentation Checker",
+   "slug": "yaml-indentation-checker"
+  },
+  {
+   "order": 20,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "YAML Anchor and Alias Validator",
+   "slug": "yaml-anchor-and-alias-validator"
+  },
+  {
+   "order": 21,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to JSON",
+   "slug": "yaml-to-json",
+   "reuse": "existing"
+  },
+  {
+   "order": 22,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "JSON to YAML",
+   "slug": "json-to-yaml",
+   "reuse": "existing"
+  },
+  {
+   "order": 23,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to XML",
+   "slug": "yaml-to-xml",
+   "reuse": "xml-tools-batch"
+  },
+  {
+   "order": 24,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to YAML",
+   "slug": "xml-to-yaml",
+   "reuse": "xml-tools-batch"
+  },
+  {
+   "order": 25,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to CSV",
+   "slug": "yaml-to-csv"
+  },
+  {
+   "order": 26,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "CSV to YAML",
+   "slug": "csv-to-yaml"
+  },
+  {
+   "order": 27,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to TOML",
+   "slug": "yaml-to-toml"
+  },
+  {
+   "order": 28,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "TOML to YAML",
+   "slug": "toml-to-yaml"
+  },
+  {
+   "order": 29,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Excel",
+   "slug": "yaml-to-excel"
+  },
+  {
+   "order": 30,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "Excel to YAML",
+   "slug": "excel-to-yaml"
+  },
+  {
+   "order": 31,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Properties",
+   "slug": "yaml-to-properties"
+  },
+  {
+   "order": 32,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "Properties to YAML",
+   "slug": "properties-to-yaml"
+  },
+  {
+   "order": 33,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to ENV",
+   "slug": "yaml-to-env"
+  },
+  {
+   "order": 34,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "ENV to YAML",
+   "slug": "env-to-yaml"
+  },
+  {
+   "order": 35,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to INI",
+   "slug": "yaml-to-ini"
+  },
+  {
+   "order": 36,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "INI to YAML",
+   "slug": "ini-to-yaml"
+  },
+  {
+   "order": 37,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to SQL",
+   "slug": "yaml-to-sql"
+  },
+  {
+   "order": 38,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Java",
+   "slug": "yaml-to-java"
+  },
+  {
+   "order": 39,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to TypeScript",
+   "slug": "yaml-to-typescript"
+  },
+  {
+   "order": 40,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Python",
+   "slug": "yaml-to-python"
+  },
+  {
+   "order": 41,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to C#",
+   "slug": "yaml-to-c-sharp"
+  },
+  {
+   "order": 42,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Kotlin",
+   "slug": "yaml-to-kotlin"
+  },
+  {
+   "order": 43,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Go",
+   "slug": "yaml-to-go"
+  },
+  {
+   "order": 44,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to PHP",
+   "slug": "yaml-to-php"
+  },
+  {
+   "order": 45,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to Markdown",
+   "slug": "yaml-to-markdown"
+  },
+  {
+   "order": 46,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Path Tester",
+   "slug": "yaml-path-tester"
+  },
+  {
+   "order": 47,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Path Generator",
+   "slug": "yaml-path-generator"
+  },
+  {
+   "order": 48,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Value Extractor",
+   "slug": "yaml-value-extractor"
+  },
+  {
+   "order": 49,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Key Extractor",
+   "slug": "yaml-key-extractor"
+  },
+  {
+   "order": 50,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Node Filter",
+   "slug": "yaml-node-filter"
+  },
+  {
+   "order": 51,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Node Sorter",
+   "slug": "yaml-node-sorter"
+  },
+  {
+   "order": 52,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Node Remover",
+   "slug": "yaml-node-remover"
+  },
+  {
+   "order": 53,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Search & Replace",
+   "slug": "yaml-search-and-replace"
+  },
+  {
+   "order": 54,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Data Transformer",
+   "slug": "yaml-data-transformer"
+  },
+  {
+   "order": 55,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "YAML Anchor Resolver",
+   "slug": "yaml-anchor-resolver"
+  },
+  {
+   "order": 56,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Generator",
+   "slug": "yaml-generator"
+  },
+  {
+   "order": 57,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Sample Data Generator",
+   "slug": "yaml-sample-data-generator"
+  },
+  {
+   "order": 58,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Schema Generator",
+   "slug": "yaml-schema-generator"
+  },
+  {
+   "order": 59,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Template Generator",
+   "slug": "yaml-template-generator"
+  },
+  {
+   "order": 60,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Configuration Generator",
+   "slug": "yaml-configuration-generator"
+  },
+  {
+   "order": 61,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Environment Config Generator",
+   "slug": "yaml-environment-config-generator"
+  },
+  {
+   "order": 62,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Application Config Generator",
+   "slug": "yaml-application-config-generator"
+  },
+  {
+   "order": 63,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "YAML Multi-Document Generator",
+   "slug": "yaml-multi-document-generator"
+  },
+  {
+   "order": 64,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Diff Checker",
+   "slug": "yaml-diff-checker"
+  },
+  {
+   "order": 65,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Semantic Comparison",
+   "slug": "yaml-semantic-comparison"
+  },
+  {
+   "order": 66,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Merge",
+   "slug": "yaml-merge"
+  },
+  {
+   "order": 67,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Splitter",
+   "slug": "yaml-splitter"
+  },
+  {
+   "order": 68,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Flattener",
+   "slug": "yaml-flattener"
+  },
+  {
+   "order": 69,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Unflattener",
+   "slug": "yaml-unflattener"
+  },
+  {
+   "order": 70,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Duplicate Key Remover",
+   "slug": "yaml-duplicate-key-remover"
+  },
+  {
+   "order": 71,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Escape",
+   "slug": "yaml-escape"
+  },
+  {
+   "order": 72,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Unescape",
+   "slug": "yaml-unescape"
+  },
+  {
+   "order": 73,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "YAML Multi-Document Processor",
+   "slug": "yaml-multi-document-processor"
+  },
+  {
+   "order": 74,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Security Analyzer",
+   "slug": "yaml-security-analyzer"
+  },
+  {
+   "order": 75,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Sensitive Data Detector",
+   "slug": "yaml-sensitive-data-detector"
+  },
+  {
+   "order": 76,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Sensitive Data Masking",
+   "slug": "yaml-sensitive-data-masking"
+  },
+  {
+   "order": 77,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Secret Scanner",
+   "slug": "yaml-secret-scanner"
+  },
+  {
+   "order": 78,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Unsafe Tag Detector",
+   "slug": "yaml-unsafe-tag-detector"
+  },
+  {
+   "order": 79,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Alias Expansion Analyzer",
+   "slug": "yaml-alias-expansion-analyzer"
+  },
+  {
+   "order": 80,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Sanitizer",
+   "slug": "yaml-sanitizer"
+  },
+  {
+   "order": 81,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "YAML Configuration Security Checker",
+   "slug": "yaml-configuration-security-checker"
+  },
+  {
+   "order": 82,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Docker Compose Generator",
+   "slug": "docker-compose-generator"
+  },
+  {
+   "order": 83,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Docker Compose Validator",
+   "slug": "docker-compose-validator"
+  },
+  {
+   "order": 84,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Docker Compose Analyzer",
+   "slug": "docker-compose-analyzer"
+  },
+  {
+   "order": 85,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Docker Compose Converter",
+   "slug": "docker-compose-converter"
+  },
+  {
+   "order": 86,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Deployment Generator",
+   "slug": "kubernetes-deployment-generator"
+  },
+  {
+   "order": 87,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Service Generator",
+   "slug": "kubernetes-service-generator"
+  },
+  {
+   "order": 88,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes ConfigMap Generator",
+   "slug": "kubernetes-configmap-generator"
+  },
+  {
+   "order": 89,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Secret Generator",
+   "slug": "kubernetes-secret-generator"
+  },
+  {
+   "order": 90,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Ingress Generator",
+   "slug": "kubernetes-ingress-generator"
+  },
+  {
+   "order": 91,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Namespace Generator",
+   "slug": "kubernetes-namespace-generator"
+  },
+  {
+   "order": 92,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes StatefulSet Generator",
+   "slug": "kubernetes-statefulset-generator"
+  },
+  {
+   "order": 93,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes DaemonSet Generator",
+   "slug": "kubernetes-daemonset-generator"
+  },
+  {
+   "order": 94,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Job Generator",
+   "slug": "kubernetes-job-generator"
+  },
+  {
+   "order": 95,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes CronJob Generator",
+   "slug": "kubernetes-cronjob-generator"
+  },
+  {
+   "order": 96,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes PersistentVolume Generator",
+   "slug": "kubernetes-persistentvolume-generator"
+  },
+  {
+   "order": 97,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes PersistentVolumeClaim Generator",
+   "slug": "kubernetes-persistentvolumeclaim-generator"
+  },
+  {
+   "order": 98,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes HPA Generator",
+   "slug": "kubernetes-hpa-generator"
+  },
+  {
+   "order": 99,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes NetworkPolicy Generator",
+   "slug": "kubernetes-networkpolicy-generator"
+  },
+  {
+   "order": 100,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes RBAC Generator",
+   "slug": "kubernetes-rbac-generator"
+  },
+  {
+   "order": 101,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Manifest Validator",
+   "slug": "kubernetes-manifest-validator"
+  },
+  {
+   "order": 102,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Manifest Analyzer",
+   "slug": "kubernetes-manifest-analyzer"
+  },
+  {
+   "order": 103,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kubernetes Security Analyzer",
+   "slug": "kubernetes-security-analyzer"
+  },
+  {
+   "order": 104,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Helm Values Generator",
+   "slug": "helm-values-generator"
+  },
+  {
+   "order": 105,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Helm Values Validator",
+   "slug": "helm-values-validator"
+  },
+  {
+   "order": 106,
+   "group": "Docker & Kubernetes",
+   "groupSlug": "docker-and-kubernetes",
+   "name": "Kustomize Config Generator",
+   "slug": "kustomize-config-generator"
+  },
+  {
+   "order": 107,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "GitHub Actions Workflow Generator",
+   "slug": "github-actions-workflow-generator"
+  },
+  {
+   "order": 108,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "GitHub Actions Workflow Validator",
+   "slug": "github-actions-workflow-validator"
+  },
+  {
+   "order": 109,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "GitLab CI/CD Generator",
+   "slug": "gitlab-ci-cd-generator"
+  },
+  {
+   "order": 110,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "GitLab CI/CD Validator",
+   "slug": "gitlab-ci-cd-validator"
+  },
+  {
+   "order": 111,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Azure Pipelines Generator",
+   "slug": "azure-pipelines-generator"
+  },
+  {
+   "order": 112,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Azure Pipelines Validator",
+   "slug": "azure-pipelines-validator"
+  },
+  {
+   "order": 113,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Bitbucket Pipelines Generator",
+   "slug": "bitbucket-pipelines-generator"
+  },
+  {
+   "order": 114,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "CircleCI Config Generator",
+   "slug": "circleci-config-generator"
+  },
+  {
+   "order": 115,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Ansible Playbook Generator",
+   "slug": "ansible-playbook-generator"
+  },
+  {
+   "order": 116,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Ansible Playbook Validator",
+   "slug": "ansible-playbook-validator"
+  },
+  {
+   "order": 117,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Ansible Inventory Generator",
+   "slug": "ansible-inventory-generator"
+  },
+  {
+   "order": 118,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Argo CD Application Generator",
+   "slug": "argo-cd-application-generator"
+  },
+  {
+   "order": 119,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Tekton Pipeline Generator",
+   "slug": "tekton-pipeline-generator"
+  },
+  {
+   "order": 120,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Prometheus Config Generator",
+   "slug": "prometheus-config-generator"
+  },
+  {
+   "order": 121,
+   "group": "CI/CD & Automation",
+   "groupSlug": "ci-cd-and-automation",
+   "name": "Alertmanager Config Generator",
+   "slug": "alertmanager-config-generator"
+  },
+  {
+   "order": 122,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Spring Boot YAML Generator",
+   "slug": "spring-boot-yaml-generator"
+  },
+  {
+   "order": 123,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Spring Boot YAML Validator",
+   "slug": "spring-boot-yaml-validator"
+  },
+  {
+   "order": 124,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Spring Boot Properties Converter",
+   "slug": "spring-boot-properties-converter"
+  },
+  {
+   "order": 125,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Spring Boot Profile Generator",
+   "slug": "spring-boot-profile-generator"
+  },
+  {
+   "order": 126,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "OpenAPI YAML Generator",
+   "slug": "openapi-yaml-generator"
+  },
+  {
+   "order": 127,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "OpenAPI YAML Validator",
+   "slug": "openapi-yaml-validator"
+  },
+  {
+   "order": 128,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Swagger YAML Viewer",
+   "slug": "swagger-yaml-viewer"
+  },
+  {
+   "order": 129,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "AsyncAPI YAML Generator",
+   "slug": "asyncapi-yaml-generator"
+  },
+  {
+   "order": 130,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "AsyncAPI YAML Validator",
+   "slug": "asyncapi-yaml-validator"
+  },
+  {
+   "order": 131,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "Traefik Config Generator",
+   "slug": "traefik-config-generator"
+  },
+  {
+   "order": 132,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "HAProxy Data Plane API Config Generator",
+   "slug": "haproxy-data-plane-api-config-generator"
+  },
+  {
+   "order": 133,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "CloudFormation Template Generator",
+   "slug": "cloudformation-template-generator"
+  },
+  {
+   "order": 134,
+   "group": "Application & API Configuration",
+   "groupSlug": "application-and-api-configuration",
+   "name": "CloudFormation Template Validator",
+   "slug": "cloudformation-template-validator"
+  },
+  {
+   "order": 135,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Syntax Reference",
+   "slug": "yaml-syntax-reference"
+  },
+  {
+   "order": 136,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Data Types Reference",
+   "slug": "yaml-data-types-reference"
+  },
+  {
+   "order": 137,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Anchors and Aliases Reference",
+   "slug": "yaml-anchors-and-aliases-reference"
+  },
+  {
+   "order": 138,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Tags Reference",
+   "slug": "yaml-tags-reference"
+  },
+  {
+   "order": 139,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Multiline Strings Reference",
+   "slug": "yaml-multiline-strings-reference"
+  },
+  {
+   "order": 140,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML Schema Reference",
+   "slug": "yaml-schema-reference"
+  },
+  {
+   "order": 141,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "YAML 1.1 and 1.2 Comparison",
+   "slug": "yaml-1-1-and-1-2-comparison"
+  },
+  {
+   "order": 142,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Docker Compose YAML Reference",
+   "slug": "docker-compose-yaml-reference"
+  },
+  {
+   "order": 143,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Kubernetes YAML Reference",
+   "slug": "kubernetes-yaml-reference"
+  },
+  {
+   "order": 144,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CI/CD YAML Reference",
+   "slug": "ci-cd-yaml-reference"
+  },
+  {
+   "order": 145,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Spring Boot YAML Reference",
+   "slug": "spring-boot-yaml-reference"
+  },
+  {
+   "order": 146,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OpenAPI YAML Reference",
+   "slug": "openapi-yaml-reference"
+  }
+ ]
+}

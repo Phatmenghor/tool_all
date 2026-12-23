@@ -26,7 +26,7 @@ Request:
 |---|---|---|
 | `toolSlug` | string, required | e.g. `merge-pdf`; any current or future tool |
 | `openId` | string, required | 8-64 chars `A-Za-z0-9-`. Create **one random id per opening** (e.g. `crypto.randomUUID()`) and send the same id on every retry |
-| `source` | `DIRECT`, `CATALOG`, `SEARCH`, `SHARE`, `RELATED`, optional | where the click came from; default `DIRECT` |
+| `source` | `DIRECT`, `CATEGORY`, `SEARCH`, `SHARE`, `RELATED`, optional | where the click came from; default `DIRECT` |
 
 Response `data`:
 
@@ -47,7 +47,7 @@ Rules:
 ```bash
 curl -X POST http://localhost:8081/api/v1/public/tool-usage/track \
   -H 'Content-Type: application/json' \
-  -d '{"toolSlug":"merge-pdf","openId":"6f1c2f0e-4d0b-4c64-9d7e-6a0c2b1a9e11","source":"CATALOG"}'
+  -d '{"toolSlug":"merge-pdf","openId":"6f1c2f0e-4d0b-4c64-9d7e-6a0c2b1a9e11","source":"CATEGORY"}'
 ```
 
 ### `POST /api/v1/public/tool-usage/popular`
@@ -59,7 +59,7 @@ Request (the whole body is optional): `{ "days": 7, "limit": 10 }` (`days` 1-90,
 Response `data`: array, best first.
 
 ```json
-[ { "rank": 1, "slug": "merge-pdf", "name": "Merge PDF", "catalogSlug": "pdf-tools",
+[ { "rank": 1, "slug": "merge-pdf", "name": "Merge PDF", "categorySlug": "pdf-tools",
     "views": 41, "previousViews": 0, "growthPercent": null } ]
 ```
 
@@ -76,7 +76,7 @@ Base path `/api/v1/admin/tool-usage/`. Without a token: `401`. With a normal use
 Row shape (`ToolUsageLogResponse`):
 
 ```json
-{ "id": "…", "toolId": "…", "toolSlug": "merge-pdf", "toolName": "Merge PDF", "catalogSlug": "pdf-tools",
+{ "id": "…", "toolId": "…", "toolSlug": "merge-pdf", "toolName": "Merge PDF", "categorySlug": "pdf-tools",
   "userId": null, "userEmail": null, "userName": null, "guest": true, "guestKey": "3fa9c1d2e8",
   "source": "DIRECT", "openId": "…", "occurredAt": "2026-12-23T00:40:11", "test": false,
   "createdAt": "…", "updatedAt": null }
@@ -97,10 +97,10 @@ Body is a filter (all fields optional; an empty body returns page 1):
 |---|---|
 | `search` | tool slug or name, user email or name (contains, case-insensitive) |
 | `toolSlugs` | array of tool slugs (up to 300) |
-| `catalogSlug` | one category slug |
+| `categorySlug` | one category slug |
 | `actor` | `REGISTERED` or `GUEST` |
 | `userId` | one user |
-| `source` | `DIRECT`, `CATALOG`, `SEARCH`, `SHARE`, `RELATED`, `MANUAL` |
+| `source` | `DIRECT`, `CATEGORY`, `SEARCH`, `SHARE`, `RELATED`, `MANUAL` |
 | `test` | `true` only test rows, `false` no test rows, empty both |
 | `from`, `to` | opened at/after and at/before, ISO local date-time, e.g. `2026-12-01T00:00:00` |
 | `pageNo` (1-based), `pageSize` (1-100, default 15) | paging |
@@ -119,7 +119,7 @@ Body: `{ "id": "<uuid>" }`. Soft delete; the row leaves every list and statistic
 Body: the same filter fields as `/all` plus `"confirm": true` (without it: `400`). Deletes every match, returns `{ "deleted": 12 }`. An empty filter deletes everything, so pass a filter.
 
 ### `POST /export`
-Body: the filter fields of `/all` (paging and sort ignored) plus `maxRows` (1-50000, default 50000). Responds with a file, not the envelope: `Content-Type: text/csv;charset=UTF-8`, `Content-Disposition: attachment; filename="tool-usage-<yyyyMMdd-HHmmss>.csv"`, UTF-8 BOM, newest first, written in chunks of 1000 rows. Columns: `id, occurredAt, toolSlug, toolName, catalog, actor, userEmail, userName, guestKey, source, test, openId`. Cells starting with `= + - @` are prefixed with `'` so spreadsheets do not run them. Fetch it with a POST and save the blob.
+Body: the filter fields of `/all` (paging and sort ignored) plus `maxRows` (1-50000, default 50000). Responds with a file, not the envelope: `Content-Type: text/csv;charset=UTF-8`, `Content-Disposition: attachment; filename="tool-usage-<yyyyMMdd-HHmmss>.csv"`, UTF-8 BOM, newest first, written in chunks of 1000 rows. Columns: `id, occurredAt, toolSlug, toolName, category, actor, userEmail, userName, guestKey, source, test, openId`. Cells starting with `= + - @` are prefixed with `'` so spreadsheets do not run them. Fetch it with a POST and save the blob.
 
 ### `POST /stats`
 Body (optional): `days` (1-365, default 30), `limit` (1-50, default 10), `includeTest` (default `false`). Everything is computed from stored rows.
@@ -129,9 +129,9 @@ Body (optional): `days` (1-365, default 30), `limit` (1-50, default 10), `includ
   "totalViews": 1204, "viewsToday": 31, "views7d": 260, "views30d": 903, "viewsInWindow": 903,
   "registeredViews": 211, "guestViews": 692, "uniqueUsers": 38, "uniqueGuests": 301, "testRecords": 17,
   "daily":    [ { "date": "2026-11-24", "registered": 3, "guest": 20, "total": 23 } ],
-  "popular":  [ { "rank": 1, "slug": "merge-pdf", "name": "Merge PDF", "catalogSlug": "pdf-tools", "views": 41, "previousViews": 0, "growthPercent": null } ],
-  "trending": [ { "rank": 1, "slug": "json-formatter", "name": "JSON Formatter", "catalogSlug": "json-tools", "views": 30, "previousViews": 12, "growthPercent": 150.0 } ],
-  "catalogs": [ { "catalogSlug": "pdf-tools", "views": 300 } ],
+  "popular":  [ { "rank": 1, "slug": "merge-pdf", "name": "Merge PDF", "categorySlug": "pdf-tools", "views": 41, "previousViews": 0, "growthPercent": null } ],
+  "trending": [ { "rank": 1, "slug": "json-formatter", "name": "JSON Formatter", "categorySlug": "json-tools", "views": 30, "previousViews": 12, "growthPercent": 150.0 } ],
+  "categories": [ { "categorySlug": "pdf-tools", "views": 300 } ],
   "recent":   [ { "…": "the 10 latest rows, same shape as above" } ] }
 ```
 

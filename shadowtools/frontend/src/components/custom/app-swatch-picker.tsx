@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 

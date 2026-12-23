@@ -39,7 +39,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
 
   const navLabels = {
     tools: t("nav.tools"),
-    catalogs: t("nav.catalogs"),
+    categories: t("nav.categories"),
     favorites: t("nav.favorites"),
     history: t("nav.history"),
     signIn: t("nav.signIn"),

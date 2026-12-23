@@ -17,7 +17,7 @@ public interface ToolUsageMapper {
 
     @Mapping(target = "toolId", source = "tool.id")
     @Mapping(target = "toolName", source = "tool.name")
-    @Mapping(target = "catalogSlug", source = "tool.catalog.slug")
+    @Mapping(target = "categorySlug", source = "tool.category.slug")
     @Mapping(target = "userId", source = "user.id")
     @Mapping(target = "userEmail", source = "user.email")
     @Mapping(target = "userName", source = "user.fullName")

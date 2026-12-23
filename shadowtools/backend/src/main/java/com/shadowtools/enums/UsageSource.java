@@ -4,8 +4,8 @@ package com.shadowtools.enums;
 public enum UsageSource {
     /** Typed the address, a bookmark or an external link. */
     DIRECT,
-    /** Clicked in a catalog or category list. */
-    CATALOG,
+    /** Clicked in a category or category list. */
+    CATEGORY,
     /** Clicked in the search results. */
     SEARCH,
     /** Opened from a share link. */

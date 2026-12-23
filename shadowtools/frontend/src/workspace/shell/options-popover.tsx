@@ -16,7 +16,7 @@ import {
 } from "@/components/custom";
 import { OptionsForm, isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { cn } from "@/lib/utils";
 import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 

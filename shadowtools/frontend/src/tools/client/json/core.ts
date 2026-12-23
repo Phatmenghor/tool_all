@@ -4,8 +4,8 @@ import { ClientToolError, FileOut, TextOut, type ReportData } from "../shared/re
 import { Opts } from "../shared/opts";
 import { runtimeT } from "@/i18n/runtime";
 
-export const MAX_JSON_CHARS = 5_000_000;
-export const MAX_DEPTH = 200;
+const MAX_JSON_CHARS = 5_000_000;
+const MAX_DEPTH = 200;
 export type J = null | boolean | number | string | J[] | { [k: string]: J };
 export type JObj = { [k: string]: J };
 

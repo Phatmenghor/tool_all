@@ -1,12 +1,12 @@
 /* TipTap extensions that emit ONLY the `rt-*` classes the backend sanitizer allows (never inline colours / sizes). */
 import { Mark, Node, mergeAttributes } from "@tiptap/core";
 
-export const RT_GROUPS = {
+const RT_GROUPS = {
   color: /^rt-text-/,
   size: /^rt-size-/,
   font: /^rt-font-/,
 } as const;
-export type RtGroup = keyof typeof RT_GROUPS;
+type RtGroup = keyof typeof RT_GROUPS;
 
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {

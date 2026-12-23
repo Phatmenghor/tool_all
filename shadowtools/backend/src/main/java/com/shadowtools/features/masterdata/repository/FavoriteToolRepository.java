@@ -12,7 +12,7 @@ import java.util.UUID;
 /** Persists a user's saved tools. */
 @Repository
 public interface FavoriteToolRepository extends JpaRepository<FavoriteTool, UUID> {
-    @EntityGraph(attributePaths = {"tool", "tool.catalog"})
+    @EntityGraph(attributePaths = {"tool", "tool.category"})
     List<FavoriteTool> findByUserIdOrderByCreatedAtDesc(UUID userId);
 
     Optional<FavoriteTool> findByUserIdAndToolId(UUID userId, UUID toolId);

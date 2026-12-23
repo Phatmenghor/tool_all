@@ -95,8 +95,7 @@ const MIMES: Record<string, string> = {
   env: "text/plain",
   sh: "text/plain",
 };
-export const mimeFor = (filename: string) =>
-  MIMES[filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "txt"] ?? "text/plain";
+const mimeFor = (filename: string) => MIMES[filename.includes(".") ? filename.split(".").pop()!.toLowerCase() : "txt"] ?? "text/plain";
 
 /** dev_common `R(text, filename, meta)`. */
 export const R = (text: string, filename = "result.txt", meta: ReportData = {}, mime?: string) =>

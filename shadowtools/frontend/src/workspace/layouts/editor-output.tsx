@@ -6,6 +6,7 @@ import { OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { toolBackPath } from "@/lib/category-path";
 import { outputLabelOf } from "../lib/labels";
 import type { LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
@@ -104,7 +105,7 @@ export function EditorOutputLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={detail.tool.slug}
       title={detail.tool.name}
-      backHref={ROUTES.PUBLIC.CATALOG(detail.tool.catalogSlug)}
+      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(detail.tool))}
       toolbar={<ToolbarControls {...props} />}
       input={input}
       output={CustomOutput ? CustomOutput(props) : <ResultPane {...props} />}

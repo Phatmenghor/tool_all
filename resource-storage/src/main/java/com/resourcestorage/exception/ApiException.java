@@ -6,8 +6,10 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 
 public final class ApiException extends ResponseStatusException {
+    private static final long serialVersionUID = 1L;
+
     private final HttpErrorCode code;
-    private final Map<String, String> fields;
+    private final transient Map<String, String> fields;
 
     public ApiException(
             HttpStatus status, HttpErrorCode code, String message, Map<String, String> fields) {

@@ -5,7 +5,7 @@ import JsBarcode from "jsbarcode";
 import jsQR from "jsqr";
 import JSZip from "jszip";
 import qrcode from "qrcode-generator";
-import catalog from "../specs/qr-barcode-tools.json";
+import category from "../specs/qr-barcode-tools.json";
 import { addDays, iso, parseIsoDate } from "../shared/dates";
 import { decodeImage, encodeImage, fillRect, makeRgbaImage, resizeBilinear, tryCanvas2d, type RgbaImage } from "../shared/img-canvas";
 import { pyFixed } from "../shared/py";
@@ -147,7 +147,7 @@ function phoneNumber(s: unknown, label = "phone number", minDigits = 5, maxDigit
   return (plus ? "+" : "") + digits;
 }
 
-const EMAIL_RX = /^[^\s@<>\"',;:\\]+@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
+const EMAIL_RX = /^[^\s@<>"',;:\\]+@[A-Za-z0-9](?:[A-Za-z0-9.-]{0,251}[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
 function emailAddr(s: unknown, label = "email address", required = true): string {
   const c = cleanLine(s, label, 254, required);
   if (c && !EMAIL_RX.test(c)) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.pleaseEnterAValidFor", { label }));
@@ -156,7 +156,7 @@ function emailAddr(s: unknown, label = "email address", required = true): string
 
 function webUrl(s: unknown, label = "web address", required = false): string {
   const c = cleanLine(s, label, 1500, required);
-  if (c && !/^https?:\/\/[^\s<>\"']+$/i.test(c)) {
+  if (c && !/^https?:\/\/[^\s<>"']+$/i.test(c)) {
     throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.theMustStartWithHttp", { label }));
   }
   return c;
@@ -658,7 +658,7 @@ function csvRow(cells: string[]): string {
   return cells.map((c) => (/[",\r\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(",");
 }
 
-export const QR_ENGINES = xkitEngine(catalog, {
+export const QR_ENGINES = xkitEngine(category, {
   "wifi-qr-generator": async (p, files) => {
     rejectFiles(files);
     const ssid = cleanLine(p.ssid, "the network name", 64, true);

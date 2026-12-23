@@ -1,7 +1,7 @@
 /* JSON family: editor on the left, result on the right, live as you type. */
-import { registerCatalogScreen, registerToolScreen } from "../registry";
+import { registerCategoryScreen, registerToolScreen } from "../registry";
 
-registerCatalogScreen("json-tools", { layout: "editor-output" });
+registerCategoryScreen("json-tools", { layout: "editor-output" });
 
 // Pilot: the most used options first, the rest under "More options".
 registerToolScreen("json-to-typescript", {

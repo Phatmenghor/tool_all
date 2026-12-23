@@ -4,7 +4,7 @@ import { ClientToolError, FileOut } from "../shared/report";
 import { runtimeT } from "@/i18n/runtime";
 
 export type Mb = typeof import("mediabunny");
-export type MbInput = InstanceType<Mb["Input"]>;
+type MbInput = InstanceType<Mb["Input"]>;
 
 /** Same limits the server tools had: 20 minutes and 4096 x 4096 pixels. */
 export const MAX_DURATION_S = 1200;

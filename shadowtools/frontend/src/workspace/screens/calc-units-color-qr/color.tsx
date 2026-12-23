@@ -27,7 +27,7 @@ const safeHex = (v: unknown, fallback = "#808080") => (typeof v === "string" && 
 const rows = (v: unknown): Rec[] => (Array.isArray(v) ? (v as Rec[]).filter((r) => r && typeof r === "object") : []);
 
 /** Readable text colour for a swatch (black or white) from its hex. */
-export function textOn(hex: string): string {
+function textOn(hex: string): string {
   const h = hex.replace("#", "").slice(0, 6);
   const [r, g, b] = [0, 2, 4]
     .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)

@@ -1,7 +1,7 @@
 /* Document & office tools (document-office-tools) and file & archive tools (file-archive-tools): the usual file workspace plus
  * a size line, a ZIP tree where a ZIP is the point, a slide gallery and an HTML page preview. */
 import { createElement } from "react";
-import { registerCatalogScreen, registerToolScreen } from "../registry";
+import { registerCategoryScreen, registerToolScreen } from "../registry";
 import { FileToolsOutput, type FileToolsMode } from "../panels/file-tools-output";
 import { FileChecksumInput } from "../panels/file-checksum-input";
 import type { LayoutProps } from "../lib/types";
@@ -12,8 +12,8 @@ const output = (mode: FileToolsMode) => {
   return Panel;
 };
 
-registerCatalogScreen("document-office-tools", { layout: "file-batch", panels: { output: output("default") } });
-registerCatalogScreen("file-archive-tools", { layout: "file-batch", panels: { output: output("default") } });
+registerCategoryScreen("document-office-tools", { layout: "file-batch", panels: { output: output("default") } });
+registerCategoryScreen("file-archive-tools", { layout: "file-batch", panels: { output: output("default") } });
 
 registerToolScreen("zip-inspector", { panels: { output: output("tree-input") } });
 registerToolScreen("extract-zip-archive", { panels: { output: output("tree-input") } });

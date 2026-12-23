@@ -1,7 +1,7 @@
 /* Text, CSV and security families: the right options first, result views that fit (summary rows, bar chart, result table, key cards, code and strength meters),
  * and chains between tools. The panels live in ./text-data-security/. */
 import { createElement, type FC, type ReactNode } from "react";
-import { registerCatalogScreen, registerToolScreen } from "../registry";
+import { registerCategoryScreen, registerToolScreen } from "../registry";
 import { registerSendTargets } from "../lib/send-to";
 import type { LayoutProps } from "../lib/types";
 import { CsvInput, CsvOutput } from "./text-data-security/csv-panels";
@@ -27,7 +27,7 @@ function panel(Component: (props: LayoutProps) => ReactNode) {
 }
 
 // ----------------------------------------------------------------------------------------------- text-tools (8)
-registerCatalogScreen("text-tools", { layout: "editor-output", inputLanguage: "text", outputLanguage: "text" });
+registerCategoryScreen("text-tools", { layout: "editor-output", inputLanguage: "text", outputLanguage: "text" });
 
 registerToolScreen("remove-extra-spaces", {
   basicOptions: ["trimLines", "keepIndent", "fixSpecial"],
@@ -80,7 +80,7 @@ registerSendTargets("text", [
 ]);
 
 // ----------------------------------------------------------------------------------------------- data-csv-tools (6)
-registerCatalogScreen("data-csv-tools", {
+registerCategoryScreen("data-csv-tools", {
   layout: "file-batch",
   inputLanguage: "csv",
   outputLanguage: "csv",

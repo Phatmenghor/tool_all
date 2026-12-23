@@ -10,7 +10,7 @@ interface Labels {
   tagline: string;
   rights: string;
   tools: string;
-  catalogs: string;
+  categories: string;
   privacy: string;
   terms: string;
 }
@@ -30,8 +30,8 @@ export function SiteFooter({ labels }: { labels: Labels }) {
           <Link href={ROUTES.PUBLIC.TOOLS} className={link}>
             {labels.tools}
           </Link>
-          <Link href={ROUTES.PUBLIC.CATALOGS} className={link}>
-            {labels.catalogs}
+          <Link href={ROUTES.PUBLIC.CATEGORIES} className={link}>
+            {labels.categories}
           </Link>
           <Link href={ROUTES.PUBLIC.PRIVACY} className={link}>
             {labels.privacy}

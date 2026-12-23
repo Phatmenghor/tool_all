@@ -3,7 +3,7 @@ import path from "node:path";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import { describe, expect, it } from "vitest";
 import { compressPdf } from "../compress-engine";
-import { MIGRATED_PDF_TOOLS } from "../catalog";
+import { MIGRATED_PDF_TOOLS } from "../operations";
 
 const fixture = (name: string) => {
   const p = path.resolve(process.cwd(), "..", "testing", "pdfs", name);

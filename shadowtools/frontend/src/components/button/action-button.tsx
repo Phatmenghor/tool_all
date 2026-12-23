@@ -29,6 +29,7 @@ export const ActionButton = ({
           size={size}
           disabled={disabled}
           className={className}
+          aria-label={tooltip}
           onClick={(e) => {
             e.stopPropagation();
             onClick();
@@ -44,46 +45,3 @@ export const ActionButton = ({
     </AppTooltipRoot>
   </AppTooltipProvider>
 );
-
-// Alternative version with conditional tooltip (only shows if tooltip is provided)
-export const ConditionalActionButton = ({
-  icon,
-  tooltip,
-  onClick,
-  variant = "outline",
-  size = "sm",
-  disabled = false,
-  className = "",
-  ...rest
-}: ActionButtonProps & { tooltip?: string }) => {
-  const buttonElement = (
-    <AppButton
-      variant={variant}
-      size={size}
-      disabled={disabled}
-      className={className}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      {...rest}
-    >
-      {icon}
-    </AppButton>
-  );
-
-  if (!tooltip) {
-    return buttonElement;
-  }
-
-  return (
-    <AppTooltipProvider>
-      <AppTooltipRoot>
-        <AppTooltipTrigger asChild>{buttonElement}</AppTooltipTrigger>
-        <AppTooltipContent>
-          <p>{tooltip}</p>
-        </AppTooltipContent>
-      </AppTooltipRoot>
-    </AppTooltipProvider>
-  );
-};

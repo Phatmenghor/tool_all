@@ -1,13 +1,5 @@
 import { PDFDocument, degrees } from "@cantoo/pdf-lib";
-import {
-  PAPER_SIZES,
-  loadPdfLibDocument,
-  parseExplicitOrder,
-  parsePageSelection,
-  pdfBlob,
-  stemOf,
-  type PaperSizePreset,
-} from "./pdf-shared";
+import { loadPdfLibDocument, parseExplicitOrder, parsePageSelection, pdfBlob, stemOf } from "./pdf-shared";
 import { runtimeT } from "@/i18n/runtime";
 
 export interface GeneratedPdfOutput {
@@ -175,13 +167,6 @@ export async function rearrangePdfPages(file: File, orderSpec: string, password?
   return { filename: `${stemOf(file.name)}_rearranged.pdf`, blob: pdfBlob(saved), pageCount: order.length };
 }
 
-export async function reversePdfPages(file: File, password?: string): Promise<GeneratedPdfOutput> {
-  const src = await loadPdfLibDocument(file, password);
-  const indices = Array.from({ length: src.getPageCount() }, (_, i) => src.getPageCount() - 1 - i);
-  const saved = await saveIndices(src, indices);
-  return { filename: `${stemOf(file.name)}_reversed.pdf`, blob: pdfBlob(saved), pageCount: indices.length };
-}
-
 export async function rotatePdfPages(
   file: File,
   options: { angle: 90 | 180 | 270; pages?: string; password?: string },
@@ -195,55 +180,4 @@ export async function rotatePdfPages(
   }
   const saved = await doc.save();
   return { filename: `${stemOf(file.name)}_rotated.pdf`, blob: pdfBlob(saved), pageCount: doc.getPageCount() };
-}
-
-export async function cropPdfPages(
-  file: File,
-  options: { top: number; right: number; bottom: number; left: number; pages?: string; password?: string },
-): Promise<GeneratedPdfOutput> {
-  const doc = await loadPdfLibDocument(file, options.password);
-  const indices = parsePageSelection(options.pages, doc.getPageCount());
-  for (const idx of indices) {
-    const page = doc.getPage(idx);
-    const { width, height } = page.getSize();
-    const x = Math.max(0, Math.min(width - 20, options.left || 0));
-    const y = Math.max(0, Math.min(height - 20, options.bottom || 0));
-    const newW = Math.max(20, width - x - Math.max(0, options.right || 0));
-    const newH = Math.max(20, height - y - Math.max(0, options.top || 0));
-    page.setCropBox(x, y, newW, newH);
-    page.setMediaBox(x, y, newW, newH);
-  }
-  const saved = await doc.save();
-  return { filename: `${stemOf(file.name)}_cropped.pdf`, blob: pdfBlob(saved), pageCount: doc.getPageCount() };
-}
-
-export async function resizePdfPages(
-  file: File,
-  options: { targetSize: Exclude<PaperSizePreset, "fit">; orientation: "auto" | "portrait" | "landscape"; password?: string },
-): Promise<GeneratedPdfOutput> {
-  const src = await loadPdfLibDocument(file, options.password);
-  const out = await PDFDocument.create();
-  const [baseW, baseH] = PAPER_SIZES[options.targetSize] ?? PAPER_SIZES.A4;
-  const pages = src.getPages();
-
-  for (const srcPage of pages) {
-    const { width: srcW, height: srcH } = srcPage.getSize();
-    const isLandscape = options.orientation === "landscape" || (options.orientation === "auto" && srcW > srcH);
-    const targetW = isLandscape ? Math.max(baseW, baseH) : Math.min(baseW, baseH);
-    const targetH = isLandscape ? Math.min(baseW, baseH) : Math.max(baseW, baseH);
-
-    const embedded = await out.embedPage(srcPage);
-    const page = out.addPage([targetW, targetH]);
-    const scale = Math.min(targetW / srcW, targetH / srcH);
-    const drawW = srcW * scale;
-    const drawH = srcH * scale;
-    page.drawPage(embedded, {
-      x: (targetW - drawW) / 2,
-      y: (targetH - drawH) / 2,
-      width: drawW,
-      height: drawH,
-    });
-  }
-  const saved = await out.save();
-  return { filename: `${stemOf(file.name)}_${options.targetSize.toLowerCase()}.pdf`, blob: pdfBlob(saved), pageCount: out.getPageCount() };
 }

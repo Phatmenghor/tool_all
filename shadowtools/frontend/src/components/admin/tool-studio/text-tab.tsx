@@ -1,16 +1,20 @@
 "use client";
 
-/* Admin Tool Studio: Header (EN + KH name & short description) + basic catalog info (catalog / slug / status). */
+/* Admin Tool Studio: Header (EN + KH name & short description) + placement (subcategory / group / links), slug and status. */
 import { useEffect, useState } from "react";
 import { FormSection, SelectInput, TextInput, slugify } from "@/components/admin/entity-fields";
 import { AppButton, AppCard, AppCardContent } from "@/components/custom";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { CatalogSummary, ToolTranslation } from "@/features/catalogs/catalogs.model";
+import { ToolLinksPanel } from "@/features/categories/tooladmin/components/tool-links-panel";
+import { subcategoryOptions } from "@/features/categories/admin/store/models/tree";
+import type { CategoryNode, CategorySummary, ToolTranslation } from "@/features/categories/categories.model";
 import { Pair, TOOL_STATUSES, errMsg, studioApi } from "./studio-common";
 
 export interface ToolHeaderGeneral {
-  catalogId: string;
+  subcategoryId: string;
+  /** Empty = no group. */
+  groupId: string;
   slug: string;
   status: string;
 }
@@ -20,9 +24,15 @@ interface Props {
   translations: Record<string, ToolTranslation>;
   onChanged: () => Promise<void> | void;
   general?: ToolHeaderGeneral;
-  catalogs?: CatalogSummary[];
+  /** Admin category tree (placement pickers). */
+  tree?: CategoryNode[];
+  /** Nodes the tool is linked into. */
+  links?: CategorySummary[];
   onSaveGeneral?: (next: ToolHeaderGeneral) => Promise<void>;
 }
+
+/** Select value standing for "no group" (the select cannot hold an empty value). */
+const NO_GROUP = "__none__";
 
 const normTr = (x?: ToolTranslation): ToolTranslation => ({
   name: x?.name ?? "",
@@ -31,7 +41,7 @@ const normTr = (x?: ToolTranslation): ToolTranslation => ({
   seoDescription: x?.seoDescription ?? "",
 });
 
-export function TextTab({ toolId, translations, onChanged, general, catalogs = [], onSaveGeneral }: Props) {
+export function TextTab({ toolId, translations, onChanged, general, tree = [], links = [], onSaveGeneral }: Props) {
   const { t } = useOptionalI18n();
   const [tr, setTr] = useState<{ en: ToolTranslation; kh: ToolTranslation }>({
     en: normTr(translations.en),
@@ -39,6 +49,7 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
   });
   const [gen, setGen] = useState<ToolHeaderGeneral | null>(general ?? null);
   const [saving, setSaving] = useState(false);
+  const [linked, setLinked] = useState<CategorySummary[]>(links);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
@@ -54,10 +65,18 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
     setTr((p) => ({ ...p, [locale]: { ...p[locale], [key]: v } }));
   };
 
+  const subOptions = subcategoryOptions(tree).map(({ value, label }) => ({ value, label }));
+  const groupOptions = (subcategoryOptions(tree).find((o) => o.value === gen?.subcategoryId)?.node.children ?? []).map((g) => ({
+    value: g.id,
+    label: g.name,
+  }));
   const generalChanged = !!(
     gen &&
     general &&
-    (gen.catalogId !== general.catalogId || gen.slug.trim() !== general.slug || gen.status !== general.status)
+    (gen.subcategoryId !== general.subcategoryId ||
+      gen.groupId !== general.groupId ||
+      gen.slug.trim() !== general.slug ||
+      gen.status !== general.status)
   );
 
   const save = async () => {
@@ -66,7 +85,7 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
       return;
     }
     if (generalChanged && gen) {
-      if (!gen.catalogId || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(gen.slug.trim())) {
+      if (!gen.subcategoryId || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(gen.slug.trim())) {
         showToast.error(t("admin.toolStudio.general.validation"));
         return;
       }
@@ -133,12 +152,21 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
         {gen && onSaveGeneral && (
           <FormSection title={t("admin.toolStudio.general.title")}>
             <SelectInput
-              id="gen-cat"
-              label={t("admin.toolStudio.general.catalog")}
-              value={gen.catalogId}
-              onChange={(v) => setGen({ ...gen, catalogId: v })}
-              options={catalogs.map((c) => ({ value: c.id, label: c.name }))}
-              placeholder={t("admin.toolStudio.general.selectCatalog")}
+              id="gen-sub"
+              label={t("admin.toolStudio.general.subcategory")}
+              required
+              value={gen.subcategoryId}
+              onChange={(v) => setGen({ ...gen, subcategoryId: v, groupId: "" })}
+              options={subOptions}
+              placeholder={t("admin.toolStudio.general.selectSubcategory")}
+            />
+            <SelectInput
+              id="gen-group"
+              label={t("admin.toolStudio.general.group")}
+              value={gen.groupId || NO_GROUP}
+              onChange={(v) => setGen({ ...gen, groupId: v === NO_GROUP ? "" : v })}
+              options={[{ value: NO_GROUP, label: t("admin.toolStudio.general.noGroup") }, ...groupOptions]}
+              disabled={groupOptions.length === 0}
             />
             <TextInput
               id="gen-slug"
@@ -154,6 +182,7 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
               onChange={(v) => setGen({ ...gen, status: v })}
               options={TOOL_STATUSES.map((s) => ({ value: s, label: s }))}
             />
+            <ToolLinksPanel toolId={toolId} primaryId={gen.subcategoryId} tree={tree} links={linked} onChanged={setLinked} />
           </FormSection>
         )}
 

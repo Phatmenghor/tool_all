@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { useObjectUrl } from "./file-preview";
 import { PageThumb } from "./pages-thumb";
 
-export interface FileCard {
+interface FileCard {
   id: string;
   file: File;
   pageCount?: number;

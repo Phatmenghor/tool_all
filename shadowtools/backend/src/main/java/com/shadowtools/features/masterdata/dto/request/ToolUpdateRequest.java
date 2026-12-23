@@ -6,11 +6,15 @@ import jakarta.validation.constraints.Size;
 import java.util.UUID;
 import lombok.Data;
 
-/** Editable catalog fields for an existing tool. */
+/** Editable fields for an existing tool. */
 @Data
 public class ToolUpdateRequest {
 
-    private UUID catalogId;
+    /** Moves the tool to another subcategory (its group is cleared unless groupId is given). */
+    private UUID subcategoryId;
+
+    /** Sets the group inside the (new or current) subcategory. */
+    private UUID groupId;
 
     @Size(min = 2, max = 160)
     private String name;
@@ -23,4 +27,8 @@ public class ToolUpdateRequest {
     private String shortDescription;
 
     private ToolStatus status;
+
+    private Boolean featured;
+
+    private Boolean popular;
 }

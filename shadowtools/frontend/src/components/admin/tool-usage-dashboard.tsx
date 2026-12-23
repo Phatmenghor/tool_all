@@ -1,5 +1,5 @@
 /* Admin dashboard section: real tool usage numbers from the usage logs (total / today / 7 / 30 days, daily chart, registered vs guest,
- * popular, trending, catalogs, recent activity). Test records are left out unless the switch is on. */
+ * popular, trending, categories, recent activity). Test records are left out unless the switch is on. */
 "use client";
 
 import { useEffect } from "react";
@@ -175,14 +175,17 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
           />
         </ChartCard>
         <ChartCard
-          title={t("admin.usage.stats.catalogs")}
-          subtitle={t("admin.usage.stats.catalogsSub", { days })}
-          table={{ columns: [t("admin.chart.catalog"), t("admin.chart.views")], rows: stats.catalogs.map((c) => [c.catalogSlug, c.views]) }}
+          title={t("admin.usage.stats.categories")}
+          subtitle={t("admin.usage.stats.categoriesSub", { days })}
+          table={{
+            columns: [t("admin.chart.category"), t("admin.chart.views")],
+            rows: stats.categories.map((c) => [c.categorySlug, c.views]),
+          }}
         >
           <BarList
-            items={stats.catalogs.map((c) => ({
-              key: c.catalogSlug,
-              label: c.catalogSlug,
+            items={stats.categories.map((c) => ({
+              key: c.categorySlug,
+              label: c.categorySlug,
               value: c.views,
               display: c.views.toLocaleString(),
             }))}

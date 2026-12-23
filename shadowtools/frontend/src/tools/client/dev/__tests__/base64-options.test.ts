@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { loadCatalogEngines } from "@/tools/client";
+import { loadCategoryEngines } from "@/tools/client";
 import { TextOut } from "@/tools/client/shared/report";
 
 describe("Base64 encoder and decoder options", { timeout: 60000 }, () => {
   const run = async (slug: string, options: Record<string, unknown>) => {
-    const engines = await loadCatalogEngines("developer-tools");
+    const engines = await loadCategoryEngines("developer-tools");
     return (await engines[slug]({ text: "", options, files: [] })) as TextOut;
   };
   it("encodes in another character set and adds a data: prefix", async () => {

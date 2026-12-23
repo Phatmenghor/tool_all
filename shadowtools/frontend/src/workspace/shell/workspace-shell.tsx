@@ -113,7 +113,7 @@ export function WorkspaceShell({
             {t("studio.onDevice")}
           </span>
         )}
-        <div className="ml-auto flex shrink-0 items-center gap-1">
+        <div className="ml-auto flex min-w-0 items-center gap-1">
           {toolbar}
           {!mobile && !single && (
             <AppButton

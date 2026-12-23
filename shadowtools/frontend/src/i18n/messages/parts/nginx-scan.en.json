@@ -1,0 +1,27 @@
+{
+  "studio": {
+    "scan": {
+      "score": "Score",
+      "findings": "Findings",
+      "fix": "Fix",
+      "commands": "Run these on your own machine",
+      "exportJson": "JSON",
+      "exportMd": "Markdown",
+      "exportCsv": "CSV",
+      "openLog": "Open log file",
+      "removeLog": "Remove the file",
+      "logHint": "Or paste lines below. Files up to {{mb}} MB (.log, .txt, .gz) are read in your browser and never uploaded.",
+      "logTooBig": "This file is larger than {{mb}} MB and will be refused.",
+      "logText": "Pasted log lines",
+      "pasteIgnored": "Pasted text (ignored while a file is open)",
+      "sev": {
+        "critical": "Critical",
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low",
+        "info": "Info",
+        "pass": "OK"
+      }
+    }
+  }
+}

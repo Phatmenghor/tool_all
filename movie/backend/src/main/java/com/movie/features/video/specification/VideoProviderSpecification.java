@@ -12,7 +12,7 @@ public final class VideoProviderSpecification extends BaseSpecification {
 
     /** Providers that are switched on and not deleted. */
     public static Specification<VideoProvider> enabled() {
-        return VideoProviderSpecification.<VideoProvider>active()
+        return BaseSpecification.<VideoProvider>active()
                 .and(equalIfPresent("status", EntityStatus.ACTIVE));
     }
 

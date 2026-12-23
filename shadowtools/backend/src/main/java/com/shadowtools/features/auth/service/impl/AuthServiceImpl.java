@@ -14,7 +14,7 @@ import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.service.AuthService;
 import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier;
 import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier.GoogleIdentity;
-import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.security.jwt.JWTGenerator;
 import com.shadowtools.security.jwt.TokenBlacklistService;
@@ -42,7 +42,7 @@ public class AuthServiceImpl implements AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JWTGenerator jwtGenerator;
     private final TokenBlacklistService tokenBlacklistService;
-    private final RoleCatalog roleCatalog;
+    private final RoleRegistry roleRegistry;
     private final GoogleTokenVerifier googleTokenVerifier;
     private final SecretGenerator secretGenerator;
     private final SecurityUtils securityUtils;
@@ -105,7 +105,7 @@ public class AuthServiceImpl implements AuthService {
                                 secretGenerator.randomUrlSafeSecret(
                                         AuthConstants.PLACEHOLDER_PASSWORD_BYTES))); // keeps NOT NULL; nobody knows it
                 user.setHasPassword(false);
-                user.setRole(roleCatalog.defaultRoleCode());
+                user.setRole(roleRegistry.defaultRoleCode());
                 user.setStatus(Status.ACTIVE);
                 user.setGoogleSub(g.getSub());
             }
@@ -168,7 +168,7 @@ public class AuthServiceImpl implements AuthService {
         User user = userMapper.toEntity(request);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(
-                roleCatalog.defaultRoleCode()); // self-registration always gets the default role
+                roleRegistry.defaultRoleCode()); // self-registration always gets the default role
         user.setStatus(Status.ACTIVE);
         return userMapper.toResponse(userRepository.save(user));
     }

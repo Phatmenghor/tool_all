@@ -28,7 +28,7 @@ describe("tablesToXlsxBlob: the PDF to CSV Excel download", () => {
         page: 1,
         table: 1,
         rows: [
-          ["Item", "Catalog", "Qty", "Unit Price", "Total"],
+          ["Item", "Category", "Qty", "Unit Price", "Total"],
           ["Cloud Storage Pro", "SaaS", "2", "$49.00", "$98.00"],
           ["PDF OCR Engine Pack", "API", "1", "$120.00", "$120.00"],
         ],

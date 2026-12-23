@@ -1,19 +1,9 @@
 /* Feedback API: submitting is public; reading and reviewing is admin. */
 import { axiosClient, axiosClientWithAuth } from "@/utils/axios";
-import type { AllFeedbackRequest, SubmitFeedbackRequest, UpdateFeedbackRequest } from "../store/models/request/feedback-request";
-import type {
-  AllFeedbackResponseModel,
-  FeedbackHistoryItem,
-  FeedbackResponseModel,
-  FeedbackStats,
-} from "../store/models/response/feedback-response";
+import type { SubmitFeedbackRequest, UpdateFeedbackRequest } from "../store/models/request/feedback-request";
+import type { FeedbackHistoryItem, FeedbackResponseModel, FeedbackStats } from "../store/models/response/feedback-response";
 
 const API = "/api/v1/admin/feedback";
-
-/** One page of feedback messages. */
-export async function fetchAllFeedback(params: AllFeedbackRequest): Promise<AllFeedbackResponseModel> {
-  return (await axiosClientWithAuth.post(`${API}/all`, params)).data.data;
-}
 
 /** Saves the admin review of a message. */
 export async function updateFeedback({ id, ...body }: UpdateFeedbackRequest): Promise<FeedbackResponseModel> {

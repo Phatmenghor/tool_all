@@ -32,7 +32,7 @@ const CODEC: Record<AudioExt, string> = {
 const OPUS_RATES = [48000, 24000, 16000, 12000, 8000];
 const MP3_RATES = [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000];
 
-export const stem = (name: string) => name.replace(/\.[^.]+$/, "") || "audio";
+const stem = (name: string) => name.replace(/\.[^.]+$/, "") || "audio";
 
 /** The format a file is in, going by its name; `null` when it is not one the tools write. */
 export function extOf(name: string): AudioExt | null {
@@ -40,7 +40,7 @@ export function extOf(name: string): AudioExt | null {
   return ["mp3", "wav", "flac", "ogg", "opus", "m4a", "aac"].includes(e) ? (e as AudioExt) : e === "mp4" ? "m4a" : null;
 }
 
-export async function loadAudioLib() {
+async function loadAudioLib() {
   if (typeof globalThis.AudioEncoder === "undefined" || typeof globalThis.AudioBuffer === "undefined") {
     throw err("UNSUPPORTED_BROWSER", runtimeT("engineErrors.audio.thisBrowserCannotProcessAudioUse"));
   }

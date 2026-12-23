@@ -125,7 +125,7 @@ function decodeCodepage(bytes: number[], codec: string): string {
   }
 }
 
-export function rtfText(data: Uint8Array): string {
+function rtfText(data: Uint8Array): string {
   let text = "";
   for (let i = 0; i < data.length; i++) text += String.fromCharCode(data[i]);
   let codec = "cp1252";
@@ -229,7 +229,7 @@ function collectOdfRuns(el: Element, out: Run[], depth = 0): void {
   }
 }
 
-export async function readOdt(data: Uint8Array, budget: Budget): Promise<Block[]> {
+async function readOdt(data: Uint8Array, budget: Budget): Promise<Block[]> {
   const zip = await openOfficeZip(data, "odt");
   const xmlBytes = await readZipBytes(zip, "content.xml");
   const doc = parseXmlDoc(xmlBytes);

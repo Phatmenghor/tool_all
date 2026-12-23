@@ -1,7 +1,10 @@
 /** Constants: endpoints. */
 export const API_ENDPOINTS = {
   PUBLIC: {
-    CATALOGS: "/api/v1/public/catalogs",
+    CATEGORIES_TREE: "/api/v1/public/categories/tree",
+    CATEGORIES_LIST: "/api/v1/public/categories/list",
+    CATEGORIES_NODE: "/api/v1/public/categories/node",
+    CATEGORIES_REDIRECTS: "/api/v1/public/categories/redirects",
     TOOLS_ALL: "/api/v1/public/tools/all",
     TOOLS_POPULAR: "/api/v1/public/tools/popular",
     TOOLS_RECENT: "/api/v1/public/tools/recent",
@@ -24,8 +27,19 @@ export const API_ENDPOINTS = {
   },
   ADMIN: {
     OVERVIEW: "/api/v1/admin/overview",
-    CATALOGS: "/api/v1/admin/catalogs",
-    CATALOG_BY_ID: (id: string) => `/api/v1/admin/catalogs/${id}`,
+    CATEGORIES: "/api/v1/admin/categories",
+    CATEGORIES_TREE: "/api/v1/admin/categories/tree",
+    CATEGORIES_ALL: "/api/v1/admin/categories/all",
+    CATEGORIES_GET: "/api/v1/admin/categories/get",
+    CATEGORIES_CREATE: "/api/v1/admin/categories/create",
+    CATEGORIES_UPDATE: "/api/v1/admin/categories/update",
+    CATEGORIES_DELETE: "/api/v1/admin/categories/delete",
+    CATEGORIES_REORDER: "/api/v1/admin/categories/reorder",
+    CATEGORIES_MOVE: "/api/v1/admin/categories/move",
+    CATEGORY_TOOLS_MOVE: "/api/v1/admin/categories/tools/move",
+    CATEGORY_TOOLS_LINK: "/api/v1/admin/categories/tools/link",
+    CATEGORY_TOOLS_UNLINK: "/api/v1/admin/categories/tools/unlink",
+    CATEGORY_TOOLS_LIST: "/api/v1/admin/categories/tools/list",
     TOOLS_ALL: "/api/v1/admin/tools/all",
     TOOL_BY_ID: (id: string) => `/api/v1/admin/tools/${id}`,
     TOOL_PREVIEW: (slug: string) => `/api/v1/admin/tools/preview/${slug}`,

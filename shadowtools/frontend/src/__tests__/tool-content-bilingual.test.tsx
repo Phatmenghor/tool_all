@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { I18nPreviewScope } from "@/context/i18n-provider";
 import { OptionsForm } from "@/components/tools/options-form";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 
 const FIELDS: OptionField[] = [
   {

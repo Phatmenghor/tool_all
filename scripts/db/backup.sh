@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Dump the whole database (catalog, users, job history, settings) to data/backups/<timestamp>.sql. Keeps the newest 14.
+# Dump the whole database (category, users, job history, settings) to data/backups/<timestamp>.sql. Keeps the newest 14.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 mkdir -p data/backups

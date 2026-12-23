@@ -276,7 +276,7 @@ function extractUrls(o: Opts): TextOut {
 
 /** `unicodedata.digit(c)` for decimal digits of any script. */
 
-const WORD = /[\p{L}\p{M}\p{N}]+(?:['’\-][\p{L}\p{M}\p{N}]+)*/gu;
+const WORD = /[\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*/gu;
 const STOP = new Set(T.stop);
 export const tokenize = (s: string) => [...s.matchAll(WORD)].map((m) => m[0]);
 

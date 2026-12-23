@@ -7,7 +7,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { decodeRouteState, encodeRouteState, ROUTE_STATE_PARAM, stateKey, type RouteState } from "@/lib/route-state";
 import { useLatest } from "@/hooks/use-latest";
 
-/** `legacyParams`: plain query params the page used before encrypted state (e.g. ?catalog=); they are removed on the first write. */
+/** `legacyParams`: plain query params the page used before encrypted state (e.g. ?category=); they are removed on the first write. */
 export function useEncryptedRouteState<S extends RouteState>(
   defaults: S,
   onExternalChange?: (state: S) => void,

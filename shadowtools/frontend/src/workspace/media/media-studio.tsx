@@ -17,6 +17,7 @@ import {
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { toolBackPath } from "@/lib/category-path";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { MAX_LOCAL_FILE_MB } from "../layouts/file-batch";
@@ -374,7 +375,7 @@ export function MediaStudio(props: LayoutProps) {
         onChange={session.setFiles}
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
-        testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+        testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
       />
       <p className="mt-3 text-center text-xs text-muted-foreground">{cfg.merge ? t("nothingYetMerge") : t("nothingYet")}</p>
     </div>
@@ -543,7 +544,7 @@ export function MediaStudio(props: LayoutProps) {
     <WorkspaceShell
       slug={tool.slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATALOG(tool.catalogSlug)}
+      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} shape={{ ...shape, optionFields: [] }} />}
       input={null}
       output={null}

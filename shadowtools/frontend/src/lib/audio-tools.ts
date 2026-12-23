@@ -1,5 +1,5 @@
 /* The 20 Audio Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/audio-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/audio-tools.json); this file only classifies slugs. */
 
 export type AudioGroup = "convert" | "edit" | "analyze";
 

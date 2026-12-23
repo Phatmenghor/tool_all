@@ -15,10 +15,12 @@ import java.util.Map;
  * client as the standard envelope.
  */
 public final class ApiException extends ResponseStatusException {
+    private static final long serialVersionUID = 1L;
+
     private HttpHeaders headers =
             HttpHeaders.EMPTY;
     private final String code;
-    private final Map<String, String> fields;
+    private final transient Map<String, String> fields;
 
     /** Full constructor: status, code, client message and per-field messages. */
     public ApiException(

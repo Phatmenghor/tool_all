@@ -11,7 +11,7 @@ import { useEffect, useState, type ImgHTMLAttributes } from "react";
 import { mediaSrcSet, mediaUrl, type ImageSize } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
-export const NO_IMAGE_SRC = "/images/no-image.svg";
+const NO_IMAGE_SRC = "/images/no-image.svg";
 
 export interface AppImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "srcSet"> {
   src?: string | null;

@@ -69,10 +69,10 @@ describe("Image Tools in the workspace", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(/doc\.pdf" is not supported/);
   });
 
-  it("keeps strict per-tool image extensions in the catalog and rejects mismatched image formats in engines", async () => {
-    const catalogPath = resolve(__dirname, "../../../backend/seed-history/catalog/image-tools.json");
-    if (existsSync(catalogPath)) {
-      const catalog = JSON.parse(readFileSync(catalogPath, "utf8")) as Array<{
+  it("keeps strict per-tool image extensions in the category and rejects mismatched image formats in engines", async () => {
+    const categoryPath = resolve(__dirname, "../../../backend/seed-history/category/image-tools.json");
+    if (existsSync(categoryPath)) {
+      const category = JSON.parse(readFileSync(categoryPath, "utf8")) as Array<{
         slug: string;
         definition?: { files?: { accept?: string[] } | null };
       }>;
@@ -90,8 +90,8 @@ describe("Image Tools in the workspace", () => {
         ".svg",
         ".ico",
       ]);
-      expect(catalog).toHaveLength(16);
-      for (const tool of catalog) {
+      expect(category).toHaveLength(16);
+      for (const tool of category) {
         const accept = tool.definition?.files?.accept ?? [];
         expect(accept.length, tool.slug).toBeGreaterThan(0);
         expect(accept, tool.slug).not.toContain("*");
@@ -99,7 +99,7 @@ describe("Image Tools in the workspace", () => {
           expect(allowedImageExts.has(ext), `${tool.slug} -> ${ext}`).toBe(true);
         }
       }
-      const bySlug = Object.fromEntries(catalog.map((t) => [t.slug, t.definition?.files?.accept ?? []]));
+      const bySlug = Object.fromEntries(category.map((t) => [t.slug, t.definition?.files?.accept ?? []]));
       expect(bySlug["jpg-to-png"]).toEqual([".jpg", ".jpeg"]);
       expect(bySlug["png-to-jpg"]).toEqual([".png"]);
       expect(bySlug["webp-to-png"]).toEqual([".webp"]);

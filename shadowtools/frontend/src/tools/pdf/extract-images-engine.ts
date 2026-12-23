@@ -6,7 +6,7 @@ import { runtimeT } from "@/i18n/runtime";
  * The heavy libraries are imported lazily so they stay out of the initial page bundle.
  */
 
-export interface ExtractedImage {
+interface ExtractedImage {
   filename: string;
   blob: Blob;
   pageNumber: number;

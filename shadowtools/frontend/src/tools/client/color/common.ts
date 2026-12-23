@@ -62,8 +62,8 @@ export const rgb01 = (c: Color): [number, number, number] => [c.r / 255, c.g / 2
 export const from01 = (r: number, g: number, b: number, a = 1) => mk(r * 255, g * 255, b * 255, a);
 
 // ------------------------------------------------------------------------------------------------- spaces
-export const srgbToLin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-export const linToSrgb = (v: number) => {
+const srgbToLin = (v: number) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const linToSrgb = (v: number) => {
   const x = Math.max(v, 0);
   return x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055;
 };
@@ -103,7 +103,7 @@ const WHITE: Record<"d65" | "d50", [number, number, number]> = { d65: [0.95047, 
 const EPS = 216 / 24389;
 const KAPPA = 24389 / 27;
 
-export const xyzOf = (c: Color) => mul3(M_RGB_XYZ, linOf(c));
+const xyzOf = (c: Color) => mul3(M_RGB_XYZ, linOf(c));
 
 export function rgbToLab(c: Color, wp: "d65" | "d50" = "d65"): [number, number, number] {
   let xyz = xyzOf(c);
@@ -113,7 +113,7 @@ export function rgbToLab(c: Color, wp: "d65" | "d50" = "d65"): [number, number, 
   return [116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])];
 }
 
-export function labToLin(L: number, a: number, b: number, wp: "d65" | "d50" = "d65"): [number, number, number] {
+function labToLin(L: number, a: number, b: number, wp: "d65" | "d50" = "d65"): [number, number, number] {
   const fy = (L + 16) / 116;
   const fx = fy + a / 500;
   const fz = fy - b / 200;
@@ -149,7 +149,7 @@ export function rgbToOklab(c: Color): [number, number, number] {
   ];
 }
 
-export function oklabToLin(L: number, a: number, b: number): [number, number, number] {
+function oklabToLin(L: number, a: number, b: number): [number, number, number] {
   const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
   const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
   const s_ = L - 0.0894841775 * a - 1.291485548 * b;
@@ -163,7 +163,7 @@ export function oklabToLin(L: number, a: number, b: number): [number, number, nu
   ];
 }
 
-export const oklabToColor = (L: number, a: number, b: number, alpha = 1) => {
+const oklabToColor = (L: number, a: number, b: number, alpha = 1) => {
   const [r, g, bb] = oklabToLin(L, a, b);
   return mk(linToSrgb(r) * 255, linToSrgb(g) * 255, linToSrgb(bb) * 255, alpha);
 };
@@ -207,7 +207,7 @@ export function rgbToHsv(c: Color): [number, number, number] {
   return [(((hRaw * 60) % 360) + 360) % 360, mx === 0 ? 0 : d / mx, mx];
 }
 
-export function hsvToColor(h: number, s: number, v: number, a = 1): Color {
+function hsvToColor(h: number, s: number, v: number, a = 1): Color {
   const hh = ((h % 360) + 360) % 360;
   const c = v * s;
   const x = c * (1 - Math.abs(((hh / 60) % 2) - 1));

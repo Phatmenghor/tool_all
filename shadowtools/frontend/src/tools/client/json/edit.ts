@@ -1,4 +1,4 @@
-/* JSON Tools: formatting, validating, editing and inspecting (groups C of the catalog). Every engine is (options) -> result. */
+/* JSON Tools: formatting, validating, editing and inspecting (groups C of the category). Every engine is (options) -> result. */
 import { jsonrepair } from "jsonrepair";
 import { Opts } from "../shared/opts";
 import { type TextOut } from "../shared/report";
@@ -414,14 +414,14 @@ const renameKeys: Fn = (o) => {
   return out(dump(go(value), indentOf(o)) + "\n", "renamed.json", { renamed: count });
 };
 
-export function words(s: string): string[] {
+function words(s: string): string[] {
   return s
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
     .split(/[^\p{L}\p{N}]+/u)
     .filter(Boolean);
 }
-export const CASES: Record<string, (w: string[]) => string> = {
+const CASES: Record<string, (w: string[]) => string> = {
   camel: (w) => w.map((x, i) => (i ? x[0].toUpperCase() + x.slice(1).toLowerCase() : x.toLowerCase())).join(""),
   pascal: (w) => w.map((x) => x[0].toUpperCase() + x.slice(1).toLowerCase()).join(""),
   snake: (w) => w.map((x) => x.toLowerCase()).join("_"),

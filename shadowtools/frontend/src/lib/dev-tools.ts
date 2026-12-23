@@ -1,5 +1,5 @@
 /* The 68 Developer Tools, grouped the way developers think about them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/developer-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/developer-tools.json); this file only classifies slugs. */
 
 export type DevGroup = "data" | "encoding" | "security" | "text" | "web" | "net";
 

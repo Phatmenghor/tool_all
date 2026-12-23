@@ -3,7 +3,7 @@
 % Written by MuPDF 1.28.6
 
 1 0 obj
-<</Type/Catalog/Pages 2 0 R/Info<</Producer(MuPDF 1.28.6)>>>>
+<</Type/Category/Pages 2 0 R/Info<</Producer(MuPDF 1.28.6)>>>>
 endobj
 
 2 0 obj
@@ -46,7 +46,7 @@ startxref
 %%EOF
 1 0 obj
 <<
-/Type /Catalog
+/Type /Category
 /Pages 2 0 R
 /Info <<
 /Producer (MuPDF 1\05628\0566)

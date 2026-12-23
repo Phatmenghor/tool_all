@@ -1,12 +1,12 @@
 /**
- * Direct coverage for kept CLIENT_SIDE PDF image conversions, run through their real catalog `runBatch`:
+ * Direct coverage for kept CLIENT_SIDE PDF image conversions, run through their real category `runBatch`:
  * pdf-to-jpg, pdf-to-png, and png-to-pdf.
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createCanvas, Image as SkiaImage, loadImage } from "@napi-rs/canvas";
 import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
 import JSZip from "jszip";
-import { MIGRATED_PDF_TOOLS, type BatchResultItem } from "../catalog";
+import { MIGRATED_PDF_TOOLS, type BatchResultItem } from "../operations";
 import { forEachPageRaster } from "../raster-shared";
 
 const skiaCanvas = (w: number, h: number) => createCanvas(w, h) as never;

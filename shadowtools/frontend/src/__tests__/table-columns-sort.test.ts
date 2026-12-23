@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import { translator } from "@/i18n";
 import { usersTableColumns } from "@/components/tables/users-table";
 import { toolsTableColumns } from "@/components/tables/tools-table";
-import { catalogsTableColumns } from "@/components/tables/catalogs-table";
 import { rolesTableColumns } from "@/components/tables/roles-table";
 import { settingsTableColumns } from "@/components/tables/settings-table";
 
@@ -20,7 +19,6 @@ const tables: Record<string, { cols: any[]; sortable: string[] }> = {
     sortable: ["createdAt", "lastLoginAt"],
   },
   tools: { cols: toolsTableColumns(h), sortable: ["createdAt"] },
-  catalogs: { cols: catalogsTableColumns(h), sortable: ["createdAt"] },
   roles: { cols: rolesTableColumns(h), sortable: ["createdAt"] },
   settings: { cols: settingsTableColumns(h), sortable: ["createdAt"] },
 };

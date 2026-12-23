@@ -1,4 +1,4 @@
-/* Tool feedback inbox, same pattern as the tool catalog: filters, data table (eye = details, edit = review), shared modals. */
+/* Tool feedback inbox, same pattern as the tool category: filters, data table (eye = details, edit = review), shared modals. */
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";

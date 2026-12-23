@@ -22,7 +22,7 @@ vi.mock("@/i18n/server", () => ({
   getT: async () => ({ t: (k: string) => k, locale: "en" }),
 }));
 
-import { ToolPageView, toolMetadata } from "@/features/catalogs/components/tool-page";
+import { ToolPageView, toolMetadata } from "@/features/categories/components/tool-page";
 
 describe("tool-page slug guard", () => {
   const fetchSpy = vi.fn();
@@ -45,7 +45,7 @@ describe("tool-page slug guard", () => {
       await expect(toolMetadata(undefined, bad)).rejects.toThrow("NEXT_NOT_FOUND");
       await expect(ToolPageView({ toolSlug: bad })).rejects.toThrow("NEXT_NOT_FOUND");
       await expect(toolMetadata(bad, "merge-pdf")).rejects.toThrow("NEXT_NOT_FOUND");
-      await expect(ToolPageView({ catalog: bad, toolSlug: "merge-pdf" })).rejects.toThrow("NEXT_NOT_FOUND");
+      await expect(ToolPageView({ category: bad, toolSlug: "merge-pdf" })).rejects.toThrow("NEXT_NOT_FOUND");
       expect(fetchSpy).not.toHaveBeenCalled();
       expect(serverGetMock).not.toHaveBeenCalled();
       expect(serverGetOptionalMock).not.toHaveBeenCalled();

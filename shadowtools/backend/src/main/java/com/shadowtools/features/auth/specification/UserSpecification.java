@@ -12,7 +12,7 @@ public final class UserSpecification extends BaseSpecification {
     private UserSpecification() {}
 
     public static Specification<User> filter(UserFilterRequest f) {
-        return Specification.<User>where(active())
+        return BaseSpecification.<User>active()
                 .and(codeIfPresent("role", f.getRole()))
                 .and(equalIfPresent("authProvider", f.getAuthProvider()))
                 .and(equalIfPresent("status", f.getStatus()))

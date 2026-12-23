@@ -2,8 +2,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadCatalogEngines } from "@/tools/client";
-import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
+import { loadCategoryEngines } from "@/tools/client";
+import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import calcGolden from "@/tools/client/calculator/__tests__/calculator-golden.json";
 import unitsGolden from "@/tools/client/units/__tests__/golden.json";
 import dateGolden from "@/tools/client/datetime/__tests__/golden.json";
@@ -14,7 +14,7 @@ import en from "@/i18n/messages/en.json";
 import kh from "@/i18n/messages/kh.json";
 import "@/workspace/screens";
 
-const CATALOGS = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "qr-barcode-tools"] as const;
+const CATEGORIES = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "qr-barcode-tools"] as const;
 type Case = { slug: string; options: Record<string, unknown>; ok?: unknown };
 const goldenCases: Case[] = [
   ...(calcGolden as Case[]),
@@ -25,10 +25,10 @@ const goldenCases: Case[] = [
 
 describe("calc/units/date-time/colour/qr family", () => {
   it("covers exactly 34 tools, each with a screen", () => {
-    const slugs = CATALOGS.flatMap((c) => CLIENT_CATALOG_SLUGS[c]);
+    const slugs = CATEGORIES.flatMap((c) => CLIENT_CATEGORY_SLUGS[c]);
     expect(slugs).toHaveLength(34);
-    for (const c of CATALOGS)
-      for (const slug of CLIENT_CATALOG_SLUGS[c]) {
+    for (const c of CATEGORIES)
+      for (const slug of CLIENT_CATEGORY_SLUGS[c]) {
         const screen = getToolScreen(slug, c);
         expect(screen, slug).toBeDefined();
         expect(screen?.layout, slug).toBeDefined();
@@ -38,7 +38,7 @@ describe("calc/units/date-time/colour/qr family", () => {
 
   it("every non-file engine runs on an example and gives a result", async () => {
     const engines: Record<string, (i: { text: string; options: Record<string, unknown>; files: File[] }) => unknown> = {};
-    for (const c of CATALOGS) Object.assign(engines, await loadCatalogEngines(c));
+    for (const c of CATEGORIES) Object.assign(engines, await loadCategoryEngines(c));
     const optionsFor = (slug: string): Record<string, unknown> | null => {
       const g = goldenCases.find((x) => x.slug === slug && x.ok);
       if (g) return g.options;
@@ -59,8 +59,8 @@ describe("calc/units/date-time/colour/qr family", () => {
       return null; // scanners need a picture; covered in the browser check
     };
     let ran = 0;
-    for (const c of CATALOGS)
-      for (const slug of CLIENT_CATALOG_SLUGS[c]) {
+    for (const c of CATEGORIES)
+      for (const slug of CLIENT_CATEGORY_SLUGS[c]) {
         const options = optionsFor(slug);
         if (!options) continue;
         const result = await engines[slug]({ text: "", options, files: [] });

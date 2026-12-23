@@ -38,7 +38,7 @@ public final class PaginationUtils {
     public static Pageable createPageable(Integer pageNo, Integer pageSize, String direction) {
         return PageRequest.of(
                 pageNo == null ? 0 : pageNo - 1,
-                pageSize == null ? PageFilter.DEFAULT_PAGE_SIZE : pageSize,
+                pageSize == null ? PageCriteria.DEFAULT_PAGE_SIZE : pageSize,
                 sort(direction));
     }
 

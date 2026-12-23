@@ -1,6 +1,6 @@
 package com.shadowtools.features.masterdata.service.impl;
 
-import com.shadowtools.features.masterdata.component.CatalogLookup;
+import com.shadowtools.features.masterdata.component.CategoryLookup;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.response.FaqItemDto;
 import com.shadowtools.features.masterdata.dto.response.GroupResponse;
@@ -10,7 +10,7 @@ import com.shadowtools.features.masterdata.mapper.ToolContentMapper;
 import com.shadowtools.features.masterdata.models.ToolContentSection;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.models.ToolFaq;
-import com.shadowtools.features.masterdata.repository.ToolCatalogRepository;
+import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
 import com.shadowtools.features.masterdata.repository.ToolContentSectionRepository;
 import com.shadowtools.features.masterdata.repository.ToolFaqRepository;
 import com.shadowtools.features.masterdata.service.ToolContentService;
@@ -28,19 +28,19 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ToolContentServiceImpl implements ToolContentService {
 
-    private final CatalogLookup catalogLookup;
-    private final ToolCatalogRepository catalogRepository;
+    private final CategoryLookup categoryLookup;
+    private final ToolCategoryRepository categoryRepository;
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
     private final ToolContentMapper toolContentMapper;
 
     @Override
-    public List<GroupResponse> getGroups(String catalogSlug) {
-        return catalogRepository
-                .findBySlugAndIsDeletedFalse(catalogSlug)
+    public List<GroupResponse> getGroups(String categorySlug) {
+        return categoryRepository
+                .findBySlugAndIsDeletedFalse(categorySlug)
                 .map(
                         parent ->
-                                catalogRepository
+                                categoryRepository
                                         .findByParentIdAndIsDeletedFalseOrderBySortOrderAsc(
                                                 parent.getId())
                                         .stream()
@@ -52,7 +52,7 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     public ToolContentResponse getPublicContent(String slug) {
         ToolDefinition t =
-                catalogLookup
+                categoryLookup
                         .firstBySlug(slug)
                         .filter(
                                 x ->
@@ -61,19 +61,19 @@ public class ToolContentServiceImpl implements ToolContentService {
                                                 && Boolean.TRUE.equals(x.getPublished())
                                                 && !Boolean.TRUE.equals(x.getArchived())
                                                 && x.getStatus().isUsable())
-                        .orElseThrow(CatalogLookup::toolNotFound);
+                        .orElseThrow(CategoryLookup::toolNotFound);
         return contentOf(t, false);
     }
 
     @Override
     public ToolContentResponse getAdminContent(UUID toolId) {
-        ToolDefinition t = catalogLookup.requireTool(toolId);
+        ToolDefinition t = categoryLookup.requireTool(toolId);
         return contentOf(t, true);
     }
 
     @Override
     public ToolContentResponse getPreviewContent(String slug) {
-        ToolDefinition t = catalogLookup.requirePreviewTool(slug);
+        ToolDefinition t = categoryLookup.requirePreviewTool(slug);
         return contentOf(t, true);
     }
 
@@ -98,7 +98,7 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public SectionDto saveSection(UUID toolId, SectionDto input) {
-        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolDefinition tool = categoryLookup.requireTool(toolId);
         ToolContentSection s =
                 sectionRepository
                         .findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.getSectionKey())
@@ -144,7 +144,7 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public FaqItemDto saveFaq(UUID toolId, FaqItemDto input) {
-        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolDefinition tool = categoryLookup.requireTool(toolId);
         ToolFaq f =
                 input.getId() != null
                         ? faqRepository
@@ -186,7 +186,7 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public void syncSections(UUID toolId, List<SectionDto> desired) {
-        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolDefinition tool = categoryLookup.requireTool(toolId);
         Set<String> keys = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             SectionDto in = desired.get(i);
@@ -226,7 +226,7 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Override
     @Transactional
     public void syncFaqs(UUID toolId, List<FaqItemDto> desired) {
-        ToolDefinition tool = catalogLookup.requireTool(toolId);
+        ToolDefinition tool = categoryLookup.requireTool(toolId);
         List<ToolFaq> live = faqRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId);
         Set<UUID> kept = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {

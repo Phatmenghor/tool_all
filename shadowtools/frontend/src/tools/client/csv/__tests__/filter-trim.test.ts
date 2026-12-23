@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { loadCatalogEngines } from "@/tools/client";
+import { loadCategoryEngines } from "@/tools/client";
 import { TextOut } from "@/tools/client/shared/report";
 
 const CSV = "name,city\nAlice,Phnom Penh\nDan, Kampot \nEve,Kampot City\n";
 
 async function filter(options: Record<string, unknown>) {
-  const engines = await loadCatalogEngines("data-csv-tools");
+  const engines = await loadCategoryEngines("data-csv-tools");
   const r = await engines["filter-csv-rows"]({ text: "", options: { column: "city", ...options }, files: [new File([CSV], "c.csv")] });
   return (r as TextOut).text.trim().split(/\r?\n/).slice(1);
 }

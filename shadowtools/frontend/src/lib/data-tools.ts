@@ -1,5 +1,5 @@
 /* The 24 Data & CSV Tools, grouped the way people think about tables. Used for icons/colours (tool-visual) and for the friendly guide copy
- * (tool-guide). The catalog itself lives in the backend (catalog/data-csv-tools.json); this file only classifies slugs. */
+ * (tool-guide). The category itself lives in the backend (category/data-csv-tools.json); this file only classifies slugs. */
 
 export type DataGroup = "clean" | "reshape" | "analyze" | "convert" | "mock";
 

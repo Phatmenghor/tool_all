@@ -38,11 +38,17 @@ public class ToolDefinition extends BaseUUIDEntity {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "category_id", nullable = false)
-    private ToolCatalog catalog;
+    private ToolCategory category;
 
+    /** Primary subcategory (level 1). Required: every tool lives in exactly one. */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "subcategory_id", nullable = false)
+    private ToolCategory subcategory;
+
+    /** Optional group (level 2) of the subcategory. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "group_id")
-    private ToolCatalog group;
+    private ToolCategory group;
 
     @Column(name = "name", nullable = false, length = 160)
     private String name;
@@ -119,6 +125,15 @@ public class ToolDefinition extends BaseUUIDEntity {
 
     @Column(name = "related_slugs", length = 400)
     private String relatedSlugs;
+
+    @Column(name = "featured", nullable = false)
+    private Boolean featured = false;
+
+    @Column(name = "popular_flag", nullable = false)
+    private Boolean popularFlag = false;
+
+    @Column(name = "new_flag", nullable = false)
+    private Boolean newFlag = false;
 
     @Column(name = "use_count", nullable = false)
     private Long useCount = 0L;

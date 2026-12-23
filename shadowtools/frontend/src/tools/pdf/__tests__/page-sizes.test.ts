@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MIGRATED_PDF_TOOLS } from "@/tools/pdf/catalog";
+import { MIGRATED_PDF_TOOLS } from "@/tools/pdf/operations";
 import { PAGE_SIZE_OPTIONS, isPaperKey, orientationFor, paperSize } from "@/tools/pdf/pdf-shared";
 
 describe("shared page sizes", () => {

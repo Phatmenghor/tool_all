@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -75,8 +75,8 @@ describe("Color Tools icons", () => {
     expect(toolVisual("dice-roller").Icon).toBeTruthy();
   });
 
-  it("shows the Color catalog with the palette icon", () => {
-    const { container } = render(<CatalogIcon name="Palette" />);
+  it("shows the Color category with the palette icon", () => {
+    const { container } = render(<CategoryIcon name="Palette" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-palette");
   });
 });

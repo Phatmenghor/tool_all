@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 
-/** Tool guide content, public catalog lists and admin settings. */
+/** Tool guide content, public category lists and admin settings. */
 class ToolContentAndSettingsApiTest extends AbstractApiTest {
     @Autowired ToolDefinitionRepository tools;
 
@@ -105,7 +105,7 @@ class ToolContentAndSettingsApiTest extends AbstractApiTest {
     }
 
     @Test
-    void publicCatalogListsAndGroups() throws Exception {
+    void publicCategoryListsAndGroups() throws Exception {
         for (String path : List.of("/api/v1/public/tools/popular", "/api/v1/public/tools/recent")) {
             assertThat(
                             body(mvc.perform(get(path)).andExpect(status().isOk()).andReturn())
@@ -113,10 +113,16 @@ class ToolContentAndSettingsApiTest extends AbstractApiTest {
                                     .asBoolean())
                     .isTrue();
         }
-        JsonNode catalogs =
-                body(mvc.perform(get("/api/v1/public/catalogs")).andReturn()).path("data");
-        String slug = catalogs.get(0).path("slug").asText();
-        mvc.perform(get("/api/v1/public/catalogs/" + slug + "/groups"))
+        JsonNode categories =
+                body(mvc.perform(
+                                        post("/api/v1/public/categories/list")
+                                                .contentType(MediaType.APPLICATION_JSON)
+                                                .content("{\"level\":0}"))
+                                .andReturn())
+                        .path("data");
+        assertThat(categories).hasSize(6);
+        String slug = categories.get(0).path("slug").asText();
+        mvc.perform(get("/api/v1/public/categories/" + slug + "/groups"))
                 .andExpect(status().isOk());
     }
 

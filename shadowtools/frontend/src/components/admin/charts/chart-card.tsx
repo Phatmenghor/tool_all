@@ -18,7 +18,7 @@ export interface LegendItem {
   value?: string | number;
 }
 
-export function ChartLegend({ items, className }: { items: LegendItem[]; className?: string }) {
+function ChartLegend({ items, className }: { items: LegendItem[]; className?: string }) {
   return (
     <ul className={cn("flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground", className)}>
       {items.map((i) => (

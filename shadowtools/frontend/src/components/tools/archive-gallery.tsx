@@ -16,7 +16,7 @@ import { saveBlobAs } from "@/lib/download";
 import { showToast } from "@/components/shared/common/show-toast";
 
 const IMAGE_RE = /\.(png|jpe?g|gif|webp|bmp|svg)$/i;
-export const MAX_GALLERY_ITEMS = 120;
+const MAX_GALLERY_ITEMS = 120;
 
 export interface ArchiveItem {
   path: string;
@@ -29,7 +29,7 @@ export interface ArchiveItem {
 
 const baseName = (p: string) => p.split("/").pop() || p;
 
-export async function readArchive(blob: Blob): Promise<{ items: ArchiveItem[]; total: number }> {
+async function readArchive(blob: Blob): Promise<{ items: ArchiveItem[]; total: number }> {
   const zip = await JSZip.loadAsync(blob);
   const entries = Object.values(zip.files).filter((e) => !e.dir && !/(^|\/)(__MACOSX|\.DS_Store)/.test(e.name));
   const items: ArchiveItem[] = [];
@@ -56,7 +56,7 @@ export async function readArchive(blob: Blob): Promise<{ items: ArchiveItem[]; t
   return { items, total: entries.length };
 }
 
-export const saveBlob = saveBlobAs;
+const saveBlob = saveBlobAs;
 
 interface Props {
   /** The downloaded ZIP result. */

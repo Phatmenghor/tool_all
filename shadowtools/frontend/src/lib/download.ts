@@ -28,12 +28,12 @@ const MIME_BY_EXT: Record<string, string> = {
 };
 
 /** Long enough for Safari / mobile browsers to finish handing the file to the download manager before the blob URL dies. */
-export const BLOB_URL_LIFETIME_MS = 60_000;
+const BLOB_URL_LIFETIME_MS = 60_000;
 
 export const mimeForFilename = (filename: string): string =>
   MIME_BY_EXT[filename.split(".").pop()?.toLowerCase() ?? ""] ?? "application/octet-stream";
 
-export const baseName = (path: string): string => path.split("/").pop() || path;
+const baseName = (path: string): string => path.split("/").pop() || path;
 
 /** Saves `blob` as `filename` (a real download, never an inline tab). Throws for an empty blob so callers can show a message. */
 export function saveBlobAs(blob: Blob, filename: string): void {

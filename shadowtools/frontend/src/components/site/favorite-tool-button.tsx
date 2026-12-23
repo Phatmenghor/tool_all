@@ -13,7 +13,7 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { toggleFavoriteOptimistic } from "@/lib/favorites-sync";
 import { cn } from "@/lib/utils";
 import type { RootState } from "@/redux/store";
-import type { ToolSummary } from "@/features/catalogs";
+import type { ToolSummary } from "@/features/categories";
 import { getToken } from "@/utils/local-storage/token";
 
 /** Props of FavoriteToolButton. */
@@ -28,14 +28,14 @@ export interface FavoriteToolButtonProps {
 const EMPTY_FAVORITES: ToolSummary[] = [];
 const noopSubscribe = () => () => {};
 
-function buildFallbackSummary(id: string, savedToolName: string, catalogName: string): ToolSummary {
+function buildFallbackSummary(id: string, savedToolName: string, categoryName: string): ToolSummary {
   return {
     id,
     code: id,
     name: savedToolName,
     slug: id,
-    catalogSlug: "tools",
-    catalogName,
+    categorySlug: "tools",
+    categoryName,
     status: "READY",
     usable: true,
   };

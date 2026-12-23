@@ -6,7 +6,7 @@ const row = vi.hoisted(() => ({
   toolId: "t1",
   toolSlug: "merge-pdf",
   toolName: "Merge PDF",
-  catalogSlug: "pdf-tools",
+  categorySlug: "pdf-tools",
   userId: null,
   userEmail: null,
   userName: null,
@@ -59,9 +59,9 @@ vi.mock("@/utils/axios", () => ({
   axiosClientWithAuth: { post, get: vi.fn() },
   axiosClient: { post, get: vi.fn(async () => ({ data: { data: [{ slug: "pdf-tools", name: "PDF" }] } })) },
 }));
-vi.mock("@/hooks/use-public-catalogs", () => ({
-  usePublicCatalogs: () => ({
-    catalogs: [
+vi.mock("@/hooks/use-public-categories", () => ({
+  usePublicCategories: () => ({
+    categories: [
       { slug: "pdf-tools", name: "PDF" },
       { slug: "json-tools", name: "JSON" },
     ],
@@ -124,13 +124,13 @@ describe("Admin tool usage page", () => {
     expect(post.mock.calls.every(([u]) => !String(u).includes("?"))).toBe(true);
   });
 
-  it("has a filter for tool, catalog, visitor, source, test flag and the date range", async () => {
+  it("has a filter for tool, category, visitor, source, test flag and the date range", async () => {
     render(<UsagePage />);
     await screen.findByText("Merge PDF");
     const filters = [...screen.getAllByTestId("filter-inline"), ...screen.queryAllByTestId("filter-extra")]
       .map((n) => n.textContent ?? "")
       .join("|");
-    for (const label of ["Tool", "Catalog", "Visitor", "Source", "Records", "From", "To"]) expect(filters).toContain(label);
+    for (const label of ["Tool", "Category", "Visitor", "Source", "Records", "From", "To"]) expect(filters).toContain(label);
   });
 
   it("searches on the server", async () => {

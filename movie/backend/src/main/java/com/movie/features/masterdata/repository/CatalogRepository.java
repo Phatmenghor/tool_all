@@ -12,6 +12,7 @@ import com.movie.features.masterdata.specification.CatalogSpecification;
 import com.movie.features.middleware.providers.service.VideoProviderIntegration;
 import com.movie.shared.constant.HttpErrorCode;
 import com.movie.shared.pagination.PaginationUtils;
+import com.movie.shared.specification.BaseSpecification;
 
 import lombok.RequiredArgsConstructor;
 
@@ -52,7 +53,7 @@ public class CatalogRepository {
     /** Bounded catalog read for a public homepage section. */
     public List<MovieResponse> row(Specification<Movie> filter, int size, boolean topRated) {
         var page = PageRequest.of(0, size, topRated ? TOP_RATED : NEWEST);
-        return movies.findBy(CatalogSpecification.<Movie>active().and(filter), q -> q.slice(page))
+        return movies.findBy(BaseSpecification.<Movie>active().and(filter), q -> q.slice(page))
                 .map(this::toResponse)
                 .getContent();
     }

@@ -34,7 +34,7 @@ export interface QueuedFile {
 }
 
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
-export const MAX_PDF_FILE_MB = 200;
+const MAX_PDF_FILE_MB = 200;
 
 const uid = () => Math.random().toString(36).slice(2, 10);
 
@@ -52,7 +52,7 @@ function allDefaults(fields: PdfToolOptionField[]): Record<string, unknown> {
 }
 
 /** Extensions a tool accepts, from its accept string (".pdf,application/pdf" -> [".pdf"]). */
-export const acceptedExtensions = (accept: string) =>
+const acceptedExtensions = (accept: string) =>
   accept
     .split(",")
     .map((a) => a.trim().toLowerCase())
@@ -347,5 +347,3 @@ export function usePdfBatch(slug: string) {
     downloadAll,
   };
 }
-
-export type PdfBatch = ReturnType<typeof usePdfBatch>;

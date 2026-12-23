@@ -7,3 +7,6 @@ import "./image";
 import "./media";
 import "./json-developer";
 import "./text-data-security";
+import "./nginx";
+import "./nginx/analyze";
+import "./xml";

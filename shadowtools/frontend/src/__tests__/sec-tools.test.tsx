@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -67,8 +67,8 @@ describe("Security & Privacy Tools icons", () => {
     expect(toolVisual("merge-pdf").Icon).toBe(toolVisual("combine-pdf").Icon);
   });
 
-  it("shows the catalog icon", () => {
-    const { container } = render(<CatalogIcon name="ShieldCheck" />);
+  it("shows the category icon", () => {
+    const { container } = render(<CategoryIcon name="ShieldCheck" />);
     expect(container.querySelector("svg")?.getAttribute("class")).not.toContain("lucide-wrench");
   });
 });

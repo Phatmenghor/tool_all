@@ -4,7 +4,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { cn } from "@/lib/utils";
 
 /** "box" is the default panel; "soft" a tinted error strip; "compact" a flat inline message under a field. */
-export type AppAlertLook = "box" | "soft" | "compact";
+type AppAlertLook = "box" | "soft" | "compact";
 
 const LOOKS: Record<AppAlertLook, string> = {
   box: "",

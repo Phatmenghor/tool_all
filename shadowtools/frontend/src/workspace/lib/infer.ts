@@ -1,5 +1,5 @@
-/* Works out a sensible layout for any tool from its catalog definition and engine, so every tool gets the new workspace. */
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+/* Works out a sensible layout for any tool from its category definition and engine, so every tool gets the new workspace. */
+import type { OptionField, ToolDetail } from "@/features/categories";
 import type { ClientTool } from "@/tools/types";
 import { isLiveTool, isRegenerate } from "./run-policy";
 import type { CodeLanguage, FileRules, InputSpec, ToolScreen, ToolShape } from "./types";
@@ -119,7 +119,7 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
     files,
     live:
       screen?.live ??
-      isLiveTool({ slug: tool.slug, engineCode, catalogSlug: tool.catalogSlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
+      isLiveTool({ slug: tool.slug, engineCode, categorySlug: tool.categorySlug, liveRun: engine?.liveRun, hasFiles: Boolean(files) }),
     regenerate: screen?.regenerate ?? isRegenerate(tool.slug),
     inputLanguage: screen?.inputLanguage ?? langs.input,
     outputLanguage: screen?.outputLanguage ?? langs.output,

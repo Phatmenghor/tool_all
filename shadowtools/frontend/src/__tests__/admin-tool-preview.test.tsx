@@ -3,7 +3,7 @@ import { translator } from "@/i18n";
 import { fireEvent, render } from "@testing-library/react";
 import { getAdminBreadcrumbs, ROUTES } from "@/constants/app-routes/routes";
 import { toolsTableColumns } from "@/components/tables/tools-table";
-import type { ToolDetail } from "@/features/catalogs";
+import type { ToolDetail } from "@/features/categories";
 
 function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
   return {
@@ -12,8 +12,8 @@ function detail(over: Partial<ToolDetail["tool"]> = {}): ToolDetail {
       code: "x",
       name: "Text Cleaner",
       slug: "remove-extra-spaces",
-      catalogSlug: "text",
-      catalogName: "Text",
+      categorySlug: "text",
+      categoryName: "Text",
       status: "PLANNED",
       usable: false,
       strategy: "CLIENT_SIDE",
@@ -31,21 +31,21 @@ describe("admin routes and table links", () => {
   it("builds the preview breadcrumbs", () => {
     expect(getAdminBreadcrumbs("/admin/tools/json-formatter")).toEqual([
       { label: "Dashboard", href: "/admin" },
-      { label: "Tool catalog", href: "/admin/tools" },
+      { label: "Tool category", href: "/admin/tools" },
       { label: "json-formatter" },
     ]);
-    expect(getAdminBreadcrumbs("/admin/tools")).toEqual([{ label: "Dashboard", href: "/admin" }, { label: "Tool catalog" }]);
+    expect(getAdminBreadcrumbs("/admin/tools")).toEqual([{ label: "Dashboard", href: "/admin" }, { label: "Tool category" }]);
   });
 
   it("builds the edit breadcrumbs with a link back to the preview", () => {
     expect(getAdminBreadcrumbs("/admin/tools/data-retention-schedule-builder")).toEqual([
       { label: "Dashboard", href: "/admin" },
-      { label: "Tool catalog", href: "/admin/tools" },
+      { label: "Tool category", href: "/admin/tools" },
       { label: "data-retention-schedule-builder" },
     ]);
     expect(getAdminBreadcrumbs("/admin/tools/data-retention-schedule-builder/edit")).toEqual([
       { label: "Dashboard", href: "/admin" },
-      { label: "Tool catalog", href: "/admin/tools" },
+      { label: "Tool category", href: "/admin/tools" },
       { label: "data-retention-schedule-builder", href: "/admin/tools/data-retention-schedule-builder" },
       { label: "Edit" },
     ]);

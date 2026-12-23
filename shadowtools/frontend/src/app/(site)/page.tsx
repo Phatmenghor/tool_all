@@ -1,6 +1,6 @@
 /** Page for the home route. */
 import type { Metadata } from "next";
-import { HomeScreen } from "@/features/catalogs/components/home-screen";
+import { HomeScreen } from "@/features/categories/components/home-screen";
 import { getT } from "@/i18n/server";
 import { SITE_NAME } from "@/lib/site";
 

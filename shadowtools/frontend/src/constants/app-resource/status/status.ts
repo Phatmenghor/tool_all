@@ -9,19 +9,3 @@ export enum ModalMode {
   CREATE_MODE = "create",
   UPDATE_MODE = "update",
 }
-
-export enum CatalogStatus {
-  ALL = "ALL",
-  ACTIVE = "ACTIVE",
-  PLANNED = "PLANNED",
-  DISABLED = "DISABLED",
-}
-
-export enum ToolStatus {
-  ALL = "ALL",
-  PLANNED = "PLANNED",
-  IMPLEMENTED = "IMPLEMENTED",
-  TESTED = "TESTED",
-  READY = "READY",
-  DISABLED = "DISABLED",
-}

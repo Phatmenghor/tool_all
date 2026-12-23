@@ -11,29 +11,6 @@ interface ActionWithPayload extends UnknownAction {
 const asAction = (action: unknown): ActionWithPayload =>
   typeof action === "object" && action !== null && "type" in action ? (action as ActionWithPayload) : { type: "unknown" };
 
-export const loggingMiddleware: Middleware = (storeAPI) => (next) => (action) => {
-  if (!enableLogging) {
-    return next(action);
-  }
-
-  const typed = asAction(action);
-  const previousState = storeAPI.getState();
-
-  console.group(`📦 Redux Action: ${typed.type}`);
-  console.log("🔹 Action:", typed);
-
-  const result = next(action);
-  const nextState = storeAPI.getState();
-
-  console.log("📊 State Changed:", {
-    previous: previousState,
-    next: nextState,
-  });
-  console.groupEnd();
-
-  return result;
-};
-
 export const authLoggingMiddleware: Middleware = () => (next) => (action) => {
   if (!enableLogging) {
     return next(action);

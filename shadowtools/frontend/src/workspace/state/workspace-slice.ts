@@ -10,7 +10,7 @@ export interface ToolLayoutPrefs {
 
 export type OptionPrimitive = string | number | boolean;
 
-export interface HistoryEntry {
+interface HistoryEntry {
   id: string;
   slug: string;
   name: string;
@@ -22,7 +22,7 @@ export interface HistoryEntry {
   size: number;
 }
 
-export interface RecentTool {
+interface RecentTool {
   slug: string;
   name: string;
   at: number;
@@ -41,10 +41,10 @@ export interface WorkspaceState {
 export const DEFAULT_LAYOUT: ToolLayoutPrefs = { split: 50, stacked: false, focus: false };
 export const MIN_SPLIT = 20;
 export const MAX_SPLIT = 80;
-export const RECENT_LIMIT = 12;
+const RECENT_LIMIT = 12;
 export const HISTORY_LIMIT = 30;
 export const HISTORY_PER_TOOL = 8;
-export const HISTORY_TEXT_LIMIT = 20_000;
+const HISTORY_TEXT_LIMIT = 20_000;
 const TOOLS_LIMIT = 300;
 
 /** Starting state before the saved one loads. */

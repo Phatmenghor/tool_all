@@ -7,7 +7,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { cn } from "@/lib/utils";
 import { AppButton } from "./app-button";
 
-export interface AppMultiSelectOption {
+interface AppMultiSelectOption {
   value: string;
   label: string;
   description?: string;

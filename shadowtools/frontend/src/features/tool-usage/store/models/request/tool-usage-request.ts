@@ -3,9 +3,9 @@ import { BaseGetAllRequest } from "@/utils/common/get-all-request";
 import type { UsageSource } from "../response/tool-usage-response";
 
 /** Filter fields shared by list, export and delete-all. */
-export interface ToolUsageFilter {
+interface ToolUsageFilter {
   toolSlugs?: string[];
-  catalogSlug?: string;
+  categorySlug?: string;
   actor?: "REGISTERED" | "GUEST";
   userId?: string;
   source?: UsageSource;

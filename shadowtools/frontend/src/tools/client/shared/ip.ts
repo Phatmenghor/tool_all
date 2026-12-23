@@ -131,7 +131,7 @@ const V6_EXCEPTIONS = ["2001:1::1/128", "2001:1::2/128", "2001:3::/32", "2001:4:
 );
 
 /** IPv4-mapped (::ffff:a.b.c.d) inner address, or null. */
-export const ipv4Mapped = (n: bigint) => (n >> 32n === 0xffffn ? n & 0xffffffffn : null);
+const ipv4Mapped = (n: bigint) => (n >> 32n === 0xffffn ? n & 0xffffffffn : null);
 
 export function isPrivate(v: Version, a: bigint): boolean {
   if (v === 6) {

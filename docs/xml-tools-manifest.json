@@ -1,0 +1,754 @@
+{
+ "category": "developer-tools",
+ "subcategory": "xml-tools",
+ "tools": [
+  {
+   "order": 1,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Formatter",
+   "slug": "xml-formatter"
+  },
+  {
+   "order": 2,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Beautifier",
+   "slug": "xml-beautifier"
+  },
+  {
+   "order": 3,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Minifier",
+   "slug": "xml-minifier"
+  },
+  {
+   "order": 4,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Editor",
+   "slug": "xml-editor"
+  },
+  {
+   "order": 5,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Viewer",
+   "slug": "xml-viewer"
+  },
+  {
+   "order": 6,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Tree Viewer",
+   "slug": "xml-tree-viewer"
+  },
+  {
+   "order": 7,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Syntax Highlighter",
+   "slug": "xml-syntax-highlighter"
+  },
+  {
+   "order": 8,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Comment Remover",
+   "slug": "xml-comment-remover"
+  },
+  {
+   "order": 9,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Namespace Editor",
+   "slug": "xml-namespace-editor"
+  },
+  {
+   "order": 10,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "XML Attribute Editor",
+   "slug": "xml-attribute-editor"
+  },
+  {
+   "order": 11,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Validator",
+   "slug": "xml-validator"
+  },
+  {
+   "order": 12,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Syntax Checker",
+   "slug": "xml-syntax-checker"
+  },
+  {
+   "order": 13,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Schema (XSD) Validator",
+   "slug": "xml-schema-xsd-validator"
+  },
+  {
+   "order": 14,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML DTD Validator",
+   "slug": "xml-dtd-validator"
+  },
+  {
+   "order": 15,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Namespace Validator",
+   "slug": "xml-namespace-validator"
+  },
+  {
+   "order": 16,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Structure Analyzer",
+   "slug": "xml-structure-analyzer"
+  },
+  {
+   "order": 17,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Statistics Analyzer",
+   "slug": "xml-statistics-analyzer"
+  },
+  {
+   "order": 18,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Encoding Checker",
+   "slug": "xml-encoding-checker"
+  },
+  {
+   "order": 19,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Duplicate Element Finder",
+   "slug": "xml-duplicate-element-finder"
+  },
+  {
+   "order": 20,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "XML Schema Analyzer",
+   "slug": "xml-schema-analyzer"
+  },
+  {
+   "order": 21,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to JSON",
+   "slug": "xml-to-json",
+   "reuse": true
+  },
+  {
+   "order": 22,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "JSON to XML",
+   "slug": "json-to-xml",
+   "reuse": true
+  },
+  {
+   "order": 23,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to YAML",
+   "slug": "xml-to-yaml"
+  },
+  {
+   "order": 24,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to XML",
+   "slug": "yaml-to-xml"
+  },
+  {
+   "order": 25,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to CSV",
+   "slug": "xml-to-csv"
+  },
+  {
+   "order": 26,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "CSV to XML",
+   "slug": "csv-to-xml"
+  },
+  {
+   "order": 27,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Excel",
+   "slug": "xml-to-excel"
+  },
+  {
+   "order": 28,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "Excel to XML",
+   "slug": "excel-to-xml"
+  },
+  {
+   "order": 29,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to HTML",
+   "slug": "xml-to-html"
+  },
+  {
+   "order": 30,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "HTML to XML",
+   "slug": "html-to-xml"
+  },
+  {
+   "order": 31,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to TOML",
+   "slug": "xml-to-toml"
+  },
+  {
+   "order": 32,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "TOML to XML",
+   "slug": "toml-to-xml"
+  },
+  {
+   "order": 33,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Plain Text",
+   "slug": "xml-to-plain-text"
+  },
+  {
+   "order": 34,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to SQL",
+   "slug": "xml-to-sql"
+  },
+  {
+   "order": 35,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Java",
+   "slug": "xml-to-java"
+  },
+  {
+   "order": 36,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to TypeScript",
+   "slug": "xml-to-typescript"
+  },
+  {
+   "order": 37,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Python",
+   "slug": "xml-to-python"
+  },
+  {
+   "order": 38,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to C#",
+   "slug": "xml-to-c-sharp"
+  },
+  {
+   "order": 39,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Kotlin",
+   "slug": "xml-to-kotlin"
+  },
+  {
+   "order": 40,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to Go",
+   "slug": "xml-to-go"
+  },
+  {
+   "order": 41,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to PHP",
+   "slug": "xml-to-php"
+  },
+  {
+   "order": 42,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XPath Tester",
+   "slug": "xpath-tester"
+  },
+  {
+   "order": 43,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XPath Generator",
+   "slug": "xpath-generator"
+  },
+  {
+   "order": 44,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XPath Extractor",
+   "slug": "xpath-extractor"
+  },
+  {
+   "order": 45,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XQuery Tester",
+   "slug": "xquery-tester"
+  },
+  {
+   "order": 46,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XSLT Transformer",
+   "slug": "xslt-transformer"
+  },
+  {
+   "order": 47,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XSLT Validator",
+   "slug": "xslt-validator"
+  },
+  {
+   "order": 48,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Element Extractor",
+   "slug": "xml-element-extractor"
+  },
+  {
+   "order": 49,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Attribute Extractor",
+   "slug": "xml-attribute-extractor"
+  },
+  {
+   "order": 50,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Search & Replace",
+   "slug": "xml-search-and-replace"
+  },
+  {
+   "order": 51,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Node Filter",
+   "slug": "xml-node-filter"
+  },
+  {
+   "order": 52,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Node Sorter",
+   "slug": "xml-node-sorter"
+  },
+  {
+   "order": 53,
+   "group": "Query & Transformation",
+   "groupSlug": "query-and-transformation",
+   "name": "XML Node Remover",
+   "slug": "xml-node-remover"
+  },
+  {
+   "order": 54,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Generator",
+   "slug": "xml-generator"
+  },
+  {
+   "order": 55,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Sample Data Generator",
+   "slug": "xml-sample-data-generator"
+  },
+  {
+   "order": 56,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Schema (XSD) Generator",
+   "slug": "xml-schema-xsd-generator"
+  },
+  {
+   "order": 57,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML DTD Generator",
+   "slug": "xml-dtd-generator"
+  },
+  {
+   "order": 58,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Sample Generator from XSD",
+   "slug": "xml-sample-generator-from-xsd"
+  },
+  {
+   "order": 59,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Sample Generator from DTD",
+   "slug": "xml-sample-generator-from-dtd"
+  },
+  {
+   "order": 60,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "XML Sitemap Generator",
+   "slug": "xml-sitemap-generator"
+  },
+  {
+   "order": 61,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "RSS Feed Generator",
+   "slug": "rss-feed-generator"
+  },
+  {
+   "order": 62,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "Atom Feed Generator",
+   "slug": "atom-feed-generator"
+  },
+  {
+   "order": 63,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "SOAP Request Generator",
+   "slug": "soap-request-generator"
+  },
+  {
+   "order": 64,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "SOAP Response Generator",
+   "slug": "soap-response-generator"
+  },
+  {
+   "order": 65,
+   "group": "Generation",
+   "groupSlug": "generation",
+   "name": "WSDL Generator",
+   "slug": "wsdl-generator"
+  },
+  {
+   "order": 66,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Diff Checker",
+   "slug": "xml-diff-checker"
+  },
+  {
+   "order": 67,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Semantic Comparison",
+   "slug": "xml-semantic-comparison"
+  },
+  {
+   "order": 68,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Merge",
+   "slug": "xml-merge"
+  },
+  {
+   "order": 69,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Splitter",
+   "slug": "xml-splitter"
+  },
+  {
+   "order": 70,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Flattener",
+   "slug": "xml-flattener"
+  },
+  {
+   "order": 71,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Duplicate Remover",
+   "slug": "xml-duplicate-remover"
+  },
+  {
+   "order": 72,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Canonicalization",
+   "slug": "xml-canonicalization"
+  },
+  {
+   "order": 73,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Escape",
+   "slug": "xml-escape"
+  },
+  {
+   "order": 74,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML Unescape",
+   "slug": "xml-unescape"
+  },
+  {
+   "order": 75,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML CDATA Generator",
+   "slug": "xml-cdata-generator"
+  },
+  {
+   "order": 76,
+   "group": "Comparison & Processing",
+   "groupSlug": "comparison-and-processing",
+   "name": "XML CDATA Extractor",
+   "slug": "xml-cdata-extractor"
+  },
+  {
+   "order": 77,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Security Analyzer",
+   "slug": "xml-security-analyzer"
+  },
+  {
+   "order": 78,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML XXE Risk Analyzer",
+   "slug": "xml-xxe-risk-analyzer"
+  },
+  {
+   "order": 79,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Digital Signature Generator",
+   "slug": "xml-digital-signature-generator"
+  },
+  {
+   "order": 80,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Digital Signature Validator",
+   "slug": "xml-digital-signature-validator"
+  },
+  {
+   "order": 81,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Encryption",
+   "slug": "xml-encryption"
+  },
+  {
+   "order": 82,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Decryption",
+   "slug": "xml-decryption"
+  },
+  {
+   "order": 83,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Sensitive Data Masking",
+   "slug": "xml-sensitive-data-masking"
+  },
+  {
+   "order": 84,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "XML Sanitizer",
+   "slug": "xml-sanitizer"
+  },
+  {
+   "order": 85,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "SOAP API Tester",
+   "slug": "soap-api-tester"
+  },
+  {
+   "order": 86,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "SOAP XML Formatter",
+   "slug": "soap-xml-formatter"
+  },
+  {
+   "order": 87,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "SOAP Fault Analyzer",
+   "slug": "soap-fault-analyzer"
+  },
+  {
+   "order": 88,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "WSDL Viewer",
+   "slug": "wsdl-viewer"
+  },
+  {
+   "order": 89,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "WSDL Validator",
+   "slug": "wsdl-validator"
+  },
+  {
+   "order": 90,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "WSDL to SOAP Request",
+   "slug": "wsdl-to-soap-request"
+  },
+  {
+   "order": 91,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "XML-RPC Request Generator",
+   "slug": "xml-rpc-request-generator"
+  },
+  {
+   "order": 92,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "XML-RPC Response Parser",
+   "slug": "xml-rpc-response-parser"
+  },
+  {
+   "order": 93,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "RSS Feed Validator",
+   "slug": "rss-feed-validator"
+  },
+  {
+   "order": 94,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "Atom Feed Validator",
+   "slug": "atom-feed-validator"
+  },
+  {
+   "order": 95,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "XML Sitemap Validator",
+   "slug": "xml-sitemap-validator"
+  },
+  {
+   "order": 96,
+   "group": "API & Integration",
+   "groupSlug": "api-and-integration",
+   "name": "SVG XML Validator",
+   "slug": "svg-xml-validator"
+  },
+  {
+   "order": 97,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XML Syntax Reference",
+   "slug": "xml-syntax-reference"
+  },
+  {
+   "order": 98,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XML Namespace Reference",
+   "slug": "xml-namespace-reference"
+  },
+  {
+   "order": 99,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XPath Reference",
+   "slug": "xpath-reference"
+  },
+  {
+   "order": 100,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XQuery Reference",
+   "slug": "xquery-reference"
+  },
+  {
+   "order": 101,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XSLT Reference",
+   "slug": "xslt-reference"
+  },
+  {
+   "order": 102,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XSD Reference",
+   "slug": "xsd-reference"
+  },
+  {
+   "order": 103,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "DTD Reference",
+   "slug": "dtd-reference"
+  },
+  {
+   "order": 104,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SOAP Reference",
+   "slug": "soap-reference"
+  },
+  {
+   "order": 105,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "WSDL Reference",
+   "slug": "wsdl-reference"
+  },
+  {
+   "order": 106,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XML Encoding Reference",
+   "slug": "xml-encoding-reference"
+  }
+ ],
+ "reusedExisting": [
+  "xml-to-json",
+  "json-to-xml"
+ ]
+}

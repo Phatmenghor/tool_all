@@ -6,7 +6,7 @@ import { AppInput } from "@/components/custom";
 import { AppTextarea as Textarea } from "@/components/custom/app-textarea";
 import { getErrorMessage } from "@/lib/errors";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { studioApi } from "@/features/catalogs/tooladmin/services/tool-studio.service";
+import { studioApi } from "@/features/categories/tooladmin/services/tool-studio.service";
 
 /** Friendly message for a failed studio call (kept for existing call sites). */
 export const errMsg = (e: unknown, fallback: string) => getErrorMessage(e, fallback);

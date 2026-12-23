@@ -15,7 +15,7 @@ public final class FeedbackSpecification extends BaseSpecification {
     public static Specification<ToolFeedback> filter(FeedbackFilterRequest f) {
         Specification<ToolFeedback> rating =
                 f.getRating() == null ? null : equalIfPresent("rating", f.getRating().shortValue());
-        return Specification.<ToolFeedback>where(active())
+        return BaseSpecification.<ToolFeedback>active()
                 .and(equalIfPresent("status", f.getStatus()))
                 .and(equalIfPresent("toolSlug", f.getToolSlug()))
                 .and(equalIfPresent("isRead", f.getRead()))

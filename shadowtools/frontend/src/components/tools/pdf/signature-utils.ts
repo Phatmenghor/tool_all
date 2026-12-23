@@ -1,7 +1,7 @@
 /* Builds the signature picture used by sign-pdf: hand-drawn strokes or a typed name, in any ink colour, cropped tight. */
 import { runtimeT } from "@/i18n/runtime";
 
-export interface SigPoint {
+interface SigPoint {
   x: number;
   y: number;
 }

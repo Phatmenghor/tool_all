@@ -11,7 +11,7 @@ import { TreeView } from "../viewers/tree-view";
 import { TableView } from "../viewers/table-view";
 import { OptionsPopover } from "../shell/options-popover";
 import { WorkspaceShell } from "../shell/workspace-shell";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 

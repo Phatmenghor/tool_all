@@ -1,0 +1,846 @@
+{
+  "nginx-config-generator": {
+    "basic": [
+      "domain",
+      "mode",
+      "backend",
+      "tls"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-config-formatter": {
+    "basic": [
+      "indent",
+      "keepBlankLines",
+      "keepComments",
+      "separateBlocks"
+    ],
+    "in": "nginx",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-config-validator": {
+    "basic": [
+      "context",
+      "nginxVersion",
+      "edition",
+      "reportFormat"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-config-minifier": {
+    "basic": [],
+    "in": "nginx",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-config-comparison": {
+    "basic": [
+      "reportFormat"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-config-analyzer": {
+    "basic": [
+      "reportFormat",
+      "nginxVersion"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-server-block-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "mode"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-location-block-generator": {
+    "basic": [
+      "path",
+      "match",
+      "purpose",
+      "target"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-upstream-block-generator": {
+    "basic": [
+      "name",
+      "servers",
+      "method",
+      "keepalive"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-virtual-host-generator": {
+    "basic": [
+      "sites",
+      "docRootBase"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-environment-config-generator": {
+    "basic": [
+      "environment",
+      "domain",
+      "backend"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-directive-reference": {
+    "basic": [
+      "query",
+      "context",
+      "module"
+    ],
+    "in": "text",
+    "out": "markdown",
+    "output": false
+  },
+  "nginx-reverse-proxy-generator": {
+    "basic": [
+      "domain",
+      "backend",
+      "path",
+      "websocket"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-load-balancer-generator": {
+    "basic": [
+      "domain",
+      "servers",
+      "method"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-api-gateway-generator": {
+    "basic": [
+      "domain",
+      "routes"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-websocket-proxy-generator": {
+    "basic": [
+      "domain",
+      "path",
+      "backend"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-tcp-proxy-generator": {
+    "basic": [
+      "port",
+      "servers",
+      "method"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-udp-proxy-generator": {
+    "basic": [
+      "preset",
+      "port",
+      "servers"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-grpc-proxy-generator": {
+    "basic": [
+      "domain",
+      "backend",
+      "services"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-url-rewrite-generator": {
+    "basic": [
+      "rules",
+      "scope"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-url-redirect-generator": {
+    "basic": [
+      "redirects",
+      "style"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-http-to-https-redirect-generator": {
+    "basic": [
+      "domain",
+      "wwwMode",
+      "acme"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-domain-redirect-generator": {
+    "basic": [
+      "fromDomains",
+      "toDomain"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-path-routing-generator": {
+    "basic": [
+      "domain",
+      "routes",
+      "fallback"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-upstream-failover-generator": {
+    "basic": [
+      "domain",
+      "primary",
+      "backup",
+      "fallback"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-maintenance-mode-generator": {
+    "basic": [
+      "domain",
+      "mode",
+      "allowIps"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-security-headers-generator": {
+    "basic": [
+      "style",
+      "xFrame",
+      "referrer",
+      "csp",
+      "hsts"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-ssl-tls-config-generator": {
+    "basic": [
+      "domain",
+      "profile",
+      "certPath",
+      "keyPath"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-cors-config-generator": {
+    "basic": [
+      "origins",
+      "methods",
+      "headers",
+      "credentials"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-content-security-policy-generator": {
+    "basic": [
+      "preset",
+      "reportOnly",
+      "scriptSrc"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-hsts-generator": {
+    "basic": [
+      "maxAge",
+      "subdomains",
+      "preload"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-rate-limit-generator": {
+    "basic": [
+      "limits",
+      "keyType",
+      "status"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-connection-limit-generator": {
+    "basic": [
+      "perIp",
+      "perServer"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-ip-allow-deny-generator": {
+    "basic": [
+      "allow",
+      "deny",
+      "scope",
+      "path"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-api-endpoint-blocker": {
+    "basic": [
+      "paths",
+      "response"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-http-method-blocker": {
+    "basic": [
+      "allowed",
+      "style"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-user-agent-blocker": {
+    "basic": [
+      "scanners",
+      "scrapers",
+      "custom",
+      "blockEmpty"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-basic-authentication-generator": {
+    "basic": [
+      "username",
+      "password",
+      "algorithm",
+      "scope"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-path-traversal-protection-generator": {
+    "basic": [
+      "root",
+      "dotfiles",
+      "extensions"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-hotlink-protection-generator": {
+    "basic": [
+      "domain",
+      "allowed",
+      "extensions"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-request-size-limit-generator": {
+    "basic": [
+      "maxBody",
+      "uploadPath",
+      "uploadMax"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-server-version-hiding-generator": {
+    "basic": [
+      "serverTokens",
+      "hideBackend"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-security-hardening-generator": {
+    "basic": [
+      "level",
+      "domain"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-mutual-tls-config-generator": {
+    "basic": [
+      "domain",
+      "caPath",
+      "verify"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-security-config-analyzer": {
+    "basic": [
+      "reportFormat"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-proxy-cache-generator": {
+    "basic": [
+      "backend",
+      "validity",
+      "maxSize"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-browser-cache-generator": {
+    "basic": [
+      "style",
+      "html",
+      "assets",
+      "images"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-static-file-cache-generator": {
+    "basic": [
+      "root",
+      "openFiles",
+      "fingerprinted"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-gzip-compression-generator": {
+    "basic": [
+      "level",
+      "minLength",
+      "types"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-brotli-compression-generator": {
+    "basic": [
+      "level",
+      "minLength",
+      "fallbackGzip"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-proxy-buffer-generator": {
+    "basic": [
+      "profile",
+      "bufferSize",
+      "buffers"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-timeout-config-generator": {
+    "basic": [
+      "profile",
+      "readTimeout",
+      "connectTimeout"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-keepalive-config-generator": {
+    "basic": [
+      "clientTimeout",
+      "clientRequests",
+      "upstreamConnections"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-worker-process-calculator": {
+    "basic": [
+      "cores",
+      "ramGb",
+      "workload"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-worker-connection-calculator": {
+    "basic": [
+      "clients",
+      "mode",
+      "workers"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-file-upload-config-generator": {
+    "basic": [
+      "maxSize",
+      "path",
+      "backend"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-http-2-config-generator": {
+    "basic": [
+      "domain",
+      "certPath",
+      "keyPath"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-http-3-config-generator": {
+    "basic": [
+      "domain",
+      "certPath",
+      "keyPath"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-performance-config-analyzer": {
+    "basic": [
+      "reportFormat"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-static-website-config-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "cacheDays"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-spa-config-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "api"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-react-nginx-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "api"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-angular-nginx-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "locales"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-vuejs-nginx-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "history"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-nextjs-nginx-generator": {
+    "basic": [
+      "domain",
+      "backend",
+      "staticMode"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-spring-boot-nginx-generator": {
+    "basic": [
+      "domain",
+      "backend",
+      "contextPath"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-nodejs-nginx-generator": {
+    "basic": [
+      "domain",
+      "servers",
+      "staticRoot"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-php-nginx-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "socket"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-python-nginx-generator": {
+    "basic": [
+      "domain",
+      "mode",
+      "address"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-wordpress-nginx-generator": {
+    "basic": [
+      "domain",
+      "root",
+      "socket"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-postgresql-tcp-proxy-generator": {
+    "basic": [
+      "port",
+      "servers",
+      "allow"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-multi-application-config-generator": {
+    "basic": [
+      "apps",
+      "mode"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-docker-nginx-generator": {
+    "basic": [
+      "image",
+      "appType",
+      "build"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-docker-compose-nginx-generator": {
+    "basic": [
+      "domain",
+      "appName",
+      "appImage",
+      "appPort"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-kubernetes-nginx-ingress-generator": {
+    "basic": [
+      "host",
+      "service",
+      "port",
+      "tls"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": false
+  },
+  "nginx-installation-command-generator": {
+    "basic": [
+      "os",
+      "method",
+      "channel"
+    ],
+    "in": "text",
+    "out": "text",
+    "output": false
+  },
+  "nginx-management-command-generator": {
+    "basic": [
+      "manager",
+      "tasks"
+    ],
+    "in": "text",
+    "out": "text",
+    "output": false
+  },
+  "nginx-cron-schedule-generator": {
+    "basic": [
+      "logrotate",
+      "certbot",
+      "reload"
+    ],
+    "in": "text",
+    "out": "text",
+    "output": false
+  },
+  "nginx-location-matching-tester": {
+    "basic": [
+      "uris"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-rewrite-rule-tester": {
+    "basic": [
+      "uris"
+    ],
+    "in": "nginx",
+    "out": "text",
+    "output": false
+  },
+  "nginx-regex-tester": {
+    "basic": [
+      "pattern",
+      "caseInsensitive"
+    ],
+    "in": "text",
+    "out": "text",
+    "output": false
+  },
+  "nginx-log-format-generator": {
+    "basic": [
+      "preset",
+      "requestTime",
+      "upstream"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-json-log-format-generator": {
+    "basic": [
+      "numbers"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-leef-log-format-generator": {
+    "basic": [
+      "version",
+      "vendor"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-syslog-config-generator": {
+    "basic": [
+      "target",
+      "facility"
+    ],
+    "in": "text",
+    "out": "nginx",
+    "output": true
+  },
+  "nginx-log-rotation-generator": {
+    "basic": [
+      "frequency",
+      "rotate"
+    ],
+    "in": "text",
+    "out": "text",
+    "output": false
+  }
+}

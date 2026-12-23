@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     });
   }
 
-  const catalog = sp.get("catalog") ?? "";
+  const category = sp.get("category") ?? "";
   const slug = sp.get("slug") ?? "";
   const acceptRaw = sp.get("accept") ?? "";
   const accept = acceptRaw
@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const data = listTestFilesForTool({ catalog, slug, accept });
+  const data = listTestFilesForTool({ category, slug, accept });
   return NextResponse.json(data, {
     status: 200,
     headers: { "Cache-Control": "no-store" },

@@ -48,7 +48,7 @@ function coerceCell(s: string): unknown {
 function sanitizeSheetTitle(raw: string, used: Set<string>): string {
   const cleaned =
     raw
-      .replace(/[\[\]*?:/\\]/g, "_")
+      .replace(/[[\]*?:/\\]/g, "_")
       .trim()
       .slice(0, 31) || "Sheet";
   let cand = cleaned;
@@ -217,7 +217,6 @@ function tableFromJson(items: unknown[], flatten: boolean): unknown[][] {
 }
 
 function readCsvInput(
-  name: string,
   data: Uint8Array,
   p: Record<string, unknown>,
 ): {
@@ -247,7 +246,7 @@ function readCsvInput(
 export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: File[]) => Promise<FileOut | TextOut>> = {
   "csv-to-excel": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
-    const { rows, delim, encoding } = readCsvInput(up[0].name, up[0].bytes, p);
+    const { rows, delim, encoding } = readCsvInput(up[0].bytes, p);
     const header = p.header !== false;
     const finalRows: unknown[][] = p.numbers !== false ? rows.map((r, i) => (header && i === 0 ? r : r.map(coerceCell))) : rows;
     const title = String(p.sheetName ?? "Sheet1").trim() || "Sheet1";
@@ -366,7 +365,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
 
   "csv-delimiter-converter": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
-    const { rows, delim, encoding } = readCsvInput(up[0].name, up[0].bytes, p);
+    const { rows, delim, encoding } = readCsvInput(up[0].bytes, p);
     const target = OUT_DELIMS[String(p.to ?? "semicolon")] ?? ";";
     const crlf = p.lineEnding === "crlf";
     const rawText = Boolean(p.quoteAll)

@@ -1,6 +1,6 @@
 package com.shadowtools.features.masterdata.dto.response;
 
-import com.shadowtools.shared.constants.CatalogConstants;
+import com.shadowtools.shared.constants.CategoryConstants;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -30,10 +30,10 @@ public class SectionDto {
     @Size(max = 200)
     private String titleKh;
 
-    @Size(max = CatalogConstants.MAX_HTML)
+    @Size(max = CategoryConstants.MAX_HTML)
     private String bodyHtmlEn;
 
-    @Size(max = CatalogConstants.MAX_HTML)
+    @Size(max = CategoryConstants.MAX_HTML)
     private String bodyHtmlKh;
 
     @Min(0)

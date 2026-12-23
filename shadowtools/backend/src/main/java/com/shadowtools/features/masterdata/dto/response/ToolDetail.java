@@ -19,4 +19,8 @@ public class ToolDetail {
     String presetOfSlug;
     JsonNode presetOptions;
     List<ToolSummary> related;
+    /** Trail to the tool's primary node. */
+    List<CategoryCrumb> breadcrumbs;
+    /** Extra nodes the tool is linked into. */
+    List<CategorySummary> links;
 }

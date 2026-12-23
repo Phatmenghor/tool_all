@@ -2,7 +2,7 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { OptionsForm, type OptionValues } from "@/components/tools/options-form";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 
 const fields: OptionField[] = [
   { name: "length", label: "Length", type: "number", default: 16, min: 4, max: 128 },

@@ -46,7 +46,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
 
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
     "Users & Roles": true,
-    Catalog: true,
+    Category: true,
     Content: true,
     System: true,
   });

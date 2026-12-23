@@ -1,7 +1,7 @@
 /* Watermark styles: one definition drives both the PDF drawing (annotate-engines) and the gallery thumbnails (watermark-style-picker),
  * so the card a user taps looks like what lands on the page. */
 export type WatermarkFont = "sans" | "serif" | "mono" | "script";
-export type WatermarkAnchor = "tl" | "tr" | "bl" | "br" | "top" | "bottom" | "left" | "right";
+type WatermarkAnchor = "tl" | "tr" | "bl" | "br" | "top" | "bottom" | "left" | "right";
 
 export interface WatermarkStyle {
   id: string;

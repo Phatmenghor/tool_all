@@ -12,7 +12,7 @@ export const needsUnicode = (t: string) => /[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/.t
  *  system's own fonts, which is where Chinese, Japanese and Korean letters come from. */
 export const FONT_STACK =
   '"SP Khmer", "SP Thai", "SP Arabic", "SP Devanagari", "SP Hebrew", "SP Sans", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Yu Gothic", "Malgun Gothic", "Leelawadee UI", "Segoe UI", system-ui, sans-serif';
-export const SERIF_STACK = `"SP Khmer Serif", ${FONT_STACK}`;
+const SERIF_STACK = `"SP Khmer Serif", ${FONT_STACK}`;
 
 const parseRanges = (r: string): [number, number][] =>
   r.split(",").map((x) => {
@@ -76,7 +76,7 @@ export function measureUnicode(text: string, size: number, s: InkStyle = {}): nu
 }
 
 /** pdf-lib colour ({red, green, blue} 0-1) or a CSS string to a CSS colour. */
-export function cssColour(c: unknown): string {
+function cssColour(c: unknown): string {
   if (typeof c === "string") return c;
   const o = c as { red?: number; green?: number; blue?: number } | undefined;
   const to = (v?: number) => Math.round(Math.max(0, Math.min(1, v ?? 0)) * 255);

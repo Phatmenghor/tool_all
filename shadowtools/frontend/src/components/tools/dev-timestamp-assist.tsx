@@ -112,7 +112,7 @@ function isLeapYearFromIso(isoUtc: string): boolean {
 }
 
 /** Parses the JSON result of the timestamp tool (null when invalid). */
-export function parseTimestampResult(jsonText: string): UnixTimestampResult | null {
+function parseTimestampResult(jsonText: string): UnixTimestampResult | null {
   try {
     const data = JSON.parse(jsonText) as Partial<UnixTimestampResult> | null;
     if (
@@ -143,7 +143,7 @@ function parsePlainObject(raw: string): Record<string, unknown> | null {
 }
 
 /** Picks the matching editor language badge for any Developer Tools output. */
-export function detectDevLanguage(slug: string, filename?: string): CodeEditorLanguage {
+function detectDevLanguage(slug: string, filename?: string): CodeEditorLanguage {
   const ext = filename?.split(".").pop()?.toLowerCase() ?? "";
   if (
     ext === "json" ||
@@ -198,7 +198,7 @@ function makeTextRow(key: string, label: string, value: string): SummaryRow {
 }
 
 /** Builds clean human-readable summary rows from a structured Developer Tools JSON result without truncation. */
-export function buildReadableSummaryRows(slug: string, data: Record<string, unknown>, t: T = enT): SummaryRow[] {
+function buildReadableSummaryRows(slug: string, data: Record<string, unknown>, t: T = enT): SummaryRow[] {
   if (slug === "unix-timestamp-converter") {
     const ts = data as unknown as UnixTimestampResult;
     if (typeof ts.unixSeconds === "number" && typeof ts.iso8601Utc === "string" && typeof ts.rfc2822Utc === "string") {

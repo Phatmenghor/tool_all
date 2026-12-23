@@ -20,8 +20,11 @@ export const ROUTES = {
     TOOLS: "/tools",
     FAVORITES: "/favorites",
     PROFILE: "/profile",
-    CATALOGS: "/catalogs",
-    CATALOG: (slug: string) => `/tools?catalog=${slug}`,
+    CATEGORIES: "/categories",
+    /** Page of a category, subcategory or group: a path of slugs ("developer-tools/nginx-tools") or its segments. */
+    CATEGORY: (path: string | readonly string[]) => `/categories/${typeof path === "string" ? path : path.join("/")}`,
+    /** All-tools explorer filtered by a category / subcategory slug. */
+    TOOLS_IN: (slug: string) => `/tools?category=${slug}`,
     TOOL: (slug: string) => `/${slug}`,
     PRIVACY: "/privacy",
     TERMS: "/terms",
@@ -37,7 +40,7 @@ export const ROUTES = {
     TOOLS: "/admin/tools",
     TOOL_PREVIEW: (slug: string) => `/admin/tools/${slug}`,
     TOOL_EDIT: (slug: string) => `/admin/tools/${slug}/edit`,
-    CATALOGS: "/admin/catalogs",
+    CATEGORIES: "/admin/categories",
     USERS: "/admin/users",
     ROLES: "/admin/roles",
     SETTINGS: "/admin/settings",
@@ -73,13 +76,13 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     ],
   },
   {
-    title: "Catalog",
-    titleKey: "adminNav.catalog",
+    title: "Category",
+    titleKey: "adminNav.category",
     icon: Wrench,
     items: [
-      { title: "Catalogs", titleKey: "adminNav.catalogs", href: ROUTES.DASHBOARD.CATALOGS, icon: FolderTree },
+      { title: "Categories", titleKey: "adminNav.categories", href: ROUTES.DASHBOARD.CATEGORIES, icon: FolderTree },
       { title: "Free API Management", titleKey: "adminNav.freeApi", href: "/admin/free-api", icon: Wrench },
-      { title: "Tool catalog", titleKey: "adminNav.toolCatalog", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
+      { title: "Tool category", titleKey: "adminNav.toolCategory", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },
   { title: "Tool usage", titleKey: "adminNav.toolUsage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
@@ -98,8 +101,8 @@ export const ADMIN_LABEL_KEYS: Record<string, string> = {
   Dashboard: "adminNav.dashboard",
   Users: "adminNav.users",
   Roles: "adminNav.roles",
-  "Tool catalog": "adminNav.toolCatalog",
-  Catalogs: "adminNav.catalogs",
+  "Tool category": "adminNav.toolCategory",
+  Categories: "adminNav.categories",
   Settings: "adminNav.settings",
   Feedback: "adminNav.feedback",
   "Tool usage logs": "adminNav.toolUsageLogs",
@@ -117,8 +120,8 @@ const ADMIN_LABELS: Record<string, string> = {
   "/admin": "Dashboard",
   "/admin/users": "Users",
   "/admin/roles": "Roles",
-  "/admin/tools": "Tool catalog",
-  "/admin/catalogs": "Catalogs",
+  "/admin/tools": "Tool category",
+  "/admin/categories": "Categories",
   "/admin/settings": "Settings",
   "/admin/feedback": "Feedback",
   "/admin/tool-usage": "Tool usage logs",
@@ -133,7 +136,7 @@ export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   if (editSlug) {
     const slug = decodeURIComponent(editSlug);
     crumbs.push(
-      { label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS },
+      { label: "Tool category", href: ROUTES.DASHBOARD.TOOLS },
       { label: slug, href: ROUTES.DASHBOARD.TOOL_PREVIEW(slug) },
       { label: "Edit" },
     );
@@ -141,7 +144,7 @@ export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   }
   const toolSlug = /^\/admin\/tools\/([^/]+)\/?$/.exec(pathname)?.[1];
   if (toolSlug) {
-    crumbs.push({ label: "Tool catalog", href: ROUTES.DASHBOARD.TOOLS }, { label: decodeURIComponent(toolSlug) });
+    crumbs.push({ label: "Tool category", href: ROUTES.DASHBOARD.TOOLS }, { label: decodeURIComponent(toolSlug) });
     return crumbs;
   }
   const label = ADMIN_LABELS[pathname];

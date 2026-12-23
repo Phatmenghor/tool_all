@@ -1,0 +1,38 @@
+{
+  "category": {
+    "tools": "Tools",
+    "browse": "Browse categories",
+    "treeLabel": "Category navigation",
+    "breadcrumb": "Breadcrumb",
+    "subcategories": "Subcategories",
+    "noSubcategories": "No subcategories yet",
+    "allSubcategories": "All subcategories",
+    "groupIndex": "Groups on this page",
+    "otherTools": "Other tools",
+    "countOf": "{{shown}} of {{total}}",
+    "backToTop": "Back to top",
+    "popular": "Popular tools",
+    "featured": "Featured tools",
+    "related": "Related categories",
+    "searchIn": "Search in {{name}}",
+    "onlyFeatured": "Featured",
+    "onlyPopular": "Popular",
+    "clearFilters": "Clear filters",
+    "noMatch": "No tools match your search",
+    "noMatchHint": "Try a shorter word or clear the filters.",
+    "loadFailed": "Could not load this page",
+    "indexSummary": "{{categories}} categories, {{tools}} tools",
+    "allIn": "All of {{name}}",
+    "menuUnavailable": "The category menu is not available right now.",
+    "kind": {
+      "label": "Tool type",
+      "all": "All types",
+      "generator": "Generators",
+      "analyzer": "Analyzers",
+      "checker": "Checkers"
+    }
+  },
+  "home": {
+    "browseCategories": "Browse by category"
+  }
+}

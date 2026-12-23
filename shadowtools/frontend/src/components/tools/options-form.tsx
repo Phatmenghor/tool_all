@@ -15,7 +15,7 @@ import {
 } from "@/components/custom";
 import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { OptionField } from "@/features/catalogs";
+import { OptionField } from "@/features/categories";
 import { OptionMultiSelect } from "./option-multi-select";
 import { fillDefaults, numberPlaceholder } from "@/lib/option-defaults";
 import { cn } from "@/lib/utils";
@@ -133,7 +133,7 @@ export function isFieldHidden(f: OptionField, fields: OptionField[], values: Opt
 
 const HEX_COLOR_RE = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
 
-export type Translate = (key: string, vars?: Record<string, string | number>) => string;
+type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
 /** English message unless a translator is given (the workspace passes one so Khmer users get Khmer messages). */
 export interface ValidationI18n {

@@ -39,7 +39,7 @@ import { cn } from "@/lib/utils";
 
 export type StatusPageVariant = "notFound" | "error" | "maintenance" | "forbidden" | "unauthorized" | "offline" | "rateLimited";
 
-export type StatusPageArea = "public" | "admin" | "account";
+type StatusPageArea = "public" | "admin" | "account";
 
 export interface AppStatusPageProps {
   variant?: StatusPageVariant;
@@ -198,7 +198,7 @@ export function AppStatusPage({
       ? [
           { href: ROUTES.DASHBOARD.INDEX, label: "Dashboard", icon: LayoutDashboard },
           { href: ROUTES.DASHBOARD.USERS, label: "Users", icon: Users },
-          { href: ROUTES.DASHBOARD.TOOLS, label: "Tool catalog", icon: Wrench },
+          { href: ROUTES.DASHBOARD.TOOLS, label: "Tool category", icon: Wrench },
           { href: ROUTES.DASHBOARD.SETTINGS, label: "Settings", icon: Settings },
         ]
       : area === "account"
@@ -210,7 +210,7 @@ export function AppStatusPage({
         : [
             { href: ROUTES.PUBLIC.HOME, label: t("nav.home"), icon: Home },
             { href: ROUTES.PUBLIC.TOOLS, label: t("errors.browseTools"), icon: Compass },
-            { href: ROUTES.PUBLIC.CATALOGS, label: t("nav.catalogs"), icon: FolderTree },
+            { href: ROUTES.PUBLIC.CATEGORIES, label: t("nav.categories"), icon: FolderTree },
           ];
 
   const handleCheckAgain = () => {

@@ -7,7 +7,7 @@ const state = vi.hoisted(() => {
     rank,
     slug,
     name,
-    catalogSlug: "pdf-tools",
+    categorySlug: "pdf-tools",
     views,
     previousViews: prev,
     growthPercent: g,
@@ -34,7 +34,7 @@ const state = vi.hoisted(() => {
         daily: Array.from({ length: 30 }, (_, i) => ({ date: day(i), registered: i % 5, guest: i % 3, total: (i % 5) + (i % 3) })),
         popular: [item(1, "merge-pdf", "Merge PDF", 90, 40, 125), item(2, "json-formatter", "JSON Formatter", 50, 50, 0)],
         trending: [item(1, "compress-pdf", "Compress PDF", 30, 10, 200), item(2, "new-tool", "New Tool", 5, 0, null)],
-        catalogs: [{ catalogSlug: "pdf-tools", views: 200 }],
+        categories: [{ categorySlug: "pdf-tools", views: 200 }],
         recent: [
           {
             id: "r1",

@@ -10,8 +10,8 @@ const preview = vi.hoisted(() => ({
       code: "x",
       name: "Retention Builder",
       slug: "retention-builder",
-      catalogSlug: "data",
-      catalogName: "Data",
+      categorySlug: "data",
+      categoryName: "Data",
       status: "READY",
       usable: true,
       strategy: "CLIENT_SIDE",
@@ -44,10 +44,11 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
 vi.mock("@/redux/store", () => ({
   useAppDispatch: () => vi.fn(),
-  useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { catalogs: [{ id: "c1", name: "Data", slug: "data" }] } }),
+  useAppSelector: (sel: (s: unknown) => unknown) =>
+    sel({ admin: { tree: [{ id: "c1", name: "Data", slug: "data", children: [{ id: "s1", name: "CSV", slug: "csv", children: [] }] }] } }),
 }));
-vi.mock("@/features/catalogs/admin/store/thunks/admin-thunks", () => ({ fetchAdminCatalogsService: () => ({ type: "x" }) }));
-vi.mock("@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks", () => ({ updateAdminToolService: () => ({ type: "y" }) }));
+vi.mock("@/features/categories/admin/store/thunks/admin-thunks", () => ({ fetchAdminCategoryTreeService: () => ({ type: "x" }) }));
+vi.mock("@/features/categories/tooladmin/store/thunks/tooladmin-thunks", () => ({ updateAdminToolService: () => ({ type: "y" }) }));
 vi.mock("@/utils/axios", () => ({
   axiosClientWithAuth: { get: vi.fn(async () => ({ data: { data: preview } })), put: vi.fn(), delete: vi.fn() },
 }));

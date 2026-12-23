@@ -1,6 +1,6 @@
 /* Public surface of the tool workspace. Families import from here only. */
-export { ToolWorkspaceHost, WorkspaceSkeleton, type ToolWorkspaceHostProps } from "./host";
-export { registerCatalogScreen, registerToolScreen, getToolScreen, usesWorkspace } from "./registry";
+export { ToolWorkspaceHost, type ToolWorkspaceHostProps } from "./host";
+export { registerCategoryScreen, registerToolScreen, getToolScreen, usesWorkspace } from "./registry";
 export { registerSendTargets, type SendTarget, type ResultKind } from "./lib/send-to";
 export { ToolOpenTracker } from "./tracking/tool-open-tracker";
 export { WorkspaceShell } from "./shell/workspace-shell";
@@ -17,4 +17,4 @@ export { TreeView } from "./viewers/tree-view";
 export { TableView } from "./viewers/table-view";
 export { DiffView } from "./viewers/diff-view";
 export { FilePreview } from "./viewers/file-preview";
-export type { ToolScreen, LayoutProps, LayoutId, ToolShape, ToolSession, RunState, CodeLanguage } from "./lib/types";
+export type { ToolScreen, LayoutProps, ToolShape, ToolSession, RunState, CodeLanguage } from "./lib/types";

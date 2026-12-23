@@ -36,6 +36,8 @@ public class WebMvcConfig {
     }
 
     private static final class TrimmingStringDeserializer extends StdScalarDeserializer<String> {
+        private static final long serialVersionUID = 1L;
+
         private TrimmingStringDeserializer() {
             super(String.class);
         }

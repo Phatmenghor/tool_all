@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { MIGRATED_PDF_TOOLS } from "../catalog";
+import { MIGRATED_PDF_TOOLS } from "../operations";
 import { formatNumberValue } from "@/tools/office/office-preview";
 import { PDFDocument } from "@cantoo/pdf-lib";
 import JSZip from "jszip";

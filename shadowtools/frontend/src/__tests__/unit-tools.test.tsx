@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -72,8 +72,8 @@ describe("Unit Conversion Tools icons", () => {
     expect(toolVisual("timezone-converter").Icon).toBeTruthy();
   });
 
-  it("shows the Unit Conversion catalog with the arrows icon", () => {
-    const { container } = render(<CatalogIcon name="ArrowLeftRight" />);
+  it("shows the Unit Conversion category with the arrows icon", () => {
+    const { container } = render(<CategoryIcon name="ArrowLeftRight" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-arrow-left-right");
   });
 });

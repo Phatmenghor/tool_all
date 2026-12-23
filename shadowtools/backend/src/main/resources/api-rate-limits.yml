@@ -17,13 +17,19 @@ app:
       "[PUT /api/v1/admin/tools/{id}/translations]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/tools/{id}]": {requests: 90, seconds: 60}
 
-      # AdminCatalogController
-      "[GET /api/v1/admin/catalogs]": {requests: 240, seconds: 60}
-      "[POST /api/v1/admin/catalogs/all]": {requests: 240, seconds: 60}
-      "[GET /api/v1/admin/catalogs/{id}]": {requests: 240, seconds: 60}
-      "[POST /api/v1/admin/catalogs]": {requests: 90, seconds: 60}
-      "[PUT /api/v1/admin/catalogs/{id}]": {requests: 90, seconds: 60}
-      "[DELETE /api/v1/admin/catalogs/{id}]": {requests: 90, seconds: 60}
+      # AdminCategoryController
+      "[POST /api/v1/admin/categories/tree]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/all]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/get]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/tools/list]": {requests: 240, seconds: 60}
+      "[POST /api/v1/admin/categories/create]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/update]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/delete]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/reorder]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/move]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/tools/move]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/tools/link]": {requests: 90, seconds: 60}
+      "[POST /api/v1/admin/categories/tools/unlink]": {requests: 90, seconds: 60}
 
 
       # SettingController
@@ -71,8 +77,11 @@ app:
       "[PUT /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/account/favorites/{toolId}]": {requests: 90, seconds: 60}
 
-      # PublicCatalogController
-      "[GET /api/v1/public/catalogs]": {requests: 240, seconds: 60}
+      # PublicCategoryController
+      "[POST /api/v1/public/categories/tree]": {requests: 240, seconds: 60}
+      "[POST /api/v1/public/categories/list]": {requests: 240, seconds: 60}
+      "[POST /api/v1/public/categories/node]": {requests: 240, seconds: 60}
+      "[POST /api/v1/public/categories/redirects]": {requests: 240, seconds: 60}
       "[POST /api/v1/public/tools/all]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/popular]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/recent]": {requests: 240, seconds: 60}
@@ -80,7 +89,7 @@ app:
       "[GET /api/v1/public/sitemap]": {requests: 240, seconds: 60}
 
       # ToolContentController
-      "[GET /api/v1/public/catalogs/{slug}/groups]": {requests: 240, seconds: 60}
+      "[GET /api/v1/public/categories/{slug}/groups]": {requests: 240, seconds: 60}
       "[GET /api/v1/public/tools/{slug}/content]": {requests: 240, seconds: 60}
       "[PUT /api/v1/admin/tools/{id}/sections]": {requests: 90, seconds: 60}
       "[DELETE /api/v1/admin/tools/{id}/sections/{sectionId}]": {requests: 90, seconds: 60}
@@ -115,6 +124,11 @@ app:
       "[POST /api/v1/public/tool-usage/track]": {requests: 300, seconds: 60}
       "[POST /api/v1/public/tool-usage/popular]": {requests: 240, seconds: 60}
       "[POST /api/v1/public/tool-usage/trending]": {requests: 240, seconds: 60}
+
+      # PublicScanController (outbound network checks: much stricter than other public routes)
+      "[POST /api/v1/public/scan/http]": {requests: 20, seconds: 60}
+      "[POST /api/v1/public/scan/tls]": {requests: 10, seconds: 60}
+      "[POST /api/v1/public/scan/dns]": {requests: 30, seconds: 60}
 
       # FreeApiProxyController
       "[GET /api/v1/api-keys]": {requests: 240, seconds: 60}

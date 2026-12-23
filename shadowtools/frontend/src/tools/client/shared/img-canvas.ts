@@ -13,19 +13,6 @@ export interface RgbaImage {
 
 export type Rgba = [number, number, number, number];
 
-export function parseHexRgba(hex: unknown, fallback: Rgba = [255, 255, 255, 255]): Rgba {
-  const s = String(hex ?? "")
-    .trim()
-    .replace(/^#/, "");
-  if (/^[0-9A-Fa-f]{6}$/.test(s)) {
-    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16), 255];
-  }
-  if (/^[0-9A-Fa-f]{8}$/.test(s)) {
-    return [parseInt(s.slice(0, 2), 16), parseInt(s.slice(2, 4), 16), parseInt(s.slice(4, 6), 16), parseInt(s.slice(6, 8), 16)];
-  }
-  return fallback;
-}
-
 export function makeRgbaImage(width: number, height: number, fill: Rgba = [0, 0, 0, 0]): RgbaImage {
   const rgba = new Uint8Array(width * height * 4);
   if (fill[0] || fill[1] || fill[2] || fill[3]) {
@@ -204,34 +191,6 @@ export function compositeOver(dst: RgbaImage, src: RgbaImage, dx: number, dy: nu
   }
 }
 
-export function fitImage(
-  im: RgbaImage,
-  w: number,
-  h: number,
-  mode: "crop" | "pad",
-  focus = "center",
-  bg: Rgba = [255, 255, 255, 255],
-): RgbaImage {
-  const fx = focus === "left" ? 0.0 : focus === "right" ? 1.0 : 0.5;
-  const fy = focus === "top" ? 0.0 : focus === "bottom" ? 1.0 : 0.5;
-  if (mode === "crop") {
-    const r = Math.max(w / im.width, h / im.height);
-    const nw = Math.max(w, Math.round(im.width * r));
-    const nh = Math.max(h, Math.round(im.height * r));
-    const resized = resizeBilinear(im, nw, nh);
-    const cx = Math.round((nw - w) * fx);
-    const cy = Math.round((nh - h) * fy);
-    return cropImage(resized, cx, cy, w, h);
-  }
-  const r = Math.min(w / im.width, h / im.height);
-  const nw = Math.max(1, Math.round(im.width * r));
-  const nh = Math.max(1, Math.round(im.height * r));
-  const resized = resizeBilinear(im, nw, nh);
-  const out = makeRgbaImage(w, h, bg);
-  compositeOver(out, resized, Math.floor((w - nw) / 2), Math.floor((h - nh) / 2));
-  return out;
-}
-
 export function fillRect(img: RgbaImage, x0: number, y0: number, x1: number, y1: number, color: Rgba): void {
   const minX = Math.max(0, Math.floor(x0));
   const maxX = Math.min(img.width, Math.ceil(x1));
@@ -257,13 +216,6 @@ export function fillRect(img: RgbaImage, x0: number, y0: number, x1: number, y1:
       }
     }
   }
-}
-
-export function strokeRect(img: RgbaImage, x0: number, y0: number, x1: number, y1: number, color: Rgba, width = 2): void {
-  fillRect(img, x0, y0, x1, y0 + width, color);
-  fillRect(img, x0, y1 - width, x1, y1, color);
-  fillRect(img, x0, y0, x0 + width, y1, color);
-  fillRect(img, x1 - width, y0, x1, y1, color);
 }
 
 export function tryCanvas2d(width: number, height: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } | null {

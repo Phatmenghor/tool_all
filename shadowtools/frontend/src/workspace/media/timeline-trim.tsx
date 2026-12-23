@@ -11,7 +11,7 @@ import { clamp, clockLabel, roundTenth, tickStep } from "./media-utils";
 import type { WaveData } from "./waveform-data";
 import { useLatest } from "@/hooks/use-latest";
 
-export interface TimelineRange extends WaveRange {
+interface TimelineRange extends WaveRange {
   start: number;
   end: number;
 }

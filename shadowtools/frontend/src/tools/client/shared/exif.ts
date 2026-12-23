@@ -12,7 +12,7 @@ const GPS_IFD = 0x8825;
 const MAX_ENTRIES = 1000;
 
 /** A raw tag value as Pillow returns it: number (int), PyFloat (rational/float), string (ASCII), Uint8Array (BYTE/UNDEFINED) or a tuple. */
-export type ExifValue = number | PyFloat | string | Uint8Array | ExifValue[] | null;
+type ExifValue = number | PyFloat | string | Uint8Array | ExifValue[] | null;
 
 export interface ExifData {
   ifd0: Map<number, ExifValue>;
@@ -23,7 +23,7 @@ export interface ExifData {
 const ascii4 = (b: Uint8Array, o: number) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
 
 /** Locate the TIFF header ("II*\0" / "MM\0*") holding the EXIF data, or null. */
-export function findTiff(b: Uint8Array): Uint8Array | null {
+function findTiff(b: Uint8Array): Uint8Array | null {
   const startsExif = (o: number) => ascii4(b, o) === "Exif" && b[o + 4] === 0 && b[o + 5] === 0;
   if (b.length < 8) return null;
   if ((b[0] === 0x49 && b[1] === 0x49 && b[2] === 0x2a && b[3] === 0) || (b[0] === 0x4d && b[1] === 0x4d && b[2] === 0 && b[3] === 0x2a))
@@ -142,7 +142,7 @@ export function readExif(bytes: Uint8Array): ExifData | null {
 }
 
 /** The worker's `_plain`: bytes decode as UTF-8 (or "<n bytes>"), floats round to 6 places, tuples keep their first 20 items. */
-export function plainExif(v: ExifValue): unknown {
+function plainExif(v: ExifValue): unknown {
   if (v instanceof Uint8Array) return v.length <= 200 ? new TextDecoder("utf-8").decode(v) : `<${v.length} bytes>`;
   if (Array.isArray(v)) return v.slice(0, 20).map(plainExif);
   return v;
@@ -151,7 +151,7 @@ export function plainExif(v: ExifValue): unknown {
 /** Iteration order of a CPython set of small non-negative ints (hash = value) built by adding `keys` in order.
  * `presize` mirrors `set(a_dict)`, which sizes the table for the whole dict before inserting. Follows Objects/setobject.c
  * (LINEAR_PROBES 9, PERTURB_SHIFT 5, grow to used*4 when 3/5 full). Pillow iterates EXIF tags through such sets. */
-export function pySetOrder(keys: number[], presize: boolean): number[] {
+function pySetOrder(keys: number[], presize: boolean): number[] {
   let table: (number | null)[] = new Array(8).fill(null);
   let fill = 0;
   const place = (t: (number | null)[], key: number) => {

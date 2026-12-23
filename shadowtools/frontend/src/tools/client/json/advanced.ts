@@ -96,7 +96,7 @@ const FUNCS: Record<string, (a: J[]) => J> = {
   exists: (a) => a[0] !== undefined && a[0] !== null,
 };
 /** Evaluates a small expression language (paths, numbers, strings, comparison, arithmetic, && || !, ?:, a few functions) against a value. */
-export function evalExpr(src: string, data: J, scope?: J): J {
+function evalExpr(src: string, data: J, scope?: J): J {
   const toks = lex(src);
   let p = 0;
   const peek = () => toks[p],
@@ -216,7 +216,7 @@ export function evalExpr(src: string, data: J, scope?: J): J {
 }
 
 // ---------------------------------------------------------------------------------------------- JSONPath (own safe implementation)
-export function jsonPath(root: J, expr: string): { value: J; path: string }[] {
+function jsonPath(root: J, expr: string): { value: J; path: string }[] {
   const src = expr.trim();
   if (!src.startsWith("$")) throw E("INVALID_JSONPATH", "A JSONPath expression starts with $, for example $.store.book[*].title");
   let i = 1;
@@ -415,7 +415,7 @@ const expression: Fn = (o) => {
 // ---------------------------------------------------------------------------------------------- patches
 type Op = { op: string; path: string; value?: J; from?: string };
 const enc = (s: string) => s.replace(/~/g, "~0").replace(/\//g, "~1");
-export function diffOps(a: J, b: J, path = ""): Op[] {
+function diffOps(a: J, b: J, path = ""): Op[] {
   if (deepEqual(a, b)) return [];
   if (Array.isArray(a) && Array.isArray(b)) {
     const ops: Op[] = [];
@@ -436,7 +436,7 @@ export function diffOps(a: J, b: J, path = ""): Op[] {
   }
   return [{ op: "replace", path, value: b }];
 }
-export function applyPatch(doc: J, ops: Op[]): J {
+function applyPatch(doc: J, ops: Op[]): J {
   let root: J = JSON.parse(JSON.stringify(doc)) as J;
   const parts = (p: string) => {
     if (p !== "" && !p.startsWith("/")) throw E("INVALID_PATCH", `The path "${p}" must start with /.`);
@@ -538,7 +538,7 @@ const patchApply: Fn = (o) => {
   const res = applyPatch(doc, patch as unknown as Op[]);
   return out(dump(res, indentOf(o)) + "\n", "patched.json", { operations: patch.length });
 };
-export function mergePatchApply(target: J, patch: J): J {
+function mergePatchApply(target: J, patch: J): J {
   if (!isObj(patch)) return patch;
   const base: JObj = isObj(target) ? { ...target } : {};
   for (const k of Object.keys(patch)) {
@@ -582,7 +582,7 @@ interface Change {
   a?: J;
   b?: J;
 }
-export function compare(a: J, b: J, arrays: "index" | "unordered" | string, path = "$", res: Change[] = [], depth = 0): Change[] {
+function compare(a: J, b: J, arrays: "index" | "unordered" | string, path = "$", res: Change[] = [], depth = 0): Change[] {
   if (depth > 200) throw E("TOO_DEEP", "The data is nested too deeply to compare.");
   if (Array.isArray(a) && Array.isArray(b)) {
     if (arrays === "unordered") {
@@ -1089,7 +1089,7 @@ const arrayFilter: Fn = (o) => {
     return !(r === null || r === false || r === 0 || r === "");
   });
   return out(dump(keep, indentOf(o)) + "\n", "filtered.json", { kept: keep.length, removed: items.length - keep.length }, undefined, [
-    'In the condition, use field names directly, for example price > 10 && catalog == "book".',
+    'In the condition, use field names directly, for example price > 10 && category == "book".',
   ]);
 };
 const aggregator: Fn = (o) => {

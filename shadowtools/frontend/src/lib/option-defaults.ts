@@ -3,7 +3,7 @@
  * clear it at any time, and an empty field means "use the default" when the tool runs.
  */
 
-export const isEmptyValue = (v: unknown) => v === undefined || v === null || (typeof v === "string" && v.trim() === "");
+const isEmptyValue = (v: unknown) => v === undefined || v === null || (typeof v === "string" && v.trim() === "");
 
 /** Values with every empty entry replaced by its default (entries without a default stay as they are). */
 export function fillDefaults<V>(values: Record<string, V>, defaults: Record<string, V | undefined>): Record<string, V> {

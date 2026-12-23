@@ -22,13 +22,13 @@ export const faqLd = (faq: { q: string; a: string }[]) => ({
   mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const softwareLd = (name: string, description: string, path: string, catalog: string) => ({
+export const softwareLd = (name: string, description: string, path: string, category: string) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name,
   description,
   url: absoluteUrl(path),
-  applicationCatalog: catalog,
+  applicationCategory: category,
   operatingSystem: "Any (web browser)",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 });

@@ -1,7 +1,7 @@
 /* When a tool runs by itself (live) and when it needs an explicit Run. One place, shared by the workspace. */
 
 /** Tools that answer instantly and keep nothing secret or random: results update as you type, with no Run click. */
-export const LIVE_RUN_SLUGS = new Set([
+const LIVE_RUN_SLUGS = new Set([
   // generators that redraw
   "styled-qr-code-generator",
   "wifi-qr-generator",
@@ -63,10 +63,10 @@ export const LIVE_RUN_SLUGS = new Set([
 ]);
 
 /** Tools that update live on option changes AND keep an explicit Regenerate button to produce fresh values on demand. */
-export const REGENERATE_SLUGS = new Set(["lorem-ipsum-generator", "uuid-generator", "password-generator"]);
+const REGENERATE_SLUGS = new Set(["lorem-ipsum-generator", "uuid-generator", "password-generator"]);
 
-/** Catalogs whose tools are cheap and deterministic, so they update live as you type. Calculators keep an explicit Run so required fields can block it. */
-export const LIVE_CATALOGS = new Set([
+/** Categories whose tools are cheap and deterministic, so they update live as you type. Calculators keep an explicit Run so required fields can block it. */
+const LIVE_CATEGORIES = new Set([
   "developer-tools",
   "json-tools",
   "text-tools",
@@ -92,11 +92,11 @@ export function isRegenerate(slug: string): boolean {
 export function isLiveTool(opts: {
   slug: string;
   engineCode: string;
-  catalogSlug?: string | null;
+  categorySlug?: string | null;
   liveRun?: boolean;
   hasFiles: boolean;
 }): boolean {
   if (opts.liveRun) return true;
   if (opts.hasFiles) return false;
-  return LIVE_RUN_SLUGS.has(opts.engineCode) || LIVE_RUN_SLUGS.has(opts.slug) || LIVE_CATALOGS.has(opts.catalogSlug ?? "");
+  return LIVE_RUN_SLUGS.has(opts.engineCode) || LIVE_RUN_SLUGS.has(opts.slug) || LIVE_CATEGORIES.has(opts.categorySlug ?? "");
 }

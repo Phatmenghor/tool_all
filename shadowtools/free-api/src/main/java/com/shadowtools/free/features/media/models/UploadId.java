@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class UploadId implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private long boxId;
     private long id;
 }

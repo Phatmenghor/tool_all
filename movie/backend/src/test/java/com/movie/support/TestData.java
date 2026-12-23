@@ -9,7 +9,6 @@ import com.movie.features.masterdata.dto.response.MovieResponse;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 /** Sample response objects. */

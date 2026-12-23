@@ -7,20 +7,23 @@ import { ReactReduxContext } from "react-redux";
 import { AppBadge, AppButton, AppLink } from "@/components/custom";
 import { AppSheet, AppSheetContent, AppSheetTitle, AppSheetTrigger } from "@/components/custom/app-sheet";
 import { PublicProfile } from "@/components/profile/public-profile";
+import { CategoryMenu } from "@/components/site/category-menu";
+import { CategoryTreeNav } from "@/features/categories/components/category-tree-nav";
+import { useCategoryTree } from "@/features/categories/hooks/use-category-tree";
 import { SearchBox } from "@/components/site/search-box";
 import { LocaleSwitcher } from "@/components/site/locale-switcher";
 import { ThemeToggle } from "@/components/site/theme-toggle";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import type { RootState } from "@/redux/store";
-import type { ToolSummary } from "@/features/catalogs";
+import type { ToolSummary } from "@/features/categories";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { Locale } from "@/i18n";
 import { SITE_NAME } from "@/lib/site";
 
 export interface HeaderLabels {
   tools: string;
-  catalogs: string;
+  categories: string;
   history: string;
   favorites?: string;
   signIn: string;
@@ -35,6 +38,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   const { t } = useOptionalI18n();
   const { isAuthenticated } = useAuthState();
   const [open, setOpen] = useState(false);
+  const { tree } = useCategoryTree(open);
   const reduxCtx = useContext(ReactReduxContext);
   const store = reduxCtx?.store;
   const favCount = useSyncExternalStore(
@@ -46,7 +50,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   const favLabel = labels.favorites || t("nav.favorites");
   const nav = [
     { href: ROUTES.PUBLIC.TOOLS, label: labels.tools, badge: 0, isFav: false },
-    { href: ROUTES.PUBLIC.CATALOGS, label: labels.catalogs, badge: 0, isFav: false },
+    { href: ROUTES.PUBLIC.CATEGORIES, label: labels.categories, badge: 0, isFav: false },
     { href: ROUTES.PUBLIC.FAVORITES, label: favLabel, badge: isAuthenticated ? favCount : 0, isFav: true },
   ];
 
@@ -59,7 +63,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
               <Menu className="h-5 w-5" />
             </AppButton>
           </AppSheetTrigger>
-          <AppSheetContent side="left" className="w-72">
+          <AppSheetContent side="left" className="w-72 overflow-y-auto">
             <AppSheetTitle className="sr-only">{t("nav.menu")}</AppSheetTitle>
             <div className="mt-8">
               <SearchBox placeholder={labels.search} />
@@ -84,6 +88,9 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                 </AppLink>
               ))}
             </nav>
+            {tree.length > 0 && (
+              <CategoryTreeNav tree={tree} onNavigate={() => setOpen(false)} className="mt-4 border-t border-border/60 pt-4" />
+            )}
           </AppSheetContent>
         </AppSheet>
 
@@ -95,21 +102,25 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
         </AppLink>
 
         <nav className="ml-3 hidden items-center gap-1 md:flex" aria-label={t("nav.mainNav")}>
-          {nav.map((n) => (
-            <AppLink
-              key={n.href}
-              href={n.href}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground"
-            >
-              {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}
-              <span>{n.label}</span>
-              {n.badge > 0 && (
-                <AppBadge soft className="px-1.5 text-[11px] font-semibold tabular-nums leading-none">
-                  {n.badge}
-                </AppBadge>
-              )}
-            </AppLink>
-          ))}
+          {nav.map((n) =>
+            n.href === ROUTES.PUBLIC.CATEGORIES ? (
+              <CategoryMenu key={n.href} label={n.label} />
+            ) : (
+              <AppLink
+                key={n.href}
+                href={n.href}
+                className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground"
+              >
+                {n.isFav && <Heart className="h-3.5 w-3.5 text-rose-500" aria-hidden="true" />}
+                <span>{n.label}</span>
+                {n.badge > 0 && (
+                  <AppBadge soft className="px-1.5 text-[11px] font-semibold tabular-nums leading-none">
+                    {n.badge}
+                  </AppBadge>
+                )}
+              </AppLink>
+            ),
+          )}
         </nav>
 
         <div className="ml-auto hidden w-full max-w-xs lg:block">

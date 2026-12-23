@@ -9,13 +9,13 @@ import type { TableColumn } from "@/components/shared/common/data-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { getStatusColor } from "@/utils/styles/enum-style";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { ToolSummary } from "@/features/catalogs";
+import type { ToolSummary } from "@/features/categories";
 
 /** Translator passed in by the screen (column factories are not components). */
 type T = (key: string) => string;
 
 /** Small pill showing where a tool runs (browser, server or custom). */
-export function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
+function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
   const { t } = useOptionalI18n();
   const key = (strategy ?? "CLIENT_SIDE").toUpperCase();
   if (key === "CLIENT_SIDE") {
@@ -75,7 +75,11 @@ export const toolsTableColumns = (h: {
       </div>
     ),
   },
-  { key: "catalog", label: h.t("admin.common.catalog"), render: (t) => <span className="text-sm">{t.catalogName}</span> },
+  {
+    key: "category",
+    label: h.t("admin.common.category"),
+    render: (t) => <span className="text-sm">{[t.categoryName, t.subcategoryName, t.groupName].filter(Boolean).join(" / ")}</span>,
+  },
   { key: "strategy", label: h.t("admin.tools.runtime"), render: (t) => <ToolRuntimePill strategy={t.strategy} /> },
   {
     key: "status",

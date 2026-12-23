@@ -6,7 +6,7 @@ import { AppButton, AppColorInput, AppInput, AppSelect, AppSwitch, AppSlider } f
 import { useId } from "react";
 import { isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { cn } from "@/lib/utils";
 
 export type FieldVariant = "auto" | "chips" | "select" | "number";

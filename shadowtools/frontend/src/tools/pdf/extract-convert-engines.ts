@@ -1,12 +1,11 @@
 import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
 import { UnicodeInk, loadFontsFor, measureUnicode, needsUnicode, wrapMeasured } from "./unicode-text";
-import { extractTablesFromPdf, tableToCsv, tablesToJson, type ExtractedPdfTable } from "@/tools/engines/extract-pdf-tables";
+import { tablesToJson } from "@/tools/engines/extract-pdf-tables";
 import {
   orientationFor,
   paperSize,
   embedRasterImage,
   extractPdfPagesText,
-  inspectPdfSummary,
   parsePageSelection,
   pdfBlob,
   renderPdfPagesToImages,
@@ -15,95 +14,6 @@ import {
   type RenderedPageImage,
 } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
-
-export async function viewPdfMetadataReport(file: File, password?: string) {
-  const summary = await inspectPdfSummary(file, password);
-  return {
-    filename: `${stemOf(file.name)}_metadata.json`,
-    json: {
-      fileName: file.name,
-      fileSizeBytes: file.size,
-      pages: summary.pageCount,
-      dimensions: summary.dimensionsLabel,
-      encrypted: summary.isEncrypted,
-      formFieldCount: summary.formFields.length,
-      ...summary.metadata,
-    },
-  };
-}
-
-export async function extractPdfTextResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
-  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
-  const fullText = res.pages.map((p) => `--- Page ${p.page} ---\n${p.text}`).join("\n\n");
-  return {
-    filename: `${stemOf(file.name)}.txt`,
-    pageCount: res.pageCount,
-    pages: res.pages,
-    text: fullText,
-  };
-}
-
-export async function pdfToMarkdownResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
-  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
-  const sections = res.pages.map((p) => {
-    const headingSet = new Set(p.headings);
-    const body = p.lines.map((line) => (headingSet.has(line) ? `## ${line}` : line)).join("\n\n");
-    return `<!-- Page ${p.page} -->\n\n${body}`;
-  });
-  return {
-    filename: `${stemOf(file.name)}.md`,
-    pageCount: res.pageCount,
-    markdown: sections.join("\n\n---\n\n"),
-  };
-}
-
-export async function pdfToJsonResult(file: File, options: { pages?: string; password?: string }, onProgress?: (pct: number) => void) {
-  const meta = await inspectPdfSummary(file, options.password);
-  const res = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true }, onProgress);
-  const payload = {
-    fileName: file.name,
-    pageCount: res.pageCount,
-    dimensions: meta.dimensionsLabel,
-    metadata: meta.metadata,
-    pages: res.pages.map((p) => ({ page: p.page, headings: p.headings, lines: p.lines, text: p.text })),
-  };
-  return {
-    filename: `${stemOf(file.name)}.json`,
-    pageCount: res.pageCount,
-    json: payload,
-  };
-}
-
-export async function pdfToCsvTablesResult(
-  file: File,
-  options: { pages?: string; password?: string },
-  onProgress?: (pct: number) => void,
-): Promise<{ filename: string; tables: ExtractedPdfTable[]; csvText: string }> {
-  const extracted = await extractTablesFromPdf(
-    file,
-    { pages: options.pages ?? "", detectionMode: "auto", trimMode: "clean", exportFormat: "both" },
-    options.password,
-    onProgress,
-  );
-  let tables = extracted.tables;
-  if (tables.length === 0) {
-    const txt = await extractPdfPagesText(file, { pages: options.pages, password: options.password, ignoreWhitespace: true });
-    tables = txt.pages
-      .filter((p) => p.lines.length > 0)
-      .map((p, idx) => ({
-        id: `p${p.page}-t${idx + 1}`,
-        page: p.page,
-        table: 1,
-        rows: p.lines.map((line) => line.split(/\s{2,}|\t/).map((c) => c.trim())),
-      }));
-  }
-  const csvText = tables.map((tbl) => tableToCsv(tbl.rows)).join("\n\n");
-  return {
-    filename: `${stemOf(file.name)}.csv`,
-    tables,
-    csvText,
-  };
-}
 
 export async function pdfToImagesResult(
   file: File,

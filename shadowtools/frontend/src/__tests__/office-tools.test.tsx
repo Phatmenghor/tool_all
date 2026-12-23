@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
-import { CatalogIcon } from "@/components/site/catalog-icon";
+import { CategoryIcon } from "@/components/site/category-icon";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -59,8 +59,8 @@ describe("Document & Office Tools icons", () => {
     expect(toolVisual("create-zip-archive").Icon).toBeTruthy();
   });
 
-  it("shows the Document & Office catalog with its own icon", () => {
-    const { container } = render(<CatalogIcon name="Briefcase" />);
+  it("shows the Document & Office category with its own icon", () => {
+    const { container } = render(<CategoryIcon name="Briefcase" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-briefcase");
   });
 });

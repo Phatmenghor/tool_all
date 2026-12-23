@@ -40,7 +40,7 @@ public class VideoResponseAssembler {
     }
 
     public ProviderResponse provider(Map<String, Object> row) {
-        var out = new LinkedHashMap<String, Object>(row);
+        var out = new LinkedHashMap<>(row);
         String code = (String) row.get("provider_code");
 
         // The raw JSON configuration is never exposed: only its key count and origins.

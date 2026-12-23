@@ -2,7 +2,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export interface AppNativeSelectOption {
+interface AppNativeSelectOption {
   value: string | number;
   label?: string;
 }

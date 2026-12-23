@@ -20,12 +20,12 @@ import java.util.UUID;
 public interface ToolUsageLogRepository
         extends JpaRepository<ToolUsageLog, UUID>, JpaSpecificationExecutor<ToolUsageLog> {
 
-    @EntityGraph(attributePaths = {"tool", "tool.catalog", "user"})
+    @EntityGraph(attributePaths = {"tool", "tool.category", "user"})
     Optional<ToolUsageLog> findByIdAndIsDeletedFalse(UUID id);
 
-    /** Pages of records with the tool, its catalog and the user loaded in the same query. */
+    /** Pages of records with the tool, its category and the user loaded in the same query. */
     @Override
-    @EntityGraph(attributePaths = {"tool", "tool.catalog", "user"})
+    @EntityGraph(attributePaths = {"tool", "tool.category", "user"})
     Page<ToolUsageLog> findAll(Specification<ToolUsageLog> spec, Pageable pageable);
 
     boolean existsByOpenId(String openId);
@@ -60,10 +60,10 @@ public interface ToolUsageLogRepository
             @Param("to") LocalDateTime to,
             @Param("withTest") boolean withTest);
 
-    /** Rows of [slug, name, catalog slug, views] for the busiest tools in [from, to). */
+    /** Rows of [slug, name, category slug, views] for the busiest tools in [from, to). */
     @Query(
             "select t.slug, t.name, c.slug, count(l) from ToolUsageLog l join l.tool t join"
-                    + " t.catalog c where l.isDeleted = false and (:withTest = true or l.testRecord"
+                    + " t.category c where l.isDeleted = false and (:withTest = true or l.testRecord"
                     + " = false) and l.occurredAt >= :from and l.occurredAt < :to group by t.slug,"
                     + " t.name, c.slug order by count(l) desc, t.slug asc")
     List<Object[]> topTools(
@@ -75,7 +75,7 @@ public interface ToolUsageLogRepository
     /** Same as {@link #topTools} but only tools people can actually open (public lists). */
     @Query(
             "select t.slug, t.name, c.slug, count(l) from ToolUsageLog l join l.tool t join"
-                    + " t.catalog c where l.isDeleted = false and l.testRecord = false and"
+                    + " t.category c where l.isDeleted = false and l.testRecord = false and"
                     + " l.occurredAt >= :from and l.occurredAt < :to and t.isDeleted = false and"
                     + " t.active = true and t.enabled = true and t.published = true and t.archived"
                     + " = false and t.status in :usable and c.status <> :disabled group by t.slug,"
@@ -84,16 +84,16 @@ public interface ToolUsageLogRepository
             @Param("from") LocalDateTime from,
             @Param("to") LocalDateTime to,
             @Param("usable") List<com.shadowtools.enums.ToolStatus> usable,
-            @Param("disabled") com.shadowtools.enums.CatalogStatus disabled,
+            @Param("disabled") com.shadowtools.enums.CategoryStatus disabled,
             Pageable pageable);
 
-    /** Rows of [catalog slug, views] in [from, to). */
+    /** Rows of [category slug, views] in [from, to). */
     @Query(
-            "select c.slug, count(l) from ToolUsageLog l join l.tool t join t.catalog c where"
+            "select c.slug, count(l) from ToolUsageLog l join l.tool t join t.category c where"
                     + " l.isDeleted = false and (:withTest = true or l.testRecord = false) and"
                     + " l.occurredAt >= :from and l.occurredAt < :to group by c.slug order by"
                     + " count(l) desc")
-    List<Object[]> catalogViews(
+    List<Object[]> categoryViews(
             @Param("from") LocalDateTime from,
             @Param("to") LocalDateTime to,
             @Param("withTest") boolean withTest);
@@ -110,10 +110,10 @@ public interface ToolUsageLogRepository
     List<Object[]> dailyViews(
             @Param("since") LocalDateTime since, @Param("withTest") boolean withTest);
 
-    @EntityGraph(attributePaths = {"tool", "tool.catalog", "user"})
+    @EntityGraph(attributePaths = {"tool", "tool.category", "user"})
     List<ToolUsageLog> findTop10ByIsDeletedFalseOrderByOccurredAtDesc();
 
-    @EntityGraph(attributePaths = {"tool", "tool.catalog", "user"})
+    @EntityGraph(attributePaths = {"tool", "tool.category", "user"})
     List<ToolUsageLog> findTop10ByIsDeletedFalseAndTestRecordFalseOrderByOccurredAtDesc();
 
     /** Brings one tool's use counter back in line with its real, non-test rows. */

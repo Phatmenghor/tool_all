@@ -6,7 +6,7 @@ type PdfDoc = Awaited<ReturnType<typeof loadPdfJsDocument>>;
 const DOCS = new WeakMap<Blob, Map<string, Promise<PdfDoc>>>();
 
 /** The shared pdf.js document of a file (opened once per file and password). */
-export function openPdf(file: Blob, password?: string): Promise<PdfDoc> {
+function openPdf(file: Blob, password?: string): Promise<PdfDoc> {
   let byPw = DOCS.get(file);
   if (!byPw) {
     byPw = new Map();

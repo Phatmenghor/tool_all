@@ -422,7 +422,7 @@ export function safeEval(expr: string, angle: "deg" | "rad" = "deg"): Val {
 }
 
 /** Python `f"{v:.12g}"`. */
-export function formatG(v: number, sig = 12): string {
+function formatG(v: number, sig = 12): string {
   const [mant, expS] = v.toExponential(sig - 1).split("e");
   const exp = Number(expS);
   if (exp < -4 || exp >= sig) {

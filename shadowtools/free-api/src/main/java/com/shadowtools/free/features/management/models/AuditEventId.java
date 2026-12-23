@@ -10,6 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AuditEventId implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String actor;
     private long happenedAt;
     private String event;

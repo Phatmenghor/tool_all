@@ -617,7 +617,7 @@ function pyStripChars(s: string, chars: string): string {
 
 // ------------------------------------------------------------------------------------------------- curl -> fetch
 /** `shlex.split(s, posix=True)`. */
-export function shlexSplit(s: string): string[] {
+function shlexSplit(s: string): string[] {
   const out: string[] = [];
   let cur = "";
   let has = false;

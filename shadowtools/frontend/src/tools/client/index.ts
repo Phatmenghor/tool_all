@@ -1,11 +1,11 @@
-/* Turns a catalog's table of report engines into ClientTools for the shared ClientToolWorkspace.
- * Each catalog's engines are code-split: a calculator page downloads only the calculator bundle. */
+/* Turns a category's table of report engines into ClientTools for the shared ClientToolWorkspace.
+ * Each category's engines are code-split: a calculator page downloads only the calculator bundle. */
 import type { ClientTool } from "@/tools/types";
 import { toOutput, type ReportEngine } from "./shared/report";
-import { CLIENT_CATALOG_SLUGS, type ClientCatalog } from "./slugs";
+import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "./slugs";
 import { runtimeT } from "@/i18n/runtime";
 
-const CATALOG_ENGINES: Record<ClientCatalog, () => Promise<Record<string, ReportEngine>>> = {
+const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, ReportEngine>>> = {
   "calculator-tools": () => import("./calculator").then((m) => m.CALCULATOR_ENGINES),
   "unit-conversion-tools": () => import("./units").then((m) => m.UNIT_ENGINES),
   "date-time-tools": () => import("./datetime").then((m) => m.DATETIME_ENGINES),
@@ -21,6 +21,8 @@ const CATALOG_ENGINES: Record<ClientCatalog, () => Promise<Record<string, Report
   "audio-tools": () => import("./audio").then((m) => m.AUDIO_ENGINES),
   "document-office-tools": () => import("./office").then((m) => m.OFFICE_ENGINES),
   "json-tools": () => import("./json").then((m) => m.JSON_ENGINES),
+  "xml-tools": () => import("./xml").then((m) => m.XML_ENGINES),
+  "nginx-tools": () => import("./nginx").then((m) => m.NGINX_ENGINES),
 };
 
 /** A form-driven tool: options in, JSON report out (rendered by the same KeyValueReport as server results). */
@@ -36,17 +38,17 @@ export function buildReportTool(slug: string, engine: ReportEngine): ClientTool 
   };
 }
 
-/** Every engine of one catalog (used by the tool page and the golden-parity tests). */
-export const loadCatalogEngines = (catalog: ClientCatalog) => CATALOG_ENGINES[catalog]();
+/** Every engine of one category (used by the tool page and the golden-parity tests). */
+export const loadCategoryEngines = (category: ClientCategory) => CATEGORY_ENGINES[category]();
 
-export async function loadCatalogTool(catalog: ClientCatalog, slug: string): Promise<ClientTool> {
-  const engines = await CATALOG_ENGINES[catalog]();
+export async function loadCategoryTool(category: ClientCategory, slug: string): Promise<ClientTool> {
+  const engines = await CATEGORY_ENGINES[category]();
   const engine = engines[slug];
   if (!engine) throw new Error(runtimeT("engineErrors.client.noClientEngineFor", { slug }));
   return buildReportTool(slug, engine);
 }
 
-/** slug -> catalog, for every catalog-level CLIENT_SIDE tool. */
-export const CLIENT_CATALOG_OF: Record<string, ClientCatalog> = Object.fromEntries(
-  (Object.entries(CLIENT_CATALOG_SLUGS) as [ClientCatalog, readonly string[]][]).flatMap(([cat, slugs]) => slugs.map((s) => [s, cat])),
+/** slug -> category, for every category-level CLIENT_SIDE tool. */
+export const CLIENT_CATEGORY_OF: Record<string, ClientCategory> = Object.fromEntries(
+  (Object.entries(CLIENT_CATEGORY_SLUGS) as [ClientCategory, readonly string[]][]).flatMap(([cat, slugs]) => slugs.map((s) => [s, cat])),
 );

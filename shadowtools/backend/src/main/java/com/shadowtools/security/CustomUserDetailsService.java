@@ -1,7 +1,7 @@
 package com.shadowtools.security;
 
 import com.shadowtools.features.auth.repository.UserRepository;
-import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.features.auth.component.RoleRegistry;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -16,14 +16,14 @@ import java.util.UUID;
 public class CustomUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
-    private final RoleCatalog roleCatalog;
+    private final RoleRegistry roleRegistry;
 
     @Override
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         return userRepository
                 .findByEmailIgnoreCaseAndIsDeletedFalse(email)
-                .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
+                .map(u -> new CustomUserDetails(u, roleRegistry.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
     }
 
@@ -32,7 +32,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     public CustomUserDetails loadUserById(UUID id) throws UsernameNotFoundException {
         return userRepository
                 .findByIdAndIsDeletedFalse(id)
-                .map(u -> new CustomUserDetails(u, roleCatalog.authoritiesOf(u.getRole())))
+                .map(u -> new CustomUserDetails(u, roleRegistry.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + id));
     }
 }

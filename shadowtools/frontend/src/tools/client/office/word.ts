@@ -299,7 +299,7 @@ function writeHtmlDoc(blocks: Block[], title: string, fullPage: boolean, images:
 }
 
 function mdText(s: string): string {
-  return s.replace(/([\\`*_\[\]<>|~])/g, "\\$1");
+  return s.replace(/([\\`*_[\]<>|~])/g, "\\$1");
 }
 
 function mdRuns(runs: Run[], cell = false): string {
@@ -665,7 +665,7 @@ function readHtmlBlocks(markup: string, budget: Budget): Block[] {
   return blocks;
 }
 
-export async function extractMedia(data: Uint8Array, kind: string, folder: string, label: string) {
+async function extractMedia(data: Uint8Array, kind: string, folder: string, label: string) {
   const zip = await openOfficeZip(data, kind);
   const keys = Object.keys(zip.files)
     .filter((n) => n.startsWith(folder) && !zip.files[n].dir)

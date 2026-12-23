@@ -11,19 +11,19 @@ import { useAppSelector } from "@/redux/store";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";
 
-/** Favorite tools list with search and catalog filter. */
+/** Favorite tools list with search and category filter. */
 export function FavoritesView({ mode = "public" }: { mode?: "public" | "account" }) {
   const { t } = useOptionalI18n();
   const { isAuthenticated } = useAuthState();
   const { favorites, favoritesLoaded } = useAppSelector(selectAccount);
   const [query, setQuery] = useState("");
-  const [catalogFilter, setCatalogFilter] = useState<string>("ALL");
+  const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
 
-  const catalogs = useMemo(() => {
+  const categories = useMemo(() => {
     const map = new Map<string, string>();
     for (const tool of favorites) {
-      if (tool.catalogSlug && tool.catalogName) {
-        map.set(tool.catalogSlug, tool.catalogName);
+      if (tool.categorySlug && tool.categoryName) {
+        map.set(tool.categorySlug, tool.categoryName);
       }
     }
     return Array.from(map.entries()).map(([slug, name]) => ({ slug, name }));
@@ -32,7 +32,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return favorites.filter((tool) => {
-      if (catalogFilter !== "ALL" && tool.catalogSlug !== catalogFilter) return false;
+      if (categoryFilter !== "ALL" && tool.categorySlug !== categoryFilter) return false;
       if (!q) return true;
       return (
         tool.name.toLowerCase().includes(q) ||
@@ -40,7 +40,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
         (tool.shortDescription ?? "").toLowerCase().includes(q)
       );
     });
-  }, [favorites, query, catalogFilter]);
+  }, [favorites, query, categoryFilter]);
 
   if (mode === "public" && !isAuthenticated) {
     return (
@@ -121,22 +121,22 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               />
             </div>
 
-            {catalogs.length > 1 && (
+            {categories.length > 1 && (
               <div className="flex flex-wrap items-center gap-1.5">
                 <AppToggleButton
-                  active={catalogFilter === "ALL"}
-                  onClick={() => setCatalogFilter("ALL")}
+                  active={categoryFilter === "ALL"}
+                  onClick={() => setCategoryFilter("ALL")}
                   className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
                   activeClassName="bg-primary text-primary-foreground"
                   inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
-                  {t("favorites.allCatalogs")}
+                  {t("favorites.allCategories")}
                 </AppToggleButton>
-                {catalogs.map((c) => (
+                {categories.map((c) => (
                   <AppToggleButton
                     key={c.slug}
-                    active={catalogFilter === c.slug}
-                    onClick={() => setCatalogFilter(c.slug)}
+                    active={categoryFilter === c.slug}
+                    onClick={() => setCategoryFilter(c.slug)}
                     className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
                     activeClassName="bg-primary text-primary-foreground"
                     inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -158,7 +158,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
                   size="sm"
                   onClick={() => {
                     setQuery("");
-                    setCatalogFilter("ALL");
+                    setCategoryFilter("ALL");
                   }}
                 >
                   {t("common.clearFilters")}
@@ -168,7 +168,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           ) : (
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} showCatalog />
+                <ToolCard key={tool.id} tool={tool} showCategory />
               ))}
             </div>
           )}

@@ -1,6 +1,6 @@
 package com.shadowtools.features.auth.mapper;
 
-import com.shadowtools.features.auth.component.RoleCatalog;
+import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.features.auth.dto.request.ProfileUpdateRequest;
 import com.shadowtools.features.auth.dto.request.RegisterRequest;
 import com.shadowtools.features.auth.dto.request.UserCreateRequest;
@@ -24,7 +24,7 @@ import org.springframework.data.domain.Page;
 /** Maps account entities and request DTOs using MapStruct. */
 @Mapper(
         componentModel = "spring",
-        uses = {PaginationMapper.class, RoleCatalog.class, MediaUrls.class},
+        uses = {PaginationMapper.class, RoleRegistry.class, MediaUrls.class},
         unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UserMapper {
 

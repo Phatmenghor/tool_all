@@ -1,9 +1,9 @@
 /* The 20 Cooking & Recipe Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/cooking-recipe-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/cooking-recipe-tools.json); this file only classifies slugs. */
 
 export type CookGroup = "recipe" | "baking" | "kitchen";
 
-export const COOK_GROUPS: Record<CookGroup, readonly string[]> = {
+const COOK_GROUPS: Record<CookGroup, readonly string[]> = {
   recipe: [
     "recipe-serving-scaler",
     "ingredient-substitution-finder",
@@ -36,13 +36,6 @@ const GROUP_BY_SLUG = new Map<string, CookGroup>(
   (Object.entries(COOK_GROUPS) as [CookGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const COOK_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function cookGroupOf(slug: string): CookGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "recipe-serving-scaler" -> "recipeServingScaler": the key stem used for per-tool extra guide copy (guide.cook.x.<stem>). */
-export function cookExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

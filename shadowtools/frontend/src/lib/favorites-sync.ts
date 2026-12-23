@@ -2,8 +2,8 @@
 import type { UnknownAction } from "@reduxjs/toolkit";
 import { optimisticAddFavorite, optimisticRemoveFavorite, reconcileFavorite } from "@/features/auth/account/store/slice/account-slice";
 import { getErrorMessage } from "@/lib/errors";
-import type { ToolSummary } from "@/features/catalogs";
-import { addFavorite, removeFavorite } from "@/features/catalogs/services/favorites.service";
+import type { ToolSummary } from "@/features/categories";
+import { addFavorite, removeFavorite } from "@/features/categories/services/favorites.service";
 
 export const FAVORITE_DEBOUNCE_MS = 400;
 

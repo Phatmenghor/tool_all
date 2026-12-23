@@ -1,7 +1,7 @@
 /* Calculators, unit converters, date/time, colour and QR/barcode tools: form on the left, big readable result cards on the right. */
 import { OptionsForm } from "@/components/tools/options-form";
 import type { LayoutProps, ToolScreen } from "../lib/types";
-import { registerCatalogScreen, registerToolScreen } from "../registry";
+import { registerCategoryScreen, registerToolScreen } from "../registry";
 import { ColorTextInput } from "./calc-units-color-qr/color";
 import { FamilyInput } from "./calc-units-color-qr/family-input";
 import { LogoPicker, QrPreviewOutput, ScanResultsOutput } from "./calc-units-color-qr/qr";
@@ -20,11 +20,11 @@ const formScreen: ToolScreen = {
   panels: { input: defaultInput, output: reportOutput },
 };
 
-registerCatalogScreen("calculator-tools", formScreen);
-registerCatalogScreen("date-time-tools", formScreen);
-registerCatalogScreen("unit-conversion-tools", { ...formScreen, basicOptions: ["digits", "all_units"] });
-registerCatalogScreen("color-tools", formScreen);
-registerCatalogScreen("qr-barcode-tools", {
+registerCategoryScreen("calculator-tools", formScreen);
+registerCategoryScreen("date-time-tools", formScreen);
+registerCategoryScreen("unit-conversion-tools", { ...formScreen, basicOptions: ["digits", "all_units"] });
+registerCategoryScreen("color-tools", formScreen);
+registerCategoryScreen("qr-barcode-tools", {
   layout: "form-result",
   live: true,
   formFields: "all",

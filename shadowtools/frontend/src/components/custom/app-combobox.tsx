@@ -41,7 +41,7 @@ export interface AppComboboxProps {
   /** Server-side search: called (debounced) with the typed text; the parent loads new options from the API. */
   onSearchChange?: (query: string) => void;
   loading?: boolean;
-  /** Shows a "clear" option that sets the value to "" (e.g. "All catalogs"). */
+  /** Shows a "clear" option that sets the value to "" (e.g. "All categories"). */
   clearLabel?: string;
   leadingIcon?: ReactNode;
   "aria-label"?: string;

@@ -1,4 +1,4 @@
-/* Icons and colour families for catalogs 15-31. One default icon and one hue per group; a tool's icon comes from the first matching keyword in its slug. */
+/* Icons and colour families for categories 15-31. One default icon and one hue per group; a tool's icon comes from the first matching keyword in its slug. */
 import {
   Accessibility,
   Activity,

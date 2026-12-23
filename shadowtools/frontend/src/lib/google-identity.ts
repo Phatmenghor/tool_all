@@ -6,7 +6,7 @@ export interface GoogleCredentialResponse {
   select_by?: string;
 }
 
-export interface GoogleIdApi {
+interface GoogleIdApi {
   initialize: (config: {
     client_id: string;
     callback: (r: GoogleCredentialResponse) => void;

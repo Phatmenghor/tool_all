@@ -3,7 +3,7 @@ import { Edit, Trash } from "lucide-react";
 import { ActionButton } from "@/components/button/action-button";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import type { TableColumn } from "@/components/shared/common/data-table";
-import type { SiteSetting } from "@/features/catalogs/admin/store/thunks/admin-thunks";
+import type { SiteSetting } from "@/features/categories/admin/store/thunks/admin-thunks";
 
 /** Translator passed in by the screen (column factories are not components). */
 type T = (key: string) => string;

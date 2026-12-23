@@ -38,9 +38,9 @@ const outOfRange = () => runtimeT("engineErrors.shared.dateOutsideYearsWithZone"
 // ------------------------------------------------------------------------------------------------- naive helpers
 export const naiveOf = (d: Ymd, h = 0, mi = 0, s = 0, us = 0): Naive => ({ ord: toOrdinal(d), sec: h * 3600 + mi * 60 + s, us });
 export const ymdOf = (n: Naive): Ymd => fromOrdinal(n.ord);
-export const hmsOf = (n: Naive): [number, number, number] => [Math.floor(n.sec / 3600), Math.floor((n.sec % 3600) / 60), n.sec % 60];
-export const epochOfNaive = (n: Naive) => (n.ord - EPOCH_ORD) * 86400 + n.sec;
-export function naiveFromEpoch(epoch: number, us = 0): Naive {
+const hmsOf = (n: Naive): [number, number, number] => [Math.floor(n.sec / 3600), Math.floor((n.sec % 3600) / 60), n.sec % 60];
+const epochOfNaive = (n: Naive) => (n.ord - EPOCH_ORD) * 86400 + n.sec;
+function naiveFromEpoch(epoch: number, us = 0): Naive {
   const ord = Math.floor(epoch / 86400) + EPOCH_ORD;
   if (ord < 1 || ord > 3652059) throw err("INVALID_DATE", outOfRange());
   return { ord, sec: epoch - (ord - EPOCH_ORD) * 86400, us };
@@ -63,7 +63,7 @@ export const hm = (n: Naive) => {
   const [h, m] = hmsOf(n);
   return `${pad(h)}:${pad(m)}`;
 };
-export const hms = (n: Naive) => {
+const hms = (n: Naive) => {
   const [h, m, s] = hmsOf(n);
   return `${pad(h)}:${pad(m)}:${pad(s)}`;
 };
@@ -94,7 +94,7 @@ function formatter(name: string): Intl.DateTimeFormat {
 }
 
 /** UTC offset in seconds of `zone` at `epoch` (seconds since 1970). */
-export function offsetAt(zone: Zone, epoch: number): number {
+function offsetAt(zone: Zone, epoch: number): number {
   if (zone.fixed !== undefined) return zone.fixed;
   const key = `${zone.name}|${epoch}`;
   const hit = OFFSETS.get(key);
@@ -141,12 +141,6 @@ export function tzname(a: Aware): string {
   const sign = a.off >= 0 ? "+" : "-";
   const m = Math.floor(Math.abs(a.off) / 60);
   return `${sign}${pad(Math.floor(m / 60))}${m % 60 ? pad(m % 60) : ""}`;
-}
-
-/** `dst()` in seconds (0 for fixed offsets). */
-export function dstOf(a: Aware): number {
-  if (a.zone.fixed !== undefined) return 0;
-  return TZDATA.abbr[a.zone.name]?.[String(a.off)]?.[1] ?? 0;
 }
 
 // ------------------------------------------------------------------------------------------------- zones
@@ -234,14 +228,14 @@ function checkRange(epoch: number, off: number) {
 }
 
 /** The aware datetime for a moment, seen in `zone`. */
-export function atZone(epoch: number, us: number, zone: Zone): Aware {
+function atZone(epoch: number, us: number, zone: Zone): Aware {
   const off = offsetAt(zone, epoch);
   checkRange(epoch, off);
   return { epoch, us, off, zone };
 }
 export const toZone = (a: Aware, zone: Zone) => atZone(a.epoch, a.us, zone);
 /** Attach a fixed offset (Python `naive.replace(tzinfo=timezone(td))`). */
-export function withFixed(n: Naive, zone: Zone): Aware {
+function withFixed(n: Naive, zone: Zone): Aware {
   const off = zone.fixed ?? 0;
   const epoch = epochOfNaive(n) - off;
   checkRange(epoch, off);
@@ -273,10 +267,6 @@ export function localize(n: Naive, zone: Zone, ambiguous = "earlier"): [Aware, b
 
 /** `stamp()` of an aware datetime (its wall clock). */
 export const stamp = (a: Aware, seconds = false) => stampNaive(wall(a), seconds);
-/** `isoformat(timespec="seconds")`. */
-export const isoSeconds = (a: Aware) => `${isoDate(wall(a))}T${hms(wall(a))}${isoOffset(a.off)}`;
-/** `strftime("%Y-%m-%dT%H:%M:%SZ")` of a UTC datetime. */
-export const utcZ = (a: Aware) => `${isoDate(wall(a))}T${hms(wall(a))}Z`;
 /** Now, as an aware UTC datetime. */
 export const nowUtc = (): Aware => {
   const ms = Date.now();

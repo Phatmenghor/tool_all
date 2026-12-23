@@ -5,14 +5,13 @@
  * - Compact mode (per-item style): a swatch only, with a small reset when the item has its own style.
  * - showHex mode (the default style for many items): the swatch plus the smart colour text box. */
 import { Bold, RotateCcw, Type } from "lucide-react";
-import * as React from "react";
 import { AppColorInput } from "@/components/custom/app-color-input";
 import { Input } from "@/components/ui/input";
 import { parseColor } from "@/lib/color";
 import { cn } from "@/lib/utils";
 
 /** "" = use the default (size, colour or bold). */
-export interface FontStyleValue {
+interface FontStyleValue {
   size: number | "";
   color: string;
   bold?: boolean | "";

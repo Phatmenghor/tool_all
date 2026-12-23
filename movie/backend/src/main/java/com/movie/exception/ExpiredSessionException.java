@@ -6,6 +6,8 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.web.server.ResponseStatusException;
 
 public final class ExpiredSessionException extends ResponseStatusException {
+    private static final long serialVersionUID = 1L;
+
     private final HttpHeaders headers;
 
     public ExpiredSessionException(ResponseCookie expiredCookie) {

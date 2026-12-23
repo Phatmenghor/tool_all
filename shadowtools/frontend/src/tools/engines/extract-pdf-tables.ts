@@ -1,12 +1,10 @@
-import JSZip from "jszip";
 import { clampPercent } from "@/lib/progress";
 import { PdfPasswordRequiredError } from "@/tools/pdf/pdf-shared";
-import type { ClientTool } from "@/tools/types";
 import { runtimeT } from "@/i18n/runtime";
 
-export type TableDetectionMode = "auto" | "lattice" | "stream";
-export type TableTrimMode = "clean" | "raw";
-export type TableExportFormat = "both" | "csv" | "json";
+type TableDetectionMode = "auto" | "lattice" | "stream";
+type TableTrimMode = "clean" | "raw";
+type TableExportFormat = "both" | "csv" | "json";
 
 export interface ExtractTablesOptions {
   pages: string;
@@ -27,12 +25,6 @@ export interface ExtractedPdfTable {
   page: number;
   table: number;
   rows: string[][];
-}
-
-export interface InspectedTablePdf {
-  pageCount: number;
-  firstWidth: number;
-  firstHeight: number;
 }
 
 export interface ProcessedTablePdfItem {
@@ -89,7 +81,7 @@ function isPasswordError(err: unknown): boolean {
  * Parses human page-range notation ("1, 3-5, 8") into sorted unique 1-based page numbers.
  * Blank input returns all pages `1..totalPages`.
  */
-export function parsePageRange(spec: string, totalPages: number): number[] {
+function parsePageRange(spec: string, totalPages: number): number[] {
   const maxPage = Math.max(0, Math.floor(totalPages));
   if (maxPage === 0) return [];
   const raw = spec.trim();
@@ -134,24 +126,6 @@ async function openPdfJsDocument(file: File, password?: string) {
       throw new PdfPasswordRequiredError();
     }
     throw new Error(runtimeT("engineErrors.engines.couldNotReadThisFile"));
-  }
-}
-
-export async function inspectPdfForTables(file: File, password?: string): Promise<InspectedTablePdf> {
-  const { task, doc } = await openPdfJsDocument(file, password);
-  try {
-    const pageCount = doc.numPages;
-    let firstWidth = 595.28;
-    let firstHeight = 841.89;
-    if (pageCount > 0) {
-      const firstPage = await doc.getPage(1);
-      const vp = firstPage.getViewport({ scale: 1 });
-      firstWidth = vp.width;
-      firstHeight = vp.height;
-    }
-    return { pageCount, firstWidth, firstHeight };
-  } finally {
-    await task.destroy();
   }
 }
 
@@ -708,87 +682,6 @@ export async function extractTablesFromPdf(
   }
 }
 
-export function tableToCsv(rows: string[][]): string {
-  return rows
-    .map((r) =>
-      r
-        .map((cell) => {
-          const val = String(cell ?? "");
-          return /[",\r\n]/.test(val) ? `"${val.replace(/"/g, '""')}"` : val;
-        })
-        .join(","),
-    )
-    .join("\r\n");
-}
-
-/** Every table of one PDF in a single CSV: tables one after another, a blank line between them. */
-export function tablesToCombinedCsv(tables: Pick<ExtractedPdfTable, "rows">[]): string {
-  return tables
-    .map((t) => tableToCsv(t.rows))
-    .filter((csv) => csv.length > 0)
-    .join("\r\n\r\n");
-}
-
-export function tableToTsv(rows: string[][]): string {
-  return rows.map((r) => r.map((cell) => String(cell ?? "").replace(/[\t\r\n]+/g, " ")).join("\t")).join("\n");
-}
-
-export function tableToMarkdown(rows: string[][]): string {
-  if (rows.length === 0) return "";
-  const colCount = Math.max(...rows.map((r) => r.length));
-  const normalizeRow = (r: string[]) =>
-    Array.from({ length: colCount }, (_, c) =>
-      String(r[c] ?? "")
-        .replace(/\|/g, "\\|")
-        .replace(/\r?\n/g, " "),
-    );
-  const head = normalizeRow(rows[0]);
-  const sep = Array.from({ length: colCount }, () => "---");
-  const body = rows.slice(1).map(normalizeRow);
-  return [head, sep, ...body].map((r) => `| ${r.join(" | ")} |`).join("\n");
-}
-
-export function parseCsvToRows(csv: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < csv.length; i++) {
-    const ch = csv[i];
-    if (inQuotes) {
-      if (ch === '"') {
-        if (csv[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += ch;
-      }
-    } else if (ch === '"') {
-      inQuotes = true;
-    } else if (ch === ",") {
-      row.push(field);
-      field = "";
-    } else if (ch === "\r" || ch === "\n") {
-      if (ch === "\r" && csv[i + 1] === "\n") i++;
-      row.push(field);
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += ch;
-    }
-  }
-  if (field.length > 0 || row.length > 0) {
-    row.push(field);
-    rows.push(row);
-  }
-  return rows.filter((r) => r.some((c) => c.length > 0));
-}
-
 export function tablesToJson(tables: Pick<ExtractedPdfTable, "page" | "table" | "rows">[]): string {
   return JSON.stringify(
     {
@@ -798,96 +691,3 @@ export function tablesToJson(tables: Pick<ExtractedPdfTable, "page" | "table" | 
     2,
   );
 }
-
-/** Packages extracted tables from one or many PDFs into a ZIP archive with CSV and/or JSON files. */
-export async function buildExtractedTablesZip(
-  items: ProcessedTablePdfItem[],
-  format: TableExportFormat = "both",
-  onProgress?: (pct: number) => void,
-): Promise<Blob> {
-  const zip = new JSZip();
-  const multiFile = items.length > 1;
-  const usedNames = new Map<string, number>();
-
-  const uniquePrefix = (base: string) => {
-    const c = usedNames.get(base) ?? 0;
-    usedNames.set(base, c + 1);
-    return c === 0 ? base : `${base} (${c + 1})`;
-  };
-
-  for (const item of items) {
-    const prefix = uniquePrefix(item.baseName);
-    const folder = multiFile ? `${prefix}/` : "";
-    if (format === "both" || format === "json") {
-      zip.file(`${folder}${prefix}_tables.json`, tablesToJson(item.tables));
-    }
-    if (format === "both" || format === "csv") {
-      for (const tbl of item.tables) {
-        zip.file(`${folder}${prefix}_p${tbl.page}_table${tbl.table}.csv`, tableToCsv(tbl.rows));
-      }
-    }
-  }
-
-  onProgress?.(1);
-  const blob = await zip.generateAsync({ type: "blob" }, (meta) => {
-    onProgress?.(clampPercent(Math.round(meta.percent), 1, 99));
-  });
-  onProgress?.(100);
-  return blob;
-}
-
-export const extractPdfTablesTool: ClientTool = {
-  engineCode: "extract-pdf-tables",
-  hideTextInput: true,
-  fileAccept: ".pdf",
-  outputLabel: "Extracted Tables (JSON)",
-  async run({ options, files }) {
-    if (!files || files.length === 0) {
-      throw new Error(runtimeT("engineErrors.engines.selectAtLeastOnePdf"));
-    }
-    const resolved: ExtractTablesOptions = {
-      pages: String(options.pages ?? ""),
-      detectionMode: (["auto", "lattice", "stream"].includes(String(options.detectionMode))
-        ? options.detectionMode
-        : "auto") as TableDetectionMode,
-      trimMode: (options.trimMode === "raw" ? "raw" : "clean") as TableTrimMode,
-      exportFormat: (["both", "csv", "json"].includes(String(options.exportFormat)) ? options.exportFormat : "both") as TableExportFormat,
-    };
-
-    const results: ProcessedTablePdfItem[] = [];
-    for (let i = 0; i < files.length; i++) {
-      results.push({ id: String(i), ...(await extractTablesFromPdf(files[i], resolved)) });
-    }
-
-    if (results.length === 1) {
-      const jsonText = tablesToJson(results[0].tables);
-      return {
-        text: jsonText,
-        file: {
-          name: `${results[0].baseName}_tables.json`,
-          content: new Blob([jsonText], { type: "application/json;charset=utf-8" }),
-          mime: "application/json",
-        },
-        stats: [
-          { label: "Pages", value: String(results[0].pageCount) },
-          { label: "Tables found", value: String(results[0].tables.length) },
-        ],
-      };
-    }
-
-    const totalTables = results.reduce((s, r) => s + r.tables.length, 0);
-    const zipBlob = await buildExtractedTablesZip(results, resolved.exportFormat);
-    return {
-      text: JSON.stringify(
-        results.map((r) => ({ file: r.originalName, tablesFound: r.tables.length, tables: r.tables })),
-        null,
-        2,
-      ),
-      file: { name: "extracted-pdf-tables.zip", content: zipBlob, mime: "application/zip" },
-      stats: [
-        { label: "Files", value: String(results.length) },
-        { label: "Tables found", value: String(totalTables) },
-      ],
-    };
-  },
-};

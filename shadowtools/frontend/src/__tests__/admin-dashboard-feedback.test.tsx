@@ -98,7 +98,7 @@ describe("Admin dashboard", () => {
 
   it("has the chart cards, each with a table view, and the latest feedback", () => {
     render(<DashboardPage />);
-    for (const t of ["New users", "Feedback received", "Tool catalog", "Feedback review", "Ratings", "Latest feedback"]) {
+    for (const t of ["New users", "Feedback received", "Tool category", "Feedback review", "Ratings", "Latest feedback"]) {
       expect(screen.getByRole("heading", { name: t })).toBeInTheDocument();
     }
     expect(screen.getByText("Slow on big files")).toBeInTheDocument();

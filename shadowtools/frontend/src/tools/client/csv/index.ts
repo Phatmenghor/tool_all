@@ -1,7 +1,7 @@
 /* All 24 Data & CSV Tools (100% browser-side, port of data_clean / data_transform / data_analyze / data_convert). */
 import { sha256 } from "@noble/hashes/sha2.js";
 import JSZip from "jszip";
-import catalog from "../specs/data-csv-tools.json";
+import category from "../specs/data-csv-tools.json";
 import { addDays, iso } from "../shared/dates";
 import { commaNum, pyRound } from "../shared/py";
 import { PyRandom, Rng } from "../shared/py-random";
@@ -81,7 +81,7 @@ function mdCell(v: string): string {
     .replace(/\\/g, "\\\\")
     .replace(/\|/g, "\\|")
     .replace(/\r/g, "")
-    .replace(/[`*_\[\]<>~]/g, (m) => `\\${m}`)
+    .replace(/[`*_[\]<>~]/g, (m) => `\\${m}`)
     .replace(/\n/g, "<br>");
 }
 
@@ -199,7 +199,7 @@ const SUFFIX = ["Ltd", "Group", "Trading", "Holdings", "Partners", "Logistics", 
 const DEFAULT_COLUMNS =
   "id:sequence, firstName, lastName, email, phone, city, country, age:int(18-65), joined:date, active:bool, balance:decimal(0-5000)";
 
-export const CSV_ENGINES = xkitEngine(catalog, {
+export const CSV_ENGINES = xkitEngine(category, {
   "clean-csv-data": async (p, files) => {
     const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
     const t = loadTable(up[0], p);

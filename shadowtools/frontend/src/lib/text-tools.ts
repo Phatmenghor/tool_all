@@ -1,5 +1,5 @@
 /* The 30 Text Tools, grouped the way people think about text work. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/text-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/text-tools.json); this file only classifies slugs. */
 
 export type TextGroup = "clean" | "lines" | "extract" | "transform";
 

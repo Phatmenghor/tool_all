@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { describe, expect, it } from "vitest";
-import { loadCatalogEngines } from "@/tools/client";
+import { loadCategoryEngines } from "@/tools/client";
 import { ClientToolError } from "@/tools/client/shared/report";
 
 const SAMPLE = {
@@ -20,13 +20,13 @@ const SAMPLE = {
 };
 const S = JSON.stringify(SAMPLE);
 const LIST = JSON.stringify([
-  { id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, catalog: "book" },
-  { id: 2, name: "Dara", city: "Siem Reap", price: 7, catalog: "pen" },
-  { id: 3, name: "Sophea", city: "Phnom Penh", price: 30, catalog: "book" },
+  { id: 1, name: "Sok", city: "Phnom Penh", price: 12.5, category: "book" },
+  { id: 2, name: "Dara", city: "Siem Reap", price: 7, category: "pen" },
+  { id: 3, name: "Sophea", city: "Phnom Penh", price: 30, category: "book" },
 ]);
 
 async function raw(slug: string, options: Record<string, unknown>, files: File[] = []) {
-  const engines = await loadCatalogEngines("json-tools");
+  const engines = await loadCategoryEngines("json-tools");
   return engines[slug]({ text: String(options.input ?? ""), options, files });
 }
 async function run(slug: string, options: Record<string, unknown>) {
@@ -500,9 +500,9 @@ describe("advanced tools", () => {
   it("array tools", async () => {
     const page = await json("json-array-pagination", { input: LIST, page: 2, pageSize: 2, meta: true, indent: "2" });
     expect(JSON.stringify(page)).toContain("Sophea");
-    expect(await json("json-array-group-by", { input: LIST, key: "catalog", output: "counts", indent: "2" })).toEqual({ book: 2, pen: 1 });
+    expect(await json("json-array-group-by", { input: LIST, key: "category", output: "counts", indent: "2" })).toEqual({ book: 2, pen: 1 });
     expect(
-      (await json("json-array-filter", { input: LIST, condition: 'price > 10 && catalog == "book"', indent: "2" })).map(
+      (await json("json-array-filter", { input: LIST, condition: 'price > 10 && category == "book"', indent: "2" })).map(
         (x: { id: number }) => x.id,
       ),
     ).toEqual([1, 3]);
@@ -520,7 +520,7 @@ describe("advanced tools", () => {
 
 describe("bad input gives a clear message, never a crash", () => {
   it("every tool that reads JSON refuses broken input politely", async () => {
-    const engines = await loadCatalogEngines("json-tools");
+    const engines = await loadCategoryEngines("json-tools");
     const skip = new Set([
       "json-validator",
       "json-repair",

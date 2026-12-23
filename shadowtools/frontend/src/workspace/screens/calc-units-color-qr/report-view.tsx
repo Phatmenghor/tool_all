@@ -23,9 +23,6 @@ const RENDERERS: Record<string, Render> = {
   "color-contrast-matrix-checker": contrastReport,
 };
 
-/** True when a tool has a custom report view. */
-export const hasReportView = (slug: string) => slug in RENDERERS;
-
 function ReportBody({ props, data }: { props: LayoutProps; data: Rec }) {
   const { m, locale } = useMsg();
   const slug = props.detail.tool.slug;

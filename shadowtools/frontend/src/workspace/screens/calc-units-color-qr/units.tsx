@@ -5,7 +5,7 @@ import { ArrowLeftRight, Search } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { AppButton, AppInput, AppSelect, AppLabel as Label } from "@/components/custom";
 import { OptionsForm } from "@/components/tools/options-form";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import type { LayoutProps } from "../../lib/types";
 import { compact, type ReportCtx } from "./ctx";
 import { CopyButton, DataTable, HeroCard, Note, StatGrid, formatValue, type Rec } from "./kit";

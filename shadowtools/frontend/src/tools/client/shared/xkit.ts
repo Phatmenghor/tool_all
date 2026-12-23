@@ -4,12 +4,12 @@ import Decimal from "decimal.js";
 import { ClientToolError, FileOut, TextOut, type ReportData, type ReportEngine } from "./report";
 import { runtimeT } from "@/i18n/runtime";
 
-export const MAX_TEXT = 2_000;
-export const MAX_AREA = 200_000;
+const MAX_TEXT = 2_000;
+const MAX_AREA = 200_000;
 
 export const xErr = (code: string, message: string) => new ClientToolError(code, message);
 
-export interface XOptionSpec {
+interface XOptionSpec {
   name: string;
   label: string;
   type: "number" | "select" | "boolean" | "text" | "textarea";
@@ -85,24 +85,14 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
   return v;
 }
 
-export function parseXkitOptions(specs: readonly XOptionSpec[], raw: Record<string, unknown>): Record<string, unknown> {
+function parseXkitOptions(specs: readonly XOptionSpec[], raw: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const s of specs) out[s.name] = parseOne(s, raw[s.name]);
   return out;
 }
 
-export function linesOf(s: string, capLines = 5000, keepBlank = false): string[] {
-  const raw = String(s)
-    .split("\n")
-    .map((ln) => ln.replace(/\r$/, ""));
-  const out = keepBlank ? raw : raw.map((ln) => ln.trim()).filter(Boolean);
-  if (out.length > capLines)
-    throw xErr("TOO_MANY_LINES", runtimeT("engineErrors.shared.tooManyLinesAtMost", { US: capLines.toLocaleString("en-US") }));
-  return out;
-}
-
 export function xkitEngine(
-  catalogTools: readonly { slug: string; definition?: { options?: unknown[] } }[],
+  categoryTools: readonly { slug: string; definition?: { options?: unknown[] } }[],
   handlers: Record<
     string,
     (
@@ -112,7 +102,7 @@ export function xkitEngine(
     ) => ReportData | TextOut | FileOut | Promise<ReportData | TextOut | FileOut>
   >,
 ): Record<string, ReportEngine> {
-  const specsBySlug = Object.fromEntries(catalogTools.map((t) => [t.slug, (t.definition?.options ?? []) as XOptionSpec[]]));
+  const specsBySlug = Object.fromEntries(categoryTools.map((t) => [t.slug, (t.definition?.options ?? []) as XOptionSpec[]]));
   return Object.fromEntries(
     Object.entries(handlers)
       .filter(([slug]) => slug in specsBySlug)

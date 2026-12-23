@@ -9,10 +9,12 @@ import org.springframework.http.HttpStatus;
  */
 @Getter
 public class BusinessException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
 
     private final HttpStatus status;
     private final String errorCode;
-    private final Object details;
+    private final transient Object details;
 
     private BusinessException(String message, HttpStatus status, String errorCode, Object details) {
         super(message);

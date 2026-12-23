@@ -13,16 +13,8 @@ export const cpLen = (s: string) => {
 /** Code points as an array (Python indexing). */
 export const cps = (s: string) => Array.from(s);
 
-const CAT: Record<string, RegExp> = {};
-/** `unicodedata.catalog(ch)` test, e.g. cat(ch, "Mn") or cat(ch, "P") for any punctuation. */
-export function cat(ch: string, c: string): boolean {
-  const re = (CAT[c] ??= new RegExp(`^\\p{${c}}$`, "u"));
-  return re.test(ch);
-}
-
 /** Python `str.isspace()` / `str.split()` whitespace (Unicode White_Space plus \x1c-\x1f). */
-export const WS = "\\s\\x1c-\\x1f\\x85";
-export const isSpace = (ch: string) => new RegExp(`^[${WS}]$`, "u").test(ch);
+const WS = "\\s\\x1c-\\x1f\\x85";
 /** Python `s.split()` with no argument. */
 export const pySplit = (s: string) => s.split(new RegExp(`[${WS}]+`, "u")).filter(Boolean);
 /** Python `s.strip()` / `s.strip(chars)`. */
@@ -43,89 +35,10 @@ export function pyLstrip(s: string, chars: string): string {
   while (i < a.length && set.has(a[i])) i++;
   return a.slice(i).join("");
 }
-export function pyRstrip(s: string, chars: string): string {
-  const set = new Set(cps(chars));
-  const a = cps(s);
-  let j = a.length;
-  while (j > 0 && set.has(a[j - 1])) j--;
-  return a.slice(0, j).join("");
-}
 
 /** Python `str.casefold()` (full case folding for the common special cases). */
 export const casefold = (s: string) =>
   s.toLowerCase().replace(/ß/g, "ss").replace(/ς/g, "σ").replace(/ﬁ/g, "fi").replace(/ﬂ/g, "fl").replace(/ẞ/g, "ss");
-
-/** Python `str.isalpha()` per character / `str.isdigit()` per character. */
-export const isAlphaCh = (ch: string) => /^\p{L}$/u.test(ch);
-export const isDigitCh = (ch: string) => /^\p{Nd}$/u.test(ch) || /^[²³¹⁰-⁹₀-₉①-⑨⑴-⑼⒈-⒐⓪-⓿❶-❾➀-➈➊-➒]$/u.test(ch);
-
-// ------------------------------------------------------------------------------------------------- graphemes (text_common.graphemes)
-export function graphemes(s: string): string[] {
-  const out: string[] = [];
-  let joinNext = false;
-  for (const ch of s) {
-    const cp = ch.codePointAt(0)!;
-    const last = out[out.length - 1];
-    const attach =
-      out.length > 0 &&
-      (cat(ch, "Mn") ||
-        cat(ch, "Me") ||
-        cat(ch, "Mc") ||
-        ch === "‍" ||
-        ch === "︎" ||
-        ch === "️" ||
-        joinNext ||
-        (cp >= 0x1f3fb && cp <= 0x1f3ff) ||
-        (cp >= 0x1f1e6 && cp <= 0x1f1ff && cpLen(last) === 1 && last.codePointAt(0)! >= 0x1f1e6 && last.codePointAt(0)! <= 0x1f1ff));
-    if (attach) out[out.length - 1] += ch;
-    else out.push(ch);
-    joinNext = ch === "‍" || ch === "្";
-  }
-  return out;
-}
-
-// ------------------------------------------------------------------------------------------------- textwrap.wrap
-/** Python `textwrap.wrap(text, width, break_long_words=True, break_on_hyphens=False, drop_whitespace=True)`. */
-export function textwrap(text: string, width: number): string[] {
-  let s = "";
-  let col = 0;
-  for (const ch of text) {
-    if (ch === "\t") {
-      const n = 8 - (col % 8);
-      s += " ".repeat(n);
-      col += n;
-    } else {
-      s += ch;
-      col = ch === "\n" || ch === "\r" ? 0 : col + 1;
-    }
-  }
-  s = s.replace(/[\t\n\x0b\x0c\r]/g, " ");
-  const chunks = s.split(/([\t\n\x0b\x0c\r ]+)/).filter((c) => c);
-  chunks.reverse();
-  const lines: string[] = [];
-  const isWs = (c: string) => /^[\t\n\x0b\x0c\r ]*$/.test(c) || pyStrip(c) === "";
-  while (chunks.length) {
-    const cur: string[] = [];
-    let curLen = 0;
-    if (isWs(chunks[chunks.length - 1]) && lines.length) chunks.pop();
-    while (chunks.length) {
-      const l = cpLen(chunks[chunks.length - 1]);
-      if (curLen + l <= width) {
-        cur.push(chunks.pop()!);
-        curLen += l;
-      } else break;
-    }
-    if (chunks.length && cpLen(chunks[chunks.length - 1]) > width) {
-      const spaceLeft = width < 1 ? 1 : width - curLen;
-      const chunk = cps(chunks[chunks.length - 1]);
-      cur.push(chunk.slice(0, spaceLeft).join(""));
-      chunks[chunks.length - 1] = chunk.slice(spaceLeft).join("");
-    }
-    if (cur.length && isWs(cur[cur.length - 1])) cur.pop();
-    if (cur.length) lines.push(cur.join(""));
-  }
-  return lines;
-}
 
 // ------------------------------------------------------------------------------------------------- csv (excel dialect)
 /** `list(csv.reader(io.StringIO(text), delimiter=d))` (quotechar '"', doublequote, strict=False). */

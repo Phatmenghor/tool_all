@@ -54,9 +54,9 @@ export const toolUsageTableColumns = (h: {
     ),
   },
   {
-    key: "catalogSlug",
-    label: h.t("admin.usage.columns.catalog"),
-    render: (r) => <span className="text-sm text-muted-foreground">{r.catalogSlug ?? "-"}</span>,
+    key: "categorySlug",
+    label: h.t("admin.usage.columns.category"),
+    render: (r) => <span className="text-sm text-muted-foreground">{r.categorySlug ?? "-"}</span>,
   },
   {
     key: "userEmail",

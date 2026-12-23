@@ -76,7 +76,7 @@ export function toOutput(slug: string, r: EngineResult): ClientToolOutput {
 }
 
 /** Wrap a report the way the worker's `cc.report` / `fc.json_result` does. */
-export function report(slug: string, data: ReportData): ClientToolOutput {
+function report(slug: string, data: ReportData): ClientToolOutput {
   if (Object.values(data).some(hasNonFinite)) {
     throw new ClientToolError("NUMBER_TOO_LARGE", runtimeT("engineErrors.shared.theAnswerIsTooLarge"));
   }
@@ -109,12 +109,12 @@ export function choice<T extends string>(o: Options, name: string, choices: read
   return v as T;
 }
 
-/** Tools in these catalogs take no uploaded files. */
+/** Tools in these categories take no uploaded files. */
 export function noFiles(files?: File[]): void {
   if (files && files.length > 0) throw new ClientToolError("WRONG_FILE_COUNT", runtimeT("engineErrors.shared.thisToolDoesNotTake"));
 }
 
-/** Keeps only the curated slugs from an engine table so exported keys match CLIENT_CATALOG_SLUGS. */
+/** Keeps only the curated slugs from an engine table so exported keys match CLIENT_CATEGORY_SLUGS. */
 export function pickSlugs<T>(map: Record<string, T>, allow: readonly string[]): Record<string, T> {
   const keep = new Set(allow);
   return Object.fromEntries(Object.entries(map).filter(([k]) => keep.has(k)));

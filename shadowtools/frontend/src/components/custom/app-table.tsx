@@ -38,7 +38,7 @@ export const AppTableCell = React.forwardRef<HTMLTableCellElement, React.TdHTMLA
 ));
 AppTableCell.displayName = "AppTableCell";
 
-export interface AppTableColumn<T> {
+interface AppTableColumn<T> {
   key: string;
   /** Header content (text or a node such as a button). */
   header: React.ReactNode;

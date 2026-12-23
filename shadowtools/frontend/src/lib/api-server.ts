@@ -6,7 +6,7 @@ import { getLocale } from "@/i18n/server";
 
 const BASE = getBackendApiUrl();
 
-export interface ApiEnvelope<T> {
+interface ApiEnvelope<T> {
   success: boolean;
   message: string;
   data: T;

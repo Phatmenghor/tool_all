@@ -12,7 +12,7 @@ interface EntityFormModalProps {
   isOpen: boolean;
   onClose: () => void;
   isCreate: boolean;
-  /** Singular noun shown in titles (already translated), e.g. t("entities.catalog"). */
+  /** Singular noun shown in titles (already translated), e.g. t("entities.category"). */
   entityName: string;
   isSubmitting: boolean;
   isDirty: boolean;

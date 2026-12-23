@@ -12,13 +12,22 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class ToolFilterRequest extends BaseFilterRequest {
 
+    /** Slug of a category node: tools in its subtree, primary or linked. */
     @Size(max = 100)
     @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug")
-    private String catalogSlug;
+    private String categorySlug;
+
+    @Size(max = 100)
+    @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug")
+    private String subcategorySlug;
 
     @Size(max = 100)
     @Pattern(regexp = "^[a-z0-9-]*$", message = "Invalid slug")
     private String groupSlug;
+
+    private Boolean featured;
+
+    private Boolean popular;
 
     private ToolStatus status;
 

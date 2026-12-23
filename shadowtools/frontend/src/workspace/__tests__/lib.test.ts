@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDetail } from "@/features/categories";
 import { inferShape, languagesFor, SMALL_FORM } from "../lib/infer";
 import { changedFields, optionSummary, rememberable } from "../lib/options";
 import { decodeShare, encodeShare, SHARE_MAX_CHARS } from "../lib/share";
@@ -7,7 +7,7 @@ import { isSensitiveTool } from "../lib/sensitive";
 import { jsonErrorLine, lineDiff, toTable, tryParseJson } from "../lib/json-views";
 import { isLiveTool } from "../lib/run-policy";
 import { sendTargetsFor, stashHandoff, takeHandoff } from "../lib/send-to";
-import { getToolScreen, registerCatalogScreen, registerToolScreen, usesWorkspace, clearScreensForTests } from "../registry";
+import { getToolScreen, registerCategoryScreen, registerToolScreen, usesWorkspace, clearScreensForTests } from "../registry";
 
 const sel = (name: string, def: string, values = ["a", "b"]): OptionField => ({
   name,
@@ -16,15 +16,15 @@ const sel = (name: string, def: string, values = ["a", "b"]): OptionField => ({
   default: def,
   options: values.map((v) => ({ value: v, label: v })),
 });
-const detail = (slug: string, catalogSlug: string, options: OptionField[], files: ToolDetail["definition"]["files"] = null): ToolDetail =>
+const detail = (slug: string, categorySlug: string, options: OptionField[], files: ToolDetail["definition"]["files"] = null): ToolDetail =>
   ({
     tool: {
       id: "1",
       code: "c",
       name: slug,
       slug,
-      catalogSlug,
-      catalogName: catalogSlug,
+      categorySlug,
+      categoryName: categorySlug,
       status: "READY",
       usable: true,
       engineCode: slug,
@@ -117,11 +117,11 @@ describe("languagesFor", () => {
 });
 
 describe("run policy", () => {
-  it("is live for cheap catalogs, not for calculators or files", () => {
-    expect(isLiveTool({ slug: "x", engineCode: "x", catalogSlug: "json-tools", hasFiles: false })).toBe(true);
-    expect(isLiveTool({ slug: "x", engineCode: "x", catalogSlug: "calculator-tools", hasFiles: false })).toBe(false);
-    expect(isLiveTool({ slug: "x", engineCode: "x", catalogSlug: "json-tools", hasFiles: true })).toBe(false);
-    expect(isLiveTool({ slug: "x", engineCode: "x", catalogSlug: "image-tools", hasFiles: true, liveRun: true })).toBe(true);
+  it("is live for cheap categories, not for calculators or files", () => {
+    expect(isLiveTool({ slug: "x", engineCode: "x", categorySlug: "json-tools", hasFiles: false })).toBe(true);
+    expect(isLiveTool({ slug: "x", engineCode: "x", categorySlug: "calculator-tools", hasFiles: false })).toBe(false);
+    expect(isLiveTool({ slug: "x", engineCode: "x", categorySlug: "json-tools", hasFiles: true })).toBe(false);
+    expect(isLiveTool({ slug: "x", engineCode: "x", categorySlug: "image-tools", hasFiles: true, liveRun: true })).toBe(true);
   });
 });
 
@@ -173,6 +173,11 @@ describe("sensitive tools", () => {
     expect(isSensitiveTool("password-generator", "developer-tools")).toBe(true);
     expect(isSensitiveTool("anything", "security-privacy-tools")).toBe(true);
     expect(isSensitiveTool("json-formatter", "json-tools")).toBe(false);
+    // after the category migration the old security category is a subcategory of a top category
+    expect(isSensitiveTool("anything", "files-data", "security-privacy")).toBe(true);
+    expect(isSensitiveTool("anything", "developer-tools", "security-tools")).toBe(true);
+    expect(isSensitiveTool("aes-gcm-text-encryptor", "files-data", "archive-tools")).toBe(true);
+    expect(isSensitiveTool("json-formatter", "developer-tools", "json-tools")).toBe(false);
   });
 });
 
@@ -207,9 +212,9 @@ describe("send to another tool", () => {
 });
 
 describe("screen registry", () => {
-  it("merges catalog defaults with a tool's own screen", () => {
+  it("merges category defaults with a tool's own screen", () => {
     clearScreensForTests();
-    registerCatalogScreen("c", { layout: "editor-output", basicOptions: ["a"] });
+    registerCategoryScreen("c", { layout: "editor-output", basicOptions: ["a"] });
     registerToolScreen("t", { basicOptions: ["b"], legacy: true });
     const s = getToolScreen("t", "c");
     expect(s?.layout).toBe("editor-output");

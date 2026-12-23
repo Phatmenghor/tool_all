@@ -1,6 +1,6 @@
 package com.shadowtools.features.usage.component;
 
-import com.shadowtools.enums.CatalogStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
@@ -49,6 +49,6 @@ public class UsageToolResolver {
                 && Boolean.TRUE.equals(t.getPublished())
                 && !Boolean.TRUE.equals(t.getArchived())
                 && ToolSpecification.USABLE.contains(t.getStatus())
-                && t.getCatalog().getStatus() != CatalogStatus.DISABLED;
+                && t.getCategory().getStatus() != CategoryStatus.DISABLED;
     }
 }

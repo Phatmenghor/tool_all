@@ -18,6 +18,7 @@ import {
   AppSlider,
   AppCheckboxField,
   AppColorInput,
+  AppTabs,
 } from "@/components/custom";
 
 describe("shared UI kit buttons and inputs", () => {
@@ -199,5 +200,31 @@ describe("shared UI kit extended props", () => {
     expect(screen.queryByTestId("color-text")).toBeNull();
     fireEvent.change(screen.getByTestId("color-native"), { target: { value: "#00ff00" } });
     expect(onChange).toHaveBeenCalledWith("#00ff00");
+  });
+
+  it("AppIconButton has an aria-label and AppSwitch exposes role switch", () => {
+    render(
+      <>
+        <AppIconButton label="Clear">x</AppIconButton>
+        <AppSwitch aria-label="Dark mode" checked={false} onCheckedChange={() => {}} />
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Clear" })).toBeInTheDocument();
+    expect(screen.getByRole("switch", { name: "Dark mode" })).toBeInTheDocument();
+  });
+  it("AppTabs exposes tab roles, selection and a visible focus ring on every look", () => {
+    const items = [
+      { value: "a", label: "A" },
+      { value: "b", label: "B" },
+    ];
+    for (const look of ["pill", "plain", "segmented", "sheet", "underline", "bar", "tint"] as const) {
+      const { unmount } = render(<AppTabs look={look} aria-label="Views" items={items} value="a" onValueChange={() => {}} />);
+      expect(screen.getByRole("tablist", { name: "Views" })).toBeInTheDocument();
+      const tabs = screen.getAllByRole("tab");
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveAttribute("aria-selected", "false");
+      expect(tabs[0].className).toMatch(/focus-visible:(ring|bg)/);
+      unmount();
+    }
   });
 });

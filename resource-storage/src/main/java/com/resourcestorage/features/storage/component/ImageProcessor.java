@@ -2,6 +2,7 @@ package com.resourcestorage.features.storage.component;
 
 import com.drew.imaging.ImageMetadataReader;
 import com.drew.imaging.ImageProcessingException;
+import com.drew.metadata.exif.ExifDirectoryBase;
 import com.drew.metadata.exif.ExifIFD0Directory;
 import com.resourcestorage.config.FileProperties;
 import com.resourcestorage.exception.ApiException;
@@ -154,7 +155,7 @@ public class ImageProcessor {
             Integer value =
                     directory == null
                             ? null
-                            : directory.getInteger(ExifIFD0Directory.TAG_ORIENTATION);
+                            : directory.getInteger(ExifDirectoryBase.TAG_ORIENTATION);
             return value == null ? 1 : value;
         } catch (IOException | ImageProcessingException error) {
             return 1;

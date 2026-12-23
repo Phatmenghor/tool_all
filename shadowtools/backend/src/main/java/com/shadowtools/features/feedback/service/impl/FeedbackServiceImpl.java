@@ -7,7 +7,7 @@ import static com.shadowtools.shared.utils.ReportingValues.toDate;
 
 import com.shadowtools.enums.FeedbackStatus;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.masterdata.component.CatalogLookup;
+import com.shadowtools.features.masterdata.component.CategoryLookup;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.feedback.dto.response.DailyCount;
 import com.shadowtools.features.feedback.dto.request.FeedbackCreateRequest;
@@ -53,7 +53,7 @@ public class FeedbackServiceImpl implements FeedbackService {
 
     private final ToolFeedbackRepository feedbackRepository;
     private final ToolFeedbackHistoryRepository historyRepository;
-    private final CatalogLookup catalogLookup;
+    private final CategoryLookup categoryLookup;
     private final FeedbackMapper feedbackMapper;
     private final PaginationMapper paginationMapper;
     private final SecurityUtils securityUtils;
@@ -67,7 +67,7 @@ public class FeedbackServiceImpl implements FeedbackService {
             return new FeedbackReceipt(UUID.randomUUID(), LocalDateTime.now());
         }
         ToolDefinition tool =
-                catalogLookup.firstBySlug(r.getToolSlug()).orElseThrow(CatalogLookup::toolNotFound);
+                categoryLookup.firstBySlug(r.getToolSlug()).orElseThrow(CategoryLookup::toolNotFound);
         ToolFeedback f = feedbackMapper.toEntity(r);
         f.setToolSlug(tool.getSlug());
         f.setToolName(tool.getName());

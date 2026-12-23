@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDetail } from "@/features/categories";
 import { loadClientTool } from "@/tools/registry";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { inferShape } from "../../lib/infer";
@@ -11,13 +11,13 @@ import en from "@/i18n/messages/en.json";
 import kh from "@/i18n/messages/kh.json";
 import defs from "./definitions.json";
 
-type Def = { catalogSlug: string; engineCode: string; files: ToolDetail["definition"]["files"]; options: OptionField[] };
+type Def = { categorySlug: string; engineCode: string; files: ToolDetail["definition"]["files"]; options: OptionField[] };
 const DEFS = defs as unknown as Record<string, Def>;
 const SLUGS = Object.keys(DEFS);
 
 const detailOf = (slug: string) =>
   ({
-    tool: { slug, catalogSlug: DEFS[slug].catalogSlug, engineCode: DEFS[slug].engineCode, name: slug },
+    tool: { slug, categorySlug: DEFS[slug].categorySlug, engineCode: DEFS[slug].engineCode, name: slug },
     definition: { files: DEFS[slug].files, options: DEFS[slug].options },
   }) as unknown as ToolDetail;
 
@@ -27,7 +27,7 @@ describe("text, CSV and security screens", () => {
   });
 
   it.each(SLUGS)("%s resolves a screen and a layout whose options all exist", async (slug) => {
-    const screen = getToolScreen(slug, DEFS[slug].catalogSlug);
+    const screen = getToolScreen(slug, DEFS[slug].categorySlug);
     expect(screen).toBeDefined();
     expect(screen?.legacy).not.toBe(true);
     const engine = await loadClientTool(slug);
@@ -44,7 +44,7 @@ describe("text, CSV and security screens", () => {
   });
 
   it("text tools run on their own example input", async () => {
-    for (const slug of SLUGS.filter((s) => DEFS[s].catalogSlug === "text-tools")) {
+    for (const slug of SLUGS.filter((s) => DEFS[s].categorySlug === "text-tools")) {
       const engine = (await loadClientTool(slug))!;
       const opts: Record<string, unknown> = {};
       for (const f of DEFS[slug].options) if (f.example !== undefined) opts[f.name] = f.example;
@@ -54,7 +54,7 @@ describe("text, CSV and security screens", () => {
   });
 
   it("CSV tools run on their sample file", async () => {
-    for (const slug of SLUGS.filter((s) => DEFS[s].catalogSlug === "data-csv-tools")) {
+    for (const slug of SLUGS.filter((s) => DEFS[s].categorySlug === "data-csv-tools")) {
       const engine = (await loadClientTool(slug))!;
       const s = CSV_SAMPLES[slug];
       const file = new File([s.csv], "sample.csv", { type: "text/csv" });
@@ -89,10 +89,10 @@ describe("text, CSV and security screens", () => {
   });
 
   it("never remembers or shares security tool input", () => {
-    for (const slug of SLUGS.filter((s) => DEFS[s].catalogSlug === "security-privacy-tools"))
+    for (const slug of SLUGS.filter((s) => DEFS[s].categorySlug === "security-privacy-tools"))
       expect(isSensitiveTool(slug, "security-privacy-tools")).toBe(true);
-    for (const slug of SLUGS.filter((s) => DEFS[s].catalogSlug !== "security-privacy-tools"))
-      expect(isSensitiveTool(slug, DEFS[slug].catalogSlug)).toBe(false);
+    for (const slug of SLUGS.filter((s) => DEFS[s].categorySlug !== "security-privacy-tools"))
+      expect(isSensitiveTool(slug, DEFS[slug].categorySlug)).toBe(false);
     expect(DEFS["aes-gcm-text-encryptor"].options.filter(isSensitiveField).map((f) => f.name)).toContain("password");
     expect(DEFS["totp-2fa-authenticator-helper"].options.filter(isSensitiveField).map((f) => f.name)).toContain("secret");
   });

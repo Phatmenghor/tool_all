@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 export type ThemeMode = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
 
-export const THEME_STORAGE_KEY = "shadowtools-theme";
+const THEME_STORAGE_KEY = "shadowtools-theme";
 
 interface ThemeContextValue {
   theme: ThemeMode;

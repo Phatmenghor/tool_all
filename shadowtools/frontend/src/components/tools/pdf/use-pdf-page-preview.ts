@@ -6,9 +6,6 @@ import { renderPdfPagesToImages } from "@/tools/pdf/pdf-shared";
 
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
-/** First page number in a "Pages" value ("2-4" -> 2, blank -> 1). */
-export const firstPageOf = (pages: string) => Math.max(1, Number((pages.match(/\d+/) ?? ["1"])[0]) || 1);
-
 export interface PagePreview {
   url: string;
   /** height / width */ ratio: number;

@@ -1,7 +1,7 @@
 /* Audio Tools that run in the browser (the audio code is loaded only when one of them is used). */
 import { withBatch } from "../shared/batch";
 import { pickSlugs, type ReportEngine } from "../shared/report";
-import { CLIENT_CATALOG_SLUGS } from "../slugs";
+import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import {
   audioCompressor,
   audioConverter,
@@ -26,5 +26,5 @@ export const AUDIO_ENGINES = pickSlugs(
     "audio-ringtone-maker": many(audioRingtone),
     "audio-noise-reduction-highpass-filter": many(audioNoiseReduction),
   },
-  CLIENT_CATALOG_SLUGS["audio-tools"],
+  CLIENT_CATEGORY_SLUGS["audio-tools"],
 );

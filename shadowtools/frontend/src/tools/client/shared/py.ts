@@ -11,31 +11,6 @@ export function pyRound(x: number, n = 0): number {
   return exact.toNearest(new Exact(10).pow(-n), DecimalBase.ROUND_HALF_EVEN).toNumber();
 }
 
-/** Python `int(x)` for a float (truncates toward zero). */
-export const pyInt = (x: number) => Math.trunc(x);
-
-/** Python float `%`: the result has the sign of the divisor. */
-export function pyMod(a: number, b: number): number {
-  const r = a % b;
-  return r !== 0 && r < 0 !== b < 0 ? r + b : r;
-}
-
-/** Python integer floor division. */
-export const pyDiv = (a: number, b: number) => Math.floor(a / b);
-
-/** Python `f"{v:.{sig}g}"`. */
-export function formatG(v: number, sig = 6): string {
-  if (v === 0) return Object.is(v, -0) ? "-0" : "0";
-  const [mant, expS] = v.toExponential(sig - 1).split("e");
-  const exp = Number(expS);
-  if (exp < -4 || exp >= sig) {
-    const m = mant.includes(".") ? mant.replace(/0+$/, "").replace(/\.$/, "") : mant;
-    return `${m}e${exp < 0 ? "-" : "+"}${String(Math.abs(exp)).padStart(2, "0")}`;
-  }
-  const fixed = v.toFixed(Math.max(0, sig - 1 - exp));
-  return fixed.includes(".") ? fixed.replace(/0+$/, "").replace(/\.$/, "") : fixed;
-}
-
 /** Python `f"{v:,}"` / `f"{v:,.Nf}"`. */
 export function commaNum(v: number, decimals?: number): string {
   const s = decimals === undefined ? String(v) : pyFixed(v, decimals);
@@ -51,18 +26,11 @@ export function pyFixed(v: number, n: number): string {
   return new Exact(v.toPrecision(100)).toDecimalPlaces(n, DecimalBase.ROUND_HALF_EVEN).toFixed(n);
 }
 
-/** Python `str.title()`. */
-export const pyTitle = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/(^|[^\p{L}\p{N}'])(\p{L})/gu, (_m, p: string, c: string) => p + c.toUpperCase())
-    .replace(/'(\p{L})/gu, (_m, c: string) => `'${c.toLowerCase()}`);
-
 /** Python `str.capitalize()`. */
 export const pyCapitalize = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : s);
 
 /** Every line break Python's `str.splitlines()` knows (U+2028 / U+2029 added by code point so no literal separator sits in the source). */
-export const LINE_BREAKS = new RegExp("\\r\\n|[\\n\\r\\v\\f\\x1c\\x1d\\x1e\\x85" + String.fromCharCode(0x2028, 0x2029) + "]");
+const LINE_BREAKS = new RegExp("\\r\\n|[\\n\\r\\v\\f\\x1c\\x1d\\x1e\\x85" + String.fromCharCode(0x2028, 0x2029) + "]");
 
 /** Python `str.splitlines()` (without keepends). */
 export function splitLines(s: string): string[] {
@@ -70,27 +38,6 @@ export function splitLines(s: string): string[] {
   if (parts.length && parts[parts.length - 1] === "") parts.pop();
   return parts;
 }
-
-/** Python `str.strip()` with no argument (Unicode whitespace). */
-export const pyStrip = (s: string) => s.replace(/^[\s\x1c-\x1f\x85]+|[\s\x1c-\x1f\x85]+$/g, "");
-
-/** CPython `timedelta(<unit>=x)` for a float x, where `factor` is microseconds per unit (1e6 seconds, 6e7 minutes, 8.64e10 days):
- * the whole part is exact and the fraction is multiplied as a double and rounded half-even. Returns [seconds, microseconds]. */
-export function timedeltaOf(x: number, factor = 1e6): [number, number] {
-  const ip = Math.trunc(x);
-  const fp = x - ip;
-  const fr = fp * factor;
-  const ip2 = Math.trunc(fr);
-  const left = fr - ip2;
-  let r = Math.round(left);
-  if (Math.abs(r - left) === 0.5) r = 2 * Math.round(left / 2);
-  const total = BigInt(ip) * BigInt(factor) + BigInt(ip2) + BigInt(r);
-  const sec = total >= 0n ? total / 1000000n : -((-total + 999999n) / 1000000n);
-  return [Number(sec), Number(total - sec * 1000000n)];
-}
-
-/** Python `timedelta(seconds=x)`. */
-export const secondsToSecUs = (x: number) => timedeltaOf(x, 1e6);
 
 /** Python `timedelta.total_seconds()` of (seconds, microseconds): a float. */
 export const totalSeconds = (sec: number, us: number) => (sec * 1e6 + us) / 1e6;

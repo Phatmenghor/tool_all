@@ -30,7 +30,7 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
   const dispatch = useAppDispatch();
   const remember = useAppSelector((s) => (s as unknown as Root).workspace.remember);
   const [shared, setShared] = useState(false);
-  const sensitive = isSensitiveTool(detail.tool.slug, detail.tool.catalogSlug);
+  const sensitive = isSensitiveTool(detail.tool.slug, detail.tool.categorySlug, detail.tool.subcategorySlug);
   const chips = optionSummary(shape.optionFields, session.values, locale, 3, t("studio.on"), t("studio.off"));
 
   const share = async () => {
@@ -50,7 +50,7 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
     <>
       {chips.length > 0 && (
         <p
-          className="hidden min-w-0 truncate pr-1 text-xs text-muted-foreground lg:block"
+          className="hidden min-w-0 max-w-[14rem] truncate pr-1 text-xs text-muted-foreground lg:block xl:max-w-sm"
           data-testid="options-summary"
           title={chips.join(" · ")}
         >

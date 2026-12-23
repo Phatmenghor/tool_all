@@ -27,7 +27,7 @@ export function getExtension(filename?: string): string | null {
   return trimmed.slice(dot + 1).toLowerCase();
 }
 
-export function stripExtension(filename: string): string {
+function stripExtension(filename: string): string {
   const clean = filename.trim() || "result";
   const dot = clean.lastIndexOf(".");
   return dot > 0 ? clean.slice(0, dot) : clean;
@@ -67,7 +67,7 @@ function flattenEntries(data: Record<string, unknown>, prefix = ""): [string, st
   return out;
 }
 
-export function formatAsText(text?: string, data?: Record<string, unknown> | null): string {
+function formatAsText(text?: string, data?: Record<string, unknown> | null): string {
   if (text && text.trim()) return text;
   if (data) {
     return flattenEntries(data)
@@ -77,14 +77,14 @@ export function formatAsText(text?: string, data?: Record<string, unknown> | nul
   return "";
 }
 
-export function formatAsJson(text?: string, data?: Record<string, unknown> | null): string {
+function formatAsJson(text?: string, data?: Record<string, unknown> | null): string {
   if (data) return JSON.stringify(data, null, 2);
   const parsed = tryParseObject(text);
   if (parsed !== null) return JSON.stringify(parsed, null, 2);
   return JSON.stringify({ content: text ?? "" }, null, 2);
 }
 
-export function formatAsMarkdown(text?: string, data?: Record<string, unknown> | null, title?: string): string {
+function formatAsMarkdown(text?: string, data?: Record<string, unknown> | null, title?: string): string {
   const heading = title ? `# ${title}\n\n` : "";
   const structured = data ?? (tryParseObject(text) as Record<string, unknown> | null);
   if (structured && !Array.isArray(structured)) {
@@ -102,7 +102,7 @@ function csvCell(val: string): string {
   return val;
 }
 
-export function formatAsCsv(text?: string, data?: Record<string, unknown> | null): string {
+function formatAsCsv(text?: string, data?: Record<string, unknown> | null): string {
   const structured = data ?? tryParseObject(text);
   if (Array.isArray(structured) && structured.length > 0 && typeof structured[0] === "object" && structured[0] !== null) {
     const cols = Array.from(
@@ -133,7 +133,7 @@ function escapeHtml(raw: string): string {
   return raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export function formatAsHtml(text?: string, data?: Record<string, unknown> | null, title = "Result"): string {
+function formatAsHtml(text?: string, data?: Record<string, unknown> | null, title = "Result"): string {
   const safeTitle = escapeHtml(title);
   const structured = data ?? (tryParseObject(text) as Record<string, unknown> | null);
   const body =
@@ -165,7 +165,7 @@ ${body}
 `;
 }
 
-export async function buildPdfBlob(content: string, title?: string): Promise<Blob> {
+async function buildPdfBlob(content: string, title?: string): Promise<Blob> {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth();

@@ -30,7 +30,7 @@ import {
 import { cn } from "@/lib/utils";
 import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
-export interface SignEditorFile {
+interface SignEditorFile {
   id: string;
   name: string;
   file: File;

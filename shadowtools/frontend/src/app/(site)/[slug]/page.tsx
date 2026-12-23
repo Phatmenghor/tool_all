@@ -1,6 +1,6 @@
 /** Page for the [slug] route. */
 import type { Metadata } from "next";
-import { ToolPageView, toolMetadata } from "@/features/catalogs/components/tool-page";
+import { ToolPageView, toolMetadata } from "@/features/categories/components/tool-page";
 
 /** Render on every request (data is not cached). */
 export const dynamic = "force-dynamic";

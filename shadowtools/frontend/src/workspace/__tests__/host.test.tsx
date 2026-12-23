@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { configureStore } from "@reduxjs/toolkit";
-import type { OptionField, ToolDetail } from "@/features/catalogs";
+import type { OptionField, ToolDetail } from "@/features/categories";
 import workspaceReducer from "../state/workspace-slice";
 import { ToolWorkspaceHost } from "../host";
 
@@ -28,8 +28,8 @@ const detail = {
     code: "json_001",
     name: "JSON to TypeScript",
     slug: "json-to-typescript",
-    catalogSlug: "json-tools",
-    catalogName: "JSON Tools",
+    categorySlug: "json-tools",
+    categoryName: "JSON Tools",
     status: "READY",
     usable: true,
     engineCode: "json-to-typescript",

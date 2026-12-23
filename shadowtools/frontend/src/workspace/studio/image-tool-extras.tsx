@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
 import { AppButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import { computeResizeTarget } from "@/tools/client/image/transform";
 import { Chip } from "./image-controls";
 import { CROP_ASPECTS, RESIZE_PERCENT_PRESETS, RESIZE_WIDTH_PRESETS } from "./image-tool-config";

@@ -92,7 +92,7 @@ function flat(v: Record<string, unknown>, prefix = "", out: Record<string, unkno
 const cell = (v: unknown): string => (v === undefined || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v));
 
 /** The table of a JSON list the way the tool's own options describe it: nested keys as dotted columns, then search, sort and page. */
-export function buildTable(value: unknown, o: { search?: unknown; sortBy?: unknown; order?: unknown; pageSize?: unknown; page?: unknown }) {
+function buildTable(value: unknown, o: { search?: unknown; sortBy?: unknown; order?: unknown; pageSize?: unknown; page?: unknown }) {
   const items: unknown[] = Array.isArray(value)
     ? value
     : isObj(value)

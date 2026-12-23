@@ -1,9 +1,9 @@
 /* The 22 Font & Typography Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/font-typography-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/font-typography-tools.json); this file only classifies slugs. */
 
 export type FontGroup = "preview" | "css" | "files" | "math";
 
-export const FONT_GROUPS: Record<FontGroup, readonly string[]> = {
+const FONT_GROUPS: Record<FontGroup, readonly string[]> = {
   /* Preview, testing and pairing */
   preview: [
     "font-pairing-recommender",
@@ -41,13 +41,6 @@ const GROUP_BY_SLUG = new Map<string, FontGroup>(
   (Object.entries(FONT_GROUPS) as [FontGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const FONT_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function fontGroupOf(slug: string): FontGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "font-pairing-recommender" -> "fontPairingRecommender": the key stem used for per-tool extra guide copy (guide.font.x.<stem>). */
-export function fontExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

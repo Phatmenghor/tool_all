@@ -2,10 +2,10 @@
 import { deleteCookie, getCookie, setCookie } from "cookies-next";
 import { getUserInfo } from "./userInfo";
 
-export const AUTH_TOKEN_COOKIE = "st-auth-token";
-export const REFRESH_TOKEN_COOKIE = "st-refresh-token";
-export const DEFAULT_ACCESS_MAX_AGE = 24 * 60 * 60; // 1 day
-export const DEFAULT_REFRESH_MAX_AGE = 7 * 24 * 60 * 60; // 7 days
+const AUTH_TOKEN_COOKIE = "st-auth-token";
+const REFRESH_TOKEN_COOKIE = "st-refresh-token";
+const DEFAULT_ACCESS_MAX_AGE = 24 * 60 * 60; // 1 day
+const DEFAULT_REFRESH_MAX_AGE = 7 * 24 * 60 * 60; // 7 days
 
 export function getToken(): string | undefined {
   const token = getCookie(AUTH_TOKEN_COOKIE);
@@ -53,10 +53,6 @@ export function storeRefreshToken(token: string | undefined, maxAgeSeconds = DEF
   });
 }
 
-export function clearRefreshToken(): void {
-  deleteCookie(REFRESH_TOKEN_COOKIE, { path: "/" });
-}
-
 /**
  * Logout the current user
  */
@@ -67,11 +63,4 @@ export function clearToken(): void {
 
 export function hasAuthSession(): boolean {
   return Boolean(getToken() || getRefreshToken());
-}
-
-/**
- * Check if user is authenticated
- */
-export function isAuthenticated(): boolean {
-  return hasAuthSession();
 }

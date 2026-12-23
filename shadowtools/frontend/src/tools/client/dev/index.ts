@@ -2,7 +2,7 @@
 import type { ReportEngine } from "../shared/report";
 import { Opts } from "../shared/opts";
 import { pickSlugs } from "../shared/report";
-import { CLIENT_CATALOG_SLUGS } from "../slugs";
+import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import { DATA_TOOLS } from "./data";
 import { ENCODING_TOOLS } from "./encoding";
 import { SECURITY_TOOLS } from "./security";
@@ -21,5 +21,5 @@ export const DEV_ENGINES: Record<string, ReportEngine> = pickSlugs(
     ...wrap(TEXT_DEV_TOOLS),
     ...wrap(NET_TOOLS),
   },
-  CLIENT_CATALOG_SLUGS["developer-tools"],
+  CLIENT_CATEGORY_SLUGS["developer-tools"],
 );

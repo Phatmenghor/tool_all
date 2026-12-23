@@ -7,7 +7,7 @@ import lombok.Data;
 import java.util.Locale;
 
 /**
- * {@code ?lang=} on public catalog reads. Bound with {@code @ModelAttribute}: GET requests carry no
+ * {@code ?lang=} on public category reads. Bound with {@code @ModelAttribute}: GET requests carry no
  * body.
  */
 @Data

@@ -1,9 +1,9 @@
 /* The 20 Engineering & Science Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/engineering-science-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/engineering-science-tools.json); this file only classifies slugs. */
 
 export type SciGroup = "electrical" | "physics" | "chemistry";
 
-export const SCI_GROUPS: Record<SciGroup, readonly string[]> = {
+const SCI_GROUPS: Record<SciGroup, readonly string[]> = {
   electrical: [
     "ohms-law-electrical-power-calculator",
     "resistor-color-code-smd-decoder",
@@ -36,13 +36,6 @@ const GROUP_BY_SLUG = new Map<string, SciGroup>(
   (Object.entries(SCI_GROUPS) as [SciGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const SCI_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function sciGroupOf(slug: string): SciGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "ohms-law-electrical-power-calculator" -> "ohmsLawElectricalPowerCalculator": the key stem used for per-tool extra guide copy (guide.sci.x.<stem>). */
-export function sciExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

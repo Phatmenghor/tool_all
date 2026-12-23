@@ -104,7 +104,7 @@ const H512 = [
 const M64 = (1n << 64n) - 1n;
 const rotr = (x: bigint, n: bigint) => ((x >> n) | (x << (64n - n))) & M64;
 
-export function sha512(msg: Uint8Array): Uint8Array {
+function sha512(msg: Uint8Array): Uint8Array {
   const bitLen = BigInt(msg.length) * 8n;
   const padLen = ((msg.length + 17 + 127) >> 7) << 7;
   const buf = new Uint8Array(padLen);
@@ -248,7 +248,7 @@ export class PyRandom implements BitSource {
 }
 
 /** Cryptographically secure bits from the browser (Python `secrets.SystemRandom`). */
-export class SecureRandom implements BitSource {
+class SecureRandom implements BitSource {
   getrandbits(k: number): bigint {
     const words = Math.ceil(k / 32);
     const buf = new Uint32Array(words);
@@ -262,41 +262,12 @@ export class SecureRandom implements BitSource {
 const bitLength = (n: bigint) => (n === 0n ? 0 : n.toString(2).length);
 
 /** `Random._randbelow`: uniform integer in [0, n). */
-export function randbelow(src: BitSource, n: bigint): bigint {
+function randbelow(src: BitSource, n: bigint): bigint {
   if (n <= 0n) return 0n;
   const k = bitLength(n);
   let r = src.getrandbits(k);
   while (r >= n) r = src.getrandbits(k);
   return r;
-}
-
-/** `Random.randint(a, b)`. */
-export const randint = (src: BitSource, a: bigint, b: bigint) => a + randbelow(src, b - a + 1n);
-
-/** `Random.sample(range(a, b + 1), k)` with CPython's pool / selected-set algorithm. */
-export function sampleRange(src: BitSource, a: bigint, b: bigint, k: number): bigint[] {
-  const n = Number(b - a + 1n);
-  const result: bigint[] = new Array(k);
-  let setsize = 21;
-  if (k > 5) setsize += 4 ** Math.ceil(Math.log(k * 3) / Math.log(4));
-  if (n <= setsize) {
-    const pool: bigint[] = [];
-    for (let i = 0; i < n; i++) pool.push(a + BigInt(i));
-    for (let i = 0; i < k; i++) {
-      const j = Number(randbelow(src, BigInt(n - i)));
-      result[i] = pool[j];
-      pool[j] = pool[n - i - 1];
-    }
-  } else {
-    const selected = new Set<bigint>();
-    for (let i = 0; i < k; i++) {
-      let j = randbelow(src, BigInt(n));
-      while (selected.has(j)) j = randbelow(src, BigInt(n));
-      selected.add(j);
-      result[i] = a + j;
-    }
-  }
-  return result;
 }
 
 // ---------------------------------------------------------------------------------------------- the rest of random.Random

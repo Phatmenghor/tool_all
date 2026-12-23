@@ -2,8 +2,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import en from "../messages/en.json";
-import kh from "../messages/kh.json";
+import { MESSAGES } from "../index";
+
+const en = MESSAGES.en;
+const kh = MESSAGES.kh;
 
 const lookup = (key: string): unknown =>
   key.split(".").reduce<unknown>((o, k) => (o && typeof o === "object" ? (o as Record<string, unknown>)[k] : undefined), en);

@@ -44,9 +44,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 class CatalogModelsTest {
-    private static final Set<String> PEERTUBE =
-            Set.of("https://peertube.example.org");
-
     @Test
     void publicAdRoutesHaveNoHandlers() throws Exception {
         var mvc =

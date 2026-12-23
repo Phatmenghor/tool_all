@@ -2,8 +2,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-/** Per-tool test inputs live in testing/images/<catalog-slug>. PDF tools use the larger testing/pdfs set. */
-export const TEST_CATALOG_FOLDERS = new Set([
+/** Per-tool test inputs live in testing/images/<category-slug>. PDF tools use the larger testing/pdfs set. */
+const TEST_CATEGORY_FOLDERS = new Set([
   "pdf-tools",
   "image-tools",
   "video-tools",
@@ -30,7 +30,7 @@ const SAMPLE_FOLDERS: Record<string, string> = {
   "sample-office": "office",
   "sample-pdf": "pdf",
 };
-export const ALLOWED_TEST_FOLDERS = new Set([...TEST_CATALOG_FOLDERS, ...Object.keys(SAMPLE_FOLDERS), "negative-tests"]);
+const ALLOWED_TEST_FOLDERS = new Set([...TEST_CATEGORY_FOLDERS, ...Object.keys(SAMPLE_FOLDERS), "negative-tests"]);
 
 export interface TestFileEntry {
   folder: string;
@@ -105,7 +105,7 @@ export function getTestImagesRoot(cwd = process.cwd()): string {
 }
 
 /** Resolve the on-disk directory for a folder key. */
-export function folderDir(root: string, folder: string): string {
+function folderDir(root: string, folder: string): string {
   if (folder === "pdf-tools") {
     const curated = path.join(root, "pdf-tools");
     if (fs.existsSync(curated)) return curated;
@@ -125,17 +125,17 @@ export function mimeForFilename(name: string): string {
   return MIME_BY_EXT[extOf(name)] ?? "application/octet-stream";
 }
 
-export function isInlineImagePreviewable(name: string): boolean {
+function isInlineImagePreviewable(name: string): boolean {
   return INLINE_PREVIEW_EXT.has(extOf(name));
 }
 
-export function matchesToolSlug(filename: string, slug: string): boolean {
+function matchesToolSlug(filename: string, slug: string): boolean {
   if (!slug) return false;
   const escaped = slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp(`^${escaped}(?:-\\d+)?\\.[^.]+$`, "i").test(filename);
 }
 
-export function naturalSortNames(a: string, b: string): number {
+function naturalSortNames(a: string, b: string): number {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" });
 }
 
@@ -164,27 +164,27 @@ function readFolderFiles(root: string, folder: string): TestFileEntry[] {
 }
 
 export function listTestFilesForTool({
-  catalog,
+  category,
   slug,
   accept = [],
   rootDir,
 }: {
-  catalog: string;
+  category: string;
   slug: string;
   accept?: string[];
   rootDir?: string;
 }): TestFilesListResponse {
   const root = rootDir ?? getTestImagesRoot();
   const empty = { available: false, folder: "", matched: [], compatible: [], negative: [] };
-  if (!TEST_CATALOG_FOLDERS.has(catalog)) return empty;
+  if (!TEST_CATEGORY_FOLDERS.has(category)) return empty;
 
   const normalizedAccept = accept.map((a) => a.trim().toLowerCase()).filter(Boolean);
   const anyType = normalizedAccept.length === 0 || normalizedAccept.includes("*");
   const isAccepted = (name: string) => anyType || normalizedAccept.includes(extOf(name));
 
-  const allEntries = readFolderFiles(root, catalog);
+  const allEntries = readFolderFiles(root, category);
   const seen = new Set(allEntries.map((e) => e.name));
-  // Shared default samples fill in for catalogs/tools without a dedicated file.
+  // Shared default samples fill in for categories/tools without a dedicated file.
   const samples = Object.keys(SAMPLE_FOLDERS)
     .flatMap((f) => readFolderFiles(root, f))
     .filter((e) => {
@@ -202,7 +202,7 @@ export function listTestFilesForTool({
 
   return {
     available: true,
-    folder: catalog,
+    folder: category,
     matched,
     compatible,
     negative,

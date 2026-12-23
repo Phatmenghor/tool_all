@@ -15,7 +15,7 @@ import { ToolSlugCombobox } from "@/components/admin/tool-slug-combobox";
 import { TestBadge, toolUsageTableColumns } from "@/components/tables/tool-usage-table";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { usePublicCatalogs } from "@/hooks/use-public-catalogs";
+import { usePublicCategories } from "@/hooks/use-public-categories";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
@@ -30,8 +30,8 @@ import {
   updateToolUsageService,
 } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
 
-type Filters = { tool: string; catalogSlug: string; actor: string; source: string; test: string; from: string; to: string };
-const DEFAULTS: Filters = { tool: "", catalogSlug: "ALL", actor: "ALL", source: "ALL", test: "ALL", from: "", to: "" };
+type Filters = { tool: string; categorySlug: string; actor: string; source: string; test: string; from: string; to: string };
+const DEFAULTS: Filters = { tool: "", categorySlug: "ALL", actor: "ALL", source: "ALL", test: "ALL", from: "", to: "" };
 const ENDPOINT = "/api/v1/admin/tool-usage/all";
 
 /** The list sends one picked tool as the API's `toolSlugs` array. */
@@ -69,7 +69,7 @@ export function ToolUsageScreen() {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const stats = useAppSelector((s) => s.toolUsage.stats);
-  const { catalogs } = usePublicCatalogs();
+  const { categories } = usePublicCategories();
   const list = useServerList<ToolUsageLogResponse, Filters>({ endpoint: ENDPOINT, filters: DEFAULTS, mapParams });
   const [deleting, setDeleting] = useState<ToolUsageLogResponse | null>(null);
   const [deletingAll, setDeletingAll] = useState(false);
@@ -102,7 +102,7 @@ export function ToolUsageScreen() {
       labels: {
         toolName: t("admin.usage.detail.tool"),
         toolSlug: t("admin.usage.detail.toolSlug"),
-        catalogSlug: t("admin.usage.detail.catalog"),
+        categorySlug: t("admin.usage.detail.category"),
         userEmail: t("admin.usage.detail.userEmail"),
         userName: t("admin.usage.detail.userName"),
         guestKey: t("admin.usage.detail.guestKey"),
@@ -192,13 +192,13 @@ export function ToolUsageScreen() {
               />
             </div>
             <CustomSelect
-              label={t("admin.usage.filters.catalog")}
+              label={t("admin.usage.filters.category")}
               options={selectOptions(
-                t("admin.usage.filters.allCatalogs"),
-                catalogs.map((c) => ({ value: c.slug, label: c.name })),
+                t("admin.usage.filters.allCategories"),
+                categories.map((c) => ({ value: c.slug, label: c.name })),
               )}
-              value={list.filters.catalogSlug}
-              onValueChange={(v) => list.setFilter("catalogSlug", v)}
+              value={list.filters.categorySlug}
+              onValueChange={(v) => list.setFilter("categorySlug", v)}
             />
             <CustomSelect
               label={t("admin.usage.filters.actor")}

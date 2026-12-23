@@ -1,6 +1,6 @@
 package com.shadowtools.features.masterdata.service.impl;
 
-import com.shadowtools.features.masterdata.mapper.CatalogMapper;
+import com.shadowtools.features.masterdata.mapper.CategoryMapper;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import com.shadowtools.features.masterdata.models.FavoriteTool;
@@ -10,7 +10,6 @@ import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.service.FavoriteService;
 import com.shadowtools.security.SecurityUtils;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -25,7 +24,7 @@ public class FavoriteServiceImpl implements FavoriteService {
     private final FavoriteToolRepository favoriteRepository;
     private final ToolDefinitionRepository toolRepository;
     private final SecurityUtils securityUtils;
-    private final CatalogMapper catalogMapper;
+    private final CategoryMapper categoryMapper;
 
     @Override
     @Transactional(readOnly = true)
@@ -33,7 +32,7 @@ public class FavoriteServiceImpl implements FavoriteService {
         return favoriteRepository
                 .findByUserIdOrderByCreatedAtDesc(securityUtils.currentUserId())
                 .stream()
-                .map(f -> catalogMapper.toSummary(f.getTool(), false, null, null))
+                .map(f -> categoryMapper.toSummary(f.getTool(), false, null, null))
                 .toList();
     }
 
@@ -50,7 +49,7 @@ public class FavoriteServiceImpl implements FavoriteService {
             f.setTool(tool);
             favoriteRepository.save(f);
         }
-        return catalogMapper.toSummary(tool, false, null, null);
+        return categoryMapper.toSummary(tool, false, null, null);
     }
 
     @Override

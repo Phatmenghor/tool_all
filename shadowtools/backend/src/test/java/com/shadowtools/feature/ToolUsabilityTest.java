@@ -2,9 +2,9 @@ package com.shadowtools.feature;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.enums.CatalogStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.enums.ToolStatus;
-import com.shadowtools.features.masterdata.models.ToolCatalog;
+import com.shadowtools.features.masterdata.models.ToolCategory;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.features.masterdata.component.ClientManifestService;
@@ -62,15 +62,15 @@ class ToolUsabilityTest extends AbstractApiTest {
 
     @Test
     void usabilityEnforcesAllFlagsAndStrategiesAndPresets() {
-        ToolCatalog cat = new ToolCatalog();
-        cat.setStatus(CatalogStatus.ACTIVE);
+        ToolCategory cat = new ToolCategory();
+        cat.setStatus(CategoryStatus.ACTIVE);
 
         ToolDefinition base = new ToolDefinition();
         base.setSlug("merge-pdf");
         base.setEngineCode("merge-pdf");
         base.setStrategy("CLIENT_SIDE");
         base.setStatus(ToolStatus.READY);
-        base.setCatalog(cat);
+        base.setCategory(cat);
         base.setActive(true);
         base.setEnabled(true);
         base.setPublished(true);
@@ -90,16 +90,16 @@ class ToolUsabilityTest extends AbstractApiTest {
         assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
         base.setArchived(false);
 
-        cat.setStatus(CatalogStatus.DISABLED);
+        cat.setStatus(CategoryStatus.DISABLED);
         assertThat(toolUsability.isPubliclyVisibleAndUsable(base)).isFalse();
-        cat.setStatus(CatalogStatus.ACTIVE);
+        cat.setStatus(CategoryStatus.ACTIVE);
 
         // Preset inherits parent engine availability
         ToolDefinition preset = new ToolDefinition();
         preset.setSlug("json-minifier-preset");
         preset.setStrategy("CLIENT_SIDE");
         preset.setStatus(ToolStatus.READY);
-        preset.setCatalog(cat);
+        preset.setCategory(cat);
         preset.setPresetOf(base);
         preset.setActive(true);
         preset.setEnabled(true);

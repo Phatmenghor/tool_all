@@ -1,6 +1,3 @@
-/* Send a result straight into another tool: a registry of which tools accept which kind of result, plus a one-shot hand-off. */
-import type { OptionField } from "@/features/catalogs";
-
 export type ResultKind = "json" | "text";
 
 export interface SendTarget {
@@ -39,7 +36,7 @@ export function sendTargetsFor(kind: ResultKind, currentSlug: string): SendTarge
 const KEY = "st.handoff.v1";
 export const HANDOFF_MAX_CHARS = 200_000;
 
-export interface Handoff {
+interface Handoff {
   slug: string;
   text: string;
   at: number;
@@ -74,4 +71,3 @@ export function takeHandoff(slug: string): string | null {
 export function handoffTarget(inputs: { id: string }[]): string | null {
   return inputs[0]?.id ?? null;
 }
-export type { OptionField };

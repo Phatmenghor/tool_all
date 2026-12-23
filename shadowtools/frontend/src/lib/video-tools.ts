@@ -1,5 +1,5 @@
 /* The 25 Video Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/video-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/video-tools.json); this file only classifies slugs. */
 
 export type VideoGroup = "convert" | "edit" | "export";
 

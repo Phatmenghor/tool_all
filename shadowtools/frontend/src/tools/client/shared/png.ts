@@ -65,33 +65,3 @@ export function encodePng(width: number, height: number, rgba: Uint8Array | Uint
   }
   return out;
 }
-
-export const hexRgb = (h: string): [number, number, number] => [
-  parseInt(h.slice(1, 3), 16),
-  parseInt(h.slice(3, 5), 16),
-  parseInt(h.slice(5, 7), 16),
-];
-
-/** A black-and-white module matrix drawn at `scale` pixels per module with a `border` of light modules. */
-export function matrixPng(matrix: boolean[][], scale: number, border: number, dark = "#000000", light = "#ffffff"): Uint8Array {
-  const n = matrix.length;
-  const w = matrix[0]?.length ?? 0;
-  const W = (w + border * 2) * scale;
-  const H = (n + border * 2) * scale;
-  const [dr, dg, db] = hexRgb(dark);
-  const [lr, lg, lb] = hexRgb(light);
-  const px = new Uint8Array(W * H * 4);
-  for (let y = 0; y < H; y++) {
-    const my = Math.floor(y / scale) - border;
-    for (let x = 0; x < W; x++) {
-      const mx = Math.floor(x / scale) - border;
-      const on = my >= 0 && my < n && mx >= 0 && mx < w && matrix[my][mx];
-      const i = (y * W + x) * 4;
-      px[i] = on ? dr : lr;
-      px[i + 1] = on ? dg : lg;
-      px[i + 2] = on ? db : lb;
-      px[i + 3] = 255;
-    }
-  }
-  return encodePng(W, H, px);
-}

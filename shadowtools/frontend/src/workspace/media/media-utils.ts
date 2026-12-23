@@ -7,7 +7,7 @@ import type { TrimConfig } from "./media-config";
 export { clamp, formatPrecise, roundTenth, rangeKey };
 
 /** "90", "1:30", "0:01:30.5" -> seconds; NaN for anything else (or empty). */
-export function parseClock(v: unknown): number {
+function parseClock(v: unknown): number {
   const t = String(v ?? "").trim();
   if (!t) return NaN;
   const parts = t.split(":");

@@ -1,8 +1,8 @@
 /* What each image tool's studio offers: its kind, how its options are grouped into panels, and which choices read best as chips. Everything else comes from the tool's own option schema. */
-import type { OptionField } from "@/features/catalogs";
+import type { OptionField } from "@/features/categories";
 import type { FieldVariant } from "./image-controls";
 
-export type StudioKind = "convert" | "compress" | "resize" | "crop" | "editor" | "watermark" | "collage" | "strip" | "ico" | "svg";
+type StudioKind = "convert" | "compress" | "resize" | "crop" | "editor" | "watermark" | "collage" | "strip" | "ico" | "svg";
 
 export type SectionId =
   "settings" | "size" | "crop" | "transform" | "adjust" | "filter" | "effects" | "output" | "text" | "look" | "layout" | "background";

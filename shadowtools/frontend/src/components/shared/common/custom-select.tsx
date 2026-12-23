@@ -11,7 +11,7 @@ import {
 import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
-export interface SelectOption {
+interface SelectOption {
   value: string | undefined;
   label: string;
   disabled?: boolean;

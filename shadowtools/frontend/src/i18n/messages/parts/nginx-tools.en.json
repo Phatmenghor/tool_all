@@ -1,0 +1,15 @@
+{
+  "studio": {
+    "nginx": {
+      "files": "Files",
+      "notes": "Notes",
+      "issues": "Validation",
+      "noNotes": "Nothing was left out: every directive is supported by the selected nginx version, edition and modules.",
+      "noIssues": "No problems found.",
+      "valid": "Valid for nginx {{version}}",
+      "invalid": "{{errors}} error(s), {{warnings}} warning(s)",
+      "line": "line {{line}}",
+      "fix": "Fix"
+    }
+  }
+}

@@ -35,6 +35,7 @@ import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { ROUTES } from "@/constants/app-routes/routes";
+import { toolBackPath } from "@/lib/category-path";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
@@ -366,7 +367,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           rules={rules}
           maxFiles={maxFiles}
           previewMode={previewMode}
-          tool={{ catalogSlug: tool.catalogSlug, slug, name: tool.name }}
+          tool={{ categorySlug: tool.categorySlug, slug, name: tool.name }}
           onFiles={addFiles}
           onBrowse={() => picker.current?.click()}
           problem={problem}
@@ -590,8 +591,8 @@ export function ImageStudioLayout(props: LayoutProps) {
       look="plain"
       aria-label={t("imageStudio.panels")}
       data-testid="section-tabs"
-      className="overflow-x-auto"
-      tabClassName="min-h-9 shrink-0 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+      className="flex-wrap"
+      tabClassName="min-h-9 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
       activeClassName="bg-primary/20 text-white"
       inactiveClassName="text-zinc-400 hover:bg-white/10"
       value={section?.id ?? ""}
@@ -850,7 +851,7 @@ export function ImageStudioLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATALOG(tool.catalogSlug)}
+      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} shape={{ ...shape, optionFields: [] }} />}
       input={null}
       output={null}
@@ -993,7 +994,7 @@ function EmptyStage({
   rules: { accept: string[]; label: string };
   maxFiles: number;
   previewMode: boolean;
-  tool: { catalogSlug: string; slug: string; name: string };
+  tool: { categorySlug: string; slug: string; name: string };
   onFiles: (f: File[]) => void;
   onBrowse: () => void;
   problem: string | null;
@@ -1014,7 +1015,7 @@ function EmptyStage({
             files={files}
             onChange={setFiles}
             maxFileMb={MAX_FILE_MB}
-            testPicker={{ catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name }}
+            testPicker={{ categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name }}
           />
         </div>
       ) : (

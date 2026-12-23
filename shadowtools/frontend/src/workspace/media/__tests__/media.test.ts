@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
+import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { getToolScreen } from "../../registry";
 import "../../screens";
 import { MEDIA_CONFIG } from "../media-config";
@@ -10,9 +10,9 @@ import { rangeFromValues, ratioOf, readRanges, sizeDelta, switchRangeFile, value
 
 describe("media studio screens", () => {
   it("resolves a studio screen for every audio and video tool", () => {
-    for (const catalog of ["audio-tools", "video-tools"] as const) {
-      for (const slug of CLIENT_CATALOG_SLUGS[catalog]) {
-        const screen = getToolScreen(slug, catalog);
+    for (const category of ["audio-tools", "video-tools"] as const) {
+      for (const slug of CLIENT_CATEGORY_SLUGS[category]) {
+        const screen = getToolScreen(slug, category);
         expect(screen?.Layout, slug).toBeTypeOf("function");
         expect(MEDIA_CONFIG[slug], slug).toBeDefined();
         expect(screen?.legacy).not.toBe(true);

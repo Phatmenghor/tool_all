@@ -1,9 +1,9 @@
 /* The 20 Education, Career & Forms Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/education-career-forms-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/education-career-forms-tools.json); this file only classifies slugs. */
 
 export type EduGroup = "study" | "career" | "forms";
 
-export const EDU_GROUPS: Record<EduGroup, readonly string[]> = {
+const EDU_GROUPS: Record<EduGroup, readonly string[]> = {
   study: [
     "citation-reference-generator",
     "bibtex-formatter-converter",
@@ -36,13 +36,6 @@ const GROUP_BY_SLUG = new Map<string, EduGroup>(
   (Object.entries(EDU_GROUPS) as [EduGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const EDU_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function eduGroupOf(slug: string): EduGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "citation-reference-generator" -> "citationReferenceGenerator": the key stem used for per-tool extra guide copy (guide.edu.x.<stem>). */
-export function eduExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

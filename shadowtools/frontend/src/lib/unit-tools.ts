@@ -1,5 +1,5 @@
 /* The 28 Unit Conversion Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/unit-conversion-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/unit-conversion-tools.json); this file only classifies slugs. */
 
 export type UnitGroup = "physical" | "engineering" | "digital" | "everyday";
 

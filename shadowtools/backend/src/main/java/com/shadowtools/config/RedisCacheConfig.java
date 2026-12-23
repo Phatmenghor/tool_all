@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
-import com.shadowtools.features.masterdata.dto.response.CatalogSummary;
+import com.shadowtools.features.masterdata.dto.response.CategorySummary;
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
 import com.shadowtools.shared.constants.CacheNames;
@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Configures typed Jackson Redis caching for catalog DTOs with a fail-open error handler so
+ * Configures typed Jackson Redis caching for category DTOs with a fail-open error handler so
  * temporary Redis issues fall back to PostgreSQL.
  */
 @Configuration
@@ -36,7 +36,7 @@ import java.util.Map;
 public class RedisCacheConfig implements CachingConfigurer {
 
     private static final Duration DEFAULT_CACHE_TTL = Duration.ofSeconds(60);
-    private static final Duration CATALOG_CACHE_TTL = Duration.ofMinutes(5);
+    private static final Duration CATEGORY_CACHE_TTL = Duration.ofMinutes(5);
     private static final Duration TOOL_DETAIL_CACHE_TTL = Duration.ofMinutes(2);
     private static final Duration HIGHLIGHTED_TOOLS_CACHE_TTL = Duration.ofMinutes(1);
     private static final Duration SETTINGS_CACHE_TTL = Duration.ofMinutes(5);
@@ -54,8 +54,8 @@ public class RedisCacheConfig implements CachingConfigurer {
     public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
         ObjectMapper om = cacheMapper();
 
-        JavaType catalogListType =
-                om.getTypeFactory().constructCollectionType(List.class, CatalogSummary.class);
+        JavaType categoryListType =
+                om.getTypeFactory().constructCollectionType(List.class, CategorySummary.class);
         JavaType toolListType =
                 om.getTypeFactory().constructCollectionType(List.class, ToolSummary.class);
         JavaType settingsMapType =
@@ -66,8 +66,8 @@ public class RedisCacheConfig implements CachingConfigurer {
                 builder.cacheDefaults(
                                 jsonConfig(om, om.constructType(Object.class), DEFAULT_CACHE_TTL))
                         .withCacheConfiguration(
-                                CacheNames.CATALOGS,
-                                jsonConfig(om, catalogListType, CATALOG_CACHE_TTL))
+                                CacheNames.CATEGORIES,
+                                jsonConfig(om, categoryListType, CATEGORY_CACHE_TTL))
                         .withCacheConfiguration(
                                 CacheNames.TOOL_DETAIL,
                                 jsonConfig(

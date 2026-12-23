@@ -3,8 +3,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";
-import { searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
-import type { ToolHit } from "@/features/catalogs/store/models/public-catalog";
+import { searchPublicTools } from "@/features/categories/services/public-category.service";
+import type { ToolHit } from "@/features/categories/store/models/public-category";
 
 export function ToolSlugCombobox({
   value,

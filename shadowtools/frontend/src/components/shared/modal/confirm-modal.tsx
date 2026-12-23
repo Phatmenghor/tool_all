@@ -19,7 +19,7 @@ import { AppLabel } from "@/components/custom/app-label";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
 /** Visual tone of a confirm dialog. */
-export type ConfirmVariant = "danger" | "warning" | "info" | "default";
+type ConfirmVariant = "danger" | "warning" | "info" | "default";
 
 const TONE: Record<ConfirmVariant, AppModalTone> = { danger: "danger", warning: "warning", info: "info", default: "primary" };
 const ICON: Record<ConfirmVariant, ReactNode> = {

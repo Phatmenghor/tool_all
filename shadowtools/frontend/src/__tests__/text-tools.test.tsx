@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
-import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { OptionField } from "@/features/catalogs";
+import { CategoryIcon } from "@/components/site/category-icon";
+import type { OptionField } from "@/features/categories";
 import { DEV_TOOL_SLUGS, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { TEXT_GROUPS, TEXT_TOOL_SLUGS, textExtraKey, textGroupOf } from "@/lib/text-tools";
@@ -60,8 +60,8 @@ describe("Text Tools icons", () => {
     expect(toolVisual("json-formatter").gradient).not.toBe(toolVisual("reverse-text").gradient);
   });
 
-  it("shows the Text Tools catalog with its own icon", () => {
-    const { container } = render(<CatalogIcon name="Type" />);
+  it("shows the Text Tools category with its own icon", () => {
+    const { container } = render(<CategoryIcon name="Type" />);
     expect(container.querySelector("svg")?.getAttribute("class")).toContain("lucide-type");
   });
 });

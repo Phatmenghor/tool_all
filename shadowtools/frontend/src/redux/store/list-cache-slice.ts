@@ -7,14 +7,14 @@
  */
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-export const CACHE_TTL_MS = 5 * 60 * 1000;
+const CACHE_TTL_MS = 5 * 60 * 1000;
 
 interface CachedPage {
   data: unknown;
   at: number;
 }
 
-export interface ListCacheState {
+interface ListCacheState {
   pages: Record<string, CachedPage>;
   lastKeys: Record<string, { key: string; at: number }>;
   /** The last view (page, search, filters, sort) of each table, restored when it is opened again without ?q=. */

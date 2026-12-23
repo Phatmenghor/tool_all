@@ -1,6 +1,7 @@
 /** Barrel file: one import point for i18n. */
 import en from "./messages/en.json";
 import kh from "./messages/kh.json";
+import { partsEn, partsKh } from "./messages/parts";
 
 export const LOCALES = ["en", "kh"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -10,7 +11,28 @@ export const LOCALE_STORAGE_KEY = "shadowtools-locale";
 
 export type Messages = typeof en;
 
-const BUNDLES: Record<Locale, Messages> = { en, kh };
+type Tree = { [key: string]: unknown };
+
+/** Deep-merge translation trees; later parts add keys and never replace existing ones. */
+function mergeTrees(base: Tree, parts: Tree[]): Tree {
+  const out: Tree = { ...base };
+  for (const part of parts) {
+    for (const [k, v] of Object.entries(part)) {
+      const cur = out[k];
+      if (cur && v && typeof cur === "object" && typeof v === "object") out[k] = mergeTrees(cur as Tree, [v as Tree]);
+      else if (!(k in out)) out[k] = v;
+    }
+  }
+  return out;
+}
+
+/** The full message bundles: the two main files plus every part file. */
+export const MESSAGES: Record<Locale, Messages> = {
+  en: mergeTrees(en as Tree, partsEn as Tree[]) as Messages,
+  kh: mergeTrees(kh as Tree, partsKh as Tree[]) as Messages,
+};
+
+const BUNDLES = MESSAGES;
 
 export function isLocale(v: string | undefined | null): v is Locale {
   return !!v && (LOCALES as readonly string[]).includes(v);

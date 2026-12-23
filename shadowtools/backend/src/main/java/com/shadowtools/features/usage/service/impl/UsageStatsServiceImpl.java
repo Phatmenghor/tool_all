@@ -1,10 +1,10 @@
 package com.shadowtools.features.usage.service.impl;
 
-import com.shadowtools.enums.CatalogStatus;
+import com.shadowtools.enums.CategoryStatus;
 import com.shadowtools.features.masterdata.specification.ToolSpecification;
 import com.shadowtools.features.usage.dto.request.PopularToolsRequest;
 import com.shadowtools.features.usage.dto.request.UsageStatsRequest;
-import com.shadowtools.features.usage.dto.response.CatalogViews;
+import com.shadowtools.features.usage.dto.response.CategoryViews;
 import com.shadowtools.features.usage.dto.response.DailyUsage;
 import com.shadowtools.features.usage.dto.response.ToolRank;
 import com.shadowtools.features.usage.dto.response.UsageStatsResponse;
@@ -69,12 +69,12 @@ public class UsageStatsServiceImpl implements UsageStatsService {
         Object[] actors = repository.actorTotals(from, tomorrow, withTest).get(0);
 
         // The busiest tools, and the ones that grew.
-        List<ToolRank> popular = ranks(repository.topTools(from, tomorrow, withTest, PageRequest.of(0, limit)), null);
+        List<ToolRank> popular = ranks(repository.topTools(from, tomorrow, withTest, PageRequest.of(0, limit)));
         List<ToolRank> trending = trend(days, limit, withTest, false);
 
-        List<CatalogViews> catalogs = new ArrayList<>();
-        for (Object[] row : repository.catalogViews(from, tomorrow, withTest))
-            catalogs.add(new CatalogViews((String) row[0], ReportingValues.countOrZero(row[1])));
+        List<CategoryViews> categories = new ArrayList<>();
+        for (Object[] row : repository.categoryViews(from, tomorrow, withTest))
+            categories.add(new CategoryViews((String) row[0], ReportingValues.countOrZero(row[1])));
 
         var recent =
                 withTest
@@ -97,7 +97,7 @@ public class UsageStatsServiceImpl implements UsageStatsService {
                 daily(days, from, withTest),
                 popular,
                 trending,
-                catalogs,
+                categories,
                 mapper.toResponses(recent));
     }
 
@@ -114,9 +114,8 @@ public class UsageStatsServiceImpl implements UsageStatsService {
                                     tomorrow.minusDays(days),
                                     tomorrow,
                                     ToolSpecification.USABLE,
-                                    CatalogStatus.DISABLED,
-                                    PageRequest.of(0, limit)),
-                            null);
+                                    CategoryStatus.DISABLED,
+                                    PageRequest.of(0, limit)));
                 });
     }
 
@@ -146,7 +145,7 @@ public class UsageStatsServiceImpl implements UsageStatsService {
         List<ToolRank> grown = new ArrayList<>();
         for (Object[] row : current) {
             long views = ReportingValues.countOrZero(row[3]);
-            long before = previous.getOrDefault((String) row[0], 0L);
+            long before = previous.getOrDefault(row[0], 0L);
             if (views <= before) continue;
             Double growth = before == 0 ? null : Math.round((views - before) * 1000.0 / before) / 10.0;
             grown.add(new ToolRank(0, (String) row[0], (String) row[1], (String) row[2], views, before, growth));
@@ -159,7 +158,7 @@ public class UsageStatsServiceImpl implements UsageStatsService {
 
         List<ToolRank> top = new ArrayList<>();
         for (ToolRank r : grown.subList(0, Math.min(limit, grown.size())))
-            top.add(new ToolRank(top.size() + 1, r.getSlug(), r.getName(), r.getCatalogSlug(), r.getViews(), r.getPreviousViews(), r.getGrowthPercent()));
+            top.add(new ToolRank(top.size() + 1, r.getSlug(), r.getName(), r.getCategorySlug(), r.getViews(), r.getPreviousViews(), r.getGrowthPercent()));
         return top;
     }
 
@@ -167,11 +166,11 @@ public class UsageStatsServiceImpl implements UsageStatsService {
             LocalDateTime from, LocalDateTime to, boolean withTest, boolean publicOnly) {
         PageRequest pool = PageRequest.of(0, TREND_POOL);
         return publicOnly
-                ? repository.topPublicTools(from, to, ToolSpecification.USABLE, CatalogStatus.DISABLED, pool)
+                ? repository.topPublicTools(from, to, ToolSpecification.USABLE, CategoryStatus.DISABLED, pool)
                 : repository.topTools(from, to, withTest, pool);
     }
 
-    private static List<ToolRank> ranks(List<Object[]> rows, Map<String, Long> previous) {
+    private static List<ToolRank> ranks(List<Object[]> rows) {
         List<ToolRank> out = new ArrayList<>();
         for (Object[] row : rows)
             out.add(

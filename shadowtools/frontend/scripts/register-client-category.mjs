@@ -2,9 +2,9 @@
 /* Register (or refresh) one category-level browser migration in a single, repeatable step:
  *   node scripts/register-client-category.mjs <category> <folder> <ENGINES_EXPORT> [--keep slug1,slug2]
  *
- * - adds/refreshes the category's slug list in src/tools/client/slugs.ts (every catalog slug minus --keep)
+ * - adds/refreshes the category's slug list in src/tools/client/slugs.ts (every category slug minus --keep)
  * - adds the lazy loader `import("./<folder>").then((m) => m.<ENGINES_EXPORT>)` to src/tools/client/index.ts
- * - sets "strategy": "CLIENT_SIDE" for those slugs in shadowtools-backend/.../catalog/<category>.json (slugs passed to --keep are left untouched)
+ * - sets "strategy": "CLIENT_SIDE" for those slugs in shadowtools-backend/.../category/<category>.json (slugs passed to --keep are left untouched)
  * Then run scripts/generate-client-manifest.mjs and, if you need new golden files, the former Python worker's export_client_golden.py (git tag `worker-final`). */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,9 +19,9 @@ if (!category || !folder || !exportName) {
 const keepIdx = rest.indexOf("--keep");
 const keep = new Set(keepIdx >= 0 ? rest[keepIdx + 1].split(",").filter(Boolean) : []);
 
-const catalogPath = path.resolve(root, `../backend/seed-history/catalog/${category}.json`);
-const catalogSrc = fs.readFileSync(catalogPath, "utf8");
-const tools = JSON.parse(catalogSrc);
+const categoryPath = path.resolve(root, `../backend/seed-history/category/${category}.json`);
+const categorySrc = fs.readFileSync(categoryPath, "utf8");
+const tools = JSON.parse(categorySrc);
 const slugs = tools.map((t) => t.slug).filter((s) => !keep.has(s));
 
 const CRLF = String.fromCharCode(13, 10);
@@ -39,7 +39,9 @@ const slugFile = read(slugsPath);
 let slugSrc = slugFile.text;
 const block = `  "${category}": [\n${slugs.map((s) => `    "${s}",`).join("\n")}\n  ],\n`;
 const existing = new RegExp(`  "${category}": \\[[\\s\\S]*?\\n  \\],\\n`);
-slugSrc = existing.test(slugSrc) ? slugSrc.replace(existing, block) : slugSrc.replace(/\n\} as const satisfies/, `\n${block}} as const satisfies`);
+slugSrc = existing.test(slugSrc)
+  ? slugSrc.replace(existing, block)
+  : slugSrc.replace(/\n\} as const satisfies/, `\n${block}} as const satisfies`);
 write(slugsPath, slugSrc, slugFile.eol);
 
 // 2. index.ts loader
@@ -52,14 +54,14 @@ if (!indexSrc.includes(`  "${category}": () =>`)) {
 }
 write(indexPath, indexSrc, indexFile.eol);
 
-// 3. catalog strategy (textual edit keeps the file's formatting)
-let catSrc = catalogSrc;
+// 3. category strategy (textual edit keeps the file's formatting)
+let catSrc = categorySrc;
 for (const t of tools) {
   if (keep.has(t.slug)) continue;
   const want = "CLIENT_SIDE";
   const re = new RegExp(`("slug": "${t.slug}"[\\s\\S]*?"strategy": )"[A-Z_]+"`);
   catSrc = catSrc.replace(re, `$1"${want}"`);
 }
-fs.writeFileSync(catalogPath, catSrc);
+fs.writeFileSync(categoryPath, catSrc);
 const check = JSON.parse(catSrc).filter((t) => t.strategy === "CLIENT_SIDE").length;
-console.log(`${category}: ${slugs.length} CLIENT_SIDE (catalog now ${check}), ${keep.size} kept as they were`);
+console.log(`${category}: ${slugs.length} CLIENT_SIDE (category now ${check}), ${keep.size} kept as they were`);

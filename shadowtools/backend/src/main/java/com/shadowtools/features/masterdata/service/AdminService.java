@@ -6,7 +6,7 @@ import com.shadowtools.features.masterdata.dto.response.AdminToolPreviewResponse
 /** Read-only admin views: the dashboard and the staff tool preview. */
 public interface AdminService {
 
-    /** Aggregates catalog, account, processing and feedback metrics for the dashboard. */
+    /** Aggregates category, account, processing and feedback metrics for the dashboard. */
     DashboardResponse dashboard();
 
     /**

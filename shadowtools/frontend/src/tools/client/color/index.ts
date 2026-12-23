@@ -1,7 +1,7 @@
 /* All 22 Color Tools (100% browser-side, using shared/png.ts for PNG outputs). */
 import { FileOut, pickSlugs, type ReportEngine } from "../shared/report";
 import { Opts } from "../shared/opts";
-import { CLIENT_CATALOG_SLUGS } from "../slugs";
+import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import { encodePng } from "../shared/png";
 import { pyRound } from "../shared/py";
 import { PyRandom } from "../shared/py-random";
@@ -1049,5 +1049,5 @@ const RAW: Record<string, RawColorFn> = {
 
 export const COLOR_ENGINES: Record<string, ReportEngine> = pickSlugs(
   Object.fromEntries(Object.entries(RAW).map(([k, fn]) => [k, (input) => fn(new Opts(input.options))])),
-  CLIENT_CATALOG_SLUGS["color-tools"],
+  CLIENT_CATEGORY_SLUGS["color-tools"],
 );

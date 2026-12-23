@@ -23,7 +23,7 @@ export function FileChecksumInput({ detail, shape, session, runner, previewMode 
         onChange={session.setFiles}
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
-        testPicker={previewMode ? { catalogSlug: tool.catalogSlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+        testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
       />
       <OptionsForm fields={expected} values={session.values} onChange={session.setValues} disabled={runner.running} hideFieldExamples />
       {shape.inlineFields.length > 0 && (

@@ -8,9 +8,8 @@ import { runtimeT } from "@/i18n/runtime";
 export const DELIMS: Record<string, string> = { comma: ",", semicolon: ";", tab: "\t", pipe: "|" };
 export const MAX_ROWS = 1_000_000;
 export const MAX_COLS = 5_000;
-export const MAX_CELLS = 10_000_000;
+const MAX_CELLS = 10_000_000;
 export const MAX_PARTS = 200;
-export const MAX_OUT_COLS = 2_000;
 
 const NUM_RX = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
 const NUM_THOUSANDS_RX = /^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/;

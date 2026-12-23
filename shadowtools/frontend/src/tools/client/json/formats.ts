@@ -9,7 +9,7 @@ export const setKey = (o: JObj, k: string, v: J) => {
 
 // ------------------------------------------------------------------------------------------------ cells / tables
 /** Stops spreadsheet programs from running a cell that starts with = + - @ as a formula. */
-export const safeCell = (s: string) => (/^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s) ? `'${s}` : s);
+const safeCell = (s: string) => (/^[=+\-@\t\r]/.test(s) && !/^[+-]?\d+(\.\d+)?$/.test(s) ? `'${s}` : s);
 export const cellText = (v: J | undefined, guard: boolean): string => {
   if (v === undefined || v === null) return "";
   const s = typeof v === "object" ? JSON.stringify(v) : String(v);

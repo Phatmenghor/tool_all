@@ -1,9 +1,9 @@
 /* The 20 Business & E-Commerce Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/business-ecommerce-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/business-ecommerce-tools.json); this file only classifies slugs. */
 
 export type BizGroup = "documents" | "inventory" | "pricing";
 
-export const BIZ_GROUPS: Record<BizGroup, readonly string[]> = {
+const BIZ_GROUPS: Record<BizGroup, readonly string[]> = {
   documents: [
     "quotation-estimate-pdf-generator",
     "purchase-order-pdf-generator",
@@ -36,13 +36,6 @@ const GROUP_BY_SLUG = new Map<string, BizGroup>(
   (Object.entries(BIZ_GROUPS) as [BizGroup, readonly string[]][]).flatMap(([g, slugs]) => slugs.map((s) => [s, g] as const)),
 );
 
-export const BIZ_TOOL_SLUGS: ReadonlySet<string> = new Set(GROUP_BY_SLUG.keys());
-
 export function bizGroupOf(slug: string): BizGroup | null {
   return GROUP_BY_SLUG.get(slug) ?? null;
-}
-
-/** "quotation-estimate-pdf-generator" -> "quotationEstimatePdfGenerator": the key stem used for per-tool extra guide copy (guide.biz.x.<stem>). */
-export function bizExtraKey(slug: string): string {
-  return slug.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase());
 }

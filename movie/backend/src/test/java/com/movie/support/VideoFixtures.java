@@ -1,6 +1,5 @@
 package com.movie.support;
 
-import com.movie.features.video.repository.VideoQueries;
 
 import java.util.HashMap;
 import java.util.Map;

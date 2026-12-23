@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { loadCatalogEngines } from "@/tools/client";
+import { loadCategoryEngines } from "@/tools/client";
 import { TextOut } from "@/tools/client/shared/report";
 
 const run = async (algorithm: string, input = "abc") => {
-  const engines = await loadCatalogEngines("developer-tools");
+  const engines = await loadCategoryEngines("developer-tools");
   const r = await engines["hash-generator"]({ text: "", options: { input, algorithm }, files: [] });
   return (r as TextOut).text.trim();
 };

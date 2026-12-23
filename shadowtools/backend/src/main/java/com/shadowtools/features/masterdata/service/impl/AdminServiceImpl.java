@@ -3,7 +3,7 @@ package com.shadowtools.features.masterdata.service.impl;
 import static com.shadowtools.shared.utils.ReportingValues.countOrZero;
 import static com.shadowtools.shared.utils.ReportingValues.toDate;
 
-import com.shadowtools.features.masterdata.component.CatalogLookup;
+import com.shadowtools.features.masterdata.component.CategoryLookup;
 import com.shadowtools.features.masterdata.dto.response.CountDay;
 import com.shadowtools.features.masterdata.dto.response.DashboardResponse;
 import com.shadowtools.features.masterdata.dto.response.FeedbackSummary;
@@ -15,7 +15,7 @@ import com.shadowtools.features.masterdata.dto.response.AdminToolPreviewResponse
 import com.shadowtools.features.masterdata.dto.response.ToolDetail;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
-import com.shadowtools.features.masterdata.service.CatalogService;
+import com.shadowtools.features.masterdata.service.CategoryService;
 import com.shadowtools.features.masterdata.service.ToolContentService;
 import com.shadowtools.features.masterdata.component.ToolUsability;
 import java.time.LocalDate;
@@ -26,7 +26,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -36,10 +35,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class AdminServiceImpl implements AdminService {
 
-    private final CatalogService catalogService;
+    private final CategoryService categoryService;
     private final ToolContentService toolContentService;
     private final ToolUsability toolUsability;
-    private final CatalogLookup catalogLookup;
+    private final CategoryLookup categoryLookup;
     private final ToolDefinitionRepository toolRepository;
     private final UserRepository userRepository;
     private final FeedbackService feedbackService;
@@ -85,9 +84,9 @@ public class AdminServiceImpl implements AdminService {
 
     @Override
     public AdminToolPreviewResponse previewTool(String slug, String locale) {
-        ToolDetail detail = catalogService.getToolForAdmin(slug, locale);
+        ToolDetail detail = categoryService.getToolForAdmin(slug, locale);
         var content = toolContentService.getPreviewContent(slug);
-        ToolDefinition def = catalogLookup.requirePreviewTool(slug);
+        ToolDefinition def = categoryLookup.requirePreviewTool(slug);
         return new AdminToolPreviewResponse(
                 detail,
                 toolUsability.isEngineAvailable(def),
@@ -95,6 +94,6 @@ public class AdminServiceImpl implements AdminService {
                 toolUsability.effectiveEngineCode(def),
                 toolUsability.effectiveStrategy(def),
                 content,
-                catalogService.getToolTranslations(def.getId()));
+                categoryService.getToolTranslations(def.getId()));
     }
 }

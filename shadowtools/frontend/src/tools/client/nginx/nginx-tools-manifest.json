@@ -1,0 +1,811 @@
+{
+ "category": "developer-tools",
+ "subcategory": "nginx-tools",
+ "tools": [
+  {
+   "order": 1,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Generator",
+   "slug": "nginx-config-generator"
+  },
+  {
+   "order": 2,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Formatter",
+   "slug": "nginx-config-formatter"
+  },
+  {
+   "order": 3,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Validator",
+   "slug": "nginx-config-validator"
+  },
+  {
+   "order": 4,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Minifier",
+   "slug": "nginx-config-minifier"
+  },
+  {
+   "order": 5,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Comparison",
+   "slug": "nginx-config-comparison"
+  },
+  {
+   "order": 6,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Config Analyzer",
+   "slug": "nginx-config-analyzer"
+  },
+  {
+   "order": 7,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Server Block Generator",
+   "slug": "nginx-server-block-generator"
+  },
+  {
+   "order": 8,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Location Block Generator",
+   "slug": "nginx-location-block-generator"
+  },
+  {
+   "order": 9,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Upstream Block Generator",
+   "slug": "nginx-upstream-block-generator"
+  },
+  {
+   "order": 10,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Virtual Host Generator",
+   "slug": "nginx-virtual-host-generator"
+  },
+  {
+   "order": 11,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Environment Config Generator",
+   "slug": "nginx-environment-config-generator"
+  },
+  {
+   "order": 12,
+   "group": "Configuration",
+   "groupSlug": "configuration",
+   "name": "Nginx Directive Reference",
+   "slug": "nginx-directive-reference"
+  },
+  {
+   "order": 13,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Reverse Proxy Generator",
+   "slug": "nginx-reverse-proxy-generator"
+  },
+  {
+   "order": 14,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Load Balancer Generator",
+   "slug": "nginx-load-balancer-generator"
+  },
+  {
+   "order": 15,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "API Gateway Generator",
+   "slug": "nginx-api-gateway-generator"
+  },
+  {
+   "order": 16,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "WebSocket Proxy Generator",
+   "slug": "nginx-websocket-proxy-generator"
+  },
+  {
+   "order": 17,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "TCP Proxy Generator",
+   "slug": "nginx-tcp-proxy-generator"
+  },
+  {
+   "order": 18,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "UDP Proxy Generator",
+   "slug": "nginx-udp-proxy-generator"
+  },
+  {
+   "order": 19,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "gRPC Proxy Generator",
+   "slug": "nginx-grpc-proxy-generator"
+  },
+  {
+   "order": 20,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "URL Rewrite Generator",
+   "slug": "nginx-url-rewrite-generator"
+  },
+  {
+   "order": 21,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "URL Redirect Generator",
+   "slug": "nginx-url-redirect-generator"
+  },
+  {
+   "order": 22,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "HTTP to HTTPS Redirect Generator",
+   "slug": "nginx-http-to-https-redirect-generator"
+  },
+  {
+   "order": 23,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Domain Redirect Generator",
+   "slug": "nginx-domain-redirect-generator"
+  },
+  {
+   "order": 24,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Path Routing Generator",
+   "slug": "nginx-path-routing-generator"
+  },
+  {
+   "order": 25,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Upstream Failover Generator",
+   "slug": "nginx-upstream-failover-generator"
+  },
+  {
+   "order": 26,
+   "group": "Reverse Proxy & Routing",
+   "groupSlug": "reverse-proxy-and-routing",
+   "name": "Maintenance Mode Generator",
+   "slug": "nginx-maintenance-mode-generator"
+  },
+  {
+   "order": 27,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Security Headers Scanner",
+   "slug": "nginx-security-headers-scanner"
+  },
+  {
+   "order": 28,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Security Headers Generator",
+   "slug": "nginx-security-headers-generator"
+  },
+  {
+   "order": 29,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Nginx Security Config Analyzer",
+   "slug": "nginx-security-config-analyzer"
+  },
+  {
+   "order": 30,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "SSL/TLS Config Generator",
+   "slug": "nginx-ssl-tls-config-generator"
+  },
+  {
+   "order": 31,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "SSL Certificate Checker",
+   "slug": "nginx-ssl-certificate-checker"
+  },
+  {
+   "order": 32,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "SSL Certificate Expiry Checker",
+   "slug": "nginx-ssl-certificate-expiry-checker"
+  },
+  {
+   "order": 33,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "CORS Config Generator",
+   "slug": "nginx-cors-config-generator"
+  },
+  {
+   "order": 34,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Content Security Policy Generator",
+   "slug": "nginx-content-security-policy-generator"
+  },
+  {
+   "order": 35,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Content Security Policy Validator",
+   "slug": "nginx-content-security-policy-validator"
+  },
+  {
+   "order": 36,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "HSTS Generator",
+   "slug": "nginx-hsts-generator"
+  },
+  {
+   "order": 37,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Rate Limit Generator",
+   "slug": "nginx-rate-limit-generator"
+  },
+  {
+   "order": 38,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Connection Limit Generator",
+   "slug": "nginx-connection-limit-generator"
+  },
+  {
+   "order": 39,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "IP Allow/Deny Generator",
+   "slug": "nginx-ip-allow-deny-generator"
+  },
+  {
+   "order": 40,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "API Endpoint Blocker",
+   "slug": "nginx-api-endpoint-blocker"
+  },
+  {
+   "order": 41,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "HTTP Method Blocker",
+   "slug": "nginx-http-method-blocker"
+  },
+  {
+   "order": 42,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "User Agent Blocker",
+   "slug": "nginx-user-agent-blocker"
+  },
+  {
+   "order": 43,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Basic Authentication Generator",
+   "slug": "nginx-basic-authentication-generator"
+  },
+  {
+   "order": 44,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Cookie Security Checker",
+   "slug": "nginx-cookie-security-checker"
+  },
+  {
+   "order": 45,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Path Traversal Protection Generator",
+   "slug": "nginx-path-traversal-protection-generator"
+  },
+  {
+   "order": 46,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Hotlink Protection Generator",
+   "slug": "nginx-hotlink-protection-generator"
+  },
+  {
+   "order": 47,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Request Size Limit Generator",
+   "slug": "nginx-request-size-limit-generator"
+  },
+  {
+   "order": 48,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Server Version Hiding Generator",
+   "slug": "nginx-server-version-hiding-generator"
+  },
+  {
+   "order": 49,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Security Hardening Generator",
+   "slug": "nginx-security-hardening-generator"
+  },
+  {
+   "order": 50,
+   "group": "Security",
+   "groupSlug": "security",
+   "name": "Mutual TLS Config Generator",
+   "slug": "nginx-mutual-tls-config-generator"
+  },
+  {
+   "order": 51,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Proxy Cache Generator",
+   "slug": "nginx-proxy-cache-generator"
+  },
+  {
+   "order": 52,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Browser Cache Generator",
+   "slug": "nginx-browser-cache-generator"
+  },
+  {
+   "order": 53,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Static File Cache Generator",
+   "slug": "nginx-static-file-cache-generator"
+  },
+  {
+   "order": 54,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Gzip Compression Generator",
+   "slug": "nginx-gzip-compression-generator"
+  },
+  {
+   "order": 55,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Brotli Compression Generator",
+   "slug": "nginx-brotli-compression-generator"
+  },
+  {
+   "order": 56,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Proxy Buffer Generator",
+   "slug": "nginx-proxy-buffer-generator"
+  },
+  {
+   "order": 57,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Timeout Config Generator",
+   "slug": "nginx-timeout-config-generator"
+  },
+  {
+   "order": 58,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Keepalive Config Generator",
+   "slug": "nginx-keepalive-config-generator"
+  },
+  {
+   "order": 59,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Worker Process Calculator",
+   "slug": "nginx-worker-process-calculator"
+  },
+  {
+   "order": 60,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Worker Connection Calculator",
+   "slug": "nginx-worker-connection-calculator"
+  },
+  {
+   "order": 61,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "File Upload Config Generator",
+   "slug": "nginx-file-upload-config-generator"
+  },
+  {
+   "order": 62,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "HTTP/2 Config Generator",
+   "slug": "nginx-http-2-config-generator"
+  },
+  {
+   "order": 63,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "HTTP/3 Config Generator",
+   "slug": "nginx-http-3-config-generator"
+  },
+  {
+   "order": 64,
+   "group": "Performance",
+   "groupSlug": "performance",
+   "name": "Performance Config Analyzer",
+   "slug": "nginx-performance-config-analyzer"
+  },
+  {
+   "order": 65,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Access Log Analyzer",
+   "slug": "nginx-access-log-analyzer"
+  },
+  {
+   "order": 66,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Error Log Analyzer",
+   "slug": "nginx-error-log-analyzer"
+  },
+  {
+   "order": 67,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Log Format Generator",
+   "slug": "nginx-log-format-generator"
+  },
+  {
+   "order": 68,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "JSON Log Format Generator",
+   "slug": "nginx-json-log-format-generator"
+  },
+  {
+   "order": 69,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "LEEF Log Format Generator",
+   "slug": "nginx-leef-log-format-generator"
+  },
+  {
+   "order": 70,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Syslog Config Generator",
+   "slug": "nginx-syslog-config-generator"
+  },
+  {
+   "order": 71,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Log Rotation Generator",
+   "slug": "nginx-log-rotation-generator"
+  },
+  {
+   "order": 72,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "HTTP Status Code Analyzer",
+   "slug": "nginx-http-status-code-analyzer"
+  },
+  {
+   "order": 73,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Request Traffic Analyzer",
+   "slug": "nginx-request-traffic-analyzer"
+  },
+  {
+   "order": 74,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Response Time Analyzer",
+   "slug": "nginx-response-time-analyzer"
+  },
+  {
+   "order": 75,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "IP Traffic Analyzer",
+   "slug": "nginx-ip-traffic-analyzer"
+  },
+  {
+   "order": 76,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Nginx Status Analyzer",
+   "slug": "nginx-status-analyzer"
+  },
+  {
+   "order": 77,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Upstream Response Analyzer",
+   "slug": "nginx-upstream-response-analyzer"
+  },
+  {
+   "order": 78,
+   "group": "Logging & Monitoring",
+   "groupSlug": "logging-and-monitoring",
+   "name": "Suspicious Request Analyzer",
+   "slug": "nginx-suspicious-request-analyzer"
+  },
+  {
+   "order": 79,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Website Availability Checker",
+   "slug": "nginx-website-availability-checker"
+  },
+  {
+   "order": 80,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "HTTP Header Checker",
+   "slug": "nginx-http-header-checker"
+  },
+  {
+   "order": 81,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "HTTP Response Checker",
+   "slug": "nginx-http-response-checker"
+  },
+  {
+   "order": 82,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "HTTP Redirect Checker",
+   "slug": "nginx-http-redirect-checker"
+  },
+  {
+   "order": 83,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "HTTP Protocol Checker",
+   "slug": "nginx-http-protocol-checker"
+  },
+  {
+   "order": 84,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "DNS Lookup",
+   "slug": "nginx-dns-lookup"
+  },
+  {
+   "order": 85,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "SSL Chain Checker",
+   "slug": "nginx-ssl-chain-checker"
+  },
+  {
+   "order": 86,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "TLS Protocol Checker",
+   "slug": "nginx-tls-protocol-checker"
+  },
+  {
+   "order": 87,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Nginx Version Checker",
+   "slug": "nginx-version-checker"
+  },
+  {
+   "order": 88,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Location Matching Tester",
+   "slug": "nginx-location-matching-tester"
+  },
+  {
+   "order": 89,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Rewrite Rule Tester",
+   "slug": "nginx-rewrite-rule-tester"
+  },
+  {
+   "order": 90,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Nginx Regex Tester",
+   "slug": "nginx-regex-tester"
+  },
+  {
+   "order": 91,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "MIME Type Checker",
+   "slug": "nginx-mime-type-checker"
+  },
+  {
+   "order": 92,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Compression Checker",
+   "slug": "nginx-compression-checker"
+  },
+  {
+   "order": 93,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Cache Header Checker",
+   "slug": "nginx-cache-header-checker"
+  },
+  {
+   "order": 94,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "CORS Header Tester",
+   "slug": "nginx-cors-header-tester"
+  },
+  {
+   "order": 95,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Localhost Header Analyzer",
+   "slug": "nginx-localhost-header-analyzer"
+  },
+  {
+   "order": 96,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "Nginx Error Troubleshooter",
+   "slug": "nginx-error-troubleshooter"
+  },
+  {
+   "order": 97,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Docker Nginx Generator",
+   "slug": "nginx-docker-nginx-generator"
+  },
+  {
+   "order": 98,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Docker Compose Nginx Generator",
+   "slug": "nginx-docker-compose-nginx-generator"
+  },
+  {
+   "order": 99,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Kubernetes Nginx Ingress Generator",
+   "slug": "nginx-kubernetes-nginx-ingress-generator"
+  },
+  {
+   "order": 100,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Static Website Config Generator",
+   "slug": "nginx-static-website-config-generator"
+  },
+  {
+   "order": 101,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "SPA Config Generator",
+   "slug": "nginx-spa-config-generator"
+  },
+  {
+   "order": 102,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Next.js Nginx Generator",
+   "slug": "nginx-nextjs-nginx-generator"
+  },
+  {
+   "order": 103,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "React Nginx Generator",
+   "slug": "nginx-react-nginx-generator"
+  },
+  {
+   "order": 104,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Angular Nginx Generator",
+   "slug": "nginx-angular-nginx-generator"
+  },
+  {
+   "order": 105,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Vue.js Nginx Generator",
+   "slug": "nginx-vuejs-nginx-generator"
+  },
+  {
+   "order": 106,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Spring Boot Nginx Generator",
+   "slug": "nginx-spring-boot-nginx-generator"
+  },
+  {
+   "order": 107,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Node.js Nginx Generator",
+   "slug": "nginx-nodejs-nginx-generator"
+  },
+  {
+   "order": 108,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "PHP Nginx Generator",
+   "slug": "nginx-php-nginx-generator"
+  },
+  {
+   "order": 109,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Python Nginx Generator",
+   "slug": "nginx-python-nginx-generator"
+  },
+  {
+   "order": 110,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "WordPress Nginx Generator",
+   "slug": "nginx-wordpress-nginx-generator"
+  },
+  {
+   "order": 111,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "PostgreSQL TCP Proxy Generator",
+   "slug": "nginx-postgresql-tcp-proxy-generator"
+  },
+  {
+   "order": 112,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Multi-Application Config Generator",
+   "slug": "nginx-multi-application-config-generator"
+  },
+  {
+   "order": 113,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Nginx Installation Command Generator",
+   "slug": "nginx-installation-command-generator"
+  },
+  {
+   "order": 114,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Nginx Management Command Generator",
+   "slug": "nginx-management-command-generator"
+  },
+  {
+   "order": 115,
+   "group": "Deployment & Integration",
+   "groupSlug": "deployment-and-integration",
+   "name": "Nginx Cron Schedule Generator",
+   "slug": "nginx-cron-schedule-generator"
+  }
+ ]
+}

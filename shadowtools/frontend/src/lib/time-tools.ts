@@ -1,5 +1,5 @@
 /* The 30 Date & Time Tools, grouped the way people use them. Used for icons/colours (tool-visual) and for the friendly guide copy (tool-guide).
- * The catalog itself lives in the backend (catalog/date-time-tools.json); this file only classifies slugs. */
+ * The category itself lives in the backend (category/date-time-tools.json); this file only classifies slugs. */
 
 export type TimeGroup = "zones" | "schedules" | "calendars";
 

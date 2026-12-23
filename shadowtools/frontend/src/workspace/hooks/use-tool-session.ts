@@ -3,7 +3,7 @@
 /* The visitor's working state for one tool: text, options and files. Starts from defaults, then (in this order) a share link, a result sent from another tool, or the options remembered on this device. */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { OptionValues } from "@/components/tools/options-form";
-import type { ToolDetail } from "@/features/catalogs";
+import type { ToolDetail } from "@/features/categories";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { changedFields, mergeDefaults, rememberable } from "../lib/options";
 import { isSensitiveTool } from "../lib/sensitive";
@@ -32,7 +32,7 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
   const { hydrated } = useWorkspaceStorage();
   const remember = useAppSelector((s) => (s as unknown as Root).workspace.remember);
   const saved = useAppSelector((s) => (s as unknown as Root).workspace.options[slug]);
-  const sensitive = isSensitiveTool(slug, tool.catalogSlug);
+  const sensitive = isSensitiveTool(slug, tool.categorySlug, tool.subcategorySlug);
 
   const [text, setText] = useState("");
   const [values, setValues] = useState<OptionValues>(() => mergeDefaults(fields, presetOptions));

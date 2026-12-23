@@ -2,14 +2,14 @@
 import { loadPdfJsDocument, parsePageSelection } from "./pdf-shared";
 import { runtimeT } from "@/i18n/runtime";
 
-export interface CanvasLike {
+interface CanvasLike {
   width: number;
   height: number;
   getContext: (type: "2d") => unknown;
 }
-export type CanvasFactory = (width: number, height: number) => CanvasLike;
+type CanvasFactory = (width: number, height: number) => CanvasLike;
 
-export const browserCanvas: CanvasFactory = (width, height) => {
+const browserCanvas: CanvasFactory = (width, height) => {
   const c = document.createElement("canvas");
   c.width = width;
   c.height = height;

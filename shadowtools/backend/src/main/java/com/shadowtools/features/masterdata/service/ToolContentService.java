@@ -13,8 +13,8 @@ import java.util.UUID;
  */
 public interface ToolContentService {
 
-    /** Sub-groups of a catalog, in display order; an unknown slug gives an empty list. */
-    List<GroupResponse> getGroups(String catalogSlug);
+    /** Sub-groups of a category, in display order; an unknown slug gives an empty list. */
+    List<GroupResponse> getGroups(String categorySlug);
 
     /** Returns the visible guide and FAQ entries of a public tool. */
     ToolContentResponse getPublicContent(String slug);

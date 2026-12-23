@@ -14,7 +14,7 @@ public class ToolUsageLogResponse {
     private UUID toolId;
     private String toolSlug;
     private String toolName;
-    private String catalogSlug;
+    private String categorySlug;
     private UUID userId;
     private String userEmail;
     private String userName;

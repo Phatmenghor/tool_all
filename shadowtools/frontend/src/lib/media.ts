@@ -7,7 +7,7 @@ import { getMediaUrl } from "@/config/env";
 
 export type ImageSize = "sm" | "md" | "o";
 
-export const IMAGE_SIZES: readonly ImageSize[] = ["sm", "md", "o"];
+const IMAGE_SIZES: readonly ImageSize[] = ["sm", "md", "o"];
 /** Width in px of each size, used for srcset. "o" (original) is capped by the storage service. */
 const SIZE_WIDTH: Record<ImageSize, number> = { sm: 160, md: 640, o: 1600 };
 

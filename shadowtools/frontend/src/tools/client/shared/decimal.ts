@@ -12,9 +12,8 @@ export type Dec = InstanceType<typeof D>;
 export const HALF_UP = DecimalBase.ROUND_HALF_UP;
 export const HALF_EVEN = DecimalBase.ROUND_HALF_EVEN;
 export const CEIL = DecimalBase.ROUND_CEIL;
-export const FLOOR = DecimalBase.ROUND_FLOOR;
 
-export const MAX_ABS = new D("1e15");
+const MAX_ABS = new D("1e15");
 export const MAX_SCHEDULE = 1_200;
 const NUM_RE = /^[+-]?(?:\d[\d,_ ]*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/;
 const MAX_TOKEN = 80;
@@ -24,7 +23,7 @@ const MAX_TOKEN = 80;
 let ctxPrec = 28;
 
 /** Run `fn` with 40-digit context precision, like the worker's `@cc.hp` decorator. */
-export function withHp<T>(fn: () => T): T {
+function withHp<T>(fn: () => T): T {
   const prev = ctxPrec;
   ctxPrec = 40;
   try {
@@ -173,7 +172,3 @@ export function div(a: Dec, b: Dec, what = "the value"): Dec {
 
 /** Decimal `to_integral_value()` (default context rounding is half-even). */
 export const integral = (d: Dec, rounding: DecimalBase.Rounding = HALF_EVEN) => d.toDecimalPlaces(0, rounding);
-
-/** Thousands separators like Python's `f"{n:,}"`. */
-export const commas = (n: number | bigint | Dec) =>
-  (typeof n === "bigint" ? n.toString() : new D(n).toFixed(0)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");

@@ -5,6 +5,8 @@ import lombok.Getter;
 /** A failure that becomes the error envelope; may name the request field that caused it. */
 @Getter
 public class ApiException extends RuntimeException {
+    private static final long serialVersionUID = 1L;
+
     private final int status;
     private final String field;
     private final String detail;

@@ -4,10 +4,10 @@ import { ArrowUpRight } from "lucide-react";
 import { FavoriteToolButton } from "@/components/site/favorite-tool-button";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { toolVisual } from "@/lib/tool-visual";
-import { ToolSummary } from "@/features/catalogs";
+import { ToolSummary } from "@/features/categories";
 
 /** Tool card: its own icon and colour, name, two lines of description, and quick favorite button. Only usable tools are listed. */
-export function ToolCard({ tool, showCatalog = false }: { tool: ToolSummary; showCatalog?: boolean }) {
+export function ToolCard({ tool, showCategory = false }: { tool: ToolSummary; showCategory?: boolean }) {
   const { Icon, gradient, glow } = toolVisual(tool.slug);
   return (
     <Link
@@ -32,7 +32,7 @@ export function ToolCard({ tool, showCatalog = false }: { tool: ToolSummary; sho
         <h3 className="text-base font-semibold leading-snug tracking-tight">{tool.name}</h3>
         {tool.shortDescription && <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">{tool.shortDescription}</p>}
       </div>
-      {showCatalog && <p className="mt-auto text-xs font-medium text-muted-foreground">{tool.catalogName}</p>}
+      {showCategory && <p className="mt-auto text-xs font-medium text-muted-foreground">{tool.categoryName}</p>}
     </Link>
   );
 }

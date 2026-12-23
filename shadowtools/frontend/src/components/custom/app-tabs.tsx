@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { AppToggleButton } from "./app-toggle-button";
 
-export type AppTabsLook = "pill" | "underline" | "bar" | "tint" | "segmented" | "sheet" | "plain";
+type AppTabsLook = "pill" | "underline" | "bar" | "tint" | "segmented" | "sheet" | "plain";
 
 export interface AppTabItem<T extends string = string> {
   value: T;
@@ -58,17 +58,22 @@ const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: s
   },
   segmented: {
     list: "inline-flex rounded-lg bg-zinc-900 p-0.5 text-xs",
-    tab: "rounded-md px-3 py-1.5 font-medium transition",
+    tab: "rounded-md px-3 py-1.5 font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-300",
     on: "bg-violet-500 text-white",
     off: "text-zinc-400 hover:text-zinc-100",
   },
   sheet: {
     list: "flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1",
-    tab: "shrink-0 rounded-t-md px-3 py-1 text-xs",
+    tab: "shrink-0 rounded-t-md px-3 py-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#107c41]",
     on: "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm",
     off: "text-[#444] hover:bg-[#e6e6e6]",
   },
-  plain: { list: "flex gap-1", tab: "", on: "", off: "" },
+  plain: {
+    list: "flex gap-1",
+    tab: "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
+    on: "",
+    off: "",
+  },
 };
 
 /* One accessible tablist: ARIA tab roles, roving focus, Left/Right/Home/End keys. Controlled by value. */
@@ -87,6 +92,12 @@ export function AppTabs<T extends string = string>({
   const style = LOOKS[look];
   const enabled = items.filter((i) => !i.disabled);
   const focusable = enabled.some((i) => i.value === value) ? value : enabled[0]?.value;
+
+  /* Keep the active tab visible when the list scrolls sideways. */
+  React.useEffect(() => {
+    const el = listRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [value]);
 
   /* Move selection (and focus) to the neighbouring enabled tab. */
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {

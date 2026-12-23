@@ -6,7 +6,7 @@ import { AppSelect } from "@/components/custom";
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
-export interface PdfSwitcherItem {
+interface PdfSwitcherItem {
   id: string;
   name: string;
   pageCount?: number;

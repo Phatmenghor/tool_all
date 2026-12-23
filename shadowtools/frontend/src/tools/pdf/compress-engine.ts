@@ -9,7 +9,7 @@ import { loadPdfLibDocument, pdfBlob, stemOf } from "./pdf-shared";
 import type { GeneratedPdfOutput } from "./organize-engines";
 
 export type CompressLevel = "light" | "balanced" | "strong";
-export const COMPRESS_LEVELS: Record<CompressLevel, { maxSide: number; quality: number } | null> = {
+const COMPRESS_LEVELS: Record<CompressLevel, { maxSide: number; quality: number } | null> = {
   light: null,
   balanced: { maxSide: 1600, quality: 0.75 },
   strong: { maxSide: 1100, quality: 0.55 },

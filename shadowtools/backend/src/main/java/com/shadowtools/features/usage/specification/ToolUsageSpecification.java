@@ -17,23 +17,23 @@ public final class ToolUsageSpecification extends BaseSpecification {
     private ToolUsageSpecification() {}
 
     public static Specification<ToolUsageLog> filter(ToolUsageFilterRequest f) {
-        Specification<ToolUsageLog> s = Specification.<ToolUsageLog>where(active());
+        Specification<ToolUsageLog> s = BaseSpecification.<ToolUsageLog>active();
 
         // Only the listed tools.
         List<String> slugs = cleanSlugs(f.getToolSlugs());
         if (!slugs.isEmpty()) s = s.and((r, q, cb) -> r.get("toolSlug").in(slugs));
 
-        // Only one catalog (category).
-        if (f.getCatalogSlug() != null && !f.getCatalogSlug().isBlank()) {
-            String catalog = f.getCatalogSlug().trim().toLowerCase(Locale.ROOT);
+        // Only one category (category).
+        if (f.getCategorySlug() != null && !f.getCategorySlug().isBlank()) {
+            String category = f.getCategorySlug().trim().toLowerCase(Locale.ROOT);
             s =
                     s.and(
                             (r, q, cb) ->
                                     cb.equal(
                                             r.join("tool", JoinType.INNER)
-                                                    .join("catalog", JoinType.INNER)
+                                                    .join("category", JoinType.INNER)
                                                     .get("slug"),
-                                            catalog));
+                                            category));
         }
 
         // Signed-in users only, or guests only.

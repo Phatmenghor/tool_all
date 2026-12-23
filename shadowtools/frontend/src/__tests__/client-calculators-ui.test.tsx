@@ -3,14 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CLIENT_ENGINE_CODES, loadClientTool } from "@/tools/registry";
-import { CLIENT_CATALOG_SLUGS } from "@/tools/client/slugs";
-import type { OptionField } from "@/features/catalogs";
+import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
+import type { OptionField } from "@/features/categories";
 
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn(), post: vi.fn() } }));
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
-const CATALOG = JSON.parse(
-  fs.readFileSync(path.resolve(__dirname, "../../../backend/seed-history/catalog/calculator-tools.json"), "utf8"),
+const CATEGORY = JSON.parse(
+  fs.readFileSync(path.resolve(__dirname, "../../../backend/seed-history/category/calculator-tools.json"), "utf8"),
 ) as {
   slug: string;
   name: string;
@@ -18,7 +18,7 @@ const CATALOG = JSON.parse(
   engineCode: string;
   definition: { files: null; options: OptionField[]; output: string };
 }[];
-const SLUGS = CLIENT_CATALOG_SLUGS["calculator-tools"];
+const SLUGS = CLIENT_CATEGORY_SLUGS["calculator-tools"];
 
 let fetchSpy: ReturnType<typeof vi.fn>;
 beforeEach(() => {
@@ -30,11 +30,11 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("catalog + registry wiring", () => {
-  it("every calculator is CLIENT_SIDE in the catalog and registered as a browser engine", () => {
+describe("category + registry wiring", () => {
+  it("every calculator is CLIENT_SIDE in the category and registered as a browser engine", () => {
     expect(SLUGS).toHaveLength(10);
     for (const slug of SLUGS) {
-      const entry = CATALOG.find((c) => c.slug === slug);
+      const entry = CATEGORY.find((c) => c.slug === slug);
       expect(entry?.strategy, slug).toBe("CLIENT_SIDE");
       expect(entry?.engineCode, slug).toBe(slug);
       expect(CLIENT_ENGINE_CODES, slug).toContain(slug);
@@ -44,7 +44,7 @@ describe("catalog + registry wiring", () => {
   it("the generated client manifest lists every calculator (backend marks them usable from it)", () => {
     const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../tools/client-manifest.json"), "utf8")) as string[];
     const backend = JSON.parse(
-      fs.readFileSync(path.resolve(__dirname, "../../../backend/src/main/resources/catalog/client-manifest.json"), "utf8"),
+      fs.readFileSync(path.resolve(__dirname, "../../../backend/src/main/resources/category/client-manifest.json"), "utf8"),
     ) as string[];
     for (const slug of SLUGS) {
       expect(manifest, slug).toContain(slug);
@@ -52,10 +52,10 @@ describe("catalog + registry wiring", () => {
     }
   });
 
-  it.each(SLUGS.map((s) => [s]))("%s runs its catalog defaults in the browser", async (slug) => {
+  it.each(SLUGS.map((s) => [s]))("%s runs its category defaults in the browser", async (slug) => {
     const tool = await loadClientTool(slug);
     expect(tool?.hideTextInput).toBe(true);
-    const entry = CATALOG.find((c) => c.slug === slug)!;
+    const entry = CATEGORY.find((c) => c.slug === slug)!;
     const defaults = Object.fromEntries(entry.definition.options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default]));
     const out = await tool!.run({ text: "", options: defaults, files: [] });
     expect(out.json, slug).toBeTruthy();
