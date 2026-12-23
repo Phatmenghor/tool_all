@@ -61,6 +61,7 @@ const KEYS: Key[][] = [
   ],
 ];
 
+/** Calculator input with a key pad. */
 export function ScientificInput(props: LayoutProps) {
   const { session, detail } = props;
   const { m, locale } = useMsg();

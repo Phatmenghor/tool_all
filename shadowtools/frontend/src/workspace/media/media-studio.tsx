@@ -28,6 +28,7 @@ import { mediaKindOfMime, rangeFromValues, sumSizes, switchRangeFile, valuesFrom
 
 type View = { kind: "original" } | { kind: "result"; idx: number };
 
+/** Studio layout for audio and video tools. */
 export function MediaStudio(props: LayoutProps) {
   const { detail, shape, session, runner, previewMode } = props;
   const { tool, definition } = detail;

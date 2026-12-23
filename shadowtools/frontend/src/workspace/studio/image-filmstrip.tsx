@@ -23,6 +23,7 @@ interface Props {
   all?: boolean;
 }
 
+/** Row of image thumbnails with add, remove and reorder actions. */
 export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, onAdd, items, stale, all }: Props) {
   const { t } = useOptionalI18n();
   return (

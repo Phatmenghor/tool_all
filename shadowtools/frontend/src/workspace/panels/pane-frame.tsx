@@ -1,5 +1,6 @@
 "use client";
 
+/* Pane frame with a thin header, plus the small action button used in pane headers. */
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 

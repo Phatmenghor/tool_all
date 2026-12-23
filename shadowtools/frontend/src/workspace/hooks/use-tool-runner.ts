@@ -20,6 +20,7 @@ const waitForPaint = () =>
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
   });
 
+/** Runs a tool engine and tracks its progress and result. */
 export function useToolRunner(
   detail: ToolDetail,
   engine: ClientTool,

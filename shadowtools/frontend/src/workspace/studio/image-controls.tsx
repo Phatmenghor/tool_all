@@ -33,6 +33,7 @@ function useLabels() {
   };
 }
 
+/** The value used for a field: the typed one, or the default. */
 export const eff = (f: OptionField, values: OptionValues) => {
   const v = values[f.name];
   return v === undefined || v === "" ? f.default : v;
@@ -41,6 +42,7 @@ export const eff = (f: OptionField, values: OptionValues) => {
 const fieldBox =
   "w-full rounded-md border border-white/10 bg-white/[0.06] px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
 
+/** Option controls for the image studio side panel. */
 export function StudioControls({ fields, names, values, onChange, disabled, variants }: ControlsProps) {
   const L = useLabels();
   const shown = names
@@ -285,6 +287,7 @@ function FieldControl({
   );
 }
 
+/** Small toggle button used for option choices in the studio. */
 export function Chip({
   active,
   onClick,

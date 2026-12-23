@@ -17,6 +17,7 @@ interface Props {
   pixelated?: boolean;
 }
 
+/** Before and after slider for the image preview. */
 export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale, beforeLabel, afterLabel, pixelated }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const move = (clientX: number) => {

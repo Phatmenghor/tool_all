@@ -32,6 +32,7 @@ export interface EncodeResult {
   inputsDropped: boolean;
 }
 
+/** Encodes a tool's options into a share link value. */
 export function encodeShare(
   fields: OptionField[],
   values: OptionValues,

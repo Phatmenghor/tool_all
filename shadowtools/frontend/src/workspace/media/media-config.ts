@@ -50,4 +50,5 @@ export const MEDIA_CONFIG: Record<string, MediaConfig> = {
 
 export const MEDIA_CATALOGS = ["audio-tools", "video-tools"] as const;
 
+/** Returns the media studio settings for a tool slug. */
 export const configFor = (slug: string): MediaConfig | undefined => MEDIA_CONFIG[slug];

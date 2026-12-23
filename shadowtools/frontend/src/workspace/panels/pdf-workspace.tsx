@@ -57,6 +57,7 @@ function useWidth<T extends HTMLElement>() {
   return [ref, width] as const;
 }
 
+/** Workspace for PDF tools: file list, page picker, options and results. */
 export function PdfWorkspace(props: LayoutProps) {
   const { detail, previewMode } = props;
   const { t, locale } = useOptionalI18n();

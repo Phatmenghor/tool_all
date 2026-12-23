@@ -28,6 +28,7 @@ export function useWorkspaceStorage(): WorkspaceState {
   return state;
 }
 
+/** Reads and updates the saved layout of one tool. */
 export function useToolLayout(slug: string): [ToolLayoutPrefs, (patch: Partial<ToolLayoutPrefs>) => void] {
   const dispatch = useAppDispatch();
   const saved = useAppSelector((s) => selectWorkspace(s).layouts[slug]);

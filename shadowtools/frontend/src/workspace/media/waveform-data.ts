@@ -16,6 +16,7 @@ export const MAX_WAVE_BYTES = 120 * 1024 * 1024;
 
 const cache = new WeakMap<Blob, WaveData>();
 
+/** Decodes a file into waveform peaks. */
 export function useWaveform(blob: Blob | null, enabled = true): WaveData {
   const [wave, setWave] = useState<WaveData>(() => (blob ? (cache.get(blob) ?? { status: "idle" }) : { status: "idle" }));
   useEffect(() => {

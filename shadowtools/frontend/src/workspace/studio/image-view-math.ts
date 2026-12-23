@@ -20,7 +20,9 @@ export interface View {
 export const MIN_ZOOM = 0.02;
 export const MAX_ZOOM = 32;
 
+/** Keeps a number between a minimum and a maximum. */
 export const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+/** Keeps the zoom level inside the allowed range. */
 export const clampZoom = (z: number) => clamp(z, MIN_ZOOM, MAX_ZOOM);
 
 /** Scale that shows all of `content` inside `box` with a little air around it. Small images are enlarged up to `cap`. */
@@ -168,4 +170,5 @@ export function cropValuesFromRect(rect: Rect, unit: CropUnit, img: Size): { x: 
   };
 }
 
+/** Formats a zoom ratio as a percent label. */
 export const formatPercent = (v: number) => `${Math.round(v * 100)}%`;

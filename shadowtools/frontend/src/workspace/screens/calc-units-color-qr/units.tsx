@@ -170,6 +170,7 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
   );
 }
 
+/** Report for a unit converter. */
 export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
   const answer = String(c.d.answer ?? "");
   const converted = String(c.d.converted ?? "");

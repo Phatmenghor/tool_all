@@ -97,6 +97,7 @@ function ImageTile({
   );
 }
 
+/** Result list and preview for a PDF run. */
 export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onError }: Props) {
   const { t } = useOptionalI18n();
   const [selected, setSelected] = useState(0);

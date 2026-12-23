@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { cn } from "@/lib/utils";
 
+/** Creates an object URL for a file and frees it on change. */
 export function useObjectUrl(blob: Blob | null | undefined): string | null {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
@@ -20,6 +21,7 @@ export function useObjectUrl(blob: Blob | null | undefined): string | null {
   return url;
 }
 
+/** Preview of an image, PDF or text file. */
 export function FilePreview({ blob, name, mime, className }: { blob: Blob; name: string; mime: string; className?: string }) {
   const url = useObjectUrl(blob);
   const kind = mime.startsWith("image/")

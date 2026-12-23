@@ -58,6 +58,7 @@ export const acceptedExtensions = (accept: string) =>
     .map((a) => a.trim().toLowerCase())
     .filter((a) => a.startsWith("."));
 
+/** Runs a PDF tool over many files and collects the results. */
 export function usePdfBatch(slug: string) {
   const config: MigratedPdfToolConfig | undefined = MIGRATED_PDF_TOOLS[slug];
   const isPdfInput = config?.inputKind === "pdf" || config?.inputKind === "compare";

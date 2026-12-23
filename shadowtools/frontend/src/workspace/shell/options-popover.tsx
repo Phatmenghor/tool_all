@@ -24,6 +24,7 @@ interface Props {
   footer?: ReactNode;
 }
 
+/** Popover that holds a tool's option fields. */
 export function OptionsPopover({ fields, basicNames, values, onChange, onReset, changedCount, disabled, footer }: Props) {
   const { t } = useOptionalI18n();
   const mobile = useMediaQuery(MOBILE_QUERY);

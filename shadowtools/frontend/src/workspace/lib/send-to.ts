@@ -31,6 +31,7 @@ export function registerSendTargets(kind: ResultKind, targets: SendTarget[]): vo
   for (const t of targets) if (!list.some((x) => x.slug === t.slug)) list.push(t);
 }
 
+/** Lists the tools a result can be sent to. */
 export function sendTargetsFor(kind: ResultKind, currentSlug: string): SendTarget[] {
   return TARGETS[kind].filter((t) => t.slug !== currentSlug);
 }
@@ -44,6 +45,7 @@ export interface Handoff {
   at: number;
 }
 
+/** Saves a result so the next tool can pick it up. */
 export function stashHandoff(slug: string, text: string): boolean {
   if (text.length > HANDOFF_MAX_CHARS) return false;
   try {

@@ -28,6 +28,7 @@ const PREFILL_EXTRA: Record<string, string[]> = { "working-days-calculator": ["e
 
 const isEmpty = (v: unknown) => v === undefined || v === null || String(v).trim() === "";
 
+/** Input form for the calculator, unit, date and colour families. */
 export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill?: boolean }) {
   const { detail, session, shape, runner, children, prefill = true } = props;
   const { m } = useMsg();

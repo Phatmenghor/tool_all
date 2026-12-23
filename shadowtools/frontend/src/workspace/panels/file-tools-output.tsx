@@ -56,6 +56,7 @@ export function outputBytes(out: ClientToolOutput | null): number | null {
 /** Tools whose result is a report about the file, not a smaller or bigger copy of it: before / after sizes would mislead. */
 const NO_SIZE_COMPARE = new Set(["file-hash-generator", "file-checksum-verifier", "zip-inspector"]);
 
+/** Output pane for file tools with a tab per result view. */
 export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileToolsMode }) {
   const { t, locale } = useOptionalI18n();
   const { runner, session, engine, detail } = props;

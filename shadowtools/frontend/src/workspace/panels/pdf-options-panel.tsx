@@ -18,6 +18,7 @@ interface Props {
   disabled?: boolean;
 }
 
+/** Option form for a PDF tool. */
 export function PdfOptionsPanel({ config, values, effective, setValue, disabled }: Props) {
   const { t } = useOptionalI18n();
   const watermark = Boolean(config.needsWatermarkStyles);

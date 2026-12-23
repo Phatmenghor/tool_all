@@ -77,6 +77,7 @@ export interface ArchiveTreeProps {
   extract?: boolean;
 }
 
+/** Tree of the files inside an archive. */
 export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
   const { t } = useOptionalI18n();
   const [state, setState] = useState<{ entries: ZipCdEntry[]; comment: string } | null>(null);

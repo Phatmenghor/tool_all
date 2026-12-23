@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { TableData } from "../lib/json-views";
 
+/** Sortable table view of tabular results. */
 export function TableView({ data, className }: { data: TableData; className?: string }) {
   const [sort, setSort] = useState<{ col: string; dir: 1 | -1 } | null>(null);
   const rows = useMemo(() => {

@@ -28,6 +28,7 @@ export const createApiKeyService = createApiThunk<ApiKey, CreateKeyRequest>("fre
   apiKeySchema.parse((await axiosClientWithAuth.post("/api/v1/api-keys", createKeySchema.parse(body))).data.data),
 );
 
+/** Renames an API key. */
 export const renameApiKeyService = createApiThunk<ApiKey, { id: number; name: string }>("freeApi/renameKey", async ({ id, name }) =>
   apiKeySchema.parse((await axiosClientWithAuth.patch(`/api/v1/api-keys/${id}`, { name })).data.data),
 );
@@ -41,15 +42,18 @@ export const runApiKeyActionService = createApiThunk<ApiKey, { id: number; actio
     ),
 );
 
+/** Deletes an API key. */
 export const deleteApiKeyService = createApiThunk<number, number>("freeApi/deleteKey", async (id) => {
   await axiosClientWithAuth.delete(`/api/v1/api-keys/${id}`);
   return id;
 });
 
+/** Loads the usage numbers of one key. */
 export const fetchApiKeyUsageService = createApiThunk<ApiKeyUsage, number>("freeApi/usage", async (id) =>
   apiKeyUsageSchema.parse((await axiosClientWithAuth.get(`/api/v1/api-keys/${id}/usage`)).data.data),
 );
 
+/** Loads the request statistics of one key. */
 export const fetchApiKeyStatisticsService = createApiThunk<ApiKeyStatistics, number>("freeApi/statistics", async (id) =>
   apiKeyStatisticsSchema.parse((await axiosClientWithAuth.get(`/api/v1/api-keys/${id}/statistics`)).data.data),
 );
@@ -57,11 +61,13 @@ export const fetchApiKeyStatisticsService = createApiThunk<ApiKeyStatistics, num
 /** Admin: the platform-wide limits of the free API (retention, rate limits, modules). */
 export type FreeApiPolicy = Record<string, number | boolean>;
 
+/** Loads the platform-wide Free API limits. */
 export const fetchFreeApiPolicyService = createApiThunk<FreeApiPolicy, void>(
   "freeApi/fetchPolicy",
   async () => (await axiosClientWithAuth.get("/api/v1/admin/free-api")).data.policy,
 );
 
+/** Saves the platform-wide Free API limits. */
 export const saveFreeApiPolicyService = createApiThunk<FreeApiPolicy, FreeApiPolicy>(
   "freeApi/savePolicy",
   async (policy) => (await axiosClientWithAuth.put("/api/v1/admin/free-api", policy)).data.policy,

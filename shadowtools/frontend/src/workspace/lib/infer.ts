@@ -51,6 +51,7 @@ function fileRulesFor(detail: ToolDetail, engine?: EngineTraits | null): FileRul
 /** A form-result field is an "input" when it is required or when it is a free value (number, text, colour, …). */
 const isFormInput = (f: OptionField) => f.required === true || (f.type !== "select" && f.type !== "boolean");
 
+/** Works out the screen shape (inputs, options, outputs) of a tool. */
 export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, screen?: ToolScreen): ToolShape {
   const { tool, definition } = detail;
   const fields = definition.options ?? [];

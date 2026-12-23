@@ -23,6 +23,7 @@ export interface ExtrasProps {
   onResetCrop: () => void;
 }
 
+/** Extra controls for the crop tool. */
 export function CropExtras({
   aspectId,
   onAspect,
@@ -68,6 +69,7 @@ export function CropExtras({
   );
 }
 
+/** Extra controls for the resize tool. */
 export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasProps, "fields" | "values" | "setValues" | "orig">) {
   const { t } = useOptionalI18n();
   let target: string | null = null;
@@ -123,6 +125,7 @@ interface MetaFound {
   camera: string | null;
 }
 
+/** Extra controls for the metadata strip tool. */
 export function StripExtras({ file }: Pick<ExtrasProps, "file">) {
   const { t } = useOptionalI18n();
   const [found, setFound] = useState<{ file: File; meta: MetaFound | null } | null>(null);

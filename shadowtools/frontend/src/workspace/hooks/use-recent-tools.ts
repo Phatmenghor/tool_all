@@ -1,5 +1,6 @@
 "use client";
 
+/* Hook that keeps the recent tools list up to date. */
 import { useEffect } from "react";
 import { useAppDispatch } from "@/redux/store";
 import { workspaceActions } from "../state/workspace-slice";

@@ -23,6 +23,7 @@ import { workspaceActions, type WorkspaceState } from "../state/workspace-slice"
 
 type Root = { workspace: WorkspaceState };
 
+/** Options, remember and reset controls above the input. */
 export function ToolbarControls({ detail, shape, session, runner, previewMode }: LayoutProps) {
   const { t, locale } = useOptionalI18n();
   const dispatch = useAppDispatch();

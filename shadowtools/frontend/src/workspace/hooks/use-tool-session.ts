@@ -23,6 +23,7 @@ export interface SessionExtras {
   setInputText: (id: string, v: string) => void;
 }
 
+/** Holds the input, files and option values of one tool session. */
 export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode: boolean): ToolSession & SessionExtras {
   const { tool, definition, presetOptions } = detail;
   const slug = tool.slug;

@@ -11,6 +11,7 @@ const OVERSCAN = 20;
 /** Past this many characters per document the tint is skipped; the text itself is always shown in full. */
 export const HIGHLIGHT_LIMIT = 400_000;
 
+/** One highlighted line of code. */
 export const Line = memo(function Line({ text, lang, tint }: { text: string; lang: CodeLanguage; tint: boolean }) {
   if (!tint) return <>{text || " "}</>;
   const tokens = tokenizeLine(text, lang);
@@ -41,6 +42,7 @@ interface Props {
   "data-testid"?: string;
 }
 
+/** Read-only highlighted code view. */
 export function CodeView({ text, language = "text", errorLine, className, "aria-label": ariaLabel, ...rest }: Props) {
   const lines = useMemo(() => text.split("\n"), [text]);
   const tint = text.length <= HIGHLIGHT_LIMIT && language !== "text";

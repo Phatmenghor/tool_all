@@ -24,6 +24,7 @@ const HANDLES: { id: CropHandle; style: React.CSSProperties; cursor: string }[] 
   { id: "w", style: { left: 0, top: "50%" }, cursor: "ew-resize" },
 ];
 
+/** Draggable crop rectangle drawn over the image. */
 export function ImageCropBox({ rect, image, aspect, scale, onChange, label }: Props) {
   const drag = useRef<{ handle: CropHandle; x: number; y: number; start: Rect } | null>(null);
   const inv = 1 / Math.max(scale, 0.001);

@@ -30,6 +30,7 @@ export function batchItemsOf(output: ClientToolOutput | null, fallbackName: stri
   ];
 }
 
+/** List of results for a multi-file run, with per-file download. */
 export function BatchResults({
   output,
   fallbackName,

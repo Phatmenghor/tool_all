@@ -9,6 +9,7 @@ export const DEDUPE_WINDOW_MS = 2000;
 
 let last: { slug: string; at: number } | null = null;
 
+/** Makes a random id for one tool open. */
 export function newOpenId(): string {
   const c = globalThis.crypto;
   if (c?.randomUUID) return c.randomUUID();

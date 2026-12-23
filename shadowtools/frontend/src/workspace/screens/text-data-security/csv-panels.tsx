@@ -95,6 +95,7 @@ function useCsvFile() {
 
 const letter = (i: number) => String.fromCharCode(65 + (i % 26));
 
+/** Input pane for CSV tools: file, paste box and column picker. */
 export function CsvInput(props: LayoutProps) {
   const { detail, shape, session, runner } = props;
   const slug = detail.tool.slug;
@@ -381,6 +382,7 @@ export function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_RO
   };
 }
 
+/** Output pane for CSV tools: table or text view. */
 export function CsvOutput(props: LayoutProps) {
   const { detail, engine, runner, session } = props;
   const tds = useTds();

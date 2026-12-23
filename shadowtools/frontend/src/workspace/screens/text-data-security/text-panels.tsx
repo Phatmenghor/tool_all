@@ -36,6 +36,7 @@ export const CHIPS = {
   ],
 } satisfies Record<string, ChipSpec[]>;
 
+/** Returns an output panel that shows the given stat chips. */
 export function statsPanel(chips: ChipSpec[]) {
   function StatsPanel(p: LayoutProps) {
     return <StatsOutput {...p} chips={chips} />;

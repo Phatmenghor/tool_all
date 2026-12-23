@@ -1,5 +1,6 @@
 "use client";
 
+/* Hook that records finished text results in the on-device history. */
 import { useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import type { ClientToolOutput } from "@/tools/types";

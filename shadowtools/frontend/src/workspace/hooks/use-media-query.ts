@@ -1,5 +1,6 @@
 "use client";
 
+/* Hook that tracks a CSS media query. */
 import { useEffect, useState } from "react";
 
 /** Live match of a CSS media query. False on the server and before the first paint, so the desktop layout never flashes on a phone for long. */

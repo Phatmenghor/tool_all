@@ -111,6 +111,7 @@ function badge(c: ReportCtx, ratio: number) {
   );
 }
 
+/** Report for the colour picker tool. */
 export function pickerReport(c: ReportCtx): ReactNode {
   const hex = safeHex(c.d.hex, "#000000");
   const hex8 = safeHex(c.d.hex8, hex);
@@ -208,6 +209,7 @@ export function pickerReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the colour harmony tool. */
 export function harmonyReport(c: ReportCtx): ReactNode {
   const palette = rows(c.d.palette);
   ["palette", "answer", "base", "colors", "scheme"].forEach((k) => c.used.add(k));
@@ -259,6 +261,7 @@ export function harmonyReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the tints and shades tool. */
 export function tintsReport(c: ReportCtx): ReactNode {
   const scale = rows(c.d.scale);
   ["scale", "answer", "base", "steps", "mode", "note"].forEach((k) => c.used.add(k));
@@ -306,6 +309,7 @@ function numbered(c: ReportCtx, text: string): string {
 
 const GRADIENT_CSS = /^background:\s*((?:repeating-)?(?:linear|radial|conic)-gradient\([#0-9a-zA-Z%.,()\s-]+\));$/;
 
+/** Report for the gradient tool. */
 export function gradientReport(c: ReportCtx): ReactNode {
   const css = String(c.d.cssCode ?? "");
   const match = css.match(GRADIENT_CSS);
@@ -372,6 +376,7 @@ export function gradientReport(c: ReportCtx): ReactNode {
   );
 }
 
+/** Report for the contrast checker. */
 export function contrastReport(c: ReportCtx): ReactNode {
   const matrix = rows(c.d.matrix);
   c.used.add("matrix");

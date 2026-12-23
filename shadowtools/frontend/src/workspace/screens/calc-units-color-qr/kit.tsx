@@ -51,6 +51,7 @@ export function useCopy(): { copied: string | null; copy: (text: string, id?: st
   return { copied, copy };
 }
 
+/** Icon button that copies text and shows a check mark. */
 export function CopyButton({ text, id, className, label }: { text: string; id?: string; className?: string; label?: string }) {
   const { m } = useMsg();
   const { copied, copy } = useCopy();
@@ -126,6 +127,7 @@ export interface StatItem {
   wide?: boolean;
 }
 
+/** Grid of labelled result numbers. */
 export function StatGrid({ items, testId = "result-stats", cols = 2 }: { items: StatItem[]; testId?: string; cols?: 2 | 3 }) {
   if (!items.length) return null;
   return (
@@ -283,6 +285,7 @@ export function SplitBar({
   );
 }
 
+/** Small note line under a result. */
 export function Note({ children }: { children: ReactNode }) {
   return (
     <p className="rounded-lg border border-border/60 bg-muted/30 px-3 py-2 text-xs leading-relaxed text-muted-foreground">{children}</p>

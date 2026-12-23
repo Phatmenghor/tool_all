@@ -34,6 +34,7 @@ interface Props {
   previewMode?: boolean;
 }
 
+/** Two-pane shell: input and output side by side, or tabs on a phone. */
 export function WorkspaceShell({
   slug,
   title,

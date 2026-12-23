@@ -79,6 +79,7 @@ const sheetMetrics = (frames: { size: number }[]) => {
   return { w, h, pad };
 };
 
+/** Layout for image tools: stage, filmstrip and option panel. */
 export function ImageStudioLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, previewMode } = props;
   const { t, locale } = useOptionalI18n();

@@ -40,6 +40,7 @@ const toBlob = (o: ClientToolOutput, fallbackMime = "text/plain;charset=utf-8"):
   return null;
 };
 
+/** Returns the text of a result, or an empty string. */
 export function resultText(o: ClientToolOutput | null): string {
   if (!o) return "";
   if (o.text !== undefined) return o.text;

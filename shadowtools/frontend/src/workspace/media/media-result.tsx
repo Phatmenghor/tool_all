@@ -54,6 +54,7 @@ interface Props {
   outDuration?: number;
 }
 
+/** Result list for the media studio with download buttons. */
 export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, doneSec, outDuration }: Props) {
   const ok = rows.filter((r) => r.item.status === "ok" && r.blob);
   const summary = useMemo(() => {

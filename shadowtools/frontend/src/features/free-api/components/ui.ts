@@ -18,6 +18,7 @@ export const DEFAULT_OPERATION = "get_api_v1_ecommerce_products";
 /** Translates a message key (from `useOptionalI18n().t`). */
 export type Translate = (key: string, vars?: Record<string, string | number>) => string;
 
+/** Pretty-prints a value as JSON. */
 export const formatJson = (value: unknown) => JSON.stringify(value, null, 2);
 
 /** Saves text as a file in the browser. */

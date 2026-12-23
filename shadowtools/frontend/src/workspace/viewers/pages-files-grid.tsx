@@ -41,6 +41,7 @@ function ImageThumb({ file }: { file: File }) {
   );
 }
 
+/** Grid of the files whose pages can be picked. */
 export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemove, disabled }: Props) {
   const { t } = useOptionalI18n();
   const [dragFrom, setDragFrom] = useState<number | null>(null);

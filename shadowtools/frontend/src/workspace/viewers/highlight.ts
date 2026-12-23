@@ -83,6 +83,7 @@ function codeTokens(line: string, words: Set<string>, ci: boolean): Token[] {
   return out;
 }
 
+/** Splits a line of code into coloured tokens. */
 export function tokenizeLine(line: string, lang: CodeLanguage): Token[] {
   if (line.length > 2000) return [{ text: line, kind: "plain" }];
   switch (lang) {

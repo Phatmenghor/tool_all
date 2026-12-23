@@ -151,6 +151,7 @@ function SoundMeter({ analyser, playing }: { analyser: AnalyserNode | null; play
   return <canvas ref={canvas} width={480} height={120} className="h-24 w-full max-w-md" aria-hidden data-testid="sound-meter" />;
 }
 
+/** Player stage with the waveform or video frame. */
 export function MediaStage({ t, source, original, effects, trim, range, onRange, fade, disabled, onInfo, onDuration }: Props) {
   const mediaRef = useRef<HTMLMediaElement | null>(null);
   const stageBox = useRef<HTMLDivElement>(null);

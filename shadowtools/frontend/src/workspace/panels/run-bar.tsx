@@ -1,5 +1,6 @@
 "use client";
 
+/* Run bar at the bottom of the input pane. */
 import { RefreshCw, RotateCcw, Sparkles, X } from "lucide-react";
 import { AppButton } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";

@@ -17,6 +17,7 @@ import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 
+/** Layout with an option form and a result view. */
 export function FormResultLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, examples, onSample, applyExample } = props;
   const { t, locale } = useOptionalI18n();

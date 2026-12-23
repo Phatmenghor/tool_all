@@ -47,6 +47,7 @@ export const HISTORY_PER_TOOL = 8;
 export const HISTORY_TEXT_LIMIT = 20_000;
 const TOOLS_LIMIT = 300;
 
+/** Starting state before the saved one loads. */
 export const initialWorkspaceState: WorkspaceState = {
   hydrated: false,
   remember: true,
@@ -56,6 +57,7 @@ export const initialWorkspaceState: WorkspaceState = {
   history: [],
 };
 
+/** Keeps the pane split inside its limits. */
 export const clampSplit = (n: number) => Math.min(MAX_SPLIT, Math.max(MIN_SPLIT, Math.round(n)));
 
 function trimOptions(state: WorkspaceState) {

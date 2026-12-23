@@ -26,6 +26,7 @@ export interface ChipSpec {
   derive?: (meta: Record<string, unknown>) => number | null;
 }
 
+/** Number format locale for the current language. */
 export const numberLocale = (locale: string) => (locale === "kh" ? "km-KH" : "en-US");
 
 /** A row of small figures: the headline numbers of a result. */
@@ -190,6 +191,7 @@ export function passwordBits(pw: string): number {
 
 export type Strength = "none" | "veryWeak" | "weak" | "fair" | "strong" | "veryStrong";
 
+/** Maps bits of entropy to a strength level. */
 export function strengthOf(bits: number): Strength {
   if (bits <= 0) return "none";
   if (bits < 28) return "veryWeak";

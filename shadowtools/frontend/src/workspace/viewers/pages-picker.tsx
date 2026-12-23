@@ -54,6 +54,7 @@ function safeParse(spec: string, total: number): number[] {
   }
 }
 
+/** Page thumbnails to select, reorder and rotate. */
 export function PagesPicker({
   files,
   fileIndex,

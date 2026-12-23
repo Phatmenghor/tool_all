@@ -25,6 +25,7 @@ interface Props {
 /** Lines past this are not tinted while editing (the copy behind the textarea would cost more than it helps). */
 const EDIT_TINT_LINES = 3000;
 
+/** Editable text area with line numbers and highlighting. */
 export function CodeEditor({
   value,
   onChange,

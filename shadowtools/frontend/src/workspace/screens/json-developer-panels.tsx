@@ -46,6 +46,7 @@ const TONE: Record<ReturnType<typeof lineTone>, string> = {
   plain: "",
 };
 
+/** Report text with the first line marked valid or invalid. */
 export function ReportLines({ text }: { text: string }) {
   const lines = text.replace(/\n+$/, "").split("\n");
   const head = lines[0] ?? "";

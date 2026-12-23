@@ -1,5 +1,6 @@
 "use client";
 
+/* Unified line diff viewer. */
 import { cn } from "@/lib/utils";
 import type { DiffLine } from "../lib/json-views";
 

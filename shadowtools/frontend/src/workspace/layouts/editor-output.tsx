@@ -17,6 +17,7 @@ import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { MAX_TEXT } from "../hooks/use-tool-runner";
 import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 
+/** Layout with a text editor on the left and the result on the right. */
 export function EditorOutputLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, onSample } = props;
   const { t, locale } = useOptionalI18n();

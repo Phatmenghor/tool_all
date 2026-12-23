@@ -7,6 +7,7 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { MAX_LOCAL_FILE_MB } from "../layouts/file-batch";
 import type { LayoutProps } from "../lib/types";
 
+/** File input that shows the checksum of the chosen file. */
 export function FileChecksumInput({ detail, shape, session, runner, previewMode }: LayoutProps) {
   const { t } = useOptionalI18n();
   const rules = shape.files!;

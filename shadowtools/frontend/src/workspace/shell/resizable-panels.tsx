@@ -20,6 +20,7 @@ interface Props {
 const STEP = 2;
 const BIG_STEP = 10;
 
+/** Two panels split by a draggable divider. */
 export function ResizablePanels({ first, second, split, onSplit, stacked, label, className }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const clamp = (n: number) => Math.min(MAX_SPLIT, Math.max(MIN_SPLIT, n));

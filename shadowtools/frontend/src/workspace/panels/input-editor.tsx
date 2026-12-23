@@ -31,6 +31,7 @@ interface Props {
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
+/** Text input pane with sample, upload and drop support. */
 export function InputEditor({
   id,
   label,

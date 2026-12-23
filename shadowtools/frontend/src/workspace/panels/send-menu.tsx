@@ -9,6 +9,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { HANDOFF_MAX_CHARS, sendTargetsFor, stashHandoff, type ResultKind } from "../lib/send-to";
 import { PaneButton } from "./pane-frame";
 
+/** Menu that sends a result to another tool. */
 export function SendMenu({ slug, text, kind }: { slug: string; text: string; kind: ResultKind }) {
   const { t } = useOptionalI18n();
   const router = useRouter();
