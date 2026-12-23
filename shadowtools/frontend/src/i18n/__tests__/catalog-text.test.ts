@@ -19,7 +19,7 @@ describe("localizeCatalogText", () => {
       const texts = [c.dropPrompt, c.dropHint];
       for (const o of c.options) texts.push(o.label, ...(o.help ? [o.help] : []), ...(o.options ?? []).map((p) => p.label));
       for (const x of texts) {
-        const key = `pdfText.${catalogTextKey(x)}`;
+        const key = `catalogText.${catalogTextKey(x)}`;
         const symbolic = !/[A-Za-z]{3,}/.test(x) || /^[ivxIVX, ]+$/.test(x) || /\d+ × \d/.test(x);
         if (!symbolic && kh(key) === key) missing.push(x);
       }
