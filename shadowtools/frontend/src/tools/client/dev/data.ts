@@ -194,7 +194,7 @@ function jsonToCsv(o: Opts): TextOut {
   });
   const cols: string[] = [];
   const seen = new Set<string>();
-  for (const r of rows) for (const k of r.keys()) if (!seen.has(k)) (seen.add(k), cols.push(k));
+  for (const r of rows) for (const k of r.keys()) if (!seen.has(k)) { seen.add(k); cols.push(k); }
   if (cols.length > 5000) throw E("INPUT_TOO_LARGE", "Too many different columns.");
   const out = w(cols.map((c) => cell(c, guard))) + rows.map((r) => w(cols.map((c) => cell(r.get(c), guard)))).join("");
   return R(out, "converted.csv", { rows: rows.length, columns: cols.length });

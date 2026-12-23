@@ -1,8 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -15,14 +14,6 @@ import { TIME_GROUPS, TIME_TOOL_SLUGS, timeExtraKey, timeGroupOf } from "@/lib/t
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(TIME_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null,
-  options: [{ name: "dateTime", label: "Date and time", type: "text", default: "2026-12-04 09:00" }],
-  output: "json",
-  ...over,
-});
 
 describe("Date & Time Tools classification", () => {
   it("has exactly 30 unique slugs across three groups", () => {

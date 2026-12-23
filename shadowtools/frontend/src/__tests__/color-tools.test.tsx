@@ -1,8 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -18,14 +17,6 @@ import { COLOR_GROUPS, COLOR_TOOL_SLUGS, colorExtraKey, colorGroupOf } from "@/l
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(COLOR_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null,
-  options: [{ name: "count", label: "How many", type: "number", default: 5, min: 1, max: 100 }],
-  output: "json",
-  ...over,
-});
 
 describe("Color Tools classification", () => {
   it("has exactly 22 unique slugs across four groups", () => {

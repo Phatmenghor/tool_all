@@ -3,7 +3,6 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -22,8 +21,6 @@ import { VIDEO_GROUPS, VIDEO_TOOL_SLUGS, videoExtraKey, videoGroupOf } from "@/l
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(VIDEO_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({ files: null, options: [{ name: "n", label: "Number", type: "number", default: 5, min: 1, max: 100 }], output: "json", ...over });
 
 describe("Video Tools classification", () => {
   it("has exactly 25 unique slugs in the right groups", () => {

@@ -21,7 +21,7 @@ export interface XOptionSpec {
 const cap = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 
 function parseOne(spec: XOptionSpec, raw: unknown): unknown {
-  const { type: t, name, label } = spec;
+  const { type: t, label } = spec;
   const blank = raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "");
   if (t === "number") {
     if (blank) return spec.default;

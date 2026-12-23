@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -13,14 +12,6 @@ import { toolVisual } from "@/lib/tool-visual";
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(DATA_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: { label: "CSV file", accept: [".csv", ".tsv", ".txt"], min: 1, max: 1 },
-  options: [{ name: "header", label: "The first row is a header", type: "boolean", default: true }],
-  output: "csv",
-  ...over,
-});
 
 describe("Data & CSV Tools classification", () => {
   it("has exactly 24 unique slugs across five groups", () => {

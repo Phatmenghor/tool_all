@@ -3,20 +3,12 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { PDFDocument } from "@cantoo/pdf-lib";
-import JSZip from "jszip";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { loadClientTool } from "@/tools/registry";
 import "@/workspace/screens";
 import { usesWorkspace } from "@/workspace/registry";
 import { PDF_SCREEN_SLUGS } from "@/workspace/screens/pdf";
-import { axiosClient } from "@/utils/axios";
-import {
-  MIGRATED_PDF_SLUGS,
-  MIGRATED_PDF_TOOLS,
-  PdfPasswordRequiredError,
-  inspectPdfSummary,
-} from "@/tools/pdf";
-import type { ToolDetail } from "@/features/catalogs";
+import { MIGRATED_PDF_SLUGS, MIGRATED_PDF_TOOLS, PdfPasswordRequiredError, inspectPdfSummary } from "@/tools/pdf";
 
 vi.mock("@/components/shared/common/show-toast", () => ({
   showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() },
@@ -27,27 +19,6 @@ const TEST_PDFS_DIR = path.resolve(__dirname, "../../../testing/pdfs");
 function loadFixture(filename: string, mime = "application/pdf"): File {
   const bytes = fs.readFileSync(path.join(TEST_PDFS_DIR, filename));
   return new File([bytes], filename, { type: mime });
-}
-
-function makeDetail(slug: string): ToolDetail {
-  return {
-    tool: {
-      id: `t-${slug}`,
-      code: `pdf_${slug}`,
-      name: slug,
-      slug,
-      catalogSlug: "pdf-tools",
-      catalogName: "PDF Tools",
-      status: "READY",
-      usable: true,
-      strategy: "CLIENT_SIDE",
-      engineCode: slug,
-    },
-    definition: { files: { label: "PDF", accept: [".pdf"], min: 1, max: 100 }, options: [] },
-    canonicalUrl: `http://localhost:4000/${slug}`,
-    version: "1.0.0",
-    related: [],
-  };
 }
 
 it("the workspace PDF screens cover exactly the migrated PDF tools", () => {

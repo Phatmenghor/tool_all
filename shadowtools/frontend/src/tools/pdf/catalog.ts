@@ -166,26 +166,6 @@ export interface MigratedPdfToolConfig {
   runBatch: (ctx: BatchExecutionContext) => Promise<BatchResultItem[]>;
 }
 
-/** Text-style tools: convert every uploaded file AND the pasted text (as its own output), in that order. */
-async function filesAndPasted(
-  items: unknown[],
-  pastedText: string | undefined,
-  onProgress: ((pct: number) => void) | undefined,
-  emptyMessage: string,
-  fromPasted: (body: string) => Promise<BatchResultItem>,
-  fromFiles: () => Promise<BatchResultItem[]>,
-): Promise<BatchResultItem[]> {
-  const body = (pastedText ?? "").trim();
-  if (items.length === 0 && !body) throw new Error(emptyMessage);
-  const out = items.length > 0 ? await fromFiles() : [];
-  if (body) {
-    onProgress?.(items.length > 0 ? 95 : 60);
-    out.push(await fromPasted(body));
-  }
-  onProgress?.(100);
-  return out;
-}
-
 const str = (v: unknown, fb = "") => (typeof v === "string" ? v : v == null ? fb : String(v));
 const num = (v: unknown, fb: number) => {
   if (v === null || v === undefined || (typeof v === "string" && v.trim() === "")) return fb; // empty field = default
@@ -745,7 +725,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
     dropHint: "Enter its password once and get a copy that opens without one. Runs in your browser; the password never leaves your device.",
     submitLabel: "Remove password",
     options: [],
-    runBatch: async ({ items, values, onProgress }) =>
+    runBatch: async ({ items, onProgress }) =>
       mapPdfBatch(items, onProgress, async (entry, idx) =>
         pdfOut(
           `unlock-${idx}`,

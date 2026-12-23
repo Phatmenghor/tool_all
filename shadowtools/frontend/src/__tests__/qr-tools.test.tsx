@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -14,14 +13,6 @@ import { toolVisual } from "@/lib/tool-visual";
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(QR_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: { label: "Picture", accept: [".png", ".jpg"], min: 1, max: 1 },
-  options: [{ name: "errorCorrection", label: "Error correction", type: "boolean", default: true }],
-  output: "png|svg",
-  ...over,
-});
 
 describe("QR & Barcode Tools classification", () => {
   it("has exactly 22 unique slugs across four groups", () => {

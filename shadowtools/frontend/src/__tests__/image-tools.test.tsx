@@ -6,15 +6,8 @@ import { FileDropzone } from "@/components/tools/file-dropzone";
 import { IMAGE_GROUPS, IMAGE_TOOL_SLUGS, imageExtraKey, imageGroupOf } from "@/lib/image-tools";
 import { IMAGE_ENGINES } from "@/tools/client/image";
 import { toolVisual } from "@/lib/tool-visual";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 
 const SLUGS = Object.values(IMAGE_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-const generic = (slug: string): ToolDefinitionJson => ({
-  files: { label: "Images", accept: [".jpg", ".png"], min: 1, max: 20 },
-  options: [{ name: "quality", label: "Quality (1-100)", type: "number" }, { name: "format", label: "Save as", type: "select" }],
-  output: slug === "image-metadata-viewer" ? "json" : "png|zip",
-});
 
 describe("Image Tools classification", () => {
   it("has exactly 16 curated slugs across six groups", () => {

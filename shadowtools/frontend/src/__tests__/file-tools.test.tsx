@@ -1,9 +1,8 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { textGroupOf } from "@/lib/text-tools";
@@ -11,15 +10,7 @@ import { FILE_GROUPS, FILE_TOOL_SLUGS, fileExtraKey, fileGroupOf } from "@/lib/f
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(FILE_GROUPS).flat();
-const KHMER = /[ក-៿]/;
 const ANY = ["*"];
-
-const fileDef = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: { label: "Files", accept: ANY, min: 1, max: 1 },
-  options: [{ name: "level", label: "Compression", type: "select", default: "6", options: [{ value: "1", label: "Fast" }, { value: "6", label: "Balanced" }] }],
-  output: "zip",
-  ...over,
-});
 
 describe("File & Archive Tools classification", () => {
   it("has exactly 28 unique slugs across four groups", () => {

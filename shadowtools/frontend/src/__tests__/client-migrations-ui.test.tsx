@@ -2,18 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import JSZip from "jszip";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MIGRATED_PDF_TOOLS } from "@/tools/pdf";
-import type { ToolDetail } from "@/features/catalogs";
 
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
 const DIR = path.resolve(__dirname, "../../../testing/pdfs");
 const fx = (n: string, type = "application/pdf") => new File([fs.readFileSync(path.join(DIR, n))], n, { type });
-const detail = (slug: string): ToolDetail => ({
-  tool: { id: slug, code: slug, name: slug, slug, catalogSlug: "pdf-tools", catalogName: "PDF", status: "READY", usable: true, strategy: "CLIENT_SIDE", engineCode: slug },
-  definition: { files: { label: "PDF files", accept: [".pdf"], min: 1, max: 50 }, options: [] }, canonicalUrl: "http://x/" + slug, version: "1", related: [],
-} as unknown as ToolDetail);
 
 let downloads: { name: string; size: number; type: string; blob?: Blob }[] = [];
 beforeEach(() => {

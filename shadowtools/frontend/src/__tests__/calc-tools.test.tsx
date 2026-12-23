@@ -1,8 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -14,14 +13,6 @@ import { CALC_GROUPS, CALC_TOOL_SLUGS, calcExtraKey, calcGroupOf } from "@/lib/c
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(CALC_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null,
-  options: [{ name: "principal", label: "Loan amount", type: "number", default: 1000 }],
-  output: "json",
-  ...over,
-});
 
 describe("Calculator Tools classification", () => {
   it("has exactly 28 unique slugs across four groups", () => {

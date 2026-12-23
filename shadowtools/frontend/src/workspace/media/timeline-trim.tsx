@@ -115,7 +115,6 @@ export function TimelineTrim({ t, duration, now, onSeek, range, onRange, wave, t
       if (d.mode === "fin") f.onChange(clamp(roundTenth(tm - r.start), 0, Math.max(0, len - f.outSec)), f.outSec);
       else f.onChange(f.inSec, clamp(roundTenth(r.end - tm), 0, Math.max(0, len - f.inSec)));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const finish = () => {
     drag.current = null;

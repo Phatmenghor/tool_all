@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { render } from "@testing-library/react";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -12,14 +11,6 @@ import { toolVisual } from "@/lib/tool-visual";
 vi.mock("@/utils/axios", () => ({ axiosClient: { get: vi.fn() } }));
 
 const SLUGS = Object.values(OFFICE_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: { label: "Word document", accept: [".docx"], min: 1, max: 1 },
-  options: [{ name: "fullPage", label: "Make a complete web page", type: "boolean", default: true }],
-  output: "docx",
-  ...over,
-});
 
 describe("Document & Office Tools classification", () => {
   it("has exactly 34 unique slugs across six groups", () => {

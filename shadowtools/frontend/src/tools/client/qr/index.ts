@@ -285,7 +285,7 @@ function jsbBits(format: string, value: string): string {
 }
 
 function buildCode(kind: string, rawInput: string): BarcodeModel {
-  if (!KINDS.includes(kind as any)) throw xErr("INVALID_OPTION", `Unknown barcode type '${kind}'.`);
+  if (!(KINDS as readonly string[]).includes(kind)) throw xErr("INVALID_OPTION", `Unknown barcode type '${kind}'.`);
   const raw = rawInput.trim();
   if (!raw) throw xErr("MISSING_OPTION", "Please enter the value to encode.");
 
@@ -777,7 +777,6 @@ export const QR_ENGINES = xkitEngine(catalog, {
     const text = cleanBlock(p.text, "the text or link", MAX_QR_BYTES);
     if (!text) throw xErr("MISSING_OPTION", "Please enter the text or link to encode.");
     const shape = String(p.shape ?? "rounded");
-    const eyes = String(p.eyes ?? "rounded");
     const dark = hexColor(p, "dark", "#111827");
     const dark2 = String(p.dark2 ?? "").trim() ? hexColor(p, "dark2", dark) : dark;
     const light = hexColor(p, "light", "#ffffff");
@@ -1003,7 +1002,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
     }
     let pdfDoc: Awaited<ReturnType<typeof pdfjs.getDocument>["promise"]>;
     try {
-      pdfDoc = await pdfjs.getDocument({ data, disableWorker: true } as any).promise;
+      pdfDoc = await pdfjs.getDocument({ data, disableWorker: true } as unknown as Parameters<typeof pdfjs.getDocument>[0]).promise;
     } catch {
       throw xErr("INVALID_PDF", "The file could not be opened as a PDF.");
     }
@@ -1024,7 +1023,7 @@ export const QR_ENGINES = xkitEngine(catalog, {
       const c2d = tryCanvas2d(Math.round(vp.width), Math.round(vp.height));
       let codes: Array<Record<string, unknown>> = [];
       if (c2d) {
-        await page.render({ canvasContext: c2d.ctx, viewport: vp } as any).promise;
+        await page.render({ canvasContext: c2d.ctx, viewport: vp } as unknown as Parameters<typeof page.render>[0]).promise;
         const id = c2d.ctx.getImageData(0, 0, c2d.canvas.width, c2d.canvas.height);
         codes = scanRgba({ width: c2d.canvas.width, height: c2d.canvas.height, rgba: new Uint8Array(id.data) }, true, wantBars, hard);
       }

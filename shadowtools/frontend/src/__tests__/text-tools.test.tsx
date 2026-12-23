@@ -3,23 +3,13 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { OptionField, ToolDefinitionJson } from "@/features/catalogs";
+import type { OptionField } from "@/features/catalogs";
 import { DEV_TOOL_SLUGS, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { TEXT_GROUPS, TEXT_TOOL_SLUGS, textExtraKey, textGroupOf } from "@/lib/text-tools";
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(TEXT_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-const textDef = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null as never,
-  options: [
-    { name: "input", label: "Text", type: "textarea", required: true, placeholder: "Paste text with extra spaces here", example: "a    b", rows: 8 },
-    { name: "trimLines", label: "Trim spaces at the start and end of every line", type: "boolean", default: true },
-  ],
-  output: "text",
-  ...over,
-});
 
 describe("Text Tools classification", () => {
   it("has exactly 30 unique slugs across four groups", () => {

@@ -1,8 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { CatalogIcon } from "@/components/site/catalog-icon";
-import type { ToolDefinitionJson } from "@/features/catalogs";
 import { devGroupOf } from "@/lib/dev-tools";
 import { fileGroupOf } from "@/lib/file-tools";
 import { imageGroupOf } from "@/lib/image-tools";
@@ -16,14 +15,6 @@ import { UNIT_GROUPS, UNIT_TOOL_SLUGS, unitExtraKey, unitGroupOf } from "@/lib/u
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(UNIT_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-
-const def = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null,
-  options: [{ name: "value", label: "Value", type: "text", default: "1" }],
-  output: "json",
-  ...over,
-});
 
 describe("Unit Conversion Tools classification", () => {
   it("has exactly 28 unique slugs across four groups", () => {

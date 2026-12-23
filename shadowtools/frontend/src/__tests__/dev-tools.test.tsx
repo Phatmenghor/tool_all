@@ -2,19 +2,12 @@ import { useState } from "react";
 import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
-import type { OptionField, ToolDefinitionJson } from "@/features/catalogs";
+import type { OptionField } from "@/features/catalogs";
 import { DEV_GROUPS, DEV_TOOL_SLUGS, devExtraKey, devGroupOf } from "@/lib/dev-tools";
 import { imageGroupOf } from "@/lib/image-tools";
 import { toolVisual } from "@/lib/tool-visual";
 
 const SLUGS = Object.values(DEV_GROUPS).flat();
-const KHMER = /[ក-៿]/;
-const textDef = (over: Partial<ToolDefinitionJson> = {}): ToolDefinitionJson => ({
-  files: null as never,
-  options: [{ name: "input", label: "JSON", type: "textarea", required: true, placeholder: "Paste your JSON here", example: '{"a":1}' }, { name: "indent", label: "Indentation", type: "select", default: "2", options: [{ value: "2", label: "2 spaces" }] }],
-  output: "text",
-  ...over,
-});
 
 describe("Developer Tools classification", () => {
   it("has exactly 68 unique slugs across six groups", () => {
