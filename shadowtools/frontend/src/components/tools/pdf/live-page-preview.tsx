@@ -112,9 +112,11 @@ export function LivePagePreview({
   const [showGrid, setShowGrid] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (preview) setShown(preview);
   }, [preview]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setInput(String(pageNo));
   }, [pageNo]);
 
@@ -137,7 +139,9 @@ export function LivePagePreview({
     e.preventDefault();
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     const c = centerPx();
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = {
       mode,
       sx: e.clientX,

@@ -56,6 +56,7 @@ export function AppDatePicker({
   useEffect(() => {
     if (open) {
       const s = parse(value);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setCursor({ y: s?.y ?? today.getFullYear(), m: s?.m ?? today.getMonth() });
       setYearPage(Math.floor((s?.y ?? today.getFullYear()) / 12) * 12);
       setView("days");

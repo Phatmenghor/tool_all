@@ -70,6 +70,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   const [html, setHtml] = useState<string | null>(null);
   useEffect(() => {
     if (mode !== "html-preview" || !out) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setHtml(null);
       return;
     }
@@ -104,6 +105,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   useEffect(() => {
     if (out && out !== ran.current) {
       ran.current = out;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       if (mode === "tree-input" && detail.tool.slug === "extract-zip-archive") setTab("result");
       else setTab(null);
     }

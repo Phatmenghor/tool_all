@@ -180,6 +180,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
 
   // A new source starts from the beginning.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setMetaDur(0);
     setNatural({ w: 0, h: 0 });
     setNow(0);
@@ -235,6 +236,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         return;
       }
     }
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     raf.current = requestAnimationFrame(tick);
   }, [latest]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);

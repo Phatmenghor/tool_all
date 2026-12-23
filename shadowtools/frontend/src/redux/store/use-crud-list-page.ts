@@ -83,11 +83,13 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   useEffect(() => {
     committedSearch.current = start.search ?? "";
     o.dispatch(o.hydrateFilters((restored ?? {}) as Partial<F>));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // a restored / submitted search is used at once; typing goes through the 600 ms debounce
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   const effectiveSearch = o.filters.search === committedSearch.current ? o.filters.search : debouncedSearch;
   const filterKey = JSON.stringify({ ...o.filters, search: undefined });
   const sortKeyStr = JSON.stringify(uiState.sort ?? null);

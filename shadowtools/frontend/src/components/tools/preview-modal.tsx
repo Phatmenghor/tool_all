@@ -55,6 +55,7 @@ export function PreviewModal({
 
   React.useEffect(() => {
     if (open) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setIsFullscreen(defaultFullscreen);
       setDragY(0);
     }

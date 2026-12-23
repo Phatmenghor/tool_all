@@ -82,6 +82,7 @@ export function ConfirmModal({
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setTyped("");
       setError(null);
     }

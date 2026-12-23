@@ -106,6 +106,7 @@ export function GuideTab({
   useEffect(() => {
     if (!modalOpen) return;
     const init = modalMode === "create" ? blank(nextOrder) : { ...targetEdit! };
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setDraft(init);
     setInitialSnap(JSON.stringify(init));
     setFormError(null);

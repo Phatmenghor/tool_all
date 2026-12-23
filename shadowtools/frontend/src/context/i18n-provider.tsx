@@ -41,6 +41,7 @@ export function I18nProvider({ initialLocale = DEFAULT_LOCALE, children }: { ini
     const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
     if (isLocale(saved) && saved !== locale) {
       document.cookie = `${LOCALE_COOKIE}=${saved}; path=/; max-age=31536000; samesite=lax`;
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setLocaleState(saved);
       applyLocaleToDocument(saved);
       router.refresh();

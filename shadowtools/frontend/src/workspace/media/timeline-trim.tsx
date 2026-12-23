@@ -96,10 +96,13 @@ export function TimelineTrim({
   const pct = (x: number) => (dur ? clamp((x / dur) * 100, 0, 100) : 0);
   const latest = useLatest({ range, dur, fade, onRange, onSeek });
 
-  const timeAt = (clientX: number) => {
-    const r = track.current?.getBoundingClientRect();
-    return r && r.width ? clamp((clientX - r.left) / r.width, 0, 1) * latest.current.dur : 0;
-  };
+  const timeAt = useCallback(
+    (clientX: number) => {
+      const r = track.current?.getBoundingClientRect();
+      return r && r.width ? clamp((clientX - r.left) / r.width, 0, 1) * latest.current.dur : 0;
+    },
+    [latest],
+  );
 
   type Drag = { mode: "start" | "end" | "move" | "fin" | "fout" | "scrub"; grab: number };
   const drag = useRef<Drag | null>(null);
@@ -110,6 +113,7 @@ export function TimelineTrim({
     if (mode !== "scrub") e.stopPropagation();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     const r = latest.current.range;
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = { mode, grab: mode === "move" && r ? timeAt(e.clientX) - r.start : 0 };
     setActive(mode);
     if (mode === "scrub") latest.current.onSeek(timeAt(e.clientX));

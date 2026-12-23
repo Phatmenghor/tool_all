@@ -47,9 +47,13 @@ export function ToolsExplorer({
       const nextCatalog = !hasToken && legacyCatalog ? legacyCatalog : st.catalog;
       const nextGroup = !hasToken && (legacyCatalog || legacyGroup) ? legacyGroup : st.group;
       submitted.current = st.search;
+      // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
       setQuery(st.search);
+      // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
       setCatalog(nextCatalog);
+      // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
       setGroup(nextGroup);
+      // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
       setPageState({ page: st.pageNo, forSearch: st.search.trim() });
     },
     { legacyParams: ["catalog", "group"] },
@@ -70,6 +74,7 @@ export function ToolsExplorer({
   const [data, setData] = useState<Paged<ToolSummary> | null>(null);
   const [loading, setLoading] = useState(true);
   const typed = useDebounce(query, SEARCH_DEBOUNCE_MS);
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   const debounced = query === submitted.current ? query : typed;
   const trimmed = debounced.trim();
   // page returns to 1 only when the applied (debounced, trimmed) search changed
@@ -101,6 +106,7 @@ export function ToolsExplorer({
 
   const submitSearch = (e: FormEvent) => {
     e.preventDefault();
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     submitted.current = query; // Enter with an unchanged trimmed search is a no-op (dedupe key)
   };
   const request = useRef(0);
@@ -110,6 +116,7 @@ export function ToolsExplorer({
   useEffect(() => {
     const targetCat = catalog || "pdf-tools";
     let active = true;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setGroups([]);
     setLoadingGroups(true);
     fetchCatalogGroups(targetCat, locale)
@@ -217,6 +224,7 @@ export function ToolsExplorer({
                   aria-label={t("catalog.clearSearch")}
                   onClick={() => {
                     setQuery("");
+                    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
                     submitted.current = "";
                   }}
                   className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent"

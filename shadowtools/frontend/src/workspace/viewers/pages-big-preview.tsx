@@ -39,6 +39,7 @@ export function PagesBigPreview({ file, name, password, pageCount, page, onPage,
   const { img, failed } = usePageImage(file, n, Math.max(200, width - 32), { password, rotation, eager: true });
   const [shown, setShown] = useState<typeof img>(null);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (img) setShown(img);
   }, [img]);
   const view = img ?? shown;

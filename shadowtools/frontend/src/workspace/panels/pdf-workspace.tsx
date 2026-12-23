@@ -82,6 +82,7 @@ export function PdfWorkspace(props: LayoutProps) {
     const has = b.results.length > 0;
     if (has && !hadResults.current) {
       setTab("result");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       if (mobile) setMobilePane("output");
     }
     if (!has) setTab("pages");
@@ -94,6 +95,7 @@ export function PdfWorkspace(props: LayoutProps) {
   );
   const safeIndex = Math.min(fileIndex, Math.max(0, b.validItems.length - 1));
   const cur = items[safeIndex] ?? null;
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
   useEffect(() => setPage((p) => Math.min(Math.max(1, p), Math.max(1, cur?.pageCount ?? 1))), [cur?.pageCount, cur?.id]);
 
   if (!config) return null;

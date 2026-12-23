@@ -31,6 +31,7 @@ function useWave(file: File): Wave {
   useEffect(() => {
     const hit = cache.get(file);
     if (hit) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setWave(hit);
       return;
     }
@@ -124,6 +125,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     const u = URL.createObjectURL(file);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setUrl(u);
     return () => URL.revokeObjectURL(u);
   }, [file]);
@@ -235,6 +237,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
       setPlaying(false);
       return;
     }
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     raf.current = requestAnimationFrame(tick);
   }, [latest]);
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
@@ -277,6 +280,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     e.stopPropagation();
     e.currentTarget.setPointerCapture?.(e.pointerId);
     dragged.current = false;
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = { mode, grab: timeAt(e.clientX) - latest.current.start };
   };
   const move = (e: React.PointerEvent) => {
@@ -519,6 +523,7 @@ export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Pro
         onChange={onChange}
         disabled={disabled}
         perFile={files.length > 1}
+        // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
         resumeAt={places.current.get(file) ?? 0}
         onLeave={(t) => places.current.set(file, t)}
       />

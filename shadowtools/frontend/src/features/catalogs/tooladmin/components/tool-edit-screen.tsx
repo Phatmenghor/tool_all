@@ -62,6 +62,7 @@ export function ToolEditScreen() {
   const { initial, write } = useEncryptedRouteState<EditRouteState>(DEFAULTS, (next) => setRouteState(next));
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (initial) setRouteState(initial);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -79,6 +80,7 @@ export function ToolEditScreen() {
     if (state.kind !== "ok") return;
     if (routeState.modal === "edit-section") {
       const exists = state.data.content.sections.some((s) => (s.id ?? s.sectionKey) === routeState.modalId);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       if (!exists) setRouteState((p) => ({ ...p, modal: "", modalId: "" }));
     } else if (routeState.modal === "edit-faq") {
       const exists = state.data.content.faqs.some((f) => f.id === routeState.modalId);

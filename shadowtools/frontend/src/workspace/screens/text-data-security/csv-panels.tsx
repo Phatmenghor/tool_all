@@ -130,6 +130,7 @@ export function CsvInput(props: LayoutProps) {
       const h = JSON.parse(raw) as { slug?: string; text?: string; at?: number };
       if (h.slug !== slug || typeof h.text !== "string" || Date.now() - (h.at ?? 0) > 60_000) return;
       setFiles([makeFile(h.text, "received.csv")]);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setAutoRun(true);
     } catch {
       /* no hand-off */
@@ -140,6 +141,7 @@ export function CsvInput(props: LayoutProps) {
   // After a sample, pasted text or a hand-off, run straight away (small by nature); picked files wait for Run.
   useEffect(() => {
     if (autoRun && session.files.length > 0 && !runner.reason) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setAutoRun(false);
       runner.run();
     }

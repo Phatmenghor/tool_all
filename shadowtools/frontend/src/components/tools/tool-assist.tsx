@@ -71,6 +71,7 @@ function useObjectUrl(file: File | undefined) {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!file) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setUrl(null);
       return;
     }
@@ -301,6 +302,7 @@ function CropAssist({
     e.preventDefault();
     e.stopPropagation();
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     drag.current = { mode, sx: e.clientX, sy: e.clientY, r };
   };
   const move = (e: React.PointerEvent) => {
@@ -401,6 +403,7 @@ function EditorAssist({
     if (!file) return;
     let cancelled = false;
     renderedOnceRef.current = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setPreviewBase(null);
     setOutDims(null);
     setCanvasReady(false);

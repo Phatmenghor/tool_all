@@ -31,6 +31,7 @@ function useStrictObjectUrl(file: File | undefined) {
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => {
     if (!file) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setUrl(null);
       return;
     }
@@ -101,6 +102,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
   } | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setNat(null);
   }, [file]);
 
@@ -174,7 +176,9 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
     } catch {
       // ignore in environments without pointer capture
     }
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     const c = centerPx();
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     dragRef.current = {
       mode,
       sx: e.clientX,

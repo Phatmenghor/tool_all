@@ -41,10 +41,12 @@ export function TextTab({ toolId, translations, onChanged, general, catalogs = [
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setTr({ en: normTr(translations.en), kh: normTr(translations.kh) });
   }, [translations]);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setGen(general ?? null);
   }, [general]);
 

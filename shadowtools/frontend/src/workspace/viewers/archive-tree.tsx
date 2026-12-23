@@ -92,6 +92,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
 
   useEffect(() => {
     let cancelled = false;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setState(null);
     setZip(null);
     setError(null);

@@ -80,10 +80,12 @@ export function MediaStudio(props: LayoutProps) {
   // A new file in the stage starts a clean info card.
   const fileKey = file ? `${file.name}|${file.size}|${file.lastModified}` : "";
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setInfo({});
   }, [fileKey]);
   useEffect(() => {
     if (files.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setView({ kind: "original" });
       setActive(0);
     }
@@ -98,6 +100,7 @@ export function MediaStudio(props: LayoutProps) {
         0,
         rows.findIndex((r) => r.blob),
       );
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setView({ kind: "result", idx: first });
     } else {
       setView({ kind: "original" });
@@ -105,6 +108,7 @@ export function MediaStudio(props: LayoutProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resultKey]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (runner.stale) setView({ kind: "original" });
   }, [runner.stale]);
 

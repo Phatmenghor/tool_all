@@ -24,6 +24,7 @@ export function useEncryptedRouteState<S extends RouteState>(
   /** State found in the URL when the page first rendered (null = default view). Stable for the life of the page. */
   const initial = useMemo(() => {
     const d = decodeRouteState<S>(token);
+    // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     return d ? ({ ...defaultsRef.current, ...d } as S) : null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

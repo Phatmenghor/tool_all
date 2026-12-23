@@ -179,6 +179,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
   const [file, setFile] = React.useState<Blob | null>(null);
 
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setDrillTarget(null);
     setHtmlSourceMode(false);
   }, [target]);
@@ -187,6 +188,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
   React.useEffect(() => {
     if (!active) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setLoaded(null);
       setLoadError(null);
       setLoading(false);

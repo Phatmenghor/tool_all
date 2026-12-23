@@ -521,6 +521,7 @@ export function TotpOutput(props: LayoutProps) {
   // Count down on the device clock; when the code expires, ask the tool for the next one.
   useEffect(() => {
     if (!report) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setLeft(null);
       return;
     }

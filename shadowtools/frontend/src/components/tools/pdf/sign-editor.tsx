@@ -74,9 +74,11 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
   const [shown, setShown] = useState<{ key: string; page: NonNullable<typeof preview> } | null>(null);
   const [pageInput, setPageInput] = useState("1");
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (preview && cur) setShown({ key: `${cur.id}:${pageNo}`, page: preview });
   }, [preview, cur, pageNo]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setPageInput(String(pageNo));
   }, [pageNo]);
   const loading = !preview && !pageError;

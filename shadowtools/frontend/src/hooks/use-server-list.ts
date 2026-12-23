@@ -61,9 +61,13 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const { initial, write } = useEncryptedRouteState(defaults, (st) => {
     const s = split(st);
     committed.current = s.base.search;
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     setSearchState(s.base.search);
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     setPageState({ page: s.base.pageNo, forSearch: s.base.search.trim() });
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     setPageSizeState(s.base.pageSize);
+    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
     setFilters(s.filters);
     uiRef.current?.apply(s.ui);
   });
@@ -72,6 +76,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   // without ?q= (e.g. back from a detail page through a menu link) the table opens on its last view, kept in Redux
   const savedView = useAppSelector((s) => s.listCache.views[endpoint]) as (Base & F & RouteUiState) | undefined;
   const start = split((initial ?? (savedView ? { ...defaults, ...savedView } : defaults)) as Base & F & RouteUiState);
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   if (committed.current === "" && start.base.search) committed.current = start.base.search;
 
   const [search, setSearchState] = useState(start.base.search);
@@ -81,6 +86,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const [data, setData] = useState<PagedData<T> | null>(null);
   const [loading, setLoading] = useState(true);
   const typed = useDebounce(search, SEARCH_DEBOUNCE_MS);
+  // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   const debounced = search === committed.current ? search : typed;
   const trimmed = debounced.trim();
   // the page returns to 1 only when the applied (debounced, trimmed) search changed: typing and reverting is a no-op

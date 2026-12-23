@@ -18,6 +18,14 @@ export interface SummaryRow {
   chips?: SummaryChip[];
 }
 
+interface SummaryCell {
+  row: SummaryRow;
+  isBlock: boolean;
+  spanFull: boolean;
+  isLeftPaired: boolean;
+  visualRow: number;
+}
+
 export interface AppSummaryGridProps {
   rows: SummaryRow[];
   className?: string;
@@ -29,44 +37,38 @@ export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-re
   const isBlockRow = (row: SummaryRow) =>
     Boolean((row.kind === "chips" && row.chips) || (row.kind === "list" && row.items) || row.kind === "prose" || row.fullWidth);
 
+  // Lay rows into a 2-column grid: blocks and unpaired rows span the full width, others pair up left/right.
+  const cells: SummaryCell[] = [];
   let col = 0;
   let visualRow = 0;
-  const cells = rows.map((row, i) => {
-    const isBlock = isBlockRow(row);
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
     const nextRow = rows[i + 1];
+    const isBlock = isBlockRow(row);
     let spanFull = false;
     let isLeftPaired = false;
+    const at = visualRow;
 
     if (isBlock) {
-      if (col === 1) {
-        visualRow++;
-        col = 0;
-      }
+      if (col === 1) visualRow++;
       spanFull = true;
-      const vr = visualRow;
+      cells.push({ row, isBlock, spanFull, isLeftPaired, visualRow: col === 1 ? at + 1 : at });
       visualRow++;
       col = 0;
-      return { row, isBlock, spanFull, isLeftPaired, visualRow: vr };
-    }
-
-    if (col === 0) {
-      if (!nextRow || isBlockRow(nextRow)) {
-        spanFull = true;
-        const vr = visualRow;
-        visualRow++;
-        col = 0;
-        return { row, isBlock, spanFull, isLeftPaired, visualRow: vr };
-      }
+    } else if (col === 0 && (!nextRow || isBlockRow(nextRow))) {
+      spanFull = true;
+      cells.push({ row, isBlock, spanFull, isLeftPaired, visualRow: at });
+      visualRow++;
+    } else if (col === 0) {
       isLeftPaired = true;
+      cells.push({ row, isBlock, spanFull, isLeftPaired, visualRow: at });
       col = 1;
-      return { row, isBlock, spanFull, isLeftPaired, visualRow };
+    } else {
+      cells.push({ row, isBlock, spanFull, isLeftPaired, visualRow: at });
+      visualRow++;
+      col = 0;
     }
-
-    const vr = visualRow;
-    visualRow++;
-    col = 0;
-    return { row, isBlock, spanFull, isLeftPaired, visualRow: vr };
-  });
+  }
 
   const lastVisualRow = cells.length > 0 ? cells[cells.length - 1].visualRow : 0;
 
