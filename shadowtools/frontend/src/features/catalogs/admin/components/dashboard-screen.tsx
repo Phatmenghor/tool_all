@@ -3,12 +3,12 @@
 
 import { useEffect, useMemo } from "react";
 import { ArrowRight, MessageSquareText, RefreshCw, Users, Wrench } from "lucide-react";
-import { AppGridSkeleton, AppLink, StatCard } from "@/components/custom";
+import { AppButton, AppGridSkeleton, AppLink, StatCard } from "@/components/custom";
 import { AreaChart, BarList, ChartCard, SegmentedBar, VIZ, shortDate } from "@/components/admin/charts";
 import { ToolUsageDashboard } from "@/components/admin/tool-usage-dashboard";
 import { FeedbackStatusBadge, StarRating } from "@/components/admin/feedback-badges";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { FEEDBACK_STATUS_META } from "@/lib/feedback";
 import { cn } from "@/lib/utils";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { fetchAdminDashboardService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
@@ -23,6 +23,7 @@ const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 /** The dashboard screen (rendered by its route). */
 export function DashboardScreen() {
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { dashboard: d, isDashboardLoading, error } = useAppSelector((s) => s.admin);
   const fb = useAppSelector((s) => s.feedback.stats);
@@ -62,18 +63,19 @@ export function DashboardScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2 pb-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">Dashboard</h1>
-          <p className="text-sm text-muted-foreground">How the tools, users and feedback are doing.</p>
+          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("admin.dashboard.title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("admin.dashboard.subtitle")}</p>
         </div>
-        <button
+        <AppButton
           type="button"
+          variant="outline"
+          size="sm"
           onClick={refresh}
           disabled={isDashboardLoading}
-          className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:bg-muted disabled:opacity-60"
+          leftIcon={<RefreshCw className={cn("h-4 w-4", isDashboardLoading && "animate-spin")} aria-hidden="true" />}
         >
-          <RefreshCw className={cn("h-4 w-4", isDashboardLoading && "animate-spin")} aria-hidden="true" />
-          Refresh
-        </button>
+          {t("admin.dashboard.refresh")}
+        </AppButton>
       </div>
       {error && <p className="text-sm text-destructive">{error}</p>}
 
@@ -83,23 +85,23 @@ export function DashboardScreen() {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard
           icon={Users}
-          label="Users"
+          label={t("admin.dashboard.users")}
           value={d.users.toLocaleString()}
-          hint={`+${d.usersLast30d.toLocaleString()} in 30 days`}
+          hint={t("admin.dashboard.usersHint", { count: d.usersLast30d.toLocaleString() })}
           href={ROUTES.DASHBOARD.USERS}
         />
         <StatCard
           icon={Wrench}
-          label="Live tools"
+          label={t("admin.dashboard.liveTools")}
           value={m.live.toLocaleString()}
-          hint={`${m.building.toLocaleString()} in progress · ${m.planned.toLocaleString()} planned`}
+          hint={t("admin.dashboard.liveHint", { building: m.building.toLocaleString(), planned: m.planned.toLocaleString() })}
           href={ROUTES.DASHBOARD.TOOLS}
         />
         <StatCard
           icon={MessageSquareText}
-          label="Unread feedback"
+          label={t("admin.dashboard.unreadFeedback")}
           value={d.feedback.unread.toLocaleString()}
-          hint={`${d.feedback.pending.toLocaleString()} pending review`}
+          hint={t("admin.dashboard.pendingHint", { count: d.feedback.pending.toLocaleString() })}
           href={ROUTES.DASHBOARD.FEEDBACK}
         />
       </div>
@@ -107,62 +109,93 @@ export function DashboardScreen() {
       {/* Users & feedback over time */}
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard
-          title="New users"
-          subtitle={`Last 30 days · ${m.signups30.toLocaleString()} sign-ups`}
-          table={{ columns: ["Day", "Sign-ups"], rows: d.signupsDaily30d.map((x) => [shortDate(x.date), x.count]) }}
+          title={t("admin.dashboard.newUsers")}
+          subtitle={t("admin.dashboard.signupsSub", { count: m.signups30.toLocaleString() })}
+          table={{
+            columns: [t("admin.dashboard.day"), t("admin.dashboard.signups")],
+            rows: d.signupsDaily30d.map((x) => [shortDate(x.date), x.count]),
+          }}
         >
-          <AreaChart data={d.signupsDaily30d} label="Sign-ups" color={VIZ[0]} emptyText="No sign-ups in the last 30 days" />
+          <AreaChart
+            data={d.signupsDaily30d}
+            label={t("admin.dashboard.signups")}
+            color={VIZ[0]}
+            emptyText={t("admin.dashboard.signupsEmpty")}
+          />
         </ChartCard>
         <ChartCard
-          title="Feedback received"
-          subtitle={`Last 30 days · ${m.feedback30.toLocaleString()} messages`}
-          table={{ columns: ["Day", "Messages"], rows: d.feedbackDaily30d.map((x) => [shortDate(x.date), x.count]) }}
+          title={t("admin.dashboard.feedbackReceived")}
+          subtitle={t("admin.dashboard.feedbackSub", { count: m.feedback30.toLocaleString() })}
+          table={{
+            columns: [t("admin.dashboard.day"), t("admin.dashboard.messages")],
+            rows: d.feedbackDaily30d.map((x) => [shortDate(x.date), x.count]),
+          }}
         >
-          <AreaChart data={d.feedbackDaily30d} label="Messages" color={VIZ[0]} emptyText="No feedback in the last 30 days" />
+          <AreaChart
+            data={d.feedbackDaily30d}
+            label={t("admin.dashboard.messages")}
+            color={VIZ[0]}
+            emptyText={t("admin.dashboard.feedbackEmpty30")}
+          />
         </ChartCard>
       </div>
 
       {/* Catalog, feedback review and ratings */}
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
-        <ChartCard title="Tool catalog" subtitle={`${(m.live + m.building + m.planned + m.blocked).toLocaleString()} active tools`}>
+        <ChartCard
+          title={t("admin.dashboard.toolCatalog")}
+          subtitle={t("admin.dashboard.activeTools", { count: (m.live + m.building + m.planned + m.blocked).toLocaleString() })}
+        >
           <SegmentedBar
             segments={[
-              { key: "live", label: "Live", value: m.live, color: VIZ[0] },
-              { key: "building", label: "In progress", value: m.building, color: VIZ[1] },
-              { key: "planned", label: "Planned", value: m.planned, color: VIZ[2] },
-              { key: "blocked", label: "Blocked", value: m.blocked, color: VIZ[3] },
+              { key: "live", label: t("admin.dashboard.live"), value: m.live, color: VIZ[0] },
+              { key: "building", label: t("admin.dashboard.inProgress"), value: m.building, color: VIZ[1] },
+              { key: "planned", label: t("admin.dashboard.planned"), value: m.planned, color: VIZ[2] },
+              { key: "blocked", label: t("admin.dashboard.blocked"), value: m.blocked, color: VIZ[3] },
             ]}
           />
           <AppLink href={ROUTES.DASHBOARD.TOOLS} className="mt-4 inline-flex items-center gap-1 text-sm text-primary hover:underline">
-            Open the tool catalog <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            {t("admin.dashboard.openCatalog")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </AppLink>
         </ChartCard>
 
-        <ChartCard title="Feedback review" subtitle={`${(fb?.total ?? d.feedback.total).toLocaleString()} messages in total`}>
+        <ChartCard
+          title={t("admin.dashboard.feedbackReview")}
+          subtitle={t("admin.dashboard.totalMessages", { count: (fb?.total ?? d.feedback.total).toLocaleString() })}
+        >
           <SegmentedBar
-            emptyText="No feedback yet"
+            emptyText={t("admin.dashboard.noFeedback")}
             segments={FEEDBACK_STATUSES.map((s, i) => ({
               key: s,
-              label: FEEDBACK_STATUS_META[s].label,
+              label: t(`admin.feedback.status.${s}`),
               value: fb?.byStatus[s] ?? 0,
               color: VIZ[i],
             }))}
           />
           <AppLink href={ROUTES.DASHBOARD.FEEDBACK} className="mt-4 inline-flex items-center gap-1 text-sm text-primary hover:underline">
-            Review feedback <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            {t("admin.dashboard.reviewFeedback")} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </AppLink>
         </ChartCard>
 
         <ChartCard
           className="lg:col-span-2 xl:col-span-1"
-          title="Ratings"
-          subtitle={fb?.avgRating != null ? `Average ${fb.avgRating.toFixed(1)} of 5 from ${fb.ratingCount} ratings` : "No ratings yet"}
-          table={{ columns: ["Stars", "Ratings"], rows: ratingRows.map((r) => [`${r.n} ★`, r.c]) }}
+          title={t("admin.dashboard.ratings")}
+          subtitle={
+            fb?.avgRating != null
+              ? t("admin.dashboard.ratingsSub", { avg: fb.avgRating.toFixed(1), count: fb.ratingCount })
+              : t("admin.dashboard.noRatings")
+          }
+          table={{ columns: [t("admin.dashboard.stars"), t("admin.dashboard.ratingsCol")], rows: ratingRows.map((r) => [`${r.n} ★`, r.c]) }}
         >
           <BarList
-            emptyText="No ratings yet"
+            emptyText={t("admin.dashboard.noRatings")}
             max={Math.max(1, ...ratingRows.map((r) => r.c))}
-            items={ratingRows.map((r) => ({ key: String(r.n), label: <StarRating value={r.n} />, title: `${r.n} stars`, value: r.c }))}
+            items={ratingRows.map((r) => ({
+              key: String(r.n),
+              label: <StarRating value={r.n} />,
+              title: t("admin.dashboard.starsTitle", { n: r.n }),
+              value: r.c,
+            }))}
           />
         </ChartCard>
       </div>
@@ -170,18 +203,16 @@ export function DashboardScreen() {
       {/* Feedback lists */}
       <div className="grid gap-4 lg:grid-cols-2">
         <ChartCard
-          title="Latest feedback"
-          subtitle="The five newest messages"
+          title={t("admin.dashboard.latestFeedback")}
+          subtitle={t("admin.dashboard.latestSub")}
           action={
             <AppLink href={ROUTES.DASHBOARD.FEEDBACK} className="text-xs text-primary hover:underline">
-              View all
+              {t("admin.dashboard.viewAll")}
             </AppLink>
           }
         >
           {!fb?.recent.length ? (
-            <p className="py-8 text-center text-sm text-muted-foreground">
-              No feedback yet. It appears here when visitors send it from a tool page.
-            </p>
+            <p className="py-8 text-center text-sm text-muted-foreground">{t("admin.dashboard.noFeedbackHint")}</p>
           ) : (
             <ul className="divide-y divide-border">
               {fb.recent.map((f) => (
@@ -201,21 +232,24 @@ export function DashboardScreen() {
           )}
         </ChartCard>
         <ChartCard
-          title="Tools with the most feedback"
-          subtitle="All time, with average rating"
+          title={t("admin.dashboard.topTools")}
+          subtitle={t("admin.dashboard.topSub")}
           table={
             fb
-              ? { columns: ["Tool", "Messages", "Avg rating"], rows: fb.topTools.map((t) => [t.toolName, t.count, t.avgRating ?? "—"]) }
+              ? {
+                  columns: [t("admin.dashboard.tool"), t("admin.dashboard.messages"), t("admin.dashboard.avgRating")],
+                  rows: fb.topTools.map((x) => [x.toolName, x.count, x.avgRating ?? "—"]),
+                }
               : undefined
           }
         >
           <BarList
-            emptyText="No feedback yet"
-            items={(fb?.topTools ?? []).map((t) => ({
-              key: t.toolSlug,
-              label: t.toolName,
-              value: t.count,
-              display: t.avgRating != null ? `${t.count} · ${t.avgRating.toFixed(1)}★` : String(t.count),
+            emptyText={t("admin.dashboard.noFeedback")}
+            items={(fb?.topTools ?? []).map((x) => ({
+              key: x.toolSlug,
+              label: x.toolName,
+              value: x.count,
+              display: x.avgRating != null ? `${x.count} · ${x.avgRating.toFixed(1)}★` : String(x.count),
             }))}
           />
         </ChartCard>
