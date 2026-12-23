@@ -4,7 +4,7 @@
 import { AppImage } from "@/components/custom/app-image";
 import { useEffect, useMemo, useState } from "react";
 import { AlertCircle, Check, FolderOpen, Layers, Loader2, Sparkles } from "lucide-react";
-import { AppAlert, AppButton, AppSearchInput, AppToggleButton } from "@/components/custom";
+import { AppAlert, AppButton, AppSearchInput, AppTabs } from "@/components/custom";
 import { EmptyState } from "@/components/site/empty-state";
 import { FileTypeTile } from "@/components/tools/upload-drop-area";
 import {
@@ -187,26 +187,22 @@ export function AdminTestFilesModal({
         </AppDialogHeader>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/25 px-5 py-2.5">
-          <div className="flex flex-wrap items-center gap-1.5" role="tablist">
-            {(
+          <AppTabs
+            look="pill"
+            value={tab}
+            onValueChange={setTab}
+            items={(
               [
                 ["matched", "tabMatched", data?.matched.length],
                 ["compatible", "tabCompatible", data?.compatible.length],
                 ["negative", "tabNegative", data?.negative.length],
               ] as const
-            ).map(([id, key, count]) => (
-              <AppToggleButton
-                key={id}
-                look="pill"
-                role="tab"
-                active={tab === id}
-                data-testid={`test-tab-${id}`}
-                onClick={() => setTab(id)}
-              >
-                {t(`admin.testFiles.${key}`, { count: count ?? 0 })}
-              </AppToggleButton>
-            ))}
-          </div>
+            ).map(([id, key, count]) => ({
+              value: id,
+              label: t(`admin.testFiles.${key}`, { count: count ?? 0 }),
+              "data-testid": `test-tab-${id}`,
+            }))}
+          />
 
           {multiple && tab === "matched" && (data?.matched.length ?? 0) > 1 && (
             <AppButton

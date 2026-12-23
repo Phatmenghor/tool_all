@@ -30,7 +30,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { AppButton, AppFileInput, AppToggleButton, AppIconButton, AppImage } from "@/components/custom";
+import { AppButton, AppFileInput, AppToggleButton, AppTabs, AppIconButton, AppImage } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -585,29 +585,26 @@ export function ImageStudioLayout(props: LayoutProps) {
   );
 
   const sectionTabs = sections.length > 1 && (
-    <div role="tablist" aria-label={t("imageStudio.panels")} className="flex gap-1 overflow-x-auto" data-testid="section-tabs">
-      {sections.map((s) => {
+    <AppTabs
+      look="plain"
+      aria-label={t("imageStudio.panels")}
+      data-testid="section-tabs"
+      className="overflow-x-auto"
+      tabClassName="min-h-9 shrink-0 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+      activeClassName="bg-primary/20 text-white"
+      inactiveClassName="text-zinc-400 hover:bg-white/10"
+      value={section?.id ?? ""}
+      onValueChange={setSectionId}
+      items={sections.map((s) => {
         const Icon = SECTION_ICON[s.id];
-        const on = s.id === section?.id;
-        return (
-          <AppToggleButton
-            key={s.id}
-            type="button"
-            role="tab"
-            active={on}
-            data-testid={`section-tab-${s.id}`}
-            onClick={() => setSectionId(s.id)}
-            className={cn(
-              "inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              on ? "bg-primary/20 text-white" : "text-zinc-400 hover:bg-white/10",
-            )}
-          >
-            <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-            {sectionLabel(s.id)}
-          </AppToggleButton>
-        );
+        return {
+          value: s.id,
+          label: sectionLabel(s.id),
+          icon: <Icon className="h-3.5 w-3.5" aria-hidden="true" />,
+          "data-testid": `section-tab-${s.id}`,
+        };
       })}
-    </div>
+    />
   );
 
   const filmstrip = !empty && (

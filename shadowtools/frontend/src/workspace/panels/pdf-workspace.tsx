@@ -5,7 +5,7 @@
  * Every engine is the same one the previous page used, so output is identical. */
 import { AlertTriangle, ArrowDown, ArrowUp, Eye, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
-import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppToggleButton } from "@/components/custom";
+import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppTabs } from "@/components/custom";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -495,34 +495,22 @@ export function PdfWorkspace(props: LayoutProps) {
     );
   } else pagesBody = gridAndBig("view");
 
-  const tabButton = (id: "pages" | "result", label: string, disabled?: boolean) => (
-    <AppToggleButton
-      key={id}
-      type="button"
-      role="tab"
-      active={tab === id}
-      disabled={disabled}
-      onClick={() => setTab(id)}
-      data-testid={`right-tab-${id}`}
-      className={cn(
-        "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40 motion-reduce:transition-none",
-        tab === id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
-      )}
-    >
-      {label}
-    </AppToggleButton>
-  );
-
   const output = (
     <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane" ref={rightRef}>
-      <div role="tablist" className="flex min-h-9 shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1">
-        {tabButton("pages", t("pdfws.pages"))}
-        {tabButton(
-          "result",
-          b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"),
-          b.results.length === 0,
-        )}
-      </div>
+      <AppTabs
+        look="tint"
+        value={tab}
+        onValueChange={setTab}
+        items={[
+          { value: "pages", label: t("pdfws.pages"), "data-testid": "right-tab-pages" },
+          {
+            value: "result",
+            label: b.results.length > 0 ? `${t("studio.output")} (${b.results.length})` : t("studio.output"),
+            disabled: b.results.length === 0,
+            "data-testid": "right-tab-result",
+          },
+        ]}
+      />
       <div className="relative min-h-0 flex-1">
         {tab === "result" && b.results.length > 0 ? (
           <PdfResultsPanel

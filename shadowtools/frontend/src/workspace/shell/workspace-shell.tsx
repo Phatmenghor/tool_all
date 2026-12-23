@@ -5,7 +5,7 @@ import { ArrowLeft, Columns2, Maximize2, Minimize2, Rows2, ShieldCheck } from "l
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { AppButton, AppToggleButton } from "@/components/custom";
+import { AppButton, AppTabs } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
@@ -148,26 +148,19 @@ export function WorkspaceShell({
         <div className="min-h-0 flex-1 overflow-hidden">{single}</div>
       ) : mobile ? (
         <>
-          <div role="tablist" aria-label={title} className="flex shrink-0 border-b border-border/70 bg-muted/20">
-            {(["input", "output"] as const).map((p) => (
-              <AppToggleButton
-                key={p}
-                type="button"
-                role="tab"
-                id={`${tabsId}-${p}`}
-                active={mobilePane === p}
-                aria-controls={`${tabsId}-panel`}
-                onClick={() => onMobilePane(p)}
-                data-testid={`mobile-tab-${p}`}
-                className={cn(
-                  "flex-1 border-b-2 px-3 py-2.5 text-sm font-medium outline-none transition-colors focus-visible:bg-muted motion-reduce:transition-none",
-                  mobilePane === p ? "border-primary text-primary" : "border-transparent text-muted-foreground",
-                )}
-              >
-                {p === "input" ? inputLabel : outputLabel}
-              </AppToggleButton>
-            ))}
-          </div>
+          <AppTabs
+            look="bar"
+            aria-label={title}
+            value={mobilePane}
+            onValueChange={onMobilePane}
+            items={(["input", "output"] as const).map((p) => ({
+              value: p,
+              label: p === "input" ? inputLabel : outputLabel,
+              id: `${tabsId}-${p}`,
+              controls: `${tabsId}-panel`,
+              "data-testid": `mobile-tab-${p}`,
+            }))}
+          />
           <div
             role="tabpanel"
             id={`${tabsId}-panel`}

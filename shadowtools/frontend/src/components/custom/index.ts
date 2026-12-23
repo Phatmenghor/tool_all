@@ -13,6 +13,7 @@ export * from "./app-select-parts";
 export { AppSelect, type AppSelectProps, type AppSelectOption } from "./app-select";
 export { AppSlider, type AppSliderProps } from "./app-slider";
 export { AppSwatchPicker, type AppSwatchPickerProps } from "./app-swatch-picker";
+export { AppTabs, type AppTabsProps, type AppTabItem, type AppTabsLook } from "./app-tabs";
 export { AppSegmentBar, type AppSegmentBarProps } from "./app-segment-bar";
 export { AppBadge } from "./app-badge";
 export { AppPresetChips, type AppPresetChipsProps } from "./app-preset-chips";

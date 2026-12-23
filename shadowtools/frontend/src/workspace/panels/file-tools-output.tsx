@@ -17,7 +17,7 @@ import { saveBlobAs } from "@/lib/download";
 import { BatchResults } from "./batch-results";
 import { PaneFrame } from "./pane-frame";
 import { ResultPane } from "./result-pane";
-import { AppToggleButton } from "@/components/custom";
+import { AppTabs } from "@/components/custom";
 
 export type FileToolsMode =
   /** The zip you drop is the thing to look at (ZIP Inspector, Extract ZIP): the tree shows it before you run. */
@@ -173,24 +173,12 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background" data-testid="file-tools-output" data-result-pane>
-      <div role="tablist" className="flex min-h-9 shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1">
-        {tabs.map((x) => (
-          <AppToggleButton
-            key={x.id}
-            type="button"
-            role="tab"
-            active={active === x.id}
-            onClick={() => setTab(x.id)}
-            data-testid={`output-tab-${x.id}`}
-            className={cn(
-              "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
-              active === x.id ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {x.label}
-          </AppToggleButton>
-        ))}
-      </div>
+      <AppTabs
+        look="tint"
+        value={active}
+        onValueChange={setTab}
+        items={tabs.map((x) => ({ value: x.id, label: x.label, "data-testid": `output-tab-${x.id}` }))}
+      />
       {active === "result" && sizeStrip}
       <div className="min-h-0 flex-1">
         {active === "contents" && inputZip && <ArchiveTree blob={inputZip} name={inputZip.name} />}
