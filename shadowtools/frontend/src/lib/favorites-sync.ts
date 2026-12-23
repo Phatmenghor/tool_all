@@ -3,7 +3,7 @@ import type { UnknownAction } from "@reduxjs/toolkit";
 import { optimisticAddFavorite, optimisticRemoveFavorite, reconcileFavorite } from "@/features/auth/account/store/slice/account-slice";
 import { getErrorMessage } from "@/lib/errors";
 import type { ToolSummary } from "@/features/catalogs";
-import { axiosClientWithAuth } from "@/utils/axios";
+import { addFavorite, removeFavorite } from "@/features/catalogs/services/favorites.service";
 
 export const FAVORITE_DEBOUNCE_MS = 400;
 
@@ -64,12 +64,10 @@ export function toggleFavoriteOptimistic({ dispatch, favorites, tool, onError }:
 
     try {
       if (entry.desiredSaved) {
-        const res = await axiosClientWithAuth.put<{ data?: ToolSummary }>(`/api/v1/account/favorites/${tool.id}`);
-        if (res.data?.data && typeof res.data.data === "object") {
-          dispatch(reconcileFavorite(res.data.data));
-        }
+        const saved = await addFavorite(tool.id);
+        if (saved) dispatch(reconcileFavorite(saved));
       } else {
-        await axiosClientWithAuth.delete(`/api/v1/account/favorites/${tool.id}`);
+        await removeFavorite(tool.id);
       }
     } catch (err) {
       if (entry.baselineSaved && entry.previousTool) {

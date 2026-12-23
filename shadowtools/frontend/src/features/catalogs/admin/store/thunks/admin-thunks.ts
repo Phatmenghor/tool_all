@@ -1,71 +1,41 @@
-/**
- * Non-list admin data: dashboard figures, catalogs, site settings.
- */
-import { axiosClientWithAuth } from "@/utils/axios";
+/* Non-list admin data: dashboard figures, catalogs, site settings (thunks over the admin services). */
 import { createApiThunk } from "@/utils/axios/apiWrapper";
-import { CatalogSummary } from "@/features/catalogs";
+import type { CatalogSummary } from "@/features/catalogs";
+import { createCatalog, deleteCatalog, fetchCatalogs, updateCatalog } from "../../services/catalogs-admin.service";
+import { fetchAdminDashboard } from "../../services/dashboard.service";
+import { createSetting, deleteSetting, fetchSettings, updateSetting } from "../../services/settings.service";
+import type { CatalogPayload } from "../models/catalog-payload";
+import type { AdminDashboard } from "../models/dashboard";
+import type { SettingPayload, SiteSetting } from "../models/settings";
 
-export interface AdminDashboard {
-  users: number;
-  usersLast30d: number;
-  toolsByStatus: Record<string, number>;
-  signupsDaily30d: { date: string; count: number }[];
-  feedbackDaily30d: { date: string; count: number }[];
-  feedback: { total: number; unread: number; pending: number; avgRating: number | null };
-}
+export type { AdminDashboard, SiteSetting };
 
-export interface SiteSetting {
-  id: string;
-  key: string;
-  value: string | null;
-  description?: string;
-  createdAt?: string | null;
-  updatedAt?: string | null;
-  createdBy?: string | null;
-  updatedBy?: string | null;
-}
+export const fetchAdminDashboardService = createApiThunk<AdminDashboard, void>("admin/dashboard", fetchAdminDashboard);
 
-export const fetchAdminDashboardService = createApiThunk<AdminDashboard, void>(
-  "admin/dashboard",
-  async () => (await axiosClientWithAuth.get("/api/v1/admin/dashboard")).data.data,
-);
+export const fetchAdminCatalogsService = createApiThunk<CatalogSummary[], void>("admin/catalogs", fetchCatalogs);
 
-export const fetchAdminCatalogsService = createApiThunk<CatalogSummary[], void>(
-  "admin/catalogs",
-  async () => (await axiosClientWithAuth.get("/api/v1/admin/catalogs")).data.data,
-);
-
-export const updateAdminCatalogService = createApiThunk<CatalogSummary, { id: string; update: Record<string, unknown> }>(
+export const updateAdminCatalogService = createApiThunk<CatalogSummary, { id: string; update: CatalogPayload }>(
   "admin/catalogs/update",
-  async ({ id, update }) => (await axiosClientWithAuth.put(`/api/v1/admin/catalogs/${id}`, update)).data.data,
+  ({ id, update }) => updateCatalog(id, update),
 );
 
-export const fetchAdminSettingsService = createApiThunk<SiteSetting[], void>(
-  "admin/settings",
-  async () => (await axiosClientWithAuth.get("/api/v1/admin/settings")).data.data,
-);
+export const fetchAdminSettingsService = createApiThunk<SiteSetting[], void>("admin/settings", fetchSettings);
 
 export const updateAdminSettingService = createApiThunk<SiteSetting, { key: string; value: string; description?: string }>(
   "admin/settings/update",
-  async ({ key, value, description }) => (await axiosClientWithAuth.put(`/api/v1/admin/settings/${key}`, { value, description })).data.data,
+  updateSetting,
 );
 
-export const createAdminCatalogService = createApiThunk<CatalogSummary, Record<string, unknown>>(
-  "admin/catalogs/create",
-  async (body) => (await axiosClientWithAuth.post("/api/v1/admin/catalogs", body)).data.data,
-);
+export const createAdminCatalogService = createApiThunk<CatalogSummary, CatalogPayload>("admin/catalogs/create", createCatalog);
 
 export const deleteAdminCatalogService = createApiThunk<string, string>("admin/catalogs/delete", async (id) => {
-  await axiosClientWithAuth.delete(`/api/v1/admin/catalogs/${id}`);
+  await deleteCatalog(id);
   return id;
 });
 
-export const createAdminSettingService = createApiThunk<SiteSetting, { key: string; value: string; description: string }>(
-  "admin/settings/create",
-  async (body) => (await axiosClientWithAuth.post("/api/v1/admin/settings", body)).data.data,
-);
+export const createAdminSettingService = createApiThunk<SiteSetting, SettingPayload>("admin/settings/create", createSetting);
 
 export const deleteAdminSettingService = createApiThunk<string, string>("admin/settings/delete", async (key) => {
-  await axiosClientWithAuth.delete(`/api/v1/admin/settings/${key}`);
+  await deleteSetting(key);
   return key;
 });

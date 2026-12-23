@@ -15,6 +15,7 @@ import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
 import type { UserResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { loginService } from "@/features/auth/store/thunks/auth-thunks";
 import { LoginFormData, loginSchema } from "@/features/auth/store/models/schema/auth-schema";
+import { getErrorMessage } from "@/lib/errors";
 
 function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -46,7 +47,7 @@ function LoginForm() {
       const result = await dispatch(loginService(values)).unwrap();
       finishLogin(result.user);
     } catch (error) {
-      showToast.error((error as string) || "Something went wrong. Please try again.");
+      showToast.error(getErrorMessage(error, "Something went wrong. Please try again."));
     }
   }
 

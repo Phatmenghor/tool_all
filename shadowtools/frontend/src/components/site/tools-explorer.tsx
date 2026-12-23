@@ -15,17 +15,11 @@ import { usePublicCatalogs } from "@/hooks/use-public-catalogs";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { catalogGradient } from "@/lib/catalog-tone";
-import { axiosClient } from "@/utils/axios";
+import { fetchCatalogGroups, searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
+import type { GroupChip } from "@/features/catalogs/store/models/public-catalog";
 import type { Paged, ToolSummary } from "@/features/catalogs";
 
 const PAGE_SIZE = 15;
-
-interface GroupChip {
-  id: string;
-  name: string;
-  slug: string;
-  status: string;
-}
 
 export function ToolsExplorer({
   initialCatalog = "",
@@ -115,10 +109,9 @@ export function ToolsExplorer({
     let active = true;
     setGroups([]);
     setLoadingGroups(true);
-    axiosClient
-      .get<{ data: GroupChip[] }>(`/api/v1/public/catalogs/${targetCat}/groups`, { params: { lang: locale } })
-      .then((res) => {
-        if (active) setGroups((res.data.data ?? []).filter((g) => g.status === "ACTIVE"));
+    fetchCatalogGroups(targetCat, locale)
+      .then((list) => {
+        if (active) setGroups(list.filter((g) => g.status === "ACTIVE"));
       })
       .catch(() => {
         if (active) setGroups([]);
@@ -135,18 +128,11 @@ export function ToolsExplorer({
     const id = ++request.current;
     setLoading(true);
     try {
-      const res = await axiosClient.post<{ data: Paged<ToolSummary> }>(
-        "/api/v1/public/tools/all",
-        {
-          search: trimmed,
-          catalogSlug: catalog || undefined,
-          groupSlug: group || undefined,
-          pageNo: page,
-          pageSize: PAGE_SIZE,
-        },
-        { params: { lang: locale } },
+      const result = await searchPublicTools(
+        { search: trimmed, catalogSlug: catalog || undefined, groupSlug: group || undefined, pageNo: page, pageSize: PAGE_SIZE },
+        locale,
       );
-      if (id === request.current) setData(res.data.data);
+      if (id === request.current) setData(result);
     } catch {
       if (id === request.current) setData(null);
     } finally {

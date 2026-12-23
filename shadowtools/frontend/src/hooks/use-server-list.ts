@@ -7,7 +7,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 
 // runs before paint in the browser, so a cached page replaces the loading state without a flash
 const useBeforePaint = typeof window !== "undefined" ? useLayoutEffect : useEffect;
-import { axiosClientWithAuth } from "@/utils/axios";
+import { fetchPagedList } from "@/features/common/services/paged-list.service";
+import type { PagedData } from "@/features/common/store/models/paged";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { filterParam } from "@/constants/filters";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
@@ -16,13 +17,7 @@ import { useStore } from "react-redux";
 import { useAppDispatch, useAppSelector, type RootState } from "@/redux/store";
 import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 
-export interface PagedData<T> {
-  content: T[];
-  pageNo: number;
-  pageSize: number;
-  totalElements: number;
-  totalPages: number;
-}
+export type { PagedData };
 
 interface Options<F extends Record<string, string>> {
   /** POST endpoint taking { search, pageNo, pageSize, ...filters } and returning a paged response. */
@@ -115,10 +110,10 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     const id = ++requestId.current;
     setLoading(true);
     try {
-      const res = await axiosClientWithAuth.post<{ data: PagedData<T> }>(endpoint, params);
+      const page = await fetchPagedList<T>(endpoint, params);
       if (id === requestId.current) {
-        setData(res.data.data);
-        dispatch(listCacheActions.storePage({ key: JSON.stringify([endpoint, params]), data: res.data.data }));
+        setData(page);
+        dispatch(listCacheActions.storePage({ key: JSON.stringify([endpoint, params]), data: page }));
       }
     } catch {
       if (id === requestId.current) setData(null);

@@ -1,26 +1,19 @@
-/**
- * Admin catalog thunks: tools (all staff-only endpoints).
- */
-import { axiosClientWithAuth } from "@/utils/axios";
+/* Admin tools (staff-only endpoints): Redux thunks over the tools admin service. */
 import { createApiThunk } from "@/utils/axios/apiWrapper";
-import { Paged, ToolSummary } from "@/features/catalogs";
+import type { Paged, ToolSummary } from "@/features/catalogs";
+import { createAdminTool, deleteAdminTool, fetchAdminTools, updateAdminTool } from "../../services/tools-admin.service";
+import type { ToolPayload, ToolsQuery } from "../models/tools-admin";
 
-export const fetchAdminToolsService = createApiThunk<Paged<ToolSummary>, Record<string, unknown>>(
-  "admin/tools/fetchAll",
-  async (params) => (await axiosClientWithAuth.post("/api/v1/admin/tools/all", params)).data.data,
-);
+export const fetchAdminToolsService = createApiThunk<Paged<ToolSummary>, ToolsQuery>("admin/tools/fetchAll", fetchAdminTools);
 
-export const updateAdminToolService = createApiThunk<ToolSummary, { id: string; update: Record<string, unknown> }>(
+export const updateAdminToolService = createApiThunk<ToolSummary, { id: string; update: ToolPayload }>(
   "admin/tools/update",
-  async ({ id, update }) => (await axiosClientWithAuth.put(`/api/v1/admin/tools/${id}`, update)).data.data,
+  ({ id, update }) => updateAdminTool(id, update),
 );
 
-export const createAdminToolService = createApiThunk<ToolSummary, Record<string, unknown>>(
-  "admin/tools/create",
-  async (body) => (await axiosClientWithAuth.post("/api/v1/admin/tools", body)).data.data,
-);
+export const createAdminToolService = createApiThunk<ToolSummary, ToolPayload>("admin/tools/create", createAdminTool);
 
 export const deleteAdminToolService = createApiThunk<string, string>("admin/tools/delete", async (id) => {
-  await axiosClientWithAuth.delete(`/api/v1/admin/tools/${id}`);
+  await deleteAdminTool(id);
   return id;
 });

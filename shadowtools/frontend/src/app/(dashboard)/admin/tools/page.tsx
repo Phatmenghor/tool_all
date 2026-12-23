@@ -18,6 +18,7 @@ import { TOOL_DEFAULT_FILTERS, toolsActions } from "@/features/catalogs/tooladmi
 import { deleteAdminToolService, fetchAdminToolsService } from "@/features/catalogs/tooladmin/store/thunks/tooladmin-thunks";
 import { fetchAdminCatalogsService } from "@/features/catalogs/admin/store/thunks/admin-thunks";
 import { ToolSummary } from "@/features/catalogs";
+import { getErrorMessage } from "@/lib/errors";
 
 export default function AdminToolsPage() {
   const dispatch = useAppDispatch();
@@ -134,7 +135,7 @@ export default function AdminToolsPage() {
             showToast.success("Tool deleted successfully");
             reload();
           } catch (e) {
-            showToast.error((e as string) || "Could not delete the tool");
+            showToast.error(getErrorMessage(e, "Could not delete the tool"));
           } finally {
             setDeleting(null);
           }

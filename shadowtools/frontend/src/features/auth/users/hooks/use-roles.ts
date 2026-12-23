@@ -1,37 +1,20 @@
-/* Dynamic roles from /api/v1/admin/roles: list + create / update / delete. */
+/* Dynamic roles for dropdowns and the roles screen: list + create / update / delete through the roles service. */
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { axiosClientWithAuth } from "@/utils/axios";
+import * as rolesService from "../services/roles.service";
+import type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 
-export interface RoleModel {
-  id: string;
-  code: string;
-  name: string;
-  description: string;
-  userCount: number;
-  createdAt?: string;
-  updatedAt?: string;
-  createdBy?: string | null;
-  updatedBy?: string | null;
-}
+export type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 
-export interface RolePayload {
-  code?: string;
-  name: string;
-  description?: string;
-}
-
-const BASE = "/api/v1/admin/roles";
-
+/** Loads roles once and exposes mutations that refresh the list. */
 export function useRoles() {
   const [roles, setRoles] = useState<RoleModel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   const refresh = useCallback(async () => {
     try {
-      const r = await axiosClientWithAuth.get<{ data: RoleModel[] }>(BASE);
-      setRoles(r.data.data ?? []);
+      setRoles(await rolesService.fetchRoles());
     } finally {
       setIsLoading(false);
     }
@@ -42,15 +25,17 @@ export function useRoles() {
   }, [refresh]);
 
   const createRole = async (payload: RolePayload) => {
-    await axiosClientWithAuth.post(BASE, payload);
+    await rolesService.createRole(payload);
     await refresh();
   };
+
   const updateRole = async (id: string, payload: RolePayload) => {
-    await axiosClientWithAuth.put(`${BASE}/${id}`, payload);
+    await rolesService.updateRole(id, payload);
     await refresh();
   };
+
   const deleteRole = async (id: string) => {
-    await axiosClientWithAuth.delete(`${BASE}/${id}`);
+    await rolesService.deleteRole(id);
     await refresh();
   };
 

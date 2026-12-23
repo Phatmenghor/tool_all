@@ -21,6 +21,7 @@ import { UserFormData, createUserSchema, updateUserSchema } from "../store/model
 import { createUserService, fetchUserByIdService, updateUserService } from "../store/thunks/users-thunks";
 import { clearError, clearSelected } from "../store/slice/users-slice";
 import { selectError, selectIsFetchingDetail, selectOperations } from "../store/selectors/users-selector";
+import { getErrorMessage } from "@/lib/errors";
 
 type Props = { mode: ModalMode; userId?: string; onClose: () => void; isOpen: boolean };
 
@@ -124,7 +125,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       }
       handleClose();
     } catch (error) {
-      showToast.error((error as string) || "Failed to save user");
+      showToast.error(getErrorMessage(error, "Failed to save user"));
     }
   };
 

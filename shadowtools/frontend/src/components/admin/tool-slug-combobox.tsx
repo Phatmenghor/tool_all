@@ -3,9 +3,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppCombobox, type ComboboxOption } from "@/components/custom/app-combobox";
-import { axiosClient } from "@/utils/axios";
-
-type ToolHit = { slug: string; name: string; catalogName?: string };
+import { searchPublicTools } from "@/features/catalogs/services/public-catalog.service";
+import type { ToolHit } from "@/features/catalogs/store/models/public-catalog";
 
 export function ToolSlugCombobox({
   value,
@@ -39,13 +38,9 @@ export function ToolSlugCombobox({
     const mine = ++request.current;
     setLoading(true);
     try {
-      const res = await axiosClient.post<{ data: { content: ToolHit[] } }>("/api/v1/public/tools/all", {
-        search: query.trim(),
-        pageNo: 1,
-        pageSize: 20,
-      });
+      const page = await searchPublicTools({ search: query.trim(), pageNo: 1, pageSize: 20 });
       if (mine !== request.current) return;
-      const content = res.data.data?.content ?? [];
+      const content = (page?.content ?? []) as ToolHit[];
       setHits(content);
       setKnown((k) => ({ ...k, ...Object.fromEntries(content.map((h) => [h.slug, h])) }));
     } catch {
@@ -58,11 +53,10 @@ export function ToolSlugCombobox({
   // first page of tools, so the list is not empty before anything is typed
   useEffect(() => {
     let live = true;
-    axiosClient
-      .post<{ data: { content: ToolHit[] } }>("/api/v1/public/tools/all", { search: "", pageNo: 1, pageSize: 20 })
-      .then((res) => {
+    searchPublicTools({ search: "", pageNo: 1, pageSize: 20 })
+      .then((page) => {
         if (!live || request.current) return; // a typed search already answered
-        const content = res.data.data?.content ?? [];
+        const content = (page?.content ?? []) as ToolHit[];
         setHits(content);
         setKnown((k) => ({ ...k, ...Object.fromEntries(content.map((h) => [h.slug, h])) }));
       })
