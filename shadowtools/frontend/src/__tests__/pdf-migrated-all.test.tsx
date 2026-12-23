@@ -6,9 +6,11 @@ import { PDFDocument } from "@cantoo/pdf-lib";
 import JSZip from "jszip";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { ResultPanel } from "@/components/tools/result-panel";
-import { BatchPdfTool } from "@/components/tools/pdf";
 import { loadClientTool } from "@/tools/registry";
 import { getCustomToolUi } from "@/tools/ui-registry";
+import "@/workspace/screens";
+import { usesWorkspace } from "@/workspace/registry";
+import { PDF_SCREEN_SLUGS } from "@/workspace/screens/pdf";
 import { axiosClient } from "@/utils/axios";
 import {
   MIGRATED_PDF_SLUGS,
@@ -50,11 +52,16 @@ function makeDetail(slug: string): ToolDetail {
   };
 }
 
+it("the workspace PDF screens cover exactly the migrated PDF tools", () => {
+  expect([...PDF_SCREEN_SLUGS].sort()).toEqual([...MIGRATED_PDF_SLUGS].sort());
+});
+
 describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () => {
-  it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and CUSTOM_TOOL_UI_REGISTRY", async () => {
+  it("registers every migrated PDF tool in MIGRATED_PDF_TOOLS, CLIENT_TOOL_REGISTRY, and the full-screen workspace", async () => {
     expect(MIGRATED_PDF_SLUGS.length).toBe(22);
     for (const slug of MIGRATED_PDF_SLUGS) {
-      expect(getCustomToolUi(slug)).toBeTruthy();
+      expect(getCustomToolUi(slug)).toBeFalsy();
+      expect(usesWorkspace(slug, "pdf-tools")).toBe(true);
       const tool = await loadClientTool(slug);
       expect(tool).not.toBeNull();
       expect(tool?.engineCode).toBe(slug);
@@ -195,33 +202,6 @@ describe("Curated 22 migrated PDF frontend engines with test-pdfs fixtures", () 
       values: { pageSize: "fit", margin: 12, combine: true },
     });
     expect(pngRes[0].kind === "pdf" && pngRes[0].pageCount).toBe(1);
-  });
-});
-
-describe("BatchPdfTool UI component", () => {
-  beforeAll(() => {
-    if (typeof URL.createObjectURL !== "function") URL.createObjectURL = vi.fn(() => "blob:batch-test");
-    if (typeof URL.revokeObjectURL !== "function") URL.revokeObjectURL = vi.fn();
-  });
-
-  afterAll(() => {
-    vi.restoreAllMocks();
-  });
-
-  it("renders merge-pdf multi-PDF workflow, inspects pages, runs batch, and opens native PreviewModal", async () => {
-    render(<BatchPdfTool detail={makeDetail("merge-pdf")} />);
-    const f1 = loadFixture("merge-pdf.pdf");
-    const f2 = loadFixture("merge-pdf-2.pdf");
-    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [f1, f2] } });
-
-    await waitFor(() => expect(screen.getByText("merge-pdf.pdf")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByText("merge-pdf-2.pdf")).toBeInTheDocument());
-    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
-
-    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
-    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"));
-    expect(results).toHaveTextContent("merged.pdf");
-    expect(results).toHaveTextContent("6 pages");
   });
 });
 

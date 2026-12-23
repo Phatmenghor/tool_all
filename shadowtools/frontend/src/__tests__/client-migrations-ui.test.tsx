@@ -3,7 +3,6 @@ import path from "node:path";
 import JSZip from "jszip";
 import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { BatchPdfTool } from "@/components/tools/pdf";
 import { MIGRATED_PDF_TOOLS } from "@/tools/pdf";
 import type { ToolDetail } from "@/features/catalogs";
 
@@ -36,19 +35,12 @@ describe("registered as browser-side batch tools with up to 50 files", () => {
   });
 });
 
-describe("migrated PDF tools through the UI", () => {
-  it("pdf-to-excel lists a real .xlsx and downloads it", async () => {
-    render(<BatchPdfTool detail={detail("pdf-to-excel")} />);
-    fireEvent.change(screen.getByTestId("batch-pdf-file-input"), { target: { files: [fx("pdf-to-excel.pdf")] } });
-    await waitFor(() => expect(screen.getByTestId("batch-pdf-submit-btn")).toBeEnabled());
-    fireEvent.click(screen.getByTestId("batch-pdf-submit-btn"));
-    const results = await waitFor(() => screen.getByTestId("batch-pdf-results"), { timeout: 10000 });
-    expect(results).toHaveTextContent("pdf-to-excel.xlsx");
-    fireEvent.click(within(results).getAllByRole("button", { name: /^download$/i })[0]);
-    await waitFor(() => expect(downloads.some((d) => d.name === "pdf-to-excel.xlsx")).toBe(true), { timeout: 8000 });
-    const saved = downloads.find((d) => d.name === "pdf-to-excel.xlsx")!;
-    expect(saved.type).toContain("spreadsheetml");
-    const zip = await JSZip.loadAsync(await saved.blob!.arrayBuffer());
+describe("pdf-to-excel engine output", () => {
+  it("produces a real .xlsx workbook", async () => {
+    const [res] = await MIGRATED_PDF_TOOLS["pdf-to-excel"].runBatch({ items: [{ file: fx("pdf-to-excel.pdf") }], values: {} });
+    expect(res.kind).toBe("file");
+    const blob = (res as unknown as { blob: Blob }).blob;
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer());
     expect(Object.keys(zip.files)).toContain("xl/workbook.xml");
   }, 30_000);
 });

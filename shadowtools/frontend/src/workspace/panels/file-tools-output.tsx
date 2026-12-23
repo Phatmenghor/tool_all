@@ -52,6 +52,9 @@ export function outputBytes(out: ClientToolOutput | null): number | null {
   return null;
 }
 
+/** Tools whose result is a report about the file, not a smaller or bigger copy of it: before / after sizes would mislead. */
+const NO_SIZE_COMPARE = new Set(["file-hash-generator", "file-checksum-verifier", "zip-inspector"]);
+
 export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileToolsMode }) {
   const { t, locale } = useOptionalI18n();
   const { runner, session, engine, detail } = props;
@@ -61,7 +64,25 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
 
   const inputZip = mode === "tree-input" ? session.files.find((f) => /\.zip$/i.test(f.name)) ?? null : null;
   const outZip = useMemo(() => zipOf(out), [out]);
-  const html = mode === "html-preview" && out?.text && /<\w+/.test(out.text) ? out.text : null;
+  const [html, setHtml] = useState<string | null>(null);
+  useEffect(() => {
+    if (mode !== "html-preview" || !out) {
+      setHtml(null);
+      return;
+    }
+    const direct = out.html ?? (out.text && /<\w+/.test(out.text) ? out.text : null);
+    if (direct) {
+      setHtml(direct);
+      return;
+    }
+    const file = out.file && /\.html?$/i.test(out.file.name) ? blobOf(out.file) : out.items?.find((i) => i.status === "ok" && i.blob && /\.html?$/i.test(i.outputName ?? ""))?.blob;
+    let cancelled = false;
+    if (file) void file.text().then((x) => !cancelled && setHtml(x));
+    else setHtml(null);
+    return () => {
+      cancelled = true;
+    };
+  }, [mode, out]);
   const isSlides = detail.tool.slug === "powerpoint-to-images";
   const hasBatch = Boolean(out && ((out.items && out.items.length > 0) || out.file));
 
@@ -97,7 +118,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   const outB = outputBytes(out);
   const delta = inBytes > 0 && outB !== null && outB > 0 ? Math.round(((outB - inBytes) / inBytes) * 100) : null;
   const sizeStrip =
-    out && session.files.length > 0 && outB !== null && outB > 0 ? (
+    out && session.files.length > 0 && outB !== null && outB > 0 && !NO_SIZE_COMPARE.has(detail.tool.slug) ? (
       <p className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs tabular-nums text-muted-foreground" data-testid="size-strip">
         <span>{t("filews.before")}: <b className="font-semibold text-foreground">{formatBytes(inBytes)}</b></span>
         <ArrowRight className="h-3 w-3" aria-hidden="true" />
