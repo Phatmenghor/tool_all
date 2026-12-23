@@ -45,7 +45,7 @@ it("filters endpoints and keeps Khmer navigation", async () => {
       <FreeApi tab="docs" />
     </I18nPreviewScope>,
   );
-  fireEvent.change(screen.getByLabelText("Search endpoints"), { target: { value: "/movie/movies/latest" } });
+  fireEvent.change(screen.getByLabelText("ស្វែងរក API"), { target: { value: "/movie/movies/latest" } });
   expect(screen.getByText("ឯកសារ")).toBeInTheDocument();
   expect(screen.getByText("movie/movies/latest")).toBeInTheDocument();
   await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
