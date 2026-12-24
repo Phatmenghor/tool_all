@@ -6,7 +6,7 @@ import { collectHttp } from "../diagnose/evidence";
 import { ERROR_PATTERNS, matchError } from "../diagnose/troubleshoot-db";
 import { defineScanTool } from "../scan";
 import { area, num, sel, txt } from "../tools/common";
-import { bump, streamLogLines, topN } from "./engine";
+import { bump, LOG_LIMITS, streamLogLines, topN } from "./engine";
 import { parseErrorLine, type ErrorLevel } from "./parse";
 
 const SAMPLE_ERROR_LOG = `2026/12/23 02:10:11 [error] 1234#1234: *5 connect() failed (111: Connection refused) while connecting to upstream, client: 203.0.113.9, server: example.com, request: "GET /api/items HTTP/1.1", upstream: "http://127.0.0.1:3000/api/items", host: "example.com"
@@ -165,6 +165,7 @@ defineScanTool({
 
     r.notes.push(`Parsed locally in your browser from ${meta.source}; nothing was uploaded.`);
     if (unparsed > 0) r.notes.push(`${unparsed} line(s) did not match the standard nginx error_log format and were skipped.`);
+    if (meta.longLines > 0) r.notes.push(`${meta.longLines} line(s) longer than ${LOG_LIMITS.lineChars / 1024} KB were skipped.`);
     return finish(r, "Error log analyzed", "Errors found in nginx error log");
   },
 });
@@ -213,15 +214,29 @@ interface PlusApiJson {
   };
 }
 
+const isObj = (v: unknown): v is Record<string, unknown> => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+
+/** Accepts a combined {connections, http} object or the raw body of one /api/<n>/... endpoint. */
 function tryParsePlusJson(text: string): PlusApiJson | null {
   const s = text.trim();
   if (!s.startsWith("{")) return null;
   try {
     const obj: unknown = JSON.parse(s);
-    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return null;
-    const p = obj as PlusApiJson;
-    if (!p.connections && !p.http) return null;
-    return p;
+    if (!isObj(obj)) return null;
+    if (obj.connections || obj.http) return obj as PlusApiJson;
+    // /api/<n>/connections
+    if (["accepted", "dropped", "active", "idle"].every((k) => typeof obj[k] === "number")) {
+      return { connections: obj as PlusApiJson["connections"] };
+    }
+    const entries = Object.values(obj);
+    if (!entries.length || !entries.every(isObj)) return null;
+    // /api/<n>/http/upstreams
+    if (entries.every((u) => Array.isArray(u.peers))) return { http: { upstreams: obj } } as PlusApiJson;
+    // /api/<n>/http/server_zones
+    if (entries.every((z) => typeof z.requests === "number" && typeof z.processing === "number" && isObj(z.responses))) {
+      return { http: { server_zones: obj } } as PlusApiJson;
+    }
+    return null;
   } catch {
     return null;
   }
@@ -245,7 +260,7 @@ defineScanTool({
     }),
     area("input", "stub_status text or NGINX Plus API JSON", SAMPLE_STUB_STATUS, {
       rows: 10,
-      help: "Paste the page from `curl http://127.0.0.1/nginx_status` or the JSON from /api/<n>/connections, /http/server_zones, /http/upstreams.",
+      help: "Paste the page from `curl http://127.0.0.1/nginx_status`, or the JSON from one of /api/<n>/connections, /api/<n>/http/server_zones or /api/<n>/http/upstreams.",
     }),
     num("capacity", "worker_processes x worker_connections (optional)", 0, 0, 10000000),
   ],

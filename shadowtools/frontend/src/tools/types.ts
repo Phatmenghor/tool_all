@@ -27,6 +27,8 @@ export interface ClientToolInput {
   options: Record<string, unknown>;
   files?: File[];
   onProgress?: (percent: number, detail?: string) => void;
+  /** Aborted when the user cancels, runs again or leaves; engines that can stop their work listen to it. */
+  signal?: AbortSignal;
 }
 
 interface ClientToolExample {

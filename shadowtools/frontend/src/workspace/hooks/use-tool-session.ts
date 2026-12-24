@@ -6,7 +6,7 @@ import type { OptionValues } from "@/components/tools/options-form";
 import type { ToolDetail } from "@/features/categories";
 import { useAppDispatch, useAppSelector } from "@/redux/store";
 import { changedFields, mergeDefaults, rememberable } from "../lib/options";
-import { isSensitiveTool } from "../lib/sensitive";
+import { canShareInputs, isSensitiveTool } from "../lib/sensitive";
 import { SHARE_PARAM, decodeShare, encodeShare } from "../lib/share";
 import { handoffTarget, takeHandoff } from "../lib/send-to";
 import type { ToolSession, ToolShape } from "../lib/types";
@@ -139,13 +139,15 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     if (typeof window === "undefined") return null;
     const inputs: Record<string, string> = {};
     for (const spec of shape.inputs) inputs[spec.id] = inputText(spec.id);
-    const { param, inputsDropped } = encodeShare(fields, values, inputs, { allowInputs: !sensitive && !shape.files });
+    const { param, inputsDropped } = encodeShare(fields, values, inputs, {
+      allowInputs: canShareInputs(slug, sensitive, Boolean(shape.files)),
+    });
     const url = new URL(window.location.href);
     url.search = "";
     url.hash = "";
     if (param) url.searchParams.set(SHARE_PARAM, param);
     return { url: url.toString(), inputsDropped };
-  }, [fields, inputText, sensitive, shape.files, shape.inputs, values]);
+  }, [fields, inputText, sensitive, shape.files, shape.inputs, slug, values]);
 
   return {
     text,

@@ -2,6 +2,7 @@
 import type { OptionField } from "@/features/categories";
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { API_UI } from "@/tools/client/api/ui-meta";
+import { NGINX_LOG_SLUGS } from "@/tools/client/nginx/logs/slugs";
 
 const SENSITIVE_SLUG =
   /password|passphrase|secret|jwt|encrypt|decrypt|cipher|private|token|hmac|aes|rsa|pgp|key-?pair|otp|totp|signature|connection-string|ssl-connection|pgbouncer|hba-configuration|sensitive-data|create-user|alter-user|permission-analyzer/i;
@@ -39,6 +40,36 @@ export function isSensitiveTool(slug: string, ...nodeSlugs: (string | null | und
     nodeSlugs.some((n) => !!n && SENSITIVE_NODES.has(n)) ||
     SENSITIVE_SLUG.test(slug)
   );
+}
+
+/** Tools that take pasted server output (error logs, headers, certificates, status pages). */
+const PASTED_OUTPUT_SLUGS = new Set([
+  "nginx-content-security-policy-validator",
+  "nginx-cookie-security-checker",
+  "nginx-security-headers-scanner",
+  "nginx-ssl-certificate-checker",
+  "nginx-ssl-certificate-expiry-checker",
+  "nginx-cache-header-checker",
+  "nginx-compression-checker",
+  "nginx-cors-header-tester",
+  "nginx-localhost-header-analyzer",
+  "nginx-mime-type-checker",
+  "nginx-version-checker",
+  "nginx-http-header-checker",
+  "nginx-http-protocol-checker",
+  "nginx-http-redirect-checker",
+  "nginx-http-response-checker",
+  "nginx-website-availability-checker",
+  "nginx-dns-lookup",
+  "nginx-ssl-chain-checker",
+  "nginx-tls-protocol-checker",
+  "nginx-error-troubleshooter",
+  "nginx-status-analyzer",
+]);
+
+/** Whether a share link may carry the tool's text inputs. Pasted logs and server status hold IP addresses and query strings. */
+export function canShareInputs(slug: string, sensitive: boolean, takesFiles: boolean): boolean {
+  return !sensitive && !takesFiles && !NGINX_LOG_SLUGS.has(slug) && !PASTED_OUTPUT_SLUGS.has(slug);
 }
 
 /** A field whose value could be a secret: password boxes and anything named like one. */

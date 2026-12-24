@@ -1,6 +1,8 @@
 # Encryption & Hashing tools
 
-The adjusted manifest covers 298 entries across 15 groups. The lead owns one additional manifest entry. The catalog uses 276 Crypto-owned engines and 22 placements for tools owned elsewhere. Five of the Crypto-owned key generators already have JWT client registrations.
+The manifest covers 299 entries across 15 groups: 277 Crypto-owned engines (including `hash-collision-demonstrator`, now wired) and 22 placements for tools owned elsewhere (`LINKED_SLUGS` in `src/tools/client/crypto/index.ts`).
+
+Five of the 277 engines are built in the Crypto folder but routed by the JWT tool family: `hmac-secret-generator` and the RSA, ECC, Ed25519 and Ed448 key pair generators. They get no `crypto-tools` route, which leaves 272. The brief names the Crypto agent as their owner; the routing differs from that wording.
 
 The existing Developer Tools subcategory retains its security-tools slug. Each owned engine receives its options from the browser workspace. Sensitive inputs include passwords, keys, salts, tokens and enrollment URIs. The sensitive-tool registry controls persistence and sharing. The implementation uses WebCrypto and the libraries declared by the frontend package.
 
@@ -55,10 +57,10 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | HMAC-SHA3 Generator | inputEncoding accepts 4 listed value(s) | 1 |
 | HMAC Generator | inputEncoding accepts 4 listed value(s) | 1 |
 | HMAC Validator | inputEncoding accepts 4 listed value(s) | 1 |
-| AES-CMAC Generator | inputEncoding accepts 4 listed value(s) | 0 |
-| AES-CMAC Validator | inputEncoding accepts 4 listed value(s) | 0 |
+| AES-CMAC Generator | inputEncoding accepts 4 listed value(s) | 1 |
+| AES-CMAC Validator | inputEncoding accepts 4 listed value(s) | 1 |
 | Poly1305 Generator | inputEncoding accepts 4 listed value(s) | 1 |
-| Poly1305 Validator | inputEncoding accepts 4 listed value(s) | 0 |
+| Poly1305 Validator | inputEncoding accepts 4 listed value(s) | 1 |
 | Message Authentication Code Generator | outputLength 0–128 | 1 |
 | Message Authentication Code Validator | outputLength 0–128 | 1 |
 | AES Encryption / Decryption | tagLength 4–16 | 1 |
@@ -89,7 +91,7 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | RSA Public Key Extractor | Required fields: privateKey | 1 |
 | RSA Key Validator | Required fields: key | 1 |
 | RSA-OAEP Encryption / Decryption | operation accepts 2 listed value(s) | 1 |
-| RSA PKCS#1 v1.5 Encryption / Decryption | legacy construction | 0 |
+| RSA PKCS#1 v1.5 Encryption / Decryption | legacy construction | 1 |
 | ECC Key Pair Generator | curve accepts 4 listed value(s) | 1 |
 | ECC Key Validator | Required fields: key | 1 |
 | ECIES Encryption / Decryption | operation accepts 2 listed value(s) | 1 |
@@ -100,7 +102,7 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | X448 Key Pair Generator | curve accepts 1 listed value(s) | 1 |
 | Diffie-Hellman Key Exchange | groupBits accepts 3 listed value(s) | 1 |
 | ECDH Key Exchange | curve accepts 6 listed value(s) | 1 |
-| Hybrid Encryption / Decryption | operation accepts 2 listed value(s) | 0 |
+| Hybrid Encryption / Decryption | operation accepts 2 listed value(s) | 1 |
 | Asymmetric Encryption Algorithm Comparison | No configurable fields | 1 |
 | BCrypt Hash Generator | cost 4–15 | 1 |
 | BCrypt Hash Validator | Required fields: password, hash | 1 |
@@ -160,7 +162,7 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | File BLAKE3 Calculator | 1–20 file(s) | 1 |
 | File Checksum Generator | 1–20 file(s) | 1 |
 | File Checksum Validator | 1–20 file(s) | 1 |
-| File Integrity Checker | 1–20 file(s) | 0 |
+| File Integrity Checker | 1–20 file(s) | 1 |
 | File Hash Comparison | 2–20 file(s) | 1 |
 | Multiple File Hash Calculator | 1–20 file(s) | 1 |
 | Checksum Manifest Generator | 1–20 file(s) | 1 |
@@ -198,16 +200,16 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | Public and Private Key Matcher | Required fields: first, second | 1 |
 | PEM Key Viewer | Required fields: input | 1 |
 | DER Key Viewer | inputEncoding accepts 2 listed value(s) | 1 |
-| PKCS#1 Key Converter | direction accepts 2 listed value(s) | 0 |
-| PKCS#8 Key Converter | direction accepts 2 listed value(s) | 0 |
-| PKCS#12 Viewer | Required fields: input | 0 |
+| PKCS#1 Key Converter | direction accepts 2 listed value(s) | 1 |
+| PKCS#8 Key Converter | direction accepts 2 listed value(s) | 1 |
+| PKCS#12 Viewer | Required fields: input | 1 |
 | PKCS#12 Generator | encryption accepts 2 listed value(s) | 1 |
-| PKCS#12 to PEM Converter | Required fields: input | 0 |
+| PKCS#12 to PEM Converter | Required fields: input | 1 |
 | PEM to PKCS#12 Converter | encryption accepts 2 listed value(s) | 1 |
 | JKS Keystore Viewer | Required fields: input | 1 |
 | JKS Keystore Generator | Required fields: certificates, password | 1 |
-| JKS to PKCS#12 Converter | Required fields: input, jksPassword, p12Password | 0 |
-| PKCS#12 to JKS Converter | Required fields: input, p12Password, jksPassword | 0 |
+| JKS to PKCS#12 Converter | Required fields: input, jksPassword, p12Password | 1 |
+| PKCS#12 to JKS Converter | Required fields: input, p12Password, jksPassword | 1 |
 | SSH Public Key Viewer | Required fields: key | 1 |
 | SSH Key Format Converter | direction accepts 2 listed value(s) | 1 |
 | Private Key Encryption / Decryption | operation accepts 2 listed value(s) | 1 |
@@ -231,14 +233,14 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | File Encryption / Decryption | 1–1 file(s), iterations 100000–5000000 | 1 |
 | Image Encryption / Decryption | 1–1 file(s), iterations 100000–5000000 | 1 |
 | PDF Encryption / Decryption | 1–1 file(s), iterations 100000–5000000 | 1 |
-| JSON Encryption / Decryption | iterations 100000–5000000 | 0 |
+| JSON Encryption / Decryption | iterations 100000–5000000 | 1 |
 | XML Encryption / Decryption | iterations 100000–5000000 | 1 |
 | YAML Encryption / Decryption | iterations 100000–5000000 | 1 |
 | Password-Based File Encryption / Decryption | 1–1 file(s), iterations 100000–5000000 | 1 |
-| PGP Message Encryption / Decryption | operation accepts 2 listed value(s) | 0 |
-| PGP File Encryption / Decryption | 1–1 file(s) | 0 |
-| PGP Signature Generator | type accepts 2 listed value(s) | 0 |
-| PGP Signature Validator | Required fields: message, publicKey | 0 |
+| PGP Message Encryption / Decryption | operation accepts 2 listed value(s) | 1 |
+| PGP File Encryption / Decryption | 1–1 file(s) | 1 |
+| PGP Signature Generator | type accepts 2 listed value(s) | 1 |
+| PGP Signature Validator | Required fields: message, publicKey | 1 |
 | PGP Key Inspector | Required fields: key | 1 |
 | Encrypted File Format Inspector | 1–1 file(s) | 1 |
 | Hash Format Detector | Required fields: hash | 1 |
@@ -246,6 +248,7 @@ The table lists declared numeric bounds and file counts. Select fields and their
 | Hash Length Calculator | outputLengthBytes 0–1024 | 1 |
 | Hash Comparison Tool | Required fields: hashA, hashB | 1 |
 | Hash Format Validator | algorithm accepts 25 listed value(s) | 1 |
+| Hash Collision Demonstrator | bits 8–36 on a truncated digest, stops after 6,000,000 attempts | 1 |
 | Hash Avalanche Effect Visualizer | bitToFlip 0–100000 | 1 |
 | Hash Performance Benchmark | megabytes 1–64 | 1 |
 | Encryption Performance Benchmark | megabytes 1–32 | 1 |

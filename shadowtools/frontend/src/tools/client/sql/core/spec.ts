@@ -49,23 +49,26 @@ export function sqlText(text: string, filename = "query.sql", meta: Record<strin
 
 /** Builds a text-input SQL tool spec where `text` or `options.source` supplies the SQL source. */
 export function fromSqlText(
-  run: (source: string, opts: Opts) => EngineResult | Promise<EngineResult>,
+  run: (source: string, opts: Opts, signal?: AbortSignal) => EngineResult | Promise<EngineResult>,
   options: readonly SqlOption[] = [],
 ): SqlTool {
   return {
     options: [sqlSourceOpt, ...options],
-    run: ({ options: raw, text }) => {
+    run: ({ options: raw, text, signal }) => {
       const opts = new Opts(raw);
-      return run((text || opts.str("source", "")) ?? "", opts);
+      return run((text || opts.str("source", "")) ?? "", opts, signal);
     },
   };
 }
 
 /** Builds a form-driven SQL generator or calculator tool spec. */
-export function fromSqlForm(run: (opts: Opts) => EngineResult | Promise<EngineResult>, options: readonly SqlOption[] = []): SqlTool {
+export function fromSqlForm(
+  run: (opts: Opts, signal?: AbortSignal) => EngineResult | Promise<EngineResult>,
+  options: readonly SqlOption[] = [],
+): SqlTool {
   return {
     options,
-    run: ({ options: raw }) => run(new Opts(raw)),
+    run: ({ options: raw, signal }) => run(new Opts(raw), signal),
   };
 }
 

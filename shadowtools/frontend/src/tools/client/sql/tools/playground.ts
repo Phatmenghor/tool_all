@@ -6,6 +6,7 @@ import { significantTokens, splitSqlStatements } from "../core/lexer";
 import { assertSandboxSafe, parseSqlScript } from "../core/parser";
 import { parseSchemaDdl } from "../core/schema";
 import { dialectOpt, fromSqlForm, fromSqlText, getDialect, sqlOtherOpt, sqlText, type SqlTool } from "../core/spec";
+import { isPlaygroundStop, runPlaygroundJob } from "../playground/runner";
 
 const MAX_PLAYGROUND_ROWS = 500;
 
@@ -47,20 +48,6 @@ INSERT INTO employees VALUES (1, 'Kanha Meas', 1, 3200, '2023-03-01'), (2, 'Vann
   empty: { description: "Empty fresh in-memory database", sqlite: "", postgresql: "" },
 };
 
-type SqlJsModule = Awaited<ReturnType<typeof import("sql.js").default>>;
-let sqlJsPromise: Promise<SqlJsModule> | null = null;
-
-async function getSqlJs(): Promise<SqlJsModule> {
-  if (!sqlJsPromise) {
-    sqlJsPromise = (async () => {
-      const initSqlJs = (await import("sql.js")).default;
-      const isNode = typeof process !== "undefined" && Boolean(process.versions?.node);
-      return initSqlJs(isNode ? undefined : { locateFile: (file: string) => `/wasm/${file}` });
-    })();
-  }
-  return sqlJsPromise;
-}
-
 export type PlaygroundResult = {
   engine: string;
   sampleDatabase: string;
@@ -72,97 +59,68 @@ export type PlaygroundResult = {
   sandboxPolicy: string;
 };
 
-/** Runs SQL statements in a fresh, isolated in-memory SQLite (sql.js WASM) database with AST sandbox guards and row caps. */
-export async function runSqliteInMemory(
+const ENGINES = {
+  sqlite: {
+    label: "SQLite (sql.js WASM, in-memory)",
+    errorCode: "SQLITE_EXEC_ERROR",
+    sandboxPolicy: "Fresh in-memory WASM database per run; no filesystem, no network, ATTACH/PRAGMA/load_extension blocked.",
+  },
+  postgresql: {
+    label: "PostgreSQL (PGlite WASM, in-memory)",
+    errorCode: "POSTGRES_EXEC_ERROR",
+    sandboxPolicy: "Fresh in-memory PGlite WASM instance per run; no filesystem, no network, COPY/pg_read_file/dblink blocked.",
+  },
+} as const;
+
+/** Guards and splits the SQL here, then runs it in the playground worker (see ../playground/runner). */
+async function runInMemory(
+  engine: "sqlite" | "postgresql",
   sql: string,
-  sample: "shop" | "hr" | "empty" = "shop",
-  maxRows = MAX_PLAYGROUND_ROWS,
+  sample: "shop" | "hr" | "empty",
+  maxRows: number,
+  signal?: AbortSignal,
 ): Promise<PlaygroundResult> {
-  assertSandboxSafe(sql, "sqlite");
-  const SQL = await getSqlJs();
-  const db = new SQL.Database();
+  assertSandboxSafe(sql, engine);
+  const { label, errorCode, sandboxPolicy } = ENGINES[engine];
   try {
-    const seed = SAMPLE_SCHEMAS[sample].sqlite;
-    if (seed.trim()) db.run(seed);
-    const slices = splitSqlStatements(sql, "sqlite");
-    if (slices.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
-    let lastCols: string[] = [];
-    let lastRows: Record<string, unknown>[] = [];
-    let truncated = false;
-    for (const slice of slices) {
-      const res = db.exec(slice.text);
-      if (res.length > 0) {
-        const last = res[res.length - 1];
-        lastCols = last.columns;
-        truncated = last.values.length > maxRows;
-        lastRows = last.values.slice(0, maxRows).map((vals) => {
-          const rec: Record<string, unknown> = {};
-          last.columns.forEach((c, idx) => {
-            rec[c] = vals[idx] ?? null;
-          });
-          return rec;
-        });
-      }
-    }
+    const statements = splitSqlStatements(sql, engine).map((s) => s.text);
+    if (statements.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
+    const seed = SAMPLE_SCHEMAS[sample][engine];
+    const { columns, rows, truncated } = await runPlaygroundJob({ kind: "query", engine, seed, statements, maxRows }, signal);
     return {
-      engine: "SQLite (sql.js WASM, in-memory)",
+      engine: label,
       sampleDatabase: sample,
-      columns: lastCols,
-      rows: lastRows,
-      rowCount: lastRows.length,
+      columns,
+      rows,
+      rowCount: rows.length,
       truncated,
-      statementsExecuted: slices.length,
-      sandboxPolicy: "Fresh in-memory WASM database per run; no filesystem, no network, ATTACH/PRAGMA/load_extension blocked.",
+      statementsExecuted: statements.length,
+      sandboxPolicy,
     };
   } catch (err) {
     if (err instanceof ClientToolError) throw err;
-    throw new ClientToolError("SQLITE_EXEC_ERROR", err instanceof Error ? err.message : String(err));
-  } finally {
-    db.close();
+    throw new ClientToolError(errorCode, err instanceof Error ? err.message : String(err));
   }
 }
 
-/** Runs SQL statements in a fresh, isolated in-memory PostgreSQL (PGlite WASM) database with AST sandbox guards and row caps. */
-export async function runPostgresInMemory(
+/** Runs SQL statements in a fresh, isolated in-memory SQLite (sql.js WASM) database with AST sandbox guards and row caps. */
+export function runSqliteInMemory(
   sql: string,
   sample: "shop" | "hr" | "empty" = "shop",
   maxRows = MAX_PLAYGROUND_ROWS,
+  signal?: AbortSignal,
 ): Promise<PlaygroundResult> {
-  assertSandboxSafe(sql, "postgresql");
-  const { PGlite } = await import("@electric-sql/pglite");
-  const pg = new PGlite();
-  try {
-    const seed = SAMPLE_SCHEMAS[sample].postgresql;
-    if (seed.trim()) await pg.exec(seed);
-    const slices = splitSqlStatements(sql, "postgresql");
-    if (slices.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
-    let lastCols: string[] = [];
-    let lastRows: Record<string, unknown>[] = [];
-    let truncated = false;
-    for (const slice of slices) {
-      const res = await pg.query(slice.text);
-      if (res.fields.length > 0) {
-        lastCols = res.fields.map((f) => f.name);
-        truncated = res.rows.length > maxRows;
-        lastRows = (res.rows as Record<string, unknown>[]).slice(0, maxRows);
-      }
-    }
-    return {
-      engine: "PostgreSQL (PGlite WASM, in-memory)",
-      sampleDatabase: sample,
-      columns: lastCols,
-      rows: lastRows,
-      rowCount: lastRows.length,
-      truncated,
-      statementsExecuted: slices.length,
-      sandboxPolicy: "Fresh in-memory PGlite WASM instance per run; no filesystem, no network, COPY/pg_read_file/dblink blocked.",
-    };
-  } catch (err) {
-    if (err instanceof ClientToolError) throw err;
-    throw new ClientToolError("POSTGRES_EXEC_ERROR", err instanceof Error ? err.message : String(err));
-  } finally {
-    await pg.close();
-  }
+  return runInMemory("sqlite", sql, sample, maxRows, signal);
+}
+
+/** Runs SQL statements in a fresh, isolated in-memory PostgreSQL (PGlite WASM) database with AST sandbox guards and row caps. */
+export function runPostgresInMemory(
+  sql: string,
+  sample: "shop" | "hr" | "empty" = "shop",
+  maxRows = MAX_PLAYGROUND_ROWS,
+  signal?: AbortSignal,
+): Promise<PlaygroundResult> {
+  return runInMemory("postgresql", sql, sample, maxRows, signal);
 }
 
 const UNSUPPORTED_MYSQL_SUBSET_PATTERNS: { pattern: RegExp; name: string }[] = [
@@ -243,10 +201,10 @@ export const PRACTICE_EXERCISES = [
 
 export const playgroundTools: Record<string, SqlTool> = {
   "sql-query-playground": fromSqlText(
-    (source, opts) => {
+    (source, opts, signal) => {
       const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
       const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
-      return runSqliteInMemory(source, sample, maxRows);
+      return runSqliteInMemory(source, sample, maxRows, signal);
     },
     [
       { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
@@ -255,10 +213,10 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "postgresql-playground": fromSqlText(
-    (source, opts) => {
+    (source, opts, signal) => {
       const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
       const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
-      return runPostgresInMemory(source, sample, maxRows);
+      return runPostgresInMemory(source, sample, maxRows, signal);
     },
     [
       { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
@@ -267,7 +225,7 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "mysql-playground": fromSqlText(
-    async (source, opts) => {
+    async (source, opts, signal) => {
       const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
       const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
       assertSandboxSafe(source, "mysql");
@@ -291,7 +249,7 @@ export const playgroundTools: Record<string, SqlTool> = {
       }
       // 3. Execute compatible SQL subset on isolated SQLite WASM with unmistakable disclosure
       const normalized = source.replace(/`([^`]+)`/g, '"$1"');
-      const res = await runSqliteInMemory(normalized, sample, maxRows);
+      const res = await runSqliteInMemory(normalized, sample, maxRows, signal);
       return {
         ...res,
         engine: "MySQL syntax check (node-sql-parser MySQL) + SQLite-compatible subset runner (sql.js WASM)",
@@ -307,10 +265,10 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sqlite-playground": fromSqlText(
-    (source, opts) => {
+    (source, opts, signal) => {
       const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
       const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
-      return runSqliteInMemory(source, sample, maxRows);
+      return runSqliteInMemory(source, sample, maxRows, signal);
     },
     [
       { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
@@ -414,7 +372,7 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sql-migration-validator": fromSqlText(
-    async (source, opts) => {
+    async (source, opts, signal) => {
       const engine = opts.choice("engine", ["sqlite", "postgresql"] as const, "sqlite");
       assertSandboxSafe(source, engine);
       const slices = splitSqlStatements(source, engine);
@@ -427,8 +385,8 @@ export const playgroundTools: Record<string, SqlTool> = {
         }
       }
       try {
-        const execResult =
-          engine === "postgresql" ? await runPostgresInMemory(source, "empty", 50) : await runSqliteInMemory(source, "empty", 50);
+        const run = engine === "postgresql" ? runPostgresInMemory : runSqliteInMemory;
+        const execResult = await run(source, "empty", 50, signal);
         return {
           engine: execResult.engine,
           valid: true,
@@ -437,6 +395,8 @@ export const playgroundTools: Record<string, SqlTool> = {
           sandboxPolicy: execResult.sandboxPolicy,
         };
       } catch (err) {
+        // A stopped run says nothing about the script, so it is not reported as invalid.
+        if (isPlaygroundStop(err)) throw err;
         return {
           engine,
           valid: false,
@@ -483,50 +443,40 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sql-transaction-simulator": fromSqlText(
-    async (source, opts) => {
+    async (source, opts, signal) => {
       const action = opts.choice("finalAction", ["COMMIT", "ROLLBACK"] as const, "ROLLBACK");
       assertSandboxSafe(source, "sqlite");
-      const SQL = await getSqlJs();
-      const db = new SQL.Database();
       try {
-        db.run(SAMPLE_SCHEMAS.shop.sqlite);
-        const before = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
-        db.run("BEGIN TRANSACTION;");
         const slices = splitSqlStatements(source, "sqlite");
-        for (const s of slices) {
-          if (["BEGIN", "COMMIT", "ROLLBACK"].includes(s.kind)) continue;
-          db.run(s.text);
-        }
-        const inside = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
-        db.run(`${action};`);
-        const after = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
-        const toRows = (r?: { columns: string[]; values: unknown[][] }) =>
-          r ? r.values.map((v) => Object.fromEntries(r.columns.map((c, i) => [c, v[i]]))) : [];
+        const statements = slices.filter((s) => !["BEGIN", "COMMIT", "ROLLBACK"].includes(s.kind)).map((s) => s.text);
+        const { before, inside, after } = await runPlaygroundJob(
+          { kind: "transaction", seed: SAMPLE_SCHEMAS.shop.sqlite, statements, finalAction: action },
+          signal,
+        );
         return {
-          engine: "SQLite (sql.js WASM, in-memory)",
+          engine: ENGINES.sqlite.label,
           finalAction: action,
           statementsSimulated: slices.length,
-          beforeTransaction: toRows(before),
-          insideTransaction: toRows(inside),
-          afterFinalAction: toRows(after),
+          beforeTransaction: before,
+          insideTransaction: inside,
+          afterFinalAction: after,
         };
       } catch (err) {
+        if (isPlaygroundStop(err)) throw err;
         throw new ClientToolError("TX_SIM_ERROR", err instanceof Error ? err.message : String(err));
-      } finally {
-        db.close();
       }
     },
     [{ name: "finalAction", type: "select", default: "ROLLBACK", options: [{ value: "ROLLBACK" }, { value: "COMMIT" }] }],
   ),
 
   "sql-join-visualizer": fromSqlForm(
-    async (opts) => {
+    async (opts, signal) => {
       const joinType = opts.choice("joinType", ["INNER", "LEFT", "RIGHT", "FULL OUTER", "CROSS"] as const, "LEFT");
       const query =
         joinType === "CROSS"
           ? "SELECT c.id AS customer_id, c.full_name, o.id AS order_id, o.total_amount FROM customers c CROSS JOIN orders o ORDER BY c.id, o.id;"
           : `SELECT c.id AS customer_id, c.full_name, o.id AS order_id, o.total_amount FROM customers c ${joinType} JOIN orders o ON c.id = o.customer_id ORDER BY c.id, o.id;`;
-      const result = await runSqliteInMemory(query, "shop", 100);
+      const result = await runSqliteInMemory(query, "shop", 100, signal);
       return {
         joinType,
         executedSql: query,
@@ -548,11 +498,11 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sql-window-function-visualizer": fromSqlForm(
-    async (opts) => {
+    async (opts, signal) => {
       const fn = opts.choice("windowFunction", ["ROW_NUMBER", "RANK", "DENSE_RANK", "SUM", "AVG"] as const, "ROW_NUMBER");
       const expr = fn === "SUM" || fn === "AVG" ? `${fn}(total_amount)` : `${fn}()`;
       const query = `SELECT id, customer_id, total_amount, ${expr} OVER (PARTITION BY customer_id ORDER BY total_amount DESC) AS window_value FROM orders ORDER BY customer_id, window_value;`;
-      const result = await runSqliteInMemory(query, "shop", 100);
+      const result = await runSqliteInMemory(query, "shop", 100, signal);
       return {
         windowFunction: fn,
         executedSql: query,
@@ -572,7 +522,7 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sql-query-execution-visualizer": fromSqlText(
-    async (source, opts) => {
+    async (source, opts, signal) => {
       const sample = opts.choice("sampleDatabase", ["shop", "hr"] as const, "shop");
       const sig = significantTokens(splitSqlStatements(source, "sqlite")[0]?.tokens ?? []);
       const has = (kw: string) => sig.some((t) => t.upper === kw);
@@ -586,7 +536,7 @@ export const playgroundTools: Record<string, SqlTool> = {
         { step: 7, clause: "ORDER BY", present: has("ORDER"), role: "Sorts final output rows." },
         { step: 8, clause: "LIMIT / OFFSET", present: has("LIMIT") || has("FETCH"), role: "Slices the requested page of rows." },
       ];
-      const exec = await runSqliteInMemory(source, sample, 50);
+      const exec = await runSqliteInMemory(source, sample, 50, signal);
       return {
         engine: exec.engine,
         logicalExecutionOrder: phases.filter((p) => p.present),
@@ -599,11 +549,11 @@ export const playgroundTools: Record<string, SqlTool> = {
   ),
 
   "sql-practice-exercises": fromSqlText(
-    async (source, opts) => {
+    async (source, opts, signal) => {
       const exerciseId = opts.choice("exerciseId", ["shop-top-customers", "shop-no-orders", "hr-dept-avg"] as const, "shop-top-customers");
       const ex = PRACTICE_EXERCISES.find((e) => e.id === exerciseId)!;
-      const actual = await runSqliteInMemory(source, ex.sampleDatabase, 100);
-      const expected = await runSqliteInMemory(ex.expectedQuery, ex.sampleDatabase, 100);
+      const actual = await runSqliteInMemory(source, ex.sampleDatabase, 100, signal);
+      const expected = await runSqliteInMemory(ex.expectedQuery, ex.sampleDatabase, 100, signal);
       const passed = JSON.stringify(actual.rows) === JSON.stringify(expected.rows);
       return {
         exerciseId: ex.id,

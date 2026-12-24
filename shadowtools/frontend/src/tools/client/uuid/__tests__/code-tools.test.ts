@@ -50,6 +50,11 @@ const have = (cmd: string, args: string[] = ["--version"]) => {
     return false;
   }
 };
+/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+const PYTHON = ["python3", "python"].find((cmd) => {
+  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
+  return r.status === 0 && r.stdout.trim() === "3";
+});
 const V5_DNS_EXAMPLE = "2ed6657d-e927-568b-95e1-2665a8aea6a2";
 
 const LANG_TOOLS = ["java", "javascript", "typescript", "python", "csharp", "kotlin", "go", "rust", "php", "ruby", "swift", "dart"].map(
@@ -350,7 +355,7 @@ describe("syntax checks with real toolchains (skipped when the binary is missing
     writeFileSync(f, text);
     return f;
   };
-  const pythonOk = have("python3");
+  const pythonOk = PYTHON !== undefined;
   const rubyOk = have("ruby");
   const swiftOk = have("swiftc", ["--version"]);
   const javaOk = have("javac", ["-version"]);
@@ -359,7 +364,7 @@ describe("syntax checks with real toolchains (skipped when the binary is missing
     for (const style of ["function", "class", "snippet"])
       for (const source of ["manual", "stdlib"]) {
         const f = write(`u_${style}_${source}.py`, await gen("python-uuid-code-generator", { style, source }));
-        const r = spawnSync("python3", ["-I", "-m", "py_compile", f], { encoding: "utf8" });
+        const r = spawnSync(PYTHON!, ["-I", "-m", "py_compile", f], { encoding: "utf8" });
         expect(r.status, r.stderr).toBe(0);
       }
     const prog = [
@@ -378,7 +383,7 @@ assert all(c in "abc123" for c in tiny()) or True
 s = tiny(); assert len(s) == 8 and set(s) <= set("abc123")
 print("ok")`;
     const f = write("run.py", script);
-    const r = spawnSync("python3", ["-I", f], { encoding: "utf8" });
+    const r = spawnSync(PYTHON!, ["-I", f], { encoding: "utf8" });
     expect(r.stdout.trim(), r.stderr).toBe("ok");
   });
   it.skipIf(!pythonOk)("python uuid generator behaves (v4, v7, v5, validity)", async () => {
@@ -389,7 +394,7 @@ print("ok")`;
       "uu.py",
       `${code}\nimport uuid as U\nu=uuid_v4(); assert U.UUID(str(u)).version==4\nv=uuid_v7(); assert U.UUID(str(v)).version==7\nassert str(uuid_v5("www.example.com"))=="${V5_DNS_EXAMPLE}"\nassert uuid_is_valid("${V5_DNS_EXAMPLE}") and not uuid_is_valid("zz")\nprint("ok")`,
     );
-    const r = spawnSync("python3", ["-I", f], { encoding: "utf8" });
+    const r = spawnSync(PYTHON!, ["-I", f], { encoding: "utf8" });
     expect(r.stdout.trim(), r.stderr).toBe("ok");
   });
   it.skipIf(!rubyOk)("ruby outputs pass ruby -c", async () => {

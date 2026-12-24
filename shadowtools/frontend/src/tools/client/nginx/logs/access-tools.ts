@@ -3,7 +3,18 @@ import { add, finish, newReport, type ScanReport } from "../analyze/report-model
 import { statusInfo } from "../diagnose/knowledge";
 import { defineScanTool } from "../scan";
 import { area, num, sel, txt, type OptSpec } from "../tools/common";
-import { bump, formatBytes, formatSeconds, isPrivateIp, percentile, Reservoir, streamAccessLog, topN } from "./engine";
+import {
+  bump,
+  formatBytes,
+  formatSeconds,
+  isPrivateIp,
+  LOG_LIMITS,
+  percentile,
+  Reservoir,
+  streamAccessLog,
+  topN,
+  type AccessParseResult,
+} from "./engine";
 import type { AccessRecord } from "./parse";
 
 const G = "Logging & Monitoring" as const;
@@ -43,12 +54,13 @@ function accessOpts(...extra: OptSpec[]): OptSpec[] {
 
 const pct = (part: number, total: number) => (total ? `${((part / total) * 100).toFixed(1)}%` : "0.0%");
 
+const utf8 = new TextDecoder();
+
+/** URL-decode every valid %XX run; a bad escape or bad UTF-8 elsewhere must not hide the rest from the rules. */
 function safeDecode(s: string): string {
-  try {
-    return decodeURIComponent(s.replace(/\+/g, " "));
-  } catch {
-    return s;
-  }
+  return s
+    .replace(/\+/g, " ")
+    .replace(/(?:%[0-9a-f]{2})+/gi, (run) => utf8.decode(Uint8Array.from(run.slice(1).split("%"), (hex) => Number.parseInt(hex, 16))));
 }
 
 function clampNum(v: unknown, def: number, min: number, max: number): number {
@@ -56,9 +68,10 @@ function clampNum(v: unknown, def: number, min: number, max: number): number {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def;
 }
 
-function addBrowserNote(r: ScanReport, source: string, unparsed: number): void {
-  r.notes.push(`Parsed locally in your browser from ${source}; nothing was uploaded.`);
-  if (unparsed > 0) r.notes.push(`${unparsed} line(s) did not match the selected log format and were skipped.`);
+function addBrowserNote(r: ScanReport, meta: AccessParseResult): void {
+  r.notes.push(`Parsed locally in your browser from ${meta.source}; nothing was uploaded.`);
+  if (meta.unparsed > 0) r.notes.push(`${meta.unparsed} line(s) did not match the selected log format and were skipped.`);
+  if (meta.longLines > 0) r.notes.push(`${meta.longLines} line(s) longer than ${LOG_LIMITS.lineChars / 1024} KB were skipped.`);
 }
 
 // ------------------------------------------------------------------------------------------------ 1. Access Log Analyzer
@@ -185,7 +198,7 @@ defineScanTool({
       ...(rt.seen ? { p95ResponseTime: formatSeconds(percentile(rtSorted, 95)) } : {}),
       ...(Number.isFinite(firstTs) ? { span: `${new Date(firstTs).toISOString()} .. ${new Date(lastTs).toISOString()}` } : {}),
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "Access log analyzed", "Issues found in access log");
   },
 });
@@ -294,7 +307,7 @@ defineScanTool({
       client4xx: classCounts["4xx"],
       server5xx: classCounts["5xx"],
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "Status codes look healthy", "Error status codes found");
   },
 });
@@ -343,22 +356,22 @@ defineScanTool({
       const spanMin = Math.max(1, Math.round((end - start) / 60_000) + 1);
       const bucketMin = Math.max(1, Math.ceil(spanMin / maxBars));
       const bucketMs = bucketMin * 60_000;
-      const buckets = new Map<number, number>();
-      for (const [ts, cnt] of minuteReqs) {
-        const b = start + Math.floor((ts - start) / bucketMs) * bucketMs;
-        buckets.set(b, (buckets.get(b) ?? 0) + cnt);
-      }
-      for (const [b, cnt] of [...buckets.entries()].sort((a, b) => a[0] - b[0])) {
-        const iso = new Date(b).toISOString();
-        items.push({ label: iso.slice(11, 16), value: cnt });
-      }
+      // Every bucket of the span is listed, so quiet periods show and count in the average.
+      const buckets = new Array<number>(Math.floor((end - start) / bucketMs) + 1).fill(0);
+      for (const [ts, cnt] of minuteReqs) buckets[Math.floor((ts - start) / bucketMs)]! += cnt;
+      const multiDay = new Date(start).toISOString().slice(0, 10) !== new Date(end).toISOString().slice(0, 10);
+      buckets.forEach((cnt, i) => {
+        const iso = new Date(start + i * bucketMs).toISOString();
+        items.push({ label: multiDay ? iso.slice(5, 16).replace("T", " ") : iso.slice(11, 16), value: cnt });
+      });
     }
+    const timedBuckets = items.length;
     if (untimed > 0) items.push({ label: "(no timestamp)", value: untimed });
 
     r.charts.push({ title: "Requests over time (UTC)", unit: "req", items });
 
-    if (items.length >= 3) {
-      const vals = items.map((i) => i.value);
+    if (timedBuckets >= 3) {
+      const vals = items.slice(0, timedBuckets).map((i) => i.value);
       const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
       const peak = Math.max(...vals);
       if (peak >= Math.max(10, avg * 3)) {
@@ -405,7 +418,7 @@ defineScanTool({
       avgBytesPerRequest: formatBytes(totalBytes / n),
       buckets: items.length,
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "Traffic profile computed", "Traffic anomalies detected");
   },
 });
@@ -441,7 +454,8 @@ defineScanTool({
       const t = rec.requestTime;
       rt.add(t);
       if (t >= slowSec) slowCount += 1;
-      if (t >= 59.5) timeoutHits += 1;
+      // A long download or poll is not a timeout: require a status that a timeout leaves behind.
+      if (t >= 59.5 && (rec.status === 504 || rec.status === 499 || /\b504\b/.test(rec.upstreamStatus ?? ""))) timeoutHits += 1;
       for (const b of hist) {
         if (t < b.max) {
           b.count += 1;
@@ -473,7 +487,7 @@ defineScanTool({
         fix: "Add request_time=$request_time to your log_format (or use the Log Format Generator) and reload nginx.",
       });
       r.summary = { source: meta.source, format: meta.format, requests: meta.parsed, timedRequests: 0 };
-      addBrowserNote(r, meta.source, meta.unparsed);
+      addBrowserNote(r, meta);
       return finish(r, "No timing field in log", "No timing field in log");
     }
 
@@ -540,7 +554,7 @@ defineScanTool({
       p99: formatSeconds(p99),
       max: formatSeconds(rt.max),
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "Response times look healthy", "Slow requests or timeouts detected");
   },
 });
@@ -646,7 +660,7 @@ defineScanTool({
       uniqueIPs: stats.size,
       privateIPRequests: privateReqs,
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "IP traffic analyzed", "IP traffic issues detected");
   },
 });
@@ -675,12 +689,20 @@ defineScanTool({
       if (!hasAddr && !hasTime && !hasStatus) return;
 
       withUpstream += 1;
-      const addrs = (rec.upstreamAddr ?? "(unknown)").split(/\s*,\s*/).filter(Boolean);
-      const statuses = (rec.upstreamStatus ?? "").split(/\s*,\s*/).filter(Boolean);
+      // nginx separates retries with "," and internal redirects (a new upstream group) with " : ".
+      const groups = (v: string) => v.split(/\s+:\s+/).map((g) => g.split(/\s*,\s*/).filter(Boolean));
+      const addrGroups = groups(rec.upstreamAddr ?? "(unknown)");
+      const statusGroups = groups(rec.upstreamStatus ?? "");
+      const addrs = addrGroups.flat();
+      const statuses = statusGroups.flat();
       const times = rec.upstreamResponseTime ?? [];
 
       const attempts = Math.max(addrs.length, statuses.length, times.length);
-      if (attempts > 1) retried += 1;
+      const layout = rec.upstreamAddr ? addrGroups : rec.upstreamStatus ? statusGroups : [times];
+      if (layout.some((g) => g.length > 1)) retried += 1;
+      const groupEnds = new Set<number>();
+      let end = -1;
+      for (const g of layout) groupEnds.add((end += g.length));
 
       for (let i = 0; i < attempts; i++) {
         const addr = addrs[i] ?? addrs[addrs.length - 1] ?? "(unknown)";
@@ -697,8 +719,8 @@ defineScanTool({
           u.err5xx += 1;
           err5xx += 1;
         }
-        if (attempts > 1 && i < attempts - 1) u.retries += 1;
-        if (t !== undefined) {
+        if (i < attempts - 1 && !groupEnds.has(i)) u.retries += 1;
+        if (t !== undefined && t !== null) {
           u.times.add(t);
           allTimes.add(t);
           if (t >= slowSec) slowCount += 1;
@@ -716,7 +738,7 @@ defineScanTool({
         fix: 'Add upstream_addr="$upstream_addr" upstream_status="$upstream_status" upstream_response_time="$upstream_response_time" to your log_format.',
       });
       r.summary = { source: meta.source, format: meta.format, requests: meta.parsed, upstreamRequests: 0, retried: 0 };
-      addBrowserNote(r, meta.source, meta.unparsed);
+      addBrowserNote(r, meta);
       return finish(r, "No upstream fields in log", "No upstream fields in log");
     }
 
@@ -784,7 +806,7 @@ defineScanTool({
       upstream5xx: err5xx,
       ...(sorted.length ? { p95UpstreamTime: formatSeconds(percentile(sorted, 95)), maxUpstreamTime: formatSeconds(allTimes.max) } : {}),
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "Upstreams look healthy", "Upstream errors or retries detected");
   },
 });
@@ -972,7 +994,7 @@ defineScanTool({
       suspiciousCategories: hits.size + (bruteIps.length ? 1 : 0),
       suspiciousIPs: suspiciousIps.size,
     };
-    addBrowserNote(r, meta.source, meta.unparsed);
+    addBrowserNote(r, meta);
     return finish(r, "No suspicious activity found", "Suspicious requests detected in access log");
   },
 });

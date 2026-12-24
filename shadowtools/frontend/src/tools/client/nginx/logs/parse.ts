@@ -16,8 +16,9 @@ export interface AccessRecord {
   referer: string | null;
   userAgent: string | null;
   requestTime: number | null;
-  upstreamResponseTime: number[] | null;
-  upstreamConnectTime: number[] | null;
+  /** One entry per upstream attempt; null where nginx logged "-". */
+  upstreamResponseTime: (number | null)[] | null;
+  upstreamConnectTime: (number | null)[] | null;
   upstreamAddr: string | null;
   upstreamStatus: string | null;
   cache: string | null;
@@ -65,6 +66,9 @@ const MONTHS: Record<string, number> = {
 export function parseLogTime(raw: string | null | undefined): number | null {
   if (!raw || raw === "-") return null;
   const s = raw.trim();
+  // $msec (seconds with milliseconds) or a millisecond epoch.
+  if (/^\d{10}(?:\.\d+)?$/.test(s)) return Math.round(Number(s) * 1000);
+  if (/^\d{13}$/.test(s)) return Number(s);
   const m = /^(\d{1,2})\/([A-Z][a-z]{2})\/(\d{4}):(\d{2}):(\d{2}):(\d{2})(?:\s+([+-]\d{2})(\d{2}))?$/.exec(s);
   if (m) {
     const mon = MONTHS[m[2]!];
@@ -104,18 +108,19 @@ function parseNum(v: unknown): number | null {
 }
 
 /** Parse comma/colon separated upstream timings such as "60.000, 0.001" or "0.010". */
-export function parseTimingList(v: unknown): number[] | null {
+export function parseTimingList(v: unknown): (number | null)[] | null {
   if (v === null || v === undefined) return null;
   if (typeof v === "number") return Number.isFinite(v) ? [v] : null;
   const s = String(v).trim();
   if (!s || s === "-") return null;
-  const nums: number[] = [];
+  // "-" and unreadable entries stay as null so that times line up with upstream_addr.
+  const nums: (number | null)[] = [];
   for (const part of s.split(/[,:\s]+/)) {
-    if (!part || part === "-") continue;
-    const n = Number(part);
-    if (Number.isFinite(n) && n >= 0) nums.push(n);
+    if (!part) continue;
+    const n = part === "-" ? NaN : Number(part);
+    nums.push(Number.isFinite(n) && n >= 0 ? n : null);
   }
-  return nums.length ? nums : null;
+  return nums.some((n) => n !== null) ? nums : null;
 }
 
 /** Split an HTTP request line ("GET /a?x=1 HTTP/1.1") into method, uri, path and protocol. */
@@ -129,6 +134,14 @@ export function splitRequest(req: string | null | undefined): { method: string; 
   const q = uri.indexOf("?");
   const path = q >= 0 ? uri.slice(0, q) : uri;
   return { method, uri, path: path || "/", protocol };
+}
+
+const SYSLOG_PREFIX_RE =
+  /^(?:<\d{1,3}>)?(?:[A-Z][a-z]{2}\s+\d{1,2}\s\d{2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2}T\S+)\s+(?:\S+\s+)?[\w.-]+(?:\[\d+\])?:\s+/;
+
+/** Drop a syslog header ("<190>Dec 23 02:10:11 host nginx: ") so the nginx message behind it can be parsed. */
+function stripSyslog(line: string): string {
+  return line.trim().replace(SYSLOG_PREFIX_RE, "");
 }
 
 function stripQuery(uri: string): string {
@@ -153,13 +166,13 @@ function applyExtraField(rec: AccessRecord, key: string, rawVal: string): void {
 }
 
 const COMBINED_RE =
-  /^(\S+)\s+\S+\s+(\S+)\s+\[([^\]]+)\]\s+"((?:\\.|[^"\\])*)"\s+(\d{3})\s+(\d+|-)(?:\s+"((?:\\.|[^"\\])*)"\s+"((?:\\.|[^"\\]*)")?)?(.*)$/;
+  /^(\S+)\s+\S+\s+(\S+)\s+\[([^\]]+)\]\s+"((?:\\.|[^"\\])*)"\s+(\d{3})\s+(\d+|-)(?:\s+"((?:\\.|[^"\\])*)"\s+"((?:\\.|[^"\\])*)")?(.*)$/;
 
 const KV_RE = /([A-Za-z_][\w-]*)=("(?:\\.|[^"\\])*"|\S+)/g;
 
 /** Parse nginx combined or common (main) log line, plus optional trailing key=value fields. */
 export function parseCombined(line: string): AccessRecord | null {
-  const trimmed = line.trim();
+  const trimmed = stripSyslog(line);
   if (!trimmed || trimmed.startsWith("{") || trimmed.startsWith("LEEF:")) return null;
   const m = COMBINED_RE.exec(trimmed);
   if (!m) return null;
@@ -207,7 +220,7 @@ export function parseCombined(line: string): AccessRecord | null {
 
 /** Parse one JSON-lines nginx access log entry. */
 export function parseJsonLine(line: string): AccessRecord | null {
-  const trimmed = line.trim();
+  const trimmed = stripSyslog(line);
   if (!trimmed.startsWith("{") || !trimmed.endsWith("}")) return null;
   let obj: Record<string, unknown>;
   try {
@@ -239,7 +252,7 @@ export function parseJsonLine(line: string): AccessRecord | null {
     protocol = cleanStr(obj.server_protocol ?? obj.protocol) ?? "-";
   }
 
-  const timeRaw = cleanStr(obj.time_iso8601 ?? obj.time_local ?? obj.time ?? obj.timestamp);
+  const timeRaw = cleanStr(obj.time_iso8601 ?? obj.time_local ?? obj.time ?? obj.timestamp ?? obj.msec);
   const bytes = parseNum(obj.body_bytes_sent ?? obj.bytes_sent ?? obj.bytes) ?? 0;
 
   return {
@@ -271,7 +284,7 @@ export function parseJsonLine(line: string): AccessRecord | null {
 
 /** Parse LEEF 1.0 or LEEF 2.0 access log line. */
 export function parseLeef(line: string): AccessRecord | null {
-  const trimmed = line.trim();
+  const trimmed = stripSyslog(line);
   if (!trimmed.startsWith("LEEF:")) return null;
 
   let delim = "\t";
@@ -280,9 +293,14 @@ export function parseLeef(line: string): AccessRecord | null {
   if (trimmed.startsWith("LEEF:2.0|")) {
     // Header: LEEF:2.0|vendor|product|version|eventId|delim|attrs
     const parts = trimmed.split("|");
-    if (parts.length < 7) return null;
+    if (parts.length < 6) return null;
     const rawDelim = parts[5]!;
-    if (rawDelim === "") {
+    if (rawDelim.length > 1 && rawDelim.includes("=")) {
+      // The delimiter field is optional; without it the attributes are tab-delimited.
+      attrStr = parts.slice(5).join("|");
+    } else if (parts.length < 7) {
+      return null;
+    } else if (rawDelim === "") {
       // Pipe delimiter itself produces an empty slot between the two pipes: ...|eventId|||attrs
       delim = "|";
       attrStr = parts.slice(7).join("|");
@@ -347,15 +365,35 @@ function escapeRegex(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+/** Read text made only of quoted strings ('a ' 'b'), the way nginx concatenates them; null when it is anything else. */
+function quotedStrings(text: string): { quote: string; value: string }[] | null {
+  const re = /\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")\s*/y;
+  const escapes: Record<string, string> = { t: "\t", n: "\n", r: "\r" };
+  const out: { quote: string; value: string }[] = [];
+  while (re.lastIndex < text.length) {
+    const m = re.exec(text);
+    if (!m) return null;
+    const value = (m[1] ?? m[2] ?? "").replace(/\\(['"\\tnr])/g, (_, c: string) => escapes[c] ?? c);
+    out.push({ quote: m[1] !== undefined ? "'" : '"', value });
+  }
+  return out.length ? out : null;
+}
+
+/** The format text of a pasted `log_format` directive or quoted string; anything else is returned unchanged. */
+function unwrapLogFormat(raw: string): string {
+  let fmt = raw.trim();
+  const directive = /^log_format\s+\S+\s+(?:escape=\w+\s+)?([\s\S]*?)\s*;?$/.exec(fmt);
+  if (directive) fmt = directive[1]!;
+  const parts = quotedStrings(fmt);
+  // Without the directive, `"$remote_addr" "$status"` is the format itself, so only single-quoted lists are joined.
+  if (parts && (directive || parts.length === 1 || parts.every((p) => p.quote === "'"))) return parts.map((p) => p.value).join("");
+  return fmt;
+}
+
 /** Compile an nginx log_format string (e.g. '$remote_addr [$time_local] "$request" $status $body_bytes_sent $request_time') into a line parser. */
 export function customParser(format: string): ((line: string) => AccessRecord | null) | null {
-  let fmt = format.trim();
+  const fmt = unwrapLogFormat(format);
   if (!fmt) return null;
-  // Allow pasting a full `log_format name '...';` directive
-  const dirMatch = /^log_format\s+\S+\s+(?:escape=\w+\s+)?(["'])([\s\S]*)\1\s*;?$/.exec(fmt);
-  if (dirMatch) fmt = dirMatch[2]!;
-  // Strip outer single/double quotes if pasted directly
-  if ((fmt.startsWith("'") && fmt.endsWith("'")) || (fmt.startsWith('"') && fmt.endsWith('"'))) fmt = fmt.slice(1, -1);
 
   const varRe = /\$\{?([A-Za-z_][A-Za-z0-9_]*)\}?/g;
   const vars: string[] = [];
@@ -395,9 +433,13 @@ export function customParser(format: string): ((line: string) => AccessRecord | 
   }
 
   return (line: string): AccessRecord | null => {
-    const trimmed = line.trim();
+    let trimmed = line.trim();
     if (!trimmed) return null;
-    const match = re.exec(trimmed);
+    let match = re.exec(trimmed);
+    if (!match) {
+      trimmed = stripSyslog(trimmed);
+      match = re.exec(trimmed);
+    }
     if (!match) return null;
 
     const fields: Record<string, string> = {};
@@ -423,7 +465,7 @@ export function customParser(format: string): ((line: string) => AccessRecord | 
       protocol = cleanStr(fields.server_protocol) ?? "-";
     }
 
-    const timeRaw = cleanStr(fields.time_iso8601 ?? fields.time_local);
+    const timeRaw = cleanStr(fields.time_iso8601 ?? fields.time_local ?? fields.msec);
     return {
       ip: cleanStr(fields.remote_addr) ?? "-",
       user: cleanStr(fields.remote_user),
@@ -472,7 +514,7 @@ const ERROR_LINE_RE =
 
 /** Parse one nginx error_log line. */
 export function parseErrorLine(line: string): ErrorRecord | null {
-  const trimmed = line.trim();
+  const trimmed = stripSyslog(line);
   if (!trimmed) return null;
   const m = ERROR_LINE_RE.exec(trimmed);
   if (!m) return null;

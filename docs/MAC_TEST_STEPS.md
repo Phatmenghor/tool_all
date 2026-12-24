@@ -22,14 +22,26 @@ cd ../backend
 mvn test
 ```
 
-## Last results seen on Windows, before later edits
-- Backend `mvn test`: 449 tests, 0 failures.
-- Frontend vitest: 5535 passed, 8 failed, 8 skipped. Fixes for those 8 were made afterwards.
-  The 4 Python-related ones were rerun and passed. The slug tests passed on their last runs; the
-  full suite was not rerun, and `pilot-tools.test.ts` was reformatted after its last run.
-  The PDF test failed only because a Windows canvas package was missing; `npm ci` on the Mac should not hit that.
+## Start here on the Mac
+```bash
+git checkout development
+git pull
+scripts/deploy/up.sh all
+```
+`up.sh all` needs the root `.env` file and internet access to npm and Maven Central. It starts
+PostgreSQL, Redis and Resource Storage, then builds and starts the apps. The backend applies the
+new migrations (V63, V68, ...) when it starts, so back up the database first if it matters.
+
+## Last results seen on Windows (2026-12-24)
+- Frontend: 5554 passed, 6 skipped; the one failing file (PDF) then passed 12/12 after installing the
+  Windows canvas package. After three later small fixes, the Nginx, SQL and workspace tests (834),
+  typecheck, lint, formatting and translations passed; the full suite was not rerun.
+- Backend `mvn test`: 449 tests, 0 failures. No backend source changed after that run.
+- Docker builds failed on the company network (npm certificate error; Maven host lookup). No
+  migration was applied to the local database.
 
 ## Not verified
-- Browser checks (`scripts/verify-*-ui.mjs`).
-- Docker rebuild and applying V63 and V68 to PostgreSQL.
+- Browser checks (`scripts/verify-*-ui.mjs`, they need `playwright-core`).
+- Docker build and applying V63 and V68 to PostgreSQL.
+- SQL playgrounds in a real browser: run a query, a recursive query and Cancel in both.
 - PHP, Ruby and Go generator output (not installed on Windows).

@@ -42,9 +42,14 @@ const has = (cmd: string, args: string[] = ["--version"]): boolean => {
   const r = spawnSync(cmd, args, { stdio: "ignore", timeout: 20000 });
   return !r.error && (r.status === 0 || (cmd === "gofmt" && r.status === 2));
 };
+/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+const PYTHON = ["python3", "python"].find((cmd) => {
+  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
+  return r.status === 0 && r.stdout.trim() === "3";
+});
 const TOOLCHAIN = {
   node: has("node"),
-  python: has("python3"),
+  python: PYTHON !== undefined,
   ruby: has("ruby"),
   swift: has("swiftc"),
   dart: has("dart"),
@@ -78,7 +83,7 @@ function syntaxProblems(slug: string, text: string): string[] {
           compilerOptions: { target: ts.ScriptTarget.ES2022, experimentalDecorators: true },
         });
         for (const d of out.diagnostics ?? []) problems.push(`${slug} ${file}: ${ts.flattenDiagnosticMessageText(d.messageText, "\n")}`);
-      } else if (file.endsWith(".py") && TOOLCHAIN.python) run("python3", ["-I", "-m", "py_compile", full]);
+      } else if (file.endsWith(".py") && TOOLCHAIN.python) run(PYTHON!, ["-I", "-m", "py_compile", full]);
       else if (file.endsWith(".rb") && TOOLCHAIN.ruby) run("ruby", ["-c", full]);
       else if (file.endsWith(".swift") && TOOLCHAIN.swift) run("swiftc", ["-parse", full]);
       else if (file.endsWith(".dart") && TOOLCHAIN.dart) run("dart", ["format", "--output=none", full]);

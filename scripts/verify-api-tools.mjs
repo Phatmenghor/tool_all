@@ -69,6 +69,12 @@ const hasCmd = (cmd, args = ["--version"]) => {
   return !r.error && (r.status === 0 || (cmd === "gofmt" && r.status === 2));
 };
 
+/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+const PYTHON = ["python3", "python"].find((cmd) => {
+  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
+  return r.status === 0 && r.stdout.trim() === "3";
+});
+
 function splitMultiFile(text, fallbackFile) {
   const parts = text.split(/^\/\/ File: (.+)\n/m);
   if (parts.length < 3) return [[fallbackFile, text]];
@@ -88,8 +94,8 @@ function runNativeChecks() {
   const checks = [
     { label: "JS Fetch (node --check)", slug: "curl-to-javascript-fetch", file: "fetch.mjs", cmd: "node", args: (f) => ["--check", f] },
     { label: "Node.js (node --check)", slug: "curl-to-nodejs", file: "node.mjs", cmd: "node", args: (f) => ["--check", f] },
-    { label: "Python Requests (py_compile)", slug: "curl-to-python-requests", file: "req.py", cmd: "python3", args: (f) => ["-I", "-m", "py_compile", f] },
-    { label: "Python HTTPX (py_compile)", slug: "curl-to-python-httpx", file: "httpx_req.py", cmd: "python3", args: (f) => ["-I", "-m", "py_compile", f] },
+    { label: "Python Requests (py_compile)", slug: "curl-to-python-requests", file: "req.py", cmd: PYTHON ?? "python3", args: (f) => ["-I", "-m", "py_compile", f] },
+    { label: "Python HTTPX (py_compile)", slug: "curl-to-python-httpx", file: "httpx_req.py", cmd: PYTHON ?? "python3", args: (f) => ["-I", "-m", "py_compile", f] },
     { label: "Ruby (ruby -c)", slug: "curl-to-ruby", file: "req.rb", cmd: "ruby", args: (f) => ["-c", f] },
     { label: "Swift (swiftc -parse)", slug: "curl-to-swift", file: "req.swift", cmd: "swiftc", args: (f) => ["-parse", f] },
     { label: "Java client (javac)", slug: "java-api-client-generator", file: "Client.java", cmd: javaBin, args: (f, d) => ["-d", join(d, "out"), f] },

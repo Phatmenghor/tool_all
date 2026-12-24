@@ -40,6 +40,9 @@ export function useToolRunner(
   const [doneSec, setDoneSec] = useState<string | null>(null);
   const [stale, setStale] = useState(false);
   const seq = useRef(0);
+  // Stops the engine's work, not just the display of its result.
+  const aborter = useRef<AbortController | null>(null);
+  useEffect(() => () => aborter.current?.abort(), [tool.slug]);
 
   // A different tool gets a clean slate.
   useEffect(() => {
@@ -69,6 +72,8 @@ export function useToolRunner(
         return;
       }
       const my = ++seq.current;
+      aborter.current?.abort();
+      const { signal } = (aborter.current = new AbortController());
       const startedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
       setRunning(true);
       setStale(false);
@@ -82,6 +87,7 @@ export function useToolRunner(
           text: session.text,
           options: withDefaults(fields, session.values),
           files: session.files,
+          signal,
           onProgress: (pct, d) => {
             ctrl.set(pct);
             if (d !== undefined) setDetailText(d);
@@ -155,6 +161,7 @@ export function useToolRunner(
   const run = useCallback(() => void execute(false), [execute]);
   const cancel = useCallback(() => {
     seq.current++;
+    aborter.current?.abort();
     setRunning(false);
     setDetailText(null);
   }, []);
@@ -164,11 +171,13 @@ export function useToolRunner(
   useEffect(() => {
     if (!liveOn && textEmpty) {
       seq.current++;
+      aborter.current?.abort();
       // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setOutput(null);
       setError(null);
       setStale(false);
       setDoneSec(null);
+      setRunning(false);
     }
   }, [liveOn, textEmpty]);
 

@@ -1,10 +1,13 @@
-/* Streaming log reader (text or local file up to 200 MB, .gz supported in browser) and bounded-memory helpers. */
+/* Streaming log reader (text or local file up to 200 MB, .gz up to 1 GB unpacked) and bounded-memory helpers. */
 import type { ClientToolInput } from "@/tools/types";
 import { ClientToolError } from "../../shared/report";
 import { customParser, detectAccessFormat, parseCombined, parseJsonLine, parseLeef, type AccessRecord, type LogFormat } from "./parse";
 
 export const MAX_LOG_MB = 200;
 export const MAX_LOG_BYTES = MAX_LOG_MB * 1024 * 1024;
+
+/** Guards against a .gz that expands without end and against a "line" that never ends. */
+export const LOG_LIMITS = { decompressedBytes: 1024 * 1024 * 1024, lineChars: 64 * 1024 };
 
 const YIELD_EVERY = 20_000;
 const MAX_MAP_KEYS = 50_000;
@@ -16,6 +19,7 @@ export class Reservoir {
   sum = 0;
   min = Infinity;
   max = -Infinity;
+  private state = 0x9e3779b9;
 
   constructor(private readonly cap = 10_000) {}
 
@@ -28,10 +32,18 @@ export class Reservoir {
     if (this.items.length < this.cap) {
       this.items.push(v);
     } else {
-      // Deterministic-ish fast hash-free reservoir replacement
-      const j = Math.floor(Math.random() * this.seen);
+      // Seeded, so the same log always gives the same percentiles.
+      const j = Math.floor(this.random() * this.seen);
       if (j < this.cap) this.items[j] = v;
     }
+  }
+
+  /** mulberry32 pseudo-random number in [0, 1). */
+  private random(): number {
+    this.state = (this.state + 0x6d2b79f5) | 0;
+    let t = Math.imul(this.state ^ (this.state >>> 15), this.state | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
   sorted(): number[] {
@@ -118,10 +130,16 @@ export interface StreamMeta {
   source: string;
   totalLines: number;
   bytesRead: number;
+  /** Lines over the length limit; they are counted in totalLines but never parsed. */
+  longLines: number;
 }
 
 /** Stream lines from either input.files[0] (supports .gz via DecompressionStream) or pasted text, yielding periodically. */
-export async function streamLogLines(input: ClientToolInput, onLine: (line: string) => void): Promise<StreamMeta> {
+export async function streamLogLines(
+  input: ClientToolInput,
+  onLine: (line: string) => void,
+  limits: typeof LOG_LIMITS = LOG_LIMITS,
+): Promise<StreamMeta> {
   const file = input.files?.[0];
   if (file) {
     if (file.size > MAX_LOG_BYTES) {
@@ -163,6 +181,9 @@ export async function streamLogLines(input: ClientToolInput, onLine: (line: stri
     let carry = "";
     let totalLines = 0;
     let bytesRead = 0;
+    let longLines = 0;
+    // True while the rest of an over-long line is being thrown away.
+    let skipping = false;
 
     try {
       while (true) {
@@ -170,14 +191,28 @@ export async function streamLogLines(input: ClientToolInput, onLine: (line: stri
         if (done) break;
         if (value) {
           bytesRead += value.byteLength;
-          const text = decoder.decode(value, { stream: true });
+          if (isGz && bytesRead > limits.decompressedBytes) {
+            await reader.cancel().catch(() => undefined);
+            throw new ClientToolError(
+              "FILE_TOO_LARGE",
+              `The .gz file unpacks to more than ${Math.round(limits.decompressedBytes / (1024 * 1024))} MB. Split the log and analyze it in parts.`,
+            );
+          }
+          let text = decoder.decode(value, { stream: true });
+          if (skipping) {
+            const nl = text.indexOf("\n");
+            if (nl < 0) continue;
+            text = text.slice(nl + 1);
+            skipping = false;
+          }
           const combined = carry + text;
           const parts = combined.split(/\r?\n/);
           carry = parts.pop() ?? "";
           for (let i = 0; i < parts.length; i++) {
             const l = parts[i]!;
             if (!l.trim()) continue;
-            onLine(l);
+            if (l.length > limits.lineChars) longLines += 1;
+            else onLine(l);
             totalLines += 1;
             if (totalLines % YIELD_EVERY === 0) {
               const pct = Math.min(95, Math.round(((isGz ? compressedBytesRead : bytesRead) / totalSize) * 90) + 5);
@@ -185,18 +220,25 @@ export async function streamLogLines(input: ClientToolInput, onLine: (line: stri
               await yieldMain();
             }
           }
+          if (carry.length > limits.lineChars) {
+            longLines += 1;
+            totalLines += 1;
+            carry = "";
+            skipping = true;
+          }
         }
       }
-      const tail = carry + decoder.decode();
+      const tail = skipping ? "" : carry + decoder.decode();
       if (tail.trim()) {
-        onLine(tail);
+        if (tail.length > limits.lineChars) longLines += 1;
+        else onLine(tail);
         totalLines += 1;
       }
     } finally {
       reader.releaseLock();
     }
     input.onProgress?.(98, `${totalLines.toLocaleString()} lines`);
-    return { source: file.name, totalLines, bytesRead: isGz ? file.size : bytesRead };
+    return { source: file.name, totalLines, bytesRead: isGz ? file.size : bytesRead, longLines };
   }
 
   const raw = (String(input.options.input ?? "") || input.text || "").replace(/\r/g, "");
@@ -206,10 +248,12 @@ export async function streamLogLines(input: ClientToolInput, onLine: (line: stri
 
   const lines = raw.split("\n");
   let totalLines = 0;
+  let longLines = 0;
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i]!;
     if (!l.trim()) continue;
-    onLine(l);
+    if (l.length > limits.lineChars) longLines += 1;
+    else onLine(l);
     totalLines += 1;
     if (totalLines % YIELD_EVERY === 0) {
       const pct = Math.min(95, Math.round(((i + 1) / lines.length) * 90) + 5);
@@ -218,7 +262,7 @@ export async function streamLogLines(input: ClientToolInput, onLine: (line: stri
     }
   }
   input.onProgress?.(98, `${totalLines.toLocaleString()} lines`);
-  return { source: "pasted text", totalLines, bytesRead: raw.length };
+  return { source: "pasted text", totalLines, bytesRead: raw.length, longLines };
 }
 
 export interface AccessParseResult {
@@ -228,6 +272,7 @@ export interface AccessParseResult {
   unparsed: number;
   totalLines: number;
   bytesRead: number;
+  longLines: number;
 }
 
 /** Stream and parse access log lines in one pass, invoking onRecord for every parsed AccessRecord. */
@@ -303,5 +348,6 @@ export async function streamAccessLog(input: ClientToolInput, onRecord: (rec: Ac
     unparsed,
     totalLines: meta.totalLines,
     bytesRead: meta.bytesRead,
+    longLines: meta.longLines,
   };
 }
