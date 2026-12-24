@@ -2,7 +2,7 @@
 
 /* The workspace host: loads the engine, works out the layout for the tool, and renders it. Every browser-only tool goes through here. */
 import { AlertTriangle } from "lucide-react";
-import { useCallback, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppSkeleton } from "@/components/custom";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -14,6 +14,7 @@ import { useToolRunner } from "./hooks/use-tool-runner";
 import { useToolSession } from "./hooks/use-tool-session";
 import { inferShape } from "./lib/infer";
 import { isSensitiveTool } from "./lib/sensitive";
+import { loadFamilySamples, type FamilyExample } from "./lib/family-samples";
 import { mergeDefaults } from "./lib/options";
 import type { LayoutProps } from "./lib/types";
 import { EditorOutputLayout } from "./layouts/editor-output";
@@ -79,16 +80,25 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   const runner = useToolRunner(detail, engine, shape, session, missingFiles);
 
   const ws = definition.workspace;
+  const [familySamples, setFamilySamples] = useState<FamilyExample[]>([]);
+  useEffect(() => {
+    let live = true;
+    void loadFamilySamples(detail.tool.slug, kh).then((found) => live && setFamilySamples(found));
+    return () => {
+      live = false;
+    };
+  }, [detail.tool.slug, kh]);
   const examples = useMemo(() => {
-    const db = (ws?.examples ?? []).filter((e) => e && e.text);
+    const db = (ws?.examples ?? []).filter((e) => e && (e.text || e.options));
     if (db.length > 0)
       return db.map((e) => ({
         label: (kh && e.labelKh?.trim() ? e.labelKh : e.label) || e.label,
         text: e.text,
         options: e.options as Record<string, unknown> | undefined,
       }));
-    return (engine.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
-  }, [ws, kh, engine]);
+    const own = (engine.examples ?? []) as { label: string; text: string; options?: Record<string, unknown> }[];
+    return own.length > 0 ? own : familySamples;
+  }, [ws, kh, engine, familySamples]);
 
   const examplePatch = useMemo(() => {
     const patch: OptionValues = {};

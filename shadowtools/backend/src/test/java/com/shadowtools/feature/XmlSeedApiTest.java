@@ -82,5 +82,15 @@ class XmlSeedApiTest extends AbstractApiTest {
                 "select g.slug from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'xml-tools'",
                 String.class)).containsExactlyInAnyOrderElementsOf(groups);
         assertThat(actual).isEqualTo(publicGroups);
+
+        JsonNode conversion = body(mvc.perform(post("/api/v1/public/categories/node")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"path\":[\"developer-tools\",\"xml-tools\",\"conversion\"],\"pageSize\":100}"))
+                .andExpect(status().isOk()).andReturn()).path("data");
+        Set<String> linked = new HashSet<>();
+        conversion.path("tools").path("content").forEach(tool -> {
+            if (tool.path("linked").asBoolean()) linked.add(tool.path("slug").asText());
+        });
+        assertThat(linked).isEqualTo(reused);
     }
 }

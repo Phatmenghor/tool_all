@@ -806,25 +806,33 @@ export const propEsc = (s: string, key: boolean) =>
     .replace(/\n/g, "\\n")
     .replace(/\r/g, "\\r")
     .replace(/\t/g, "\\t")
+    .replace(/\f/g, "\\f")
     .replace(key ? /([=:\s#!])/g : /^(\s)/, "\\$1");
 export function fromProperties(text: string): [string, string][] {
   const logical: string[] = [];
   let cur = "";
+  let continued = false;
   for (const raw of text.replace(/\r\n?/g, "\n").split("\n")) {
-    const line = cur ? raw.replace(/^\s+/, "") : raw;
-    const slashes = /(\\*)$/.exec(line)![1].length;
+    const line = continued ? raw.replace(/^[ \t\f]+/, "") : raw;
+    let slashes = 0;
+    while (line[line.length - slashes - 1] === "\\") slashes++;
     if (slashes % 2 === 1) {
       cur += line.slice(0, -1);
+      continued = true;
       continue;
     }
     logical.push(cur + line);
     cur = "";
+    continued = false;
   }
   if (cur) logical.push(cur);
+  const escapes: Record<string, string> = { n: "\n", r: "\r", t: "\t", f: "\f" };
   const un = (s: string) =>
-    s
-      .replace(/\\u([0-9a-fA-F]{4})/g, (_, h: string) => String.fromCharCode(parseInt(h, 16)))
-      .replace(/\\([\s\S])/g, (_, c: string) => (({ n: "\n", r: "\r", t: "\t" }) as Record<string, string>)[c] ?? c);
+    s.replace(/\\(?:u([0-9a-fA-F]{4})|([\s\S]))/g, (_, hex: string | undefined, character: string | undefined) => {
+      if (hex) return String.fromCharCode(parseInt(hex, 16));
+      if (character === "u") throw E("INVALID_PROPERTIES", "A properties Unicode escape requires exactly four hexadecimal digits.");
+      return escapes[character!] ?? character!;
+    });
   const res: [string, string][] = [];
   for (const l0 of logical) {
     const l = l0.replace(/^\s+/, "");

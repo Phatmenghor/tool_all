@@ -31,6 +31,9 @@ export class Opts {
     return s;
   }
 
+  /** A numeric default guarantees a number back; without one the result may be null. */
+  num(name: string, def: number, lo?: number | null, hi?: number | null, required?: boolean): number;
+  num(name: string, def?: number | null, lo?: number | null, hi?: number | null, required?: boolean): number | null;
   num(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
@@ -50,6 +53,8 @@ export class Opts {
     return n;
   }
 
+  int(name: string, def: number, lo?: number | null, hi?: number | null, required?: boolean): number;
+  int(name: string, def?: number | null, lo?: number | null, hi?: number | null, required?: boolean): number | null;
   int(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
     const n = this.num(name, def, lo, hi, required);
     return n === null ? null : Math.trunc(n);

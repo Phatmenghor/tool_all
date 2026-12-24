@@ -24,8 +24,33 @@ function risks(source: string) {
 export const securityTools = {
   "xml-sanitizer": fromText((source) => {
     const doc = parseXml(source);
-    const active = new Set(["script", "iframe", "object", "embed", "style", "foreignobject", "include", "import"]);
-    const url = new Set(["href", "src", "srcset", "action", "formaction", "data", "poster", "base", "schemalocation", "nonamespaceschemalocation"]);
+    const active = new Set([
+      "script",
+      "iframe",
+      "object",
+      "embed",
+      "style",
+      "foreignobject",
+      "include",
+      "import",
+      "animate",
+      "animatemotion",
+      "animatetransform",
+      "set",
+      "feimage",
+    ]);
+    const url = new Set([
+      "href",
+      "src",
+      "srcset",
+      "action",
+      "formaction",
+      "data",
+      "poster",
+      "base",
+      "schemalocation",
+      "nonamespaceschemalocation",
+    ]);
     if (active.has(doc.documentElement.localName.toLowerCase())) {
       throw new ClientToolError("INVALID_XML", runtimeT("xmlTools.errors.structure"));
     }

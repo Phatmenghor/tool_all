@@ -149,6 +149,8 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         }
     }
 
+    @Autowired private org.flywaydb.core.Flyway flyway;
+
     @Test
     void sixteenPdfGroupsAndRealKhmerTranslationsAreSeeded() throws Exception {
         long topCategories =
@@ -160,9 +162,13 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                 categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc().stream()
                         .filter(c -> Integer.valueOf(1).equals(c.getLevel()))
                         .count();
-        assertThat(subcategories).isEqualTo(22); // incl. Nginx Tools
+        var families = com.shadowtools.support.SeededToolFamilies.load(flyway, json);
+        // 21 earlier subcategories, minus Other Dev Tools, plus Free APIs; SQL Tools was already one of the 21; the other families add their own.
+        assertThat(subcategories).isEqualTo(21 + families.size() - (families.containsKey("sql-tools") ? 1 : 0)
+                - (families.containsKey("encoding") ? 1 : 0) - (families.containsKey("api-tools") ? 1 : 0));
+        int expectedActiveTools = 292 + families.values().stream().mapToInt(family -> family.created().size()).sum();
         var activeTools = toolRepository.findAllActive();
-        assertThat(activeTools).hasSize(407); // 292 + 115 Nginx tools
+        assertThat(activeTools).hasSize(expectedActiveTools);
         var activeIds =
                 activeTools.stream()
                         .map(ToolDefinition::getId)
@@ -177,7 +183,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                                 && t.getName() != null
                                                 && !t.getName().isBlank())
                         .count();
-        assertThat(realKh).isGreaterThanOrEqualTo(407);
+        assertThat(realKh).isGreaterThanOrEqualTo(expectedActiveTools);
         long placeholderKh =
                 translationRepository.findAll().stream()
                         .filter(
@@ -187,7 +193,7 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
                                                 && Boolean.TRUE.equals(t.getNeedsReview())
                                                 && t.getName() == null)
                         .count();
-        assertThat(realKh + placeholderKh).isEqualTo(407);
+        assertThat(realKh + placeholderKh).isEqualTo(expectedActiveTools);
     }
 
     @Test

@@ -1,0 +1,7 @@
+{
+  "jwtTools": {
+    "title": "JWT Tools",
+    "privacy": "Inputs stay in this browser. This workspace skips history and share links.",
+    "trust": "Decoded contents are untrusted. Verify the signature with a trusted key and check the claims against your application's policy."
+  }
+}

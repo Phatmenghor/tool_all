@@ -198,8 +198,6 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["base64-encoder"], def(X, X, ["urlSafe", "padding", "lineWrap", "dataUri"])),
   group(["base64-decoder"], def(X, X, ["output", "charset"])),
   group(["url-encoder", "url-decoder"], def(X, X, ["mode"])),
-  group(["jwt-decoder"], def(X, J, ["checkTime", "secret"])),
-  group(["jwt-generator"], def(J, X, ["algorithm", "expiresInMinutes", "issuedAt"])),
   group(["hash-generator"], def(X, X, ["algorithm", "encoding", "uppercase"])),
   group(["uuid-generator"], def(X, X, ["version", "count", "hyphens", "uppercase"])),
   group(["password-generator"], def(X, X, ["mode", "length", "count", "uppercase", "digits", "symbols"])),

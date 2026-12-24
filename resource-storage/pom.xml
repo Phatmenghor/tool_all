@@ -12,6 +12,8 @@
     <version>1.0.0</version>
     <properties>
         <java.version>25</java.version>
+        <!-- VS Code (m2e) only: let Maven, not the editor, run MapStruct after Lombok. No effect on mvn builds. -->
+        <m2e.apt.activation>disabled</m2e.apt.activation>
         <mapstruct.version>1.6.3</mapstruct.version>
     </properties>
     <dependencies>

@@ -1,0 +1,1608 @@
+{
+  "yaml-formatter": {
+    "name": {
+      "en": "YAML Formatter",
+      "kh": "កម្មវិធីរៀបចំទម្រង់ YAML"
+    },
+    "description": {
+      "en": "Normalize block indentation and optionally sort mapping keys while retaining the syntax tree.",
+      "kh": "រៀបចំការចូលបន្ទាត់ប្លុក និងអាចតម្រៀបសោ mapping ដោយរក្សាមែកធាងវាក្យសម្ពន្ធ។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-minifier": {
+    "name": {
+      "en": "YAML Minifier",
+      "kh": "កម្មវិធីបង្រួម YAML"
+    },
+    "description": {
+      "en": "Write compact YAML using flow collections and removing comments.",
+      "kh": "សរសេរ YAML ខ្លីដោយប្រើបណ្ដុំ flow និងដកមតិយោបល់។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-editor": {
+    "name": {
+      "en": "YAML Editor",
+      "kh": "កម្មវិធីកែសម្រួល YAML"
+    },
+    "description": {
+      "en": "Edit a YAML stream and reserialize its parsed documents with consistent indentation.",
+      "kh": "កែសម្រួលស្ទ្រីម YAML និងសរសេរឯកសារដែលបានញែកឡើងវិញដោយប្រើការចូលបន្ទាត់ស្មើគ្នា។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-viewer": {
+    "name": {
+      "en": "YAML Viewer",
+      "kh": "កម្មវិធីមើល YAML"
+    },
+    "description": {
+      "en": "Inspect a pasted YAML document with syntax-aware output.",
+      "kh": "ពិនិត្យឯកសារ YAML ដែលបានបិទភ្ជាប់ជាមួយលទ្ធផលបង្ហាញវាក្យសម្ពន្ធ។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-tree-viewer": {
+    "name": {
+      "en": "YAML Tree Viewer",
+      "kh": "កម្មវិធីមើលមែកធាង YAML"
+    },
+    "description": {
+      "en": "Inspect nested mappings and sequences in a structured tree.",
+      "kh": "ពិនិត្យ mapping និង sequence ដែលនៅជាន់គ្នាតាមមែកធាងមានរចនាសម្ព័ន្ធ។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-syntax-highlighter": {
+    "name": {
+      "en": "YAML Syntax Highlighter",
+      "kh": "កម្មវិធីរំលេចវាក្យសម្ពន្ធ YAML"
+    },
+    "description": {
+      "en": "Display YAML syntax in a highlighted code view.",
+      "kh": "បង្ហាញវាក្យសម្ពន្ធ YAML ក្នុងទម្រង់កូដរំលេចពណ៌។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-comment-remover": {
+    "name": {
+      "en": "YAML Comment Remover",
+      "kh": "កម្មវិធីដកមតិយោបល់ YAML"
+    },
+    "description": {
+      "en": "Remove comment tokens while preserving hash characters inside scalar values.",
+      "kh": "ដកមតិយោបល់ដោយរក្សាសញ្ញា # ដែលស្ថិតក្នុងតម្លៃ scalar។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-indentation-fixer": {
+    "name": {
+      "en": "YAML Indentation Fixer",
+      "kh": "កម្មវិធីកែការចូលបន្ទាត់ YAML"
+    },
+    "description": {
+      "en": "Reserialize parseable YAML with the selected indentation width.",
+      "kh": "សរសេរ YAML ដែលអាចញែកបានឡើងវិញដោយប្រើចំនួនដកឃ្លាចូលបន្ទាត់ដែលបានជ្រើស។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-key-sorter": {
+    "name": {
+      "en": "YAML Key Sorter",
+      "kh": "កម្មវិធីតម្រៀបសោ YAML"
+    },
+    "description": {
+      "en": "Order mapping keys for repeatable configuration review.",
+      "kh": "តម្រៀបសោ mapping ដើម្បីពិនិត្យឯកសារកំណត់បានជាប់លាប់។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-anchor-and-alias-editor": {
+    "name": {
+      "en": "YAML Anchor and Alias Editor",
+      "kh": "កម្មវិធីកែ Anchor និង Alias YAML"
+    },
+    "description": {
+      "en": "Rename an anchor and the aliases that refer to it.",
+      "kh": "ប្ដូរឈ្មោះ anchor និង alias ដែលយោងទៅវា។"
+    },
+    "group": "formatting-and-editing"
+  },
+  "yaml-validator": {
+    "name": {
+      "en": "YAML Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ YAML"
+    },
+    "description": {
+      "en": "Check document parsing and semantic input limits before passing a stream to a consumer.",
+      "kh": "ពិនិត្យការញែកឯកសារ និងដែនកំណត់ទិន្នន័យមុនផ្ញើស្ទ្រីមទៅកម្មវិធីទទួល។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-syntax-checker": {
+    "name": {
+      "en": "YAML Syntax Checker",
+      "kh": "កម្មវិធីពិនិត្យវាក្យសម្ពន្ធ YAML"
+    },
+    "description": {
+      "en": "Locate parser errors and check the YAML grammar independently of application settings.",
+      "kh": "រកកន្លែងកំហុសក្នុងការញែក និងពិនិត្យវាក្យសម្ពន្ធ YAML ដោយឡែកពីការកំណត់កម្មវិធី។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-schema-validator": {
+    "name": {
+      "en": "YAML Schema Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Schema YAML"
+    },
+    "description": {
+      "en": "Check the parsed YAML data against a supplied JSON Schema.",
+      "kh": "ពិនិត្យទិន្នន័យ YAML ដែលបានញែកជាមួយ JSON Schema ដែលបានផ្ដល់។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-linter": {
+    "name": {
+      "en": "YAML Linter",
+      "kh": "កម្មវិធីពិនិត្យគុណភាព YAML"
+    },
+    "description": {
+      "en": "Review a YAML stream for common presentation and parsing issues.",
+      "kh": "ពិនិត្យស្ទ្រីម YAML ដើម្បីរកបញ្ហាទូទៅក្នុងការរៀបចំទម្រង់ និងការញែក។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-structure-analyzer": {
+    "name": {
+      "en": "YAML Structure Analyzer",
+      "kh": "កម្មវិធីវិភាគរចនាសម្ព័ន្ធ YAML"
+    },
+    "description": {
+      "en": "Inspect the organization and nesting of collections in a document.",
+      "kh": "ពិនិត្យរបៀបរៀបចំ និងកម្រិតជាន់នៃបណ្ដុំក្នុងឯកសារ។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-statistics-analyzer": {
+    "name": {
+      "en": "YAML Statistics Analyzer",
+      "kh": "កម្មវិធីវិភាគស្ថិតិ YAML"
+    },
+    "description": {
+      "en": "Summarize document size and the number of parsed constructs.",
+      "kh": "សង្ខេបទំហំឯកសារ និងចំនួនផ្នែកដែលបានញែក។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-duplicate-key-finder": {
+    "name": {
+      "en": "YAML Duplicate Key Finder",
+      "kh": "កម្មវិធីរកសោស្ទួន YAML"
+    },
+    "description": {
+      "en": "Locate repeated keys before a consumer overwrites one of their values.",
+      "kh": "រកសោស្ទួនមុនកម្មវិធីទទួលសរសេរជាន់លើតម្លៃរបស់សោមួយ។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-data-type-analyzer": {
+    "name": {
+      "en": "YAML Data Type Analyzer",
+      "kh": "កម្មវិធីវិភាគប្រភេទទិន្នន័យ YAML"
+    },
+    "description": {
+      "en": "Inspect resolved scalar and collection types using the selected YAML version.",
+      "kh": "ពិនិត្យប្រភេទ scalar និងបណ្ដុំដែលបានបកស្រាយតាមកំណែ YAML ដែលបានជ្រើស។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-indentation-checker": {
+    "name": {
+      "en": "YAML Indentation Checker",
+      "kh": "កម្មវិធីពិនិត្យការចូលបន្ទាត់ YAML"
+    },
+    "description": {
+      "en": "Check whitespace and block alignment in the source document.",
+      "kh": "ពិនិត្យចន្លោះ និងការតម្រឹមប្លុកក្នុងឯកសារប្រភព។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-anchor-and-alias-validator": {
+    "name": {
+      "en": "YAML Anchor and Alias Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Anchor និង Alias YAML"
+    },
+    "description": {
+      "en": "Check anchor references and look for aliases with no preceding target.",
+      "kh": "ពិនិត្យសេចក្ដីយោង anchor និងរក alias ដែលគ្មានគោលដៅនៅមុន។"
+    },
+    "group": "validation-and-analysis"
+  },
+  "yaml-to-json": {
+    "name": {
+      "en": "YAML to JSON",
+      "kh": "បម្លែង YAML ទៅ JSON"
+    },
+    "description": {
+      "en": "Convert resolved YAML values into JSON and review the presentation details omitted from JSON.",
+      "kh": "បម្លែងតម្លៃ YAML ដែលបានបកស្រាយទៅ JSON ហើយពិនិត្យផ្នែកទម្រង់ដែល JSON មិនអាចរក្សាទុក។"
+    },
+    "group": "conversion"
+  },
+  "json-to-yaml": {
+    "name": {
+      "en": "JSON to YAML",
+      "kh": "បម្លែង JSON ទៅ YAML"
+    },
+    "description": {
+      "en": "Serialize JSON data as YAML for applications that accept a YAML configuration file.",
+      "kh": "សរសេរទិន្នន័យ JSON ជា YAML សម្រាប់កម្មវិធីដែលទទួលឯកសារកំណត់ YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-xml": {
+    "name": {
+      "en": "YAML to XML",
+      "kh": "បម្លែង YAML ទៅ XML"
+    },
+    "description": {
+      "en": "Read YAML ordered XML events and restore the corresponding XML document.",
+      "kh": "អានព្រឹត្តិការណ៍ XML តាមលំដាប់ក្នុង YAML ហើយស្ដារឯកសារ XML ដែលត្រូវគ្នា។"
+    },
+    "group": "conversion"
+  },
+  "xml-to-yaml": {
+    "name": {
+      "en": "XML to YAML",
+      "kh": "បម្លែង XML ទៅ YAML"
+    },
+    "description": {
+      "en": "Encode XML elements, attributes and text into ordered YAML events.",
+      "kh": "បម្លែងធាតុ គុណលក្ខណៈ និងអត្ថបទ XML ទៅជាព្រឹត្តិការណ៍ YAML តាមលំដាប់។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-csv": {
+    "name": {
+      "en": "YAML to CSV",
+      "kh": "បម្លែង YAML ទៅ CSV"
+    },
+    "description": {
+      "en": "Project YAML records into delimited rows suitable for tabular exchange.",
+      "kh": "បម្លែងកំណត់ត្រា YAML ទៅជួរដេកដែលបំបែកដោយសញ្ញាសម្រាប់ផ្លាស់ប្ដូរទិន្នន័យជាតារាង។"
+    },
+    "group": "conversion"
+  },
+  "csv-to-yaml": {
+    "name": {
+      "en": "CSV to YAML",
+      "kh": "បម្លែង CSV ទៅ YAML"
+    },
+    "description": {
+      "en": "Read delimited rows and represent them as a YAML sequence.",
+      "kh": "អានជួរដេកដែលបំបែកដោយសញ្ញា ហើយតំណាងវាជា sequence YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-toml": {
+    "name": {
+      "en": "YAML to TOML",
+      "kh": "បម្លែង YAML ទៅ TOML"
+    },
+    "description": {
+      "en": "Write YAML mappings in TOML syntax and check that their types fit TOML.",
+      "kh": "សរសេរ mapping YAML ជាវាក្យសម្ពន្ធ TOML និងពិនិត្យភាពត្រូវគ្នានៃប្រភេទទិន្នន័យ។"
+    },
+    "group": "conversion"
+  },
+  "toml-to-yaml": {
+    "name": {
+      "en": "TOML to YAML",
+      "kh": "បម្លែង TOML ទៅ YAML"
+    },
+    "description": {
+      "en": "Read TOML configuration values and serialize them as YAML mappings and sequences.",
+      "kh": "អានតម្លៃកំណត់ TOML ហើយសរសេរជា mapping និង sequence YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-excel": {
+    "name": {
+      "en": "YAML to Excel",
+      "kh": "បម្លែង YAML ទៅ Excel"
+    },
+    "description": {
+      "en": "Export YAML records to a worksheet in an XLSX workbook.",
+      "kh": "នាំចេញកំណត់ត្រា YAML ទៅសន្លឹកការងារក្នុងសៀវភៅបញ្ជី XLSX។"
+    },
+    "group": "conversion"
+  },
+  "excel-to-yaml": {
+    "name": {
+      "en": "Excel to YAML",
+      "kh": "បម្លែង Excel ទៅ YAML"
+    },
+    "description": {
+      "en": "Read cell data from an XLSX worksheet and write the resulting records as YAML.",
+      "kh": "អានទិន្នន័យក្រឡាពីសន្លឹកការងារ XLSX និងសរសេរកំណត់ត្រាជា YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-properties": {
+    "name": {
+      "en": "YAML to Properties",
+      "kh": "បម្លែង YAML ទៅ Properties"
+    },
+    "description": {
+      "en": "Write YAML configuration as Java-style property entries.",
+      "kh": "សរសេរការកំណត់ YAML ជាបញ្ជី property បែប Java។"
+    },
+    "group": "conversion"
+  },
+  "properties-to-yaml": {
+    "name": {
+      "en": "Properties to YAML",
+      "kh": "បម្លែង Properties ទៅ YAML"
+    },
+    "description": {
+      "en": "Read Java property keys and values into YAML configuration.",
+      "kh": "អានសោ និងតម្លៃ property របស់ Java ទៅការកំណត់ YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-env": {
+    "name": {
+      "en": "YAML to ENV",
+      "kh": "បម្លែង YAML ទៅ ENV"
+    },
+    "description": {
+      "en": "Render environment assignments from YAML settings.",
+      "kh": "សរសេរការកំណត់តម្លៃអថេរបរិស្ថានពីការកំណត់ YAML។"
+    },
+    "group": "conversion"
+  },
+  "env-to-yaml": {
+    "name": {
+      "en": "ENV to YAML",
+      "kh": "បម្លែង ENV ទៅ YAML"
+    },
+    "description": {
+      "en": "Read literal environment assignments into a YAML mapping.",
+      "kh": "អានការកំណត់តម្លៃអថេរបរិស្ថានទៅជា mapping YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-ini": {
+    "name": {
+      "en": "YAML to INI",
+      "kh": "បម្លែង YAML ទៅ INI"
+    },
+    "description": {
+      "en": "Write YAML configuration values as INI keys and sections.",
+      "kh": "សរសេរតម្លៃការកំណត់ YAML ជាសោ និងផ្នែក INI។"
+    },
+    "group": "conversion"
+  },
+  "ini-to-yaml": {
+    "name": {
+      "en": "INI to YAML",
+      "kh": "បម្លែង INI ទៅ YAML"
+    },
+    "description": {
+      "en": "Read sections and settings from INI into structured YAML.",
+      "kh": "អានផ្នែក និងការកំណត់ពី INI ទៅ YAML មានរចនាសម្ព័ន្ធ។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-sql": {
+    "name": {
+      "en": "YAML to SQL",
+      "kh": "បម្លែង YAML ទៅ SQL"
+    },
+    "description": {
+      "en": "Build PostgreSQL INSERT statements for rows described in YAML.",
+      "kh": "បង្កើតពាក្យបញ្ជា INSERT របស់ PostgreSQL សម្រាប់ជួរដេកដែលពិពណ៌នាក្នុង YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-java": {
+    "name": {
+      "en": "YAML to Java",
+      "kh": "បម្លែង YAML ទៅ Java"
+    },
+    "description": {
+      "en": "Infer Java model declarations from YAML sample values.",
+      "kh": "ទាញយកការប្រកាសគំរូ Java ពីតម្លៃគំរូ YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-typescript": {
+    "name": {
+      "en": "YAML to TypeScript",
+      "kh": "បម្លែង YAML ទៅ TypeScript"
+    },
+    "description": {
+      "en": "Infer TypeScript shapes for records and collections in YAML.",
+      "kh": "ទាញយករចនាសម្ព័ន្ធ TypeScript សម្រាប់កំណត់ត្រា និងបណ្ដុំក្នុង YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-python": {
+    "name": {
+      "en": "YAML to Python",
+      "kh": "បម្លែង YAML ទៅ Python"
+    },
+    "description": {
+      "en": "Infer Python data model fields from a YAML sample.",
+      "kh": "ទាញយកវាលគំរូទិន្នន័យ Python ពី YAML គំរូ។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-c-sharp": {
+    "name": {
+      "en": "YAML to C#",
+      "kh": "បម្លែង YAML ទៅ C#"
+    },
+    "description": {
+      "en": "Infer C# model properties from observed YAML fields.",
+      "kh": "ទាញយក property គំរូ C# ពីវាលដែលមានក្នុង YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-kotlin": {
+    "name": {
+      "en": "YAML to Kotlin",
+      "kh": "បម្លែង YAML ទៅ Kotlin"
+    },
+    "description": {
+      "en": "Infer Kotlin data model declarations from YAML data.",
+      "kh": "ទាញយកការប្រកាសគំរូទិន្នន័យ Kotlin ពី YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-go": {
+    "name": {
+      "en": "YAML to Go",
+      "kh": "បម្លែង YAML ទៅ Go"
+    },
+    "description": {
+      "en": "Create Go model types for the fields and items present in YAML.",
+      "kh": "បង្កើតប្រភេទគំរូ Go សម្រាប់វាល និងធាតុដែលមានក្នុង YAML។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-php": {
+    "name": {
+      "en": "YAML to PHP",
+      "kh": "បម្លែង YAML ទៅ PHP"
+    },
+    "description": {
+      "en": "Generate PHP model declarations for sample YAML data.",
+      "kh": "បង្កើតការប្រកាសគំរូ PHP សម្រាប់ទិន្នន័យ YAML គំរូ។"
+    },
+    "group": "conversion"
+  },
+  "yaml-to-markdown": {
+    "name": {
+      "en": "YAML to Markdown",
+      "kh": "បម្លែង YAML ទៅ Markdown"
+    },
+    "description": {
+      "en": "Present YAML records in a Markdown representation for documentation.",
+      "kh": "បង្ហាញកំណត់ត្រា YAML ជាទម្រង់ Markdown សម្រាប់ឯកសារ។"
+    },
+    "group": "conversion"
+  },
+  "yaml-path-tester": {
+    "name": {
+      "en": "YAML Path Tester",
+      "kh": "កម្មវិធីសាកល្បងផ្លូវ YAML"
+    },
+    "description": {
+      "en": "Evaluate a path and inspect which nodes it selects in the YAML document.",
+      "kh": "វាយតម្លៃផ្លូវ និងពិនិត្យថាវាជ្រើសថ្នាំងណាខ្លះក្នុងឯកសារ YAML។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-path-generator": {
+    "name": {
+      "en": "YAML Path Generator",
+      "kh": "កម្មវិធីបង្កើតផ្លូវ YAML"
+    },
+    "description": {
+      "en": "List addressable paths for nodes under the selected YAML tree position.",
+      "kh": "រាយផ្លូវដែលអាចយោងទៅថ្នាំងក្រោមទីតាំងដែលបានជ្រើសក្នុងមែកធាង YAML។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-value-extractor": {
+    "name": {
+      "en": "YAML Value Extractor",
+      "kh": "កម្មវិធីស្រង់តម្លៃ YAML"
+    },
+    "description": {
+      "en": "Extract selected values while keeping their YAML value types.",
+      "kh": "ស្រង់តម្លៃដែលបានជ្រើសដោយរក្សាប្រភេទតម្លៃ YAML។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-key-extractor": {
+    "name": {
+      "en": "YAML Key Extractor",
+      "kh": "កម្មវិធីស្រង់សោ YAML"
+    },
+    "description": {
+      "en": "List mapping keys from the selected part of a YAML document.",
+      "kh": "រាយសោ mapping ពីផ្នែកដែលបានជ្រើសក្នុងឯកសារ YAML។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-node-filter": {
+    "name": {
+      "en": "YAML Node Filter",
+      "kh": "កម្មវិធីច្រោះថ្នាំង YAML"
+    },
+    "description": {
+      "en": "Keep nodes whose values match the selected filter.",
+      "kh": "រក្សាថ្នាំងដែលតម្លៃត្រូវនឹងលក្ខខណ្ឌច្រោះ។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-node-sorter": {
+    "name": {
+      "en": "YAML Node Sorter",
+      "kh": "កម្មវិធីតម្រៀបថ្នាំង YAML"
+    },
+    "description": {
+      "en": "Change the ordering of selected YAML collection members.",
+      "kh": "ផ្លាស់ប្ដូរលំដាប់ធាតុនៅក្នុងបណ្ដុំ YAML ដែលបានជ្រើស។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-node-remover": {
+    "name": {
+      "en": "YAML Node Remover",
+      "kh": "កម្មវិធីដកថ្នាំង YAML"
+    },
+    "description": {
+      "en": "Delete the nodes at a specified YAML path.",
+      "kh": "លុបថ្នាំងនៅផ្លូវ YAML ដែលបានកំណត់។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-search-and-replace": {
+    "name": {
+      "en": "YAML Search & Replace",
+      "kh": "កម្មវិធីស្វែងរក និងជំនួសក្នុង YAML"
+    },
+    "description": {
+      "en": "Replace literal text in YAML data using a search term and replacement.",
+      "kh": "ជំនួសអត្ថបទក្នុងទិន្នន័យ YAML ដោយប្រើពាក្យស្វែងរក និងតម្លៃជំនួស។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-data-transformer": {
+    "name": {
+      "en": "YAML Data Transformer",
+      "kh": "កម្មវិធីបម្លែងទិន្នន័យ YAML"
+    },
+    "description": {
+      "en": "Set matching nodes to the supplied replacement value.",
+      "kh": "កំណត់ថ្នាំងដែលត្រូវគ្នាទៅតម្លៃជំនួសដែលបានផ្ដល់។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-anchor-resolver": {
+    "name": {
+      "en": "YAML Anchor Resolver",
+      "kh": "កម្មវិធីដោះស្រាយ Anchor YAML"
+    },
+    "description": {
+      "en": "Expand YAML references into ordinary values within the alias expansion limit.",
+      "kh": "ពង្រីកសេចក្ដីយោង YAML ទៅជាតម្លៃធម្មតាតាមដែនកំណត់ពង្រីក alias។"
+    },
+    "group": "query-and-transformation"
+  },
+  "yaml-generator": {
+    "name": {
+      "en": "YAML Generator",
+      "kh": "កម្មវិធីបង្កើត YAML"
+    },
+    "description": {
+      "en": "Serialize structured data into a YAML document.",
+      "kh": "សរសេរទិន្នន័យមានរចនាសម្ព័ន្ធជាឯកសារ YAML។"
+    },
+    "group": "generation"
+  },
+  "yaml-sample-data-generator": {
+    "name": {
+      "en": "YAML Sample Data Generator",
+      "kh": "កម្មវិធីបង្កើតទិន្នន័យគំរូ YAML"
+    },
+    "description": {
+      "en": "Generate sample YAML data from a supported JSON Schema.",
+      "kh": "បង្កើតទិន្នន័យគំរូ YAML ពី JSON Schema ដែលគាំទ្រ។"
+    },
+    "group": "generation"
+  },
+  "yaml-schema-generator": {
+    "name": {
+      "en": "YAML Schema Generator",
+      "kh": "កម្មវិធីបង្កើត Schema YAML"
+    },
+    "description": {
+      "en": "Infer a draft 2020-12 JSON Schema from a sample YAML value.",
+      "kh": "សន្និដ្ឋាន JSON Schema draft 2020-12 ពីតម្លៃ YAML គំរូ។"
+    },
+    "group": "generation"
+  },
+  "yaml-template-generator": {
+    "name": {
+      "en": "YAML Template Generator",
+      "kh": "កម្មវិធីបង្កើតពុម្ព YAML"
+    },
+    "description": {
+      "en": "Fill a YAML template from a separate values document.",
+      "kh": "បំពេញពុម្ព YAML ពីឯកសារតម្លៃដាច់ដោយឡែក។"
+    },
+    "group": "generation"
+  },
+  "yaml-configuration-generator": {
+    "name": {
+      "en": "YAML Configuration Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ YAML"
+    },
+    "description": {
+      "en": "Assemble YAML configuration from supplied settings.",
+      "kh": "ប្រមូលការកំណត់ដែលបានផ្ដល់ទៅជាឯកសារ YAML។"
+    },
+    "group": "generation"
+  },
+  "yaml-environment-config-generator": {
+    "name": {
+      "en": "YAML Environment Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់បរិស្ថាន YAML"
+    },
+    "description": {
+      "en": "Select an environment and apply its configuration overlay.",
+      "kh": "ជ្រើសបរិស្ថាន ហើយអនុវត្តស្រទាប់ការកំណត់របស់វា។"
+    },
+    "group": "generation"
+  },
+  "yaml-application-config-generator": {
+    "name": {
+      "en": "YAML Application Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់កម្មវិធី YAML"
+    },
+    "description": {
+      "en": "Generate a structured YAML application configuration from supplied values.",
+      "kh": "បង្កើតការកំណត់កម្មវិធី YAML មានរចនាសម្ព័ន្ធពីតម្លៃដែលបានផ្ដល់។"
+    },
+    "group": "generation"
+  },
+  "yaml-multi-document-generator": {
+    "name": {
+      "en": "YAML Multi-Document Generator",
+      "kh": "កម្មវិធីបង្កើតស្ទ្រីមឯកសារ YAML"
+    },
+    "description": {
+      "en": "Write multiple YAML documents in one stream with explicit document boundaries.",
+      "kh": "សរសេរឯកសារ YAML ច្រើនក្នុងស្ទ្រីមមួយជាមួយព្រំដែនឯកសារច្បាស់លាស់។"
+    },
+    "group": "generation"
+  },
+  "yaml-diff-checker": {
+    "name": {
+      "en": "YAML Diff Checker",
+      "kh": "កម្មវិធីពិនិត្យភាពខុសគ្នា YAML"
+    },
+    "description": {
+      "en": "Inspect the changes between two YAML inputs.",
+      "kh": "ពិនិត្យការផ្លាស់ប្ដូររវាងទិន្នន័យបញ្ចូល YAML ពីរ។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-semantic-comparison": {
+    "name": {
+      "en": "YAML Semantic Comparison",
+      "kh": "កម្មវិធីប្រៀបធៀបអត្ថន័យ YAML"
+    },
+    "description": {
+      "en": "Compare decoded YAML values and ignore mapping key order.",
+      "kh": "ប្រៀបធៀបតម្លៃ YAML ដែលបានបកស្រាយដោយមិនគិតលំដាប់សោ mapping។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-merge": {
+    "name": {
+      "en": "YAML Merge",
+      "kh": "កម្មវិធីបញ្ចូល YAML"
+    },
+    "description": {
+      "en": "Combine YAML values using a selected merge strategy.",
+      "kh": "បញ្ចូលតម្លៃ YAML ដោយប្រើយុទ្ធសាស្ត្របញ្ចូលដែលបានជ្រើស។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-splitter": {
+    "name": {
+      "en": "YAML Splitter",
+      "kh": "កម្មវិធីបំបែក YAML"
+    },
+    "description": {
+      "en": "Separate documents from a multi-document YAML stream.",
+      "kh": "បំបែកឯកសារពីស្ទ្រីម YAML ច្រើនឯកសារ។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-flattener": {
+    "name": {
+      "en": "YAML Flattener",
+      "kh": "កម្មវិធីពង្រាប YAML"
+    },
+    "description": {
+      "en": "Represent nested settings as keys containing the path of each value.",
+      "kh": "តំណាងការកំណត់ដែលមានជាន់ជាសោដែលមានផ្លូវនៃតម្លៃនីមួយៗ។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-unflattener": {
+    "name": {
+      "en": "YAML Unflattener",
+      "kh": "កម្មវិធីស្ដារផ្លូវ YAML"
+    },
+    "description": {
+      "en": "Rebuild nested mappings and sequences from flattened path keys.",
+      "kh": "បង្កើត mapping និង sequence មានជាន់ឡើងវិញពីសោផ្លូវរាប។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-duplicate-key-remover": {
+    "name": {
+      "en": "YAML Duplicate Key Remover",
+      "kh": "កម្មវិធីដកសោស្ទួន YAML"
+    },
+    "description": {
+      "en": "Resolve duplicate mapping keys by keeping the selected occurrence.",
+      "kh": "ដោះស្រាយសោ mapping ស្ទួនដោយរក្សាការលេចឡើងដែលបានជ្រើស។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-escape": {
+    "name": {
+      "en": "YAML Escape",
+      "kh": "កម្មវិធី Escape អត្ថបទ YAML"
+    },
+    "description": {
+      "en": "Encode pasted text as a YAML string literal.",
+      "kh": "បម្លែងអត្ថបទដែលបិទភ្ជាប់ទៅជាតម្លៃខ្សែអក្សរ YAML។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-unescape": {
+    "name": {
+      "en": "YAML Unescape",
+      "kh": "កម្មវិធី Unescape អត្ថបទ YAML"
+    },
+    "description": {
+      "en": "Decode a YAML string literal into ordinary text.",
+      "kh": "បកកូដតម្លៃខ្សែអក្សរ YAML ជាអត្ថបទធម្មតា។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-multi-document-processor": {
+    "name": {
+      "en": "YAML Multi-Document Processor",
+      "kh": "កម្មវិធីដំណើរការស្ទ្រីមឯកសារ YAML"
+    },
+    "description": {
+      "en": "Apply the selected stream operation to a set of YAML documents.",
+      "kh": "អនុវត្តប្រតិបត្តិការស្ទ្រីមដែលបានជ្រើសលើសំណុំឯកសារ YAML។"
+    },
+    "group": "comparison-and-processing"
+  },
+  "yaml-security-analyzer": {
+    "name": {
+      "en": "YAML Security Analyzer",
+      "kh": "កម្មវិធីវិភាគសុវត្ថិភាព YAML"
+    },
+    "description": {
+      "en": "Report signs of unsafe configuration or costly YAML constructs for manual review.",
+      "kh": "រាយការណ៍សញ្ញាការកំណត់មិនសុវត្ថិភាព ឬផ្នែក YAML ដែលចំណាយធនធានច្រើនសម្រាប់ពិនិត្យ។"
+    },
+    "group": "security"
+  },
+  "yaml-sensitive-data-detector": {
+    "name": {
+      "en": "YAML Sensitive Data Detector",
+      "kh": "កម្មវិធីរកទិន្នន័យរសើប YAML"
+    },
+    "description": {
+      "en": "Locate fields likely to contain sensitive information using names and value patterns.",
+      "kh": "រកវាលដែលទំនងមានព័ត៌មានរសើបដោយផ្អែកលើឈ្មោះ និងលំនាំតម្លៃ។"
+    },
+    "group": "security"
+  },
+  "yaml-sensitive-data-masking": {
+    "name": {
+      "en": "YAML Sensitive Data Masking",
+      "kh": "កម្មវិធីបិទបាំងទិន្នន័យរសើប YAML"
+    },
+    "description": {
+      "en": "Replace sensitive values before sharing a configuration excerpt.",
+      "kh": "ជំនួសតម្លៃរសើបមុនចែករំលែកផ្នែកនៃការកំណត់។"
+    },
+    "group": "security"
+  },
+  "yaml-secret-scanner": {
+    "name": {
+      "en": "YAML Secret Scanner",
+      "kh": "កម្មវិធីស្កេនតម្លៃសម្ងាត់ YAML"
+    },
+    "description": {
+      "en": "Look for credential-shaped values and likely secrets in YAML data.",
+      "kh": "រកតម្លៃដែលមានទម្រង់ដូចព័ត៌មានចូលប្រើ និងតម្លៃទំនងជាសម្ងាត់ក្នុង YAML។"
+    },
+    "group": "security"
+  },
+  "yaml-unsafe-tag-detector": {
+    "name": {
+      "en": "YAML Unsafe Tag Detector",
+      "kh": "កម្មវិធីរក Tag មិនសុវត្ថិភាព YAML"
+    },
+    "description": {
+      "en": "Report tags that can have unsafe meanings in downstream YAML libraries.",
+      "kh": "រាយការណ៍ tag ដែលអាចមានអត្ថន័យមិនសុវត្ថិភាពក្នុងបណ្ណាល័យ YAML របស់កម្មវិធីទទួល។"
+    },
+    "group": "security"
+  },
+  "yaml-alias-expansion-analyzer": {
+    "name": {
+      "en": "YAML Alias Expansion Analyzer",
+      "kh": "កម្មវិធីវិភាគការពង្រីក Alias YAML"
+    },
+    "description": {
+      "en": "Inspect references and report the cost of expanding YAML aliases.",
+      "kh": "ពិនិត្យសេចក្ដីយោង និងរាយការណ៍ការចំណាយធនធានពេលពង្រីក alias YAML។"
+    },
+    "group": "security"
+  },
+  "yaml-sanitizer": {
+    "name": {
+      "en": "YAML Sanitizer",
+      "kh": "កម្មវិធីសម្អាត YAML"
+    },
+    "description": {
+      "en": "Produce a safer configuration excerpt by removing selected risky constructs and masking values.",
+      "kh": "បង្កើតផ្នែកកំណត់ដែលមានសុវត្ថិភាពជាងមុន ដោយដកផ្នែកដែលមានហានិភ័យ និងបិទបាំងតម្លៃ។"
+    },
+    "group": "security"
+  },
+  "yaml-configuration-security-checker": {
+    "name": {
+      "en": "YAML Configuration Security Checker",
+      "kh": "កម្មវិធីពិនិត្យសុវត្ថិភាពការកំណត់ YAML"
+    },
+    "description": {
+      "en": "Check configuration choices that may expose privileges or sensitive data.",
+      "kh": "ពិនិត្យការកំណត់ដែលអាចបង្ហាញសិទ្ធិ ឬទិន្នន័យរសើប។"
+    },
+    "group": "security"
+  },
+  "docker-compose-generator": {
+    "name": {
+      "en": "Docker Compose Generator",
+      "kh": "កម្មវិធីបង្កើត Docker Compose"
+    },
+    "description": {
+      "en": "Create a Compose service definition from container and networking settings.",
+      "kh": "បង្កើតការកំណត់សេវា Compose ពីការកំណត់ container និងបណ្ដាញ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "docker-compose-validator": {
+    "name": {
+      "en": "Docker Compose Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Docker Compose"
+    },
+    "description": {
+      "en": "Check service structure and references in a Compose file.",
+      "kh": "ពិនិត្យរចនាសម្ព័ន្ធសេវា និងសេចក្ដីយោងក្នុងឯកសារ Compose។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "docker-compose-analyzer": {
+    "name": {
+      "en": "Docker Compose Analyzer",
+      "kh": "កម្មវិធីវិភាគ Docker Compose"
+    },
+    "description": {
+      "en": "Review service configuration and operational risks before deployment.",
+      "kh": "ពិនិត្យការកំណត់សេវា និងហានិភ័យប្រតិបត្តិការមុនដាក់ឱ្យដំណើរការ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "docker-compose-converter": {
+    "name": {
+      "en": "Docker Compose Converter",
+      "kh": "កម្មវិធីបម្លែង Docker Compose"
+    },
+    "description": {
+      "en": "Convert between supported Compose and deployment representations.",
+      "kh": "បម្លែងរវាងទម្រង់ Compose និងទម្រង់ដាក់ឱ្យដំណើរការដែលគាំទ្រ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-deployment-generator": {
+    "name": {
+      "en": "Kubernetes Deployment Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Deployment"
+    },
+    "description": {
+      "en": "Generate an apps/v1 Deployment with matching pod labels and selector.",
+      "kh": "បង្កើត Deployment apps/v1 ដែល label របស់ pod ត្រូវនឹង selector។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-service-generator": {
+    "name": {
+      "en": "Kubernetes Service Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Service"
+    },
+    "description": {
+      "en": "Generate a Service that links named ports and selects workload pods.",
+      "kh": "បង្កើត Service ដែលភ្ជាប់ច្រកមានឈ្មោះ និងជ្រើស pod របស់ workload។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-configmap-generator": {
+    "name": {
+      "en": "Kubernetes ConfigMap Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes ConfigMap"
+    },
+    "description": {
+      "en": "Put application settings in a Kubernetes ConfigMap.",
+      "kh": "ដាក់ការកំណត់កម្មវិធីក្នុង ConfigMap របស់ Kubernetes។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-secret-generator": {
+    "name": {
+      "en": "Kubernetes Secret Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Secret"
+    },
+    "description": {
+      "en": "Generate a Secret manifest using the chosen value representation.",
+      "kh": "បង្កើត manifest Secret តាមទម្រង់តម្លៃដែលបានជ្រើស។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-ingress-generator": {
+    "name": {
+      "en": "Kubernetes Ingress Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Ingress"
+    },
+    "description": {
+      "en": "Generate a networking.k8s.io/v1 Ingress for HTTP routing to a Service.",
+      "kh": "បង្កើត Ingress networking.k8s.io/v1 សម្រាប់បញ្ជូន HTTP ទៅ Service។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-namespace-generator": {
+    "name": {
+      "en": "Kubernetes Namespace Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Namespace"
+    },
+    "description": {
+      "en": "Create a Namespace manifest to scope related Kubernetes objects.",
+      "kh": "បង្កើត manifest Namespace ដើម្បីកំណត់វិសាលភាពធនធាន Kubernetes ដែលពាក់ព័ន្ធ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-statefulset-generator": {
+    "name": {
+      "en": "Kubernetes StatefulSet Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes StatefulSet"
+    },
+    "description": {
+      "en": "Define a StatefulSet workload with stable identity and a governing service.",
+      "kh": "កំណត់ StatefulSet ដែលមានអត្តសញ្ញាណថេរ និងសេវាគ្រប់គ្រង។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-daemonset-generator": {
+    "name": {
+      "en": "Kubernetes DaemonSet Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes DaemonSet"
+    },
+    "description": {
+      "en": "Define a node-scoped workload using a DaemonSet pod template.",
+      "kh": "កំណត់ workload តាម node ដោយប្រើពុម្ព pod របស់ DaemonSet។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-job-generator": {
+    "name": {
+      "en": "Kubernetes Job Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes Job"
+    },
+    "description": {
+      "en": "Generate a batch/v1 Job for a finite workload.",
+      "kh": "បង្កើត Job batch/v1 សម្រាប់ workload ដែលមានពេលបញ្ចប់។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-cronjob-generator": {
+    "name": {
+      "en": "Kubernetes CronJob Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes CronJob"
+    },
+    "description": {
+      "en": "Generate a batch/v1 CronJob that starts a Job on a schedule.",
+      "kh": "បង្កើត CronJob batch/v1 ដែលចាប់ផ្ដើម Job តាមកាលវិភាគ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-persistentvolume-generator": {
+    "name": {
+      "en": "Kubernetes PersistentVolume Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes PersistentVolume"
+    },
+    "description": {
+      "en": "Generate a volume definition with declared capacity and access mode.",
+      "kh": "បង្កើតការកំណត់ volume ដែលប្រកាសសមត្ថភាពផ្ទុក និងរបៀបចូលប្រើ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-persistentvolumeclaim-generator": {
+    "name": {
+      "en": "Kubernetes PersistentVolumeClaim Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes PersistentVolumeClaim"
+    },
+    "description": {
+      "en": "Generate a storage claim for a Kubernetes workload.",
+      "kh": "បង្កើតសំណើផ្ទុកទិន្នន័យសម្រាប់ workload Kubernetes។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-hpa-generator": {
+    "name": {
+      "en": "Kubernetes HPA Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes HPA"
+    },
+    "description": {
+      "en": "Use autoscaling/v2 to configure a scale target and resource utilization threshold.",
+      "kh": "ប្រើ autoscaling/v2 ដើម្បីកំណត់គោលដៅធ្វើមាត្រដ្ឋាន និងកម្រិតប្រើធនធាន។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-networkpolicy-generator": {
+    "name": {
+      "en": "Kubernetes NetworkPolicy Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes NetworkPolicy"
+    },
+    "description": {
+      "en": "Generate a pod network policy with a selected traffic scope.",
+      "kh": "បង្កើតគោលការណ៍បណ្ដាញ pod សម្រាប់វិសាលភាពចរាចរណ៍ដែលបានជ្រើស។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-rbac-generator": {
+    "name": {
+      "en": "Kubernetes RBAC Generator",
+      "kh": "កម្មវិធីបង្កើត Kubernetes RBAC"
+    },
+    "description": {
+      "en": "Generate role-based access rules for selected subjects and resources.",
+      "kh": "បង្កើតច្បាប់ចូលប្រើតាមតួនាទីសម្រាប់ប្រធានបទ និងធនធានដែលបានជ្រើស។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-manifest-validator": {
+    "name": {
+      "en": "Kubernetes Manifest Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Kubernetes Manifest"
+    },
+    "description": {
+      "en": "Check API version, kind and structural fields for supported Kubernetes resources.",
+      "kh": "ពិនិត្យកំណែ API ប្រភេទ និងវាលរចនាសម្ព័ន្ធសម្រាប់ធនធាន Kubernetes ដែលគាំទ្រ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-manifest-analyzer": {
+    "name": {
+      "en": "Kubernetes Manifest Analyzer",
+      "kh": "កម្មវិធីវិភាគ Kubernetes Manifest"
+    },
+    "description": {
+      "en": "Review Kubernetes objects for inconsistencies and workload configuration issues.",
+      "kh": "ពិនិត្យធនធាន Kubernetes ដើម្បីរកភាពមិនស្របគ្នា និងបញ្ហាការកំណត់ workload។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kubernetes-security-analyzer": {
+    "name": {
+      "en": "Kubernetes Security Analyzer",
+      "kh": "កម្មវិធីវិភាគសុវត្ថិភាព Kubernetes"
+    },
+    "description": {
+      "en": "Inspect Kubernetes resources for risky privilege and workload settings.",
+      "kh": "ពិនិត្យធនធាន Kubernetes ដើម្បីរកសិទ្ធិ និងការកំណត់ workload ដែលមានហានិភ័យ។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "helm-values-generator": {
+    "name": {
+      "en": "Helm Values Generator",
+      "kh": "កម្មវិធីបង្កើតតម្លៃ Helm"
+    },
+    "description": {
+      "en": "Generate a values file for supplying settings to a Helm chart.",
+      "kh": "បង្កើតឯកសារតម្លៃសម្រាប់ផ្ដល់ការកំណត់ឱ្យ Helm chart។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "helm-values-validator": {
+    "name": {
+      "en": "Helm Values Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់តម្លៃ Helm"
+    },
+    "description": {
+      "en": "Compare a Helm values document with a supplied values schema.",
+      "kh": "ប្រៀបធៀបឯកសារតម្លៃ Helm ជាមួយ schema តម្លៃដែលបានផ្ដល់។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "kustomize-config-generator": {
+    "name": {
+      "en": "Kustomize Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ Kustomize"
+    },
+    "description": {
+      "en": "Generate a kustomization that lists resources and overlay settings.",
+      "kh": "បង្កើត kustomization ដែលរាយធនធាន និងការកំណត់ស្រទាប់បន្ថែម។"
+    },
+    "group": "docker-and-kubernetes"
+  },
+  "github-actions-workflow-generator": {
+    "name": {
+      "en": "GitHub Actions Workflow Generator",
+      "kh": "កម្មវិធីបង្កើត GitHub Actions Workflow"
+    },
+    "description": {
+      "en": "Generate a GitHub workflow with event triggers, token permissions and a job.",
+      "kh": "បង្កើត workflow GitHub ជាមួយព្រឹត្តិការណ៍ចាប់ផ្ដើម សិទ្ធិ token និងការងារ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "github-actions-workflow-validator": {
+    "name": {
+      "en": "GitHub Actions Workflow Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ GitHub Actions Workflow"
+    },
+    "description": {
+      "en": "Check a GitHub workflow's YAML structure and job relationships.",
+      "kh": "ពិនិត្យរចនាសម្ព័ន្ធ YAML និងទំនាក់ទំនងការងារក្នុង workflow GitHub។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "gitlab-ci-cd-generator": {
+    "name": {
+      "en": "GitLab CI/CD Generator",
+      "kh": "កម្មវិធីបង្កើត GitLab CI/CD"
+    },
+    "description": {
+      "en": "Create a pipeline file with a stage and a GitLab job.",
+      "kh": "បង្កើតឯកសារ pipeline ដែលមានដំណាក់កាល និងការងារ GitLab។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "gitlab-ci-cd-validator": {
+    "name": {
+      "en": "GitLab CI/CD Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ GitLab CI/CD"
+    },
+    "description": {
+      "en": "Review declared GitLab jobs and the stages or dependencies they reference.",
+      "kh": "ពិនិត្យការងារ GitLab ដែលបានប្រកាស និងដំណាក់កាល ឬភាពពឹងផ្អែកដែលវាយោង។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "azure-pipelines-generator": {
+    "name": {
+      "en": "Azure Pipelines Generator",
+      "kh": "កម្មវិធីបង្កើត Azure Pipelines"
+    },
+    "description": {
+      "en": "Create an Azure Pipelines configuration for a selected job.",
+      "kh": "បង្កើតការកំណត់ Azure Pipelines សម្រាប់ការងារដែលបានជ្រើស។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "azure-pipelines-validator": {
+    "name": {
+      "en": "Azure Pipelines Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Azure Pipelines"
+    },
+    "description": {
+      "en": "Check the recognized Azure Pipelines configuration structures.",
+      "kh": "ពិនិត្យរចនាសម្ព័ន្ធការកំណត់ Azure Pipelines ដែលគាំទ្រ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "bitbucket-pipelines-generator": {
+    "name": {
+      "en": "Bitbucket Pipelines Generator",
+      "kh": "កម្មវិធីបង្កើត Bitbucket Pipelines"
+    },
+    "description": {
+      "en": "Create a Bitbucket pipeline definition and build steps.",
+      "kh": "បង្កើតការកំណត់ pipeline និងជំហាន build សម្រាប់ Bitbucket។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "circleci-config-generator": {
+    "name": {
+      "en": "CircleCI Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ CircleCI"
+    },
+    "description": {
+      "en": "Create a CircleCI workflow and job configuration.",
+      "kh": "បង្កើតការកំណត់ workflow និងការងារសម្រាប់ CircleCI។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "ansible-playbook-generator": {
+    "name": {
+      "en": "Ansible Playbook Generator",
+      "kh": "កម្មវិធីបង្កើត Ansible Playbook"
+    },
+    "description": {
+      "en": "Create a playbook targeted at an inventory group with structured tasks.",
+      "kh": "បង្កើត playbook សម្រាប់ក្រុម inventory ដែលមានកិច្ចការរៀបចំជារចនាសម្ព័ន្ធ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "ansible-playbook-validator": {
+    "name": {
+      "en": "Ansible Playbook Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ Ansible Playbook"
+    },
+    "description": {
+      "en": "Check the list of plays and task structure in an Ansible playbook.",
+      "kh": "ពិនិត្យបញ្ជី play និងរចនាសម្ព័ន្ធកិច្ចការក្នុង Ansible playbook។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "ansible-inventory-generator": {
+    "name": {
+      "en": "Ansible Inventory Generator",
+      "kh": "កម្មវិធីបង្កើត Ansible Inventory"
+    },
+    "description": {
+      "en": "Create a YAML inventory with a group and named hosts.",
+      "kh": "បង្កើត inventory YAML ដែលមានក្រុម និង host មានឈ្មោះ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "argo-cd-application-generator": {
+    "name": {
+      "en": "Argo CD Application Generator",
+      "kh": "កម្មវិធីបង្កើត Argo CD Application"
+    },
+    "description": {
+      "en": "Create an Argo CD Application with a source and destination.",
+      "kh": "បង្កើត Application Argo CD ដែលមានប្រភព និងគោលដៅ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "tekton-pipeline-generator": {
+    "name": {
+      "en": "Tekton Pipeline Generator",
+      "kh": "កម្មវិធីបង្កើត Tekton Pipeline"
+    },
+    "description": {
+      "en": "Generate a Tekton Pipeline declaration with task references.",
+      "kh": "បង្កើតការប្រកាស Tekton Pipeline ជាមួយសេចក្ដីយោងកិច្ចការ។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "prometheus-config-generator": {
+    "name": {
+      "en": "Prometheus Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ Prometheus"
+    },
+    "description": {
+      "en": "Create scraping settings for a Prometheus target.",
+      "kh": "បង្កើតការកំណត់ប្រមូលទិន្នន័យសម្រាប់គោលដៅ Prometheus។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "alertmanager-config-generator": {
+    "name": {
+      "en": "Alertmanager Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ Alertmanager"
+    },
+    "description": {
+      "en": "Generate an Alertmanager receiver and route definition.",
+      "kh": "បង្កើតការកំណត់អ្នកទទួល និងផ្លូវបញ្ជូនសម្រាប់ Alertmanager។"
+    },
+    "group": "ci-cd-and-automation"
+  },
+  "spring-boot-yaml-generator": {
+    "name": {
+      "en": "Spring Boot YAML Generator",
+      "kh": "កម្មវិធីបង្កើត YAML សម្រាប់ Spring Boot"
+    },
+    "description": {
+      "en": "Build application YAML for a Spring Boot service.",
+      "kh": "បង្កើត YAML កម្មវិធីសម្រាប់សេវា Spring Boot។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "spring-boot-yaml-validator": {
+    "name": {
+      "en": "Spring Boot YAML Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ YAML សម្រាប់ Spring Boot"
+    },
+    "description": {
+      "en": "Inspect application YAML using supported Spring Boot structure and value checks.",
+      "kh": "ពិនិត្យ YAML កម្មវិធីតាមរចនាសម្ព័ន្ធ និងលក្ខខណ្ឌតម្លៃ Spring Boot ដែលគាំទ្រ។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "spring-boot-properties-converter": {
+    "name": {
+      "en": "Spring Boot Properties Converter",
+      "kh": "កម្មវិធីបម្លែង Spring Boot Properties"
+    },
+    "description": {
+      "en": "Convert Spring Boot configuration between YAML and properties representations.",
+      "kh": "បម្លែងការកំណត់ Spring Boot រវាងទម្រង់ YAML និង properties។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "spring-boot-profile-generator": {
+    "name": {
+      "en": "Spring Boot Profile Generator",
+      "kh": "កម្មវិធីបង្កើត Profile របស់ Spring Boot"
+    },
+    "description": {
+      "en": "Generate a YAML stream with base settings and conditional profile configuration.",
+      "kh": "បង្កើតស្ទ្រីម YAML ដែលមានការកំណត់មូលដ្ឋាន និងការកំណត់តាមលក្ខខណ្ឌ profile។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "openapi-yaml-generator": {
+    "name": {
+      "en": "OpenAPI YAML Generator",
+      "kh": "កម្មវិធីបង្កើត OpenAPI YAML"
+    },
+    "description": {
+      "en": "Create an OpenAPI description for an HTTP operation and its responses.",
+      "kh": "បង្កើតការពិពណ៌នា OpenAPI សម្រាប់ប្រតិបត្តិការ HTTP និងចម្លើយរបស់វា។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "openapi-yaml-validator": {
+    "name": {
+      "en": "OpenAPI YAML Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ OpenAPI YAML"
+    },
+    "description": {
+      "en": "Check supported OpenAPI versions, metadata and operation structure.",
+      "kh": "ពិនិត្យកំណែ ទិន្នន័យមេ និងរចនាសម្ព័ន្ធប្រតិបត្តិការ OpenAPI ដែលគាំទ្រ។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "swagger-yaml-viewer": {
+    "name": {
+      "en": "Swagger YAML Viewer",
+      "kh": "កម្មវិធីមើល Swagger YAML"
+    },
+    "description": {
+      "en": "Browse operations and documented responses from an OpenAPI document.",
+      "kh": "មើលប្រតិបត្តិការ និងចម្លើយដែលបានពិពណ៌នាក្នុងឯកសារ OpenAPI។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "asyncapi-yaml-generator": {
+    "name": {
+      "en": "AsyncAPI YAML Generator",
+      "kh": "កម្មវិធីបង្កើត AsyncAPI YAML"
+    },
+    "description": {
+      "en": "Create an AsyncAPI description for a message channel and operation.",
+      "kh": "បង្កើតការពិពណ៌នា AsyncAPI សម្រាប់ឆានែលសារ និងប្រតិបត្តិការ។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "asyncapi-yaml-validator": {
+    "name": {
+      "en": "AsyncAPI YAML Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ AsyncAPI YAML"
+    },
+    "description": {
+      "en": "Check the channel and operation structures expected by the declared AsyncAPI version.",
+      "kh": "ពិនិត្យរចនាសម្ព័ន្ធឆានែល និងប្រតិបត្តិការតាមកំណែ AsyncAPI ដែលបានប្រកាស។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "traefik-config-generator": {
+    "name": {
+      "en": "Traefik Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ Traefik"
+    },
+    "description": {
+      "en": "Create dynamic routing and service settings for Traefik's file provider.",
+      "kh": "បង្កើតការកំណត់ routing និងសេវាសម្រាប់ file provider របស់ Traefik។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "haproxy-data-plane-api-config-generator": {
+    "name": {
+      "en": "HAProxy Data Plane API Config Generator",
+      "kh": "កម្មវិធីបង្កើតការកំណត់ HAProxy Data Plane API"
+    },
+    "description": {
+      "en": "Create the YAML service configuration for the HAProxy Data Plane API.",
+      "kh": "បង្កើតការកំណត់សេវាជា YAML សម្រាប់ HAProxy Data Plane API។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "cloudformation-template-generator": {
+    "name": {
+      "en": "CloudFormation Template Generator",
+      "kh": "កម្មវិធីបង្កើតពុម្ព CloudFormation"
+    },
+    "description": {
+      "en": "Create an AWS CloudFormation template with resource declarations.",
+      "kh": "បង្កើតពុម្ព AWS CloudFormation ដែលមានការប្រកាសធនធាន។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "cloudformation-template-validator": {
+    "name": {
+      "en": "CloudFormation Template Validator",
+      "kh": "កម្មវិធីផ្ទៀងផ្ទាត់ពុម្ព CloudFormation"
+    },
+    "description": {
+      "en": "Check supported resource declarations and preserve tagged intrinsic values as data.",
+      "kh": "ពិនិត្យការប្រកាសធនធានដែលគាំទ្រ និងរក្សាតម្លៃ intrinsic ដែលមាន tag ជាទិន្នន័យ។"
+    },
+    "group": "application-and-api-configuration"
+  },
+  "yaml-syntax-reference": {
+    "name": {
+      "en": "YAML Syntax Reference",
+      "kh": "ឯកសារយោងវាក្យសម្ពន្ធ YAML"
+    },
+    "description": {
+      "en": "Look up collections, indentation, comments and document markers.",
+      "kh": "ស្វែងរកព័ត៌មានអំពីបណ្ដុំ ការចូលបន្ទាត់ មតិយោបល់ និងសញ្ញាឯកសារ។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-data-types-reference": {
+    "name": {
+      "en": "YAML Data Types Reference",
+      "kh": "ឯកសារយោងប្រភេទទិន្នន័យ YAML"
+    },
+    "description": {
+      "en": "Look up scalar resolution and collection types in the YAML core schema.",
+      "kh": "ស្វែងរកការបកស្រាយ scalar និងប្រភេទបណ្ដុំក្នុង YAML core schema។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-anchors-and-aliases-reference": {
+    "name": {
+      "en": "YAML Anchors and Aliases Reference",
+      "kh": "ឯកសារយោង Anchor និង Alias YAML"
+    },
+    "description": {
+      "en": "Review anchor scope, alias lookup and legacy merges.",
+      "kh": "ពិនិត្យវិសាលភាព anchor ការយោង alias និង merge ពីជំនាន់ចាស់។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-tags-reference": {
+    "name": {
+      "en": "YAML Tags Reference",
+      "kh": "ឯកសារយោង Tag YAML"
+    },
+    "description": {
+      "en": "Look up core, local and verbatim YAML tag forms.",
+      "kh": "ស្វែងរកទម្រង់ tag YAML ប្រភេទ core, local និង verbatim។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-multiline-strings-reference": {
+    "name": {
+      "en": "YAML Multiline Strings Reference",
+      "kh": "ឯកសារយោងខ្សែអក្សរច្រើនបន្ទាត់ YAML"
+    },
+    "description": {
+      "en": "Review literal and folded blocks, indentation indicators and chomping rules.",
+      "kh": "ពិនិត្យប្លុក literal និង folded សញ្ញាចូលបន្ទាត់ និងច្បាប់គ្រប់គ្រងបន្ទាត់ថ្មីចុងក្រោយ។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-schema-reference": {
+    "name": {
+      "en": "YAML Schema Reference",
+      "kh": "ឯកសារយោង Schema YAML"
+    },
+    "description": {
+      "en": "Distinguish YAML scalar resolution profiles and JSON Schema validation.",
+      "kh": "សម្គាល់ភាពខុសគ្នារវាងទម្រង់បកស្រាយ scalar YAML និងការផ្ទៀងផ្ទាត់ JSON Schema។"
+    },
+    "group": "learning-and-references"
+  },
+  "yaml-1-1-and-1-2-comparison": {
+    "name": {
+      "en": "YAML 1.1 and 1.2 Comparison",
+      "kh": "ការប្រៀបធៀប YAML 1.1 និង 1.2"
+    },
+    "description": {
+      "en": "Compare historically ambiguous boolean and numeric spellings across YAML versions.",
+      "kh": "ប្រៀបធៀបទម្រង់សរសេរ boolean និងចំនួនដែលអាចមានអត្ថន័យច្រើនតាមកំណែ YAML។"
+    },
+    "group": "learning-and-references"
+  },
+  "docker-compose-yaml-reference": {
+    "name": {
+      "en": "Docker Compose YAML Reference",
+      "kh": "ឯកសារយោង YAML សម្រាប់ Docker Compose"
+    },
+    "description": {
+      "en": "Look up service, interpolation, dependency and profile keys in Compose files.",
+      "kh": "ស្វែងរកសោសេវា ការជំនួសអថេរ ភាពពឹងផ្អែក និង profile ក្នុងឯកសារ Compose។"
+    },
+    "group": "learning-and-references"
+  },
+  "kubernetes-yaml-reference": {
+    "name": {
+      "en": "Kubernetes YAML Reference",
+      "kh": "ឯកសារយោង YAML សម្រាប់ Kubernetes"
+    },
+    "description": {
+      "en": "Review Kubernetes object fields, pod settings and stable API groups.",
+      "kh": "ពិនិត្យវាលធនធាន Kubernetes ការកំណត់ pod និងក្រុម API ថេរ។"
+    },
+    "group": "learning-and-references"
+  },
+  "ci-cd-yaml-reference": {
+    "name": {
+      "en": "CI/CD YAML Reference",
+      "kh": "ឯកសារយោង YAML សម្រាប់ CI/CD"
+    },
+    "description": {
+      "en": "Look up workflow events, jobs, dependencies, expressions and permissions.",
+      "kh": "ស្វែងរកព្រឹត្តិការណ៍ workflow ការងារ ភាពពឹងផ្អែក កន្សោម និងសិទ្ធិ។"
+    },
+    "group": "learning-and-references"
+  },
+  "spring-boot-yaml-reference": {
+    "name": {
+      "en": "Spring Boot YAML Reference",
+      "kh": "ឯកសារយោង YAML សម្រាប់ Spring Boot"
+    },
+    "description": {
+      "en": "Review property binding, profiles and placeholders in Spring Boot YAML.",
+      "kh": "ពិនិត្យការភ្ជាប់ property, profile និង placeholder ក្នុង YAML សម្រាប់ Spring Boot។"
+    },
+    "group": "learning-and-references"
+  },
+  "openapi-yaml-reference": {
+    "name": {
+      "en": "OpenAPI YAML Reference",
+      "kh": "ឯកសារយោង YAML សម្រាប់ OpenAPI"
+    },
+    "description": {
+      "en": "Review the structure of HTTP operations, component references and schemas.",
+      "kh": "ពិនិត្យរចនាសម្ព័ន្ធប្រតិបត្តិការ HTTP សេចក្ដីយោងសមាសភាគ និង schema។"
+    },
+    "group": "learning-and-references"
+  }
+}

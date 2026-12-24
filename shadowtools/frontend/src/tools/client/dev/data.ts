@@ -1,7 +1,7 @@
 /* Developer Tools - JSON / YAML / XML / TOML / CSV / SQL / .env (16 tools), ported from dev_data.py.
- * Exact ports for the custom logic; YAML (js-yaml), TOML (smol-toml), SQL formatting (sql-formatter) and JSON Schema (ajv) use
+ * Exact ports for the custom logic; YAML (shared YAML core), TOML (smol-toml), SQL formatting (sql-formatter) and JSON Schema (ajv) use
  * browser libraries, so their text layout or messages can differ slightly from the Python libraries (see the migration report). */
-import { dump as yamlDump, loadAll as yamlLoadAll, YAML11_SCHEMA } from "js-yaml";
+import { structuredConversions } from "../yaml/tools/convert/structured";
 import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { format as sqlFormat } from "sql-formatter";
 import Ajv2020 from "ajv/dist/2020";
@@ -126,57 +126,6 @@ function jsonSchemaValidator(o: Opts): TextOut {
   };
   if (found.length > 100) report.note = "Only the first 100 errors are listed.";
   return R(dumpJson(report) + "\n", "validation-report.json", { valid: !found.length, errors: found.length });
-}
-
-// ------------------------------------------------------------------------------------------------- YAML
-function dumpYaml(value: PyVal, indent = 2, sortKeys = false): string {
-  try {
-    return yamlDump(toPlain(value), {
-      indent,
-      sortKeys,
-      noRefs: true,
-      lineWidth: 100,
-      quotingType: "'",
-      schema: YAML11_SCHEMA,
-    } as Parameters<typeof yamlDump>[1]);
-  } catch (e) {
-    throw E("INVALID_YAML", `This data cannot be written as YAML: ${e instanceof Error ? e.message : e}.`);
-  }
-}
-
-function loadYamlAll(text: string): PyVal[] {
-  let docs: unknown[];
-  try {
-    docs = yamlLoadAll(text, { schema: YAML11_SCHEMA });
-  } catch (e) {
-    const m = e as { reason?: string; mark?: { line: number; column: number } };
-    const where = m.mark ? ` (line ${m.mark.line + 1}, column ${m.mark.column + 1})` : "";
-    throw E("INVALID_YAML", runtimeT("engineErrors.dev.invalidYaml", { m: m.reason ?? "invalid YAML", where }));
-  }
-  const out = docs.map(fromPlain);
-  out.forEach((d) => checkSize(d));
-  return out;
-}
-
-function jsonToYaml(o: Opts): TextOut {
-  const value = loadJson(textIn(o, "input", true, undefined, "some JSON"));
-  return R(dumpYaml(value, Number(o.choice("indent", ["2", "4"] as const, "2")), o.bool("sortKeys", false)), "converted.yaml");
-}
-
-function yamlToJson(o: Opts): TextOut {
-  const docs = loadYamlAll(textIn(o, "input", true, undefined, "some YAML"));
-  if (!docs.length) throw E("INVALID_YAML", runtimeT("engineErrors.dev.theYamlHasNoContent"));
-  const value = docs.length === 1 ? docs[0] : docs;
-  return R(dumpJson(value, indentOption(o), o.bool("sortKeys", false)) + "\n", "converted.json", { documents: docs.length });
-}
-
-function yamlFormatter(o: Opts): TextOut {
-  const docs = loadYamlAll(textIn(o, "input", true, undefined, "some YAML"));
-  if (!docs.length) throw E("INVALID_YAML", runtimeT("engineErrors.dev.theYamlHasNoContent"));
-  const ind = Number(o.choice("indent", ["2", "4"] as const, "2"));
-  const srt = o.bool("sortKeys", false);
-  const out = docs.length > 1 ? docs.map((d) => dumpYaml(d, ind, srt)).join("---\n") : dumpYaml(docs[0], ind, srt);
-  return R(out, "formatted.yaml", { documents: docs.length });
 }
 
 // ------------------------------------------------------------------------------------------------- CSV
@@ -785,12 +734,12 @@ function envToJson(o: Opts): TextOut {
   return R(dumpJson(out, indentOption(o), o.bool("sortKeys", false)) + "\n", "env.json", { variables: out.size, duplicates: dupes });
 }
 
-export const DATA_TOOLS: Record<string, (o: Opts) => TextOut> = {
+export const DATA_TOOLS: Record<string, (o: Opts) => ReturnType<import("../shared/report").ReportEngine>> = {
   "json-formatter": jsonFormatter,
   "json-minifier": jsonMinifier,
   "json-schema-validator": jsonSchemaValidator,
-  "json-to-yaml": jsonToYaml,
-  "yaml-to-json": yamlToJson,
+  "json-to-yaml": (o) => structuredConversions["json-to-yaml"].run({ text: "", options: o.raw }),
+  "yaml-to-json": (o) => structuredConversions["yaml-to-json"].run({ text: "", options: o.raw }),
   "json-to-csv": jsonToCsv,
   "csv-to-json": csvToJson,
   "json-to-xml": jsonToXml,
@@ -799,7 +748,6 @@ export const DATA_TOOLS: Record<string, (o: Opts) => TextOut> = {
   "toml-to-json": tomlToJson,
   "json-to-typescript": jsonToTypescript,
   "xml-formatter": xmlFormatter,
-  "yaml-formatter": yamlFormatter,
   "sql-formatter": sqlFormatter,
   "env-to-json": envToJson,
 };

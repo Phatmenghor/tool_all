@@ -52,7 +52,6 @@ export interface TimestampResultViewProps {
 /** Tools whose result is shown as a structured report. */
 export const STRUCTURED_REPORT_SLUGS = new Set([
   "unix-timestamp-converter",
-  "jwt-decoder",
   "regex-tester",
   "word-char-byte-counter",
   "cron-expression-parser",

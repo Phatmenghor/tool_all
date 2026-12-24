@@ -1,0 +1,51 @@
+{
+  "sqlTools": {
+    "views": {
+      "table": "តារាងលទ្ធផល",
+      "erDiagram": "ដ្យាក្រាម ER",
+      "mermaid": "កូដ Mermaid ER",
+      "diff": "ប្រៀបធៀប SQL",
+      "downloadSvg": "ទាញយក SVG"
+    },
+    "notices": {
+      "mysqlSubset": "របៀបឆបគ្នា MySQL៖ ផ្ទៀងផ្ទាត់វាក្យសម្ពន្ធតាម MySQL ពិត ហើយដំណើរការផ្នែក SQL ដែលឆបគ្នាក្នុង SQLite (sql.js) ក្នុងអង្គចងចាំ។ លក្ខណៈពិសេសសម្រាប់តែ MySQL (SHOW, DESCRIBE, ENGINE=, AUTO_INCREMENT, ENUM, ON DUPLICATE KEY UPDATE) ត្រូវបានបដិសេធជាជាងបន្លំលទ្ធផល។",
+      "destructive": "ឧបករណ៍បង្កើត SQL ដែលអាចលុបឬកែទិន្នន័យធ្ងន់ធ្ងរ៖ មិនដំណើរការដោយស្វ័យប្រវត្តិទេ។ សូមបម្រុងទុក ប្រើ transaction និងពិនិត្យដោយ SELECT មុនអនុវត្ត។",
+      "staticScope": "ការវិភាគឋិតិវន្ត៖ ពិនិត្យតែអត្ថបទ SQL ឬ schema ដោយមិនភ្ជាប់មូលដ្ឋានទិន្នន័យផ្ទាល់ទេ។ សូមផ្ទៀងផ្ទាត់ល្បឿនពិតដោយ EXPLAIN ANALYZE។"
+    },
+    "errors": {
+      "unsupportedDialect": "មិនគាំទ្រភាសា SQL៖ {{dialect}}។",
+      "emptyIdentifier": "ឈ្មោះសម្គាល់មិនអាចទទេបានទេ។",
+      "inputTooLarge": "ទិន្នន័យ SQL លើសដែនកំណត់សុវត្ថិភាព {{limit}} តួអក្សរ។",
+      "tokenLimit": "ទិន្នន័យ SQL លើសដែនកំណត់សុវត្ថិភាព {{limit}} token។",
+      "statementLimit": "ស្គ្រីប SQL លើសដែនកំណត់សុវត្ថិភាព {{limit}} ពាក្យបញ្ជា។",
+      "unterminatedComment": "មតិយោបល់ប្លុកមិនបានបិទ ចាប់ផ្ដើមត្រង់បន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "unterminatedString": "ខ្សែអក្សរមិនបានបិទ ចាប់ផ្ដើមត្រង់បន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "unterminatedIdentifier": "ឈ្មោះសម្គាល់ក្នុងសញ្ញាសម្រង់មិនបានបិទ ត្រង់បន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "nestingLimit": "វង់ក្រចក SQL មានស្រទាប់លើសដែនកំណត់អតិបរមា {{limit}}។",
+      "unmatchedParen": "វង់ក្រចកបិទគ្មានគូ ត្រង់បន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "unclosedParen": "វង់ក្រចកបើកមិនបានបិទមុនបន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "unclosedCase": "កន្សោម CASE ខ្វះ END មុនបន្ទាត់ {{line}} ជួរឈរ {{column}}។",
+      "emptySql": "សូមបញ្ចូលពាក្យបញ្ជា SQL យ៉ាងតិចមួយ។",
+      "astUnavailable": "មិនមានកម្មវិធីញែក AST សម្រាប់ {{dialect}} ទេ។",
+      "syntaxErrorAt": "កំហុសវាក្យសម្ពន្ធ SQL ត្រង់បន្ទាត់ {{line}} ជួរឈរ {{column}}៖ {{message}}",
+      "sandboxBlocked": "ត្រូវបានរារាំងក្នុង sandbox កម្មវិធីរុករក៖ {{construct}} ត្រូវបានបិទដើម្បីសុវត្ថិភាព។",
+      "invalidJsonRows": "សូមបញ្ចូលវត្ថុ JSON ឬបញ្ជី JSON នៃជួរដេកដែលត្រឹមត្រូវ។",
+      "noUpdateColumns": "សូមផ្ដល់ជួរឈរយ៉ាងតិចមួយដែលមិនមែនជាសោសម្រាប់កែប្រែ។",
+      "noConvertibleSql": "សូមបញ្ចូល CREATE TABLE DDL ឬ INSERT INTO ... VALUES ដើម្បីបម្លែង។",
+      "missingExcelFile": "សូមផ្ទុកឡើងឯកសារ .xlsx។",
+      "excelTooLarge": "ឯកសារ Excel លើសដែនកំណត់ 2 MB ក្នុងកម្មវិធីរុករក។",
+      "emptyWorksheet": "សន្លឹកការងារដំបូងគ្មានជួរដេកទេ។",
+      "excelFormulaRejected": "រូបមន្តក្នុងសៀវភៅបញ្ជីត្រូវបានបដិសេធដើម្បីសុវត្ថិភាព សូមនាំចេញតែតម្លៃ។",
+      "noDdlTables": "រកមិនឃើញពាក្យបញ្ជា CREATE TABLE ក្នុងទិន្នន័យ SQL ទេ។",
+      "invalidDbml": "រកមិនឃើញប្លុក Table របស់ DBML ដែលត្រឹមត្រូវទេ។",
+      "invalidPrisma": "រកមិនឃើញប្លុក model របស់ Prisma ដែលត្រឹមត្រូវទេ។",
+      "invalidColumnMapping": "សូមបញ្ចូលការផ្គូផ្គងជួរឈរយ៉ាងតិចមួយបន្ទាត់តាមទម្រង់ source_col -> target_col។",
+      "invalidExplainPlan": "មិនអាចញែកផែនការដំណើរការ {{engine}} ដែលបានបិទភ្ជាប់បានទេ។",
+      "unrecognizedPlan": "មិនស្គាល់ទម្រង់ផែនការដំណើរការ។ សូមបិទភ្ជាប់លទ្ធផលពិតពី PostgreSQL, MySQL, Oracle DBMS_XPLAN ឬ SQL Server Showplan។",
+      "invalidPrivilege": "សូមបញ្ជាក់សិទ្ធិ SQL ត្រឹមត្រូវយ៉ាងតិចមួយ (SELECT, INSERT, UPDATE, DELETE, REFERENCES, EXECUTE, USAGE, ALL)។",
+      "unsupportedMysqlSubset": "មិនគាំទ្រក្នុងរបៀបឆបគ្នា MySQL៖ {{construct}}។ សូមដំណើរការលើម៉ាស៊ីនមេ MySQL 8.4 ពិត។",
+      "emptyResultSet": "សូមបិទភ្ជាប់បញ្ជី JSON, CSV, TSV ឬតារាងលទ្ធផល SQL។",
+      "invalidResultSet": "មិនអាចញែកតារាងលទ្ធផល SQL ដែលបានបិទភ្ជាប់បានទេ។"
+    }
+  }
+}

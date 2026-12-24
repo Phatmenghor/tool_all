@@ -156,20 +156,6 @@
    "meta": {}
   },
   {
-   "slug": "jwt-decoder",
-   "options": {
-    "input": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlNvayIsImlhdCI6MTUxNjIzOTAyMn0.ydMIWPrCo2iz8bUt2u_Bq1fLZR7M63xg4zt4VFRB-HE",
-    "checkTime": true
-   },
-   "text": "{\n  \"notice\": \"Decoded only: this tool reads the header and payload. The signature has NOT been verified.\",\n  \"header\": {\n    \"alg\": \"HS256\",\n    \"typ\": \"JWT\"\n  },\n  \"payload\": {\n    \"sub\": \"1234567890\",\n    \"name\": \"Sok\",\n    \"iat\": 1516239022\n  },\n  \"signature\": {\n    \"present\": true,\n    \"algorithm\": \"HS256\",\n    \"verified\": null,\n    \"note\": \"Not verified: no secret was provided. The header and payload were only decoded - anyone can read or forge them.\"\n  },\n  \"claims\": {\n    \"iat\": {\n      \"value\": 1516239022,\n      \"utc\": \"2018-01-18 01:30:22 UTC\"\n    }\n  },\n  \"warnings\": []\n}\n",
-   "filename": "jwt-decoded.json",
-   "mime": "application/json",
-   "meta": {
-    "verified": null,
-    "algorithm": "HS256"
-   }
-  },
-  {
    "slug": "hash-generator",
    "options": {
     "input": "Hello, World!",

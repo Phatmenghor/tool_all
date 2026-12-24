@@ -44,11 +44,15 @@ class CategorySecurityApiTest extends AbstractApiTest {
                                 .andExpect(status().isCreated())
                                 .andReturn())
                         .path("data");
-        assertThat(created.path("level").asInt()).isZero();
-        assertThat(created.path("code").asText()).isEqualTo("cat_" + slug.replace('-', '_'));
-        assertThat(created.path("id").asText()).isNotEqualTo("00000000-0000-0000-0000-000000000001");
-        assertThat(created.path("sortOrder").asInt()).isPositive();
-        assertThat(created.path("createdBy").asText()).isNotEqualTo("evil");
+        try {
+            assertThat(created.path("level").asInt()).isZero();
+            assertThat(created.path("code").asText()).isEqualTo("cat_" + slug.replace('-', '_'));
+            assertThat(created.path("id").asText()).isNotEqualTo("00000000-0000-0000-0000-000000000001");
+            assertThat(created.path("sortOrder").asInt()).isPositive();
+            assertThat(created.path("createdBy").asText()).isNotEqualTo("evil");
+        } finally {
+            deleteFixture(created);
+        }
     }
 
     @ParameterizedTest
@@ -66,14 +70,27 @@ class CategorySecurityApiTest extends AbstractApiTest {
     @Test
     void publicTreeHidesNodesWithoutUsableTools() throws Exception {
         String slug = "hidden-" + uid().substring(0, 8);
-        mvc.perform(
+        JsonNode created = body(mvc.perform(
                         admin(post("/api/v1/admin/categories/create"))
                                 .contentType(MediaType.APPLICATION_JSON)
                                 .content("{\"name\":\"Hidden Top\",\"slug\":\"" + slug + "\"}"))
-                .andExpect(status().isCreated());
-        JsonNode tree = body(mvc.perform(post("/api/v1/public/categories/tree")).andReturn()).path("data");
-        for (JsonNode c : tree) assertThat(c.path("slug").asText()).isNotEqualTo(slug);
-        mvc.perform(post("/api/v1/public/categories/node").contentType(MediaType.APPLICATION_JSON).content("{\"path\":[\"" + slug + "\"]}"))
-                .andExpect(status().isNotFound());
+                .andExpect(status().isCreated())
+                .andReturn()).path("data");
+        try {
+            JsonNode tree = body(mvc.perform(post("/api/v1/public/categories/tree")).andReturn()).path("data");
+            for (JsonNode c : tree) assertThat(c.path("slug").asText()).isNotEqualTo(slug);
+            mvc.perform(post("/api/v1/public/categories/node").contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"path\":[\"" + slug + "\"]}"))
+                    .andExpect(status().isNotFound());
+        } finally {
+            deleteFixture(created);
+        }
     }
+    private void deleteFixture(JsonNode node) throws Exception {
+        mvc.perform(admin(post("/api/v1/admin/categories/delete"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"id\":\"" + node.path("id").asText() + "\"}"))
+                .andExpect(status().isOk());
+    }
+
 }

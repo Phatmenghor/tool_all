@@ -1,0 +1,9 @@
+{
+  "apiTools": {
+    "notices": {
+      "network": "This tool sends the request from your own browser straight to the target (no ShadowTools relay). The target must allow this site (CORS) and https pages cannot call plain http servers. Tick Dry run to preview the request and its cURL equivalent without sending anything.",
+      "inspector": "Local inspector: it works on data you paste and runs in memory in your browser. It does not host, receive or relay anything; the tool guide explains what a real receiver or server needs.",
+      "sensitive": "Handles secrets: processed only in your browser, never stored or logged, and excluded from history and share links. Use test values, not production secrets."
+    }
+  }
+}

@@ -28,16 +28,33 @@ class CategoryApiTest extends AbstractApiTest {
 
     @Autowired private com.shadowtools.features.masterdata.component.ClientManifestService manifest;
 
-    /** Nginx tools whose browser engine is in the client manifest, so visitors can use them. */
-    private int nginxReady() {
-        return (int) manifest.registeredCodes().stream().filter(c -> c.startsWith("nginx-")).count();
+    @Autowired private org.flywaydb.core.Flyway flyway;
+
+    private Map<String, com.shadowtools.support.SeededToolFamilies.Family> families() {
+        return com.shadowtools.support.SeededToolFamilies.load(flyway, json);
     }
 
-    private int xmlReady() {
-        return jdbc.queryForList(
-                        "select engine_code from tool_definitions where subcategory_id = (select id from tool_categories where slug = 'xml-tools')",
-                        String.class)
-                .stream().filter(manifest::isAvailable).mapToInt(code -> 1).sum();
+    private int familyReady(com.shadowtools.support.SeededToolFamilies.Family family) {
+        return (int) family.created().stream().filter(manifest::isAvailable).count();
+    }
+
+    private int newReadyTools() {
+        return families().values().stream().mapToInt(this::familyReady).sum();
+    }
+
+    private int newDeveloperTools() {
+        return families().values().stream()
+                .filter(family -> family.parent().equals("developer-tools"))
+                .mapToInt(this::familyReady)
+                .sum();
+    }
+
+    private int publicSubcategories() {
+        return STRATEGY_BY_CATEGORY.size() + (int) families().entrySet().stream()
+                .filter(entry -> !STRATEGY_BY_CATEGORY.containsKey(entry.getKey()))
+                .filter(entry -> familyReady(entry.getValue()) > 0
+                        || entry.getValue().linked().stream().anyMatch(manifest::isAvailable))
+                .count();
     }
 
     private JsonNode categories() throws Exception {
@@ -73,21 +90,22 @@ class CategoryApiTest extends AbstractApiTest {
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content("{\"pageSize\":100}"))
                         .andReturn();
-        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(407 + 104);
-        // the public site lists the 16 curated categories and 292 ready tools
+        assertThat(body(allAdmin).path("data").path("totalElements").asInt()).isEqualTo(292 + families().values().stream().mapToInt(family -> family.created().size()).sum());
         JsonNode cats = subcategories();
-        assertThat(cats).hasSize(23);
+        assertThat(cats).hasSize(publicSubcategories());
         int totalImpl = 0;
         for (JsonNode c : cats) totalImpl += c.path("implementedTools").asInt();
-        // 21 tools are also linked into a second subcategory; Nginx holds its ready tools + 5 linked
-        assertThat(totalImpl).isEqualTo(292 + 21 + nginxReady() + 5 + xmlReady() + 2);
+        // The legacy fixture has 18 cross-subcategory placements (21 minus the Other Dev Tools links and one duplicate).
+        assertThat(totalImpl).isEqualTo(292 + 18 + newReadyTools() + families().values().stream()
+                .mapToInt(family -> (int) java.util.stream.Stream.concat(family.linked().stream(), family.moved().stream())
+                        .filter(manifest::isAvailable).count()).sum());
         MvcResult all =
                 mvc.perform(
                                 post("/api/v1/public/tools/all")
                                         .contentType(MediaType.APPLICATION_JSON)
                                         .content("{\"pageSize\":100}"))
                         .andReturn();
-        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(292 + nginxReady() + xmlReady());
+        assertThat(body(all).path("data").path("totalElements").asInt()).isEqualTo(292 + newReadyTools());
     }
 
     @Test
@@ -236,7 +254,7 @@ class CategoryApiTest extends AbstractApiTest {
                                                 .content("{\"usableOnly\":true,\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
-        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(292 + nginxReady() + xmlReady());
+        assertThat(usableOnly.path("totalElements").asInt()).isEqualTo(292 + newReadyTools());
         mvc.perform(
                         post("/api/v1/public/tools/all")
                                 .contentType(MediaType.APPLICATION_JSON)
@@ -251,7 +269,8 @@ class CategoryApiTest extends AbstractApiTest {
         for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
         assertThat(dev).isNotNull();
         assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
-        assertThat(dev.path("implementedTools").asInt()).isEqualTo(172 + nginxReady() + xmlReady());
+        int expectedDeveloperTools = 171 + newDeveloperTools();
+        assertThat(dev.path("implementedTools").asInt()).isEqualTo(expectedDeveloperTools);
 
         JsonNode list =
                 body(mvc.perform(
@@ -261,7 +280,7 @@ class CategoryApiTest extends AbstractApiTest {
                                                         "{\"categorySlug\":\"developer-tools\",\"pageSize\":100}"))
                                 .andReturn())
                         .path("data");
-        assertThat(list.path("totalElements").asInt()).isEqualTo(172 + nginxReady() + xmlReady());
+        assertThat(list.path("totalElements").asInt()).isEqualTo(expectedDeveloperTools);
         Set<String> slugs = new HashSet<>();
         list.path("content").forEach(n -> slugs.add(n.path("slug").asText()));
         for (int page = 2; page <= list.path("totalPages").asInt(); page++) {
@@ -510,21 +529,21 @@ class CategoryApiTest extends AbstractApiTest {
                     Map.entry("image-tools", new int[] {16, 0}),
                     Map.entry("json-tools", new int[] {103, 0}),
                     Map.entry("data-formats", new int[] {31, 0}),
-                    Map.entry("encoding", new int[] {8, 0}),
+                    Map.entry("encoding", new int[] {9, 0}),
                     Map.entry("sql-tools", new int[] {7, 0}),
                     Map.entry("security-tools", new int[] {6, 0}),
-                    Map.entry("api-tools", new int[] {7, 1}),
-                    Map.entry("other-dev-tools", new int[] {3, 0}),
+                    Map.entry("api-tools", new int[] {7, 0}),
+                    Map.entry("free-apis", new int[] {0, 1}),
                     Map.entry("video-tools", new int[] {10, 0}),
                     Map.entry("audio-tools", new int[] {8, 0}),
-                    Map.entry("text-tools", new int[] {12, 0}),
+                    Map.entry("text-tools", new int[] {13, 0}),
                     Map.entry("office-tools", new int[] {8, 0}),
                     Map.entry("archive-tools", new int[] {3, 0}),
                     Map.entry("csv-excel-tools", new int[] {7, 0}),
                     Map.entry("qr-barcode-tools", new int[] {6, 0}),
                     Map.entry("calculators", new int[] {10, 0}),
                     Map.entry("unit-converters", new int[] {8, 0}),
-                    Map.entry("date-time-tools", new int[] {6, 0}),
+                    Map.entry("date-time-tools", new int[] {7, 0}),
                     Map.entry("color-tools", new int[] {5, 0}),
                     Map.entry("security-privacy", new int[] {5, 0}));
 
@@ -532,7 +551,7 @@ class CategoryApiTest extends AbstractApiTest {
     void everyCategoryHasTheExpectedClientAndServerSplit() throws Exception {
         Map<String, int[]> actual = new HashMap<>();
         int seen = 0;
-        for (int page = 1; page <= 10; page++) {
+        for (int page = 1; page <= 50; page++) {
             JsonNode list =
                     body(mvc.perform(
                                             post("/api/v1/public/tools/all")
@@ -558,14 +577,23 @@ class CategoryApiTest extends AbstractApiTest {
                 seen++;
             }
         }
-        assertThat(seen).isEqualTo(292 + nginxReady() + xmlReady());
+        assertThat(seen).isEqualTo(292 + newReadyTools());
         Map<String, int[]> wanted = new HashMap<>(STRATEGY_BY_CATEGORY);
-        if (nginxReady() > 0) wanted.put("nginx-tools", new int[] {nginxReady(), 0});
-        if (xmlReady() > 0) wanted.put("xml-tools", new int[] {xmlReady(), 0});
+        families().forEach((slug, family) -> {
+            int moved = (int) family.moved().stream().filter(manifest::isAvailable).count();
+            int ready = familyReady(family) + moved;
+            if (moved > 0) wanted.computeIfPresent("data-formats", (key, counts) -> new int[] {counts[0] - moved, counts[1]});
+            if (ready > 0) wanted.merge(slug, new int[] {ready, 0}, (base, added) -> new int[] {base[0] + added[0], base[1]});
+        });
+        if (families().containsKey("uuid-id-generators")) {
+            // V67 moves legacy uuid-generator into uuid-id-generators when present, instead of falling back to encoding.
+            wanted.computeIfPresent("encoding", (key, counts) -> new int[] {counts[0] - 1, counts[1]});
+            wanted.merge("uuid-id-generators", new int[] {1, 0}, (base, added) -> new int[] {base[0] + added[0], base[1]});
+        }
         assertThat(actual.keySet()).containsExactlyInAnyOrderElementsOf(wanted.keySet());
         wanted.forEach(
                 (cat, want) -> assertThat(actual.get(cat)).as(cat).containsExactly(want));
-        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(291 + nginxReady() + xmlReady());
+        assertThat(actual.values().stream().mapToInt(c -> c[0]).sum()).isEqualTo(291 + newReadyTools());
         assertThat(actual.values().stream().mapToInt(c -> c[1]).sum()).isEqualTo(1);
     }
 
@@ -612,7 +640,7 @@ class CategoryApiTest extends AbstractApiTest {
                         "/aes-gcm-text-encryptor");
         assertThat(paths).doesNotContain("/summarize-pdf", "/optimize-pdf", "/blur-image");
         assertThat(paths.stream().filter(p -> !p.startsWith("/categories/")).count())
-                .isEqualTo(292 + nginxReady() + xmlReady());
+                .isEqualTo(292 + newReadyTools());
         assertThat(paths)
                 .contains(
                         "/categories/developer-tools",
@@ -635,17 +663,8 @@ class CategoryApiTest extends AbstractApiTest {
 
     @Test
     void disabledCategoryDisappearsFromPublicApi() throws Exception {
-        JsonNode cats =
-                body(mvc.perform(
-                                        admin(post("/api/v1/admin/categories/all"))
-                                                .contentType(MediaType.APPLICATION_JSON)
-                                                .content("{\"pageSize\":100}"))
-                                .andReturn())
-                        .path("data")
-                        .path("content");
-        String id = null;
-        for (JsonNode c : cats)
-            if (c.path("slug").asText().equals("pdf-tools")) id = c.path("id").asText();
+        String id = jdbc.queryForObject("select id from tool_categories where slug = 'pdf-tools'", java.util.UUID.class)
+                .toString();
         mvc.perform(
                         admin(post("/api/v1/admin/categories/update"))
                         .contentType(MediaType.APPLICATION_JSON)
@@ -677,7 +696,7 @@ class CategoryApiTest extends AbstractApiTest {
                                 .andExpect(status().isOk())
                                 .andReturn())
                         .path("data");
-        assertThat(khCats).hasSize(23);
+        assertThat(khCats).hasSize(publicSubcategories());
         Map<String, String> kh = new HashMap<>();
         khCats.forEach(c -> kh.put(c.path("slug").asText(), c.path("name").asText()));
         assertThat(kh)

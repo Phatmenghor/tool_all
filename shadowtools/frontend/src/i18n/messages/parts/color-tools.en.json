@@ -1,0 +1,26 @@
+{
+  "colorTools": {
+    "errors": {
+      "empty": "Enter a {{label}} (for example #1e90ff, rgb(30 144 255) or oklch(0.7 0.15 250)).",
+      "tooLong": "The {{label}} is longer than {{max}} characters.",
+      "invalid": "\"{{value}}\" is not a colour I can read ({{label}}). Use hex, rgb(), hsl(), hwb(), lab(), lch(), oklab(), oklch(), color(), cmyk() or a CSS colour name.",
+      "invalidAtLine": "Line {{line}}: \"{{value}}\" is not a colour I can read.",
+      "tooMany": "At most {{max}} colours can be processed at once.",
+      "tooFew": "Enter at least {{min}} colour(s).",
+      "unknownName": "\"{{name}}\" is not a CSS colour name. Did you mean \"{{suggestion}}\"?",
+      "kelvinRange": "\"{{value}}\" is not a temperature between 1000 and 40000 kelvin.",
+      "badImage": "This file is not an image the browser engine can read (PNG, JPEG, WebP, GIF or BMP).",
+      "imageTooLarge": "The image is larger than the {{max}} megapixel safety limit.",
+      "badPalette": "The palette file could not be read: {{reason}}",
+      "badOption": "{{name}}: {{reason}}"
+    },
+    "notices": {
+      "approximate": "Approximate result: {{note}}",
+      "experimental": "Experimental standard: {{note}}",
+      "gamut": "Colours outside sRGB are mapped with the CSS Color 4 gamut-mapping algorithm, not silently clipped.",
+      "privacy": "Everything runs in your browser. Images and colours are never uploaded."
+    },
+    "views": { "swatches": "Swatches", "preview": "Preview" },
+    "actions": { "copy": "Copy", "copied": "Copied", "pick": "Pick colour", "hue": "Hue", "chroma": "Chroma", "lightness": "Lightness" }
+  }
+}

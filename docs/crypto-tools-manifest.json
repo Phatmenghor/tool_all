@@ -1,0 +1,2101 @@
+{
+ "category": "developer-tools",
+ "subcategory": "security-tools",
+ "existingSubcategorySlug": "security-tools",
+ "title": "Encryption & Hashing",
+ "tools": [
+  {
+   "order": 1,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "MD2 Hash Generator",
+   "slug": "md2-hash-generator"
+  },
+  {
+   "order": 2,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "MD4 Hash Generator",
+   "slug": "md4-hash-generator"
+  },
+  {
+   "order": 3,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "MD5 Hash Generator",
+   "slug": "md5-hash-generator"
+  },
+  {
+   "order": 4,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-1 Hash Generator",
+   "slug": "sha-1-hash-generator"
+  },
+  {
+   "order": 5,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-224 Hash Generator",
+   "slug": "sha-224-hash-generator"
+  },
+  {
+   "order": 6,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-256 Hash Generator",
+   "slug": "sha-256-hash-generator"
+  },
+  {
+   "order": 7,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-384 Hash Generator",
+   "slug": "sha-384-hash-generator"
+  },
+  {
+   "order": 8,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-512 Hash Generator",
+   "slug": "sha-512-hash-generator"
+  },
+  {
+   "order": 9,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-512/224 Hash Generator",
+   "slug": "sha-512-224-hash-generator"
+  },
+  {
+   "order": 10,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA-512/256 Hash Generator",
+   "slug": "sha-512-256-hash-generator"
+  },
+  {
+   "order": 11,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA3-224 Hash Generator",
+   "slug": "sha3-224-hash-generator"
+  },
+  {
+   "order": 12,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA3-256 Hash Generator",
+   "slug": "sha3-256-hash-generator"
+  },
+  {
+   "order": 13,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA3-384 Hash Generator",
+   "slug": "sha3-384-hash-generator"
+  },
+  {
+   "order": 14,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHA3-512 Hash Generator",
+   "slug": "sha3-512-hash-generator"
+  },
+  {
+   "order": 15,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHAKE128 Hash Generator",
+   "slug": "shake128-hash-generator"
+  },
+  {
+   "order": 16,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SHAKE256 Hash Generator",
+   "slug": "shake256-hash-generator"
+  },
+  {
+   "order": 17,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Keccak-256 Hash Generator",
+   "slug": "keccak-256-hash-generator"
+  },
+  {
+   "order": 18,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Keccak-512 Hash Generator",
+   "slug": "keccak-512-hash-generator"
+  },
+  {
+   "order": 19,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "BLAKE2b Hash Generator",
+   "slug": "blake2b-hash-generator"
+  },
+  {
+   "order": 20,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "BLAKE2s Hash Generator",
+   "slug": "blake2s-hash-generator"
+  },
+  {
+   "order": 21,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "BLAKE3 Hash Generator",
+   "slug": "blake3-hash-generator"
+  },
+  {
+   "order": 22,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "RIPEMD-160 Hash Generator",
+   "slug": "ripemd-160-hash-generator"
+  },
+  {
+   "order": 23,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Whirlpool Hash Generator",
+   "slug": "whirlpool-hash-generator"
+  },
+  {
+   "order": 24,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "SM3 Hash Generator",
+   "slug": "sm3-hash-generator"
+  },
+  {
+   "order": 25,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Tiger Hash Generator",
+   "slug": "tiger-hash-generator"
+  },
+  {
+   "order": 26,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Multi-Hash Generator",
+   "slug": "multi-hash-generator"
+  },
+  {
+   "order": 27,
+   "group": "Hash Generators",
+   "groupSlug": "hash-generators",
+   "name": "Hash Algorithm Comparison",
+   "slug": "hash-algorithm-comparison"
+  },
+  {
+   "order": 28,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-MD5 Generator",
+   "slug": "hmac-md5-generator"
+  },
+  {
+   "order": 29,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA1 Generator",
+   "slug": "hmac-sha1-generator"
+  },
+  {
+   "order": 30,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA224 Generator",
+   "slug": "hmac-sha224-generator"
+  },
+  {
+   "order": 31,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA256 Generator",
+   "slug": "hmac-sha256-generator"
+  },
+  {
+   "order": 32,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA384 Generator",
+   "slug": "hmac-sha384-generator"
+  },
+  {
+   "order": 33,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA512 Generator",
+   "slug": "hmac-sha512-generator"
+  },
+  {
+   "order": 34,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC-SHA3 Generator",
+   "slug": "hmac-sha3-generator"
+  },
+  {
+   "order": 35,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC Generator",
+   "slug": "hmac-generator"
+  },
+  {
+   "order": 36,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "HMAC Validator",
+   "slug": "hmac-validator"
+  },
+  {
+   "order": 37,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "AES-CMAC Generator",
+   "slug": "aes-cmac-generator"
+  },
+  {
+   "order": 38,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "AES-CMAC Validator",
+   "slug": "aes-cmac-validator"
+  },
+  {
+   "order": 39,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "Poly1305 Generator",
+   "slug": "poly1305-generator"
+  },
+  {
+   "order": 40,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "Poly1305 Validator",
+   "slug": "poly1305-validator"
+  },
+  {
+   "order": 41,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "Message Authentication Code Generator",
+   "slug": "message-authentication-code-generator"
+  },
+  {
+   "order": 42,
+   "group": "HMAC & Message Authentication",
+   "groupSlug": "hmac-and-message-authentication",
+   "name": "Message Authentication Code Validator",
+   "slug": "message-authentication-code-validator"
+  },
+  {
+   "order": 43,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES Encryption / Decryption",
+   "slug": "aes-encryption-decryption"
+  },
+  {
+   "order": 44,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-128 Encryption / Decryption",
+   "slug": "aes-128-encryption-decryption"
+  },
+  {
+   "order": 45,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-192 Encryption / Decryption",
+   "slug": "aes-192-encryption-decryption"
+  },
+  {
+   "order": 46,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-256 Encryption / Decryption",
+   "slug": "aes-256-encryption-decryption"
+  },
+  {
+   "order": 47,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-GCM Encryption / Decryption",
+   "slug": "aes-gcm-encryption-decryption"
+  },
+  {
+   "order": 48,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-CBC Encryption / Decryption",
+   "slug": "aes-cbc-encryption-decryption"
+  },
+  {
+   "order": 49,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-CTR Encryption / Decryption",
+   "slug": "aes-ctr-encryption-decryption"
+  },
+  {
+   "order": 50,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-CCM Encryption / Decryption",
+   "slug": "aes-ccm-encryption-decryption"
+  },
+  {
+   "order": 51,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-ECB Encryption / Decryption",
+   "slug": "aes-ecb-encryption-decryption"
+  },
+  {
+   "order": 52,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "AES-SIV Encryption / Decryption",
+   "slug": "aes-siv-encryption-decryption"
+  },
+  {
+   "order": 53,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "ChaCha20 Encryption / Decryption",
+   "slug": "chacha20-encryption-decryption"
+  },
+  {
+   "order": 54,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "ChaCha20-Poly1305 Encryption / Decryption",
+   "slug": "chacha20-poly1305-encryption-decryption"
+  },
+  {
+   "order": 55,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "XChaCha20-Poly1305 Encryption / Decryption",
+   "slug": "xchacha20-poly1305-encryption-decryption"
+  },
+  {
+   "order": 56,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "DES Encryption / Decryption",
+   "slug": "des-encryption-decryption"
+  },
+  {
+   "order": 57,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Triple DES Encryption / Decryption",
+   "slug": "triple-des-encryption-decryption"
+  },
+  {
+   "order": 58,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Blowfish Encryption / Decryption",
+   "slug": "blowfish-encryption-decryption"
+  },
+  {
+   "order": 59,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Twofish Encryption / Decryption",
+   "slug": "twofish-encryption-decryption"
+  },
+  {
+   "order": 60,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Camellia Encryption / Decryption",
+   "slug": "camellia-encryption-decryption"
+  },
+  {
+   "order": 61,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Serpent Encryption / Decryption",
+   "slug": "serpent-encryption-decryption"
+  },
+  {
+   "order": 62,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "SM4 Encryption / Decryption",
+   "slug": "sm4-encryption-decryption"
+  },
+  {
+   "order": 63,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "RC4 Encryption / Decryption",
+   "slug": "rc4-encryption-decryption"
+  },
+  {
+   "order": 64,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Fernet Encryption / Decryption",
+   "slug": "fernet-encryption-decryption"
+  },
+  {
+   "order": 65,
+   "group": "Symmetric Encryption",
+   "groupSlug": "symmetric-encryption",
+   "name": "Symmetric Encryption Algorithm Comparison",
+   "slug": "symmetric-encryption-algorithm-comparison"
+  },
+  {
+   "order": 66,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA Encryption / Decryption",
+   "slug": "rsa-encryption-decryption"
+  },
+  {
+   "order": 67,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA Key Pair Generator",
+   "slug": "rsa-key-pair-generator"
+  },
+  {
+   "order": 68,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA Public Key Extractor",
+   "slug": "rsa-public-key-extractor"
+  },
+  {
+   "order": 69,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA Key Validator",
+   "slug": "rsa-key-validator"
+  },
+  {
+   "order": 70,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA-OAEP Encryption / Decryption",
+   "slug": "rsa-oaep-encryption-decryption"
+  },
+  {
+   "order": 71,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "RSA PKCS#1 v1.5 Encryption / Decryption",
+   "slug": "rsa-pkcs1-v15-encryption-decryption"
+  },
+  {
+   "order": 72,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "ECC Key Pair Generator",
+   "slug": "ecc-key-pair-generator"
+  },
+  {
+   "order": 73,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "ECC Key Validator",
+   "slug": "ecc-key-validator"
+  },
+  {
+   "order": 74,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "ECIES Encryption / Decryption",
+   "slug": "ecies-encryption-decryption"
+  },
+  {
+   "order": 75,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "ElGamal Encryption / Decryption",
+   "slug": "elgamal-encryption-decryption"
+  },
+  {
+   "order": 76,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "Ed25519 Key Pair Generator",
+   "slug": "ed25519-key-pair-generator"
+  },
+  {
+   "order": 77,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "Ed448 Key Pair Generator",
+   "slug": "ed448-key-pair-generator"
+  },
+  {
+   "order": 78,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "X25519 Key Pair Generator",
+   "slug": "x25519-key-pair-generator"
+  },
+  {
+   "order": 79,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "X448 Key Pair Generator",
+   "slug": "x448-key-pair-generator"
+  },
+  {
+   "order": 80,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "Diffie-Hellman Key Exchange",
+   "slug": "diffie-hellman-key-exchange"
+  },
+  {
+   "order": 81,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "ECDH Key Exchange",
+   "slug": "ecdh-key-exchange"
+  },
+  {
+   "order": 82,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "Hybrid Encryption / Decryption",
+   "slug": "hybrid-encryption-decryption"
+  },
+  {
+   "order": 83,
+   "group": "Asymmetric Encryption",
+   "groupSlug": "asymmetric-encryption",
+   "name": "Asymmetric Encryption Algorithm Comparison",
+   "slug": "asymmetric-encryption-algorithm-comparison"
+  },
+  {
+   "order": 84,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "BCrypt Hash Generator",
+   "slug": "bcrypt-hash-generator"
+  },
+  {
+   "order": 85,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "BCrypt Hash Validator",
+   "slug": "bcrypt-hash-validator"
+  },
+  {
+   "order": 86,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "SCrypt Hash Generator",
+   "slug": "scrypt-hash-generator"
+  },
+  {
+   "order": 87,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "SCrypt Hash Validator",
+   "slug": "scrypt-hash-validator"
+  },
+  {
+   "order": 88,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Argon2i Hash Generator",
+   "slug": "argon2i-hash-generator"
+  },
+  {
+   "order": 89,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Argon2d Hash Generator",
+   "slug": "argon2d-hash-generator"
+  },
+  {
+   "order": 90,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Argon2id Hash Generator",
+   "slug": "argon2id-hash-generator"
+  },
+  {
+   "order": 91,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Argon2 Hash Validator",
+   "slug": "argon2-hash-validator"
+  },
+  {
+   "order": 92,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "PBKDF2 Key Derivation",
+   "slug": "pbkdf2-key-derivation"
+  },
+  {
+   "order": 93,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "HKDF Key Derivation",
+   "slug": "hkdf-key-derivation"
+  },
+  {
+   "order": 94,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Scrypt Key Derivation",
+   "slug": "scrypt-key-derivation"
+  },
+  {
+   "order": 95,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Argon2 Key Derivation",
+   "slug": "argon2-key-derivation"
+  },
+  {
+   "order": 96,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Password Hash Generator",
+   "slug": "password-hash-generator"
+  },
+  {
+   "order": 97,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Password Hash Validator",
+   "slug": "password-hash-validator"
+  },
+  {
+   "order": 98,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Password Hash Format Detector",
+   "slug": "password-hash-format-detector"
+  },
+  {
+   "order": 99,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Password Hash Parameter Analyzer",
+   "slug": "password-hash-parameter-analyzer"
+  },
+  {
+   "order": 100,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Password Hashing Algorithm Comparison",
+   "slug": "password-hashing-algorithm-comparison"
+  },
+  {
+   "order": 101,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Salt Generator",
+   "slug": "salt-generator"
+  },
+  {
+   "order": 102,
+   "group": "Password Hashing & Key Derivation",
+   "groupSlug": "password-hashing-and-key-derivation",
+   "name": "Pepper Generator",
+   "slug": "pepper-generator"
+  },
+  {
+   "order": 103,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "RSA Signature Generator",
+   "slug": "rsa-signature-generator"
+  },
+  {
+   "order": 104,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "RSA Signature Validator",
+   "slug": "rsa-signature-validator"
+  },
+  {
+   "order": 105,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "RSA-PSS Signature Generator",
+   "slug": "rsa-pss-signature-generator"
+  },
+  {
+   "order": 106,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "RSA-PSS Signature Validator",
+   "slug": "rsa-pss-signature-validator"
+  },
+  {
+   "order": 107,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "ECDSA Signature Generator",
+   "slug": "ecdsa-signature-generator"
+  },
+  {
+   "order": 108,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "ECDSA Signature Validator",
+   "slug": "ecdsa-signature-validator"
+  },
+  {
+   "order": 109,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Ed25519 Signature Generator",
+   "slug": "ed25519-signature-generator"
+  },
+  {
+   "order": 110,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Ed25519 Signature Validator",
+   "slug": "ed25519-signature-validator"
+  },
+  {
+   "order": 111,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Ed448 Signature Generator",
+   "slug": "ed448-signature-generator"
+  },
+  {
+   "order": 112,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Ed448 Signature Validator",
+   "slug": "ed448-signature-validator"
+  },
+  {
+   "order": 113,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "DSA Signature Generator",
+   "slug": "dsa-signature-generator"
+  },
+  {
+   "order": 114,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "DSA Signature Validator",
+   "slug": "dsa-signature-validator"
+  },
+  {
+   "order": 115,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Digital Signature Generator",
+   "slug": "digital-signature-generator"
+  },
+  {
+   "order": 116,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Digital Signature Validator",
+   "slug": "digital-signature-validator"
+  },
+  {
+   "order": 117,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "File Signature Generator",
+   "slug": "file-signature-generator"
+  },
+  {
+   "order": 118,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "File Signature Validator",
+   "slug": "file-signature-validator"
+  },
+  {
+   "order": 119,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Message Signature Generator",
+   "slug": "message-signature-generator"
+  },
+  {
+   "order": 120,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Message Signature Validator",
+   "slug": "message-signature-validator"
+  },
+  {
+   "order": 121,
+   "group": "Digital Signatures",
+   "groupSlug": "digital-signatures",
+   "name": "Signature Format Converter",
+   "slug": "signature-format-converter"
+  },
+  {
+   "order": 122,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "CRC8 Calculator",
+   "slug": "crc8-calculator"
+  },
+  {
+   "order": 123,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "CRC16 Calculator",
+   "slug": "crc16-calculator"
+  },
+  {
+   "order": 124,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "CRC32 Calculator",
+   "slug": "crc32-calculator"
+  },
+  {
+   "order": 125,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "CRC32C Calculator",
+   "slug": "crc32c-calculator"
+  },
+  {
+   "order": 126,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "CRC64 Calculator",
+   "slug": "crc64-calculator"
+  },
+  {
+   "order": 127,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "Adler-32 Calculator",
+   "slug": "adler-32-calculator"
+  },
+  {
+   "order": 128,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "Fletcher Checksum Calculator",
+   "slug": "fletcher-checksum-calculator"
+  },
+  {
+   "order": 129,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "FNV-1 Hash Generator",
+   "slug": "fnv-1-hash-generator"
+  },
+  {
+   "order": 130,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "FNV-1a Hash Generator",
+   "slug": "fnv-1a-hash-generator"
+  },
+  {
+   "order": 131,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "MurmurHash Generator",
+   "slug": "murmurhash-generator"
+  },
+  {
+   "order": 132,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "xxHash Generator",
+   "slug": "xxhash-generator"
+  },
+  {
+   "order": 133,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "XXH3 Hash Generator",
+   "slug": "xxh3-hash-generator"
+  },
+  {
+   "order": 134,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "SipHash Generator",
+   "slug": "siphash-generator"
+  },
+  {
+   "order": 135,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File MD5 Calculator",
+   "slug": "file-md5-calculator"
+  },
+  {
+   "order": 136,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File SHA-1 Calculator",
+   "slug": "file-sha-1-calculator"
+  },
+  {
+   "order": 137,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File SHA-256 Calculator",
+   "slug": "file-sha-256-calculator"
+  },
+  {
+   "order": 138,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File SHA-512 Calculator",
+   "slug": "file-sha-512-calculator"
+  },
+  {
+   "order": 139,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File BLAKE3 Calculator",
+   "slug": "file-blake3-calculator"
+  },
+  {
+   "order": 140,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File Checksum Generator",
+   "slug": "file-checksum-generator"
+  },
+  {
+   "order": 141,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File Checksum Validator",
+   "slug": "file-checksum-validator"
+  },
+  {
+   "order": 142,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File Integrity Checker",
+   "slug": "file-integrity-checker"
+  },
+  {
+   "order": 143,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "File Hash Comparison",
+   "slug": "file-hash-comparison"
+  },
+  {
+   "order": 144,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "Multiple File Hash Calculator",
+   "slug": "multiple-file-hash-calculator"
+  },
+  {
+   "order": 145,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "Checksum Manifest Generator",
+   "slug": "checksum-manifest-generator"
+  },
+  {
+   "order": 146,
+   "group": "Checksums & File Integrity",
+   "groupSlug": "checksums-and-file-integrity",
+   "name": "Checksum Manifest Validator",
+   "slug": "checksum-manifest-validator"
+  },
+  {
+   "order": 147,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Encryption Key Generator",
+   "slug": "encryption-key-generator"
+  },
+  {
+   "order": 148,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "AES Key Generator",
+   "slug": "aes-key-generator"
+  },
+  {
+   "order": 149,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "HMAC Secret Generator",
+   "slug": "hmac-secret-generator"
+  },
+  {
+   "order": 150,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "JWT Secret Generator",
+   "slug": "jwt-secret-generator"
+  },
+  {
+   "order": 151,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "API Key Generator",
+   "slug": "api-key-generator"
+  },
+  {
+   "order": 152,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Secure Token Generator",
+   "slug": "secure-token-generator"
+  },
+  {
+   "order": 153,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Secure Random String Generator",
+   "slug": "secure-random-string-generator"
+  },
+  {
+   "order": 154,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Secure Random Number Generator",
+   "slug": "secure-random-number-generator"
+  },
+  {
+   "order": 155,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Secure Random Bytes Generator",
+   "slug": "secure-random-bytes-generator"
+  },
+  {
+   "order": 156,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Password Generator",
+   "slug": "password-generator"
+  },
+  {
+   "order": 157,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Passphrase Generator",
+   "slug": "passphrase-generator"
+  },
+  {
+   "order": 158,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Initialization Vector Generator",
+   "slug": "initialization-vector-generator"
+  },
+  {
+   "order": 159,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Nonce Generator",
+   "slug": "nonce-generator"
+  },
+  {
+   "order": 160,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Session Secret Generator",
+   "slug": "session-secret-generator"
+  },
+  {
+   "order": 161,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "CSRF Token Generator",
+   "slug": "csrf-token-generator"
+  },
+  {
+   "order": 162,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Webhook Secret Generator",
+   "slug": "webhook-secret-generator"
+  },
+  {
+   "order": 163,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "SSH Key Pair Generator",
+   "slug": "ssh-key-pair-generator"
+  },
+  {
+   "order": 164,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "GPG Key Pair Generator",
+   "slug": "gpg-key-pair-generator"
+  },
+  {
+   "order": 165,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Key Fingerprint Generator",
+   "slug": "key-fingerprint-generator"
+  },
+  {
+   "order": 166,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Public Key Fingerprint Generator",
+   "slug": "public-key-fingerprint-generator"
+  },
+  {
+   "order": 167,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Recovery Code Generator",
+   "slug": "recovery-code-generator"
+  },
+  {
+   "order": 168,
+   "group": "Key, Secret & Random Generators",
+   "groupSlug": "key-secret-and-random-generators",
+   "name": "Cryptographic Randomness Analyzer",
+   "slug": "cryptographic-randomness-analyzer"
+  },
+  {
+   "order": 169,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "SSL Certificate Decoder",
+   "slug": "ssl-certificate-decoder"
+  },
+  {
+   "order": 170,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "X.509 Certificate Decoder",
+   "slug": "x509-certificate-decoder"
+  },
+  {
+   "order": 171,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "X.509 Certificate Generator",
+   "slug": "x509-certificate-generator"
+  },
+  {
+   "order": 172,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Self-Signed Certificate Generator",
+   "slug": "self-signed-certificate-generator"
+  },
+  {
+   "order": 173,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate Signing Request Generator",
+   "slug": "certificate-signing-request-generator"
+  },
+  {
+   "order": 174,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate Signing Request Decoder",
+   "slug": "certificate-signing-request-decoder"
+  },
+  {
+   "order": 175,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate Fingerprint Generator",
+   "slug": "certificate-fingerprint-generator"
+  },
+  {
+   "order": 176,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate Chain Validator",
+   "slug": "certificate-chain-validator"
+  },
+  {
+   "order": 177,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate Expiry Checker",
+   "slug": "certificate-expiry-checker"
+  },
+  {
+   "order": 178,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Certificate and Private Key Matcher",
+   "slug": "certificate-and-private-key-matcher"
+  },
+  {
+   "order": 179,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Public and Private Key Matcher",
+   "slug": "public-and-private-key-matcher"
+  },
+  {
+   "order": 180,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PEM Key Viewer",
+   "slug": "pem-key-viewer"
+  },
+  {
+   "order": 181,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "DER Key Viewer",
+   "slug": "der-key-viewer"
+  },
+  {
+   "order": 182,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#1 Key Converter",
+   "slug": "pkcs1-key-converter"
+  },
+  {
+   "order": 183,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#8 Key Converter",
+   "slug": "pkcs8-key-converter"
+  },
+  {
+   "order": 184,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#12 Viewer",
+   "slug": "pkcs12-viewer"
+  },
+  {
+   "order": 185,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#12 Generator",
+   "slug": "pkcs12-generator"
+  },
+  {
+   "order": 186,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#12 to PEM Converter",
+   "slug": "pkcs12-to-pem-converter"
+  },
+  {
+   "order": 187,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PEM to PKCS#12 Converter",
+   "slug": "pem-to-pkcs12-converter"
+  },
+  {
+   "order": 188,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PEM to DER Converter",
+   "slug": "pem-to-der-converter"
+  },
+  {
+   "order": 189,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "DER to PEM Converter",
+   "slug": "der-to-pem-converter"
+  },
+  {
+   "order": 190,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JKS Keystore Viewer",
+   "slug": "jks-keystore-viewer"
+  },
+  {
+   "order": 191,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JKS Keystore Generator",
+   "slug": "jks-keystore-generator"
+  },
+  {
+   "order": 192,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JKS to PKCS#12 Converter",
+   "slug": "jks-to-pkcs12-converter"
+  },
+  {
+   "order": 193,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PKCS#12 to JKS Converter",
+   "slug": "pkcs12-to-jks-converter"
+  },
+  {
+   "order": 194,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "SSH Public Key Viewer",
+   "slug": "ssh-public-key-viewer"
+  },
+  {
+   "order": 195,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "SSH Key Format Converter",
+   "slug": "ssh-key-format-converter"
+  },
+  {
+   "order": 196,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Private Key Encryption / Decryption",
+   "slug": "private-key-encryption-decryption"
+  },
+  {
+   "order": 197,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "Private Key Passphrase Changer",
+   "slug": "private-key-passphrase-changer"
+  },
+  {
+   "order": 198,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JWK Generator",
+   "slug": "jwk-generator"
+  },
+  {
+   "order": 199,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JWK Viewer",
+   "slug": "jwk-viewer"
+  },
+  {
+   "order": 200,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JWK to PEM Converter",
+   "slug": "jwk-to-pem-converter"
+  },
+  {
+   "order": 201,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "PEM to JWK Converter",
+   "slug": "pem-to-jwk-converter"
+  },
+  {
+   "order": 202,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JWKS Generator",
+   "slug": "jwks-generator"
+  },
+  {
+   "order": 203,
+   "group": "Certificates & Key Management",
+   "groupSlug": "certificates-and-key-management",
+   "name": "JWKS Validator",
+   "slug": "jwks-validator"
+  },
+  {
+   "order": 204,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Generator",
+   "slug": "jwt-generator"
+  },
+  {
+   "order": 205,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Decoder",
+   "slug": "jwt-decoder"
+  },
+  {
+   "order": 206,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Signature Validator",
+   "slug": "jwt-signature-validator"
+  },
+  {
+   "order": 207,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Claims Validator",
+   "slug": "jwt-claims-validator"
+  },
+  {
+   "order": 208,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Expiration Checker",
+   "slug": "jwt-expiration-checker"
+  },
+  {
+   "order": 209,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Security Analyzer",
+   "slug": "jwt-security-analyzer"
+  },
+  {
+   "order": 210,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWT Algorithm Inspector",
+   "slug": "jwt-algorithm-inspector"
+  },
+  {
+   "order": 211,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWS Generator",
+   "slug": "jws-generator"
+  },
+  {
+   "order": 212,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWS Validator",
+   "slug": "jws-validator"
+  },
+  {
+   "order": 213,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "JWE Encryption / Decryption",
+   "slug": "jwe-encryption-decryption"
+  },
+  {
+   "order": 214,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "OAuth Token Inspector",
+   "slug": "oauth-token-inspector"
+  },
+  {
+   "order": 215,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "OpenID Connect ID Token Inspector",
+   "slug": "openid-connect-id-token-inspector"
+  },
+  {
+   "order": 216,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "Token Expiration Calculator",
+   "slug": "token-expiration-calculator"
+  },
+  {
+   "order": 217,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "Token Claims Viewer",
+   "slug": "token-claims-viewer"
+  },
+  {
+   "order": 218,
+   "group": "JWT & Token Security",
+   "groupSlug": "jwt-and-token-security",
+   "name": "Token Signature Inspector",
+   "slug": "token-signature-inspector"
+  },
+  {
+   "order": 219,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "TOTP Generator",
+   "slug": "totp-generator"
+  },
+  {
+   "order": 220,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "TOTP Validator",
+   "slug": "totp-validator"
+  },
+  {
+   "order": 221,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "HOTP Generator",
+   "slug": "hotp-generator"
+  },
+  {
+   "order": 222,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "HOTP Validator",
+   "slug": "hotp-validator"
+  },
+  {
+   "order": 223,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "OTP Secret Generator",
+   "slug": "otp-secret-generator"
+  },
+  {
+   "order": 224,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "OTP Authentication URI Generator",
+   "slug": "otp-authentication-uri-generator"
+  },
+  {
+   "order": 225,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "OTP Authentication QR Code Generator",
+   "slug": "otp-authentication-qr-code-generator"
+  },
+  {
+   "order": 226,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "OTP Authentication URI Parser",
+   "slug": "otp-authentication-uri-parser"
+  },
+  {
+   "order": 227,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "TOTP Time Step Calculator",
+   "slug": "totp-time-step-calculator"
+  },
+  {
+   "order": 228,
+   "group": "One-Time Password & Authentication",
+   "groupSlug": "one-time-password-and-authentication",
+   "name": "HOTP Counter Calculator",
+   "slug": "hotp-counter-calculator"
+  },
+  {
+   "order": 229,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "Text Encryption / Decryption",
+   "slug": "text-encryption-decryption"
+  },
+  {
+   "order": 230,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "File Encryption / Decryption",
+   "slug": "file-encryption-decryption"
+  },
+  {
+   "order": 231,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "Image Encryption / Decryption",
+   "slug": "image-encryption-decryption"
+  },
+  {
+   "order": 232,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PDF Encryption / Decryption",
+   "slug": "pdf-encryption-decryption"
+  },
+  {
+   "order": 233,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "JSON Encryption / Decryption",
+   "slug": "json-encryption-decryption"
+  },
+  {
+   "order": 234,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "XML Encryption / Decryption",
+   "slug": "xml-encryption-decryption"
+  },
+  {
+   "order": 235,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "YAML Encryption / Decryption",
+   "slug": "yaml-encryption-decryption"
+  },
+  {
+   "order": 236,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "Password-Based File Encryption / Decryption",
+   "slug": "password-based-file-encryption-decryption"
+  },
+  {
+   "order": 237,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PGP Message Encryption / Decryption",
+   "slug": "pgp-message-encryption-decryption"
+  },
+  {
+   "order": 238,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PGP File Encryption / Decryption",
+   "slug": "pgp-file-encryption-decryption"
+  },
+  {
+   "order": 239,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PGP Signature Generator",
+   "slug": "pgp-signature-generator"
+  },
+  {
+   "order": 240,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PGP Signature Validator",
+   "slug": "pgp-signature-validator"
+  },
+  {
+   "order": 241,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "PGP Key Inspector",
+   "slug": "pgp-key-inspector"
+  },
+  {
+   "order": 242,
+   "group": "File & Message Encryption",
+   "groupSlug": "file-and-message-encryption",
+   "name": "Encrypted File Format Inspector",
+   "slug": "encrypted-file-format-inspector"
+  },
+  {
+   "order": 243,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Format Detector",
+   "slug": "hash-format-detector"
+  },
+  {
+   "order": 244,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Algorithm Identifier",
+   "slug": "hash-algorithm-identifier"
+  },
+  {
+   "order": 245,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Length Calculator",
+   "slug": "hash-length-calculator"
+  },
+  {
+   "order": 246,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Comparison Tool",
+   "slug": "hash-comparison-tool"
+  },
+  {
+   "order": 247,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Format Validator",
+   "slug": "hash-format-validator"
+  },
+  {
+   "order": 248,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Collision Demonstrator",
+   "slug": "hash-collision-demonstrator"
+  },
+  {
+   "order": 249,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Avalanche Effect Visualizer",
+   "slug": "hash-avalanche-effect-visualizer"
+  },
+  {
+   "order": 250,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Hash Performance Benchmark",
+   "slug": "hash-performance-benchmark"
+  },
+  {
+   "order": 251,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Encryption Performance Benchmark",
+   "slug": "encryption-performance-benchmark"
+  },
+  {
+   "order": 252,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Encryption Key Size Calculator",
+   "slug": "encryption-key-size-calculator"
+  },
+  {
+   "order": 253,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Encryption Output Size Calculator",
+   "slug": "encryption-output-size-calculator"
+  },
+  {
+   "order": 254,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Encryption Mode Comparison",
+   "slug": "encryption-mode-comparison"
+  },
+  {
+   "order": 255,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Cryptographic Key Strength Analyzer",
+   "slug": "cryptographic-key-strength-analyzer"
+  },
+  {
+   "order": 256,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Password Strength Checker",
+   "slug": "password-strength-checker"
+  },
+  {
+   "order": 257,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Password Entropy Calculator",
+   "slug": "password-entropy-calculator"
+  },
+  {
+   "order": 258,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Cryptographic Configuration Analyzer",
+   "slug": "cryptographic-configuration-analyzer"
+  },
+  {
+   "order": 259,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Weak Algorithm Detector",
+   "slug": "weak-algorithm-detector"
+  },
+  {
+   "order": 260,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Cryptographic Algorithm Compatibility Checker",
+   "slug": "cryptographic-algorithm-compatibility-checker"
+  },
+  {
+   "order": 261,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "Padding Format Inspector",
+   "slug": "padding-format-inspector"
+  },
+  {
+   "order": 262,
+   "group": "Hash & Cryptography Analysis",
+   "groupSlug": "hash-and-cryptography-analysis",
+   "name": "PKCS#7 Padding / Unpadding",
+   "slug": "pkcs7-padding-unpadding"
+  },
+  {
+   "order": 263,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "ML-KEM Key Pair Generator",
+   "slug": "ml-kem-key-pair-generator"
+  },
+  {
+   "order": 264,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "ML-KEM Encapsulation / Decapsulation",
+   "slug": "ml-kem-encapsulation-decapsulation"
+  },
+  {
+   "order": 265,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "ML-DSA Key Pair Generator",
+   "slug": "ml-dsa-key-pair-generator"
+  },
+  {
+   "order": 266,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "ML-DSA Signature Generator",
+   "slug": "ml-dsa-signature-generator"
+  },
+  {
+   "order": 267,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "ML-DSA Signature Validator",
+   "slug": "ml-dsa-signature-validator"
+  },
+  {
+   "order": 268,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "SLH-DSA Key Pair Generator",
+   "slug": "slh-dsa-key-pair-generator"
+  },
+  {
+   "order": 269,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "SLH-DSA Signature Generator",
+   "slug": "slh-dsa-signature-generator"
+  },
+  {
+   "order": 270,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "SLH-DSA Signature Validator",
+   "slug": "slh-dsa-signature-validator"
+  },
+  {
+   "order": 271,
+   "group": "Post-Quantum Cryptography",
+   "groupSlug": "post-quantum-cryptography",
+   "name": "Post-Quantum Algorithm Comparison",
+   "slug": "post-quantum-algorithm-comparison"
+  },
+  {
+   "order": 272,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Encryption Reference",
+   "slug": "encryption-reference"
+  },
+  {
+   "order": 273,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Hashing Reference",
+   "slug": "hashing-reference"
+  },
+  {
+   "order": 274,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Symmetric Encryption Reference",
+   "slug": "symmetric-encryption-reference"
+  },
+  {
+   "order": 275,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Asymmetric Encryption Reference",
+   "slug": "asymmetric-encryption-reference"
+  },
+  {
+   "order": 276,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "AES Reference",
+   "slug": "aes-reference"
+  },
+  {
+   "order": 277,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "RSA Reference",
+   "slug": "rsa-reference"
+  },
+  {
+   "order": 278,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "ECC Reference",
+   "slug": "ecc-reference"
+  },
+  {
+   "order": 279,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "ChaCha20 Reference",
+   "slug": "chacha20-reference"
+  },
+  {
+   "order": 280,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SHA Reference",
+   "slug": "sha-reference"
+  },
+  {
+   "order": 281,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HMAC Reference",
+   "slug": "hmac-reference"
+  },
+  {
+   "order": 282,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "BCrypt Reference",
+   "slug": "bcrypt-reference"
+  },
+  {
+   "order": 283,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SCrypt Reference",
+   "slug": "scrypt-reference"
+  },
+  {
+   "order": 284,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Argon2 Reference",
+   "slug": "argon2-reference"
+  },
+  {
+   "order": 285,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "PBKDF2 Reference",
+   "slug": "pbkdf2-reference"
+  },
+  {
+   "order": 286,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HKDF Reference",
+   "slug": "hkdf-reference"
+  },
+  {
+   "order": 287,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Digital Signature Reference",
+   "slug": "digital-signature-reference"
+  },
+  {
+   "order": 288,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Key Exchange Reference",
+   "slug": "key-exchange-reference"
+  },
+  {
+   "order": 289,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Encryption Modes Reference",
+   "slug": "encryption-modes-reference"
+  },
+  {
+   "order": 290,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Cryptographic Padding Reference",
+   "slug": "cryptographic-padding-reference"
+  },
+  {
+   "order": 291,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Salt, Pepper, IV and Nonce Reference",
+   "slug": "salt-pepper-iv-and-nonce-reference"
+  },
+  {
+   "order": 292,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Password Hashing Reference",
+   "slug": "password-hashing-reference"
+  },
+  {
+   "order": 293,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SSL/TLS Cryptography Reference",
+   "slug": "ssl-tls-cryptography-reference"
+  },
+  {
+   "order": 294,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Certificate and PKI Reference",
+   "slug": "certificate-and-pki-reference"
+  },
+  {
+   "order": 295,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Security Reference",
+   "slug": "jwt-security-reference"
+  },
+  {
+   "order": 296,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OTP Authentication Reference",
+   "slug": "otp-authentication-reference"
+  },
+  {
+   "order": 297,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Post-Quantum Cryptography Reference",
+   "slug": "post-quantum-cryptography-reference"
+  },
+  {
+   "order": 298,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Encoding vs Encryption vs Hashing",
+   "slug": "encoding-vs-encryption-vs-hashing"
+  },
+  {
+   "order": 299,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Cryptography Best Practices",
+   "slug": "cryptography-best-practices"
+  }
+ ]
+}

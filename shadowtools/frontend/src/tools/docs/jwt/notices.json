@@ -1,0 +1,982 @@
+{
+  "jwt-encoder": [
+    "Signs in your browser with the key you paste. It never contacts a server and never stores the key, but a pasted production key is still a risk: use throwaway keys.",
+    "ចុះហត្ថលេខាក្នុងកម្មវិធីរុករក ដោយកូនសោដែលអ្នកបិទភ្ជាប់។ មិនទាក់ទងម៉ាស៊ីនមេ ហើយមិនរក្សាទុកកូនសោទេ ប៉ុន្តែកូនសោផលិតកម្មនៅតែមានហានិភ័យ៖ ប្រើកូនសោសាកល្បង។"
+  ],
+  "jwt-decoder": [
+    "Decode only. It cannot tell a genuine token from a forged one.",
+    "ឌិកូដតែប៉ុណ្ណោះ។ វាមិនអាចបែងចែក token ពិតពី tokenក្លែងក្លាយបានទេ។"
+  ],
+  "jwt-generator": [
+    "Generated tokens are only as trustworthy as the key you sign with. Random jti values make the output differ on every run.",
+    "token ដែលបានបង្កើតគួរឱ្យទុកចិត្តតែតាមកូនសោដែលអ្នកប្រើចុះហត្ថលេខា។ តម្លៃ jti ចៃដន្យធ្វើឱ្យលទ្ធផលខុសគ្នាគ្រប់ពេល។"
+  ],
+  "jwt-header-decoder": [
+    "The header is attacker-controlled. Never use alg, jku, x5u or jwk from it to choose your key or algorithm.",
+    "header ស្ថិតក្រោមការគ្រប់គ្រងរបស់អ្នកវាយប្រហារ។ កុំប្រើ alg, jku, x5u ឬ jwk ពីវាដើម្បីជ្រើសកូនសោ ឬក្បួន។"
+  ],
+  "jwt-payload-decoder": [
+    "Claims are unverified. Encrypted tokens (JWE) cannot be read here.",
+    "claims មិនទាន់បានផ្ទៀងផ្ទាត់។ token ដែលបានអ៊ិនគ្រីប (JWE) មិនអាចអានទីនេះបានទេ។"
+  ],
+  "jwt-signature-inspector": [
+    "Reports sizes and encodings only. A correct length does not mean the signature is valid.",
+    "រាយការណ៍តែទំហំ និងការអ៊ិនកូដ។ ប្រវែងត្រឹមត្រូវមិនមានន័យថាហត្ថលេខាត្រឹមត្រូវទេ។"
+  ],
+  "jwt-token-parser": [
+    "Compact tokens only (three parts). Detached payloads and JWE need their own tools.",
+    "តែ token ទម្រង់ចង្អៀត (បីផ្នែក)។ payload ដាច់ដោយឡែក និង JWE ត្រូវការឧបករណ៍ផ្សេង។"
+  ],
+  "jwt-token-viewer": [
+    "Read-only text; it never checks the token.",
+    "អត្ថបទសម្រាប់អានតែប៉ុណ្ណោះ។ វាមិនពិនិត្យ token ទេ។"
+  ],
+  "jwt-token-editor": [
+    "Editing a token never makes it trusted. Re-signing is done with the key you paste; keep it a throwaway test key.",
+    "ការកែ token មិនធ្វើឱ្យវាគួរទុកចិត្តទេ។ ការចុះហត្ថលេខាឡើងវិញប្រើកូនសោដែលអ្នកបិទភ្ជាប់៖ ប្រើកូនសោសាកល្បង។"
+  ],
+  "jwt-token-formatter": [
+    "Formatting is cosmetic. Never treat a re-encoded token as the original.",
+    "ការរៀបចំទម្រង់គ្រាន់តែជារូបរាង។ កុំចាត់ទុក token ដែលអ៊ិនកូដឡើងវិញជាដើម។"
+  ],
+  "jwt-token-comparison": [
+    "Compares top-level members by value. It does not say which token is valid.",
+    "ប្រៀបធៀបសមាជិកកម្រិតកំពូលតាមតម្លៃ។ វាមិនប្រាប់ថា token ណាត្រឹមត្រូវទេ។"
+  ],
+  "jwt-token-size-calculator": [
+    "The limits listed are common defaults; your servers and proxies may differ.",
+    "ដែនកំណត់ដែលបានរាយគឺជាលំនាំដើមទូទៅ។ ម៉ាស៊ីនមេរបស់អ្នកអាចខុសគ្នា។"
+  ],
+  "jwt-base64url-encoder-decoder": [
+    "Handles up to 1,000,000 characters. Base64URL is an encoding, not encryption: it hides nothing.",
+    "គ្រប់គ្រងរហូតដល់ 1,000,000 តួអក្សរ។ Base64URL គឺជាការអ៊ិនកូដ មិនមែនការអ៊ិនគ្រីបទេ៖ វាមិនលាក់អ្វីទេ។"
+  ],
+  "jwt-validator": [
+    "Checks what you configure. It cannot know your revocation list, session state or tenant rules.",
+    "ពិនិត្យតាមអ្វីដែលអ្នកកំណត់។ វាមិនដឹងបញ្ជីដកហូត ស្ថានភាពសម័យ ឬច្បាប់ tenant របស់អ្នកទេ។"
+  ],
+  "jwt-signature-validator": [
+    "A valid signature proves who signed, not that the claims are acceptable. ES, PS and EdDSA are checked with WebCrypto or noble.",
+    "ហត្ថលេខាត្រឹមត្រូវបញ្ជាក់អ្នកចុះហត្ថលេខា មិនមែន claims អាចទទួលយកបានទេ។ ES, PS និង EdDSA ត្រូវបានពិនិត្យដោយ WebCrypto ឬ noble។"
+  ],
+  "jwt-header-validator": [
+    "Structure and hazards only. It does not verify the signature.",
+    "តែរចនាសម្ព័ន្ធ និងហានិភ័យប៉ុណ្ណោះ។ វាមិនផ្ទៀងផ្ទាត់ហត្ថលេខាទេ។"
+  ],
+  "jwt-payload-validator": [
+    "Checks types, not meaning. Application-specific claims are not interpreted.",
+    "ពិនិត្យប្រភេទ មិនមែនអត្ថន័យទេ។ claims ជាក់លាក់នៃកម្មវិធីមិនត្រូវបានបកស្រាយទេ។"
+  ],
+  "jwt-claims-validator": [
+    "Without a key the claims are read from an unverified token. Compare issuer and audience as exact strings.",
+    "បើគ្មានកូនសោ claims ត្រូវបានអានពី token ដែលមិនទាន់ផ្ទៀងផ្ទាត់។ ប្រៀបធៀប issuer និង audience ជាអក្សរពិតប្រាកដ។"
+  ],
+  "jwt-algorithm-validator": [
+    "Static check of header and key type; the signature is not verified.",
+    "ការពិនិត្យឋិតិវន្តនៃ header និងប្រភេទកូនសោ។ ហត្ថលេខាមិនត្រូវបានផ្ទៀងផ្ទាត់ទេ។"
+  ],
+  "jwt-expiration-validator": [
+    "Time comes from your device clock unless you set 'now'.",
+    "ពេលវេលាមកពីនាឡិកាឧបករណ៍របស់អ្នក លុះត្រាតែអ្នកកំណត់ 'now'។"
+  ],
+  "jwt-issuer-validator": [
+    "Trailing slashes and case matter: https://a/ and https://a differ. No discovery document is fetched.",
+    "សញ្ញា / នៅចុង និងអក្សរធំតូចសំខាន់៖ https://a/ និង https://a ខុសគ្នា។ គ្មានឯកសារ discovery ត្រូវបានទាញយកទេ។"
+  ],
+  "jwt-audience-validator": [
+    "Matches exact strings; it does not resolve URLs or wildcards.",
+    "ត្រូវគ្នាអក្សរពិតប្រាកដ។ វាមិនដោះស្រាយ URL ឬ wildcard ទេ។"
+  ],
+  "jwt-subject-validator": [
+    "sub is only unique within its issuer; combine it with iss.",
+    "sub មានតែមួយគត់ក្នុង issuer របស់វា៖ ផ្សំវាជាមួយ iss។"
+  ],
+  "jwt-not-before-validator": [
+    "Tokens without nbf pass unless you tick 'Require nbf'.",
+    "token គ្មាន nbf ឆ្លង លុះត្រាតែអ្នកធីក 'តម្រូវ nbf'។"
+  ],
+  "jwt-issued-at-validator": [
+    "iat is set by the issuer and is only as honest as the signature makes it.",
+    "iat ត្រូវបានកំណត់ដោយអ្នកចេញ ហើយគួរទុកចិត្តបានតែតាមហត្ថលេខា។"
+  ],
+  "jwt-clock-skew-validator": [
+    "Skew is a workaround for unsynchronised clocks. It cannot say whose clock is wrong.",
+    "Skew គឺជាដំណោះស្រាយបណ្តោះអាសន្នសម្រាប់នាឡិកាមិនស៊ីសង្វាក់។ វាមិនអាចប្រាប់ថានាឡិកាអ្នកណាខុសទេ។"
+  ],
+  "jwt-token-structure-validator": [
+    "Checks shape only. A well-formed token can still be forged.",
+    "ពិនិត្យតែរូបរាង។ token ដែលមានរូបរាងត្រឹមត្រូវនៅតែអាចក្លែងបាន។"
+  ],
+  "jwt-token-verification-tester": [
+    "Cannot recover a missing key. It reports reasons from what it can check locally; tampering and a different key look identical to a signature check.",
+    "មិនអាចរកកូនសោដែលបាត់វិញទេ។ វារាយការណ៍មូលហេតុពីអ្វីដែលអាចពិនិត្យក្នុងម៉ាស៊ីន៖ ការកែប្រែ និងកូនសោផ្សេងមើលទៅដូចគ្នាចំពោះការពិនិត្យហត្ថលេខា។"
+  ],
+  "jwt-hs256-generator-validator": [
+    "Validation never reads the algorithm from the token: only HS256 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ HS256 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-hs384-generator-validator": [
+    "Validation never reads the algorithm from the token: only HS384 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ HS384 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-hs512-generator-validator": [
+    "Validation never reads the algorithm from the token: only HS512 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ HS512 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-rs256-generator-validator": [
+    "Validation never reads the algorithm from the token: only RS256 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ RS256 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-rs384-generator-validator": [
+    "Validation never reads the algorithm from the token: only RS384 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ RS384 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-rs512-generator-validator": [
+    "Validation never reads the algorithm from the token: only RS512 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ RS512 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-ps256-generator-validator": [
+    "Validation never reads the algorithm from the token: only PS256 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ PS256 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-ps384-generator-validator": [
+    "Validation never reads the algorithm from the token: only PS384 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ PS384 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-ps512-generator-validator": [
+    "Validation never reads the algorithm from the token: only PS512 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ PS512 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-es256-generator-validator": [
+    "Validation never reads the algorithm from the token: only ES256 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ ES256 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-es384-generator-validator": [
+    "Validation never reads the algorithm from the token: only ES384 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ ES384 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-es512-generator-validator": [
+    "Validation never reads the algorithm from the token: only ES512 is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ ES512 ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-es256k-generator-validator": [
+    "Validation never reads the algorithm from the token: only ES256K is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ ES256K ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-eddsa-generator-validator": [
+    "Validation never reads the algorithm from the token: only EdDSA is accepted. Keys and tokens are processed in your browser and are not stored.",
+    "ការផ្ទៀងផ្ទាត់មិនអានក្បួនដោះស្រាយពី token ទេ៖ ទទួលយកតែ EdDSA ប៉ុណ្ណោះ។ កូនសោ និង token ដំណើរការក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុកទេ។"
+  ],
+  "jwt-signing-algorithm-comparison": [
+    "Speed classes are qualitative and the data is static reference knowledge; measure with the benchmark tool for your browser.",
+    "ថ្នាក់ល្បឿនជាគុណភាព ហើយទិន្នន័យជាចំណេះដឹងយោងថេរ សូមវាស់ជាមួយឧបករណ៍ benchmark សម្រាប់កម្មវិធីរុករករបស់អ្នក។"
+  ],
+  "jwt-algorithm-compatibility-checker": [
+    "Library notes reflect documented support and are not tested here. Only the first key is compared with the token.",
+    "កំណត់ចំណាំបណ្ណាល័យឆ្លុះបញ្ចាំងការគាំទ្រក្នុងឯកសារ ហើយមិនត្រូវបានសាកល្បងនៅទីនេះ។ ប្រៀបធៀបតែកូនសោទីមួយជាមួយ token។"
+  ],
+  "jwt-claims-generator": [
+    "Claims only; use a JWT generator to sign. The browser cannot know your real issuer or audience values.",
+    "claims ប៉ុណ្ណោះ; ប្រើឧបករណ៍បង្កើត JWT ដើម្បីចុះហត្ថលេខា។ កម្មវិធីរុករកមិនអាចដឹងតម្លៃ issuer ឬ audience ពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-claims-editor": [
+    "Edits claims only; it does not re-sign the token.",
+    "កែ claims ប៉ុណ្ណោះ; មិនចុះហត្ថលេខាលើ token ឡើងវិញទេ។"
+  ],
+  "jwt-custom-claims-generator": [
+    "A fixed list of public (IANA-registered) names is kept as-is; the full registry is not bundled.",
+    "បញ្ជីឈ្មោះសាធារណៈ (IANA) ជាក់លាក់ត្រូវបានរក្សាដដែល; កម្មវិធីមិនបញ្ចូលបញ្ជីពេញលេញទេ។"
+  ],
+  "jwt-registered-claims-inspector": [
+    "Reads claims only: no signature check, no semantic check of iss/aud values.",
+    "អាន claims ប៉ុណ្ណោះ៖ មិនពិនិត្យហត្ថលេខា ឬតម្លៃ iss/aud ទេ។"
+  ],
+  "jwt-claims-comparison": [
+    "Compares decoded claims; it says nothing about which signature is valid.",
+    "ប្រៀបធៀប claims ដែលបានឌិកូដ; មិនប្រាប់ថាហត្ថលេខាណាត្រឹមត្រូវទេ។"
+  ],
+  "jwt-claims-extractor": [
+    "Supports dotted and [n] paths only, not wildcards or filters.",
+    "គាំទ្រតែផ្លូវជាចុច និង [n]៖ មិនគាំទ្រ wildcard ឬ filter ទេ។"
+  ],
+  "jwt-expiration-calculator": [
+    "Times are UTC and use your device clock unless you set now.",
+    "ពេលវេលាជា UTC ហើយប្រើនាឡិកាឧបករណ៍របស់អ្នក លុះត្រាតែអ្នកកំណត់ now។"
+  ],
+  "jwt-remaining-lifetime-calculator": [
+    "The token is only decoded: an expired state here is a reading of exp, not a verification.",
+    "token ត្រូវបានឌិកូដប៉ុណ្ណោះ៖ ស្ថានភាពផុតកំណត់នៅទីនេះជាការអាន exp មិនមែនការផ្ទៀងផ្ទាត់ទេ។"
+  ],
+  "jwt-issued-at-calculator": [
+    "Reads iat only; it cannot tell whether the issuer's clock or yours is wrong.",
+    "អាន iat ប៉ុណ្ណោះ; មិនអាចប្រាប់ថានាឡិកាអ្នកចេញ ឬនាឡិកាអ្នកខុសទេ។"
+  ],
+  "jwt-not-before-calculator": [
+    "Reads or computes nbf only; it does not decide whether skew is acceptable for your service.",
+    "អាន ឬគណនា nbf ប៉ុណ្ណោះ; មិនសម្រេចថា skew អាចទទួលយកបានសម្រាប់សេវារបស់អ្នកទេ។"
+  ],
+  "jwt-timestamp-converter": [
+    "Dates before year 1 or after 9999 are shown without a UTC string. Auto detection is a digit-count heuristic.",
+    "កាលបរិច្ឆេទមុនឆ្នាំ 1 ឬក្រោយ 9999 មិនបង្ហាញខ្សែ UTC។ ការរកឃើញស្វ័យប្រវត្តិជាការប៉ាន់ស្មានតាមចំនួនខ្ទង់។"
+  ],
+  "jwt-token-lifetime-calculator": [
+    "Guideline limits are common practice, not a standard: your threat model decides.",
+    "ដែនកំណត់គោលការណ៍ជាការអនុវត្តទូទៅ មិនមែនស្តង់ដារទេ៖ គំរូហានិភ័យរបស់អ្នកជាអ្នកសម្រេច។"
+  ],
+  "jwt-token-id-generator": [
+    "Uses crypto.getRandomValues. UUIDv7 embeds a millisecond timestamp, which reveals the creation time.",
+    "ប្រើ crypto.getRandomValues។ UUIDv7 បង្កប់ timestamp មិល្លីវិនាទី ដែលបង្ហាញពេលបង្កើត។"
+  ],
+  "jwt-access-token-generator": [
+    "Signing happens in your browser. Without a key it uses the public demo key: that token is for tests only.",
+    "ការចុះហត្ថលេខាធ្វើក្នុងកម្មវិធីរុករកអ្នក។ បើគ្មានកូនសោ វាប្រើកូនសោសាកល្បងសាធារណៈ៖ token នោះសម្រាប់ការសាកល្បងប៉ុណ្ណោះ។"
+  ],
+  "jwt-refresh-token-generator": [
+    "Signing happens in your browser. Without a key it uses the public demo key: that token is for tests only.",
+    "ការចុះហត្ថលេខាធ្វើក្នុងកម្មវិធីរុករកអ្នក។ បើគ្មានកូនសោ វាប្រើកូនសោសាកល្បងសាធារណៈ៖ token នោះសម្រាប់ការសាកល្បងប៉ុណ្ណោះ។"
+  ],
+  "jwt-id-token-generator": [
+    "A real ID token must be issued by your provider after authentication; this builds test tokens only. The demo key is public.",
+    "ID token ពិតត្រូវចេញដោយអ្នកផ្តល់សេវារបស់អ្នកក្រោយការផ្ទៀងផ្ទាត់៖ ឧបករណ៍នេះបង្កើតតែ token សាកល្បង។ កូនសោសាកល្បងជាសាធារណៈ។"
+  ],
+  "jwt-token-pair-generator": [
+    "Signing happens in your browser. Without a key it uses the public demo key: that token is for tests only.",
+    "ការចុះហត្ថលេខាធ្វើក្នុងកម្មវិធីរុករកអ្នក។ បើគ្មានកូនសោ វាប្រើកូនសោសាកល្បងសាធារណៈ៖ token នោះសម្រាប់ការសាកល្បងប៉ុណ្ណោះ។"
+  ],
+  "jwt-token-refresh-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-token-revocation-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-token-rotation-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-session-lifecycle-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jws-generator": [
+    "Everything runs in your browser; keys and payloads are never stored or sent.",
+    "អ្វីៗដំណើរការក្នុងកម្មវិធីរុករក កូនសោ និង payload មិនត្រូវបានរក្សាទុក ឬផ្ញើទេ។"
+  ],
+  "jws-decoder": [
+    "Decode only: nothing is verified. Detached payloads need the payload option.",
+    "ដកស្រង់ប៉ុណ្ណោះ គ្មានអ្វីត្រូវបានផ្ទៀងផ្ទាត់ទេ។ payload ដាច់ដោយឡែកត្រូវការជម្រើស payload។"
+  ],
+  "jws-validator": [
+    "Verifies signatures only; it does not validate JWT claims such as exp or aud (use the JWT validators for that).",
+    "ផ្ទៀងផ្ទាត់តែហត្ថលេខា មិនពិនិត្យ claims របស់ JWT ដូចជា exp ឬ aud ទេ (ប្រើឧបករណ៍ផ្ទៀងផ្ទាត់ JWT សម្រាប់នោះ)។"
+  ],
+  "jws-signature-generator": [
+    "Everything runs in your browser; keys and payloads are never stored or sent.",
+    "អ្វីៗដំណើរការក្នុងកម្មវិធីរុករក កូនសោ និង payload មិនត្រូវបានរក្សាទុក ឬផ្ញើទេ។"
+  ],
+  "jws-signature-validator": [
+    "Checks one signature; the advanced sample intentionally uses the wrong algorithm to show the rejection.",
+    "ពិនិត្យហត្ថលេខាមួយ គំរូកម្រិតខ្ពស់ប្រើក្បួនដោះស្រាយខុសដោយចេតនាដើម្បីបង្ហាញការបដិសេធ។"
+  ],
+  "jws-header-inspector": [
+    "Decode only: nothing is verified.",
+    "ដកស្រង់ប៉ុណ្ណោះ គ្មានអ្វីត្រូវបានផ្ទៀងផ្ទាត់ទេ។"
+  ],
+  "jws-payload-inspector": [
+    "Decode only; large payloads are cut in the preview (the byte count is exact).",
+    "ដកស្រង់ប៉ុណ្ណោះ payload ធំត្រូវកាត់ក្នុងការមើលជាមុន (ចំនួនបៃត្រឹមត្រូវ)។"
+  ],
+  "jws-compact-serialization-converter": [
+    "Compact form cannot hold an unprotected header or several signatures: those inputs are refused, never silently dropped. Not verified.",
+    "ទម្រង់ចង្អៀតមិនអាចផ្ទុក unprotected header ឬច្រើនហត្ថលេខាទេ៖ បដិសេធ មិនលុបដោយស្ងាត់ៗ។ មិនបានផ្ទៀងផ្ទាត់។"
+  ],
+  "jws-json-serialization-converter": [
+    "A multi-signature JWS cannot become flattened. Converting does not verify anything.",
+    "JWS ច្រើនហត្ថលេខាមិនអាចក្លាយជា flattened ទេ។ ការបម្លែងមិនផ្ទៀងផ្ទាត់អ្វីទេ។"
+  ],
+  "jws-detached-payload-generator": [
+    "RFC 7797 receivers must support b64 false; the unencoded payload must be UTF-8 text and compact form needs it detached.",
+    "អ្នកទទួល RFC 7797 ត្រូវគាំទ្រ b64 false payload មិនអ៊ិនកូដត្រូវជាអត្ថបទ UTF-8 ហើយទម្រង់ចង្អៀតត្រូវការវាដាច់ដោយឡែក។"
+  ],
+  "jws-detached-payload-validator": [
+    "The payload must match byte for byte, including line endings.",
+    "payload ត្រូវតែត្រូវគ្នាបៃទៅបៃ រួមទាំងចុងបន្ទាត់។"
+  ],
+  "jws-multiple-signature-generator": [
+    "Randomized algorithms (PS*, ES*) give a different JWS on every run; use RS256, HS or EdDSA for reproducible output. Max 20 signers.",
+    "ក្បួនដោះស្រាយចៃដន្យ (PS*, ES*) ផ្តល់ JWS ខុសគ្នាគ្រប់ដង។ អតិបរមា 20 អ្នកចុះហត្ថលេខា។"
+  ],
+  "jws-multiple-signature-validator": [
+    "Keys come only from what you paste: no JWKS URL is ever fetched. Signature validity only, no claim checks.",
+    "កូនសោមកពីអ្វីដែលអ្នកបិទភ្ជាប់ប៉ុណ្ណោះ គ្មាន URL JWKS ត្រូវបានទាញយកទេ។ ពិនិត្យតែសុពលភាពហត្ថលេខា។"
+  ],
+  "jwe-encryption-decryption": [
+    "RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-generator": [
+    "When no key is given the generated key is shown once and never stored. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "ពេលមិនផ្តល់កូនសោ កូនសោដែលបានបង្កើតត្រូវបានបង្ហាញម្តង ហើយមិនត្រូវបានរក្សាទុកទេ។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-structure-inspector": [
+    "Decode only: a JWE cannot be read or checked for authenticity without the recipient key.",
+    "ឌិកូដតែប៉ុណ្ណោះ៖ មិនអាចអាន ឬពិនិត្យភាពពិតបានដោយគ្មានកូនសោអ្នកទទួលទេ។"
+  ],
+  "jwe-header-decoder": [
+    "Decode only: it never claims the message is authentic, and an unprotected header can be changed by anyone.",
+    "ឌិកូដតែប៉ុណ្ណោះ៖ មិនអះអាងថាសារពិតទេ ហើយ header ដែលមិនការពារអាចត្រូវបានកែដោយនរណាក៏បាន។"
+  ],
+  "jwe-algorithm-inspector": [
+    "Reference information from RFC 7518; it does not test a key or a message.",
+    "ព័ត៌មានយោងពី RFC 7518៖ មិនសាកល្បងកូនសោ ឬសារទេ។"
+  ],
+  "jwe-compact-serialization-converter": [
+    "Compact cannot carry aad, several recipients or unprotected headers: the tool refuses instead of dropping them.",
+    "Compact មិនអាចផ្ទុក aad អ្នកទទួលច្រើន ឬ header មិនការពារទេ៖ ឧបករណ៍បដិសេធជំនួសឱ្យការលុប។"
+  ],
+  "jwe-json-serialization-converter": [
+    "Converting does not add recipients: to encrypt to several recipients use an encryption tool with a general serialization per key.",
+    "ការបម្លែងមិនបន្ថែមអ្នកទទួលទេ។"
+  ],
+  "jwe-rsa-oaep-encryption-decryption": [
+    "RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-rsa-oaep-256-encryption-decryption": [
+    "RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-aes-key-wrap-encryption-decryption": [
+    "AES Key Wrap: the shared key must be exactly the size of the chosen algorithm and must stay secret on both sides. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "AES Key Wrap៖ កូនសោចែករំលែកត្រូវមានទំហំត្រូវតាមក្បួនដោះស្រាយ ហើយត្រូវរក្សាសម្ងាត់ទាំងសងខាង។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-aes-gcm-encryption-decryption": [
+    "With dir the same key encrypts every message: AES-GCM random 96-bit nonces are safe only up to about 2^32 messages per key. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "ជាមួយ dir កូនសោតែមួយអ៊ិនគ្រីបគ្រប់សារ៖ nonce 96 ប៊ីតចៃដន្យមានសុវត្ថិភាពត្រឹមប្រហែល 2^32 សារក្នុងមួយកូនសោ។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-aes-gcm-key-wrap-encryption-decryption": [
+    "AES-GCM Key Wrap: the shared key must be exactly the size of the chosen algorithm and must stay secret on both sides. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "AES-GCM Key Wrap៖ កូនសោចែករំលែកត្រូវមានទំហំត្រូវតាមក្បួនដោះស្រាយ ហើយត្រូវរក្សាសម្ងាត់ទាំងសងខាង។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-ecdh-es-encryption-decryption": [
+    "Only NIST P-256/384/521 and X25519/X448 recipient keys; the ephemeral key is generated by the library (no fixed epk), so output differs every run. secp256k1 is not valid for JWE ECDH-ES. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "តែកូនសោអ្នកទទួល NIST P-256/384/521 និង X25519/X448 ប៉ុណ្ណោះ។ កូនសោបណ្តោះអាសន្នត្រូវបានបង្កើតដោយបណ្ណាល័យ ដូច្នេះលទ្ធផលខុសគ្នារាល់ពេល។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-pbes2-encryption-decryption": [
+    "Decryption refuses p2c above 1000000 (denial-of-service guard) and the strength is only as good as the password. Samples use 10000 iterations for speed; use 600000 or more. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "ការឌិគ្រីបបដិសេធ p2c លើស 1000000 ហើយកម្លាំងអាស្រ័យលើពាក្យសម្ងាត់។ គំរូប្រើ 10000 iterations ដើម្បីលឿន សូមប្រើ 600000 ឡើងទៅ។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-direct-encryption-decryption": [
+    "dir needs a key of exactly 128, 192, 256, 384 or 512 bits to match enc and the same key is reused for every message. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "dir ត្រូវការកូនសោទំហំពិតប្រាកដតាម enc ហើយកូនសោតែមួយប្រើគ្រប់សារ។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-nested-jwt-generator": [
+    "Sign-then-encrypt only (the recommended order); the inner token is signed with a fresh signature each run for randomized algorithms. RSA1_5 is deliberately not offered (Bleichenbacher padding-oracle attacks). Compressed content (zip) is not produced and compressed input is refused to avoid decompression bombs. Runs entirely in the browser with the jose library.",
+    "ចុះហត្ថលេខាមុនអ៊ិនគ្រីបក្រោយតែប៉ុណ្ណោះ។ RSA1_5 មិនត្រូវបានផ្តល់ជូនដោយចេតនា (ការវាយប្រហារ Bleichenbacher)។ មិនបង្កើត និងមិនទទួលមាតិកាបង្ហាប់ (zip) ដើម្បីជៀសវាង decompression bomb។ ដំណើរការក្នុងកម្មវិធីរុករកទាំងស្រុងជាមួយ jose។"
+  ],
+  "jwe-nested-jwt-decoder": [
+    "Decrypting proves integrity of the envelope only; the inner signature is verified only when a verification key is supplied. Compressed JWE content is refused.",
+    "ការឌិគ្រីបបញ្ជាក់តែភាពមិនប្រែប្រួលនៃស្រោមប៉ុណ្ណោះ។ ហត្ថលេខាខាងក្នុងត្រូវបានផ្ទៀងផ្ទាត់តែពេលមានកូនសោផ្ទៀងផ្ទាត់។"
+  ],
+  "jwk-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "rsa-jwk-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "ec-jwk-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "okp-jwk-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "symmetric-jwk-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "jwk-viewer": [
+    "Viewing is not validation: use the JWK validator for the full rule check. Private members are redacted in the output.",
+    "ការមើលមិនមែនជាការផ្ទៀងផ្ទាត់ទេ៖ ប្រើឧបករណ៍ផ្ទៀងផ្ទាត់ JWK សម្រាប់ការពិនិត្យច្បាប់ពេញលេញ។ សមាជិកឯកជនត្រូវបានបិទបាំងក្នុងលទ្ធផល។"
+  ],
+  "jwk-editor": [
+    "Only metadata can be edited; to change key material generate a new key. If you keep private members they appear in the output.",
+    "កែបានតែ metadata ប៉ុណ្ណោះ៖ ដើម្បីប្តូរសម្ភារកូនសោ សូមបង្កើតកូនសោថ្មី។ បើអ្នករក្សាសមាជិកឯកជន វានឹងបង្ហាញក្នុងលទ្ធផល។"
+  ],
+  "jwk-validator": [
+    "Structural and consistency checks only: it cannot know whether a key is the one your issuer really uses, and it does not validate certificate chains.",
+    "ពិនិត្យតែរចនាសម្ព័ន្ធ និងភាពស៊ីសង្វាក់៖ មិនអាចដឹងថាកូនសោនេះជាកូនសោដែល issuer ប្រើពិតប្រាកដទេ ហើយមិនផ្ទៀងផ្ទាត់ខ្សែសង្វាក់វិញ្ញាបនបត្រទេ។"
+  ],
+  "jwks-generator": [
+    "Keys come from the browser CSPRNG (WebCrypto, or noble for secp256k1/Ed25519/Ed448). RSA is limited to 2048, 3072 and 4096 bits. Private keys are generated or read only in your browser and are never stored or sent anywhere.",
+    "កូនសោមកពី CSPRNG របស់កម្មវិធីរុករក។ RSA កំណត់ត្រឹម 2048 3072 និង 4096 ប៊ីត។ កូនសោឯកជនត្រូវបានបង្កើត ឬអានតែក្នុងកម្មវិធីរុករក ហើយមិនត្រូវបានរក្សាទុក ឬផ្ញើទៅកន្លែងណាទេ។"
+  ],
+  "jwks-viewer": [
+    "It reads a pasted set only: it never downloads a jwks_uri. Private members are redacted.",
+    "វាអានតែសំណុំដែលបានបិទភ្ជាប់ប៉ុណ្ណោះ៖ មិនទាញយក jwks_uri ទេ។ សមាជិកឯកជនត្រូវបានបិទបាំង។"
+  ],
+  "jwks-validator": [
+    "Checks the set you paste; it cannot tell whether the set is the one your issuer serves. It validates structure, not trust.",
+    "ពិនិត្យសំណុំដែលអ្នកបិទភ្ជាប់៖ មិនអាចដឹងថាវាជាសំណុំដែល issuer ផ្តល់ទេ។ វាផ្ទៀងផ្ទាត់រចនាសម្ព័ន្ធ មិនមែនទំនុកចិត្តទេ។"
+  ],
+  "jwks-key-finder": [
+    "Selecting a key is not verifying a token: pass the key to a verification tool.",
+    "ការជ្រើសកូនសោមិនមែនជាការផ្ទៀងផ្ទាត់ token ទេ៖ ផ្តល់កូនសោទៅឧបករណ៍ផ្ទៀងផ្ទាត់។"
+  ],
+  "jwks-key-rotation-simulator": [
+    "A pure in-memory simulation with fake key ids: it creates no keys, cannot know your real cache behaviour and assumes every verifier honours the TTL.",
+    "ការក្លែងធ្វើក្នុងអង្គចងចាំសុទ្ធ ជាមួយ kid ក្លែងក្លាយ៖ មិនបង្កើតកូនសោ មិនអាចដឹងឥរិយាបថ cache ពិតរបស់អ្នក ហើយសន្មតថាអ្នកផ្ទៀងផ្ទាត់ទាំងអស់គោរព TTL។"
+  ],
+  "jwk-thumbprint-generator": [
+    "Thumbprints identify key material only; two different encodings of the same key give the same value, and the value says nothing about trust.",
+    "Thumbprint កំណត់អត្តសញ្ញាណតែសម្ភារកូនសោប៉ុណ្ណោះ ហើយតម្លៃនេះមិនប្រាប់អ្វីអំពីទំនុកចិត្តទេ។"
+  ],
+  "jwk-key-id-generator": [
+    "Random and UUID kids differ on every run; store them with the key.",
+    "kid ចៃដន្យ និង UUID ខុសគ្នារាល់ពេល ត្រូវរក្សាទុកជាមួយកូនសោ។"
+  ],
+  "jwk-to-pem-converter": [
+    "Symmetric (oct) keys have no PEM form. Private PEM is always PKCS#8 and unencrypted: protect it.",
+    "កូនសោស៊ីមេទ្រី (oct) គ្មានទម្រង់ PEM។ PEM ឯកជនគឺ PKCS#8 គ្មានការអ៊ិនគ្រីបជានិច្ច៖ សូមការពារវា។"
+  ],
+  "pem-to-jwk-converter": [
+    "Only uncompressed EC points and the curves JOSE defines are supported; encrypted PKCS#8 is refused because the browser would need your passphrase.",
+    "គាំទ្រតែចំណុច EC មិនបង្ហាប់ និងខ្សែកោងដែល JOSE កំណត់។ PKCS#8 អ៊ិនគ្រីបត្រូវបានបដិសេធ។"
+  ],
+  "jwk-to-der-converter": [
+    "Symmetric keys have no DER key structure. Private DER is unencrypted PKCS#8.",
+    "កូនសោស៊ីមេទ្រីគ្មានរចនាសម្ព័ន្ធ DER។ DER ឯកជនគឺ PKCS#8 គ្មានការអ៊ិនគ្រីប។"
+  ],
+  "der-to-jwk-converter": [
+    "Only the key types JOSE defines are read; the strict DER reader refuses indefinite lengths and trailing bytes.",
+    "អានតែប្រភេទកូនសោដែល JOSE កំណត់។ កម្មវិធីអាន DER តឹងរ៉ឹងបដិសេធប្រវែងមិនកំណត់ និងបៃលើស។"
+  ],
+  "jwk-to-x509-converter": [
+    "The certificate is self-signed, v3 without extensions (no basicConstraints or key usage) and supports RSA, EC P-256/384/521 and Ed25519 only. A certificate trusted by others must be issued by a certificate authority: this tool cannot do that. ECDSA signatures are random, so EC output differs per run.",
+    "វិញ្ញាបនបត្រចុះហត្ថលេខាដោយខ្លួនឯង v3 គ្មាន extensions ហើយគាំទ្រតែ RSA EC P-256/384/521 និង Ed25519។ វិញ្ញាបនបត្រដែលអ្នកដទៃទុកចិត្តត្រូវចេញដោយអាជ្ញាធរវិញ្ញាបនបត្រ ដែលឧបករណ៍នេះមិនអាចធ្វើបាន។ ហត្ថលេខា ECDSA ចៃដន្យ ដូច្នេះលទ្ធផល EC ខុសគ្នារាល់ពេល។"
+  ],
+  "x509-to-jwk-converter": [
+    "The certificate is only read: its signature, dates, chain and revocation are not validated, so a key from a certificate is not thereby trusted.",
+    "វិញ្ញាបនបត្រត្រូវបានអានតែប៉ុណ្ណោះ៖ ហត្ថលេខា កាលបរិច្ឆេទ ខ្សែសង្វាក់ និងការដកហូតមិនត្រូវបានផ្ទៀងផ្ទាត់ទេ ដូច្នេះកូនសោពីវិញ្ញាបនបត្រមិនមែនត្រូវបានទុកចិត្តដោយសារនោះទេ។"
+  ],
+  "jwk-public-key-extractor": [
+    "Symmetric keys have no public half. Always run the JWK validator with Must be public before publishing.",
+    "កូនសោស៊ីមេទ្រីគ្មានផ្នែកសាធារណៈ។ សូមដំណើរការឧបករណ៍ផ្ទៀងផ្ទាត់ JWK ជាមួយ 'ត្រូវតែសាធារណៈ' មុនបោះពុម្ពជានិច្ច។"
+  ],
+  "jwk-key-comparison": [
+    "Comparison uses public key material only (and k for symmetric keys); it does not compare certificates or metadata for meaning.",
+    "ការប្រៀបធៀបប្រើតែសម្ភារកូនសោសាធារណៈ (និង k សម្រាប់កូនសោស៊ីមេទ្រី)។"
+  ],
+  "jwt-secret-generator": [
+    "A shared secret lets anyone who holds it forge tokens: prefer asymmetric keys when verifiers are separate services.",
+    "សម្ងាត់ចែករំលែកអនុញ្ញាតឱ្យអ្នកកាន់វាក្លែងបន្លំ token: ពេញចិត្តកូនសោអសមមាត្រ ពេលអ្នកផ្ទៀងផ្ទាត់ជាសេវាដាច់ដោយឡែក។"
+  ],
+  "hmac-secret-generator": [
+    "Uses the Encryption & Hashing engine. Each run draws fresh random material.",
+    "ប្រើម៉ាស៊ីនរបស់ឧបករណ៍អ៊ិនគ្រីប និងហាស។ រាល់ពេលដំណើរការ វាបង្កើតកូនសោចៃដន្យថ្មី។"
+  ],
+  "rsa-key-pair-generator": [
+    "Uses the Encryption & Hashing engine. Each run draws fresh random material.",
+    "ប្រើម៉ាស៊ីនរបស់ឧបករណ៍អ៊ិនគ្រីប និងហាស។ រាល់ពេលដំណើរការ វាបង្កើតកូនសោចៃដន្យថ្មី។"
+  ],
+  "ecc-key-pair-generator": [
+    "Uses the Encryption & Hashing engine. Each run draws fresh random material.",
+    "ប្រើម៉ាស៊ីនរបស់ឧបករណ៍អ៊ិនគ្រីប និងហាស។ រាល់ពេលដំណើរការ វាបង្កើតកូនសោចៃដន្យថ្មី។"
+  ],
+  "ed25519-key-pair-generator": [
+    "Uses the Encryption & Hashing engine. Each run draws fresh random material.",
+    "ប្រើម៉ាស៊ីនរបស់ឧបករណ៍អ៊ិនគ្រីប និងហាស។ រាល់ពេលដំណើរការ វាបង្កើតកូនសោចៃដន្យថ្មី។"
+  ],
+  "ed448-key-pair-generator": [
+    "Uses the Encryption & Hashing engine. Each run draws fresh random material.",
+    "ប្រើម៉ាស៊ីនរបស់ឧបករណ៍អ៊ិនគ្រីប និងហាស។ រាល់ពេលដំណើរការ វាបង្កើតកូនសោចៃដន្យថ្មី។"
+  ],
+  "jwt-signing-key-generator": [
+    "Generate keys only on a device you trust. Keys made here are never stored or sent, but copy them into a secret manager and delete the page output.",
+    "បង្កើតកូនសោតែលើឧបករណ៍ដែលអ្នកទុកចិត្ត។ កូនសោដែលបង្កើតនៅទីនេះមិនត្រូវបានរក្សាទុក ឬផ្ញើទេ ប៉ុន្តែចម្លងវាទៅកន្លែងគ្រប់គ្រងសម្ងាត់ ហើយលុបលទ្ធផលពីទំព័រ។"
+  ],
+  "jwt-verification-key-generator": [
+    "Works on unencrypted keys only; encrypted PKCS#8 must be decrypted first.",
+    "ដំណើរការលើកូនសោមិនអ៊ិនគ្រីបតែប៉ុណ្ណោះ; PKCS#8 ដែលបានអ៊ិនគ្រីបត្រូវឌិគ្រីបជាមុន។"
+  ],
+  "jwt-public-key-extractor": [
+    "Works on unencrypted keys only; encrypted PKCS#8 must be decrypted first.",
+    "ដំណើរការលើកូនសោមិនអ៊ិនគ្រីបតែប៉ុណ្ណោះ; PKCS#8 ដែលបានអ៊ិនគ្រីបត្រូវឌិគ្រីបជាមុន។"
+  ],
+  "jwt-key-strength-analyzer": [
+    "Judges size and type only; it cannot know whether a key was generated with a good random source.",
+    "វិនិច្ឆ័យតែទំហំ និងប្រភេទ; វាមិនអាចដឹងថាកូនសោត្រូវបានបង្កើតដោយប្រភពចៃដន្យល្អឬអត់ទេ។"
+  ],
+  "jwt-secret-strength-analyzer": [
+    "A statistical estimate: it cannot know if a secret was copied from a leaked list beyond a few well-known values.",
+    "ជាការប៉ាន់ស្មានស្ថិតិ៖ វាមិនអាចដឹងថាសម្ងាត់ត្រូវបានចម្លងពីបញ្ជីលេចធ្លាយលើសពីតម្លៃល្បីៗមួយចំនួនទេ។"
+  ],
+  "oauth-access-token-inspector": [
+    "Decode only. Whether a token is valid, revoked or accepted is known only to the issuer (introspection) or to a verifier holding the key.",
+    "ឌិកូដតែប៉ុណ្ណោះ។ ថា token ត្រឹមត្រូវ ត្រូវបានដកហូត ឬទទួលយក គឺដឹងតែដោយអ្នកចេញ (introspection) ឬអ្នកផ្ទៀងផ្ទាត់ដែលមានកូនសោ។"
+  ],
+  "oauth-refresh-token-inspector": [
+    "Decode only. Whether a token is valid, revoked or accepted is known only to the issuer (introspection) or to a verifier holding the key.",
+    "ឌិកូដតែប៉ុណ្ណោះ។ ថា token ត្រឹមត្រូវ ត្រូវបានដកហូត ឬទទួលយក គឺដឹងតែដោយអ្នកចេញ (introspection) ឬអ្នកផ្ទៀងផ្ទាត់ដែលមានកូនសោ។"
+  ],
+  "oauth-token-response-viewer": [
+    "Headers are not part of a pasted body, so cache headers cannot be checked here.",
+    "header មិនស្ថិតក្នុងតួដែលបិទភ្ជាប់ ដូច្នេះមិនអាចពិនិត្យ header cache នៅទីនេះបានទេ។"
+  ],
+  "oauth-authorization-url-generator": [
+    "It does not know your provider's registered redirect URIs; the server rejects an unregistered one.",
+    "វាមិនស្គាល់ redirect URI ដែលបានចុះឈ្មោះរបស់អ្នកផ្តល់សេវាទេ; ម៉ាស៊ីនមេបដិសេធ URI ដែលមិនបានចុះឈ្មោះ។"
+  ],
+  "oauth-authorization-request-builder": [
+    "It does not know your provider's registered redirect URIs; the server rejects an unregistered one.",
+    "វាមិនស្គាល់ redirect URI ដែលបានចុះឈ្មោះរបស់អ្នកផ្តល់សេវាទេ; ម៉ាស៊ីនមេបដិសេធ URI ដែលមិនបានចុះឈ្មោះ។"
+  ],
+  "oauth-token-request-builder": [
+    "It only writes the request text; it cannot send it (browsers block cross-origin calls to most token endpoints).",
+    "វាសរសេរតែអត្ថបទសំណើ; វាមិនអាចផ្ញើបានទេ (កម្មវិធីរុករកទប់ស្កាត់ការហៅ cross-origin ទៅ token endpoint ភាគច្រើន)។"
+  ],
+  "oauth-state-generator": [
+    "Values come from the browser CSPRNG and differ on every run. Store them in the user session, not in the URL history.",
+    "តម្លៃមកពី CSPRNG របស់កម្មវិធីរុករក និងខុសគ្នារាល់ពេល។ រក្សាទុកក្នុងសម័យអ្នកប្រើ មិនមែនក្នុងប្រវត្តិ URL ទេ។"
+  ],
+  "oauth-nonce-generator": [
+    "Values come from the browser CSPRNG and differ on every run. Store them in the user session, not in the URL history.",
+    "តម្លៃមកពី CSPRNG របស់កម្មវិធីរុករក និងខុសគ្នារាល់ពេល។ រក្សាទុកក្នុងសម័យអ្នកប្រើ មិនមែនក្នុងប្រវត្តិ URL ទេ។"
+  ],
+  "oauth-pkce-code-verifier-generator": [
+    "Random on every run; keep it client-side until the token request.",
+    "ចៃដន្យរាល់ពេល; រក្សាវាក្នុង client រហូតដល់សំណើ token។"
+  ],
+  "oauth-token-introspection-request-generator": [
+    "Writes the request only; the secret is a placeholder and nothing is sent.",
+    "សរសេរតែសំណើ; សម្ងាត់ជាកន្លែងដាក់ ហើយគ្មានអ្វីត្រូវបានផ្ញើទេ។"
+  ],
+  "oauth-token-revocation-request-generator": [
+    "Writes the request only; the secret is a placeholder and nothing is sent.",
+    "សរសេរតែសំណើ; សម្ងាត់ជាកន្លែងដាក់ ហើយគ្មានអ្វីត្រូវបានផ្ញើទេ។"
+  ],
+  "oauth-client-credentials-request-generator": [
+    "Writes the request only; the secret is a placeholder and nothing is sent.",
+    "សរសេរតែសំណើ; សម្ងាត់ជាកន្លែងដាក់ ហើយគ្មានអ្វីត្រូវបានផ្ញើទេ។"
+  ],
+  "oauth-authorization-code-flow-simulator": [
+    "A teaching simulation on an imaginary in-memory server with fake issuer https://issuer.example.test. It shows the protocol rules, not your provider's behaviour.",
+    "ការក្លែងធ្វើសម្រាប់បង្រៀនលើម៉ាស៊ីនមេស្រមើស្រមៃក្នុងអង្គចងចាំ ជាមួយអ្នកចេញក្លែងក្លាយ https://issuer.example.test។ វាបង្ហាញច្បាប់ពិធីការ មិនមែនឥរិយាបថរបស់អ្នកផ្តល់សេវារបស់អ្នកទេ។"
+  ],
+  "oauth-client-credentials-flow-simulator": [
+    "A teaching simulation on an imaginary in-memory server with fake issuer https://issuer.example.test. It shows the protocol rules, not your provider's behaviour.",
+    "ការក្លែងធ្វើសម្រាប់បង្រៀនលើម៉ាស៊ីនមេស្រមើស្រមៃក្នុងអង្គចងចាំ ជាមួយអ្នកចេញក្លែងក្លាយ https://issuer.example.test។ វាបង្ហាញច្បាប់ពិធីការ មិនមែនឥរិយាបថរបស់អ្នកផ្តល់សេវារបស់អ្នកទេ។"
+  ],
+  "oauth-refresh-token-flow-simulator": [
+    "A teaching simulation on an imaginary in-memory server with fake issuer https://issuer.example.test. It shows the protocol rules, not your provider's behaviour.",
+    "ការក្លែងធ្វើសម្រាប់បង្រៀនលើម៉ាស៊ីនមេស្រមើស្រមៃក្នុងអង្គចងចាំ ជាមួយអ្នកចេញក្លែងក្លាយ https://issuer.example.test។ វាបង្ហាញច្បាប់ពិធីការ មិនមែនឥរិយាបថរបស់អ្នកផ្តល់សេវារបស់អ្នកទេ។"
+  ],
+  "oauth-device-authorization-flow-simulator": [
+    "A teaching simulation on an imaginary in-memory server with fake issuer https://issuer.example.test. It shows the protocol rules, not your provider's behaviour.",
+    "ការក្លែងធ្វើសម្រាប់បង្រៀនលើម៉ាស៊ីនមេស្រមើស្រមៃក្នុងអង្គចងចាំ ជាមួយអ្នកចេញក្លែងក្លាយ https://issuer.example.test។ វាបង្ហាញច្បាប់ពិធីការ មិនមែនឥរិយាបថរបស់អ្នកផ្តល់សេវារបស់អ្នកទេ។"
+  ],
+  "openid-connect-id-token-decoder": [
+    "Decode only: use the ID token validator with the provider's JWKS key to verify it.",
+    "ឌិកូដតែប៉ុណ្ណោះ៖ ប្រើកម្មវិធីផ្ទៀងផ្ទាត់ ID token ជាមួយកូនសោ JWKS របស់អ្នកផ្តល់សេវាដើម្បីផ្ទៀងផ្ទាត់។"
+  ],
+  "openid-connect-id-token-validator": [
+    "It cannot fetch the provider's JWKS (nothing is sent): paste the key. The key set must come from the provider's discovery document, never from the token.",
+    "វាមិនអាចទាញយក JWKS របស់អ្នកផ្តល់សេវា (គ្មានអ្វីត្រូវបានផ្ញើ)៖ បិទភ្ជាប់កូនសោ។ សំណុំកូនសោត្រូវមកពីឯកសារ discovery របស់អ្នកផ្តល់សេវា មិនមែនពី token ទេ។"
+  ],
+  "openid-connect-discovery-document-viewer": [
+    "Works on pasted JSON only. Fetching a live document needs the provider's CORS headers and is deliberately not done here.",
+    "ដំណើរការលើ JSON ដែលបិទភ្ជាប់តែប៉ុណ្ណោះ។ ការទាញយកឯកសារផ្ទាល់ត្រូវការ header CORS របស់អ្នកផ្តល់សេវា ហើយមិនត្រូវបានធ្វើនៅទីនេះដោយចេតនាទេ។"
+  ],
+  "openid-connect-discovery-document-validator": [
+    "Static checks of the pasted JSON; it cannot reach the endpoints to see whether they respond.",
+    "ការពិនិត្យឋិតិវន្តលើ JSON ដែលបិទភ្ជាប់; វាមិនអាចទៅដល់ endpoint ដើម្បីមើលថាវាឆ្លើយតបឬអត់ទេ។"
+  ],
+  "openid-connect-logout-url-generator": [
+    "The post-logout URI must be registered with the provider; this tool cannot know that.",
+    "URI post-logout ត្រូវតែបានចុះឈ្មោះនៅអ្នកផ្តល់សេវា; ឧបករណ៍នេះមិនអាចដឹងបានទេ។"
+  ],
+  "openid-connect-authentication-flow-simulator": [
+    "A teaching simulation on an imaginary in-memory server with fake issuer https://issuer.example.test. It shows the protocol rules, not your provider's behaviour.",
+    "ការក្លែងធ្វើសម្រាប់បង្រៀនលើម៉ាស៊ីនមេស្រមើស្រមៃក្នុងអង្គចងចាំ ជាមួយអ្នកចេញក្លែងក្លាយ https://issuer.example.test។ វាបង្ហាញច្បាប់ពិធីការ មិនមែនឥរិយាបថរបស់អ្នកផ្តល់សេវារបស់អ្នកទេ។"
+  ],
+  "jwt-security-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-vulnerability-risk-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-weak-algorithm-detector": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-unsigned-token-detector": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-algorithm-confusion-risk-checker": [
+    "Static configuration check. Verify signatures separately with the configured key and explicit algorithm allow-list.",
+    "ពិនិត្យតែការកំណត់។ ផ្ទៀងផ្ទាត់ហត្ថលេខាដោយប្រើកូនសោ និងបញ្ជីក្បួនដែលបានកំណត់។"
+  ],
+  "jwt-missing-claims-detector": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-sensitive-data-detector": [
+    "Pattern based: it cannot recognise every kind of personal data and may flag harmless numbers.",
+    "ផ្អែកលើលំនាំ៖ វាមិនអាចស្គាល់ទិន្នន័យផ្ទាល់ខ្លួនគ្រប់ប្រភេទទេ ហើយអាចសម្គាល់លេខគ្មានគ្រោះថ្នាក់។"
+  ],
+  "jwt-sensitive-data-masking": [
+    "Masking is pattern based: review the result before sharing. The original token must still be treated as compromised if it was exposed.",
+    "ការបិទបាំងផ្អែកលើលំនាំ៖ ពិនិត្យលទ្ធផលមុនចែករំលែក។ token ដើមត្រូវចាត់ទុកថាត្រូវបានលេចប្រសិនបើវាត្រូវបានបង្ហាញ។"
+  ],
+  "jwt-expiration-risk-checker": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-excessive-lifetime-detector": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-replay-risk-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-header-security-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-payload-security-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-key-configuration-analyzer": [
+    "Strength is judged from size and simple patterns; it cannot prove a key is random.",
+    "កម្លាំងត្រូវបានវិនិច្ឆ័យពីទំហំ និងលំនាំសាមញ្ញ; វាមិនអាចបញ្ជាក់ថាកូនសោចៃដន្យទេ។"
+  ],
+  "jwt-audience-configuration-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-issuer-configuration-analyzer": [
+    "Static analysis only: it reads the token as pasted and cannot know how your server validates it. Report text is English.",
+    "ជាការវិភាគឋិតិវន្តតែប៉ុណ្ណោះ៖ វាអាន token ដូចដែលបានបិទភ្ជាប់ ហើយមិនអាចដឹងពីរបៀបដែលម៉ាស៊ីនមេរបស់អ្នកផ្ទៀងផ្ទាត់ទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-token-storage-security-checker": [
+    "Guidance from general web security practice; it cannot inspect your application.",
+    "ការណែនាំពីការអនុវត្តសុវត្ថិភាពគេហទំព័រទូទៅ; វាមិនអាចត្រួតពិនិត្យកម្មវិធីរបស់អ្នកទេ។"
+  ],
+  "jwt-cookie-security-checker": [
+    "Parses one Set-Cookie line with simple rules; it does not apply every browser's quirks.",
+    "ញែកបន្ទាត់ Set-Cookie មួយដោយច្បាប់សាមញ្ញ; វាមិនអនុវត្តលក្ខណៈពិសេសរបស់កម្មវិធីរុករកទាំងអស់ទេ។"
+  ],
+  "jwt-authorization-header-inspector": [
+    "It checks one header line and does not decode or verify the token's content.",
+    "វាពិនិត្យបន្ទាត់ header មួយ ហើយមិនឌិកូដ ឬផ្ទៀងផ្ទាត់ខ្លឹមសារ token ទេ។"
+  ],
+  "jwt-security-configuration-generator": [
+    "A generic template: it cannot know your regulatory or product requirements.",
+    "ជាគំរូទូទៅ៖ វាមិនអាចដឹងតម្រូវការបទប្បញ្ញត្តិ ឬផលិតផលរបស់អ្នកទេ។"
+  ],
+  "jwt-security-best-practices-checker": [
+    "It only knows what the token and your answers say; unknown items do not count toward the score.",
+    "វាដឹងតែអ្វីដែល token និងចម្លើយរបស់អ្នកប្រាប់; ធាតុមិនស្គាល់មិនរាប់ក្នុងពិន្ទុទេ។"
+  ],
+  "spring-boot-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "spring-security-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "spring-security-oauth2-resource-server-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "spring-security-oauth2-client-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "java-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "javascript-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "typescript-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "nodejs-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "nextjs-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "python-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "django-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "fastapi-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "asp-net-core-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "csharp-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "php-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "laravel-jwt-configuration-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "go-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "kotlin-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "ruby-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "rust-jwt-code-generator": [
+    "Generated text, not executed here. Only the syntax was checked automatically; build and test it in your project.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ មានតែវាក្យសម្ពន្ធប៉ុណ្ណោះដែលត្រូវបានត្រួតពិនិត្យដោយស្វ័យប្រវត្តិ; សូមបង្កើត និងសាកល្បងក្នុងគម្រោងរបស់អ្នក។"
+  ],
+  "keycloak-jwt-configuration-generator": [
+    "Generated text, not executed here. Import the JSON in the admin console or with kcadm; client secrets are generated by Keycloak, never by this tool. The signing algorithm must also be enabled as a key provider in the realm.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ នាំចូល JSON ក្នុង admin console ឬ kcadm; client secret ត្រូវបានបង្កើតដោយ Keycloak មិនមែនដោយឧបករណ៍នេះទេ។ ក្បួនដោះស្រាយចុះហត្ថលេខាក៏ត្រូវបានបើកជា key provider ក្នុង realm។"
+  ],
+  "nginx-jwt-authentication-configuration-generator": [
+    "Generated text, not executed here. The configuration was not run through nginx here: run nginx -t with the modules installed. Values are limited to a safe character set because nginx cannot escape $ and ; in all contexts.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ ការកំណត់មិនត្រូវបានដំណើរការតាម nginx នៅទីនេះទេ៖ សូមដំណើរការ nginx -t ដោយមានម៉ូឌុលដែលបានដំឡើង។ តម្លៃត្រូវបានកំណត់ចំពោះសំណុំតួអក្សរសុវត្ថិភាព ព្រោះ nginx មិនអាច escape $ និង ; បានគ្រប់បរិបទ។"
+  ],
+  "api-gateway-jwt-configuration-generator": [
+    "Generated text, not executed here. Parsed as YAML only; run it through your gateway's own validator (envoy --mode validate, kong config parse, cfn-lint).",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ ត្រូវបានញែកជា YAML ប៉ុណ្ណោះ; សូមដំណើរការតាម validator របស់ gateway (envoy --mode validate, kong config parse, cfn-lint)។"
+  ],
+  "jwt-authorization-header-generator": [
+    "Generated text, not executed here. The token is only checked for allowed characters and size, not for validity.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ token ត្រូវបានពិនិត្យតែតួអក្សរដែលអនុញ្ញាត និងទំហំប៉ុណ្ណោះ មិនមែនសុពលភាពទេ។"
+  ],
+  "jwt-curl-request-generator": [
+    "Generated text, not executed here. The command was not executed here (nothing is sent anywhere). Spot-checked with sh -n in tests.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ ពាក្យបញ្ជាមិនត្រូវបានដំណើរការនៅទីនេះទេ (គ្មានអ្វីត្រូវបានផ្ញើទេ)។ ត្រូវបានត្រួតពិនិត្យដោយ sh -n ក្នុងការធ្វើតេស្ត។"
+  ],
+  "jwt-postman-request-generator": [
+    "Generated text, not executed here. Importing needs Postman or a compatible client. Values containing {{ }} are refused because Postman would expand them.",
+    "អត្ថបទដែលបានបង្កើត មិនត្រូវបានដំណើរការនៅទីនេះទេ។ ការនាំចូលត្រូវការ Postman ឬ client ដែលត្រូវគ្នា។ តម្លៃដែលមាន {{ }} ត្រូវបានបដិសេធ ព្រោះ Postman នឹងពង្រីកវា។"
+  ],
+  "jwt-playground": [
+    "Algorithms that fit the key are allowed by default; set allowedAlgorithms to be stricter. No network use.",
+    "ក្បួនដោះស្រាយដែលសមនឹងកូនសោត្រូវបានអនុញ្ញាតតាមលំនាំដើម; កំណត់ allowedAlgorithms ដើម្បីតឹងរ៉ឹងជាង។ មិនប្រើបណ្តាញទេ។"
+  ],
+  "jwt-signing-playground": [
+    "ES and PS signatures are randomized, so they differ on every run even for identical input.",
+    "ហត្ថលេខា ES និង PS មានលក្ខណៈចៃដន្យ ដូច្នេះវាខុសគ្នារាល់ដងទោះបញ្ចូលដូចគ្នា។"
+  ],
+  "jwt-verification-playground": [
+    "Checks one key at a time; it does not fetch a JWKS from the network (paste it instead).",
+    "ពិនិត្យកូនសោមួយក្នុងមួយដង; វាមិនទាញ JWKS ពីបណ្តាញទេ (សូមបិទភ្ជាប់វាជំនួស)។"
+  ],
+  "jwt-claims-playground": [
+    "Implements the RFC 7519 registered-claim checks, not application rules such as roles.",
+    "អនុវត្តការពិនិត្យ registered claim របស់ RFC 7519 មិនមែនច្បាប់កម្មវិធីដូចជា roles ទេ។"
+  ],
+  "jwt-authentication-flow-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-access-and-refresh-token-simulator": [
+    "A deterministic in-memory model with a fake server: it teaches the flow but is not your real provider, storage or network.",
+    "ម៉ូដែលក្នុងអង្គចងចាំដែលកំណត់ជាមុនជាមួយម៉ាស៊ីនមេក្លែងក្លាយ៖ វាបង្រៀនលំហូរ ប៉ុន្តែមិនមែនជា provider ការផ្ទុក ឬបណ្តាញពិតរបស់អ្នកទេ។"
+  ],
+  "jwt-sample-token-generator": [
+    "Tokens use the public demo key from the documentation. They are for tests only and the key is known to everyone.",
+    "token ប្រើកូនសោសាកល្បងសាធារណៈពីឯកសារ។ វាសម្រាប់តែការសាកល្បង ហើយកូនសោត្រូវបានគេស្គាល់ទាំងអស់គ្នា។"
+  ],
+  "jwt-test-case-generator": [
+    "Covers common defects, not every possible attack. The demo key is public.",
+    "គ្របដណ្តប់កំហុសទូទៅ មិនមែនការវាយប្រហារដែលអាចមានទាំងអស់ទេ។ កូនសោសាកល្បងជាសាធារណៈ។"
+  ],
+  "jwt-mock-token-generator": [
+    "Tokens use the public demo key from the documentation. They are for tests only and the key is known to everyone.",
+    "token ប្រើកូនសោសាកល្បងសាធារណៈពីឯកសារ។ វាសម្រាប់តែការសាកល្បង ហើយកូនសោត្រូវបានគេស្គាល់ទាំងអស់គ្នា។"
+  ],
+  "jwt-expired-token-generator": [
+    "Signs in your browser. With your own key the self-check uses that same key.",
+    "ចុះហត្ថលេខាក្នុងកម្មវិធីរុករកអ្នក។ ជាមួយកូនសោផ្ទាល់ខ្លួន ការពិនិត្យខ្លួនឯងប្រើកូនសោដដែល។"
+  ],
+  "jwt-invalid-token-generator": [
+    "Defects are built against the public demo key, so a signature-valid but otherwise broken token is only possible with that key.",
+    "កំហុសត្រូវបានបង្កើតលើកូនសោសាកល្បងសាធារណៈ ដូច្នេះ token ដែលហត្ថលេខាត្រឹមត្រូវប៉ុន្តែខូចផ្សេងទៀតអាចធ្វើបានតែជាមួយកូនសោនោះ។"
+  ],
+  "jwt-token-comparison-tester": [
+    "Semantic equality sorts object members, so key order and whitespace differences are ignored.",
+    "សមភាពអត្ថន័យតម្រៀបសមាជិក object ដូច្នេះភាពខុសគ្នានៃលំដាប់ key និងចន្លោះត្រូវបានមិនយកចិត្តទុកដាក់។"
+  ],
+  "jwt-signature-compatibility-tester": [
+    "ES256K has no second implementation here, so it is only round-tripped with this tool's own code. An algorithm the browser lacks is reported, not hidden.",
+    "ES256K គ្មានការអនុវត្តទីពីរនៅទីនេះ ដូច្នេះវាត្រូវបានសាកល្បងតែជាមួយកូដរបស់ឧបករណ៍នេះ។ ក្បួនដោះស្រាយដែលកម្មវិធីរុករកខ្វះត្រូវបានរាយការណ៍ មិនលាក់។"
+  ],
+  "jwt-encoding-round-trip-tester": [
+    "Compares segments to this browser's JSON serializer; another library may order or escape differently.",
+    "ប្រៀបធៀបផ្នែកជាមួយ JSON serializer នៃកម្មវិធីរុករកនេះ; library ផ្សេងអាចតម្រៀប ឬ escape ខុស។"
+  ],
+  "jwt-algorithm-performance-benchmark": [
+    "Measures this browser's crypto (WebCrypto and a JavaScript curve library), not a server library. Results vary from run to run.",
+    "វាស់គ្រីបតូក្រាហ្វីនៃកម្មវិធីរុករកនេះ (WebCrypto និង library ខ្សែកោង JavaScript) មិនមែន library ម៉ាស៊ីនមេទេ។ លទ្ធផលប្រែប្រួលរាល់ការដំណើរការ។"
+  ],
+  "jwt-authentication-error-analyzer": [
+    "Pattern matching on common library messages (about 16 known causes). Messages from custom wrappers may not match. Report text is in English.",
+    "ផ្គូផ្គងលំនាំលើសារ library ទូទៅ (មូលហេតុដែលស្គាល់ប្រហែល 16)។ សារពី wrapper ផ្ទាល់ខ្លួនអាចមិនត្រូវគ្នា។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-error-troubleshooter": [
+    "Runs the checks this browser can run on the pasted token and key. It cannot see your server configuration. Report text is in English.",
+    "ដំណើរការការត្រួតពិនិត្យដែលកម្មវិធីរុករកអាចធ្វើលើ token និងកូនសោដែលបានបិទភ្ជាប់។ វាមិនអាចឃើញការកំណត់ម៉ាស៊ីនមេរបស់អ្នកទេ។ អត្ថបទរបាយការណ៍ជាភាសាអង់គ្លេស។"
+  ],
+  "jwt-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-structure-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-header-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-payload-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-signature-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-registered-claims-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-custom-claims-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-signing-algorithms-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-expiration-and-lifetime-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-access-token-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-refresh-token-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-id-token-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jws-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwe-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwk-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwks-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "oauth2-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "openid-connect-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "oauth-pkce-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "oauth-grant-types-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "bearer-token-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-authentication-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-authorization-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-token-rotation-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-token-revocation-reference": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-vs-session-authentication": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-vs-opaque-tokens": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-security-best-practices": [
+    "Offline reference written for this tool. It summarises the standards: the RFC text is the authority.",
+    "ឯកសារយោងគ្មានអ៊ីនធឺណិតដែលសរសេរសម្រាប់ឧបករណ៍នេះ។ វាសង្ខេបស្តង់ដារ៖ អត្ថបទ RFC ជាអាជ្ញាធរ។"
+  ],
+  "jwt-encoder-decoder": [
+    "Decode is not verification; the encoder signs only with the key you give.",
+    "ឌិកូដមិនមែនជាការផ្ទៀងផ្ទាត់ទេ ហើយអ៊ិនកូដឌឺចុះហត្ថលេខាតែដោយកូនសោដែលអ្នកផ្តល់។"
+  ],
+  "jws-inspector": [
+    "Decode only: nothing is verified.",
+    "ដកស្រង់ប៉ុណ្ណោះ គ្មានអ្វីត្រូវបានផ្ទៀងផ្ទាត់ទេ។"
+  ]
+}

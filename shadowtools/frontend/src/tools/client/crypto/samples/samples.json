@@ -1,0 +1,3936 @@
+{
+ "md2-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "md4-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "md5-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-1-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-224-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-256-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-384-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-512-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-512-224-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha-512-256-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha3-224-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha3-256-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha3-384-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sha3-512-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "shake128-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "shake256-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "keccak-256-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "keccak-512-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "blake2b-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "blake2s-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "blake3-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ripemd-160-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "whirlpool-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "sm3-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "tiger-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "multi-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "algorithms": "md5, sha1, sha256, sha512, sha3_256, blake2b"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "algorithms": "md5, sha1, sha256, sha512, sha3_256, blake2b",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hash-algorithm-comparison": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-md5-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha1-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha224-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha256-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha384-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha512-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-sha3-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "variant": "sha3_256",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "hmac-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "expected": "HMAC-SHA-256"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "expected": "HMAC-SHA-256",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "poly1305-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "outputEncoding": "HEX",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "message-authentication-code-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "outputEncoding": "HEX",
+    "mac": "hmac-sha512",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "message-authentication-code-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "expected": "hmac-sha256"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "expected": "hmac-sha256",
+    "mac": "hmac-sha512",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "crc8-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "crc8-maxim",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "crc16-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "crc16-ccitt-false",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "crc32-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "crc32-bzip2",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "crc32c-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "crc64-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "crc64-ecma-182",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "adler-32-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "fletcher-checksum-calculator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "width": "32",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "fnv-1-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "fnv-1a-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "murmurhash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "murmur3-x64-128",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "xxhash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "xxh64",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "xxh3-hash-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "variant": "xxh128",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "file-md5-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-sha-1-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-sha-256-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-sha-512-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-blake3-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-checksum-generator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "multiple-file-hash-calculator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "checksum-manifest-generator": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "aes-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "keySize": "256"
+   }
+  },
+  {
+   "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY68loKoKj37vFzNpY0AsFRE=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY68loKoKj37vFzNpY0AsFRE="
+   }
+  }
+ ],
+ "aes-128-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "/u5dmw/8WmnhWNdyKWXeQDWBWyjpYlDfVjAe7Sf/r9zyxmVdbpCVTRuxhYDg+hdm/DYBgHop0Zpp8fI=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "input": "/u5dmw/8WmnhWNdyKWXeQDWBWyjpYlDfVjAe7Sf/r9zyxmVdbpCVTRuxhYDg+hdm/DYBgHop0Zpp8fI="
+   }
+  }
+ ],
+ "aes-192-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "bwrbQogmcRCVFd2zgKqaWfJ4UzL3RyOp4axFnRPAmE/jO+TAuRwktGUXsmBGrCZuJExSVJVrSxUceZY=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "input": "bwrbQogmcRCVFd2zgKqaWfJ4UzL3RyOp4axFnRPAmE/jO+TAuRwktGUXsmBGrCZuJExSVJVrSxUceZY="
+   }
+  }
+ ],
+ "aes-256-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY68loKoKj37vFzNpY0AsFRE=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY68loKoKj37vFzNpY0AsFRE="
+   }
+  }
+ ],
+ "aes-gcm-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1"
+   }
+  },
+  {
+   "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY+33netH6RRI0Z8bWhKNX6o=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1",
+    "input": "snAZDTS+a9wJReWhaA2u/hbDITD4wi8c7y5J8BrZVXW6E2eTzlgqHTvzY+33netH6RRI0Z8bWhKNX6o="
+   }
+  }
+ ],
+ "aes-cbc-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "keySize": "256"
+   }
+  },
+  {
+   "input": "ZLrHi/kjQYIvnLIp1RmQBtkMO6tPfqpmOlHox1CG6Cyr3xIpJvo7JNTzybr6Uja2",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "input": "ZLrHi/kjQYIvnLIp1RmQBtkMO6tPfqpmOlHox1CG6Cyr3xIpJvo7JNTzybr6Uja2"
+   }
+  }
+ ],
+ "aes-ctr-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "keySize": "256"
+   }
+  },
+  {
+   "input": "iPdk3QfNFW5ka4r3ZHyCwIe+kzEWNPhYn6qX/AJC8+vxjsTOiR3gKhHBZw==",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "input": "iPdk3QfNFW5ka4r3ZHyCwIe+kzEWNPhYn6qX/AJC8+vxjsTOiR3gKhHBZw=="
+   }
+  }
+ ],
+ "aes-ccm-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabac",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1"
+   }
+  },
+  {
+   "input": "B7iHxXU6HmmVtddPn89h7x0N+hK8wjabgYDw+z4WXjoF0ks9FUTtf3FBs+SbH3bxGmJze7MLHUHvMvM=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabac",
+    "ivEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1",
+    "input": "B7iHxXU6HmmVtddPn89h7x0N+hK8wjabgYDw+z4WXjoF0ks9FUTtf3FBs+SbH3bxGmJze7MLHUHvMvM="
+   }
+  }
+ ],
+ "aes-ecb-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "keySize": "256"
+   }
+  },
+  {
+   "input": "vORkaeL3q2t+p2e9MlJSmvyEebjZbMF2ZOXwt2uVUOqWxafSawye/WlKCWpGlxpG",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "keySize": "256",
+    "input": "vORkaeL3q2t+p2e9MlJSmvyEebjZbMF2ZOXwt2uVUOqWxafSawye/WlKCWpGlxpG"
+   }
+  }
+ ],
+ "aes-siv-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "keyEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1"
+   }
+  },
+  {
+   "input": "UqPYHiK79egnlJI4lwaXoH8qJhn0OxNvXvKJh9Jr9U7BGA9P9bwzUpmFMM9+oNdlzK6CkcPDKol4zm8=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f",
+    "keyEncoding": "hex",
+    "keySize": "256",
+    "aad": "header-v1",
+    "input": "UqPYHiK79egnlJI4lwaXoH8qJhn0OxNvXvKJh9Jr9U7BGA9P9bwzUpmFMM9+oNdlzK6CkcPDKol4zm8="
+   }
+  }
+ ],
+ "chacha20-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "o9KSxL1ul83Ixeos9r1OvzRlpodT7BdFDKXEGHFyUeMx79v6F+iVw/xvGg==",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "input": "o9KSxL1ul83Ixeos9r1OvzRlpodT7BdFDKXEGHFyUeMx79v6F+iVw/xvGg=="
+   }
+  }
+ ],
+ "chacha20-poly1305-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "WMMdfzyTq87LL5Fmk42T2/sxq58pHw3Tx/i0xxQQ43gE5Tbmz7OGqqKjkqvOfj4V9M0xNTMEsObSNCU=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "ivEncoding": "hex",
+    "input": "WMMdfzyTq87LL5Fmk42T2/sxq58pHw3Tx/i0xxQQ43gE5Tbmz7OGqqKjkqvOfj4V9M0xNTMEsObSNCU="
+   }
+  }
+ ],
+ "xchacha20-poly1305-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "EYRvPcYozc8KT0/7HkfN4F3F5wzAc6epbmDkkYLR3kK54opDJzwF7MGECZA/1ZLp8to2DHc1QuQBUa0=",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7",
+    "ivEncoding": "hex",
+    "input": "EYRvPcYozc8KT0/7HkfN4F3F5wzAc6epbmDkkYLR3kK54opDJzwF7MGECZA/1ZLp8to2DHc1QuQBUa0="
+   }
+  }
+ ],
+ "des-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "0001020304050607",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "YagKerqMKW7m34/MCtMibA8L5W5Cb0uMUtwJiBq3kRN8m1xxWLuhF6tH8rwJ4hS+",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "0001020304050607",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex",
+    "input": "YagKerqMKW7m34/MCtMibA8L5W5Cb0uMUtwJiBq3kRN8m1xxWLuhF6tH8rwJ4hS+"
+   }
+  }
+ ],
+ "triple-des-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "QmWtlWH7uMKjA80AvilWK9H5SOTQZmgIG39HYGl/BFBUv1R/l58MwSoJ653XIRRf",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex",
+    "input": "QmWtlWH7uMKjA80AvilWK9H5SOTQZmgIG39HYGl/BFBUv1R/l58MwSoJ653XIRRf"
+   }
+  }
+ ],
+ "blowfish-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "Pt1a8ufLsYJJfAfgG74Enjx8/yRl54tFx+RQM3jda30VNYxdVm5Lt3tM35l3SK/K",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7",
+    "ivEncoding": "hex",
+    "input": "Pt1a8ufLsYJJfAfgG74Enjx8/yRl54tFx+RQM3jda30VNYxdVm5Lt3tM35l3SK/K"
+   }
+  }
+ ],
+ "twofish-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "eQsPrAvAF90hFyTgDevLRvIJZfNPBt6/sx0kn7+PvtfxxWz7j4VOmBEzRwY5kVjE",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "input": "eQsPrAvAF90hFyTgDevLRvIJZfNPBt6/sx0kn7+PvtfxxWz7j4VOmBEzRwY5kVjE"
+   }
+  }
+ ],
+ "camellia-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "GE+AU4mVTbmS7Wd0s1eQwXBpjx9WZzm6p8PZaWkDQynaO1PUWc641Dbew49NkcvR",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "input": "GE+AU4mVTbmS7Wd0s1eQwXBpjx9WZzm6p8PZaWkDQynaO1PUWc641Dbew49NkcvR"
+   }
+  }
+ ],
+ "serpent-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "BfkGMbEU/y3jgJ9C9WrZlwyiXEx+uizKqqdvZjNpWmCy6qnpgh/3Pj8rzFj2rl6W",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "input": "BfkGMbEU/y3jgJ9C9WrZlwyiXEx+uizKqqdvZjNpWmCy6qnpgh/3Pj8rzFj2rl6W"
+   }
+  }
+ ],
+ "sm4-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex"
+   }
+  },
+  {
+   "input": "jyuJv1bakLrFPPR8B6jjCO6xGDNOxqPzxSvV8XzujFV6pzCJe1nPgzOORbtb45P/",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "iv": "a0a1a2a3a4a5a6a7a8a9aaabacadaeaf",
+    "ivEncoding": "hex",
+    "input": "jyuJv1bakLrFPPR8B6jjCO6xGDNOxqPzxSvV8XzujFV6pzCJe1nPgzOORbtb45P/"
+   }
+  }
+ ],
+ "rc4-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex"
+   }
+  },
+  {
+   "input": "vfQl2TaXcK9t+/W0YapEb7Ue+X+Ywi+e/L7Kr5xFw3YzX2tzUXmbOOU4Wg==",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "000102030405060708090a0b0c0d0e0f",
+    "keyEncoding": "hex",
+    "input": "vfQl2TaXcK9t+/W0YapEb7Ue+X+Ywi+e/L7Kr5xFw3YzX2tzUXmbOOU4Wg=="
+   }
+  }
+ ],
+ "fernet-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "operation": "encrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+   }
+  },
+  {
+   "input": "gAAAAABqL0CAWzmIJdRUW_WxegQtXmAGJXMH257n3HHkUPdzPfzGFuoB792m2MRt7-AmrTSE_TdYuSo8CVcGZXiEdf-4FTJNqIEhQiChGLOtZFn3ez_OIeHTIXWj-lo8KEhSCVNL5kHi",
+   "options": {
+    "operation": "decrypt",
+    "inputEncoding": "utf8",
+    "ciphertextEncoding": "base64",
+    "key": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "input": "gAAAAABqL0CAWzmIJdRUW_WxegQtXmAGJXMH257n3HHkUPdzPfzGFuoB792m2MRt7-AmrTSE_TdYuSo8CVcGZXiEdf-4FTJNqIEhQiChGLOtZFn3ez_OIeHTIXWj-lo8KEhSCVNL5kHi"
+   }
+  }
+ ],
+ "symmetric-encryption-algorithm-comparison": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "rsa-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "operation": "encrypt",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "scheme": "oaep",
+    "hash": "sha256"
+   }
+  },
+  {
+   "input": "YGwPxNyS5LpDMg0u9+yw2zVrxVwBshMf08rCtHUEXSR6VTD8YnUkq195WEKs8iBb3FQQ6+ThgvJvMUpLdl9Y9GUw7JEOq/72Nk+sggawjH6CgPaKyhBZYzn8BYLtX3fG9wl5x0I7HelIkb7kJ+spuCMcm8FeUp0lUufT8OwQOA5bRR1JKAqPHzBTRuSj2mGkITkzQvxJBAyux4nlgCDUZrXnCIYnpHWvJ9zmUXR0iT3Kz1BrEKxHz6Wp7NppuZjAndpwwqui93gDvD/R+IsBA1+93EaPsYKQTiiuaLdDduH8S9uH0a9NkMa1DgaTSKemuVNRtM016KRx7fbS/3CmrA==",
+   "options": {
+    "input": "YGwPxNyS5LpDMg0u9+yw2zVrxVwBshMf08rCtHUEXSR6VTD8YnUkq195WEKs8iBb3FQQ6+ThgvJvMUpLdl9Y9GUw7JEOq/72Nk+sggawjH6CgPaKyhBZYzn8BYLtX3fG9wl5x0I7HelIkb7kJ+spuCMcm8FeUp0lUufT8OwQOA5bRR1JKAqPHzBTRuSj2mGkITkzQvxJBAyux4nlgCDUZrXnCIYnpHWvJ9zmUXR0iT3Kz1BrEKxHz6Wp7NppuZjAndpwwqui93gDvD/R+IsBA1+93EaPsYKQTiiuaLdDduH8S9uH0a9NkMa1DgaTSKemuVNRtM016KRx7fbS/3CmrA==",
+    "operation": "decrypt",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "scheme": "oaep",
+    "hash": "sha256"
+   }
+  }
+ ],
+ "rsa-oaep-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "operation": "encrypt",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "hash": "sha256"
+   }
+  },
+  {
+   "input": "Mm57fX7Ii8oawWGGqv78svJWPnWoyljBbxJi1KoijzMA9EAuY1gsP8Pqgjn2M6J8CFg4jyPTXmn4yw7lCBFHa+mNBapUDDCvnkk5VpO+71ndIgIGG02iKSlBj4ncvUQLvdIpFeexudOGvVyWfX/5oHllRjvrFouYuZ8Wot0BZAWGb5qwlF8CyRLyLY83u06PTbc4MOFPMtVSb8Vr8mCByTlHQWY4AlgzFGOaOFgeo6GIhSZh6ziq9INDj9NyC48cPL7+9JGTKpke9tg5/FdXtQTfRz80wbjCQqAQR8lMS+KKMi0G88435njYmAZ/o9cNbpncLYDmrwHnMzmPhrL4Xg==",
+   "options": {
+    "input": "Mm57fX7Ii8oawWGGqv78svJWPnWoyljBbxJi1KoijzMA9EAuY1gsP8Pqgjn2M6J8CFg4jyPTXmn4yw7lCBFHa+mNBapUDDCvnkk5VpO+71ndIgIGG02iKSlBj4ncvUQLvdIpFeexudOGvVyWfX/5oHllRjvrFouYuZ8Wot0BZAWGb5qwlF8CyRLyLY83u06PTbc4MOFPMtVSb8Vr8mCByTlHQWY4AlgzFGOaOFgeo6GIhSZh6ziq9INDj9NyC48cPL7+9JGTKpke9tg5/FdXtQTfRz80wbjCQqAQR8lMS+KKMi0G88435njYmAZ/o9cNbpncLYDmrwHnMzmPhrL4Xg==",
+    "operation": "decrypt",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "hash": "sha256"
+   }
+  }
+ ],
+ "rsa-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "publicExponent": "3"
+   }
+  }
+ ],
+ "rsa-public-key-extractor": [
+  {
+   "options": {
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "rsa-key-validator": [
+  {
+   "options": {
+    "key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "ecc-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "jwk"
+   }
+  }
+ ],
+ "ed25519-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "jwk"
+   }
+  }
+ ],
+ "ed448-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "jwk"
+   }
+  }
+ ],
+ "x25519-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "jwk"
+   }
+  }
+ ],
+ "x448-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "jwk"
+   }
+  }
+ ],
+ "ecc-key-validator": [
+  {
+   "options": {
+    "key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsyh0RSdROg/t/aY3\nzGSboCnn5vFTJ6VJ0c/yz60YRtahRANCAARarYYb944u6yOZBI56FT7B7wZ7wxWT\nTBIG3pYg3S7oiddIFRpAO3afSBx7eQQ5r84GtPCzPfPqAXiAz5Q+MyAB\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsyh0RSdROg/t/aY3\nzGSboCnn5vFTJ6VJ0c/yz60YRtahRANCAARarYYb944u6yOZBI56FT7B7wZ7wxWT\nTBIG3pYg3S7oiddIFRpAO3afSBx7eQQ5r84GtPCzPfPqAXiAz5Q+MyAB\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "ecies-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "operation": "encrypt",
+    "curve": "x25519",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VuAyEA8h8MqfWhuGWzH8zLTEe1FWK20E7LL1WRhucJ8PVFXEg=\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VuBCIEICY4nSAxqE0sENFAyG2hsbW4CY4xni0a0fco8fDcvxed\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "NgET+htHQ9ZbZqzpbI6i69AfB87MYKRUM5nBHFn9RhDv1qjJdE5rleTli9eJXLm3T+BDxRBG3kRkd7UT+IKuiJMjAnoG980j7Zv+0C8UYP2Mysy0+IQpBuyTgmTTy1Ki7wll4NTR8A==",
+   "options": {
+    "input": "NgET+htHQ9ZbZqzpbI6i69AfB87MYKRUM5nBHFn9RhDv1qjJdE5rleTli9eJXLm3T+BDxRBG3kRkd7UT+IKuiJMjAnoG980j7Zv+0C8UYP2Mysy0+IQpBuyTgmTTy1Ki7wll4NTR8A==",
+    "operation": "decrypt",
+    "curve": "x25519",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VuAyEA8h8MqfWhuGWzH8zLTEe1FWK20E7LL1WRhucJ8PVFXEg=\n-----END PUBLIC KEY-----\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VuBCIEICY4nSAxqE0sENFAyG2hsbW4CY4xni0a0fco8fDcvxed\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "elgamal-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "239439301177ab38b69d7e8e135e423784bb7f755c838437cda3ef591f9945564912efcd6c4edf93da47dac6cb4fbb796219ffcb1815aa6e1ff46414e3877b1f46896c7cf9c775b7a38862004c3ea7308e5cdf061c1a0e32f9c3df7b30061188b7c2c1f6a55501d97995428ca0e329d8d172ce5f44a035ea576b096083eb0517c7dc007c50643993a30ca87caa0d7173508137f089ae398ca796e8dc692a832ea27761f06889547f7789e72364086ded3dc72b1965fb69ce8bea96d51dc09a98d8005da05cd014f22948eddf65924ccb1dfb72f676dad3c9aa7a7c5dbce6766ab91ab21e782f4d384a4b33c8605691c334dd62ce75506c1803a7eb63ba699325:507c93ccfef4d365c6ec890936fb626502328b43e59b6b4102ca87585299d3968577bc716fcf932f56dd3d838bdcb73c478c7b7eddfbc7fdc93757478c7766cb7d43e83639d10b43d169c909d12dfcb6231fd4c839501a7f8c2df3526b0938226665bba2b6463e9d74b2eefc15efab32c84827e25f752a1cfc6d5e097769ab6d4f7b8c7d160c065f724038eacb6e501fcf2e2d86e7491fbc50a6b11abbb472b6c41035058c07db96d8cca7c576bebfa4146deb10e156ba1c90184ac27ab2aefe8ff2c69f41b522524fe7e4ebb873f4d79d4176886d3fe39da6f93e1c03471ed717374462ba1e7d35cebfda0ac0d60a5d2672c787f508788049340b5f9dbcce8f",
+   "options": {
+    "input": "239439301177ab38b69d7e8e135e423784bb7f755c838437cda3ef591f9945564912efcd6c4edf93da47dac6cb4fbb796219ffcb1815aa6e1ff46414e3877b1f46896c7cf9c775b7a38862004c3ea7308e5cdf061c1a0e32f9c3df7b30061188b7c2c1f6a55501d97995428ca0e329d8d172ce5f44a035ea576b096083eb0517c7dc007c50643993a30ca87caa0d7173508137f089ae398ca796e8dc692a832ea27761f06889547f7789e72364086ded3dc72b1965fb69ce8bea96d51dc09a98d8005da05cd014f22948eddf65924ccb1dfb72f676dad3c9aa7a7c5dbce6766ab91ab21e782f4d384a4b33c8605691c334dd62ce75506c1803a7eb63ba699325:507c93ccfef4d365c6ec890936fb626502328b43e59b6b4102ca87585299d3968577bc716fcf932f56dd3d838bdcb73c478c7b7eddfbc7fdc93757478c7766cb7d43e83639d10b43d169c909d12dfcb6231fd4c839501a7f8c2df3526b0938226665bba2b6463e9d74b2eefc15efab32c84827e25f752a1cfc6d5e097769ab6d4f7b8c7d160c065f724038eacb6e501fcf2e2d86e7491fbc50a6b11abbb472b6c41035058c07db96d8cca7c576bebfa4146deb10e156ba1c90184ac27ab2aefe8ff2c69f41b522524fe7e4ebb873f4d79d4176886d3fe39da6f93e1c03471ed717374462ba1e7d35cebfda0ac0d60a5d2672c787f508788049340b5f9dbcce8f",
+    "operation": "decrypt",
+    "publicKey": "7d9e0d2c8dc1555579ed3dda51d15c3605c7263eeaa487e4ecf61f35a0d71f2840dc43a685a4c3e864e81faf396b60ec0c362c534498fd39e0588a723058dc6918e20d2ad2e4f9941c92ac89f2769478b6fe01ba05e89b5d17f0052e18a5718a66b55cbda15db325b5dc522d398efaf885badb50eadcee941d018d6353696e70e3bc019328a8426b09477db00db947c386783b7f2b6407ffe418f28d7bddd4abe40302dc43af7da345202e4a2a9efe25595ac85b8fd3191894c19833807c9301fd39a3c860850a20eeae10411ed21d275fee31bcf38d53b54c8246cc18bc640601a98a1a7e9c678c2477efc4049f5f19d8e662021c43d17cde2c85a924e577b0",
+    "privateKey": "59b76f549011a858b310e1903c3f741b3e643915442345c12d33d879bc6ab5ab25a62fa0db4e88c10bbeb3798d50930c66a37cf28781aa5436b53373ba560f88db45fcbcac8d80171bea2a251a0f53a069695973ad2112c006fd961771d92aeaadeb528574d19db6584718cdcb366f6d2c403a435c43e4a88ce6967402258650a7f3a78542cfbe5541ad7640a3aaf73f735e470d28da5f6a6d677402d1304c89096f8b0c5618986c476b2b52783f19f92d4a1cdac7ab7a37d630fd89d518fbe5348b8e29684d953ab2b82f22c3301f23d35c621081f92b0d652638086cdeeab760de18de698b2e6f1cd6a6251a1b4b49c92527a77dc867fea951465e53cdca7a"
+   }
+  }
+ ],
+ "ecdh-key-exchange": [
+  {
+   "options": {
+    "curve": "x25519",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VuBCIEICY4nSAxqE0sENFAyG2hsbW4CY4xni0a0fco8fDcvxed\n-----END PRIVATE KEY-----\n",
+    "peerPublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VuAyEAfTDm2Dg3mAQbWGOWBShdjkXRnH45EioLP5HzT6Ov3S8=\n-----END PUBLIC KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "curve": "x25519",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VuBCIEICY4nSAxqE0sENFAyG2hsbW4CY4xni0a0fco8fDcvxed\n-----END PRIVATE KEY-----\n",
+    "peerPublicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VuAyEAfTDm2Dg3mAQbWGOWBShdjkXRnH45EioLP5HzT6Ov3S8=\n-----END PUBLIC KEY-----\n"
+   }
+  }
+ ],
+ "asymmetric-encryption-algorithm-comparison": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "rsa-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "rsa-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "signature": "iq2bc7Mbp6EUmn3qKK2wwFVpRd1MsERu2eYKLzei7D/AAbs9lbXhGNVHgpKVAh8+H8d9pMJYY7/HCmyzzyq8clCHQf1hGbqeNesMkH8bDi4prf3zzLTjg9PoMeZ+eLROZu4vC6yaZ//ZOgXHFpo6wij02nHG5B1W3XYTp937aKFd9n96D8JzWkKr9v134Yv7ATbcpQeDE+ocqavk9X2+GS1nVPAQp74aEP71VvIypRj414k68rjRhQxzeDjEznrMyXZAy137fVErPjD6wSRs5Bx/TPhDCfUqjt6yvDhXEReXGeeyc3dF3Cv1JVXvPPNAiqgTtCsUVEUxZUXkvJwsLA=="
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "signature": "iq2bc7Mbp6EUmn3qKK2wwFVpRd1MsERu2eYKLzei7D/AAbs9lbXhGNVHgpKVAh8+H8d9pMJYY7/HCmyzzyq8clCHQf1hGbqeNesMkH8bDi4prf3zzLTjg9PoMeZ+eLROZu4vC6yaZ//ZOgXHFpo6wij02nHG5B1W3XYTp937aKFd9n96D8JzWkKr9v134Yv7ATbcpQeDE+ocqavk9X2+GS1nVPAQp74aEP71VvIypRj414k68rjRhQxzeDjEznrMyXZAy137fVErPjD6wSRs5Bx/TPhDCfUqjt6yvDhXEReXGeeyc3dF3Cv1JVXvPPNAiqgTtCsUVEUxZUXkvJwsLA==",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "rsa-pss-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "saltLength": 32
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "saltLength": 32,
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "rsa-pss-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "signature": "eLhUf38SJdZUnyZWG3ZFR9SwiNDgDEChjf2/wP/9dmynWKwKIzcUddOBtNEYXkloGaZVuQBeW0U32gqb29tqr5a16TwOlLs6zqFd7aC0evEtiYn/7YpigcszScQJg1Zskcqhtz+5zyy8fcZp86uMArGk8IQnYTYUlLewQOr32Z5gyuUDe3hMLhhChps8AjJVH5VEjQOMMlKqBC5DEMDaTaITqiDtl+S1w/i18Grswv/ochtlRaHNhiOwHw3i+frNZwmvRgIO/L7zpyfiMRCwdl2cWDMqrgRG8UQNwyBUkf75xB+nDCYzWnHFL1wQ/E5ePin8VSvs4jtFJRTjLIMhzA=="
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "signature": "eLhUf38SJdZUnyZWG3ZFR9SwiNDgDEChjf2/wP/9dmynWKwKIzcUddOBtNEYXkloGaZVuQBeW0U32gqb29tqr5a16TwOlLs6zqFd7aC0evEtiYn/7YpigcszScQJg1Zskcqhtz+5zyy8fcZp86uMArGk8IQnYTYUlLewQOr32Z5gyuUDe3hMLhhChps8AjJVH5VEjQOMMlKqBC5DEMDaTaITqiDtl+S1w/i18Grswv/ochtlRaHNhiOwHw3i+frNZwmvRgIO/L7zpyfiMRCwdl2cWDMqrgRG8UQNwyBUkf75xB+nDCYzWnHFL1wQ/E5ePin8VSvs4jtFJRTjLIMhzA==",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ecdsa-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsyh0RSdROg/t/aY3\nzGSboCnn5vFTJ6VJ0c/yz60YRtahRANCAARarYYb944u6yOZBI56FT7B7wZ7wxWT\nTBIG3pYg3S7oiddIFRpAO3afSBx7eQQ5r84GtPCzPfPqAXiAz5Q+MyAB\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsyh0RSdROg/t/aY3\nzGSboCnn5vFTJ6VJ0c/yz60YRtahRANCAARarYYb944u6yOZBI56FT7B7wZ7wxWT\nTBIG3pYg3S7oiddIFRpAO3afSBx7eQQ5r84GtPCzPfPqAXiAz5Q+MyAB\n-----END PRIVATE KEY-----\n",
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ecdsa-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWq2GG/eOLusjmQSOehU+we8Ge8MV\nk0wSBt6WIN0u6InXSBUaQDt2n0gce3kEOa/OBrTwsz3z6gF4gM+UPjMgAQ==\n-----END PUBLIC KEY-----\n",
+    "signature": "MEQCIA9uWsyNiF8ODoOga6tv+7ADvgv2s42bA9cNGWy4i50FAiBQwzGqn7UPX2hl04GeTVJGt5guxt6/39AWATDXXSuRdA=="
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEWq2GG/eOLusjmQSOehU+we8Ge8MV\nk0wSBt6WIN0u6InXSBUaQDt2n0gce3kEOa/OBrTwsz3z6gF4gM+UPjMgAQ==\n-----END PUBLIC KEY-----\n",
+    "signature": "MEQCIA9uWsyNiF8ODoOga6tv+7ADvgv2s42bA9cNGWy4i50FAiBQwzGqn7UPX2hl04GeTVJGt5guxt6/39AWATDXXSuRdA==",
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ed25519-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ed25519-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg=="
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg==",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ed448-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMEcCAQAwBQYDK2VxBDsEORR2C3M6YLs8QQRsIqLru/Nx9zuLGVWtvmG30bixBFdS\nNoHtjJiyor1khaFvzWdV+1kuTxTit2My0w==\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMEcCAQAwBQYDK2VxBDsEORR2C3M6YLs8QQRsIqLru/Nx9zuLGVWtvmG30bixBFdS\nNoHtjJiyor1khaFvzWdV+1kuTxTit2My0w==\n-----END PRIVATE KEY-----\n",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ed448-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMEMwBQYDK2VxAzoAykjRAG/clRlrwx39xJWxE8lYHkwZwwPqjdGazgr8y4WdhGgN\n659RCYCMzIznpL6U58bDVbRC4W6A\n-----END PUBLIC KEY-----\n",
+    "signature": "bdefdwDD5yakjd7jJZKEEaqa8ixMnMpE1t5zScxaRKbEvwqdb9Uuho/uNXME66E6ir2aC/2g56uAieARDCQjCU+IADxJNGW2Cdwo2M25iWag8sM0aaaCdatGJUF2inifqXFTyqbnI3rna9Hkk52ttQkA"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMEMwBQYDK2VxAzoAykjRAG/clRlrwx39xJWxE8lYHkwZwwPqjdGazgr8y4WdhGgN\n659RCYCMzIznpL6U58bDVbRC4W6A\n-----END PUBLIC KEY-----\n",
+    "signature": "bdefdwDD5yakjd7jJZKEEaqa8ixMnMpE1t5zScxaRKbEvwqdb9Uuho/uNXME66E6ir2aC/2g56uAieARDCQjCU+IADxJNGW2Cdwo2M25iWag8sM0aaaCdatGJUF2inifqXFTyqbnI3rna9Hkk52ttQkA",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "dsa-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "dsa-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "publicKey": "{\"bits\":2048,\"y\":\"51b26e8287858fc14d0fdb81925363bf8a2d03f772e1d2e29ea8d2bcf408073ff682b42865c3a1d87f54b0c828c1df958401f2f97d64387a2540bbc33219424a150475e4e76b53d724cf17ffdfb63d9a678cdf81f00e406aa92093a45068593834fa4ce42f9ba9a234675f5c5d3856378dd8ceb13de4fb6218ae3e082a6ddd8300e13384d70ed554773c707a5b9f1a199d3ff8885c8aa1cfc37057e2c831b11dbf2354921a40397c59900e5c4842a105d511bd6cf9ca5a9f0abe2eb5f0be7e8b8f6d7c82e75e50e63cfc562c127a6d49b5b62daea8124d0783ec643099b5e6203ae9bc715bd58a05c8eccab36dc56b9e66e94688a50a16939ed00378b1b62650\"}",
+    "signature": "Q+nty9XeDs/iKiKmrXWjMAMSKVhZwFEO+xs9n3lOU9pV4vB2yRLFhGdG7eQ+XHHbTyP1+KMyOzhUMW6leQjWiELgvWK57TjGzqx7J/jMvN/h4HvwgmGe9TMeoYHfZfeG83bMv2L3M6CvgflqIrjwgANbrhCpIq00hrBgBt1c5s7qRfppzVadz3rXJ+eSNbUyIF901z9fg5rYI+5dZd+rrebSMi7C04GLk5ZHTPUPieU+2Cf/BDKvDTqC69pyBVDbhZaF/B7vVMESokdMkd0VYeJbta6X0fObviziwN4NrRgLP/xGTdFz/tUeuNgO8Sdln7ZSBOhou55rYgxk9LWw4XPen4N/2sKQHXGT7ZRjnFurK95iqPnXw4fwMNT7zKda1X/CsSwrTaoA+ULX6jWCruPwq/u9t/PKJUOIMyJ5jWWGutxYRK9sfdNCuE7J1V92E3GW+lygtutdaTIgK38xo2RojliEIRf+fH8eet1sIEDBK61TfdPKjYIn+3/LyttBV+c05bDLBnNOBDzxxxblTxl2VXLBS920OmDmknOJQWQzZJ7VTpiuI7Wa5GNhA0Pd9HMIYFaUcihc802QyojLDGa+DX0Thp2/r6zvhZpwFeCs9g6BMN23xfNZdTRcFdciXpGU+XnmCWe3lmk9E69itwz86+CjJ/S7qXQpTqvdb4E="
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "publicKey": "{\"bits\":2048,\"y\":\"51b26e8287858fc14d0fdb81925363bf8a2d03f772e1d2e29ea8d2bcf408073ff682b42865c3a1d87f54b0c828c1df958401f2f97d64387a2540bbc33219424a150475e4e76b53d724cf17ffdfb63d9a678cdf81f00e406aa92093a45068593834fa4ce42f9ba9a234675f5c5d3856378dd8ceb13de4fb6218ae3e082a6ddd8300e13384d70ed554773c707a5b9f1a199d3ff8885c8aa1cfc37057e2c831b11dbf2354921a40397c59900e5c4842a105d511bd6cf9ca5a9f0abe2eb5f0be7e8b8f6d7c82e75e50e63cfc562c127a6d49b5b62daea8124d0783ec643099b5e6203ae9bc715bd58a05c8eccab36dc56b9e66e94688a50a16939ed00378b1b62650\"}",
+    "signature": "Q+nty9XeDs/iKiKmrXWjMAMSKVhZwFEO+xs9n3lOU9pV4vB2yRLFhGdG7eQ+XHHbTyP1+KMyOzhUMW6leQjWiELgvWK57TjGzqx7J/jMvN/h4HvwgmGe9TMeoYHfZfeG83bMv2L3M6CvgflqIrjwgANbrhCpIq00hrBgBt1c5s7qRfppzVadz3rXJ+eSNbUyIF901z9fg5rYI+5dZd+rrebSMi7C04GLk5ZHTPUPieU+2Cf/BDKvDTqC69pyBVDbhZaF/B7vVMESokdMkd0VYeJbta6X0fObviziwN4NrRgLP/xGTdFz/tUeuNgO8Sdln7ZSBOhou55rYgxk9LWw4XPen4N/2sKQHXGT7ZRjnFurK95iqPnXw4fwMNT7zKda1X/CsSwrTaoA+ULX6jWCruPwq/u9t/PKJUOIMyJ5jWWGutxYRK9sfdNCuE7J1V92E3GW+lygtutdaTIgK38xo2RojliEIRf+fH8eet1sIEDBK61TfdPKjYIn+3/LyttBV+c05bDLBnNOBDzxxxblTxl2VXLBS920OmDmknOJQWQzZJ7VTpiuI7Wa5GNhA0Pd9HMIYFaUcihc802QyojLDGa+DX0Thp2/r6zvhZpwFeCs9g6BMN23xfNZdTRcFdciXpGU+XnmCWe3lmk9E69itwz86+CjJ/S7qXQpTqvdb4E=",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "digital-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32,
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "digital-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg==",
+    "algorithm": "ed25519"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg==",
+    "algorithm": "ed25519",
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "file-signature-generator": [
+  {
+   "options": {
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32,
+    "signatureFormat": "raw"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "file-signature-validator": [
+  {
+   "options": {
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "SJ2tuIq6BeoDcypfPXekd2FpYstE3C0USM8n3qCnPSaGim1J71TziS6XDPLr7nSPZkgQ6SKkm/0vAAbEWXS3Dg==",
+    "algorithm": "ed25519"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "SJ2tuIq6BeoDcypfPXekd2FpYstE3C0USM8n3qCnPSaGim1J71TziS6XDPLr7nSPZkgQ6SKkm/0vAAbEWXS3Dg==",
+    "algorithm": "ed25519"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "message-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "algorithm": "ed25519",
+    "saltLength": 32,
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "message-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg==",
+    "algorithm": "ed25519"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "saltLength": 32,
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "signature": "/qQl6IygQqoO6QEQGWkYc7fH95gWd/saFB7m3xi8t1GvidTlC/iC2eOKG1Pi+jSY/UwDYHhiK8R7vBgtZclgBg==",
+    "algorithm": "ed25519",
+    "signatureFormat": "raw",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "bcrypt-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "cost": 10
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "cost": 10
+   }
+  }
+ ],
+ "bcrypt-hash-validator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$2b$10$idIVK2CDlfjkn4gFcJZRmOL5d5358XT6TcLOwW02oFbI5EvfYcfg."
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$2b$10$idIVK2CDlfjkn4gFcJZRmOL5d5358XT6TcLOwW02oFbI5EvfYcfg."
+   }
+  }
+ ],
+ "scrypt-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "ln": 14,
+    "r": 8,
+    "p": 1
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "ln": 14,
+    "r": 8,
+    "p": 1
+   }
+  }
+ ],
+ "scrypt-hash-validator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$scrypt$ln=15,r=8,p=1$HzxKKIT/nCvOkZVf9voOSg$fZxKeMjEyiL90GFEppuBBtxD5iiJzUzv/NMSFvk9BcQ"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$scrypt$ln=15,r=8,p=1$HzxKKIT/nCvOkZVf9voOSg$fZxKeMjEyiL90GFEppuBBtxD5iiJzUzv/NMSFvk9BcQ"
+   }
+  }
+ ],
+ "argon2i-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  }
+ ],
+ "argon2d-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  }
+ ],
+ "argon2id-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1
+   }
+  }
+ ],
+ "argon2-hash-validator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$argon2id$v=19$m=8192,t=2,p=1$/t4YXHltjxPc/LEsKi2owg$jVXY12xgwz9hh/t9tkHlb+7XbyS2SjaVIpcktSGM+B0"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$argon2id$v=19$m=8192,t=2,p=1$/t4YXHltjxPc/LEsKi2owg$jVXY12xgwz9hh/t9tkHlb+7XbyS2SjaVIpcktSGM+B0"
+   }
+  }
+ ],
+ "scrypt-key-derivation": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "salt": "test-salt-0123456",
+    "ln": 14,
+    "r": 8,
+    "p": 1,
+    "keyLength": 32
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "salt": "test-salt-0123456",
+    "ln": 14,
+    "r": 8,
+    "p": 1,
+    "keyLength": 32,
+    "outputEncoding": "HEX"
+   }
+  }
+ ],
+ "argon2-key-derivation": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "salt": "test-salt-0123456",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1,
+    "keyLength": 32
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "salt": "test-salt-0123456",
+    "memoryKiB": 8192,
+    "iterations": 2,
+    "parallelism": 1,
+    "keyLength": 32,
+    "variant": "argon2i",
+    "outputEncoding": "HEX"
+   }
+  }
+ ],
+ "password-hash-generator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "algorithm": "bcrypt"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "algorithm": "bcrypt"
+   }
+  }
+ ],
+ "password-hash-validator": [
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$2b$12$07qy76804yobPHL.Tvh4HewogSbwJUhBqqXjLpSL9VdeujtzPmBe."
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple",
+    "hash": "$2b$12$07qy76804yobPHL.Tvh4HewogSbwJUhBqqXjLpSL9VdeujtzPmBe."
+   }
+  }
+ ],
+ "password-hash-format-detector": [
+  {
+   "options": {
+    "hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+   }
+  },
+  {
+   "options": {
+    "hash": "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy"
+   }
+  }
+ ],
+ "password-hash-parameter-analyzer": [
+  {
+   "options": {
+    "hash": "$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQxMjM0NTY$KG0Rb7zGTkcA2cOQw0nRqVkr3mMYfmUq5xCZK8bWXDo"
+   }
+  },
+  {
+   "options": {
+    "hash": "$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHQxMjM0NTY$KG0Rb7zGTkcA2cOQw0nRqVkr3mMYfmUq5xCZK8bWXDo"
+   }
+  }
+ ],
+ "password-hashing-algorithm-comparison": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "salt-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   }
+  }
+ ],
+ "pepper-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "outputEncoding": "HEX"
+   }
+  }
+ ],
+ "totp-generator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "time": "1700000000",
+    "digits": 6,
+    "period": 30
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "time": "1700000000",
+    "digits": 6,
+    "period": 30
+   }
+  }
+ ],
+ "totp-validator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "time": "1700000000",
+    "code": "324550",
+    "window": 1
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "time": "1700000000",
+    "code": "324550",
+    "window": 1
+   }
+  }
+ ],
+ "hotp-generator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "counter": 0,
+    "count": 3,
+    "digits": 6
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "counter": 0,
+    "count": 3,
+    "digits": 6
+   }
+  }
+ ],
+ "hotp-validator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "counter": 0,
+    "code": "602287",
+    "lookAhead": 5
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "counter": 0,
+    "code": "602287",
+    "lookAhead": 5
+   }
+  }
+ ],
+ "otp-secret-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base32-grouped"
+   }
+  }
+ ],
+ "otp-authentication-uri-generator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "type": "totp",
+    "label": "alice@example.com",
+    "issuer": "Example"
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "type": "totp",
+    "label": "alice@example.com",
+    "issuer": "Example"
+   }
+  }
+ ],
+ "otp-authentication-qr-code-generator": [
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "type": "totp",
+    "label": "alice@example.com",
+    "issuer": "Example"
+   }
+  },
+  {
+   "options": {
+    "secret": "JBSWY3DPEHPK3PXP",
+    "type": "totp",
+    "label": "alice@example.com",
+    "issuer": "Example"
+   }
+  }
+ ],
+ "otp-authentication-uri-parser": [
+  {
+   "options": {
+    "uri": "otpauth://totp/Example:alice%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example&algorithm=SHA1&digits=6&period=30"
+   }
+  },
+  {
+   "options": {
+    "uri": "otpauth://totp/Example:alice%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example&algorithm=SHA1&digits=6&period=30"
+   }
+  }
+ ],
+ "totp-time-step-calculator": [
+  {
+   "options": {
+    "time": "1700000000",
+    "period": 30
+   }
+  },
+  {
+   "options": {
+    "time": "1700000000",
+    "period": 30
+   }
+  }
+ ],
+ "hotp-counter-calculator": [
+  {
+   "options": {
+    "counter": 41,
+    "resyncWindow": 10
+   }
+  },
+  {
+   "options": {
+    "counter": 41,
+    "resyncWindow": 10
+   }
+  }
+ ],
+ "ml-kem-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "parameterSet": "ml-kem-768"
+   }
+  }
+ ],
+ "ml-kem-encapsulation-decapsulation": [
+  {
+   "options": {
+    "operation": "encapsulate",
+    "parameterSet": "ml-kem-768",
+    "publicKey": "db6bcc5fd6936c6794a3c10586d77b4e67ab84233758fb6af429c9e9790e27eb6195743771d7ba9da87b68cb3333c5030ecc0db877aa8a348093875251b14b648561d123612d5ca682956a6f29cdaf77343e38ca1f2b8571eba4741338e5905c9410adceeac842da8a31973b8a1009d05c5450229d1e17932275626cb6ad79bc338feb0cee62184522c1f8f25bf62a710aa2747f901274abbe7094a97be33f364ca692853a9d15935c49cd6f787ebdb124e9b2002031b5450c7421762e90e93b2fca0657fc1537d39c788733e5643b40c2313e924101004f633a667d38aeb0a1277867bc8342c445b5358059c49af9a402597096165f1f8b0dab3c6900a679dfd944447baa12010d4636ac793150a92991e1e1b440dcc2513729bc693a9097a725534376370221775396f0586f94ca11357fc8ca75f6d0530919b82dd837a6820bd01ac8127259944cc6b5193c3dc195e9c96413168e706a9b4c694e20a26ada90c22e946f16e9b61696c6103158137b141dc7564e11cc062852996710de46794648cc25d169a1947a4a313df8282f55364e42982fea78c8b94035cfeb52edc2261bf46d95119cfff78a2098c9b04641c32740023a73c8a4a36a5a9fad7b9cb0ab31a2e8282e2a6430a767a5557a9c083854114a25b59c5e73930c501ce6cc74c542bae790146f0ac8da908332f2612dc8096ad4ccc94b7e67d42f6cac60e412520ad75542a1945d0130c0e036bf3470f1a8ceea98b58dd70e8aa80e79eb39bbf0269a8b3d9a88118e6765e5094fc2bc4ccd762440f2284bd698d262bd35142626dc7a953b9ae1fa504fd122f2ec171e1c1b8190a3cd98292e36b10cb6395f38610f87ce8501ab5923804656852de3970af388b3591b40f26c18cb2ccf07287a1b5d8aca96f1d02395466ea1920a5c48bd5c108de46358449b3ed28bc5cb133059cc42877b57d6f9b72f90310e3b85b417683304bde6b2b7f29050c1b039b8687258841e8f35740900a4f3f816fc704ecd57cfaa9bbdc516551099878b7c1ea8d58952f493272806dfdba669db08092a3a4604c375726b7de68dc4365149627612644c8945126799a9ef3a3e2548aab9a9244518257edacffba950ff898301284b1c1c953728715f70c9418b7a0ef728ecdca9c0b7a47de68b991c9198fa5ee660787942c9f7b268a8a4a8916b162e140e3ee872f679510e90126a3474c6978d15218f96177c2361654c85796749477c206ae78a1eeb0a71debc8da6ac0632b167ac6b2a9e1828cd82525419367f59abc5077e193ab6c68a6d55b5a8c2983f665c068de2bbf825c08cc318a4e00f9138378e0488f21a1369e7515315800044b21ef855ba01709375799004329e3c6720764267320fae5b1921fb796903b446865670f97c3a8a808e239f86475eab2094d5309c5c3ccd44a9b937892c1cb19140739f512347bcc535580a0cc11881d7a6831743136737a8cd3926a785322bc6101c6ba0f6494f53380358ac0fe34ca71a745b4c27cfd18910a2127f6e7cb070c5be59494f2932abaf8a8e81fc207ceab4271649ad935aa33158e0e42a7d462fb73921a9d9671238123cb06e67dbca0c57bdd7208613b60d68e53792f806735b9e53ad1123dc506d21fa1d8e6f7d688229e1d45c4bf3fd2c9548d971ab6c360edb"
+   }
+  },
+  {
+   "options": {
+    "operation": "decapsulate",
+    "parameterSet": "ml-kem-768",
+    "secretKey": "3b675b31614731cc538c050b54b4bf00e02e097141dec83162934ee0e093b628930a23804de216a1fba08813a0c496ca20e47ed5d87fe7025369a48208f2667243cb025224015a79fe317ec89a3c4f87aa681759d79986b771c13830b9191b718b5459eb4cc11bb2cb64b05fe672a903c570e3a201abc73ebb8a78155a471dbb39c452588f65a7300b54e12c7e91361b6c489ea58babae98463c48bde4a92b727251834427358bbbe7e2b5e9247808b0596da8a2c3453364432d38cc2cc6159495e56890c4c30a965edf91185d00b40e62719f4c3f1c156ed4c2cf830bba49b686928659654730d5d341c56c17d073cdc4f15e68895430c850f0bc0c266903ceb228034656bada53bf85af8dc75eb1181931ca2a3b3255583386b2425ca1050690493bb8c6b06baa4e55553cef320107a396a213aab6e03e4fb7114f213db6236a95f44de0125681c21156ac0483332bdbfa42433a28a5448fc9d3c7fc8ca016ec32a58446dd5106281b89198cbd3e5bc971cb97b11412cbbb6c152bc85fe34650313fa50745e0f9c924d1abebd6a8f5e8be23f32e95814c5e339b9fc311b2fabb5a3790ba92b39f22788c31a403800d5bcabeafa78f702254d99a97208bc9c79871c2c0ca2334782bb0ad63348403d63c11b0a045643acaf2bdfe15bde41818f8a3253e980b194b081c9845f02689e549117b9c77f564a3ee085639d4a71a6c8649127f726610ef60cbc4ea820014b0dcba4adc00b9c6913a23d7a6b15380c6e0af88a6745e3035c5d3941da027eb31a34b364650d88a0fa6aa6d1cc9265328bb5250d21214c5104ccf9a2e788022740482c037c4fc8a9c160ba16db98660642e3baa8059c00ef20893227c941eb8047bc75d5c892bedf40abf16223ac9cf84258dd6f91e51d4b98cb42b7c342086a1a514fbbe90a9a15c22010b1b73c575335b566cda62a6a8c86b0d2697d4759f39360b70622cec42c1185a998b8864707a0e7134ab4dd94e8aec26efdc0eb0dc878ab05ad6acc98e583a89176b9596b986567909abc1c6aa26a473164e8191c644ce80d705fae82ad0f303412626794567a2968180cbcabe91b402189630f3a1ab4abe2436753278ac6268a85a702ff45c5991866e9e5b5700ba12564c3a8c885d5d58092b810bafe1808cc65577e481bfe93f90a98c5422a300ac6027a1b27f63c28ac9295ec882870c686e832067f78456d10ee21abe47b689ef96a1c9005a0a78093f090e5365a51844562ff518fa173e78fcae7fc9125fa33f06ca12197629934b230dd9c33760607cf0a008a65ab4e5c9d05b093829a877640722d8875f37b2daea86bf245eaf6c9baada72dff28c87f3305a022206a4bd4e490fb27060a79cc89dd9767b923b13420bcbe5752aba2c082a626e9b6feb509c07391327ba83cae98871750a299c51cebc9cf61b4cf83a253df7a63054b37ed08dc5d32ffc19b8a634136b607f6eb32969889e2f7b439669526263b242655253e96dd05a3fd4715af0746379093f7b876157b3cc01821f17d08e60b719f05b0464958c99a0a3609bccc5ea3ba8db8e85c8205e2cba5f7ab730c377a28ca7a76263f136a357f27c2a8740c1652881a687527a46c2f825bb78b5c7b2a234bbba45a65d6c2488b8fc68ec7b9535b75e71e9a719601910fa825e9c15e8420c018a8c58d59d296a7537d2512dc85fb13a3d930ba4b914948d3c33dc07a35fb80783f0baafa517d41142efc7b423f85717d7cf038365c7b5c261c27f0591c3ecd39498719f1f7ac3d533c1d8fa2a954c3c538b6c774b3eead42c5172a1a2ebba3f1c64b1a61054e112772602779bb244d10be3115064dac268db6eec6ca25fc86ebbec39c6bb0155bc6bc256c417550c486602f545928c23729ba9478ca936941721a4c39c98d7baedb6537f28500af40f69021f5958ae0759943d177edbaa7b95b6713a928fb27b144e16b9cc7b79adb767eee7839cd16bdf649778899b36c17ffda12011643881c6131ca1189a3c281ba43068aa5f3c9bc0ee24303f9a66f338081ec485d1158f7a8810b017a1ce9a04ec20a76db6c4fd56aa3c7146b9b60696403706a96bc441bae3670583d43912ab4d11ac79bc90744798a59c61840f971eb0c86950a77df8c2a3e0d77763e0bb9fa527c20338b7030b76bbb8f3798af985002e712d7e5b6047a97cae5a5bd5fa1b6714301f19a4d717b9548945f558c1aeb1b9c2fb86c4f03e5ac39b28f66ba5e46d3dd294e9872e9a321da02c4b3eb45f8973c696caabc0d7afa2928d4e050e4d2aad0a349f3440926463336184a2298333b72c26cbc110b47a126e338245490f2dd6a6b0e0a4155a3694d05f14388277c085db51a7398358399a0ebd6686f8a09e03f36e80e01b1247c8d4e56eb9b28144a621782a000b970d43087f643c58bbeb1e44c6242ea3946dec943ffb0a7d6b56c5b293593b1214a8c3e0c91432a051d6da490359a06ce25c4c4cb7b9d1349c597e416a5af0c5ac007dcd50a3ce98db2010519d32a2320a2147cc40b13cb37eb4d187dd95243029240074af5cb65d6cb38d61477e3b81ca241942606b1d7207278f7070ace0b8b993c8684866f82c8de5b687fbb44b8cbac9d2114692cbc4d9708aee457706bba512f7818a362127e31f1ac66cfaf6a0b4d40d22d982f2e9b04bb271d317a6bb296a37eb95319b2338a6255ab873e42a912ea60abb518e798b1e3b5b38ca487fd698b0b93260f42151fcda348d4b08d242596d50053a0b7d4fd01c8c008500a5675b4039fad933426a71a63800efa54cdf1465c1dca260a7236b218bb950caabdb6378807b46c9b73a65390fb603e4e81eacd3aa400bbffcb11cd4454e5411b3a3e7964b3964b223b2160b1f188719f3a0cffa9c1e0022bab2e8579b1c96518c2a4cfc1d519ac8ea635c52dc93b3035b25f5b6cd12a18ea33d9d94189ad1a4e238afdd435b0ff02478c90dff9a854c1c1f92a581dfc0ccd9c8686d55684ccc47b75668bef2aaa2390edd136efa801e43543f251363d5584d3361560f898e02d52c2e8424f7425b0b4350e3b053b38735b39411a981b5931096f8c07d91272b2d74793fc23ef41920cc3a4dcf5542c6fa69652c747ff8241a2b7df7ab6427475331c7260ff4127dea6f2a5bb1ee2356845540c8d5a77605882eb8b1c5b63dfffb4e2d1805cec65dbb8569742a21db818e4147468641acd0d1c861b87bc5108594928acc23bece3b38ac60c35d04929de39a90bf96f8e15a36c85b6810c85719f1d3b37f2f90990b01aa56220e9f0ef66877afaa6f4d06d060a8dc22929ce58e11efbab97453f27e6e3500e284024812ad76c4f440363f621dc8f0719d2c0ca152e3c73ffa8949e59297352410990f24455f",
+    "cipherText": "d00b82d84e8efc1b01e75fee0d1bd2f82ae22ee676fa8f214410d2c784a063067bc5afe0731c572eb6e83217eb6449dcaefaf95a774f43ebcbb5d62ea1f522f60dd46c5e6c5bdc0768be7f8bcc8da307278fb5aef1dd80f83cd5bcd595536b2b52134d5c19eb5fe5b93c1f18e18ba44f0b20e0e9de39112ba70faf9d2780ae5e500b0123b465d50d19892b7db1b27dc0be9579dd50a16ade3e88b25f5a4d2c8440beed7f28229fceddea380364919cf562d6540d9de1af9a6b9530600f132a924f98b5a1c11a5023d4a7eb057402b285d583c5726b748ba9915977b66bf960a5e37b380aa0244e20cd2bd0fcec2474978d4c18fc59a76735c1851422b663a9534509d5a8a17dc0db2f3bbf7e9730ed6bf19775909275dd32aaf75f7543416f53cf990323bb5e78b1e6dd49c382ab13b40bfc98cb55c54c4a5386cae4781bff37c070296135a44b7cc5e1f50cd05535265f28010e56c32d0996df180726f7224ef37d01c83245a1a6554c1da507d821ed9fdf9d8004bc91bcc5b3f3a894a879c8b3e73fb50b5cb2d5fbe904ab7cd99b6e1677dce422ee0754773e343ef0f69f09954108ae1702bbf7d7502b08c82ffc31564f3cdf80c799a87606b08f77c78ce03a2faf992b0857fe26cd1fb7916e7d5e537fa50fa61b8d39ba432d3d4605e761d7098f0ab54e6c9ddd5600723d4433c745aea2254962e9194f395b416a247722a9a70b2ee0cfcecb16c0f66469e0f309662f7d14046618c7deac76497b1f46a94e7f629e598eb8717d248df62fa3c5ed923f5cb52f0ea763e8c5e752c9a2fd72ebb8100a8fd196e4819cca90b807ae86f41276f13259e48a33fc42adfa05cb86ff8d41979f75c00fe39290cb70d6545faa5b60e7a7d53c6dc5de613e4d3a9a751ba5ced9e2f6e05c9104f974f42dfcae9973ded2b38a44e3db631bbf3a7771eef06a9c301a3634f00d9677dfc860c16c9f27127a2e795e56d893c016a43441f6aaf48f1f608a2af9980bb617aa511d2d95fef56bdd16c49c260de62c3330965b518268364e2d88b7dfd2321448b2466ab12da05678fea81a5213db3716b68ecd7bf6df57d1ba18e87853923a59ade7fa47bd355a097c8d17ff7fafbf55de36e1b470c6ade33e357fec7160d69046e53ba7ec4ff7433482ae26de1187b5447462a8424740ce2ccfb8ea3f45b184dda841f1b4d1c34e75e9e13a99991e00b7daa30a2717720399b6f78c9c3da8a95792fdf9d0fb4f3ef16ec06318c98b5e3f94cbb1e7cb970c515ca730937c0784d64456771b840965e9b051382012c4527b9dc04c67ed4d608fc1f6b0d847f7176d8322dd02d6af840b8cf7f6797026caa996b9f925155861db3ea7a344874f9f3cf5078271a741aa4899587db4ddc41ffb1179cad75defe4144e39be1c8cd91eb94927e21fa6f4be6b6e0c5a0175c299d07a2d01d5f53ba9bc6a0d1efbc095e675f2ab894bf3cfd5f2190860f2880be4fec51e782694ff4a51a0ed7f83bb9ef5633863e2fa6f95bd34e944f72983848ee34791",
+    "keyEncoding": "hex"
+   }
+  }
+ ],
+ "ml-dsa-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "parameterSet": "ml-dsa-65"
+   }
+  }
+ ],
+ "ml-dsa-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "parameterSet": "ml-dsa-65",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "ml-dsa-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "parameterSet": "ml-dsa-65",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "slh-dsa-key-pair-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "parameterSet": "slh-dsa-sha2-128s"
+   }
+  }
+ ],
+ "slh-dsa-signature-generator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+    "parameterSet": "slh-dsa-sha2-128s",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "slh-dsa-signature-validator": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "parameterSet": "slh-dsa-sha2-128s",
+    "inputEncoding": "utf8"
+   }
+  }
+ ],
+ "post-quantum-algorithm-comparison": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "encryption-key-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base64"
+   }
+  }
+ ],
+ "aes-key-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base64"
+   }
+  }
+ ],
+ "hmac-secret-generator": [
+  {
+   "options": {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "hash": "sha256",
+    "format": "hex"
+   }
+  },
+  {
+   "options": {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "hash": "sha256",
+    "format": "base64"
+   }
+  }
+ ],
+ "api-key-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "encoding": "base64url"
+   }
+  }
+ ],
+ "secure-token-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "hex"
+   }
+  }
+ ],
+ "secure-random-string-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "charset": "letters"
+   }
+  }
+ ],
+ "secure-random-number-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "secure-random-bytes-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base64"
+   }
+  }
+ ],
+ "passphrase-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "initialization-vector-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "size": "12",
+    "format": "base64"
+   }
+  }
+ ],
+ "nonce-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base64"
+   }
+  }
+ ],
+ "session-secret-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "base64"
+   }
+  }
+ ],
+ "csrf-token-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "hex"
+   }
+  }
+ ],
+ "webhook-secret-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "format": "hex"
+   }
+  }
+ ],
+ "ssh-key-pair-generator": [
+  {
+   "options": {
+    "type": "ed25519",
+    "comment": "alice@example.com"
+   }
+  },
+  {
+   "options": {
+    "type": "ed25519",
+    "comment": "alice@example.com"
+   }
+  }
+ ],
+ "gpg-key-pair-generator": [
+  {
+   "options": {
+    "name": "Alice Test",
+    "email": "alice@example.com",
+    "algorithm": "curve25519",
+    "passphrase": "",
+    "expiresDays": 730
+   }
+  },
+  {
+   "options": {
+    "name": "Alice Test",
+    "email": "alice@example.com",
+    "algorithm": "curve25519",
+    "passphrase": "",
+    "expiresDays": 730
+   }
+  }
+ ],
+ "key-fingerprint-generator": [
+  {
+   "options": {
+    "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "hash": "sha256"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+    "hash": "sha256"
+   }
+  }
+ ],
+ "public-key-fingerprint-generator": [
+  {
+   "options": {
+    "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com"
+   }
+  },
+  {
+   "options": {
+    "publicKey": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com"
+   }
+  }
+ ],
+ "recovery-code-generator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "charset": "digits"
+   }
+  }
+ ],
+ "x509-certificate-generator": [
+  {
+   "options": {
+    "commonName": "test.example.com",
+    "organization": "Example Test",
+    "subjectAltNames": "test.example.com",
+    "validDays": 90,
+    "rsaBits": "2048",
+    "hash": "sha256",
+    "isCA": false
+   }
+  },
+  {
+   "options": {
+    "commonName": "test.example.com",
+    "organization": "Example Test",
+    "subjectAltNames": "test.example.com",
+    "validDays": 90,
+    "rsaBits": "3072",
+    "hash": "sha256",
+    "isCA": false
+   }
+  }
+ ],
+ "self-signed-certificate-generator": [
+  {
+   "options": {
+    "commonName": "localhost",
+    "organization": "Example Test",
+    "subjectAltNames": "localhost, 127.0.0.1",
+    "validDays": 365,
+    "rsaBits": "2048",
+    "hash": "sha256",
+    "isCA": false
+   }
+  },
+  {
+   "options": {
+    "commonName": "localhost",
+    "organization": "Example Test",
+    "subjectAltNames": "localhost, 127.0.0.1",
+    "validDays": 365,
+    "rsaBits": "3072",
+    "hash": "sha256",
+    "isCA": false
+   }
+  }
+ ],
+ "certificate-signing-request-generator": [
+  {
+   "options": {
+    "commonName": "test.example.com",
+    "organization": "Example Test",
+    "country": "US",
+    "subjectAltNames": "test.example.com, www.test.example.com",
+    "rsaBits": "2048",
+    "hash": "sha256"
+   }
+  },
+  {
+   "options": {
+    "commonName": "test.example.com",
+    "organization": "Example Test",
+    "country": "US",
+    "subjectAltNames": "test.example.com, www.test.example.com",
+    "rsaBits": "3072",
+    "hash": "sha256"
+   }
+  }
+ ],
+ "certificate-chain-validator": [
+  {
+   "options": {
+    "chain": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "checkDates": true
+   }
+  },
+  {
+   "options": {
+    "chain": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "checkDates": true
+   }
+  }
+ ],
+ "certificate-and-private-key-matcher": [
+  {
+   "options": {
+    "first": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "second": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "first": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "second": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "public-and-private-key-matcher": [
+  {
+   "options": {
+    "first": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "second": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  },
+  {
+   "options": {
+    "first": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAo1g53j8oBwBo/PBeUJja\nb2YjxNx/iBR9T86fkeB3K0G1gUmf7zZ5vuIkRjCwPKEKSiWntjXJqFzZiR5HdHeD\niboPL0XUYPWbT8rjgEO8wQNFZoR0sl2ErzUm6vCAQazZRICFazUT/ciMtxWGCzKx\nGeR1nuRZFUOXpslHIS/VVr89eMgkdrvZp6jjP5CUvsXsUi8W2jI/FWwExvjf+LAI\nRtd4vS43/OJALknVyQT94ngeO/rXL++FJfVshYBgVT+BnaciAbnmuN1H0IitZy7v\nLJn3yVdv4mCovzgUnzWJYWXCm9DpZoLBjYrrUVUl0OWjrP4BjXGGpLQks9R08eza\njQIDAQAB\n-----END PUBLIC KEY-----\n",
+    "second": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n"
+   }
+  }
+ ],
+ "pkcs12-generator": [
+  {
+   "options": {
+    "password": "changeit",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "friendlyName": "test-key",
+    "encryption": "aes256"
+   }
+  },
+  {
+   "options": {
+    "password": "changeit",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "friendlyName": "test-key",
+    "encryption": "3des"
+   }
+  }
+ ],
+ "pem-to-pkcs12-converter": [
+  {
+   "options": {
+    "password": "changeit",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "friendlyName": "test-key",
+    "encryption": "aes256"
+   }
+  },
+  {
+   "options": {
+    "password": "changeit",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "friendlyName": "test-key",
+    "encryption": "3des"
+   }
+  }
+ ],
+ "jks-keystore-generator": [
+  {
+   "options": {
+    "password": "changeit",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "alias": "test-key"
+   }
+  },
+  {
+   "options": {
+    "password": "changeit",
+    "certificates": "-----BEGIN CERTIFICATE-----\r\nMIIDgTCCAmmgAwIBAgIQAdNcqKPz1TznRorPerE0RTANBgkqhkiG9w0BAQsFADAy\r\nMRkwFwYDVQQDExB0ZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRl\r\nc3QwHhcNMjYxMjIzMjM0MzI0WhcNMzYxMjIwMjM0MzI0WjAyMRkwFwYDVQQDExB0\r\nZXN0LmV4YW1wbGUuY29tMRUwEwYDVQQKEwxFeGFtcGxlIFRlc3QwggEiMA0GCSqG\r\nSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCSwoTUUFglR4PJsS/dNprWSsACIP1ZCeXC\r\nVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8nLSPBgzU7nhPQhTKbbpa\r\nHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd5jqCVz6IwKaKHQHc5kwj\r\nng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O6Qa99A090WZfxZMOJ5Wc\r\ntQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW04n6rr1ZEWMNC+B9k84r\r\nLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2fjSM13EuzAgMBAAGjgZIw\r\ngY8wDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMCBaAwHQYDVR0OBBYEFH6EdCL4\r\nyObwP9zUEtica9TBMyTIMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjAx\r\nBgNVHREEKjAoghB0ZXN0LmV4YW1wbGUuY29tghR3d3cudGVzdC5leGFtcGxlLmNv\r\nbTANBgkqhkiG9w0BAQsFAAOCAQEAY5tts849ox/8IxEnufHbtWep/iX4d/igDaTH\r\nlOOTYgViGv5rNm3xEcpPcKETdb68vDXGQos3SNDS0ewOufrCkpJ2zyXE0rT3Tz7w\r\nRAz3wcCdoQu6IuiIX90Ii+EmAoJ8mrNVi6zv+Bw0JS8OVo6sg6lYMucku7ixoW3H\r\nKctOVbpRamIJdNQCm/Fe4j2IyjoiiDASAT9KPsumhlnJlozG4ebU+i12isCkdp2K\r\nCMyO9b+C8agszb+LBSt2cXEcCB/In6oz0pgehCEVZ8/Jq4qvkfQECaz6XWytckQy\r\nVw875NnRqOTn5ZgPQz1EZ5r96GyTkAaQ4oINxPPonzm1iE37yA==\r\n-----END CERTIFICATE-----\r\n",
+    "privateKey": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCSwoTUUFglR4PJ\nsS/dNprWSsACIP1ZCeXCVXREoIOOaivznDMxMCqCoAo44tD+mXevI6Q0gRjpJMI8\nnLSPBgzU7nhPQhTKbbpaHhe3AVNFlAYI6qKCvF5vAC93IKu6feHGS1pylV+qggkd\n5jqCVz6IwKaKHQHc5kwjng9wtw0lF4fLjDAoCThVbmrUE6xSiOQUUwvNU7joXT4O\n6Qa99A090WZfxZMOJ5WctQ3SCbWB0zto0QSuSApwok1yVFTGwlAnUhT0fbKfFCOW\n04n6rr1ZEWMNC+B9k84rLmIvUyDRVT/fg3leLdclhMkdG1g7/0TcIjnrultqmY2f\njSM13EuzAgMBAAECggEABZIT1hm19Qr2KSbIq7YwEBEKL4byCnMAcwJv7Ih+/sF+\nKUL/2OQR3zv/k8cWBvv5hGmg+pniT8pPPHeifx4vnfKZUev17Uo62cMs/O8JqqIp\nzSUtE93eOVIP+ytU6WTFfzAY7TEQMigrUWu4fEVJ1d7o02SylpI41mrSGjdXparI\nGCMHOgMR6mWelaN9pBQU5s9CPR+26Wk612bvAt92BsbklCu8jwPL+bagG+ozoFIf\n9HLXQTuu+RFe96oqJjevjjXDrwlUB2uEBaivok0WTmamLYhtVgKz8R1KV2EQCwmi\nwq5rDaVAW8ClJPSrKKUVSB6+d8k+92lrbcg/j4K1GQKBgQDISAUMv3aXl71ix0qS\n4Ij+/Ua2YVlmDLGuNQh8Pi4IUA9pZxAFaEaE0ZvKOwRUfekiAR3yyCUFZQUyCAW2\nvn7CWl+tr/TtGZiCQUs0cIO8MTHKUku2dSdoceTdyfVhu5J8tQwwpDFOlN59kvaD\nLTIQp+tM6uUUcHD39CFFBbJ/SwKBgQC7lra1TVb29z5BIfi2VIWFEyTbBzX9mfWB\nXgIR64L9TlpQxJqy4w6O+5lTPsikBNCW1szm+leS9gBjgu9KVTY3U6+eumS/EGJJ\nODAAY4UKKV7GFp2Wp7OB4ISI7e6Q37KOw3UiFT3xm20a2lMD/4090oEtfwHfybj3\ncpdS071cOQKBgF+8RWWtk+OsreOsvdHtsK6qpQWDDTfBs6FBSngRRPHGS0en8zmS\nebr9cwm9Ijm9IhaWEBnAYCnu+wfKW+jZsD/48SlWJa68gHErAubjLaVkopdCtVxX\nLeo4Hx2Bb2EzRzeDV3tc0RDuClheSqWzke3yRoCy+6PEh8uOj+Stb4B3AoGBAJca\n/Uwn43CGkrA2pDiC9xbN5/dC5LvGo9s0lahHtLlEvz2mURLeEaEdjFFhFpAAjOGk\nX2ODrr1jycZe91BCOazxjVrnvDWoBfQC/a+ies1Hq98W4pQzvEZXS4tdVbl/aD7V\ntWniAIa5c3aY/RwQY360LXgvgZv5yzQQK1L92uAJAoGAZJqLzXtCASeGOxZz3Cn9\n85TaD7SMlns+Wwoebqcp0tNri2Bx/xBN2/HR/yHAbGQkkiwMVao0h27MSFPdSWws\nFzK//9W4Sxw5YV5BIZPfBg78QWfvLEIk+WqReUdiXVsRDm+EIgIhltlE9mmX2dXo\nUWayUs5xSC6302FWV9w8jxk=\n-----END PRIVATE KEY-----\n",
+    "alias": "test-key"
+   }
+  }
+ ],
+ "ssh-public-key-viewer": [
+  {
+   "options": {
+    "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com"
+   }
+  },
+  {
+   "options": {
+    "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com"
+   }
+  }
+ ],
+ "ssh-key-format-converter": [
+  {
+   "options": {
+    "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com",
+    "direction": "ssh-to-pem"
+   }
+  },
+  {
+   "options": {
+    "key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH91JApJ4eIxhIGwLrTC/e4wsVWHnQdBljlfshD8QzH9 alice@example.com",
+    "direction": "ssh-to-pem"
+   }
+  }
+ ],
+ "private-key-encryption-decryption": [
+  {
+   "options": {
+    "key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQCjWDnePygHAGj8\n8F5QmNpvZiPE3H+IFH1Pzp+R4HcrQbWBSZ/vNnm+4iRGMLA8oQpKJae2NcmoXNmJ\nHkd0d4OJug8vRdRg9ZtPyuOAQ7zBA0VmhHSyXYSvNSbq8IBBrNlEgIVrNRP9yIy3\nFYYLMrEZ5HWe5FkVQ5emyUchL9VWvz14yCR2u9mnqOM/kJS+xexSLxbaMj8VbATG\n+N/4sAhG13i9Ljf84kAuSdXJBP3ieB47+tcv74Ul9WyFgGBVP4GdpyIBuea43UfQ\niK1nLu8smffJV2/iYKi/OBSfNYlhZcKb0OlmgsGNiutRVSXQ5aOs/gGNcYaktCSz\n1HTx7NqNAgMBAAECggEAUG7/4+Qmojf9+tukHbz/Bw79OxG3DPvF7xgYdF1bYSYU\nqgrmogUpsyipYxTTm69TIUrkiHF5ERpTllUeK4g0cgv4MTeKCoq2xXZrS3xPhJ3H\nPWGpEzHAxgP+2369MVnbjQNab32uD/CC9h63qGj4U38vuiPIiBOGKD+B8qIaxAFS\ngV6BMk8Eut9v8Smaw9bHGhnsM8w9lcNcERs6InG2vYWduqG+h2OGtxZVWQ478O9l\nd1ZyoNEaiTnOQ0ctjqkRfIyL/fxcp5zLGFFxw/qw+Mc5cNIcMkuO2uq5IMMBpaOe\nbCqcL4x75fcEq3lqsb3sFFbbBHOxE0LidFX+3IURkwKBgQDhIxfBIPTyPzo8Fadw\ntqQvvNrEyRu9JdROd/GfFTjFRC9RmeBm7YYdvsP90DYgXR4sNpcyUhQemh9ZxOpg\nrl1VhnmuXZfoZ2HR7j1vhD03T46RPHmnMfvhd1Kbn728UQqNTWoE2UJu8YHhmGbE\nJgWAr24czsRcLiLf6WH0QcNnAwKBgQC5vJqQjYvMD5KkIPA+u9GkBEejQ5qRa6YG\nKdhvzx+o1yzHEzBce+gRArSnrbRhzR2jSokG8L81fOJkj7+uqxQx1DOXX6u6S64O\nuvKKqOShMSpN/H6twBcn466YCecBmdoCBuySYC4oQNd5MlgooVDScZslrvPBN2tn\nfJaYSq/7LwKBgFZlnzIQMa/dL73rGWyZynw/XzzxaGG36LeMM/82p6icOAR6prEZ\nKcS0doYqpvrYgUG6WV+IPAxaXPmYJdGgWFT/3CZb6HXZZqKnaJApEUzujOmTaaQN\n/HlTzzHFpYxlFUWQlcTykxn8ODmYwKc5aBcwO3N2rcgqNFv1NhAERLZ9AoGBAIu4\nST18fTFgdZtp+8/1UdrkLU+vx1KlfBse12YklVhZpaGL2dF4lDZXpraMgSkhN65i\nn3nNGMmPzG6BhFxM7cAeNUEmAvT9gU4ra9DLBFINvhk0W8cwvTqQmAJfUJtvtQPZ\nWZUzLQWy4WSWbqMB1t63/1H1rgAnRHBw1IhzhraZAoGBAJ1AZn6JU7LNtVP3U0ty\ni9qgKPmllmHuBBjZ5avmZJ9Zi+0qG8vbWGbK9jKIkdkAtrwYZWoqZsWxQeGZPk60\nZRCaXIYSgG8jzl2HIqzyoCQa11SFAsFjTZuyy8buZ+N7PCNoxWgi71g1JhjyMSx8\nTuhbwop2WBHFYnfk9ukZ8LaW\n-----END PRIVATE KEY-----\n",
+    "operation": "encrypt",
+    "passphrase": "correct horse battery staple"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN ENCRYPTED PRIVATE KEY-----\r\nMIIFMTBbBgkqhkiG9w0BBQ0wTjAtBgkqhkiG9w0BBQwwIAQIrVyD57ZZgnYCAwM0\r\nUAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQ27qATqPtoea5p5Evkrch\r\nyASCBND5Zxaae7mcpDp+nJDg2Lnd/V34cVSJX1AsSJKCDwZwITanC6DVp17hTEr3\r\n7QIzM7rHnwDvEnhQeLGsOWCo+LoosVJVvEQnzlbPEHxjBijr3HepNICfasnHb0ot\r\neZSmteCSrRYq0aTLKxWwQGsqBExg5ARLEYxml5oZNPuqdFTc0r1prv3t1g4ZgC+t\r\nBbxKychQ/gIbGkuhmvAXFKaIN+6Cdp9qvdTvFRwq+J4lK0K7yvBsnHVqIDIvKgYe\r\nB20A4TTobPUC50y51eNiTP9wacrslMVPQtmddG0ZfOnbeV+3ZT8/3DOI1lTi5330\r\no1xYg/V0CXbS1g/TIkaEdCjtlxN7qCcq68o/M/L3TvXL1DZCuDlYUUo3QhTC7Ko2\r\nZ5KmrXiO3qMNznJbIUKjuPGeZOipuFynt1P7Ea6yaueN0IQHo9NZq5LJyeHQAcVN\r\naq0dh9WnPzoGK1XkbK50pdLwG1nsYn7beM+GtXiaqDjGur6I17wTfxETrLcLNmf7\r\novYZ42mmRVXi1ypAFaoTwllDDFaaa0fDqC0bSzVeNzhFfdJxKKgQlKYXPUtGkPFu\r\nM1W+SB2k6X6qZIa8HfszoLU/eVl8mPQj81Q3LVldlrvK+3fHP45mxaOyqOEBr23J\r\niYPOemeFIUvZwwjxYYU1oZ7q4PMm6iboTOUCFq1QydslXaupLcqzUoWyOcz0VXHK\r\n6r1V6/7HPSqkttYeYiqQfWlygp+v94sk0/3smeVRIPw+ZtJPW5Xe51mIgmGK4YoZ\r\nh8ltoZ2RkEs6aUiM8TVHuqkykj2TeM7de12Wum02CAomMB8IrZAhgEMfLKM7sA5a\r\n99BYtYqENHDDT98LzUs8Xrjf/J3vpo59aBvhP95wCL43hf7EfxkFU5wy0pjfV7Nn\r\n3ByUUAgSoLGICLc9aLIf4pFBY+2mMD3TbvE3BwPI+LB+NMY66ZdMYF01La9i7R9u\r\nl6nt8o+JXYH5LXoOKcS0/8T6DDIT2kwnfCE9oOwAi1pHTPeHkuK/zUMvVrXhP+wE\r\n5bC4mTMh8bYIC1PO2hcInOj74izaTo5HF8vYJLFT5R+JfDQ9meX75lveOW3+XtyO\r\nVcjdRXK3NiB3DkC3fg5DK58kfT+mG0ujdkMK1+Y/K7rwUj6OnqRYk5S5uL7/3nzw\r\nEiqtU6cabsRapRdsL52wtNl9H6s5nIGCGVrrZxhTQNQwAZ8lKcy5Afy5DgVZnP2c\r\nJWwFaqBqtpBrzTN7yQmg31l1NM5LiU30NoYzrfXBQ97YlyAzmReTsilSLEd0Oq3m\r\nfJc0XUqBzSNj01fyIp8t1Y/wD9K+FL4zFc6/6/OG4YwPpxf6VtBGY1hk3fs1dX6K\r\nDVhpN16sBqNmiMCot+8uApafYD9JhonVHg268YmWQEC6oGw+cm4dpkMjhR7m9UtT\r\nJTEv2rQukGkgOnRUCG3FfhUBNWXwBVbmOuBx6GR4HfeBDGbYmaiwSXb1Qw05LL3I\r\n/fEdDsAuDMqaC01+hZdqyIuUt1I1jtrll7vGmWz0rE+ug9CBGp5ipvJtE3KQm9ui\r\ncxybhlObcrjiPZPY3OoI1fzFNwoaKNKGokOEhgnC0z5eUkdMHOgLyP6N9YrZFM0M\r\nmYHIqARdtxN6YhTI6ADXXGv8CKa5ixZpUlIWPgxwym//mCk31Q==\r\n-----END ENCRYPTED PRIVATE KEY-----\r\n",
+    "operation": "decrypt",
+    "passphrase": "correct horse battery staple"
+   }
+  }
+ ],
+ "private-key-passphrase-changer": [
+  {
+   "options": {
+    "key": "-----BEGIN ENCRYPTED PRIVATE KEY-----\r\nMIIFMTBbBgkqhkiG9w0BBQ0wTjAtBgkqhkiG9w0BBQwwIAQIL9Fy3ikqJqwCAwM0\r\nUAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQPj3z2zFFRkXxHgDKuaG3\r\n7ASCBNBMh2r9eiDYkiIEBkMNAUeRIRUoEpfSup0l36RCRKm31Dz4rtailPshr2Tp\r\nz40EDNd0W9/LPAKBoY8TfAgwC80OSxO6faHruiZqBuEK56YpGuLaGcByxWMMFjG9\r\nR7EsTadGw0nyWtI/LeQwKlng1raPii7D/Ingoc4hWpdbAkLnmCq7sq+2XDTU8Nw+\r\nHzxJJ+P4lHZ8OQh8IejZ0OG+iF34FgGr4G13hzU2ZCYMF0DqZdPKWxg8JcWKkbVk\r\n1gLfUVgi57XpRhhC3EGEyIhwO0t3OurdOfzUcqPKfarjPx35/jRcYdt0wtWBRTFN\r\ntO29ZpylFfQ9a9NjZYafWQN/+xR+KAvq9FfAPzcfnof5m0UhvbzLZIg52F31FWHG\r\nZ5FKWDWQ0Y07ZzgypOLhgCOpuwae2S6adO2y7S7VZK8lrXpcplhkk9wDFpqZQVnq\r\nT9keNYCvoz1rtzD/I6nxFIDePC9F4GhGDWMaTTe+F8s0MuTVV4YVmVCGl3tm+99G\r\nMfQ9srn6ZNJnqnTDMqFrT6nwIbeQdyA2jhTGzE+oP0dfumQqgKlGhyQfH1qRG5Nz\r\nriPbAIl0ES1FY5VS8pYfqoLSXrZiqu89/NQjp0FQpsmrnb4WeCW6mCGrUR83c54w\r\nNcGeb/PIsnhp+ha2WelVrOR/eaIJiKwFerKS34xUbSxI0dXqj1B9ewM8bePJgRN5\r\nWI3aehFoepmN7RW/hoH+XyRPPbaIYclDbxUqNPfltQI+LuxM+tqsZOZoRDyLVx6b\r\njIQpcKNRcioWQrUVMISNONWgR6/8E3+7N2YCJDdTDgUSjZs9foc+B+Nko18lIMf6\r\nW+nyVU9v/Jl6+ebclQSySh0RwgoblJJXVOdBO2Zo7R+0sz4Cb9MnsCJPKA9bGGNJ\r\nB8jd0KhxcYth+Gg0Yt7pf3ajZyUedQRDcb3DUnjT1X+4+Y3XmzSx9cg5EInV+HHN\r\n5ws6ZSYFEx/61pwGXj4d2f0y0CLqU/rdRNeYElKnLTbmFT+vvbTq3OTkn/flClkn\r\nDXHTU2fAsXuESaqT1sFC1e5WkS0stM7HT/CE2VPBggQeFeCHs6EZ5w9R09h6EmL+\r\n8hIQM0K57vP0LhfSG3debv7z8ko5odK1kC75sC0wKiPnv95DOMX0qXqXlMU8hOcT\r\nl7PIoiBK5ndIgnY2SedlwjRANbj7lw7OryKTjTMQR8fPLMc85bBOcYLASIwNoczw\r\nT+MhGcfqVZUz3WzFrOx2PX+6h1mProeg8akzYE/c+VHPDfxPxTW0fbOzTrytCYoJ\r\ngqUOOwDzZTogzXLEA8BKGVgZR+6x34DvZptCz3NF5eDiE1SFcoKBVGD5bhl/SKpZ\r\nM9lk0xsEujiDSidnF+WbbzAWPyuOtNXfkRvWKSY3wAR+Nsir/WgD2T746SDg7aOD\r\nWZ/hOkzMgNyTTXQ/VVceB3fae9JJEOg/WddPLQDab4mQhWGMIYaOlJ7DVriqdiAH\r\nvtNEyO14rndjAunkOBJCZ6gQNi8OSCu0rhIPpThm37pj2DlGXGSv2FtporOUImvQ\r\nJ4l8Be95ep4oExAwT9JZnxL0G5bu787Uso9OWw+juqEi+lMw5ZQatuxdZQ3WOC87\r\nmlgwQpCcGGrYyt4/dqS4iACMha6xsCz/eksjN9uPV+LXx0qOMA==\r\n-----END ENCRYPTED PRIVATE KEY-----\r\n",
+    "oldPassphrase": "correct horse battery staple",
+    "newPassphrase": "a brand new passphrase"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN ENCRYPTED PRIVATE KEY-----\r\nMIIFMTBbBgkqhkiG9w0BBQ0wTjAtBgkqhkiG9w0BBQwwIAQIL9Fy3ikqJqwCAwM0\r\nUAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQPj3z2zFFRkXxHgDKuaG3\r\n7ASCBNBMh2r9eiDYkiIEBkMNAUeRIRUoEpfSup0l36RCRKm31Dz4rtailPshr2Tp\r\nz40EDNd0W9/LPAKBoY8TfAgwC80OSxO6faHruiZqBuEK56YpGuLaGcByxWMMFjG9\r\nR7EsTadGw0nyWtI/LeQwKlng1raPii7D/Ingoc4hWpdbAkLnmCq7sq+2XDTU8Nw+\r\nHzxJJ+P4lHZ8OQh8IejZ0OG+iF34FgGr4G13hzU2ZCYMF0DqZdPKWxg8JcWKkbVk\r\n1gLfUVgi57XpRhhC3EGEyIhwO0t3OurdOfzUcqPKfarjPx35/jRcYdt0wtWBRTFN\r\ntO29ZpylFfQ9a9NjZYafWQN/+xR+KAvq9FfAPzcfnof5m0UhvbzLZIg52F31FWHG\r\nZ5FKWDWQ0Y07ZzgypOLhgCOpuwae2S6adO2y7S7VZK8lrXpcplhkk9wDFpqZQVnq\r\nT9keNYCvoz1rtzD/I6nxFIDePC9F4GhGDWMaTTe+F8s0MuTVV4YVmVCGl3tm+99G\r\nMfQ9srn6ZNJnqnTDMqFrT6nwIbeQdyA2jhTGzE+oP0dfumQqgKlGhyQfH1qRG5Nz\r\nriPbAIl0ES1FY5VS8pYfqoLSXrZiqu89/NQjp0FQpsmrnb4WeCW6mCGrUR83c54w\r\nNcGeb/PIsnhp+ha2WelVrOR/eaIJiKwFerKS34xUbSxI0dXqj1B9ewM8bePJgRN5\r\nWI3aehFoepmN7RW/hoH+XyRPPbaIYclDbxUqNPfltQI+LuxM+tqsZOZoRDyLVx6b\r\njIQpcKNRcioWQrUVMISNONWgR6/8E3+7N2YCJDdTDgUSjZs9foc+B+Nko18lIMf6\r\nW+nyVU9v/Jl6+ebclQSySh0RwgoblJJXVOdBO2Zo7R+0sz4Cb9MnsCJPKA9bGGNJ\r\nB8jd0KhxcYth+Gg0Yt7pf3ajZyUedQRDcb3DUnjT1X+4+Y3XmzSx9cg5EInV+HHN\r\n5ws6ZSYFEx/61pwGXj4d2f0y0CLqU/rdRNeYElKnLTbmFT+vvbTq3OTkn/flClkn\r\nDXHTU2fAsXuESaqT1sFC1e5WkS0stM7HT/CE2VPBggQeFeCHs6EZ5w9R09h6EmL+\r\n8hIQM0K57vP0LhfSG3debv7z8ko5odK1kC75sC0wKiPnv95DOMX0qXqXlMU8hOcT\r\nl7PIoiBK5ndIgnY2SedlwjRANbj7lw7OryKTjTMQR8fPLMc85bBOcYLASIwNoczw\r\nT+MhGcfqVZUz3WzFrOx2PX+6h1mProeg8akzYE/c+VHPDfxPxTW0fbOzTrytCYoJ\r\ngqUOOwDzZTogzXLEA8BKGVgZR+6x34DvZptCz3NF5eDiE1SFcoKBVGD5bhl/SKpZ\r\nM9lk0xsEujiDSidnF+WbbzAWPyuOtNXfkRvWKSY3wAR+Nsir/WgD2T746SDg7aOD\r\nWZ/hOkzMgNyTTXQ/VVceB3fae9JJEOg/WddPLQDab4mQhWGMIYaOlJ7DVriqdiAH\r\nvtNEyO14rndjAunkOBJCZ6gQNi8OSCu0rhIPpThm37pj2DlGXGSv2FtporOUImvQ\r\nJ4l8Be95ep4oExAwT9JZnxL0G5bu787Uso9OWw+juqEi+lMw5ZQatuxdZQ3WOC87\r\nmlgwQpCcGGrYyt4/dqS4iACMha6xsCz/eksjN9uPV+LXx0qOMA==\r\n-----END ENCRYPTED PRIVATE KEY-----\r\n",
+    "oldPassphrase": "correct horse battery staple",
+    "newPassphrase": "a brand new passphrase"
+   }
+  }
+ ],
+ "oauth-token-inspector": [
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "currentTime": "1700000600"
+   }
+  },
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "currentTime": "1700000600"
+   }
+  }
+ ],
+ "openid-connect-id-token-inspector": [
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "expectedIssuer": "https://id.example.com",
+    "expectedAudience": "client-1",
+    "expectedNonce": "n-0",
+    "currentTime": "1700000600"
+   }
+  },
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "expectedIssuer": "https://id.example.com",
+    "expectedAudience": "client-1",
+    "expectedNonce": "n-0",
+    "currentTime": "1700000600"
+   }
+  }
+ ],
+ "token-expiration-calculator": [
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "currentTime": "1700000600",
+    "exp": 0,
+    "iat": 0,
+    "lifetimeSeconds": 3600
+   }
+  },
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "currentTime": "1700000600",
+    "exp": 0,
+    "iat": 0,
+    "lifetimeSeconds": 3600
+   }
+  }
+ ],
+ "token-claims-viewer": [
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM"
+   }
+  },
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM"
+   }
+  }
+ ],
+ "token-signature-inspector": [
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "hmacSecret": "test-secret-key-0123456789abcdef",
+    "secretEncoding": "utf8"
+   }
+  },
+  {
+   "options": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2lkLmV4YW1wbGUuY29tIiwic3ViIjoiMTIzNDU2IiwiYXVkIjoiY2xpZW50LTEiLCJpYXQiOjE3MDAwMDAwMDAsImV4cCI6MTcwMDAwMzYwMCwibm9uY2UiOiJuLTAifQ.GBo0KTfZ0TOHIgQGWmT9TKhTSzS3Np0gIdMg4ly5dyM",
+    "hmacSecret": "test-secret-key-0123456789abcdef",
+    "secretEncoding": "base64"
+   }
+  }
+ ],
+ "text-encryption-decryption": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "password": "correct horse battery staple",
+    "operation": "encrypt",
+    "iterations": 100000
+   }
+  },
+  {
+   "input": "U0hUMQEAAYagZW4cwxZODlBWblZntluv/RwGHu9UgR0mpUTHh5B0mY1WxPuI4Bqge0PTMnh2qnqrrZjEnUe5MDdpkodzPcfmNNFKON21sffTsNL5+PNZTuj04n5LnyTO",
+   "options": {
+    "input": "U0hUMQEAAYagZW4cwxZODlBWblZntluv/RwGHu9UgR0mpUTHh5B0mY1WxPuI4Bqge0PTMnh2qnqrrZjEnUe5MDdpkodzPcfmNNFKON21sffTsNL5+PNZTuj04n5LnyTO",
+    "password": "correct horse battery staple",
+    "operation": "decrypt",
+    "iterations": 100000
+   }
+  }
+ ],
+ "file-encryption-decryption": [
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "image-encryption-decryption": [
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "pdf-encryption-decryption": [
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "password-based-file-encryption-decryption": [
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {
+    "password": "correct horse battery staple"
+   },
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "xml-encryption-decryption": [
+  {
+   "input": "<note><to>Bob</to><body>Hello</body></note>",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "password": "correct horse battery staple",
+    "operation": "encrypt",
+    "iterations": 100000
+   }
+  },
+  {
+   "input": "U0hUMQEAAYagakHvFVNozYeHVRC2aRRIFgGCI7avw7P//iDBxXaZ4Fh4eJeC25gsG2G2HE08az9IpxUv7XglUQknXaoZqt9wvSi0Idx15PSh5NQOVf5P/ed0qabzSidd",
+   "options": {
+    "input": "U0hUMQEAAYagakHvFVNozYeHVRC2aRRIFgGCI7avw7P//iDBxXaZ4Fh4eJeC25gsG2G2HE08az9IpxUv7XglUQknXaoZqt9wvSi0Idx15PSh5NQOVf5P/ed0qabzSidd",
+    "password": "correct horse battery staple",
+    "operation": "decrypt",
+    "iterations": 100000
+   }
+  }
+ ],
+ "yaml-encryption-decryption": [
+  {
+   "input": "user: alice\nsecret: abc123\n",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "password": "correct horse battery staple",
+    "operation": "encrypt",
+    "iterations": 100000
+   }
+  },
+  {
+   "input": "U0hUMQEAAYag1mhZVp4Cp9lEDnjRyAnM1jqIBJJzioCHAk1Eyc47nnWP5X0f2ZUVTj/tj/jbYQ/2UF9YoEABpdDbQcbi7zdFEc6qSRebKUxCB27nK1prhBIphj/JjERg",
+   "options": {
+    "input": "U0hUMQEAAYag1mhZVp4Cp9lEDnjRyAnM1jqIBJJzioCHAk1Eyc47nnWP5X0f2ZUVTj/tj/jbYQ/2UF9YoEABpdDbQcbi7zdFEc6qSRebKUxCB27nK1prhBIphj/JjERg",
+    "password": "correct horse battery staple",
+    "operation": "decrypt",
+    "iterations": 100000
+   }
+  }
+ ],
+ "pgp-key-inspector": [
+  {
+   "options": {
+    "key": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nxjMEayxc2BYJKwYBBAHaRw8BAQdArwC/3CmFgMrfrTnIhakfvsyXG0ZzmLKp\nMdRy2XWOUIfNHkFsaWNlIFRlc3QgPGFsaWNlQGV4YW1wbGUuY29tPsLAGQQT\nFgoAiwWCayxc2AWJEswDAAMLCQcJEGx+SZfheM2NRRQAAAAAABwAIHNhbHRA\nbm90YXRpb25zLm9wZW5wZ3Bqcy5vcmfmWTQ1EGGp5bT5WlPLcuLO4tNXQc7P\nmjZHpl6ZLsqyvQUVCggODAQWAAIBAhkBApsDAh4BFiEEYp43DUb8dh9zVyad\nbH5Jl+F4zY0AAAkkAQDU7TO64j6asY96EvxpNGyg2g++Fd8zTkNJjLuSjc8A\nvAD+OsThwG8IOULwUF+iJES3PaI2PTp53Ws6JrSWc/rN+ArOOARrLFzYEgor\nBgEEAZdVAQUBAQdA6ig/5W0MJrr7xII5PBbXcWBJTr7HaFsit69EWb69ASUD\nAQgHwsAEBBgWCgB2BYJrLFzYBYkSzAMACRBsfkmX4XjNjUUUAAAAAAAcACBz\nYWx0QG5vdGF0aW9ucy5vcGVucGdwanMub3Jns09g0uMUwDZ91G3TvRU5c4Pr\nlBjBukQXftKl7Z9SWGYCmwwWIQRinjcNRvx2H3NXJp1sfkmX4XjNjQAAHdQA\n/RZrZljCh5hJKkY//aqROsmCl04r97yskEwx0DXOF57TAQD8RkITkQtRkQtB\ne3ZuOulyGe6lxSNcM1JMuqP0sBrOBg==\n=nppm\n-----END PGP PUBLIC KEY BLOCK-----\n"
+   }
+  },
+  {
+   "options": {
+    "key": "-----BEGIN PGP PUBLIC KEY BLOCK-----\n\nxjMEayxc2BYJKwYBBAHaRw8BAQdArwC/3CmFgMrfrTnIhakfvsyXG0ZzmLKp\nMdRy2XWOUIfNHkFsaWNlIFRlc3QgPGFsaWNlQGV4YW1wbGUuY29tPsLAGQQT\nFgoAiwWCayxc2AWJEswDAAMLCQcJEGx+SZfheM2NRRQAAAAAABwAIHNhbHRA\nbm90YXRpb25zLm9wZW5wZ3Bqcy5vcmfmWTQ1EGGp5bT5WlPLcuLO4tNXQc7P\nmjZHpl6ZLsqyvQUVCggODAQWAAIBAhkBApsDAh4BFiEEYp43DUb8dh9zVyad\nbH5Jl+F4zY0AAAkkAQDU7TO64j6asY96EvxpNGyg2g++Fd8zTkNJjLuSjc8A\nvAD+OsThwG8IOULwUF+iJES3PaI2PTp53Ws6JrSWc/rN+ArOOARrLFzYEgor\nBgEEAZdVAQUBAQdA6ig/5W0MJrr7xII5PBbXcWBJTr7HaFsit69EWb69ASUD\nAQgHwsAEBBgWCgB2BYJrLFzYBYkSzAMACRBsfkmX4XjNjUUUAAAAAAAcACBz\nYWx0QG5vdGF0aW9ucy5vcGVucGdwanMub3Jns09g0uMUwDZ91G3TvRU5c4Pr\nlBjBukQXftKl7Z9SWGYCmwwWIQRinjcNRvx2H3NXJp1sfkmX4XjNjQAAHdQA\n/RZrZljCh5hJKkY//aqROsmCl04r97yskEwx0DXOF57TAQD8RkITkQtRkQtB\ne3ZuOulyGe6lxSNcM1JMuqP0sBrOBg==\n=nppm\n-----END PGP PUBLIC KEY BLOCK-----\n"
+   }
+  }
+ ],
+ "encrypted-file-format-inspector": [
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  },
+  {
+   "options": {},
+   "file": {
+    "name": "example.txt",
+    "type": "text/plain",
+    "base64": "SGVsbG8sIGNyeXB0byEK"
+   }
+  }
+ ],
+ "hash-format-detector": [
+  {
+   "options": {
+    "hash": "5d41402abc4b2a76b9719d911017c592"
+   }
+  },
+  {
+   "options": {
+    "hash": "5d41402abc4b2a76b9719d911017c592"
+   }
+  }
+ ],
+ "hash-algorithm-identifier": [
+  {
+   "options": {
+    "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   }
+  },
+  {
+   "options": {
+    "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   }
+  }
+ ],
+ "hash-length-calculator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "hash-comparison-tool": [
+  {
+   "options": {
+    "hashA": "2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824",
+    "hashB": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   }
+  },
+  {
+   "options": {
+    "hashA": "2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824",
+    "hashB": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+   }
+  }
+ ],
+ "hash-format-validator": [
+  {
+   "options": {
+    "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "algorithm": "sha256",
+    "encoding": "hex"
+   }
+  },
+  {
+   "options": {
+    "hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "algorithm": "sha256",
+    "encoding": "base64"
+   }
+  }
+ ],
+ "hash-collision-demonstrator": [
+  {
+   "options": {
+    "algorithm": "sha256",
+    "bits": 20
+   }
+  },
+  {
+   "options": {
+    "algorithm": "sha256",
+    "bits": 20
+   }
+  }
+ ],
+ "hash-avalanche-effect-visualizer": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café"
+   }
+  }
+ ],
+ "hash-performance-benchmark": [
+  {
+   "options": {
+    "megabytes": 1,
+    "algorithms": "md5, sha256, sha512, blake3"
+   }
+  },
+  {
+   "options": {
+    "megabytes": 1,
+    "algorithms": "md5, sha256, sha512, blake3"
+   }
+  }
+ ],
+ "encryption-performance-benchmark": [
+  {
+   "options": {
+    "megabytes": 1
+   }
+  },
+  {
+   "options": {
+    "megabytes": 1
+   }
+  }
+ ],
+ "encryption-key-size-calculator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "family": "rsa"
+   }
+  }
+ ],
+ "encryption-output-size-calculator": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "encryption-mode-comparison": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "cryptographic-key-strength-analyzer": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "password-strength-checker": [
+  {
+   "options": {
+    "password": "Tr0ub4dor&3"
+   }
+  },
+  {
+   "options": {
+    "password": "Tr0ub4dor&3"
+   }
+  }
+ ],
+ "password-entropy-calculator": [
+  {
+   "options": {
+    "mode": "characters",
+    "length": 12,
+    "poolSize": 94
+   }
+  },
+  {
+   "options": {
+    "mode": "characters",
+    "length": 12,
+    "poolSize": 94
+   }
+  }
+ ],
+ "cryptographic-configuration-analyzer": [
+  {
+   "options": {
+    "config": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;\nssl_ciphers RC4-SHA:AES128-SHA:3DES;\nsignature: sha1WithRSAEncryption"
+   }
+  },
+  {
+   "options": {
+    "config": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;\nssl_ciphers RC4-SHA:AES128-SHA:3DES;\nsignature: sha1WithRSAEncryption"
+   }
+  }
+ ],
+ "weak-algorithm-detector": [
+  {
+   "options": {
+    "code": "const h = crypto.createHash(\"md5\");\nconst c = crypto.createCipheriv(\"aes-128-ecb\", key, null);\nconst r = Math.random();"
+   }
+  },
+  {
+   "options": {
+    "code": "const h = crypto.createHash(\"md5\");\nconst c = crypto.createCipheriv(\"aes-128-ecb\", key, null);\nconst r = Math.random();"
+   }
+  }
+ ],
+ "cryptographic-algorithm-compatibility-checker": [
+  {
+   "options": {}
+  },
+  {
+   "options": {}
+  }
+ ],
+ "padding-format-inspector": [
+  {
+   "input": "The quick brown fox jumps over the lazy dog",
+   "options": {
+    "input": "48656c6c6f20776f726c642104040404",
+    "inputEncoding": "hex",
+    "blockSize": "8"
+   }
+  },
+  {
+   "input": "Grüße, 世界! 🔐 café",
+   "options": {
+    "input": "Grüße, 世界! 🔐 café",
+    "inputEncoding": "utf8",
+    "blockSize": "8"
+   }
+  }
+ ],
+ "pkcs7-padding-unpadding": [
+  {
+   "input": "YELLOW SUBMARINE",
+   "options": {
+    "input": "The quick brown fox jumps over the lazy dog",
+    "operation": "pad",
+    "inputEncoding": "utf8",
+    "blockSize": "16",
+    "outputEncoding": "hex"
+   }
+  },
+  {
+   "options": {
+    "input": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f670505050505",
+    "operation": "unpad",
+    "inputEncoding": "hex",
+    "blockSize": "16",
+    "outputEncoding": "hex"
+   },
+   "input": "54686520717569636b2062726f776e20666f78206a756d7073206f76657220746865206c617a7920646f670505050505"
+  }
+ ],
+ "encryption-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "concepts"
+   }
+  }
+ ],
+ "hashing-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "properties"
+   }
+  }
+ ],
+ "symmetric-encryption-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "ciphers"
+   }
+  }
+ ],
+ "asymmetric-encryption-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "systems"
+   }
+  }
+ ],
+ "aes-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "parameters"
+   }
+  }
+ ],
+ "rsa-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "sizes"
+   }
+  }
+ ],
+ "ecc-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "curves"
+   }
+  }
+ ],
+ "chacha20-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "variants"
+   }
+  }
+ ],
+ "sha-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "family"
+   }
+  }
+ ],
+ "hmac-reference": [
+  {
+   "options": {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+   }
+  },
+  {
+   "options": {
+    "key": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "section": "practice"
+   }
+  }
+ ],
+ "bcrypt-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "facts"
+   }
+  }
+ ],
+ "scrypt-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "parameters"
+   }
+  }
+ ],
+ "argon2-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "parameters"
+   }
+  }
+ ],
+ "pbkdf2-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "guidance"
+   }
+  }
+ ],
+ "hkdf-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "steps"
+   }
+  }
+ ],
+ "digital-signature-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "schemes"
+   }
+  }
+ ],
+ "key-exchange-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "methods"
+   }
+  }
+ ],
+ "encryption-modes-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "modes"
+   }
+  }
+ ],
+ "cryptographic-padding-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "block"
+   }
+  }
+ ],
+ "salt-pepper-iv-and-nonce-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "terms"
+   }
+  }
+ ],
+ "password-hashing-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "order"
+   }
+  }
+ ],
+ "ssl-tls-cryptography-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "versions"
+   }
+  }
+ ],
+ "certificate-and-pki-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "fields"
+   }
+  }
+ ],
+ "jwt-security-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "pitfalls"
+   }
+  }
+ ],
+ "otp-authentication-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "algorithm"
+   }
+  }
+ ],
+ "post-quantum-cryptography-reference": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "standards"
+   }
+  }
+ ],
+ "cryptography-best-practices": [
+  {
+   "options": {}
+  },
+  {
+   "options": {
+    "section": "defaults"
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+/* Shared bilingual option descriptions by option name. A tool may add `desc` to an option for tool-specific wording. */
+import type { IdOption, Pair } from "./spec";
+
+export const COMMON_FIELDS: Record<string, Pair> = {
+  input: [
+    "The text to process: one value per line unless the tool says otherwise.",
+    "អត្ថបទដែលត្រូវដំណើរការ៖ មួយតម្លៃក្នុងមួយបន្ទាត់ លុះត្រាតែឧបករណ៍បញ្ជាក់ផ្សេង។",
+  ],
+  count: ["How many values to generate (capped at 100,000 per run).", "ចំនួនតម្លៃដែលត្រូវបង្កើត (អតិបរមា ១០០,០០០ ក្នុងមួយដង)។"],
+  uppercase: ["Write letters in upper case.", "សរសេរអក្សរជាអក្សរធំ។"],
+  hyphens: ["Keep the hyphens of the 8-4-4-4-12 layout.", "រក្សាសញ្ញាដកនៃទម្រង់ 8-4-4-4-12។"],
+  braces: ["Wrap the value in curly braces (GUID registry style).", "ដាក់តម្លៃក្នុងវង់ក្រចក {} (ទម្រង់ GUID)។"],
+  urn: ["Prefix the value with urn:uuid:.", "ដាក់បុព្វបទ urn:uuid: នៅមុខតម្លៃ។"],
+  separator: ["Text placed between values or segments.", "អត្ថបទដែលដាក់រវាងតម្លៃ ឬផ្នែក។"],
+  prefix: ["Text added before every value.", "អត្ថបទដែលបន្ថែមមុនតម្លៃនីមួយៗ។"],
+  suffix: ["Text added after every value.", "អត្ថបទដែលបន្ថែមក្រោយតម្លៃនីមួយៗ។"],
+  length: ["Number of characters in each generated value.", "ចំនួនតួអក្សរក្នុងតម្លៃនីមួយៗ។"],
+  alphabet: ["The characters a value may use (each at most once).", "តួអក្សរដែលតម្លៃអាចប្រើបាន (តួនីមួយៗមិនលើសមួយដង)។"],
+  namespace: ["Namespace: dns, url, oid, x500 or any UUID.", "Namespace៖ dns, url, oid, x500 ឬ UUID ណាមួយ។"],
+  name: ["The name that is hashed together with the namespace.", "ឈ្មោះដែលត្រូវបានហាសជាមួយ namespace។"],
+  node: [
+    "Node as 12 hex digits; empty uses a random multicast node (no real MAC address is read).",
+    "Node ជាខ្ទង់ hex ១២ ខ្ទង់; ទទេប្រើ node multicast ចៃដន្យ (មិនអាន MAC ពិតទេ)។",
+  ],
+  timestamp: ["Unix time in milliseconds; empty uses the current time.", "ពេលវេលា Unix ជាមីលីវិនាទី; ទទេប្រើពេលបច្ចុប្បន្ន។"],
+  format: ["Output format.", "ទម្រង់លទ្ធផល។"],
+  dialect: ["SQL dialect the generated statements target.", "ភាសា SQL ដែលសេចក្តីថ្លែងត្រូវបង្កើតសម្រាប់។"],
+  tableName: ["Table name (quoted for the chosen dialect).", "ឈ្មោះតារាង (ដាក់សញ្ញាសម្រង់តាម dialect)។"],
+  columnName: ["Column name (quoted for the chosen dialect).", "ឈ្មោះជួរឈរ (ដាក់សញ្ញាសម្រង់តាម dialect)។"],
+  sort: ["Sort order of the result.", "លំដាប់តម្រៀបនៃលទ្ធផល។"],
+  caseSensitive: ["Compare values with exact case.", "ប្រៀបធៀបតម្លៃតាមអក្សរធំតូចពិតប្រាកដ។"],
+  trim: ["Trim spaces around each value.", "កាត់ដកចន្លោះជុំវិញតម្លៃនីមួយៗ។"],
+  workerId: ["Worker (machine) number inside the ID layout.", "លេខ worker (ម៉ាស៊ីន) ក្នុងរចនាសម្ព័ន្ធលេខសម្គាល់។"],
+  datacenterId: ["Datacenter number inside the ID layout.", "លេខ datacenter ក្នុងរចនាសម្ព័ន្ធលេខសម្គាល់។"],
+  epoch: ["Custom epoch in Unix milliseconds that the timestamp counts from.", "Epoch ផ្ទាល់ខ្លួនជាមីលីវិនាទី Unix ដែលពេលវេលាចាប់ផ្តើមរាប់។"],
+  language: ["Programming language of the generated code.", "ភាសាសរសេរកម្មវិធីនៃកូដដែលបង្កើត។"],
+  startAt: ["First number of the sequence.", "លេខដំបូងនៃលំដាប់។"],
+  step: ["Increment between two numbers.", "ចំនួនបន្ថែមរវាងលេខពីរ។"],
+  padding: ["Zero-pad numbers to this many digits.", "បំពេញលេខដោយសូន្យឱ្យគ្រប់ចំនួនខ្ទង់នេះ។"],
+  ids: ["Comma, space or line separated list of numbers.", "បញ្ជីលេខខណ្ឌដោយក្បៀស ចន្លោះ ឬបន្ទាត់។"],
+  mode: ["Operation mode of the tool.", "របៀបដំណើរការរបស់ឧបករណ៍។"],
+  version: ["UUID version to generate or analyze.", "កំណែ UUID ដែលត្រូវបង្កើត ឬវិភាគ។"],
+  style: ["Output layout or formatting style.", "រចនាបថ ឬទម្រង់លទ្ធផល។"],
+  order: ["Ordering rule used to compare or sort values.", "ច្បាប់លំដាប់ដែលប្រើសម្រាប់ប្រៀបធៀប ឬតម្រៀបតម្លៃ។"],
+  encoding: ["Text encoding format for output bytes.", "ទម្រង់អ៊ិនកូដអត្ថបទសម្រាប់បៃលទ្ធផល។"],
+  charset: ["Character set preset used to draw characters.", "សំណុំតួអក្សរកំណត់ជាមុនសម្រាប់ជ្រើសតួអក្សរ។"],
+  case: ["Letter case for generated characters.", "ទម្រង់អក្សរធំ ឬតូចសម្រាប់តួអក្សរដែលបានបង្កើត។"],
+  reset: ["Period after which the sequence counter resets.", "រយៈពេលបន្ទាប់ពីនោះតួរាប់លំដាប់ចាប់ផ្តើមឡើងវិញ។"],
+  layout: ["Bit layout preset for the identifier.", "រចនាសម្ព័ន្ធប៊ីតកំណត់ជាមុនសម្រាប់លេខសម្គាល់។"],
+  scheme: ["Identifier scheme to use.", "គ្រោងលេខសម្គាល់ដែលត្រូវប្រើ។"],
+  byteOrder: [
+    "Byte order: RFC 9562 big-endian, Microsoft mixed-endian GUID, MySQL time-swapped or little-endian.",
+    "លំដាប់បៃ៖ RFC 9562 big-endian, Microsoft mixed-endian GUID, MySQL time-swapped ឬ little-endian។",
+  ],
+  direction: ["Conversion direction.", "ទិសដៅនៃការបម្លែង។"],
+  endian: ["Integer byte order (big-endian or little-endian).", "លំដាប់បៃចំនួនគត់ (big-endian ឬ little-endian)។"],
+  signed: ["Interpret the 128-bit value as a signed two's-complement integer.", "បកស្រាយតម្លៃ ១២៨ ប៊ីតជាចំនួនគត់មានសញ្ញា two's-complement។"],
+  grouping: ["How bits or bytes are grouped in the output.", "របៀបដាក់ក្រុមប៊ីត ឬបៃក្នុងលទ្ធផល។"],
+  preserveFormat: ["Keep the original hyphens, braces or urn:uuid: wrapper.", "រក្សាសញ្ញាដក វង់ក្រចក ឬបុព្វបទ urn:uuid: ដើម។"],
+  requireUrn: ["Require every input line to begin with urn:uuid:.", "ទាមទារឱ្យបន្ទាត់បញ្ចូលនីមួយៗចាប់ផ្តើមដោយ urn:uuid:។"],
+};
+
+export function describeOption(o: IdOption): Pair | undefined {
+  return o.desc ?? COMMON_FIELDS[o.name];
+}

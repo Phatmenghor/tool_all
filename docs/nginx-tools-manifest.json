@@ -1,6 +1,7 @@
 {
  "category": "developer-tools",
  "subcategory": "nginx-tools",
+ "reusedExisting": ["regex-tester", "cron-expression-parser", "text-diff-checker", "hash-generator", "jwt-decoder"],
  "tools": [
   {
    "order": 1,

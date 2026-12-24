@@ -1,43 +1,26 @@
-/* Bilingual guides for the XML engines currently shipped by the browser registry. */
-import type { DocText, ToolDoc } from "../types";
+/* Assembles the authored XML guides and the recorded results of their runnable fixtures. */
+import type { DocExample, DocText, ToolDoc } from "../types";
 import { xmlCopy as both, xmlFields } from "./copy";
-import { xmlSamples } from "./samples";
+import { advancedXmlSample, xmlSamples, type XmlSample } from "./samples";
+import { XML_PROFILE_DOCS } from "./profiles";
 import metadata from "./tools.json";
+import expected from "./expected-outputs.json";
+import en from "@/i18n/messages/parts/xml-tools.en.json";
+import kh from "@/i18n/messages/parts/xml-tools.kh.json";
+import { editing } from "./guides/edit";
+import { analysis } from "./guides/analyze";
+import { conversions } from "./guides/convert";
+import { models as modelGuides } from "./guides/models";
+import { queries } from "./guides/query";
+import { generation } from "./guides/generate";
+import { processing } from "./guides/process";
+import { security } from "./guides/security";
+import { integration } from "./guides/protocol";
+import { reference } from "./guides/reference";
+import type { Guide } from "./guide";
 
 const xml = { label: both("XML 1.0", "ស្តង់ដារ XML 1.0"), url: "https://www.w3.org/TR/xml/" };
 const namespaces = { label: both("Namespaces in XML", "namespace ក្នុង XML"), url: "https://www.w3.org/TR/xml-names/" };
-const noDtd = both(
-  "The XML parser disables DTD declarations and does not fetch external resources. Review any output before running it in another application.",
-  "កម្មវិធីញែក XML បិទការប្រកាស DTD ហើយមិនទាញយកធនធានខាងក្រៅទេ។ ពិនិត្យលទ្ធផលមុនពេលដំណើរការវាក្នុងកម្មវិធីផ្សេង។",
-);
-const invalidXml = {
-  problem: both("The tool reports invalid input.", "ឧបករណ៍បង្ហាញថាទិន្នន័យដែលបញ្ចូលមិនត្រឹមត្រូវ។"),
-  cause: both(
-    "The document is malformed, uses a DTD, or exceeds a processing limit.",
-    "ឯកសារមានវាក្យសម្ពន្ធមិនត្រឹមត្រូវ ប្រើ DTD ឬលើសដែនកំណត់ដំណើរការ។",
-  ),
-  fix: both(
-    "Try a smaller document with one root element and declared namespace prefixes.",
-    "សាកល្បងឯកសារតូចជាងនេះ ដែលមានធាតុឫសតែមួយ និងប្រកាសបុព្វបទ namespace។",
-  ),
-};
-const concepts: Record<string, DocText> = {
-  "formatting-and-editing": both(
-    "Review document layout or edit XML while keeping markup visible.",
-    "ពិនិត្យទម្រង់ឯកសារ ឬកែសម្រួល XML ដោយបង្ហាញស្លាក XML។",
-  ),
-  "validation-and-analysis": both("Check a document before passing it to an XML consumer.", "ពិនិត្យឯកសារមុនបញ្ជូនវាទៅកម្មវិធីដែលប្រើ XML។"),
-  conversion: both("Prepare data for a different format or generate a starter model.", "រៀបចំទិន្នន័យសម្រាប់ទម្រង់ផ្សេង ឬបង្កើតគំរូដំបូង។"),
-  "query-and-transformation": both(
-    "Locate or change selected data in a structured document.",
-    "រកទីតាំង ឬកែទិន្នន័យដែលបានជ្រើសក្នុងឯកសារមានរចនាសម្ព័ន្ធ។",
-  ),
-  generation: both("Create an XML document for a new integration or fixture.", "បង្កើតឯកសារ XML សម្រាប់ការរួមបញ្ចូលប្រព័ន្ធថ្មី ឬទិន្នន័យសាកល្បង។"),
-  "comparison-and-processing": both("Inspect or prepare XML documents for further processing.", "ពិនិត្យ ឬរៀបចំឯកសារ XML សម្រាប់កែច្នៃបន្ត។"),
-  security: both("Inspect suspicious markup or protect selected XML data locally.", "ពិនិត្យស្លាកគួរឱ្យសង្ស័យ ឬការពារទិន្នន័យ XML នៅលើម៉ាស៊ីនរបស់អ្នក។"),
-  "api-and-integration": both("Inspect XML exchanged by services and feed readers.", "ពិនិត្យ XML ដែលផ្លាស់ប្ដូររវាងសេវាកម្ម និងកម្មវិធីអានមតិព័ត៌មាន។"),
-};
-
 const tabular = both(
   "The table uses repeated records with identical, ordered leaf columns. Attributes, comments, namespaces and surrounding text are omitted. CSV formula protection changes values that resemble spreadsheet formulas.",
   "តារាងប្រើបញ្ជីកំណត់ត្រាដែលមានជួរឈរសាមញ្ញដូចគ្នា និងមានលំដាប់ដូចគ្នា។ គុណលក្ខណៈ មតិយោបល់ namespace និងអត្ថបទជុំវិញត្រូវបានរំលង។ ការការពាររូបមន្ត CSV កែតម្លៃដែលមានទម្រង់ដូចរូបមន្តសៀវភៅបញ្ជី។",
@@ -55,6 +38,39 @@ const enc = both(
   "XML Encryption 1.1 ប្រើសោ AES-256 ដើម និង CipherValue ក្នុងឯកសារ។ តម្លៃ base64 មាន IV ១២ បៃ ទិន្នន័យអ៊ិនគ្រីប និងស្លាកផ្ទៀងផ្ទាត់ ១៦ បៃ។ ត្រូវចែកចាយសោដោយឡែក។ សោគំរូជាសោសាធារណៈ។",
 );
 const limits: Record<string, DocText> = {
+  "excel-to-xml": both(
+    "Reads values from the first worksheet of a bounded .xlsx archive. The first row must contain unique XML element names. Formulas are rejected. Styling and additional sheets are omitted.",
+    "អានតម្លៃពីសន្លឹកការងារដំបូងនៃឯកសារ .xlsx ដែលមានទំហំកំណត់។ ជួរដេកដំបូងត្រូវមានឈ្មោះធាតុ XML មិនស្ទួន។ រូបមន្តត្រូវបានបដិសេធ ហើយរំលងរចនាប័ទ្ម និងសន្លឹកបន្ថែម។",
+  ),
+  "xml-digital-signature-generator": both(
+    "Signs the entire document with a single enveloped signature, inclusive C14N 1.0 and RSA-SHA256 or P-256 ECDSA-SHA256. Supply the public verification key separately.",
+    "ចុះហត្ថលេខាលើឯកសារទាំងមូលដោយហត្ថលេខា enveloped តែមួយ C14N 1.0 និង RSA-SHA256 ឬ P-256 ECDSA-SHA256។ ផ្ដល់សោសាធារណៈសម្រាប់ផ្ទៀងផ្ទាត់ដោយឡែក។",
+  ),
+  "xml-digital-signature-validator": both(
+    "Validates the whole-document enveloped profile. Use a public key obtained independently from the trusted signer. External references, arbitrary transforms and certificate chains are outside this profile.",
+    "ផ្ទៀងផ្ទាត់ទម្រង់ enveloped សម្រាប់ឯកសារទាំងមូល។ ប្រើសោសាធារណៈដែលទទួលបានដោយឡែកពីអ្នកចុះហត្ថលេខាដែលគួរឱ្យទុកចិត្ត។ សេចក្ដីយោងខាងក្រៅ ការបម្លែងផ្សេងៗ និងខ្សែសង្វាក់វិញ្ញាបនបត្រស្ថិតក្រៅទម្រង់នេះ។",
+  ),
+  "html-to-xml": both(
+    "Parses an HTML fragment using browser HTML rules and serializes the resulting tree as XML. The document wrapper, original spelling and byte layout may change.",
+    "ញែកបំណែក HTML តាមច្បាប់កម្មវិធីរុករក ហើយសរសេរមែកធាងលទ្ធផលជា XML។ ស្រោមឯកសារ ការសរសេរ និងទម្រង់បៃដើមអាចផ្លាស់ប្ដូរ។",
+  ),
+  "xml-to-sql": both(
+    "Writes PostgreSQL INSERT statements for an existing table with compatible columns. Input is a flat sequence of records with identical leaf columns.",
+    "សរសេរពាក្យបញ្ជា INSERT របស់ PostgreSQL សម្រាប់តារាងដែលមានស្រាប់ និងមានជួរឈរត្រូវគ្នា។ ទិន្នន័យបញ្ចូលជាលំដាប់កំណត់ត្រាដែលមានជួរឈរធម្មតាដូចគ្នា។",
+  ),
+  "xml-sanitizer": both(
+    "Removes processing instructions, selected active elements and common link or event attributes. Apply downstream validation for your XML vocabulary.",
+    "ដកសេចក្ដីណែនាំដំណើរការ ធាតុសកម្មដែលបានជ្រើស និងគុណលក្ខណៈតំណ ឬព្រឹត្តិការណ៍ទូទៅ។ សូមផ្ទៀងផ្ទាត់បន្តតាមវាក្យសព្ទ XML របស់អ្នក។",
+  ),
+  "wsdl-validator": both(
+    "Checks local WSDL components and names. Imports, schema validation and binding semantics require a WSDL processor.",
+    "ពិនិត្យសមាសភាគមូលដ្ឋាន និងឈ្មោះ WSDL។ ការនាំចូល ការផ្ទៀងផ្ទាត់ schema និងអត្ថន័យ binding ត្រូវការកម្មវិធីដំណើរការ WSDL។",
+  ),
+  "wsdl-to-soap-request": both(
+    "Creates a SOAP envelope skeleton from an operation input element. Populate the payload before sending it.",
+    "បង្កើតគ្រោងស្រោម SOAP ពីធាតុបញ្ចូលនៃប្រតិបត្តិការ។ បំពេញទិន្នន័យ payload មុនពេលផ្ញើ។",
+  ),
+
   "xml-to-json": both(
     "The compact mapping discards comments and processing instructions. It groups repeated child names and joins mixed text, so original ordering may be lost.",
     "ទម្រង់បង្រួមរំលងមតិយោបល់ និងសេចក្ដីណែនាំដំណើរការ។ វាដាក់ធាតុកូនដែលមានឈ្មោះដូចគ្នាជាក្រុម និងផ្សំអត្ថបទ ដូច្នេះលំដាប់ដើមអាចបាត់បង់។",
@@ -111,6 +127,38 @@ const limits: Record<string, DocText> = {
 };
 
 function standard(slug: string) {
+  if (slug.includes("-yaml") || slug.startsWith("yaml-"))
+    return { label: both("YAML 1.2", "ស្តង់ដារ YAML 1.2"), url: "https://yaml.org/spec/1.2.2/" };
+  if (slug.includes("-toml") || slug.startsWith("toml-"))
+    return { label: both("TOML 1.0", "ស្តង់ដារ TOML 1.0"), url: "https://toml.io/en/v1.0.0" };
+  if (["xml-to-json", "json-to-xml"].includes(slug))
+    return { label: both("JSON RFC 8259", "ស្តង់ដារ JSON RFC 8259"), url: "https://www.rfc-editor.org/rfc/rfc8259" };
+  if (slug.includes("excel"))
+    return {
+      label: both("Office Open XML ECMA-376", "ស្តង់ដារ Office Open XML ECMA-376"),
+      url: "https://ecma-international.org/publications-and-standards/standards/ecma-376/",
+    };
+  if (slug === "xml-to-sql")
+    return {
+      label: both("PostgreSQL INSERT", "ពាក្យបញ្ជា INSERT របស់ PostgreSQL"),
+      url: "https://www.postgresql.org/docs/current/sql-insert.html",
+    };
+  if (slug.includes("svg")) return { label: both("SVG 2", "ស្តង់ដារ SVG 2"), url: "https://www.w3.org/TR/SVG2/" };
+
+  if (slug.includes("digital-signature"))
+    return { label: both("XML Signature 1.1", "ស្តង់ដារ XML Signature 1.1"), url: "https://www.w3.org/TR/xmldsig-core1/" };
+  if (slug.startsWith("xslt-") && slug !== "xslt-reference")
+    return { label: both("XSLT 1.0", "ស្តង់ដារ XSLT 1.0"), url: "https://www.w3.org/TR/1999/REC-xslt-19991116" };
+
+  if (slug.startsWith("xquery-")) return { label: both("XQuery 3.1", "ស្តង់ដារ XQuery 3.1"), url: "https://www.w3.org/TR/xquery-31/" };
+  if (slug === "xslt-reference") return { label: both("XSLT 3.0", "ស្តង់ដារ XSLT 3.0"), url: "https://www.w3.org/TR/xslt-30/" };
+  if (slug.includes("xsd") || slug === "xml-schema-analyzer")
+    return { label: both("XSD 1.1 datatypes", "ប្រភេទទិន្នន័យ XSD 1.1"), url: "https://www.w3.org/TR/xmlschema11-2/" };
+  if (slug === "xml-encoding-reference")
+    return {
+      label: both("IANA Character Sets", "សំណុំតួអក្សរ IANA"),
+      url: "https://www.iana.org/assignments/character-sets/character-sets.xhtml",
+    };
   if (slug.startsWith("xpath-"))
     return { label: both("XPath 1.0", "ស្តង់ដារ XPath 1.0"), url: "https://www.w3.org/TR/1999/REC-xpath-19991116/" };
   if (slug.startsWith("soap-")) return { label: both("SOAP 1.2", "ស្តង់ដារ SOAP 1.2"), url: "https://www.w3.org/TR/soap12-part1/" };
@@ -127,69 +175,151 @@ function standard(slug: string) {
   return namespaces;
 }
 
+export const xmlGuides: Record<string, Guide> = {
+  ...editing,
+  ...analysis,
+  ...conversions,
+  ...modelGuides,
+  ...queries,
+  ...generation,
+  ...processing,
+  ...security,
+  ...integration,
+  ...reference,
+};
+const recorded: Record<string, string[]> = expected;
+
+const noResults = both("The search returned an empty matches list.", "ការស្វែងរកផ្ដល់បញ្ជី matches ទទេ។");
+const errors: Record<string, DocText> = {
+  ...Object.fromEntries(
+    Object.entries(en.xmlTools.errors).map(([key, value]) => [
+      key,
+      both(value, kh.xmlTools.errors[key as keyof typeof kh.xmlTools.errors]),
+    ]),
+  ),
+  sourceTooLong: both("'source' is too long.", "'source' វែងពេក។"),
+  legacyXml: both("Invalid XML near line {{line}}: {{message}}", "Invalid XML near line {{line}}: {{message}}"),
+  legacyJson: both("Invalid JSON at line {{line}}, column {{col}}: {{message}}", "JSON មិនត្រឹមត្រូវនៅបន្ទាត់ {{line}} ជួរឈរ {{col}}៖ {{message}}"),
+  noResults,
+};
+
+const allowed: Record<string, string[]> = {
+  soapVersion: ["1.1", "1.2"],
+  signatureAlgorithm: ["rsa", "ecdsa"],
+  encryptionKey: ["64 hexadecimal characters"],
+  rootName: ["1–64 ASCII alphanumeric characters, starting with A–Z"],
+};
+
+function examples(slug: string, fixture: XmlSample, index: number): DocExample[] {
+  const description =
+    slug === "xml-encryption" || slug === "xml-digital-signature-generator" || slug === "xml-to-excel"
+      ? both(
+          "The output shows verified contents. Ciphertext, signatures and workbook container bytes can vary.",
+          "លទ្ធផលបង្ហាញខ្លឹមសារដែលបានផ្ទៀងផ្ទាត់។ បៃនៃទិន្នន័យអ៊ិនគ្រីប ហត្ថលេខា និងសៀវភៅបញ្ជីអាចខុសគ្នា។",
+        )
+      : undefined;
+  const code = slug === "excel-to-xml" ? "sku,qty\nA01,2" : fixture.source;
+  const instructions =
+    slug === "excel-to-xml"
+      ? both(
+          "Enter these values in the first sheet of a new XLSX workbook and upload it.",
+          "បញ្ចូលតម្លៃទាំងនេះក្នុងសន្លឹកដំបូងនៃ XLSX ថ្មី រួចផ្ទុកឯកសារ។",
+        )
+      : slug === "xml-digital-signature-generator"
+        ? both(
+            "Use a fresh P-256 PKCS#8 test key and set Signature Algorithm to ecdsa. The runner creates the key in memory.",
+            "ប្រើសោតេស្ត P-256 PKCS#8 ថ្មី ហើយកំណត់ Signature Algorithm ជា ecdsa។ កម្មវិធីសាកល្បងបង្កើតសោក្នុងអង្គចងចាំ។",
+          )
+        : undefined;
+  return [
+    {
+      title: index ? both("Advanced input", "ទិន្នន័យបញ្ចូលកម្រិតខ្ពស់") : both("Basic input", "ទិន្នន័យបញ្ចូលមូលដ្ឋាន"),
+      code,
+      description: instructions ?? description,
+      output: recorded[slug][index],
+    },
+    ...(fixture.options
+      ? [
+          {
+            title: both("Example field values", "តម្លៃវាលក្នុងឧទាហរណ៍"),
+            code: JSON.stringify(fixture.options, null, 2),
+            language: "json" as const,
+          },
+        ]
+      : []),
+  ];
+}
+
 export const XML_DOCS: ToolDoc[] = Object.entries(metadata).map(([slug, data]) => {
-  const example = xmlSamples[slug];
-  const concept = concepts[data.group];
-  const setting = example.options ? JSON.stringify(example.options, null, 2) : "";
+  const [overview, purpose, when, step, useCase, practice, securityNote, related, error, cause, fix] = xmlGuides[slug];
+  const profile = XML_PROFILE_DOCS[slug];
+  const fixture = xmlSamples[slug];
   const limitation = limits[slug] ?? (/^xml-to-(java|typescript|python|c-sharp|kotlin|go|php)$/.test(slug) ? models : undefined);
-  const relatedStandard = standard(slug);
+  const standardLink = standard(slug);
+  const supported =
+    profile?.supported ??
+    limitation ??
+    (standardLink === namespaces
+      ? both(
+          "Uses the browser's XML 1.0 parser with namespace-aware names and predefined character references.",
+          "ប្រើកម្មវិធីញែក XML 1.0 របស់កម្មវិធីរុករក ដែលស្គាល់ឈ្មោះ namespace និងសេចក្ដីយោងតួអក្សរកំណត់ជាមុន។",
+        )
+      : both(...purpose));
+  const options: {
+    name: string;
+    type?: string;
+    default?: string | boolean | number;
+    min?: number;
+    max?: number;
+    options?: { value: string }[];
+  }[] = data.options;
   return {
     slug,
-    overview: data.title,
-    purpose: concept,
-    whenToUse: concept,
-    steps: [
-      both("Open Tool and paste the sample input or your own data.", "បើកផ្ទាំងឧបករណ៍ រួចបិទភ្ជាប់ទិន្នន័យគំរូ ឬទិន្នន័យផ្ទាល់ខ្លួន។"),
-      both("Set the input fields, run the tool, and inspect the result.", "កំណត់វាលបញ្ចូល ដំណើរការឧបករណ៍ ហើយពិនិត្យលទ្ធផល។"),
-    ],
-    fields: data.options.map((field) => ({
+    overview: both(...overview),
+    purpose: both(...purpose),
+    whenToUse: both(...when),
+    steps: [both(...step)],
+    fields: options.map((field) => ({
       name: field.name,
-      description: xmlFields[field.name],
-      ...("default" in field ? { default: String(field.default) } : {}),
+      description:
+        field.name === "source" || field.name === "input" || (field.name === "search" && slug.endsWith("-reference"))
+          ? both(...step)
+          : xmlFields[field.name],
+      ...(field.default !== undefined ? { default: field.default === "" ? '""' : String(field.default) } : {}),
+      ...(field.options
+        ? { allowed: field.options.map((choice) => choice.value) }
+        : field.type === "boolean"
+          ? { allowed: ["true", "false"] }
+          : field.min !== undefined
+            ? { allowed: [`${field.min}–${field.max}`] }
+            : allowed[field.name]
+              ? { allowed: allowed[field.name] }
+              : {}),
     })),
-    examples: {
-      basic: [{ title: both("Sample input", "ទិន្នន័យបញ្ចូលគំរូ"), code: example.source, output: example.expected }],
-      advanced: [
-        setting
-          ? { title: both("Sample settings", "ការកំណត់គំរូ"), code: setting, language: "json", output: example.expected }
-          : {
-              title: both("Check the sample with a local runner", "ពិនិត្យគំរូដោយកម្មវិធីនៅលើម៉ាស៊ីន"),
-              code: "node --import tsx scripts/verify-xml-tools.mjs",
-              language: "bash",
-              output: example.expected,
-            },
-      ],
-    },
-    useCases: [concept],
-    bestPractices: [
-      both(
-        "Keep a copy of the input and review the result before replacing the original.",
-        "រក្សាច្បាប់ចម្លងទិន្នន័យដើម និងពិនិត្យលទ្ធផលមុនពេលជំនួសឯកសារដើម។",
-      ),
-    ],
-    errors: [invalidXml],
-    security: [noDtd],
-    compatibility: [
-      {
-        name: relatedStandard.label.en,
-        support: limitation ?? both("Uses browser XML 1.0 parsing and namespace rules.", "ប្រើច្បាប់ញែក XML 1.0 និង namespace របស់កម្មវិធីរុករក។"),
-      },
-    ],
+    examples: { basic: examples(slug, fixture, 0), advanced: examples(slug, advancedXmlSample(slug, fixture), 1) },
+    useCases: [both(...useCase)],
+    bestPractices: [both(...practice)],
+    errors: [{ problem: errors[error], cause: both(...cause), fix: both(...fix) }],
+    security: [both(...securityNote)],
+    compatibility: [{ name: standardLink.label.en, support: supported, ...(profile ? { note: profile.unsupported } : {}) }],
     verify: [
-      example.xmlOutput
-        ? {
-            label: both("Check a saved XML result", "ពិនិត្យលទ្ធផល XML ដែលបានរក្សាទុក"),
-            command: "xmllint --nonet --noout result.xml",
-            language: "bash",
-          }
-        : {
-            label: both("Run the local engine examples", "ដំណើរការគំរូម៉ាស៊ីនកែច្នៃនៅលើម៉ាស៊ីន"),
-            command: "node --import tsx scripts/verify-xml-tools.mjs",
-            language: "bash",
-          },
+      {
+        label: both("Replay both examples from the frontend directory", "សាកឧទាហរណ៍ទាំងពីរពីថត frontend"),
+        command: `node --import tsx scripts/verify-xml-tools.mjs --tool ${slug}`,
+        language: "bash",
+      },
+      ...(fixture.xmlOutput
+        ? [
+            {
+              label: both("Check the XML result saved as result.xml", "ពិនិត្យលទ្ធផល XML ដែលរក្សាទុកជា result.xml"),
+              command: "xmllint --nonet --noout result.xml",
+              language: "bash" as const,
+            },
+          ]
+        : []),
     ],
-    links: [xml, relatedStandard],
-    related: [slug === "xml-formatter" ? "xml-validator" : "xml-formatter"],
-    ...(limitation ? { limitations: [limitation] } : {}),
+    links: [xml, standardLink],
+    related: [related],
+    ...(profile || limitation ? { limitations: [profile?.unsupported ?? limitation!] } : {}),
   };
 });

@@ -22,7 +22,13 @@ const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, Repo
   "document-office-tools": () => import("./office").then((m) => m.OFFICE_ENGINES),
   "json-tools": () => import("./json").then((m) => m.JSON_ENGINES),
   "xml-tools": () => import("./xml").then((m) => m.XML_ENGINES),
+  "yaml-tools": () => import("./yaml").then((m) => m.YAML_ENGINES),
+  "sql-tools": () => import("./sql").then((m) => m.SQL_ENGINES),
+  "uuid-id-generators": () => import("./uuid").then((m) => m.UUID_ENGINES),
+  "encoding-tools": () => import("./encoding").then((m) => m.ENCODING_ENGINES),
   "nginx-tools": () => import("./nginx").then((m) => m.NGINX_ENGINES),
+  "jwt-tools": () => import("./jwt").then((m) => m.JWT_ENGINES),
+  "api-tools": () => import("./api").then((m) => m.API_ENGINES),
 };
 
 /** A form-driven tool: options in, JSON report out (rendered by the same KeyValueReport as server results). */

@@ -104,6 +104,20 @@ function field(option) {
   return { ...option, label: message.en, labelKh: message.kh };
 }
 
+function linkedOptions(slug) {
+  const migration = read("../../backend/src/main/resources/db/migration/V51__catalog_data.sql");
+  const row = migration.split("\n").find((line) => line.includes(quote(slug)) && line.includes('{"files"'));
+  const json = row?.match(/'({"files"[^']*})', NULL/);
+  assert.ok(json, `Could not read options for linked engine ${slug}`);
+  return JSON.parse(json[1]).options.map(({ name, type, required, default: defaultValue, options }) => ({
+    name,
+    type,
+    required,
+    default: defaultValue,
+    options: options?.map(({ value }) => ({ value })),
+  }));
+}
+
 assert.equal(names.length, manifest.tools.length);
 let toolOrder = 0;
 for (const [index, tool] of manifest.tools.entries()) {
@@ -123,11 +137,18 @@ AND NOT EXISTS (SELECT 1 FROM tool_category_links l WHERE l.tool_id = t.id AND l
     assert.equal(status === "READY", Boolean(spec), slug);
     const options = (spec?.options ?? []).map(field);
     const publicSample =
-      sample && !(sample.options && "encryptionKey" in sample.options)
-        ? [{ label: "Example", labelKh: "ឧទាហរណ៍", text: "", options: { source: sample.source, ...sample.options } }]
+      sample && !spec?.files && !slug.includes("signature") && !(sample.options && "encryptionKey" in sample.options)
+        ? [
+            {
+              label: "Example",
+              labelKh: "ឧទាហរណ៍",
+              text: "",
+              options: { [slug.endsWith("-reference") ? "search" : "source"]: sample.source, ...sample.options },
+            },
+          ]
         : [];
     const output = slug === "xml-to-excel" ? "file" : "text";
-    const definition = { files: null, options, output, workspace: { examples: publicSample } };
+    const definition = { files: spec?.files ?? null, options, output, workspace: { examples: publicSample } };
     const code = "xml_" + String(++toolOrder).padStart(3, "0");
     const description = enDesc(name, groupSlug);
     sql.push(`INSERT INTO tool_definitions (id, version, created_at, code, name, slug, short_description, strategy, engine, status, active, sort_order, version_label, limitations, seo_title, seo_description, keywords, definition_json, related_slugs, enabled, published, archived, new_flag, popular_flag, featured, icon, engine_code, category_id, subcategory_id, group_id)
@@ -145,11 +166,7 @@ FROM tool_definitions t WHERE t.slug = ${s} AND NOT EXISTS (SELECT 1 FROM tool_t
     }
   }
   if (spec || reused.has(slug)) {
-    const options =
-      spec?.options ??
-      (slug === "xml-to-json"
-        ? [{ name: "source" }, { name: "attributes", default: true }, { name: "autoTypes", default: true }, { name: "indent", default: 2 }]
-        : [{ name: "source" }, { name: "root", default: "root" }, { name: "indent", default: 2 }, { name: "declaration", default: true }]);
+    const options = spec?.options ?? linkedOptions(slug);
     metadata[slug] = { group: groupSlug, title: { en: name, kh }, options };
   }
 }

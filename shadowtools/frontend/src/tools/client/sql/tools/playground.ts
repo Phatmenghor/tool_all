@@ -1,0 +1,629 @@
+/* Group 12: Testing & Playground engines (15 tools) backed by real in-memory SQLite (sql.js) and PostgreSQL (PGlite) WASM. */
+import { ClientToolError } from "../../shared/report";
+import { runtimeT } from "@/i18n/runtime";
+import { quoteIdent, quoteQualified } from "../core/dialects";
+import { significantTokens, splitSqlStatements } from "../core/lexer";
+import { assertSandboxSafe, parseSqlScript } from "../core/parser";
+import { parseSchemaDdl } from "../core/schema";
+import { dialectOpt, fromSqlForm, fromSqlText, getDialect, sqlOtherOpt, sqlText, type SqlTool } from "../core/spec";
+
+const MAX_PLAYGROUND_ROWS = 500;
+
+export const SAMPLE_SCHEMAS: Record<"shop" | "hr" | "empty", { description: string; sqlite: string; postgresql: string }> = {
+  shop: {
+    description: "Small e-commerce shop (customers, products, orders, order_items)",
+    sqlite: `
+CREATE TABLE customers (id INTEGER PRIMARY KEY, full_name TEXT NOT NULL, city TEXT NOT NULL, tier TEXT NOT NULL);
+CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price REAL NOT NULL);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id), status TEXT NOT NULL, total_amount REAL NOT NULL, created_at TEXT NOT NULL);
+INSERT INTO customers VALUES (1, 'Sokha Chan', 'Phnom Penh', 'gold'), (2, 'Dara Ly', 'Siem Reap', 'silver'), (3, 'Bopha Kim', 'Kampot', 'gold'), (4, 'Piseth Heng', 'Battambang', 'standard');
+INSERT INTO products VALUES (1, 'Mechanical Keyboard', 'Hardware', 89.50), (2, 'USB-C Dock', 'Hardware', 65.00), (3, 'SQL Handbook', 'Books', 34.00);
+INSERT INTO orders VALUES (101, 1, 'paid', 154.50, '2026-01-05'), (102, 1, 'paid', 89.50, '2026-01-12'), (103, 2, 'pending', 65.00, '2026-01-15'), (104, 3, 'paid', 123.50, '2026-01-18');
+`,
+    postgresql: `
+CREATE TABLE customers (id INTEGER PRIMARY KEY, full_name TEXT NOT NULL, city TEXT NOT NULL, tier TEXT NOT NULL);
+CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, price NUMERIC(10,2) NOT NULL);
+CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(id), status TEXT NOT NULL, total_amount NUMERIC(10,2) NOT NULL, created_at DATE NOT NULL);
+INSERT INTO customers VALUES (1, 'Sokha Chan', 'Phnom Penh', 'gold'), (2, 'Dara Ly', 'Siem Reap', 'silver'), (3, 'Bopha Kim', 'Kampot', 'gold'), (4, 'Piseth Heng', 'Battambang', 'standard');
+INSERT INTO products VALUES (1, 'Mechanical Keyboard', 'Hardware', 89.50), (2, 'USB-C Dock', 'Hardware', 65.00), (3, 'SQL Handbook', 'Books', 34.00);
+INSERT INTO orders VALUES (101, 1, 'paid', 154.50, '2026-01-05'), (102, 1, 'paid', 89.50, '2026-01-12'), (103, 2, 'pending', 65.00, '2026-01-15'), (104, 3, 'paid', 123.50, '2026-01-18');
+`,
+  },
+  hr: {
+    description: "Human Resources schema (departments, employees)",
+    sqlite: `
+CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, location TEXT NOT NULL);
+CREATE TABLE employees (id INTEGER PRIMARY KEY, full_name TEXT NOT NULL, department_id INTEGER REFERENCES departments(id), salary REAL NOT NULL, hired_on TEXT NOT NULL);
+INSERT INTO departments VALUES (1, 'Engineering', 'Phnom Penh'), (2, 'Design', 'Phnom Penh'), (3, 'Operations', 'Siem Reap');
+INSERT INTO employees VALUES (1, 'Kanha Meas', 1, 3200, '2023-03-01'), (2, 'Vanna Keo', 1, 2900, '2024-06-15'), (3, 'Narin Phan', 2, 2400, '2024-01-10'), (4, 'Sovann Sok', 3, 2100, '2025-02-20');
+`,
+    postgresql: `
+CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT NOT NULL, location TEXT NOT NULL);
+CREATE TABLE employees (id INTEGER PRIMARY KEY, full_name TEXT NOT NULL, department_id INTEGER REFERENCES departments(id), salary NUMERIC(10,2) NOT NULL, hired_on DATE NOT NULL);
+INSERT INTO departments VALUES (1, 'Engineering', 'Phnom Penh'), (2, 'Design', 'Phnom Penh'), (3, 'Operations', 'Siem Reap');
+INSERT INTO employees VALUES (1, 'Kanha Meas', 1, 3200, '2023-03-01'), (2, 'Vanna Keo', 1, 2900, '2024-06-15'), (3, 'Narin Phan', 2, 2400, '2024-01-10'), (4, 'Sovann Sok', 3, 2100, '2025-02-20');
+`,
+  },
+  empty: { description: "Empty fresh in-memory database", sqlite: "", postgresql: "" },
+};
+
+type SqlJsModule = Awaited<ReturnType<typeof import("sql.js").default>>;
+let sqlJsPromise: Promise<SqlJsModule> | null = null;
+
+async function getSqlJs(): Promise<SqlJsModule> {
+  if (!sqlJsPromise) {
+    sqlJsPromise = (async () => {
+      const initSqlJs = (await import("sql.js")).default;
+      const isNode = typeof process !== "undefined" && Boolean(process.versions?.node);
+      return initSqlJs(isNode ? undefined : { locateFile: (file: string) => `/wasm/${file}` });
+    })();
+  }
+  return sqlJsPromise;
+}
+
+export type PlaygroundResult = {
+  engine: string;
+  sampleDatabase: string;
+  columns: string[];
+  rows: Record<string, unknown>[];
+  rowCount: number;
+  truncated: boolean;
+  statementsExecuted: number;
+  sandboxPolicy: string;
+};
+
+/** Runs SQL statements in a fresh, isolated in-memory SQLite (sql.js WASM) database with AST sandbox guards and row caps. */
+export async function runSqliteInMemory(
+  sql: string,
+  sample: "shop" | "hr" | "empty" = "shop",
+  maxRows = MAX_PLAYGROUND_ROWS,
+): Promise<PlaygroundResult> {
+  assertSandboxSafe(sql, "sqlite");
+  const SQL = await getSqlJs();
+  const db = new SQL.Database();
+  try {
+    const seed = SAMPLE_SCHEMAS[sample].sqlite;
+    if (seed.trim()) db.run(seed);
+    const slices = splitSqlStatements(sql, "sqlite");
+    if (slices.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
+    let lastCols: string[] = [];
+    let lastRows: Record<string, unknown>[] = [];
+    let truncated = false;
+    for (const slice of slices) {
+      const res = db.exec(slice.text);
+      if (res.length > 0) {
+        const last = res[res.length - 1];
+        lastCols = last.columns;
+        truncated = last.values.length > maxRows;
+        lastRows = last.values.slice(0, maxRows).map((vals) => {
+          const rec: Record<string, unknown> = {};
+          last.columns.forEach((c, idx) => {
+            rec[c] = vals[idx] ?? null;
+          });
+          return rec;
+        });
+      }
+    }
+    return {
+      engine: "SQLite (sql.js WASM, in-memory)",
+      sampleDatabase: sample,
+      columns: lastCols,
+      rows: lastRows,
+      rowCount: lastRows.length,
+      truncated,
+      statementsExecuted: slices.length,
+      sandboxPolicy: "Fresh in-memory WASM database per run; no filesystem, no network, ATTACH/PRAGMA/load_extension blocked.",
+    };
+  } catch (err) {
+    if (err instanceof ClientToolError) throw err;
+    throw new ClientToolError("SQLITE_EXEC_ERROR", err instanceof Error ? err.message : String(err));
+  } finally {
+    db.close();
+  }
+}
+
+/** Runs SQL statements in a fresh, isolated in-memory PostgreSQL (PGlite WASM) database with AST sandbox guards and row caps. */
+export async function runPostgresInMemory(
+  sql: string,
+  sample: "shop" | "hr" | "empty" = "shop",
+  maxRows = MAX_PLAYGROUND_ROWS,
+): Promise<PlaygroundResult> {
+  assertSandboxSafe(sql, "postgresql");
+  const { PGlite } = await import("@electric-sql/pglite");
+  const pg = new PGlite();
+  try {
+    const seed = SAMPLE_SCHEMAS[sample].postgresql;
+    if (seed.trim()) await pg.exec(seed);
+    const slices = splitSqlStatements(sql, "postgresql");
+    if (slices.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
+    let lastCols: string[] = [];
+    let lastRows: Record<string, unknown>[] = [];
+    let truncated = false;
+    for (const slice of slices) {
+      const res = await pg.query(slice.text);
+      if (res.fields.length > 0) {
+        lastCols = res.fields.map((f) => f.name);
+        truncated = res.rows.length > maxRows;
+        lastRows = (res.rows as Record<string, unknown>[]).slice(0, maxRows);
+      }
+    }
+    return {
+      engine: "PostgreSQL (PGlite WASM, in-memory)",
+      sampleDatabase: sample,
+      columns: lastCols,
+      rows: lastRows,
+      rowCount: lastRows.length,
+      truncated,
+      statementsExecuted: slices.length,
+      sandboxPolicy: "Fresh in-memory PGlite WASM instance per run; no filesystem, no network, COPY/pg_read_file/dblink blocked.",
+    };
+  } catch (err) {
+    if (err instanceof ClientToolError) throw err;
+    throw new ClientToolError("POSTGRES_EXEC_ERROR", err instanceof Error ? err.message : String(err));
+  } finally {
+    await pg.close();
+  }
+}
+
+const UNSUPPORTED_MYSQL_SUBSET_PATTERNS: { pattern: RegExp; name: string }[] = [
+  { pattern: /\bSHOW\s+(?:TABLES|DATABASES|CREATE|VARIABLES|STATUS|INDEX|ENGINES)\b/i, name: "SHOW ..." },
+  { pattern: /\bDESCRIBE\b|\bDESC\s+[A-Za-z_`]/i, name: "DESCRIBE" },
+  { pattern: /\bON\s+DUPLICATE\s+KEY\s+UPDATE\b/i, name: "ON DUPLICATE KEY UPDATE" },
+  { pattern: /\bENGINE\s*=/i, name: "ENGINE= storage engine clause" },
+  { pattern: /\bAUTO_INCREMENT\b/i, name: "AUTO_INCREMENT" },
+  { pattern: /\bUNSIGNED\b/i, name: "UNSIGNED numeric modifier" },
+  { pattern: /\bENUM\s*\(/i, name: "ENUM(...) column type" },
+  { pattern: /\bFULLTEXT\b/i, name: "FULLTEXT index" },
+  { pattern: /\bSTRAIGHT_JOIN\b|\bSQL_CALC_FOUND_ROWS\b/i, name: "MySQL optimizer hints" },
+];
+
+function parseResultSetText(raw: string): { columns: string[]; rows: Record<string, unknown>[] } {
+  const trimmed = raw.trim();
+  if (!trimmed) throw new ClientToolError("EMPTY_RESULT_SET", runtimeT("sqlTools.errors.emptyResultSet"));
+  if (trimmed.startsWith("[")) {
+    const parsed = JSON.parse(trimmed) as unknown;
+    if (!Array.isArray(parsed) || parsed.length === 0 || typeof parsed[0] !== "object") {
+      throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
+    }
+    const rows = parsed as Record<string, unknown>[];
+    const columns = [...new Set(rows.flatMap((r) => Object.keys(r)))];
+    return { columns, rows };
+  }
+  // Parse CSV/TSV or psql/MySQL pipe tables
+  const lines = trimmed
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter((l) => l && !/^[+\-|=\s]+$/.test(l) && !/^\(\d+\s+rows?\)$/i.test(l));
+  if (lines.length === 0) throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
+  const sep = lines[0].includes("|") ? "|" : lines[0].includes("\t") ? "\t" : ",";
+  const splitRow = (line: string) =>
+    line
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split(sep)
+      .map((cell) => cell.trim());
+  const columns = splitRow(lines[0]);
+  const rows = lines.slice(1).map((line) => {
+    const cells = splitRow(line);
+    const rec: Record<string, unknown> = {};
+    columns.forEach((c, i) => {
+      rec[c] = cells[i] ?? "";
+    });
+    return rec;
+  });
+  return { columns, rows };
+}
+
+export const PRACTICE_EXERCISES = [
+  {
+    id: "shop-top-customers",
+    title: "Total paid spend per customer",
+    sampleDatabase: "shop" as const,
+    prompt: "Return each customer's full_name and total_spent for orders with status = 'paid', ordered by total_spent DESC.",
+    expectedQuery:
+      "SELECT c.full_name, SUM(o.total_amount) AS total_spent FROM customers c JOIN orders o ON o.customer_id = c.id WHERE o.status = 'paid' GROUP BY c.full_name ORDER BY total_spent DESC;",
+  },
+  {
+    id: "shop-no-orders",
+    title: "Customers with zero orders",
+    sampleDatabase: "shop" as const,
+    prompt: "Return full_name of customers who have no matching rows in orders, ordered by full_name ASC.",
+    expectedQuery:
+      "SELECT c.full_name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL ORDER BY c.full_name ASC;",
+  },
+  {
+    id: "hr-dept-avg",
+    title: "Average salary by department",
+    sampleDatabase: "hr" as const,
+    prompt: "Return department name and average salary (as avg_salary) for each department, ordered by avg_salary DESC.",
+    expectedQuery:
+      "SELECT d.name, AVG(e.salary) AS avg_salary FROM departments d JOIN employees e ON e.department_id = d.id GROUP BY d.name ORDER BY avg_salary DESC;",
+  },
+];
+
+export const playgroundTools: Record<string, SqlTool> = {
+  "sql-query-playground": fromSqlText(
+    (source, opts) => {
+      const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
+      const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
+      return runSqliteInMemory(source, sample, maxRows);
+    },
+    [
+      { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
+      { name: "maxRows", type: "number", default: 100, min: 1, max: MAX_PLAYGROUND_ROWS },
+    ],
+  ),
+
+  "postgresql-playground": fromSqlText(
+    (source, opts) => {
+      const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
+      const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
+      return runPostgresInMemory(source, sample, maxRows);
+    },
+    [
+      { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
+      { name: "maxRows", type: "number", default: 100, min: 1, max: MAX_PLAYGROUND_ROWS },
+    ],
+  ),
+
+  "mysql-playground": fromSqlText(
+    async (source, opts) => {
+      const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
+      const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
+      assertSandboxSafe(source, "mysql");
+      // 1. Real MySQL grammar validation via node-sql-parser
+      const parsed = await parseSqlScript(source, "mysql");
+      if (!parsed.valid) {
+        const first = parsed.diagnostics[0];
+        throw new ClientToolError(
+          "MYSQL_SYNTAX_ERROR",
+          `${first.message}${first.line ? ` (line ${first.line}, col ${first.column ?? 1})` : ""}`,
+        );
+      }
+      // 2. Reject MySQL-only constructs loudly instead of faking results
+      for (const rule of UNSUPPORTED_MYSQL_SUBSET_PATTERNS) {
+        if (rule.pattern.test(source)) {
+          throw new ClientToolError(
+            "UNSUPPORTED_MYSQL_SUBSET",
+            runtimeT("sqlTools.errors.unsupportedMysqlSubset", { construct: rule.name }),
+          );
+        }
+      }
+      // 3. Execute compatible SQL subset on isolated SQLite WASM with unmistakable disclosure
+      const normalized = source.replace(/`([^`]+)`/g, '"$1"');
+      const res = await runSqliteInMemory(normalized, sample, maxRows);
+      return {
+        ...res,
+        engine: "MySQL syntax check (node-sql-parser MySQL) + SQLite-compatible subset runner (sql.js WASM)",
+        compatibilityBanner:
+          "COMPATIBILITY MODE: No real MySQL WebAssembly engine exists for browsers. Your SQL was validated with the MySQL grammar and executed on a compatible SQL subset via in-memory SQLite (sql.js). MySQL-specific features (SHOW, DESCRIBE, ENGINE=, AUTO_INCREMENT, ENUM, ON DUPLICATE KEY UPDATE, stored routines, InnoDB locking) are rejected rather than faked.",
+        unsupportedBehaviors: UNSUPPORTED_MYSQL_SUBSET_PATTERNS.map((p) => p.name),
+      };
+    },
+    [
+      { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
+      { name: "maxRows", type: "number", default: 100, min: 1, max: MAX_PLAYGROUND_ROWS },
+    ],
+  ),
+
+  "sqlite-playground": fromSqlText(
+    (source, opts) => {
+      const sample = opts.choice("sampleDatabase", ["shop", "hr", "empty"] as const, "shop");
+      const maxRows = opts.int("maxRows", 100, 1, MAX_PLAYGROUND_ROWS);
+      return runSqliteInMemory(source, sample, maxRows);
+    },
+    [
+      { name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }, { value: "empty" }] },
+      { name: "maxRows", type: "number", default: 100, min: 1, max: MAX_PLAYGROUND_ROWS },
+    ],
+  ),
+
+  "sql-query-result-viewer": fromSqlText((source) => {
+    const parsed = parseResultSetText(source);
+    return {
+      columns: parsed.columns,
+      rowCount: parsed.rows.length,
+      rows: parsed.rows,
+    };
+  }),
+
+  "sql-query-result-comparison": fromSqlText(
+    (source, opts) => {
+      const other = opts.str("other", "") ?? "";
+      const ignoreRowOrder = opts.bool("ignoreRowOrder", true);
+      const a = parseResultSetText(source);
+      const b = parseResultSetText(other);
+      const canon = (r: Record<string, unknown>) =>
+        JSON.stringify(
+          Object.keys(r)
+            .sort()
+            .map((k) => [k, r[k]]),
+        );
+      const aKeys = a.rows.map(canon);
+      const bKeys = b.rows.map(canon);
+      const onlyInFirst = a.rows.filter((_, i) => !bKeys.includes(aKeys[i]));
+      const onlyInSecond = b.rows.filter((_, i) => !aKeys.includes(bKeys[i]));
+      const equal = ignoreRowOrder
+        ? onlyInFirst.length === 0 && onlyInSecond.length === 0 && a.rows.length === b.rows.length
+        : JSON.stringify(aKeys) === JSON.stringify(bKeys);
+      return {
+        equal,
+        firstRowCount: a.rows.length,
+        secondRowCount: b.rows.length,
+        columnsMatch: JSON.stringify(a.columns) === JSON.stringify(b.columns),
+        onlyInFirst,
+        onlyInSecond,
+      };
+    },
+    [sqlOtherOpt, { name: "ignoreRowOrder", type: "boolean", default: true }],
+  ),
+
+  "sql-test-case-generator": fromSqlText(
+    (source, opts) => {
+      const dialect = getDialect(opts);
+      const schema = parseSchemaDdl(source, dialect);
+      if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
+      const lines = [`-- Automated SQL test cases (${dialect})`, "BEGIN;"];
+      for (const tbl of schema.tables) {
+        const qT = quoteQualified(tbl.name, dialect);
+        lines.push(
+          `-- Test 1: ${tbl.name} accepts a valid row`,
+          `-- Test 2: Verify NOT NULL constraints on ${
+            tbl.columns
+              .filter((c) => !c.nullable)
+              .map((c) => c.name)
+              .join(", ") || "(none)"
+          }`,
+          `SELECT COUNT(*) AS initial_count FROM ${qT};`,
+        );
+        if (tbl.primaryKey.length > 0) {
+          lines.push(`-- Test 3: Verify primary key uniqueness on (${tbl.primaryKey.join(", ")})`);
+        }
+      }
+      lines.push("ROLLBACK;");
+      return sqlText(lines.join("\n"), "sql-tests.sql", { dialect, tables: schema.tables.length });
+    },
+    [dialectOpt()],
+  ),
+
+  "sql-database-seed-generator": fromSqlText(
+    (source, opts) => {
+      const dialect = getDialect(opts);
+      const schema = parseSchemaDdl(source, dialect);
+      if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
+      const lines = [`-- Idempotent seed script (${dialect})`, "BEGIN;"];
+      for (const tbl of schema.tables) {
+        const qT = quoteQualified(tbl.name, dialect);
+        const qCols = tbl.columns.map((c) => quoteIdent(c.name, dialect)).join(", ");
+        const sampleVals = tbl.columns.map((c, idx) =>
+          c.canonicalType === "boolean"
+            ? dialect === "sqlite" || dialect === "sqlserver"
+              ? "1"
+              : "TRUE"
+            : ["integer", "bigint", "smallint", "serial", "bigserial", "decimal", "float", "double"].includes(c.canonicalType)
+              ? String(idx + 1)
+              : `'seed_${c.name}_1'`,
+        );
+        const suffix = dialect === "postgresql" || dialect === "sqlite" ? " ON CONFLICT DO NOTHING" : "";
+        lines.push(`INSERT INTO ${qT} (${qCols}) VALUES (${sampleVals.join(", ")})${suffix};`);
+      }
+      lines.push("COMMIT;");
+      return sqlText(lines.join("\n"), "seed.sql", { dialect, tables: schema.tables.length });
+    },
+    [dialectOpt()],
+  ),
+
+  "sql-migration-validator": fromSqlText(
+    async (source, opts) => {
+      const engine = opts.choice("engine", ["sqlite", "postgresql"] as const, "sqlite");
+      assertSandboxSafe(source, engine);
+      const slices = splitSqlStatements(source, engine);
+      const warnings: string[] = [];
+      for (const s of slices) {
+        if (s.kind === "DROP" || s.kind === "TRUNCATE")
+          warnings.push(`Statement ${s.index} (line ${s.startLine}) is destructive (${s.kind}).`);
+        if (s.kind === "ALTER" && /\bNOT\s+NULL\b/i.test(s.text) && !/\bDEFAULT\b/i.test(s.text)) {
+          warnings.push(`Statement ${s.index}: Adding NOT NULL without DEFAULT fails on non-empty tables.`);
+        }
+      }
+      try {
+        const execResult =
+          engine === "postgresql" ? await runPostgresInMemory(source, "empty", 50) : await runSqliteInMemory(source, "empty", 50);
+        return {
+          engine: execResult.engine,
+          valid: true,
+          statementsExecuted: execResult.statementsExecuted,
+          warnings,
+          sandboxPolicy: execResult.sandboxPolicy,
+        };
+      } catch (err) {
+        return {
+          engine,
+          valid: false,
+          error: err instanceof Error ? err.message : String(err),
+          warnings,
+        };
+      }
+    },
+    [{ name: "engine", type: "select", default: "sqlite", options: [{ value: "sqlite" }, { value: "postgresql" }] }],
+  ),
+
+  "sql-rollback-script-generator": fromSqlText(
+    (source, opts) => {
+      const dialect = getDialect(opts);
+      const schema = parseSchemaDdl(source, dialect);
+      const slices = splitSqlStatements(source, dialect);
+      const down: string[] = ["-- Generated rollback draft — review carefully before running in production!"];
+      for (const ix of [...schema.indexes].reverse()) {
+        down.push(
+          dialect === "mysql" || dialect === "mariadb" || dialect === "sqlserver"
+            ? `DROP INDEX ${quoteIdent(ix.name, dialect)} ON ${quoteQualified(ix.table, dialect)};`
+            : `DROP INDEX IF EXISTS ${quoteIdent(ix.name, dialect)};`,
+        );
+      }
+      for (const v of [...schema.views].reverse()) {
+        down.push(`DROP ${v.materialized ? "MATERIALIZED " : ""}VIEW IF EXISTS ${quoteQualified(v.name, dialect)};`);
+      }
+      for (const s of [...slices].reverse()) {
+        const sig = significantTokens(s.tokens);
+        if (s.kind === "ALTER" && sig[1]?.upper === "TABLE" && sig[3]?.upper === "ADD") {
+          const tbl = sig[2].value;
+          const colIdx = sig[4]?.upper === "COLUMN" ? 5 : 4;
+          if (sig[colIdx] && !["CONSTRAINT", "PRIMARY", "FOREIGN", "UNIQUE", "CHECK"].includes(sig[colIdx].upper)) {
+            down.push(`ALTER TABLE ${quoteQualified(tbl, dialect)} DROP COLUMN ${quoteIdent(sig[colIdx].value, dialect)};`);
+          }
+        }
+      }
+      for (const t of [...schema.tables].reverse()) {
+        down.push(`DROP TABLE IF EXISTS ${quoteQualified(t.name, dialect)};`);
+      }
+      return sqlText(down.join("\n"), "rollback.sql", { dialect, rollbackStatements: down.length - 1 });
+    },
+    [dialectOpt()],
+  ),
+
+  "sql-transaction-simulator": fromSqlText(
+    async (source, opts) => {
+      const action = opts.choice("finalAction", ["COMMIT", "ROLLBACK"] as const, "ROLLBACK");
+      assertSandboxSafe(source, "sqlite");
+      const SQL = await getSqlJs();
+      const db = new SQL.Database();
+      try {
+        db.run(SAMPLE_SCHEMAS.shop.sqlite);
+        const before = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
+        db.run("BEGIN TRANSACTION;");
+        const slices = splitSqlStatements(source, "sqlite");
+        for (const s of slices) {
+          if (["BEGIN", "COMMIT", "ROLLBACK"].includes(s.kind)) continue;
+          db.run(s.text);
+        }
+        const inside = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
+        db.run(`${action};`);
+        const after = db.exec("SELECT id, full_name, tier FROM customers ORDER BY id")[0];
+        const toRows = (r?: { columns: string[]; values: unknown[][] }) =>
+          r ? r.values.map((v) => Object.fromEntries(r.columns.map((c, i) => [c, v[i]]))) : [];
+        return {
+          engine: "SQLite (sql.js WASM, in-memory)",
+          finalAction: action,
+          statementsSimulated: slices.length,
+          beforeTransaction: toRows(before),
+          insideTransaction: toRows(inside),
+          afterFinalAction: toRows(after),
+        };
+      } catch (err) {
+        throw new ClientToolError("TX_SIM_ERROR", err instanceof Error ? err.message : String(err));
+      } finally {
+        db.close();
+      }
+    },
+    [{ name: "finalAction", type: "select", default: "ROLLBACK", options: [{ value: "ROLLBACK" }, { value: "COMMIT" }] }],
+  ),
+
+  "sql-join-visualizer": fromSqlForm(
+    async (opts) => {
+      const joinType = opts.choice("joinType", ["INNER", "LEFT", "RIGHT", "FULL OUTER", "CROSS"] as const, "LEFT");
+      const query =
+        joinType === "CROSS"
+          ? "SELECT c.id AS customer_id, c.full_name, o.id AS order_id, o.total_amount FROM customers c CROSS JOIN orders o ORDER BY c.id, o.id;"
+          : `SELECT c.id AS customer_id, c.full_name, o.id AS order_id, o.total_amount FROM customers c ${joinType} JOIN orders o ON c.id = o.customer_id ORDER BY c.id, o.id;`;
+      const result = await runSqliteInMemory(query, "shop", 100);
+      return {
+        joinType,
+        executedSql: query,
+        columns: result.columns,
+        rowCount: result.rowCount,
+        matchedRows: result.rows.filter((r) => r.customer_id !== null && r.order_id !== null).length,
+        unmatchedRows: result.rows.filter((r) => r.customer_id === null || r.order_id === null).length,
+        rows: result.rows,
+      };
+    },
+    [
+      {
+        name: "joinType",
+        type: "select",
+        default: "LEFT",
+        options: [{ value: "INNER" }, { value: "LEFT" }, { value: "RIGHT" }, { value: "FULL OUTER" }, { value: "CROSS" }],
+      },
+    ],
+  ),
+
+  "sql-window-function-visualizer": fromSqlForm(
+    async (opts) => {
+      const fn = opts.choice("windowFunction", ["ROW_NUMBER", "RANK", "DENSE_RANK", "SUM", "AVG"] as const, "ROW_NUMBER");
+      const expr = fn === "SUM" || fn === "AVG" ? `${fn}(total_amount)` : `${fn}()`;
+      const query = `SELECT id, customer_id, total_amount, ${expr} OVER (PARTITION BY customer_id ORDER BY total_amount DESC) AS window_value FROM orders ORDER BY customer_id, window_value;`;
+      const result = await runSqliteInMemory(query, "shop", 100);
+      return {
+        windowFunction: fn,
+        executedSql: query,
+        columns: result.columns,
+        rowCount: result.rowCount,
+        rows: result.rows,
+      };
+    },
+    [
+      {
+        name: "windowFunction",
+        type: "select",
+        default: "ROW_NUMBER",
+        options: [{ value: "ROW_NUMBER" }, { value: "RANK" }, { value: "DENSE_RANK" }, { value: "SUM" }, { value: "AVG" }],
+      },
+    ],
+  ),
+
+  "sql-query-execution-visualizer": fromSqlText(
+    async (source, opts) => {
+      const sample = opts.choice("sampleDatabase", ["shop", "hr"] as const, "shop");
+      const sig = significantTokens(splitSqlStatements(source, "sqlite")[0]?.tokens ?? []);
+      const has = (kw: string) => sig.some((t) => t.upper === kw);
+      const phases = [
+        { step: 1, clause: "FROM / JOIN", present: has("FROM"), role: "Resolves base tables and joins input row sets." },
+        { step: 2, clause: "WHERE", present: has("WHERE"), role: "Filters individual rows before grouping." },
+        { step: 3, clause: "GROUP BY", present: has("GROUP"), role: "Buckets remaining rows into aggregate groups." },
+        { step: 4, clause: "HAVING", present: has("HAVING"), role: "Filters aggregated groups." },
+        { step: 5, clause: "SELECT / WINDOW", present: has("SELECT"), role: "Evaluates expressions and window functions." },
+        { step: 6, clause: "DISTINCT", present: has("DISTINCT"), role: "Removes duplicate projected rows." },
+        { step: 7, clause: "ORDER BY", present: has("ORDER"), role: "Sorts final output rows." },
+        { step: 8, clause: "LIMIT / OFFSET", present: has("LIMIT") || has("FETCH"), role: "Slices the requested page of rows." },
+      ];
+      const exec = await runSqliteInMemory(source, sample, 50);
+      return {
+        engine: exec.engine,
+        logicalExecutionOrder: phases.filter((p) => p.present),
+        columns: exec.columns,
+        rowCount: exec.rowCount,
+        rows: exec.rows,
+      };
+    },
+    [{ name: "sampleDatabase", type: "select", default: "shop", options: [{ value: "shop" }, { value: "hr" }] }],
+  ),
+
+  "sql-practice-exercises": fromSqlText(
+    async (source, opts) => {
+      const exerciseId = opts.choice("exerciseId", ["shop-top-customers", "shop-no-orders", "hr-dept-avg"] as const, "shop-top-customers");
+      const ex = PRACTICE_EXERCISES.find((e) => e.id === exerciseId)!;
+      const actual = await runSqliteInMemory(source, ex.sampleDatabase, 100);
+      const expected = await runSqliteInMemory(ex.expectedQuery, ex.sampleDatabase, 100);
+      const passed = JSON.stringify(actual.rows) === JSON.stringify(expected.rows);
+      return {
+        exerciseId: ex.id,
+        title: ex.title,
+        prompt: ex.prompt,
+        sampleDatabase: ex.sampleDatabase,
+        passed,
+        expectedRowCount: expected.rowCount,
+        actualRowCount: actual.rowCount,
+        actualRows: actual.rows,
+        expectedRows: expected.rows,
+      };
+    },
+    [
+      {
+        name: "exerciseId",
+        type: "select",
+        default: "shop-top-customers",
+        options: PRACTICE_EXERCISES.map((e) => ({ value: e.id, label: e.title })),
+      },
+    ],
+  ),
+};

@@ -15,6 +15,7 @@ import { PyDict, type PyVal } from "../shared/pyjson";
 import { makeRng } from "../shared/py-random";
 import { cpLen, cps } from "../shared/pytext";
 import { b64decodeStrict, b64encode, hexOf } from "./encoding";
+import { TimeState, V7State, buildV1, buildV4, formatUuid, nameBased, namespaceBytes, nilUuid } from "../uuid/core/uuid";
 import { runtimeT } from "@/i18n/runtime";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
@@ -56,7 +57,6 @@ const encDigest = (d: Uint8Array, how: string, upper = false) => {
   return upper && how === "hex" ? s.toUpperCase() : s;
 };
 const randomBytes = (n: number) => crypto.getRandomValues(new Uint8Array(n));
-const randBits = (k: number) => makeRng(null).getrandbits(k);
 
 function hashGenerator(o: Opts): TextOut {
   const data = utf8(textIn(o, "input", false, undefined, "some text to hash"));
@@ -81,91 +81,27 @@ function hmacGenerator(o: Opts): TextOut {
   return R(encDigest(d, how, o.bool("uppercase", false)) + "\n", "hmac.txt", { algorithm: `HMAC-${algo.toUpperCase()}` });
 }
 
-// ------------------------------------------------------------------------------------------------- UUID / ULID
-const uuidText = (n: bigint) => {
-  const h = n.toString(16).padStart(32, "0");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
-};
-const bytesToBig = (b: Uint8Array) => BigInt("0x" + (hexOf(b) || "0"));
-function withVersion(n: bigint, version: number): bigint {
-  n &= ~(0xc000n << 48n);
-  n |= 0x8000n << 48n;
-  n &= ~(0xf000n << 64n);
-  return n | (BigInt(version) << 76n);
-}
-const NAMESPACES: Record<string, string> = {
-  dns: "6ba7b8109dad11d180b400c04fd430c8",
-  url: "6ba7b8119dad11d180b400c04fd430c8",
-  oid: "6ba7b8129dad11d180b400c04fd430c8",
-  x500: "6ba7b8149dad11d180b400c04fd430c8",
-};
-let lastV1 = 0n;
-
+// ------------------------------------------------------------------------------------------------- UUID (delegates to shared RFC 9562 core)
 function uuidGenerator(o: Opts): TextOut {
   const ver = o.choice("version", ["v4", "v7", "v1", "v3", "v5", "nil"] as const, "v4");
   const count = o.int("count", 1, 1, 1000) || 1;
-  let out: bigint[] = [];
+  const fmt = { hyphens: o.bool("hyphens", true), upper: o.bool("uppercase", false) };
+  let lines: string[];
   if (ver === "v3" || ver === "v5") {
-    // the name is optional: without one, "example.com" is used so v3 / v5 always give an answer
     const name = o.str("name", "example.com", false, null, 5000) || "example.com";
-    const ns = Uint8Array.from(NAMESPACES[o.choice("namespace", Object.keys(NAMESPACES), "dns")].match(/../g)!.map((h) => parseInt(h, 16)));
-    const data = new Uint8Array([...ns, ...utf8(name)]);
-    const digest = (ver === "v3" ? md5 : sha1)(data).slice(0, 16);
-    out = Array(count).fill(withVersion(bytesToBig(digest), ver === "v3" ? 3 : 5));
+    const ns = namespaceBytes(o.choice("namespace", ["dns", "url", "oid", "x500"] as const, "dns"));
+    const formatted = formatUuid(nameBased(ver === "v3" ? 3 : 5, ns, utf8(name)), fmt);
+    lines = Array(count).fill(formatted);
   } else {
-    for (let i = 0; i < count; i++) {
-      if (ver === "v4") out.push(withVersion(bytesToBig(randomBytes(16)), 4));
-      else if (ver === "v7") {
-        const ms = BigInt(Date.now()) & ((1n << 48n) - 1n);
-        out.push((ms << 80n) | (0x7n << 76n) | (randBits(12) << 64n) | (0b10n << 62n) | randBits(62));
-      } else if (ver === "v1") {
-        let ts = BigInt(Date.now()) * 10000n + 0x01b21dd213814000n;
-        if (ts <= lastV1) ts = lastV1 + 1n;
-        lastV1 = ts;
-        const clockSeq = randBits(14);
-        const node = randBits(48) | (1n << 40n);
-        const timeLow = ts & 0xffffffffn;
-        const timeMid = (ts >> 32n) & 0xffffn;
-        const timeHi = (ts >> 48n) & 0x0fffn;
-        const n = (timeLow << 96n) | (timeMid << 80n) | (timeHi << 64n) | ((clockSeq & 0x3fffn) << 48n) | node;
-        out.push(withVersion(n, 1));
-      } else out.push(0n);
-    }
+    const v7 = new V7State();
+    const v1 = new TimeState();
+    lines = Array.from({ length: count }, () =>
+      formatUuid(ver === "v4" ? buildV4() : ver === "v7" ? v7.next() : ver === "v1" ? buildV1(v1.next()) : nilUuid(), fmt),
+    );
   }
-  const hy = o.bool("hyphens", true);
-  const up = o.bool("uppercase", false);
-  let lines = out.map((u) => (hy ? uuidText(u) : u.toString(16).padStart(32, "0")));
-  if (up) lines = lines.map((x) => x.toUpperCase());
   const meta: Record<string, string | number> = { count, version: ver };
   if (ver === "v3" || ver === "v5") meta.note = "v3/v5 are deterministic: the same namespace and name always give the same UUID.";
   return R(lines.join("\n") + "\n", "uuids.txt", meta);
-}
-
-const CROCKFORD = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-function ulidEncode(n: bigint, length: number): string {
-  let out = "";
-  for (let i = 0; i < length; i++) {
-    out = CROCKFORD[Number(n & 31n)] + out;
-    n >>= 5n;
-  }
-  return out;
-}
-
-function ulidGenerator(o: Opts): TextOut {
-  const count = o.int("count", 1, 1, 1000) || 1;
-  const ts = o.int("timestamp", null, 0, 2 ** 48 - 1);
-  const ms = ts !== null ? ts : Date.now();
-  let rand = randBits(80);
-  let out: string[] = [];
-  for (let i = 0; i < count; i++) {
-    out.push(ulidEncode(BigInt(ms), 10) + ulidEncode(rand, 16));
-    rand = (rand + 1n) & ((1n << 80n) - 1n);
-  }
-  if (o.bool("lowercase", false)) out = out.map((u) => u.toLowerCase());
-  const d = new Date(ms);
-  const p = (n: number, w = 2) => String(n).padStart(w, "0");
-  const utc = `${p(d.getUTCFullYear(), 4)}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}.${p(d.getUTCMilliseconds(), 3)} UTC`;
-  return R(out.join("\n") + "\n", "ulids.txt", { count, timestampMs: ms, utc });
 }
 
 // ------------------------------------------------------------------------------------------------- passwords
@@ -901,7 +837,6 @@ export const SECURITY_TOOLS: Record<string, (o: Opts) => TextOut | Promise<TextO
   "hash-generator": hashGenerator,
   "hmac-generator": hmacGenerator,
   "uuid-generator": uuidGenerator,
-  "ulid-generator": ulidGenerator,
   "password-generator": passwordGenerator,
   "password-strength-analyzer": passwordStrengthAnalyzer,
   "basic-auth-header-generator": basicAuthHeaderGenerator,

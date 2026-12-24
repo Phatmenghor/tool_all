@@ -96,6 +96,7 @@ export interface ToolScreen {
   /** Replace single panels of the chosen layout. */
   panels?: Partial<{
     input: (props: LayoutProps) => ReactNode;
+    inputNotice: (props: LayoutProps) => ReactNode;
     output: (props: LayoutProps) => ReactNode;
     options: (props: LayoutProps) => ReactNode;
   }>;

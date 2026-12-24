@@ -1,4 +1,7 @@
 {
   "java.configuration.updateBuildConfiguration": "automatic",
-  "java.compile.nullAnalysis.mode": "disabled"
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.jdt.ls.lombokSupport.enabled": true,
+  "java.errors.incompleteClasspath.severity": "ignore",
+  "java.import.gradle.enabled": false
 }

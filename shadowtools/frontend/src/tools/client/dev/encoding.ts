@@ -1,10 +1,8 @@
-/* Developer Tools - encoding, decoding and escaping (12 tools), ported from dev_encoding.py. */
-import { hmac } from "@noble/hashes/hmac.js";
-import { sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
+/* Developer Tools - encoding, decoding and escaping (10 tools), ported from dev_encoding.py. */
 import { ClientToolError, type TextOut } from "../shared/report";
-import { MAX_SMALL_CHARS, Opts, R, dumpJson, textIn } from "../shared/opts";
-import { PyFloat, pyDumps } from "../shared/py";
-import { JsonError, PyDict, isDict, loadJson, loads, type PyVal } from "../shared/pyjson";
+import { Opts, R, textIn } from "../shared/opts";
+import { pyDumps } from "../shared/py";
+import { JsonError, loads, type PyVal } from "../shared/pyjson";
 import { CODEPOINT2NAME, escapeHtml, unescapeHtml } from "../shared/html";
 import { cpLen, cps } from "../shared/pytext";
 import { runtimeT } from "@/i18n/runtime";
@@ -196,157 +194,6 @@ function htmlEntityEncoder(o: Opts): TextOut {
 
 const htmlEntityDecoder = (o: Opts) => R(unescapeHtml(textIn(o, "input", true, undefined, "some text with HTML entities")), "decoded.txt");
 
-// ------------------------------------------------------------------------------------------------- JWT
-function b64uDecode(part: string, what: string): Uint8Array {
-  if (!/^[A-Za-z0-9_-]*$/.test(part)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
-  const pad = part + "=".repeat((4 - (part.length % 4)) % 4);
-  const out = b64decodeStrict(pad.replace(/-/g, "+").replace(/_/g, "/"));
-  if (!out) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theIsNotValidBase64url", { what }));
-  return out;
-}
-const b64u = (raw: Uint8Array) => b64encode(raw, true).replace(/=+$/, "");
-const HS: Record<string, Parameters<typeof hmac>[0]> = { HS256: sha256, HS384: sha384, HS512: sha512 } as Record<
-  string,
-  Parameters<typeof hmac>[0]
->;
-
-const pad2 = (n: number) => String(n).padStart(2, "0");
-function utcStamp(sec: number): string | null {
-  const ms = Math.round(sec * 1000);
-  const d = new Date(Math.floor(ms / 1000) * 1000);
-  if (Number.isNaN(d.getTime()) || d.getUTCFullYear() < 1 || d.getUTCFullYear() > 9999) return null;
-  return `${String(d.getUTCFullYear()).padStart(4, "0")}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())} UTC`;
-}
-const numOf = (v: PyVal): number | null =>
-  typeof v === "number" ? v : typeof v === "bigint" ? Number(v) : v instanceof PyFloat ? v.v : null;
-
-function ts(v: PyVal | undefined): PyDict | null {
-  if (v === undefined) return null;
-  const n = numOf(v);
-  if (n === null) return null;
-  return new PyDict([
-    ["value", v],
-    ["utc", Math.abs(n) > 253402300799 ? null : utcStamp(n)],
-  ]);
-}
-
-function constantTimeEq(a: Uint8Array, b: Uint8Array) {
-  if (a.length !== b.length) return false;
-  let r = 0;
-  for (let i = 0; i < a.length; i++) r |= a[i] ^ b[i];
-  return r === 0;
-}
-
-function jwtDecoder(o: Opts): TextOut {
-  let token = textIn(o, "input", true, MAX_SMALL_CHARS * 5, "a JWT").trim();
-  if (token.toLowerCase().startsWith("bearer ")) token = token.slice(7).trim();
-  const parts = token.split(".");
-  if (![2, 3].includes(parts.length) || !parts[0] || !parts[1])
-    throw E("INVALID_JWT", runtimeT("engineErrors.dev.aJwtHasThreePartsSeparated"));
-  let header: PyVal;
-  let payloadRaw: string;
-  try {
-    header = loads(decodeUtf8(b64uDecode(parts[0], "header")));
-    payloadRaw = decodeUtf8(b64uDecode(parts[1], "payload"));
-  } catch (e) {
-    if (e instanceof ClientToolError && e.code === "INVALID_JWT") throw e;
-    throw E("INVALID_JWT", runtimeT("engineErrors.dev.theHeaderIsNotValidJson"));
-  }
-  let payload: PyVal;
-  let payloadNote: string | null = null;
-  try {
-    payload = loads(payloadRaw);
-  } catch (e) {
-    if (!(e instanceof JsonError)) throw e;
-    payload = new PyDict([["_raw", payloadRaw]]);
-    payloadNote = "The payload is not JSON; the raw text is shown.";
-  }
-  if (!isDict(header)) throw E("INVALID_JWT", runtimeT("engineErrors.dev.theHeaderMustBeAJson"));
-  const algV = header.get("alg");
-  const alg = algV === undefined ? "" : typeof algV === "string" ? algV : String(algV);
-  const secret = o.str("secret", null, false, null, 10_000);
-  const sig = new PyDict([
-    ["present", parts.length === 3 && !!parts[2]],
-    ["algorithm", alg || null],
-    ["verified", null],
-  ] as [string, PyVal][]);
-  const warnings: string[] = [];
-  if (payloadNote) warnings.push(payloadNote);
-  if (alg.toLowerCase() === "none") warnings.push(runtimeT("engineErrors.dev.theTokenUsesAlgNoneIt"));
-  if (secret) {
-    if (alg in HS && sig.get("present")) {
-      const want = hmac(HS[alg], utf8(secret), utf8(`${parts[0]}.${parts[1]}`));
-      sig.set("verified", constantTimeEq(want, b64uDecode(parts[2], "signature")));
-      sig.set("note", `Checked with the secret you provided using ${alg}.`);
-    } else
-      sig.set(
-        "note",
-        "A secret was given but this token cannot be verified here (only HS256, HS384 and HS512 with a signature are supported).",
-      );
-  } else sig.set("note", "Not verified: no secret was provided. The header and payload were only decoded - anyone can read or forge them.");
-  const verified = sig.get("verified");
-  const notice =
-    verified === true
-      ? "Signature VERIFIED with the secret you provided."
-      : verified === false
-        ? "Signature check FAILED: the signature does not match this secret."
-        : "Decoded only: this tool reads the header and payload. The signature has NOT been verified.";
-  const claims = new PyDict();
-  if (isDict(payload)) {
-    for (const k of ["iat", "nbf", "exp"]) {
-      const t = ts(payload.get(k));
-      if (t) claims.set(k, t);
-    }
-    if (o.bool("checkTime", true)) {
-      const now = Date.now() / 1000;
-      if (claims.has("exp")) {
-        const expired = now >= numOf(payload.get("exp")!)!;
-        (claims.get("exp") as PyDict).set("expired", expired);
-        if (expired) warnings.push(runtimeT("engineErrors.dev.theTokenHasExpiredExpIs"));
-      }
-      if (claims.has("nbf")) {
-        const active = now >= numOf(payload.get("nbf")!)!;
-        (claims.get("nbf") as PyDict).set("active", active);
-        if (!active) warnings.push(runtimeT("engineErrors.dev.theTokenIsNotValidYet"));
-      }
-    }
-  }
-  const report = new PyDict([
-    ["notice", notice],
-    ["header", header],
-    ["payload", payload],
-    ["signature", sig],
-    ["claims", claims],
-    ["warnings", warnings],
-  ]);
-  return R(dumpJson(report) + "\n", "jwt-decoded.json", { verified: verified as boolean | null, algorithm: alg });
-}
-
-/** Signs a JSON payload with HS256 / HS384 / HS512 and returns the token. */
-function signJwt(o: Opts, payloadText: string): TextOut {
-  const payload = loadJson(payloadText, "payload");
-  if (!isDict(payload)) throw E("INVALID_JSON", 'The payload must be a JSON object, for example {"sub": "123"}.');
-  const secret = o.str("secret", null, true, null, 10_000) || "";
-  const alg = o.choice("algorithm", Object.keys(HS), "HS256");
-  const now = Math.floor(Date.now() / 1000);
-  if (o.bool("issuedAt", true) && !payload.has("iat")) payload.set("iat", now);
-  const mins = o.num("expiresInMinutes", null, 1, 60 * 24 * 3650);
-  if (mins && !payload.has("exp")) payload.set("exp", now + Math.trunc(mins * 60));
-  const header = new PyDict([
-    ["alg", alg],
-    ["typ", "JWT"],
-  ] as [string, PyVal][]);
-  const signing = b64u(utf8(dumpJson(header, null))) + "." + b64u(utf8(dumpJson(payload, null)));
-  const sig = hmac(HS[alg], utf8(secret), utf8(signing));
-  const meta: Record<string, string> = { algorithm: alg };
-  if (secret.length < 32) meta.warning = "Secret is shorter than 32 characters - use a long random secret in real systems.";
-  return R(signing + "." + b64u(sig) + "\n", "jwt.txt", meta);
-}
-
-function jwtGenerator(o: Opts): TextOut {
-  return signJwt(o, textIn(o, "payload", true, undefined, "a JSON payload"));
-}
-
 // ------------------------------------------------------------------------------------------------- Unicode escapes
 const hex = (n: number, w: number) => n.toString(16).toUpperCase().padStart(w, "0");
 function escapeChar(cp: number, fmt: string): string {
@@ -480,8 +327,6 @@ export const ENCODING_TOOLS: Record<string, (o: Opts) => TextOut> = {
   "url-decoder": urlDecoder,
   "html-entity-encoder": htmlEntityEncoder,
   "html-entity-decoder": htmlEntityDecoder,
-  "jwt-decoder": jwtDecoder,
-  "jwt-generator": jwtGenerator,
   "unicode-escape-converter": unicodeEscapeConverter,
   "hex-text-converter": hexTextConverter,
   "binary-text-converter": binaryTextConverter,

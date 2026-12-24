@@ -263,6 +263,44 @@
       }
     ]
   },
+  "xml-schema-xsd-validator": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Schema (XSD) Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ XML តាម XSD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "schema",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-dtd-validator": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML DTD Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ XML តាម DTD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "dtd",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
   "xml-namespace-validator": {
     "group": "validation-and-analysis",
     "title": {
@@ -333,6 +371,20 @@
       }
     ]
   },
+  "xml-schema-analyzer": {
+    "group": "validation-and-analysis",
+    "title": {
+      "en": "XML Schema Analyzer",
+      "kh": "ឧបករណ៍វិភាគគ្រោងការណ៍ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
   "xml-to-json": {
     "group": "conversion",
     "title": {
@@ -341,19 +393,35 @@
     },
     "options": [
       {
-        "name": "source"
+        "name": "input",
+        "type": "textarea",
+        "required": false
       },
       {
         "name": "attributes",
+        "type": "boolean",
         "default": true
       },
       {
         "name": "autoTypes",
+        "type": "boolean",
         "default": true
       },
       {
         "name": "indent",
-        "default": 2
+        "type": "select",
+        "default": "2",
+        "options": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "tab"
+          }
+        ]
       }
     ]
   },
@@ -365,18 +433,38 @@
     },
     "options": [
       {
-        "name": "source"
+        "name": "input",
+        "type": "textarea",
+        "required": true
       },
       {
         "name": "root",
+        "type": "text",
+        "required": false,
         "default": "root"
       },
       {
         "name": "indent",
-        "default": 2
+        "type": "select",
+        "default": "2",
+        "options": [
+          {
+            "value": "2"
+          },
+          {
+            "value": "4"
+          },
+          {
+            "value": "tab"
+          },
+          {
+            "value": "0"
+          }
+        ]
       },
       {
         "name": "declaration",
+        "type": "boolean",
         "default": true
       }
     ]
@@ -466,6 +554,25 @@
       }
     ]
   },
+  "excel-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "Excel to XML",
+      "kh": "បម្លែង Excel ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "root",
+        "type": "text",
+        "default": "rows"
+      },
+      {
+        "name": "row",
+        "type": "text",
+        "default": "row"
+      }
+    ]
+  },
   "xml-to-html": {
     "group": "conversion",
     "title": {
@@ -477,6 +584,25 @@
         "name": "source",
         "type": "textarea",
         "required": true
+      }
+    ]
+  },
+  "html-to-xml": {
+    "group": "conversion",
+    "title": {
+      "en": "HTML to XML",
+      "kh": "បម្លែង HTML ទៅ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "root",
+        "type": "text",
+        "default": "fragment"
       }
     ]
   },
@@ -519,6 +645,25 @@
         "name": "source",
         "type": "textarea",
         "required": true
+      }
+    ]
+  },
+  "xml-to-sql": {
+    "group": "conversion",
+    "title": {
+      "en": "XML to SQL",
+      "kh": "បម្លែង XML ទៅ SQL"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "table",
+        "type": "text",
+        "default": "records"
       }
     ]
   },
@@ -712,6 +857,58 @@
       }
     ]
   },
+  "xquery-tester": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XQuery Tester",
+      "kh": "ឧបករណ៍សាកល្បង XQuery"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "query",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xslt-transformer": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XSLT Transformer",
+      "kh": "ឧបករណ៍បម្លែងដោយ XSLT"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "stylesheet",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xslt-validator": {
+    "group": "query-and-transformation",
+    "title": {
+      "en": "XSLT Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ XSLT"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
   "xml-element-extractor": {
     "group": "query-and-transformation",
     "title": {
@@ -855,6 +1052,98 @@
       }
     ]
   },
+  "xml-sample-data-generator": {
+    "group": "generation",
+    "title": {
+      "en": "XML Sample Data Generator",
+      "kh": "ឧបករណ៍បង្កើតទិន្នន័យគំរូ XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "count",
+        "type": "number",
+        "default": 3,
+        "min": 1,
+        "max": 100
+      },
+      {
+        "name": "element",
+        "type": "text",
+        "default": "item"
+      },
+      {
+        "name": "root",
+        "type": "text",
+        "default": "records"
+      }
+    ]
+  },
+  "xml-schema-xsd-generator": {
+    "group": "generation",
+    "title": {
+      "en": "XML Schema (XSD) Generator",
+      "kh": "ឧបករណ៍បង្កើតគ្រោងការណ៍ XSD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-dtd-generator": {
+    "group": "generation",
+    "title": {
+      "en": "XML DTD Generator",
+      "kh": "ឧបករណ៍បង្កើត DTD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-sample-generator-from-xsd": {
+    "group": "generation",
+    "title": {
+      "en": "XML Sample Generator from XSD",
+      "kh": "បង្កើត XML គំរូពី XSD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "xml-sample-generator-from-dtd": {
+    "group": "generation",
+    "title": {
+      "en": "XML Sample Generator from DTD",
+      "kh": "បង្កើត XML គំរូពី DTD"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "root",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
   "xml-sitemap-generator": {
     "group": "generation",
     "title": {
@@ -962,6 +1251,35 @@
         "name": "soapVersion",
         "type": "text",
         "default": "1.2"
+      }
+    ]
+  },
+  "wsdl-generator": {
+    "group": "generation",
+    "title": {
+      "en": "WSDL Generator",
+      "kh": "ឧបករណ៍បង្កើត WSDL"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "operation",
+        "type": "text",
+        "default": "GetOrder"
+      },
+      {
+        "name": "service",
+        "type": "text",
+        "default": "Orders"
+      },
+      {
+        "name": "endpoint",
+        "type": "text",
+        "default": "https://example.com/soap"
       }
     ]
   },
@@ -1167,6 +1485,49 @@
       }
     ]
   },
+  "xml-digital-signature-generator": {
+    "group": "security",
+    "title": {
+      "en": "XML Digital Signature Generator",
+      "kh": "ឧបករណ៍បង្កើតហត្ថលេខាឌីជីថល XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "privateKey",
+        "type": "password",
+        "required": true
+      },
+      {
+        "name": "signatureAlgorithm",
+        "type": "text",
+        "default": "rsa"
+      }
+    ]
+  },
+  "xml-digital-signature-validator": {
+    "group": "security",
+    "title": {
+      "en": "XML Digital Signature Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ហត្ថលេខាឌីជីថល XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "publicKey",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
   "xml-encryption": {
     "group": "security",
     "title": {
@@ -1226,6 +1587,20 @@
         "name": "value",
         "type": "text",
         "default": "[redacted]"
+      }
+    ]
+  },
+  "xml-sanitizer": {
+    "group": "security",
+    "title": {
+      "en": "XML Sanitizer",
+      "kh": "ឧបករណ៍សម្អាត XML"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
       }
     ]
   },
@@ -1290,6 +1665,39 @@
       {
         "name": "source",
         "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "wsdl-validator": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "WSDL Validator",
+      "kh": "ឧបករណ៍ផ្ទៀងផ្ទាត់ WSDL"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ]
+  },
+  "wsdl-to-soap-request": {
+    "group": "api-and-integration",
+    "title": {
+      "en": "WSDL to SOAP Request",
+      "kh": "បម្លែង WSDL ទៅជាសំណើ SOAP"
+    },
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "operation",
+        "type": "text",
         "required": true
       }
     ]
@@ -1380,6 +1788,146 @@
         "name": "source",
         "type": "textarea",
         "required": true
+      }
+    ]
+  },
+  "xml-syntax-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XML Syntax Reference",
+      "kh": "ឯកសារយោងវាក្យសម្ពន្ធ XML"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xml-namespace-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XML Namespace Reference",
+      "kh": "ឯកសារយោង namespace របស់ XML"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xpath-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XPath Reference",
+      "kh": "ឯកសារយោង XPath"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xquery-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XQuery Reference",
+      "kh": "ឯកសារយោង XQuery"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xslt-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XSLT Reference",
+      "kh": "ឯកសារយោង XSLT"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xsd-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XSD Reference",
+      "kh": "ឯកសារយោង XSD"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "dtd-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "DTD Reference",
+      "kh": "ឯកសារយោង DTD"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "soap-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "SOAP Reference",
+      "kh": "ឯកសារយោង SOAP"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "wsdl-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "WSDL Reference",
+      "kh": "ឯកសារយោង WSDL"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  "xml-encoding-reference": {
+    "group": "learning-and-references",
+    "title": {
+      "en": "XML Encoding Reference",
+      "kh": "ឯកសារយោងកូដអក្សរ XML"
+    },
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
       }
     ]
   }

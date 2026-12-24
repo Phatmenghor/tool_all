@@ -26,9 +26,10 @@ interface SeedTool {
 }
 const dir = join(__dirname, "../../../../../backend/seed-history/category");
 const load = (file: string): SeedTool[] => JSON.parse(readFileSync(join(dir, `${file}.json`), "utf8"));
+const JWT_SLUGS = new Set<string>(CLIENT_CATEGORY_SLUGS["jwt-tools"]);
 const FAMILY: { category: "json-tools" | "developer-tools"; tools: SeedTool[] }[] = [
   { category: "json-tools", tools: load("json-tools") },
-  { category: "developer-tools", tools: load("developer-tools").filter((t) => t.slug !== "free-api") },
+  { category: "developer-tools", tools: load("developer-tools").filter((t) => t.slug !== "free-api" && !JWT_SLUGS.has(t.slug)) },
 ];
 const detailOf = (category: string, t: SeedTool) =>
   ({
@@ -57,7 +58,7 @@ describe("json and developer families", () => {
     const seeded = all.map((x) => x.t.slug).sort();
     const wanted = [...CLIENT_CATEGORY_SLUGS["json-tools"], ...CLIENT_CATEGORY_SLUGS["developer-tools"]].sort();
     expect(seeded).toEqual(wanted);
-    expect(all.length).toBe(167);
+    expect(all.length).toBe(165);
   });
 
   it("every tool is configured here (or by the platform pilot) with options that exist", () => {

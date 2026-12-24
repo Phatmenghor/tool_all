@@ -1,0 +1,1843 @@
+[
+ {
+  "slug": "base16-encoder-decoder",
+  "name": "Base16 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 1
+ },
+ {
+  "slug": "base32-encoder-decoder",
+  "name": "Base32 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 2
+ },
+ {
+  "slug": "base32hex-encoder-decoder",
+  "name": "Base32hex Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 3
+ },
+ {
+  "slug": "base36-encoder-decoder",
+  "name": "Base36 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 4
+ },
+ {
+  "slug": "base45-encoder-decoder",
+  "name": "Base45 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 5
+ },
+ {
+  "slug": "base58-encoder-decoder",
+  "name": "Base58 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 6
+ },
+ {
+  "slug": "base58check-encoder-decoder",
+  "name": "Base58Check Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 7
+ },
+ {
+  "slug": "base62-encoder-decoder",
+  "name": "Base62 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 8
+ },
+ {
+  "slug": "base64-encoder-decoder",
+  "name": "Base64 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 9
+ },
+ {
+  "slug": "base64url-encoder-decoder",
+  "name": "Base64URL Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 10
+ },
+ {
+  "slug": "base85-encoder-decoder",
+  "name": "Base85 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 11
+ },
+ {
+  "slug": "ascii85-encoder-decoder",
+  "name": "Ascii85 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 12
+ },
+ {
+  "slug": "z85-encoder-decoder",
+  "name": "Z85 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 13
+ },
+ {
+  "slug": "base91-encoder-decoder",
+  "name": "Base91 Encoder / Decoder",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 14
+ },
+ {
+  "slug": "base-encoding-detector",
+  "name": "Base Encoding Detector",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 15
+ },
+ {
+  "slug": "base-encoding-converter",
+  "name": "Base Encoding Converter",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 16
+ },
+ {
+  "slug": "base-encoding-validator",
+  "name": "Base Encoding Validator",
+  "groupSlug": "base-encoding-and-decoding",
+  "group": "Base Encoding & Decoding",
+  "order": 17
+ },
+ {
+  "slug": "url-encoder-decoder",
+  "name": "URL Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 18
+ },
+ {
+  "slug": "uri-encoder-decoder",
+  "name": "URI Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 19
+ },
+ {
+  "slug": "uri-component-encoder-decoder",
+  "name": "URI Component Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 20
+ },
+ {
+  "slug": "percent-encoder-decoder",
+  "name": "Percent Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 21
+ },
+ {
+  "slug": "url-query-string-encoder-decoder",
+  "name": "URL Query String Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 22
+ },
+ {
+  "slug": "url-path-encoder-decoder",
+  "name": "URL Path Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 23
+ },
+ {
+  "slug": "form-url-encoder-decoder",
+  "name": "Form URL Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 24
+ },
+ {
+  "slug": "url-double-encoding-detector",
+  "name": "URL Double Encoding Detector",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 25
+ },
+ {
+  "slug": "url-encoding-validator",
+  "name": "URL Encoding Validator",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 26
+ },
+ {
+  "slug": "internationalized-domain-name-encoder-decoder",
+  "name": "Internationalized Domain Name Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 27
+ },
+ {
+  "slug": "punycode-encoder-decoder",
+  "name": "Punycode Encoder / Decoder",
+  "groupSlug": "url-and-uri-encoding",
+  "group": "URL & URI Encoding",
+  "order": 28
+ },
+ {
+  "slug": "html-entity-encoder-decoder",
+  "name": "HTML Entity Encoder / Decoder",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 29
+ },
+ {
+  "slug": "html-escape-unescape",
+  "name": "HTML Escape / Unescape",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 30
+ },
+ {
+  "slug": "html-numeric-entity-encoder",
+  "name": "HTML Numeric Entity Encoder",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 31
+ },
+ {
+  "slug": "html-named-entity-encoder",
+  "name": "HTML Named Entity Encoder",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 32
+ },
+ {
+  "slug": "xml-entity-encoder-decoder",
+  "name": "XML Entity Encoder / Decoder",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 33
+ },
+ {
+  "slug": "xml-escape-unescape",
+  "name": "XML Escape / Unescape",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 34
+ },
+ {
+  "slug": "xml-attribute-encoder-decoder",
+  "name": "XML Attribute Encoder / Decoder",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 35
+ },
+ {
+  "slug": "svg-to-data-uri",
+  "name": "SVG to Data URI",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 36
+ },
+ {
+  "slug": "data-uri-to-svg",
+  "name": "Data URI to SVG",
+  "groupSlug": "html-and-xml-encoding",
+  "group": "HTML & XML Encoding",
+  "order": 37
+ },
+ {
+  "slug": "unicode-encoder-decoder",
+  "name": "Unicode Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 38
+ },
+ {
+  "slug": "unicode-escape-unescape",
+  "name": "Unicode Escape / Unescape",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 39
+ },
+ {
+  "slug": "unicode-code-point-converter",
+  "name": "Unicode Code Point Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 40
+ },
+ {
+  "slug": "unicode-character-inspector",
+  "name": "Unicode Character Inspector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 41
+ },
+ {
+  "slug": "unicode-normalizer",
+  "name": "Unicode Normalizer",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 42
+ },
+ {
+  "slug": "unicode-character-finder",
+  "name": "Unicode Character Finder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 43
+ },
+ {
+  "slug": "unicode-character-counter",
+  "name": "Unicode Character Counter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 44
+ },
+ {
+  "slug": "unicode-invisible-character-detector",
+  "name": "Unicode Invisible Character Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 45
+ },
+ {
+  "slug": "unicode-confusable-character-detector",
+  "name": "Unicode Confusable Character Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 46
+ },
+ {
+  "slug": "unicode-replacement-character-detector",
+  "name": "Unicode Replacement Character Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 47
+ },
+ {
+  "slug": "unicode-surrogate-pair-converter",
+  "name": "Unicode Surrogate Pair Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 48
+ },
+ {
+  "slug": "utf-8-encoder-decoder",
+  "name": "UTF-8 Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 49
+ },
+ {
+  "slug": "utf-16-encoder-decoder",
+  "name": "UTF-16 Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 50
+ },
+ {
+  "slug": "utf-16le-encoder-decoder",
+  "name": "UTF-16LE Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 51
+ },
+ {
+  "slug": "utf-16be-encoder-decoder",
+  "name": "UTF-16BE Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 52
+ },
+ {
+  "slug": "utf-32-encoder-decoder",
+  "name": "UTF-32 Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 53
+ },
+ {
+  "slug": "ascii-encoder-decoder",
+  "name": "ASCII Encoder / Decoder",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 54
+ },
+ {
+  "slug": "ascii-character-table",
+  "name": "ASCII Character Table",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 55
+ },
+ {
+  "slug": "character-encoding-detector",
+  "name": "Character Encoding Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 56
+ },
+ {
+  "slug": "character-encoding-converter",
+  "name": "Character Encoding Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 57
+ },
+ {
+  "slug": "character-encoding-validator",
+  "name": "Character Encoding Validator",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 58
+ },
+ {
+  "slug": "iso-8859-1-converter",
+  "name": "ISO-8859-1 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 59
+ },
+ {
+  "slug": "windows-1252-converter",
+  "name": "Windows-1252 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 60
+ },
+ {
+  "slug": "windows-1251-converter",
+  "name": "Windows-1251 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 61
+ },
+ {
+  "slug": "shift-jis-converter",
+  "name": "Shift JIS Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 62
+ },
+ {
+  "slug": "euc-jp-converter",
+  "name": "EUC-JP Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 63
+ },
+ {
+  "slug": "euc-kr-converter",
+  "name": "EUC-KR Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 64
+ },
+ {
+  "slug": "gbk-converter",
+  "name": "GBK Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 65
+ },
+ {
+  "slug": "gb18030-converter",
+  "name": "GB18030 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 66
+ },
+ {
+  "slug": "big5-converter",
+  "name": "Big5 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 67
+ },
+ {
+  "slug": "tis-620-converter",
+  "name": "TIS-620 Converter",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 68
+ },
+ {
+  "slug": "byte-order-mark-detector",
+  "name": "Byte Order Mark Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 69
+ },
+ {
+  "slug": "byte-order-mark-remover",
+  "name": "Byte Order Mark Remover",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 70
+ },
+ {
+  "slug": "mojibake-detector",
+  "name": "Mojibake Detector",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 71
+ },
+ {
+  "slug": "mojibake-repair-tool",
+  "name": "Mojibake Repair Tool",
+  "groupSlug": "unicode-and-character-encoding",
+  "group": "Unicode & Character Encoding",
+  "order": 72
+ },
+ {
+  "slug": "text-to-binary",
+  "name": "Text to Binary",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 73
+ },
+ {
+  "slug": "binary-to-text",
+  "name": "Binary to Text",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 74
+ },
+ {
+  "slug": "text-to-hexadecimal",
+  "name": "Text to Hexadecimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 75
+ },
+ {
+  "slug": "hexadecimal-to-text",
+  "name": "Hexadecimal to Text",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 76
+ },
+ {
+  "slug": "text-to-octal",
+  "name": "Text to Octal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 77
+ },
+ {
+  "slug": "octal-to-text",
+  "name": "Octal to Text",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 78
+ },
+ {
+  "slug": "text-to-decimal-ascii",
+  "name": "Text to Decimal ASCII",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 79
+ },
+ {
+  "slug": "decimal-ascii-to-text",
+  "name": "Decimal ASCII to Text",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 80
+ },
+ {
+  "slug": "binary-to-decimal",
+  "name": "Binary to Decimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 81
+ },
+ {
+  "slug": "decimal-to-binary",
+  "name": "Decimal to Binary",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 82
+ },
+ {
+  "slug": "binary-to-hexadecimal",
+  "name": "Binary to Hexadecimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 83
+ },
+ {
+  "slug": "hexadecimal-to-binary",
+  "name": "Hexadecimal to Binary",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 84
+ },
+ {
+  "slug": "binary-to-octal",
+  "name": "Binary to Octal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 85
+ },
+ {
+  "slug": "octal-to-binary",
+  "name": "Octal to Binary",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 86
+ },
+ {
+  "slug": "decimal-to-hexadecimal",
+  "name": "Decimal to Hexadecimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 87
+ },
+ {
+  "slug": "hexadecimal-to-decimal",
+  "name": "Hexadecimal to Decimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 88
+ },
+ {
+  "slug": "decimal-to-octal",
+  "name": "Decimal to Octal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 89
+ },
+ {
+  "slug": "octal-to-decimal",
+  "name": "Octal to Decimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 90
+ },
+ {
+  "slug": "hexadecimal-to-octal",
+  "name": "Hexadecimal to Octal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 91
+ },
+ {
+  "slug": "octal-to-hexadecimal",
+  "name": "Octal to Hexadecimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 92
+ },
+ {
+  "slug": "number-base-converter",
+  "name": "Number Base Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 93
+ },
+ {
+  "slug": "custom-radix-converter",
+  "name": "Custom Radix Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 94
+ },
+ {
+  "slug": "byte-array-converter",
+  "name": "Byte Array Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 95
+ },
+ {
+  "slug": "byte-array-to-text",
+  "name": "Byte Array to Text",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 96
+ },
+ {
+  "slug": "text-to-byte-array",
+  "name": "Text to Byte Array",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 97
+ },
+ {
+  "slug": "byte-array-to-hexadecimal",
+  "name": "Byte Array to Hexadecimal",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 98
+ },
+ {
+  "slug": "hexadecimal-to-byte-array",
+  "name": "Hexadecimal to Byte Array",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 99
+ },
+ {
+  "slug": "binary-data-viewer",
+  "name": "Binary Data Viewer",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 100
+ },
+ {
+  "slug": "hexadecimal-viewer",
+  "name": "Hexadecimal Viewer",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 101
+ },
+ {
+  "slug": "hex-dump-generator",
+  "name": "Hex Dump Generator",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 102
+ },
+ {
+  "slug": "hex-dump-decoder",
+  "name": "Hex Dump Decoder",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 103
+ },
+ {
+  "slug": "endianness-converter",
+  "name": "Endianness Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 104
+ },
+ {
+  "slug": "signed-and-unsigned-integer-converter",
+  "name": "Signed and Unsigned Integer Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 105
+ },
+ {
+  "slug": "ieee-754-floating-point-converter",
+  "name": "IEEE 754 Floating Point Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 106
+ },
+ {
+  "slug": "twos-complement-converter",
+  "name": "Two's Complement Converter",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 107
+ },
+ {
+  "slug": "binary-coded-decimal-encoder-decoder",
+  "name": "Binary Coded Decimal Encoder / Decoder",
+  "groupSlug": "binary-hexadecimal-and-number-conversion",
+  "group": "Binary, Hexadecimal & Number Conversion",
+  "order": 108
+ },
+ {
+  "slug": "json-string-escape-unescape",
+  "name": "JSON String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 109
+ },
+ {
+  "slug": "javascript-string-escape-unescape",
+  "name": "JavaScript String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 110
+ },
+ {
+  "slug": "java-string-escape-unescape",
+  "name": "Java String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 111
+ },
+ {
+  "slug": "python-string-escape-unescape",
+  "name": "Python String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 112
+ },
+ {
+  "slug": "c-string-escape-unescape",
+  "name": "C String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 113
+ },
+ {
+  "slug": "cpp-string-escape-unescape",
+  "name": "C++ String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 114
+ },
+ {
+  "slug": "csharp-string-escape-unescape",
+  "name": "C# String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 115
+ },
+ {
+  "slug": "kotlin-string-escape-unescape",
+  "name": "Kotlin String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 116
+ },
+ {
+  "slug": "go-string-escape-unescape",
+  "name": "Go String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 117
+ },
+ {
+  "slug": "php-string-escape-unescape",
+  "name": "PHP String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 118
+ },
+ {
+  "slug": "ruby-string-escape-unescape",
+  "name": "Ruby String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 119
+ },
+ {
+  "slug": "sql-string-escape-unescape",
+  "name": "SQL String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 120
+ },
+ {
+  "slug": "csv-string-escape-unescape",
+  "name": "CSV String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 121
+ },
+ {
+  "slug": "yaml-string-escape-unescape",
+  "name": "YAML String Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 122
+ },
+ {
+  "slug": "regex-escape-unescape",
+  "name": "Regex Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 123
+ },
+ {
+  "slug": "shell-argument-escaper",
+  "name": "Shell Argument Escaper",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 124
+ },
+ {
+  "slug": "powershell-argument-escaper",
+  "name": "PowerShell Argument Escaper",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 125
+ },
+ {
+  "slug": "css-escape-unescape",
+  "name": "CSS Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 126
+ },
+ {
+  "slug": "markdown-escape-unescape",
+  "name": "Markdown Escape / Unescape",
+  "groupSlug": "programming-string-encoding",
+  "group": "Programming String Encoding",
+  "order": 127
+ },
+ {
+  "slug": "file-to-base64",
+  "name": "File to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 128
+ },
+ {
+  "slug": "base64-to-file",
+  "name": "Base64 to File",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 129
+ },
+ {
+  "slug": "image-to-base64",
+  "name": "Image to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 130
+ },
+ {
+  "slug": "base64-to-image",
+  "name": "Base64 to Image",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 131
+ },
+ {
+  "slug": "pdf-to-base64",
+  "name": "PDF to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 132
+ },
+ {
+  "slug": "base64-to-pdf",
+  "name": "Base64 to PDF",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 133
+ },
+ {
+  "slug": "audio-to-base64",
+  "name": "Audio to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 134
+ },
+ {
+  "slug": "base64-to-audio",
+  "name": "Base64 to Audio",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 135
+ },
+ {
+  "slug": "video-to-base64",
+  "name": "Video to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 136
+ },
+ {
+  "slug": "base64-to-video",
+  "name": "Base64 to Video",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 137
+ },
+ {
+  "slug": "svg-to-base64",
+  "name": "SVG to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 138
+ },
+ {
+  "slug": "base64-to-svg",
+  "name": "Base64 to SVG",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 139
+ },
+ {
+  "slug": "font-to-base64",
+  "name": "Font to Base64",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 140
+ },
+ {
+  "slug": "base64-to-font",
+  "name": "Base64 to Font",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 141
+ },
+ {
+  "slug": "file-to-hexadecimal",
+  "name": "File to Hexadecimal",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 142
+ },
+ {
+  "slug": "hexadecimal-to-file",
+  "name": "Hexadecimal to File",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 143
+ },
+ {
+  "slug": "file-to-binary",
+  "name": "File to Binary",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 144
+ },
+ {
+  "slug": "binary-to-file",
+  "name": "Binary to File",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 145
+ },
+ {
+  "slug": "file-to-data-uri",
+  "name": "File to Data URI",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 146
+ },
+ {
+  "slug": "data-uri-to-file",
+  "name": "Data URI to File",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 147
+ },
+ {
+  "slug": "image-to-data-uri",
+  "name": "Image to Data URI",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 148
+ },
+ {
+  "slug": "data-uri-to-image",
+  "name": "Data URI to Image",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 149
+ },
+ {
+  "slug": "data-uri-generator",
+  "name": "Data URI Generator",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 150
+ },
+ {
+  "slug": "data-uri-parser",
+  "name": "Data URI Parser",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 151
+ },
+ {
+  "slug": "data-uri-validator",
+  "name": "Data URI Validator",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 152
+ },
+ {
+  "slug": "mime-type-detector",
+  "name": "MIME Type Detector",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 153
+ },
+ {
+  "slug": "file-signature-detector",
+  "name": "File Signature Detector",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 154
+ },
+ {
+  "slug": "file-encoding-detector",
+  "name": "File Encoding Detector",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 155
+ },
+ {
+  "slug": "file-character-encoding-converter",
+  "name": "File Character Encoding Converter",
+  "groupSlug": "file-and-media-encoding",
+  "group": "File & Media Encoding",
+  "order": 156
+ },
+ {
+  "slug": "gzip-compressor-decompressor",
+  "name": "Gzip Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 157
+ },
+ {
+  "slug": "zlib-compressor-decompressor",
+  "name": "Zlib Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 158
+ },
+ {
+  "slug": "deflate-compressor-decompressor",
+  "name": "Deflate Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 159
+ },
+ {
+  "slug": "brotli-compressor-decompressor",
+  "name": "Brotli Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 160
+ },
+ {
+  "slug": "zstandard-compressor-decompressor",
+  "name": "Zstandard Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 161
+ },
+ {
+  "slug": "lz4-compressor-decompressor",
+  "name": "LZ4 Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 162
+ },
+ {
+  "slug": "lzma-compressor-decompressor",
+  "name": "LZMA Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 163
+ },
+ {
+  "slug": "bzip2-compressor-decompressor",
+  "name": "Bzip2 Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 164
+ },
+ {
+  "slug": "snappy-compressor-decompressor",
+  "name": "Snappy Compressor / Decompressor",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 165
+ },
+ {
+  "slug": "text-compression-decompression",
+  "name": "Text Compression / Decompression",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 166
+ },
+ {
+  "slug": "compression-format-detector",
+  "name": "Compression Format Detector",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 167
+ },
+ {
+  "slug": "compression-ratio-calculator",
+  "name": "Compression Ratio Calculator",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 168
+ },
+ {
+  "slug": "compression-comparison-tool",
+  "name": "Compression Comparison Tool",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 169
+ },
+ {
+  "slug": "gzip-to-base64",
+  "name": "Gzip to Base64",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 170
+ },
+ {
+  "slug": "base64-to-gzip",
+  "name": "Base64 to Gzip",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 171
+ },
+ {
+  "slug": "zlib-to-base64",
+  "name": "Zlib to Base64",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 172
+ },
+ {
+  "slug": "base64-to-zlib",
+  "name": "Base64 to Zlib",
+  "groupSlug": "compression-and-decompression",
+  "group": "Compression & Decompression",
+  "order": 173
+ },
+ {
+  "slug": "http-basic-authentication-encoder-decoder",
+  "name": "HTTP Basic Authentication Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 179
+ },
+ {
+  "slug": "http-authorization-header-parser",
+  "name": "HTTP Authorization Header Parser",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 180
+ },
+ {
+  "slug": "http-content-encoding-inspector",
+  "name": "HTTP Content Encoding Inspector",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 181
+ },
+ {
+  "slug": "http-transfer-encoding-inspector",
+  "name": "HTTP Transfer Encoding Inspector",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 182
+ },
+ {
+  "slug": "http-chunked-transfer-encoder-decoder",
+  "name": "HTTP Chunked Transfer Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 183
+ },
+ {
+  "slug": "mime-encoder-decoder",
+  "name": "MIME Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 184
+ },
+ {
+  "slug": "mime-header-encoder-decoder",
+  "name": "MIME Header Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 185
+ },
+ {
+  "slug": "quoted-printable-encoder-decoder",
+  "name": "Quoted-Printable Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 186
+ },
+ {
+  "slug": "rfc-2047-encoder-decoder",
+  "name": "RFC 2047 Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 187
+ },
+ {
+  "slug": "rfc-5987-encoder-decoder",
+  "name": "RFC 5987 Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 188
+ },
+ {
+  "slug": "multipart-form-data-encoder",
+  "name": "Multipart Form Data Encoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 189
+ },
+ {
+  "slug": "multipart-form-data-parser",
+  "name": "Multipart Form Data Parser",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 190
+ },
+ {
+  "slug": "protocol-buffers-encoder-decoder",
+  "name": "Protocol Buffers Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 191
+ },
+ {
+  "slug": "messagepack-encoder-decoder",
+  "name": "MessagePack Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 192
+ },
+ {
+  "slug": "cbor-encoder-decoder",
+  "name": "CBOR Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 193
+ },
+ {
+  "slug": "bson-encoder-decoder",
+  "name": "BSON Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 194
+ },
+ {
+  "slug": "asn-1-decoder",
+  "name": "ASN.1 Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 195
+ },
+ {
+  "slug": "asn-1-structure-viewer",
+  "name": "ASN.1 Structure Viewer",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 196
+ },
+ {
+  "slug": "pem-encoder-decoder",
+  "name": "PEM Encoder / Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 197
+ },
+ {
+  "slug": "der-to-pem",
+  "name": "DER to PEM",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 198
+ },
+ {
+  "slug": "pem-to-der",
+  "name": "PEM to DER",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 199
+ },
+ {
+  "slug": "certificate-base64-decoder",
+  "name": "Certificate Base64 Decoder",
+  "groupSlug": "api-network-and-protocol-encoding",
+  "group": "API, Network & Protocol Encoding",
+  "order": 200
+ },
+ {
+  "slug": "morse-code-encoder-decoder",
+  "name": "Morse Code Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 201
+ },
+ {
+  "slug": "rot13-encoder-decoder",
+  "name": "ROT13 Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 202
+ },
+ {
+  "slug": "rot47-encoder-decoder",
+  "name": "ROT47 Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 203
+ },
+ {
+  "slug": "caesar-cipher-encoder-decoder",
+  "name": "Caesar Cipher Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 204
+ },
+ {
+  "slug": "atbash-cipher-encoder-decoder",
+  "name": "Atbash Cipher Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 205
+ },
+ {
+  "slug": "braille-text-converter",
+  "name": "Braille Text Converter",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 206
+ },
+ {
+  "slug": "braille-text-decoder",
+  "name": "Braille Text Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 207
+ },
+ {
+  "slug": "nato-phonetic-alphabet-converter",
+  "name": "NATO Phonetic Alphabet Converter",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 208
+ },
+ {
+  "slug": "leetspeak-encoder-decoder",
+  "name": "Leetspeak Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 209
+ },
+ {
+  "slug": "bacon-cipher-encoder-decoder",
+  "name": "Bacon Cipher Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 210
+ },
+ {
+  "slug": "tap-code-encoder-decoder",
+  "name": "Tap Code Encoder / Decoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 211
+ },
+ {
+  "slug": "uuencoder-uudecoder",
+  "name": "UUEncoder / UUDecoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 212
+ },
+ {
+  "slug": "xxencoder-xxdecoder",
+  "name": "XXEncoder / XXDecoder",
+  "groupSlug": "text-and-alternative-encoding",
+  "group": "Text & Alternative Encoding",
+  "order": 213
+ },
+ {
+  "slug": "automatic-encoding-detector",
+  "name": "Automatic Encoding Detector",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 214
+ },
+ {
+  "slug": "automatic-encoding-decoder",
+  "name": "Automatic Encoding Decoder",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 215
+ },
+ {
+  "slug": "multiple-encoding-layer-analyzer",
+  "name": "Multiple Encoding Layer Analyzer",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 216
+ },
+ {
+  "slug": "encoding-chain-builder",
+  "name": "Encoding Chain Builder",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 217
+ },
+ {
+  "slug": "encoding-chain-decoder",
+  "name": "Encoding Chain Decoder",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 218
+ },
+ {
+  "slug": "base64-validator",
+  "name": "Base64 Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 219
+ },
+ {
+  "slug": "base32-validator",
+  "name": "Base32 Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 220
+ },
+ {
+  "slug": "base58-validator",
+  "name": "Base58 Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 221
+ },
+ {
+  "slug": "hexadecimal-validator",
+  "name": "Hexadecimal Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 222
+ },
+ {
+  "slug": "binary-validator",
+  "name": "Binary Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 223
+ },
+ {
+  "slug": "ascii-validator",
+  "name": "ASCII Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 224
+ },
+ {
+  "slug": "utf-8-validator",
+  "name": "UTF-8 Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 225
+ },
+ {
+  "slug": "unicode-validator",
+  "name": "Unicode Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 226
+ },
+ {
+  "slug": "percent-encoding-validator",
+  "name": "Percent Encoding Validator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 227
+ },
+ {
+  "slug": "encoded-text-analyzer",
+  "name": "Encoded Text Analyzer",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 228
+ },
+ {
+  "slug": "encoded-data-size-calculator",
+  "name": "Encoded Data Size Calculator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 229
+ },
+ {
+  "slug": "encoding-overhead-calculator",
+  "name": "Encoding Overhead Calculator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 230
+ },
+ {
+  "slug": "encoding-comparison-tool",
+  "name": "Encoding Comparison Tool",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 231
+ },
+ {
+  "slug": "character-frequency-analyzer",
+  "name": "Character Frequency Analyzer",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 232
+ },
+ {
+  "slug": "byte-frequency-analyzer",
+  "name": "Byte Frequency Analyzer",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 233
+ },
+ {
+  "slug": "byte-length-calculator",
+  "name": "Byte Length Calculator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 234
+ },
+ {
+  "slug": "text-entropy-calculator",
+  "name": "Text Entropy Calculator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 235
+ },
+ {
+  "slug": "binary-entropy-calculator",
+  "name": "Binary Entropy Calculator",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 236
+ },
+ {
+  "slug": "printable-character-detector",
+  "name": "Printable Character Detector",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 237
+ },
+ {
+  "slug": "non-printable-character-remover",
+  "name": "Non-Printable Character Remover",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 238
+ },
+ {
+  "slug": "control-character-detector",
+  "name": "Control Character Detector",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 239
+ },
+ {
+  "slug": "control-character-remover",
+  "name": "Control Character Remover",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 240
+ },
+ {
+  "slug": "encoding-round-trip-tester",
+  "name": "Encoding Round-Trip Tester",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 241
+ },
+ {
+  "slug": "encoding-compatibility-checker",
+  "name": "Encoding Compatibility Checker",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 242
+ },
+ {
+  "slug": "encoding-error-troubleshooter",
+  "name": "Encoding Error Troubleshooter",
+  "groupSlug": "detection-validation-and-analysis",
+  "group": "Detection, Validation & Analysis",
+  "order": 243
+ },
+ {
+  "slug": "encoding-and-decoding-reference",
+  "name": "Encoding and Decoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 244
+ },
+ {
+  "slug": "base-encoding-reference",
+  "name": "Base Encoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 245
+ },
+ {
+  "slug": "base64-reference",
+  "name": "Base64 Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 246
+ },
+ {
+  "slug": "base64url-reference",
+  "name": "Base64URL Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 247
+ },
+ {
+  "slug": "ascii-reference",
+  "name": "ASCII Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 248
+ },
+ {
+  "slug": "unicode-reference",
+  "name": "Unicode Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 249
+ },
+ {
+  "slug": "utf-8-reference",
+  "name": "UTF-8 Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 250
+ },
+ {
+  "slug": "utf-16-reference",
+  "name": "UTF-16 Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 251
+ },
+ {
+  "slug": "utf-32-reference",
+  "name": "UTF-32 Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 252
+ },
+ {
+  "slug": "binary-number-reference",
+  "name": "Binary Number Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 253
+ },
+ {
+  "slug": "hexadecimal-reference",
+  "name": "Hexadecimal Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 254
+ },
+ {
+  "slug": "octal-number-reference",
+  "name": "Octal Number Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 255
+ },
+ {
+  "slug": "number-base-conversion-reference",
+  "name": "Number Base Conversion Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 256
+ },
+ {
+  "slug": "url-encoding-reference",
+  "name": "URL Encoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 257
+ },
+ {
+  "slug": "html-entity-reference",
+  "name": "HTML Entity Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 258
+ },
+ {
+  "slug": "xml-entity-reference",
+  "name": "XML Entity Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 259
+ },
+ {
+  "slug": "character-encoding-reference",
+  "name": "Character Encoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 260
+ },
+ {
+  "slug": "mime-encoding-reference",
+  "name": "MIME Encoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 261
+ },
+ {
+  "slug": "data-uri-reference",
+  "name": "Data URI Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 262
+ },
+ {
+  "slug": "jwt-encoding-reference",
+  "name": "JWT Encoding Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 263
+ },
+ {
+  "slug": "compression-reference",
+  "name": "Compression Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 264
+ },
+ {
+  "slug": "endianness-reference",
+  "name": "Endianness Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 265
+ },
+ {
+  "slug": "byte-order-mark-reference",
+  "name": "Byte Order Mark Reference",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 266
+ },
+ {
+  "slug": "encoding-vs-encryption-vs-hashing",
+  "name": "Encoding vs Encryption vs Hashing",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 267
+ },
+ {
+  "slug": "encoding-security-best-practices",
+  "name": "Encoding Security Best Practices",
+  "groupSlug": "learning-and-references",
+  "group": "Learning & References",
+  "order": 268
+ }
+]

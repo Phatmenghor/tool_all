@@ -1,0 +1,1792 @@
+{
+ "category": "developer-tools",
+ "subcategory": "sql-tools",
+ "engines": [
+  "postgresql",
+  "mysql",
+  "mariadb",
+  "oracle",
+  "sqlserver",
+  "sqlite",
+  "standard"
+ ],
+ "tools": [
+  {
+   "order": 1,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Formatter",
+   "slug": "sql-formatter",
+   "reuse": "existing"
+  },
+  {
+   "order": 2,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Minifier",
+   "slug": "sql-minifier"
+  },
+  {
+   "order": 3,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Editor",
+   "slug": "sql-editor"
+  },
+  {
+   "order": 4,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Viewer",
+   "slug": "sql-viewer"
+  },
+  {
+   "order": 5,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Syntax Highlighter",
+   "slug": "sql-syntax-highlighter"
+  },
+  {
+   "order": 6,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Comment Remover",
+   "slug": "sql-comment-remover"
+  },
+  {
+   "order": 7,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Comment Generator",
+   "slug": "sql-comment-generator"
+  },
+  {
+   "order": 8,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Indentation Fixer",
+   "slug": "sql-indentation-fixer"
+  },
+  {
+   "order": 9,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Keyword Case Converter",
+   "slug": "sql-keyword-case-converter"
+  },
+  {
+   "order": 10,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Query Splitter",
+   "slug": "sql-query-splitter"
+  },
+  {
+   "order": 11,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Statement Extractor",
+   "slug": "sql-statement-extractor"
+  },
+  {
+   "order": 12,
+   "group": "Formatting & Editing",
+   "groupSlug": "formatting-and-editing",
+   "name": "SQL Query Builder",
+   "slug": "sql-query-builder"
+  },
+  {
+   "order": 13,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Syntax Validator",
+   "slug": "sql-syntax-validator"
+  },
+  {
+   "order": 14,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Query Analyzer",
+   "slug": "sql-query-analyzer"
+  },
+  {
+   "order": 15,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Linter",
+   "slug": "sql-linter"
+  },
+  {
+   "order": 16,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Statement Analyzer",
+   "slug": "sql-statement-analyzer"
+  },
+  {
+   "order": 17,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Table Reference Extractor",
+   "slug": "sql-table-reference-extractor"
+  },
+  {
+   "order": 18,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Column Reference Extractor",
+   "slug": "sql-column-reference-extractor"
+  },
+  {
+   "order": 19,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Dependency Analyzer",
+   "slug": "sql-dependency-analyzer"
+  },
+  {
+   "order": 20,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Data Type Validator",
+   "slug": "sql-data-type-validator"
+  },
+  {
+   "order": 21,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Constraint Validator",
+   "slug": "sql-constraint-validator"
+  },
+  {
+   "order": 22,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Schema Validator",
+   "slug": "sql-schema-validator"
+  },
+  {
+   "order": 23,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Query Complexity Analyzer",
+   "slug": "sql-query-complexity-analyzer"
+  },
+  {
+   "order": 24,
+   "group": "Validation & Analysis",
+   "groupSlug": "validation-and-analysis",
+   "name": "SQL Compatibility Checker",
+   "slug": "sql-compatibility-checker"
+  },
+  {
+   "order": 25,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "SELECT Query Generator",
+   "slug": "select-query-generator"
+  },
+  {
+   "order": 26,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "INSERT Query Generator",
+   "slug": "insert-query-generator"
+  },
+  {
+   "order": 27,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "UPDATE Query Generator",
+   "slug": "update-query-generator"
+  },
+  {
+   "order": 28,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "DELETE Query Generator",
+   "slug": "delete-query-generator"
+  },
+  {
+   "order": 29,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "UPSERT Query Generator",
+   "slug": "upsert-query-generator"
+  },
+  {
+   "order": 30,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "MERGE Query Generator",
+   "slug": "merge-query-generator"
+  },
+  {
+   "order": 31,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "JOIN Query Generator",
+   "slug": "join-query-generator"
+  },
+  {
+   "order": 32,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "UNION Query Generator",
+   "slug": "union-query-generator"
+  },
+  {
+   "order": 33,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "GROUP BY Query Generator",
+   "slug": "group-by-query-generator"
+  },
+  {
+   "order": 34,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "HAVING Query Generator",
+   "slug": "having-query-generator"
+  },
+  {
+   "order": 35,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Subquery Generator",
+   "slug": "subquery-generator"
+  },
+  {
+   "order": 36,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "CTE Query Generator",
+   "slug": "cte-query-generator"
+  },
+  {
+   "order": 37,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Recursive CTE Generator",
+   "slug": "recursive-cte-generator"
+  },
+  {
+   "order": 38,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Window Function Generator",
+   "slug": "window-function-generator"
+  },
+  {
+   "order": 39,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Pagination Query Generator",
+   "slug": "pagination-query-generator"
+  },
+  {
+   "order": 40,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Aggregate Query Generator",
+   "slug": "aggregate-query-generator"
+  },
+  {
+   "order": 41,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "CASE WHEN Generator",
+   "slug": "case-when-generator"
+  },
+  {
+   "order": 42,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Dynamic Search Query Generator",
+   "slug": "dynamic-search-query-generator"
+  },
+  {
+   "order": 43,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Bulk INSERT Generator",
+   "slug": "bulk-insert-generator"
+  },
+  {
+   "order": 44,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Bulk UPDATE Generator",
+   "slug": "bulk-update-generator"
+  },
+  {
+   "order": 45,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Bulk DELETE Generator",
+   "slug": "bulk-delete-generator"
+  },
+  {
+   "order": 46,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Transaction Query Generator",
+   "slug": "transaction-query-generator"
+  },
+  {
+   "order": 47,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "EXISTS Query Generator",
+   "slug": "exists-query-generator"
+  },
+  {
+   "order": 48,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Pivot Query Generator",
+   "slug": "pivot-query-generator"
+  },
+  {
+   "order": 49,
+   "group": "Query Generators",
+   "groupSlug": "query-generators",
+   "name": "Unpivot Query Generator",
+   "slug": "unpivot-query-generator"
+  },
+  {
+   "order": 50,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CREATE DATABASE Generator",
+   "slug": "create-database-generator"
+  },
+  {
+   "order": 51,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "DROP DATABASE Generator",
+   "slug": "drop-database-generator"
+  },
+  {
+   "order": 52,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CREATE SCHEMA Generator",
+   "slug": "create-schema-generator"
+  },
+  {
+   "order": 53,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "DROP SCHEMA Generator",
+   "slug": "drop-schema-generator"
+  },
+  {
+   "order": 54,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CREATE TABLE Generator",
+   "slug": "create-table-generator"
+  },
+  {
+   "order": 55,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "ALTER TABLE Generator",
+   "slug": "alter-table-generator"
+  },
+  {
+   "order": 56,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "DROP TABLE Generator",
+   "slug": "drop-table-generator"
+  },
+  {
+   "order": 57,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "TRUNCATE TABLE Generator",
+   "slug": "truncate-table-generator"
+  },
+  {
+   "order": 58,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "RENAME TABLE Generator",
+   "slug": "rename-table-generator"
+  },
+  {
+   "order": 59,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CREATE VIEW Generator",
+   "slug": "create-view-generator"
+  },
+  {
+   "order": 60,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Materialized View Generator",
+   "slug": "materialized-view-generator"
+  },
+  {
+   "order": 61,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CREATE INDEX Generator",
+   "slug": "create-index-generator"
+  },
+  {
+   "order": 62,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "DROP INDEX Generator",
+   "slug": "drop-index-generator"
+  },
+  {
+   "order": 63,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Primary Key Generator",
+   "slug": "primary-key-generator"
+  },
+  {
+   "order": 64,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Foreign Key Generator",
+   "slug": "foreign-key-generator"
+  },
+  {
+   "order": 65,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Unique Constraint Generator",
+   "slug": "unique-constraint-generator"
+  },
+  {
+   "order": 66,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "CHECK Constraint Generator",
+   "slug": "check-constraint-generator"
+  },
+  {
+   "order": 67,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Default Constraint Generator",
+   "slug": "default-constraint-generator"
+  },
+  {
+   "order": 68,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Sequence Generator",
+   "slug": "sequence-generator"
+  },
+  {
+   "order": 69,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Stored Procedure Generator",
+   "slug": "stored-procedure-generator"
+  },
+  {
+   "order": 70,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Database Function Generator",
+   "slug": "database-function-generator"
+  },
+  {
+   "order": 71,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Trigger Generator",
+   "slug": "trigger-generator"
+  },
+  {
+   "order": 72,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Temporary Table Generator",
+   "slug": "temporary-table-generator"
+  },
+  {
+   "order": 73,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Table Partition Generator",
+   "slug": "table-partition-generator"
+  },
+  {
+   "order": 74,
+   "group": "Database & Schema Generators",
+   "groupSlug": "database-and-schema-generators",
+   "name": "Database Migration Generator",
+   "slug": "database-migration-generator"
+  },
+  {
+   "order": 75,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to JSON",
+   "slug": "sql-to-json"
+  },
+  {
+   "order": 76,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "JSON to SQL",
+   "slug": "json-to-sql",
+   "reuse": "existing"
+  },
+  {
+   "order": 77,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to XML",
+   "slug": "sql-to-xml"
+  },
+  {
+   "order": 78,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "XML to SQL",
+   "slug": "xml-to-sql",
+   "reuse": "xml-tools-batch"
+  },
+  {
+   "order": 79,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to YAML",
+   "slug": "sql-to-yaml"
+  },
+  {
+   "order": 80,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "YAML to SQL",
+   "slug": "yaml-to-sql",
+   "reuse": "yaml-tools-batch"
+  },
+  {
+   "order": 81,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to CSV",
+   "slug": "sql-to-csv"
+  },
+  {
+   "order": 82,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "CSV to SQL",
+   "slug": "csv-to-sql",
+   "reuse": "existing",
+   "existingSlug": "csv-to-sql-inserts"
+  },
+  {
+   "order": 83,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Excel",
+   "slug": "sql-to-excel"
+  },
+  {
+   "order": 84,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "Excel to SQL",
+   "slug": "excel-to-sql"
+  },
+  {
+   "order": 85,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Markdown",
+   "slug": "sql-to-markdown"
+  },
+  {
+   "order": 86,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to HTML",
+   "slug": "sql-to-html"
+  },
+  {
+   "order": 87,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Java Entity",
+   "slug": "sql-to-java-entity"
+  },
+  {
+   "order": 88,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Java DTO",
+   "slug": "sql-to-java-dto"
+  },
+  {
+   "order": 89,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to TypeScript",
+   "slug": "sql-to-typescript"
+  },
+  {
+   "order": 90,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Python Model",
+   "slug": "sql-to-python-model"
+  },
+  {
+   "order": 91,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to C# Model",
+   "slug": "sql-to-c-sharp-model"
+  },
+  {
+   "order": 92,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Kotlin Model",
+   "slug": "sql-to-kotlin-model"
+  },
+  {
+   "order": 93,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Go Struct",
+   "slug": "sql-to-go-struct"
+  },
+  {
+   "order": 94,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to PHP Model",
+   "slug": "sql-to-php-model"
+  },
+  {
+   "order": 95,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to DBML",
+   "slug": "sql-to-dbml"
+  },
+  {
+   "order": 96,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "DBML to SQL",
+   "slug": "dbml-to-sql"
+  },
+  {
+   "order": 97,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL to Prisma Schema",
+   "slug": "sql-to-prisma-schema"
+  },
+  {
+   "order": 98,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "Prisma Schema to SQL",
+   "slug": "prisma-schema-to-sql"
+  },
+  {
+   "order": 99,
+   "group": "Conversion",
+   "groupSlug": "conversion",
+   "name": "SQL Dialect Converter",
+   "slug": "sql-dialect-converter"
+  },
+  {
+   "order": 100,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "PostgreSQL to MySQL",
+   "slug": "postgresql-to-mysql"
+  },
+  {
+   "order": 101,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "MySQL to PostgreSQL",
+   "slug": "mysql-to-postgresql"
+  },
+  {
+   "order": 102,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "Oracle to PostgreSQL",
+   "slug": "oracle-to-postgresql"
+  },
+  {
+   "order": 103,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "PostgreSQL to Oracle",
+   "slug": "postgresql-to-oracle"
+  },
+  {
+   "order": 104,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "SQL Server to PostgreSQL",
+   "slug": "sql-server-to-postgresql"
+  },
+  {
+   "order": 105,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "PostgreSQL to SQL Server",
+   "slug": "postgresql-to-sql-server"
+  },
+  {
+   "order": 106,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "Oracle to MySQL",
+   "slug": "oracle-to-mysql"
+  },
+  {
+   "order": 107,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "MySQL to Oracle",
+   "slug": "mysql-to-oracle"
+  },
+  {
+   "order": 108,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "SQL Server to MySQL",
+   "slug": "sql-server-to-mysql"
+  },
+  {
+   "order": 109,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "MySQL to SQL Server",
+   "slug": "mysql-to-sql-server"
+  },
+  {
+   "order": 110,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "SQLite to PostgreSQL",
+   "slug": "sqlite-to-postgresql"
+  },
+  {
+   "order": 111,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "PostgreSQL to SQLite",
+   "slug": "postgresql-to-sqlite"
+  },
+  {
+   "order": 112,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "SQLite to MySQL",
+   "slug": "sqlite-to-mysql"
+  },
+  {
+   "order": 113,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "MySQL to SQLite",
+   "slug": "mysql-to-sqlite"
+  },
+  {
+   "order": 114,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "Database Data Type Converter",
+   "slug": "database-data-type-converter"
+  },
+  {
+   "order": 115,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "Database Function Converter",
+   "slug": "database-function-converter"
+  },
+  {
+   "order": 116,
+   "group": "Database Dialect Tools",
+   "groupSlug": "database-dialect-tools",
+   "name": "Database Dialect Comparison",
+   "slug": "database-dialect-comparison"
+  },
+  {
+   "order": 117,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Sample Data Generator",
+   "slug": "sql-sample-data-generator"
+  },
+  {
+   "order": 118,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Mock Data Generator",
+   "slug": "sql-mock-data-generator"
+  },
+  {
+   "order": 119,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Test Data Generator",
+   "slug": "sql-test-data-generator"
+  },
+  {
+   "order": 120,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Random Data Generator",
+   "slug": "sql-random-data-generator"
+  },
+  {
+   "order": 121,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL UUID Generator",
+   "slug": "sql-uuid-generator"
+  },
+  {
+   "order": 122,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Date and Time Generator",
+   "slug": "sql-date-and-time-generator"
+  },
+  {
+   "order": 123,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Sequence Data Generator",
+   "slug": "sql-sequence-data-generator"
+  },
+  {
+   "order": 124,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL INSERT Data Generator",
+   "slug": "sql-insert-data-generator"
+  },
+  {
+   "order": 125,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Duplicate Data Finder",
+   "slug": "sql-duplicate-data-finder"
+  },
+  {
+   "order": 126,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Duplicate Data Remover",
+   "slug": "sql-duplicate-data-remover"
+  },
+  {
+   "order": 127,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL NULL Data Analyzer",
+   "slug": "sql-null-data-analyzer"
+  },
+  {
+   "order": 128,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Data Masking Generator",
+   "slug": "sql-data-masking-generator"
+  },
+  {
+   "order": 129,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Data Anonymization Generator",
+   "slug": "sql-data-anonymization-generator"
+  },
+  {
+   "order": 130,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Data Cleanup Generator",
+   "slug": "sql-data-cleanup-generator"
+  },
+  {
+   "order": 131,
+   "group": "Data Generation & Processing",
+   "groupSlug": "data-generation-and-processing",
+   "name": "SQL Data Migration Script Generator",
+   "slug": "sql-data-migration-script-generator"
+  },
+  {
+   "order": 132,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Diff Checker",
+   "slug": "sql-diff-checker"
+  },
+  {
+   "order": 133,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Semantic Comparison",
+   "slug": "sql-semantic-comparison"
+  },
+  {
+   "order": 134,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Schema Comparison",
+   "slug": "sql-schema-comparison"
+  },
+  {
+   "order": 135,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Table Comparison",
+   "slug": "sql-table-comparison"
+  },
+  {
+   "order": 136,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Column Comparison",
+   "slug": "sql-column-comparison"
+  },
+  {
+   "order": 137,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Index Comparison",
+   "slug": "sql-index-comparison"
+  },
+  {
+   "order": 138,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Constraint Comparison",
+   "slug": "sql-constraint-comparison"
+  },
+  {
+   "order": 139,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Migration Diff Generator",
+   "slug": "sql-migration-diff-generator"
+  },
+  {
+   "order": 140,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Schema Merge",
+   "slug": "sql-schema-merge"
+  },
+  {
+   "order": 141,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL ER Diagram Generator",
+   "slug": "sql-er-diagram-generator"
+  },
+  {
+   "order": 142,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Database Relationship Viewer",
+   "slug": "sql-database-relationship-viewer"
+  },
+  {
+   "order": 143,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Database Dictionary Generator",
+   "slug": "sql-database-dictionary-generator"
+  },
+  {
+   "order": 144,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "SQL Schema Documentation Generator",
+   "slug": "sql-schema-documentation-generator"
+  },
+  {
+   "order": 145,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "Database Normalization Analyzer",
+   "slug": "database-normalization-analyzer"
+  },
+  {
+   "order": 146,
+   "group": "Comparison & Database Design",
+   "groupSlug": "comparison-and-database-design",
+   "name": "Database Naming Convention Checker",
+   "slug": "database-naming-convention-checker"
+  },
+  {
+   "order": 147,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Query Optimization Analyzer",
+   "slug": "sql-query-optimization-analyzer"
+  },
+  {
+   "order": 148,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Index Recommendation Tool",
+   "slug": "sql-index-recommendation-tool"
+  },
+  {
+   "order": 149,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Execution Plan Analyzer",
+   "slug": "sql-execution-plan-analyzer"
+  },
+  {
+   "order": 150,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "PostgreSQL EXPLAIN Analyzer",
+   "slug": "postgresql-explain-analyzer"
+  },
+  {
+   "order": 151,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "MySQL EXPLAIN Analyzer",
+   "slug": "mysql-explain-analyzer"
+  },
+  {
+   "order": 152,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "Oracle Execution Plan Analyzer",
+   "slug": "oracle-execution-plan-analyzer"
+  },
+  {
+   "order": 153,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Server Execution Plan Analyzer",
+   "slug": "sql-server-execution-plan-analyzer"
+  },
+  {
+   "order": 154,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Slow Query Analyzer",
+   "slug": "sql-slow-query-analyzer"
+  },
+  {
+   "order": 155,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL JOIN Analyzer",
+   "slug": "sql-join-analyzer"
+  },
+  {
+   "order": 156,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Subquery Analyzer",
+   "slug": "sql-subquery-analyzer"
+  },
+  {
+   "order": 157,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Query Anti-Pattern Detector",
+   "slug": "sql-query-anti-pattern-detector"
+  },
+  {
+   "order": 158,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL N+1 Query Pattern Analyzer",
+   "slug": "sql-n-plus-1-query-pattern-analyzer"
+  },
+  {
+   "order": 159,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Pagination Optimization Generator",
+   "slug": "sql-pagination-optimization-generator"
+  },
+  {
+   "order": 160,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Index Usage Analyzer",
+   "slug": "sql-index-usage-analyzer"
+  },
+  {
+   "order": 161,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Table Size Calculator",
+   "slug": "sql-table-size-calculator"
+  },
+  {
+   "order": 162,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Storage Estimator",
+   "slug": "sql-storage-estimator"
+  },
+  {
+   "order": 163,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Partition Recommendation Tool",
+   "slug": "sql-partition-recommendation-tool"
+  },
+  {
+   "order": 164,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Connection Pool Calculator",
+   "slug": "sql-connection-pool-calculator"
+  },
+  {
+   "order": 165,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Lock Analyzer",
+   "slug": "sql-lock-analyzer"
+  },
+  {
+   "order": 166,
+   "group": "Performance & Optimization",
+   "groupSlug": "performance-and-optimization",
+   "name": "SQL Deadlock Analyzer",
+   "slug": "sql-deadlock-analyzer"
+  },
+  {
+   "order": 167,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Injection Risk Analyzer",
+   "slug": "sql-injection-risk-analyzer"
+  },
+  {
+   "order": 168,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Parameterized Query Generator",
+   "slug": "sql-parameterized-query-generator"
+  },
+  {
+   "order": 169,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Sensitive Data Detector",
+   "slug": "sql-sensitive-data-detector"
+  },
+  {
+   "order": 170,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Sensitive Data Masking",
+   "slug": "sql-sensitive-data-masking"
+  },
+  {
+   "order": 171,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Query Security Analyzer",
+   "slug": "sql-query-security-analyzer"
+  },
+  {
+   "order": 172,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Destructive Statement Detector",
+   "slug": "sql-destructive-statement-detector"
+  },
+  {
+   "order": 173,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL CREATE USER Generator",
+   "slug": "sql-create-user-generator"
+  },
+  {
+   "order": 174,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL ALTER USER Generator",
+   "slug": "sql-alter-user-generator"
+  },
+  {
+   "order": 175,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL DROP USER Generator",
+   "slug": "sql-drop-user-generator"
+  },
+  {
+   "order": 176,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL CREATE ROLE Generator",
+   "slug": "sql-create-role-generator"
+  },
+  {
+   "order": 177,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL DROP ROLE Generator",
+   "slug": "sql-drop-role-generator"
+  },
+  {
+   "order": 178,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL GRANT Generator",
+   "slug": "sql-grant-generator"
+  },
+  {
+   "order": 179,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL REVOKE Generator",
+   "slug": "sql-revoke-generator"
+  },
+  {
+   "order": 180,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Read-Only Access Generator",
+   "slug": "sql-read-only-access-generator"
+  },
+  {
+   "order": 181,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Row-Level Security Generator",
+   "slug": "sql-row-level-security-generator"
+  },
+  {
+   "order": 182,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Audit Configuration Generator",
+   "slug": "sql-audit-configuration-generator"
+  },
+  {
+   "order": 183,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Password Policy Generator",
+   "slug": "sql-password-policy-generator"
+  },
+  {
+   "order": 184,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Database Permission Analyzer",
+   "slug": "sql-database-permission-analyzer"
+  },
+  {
+   "order": 185,
+   "group": "Security & Access Control",
+   "groupSlug": "security-and-access-control",
+   "name": "SQL Database Security Checklist",
+   "slug": "sql-database-security-checklist"
+  },
+  {
+   "order": 186,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Backup Command Generator",
+   "slug": "database-backup-command-generator"
+  },
+  {
+   "order": 187,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Restore Command Generator",
+   "slug": "database-restore-command-generator"
+  },
+  {
+   "order": 188,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Export Command Generator",
+   "slug": "database-export-command-generator"
+  },
+  {
+   "order": 189,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Import Command Generator",
+   "slug": "database-import-command-generator"
+  },
+  {
+   "order": 190,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Connection String Generator",
+   "slug": "database-connection-string-generator"
+  },
+  {
+   "order": 191,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database SSL Connection Generator",
+   "slug": "database-ssl-connection-generator"
+  },
+  {
+   "order": 192,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Health Check Query Generator",
+   "slug": "database-health-check-query-generator"
+  },
+  {
+   "order": 193,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Session Monitoring Query Generator",
+   "slug": "database-session-monitoring-query-generator"
+  },
+  {
+   "order": 194,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Connection Monitoring Query Generator",
+   "slug": "database-connection-monitoring-query-generator"
+  },
+  {
+   "order": 195,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Lock Monitoring Query Generator",
+   "slug": "database-lock-monitoring-query-generator"
+  },
+  {
+   "order": 196,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Replication Monitoring Query Generator",
+   "slug": "database-replication-monitoring-query-generator"
+  },
+  {
+   "order": 197,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Table Size Query Generator",
+   "slug": "database-table-size-query-generator"
+  },
+  {
+   "order": 198,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Index Size Query Generator",
+   "slug": "database-index-size-query-generator"
+  },
+  {
+   "order": 199,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Storage Usage Query Generator",
+   "slug": "database-storage-usage-query-generator"
+  },
+  {
+   "order": 200,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Maintenance Query Generator",
+   "slug": "database-maintenance-query-generator"
+  },
+  {
+   "order": 201,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Vacuum Command Generator",
+   "slug": "database-vacuum-command-generator"
+  },
+  {
+   "order": 202,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Analyze Command Generator",
+   "slug": "database-analyze-command-generator"
+  },
+  {
+   "order": 203,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Reindex Command Generator",
+   "slug": "database-reindex-command-generator"
+  },
+  {
+   "order": 204,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Connection Pool Configuration Generator",
+   "slug": "database-connection-pool-configuration-generator"
+  },
+  {
+   "order": 205,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "PgBouncer Configuration Generator",
+   "slug": "pgbouncer-configuration-generator"
+  },
+  {
+   "order": 206,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "PostgreSQL Replication Configuration Generator",
+   "slug": "postgresql-replication-configuration-generator"
+  },
+  {
+   "order": 207,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "PostgreSQL HBA Configuration Generator",
+   "slug": "postgresql-hba-configuration-generator"
+  },
+  {
+   "order": 208,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "PostgreSQL Configuration Analyzer",
+   "slug": "postgresql-configuration-analyzer"
+  },
+  {
+   "order": 209,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "MySQL Configuration Analyzer",
+   "slug": "mysql-configuration-analyzer"
+  },
+  {
+   "order": 210,
+   "group": "Database Administration",
+   "groupSlug": "database-administration",
+   "name": "Database Docker Compose Generator",
+   "slug": "database-docker-compose-generator"
+  },
+  {
+   "order": 211,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Query Playground",
+   "slug": "sql-query-playground"
+  },
+  {
+   "order": 212,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "PostgreSQL Playground",
+   "slug": "postgresql-playground"
+  },
+  {
+   "order": 213,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "MySQL Playground",
+   "slug": "mysql-playground"
+  },
+  {
+   "order": 214,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQLite Playground",
+   "slug": "sqlite-playground"
+  },
+  {
+   "order": 215,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Query Result Viewer",
+   "slug": "sql-query-result-viewer"
+  },
+  {
+   "order": 216,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Query Result Comparison",
+   "slug": "sql-query-result-comparison"
+  },
+  {
+   "order": 217,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Test Case Generator",
+   "slug": "sql-test-case-generator"
+  },
+  {
+   "order": 218,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Database Seed Generator",
+   "slug": "sql-database-seed-generator"
+  },
+  {
+   "order": 219,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Migration Validator",
+   "slug": "sql-migration-validator"
+  },
+  {
+   "order": 220,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Rollback Script Generator",
+   "slug": "sql-rollback-script-generator"
+  },
+  {
+   "order": 221,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Transaction Simulator",
+   "slug": "sql-transaction-simulator"
+  },
+  {
+   "order": 222,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL JOIN Visualizer",
+   "slug": "sql-join-visualizer"
+  },
+  {
+   "order": 223,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Window Function Visualizer",
+   "slug": "sql-window-function-visualizer"
+  },
+  {
+   "order": 224,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Query Execution Visualizer",
+   "slug": "sql-query-execution-visualizer"
+  },
+  {
+   "order": 225,
+   "group": "Testing & Playground",
+   "groupSlug": "testing-and-playground",
+   "name": "SQL Practice Exercises",
+   "slug": "sql-practice-exercises"
+  },
+  {
+   "order": 226,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Syntax Reference",
+   "slug": "sql-syntax-reference"
+  },
+  {
+   "order": 227,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Data Types Reference",
+   "slug": "sql-data-types-reference"
+  },
+  {
+   "order": 228,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Operators Reference",
+   "slug": "sql-operators-reference"
+  },
+  {
+   "order": 229,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Functions Reference",
+   "slug": "sql-functions-reference"
+  },
+  {
+   "order": 230,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Aggregate Functions Reference",
+   "slug": "sql-aggregate-functions-reference"
+  },
+  {
+   "order": 231,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL String Functions Reference",
+   "slug": "sql-string-functions-reference"
+  },
+  {
+   "order": 232,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Date and Time Functions Reference",
+   "slug": "sql-date-and-time-functions-reference"
+  },
+  {
+   "order": 233,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Mathematical Functions Reference",
+   "slug": "sql-mathematical-functions-reference"
+  },
+  {
+   "order": 234,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Window Functions Reference",
+   "slug": "sql-window-functions-reference"
+  },
+  {
+   "order": 235,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL JOIN Reference",
+   "slug": "sql-join-reference"
+  },
+  {
+   "order": 236,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Constraints Reference",
+   "slug": "sql-constraints-reference"
+  },
+  {
+   "order": 237,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Index Reference",
+   "slug": "sql-index-reference"
+  },
+  {
+   "order": 238,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Transaction Reference",
+   "slug": "sql-transaction-reference"
+  },
+  {
+   "order": 239,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Isolation Levels Reference",
+   "slug": "sql-isolation-levels-reference"
+  },
+  {
+   "order": 240,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Locking Reference",
+   "slug": "sql-locking-reference"
+  },
+  {
+   "order": 241,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Normalization Reference",
+   "slug": "sql-normalization-reference"
+  },
+  {
+   "order": 242,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Stored Procedure Reference",
+   "slug": "sql-stored-procedure-reference"
+  },
+  {
+   "order": 243,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Trigger Reference",
+   "slug": "sql-trigger-reference"
+  },
+  {
+   "order": 244,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL CTE Reference",
+   "slug": "sql-cte-reference"
+  },
+  {
+   "order": 245,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Query Optimization Reference",
+   "slug": "sql-query-optimization-reference"
+  },
+  {
+   "order": 246,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "PostgreSQL Reference",
+   "slug": "postgresql-reference"
+  },
+  {
+   "order": 247,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "MySQL Reference",
+   "slug": "mysql-reference"
+  },
+  {
+   "order": 248,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Oracle Database Reference",
+   "slug": "oracle-database-reference"
+  },
+  {
+   "order": 249,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Server Reference",
+   "slug": "sql-server-reference"
+  },
+  {
+   "order": 250,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQLite Reference",
+   "slug": "sqlite-reference"
+  },
+  {
+   "order": 251,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "MariaDB Reference",
+   "slug": "mariadb-reference"
+  },
+  {
+   "order": 252,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "SQL Security Best Practices",
+   "slug": "sql-security-best-practices"
+  },
+  {
+   "order": 253,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Database Administration Reference",
+   "slug": "database-administration-reference"
+  }
+ ]
+}

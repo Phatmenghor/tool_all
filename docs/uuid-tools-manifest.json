@@ -1,0 +1,1971 @@
+{
+ "category": "developer-tools",
+ "subcategory": "uuid-id-generators",
+ "title": "UUID & ID Generators",
+ "reusedExisting": [
+  "sql-uuid-generator",
+  "password-generator"
+ ],
+ "tools": [
+  {
+   "order": 1,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v1 Generator",
+   "slug": "uuid-v1-generator"
+  },
+  {
+   "order": 2,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v3 Generator",
+   "slug": "uuid-v3-generator"
+  },
+  {
+   "order": 3,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v4 Generator",
+   "slug": "uuid-v4-generator"
+  },
+  {
+   "order": 4,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v5 Generator",
+   "slug": "uuid-v5-generator"
+  },
+  {
+   "order": 5,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v6 Generator",
+   "slug": "uuid-v6-generator"
+  },
+  {
+   "order": 6,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v7 Generator",
+   "slug": "uuid-v7-generator"
+  },
+  {
+   "order": 7,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID v8 Generator",
+   "slug": "uuid-v8-generator"
+  },
+  {
+   "order": 8,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "GUID Generator",
+   "slug": "guid-generator"
+  },
+  {
+   "order": 9,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Nil UUID Generator",
+   "slug": "nil-uuid-generator"
+  },
+  {
+   "order": 10,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Max UUID Generator",
+   "slug": "max-uuid-generator"
+  },
+  {
+   "order": 11,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Namespace UUID Generator",
+   "slug": "namespace-uuid-generator"
+  },
+  {
+   "order": 12,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Custom UUID Generator",
+   "slug": "custom-uuid-generator"
+  },
+  {
+   "order": 13,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Sequential UUID Generator",
+   "slug": "sequential-uuid-generator"
+  },
+  {
+   "order": 14,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Time-Based UUID Generator",
+   "slug": "time-based-uuid-generator"
+  },
+  {
+   "order": 15,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Name-Based UUID Generator",
+   "slug": "name-based-uuid-generator"
+  },
+  {
+   "order": 16,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "Bulk UUID Generator",
+   "slug": "bulk-uuid-generator"
+  },
+  {
+   "order": 17,
+   "group": "UUID Generators",
+   "groupSlug": "uuid-generators",
+   "name": "UUID List Generator",
+   "slug": "uuid-list-generator"
+  },
+  {
+   "order": 18,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Validator",
+   "slug": "uuid-validator"
+  },
+  {
+   "order": 19,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Version Detector",
+   "slug": "uuid-version-detector"
+  },
+  {
+   "order": 20,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Variant Detector",
+   "slug": "uuid-variant-detector"
+  },
+  {
+   "order": 21,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Inspector",
+   "slug": "uuid-inspector"
+  },
+  {
+   "order": 22,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Parser",
+   "slug": "uuid-parser"
+  },
+  {
+   "order": 23,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Timestamp Extractor",
+   "slug": "uuid-timestamp-extractor"
+  },
+  {
+   "order": 24,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Namespace Inspector",
+   "slug": "uuid-namespace-inspector"
+  },
+  {
+   "order": 25,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Format Checker",
+   "slug": "uuid-format-checker"
+  },
+  {
+   "order": 26,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Comparison",
+   "slug": "uuid-comparison"
+  },
+  {
+   "order": 27,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Duplicate Finder",
+   "slug": "uuid-duplicate-finder"
+  },
+  {
+   "order": 28,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Duplicate Remover",
+   "slug": "uuid-duplicate-remover"
+  },
+  {
+   "order": 29,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Sorter",
+   "slug": "uuid-sorter"
+  },
+  {
+   "order": 30,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Statistics Analyzer",
+   "slug": "uuid-statistics-analyzer"
+  },
+  {
+   "order": 31,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Collision Probability Calculator",
+   "slug": "uuid-collision-probability-calculator"
+  },
+  {
+   "order": 32,
+   "group": "UUID Validation & Analysis",
+   "groupSlug": "uuid-validation-and-analysis",
+   "name": "UUID Generation Benchmark",
+   "slug": "uuid-generation-benchmark"
+  },
+  {
+   "order": 33,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Uppercase",
+   "slug": "uuid-to-uppercase"
+  },
+  {
+   "order": 34,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Lowercase",
+   "slug": "uuid-to-lowercase"
+  },
+  {
+   "order": 35,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Compact Format",
+   "slug": "uuid-to-compact-format"
+  },
+  {
+   "order": 36,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Compact UUID to Standard Format",
+   "slug": "compact-uuid-to-standard-format"
+  },
+  {
+   "order": 37,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to URN",
+   "slug": "uuid-to-urn"
+  },
+  {
+   "order": 38,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "URN to UUID",
+   "slug": "urn-to-uuid"
+  },
+  {
+   "order": 39,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to GUID",
+   "slug": "uuid-to-guid"
+  },
+  {
+   "order": 40,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "GUID to UUID",
+   "slug": "guid-to-uuid"
+  },
+  {
+   "order": 41,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Binary",
+   "slug": "uuid-to-binary"
+  },
+  {
+   "order": 42,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Binary to UUID",
+   "slug": "binary-to-uuid"
+  },
+  {
+   "order": 43,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Hexadecimal",
+   "slug": "uuid-to-hexadecimal"
+  },
+  {
+   "order": 44,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Hexadecimal to UUID",
+   "slug": "hexadecimal-to-uuid"
+  },
+  {
+   "order": 45,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Base64",
+   "slug": "uuid-to-base64"
+  },
+  {
+   "order": 46,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Base64 to UUID",
+   "slug": "base64-to-uuid"
+  },
+  {
+   "order": 47,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Base64URL",
+   "slug": "uuid-to-base64url"
+  },
+  {
+   "order": 48,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Base64URL to UUID",
+   "slug": "base64url-to-uuid"
+  },
+  {
+   "order": 49,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Base58",
+   "slug": "uuid-to-base58"
+  },
+  {
+   "order": 50,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Base58 to UUID",
+   "slug": "base58-to-uuid"
+  },
+  {
+   "order": 51,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Base62",
+   "slug": "uuid-to-base62"
+  },
+  {
+   "order": 52,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Base62 to UUID",
+   "slug": "base62-to-uuid"
+  },
+  {
+   "order": 53,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Integer",
+   "slug": "uuid-to-integer"
+  },
+  {
+   "order": 54,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Integer to UUID",
+   "slug": "integer-to-uuid"
+  },
+  {
+   "order": 55,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to Byte Array",
+   "slug": "uuid-to-byte-array"
+  },
+  {
+   "order": 56,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "Byte Array to UUID",
+   "slug": "byte-array-to-uuid"
+  },
+  {
+   "order": 57,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID to SQL Binary",
+   "slug": "uuid-to-sql-binary"
+  },
+  {
+   "order": 58,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "SQL Binary to UUID",
+   "slug": "sql-binary-to-uuid"
+  },
+  {
+   "order": 59,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID v1 to UUID v6 Converter",
+   "slug": "uuid-v1-to-uuid-v6-converter"
+  },
+  {
+   "order": 60,
+   "group": "UUID Conversion",
+   "groupSlug": "uuid-conversion",
+   "name": "UUID Byte Order Converter",
+   "slug": "uuid-byte-order-converter"
+  },
+  {
+   "order": 61,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "ULID Generator",
+   "slug": "ulid-generator"
+  },
+  {
+   "order": 62,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Monotonic ULID Generator",
+   "slug": "monotonic-ulid-generator"
+  },
+  {
+   "order": 63,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Nano ID Generator",
+   "slug": "nano-id-generator"
+  },
+  {
+   "order": 64,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Custom Nano ID Generator",
+   "slug": "custom-nano-id-generator"
+  },
+  {
+   "order": 65,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Snowflake ID Generator",
+   "slug": "snowflake-id-generator"
+  },
+  {
+   "order": 66,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Sonyflake ID Generator",
+   "slug": "sonyflake-id-generator"
+  },
+  {
+   "order": 67,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "KSUID Generator",
+   "slug": "ksuid-generator"
+  },
+  {
+   "order": 68,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "CUID Generator",
+   "slug": "cuid-generator"
+  },
+  {
+   "order": 69,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "CUID2 Generator",
+   "slug": "cuid2-generator"
+  },
+  {
+   "order": 70,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "XID Generator",
+   "slug": "xid-generator"
+  },
+  {
+   "order": 71,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "TypeID Generator",
+   "slug": "typeid-generator"
+  },
+  {
+   "order": 72,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "TSID Generator",
+   "slug": "tsid-generator"
+  },
+  {
+   "order": 73,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Flake ID Generator",
+   "slug": "flake-id-generator"
+  },
+  {
+   "order": 74,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "ObjectId Generator",
+   "slug": "objectid-generator"
+  },
+  {
+   "order": 75,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Firebase Push ID Generator",
+   "slug": "firebase-push-id-generator"
+  },
+  {
+   "order": 76,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Instagram-Style ID Generator",
+   "slug": "instagram-style-id-generator"
+  },
+  {
+   "order": 77,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Time-Sortable ID Generator",
+   "slug": "time-sortable-id-generator"
+  },
+  {
+   "order": 78,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Distributed Unique ID Generator",
+   "slug": "distributed-unique-id-generator"
+  },
+  {
+   "order": 79,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Short Unique ID Generator",
+   "slug": "short-unique-id-generator"
+  },
+  {
+   "order": 80,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Hashids Encoder / Decoder",
+   "slug": "hashids-encoder-decoder"
+  },
+  {
+   "order": 81,
+   "group": "Distributed ID Generators",
+   "groupSlug": "distributed-id-generators",
+   "name": "Sqids Encoder / Decoder",
+   "slug": "sqids-encoder-decoder"
+  },
+  {
+   "order": 82,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "ULID Validator",
+   "slug": "ulid-validator"
+  },
+  {
+   "order": 83,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "ULID Timestamp Extractor",
+   "slug": "ulid-timestamp-extractor"
+  },
+  {
+   "order": 84,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Nano ID Validator",
+   "slug": "nano-id-validator"
+  },
+  {
+   "order": 85,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Snowflake ID Decoder",
+   "slug": "snowflake-id-decoder"
+  },
+  {
+   "order": 86,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Snowflake Timestamp Extractor",
+   "slug": "snowflake-timestamp-extractor"
+  },
+  {
+   "order": 87,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Snowflake Worker ID Extractor",
+   "slug": "snowflake-worker-id-extractor"
+  },
+  {
+   "order": 88,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Snowflake Sequence Extractor",
+   "slug": "snowflake-sequence-extractor"
+  },
+  {
+   "order": 89,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Sonyflake ID Decoder",
+   "slug": "sonyflake-id-decoder"
+  },
+  {
+   "order": 90,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "KSUID Validator",
+   "slug": "ksuid-validator"
+  },
+  {
+   "order": 91,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "KSUID Timestamp Extractor",
+   "slug": "ksuid-timestamp-extractor"
+  },
+  {
+   "order": 92,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "CUID Validator",
+   "slug": "cuid-validator"
+  },
+  {
+   "order": 93,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "CUID2 Validator",
+   "slug": "cuid2-validator"
+  },
+  {
+   "order": 94,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "XID Validator",
+   "slug": "xid-validator"
+  },
+  {
+   "order": 95,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "XID Decoder",
+   "slug": "xid-decoder"
+  },
+  {
+   "order": 96,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "TypeID Validator",
+   "slug": "typeid-validator"
+  },
+  {
+   "order": 97,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "TypeID Decoder",
+   "slug": "typeid-decoder"
+  },
+  {
+   "order": 98,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "TSID Decoder",
+   "slug": "tsid-decoder"
+  },
+  {
+   "order": 99,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "ObjectId Validator",
+   "slug": "objectid-validator"
+  },
+  {
+   "order": 100,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "ObjectId Timestamp Extractor",
+   "slug": "objectid-timestamp-extractor"
+  },
+  {
+   "order": 101,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Firebase Push ID Decoder",
+   "slug": "firebase-push-id-decoder"
+  },
+  {
+   "order": 102,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Distributed ID Format Detector",
+   "slug": "distributed-id-format-detector"
+  },
+  {
+   "order": 103,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Distributed ID Comparison",
+   "slug": "distributed-id-comparison"
+  },
+  {
+   "order": 104,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Distributed ID Collision Calculator",
+   "slug": "distributed-id-collision-calculator"
+  },
+  {
+   "order": 105,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Distributed ID Capacity Calculator",
+   "slug": "distributed-id-capacity-calculator"
+  },
+  {
+   "order": 106,
+   "group": "Distributed ID Validation & Analysis",
+   "groupSlug": "distributed-id-validation-and-analysis",
+   "name": "Snowflake Epoch Calculator",
+   "slug": "snowflake-epoch-calculator"
+  },
+  {
+   "order": 107,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Random ID Generator",
+   "slug": "random-id-generator"
+  },
+  {
+   "order": 108,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Numeric ID Generator",
+   "slug": "numeric-id-generator"
+  },
+  {
+   "order": 109,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Alphabetic ID Generator",
+   "slug": "alphabetic-id-generator"
+  },
+  {
+   "order": 110,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Alphanumeric ID Generator",
+   "slug": "alphanumeric-id-generator"
+  },
+  {
+   "order": 111,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Hexadecimal ID Generator",
+   "slug": "hexadecimal-id-generator"
+  },
+  {
+   "order": 112,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Binary ID Generator",
+   "slug": "binary-id-generator"
+  },
+  {
+   "order": 113,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Base32 ID Generator",
+   "slug": "base32-id-generator"
+  },
+  {
+   "order": 114,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Base36 ID Generator",
+   "slug": "base36-id-generator"
+  },
+  {
+   "order": 115,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Base58 ID Generator",
+   "slug": "base58-id-generator"
+  },
+  {
+   "order": 116,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Base62 ID Generator",
+   "slug": "base62-id-generator"
+  },
+  {
+   "order": 117,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Custom Alphabet ID Generator",
+   "slug": "custom-alphabet-id-generator"
+  },
+  {
+   "order": 118,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Fixed-Length ID Generator",
+   "slug": "fixed-length-id-generator"
+  },
+  {
+   "order": 119,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Variable-Length ID Generator",
+   "slug": "variable-length-id-generator"
+  },
+  {
+   "order": 120,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Prefix ID Generator",
+   "slug": "prefix-id-generator"
+  },
+  {
+   "order": 121,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Suffix ID Generator",
+   "slug": "suffix-id-generator"
+  },
+  {
+   "order": 122,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Pattern-Based ID Generator",
+   "slug": "pattern-based-id-generator"
+  },
+  {
+   "order": 123,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Regex-Based ID Generator",
+   "slug": "regex-based-id-generator"
+  },
+  {
+   "order": 124,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Case-Sensitive ID Generator",
+   "slug": "case-sensitive-id-generator"
+  },
+  {
+   "order": 125,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Case-Insensitive ID Generator",
+   "slug": "case-insensitive-id-generator"
+  },
+  {
+   "order": 126,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Human-Readable ID Generator",
+   "slug": "human-readable-id-generator"
+  },
+  {
+   "order": 127,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Ambiguous Character-Free ID Generator",
+   "slug": "ambiguous-character-free-id-generator"
+  },
+  {
+   "order": 128,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "URL-Safe ID Generator",
+   "slug": "url-safe-id-generator"
+  },
+  {
+   "order": 129,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Cryptographically Secure ID Generator",
+   "slug": "cryptographically-secure-id-generator"
+  },
+  {
+   "order": 130,
+   "group": "Random ID Generators",
+   "groupSlug": "random-id-generators",
+   "name": "Bulk Random ID Generator",
+   "slug": "bulk-random-id-generator"
+  },
+  {
+   "order": 131,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Sequential Number Generator",
+   "slug": "sequential-number-generator"
+  },
+  {
+   "order": 132,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Incremental ID Generator",
+   "slug": "incremental-id-generator"
+  },
+  {
+   "order": 133,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Custom Sequence Generator",
+   "slug": "custom-sequence-generator"
+  },
+  {
+   "order": 134,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Date-Based ID Generator",
+   "slug": "date-based-id-generator"
+  },
+  {
+   "order": 135,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Timestamp-Based ID Generator",
+   "slug": "timestamp-based-id-generator"
+  },
+  {
+   "order": 136,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Year-Based ID Generator",
+   "slug": "year-based-id-generator"
+  },
+  {
+   "order": 137,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Monthly Sequence Generator",
+   "slug": "monthly-sequence-generator"
+  },
+  {
+   "order": 138,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Daily Sequence Generator",
+   "slug": "daily-sequence-generator"
+  },
+  {
+   "order": 139,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Invoice Number Generator",
+   "slug": "invoice-number-generator"
+  },
+  {
+   "order": 140,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Order ID Generator",
+   "slug": "order-id-generator"
+  },
+  {
+   "order": 141,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Transaction ID Generator",
+   "slug": "transaction-id-generator"
+  },
+  {
+   "order": 142,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Payment Reference Generator",
+   "slug": "payment-reference-generator"
+  },
+  {
+   "order": 143,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Customer ID Generator",
+   "slug": "customer-id-generator"
+  },
+  {
+   "order": 144,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Employee ID Generator",
+   "slug": "employee-id-generator"
+  },
+  {
+   "order": 145,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Student ID Generator",
+   "slug": "student-id-generator"
+  },
+  {
+   "order": 146,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Product ID Generator",
+   "slug": "product-id-generator"
+  },
+  {
+   "order": 147,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "SKU Generator",
+   "slug": "sku-generator"
+  },
+  {
+   "order": 148,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Ticket ID Generator",
+   "slug": "ticket-id-generator"
+  },
+  {
+   "order": 149,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Booking Reference Generator",
+   "slug": "booking-reference-generator"
+  },
+  {
+   "order": 150,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Receipt Number Generator",
+   "slug": "receipt-number-generator"
+  },
+  {
+   "order": 151,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Document Reference Generator",
+   "slug": "document-reference-generator"
+  },
+  {
+   "order": 152,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Request ID Generator",
+   "slug": "request-id-generator"
+  },
+  {
+   "order": 153,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Correlation ID Generator",
+   "slug": "correlation-id-generator"
+  },
+  {
+   "order": 154,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Trace ID Generator",
+   "slug": "trace-id-generator"
+  },
+  {
+   "order": 155,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Span ID Generator",
+   "slug": "span-id-generator"
+  },
+  {
+   "order": 156,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Session ID Generator",
+   "slug": "session-id-generator"
+  },
+  {
+   "order": 157,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Batch ID Generator",
+   "slug": "batch-id-generator"
+  },
+  {
+   "order": 158,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Job ID Generator",
+   "slug": "job-id-generator"
+  },
+  {
+   "order": 159,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Event ID Generator",
+   "slug": "event-id-generator"
+  },
+  {
+   "order": 160,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Notification ID Generator",
+   "slug": "notification-id-generator"
+  },
+  {
+   "order": 161,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Message ID Generator",
+   "slug": "message-id-generator"
+  },
+  {
+   "order": 162,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "File ID Generator",
+   "slug": "file-id-generator"
+  },
+  {
+   "order": 163,
+   "group": "Sequential & Business ID Generators",
+   "groupSlug": "sequential-and-business-id-generators",
+   "name": "Asset ID Generator",
+   "slug": "asset-id-generator"
+  },
+  {
+   "order": 164,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Database Primary Key Generator",
+   "slug": "database-primary-key-generator"
+  },
+  {
+   "order": 165,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Database Sequence Generator",
+   "slug": "database-sequence-generator"
+  },
+  {
+   "order": 166,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "PostgreSQL UUID Generator",
+   "slug": "postgresql-uuid-generator"
+  },
+  {
+   "order": 167,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "PostgreSQL Sequence Generator",
+   "slug": "postgresql-sequence-generator"
+  },
+  {
+   "order": 168,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "PostgreSQL Identity Column Generator",
+   "slug": "postgresql-identity-column-generator"
+  },
+  {
+   "order": 169,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "MySQL UUID Generator",
+   "slug": "mysql-uuid-generator"
+  },
+  {
+   "order": 170,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "MySQL Auto Increment Generator",
+   "slug": "mysql-auto-increment-generator"
+  },
+  {
+   "order": 171,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "MariaDB UUID Generator",
+   "slug": "mariadb-uuid-generator"
+  },
+  {
+   "order": 172,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Oracle SYS_GUID Generator",
+   "slug": "oracle-sys-guid-generator"
+  },
+  {
+   "order": 173,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Oracle Sequence Generator",
+   "slug": "oracle-sequence-generator"
+  },
+  {
+   "order": 174,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "SQL Server NEWID Generator",
+   "slug": "sql-server-newid-generator"
+  },
+  {
+   "order": 175,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "SQL Server NEWSEQUENTIALID Reference",
+   "slug": "sql-server-newsequentialid-reference"
+  },
+  {
+   "order": 176,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "SQLite ID Generator",
+   "slug": "sqlite-id-generator"
+  },
+  {
+   "order": 177,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "MongoDB ObjectId Generator",
+   "slug": "mongodb-objectid-generator"
+  },
+  {
+   "order": 178,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Redis ID Generator",
+   "slug": "redis-id-generator"
+  },
+  {
+   "order": 179,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Redis Stream ID Generator",
+   "slug": "redis-stream-id-generator"
+  },
+  {
+   "order": 180,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Database ID Migration Generator",
+   "slug": "database-id-migration-generator"
+  },
+  {
+   "order": 181,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Integer ID to UUID Migration Generator",
+   "slug": "integer-id-to-uuid-migration-generator"
+  },
+  {
+   "order": 182,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "UUID Storage Size Calculator",
+   "slug": "uuid-storage-size-calculator"
+  },
+  {
+   "order": 183,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Database Primary Key Comparison",
+   "slug": "database-primary-key-comparison"
+  },
+  {
+   "order": 184,
+   "group": "Database ID Tools",
+   "groupSlug": "database-id-tools",
+   "name": "Database ID Indexing Analyzer",
+   "slug": "database-id-indexing-analyzer"
+  },
+  {
+   "order": 185,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "EAN-8 Generator / Validator",
+   "slug": "ean-8-generator-validator"
+  },
+  {
+   "order": 186,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "EAN-13 Generator / Validator",
+   "slug": "ean-13-generator-validator"
+  },
+  {
+   "order": 187,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "UPC-A Generator / Validator",
+   "slug": "upc-a-generator-validator"
+  },
+  {
+   "order": 188,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "UPC-E Generator / Validator",
+   "slug": "upc-e-generator-validator"
+  },
+  {
+   "order": 189,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "ISBN-10 Generator / Validator",
+   "slug": "isbn-10-generator-validator"
+  },
+  {
+   "order": 190,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "ISBN-13 Generator / Validator",
+   "slug": "isbn-13-generator-validator"
+  },
+  {
+   "order": 191,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "ISBN-10 to ISBN-13 Converter",
+   "slug": "isbn-10-to-isbn-13-converter"
+  },
+  {
+   "order": 192,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "ISSN Generator / Validator",
+   "slug": "issn-generator-validator"
+  },
+  {
+   "order": 193,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "GTIN Generator / Validator",
+   "slug": "gtin-generator-validator"
+  },
+  {
+   "order": 194,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "GS1 Check Digit Calculator",
+   "slug": "gs1-check-digit-calculator"
+  },
+  {
+   "order": 195,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "SSCC Generator / Validator",
+   "slug": "sscc-generator-validator"
+  },
+  {
+   "order": 196,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Luhn Check Digit Calculator",
+   "slug": "luhn-check-digit-calculator"
+  },
+  {
+   "order": 197,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Luhn Validator",
+   "slug": "luhn-validator"
+  },
+  {
+   "order": 198,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Verhoeff Check Digit Calculator",
+   "slug": "verhoeff-check-digit-calculator"
+  },
+  {
+   "order": 199,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Verhoeff Validator",
+   "slug": "verhoeff-validator"
+  },
+  {
+   "order": 200,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Damm Check Digit Calculator",
+   "slug": "damm-check-digit-calculator"
+  },
+  {
+   "order": 201,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Damm Validator",
+   "slug": "damm-validator"
+  },
+  {
+   "order": 202,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Modulo 10 Check Digit Calculator",
+   "slug": "modulo-10-check-digit-calculator"
+  },
+  {
+   "order": 203,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Modulo 11 Check Digit Calculator",
+   "slug": "modulo-11-check-digit-calculator"
+  },
+  {
+   "order": 204,
+   "group": "Barcode & Standard Identifiers",
+   "groupSlug": "barcode-and-standard-identifiers",
+   "name": "Custom Check Digit Generator",
+   "slug": "custom-check-digit-generator"
+  },
+  {
+   "order": 205,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "Bulk ID Generator",
+   "slug": "bulk-id-generator"
+  },
+  {
+   "order": 206,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "Bulk ID Validator",
+   "slug": "bulk-id-validator"
+  },
+  {
+   "order": 207,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "Bulk ID Converter",
+   "slug": "bulk-id-converter"
+  },
+  {
+   "order": 208,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "Bulk ID Formatter",
+   "slug": "bulk-id-formatter"
+  },
+  {
+   "order": 209,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "Bulk ID Comparison",
+   "slug": "bulk-id-comparison"
+  },
+  {
+   "order": 210,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Duplicate Finder",
+   "slug": "id-duplicate-finder"
+  },
+  {
+   "order": 211,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Duplicate Remover",
+   "slug": "id-duplicate-remover"
+  },
+  {
+   "order": 212,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List Sorter",
+   "slug": "id-list-sorter"
+  },
+  {
+   "order": 213,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List Randomizer",
+   "slug": "id-list-randomizer"
+  },
+  {
+   "order": 214,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List Merger",
+   "slug": "id-list-merger"
+  },
+  {
+   "order": 215,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List Splitter",
+   "slug": "id-list-splitter"
+  },
+  {
+   "order": 216,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List Filter",
+   "slug": "id-list-filter"
+  },
+  {
+   "order": 217,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Prefix Remover",
+   "slug": "id-prefix-remover"
+  },
+  {
+   "order": 218,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Suffix Remover",
+   "slug": "id-suffix-remover"
+  },
+  {
+   "order": 219,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Pattern Extractor",
+   "slug": "id-pattern-extractor"
+  },
+  {
+   "order": 220,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Format Detector",
+   "slug": "id-format-detector"
+  },
+  {
+   "order": 221,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Length Analyzer",
+   "slug": "id-length-analyzer"
+  },
+  {
+   "order": 222,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Frequency Analyzer",
+   "slug": "id-frequency-analyzer"
+  },
+  {
+   "order": 223,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Collision Analyzer",
+   "slug": "id-collision-analyzer"
+  },
+  {
+   "order": 224,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Entropy Calculator",
+   "slug": "id-entropy-calculator"
+  },
+  {
+   "order": 225,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID Uniqueness Probability Calculator",
+   "slug": "id-uniqueness-probability-calculator"
+  },
+  {
+   "order": 226,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List to JSON",
+   "slug": "id-list-to-json"
+  },
+  {
+   "order": 227,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List to CSV",
+   "slug": "id-list-to-csv"
+  },
+  {
+   "order": 228,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List to Excel",
+   "slug": "id-list-to-excel"
+  },
+  {
+   "order": 229,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List to SQL INSERT",
+   "slug": "id-list-to-sql-insert"
+  },
+  {
+   "order": 230,
+   "group": "Bulk Generation & Processing",
+   "groupSlug": "bulk-generation-and-processing",
+   "name": "ID List to Text",
+   "slug": "id-list-to-text"
+  },
+  {
+   "order": 231,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Java UUID Code Generator",
+   "slug": "java-uuid-code-generator"
+  },
+  {
+   "order": 232,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "JavaScript UUID Code Generator",
+   "slug": "javascript-uuid-code-generator"
+  },
+  {
+   "order": 233,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "TypeScript UUID Code Generator",
+   "slug": "typescript-uuid-code-generator"
+  },
+  {
+   "order": 234,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Python UUID Code Generator",
+   "slug": "python-uuid-code-generator"
+  },
+  {
+   "order": 235,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "C# UUID Code Generator",
+   "slug": "csharp-uuid-code-generator"
+  },
+  {
+   "order": 236,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Kotlin UUID Code Generator",
+   "slug": "kotlin-uuid-code-generator"
+  },
+  {
+   "order": 237,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Go UUID Code Generator",
+   "slug": "go-uuid-code-generator"
+  },
+  {
+   "order": 238,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Rust UUID Code Generator",
+   "slug": "rust-uuid-code-generator"
+  },
+  {
+   "order": 239,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "PHP UUID Code Generator",
+   "slug": "php-uuid-code-generator"
+  },
+  {
+   "order": 240,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Ruby UUID Code Generator",
+   "slug": "ruby-uuid-code-generator"
+  },
+  {
+   "order": 241,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Swift UUID Code Generator",
+   "slug": "swift-uuid-code-generator"
+  },
+  {
+   "order": 242,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Dart UUID Code Generator",
+   "slug": "dart-uuid-code-generator"
+  },
+  {
+   "order": 243,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Spring Boot ID Generator Code",
+   "slug": "spring-boot-id-generator-code"
+  },
+  {
+   "order": 244,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Spring Data JPA UUID Configuration Generator",
+   "slug": "spring-data-jpa-uuid-configuration-generator"
+  },
+  {
+   "order": 245,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Hibernate UUID Configuration Generator",
+   "slug": "hibernate-uuid-configuration-generator"
+  },
+  {
+   "order": 246,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Next.js ID Generator Code",
+   "slug": "nextjs-id-generator-code"
+  },
+  {
+   "order": 247,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Node.js ID Generator Code",
+   "slug": "nodejs-id-generator-code"
+  },
+  {
+   "order": 248,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Distributed ID Generator Code",
+   "slug": "distributed-id-generator-code"
+  },
+  {
+   "order": 249,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Snowflake ID Generator Code",
+   "slug": "snowflake-id-generator-code"
+  },
+  {
+   "order": 250,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "ULID Generator Code",
+   "slug": "ulid-generator-code"
+  },
+  {
+   "order": 251,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-and-integration",
+   "name": "Nano ID Generator Code",
+   "slug": "nano-id-generator-code"
+  },
+  {
+   "order": 252,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID Reference",
+   "slug": "uuid-reference"
+  },
+  {
+   "order": 253,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID RFC 9562 Reference",
+   "slug": "uuid-rfc-9562-reference"
+  },
+  {
+   "order": 254,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID Versions Comparison",
+   "slug": "uuid-versions-comparison"
+  },
+  {
+   "order": 255,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID Namespace Reference",
+   "slug": "uuid-namespace-reference"
+  },
+  {
+   "order": 256,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "GUID Reference",
+   "slug": "guid-reference"
+  },
+  {
+   "order": 257,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "ULID Reference",
+   "slug": "ulid-reference"
+  },
+  {
+   "order": 258,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Nano ID Reference",
+   "slug": "nano-id-reference"
+  },
+  {
+   "order": 259,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Snowflake ID Reference",
+   "slug": "snowflake-id-reference"
+  },
+  {
+   "order": 260,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Sonyflake ID Reference",
+   "slug": "sonyflake-id-reference"
+  },
+  {
+   "order": 261,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "KSUID Reference",
+   "slug": "ksuid-reference"
+  },
+  {
+   "order": 262,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CUID and CUID2 Reference",
+   "slug": "cuid-and-cuid2-reference"
+  },
+  {
+   "order": 263,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "XID Reference",
+   "slug": "xid-reference"
+  },
+  {
+   "order": 264,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "TypeID Reference",
+   "slug": "typeid-reference"
+  },
+  {
+   "order": 265,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "TSID Reference",
+   "slug": "tsid-reference"
+  },
+  {
+   "order": 266,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "MongoDB ObjectId Reference",
+   "slug": "mongodb-objectid-reference"
+  },
+  {
+   "order": 267,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Distributed ID Reference",
+   "slug": "distributed-id-reference"
+  },
+  {
+   "order": 268,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Sequential ID Reference",
+   "slug": "sequential-id-reference"
+  },
+  {
+   "order": 269,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Random ID Reference",
+   "slug": "random-id-reference"
+  },
+  {
+   "order": 270,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Time-Sortable ID Reference",
+   "slug": "time-sortable-id-reference"
+  },
+  {
+   "order": 271,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Database Primary Key Reference",
+   "slug": "database-primary-key-reference"
+  },
+  {
+   "order": 272,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID vs Auto Increment",
+   "slug": "uuid-vs-auto-increment"
+  },
+  {
+   "order": 273,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID vs ULID",
+   "slug": "uuid-vs-ulid"
+  },
+  {
+   "order": 274,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID vs Nano ID",
+   "slug": "uuid-vs-nano-id"
+  },
+  {
+   "order": 275,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID vs Snowflake",
+   "slug": "uuid-vs-snowflake"
+  },
+  {
+   "order": 276,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "UUID v4 vs UUID v7",
+   "slug": "uuid-v4-vs-uuid-v7"
+  },
+  {
+   "order": 277,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "ID Collision Probability Reference",
+   "slug": "id-collision-probability-reference"
+  },
+  {
+   "order": 278,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "ID Entropy Reference",
+   "slug": "id-entropy-reference"
+  },
+  {
+   "order": 279,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Check Digit Algorithms Reference",
+   "slug": "check-digit-algorithms-reference"
+  },
+  {
+   "order": 280,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Unique ID Generation Best Practices",
+   "slug": "unique-id-generation-best-practices"
+  }
+ ]
+}

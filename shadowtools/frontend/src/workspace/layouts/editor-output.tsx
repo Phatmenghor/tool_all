@@ -60,6 +60,7 @@ export function EditorOutputLayout(props: LayoutProps) {
 
   const input = (
     <div className="flex h-full min-h-0 flex-col">
+      {screen?.panels?.inputNotice?.(props)}
       {assist}
       {shape.inlineFields.length > 0 && (
         <div className="shrink-0 border-b border-border/60 p-3" data-testid="inline-fields">

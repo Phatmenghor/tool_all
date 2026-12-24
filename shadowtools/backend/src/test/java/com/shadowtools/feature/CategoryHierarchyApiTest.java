@@ -114,7 +114,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
     @Test
     void oldCategorySlugsAreRecordedForRedirects() throws Exception {
         JsonNode r = pub("categories/redirects", "{}");
-        assertThat(r).hasSize(16);
+        assertThat(r).hasSize(17);
         Map<String, String> m = new java.util.HashMap<>();
         r.forEach(n -> m.put(n.path("oldSlug").asText(), n.path("path").asText()));
         assertThat(m)
@@ -238,12 +238,13 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
     void toolSearchFiltersByCategorySubcategoryGroupFeaturedAndPopular() throws Exception {
         JsonNode sub =
                 pub("tools/all", "{\"subcategorySlug\":\"sql-tools\",\"pageSize\":50}");
-        assertThat(sub.path("totalElements").asInt()).isEqualTo(7);
+        // 253 manifest tools plus 4 earlier JSON/SQL converters that stay in SQL Tools to keep their URLs.
+        assertThat(sub.path("totalElements").asInt()).isEqualTo(257);
         sub.path("content")
                 .forEach(
                         t ->
                                 assertThat(t.path("path").asText())
-                                        .isEqualTo("developer-tools/sql-tools"));
+                                        .startsWith("developer-tools/sql-tools"));
         JsonNode group = pub("tools/all", "{\"groupSlug\":\"json-schema\",\"pageSize\":50}");
         assertThat(group.path("totalElements").asInt()).isEqualTo(12);
         group.path("content").forEach(t -> assertThat(t.path("groupSlug").asText()).isEqualTo("json-schema"));
@@ -467,18 +468,16 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
     @Autowired private com.shadowtools.features.masterdata.component.ClientManifestService manifest;
 
     @Test
-    void nginxSubcategoryHasSevenGroupsAnd115ToolsMatchingTheManifest() throws Exception {
+    void nginxSubcategoryMatchesTheToolManifest() throws Exception {
         java.nio.file.Path file = java.nio.file.Path.of("../../docs/nginx-tools-manifest.json").normalize();
         JsonNode m = json.readTree(java.nio.file.Files.readString(file));
-        assertThat(m.path("tools")).hasSize(115);
         Map<String, Integer> perGroup = new java.util.LinkedHashMap<>();
         m.path("tools").forEach(t -> perGroup.merge(t.path("groupSlug").asText(), 1, Integer::sum));
-        assertThat(perGroup).hasSize(7);
 
         JsonNode nginx = find(admOk("categories/tree", "{}"), "nginx-tools");
         assertThat(nginx.path("path").asText()).isEqualTo("developer-tools/nginx-tools");
-        assertThat(nginx.path("childCount").asInt()).isEqualTo(7);
-        assertThat(nginx.path("plannedTools").asInt()).isEqualTo(115 + 5); // + 5 reused tools linked in
+        assertThat(nginx.path("childCount").asInt()).isEqualTo(perGroup.size());
+        assertThat(nginx.path("plannedTools").asInt()).isEqualTo(m.path("tools").size() + m.path("reusedExisting").size());
         for (JsonNode g : nginx.path("children")) {
             String slug = g.path("slug").asText();
             assertThat(perGroup).containsKey(slug);

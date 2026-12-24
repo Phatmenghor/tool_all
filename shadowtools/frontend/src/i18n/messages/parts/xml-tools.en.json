@@ -4,11 +4,11 @@
     "rows": "Table preview",
     "errors": {
       "limit": "The XML input or result exceeds the processing limit.",
-      "markup": "Too many XML markup nodes at line {line}, column {column}.",
-      "depth": "XML is nested too deeply at line {line}, column {column}.",
-      "syntax": "Invalid XML at line {line}, column {column}.",
+      "markup": "Too many XML markup nodes at line {{line}}, column {{column}}.",
+      "depth": "XML is nested too deeply at line {{line}}, column {{column}}.",
+      "syntax": "Invalid XML at line {{line}}, column {{column}}.",
       "invalid": "The input is not a well-formed XML document.",
-      "declarations": "DTD declarations are disabled at line {line}, column {column}.",
+      "declarations": "DTD declarations are disabled at line {{line}}, column {{column}}.",
       "name": "Enter a valid name for the selected operation.",
       "characterData": "The input is not valid character data for this operation.",
       "queryLimit": "XPath expressions are limited to 256 characters.",
@@ -21,9 +21,25 @@
       "authentication": "The encrypted data failed authentication or could not be decoded as UTF-8.",
       "utf8": "Declare UTF-8 or remove the XML encoding declaration before encrypting pasted text.",
       "structure": "The document does not match the expected structure.",
-      "relativeNamespace": "Canonical XML requires absolute namespace identifiers."
+      "relativeNamespace": "Canonical XML requires absolute namespace identifiers.",
+      "signature": "Check the signing key and the supported enveloped XMLDSig profile.",
+      "dtdProfile": "This DTD profile accepts local ELEMENT and CDATA attribute declarations without entities or external references.",
+      "xsdProfile": "Use a local, unnamespaced XSD that fits the supported schema profile.",
+      "xlsx": "Choose a simple .xlsx workbook with a header row, up to 2 MB, without formulas.",
+      "xsltProfile": "Use one XSLT 1.0 root template with local XML output and the supported instructions.",
+      "xqueryProfile": "Use a local path, count(), or a supported single-variable FLWOR query.",
+      "dtdMismatch": "Element {{name}} does not match DTD rule {{rule}}.",
+      "unsupportedConstruct": "Unsupported XML profile construct: {{construct}}."
     },
     "tree": "XML tree",
-    "matches": "XPath matches"
+    "matches": "XPath matches",
+    "profile": {
+      "title": "Supported profile",
+      "supports": "Supported constructs",
+      "excludes": "Unsupported constructs"
+    }
+  },
+  "categoryText": {
+    "excel_workbook_xlsx": "Excel workbook (.xlsx)"
   }
 }

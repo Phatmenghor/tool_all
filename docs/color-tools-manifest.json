@@ -1,0 +1,2709 @@
+{
+ "category": "developer-tools",
+ "subcategory": "color-tools",
+ "title": "Color Tools",
+ "tools": [
+  {
+   "order": 1,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Color Picker",
+   "slug": "color-picker"
+  },
+  {
+   "order": 2,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Advanced Color Picker",
+   "slug": "advanced-color-picker"
+  },
+  {
+   "order": 3,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "HEX Color Picker",
+   "slug": "hex-color-picker"
+  },
+  {
+   "order": 4,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "RGB Color Picker",
+   "slug": "rgb-color-picker"
+  },
+  {
+   "order": 5,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "RGBA Color Picker",
+   "slug": "rgba-color-picker"
+  },
+  {
+   "order": 6,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "HSL Color Picker",
+   "slug": "hsl-color-picker"
+  },
+  {
+   "order": 7,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "HSLA Color Picker",
+   "slug": "hsla-color-picker"
+  },
+  {
+   "order": 8,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "HSV Color Picker",
+   "slug": "hsv-color-picker"
+  },
+  {
+   "order": 9,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "CMYK Color Picker",
+   "slug": "cmyk-color-picker"
+  },
+  {
+   "order": 10,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "OKLCH Color Picker",
+   "slug": "oklch-color-picker"
+  },
+  {
+   "order": 11,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Random Color Generator",
+   "slug": "random-color-generator"
+  },
+  {
+   "order": 12,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Random HEX Color Generator",
+   "slug": "random-hex-color-generator"
+  },
+  {
+   "order": 13,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Random RGB Color Generator",
+   "slug": "random-rgb-color-generator"
+  },
+  {
+   "order": 14,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Random HSL Color Generator",
+   "slug": "random-hsl-color-generator"
+  },
+  {
+   "order": 15,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Pastel Color Generator",
+   "slug": "pastel-color-generator"
+  },
+  {
+   "order": 16,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Neon Color Generator",
+   "slug": "neon-color-generator"
+  },
+  {
+   "order": 17,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Dark Color Generator",
+   "slug": "dark-color-generator"
+  },
+  {
+   "order": 18,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Light Color Generator",
+   "slug": "light-color-generator"
+  },
+  {
+   "order": 19,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Warm Color Generator",
+   "slug": "warm-color-generator"
+  },
+  {
+   "order": 20,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Cool Color Generator",
+   "slug": "cool-color-generator"
+  },
+  {
+   "order": 21,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Neutral Color Generator",
+   "slug": "neutral-color-generator"
+  },
+  {
+   "order": 22,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Web-Safe Color Generator",
+   "slug": "web-safe-color-generator"
+  },
+  {
+   "order": 23,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Bulk Color Generator",
+   "slug": "bulk-color-generator"
+  },
+  {
+   "order": 24,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Seed-Based Color Generator",
+   "slug": "seed-based-color-generator"
+  },
+  {
+   "order": 25,
+   "group": "Color Pickers & Generators",
+   "groupSlug": "color-pickers-and-generators",
+   "name": "Color Name Generator",
+   "slug": "color-name-generator"
+  },
+  {
+   "order": 26,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Universal Color Converter",
+   "slug": "universal-color-converter"
+  },
+  {
+   "order": 27,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to RGB",
+   "slug": "hex-to-rgb"
+  },
+  {
+   "order": 28,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to HEX",
+   "slug": "rgb-to-hex"
+  },
+  {
+   "order": 29,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to RGBA",
+   "slug": "hex-to-rgba"
+  },
+  {
+   "order": 30,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGBA to HEX",
+   "slug": "rgba-to-hex"
+  },
+  {
+   "order": 31,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to HSL",
+   "slug": "hex-to-hsl"
+  },
+  {
+   "order": 32,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HSL to HEX",
+   "slug": "hsl-to-hex"
+  },
+  {
+   "order": 33,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to HSV",
+   "slug": "hex-to-hsv"
+  },
+  {
+   "order": 34,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HSV to HEX",
+   "slug": "hsv-to-hex"
+  },
+  {
+   "order": 35,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to CMYK",
+   "slug": "hex-to-cmyk"
+  },
+  {
+   "order": 36,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "CMYK to HEX",
+   "slug": "cmyk-to-hex"
+  },
+  {
+   "order": 37,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to HSL",
+   "slug": "rgb-to-hsl"
+  },
+  {
+   "order": 38,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HSL to RGB",
+   "slug": "hsl-to-rgb"
+  },
+  {
+   "order": 39,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to HSV",
+   "slug": "rgb-to-hsv"
+  },
+  {
+   "order": 40,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HSV to RGB",
+   "slug": "hsv-to-rgb"
+  },
+  {
+   "order": 41,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to CMYK",
+   "slug": "rgb-to-cmyk"
+  },
+  {
+   "order": 42,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "CMYK to RGB",
+   "slug": "cmyk-to-rgb"
+  },
+  {
+   "order": 43,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to LAB",
+   "slug": "rgb-to-lab"
+  },
+  {
+   "order": 44,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "LAB to RGB",
+   "slug": "lab-to-rgb"
+  },
+  {
+   "order": 45,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to LCH",
+   "slug": "rgb-to-lch"
+  },
+  {
+   "order": 46,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "LCH to RGB",
+   "slug": "lch-to-rgb"
+  },
+  {
+   "order": 47,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to XYZ",
+   "slug": "rgb-to-xyz"
+  },
+  {
+   "order": 48,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "XYZ to RGB",
+   "slug": "xyz-to-rgb"
+  },
+  {
+   "order": 49,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to OKLAB",
+   "slug": "rgb-to-oklab"
+  },
+  {
+   "order": 50,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "OKLAB to RGB",
+   "slug": "oklab-to-rgb"
+  },
+  {
+   "order": 51,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to OKLCH",
+   "slug": "rgb-to-oklch"
+  },
+  {
+   "order": 52,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "OKLCH to RGB",
+   "slug": "oklch-to-rgb"
+  },
+  {
+   "order": 53,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to HWB",
+   "slug": "rgb-to-hwb"
+  },
+  {
+   "order": 54,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HWB to RGB",
+   "slug": "hwb-to-rgb"
+  },
+  {
+   "order": 55,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to YUV",
+   "slug": "rgb-to-yuv"
+  },
+  {
+   "order": 56,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "YUV to RGB",
+   "slug": "yuv-to-rgb"
+  },
+  {
+   "order": 57,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to YCbCr",
+   "slug": "rgb-to-ycbcr"
+  },
+  {
+   "order": 58,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "YCbCr to RGB",
+   "slug": "ycbcr-to-rgb"
+  },
+  {
+   "order": 59,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "RGB to HSI",
+   "slug": "rgb-to-hsi"
+  },
+  {
+   "order": 60,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HSI to RGB",
+   "slug": "hsi-to-rgb"
+  },
+  {
+   "order": 61,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "sRGB to Linear RGB",
+   "slug": "srgb-to-linear-rgb"
+  },
+  {
+   "order": 62,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Linear RGB to sRGB",
+   "slug": "linear-rgb-to-srgb"
+  },
+  {
+   "order": 63,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "sRGB to Display P3",
+   "slug": "srgb-to-display-p3"
+  },
+  {
+   "order": 64,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Display P3 to sRGB",
+   "slug": "display-p3-to-srgb"
+  },
+  {
+   "order": 65,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Adobe RGB Converter",
+   "slug": "adobe-rgb-converter"
+  },
+  {
+   "order": 66,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Rec. 2020 Color Converter",
+   "slug": "rec2020-color-converter"
+  },
+  {
+   "order": 67,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "ProPhoto RGB Converter",
+   "slug": "prophoto-rgb-converter"
+  },
+  {
+   "order": 68,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Color Temperature to RGB",
+   "slug": "color-temperature-to-rgb"
+  },
+  {
+   "order": 69,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Color Name to HEX",
+   "slug": "color-name-to-hex"
+  },
+  {
+   "order": 70,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "HEX to Nearest Color Name",
+   "slug": "hex-to-nearest-color-name"
+  },
+  {
+   "order": 71,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "CSS Color Converter",
+   "slug": "css-color-converter"
+  },
+  {
+   "order": 72,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Color Space Converter",
+   "slug": "color-space-converter"
+  },
+  {
+   "order": 73,
+   "group": "Color Converters",
+   "groupSlug": "color-converters",
+   "name": "Bulk Color Converter",
+   "slug": "bulk-color-converter"
+  },
+  {
+   "order": 74,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Generator",
+   "slug": "color-palette-generator"
+  },
+  {
+   "order": 75,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Random Color Palette Generator",
+   "slug": "random-color-palette-generator"
+  },
+  {
+   "order": 76,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Custom Color Palette Builder",
+   "slug": "custom-color-palette-builder"
+  },
+  {
+   "order": 77,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Image Color Palette Extractor",
+   "slug": "image-color-palette-extractor"
+  },
+  {
+   "order": 78,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Brand Color Palette Generator",
+   "slug": "brand-color-palette-generator"
+  },
+  {
+   "order": 79,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Website Color Palette Generator",
+   "slug": "website-color-palette-generator"
+  },
+  {
+   "order": 80,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Dashboard Color Palette Generator",
+   "slug": "dashboard-color-palette-generator"
+  },
+  {
+   "order": 81,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Material Design Color Palette Generator",
+   "slug": "material-design-color-palette-generator"
+  },
+  {
+   "order": 82,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Tailwind CSS Color Palette Generator",
+   "slug": "tailwind-css-color-palette-generator"
+  },
+  {
+   "order": 83,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Bootstrap Color Palette Generator",
+   "slug": "bootstrap-color-palette-generator"
+  },
+  {
+   "order": 84,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Pastel Color Palette Generator",
+   "slug": "pastel-color-palette-generator"
+  },
+  {
+   "order": 85,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Vintage Color Palette Generator",
+   "slug": "vintage-color-palette-generator"
+  },
+  {
+   "order": 86,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Neon Color Palette Generator",
+   "slug": "neon-color-palette-generator"
+  },
+  {
+   "order": 87,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Dark Color Palette Generator",
+   "slug": "dark-color-palette-generator"
+  },
+  {
+   "order": 88,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Light Color Palette Generator",
+   "slug": "light-color-palette-generator"
+  },
+  {
+   "order": 89,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Neutral Color Palette Generator",
+   "slug": "neutral-color-palette-generator"
+  },
+  {
+   "order": 90,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Seasonal Color Palette Generator",
+   "slug": "seasonal-color-palette-generator"
+  },
+  {
+   "order": 91,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Nature Color Palette Generator",
+   "slug": "nature-color-palette-generator"
+  },
+  {
+   "order": 92,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Monochromatic Color Palette Generator",
+   "slug": "monochromatic-color-palette-generator"
+  },
+  {
+   "order": 93,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Analogous Color Palette Generator",
+   "slug": "analogous-color-palette-generator"
+  },
+  {
+   "order": 94,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Complementary Color Palette Generator",
+   "slug": "complementary-color-palette-generator"
+  },
+  {
+   "order": 95,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Split Complementary Color Palette Generator",
+   "slug": "split-complementary-color-palette-generator"
+  },
+  {
+   "order": 96,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Triadic Color Palette Generator",
+   "slug": "triadic-color-palette-generator"
+  },
+  {
+   "order": 97,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Tetradic Color Palette Generator",
+   "slug": "tetradic-color-palette-generator"
+  },
+  {
+   "order": 98,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Square Color Palette Generator",
+   "slug": "square-color-palette-generator"
+  },
+  {
+   "order": 99,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Harmony Generator",
+   "slug": "color-harmony-generator"
+  },
+  {
+   "order": 100,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Editor",
+   "slug": "color-palette-editor"
+  },
+  {
+   "order": 101,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Comparison",
+   "slug": "color-palette-comparison"
+  },
+  {
+   "order": 102,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Sorter",
+   "slug": "color-palette-sorter"
+  },
+  {
+   "order": 103,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Randomizer",
+   "slug": "color-palette-randomizer"
+  },
+  {
+   "order": 104,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Merger",
+   "slug": "color-palette-merger"
+  },
+  {
+   "order": 105,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Exporter",
+   "slug": "color-palette-exporter"
+  },
+  {
+   "order": 106,
+   "group": "Color Palette Tools",
+   "groupSlug": "color-palette-tools",
+   "name": "Color Palette Importer",
+   "slug": "color-palette-importer"
+  },
+  {
+   "order": 107,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "CSS Gradient Generator",
+   "slug": "css-gradient-generator"
+  },
+  {
+   "order": 108,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Linear Gradient Generator",
+   "slug": "linear-gradient-generator"
+  },
+  {
+   "order": 109,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Radial Gradient Generator",
+   "slug": "radial-gradient-generator"
+  },
+  {
+   "order": 110,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Conic Gradient Generator",
+   "slug": "conic-gradient-generator"
+  },
+  {
+   "order": 111,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Repeating Linear Gradient Generator",
+   "slug": "repeating-linear-gradient-generator"
+  },
+  {
+   "order": 112,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Repeating Radial Gradient Generator",
+   "slug": "repeating-radial-gradient-generator"
+  },
+  {
+   "order": 113,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Repeating Conic Gradient Generator",
+   "slug": "repeating-conic-gradient-generator"
+  },
+  {
+   "order": 114,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Mesh Gradient Generator",
+   "slug": "mesh-gradient-generator"
+  },
+  {
+   "order": 115,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Multi-Color Gradient Generator",
+   "slug": "multi-color-gradient-generator"
+  },
+  {
+   "order": 116,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Random Gradient Generator",
+   "slug": "random-gradient-generator"
+  },
+  {
+   "order": 117,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Pastel Gradient Generator",
+   "slug": "pastel-gradient-generator"
+  },
+  {
+   "order": 118,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Neon Gradient Generator",
+   "slug": "neon-gradient-generator"
+  },
+  {
+   "order": 119,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Transparent Gradient Generator",
+   "slug": "transparent-gradient-generator"
+  },
+  {
+   "order": 120,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Animated Gradient Generator",
+   "slug": "animated-gradient-generator"
+  },
+  {
+   "order": 121,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "SVG Gradient Generator",
+   "slug": "svg-gradient-generator"
+  },
+  {
+   "order": 122,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Tailwind CSS Gradient Generator",
+   "slug": "tailwind-css-gradient-generator"
+  },
+  {
+   "order": 123,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Editor",
+   "slug": "gradient-editor"
+  },
+  {
+   "order": 124,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Reverser",
+   "slug": "gradient-reverser"
+  },
+  {
+   "order": 125,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Angle Calculator",
+   "slug": "gradient-angle-calculator"
+  },
+  {
+   "order": 126,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Color Stop Generator",
+   "slug": "gradient-color-stop-generator"
+  },
+  {
+   "order": 127,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Color Extractor",
+   "slug": "gradient-color-extractor"
+  },
+  {
+   "order": 128,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Interpolation Tool",
+   "slug": "gradient-interpolation-tool"
+  },
+  {
+   "order": 129,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient to CSS Converter",
+   "slug": "gradient-to-css-converter"
+  },
+  {
+   "order": 130,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient to SVG Converter",
+   "slug": "gradient-to-svg-converter"
+  },
+  {
+   "order": 131,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient to Image Converter",
+   "slug": "gradient-to-image-converter"
+  },
+  {
+   "order": 132,
+   "group": "Gradient Tools",
+   "groupSlug": "gradient-tools",
+   "name": "Gradient Preview Tool",
+   "slug": "gradient-preview-tool"
+  },
+  {
+   "order": 133,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Mixer",
+   "slug": "color-mixer"
+  },
+  {
+   "order": 134,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Multi-Color Mixer",
+   "slug": "multi-color-mixer"
+  },
+  {
+   "order": 135,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "RGB Color Mixer",
+   "slug": "rgb-color-mixer"
+  },
+  {
+   "order": 136,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "CMYK Color Mixer",
+   "slug": "cmyk-color-mixer"
+  },
+  {
+   "order": 137,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Blender",
+   "slug": "color-blender"
+  },
+  {
+   "order": 138,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Interpolation Tool",
+   "slug": "color-interpolation-tool"
+  },
+  {
+   "order": 139,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Shade Generator",
+   "slug": "color-shade-generator"
+  },
+  {
+   "order": 140,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Tint Generator",
+   "slug": "color-tint-generator"
+  },
+  {
+   "order": 141,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Tone Generator",
+   "slug": "color-tone-generator"
+  },
+  {
+   "order": 142,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Scale Generator",
+   "slug": "color-scale-generator"
+  },
+  {
+   "order": 143,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Ramp Generator",
+   "slug": "color-ramp-generator"
+  },
+  {
+   "order": 144,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Brightness Adjuster",
+   "slug": "color-brightness-adjuster"
+  },
+  {
+   "order": 145,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Contrast Adjuster",
+   "slug": "color-contrast-adjuster"
+  },
+  {
+   "order": 146,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Saturation Adjuster",
+   "slug": "color-saturation-adjuster"
+  },
+  {
+   "order": 147,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Hue Adjuster",
+   "slug": "color-hue-adjuster"
+  },
+  {
+   "order": 148,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Lightness Adjuster",
+   "slug": "color-lightness-adjuster"
+  },
+  {
+   "order": 149,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Opacity Adjuster",
+   "slug": "color-opacity-adjuster"
+  },
+  {
+   "order": 150,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Temperature Adjuster",
+   "slug": "color-temperature-adjuster"
+  },
+  {
+   "order": 151,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Exposure Adjuster",
+   "slug": "color-exposure-adjuster"
+  },
+  {
+   "order": 152,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Inverter",
+   "slug": "color-inverter"
+  },
+  {
+   "order": 153,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Complementary Color Finder",
+   "slug": "complementary-color-finder"
+  },
+  {
+   "order": 154,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Opposite Color Finder",
+   "slug": "opposite-color-finder"
+  },
+  {
+   "order": 155,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Grayscale Color Converter",
+   "slug": "grayscale-color-converter"
+  },
+  {
+   "order": 156,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Desaturate Color Tool",
+   "slug": "desaturate-color-tool"
+  },
+  {
+   "order": 157,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Lighten Color Tool",
+   "slug": "lighten-color-tool"
+  },
+  {
+   "order": 158,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Darken Color Tool",
+   "slug": "darken-color-tool"
+  },
+  {
+   "order": 159,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Transparent Color Generator",
+   "slug": "transparent-color-generator"
+  },
+  {
+   "order": 160,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Alpha Channel Calculator",
+   "slug": "alpha-channel-calculator"
+  },
+  {
+   "order": 161,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Alpha Compositing Calculator",
+   "slug": "alpha-compositing-calculator"
+  },
+  {
+   "order": 162,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Overlay Calculator",
+   "slug": "color-overlay-calculator"
+  },
+  {
+   "order": 163,
+   "group": "Color Mixing & Adjustment",
+   "groupSlug": "color-mixing-and-adjustment",
+   "name": "Color Blend Mode Simulator",
+   "slug": "color-blend-mode-simulator"
+  },
+  {
+   "order": 164,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "WCAG Color Contrast Checker",
+   "slug": "wcag-color-contrast-checker"
+  },
+  {
+   "order": 165,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "WCAG AA Contrast Checker",
+   "slug": "wcag-aa-contrast-checker"
+  },
+  {
+   "order": 166,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "WCAG AAA Contrast Checker",
+   "slug": "wcag-aaa-contrast-checker"
+  },
+  {
+   "order": 167,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Text and Background Contrast Checker",
+   "slug": "text-and-background-contrast-checker"
+  },
+  {
+   "order": 168,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "UI Component Contrast Checker",
+   "slug": "ui-component-contrast-checker"
+  },
+  {
+   "order": 169,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Contrast Ratio Calculator",
+   "slug": "color-contrast-ratio-calculator"
+  },
+  {
+   "order": 170,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Relative Luminance Calculator",
+   "slug": "relative-luminance-calculator"
+  },
+  {
+   "order": 171,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Accessible Color Generator",
+   "slug": "accessible-color-generator"
+  },
+  {
+   "order": 172,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Accessible Color Palette Generator",
+   "slug": "accessible-color-palette-generator"
+  },
+  {
+   "order": 173,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Accessible Text Color Finder",
+   "slug": "accessible-text-color-finder"
+  },
+  {
+   "order": 174,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Accessible Background Color Finder",
+   "slug": "accessible-background-color-finder"
+  },
+  {
+   "order": 175,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Contrast Fixer",
+   "slug": "color-contrast-fixer"
+  },
+  {
+   "order": 176,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Blindness Simulator",
+   "slug": "color-blindness-simulator"
+  },
+  {
+   "order": 177,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Protanopia Simulator",
+   "slug": "protanopia-simulator"
+  },
+  {
+   "order": 178,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Protanomaly Simulator",
+   "slug": "protanomaly-simulator"
+  },
+  {
+   "order": 179,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Deuteranopia Simulator",
+   "slug": "deuteranopia-simulator"
+  },
+  {
+   "order": 180,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Deuteranomaly Simulator",
+   "slug": "deuteranomaly-simulator"
+  },
+  {
+   "order": 181,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Tritanopia Simulator",
+   "slug": "tritanopia-simulator"
+  },
+  {
+   "order": 182,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Tritanomaly Simulator",
+   "slug": "tritanomaly-simulator"
+  },
+  {
+   "order": 183,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Achromatopsia Simulator",
+   "slug": "achromatopsia-simulator"
+  },
+  {
+   "order": 184,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Achromatomaly Simulator",
+   "slug": "achromatomaly-simulator"
+  },
+  {
+   "order": 185,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Vision Deficiency Simulator",
+   "slug": "color-vision-deficiency-simulator"
+  },
+  {
+   "order": 186,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Blindness-Friendly Palette Generator",
+   "slug": "color-blindness-friendly-palette-generator"
+  },
+  {
+   "order": 187,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Grayscale Accessibility Simulator",
+   "slug": "grayscale-accessibility-simulator"
+  },
+  {
+   "order": 188,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "APCA Contrast Calculator",
+   "slug": "apca-contrast-calculator"
+  },
+  {
+   "order": 189,
+   "group": "Color Accessibility Tools",
+   "groupSlug": "color-accessibility-tools",
+   "name": "Color Accessibility Report Generator",
+   "slug": "color-accessibility-report-generator"
+  },
+  {
+   "order": 190,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Picker",
+   "slug": "image-color-picker"
+  },
+  {
+   "order": 191,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Pixel Color Inspector",
+   "slug": "image-pixel-color-inspector"
+  },
+  {
+   "order": 192,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Dominant Color Extractor",
+   "slug": "image-dominant-color-extractor"
+  },
+  {
+   "order": 193,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Average Color Calculator",
+   "slug": "image-average-color-calculator"
+  },
+  {
+   "order": 194,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Palette Generator",
+   "slug": "image-color-palette-generator"
+  },
+  {
+   "order": 195,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Frequency Analyzer",
+   "slug": "image-color-frequency-analyzer"
+  },
+  {
+   "order": 196,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Histogram",
+   "slug": "image-color-histogram"
+  },
+  {
+   "order": 197,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Distribution Analyzer",
+   "slug": "image-color-distribution-analyzer"
+  },
+  {
+   "order": 198,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Replacement",
+   "slug": "image-color-replacement"
+  },
+  {
+   "order": 199,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Inverter",
+   "slug": "image-color-inverter"
+  },
+  {
+   "order": 200,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Tint Tool",
+   "slug": "image-color-tint-tool"
+  },
+  {
+   "order": 201,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Overlay Tool",
+   "slug": "image-color-overlay-tool"
+  },
+  {
+   "order": 202,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Temperature Adjuster",
+   "slug": "image-color-temperature-adjuster"
+  },
+  {
+   "order": 203,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Saturation Adjuster",
+   "slug": "image-color-saturation-adjuster"
+  },
+  {
+   "order": 204,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Contrast Adjuster",
+   "slug": "image-color-contrast-adjuster"
+  },
+  {
+   "order": 205,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Brightness Adjuster",
+   "slug": "image-color-brightness-adjuster"
+  },
+  {
+   "order": 206,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Grayscale Converter",
+   "slug": "image-grayscale-converter"
+  },
+  {
+   "order": 207,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Sepia Converter",
+   "slug": "image-sepia-converter"
+  },
+  {
+   "order": 208,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Duotone Generator",
+   "slug": "image-duotone-generator"
+  },
+  {
+   "order": 209,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Tritone Generator",
+   "slug": "image-tritone-generator"
+  },
+  {
+   "order": 210,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Quantization Tool",
+   "slug": "image-color-quantization-tool"
+  },
+  {
+   "order": 211,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Reduction Tool",
+   "slug": "image-color-reduction-tool"
+  },
+  {
+   "order": 212,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Posterization Tool",
+   "slug": "image-color-posterization-tool"
+  },
+  {
+   "order": 213,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Profile Inspector",
+   "slug": "image-color-profile-inspector"
+  },
+  {
+   "order": 214,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Space Converter",
+   "slug": "image-color-space-converter"
+  },
+  {
+   "order": 215,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Transparency Inspector",
+   "slug": "image-transparency-inspector"
+  },
+  {
+   "order": 216,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Alpha Channel Viewer",
+   "slug": "image-alpha-channel-viewer"
+  },
+  {
+   "order": 217,
+   "group": "Image Color Tools",
+   "groupSlug": "image-color-tools",
+   "name": "Image Color Comparison",
+   "slug": "image-color-comparison"
+  },
+  {
+   "order": 218,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Generator",
+   "slug": "css-color-generator"
+  },
+  {
+   "order": 219,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Validator",
+   "slug": "css-color-validator"
+  },
+  {
+   "order": 220,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Parser",
+   "slug": "css-color-parser"
+  },
+  {
+   "order": 221,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Formatter",
+   "slug": "css-color-formatter"
+  },
+  {
+   "order": 222,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Variable Generator",
+   "slug": "css-color-variable-generator"
+  },
+  {
+   "order": 223,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Custom Properties Generator",
+   "slug": "css-custom-properties-generator"
+  },
+  {
+   "order": 224,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Function Converter",
+   "slug": "css-color-function-converter"
+  },
+  {
+   "order": 225,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Mix Generator",
+   "slug": "css-color-mix-generator"
+  },
+  {
+   "order": 226,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Relative Color Generator",
+   "slug": "css-relative-color-generator"
+  },
+  {
+   "order": 227,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Color Filter Generator",
+   "slug": "css-color-filter-generator"
+  },
+  {
+   "order": 228,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Filter to HEX Approximation Tool",
+   "slug": "css-filter-to-hex-approximation-tool"
+  },
+  {
+   "order": 229,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Box Shadow Color Generator",
+   "slug": "css-box-shadow-color-generator"
+  },
+  {
+   "order": 230,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Text Shadow Color Generator",
+   "slug": "css-text-shadow-color-generator"
+  },
+  {
+   "order": 231,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Background Color Generator",
+   "slug": "css-background-color-generator"
+  },
+  {
+   "order": 232,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Border Color Generator",
+   "slug": "css-border-color-generator"
+  },
+  {
+   "order": 233,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Outline Color Generator",
+   "slug": "css-outline-color-generator"
+  },
+  {
+   "order": 234,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Selection Color Generator",
+   "slug": "css-selection-color-generator"
+  },
+  {
+   "order": 235,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Scrollbar Color Generator",
+   "slug": "css-scrollbar-color-generator"
+  },
+  {
+   "order": 236,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Accent Color Generator",
+   "slug": "css-accent-color-generator"
+  },
+  {
+   "order": 237,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "CSS Theme Color Generator",
+   "slug": "css-theme-color-generator"
+  },
+  {
+   "order": 238,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Tailwind CSS Color Generator",
+   "slug": "tailwind-css-color-generator"
+  },
+  {
+   "order": 239,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Tailwind CSS Color Scale Generator",
+   "slug": "tailwind-css-color-scale-generator"
+  },
+  {
+   "order": 240,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Tailwind CSS Color Configuration Generator",
+   "slug": "tailwind-css-color-configuration-generator"
+  },
+  {
+   "order": 241,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Bootstrap Color Configuration Generator",
+   "slug": "bootstrap-color-configuration-generator"
+  },
+  {
+   "order": 242,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Material Design Color Generator",
+   "slug": "material-design-color-generator"
+  },
+  {
+   "order": 243,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Material UI Theme Color Generator",
+   "slug": "material-ui-theme-color-generator"
+  },
+  {
+   "order": 244,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Ant Design Theme Color Generator",
+   "slug": "ant-design-theme-color-generator"
+  },
+  {
+   "order": 245,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "Shadcn Theme Color Generator",
+   "slug": "shadcn-theme-color-generator"
+  },
+  {
+   "order": 246,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "SCSS Color Variable Generator",
+   "slug": "scss-color-variable-generator"
+  },
+  {
+   "order": 247,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "LESS Color Variable Generator",
+   "slug": "less-color-variable-generator"
+  },
+  {
+   "order": 248,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "JavaScript Color Object Generator",
+   "slug": "javascript-color-object-generator"
+  },
+  {
+   "order": 249,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "TypeScript Color Object Generator",
+   "slug": "typescript-color-object-generator"
+  },
+  {
+   "order": 250,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "SVG Color Generator",
+   "slug": "svg-color-generator"
+  },
+  {
+   "order": 251,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "SVG Color Replacer",
+   "slug": "svg-color-replacer"
+  },
+  {
+   "order": 252,
+   "group": "CSS & Frontend Color Tools",
+   "groupSlug": "css-and-frontend-color-tools",
+   "name": "SVG Color Extractor",
+   "slug": "svg-color-extractor"
+  },
+  {
+   "order": 253,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Light Theme Generator",
+   "slug": "light-theme-generator"
+  },
+  {
+   "order": 254,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Dark Theme Generator",
+   "slug": "dark-theme-generator"
+  },
+  {
+   "order": 255,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Light and Dark Theme Generator",
+   "slug": "light-and-dark-theme-generator"
+  },
+  {
+   "order": 256,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Theme Color Editor",
+   "slug": "theme-color-editor"
+  },
+  {
+   "order": 257,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Theme Color Converter",
+   "slug": "theme-color-converter"
+  },
+  {
+   "order": 258,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Theme Color Comparison",
+   "slug": "theme-color-comparison"
+  },
+  {
+   "order": 259,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Semantic Color Generator",
+   "slug": "semantic-color-generator"
+  },
+  {
+   "order": 260,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Design Token Color Generator",
+   "slug": "design-token-color-generator"
+  },
+  {
+   "order": 261,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Design System Color Generator",
+   "slug": "design-system-color-generator"
+  },
+  {
+   "order": 262,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Primary Color Generator",
+   "slug": "primary-color-generator"
+  },
+  {
+   "order": 263,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Secondary Color Generator",
+   "slug": "secondary-color-generator"
+  },
+  {
+   "order": 264,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Accent Color Generator",
+   "slug": "accent-color-generator"
+  },
+  {
+   "order": 265,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Background Color Generator",
+   "slug": "background-color-generator"
+  },
+  {
+   "order": 266,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Foreground Color Generator",
+   "slug": "foreground-color-generator"
+  },
+  {
+   "order": 267,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Border Color Generator",
+   "slug": "border-color-generator"
+  },
+  {
+   "order": 268,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Success Color Generator",
+   "slug": "success-color-generator"
+  },
+  {
+   "order": 269,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Warning Color Generator",
+   "slug": "warning-color-generator"
+  },
+  {
+   "order": 270,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Error Color Generator",
+   "slug": "error-color-generator"
+  },
+  {
+   "order": 271,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Information Color Generator",
+   "slug": "information-color-generator"
+  },
+  {
+   "order": 272,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Button Color Generator",
+   "slug": "button-color-generator"
+  },
+  {
+   "order": 273,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Hover Color Generator",
+   "slug": "hover-color-generator"
+  },
+  {
+   "order": 274,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Active Color Generator",
+   "slug": "active-color-generator"
+  },
+  {
+   "order": 275,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Disabled Color Generator",
+   "slug": "disabled-color-generator"
+  },
+  {
+   "order": 276,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Focus Color Generator",
+   "slug": "focus-color-generator"
+  },
+  {
+   "order": 277,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Chart Color Palette Generator",
+   "slug": "chart-color-palette-generator"
+  },
+  {
+   "order": 278,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Data Visualization Color Palette Generator",
+   "slug": "data-visualization-color-palette-generator"
+  },
+  {
+   "order": 279,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Brand Color Harmony Checker",
+   "slug": "brand-color-harmony-checker"
+  },
+  {
+   "order": 280,
+   "group": "Theme & Design Color Tools",
+   "groupSlug": "theme-and-design-color-tools",
+   "name": "Theme Accessibility Checker",
+   "slug": "theme-accessibility-checker"
+  },
+  {
+   "order": 281,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Comparison Tool",
+   "slug": "color-comparison-tool"
+  },
+  {
+   "order": 282,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Difference Calculator",
+   "slug": "color-difference-calculator"
+  },
+  {
+   "order": 283,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Delta E CIE76 Calculator",
+   "slug": "delta-e-cie76-calculator"
+  },
+  {
+   "order": 284,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Delta E CIE94 Calculator",
+   "slug": "delta-e-cie94-calculator"
+  },
+  {
+   "order": 285,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Delta E CIEDE2000 Calculator",
+   "slug": "delta-e-ciede2000-calculator"
+  },
+  {
+   "order": 286,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Similarity Checker",
+   "slug": "color-similarity-checker"
+  },
+  {
+   "order": 287,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Nearest Color Finder",
+   "slug": "nearest-color-finder"
+  },
+  {
+   "order": 288,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Nearest CSS Color Finder",
+   "slug": "nearest-css-color-finder"
+  },
+  {
+   "order": 289,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Distance Calculator",
+   "slug": "color-distance-calculator"
+  },
+  {
+   "order": 290,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Brightness Calculator",
+   "slug": "color-brightness-calculator"
+  },
+  {
+   "order": 291,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Luminance Calculator",
+   "slug": "color-luminance-calculator"
+  },
+  {
+   "order": 292,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Saturation Calculator",
+   "slug": "color-saturation-calculator"
+  },
+  {
+   "order": 293,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Hue Calculator",
+   "slug": "color-hue-calculator"
+  },
+  {
+   "order": 294,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Temperature Calculator",
+   "slug": "color-temperature-calculator"
+  },
+  {
+   "order": 295,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Gamut Checker",
+   "slug": "color-gamut-checker"
+  },
+  {
+   "order": 296,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Gamut Visualizer",
+   "slug": "color-gamut-visualizer"
+  },
+  {
+   "order": 297,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Gamut Mapping Tool",
+   "slug": "color-gamut-mapping-tool"
+  },
+  {
+   "order": 298,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Profile Comparison",
+   "slug": "color-profile-comparison"
+  },
+  {
+   "order": 299,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Harmony Analyzer",
+   "slug": "color-harmony-analyzer"
+  },
+  {
+   "order": 300,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Format Detector",
+   "slug": "color-format-detector"
+  },
+  {
+   "order": 301,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Code Validator",
+   "slug": "color-code-validator"
+  },
+  {
+   "order": 302,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Code Extractor",
+   "slug": "color-code-extractor"
+  },
+  {
+   "order": 303,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Duplicate Finder",
+   "slug": "color-duplicate-finder"
+  },
+  {
+   "order": 304,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Duplicate Remover",
+   "slug": "color-duplicate-remover"
+  },
+  {
+   "order": 305,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color List Sorter",
+   "slug": "color-list-sorter"
+  },
+  {
+   "order": 306,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Frequency Analyzer",
+   "slug": "color-frequency-analyzer"
+  },
+  {
+   "order": 307,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Channel Inspector",
+   "slug": "color-channel-inspector"
+  },
+  {
+   "order": 308,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "RGB Channel Splitter",
+   "slug": "rgb-channel-splitter"
+  },
+  {
+   "order": 309,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Space Visualizer",
+   "slug": "color-space-visualizer"
+  },
+  {
+   "order": 310,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Interactive Color Wheel",
+   "slug": "interactive-color-wheel"
+  },
+  {
+   "order": 311,
+   "group": "Color Analysis & Comparison",
+   "groupSlug": "color-analysis-and-comparison",
+   "name": "Color Spectrum Visualizer",
+   "slug": "color-spectrum-visualizer"
+  },
+  {
+   "order": 312,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "HTML Color Names Chart",
+   "slug": "html-color-names-chart"
+  },
+  {
+   "order": 313,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "CSS Named Colors Chart",
+   "slug": "css-named-colors-chart"
+  },
+  {
+   "order": 314,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "HEX Color Chart",
+   "slug": "hex-color-chart"
+  },
+  {
+   "order": 315,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "RGB Color Chart",
+   "slug": "rgb-color-chart"
+  },
+  {
+   "order": 316,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "HSL Color Chart",
+   "slug": "hsl-color-chart"
+  },
+  {
+   "order": 317,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "HSV Color Chart",
+   "slug": "hsv-color-chart"
+  },
+  {
+   "order": 318,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "CMYK Color Chart",
+   "slug": "cmyk-color-chart"
+  },
+  {
+   "order": 319,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Web-Safe Color Chart",
+   "slug": "web-safe-color-chart"
+  },
+  {
+   "order": 320,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Material Design Color Chart",
+   "slug": "material-design-color-chart"
+  },
+  {
+   "order": 321,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Tailwind CSS Color Chart",
+   "slug": "tailwind-css-color-chart"
+  },
+  {
+   "order": 322,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Bootstrap Color Chart",
+   "slug": "bootstrap-color-chart"
+  },
+  {
+   "order": 323,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "RAL Color Reference",
+   "slug": "ral-color-reference"
+  },
+  {
+   "order": 324,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Temperature Chart",
+   "slug": "color-temperature-chart"
+  },
+  {
+   "order": 325,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Harmony Chart",
+   "slug": "color-harmony-chart"
+  },
+  {
+   "order": 326,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Wheel Reference",
+   "slug": "color-wheel-reference"
+  },
+  {
+   "order": 327,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Shades Chart",
+   "slug": "color-shades-chart"
+  },
+  {
+   "order": 328,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Tints Chart",
+   "slug": "color-tints-chart"
+  },
+  {
+   "order": 329,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Tones Chart",
+   "slug": "color-tones-chart"
+  },
+  {
+   "order": 330,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Accessibility Chart",
+   "slug": "color-accessibility-chart"
+  },
+  {
+   "order": 331,
+   "group": "Color Charts & References",
+   "groupSlug": "color-charts-and-references",
+   "name": "Color Contrast Reference",
+   "slug": "color-contrast-reference"
+  },
+  {
+   "order": 332,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to JSON",
+   "slug": "color-palette-to-json"
+  },
+  {
+   "order": 333,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to CSV",
+   "slug": "color-palette-to-csv"
+  },
+  {
+   "order": 334,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Excel",
+   "slug": "color-palette-to-excel"
+  },
+  {
+   "order": 335,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to CSS",
+   "slug": "color-palette-to-css"
+  },
+  {
+   "order": 336,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to SCSS",
+   "slug": "color-palette-to-scss"
+  },
+  {
+   "order": 337,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to LESS",
+   "slug": "color-palette-to-less"
+  },
+  {
+   "order": 338,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to SVG",
+   "slug": "color-palette-to-svg"
+  },
+  {
+   "order": 339,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to PNG",
+   "slug": "color-palette-to-png"
+  },
+  {
+   "order": 340,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to PDF",
+   "slug": "color-palette-to-pdf"
+  },
+  {
+   "order": 341,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Tailwind CSS",
+   "slug": "color-palette-to-tailwind-css"
+  },
+  {
+   "order": 342,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to JavaScript",
+   "slug": "color-palette-to-javascript"
+  },
+  {
+   "order": 343,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to TypeScript",
+   "slug": "color-palette-to-typescript"
+  },
+  {
+   "order": 344,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Design Tokens",
+   "slug": "color-palette-to-design-tokens"
+  },
+  {
+   "order": 345,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Adobe Swatch Exchange",
+   "slug": "color-palette-to-adobe-swatch-exchange"
+  },
+  {
+   "order": 346,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Adobe Color Table",
+   "slug": "color-palette-to-adobe-color-table"
+  },
+  {
+   "order": 347,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to GIMP Palette",
+   "slug": "color-palette-to-gimp-palette"
+  },
+  {
+   "order": 348,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Color Palette to Sketch Palette",
+   "slug": "color-palette-to-sketch-palette"
+  },
+  {
+   "order": 349,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "JSON Color Palette Importer",
+   "slug": "json-color-palette-importer"
+  },
+  {
+   "order": 350,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "CSV Color Palette Importer",
+   "slug": "csv-color-palette-importer"
+  },
+  {
+   "order": 351,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "CSS Color Palette Importer",
+   "slug": "css-color-palette-importer"
+  },
+  {
+   "order": 352,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "SVG Color Palette Importer",
+   "slug": "svg-color-palette-importer"
+  },
+  {
+   "order": 353,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Adobe Swatch Exchange Importer",
+   "slug": "adobe-swatch-exchange-importer"
+  },
+  {
+   "order": 354,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Adobe Color Table Importer",
+   "slug": "adobe-color-table-importer"
+  },
+  {
+   "order": 355,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "GIMP Palette Importer",
+   "slug": "gimp-palette-importer"
+  },
+  {
+   "order": 356,
+   "group": "Color Import & Export",
+   "groupSlug": "color-import-and-export",
+   "name": "Bulk Color Exporter",
+   "slug": "bulk-color-exporter"
+  },
+  {
+   "order": 357,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Theory Reference",
+   "slug": "color-theory-reference"
+  },
+  {
+   "order": 358,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Space Reference",
+   "slug": "color-space-reference"
+  },
+  {
+   "order": 359,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HEX Color Reference",
+   "slug": "hex-color-reference"
+  },
+  {
+   "order": 360,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "RGB and RGBA Reference",
+   "slug": "rgb-and-rgba-reference"
+  },
+  {
+   "order": 361,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HSL and HSLA Reference",
+   "slug": "hsl-and-hsla-reference"
+  },
+  {
+   "order": 362,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HSV Reference",
+   "slug": "hsv-reference"
+  },
+  {
+   "order": 363,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CMYK Reference",
+   "slug": "cmyk-reference"
+  },
+  {
+   "order": 364,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "LAB Color Reference",
+   "slug": "lab-color-reference"
+  },
+  {
+   "order": 365,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "LCH Color Reference",
+   "slug": "lch-color-reference"
+  },
+  {
+   "order": 366,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OKLAB Reference",
+   "slug": "oklab-reference"
+  },
+  {
+   "order": 367,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OKLCH Reference",
+   "slug": "oklch-reference"
+  },
+  {
+   "order": 368,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "HWB Color Reference",
+   "slug": "hwb-color-reference"
+  },
+  {
+   "order": 369,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Display P3 Reference",
+   "slug": "display-p3-reference"
+  },
+  {
+   "order": 370,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Gamut Reference",
+   "slug": "color-gamut-reference"
+  },
+  {
+   "order": 371,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Temperature Reference",
+   "slug": "color-temperature-reference"
+  },
+  {
+   "order": 372,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Harmony Reference",
+   "slug": "color-harmony-reference"
+  },
+  {
+   "order": 373,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Mixing Reference",
+   "slug": "color-mixing-reference"
+  },
+  {
+   "order": 374,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Gradient Reference",
+   "slug": "color-gradient-reference"
+  },
+  {
+   "order": 375,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CSS Color Functions Reference",
+   "slug": "css-color-functions-reference"
+  },
+  {
+   "order": 376,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CSS Blend Modes Reference",
+   "slug": "css-blend-modes-reference"
+  },
+  {
+   "order": 377,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "CSS Color Filter Reference",
+   "slug": "css-color-filter-reference"
+  },
+  {
+   "order": 378,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Accessibility Reference",
+   "slug": "color-accessibility-reference"
+  },
+  {
+   "order": 379,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "WCAG Color Contrast Reference",
+   "slug": "wcag-color-contrast-reference"
+  },
+  {
+   "order": 380,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "APCA Contrast Reference",
+   "slug": "apca-contrast-reference"
+  },
+  {
+   "order": 381,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Blindness Reference",
+   "slug": "color-blindness-reference"
+  },
+  {
+   "order": 382,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Psychology Reference",
+   "slug": "color-psychology-reference"
+  },
+  {
+   "order": 383,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Design System Color Reference",
+   "slug": "design-system-color-reference"
+  },
+  {
+   "order": 384,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Light and Dark Theme Reference",
+   "slug": "light-and-dark-theme-reference"
+  },
+  {
+   "order": 385,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Management Reference",
+   "slug": "color-management-reference"
+  },
+  {
+   "order": 386,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Color Design Best Practices",
+   "slug": "color-design-best-practices"
+  }
+ ]
+}

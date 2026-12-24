@@ -1,8 +1,5 @@
 /* JSON Tools: JSON Schema, schema-library generators, SQL / database / request generators (groups D and E, schema part). */
-import Ajv from "ajv";
-import Ajv2019 from "ajv/dist/2019";
-import Ajv2020 from "ajv/dist/2020";
-import addFormats from "ajv-formats";
+import { createSchemaValidator } from "../shared/schema";
 import { Opts } from "../shared/opts";
 import { TextOut } from "../shared/report";
 import { E, J, JObj, dump, indentOf, isObj, out, parseJson, plain, readJson, readText, typeOf } from "./core";
@@ -61,7 +58,7 @@ const toSchema: Fn = (o) => {
 };
 
 // ------------------------------------------------------------------------------------------ JSON from a schema
-function sampleOf(schema: J, root: J, depth = 0): J {
+export function sampleFromJsonSchema(schema: J, root: J, depth = 0): J {
   if (depth > 12 || !isObj(schema)) return null;
   if ("$ref" in schema && typeof schema.$ref === "string") {
     const steps = schema.$ref
@@ -76,7 +73,7 @@ function sampleOf(schema: J, root: J, depth = 0): J {
       );
     let cur: J = root;
     for (const s of steps) cur = isObj(cur) ? (cur[s] ?? null) : null;
-    return sampleOf(cur, root, depth + 1);
+    return sampleFromJsonSchema(cur, root, depth + 1);
   }
   if ("const" in schema) return schema.const;
   if (Array.isArray(schema.enum) && schema.enum.length) return schema.enum[0];
@@ -84,12 +81,12 @@ function sampleOf(schema: J, root: J, depth = 0): J {
   if (Array.isArray(schema.examples) && schema.examples.length) return schema.examples[0];
   if (Array.isArray(schema.allOf))
     return schema.allOf.reduce<J>((a, s) => {
-      const v = sampleOf(s, root, depth + 1);
+      const v = sampleFromJsonSchema(s, root, depth + 1);
       return isObj(a) && isObj(v) ? { ...a, ...v } : v;
     }, {});
   for (const k of ["oneOf", "anyOf"] as const) {
     const l = schema[k];
-    if (Array.isArray(l) && l.length) return sampleOf(l[0], root, depth + 1);
+    if (Array.isArray(l) && l.length) return sampleFromJsonSchema(l[0], root, depth + 1);
   }
   let type = schema.type;
   if (Array.isArray(type)) type = type.find((x) => x !== "null") ?? "null";
@@ -99,12 +96,17 @@ function sampleOf(schema: J, root: J, depth = 0): J {
       const r: JObj = {};
       const props = isObj(schema.properties) ? schema.properties : {};
       for (const k of Object.keys(props))
-        Object.defineProperty(r, k, { value: sampleOf(props[k], root, depth + 1), enumerable: true, writable: true, configurable: true });
+        Object.defineProperty(r, k, {
+          value: sampleFromJsonSchema(props[k], root, depth + 1),
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
       return r;
     }
     case "array": {
       const n = Math.max(typeof schema.minItems === "number" ? schema.minItems : 1, 1);
-      return Array.from({ length: Math.min(n, 3) }, () => sampleOf(schema.items ?? {}, root, depth + 1));
+      return Array.from({ length: Math.min(n, 3) }, () => sampleFromJsonSchema(schema.items ?? {}, root, depth + 1));
     }
     case "integer":
       return typeof schema.minimum === "number" ? Math.ceil(schema.minimum) : 1;
@@ -128,27 +130,17 @@ function sampleOf(schema: J, root: J, depth = 0): J {
 }
 const fromSchema: Fn = (o) => {
   const { value } = readJson(o, "input", "a JSON Schema");
-  return out(dump(sampleOf(value, value), indentOf(o)) + "\n", "sample.json", {}, undefined, [
+  return out(dump(sampleFromJsonSchema(value, value), indentOf(o)) + "\n", "sample.json", {}, undefined, [
     "The sample uses defaults, examples and the first allowed value where the schema gives them; other values are simple placeholders.",
   ]);
 };
 
 // ------------------------------------------------------------------------------------------ validator
-function makeAjv(draft: string) {
-  const a =
-    draft === "draft-07"
-      ? new Ajv({ allErrors: true, strict: false })
-      : draft === "2019-09"
-        ? new Ajv2019({ allErrors: true, strict: false })
-        : new Ajv2020({ allErrors: true, strict: false });
-  addFormats(a as never);
-  return a;
-}
 const validateSchema: Fn = (o) => {
   const schema = readJson(o, "schema", "a JSON Schema").value;
   const data = readJson(o, "input", "the JSON to check").value;
   const draft = o.str("draft", "2020-12") ?? "2020-12";
-  const ajv = makeAjv(draft);
+  const ajv = createSchemaValidator(draft);
   let fn;
   try {
     fn = ajv.compile(schema as object);
@@ -183,7 +175,7 @@ function valueAt(v: J, pointer: string): J {
 }
 const schemaEditor: Fn = (o) => {
   const schema = readJson(o, "input", "a JSON Schema").value;
-  const ajv = makeAjv(o.str("draft", "2020-12") ?? "2020-12");
+  const ajv = createSchemaValidator(o.str("draft", "2020-12") ?? "2020-12");
   let note = "The schema is valid.";
   try {
     ajv.compile(schema as object);

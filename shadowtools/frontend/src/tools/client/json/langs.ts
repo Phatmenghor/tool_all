@@ -168,6 +168,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
   c.m.classes.forEach((cl, idx) => {
     const fs = fields(cl, "camel", "java", true);
     const isRoot = idx === 0;
+    const visibility = isRoot || !o.bool("singleFile", false) ? "public " : "";
     const ann = (f: Fld) => (jack ? `@JsonProperty(${q(f.key)}) ` : "");
     const name = nm(cl.name);
     if (mode === "entity") {
@@ -193,7 +194,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
     const v = (f: Fld) =>
       (valid && f.type.k === "obj" ? "@Valid " : "") + (valid && !f.optional && !f.nullable && false ? "@NotNull " : "");
     if (asRecord)
-      blocks.push(`public record ${name}(\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}${jt(f.type)} ${f.id}`).join(",\n")}\n) {}`);
+      blocks.push(`${visibility}record ${name}(\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}${jt(f.type)} ${f.id}`).join(",\n")}\n) {}`);
     else if (lombok)
       blocks.push(
         `@Data\n${o.bool("builder", false) ? "@Builder\n" : ""}@NoArgsConstructor\n@AllArgsConstructor\npublic class ${name} {\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}private ${jt(f.type)} ${f.id};`).join("\n")}\n}`,
@@ -210,7 +211,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
             .join("\n\n")
         : "";
       blocks.push(
-        `public class ${name} {\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}private ${jt(f.type)} ${f.id};`).join("\n")}${getset}\n}`,
+        `${visibility}class ${name} {\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}private ${jt(f.type)} ${f.id};`).join("\n")}${getset}\n}`,
       );
     }
   });
@@ -358,7 +359,11 @@ const go: Render = (c) => {
     true,
     (t, n) => goType(t, ptr && n),
     (cl) => `type ${cl.name} struct {`,
-    (f, ty) => `${c.ind}${f.id} ${ty} \`json:"${f.key}${f.optional ? ",omitempty" : ""}"\``,
+    (f, ty) => {
+      const tag = `json:${q(f.key + (f.optional ? ",omitempty" : ""))}`;
+      const literal = tag.includes("`") ? q(tag) : "`" + tag + "`";
+      return `${c.ind}${f.id} ${ty} ${literal}`;
+    },
     () => "}",
   );
   return `package ${(c.o.str("package", "main") ?? "main").trim() || "main"}\n\n${timeUsed ? 'import "time"\n\n' : ""}${body}`;
@@ -390,7 +395,9 @@ const kotlin: Render = (c) => {
         ? `@Json(name = ${q(k)}) `
         : lib === "jackson"
           ? `@JsonProperty(${q(k)}) `
-          : `@SerializedName(${q(k)}) `;
+          : lib === "none"
+            ? ""
+            : `@SerializedName(${q(k)}) `;
   need(c);
   const imp =
     {
@@ -399,16 +406,17 @@ const kotlin: Render = (c) => {
       moshi: "import com.squareup.moshi.Json",
       jackson: "import com.fasterxml.jackson.annotation.JsonProperty",
     }[lib] ?? "";
-  const blocks = c.m.classes.map(
-    (cl) =>
-      `${lib === "kotlinx" ? "@Serializable\n" : ""}data class ${cl.name}(\n${fields(cl, "camel", "kotlin")
-        .map(
-          (f) =>
-            `${c.ind}${ann(f.key)}val ${f.id}: ${ktType(f.type, f.nullable || f.optional)}${f.nullable || f.optional ? " = null" : ""}`,
-        )
-        .join(",\n")}\n)`,
+  const blocks = c.m.classes.map((cl) =>
+    !cl.fields.length
+      ? `${lib === "kotlinx" ? "@Serializable\n" : ""}class ${cl.name}`
+      : `${lib === "kotlinx" ? "@Serializable\n" : ""}data class ${cl.name}(\n${fields(cl, "camel", "kotlin")
+          .map(
+            (f) =>
+              `${c.ind}${ann(f.key)}val ${f.id}: ${ktType(f.type, f.nullable || f.optional)}${f.nullable || f.optional ? " = null" : ""}`,
+          )
+          .join(",\n")}\n)`,
   );
-  return `${imp}\n\n${blocks.join("\n\n")}`;
+  return lib === "none" ? blocks.join("\n\n") : `${imp}\n\n${blocks.join("\n\n")}`;
 };
 
 const dartType = (t: TRef, n: boolean): string => {

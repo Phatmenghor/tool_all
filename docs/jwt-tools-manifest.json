@@ -1,0 +1,1844 @@
+{
+ "category": "developer-tools",
+ "subcategory": "jwt-tools",
+ "title": "JWT Tools",
+ "encodingCompanions": [
+  "jwt-encoder-decoder",
+  "jws-inspector"
+ ],
+ "tools": [
+  {
+   "order": 1,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Encoder",
+   "slug": "jwt-encoder"
+  },
+  {
+   "order": 2,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Decoder",
+   "slug": "jwt-decoder",
+   "reuse": "existing",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 3,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Generator",
+   "slug": "jwt-generator",
+   "reuse": "existing",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 4,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Header Decoder",
+   "slug": "jwt-header-decoder",
+   "alsoInManifests": [
+    "encoding"
+   ]
+  },
+  {
+   "order": 5,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Payload Decoder",
+   "slug": "jwt-payload-decoder",
+   "alsoInManifests": [
+    "encoding"
+   ]
+  },
+  {
+   "order": 6,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Signature Inspector",
+   "slug": "jwt-signature-inspector"
+  },
+  {
+   "order": 7,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Parser",
+   "slug": "jwt-token-parser"
+  },
+  {
+   "order": 8,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Viewer",
+   "slug": "jwt-token-viewer"
+  },
+  {
+   "order": 9,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Editor",
+   "slug": "jwt-token-editor"
+  },
+  {
+   "order": 10,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Formatter",
+   "slug": "jwt-token-formatter"
+  },
+  {
+   "order": 11,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Comparison",
+   "slug": "jwt-token-comparison"
+  },
+  {
+   "order": 12,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Token Size Calculator",
+   "slug": "jwt-token-size-calculator"
+  },
+  {
+   "order": 13,
+   "group": "JWT Encoding & Decoding",
+   "groupSlug": "jwt-encoding-and-decoding",
+   "name": "JWT Base64URL Encoder / Decoder",
+   "slug": "jwt-base64url-encoder-decoder"
+  },
+  {
+   "order": 14,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Validator",
+   "slug": "jwt-validator"
+  },
+  {
+   "order": 15,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Signature Validator",
+   "slug": "jwt-signature-validator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 16,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Header Validator",
+   "slug": "jwt-header-validator"
+  },
+  {
+   "order": 17,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Payload Validator",
+   "slug": "jwt-payload-validator"
+  },
+  {
+   "order": 18,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Claims Validator",
+   "slug": "jwt-claims-validator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 19,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Algorithm Validator",
+   "slug": "jwt-algorithm-validator"
+  },
+  {
+   "order": 20,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Expiration Validator",
+   "slug": "jwt-expiration-validator"
+  },
+  {
+   "order": 21,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Issuer Validator",
+   "slug": "jwt-issuer-validator"
+  },
+  {
+   "order": 22,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Audience Validator",
+   "slug": "jwt-audience-validator"
+  },
+  {
+   "order": 23,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Subject Validator",
+   "slug": "jwt-subject-validator"
+  },
+  {
+   "order": 24,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Not Before Validator",
+   "slug": "jwt-not-before-validator"
+  },
+  {
+   "order": 25,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Issued At Validator",
+   "slug": "jwt-issued-at-validator"
+  },
+  {
+   "order": 26,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Clock Skew Validator",
+   "slug": "jwt-clock-skew-validator"
+  },
+  {
+   "order": 27,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Token Structure Validator",
+   "slug": "jwt-token-structure-validator"
+  },
+  {
+   "order": 28,
+   "group": "JWT Validation & Verification",
+   "groupSlug": "jwt-validation-and-verification",
+   "name": "JWT Token Verification Tester",
+   "slug": "jwt-token-verification-tester"
+  },
+  {
+   "order": 29,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT HS256 Generator / Validator",
+   "slug": "jwt-hs256-generator-validator"
+  },
+  {
+   "order": 30,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT HS384 Generator / Validator",
+   "slug": "jwt-hs384-generator-validator"
+  },
+  {
+   "order": 31,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT HS512 Generator / Validator",
+   "slug": "jwt-hs512-generator-validator"
+  },
+  {
+   "order": 32,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT RS256 Generator / Validator",
+   "slug": "jwt-rs256-generator-validator"
+  },
+  {
+   "order": 33,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT RS384 Generator / Validator",
+   "slug": "jwt-rs384-generator-validator"
+  },
+  {
+   "order": 34,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT RS512 Generator / Validator",
+   "slug": "jwt-rs512-generator-validator"
+  },
+  {
+   "order": 35,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT PS256 Generator / Validator",
+   "slug": "jwt-ps256-generator-validator"
+  },
+  {
+   "order": 36,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT PS384 Generator / Validator",
+   "slug": "jwt-ps384-generator-validator"
+  },
+  {
+   "order": 37,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT PS512 Generator / Validator",
+   "slug": "jwt-ps512-generator-validator"
+  },
+  {
+   "order": 38,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT ES256 Generator / Validator",
+   "slug": "jwt-es256-generator-validator"
+  },
+  {
+   "order": 39,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT ES384 Generator / Validator",
+   "slug": "jwt-es384-generator-validator"
+  },
+  {
+   "order": 40,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT ES512 Generator / Validator",
+   "slug": "jwt-es512-generator-validator"
+  },
+  {
+   "order": 41,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT ES256K Generator / Validator",
+   "slug": "jwt-es256k-generator-validator"
+  },
+  {
+   "order": 42,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT EdDSA Generator / Validator",
+   "slug": "jwt-eddsa-generator-validator"
+  },
+  {
+   "order": 43,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT Signing Algorithm Comparison",
+   "slug": "jwt-signing-algorithm-comparison"
+  },
+  {
+   "order": 44,
+   "group": "JWT Signing Algorithms",
+   "groupSlug": "jwt-signing-algorithms",
+   "name": "JWT Algorithm Compatibility Checker",
+   "slug": "jwt-algorithm-compatibility-checker"
+  },
+  {
+   "order": 45,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Claims Generator",
+   "slug": "jwt-claims-generator"
+  },
+  {
+   "order": 46,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Claims Editor",
+   "slug": "jwt-claims-editor"
+  },
+  {
+   "order": 47,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Custom Claims Generator",
+   "slug": "jwt-custom-claims-generator"
+  },
+  {
+   "order": 48,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Registered Claims Inspector",
+   "slug": "jwt-registered-claims-inspector"
+  },
+  {
+   "order": 49,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Claims Comparison",
+   "slug": "jwt-claims-comparison"
+  },
+  {
+   "order": 50,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Claims Extractor",
+   "slug": "jwt-claims-extractor"
+  },
+  {
+   "order": 51,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Expiration Calculator",
+   "slug": "jwt-expiration-calculator"
+  },
+  {
+   "order": 52,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Remaining Lifetime Calculator",
+   "slug": "jwt-remaining-lifetime-calculator"
+  },
+  {
+   "order": 53,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Issued At Calculator",
+   "slug": "jwt-issued-at-calculator"
+  },
+  {
+   "order": 54,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Not Before Calculator",
+   "slug": "jwt-not-before-calculator"
+  },
+  {
+   "order": 55,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Timestamp Converter",
+   "slug": "jwt-timestamp-converter"
+  },
+  {
+   "order": 56,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token Lifetime Calculator",
+   "slug": "jwt-token-lifetime-calculator"
+  },
+  {
+   "order": 57,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token ID Generator",
+   "slug": "jwt-token-id-generator"
+  },
+  {
+   "order": 58,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Access Token Generator",
+   "slug": "jwt-access-token-generator"
+  },
+  {
+   "order": 59,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Refresh Token Generator",
+   "slug": "jwt-refresh-token-generator"
+  },
+  {
+   "order": 60,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT ID Token Generator",
+   "slug": "jwt-id-token-generator"
+  },
+  {
+   "order": 61,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token Pair Generator",
+   "slug": "jwt-token-pair-generator"
+  },
+  {
+   "order": 62,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token Refresh Simulator",
+   "slug": "jwt-token-refresh-simulator"
+  },
+  {
+   "order": 63,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token Revocation Simulator",
+   "slug": "jwt-token-revocation-simulator"
+  },
+  {
+   "order": 64,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Token Rotation Simulator",
+   "slug": "jwt-token-rotation-simulator"
+  },
+  {
+   "order": 65,
+   "group": "JWT Claims & Token Management",
+   "groupSlug": "jwt-claims-and-token-management",
+   "name": "JWT Session Lifecycle Simulator",
+   "slug": "jwt-session-lifecycle-simulator"
+  },
+  {
+   "order": 66,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Generator",
+   "slug": "jws-generator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 67,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Decoder",
+   "slug": "jws-decoder"
+  },
+  {
+   "order": 68,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Validator",
+   "slug": "jws-validator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 69,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Signature Generator",
+   "slug": "jws-signature-generator"
+  },
+  {
+   "order": 70,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Signature Validator",
+   "slug": "jws-signature-validator"
+  },
+  {
+   "order": 71,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Header Inspector",
+   "slug": "jws-header-inspector"
+  },
+  {
+   "order": 72,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Payload Inspector",
+   "slug": "jws-payload-inspector"
+  },
+  {
+   "order": 73,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Compact Serialization Converter",
+   "slug": "jws-compact-serialization-converter"
+  },
+  {
+   "order": 74,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS JSON Serialization Converter",
+   "slug": "jws-json-serialization-converter"
+  },
+  {
+   "order": 75,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Detached Payload Generator",
+   "slug": "jws-detached-payload-generator"
+  },
+  {
+   "order": 76,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Detached Payload Validator",
+   "slug": "jws-detached-payload-validator"
+  },
+  {
+   "order": 77,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Multiple Signature Generator",
+   "slug": "jws-multiple-signature-generator"
+  },
+  {
+   "order": 78,
+   "group": "JWS - JSON Web Signature",
+   "groupSlug": "jws-json-web-signature",
+   "name": "JWS Multiple Signature Validator",
+   "slug": "jws-multiple-signature-validator"
+  },
+  {
+   "order": 79,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Encryption / Decryption",
+   "slug": "jwe-encryption-decryption",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 80,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Generator",
+   "slug": "jwe-generator"
+  },
+  {
+   "order": 81,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Structure Inspector",
+   "slug": "jwe-structure-inspector",
+   "alsoInManifests": [
+    "encoding"
+   ]
+  },
+  {
+   "order": 82,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Header Decoder",
+   "slug": "jwe-header-decoder"
+  },
+  {
+   "order": 83,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Algorithm Inspector",
+   "slug": "jwe-algorithm-inspector"
+  },
+  {
+   "order": 84,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Compact Serialization Converter",
+   "slug": "jwe-compact-serialization-converter"
+  },
+  {
+   "order": 85,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE JSON Serialization Converter",
+   "slug": "jwe-json-serialization-converter"
+  },
+  {
+   "order": 86,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE RSA-OAEP Encryption / Decryption",
+   "slug": "jwe-rsa-oaep-encryption-decryption"
+  },
+  {
+   "order": 87,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE RSA-OAEP-256 Encryption / Decryption",
+   "slug": "jwe-rsa-oaep-256-encryption-decryption"
+  },
+  {
+   "order": 88,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE AES Key Wrap Encryption / Decryption",
+   "slug": "jwe-aes-key-wrap-encryption-decryption"
+  },
+  {
+   "order": 89,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE AES-GCM Encryption / Decryption",
+   "slug": "jwe-aes-gcm-encryption-decryption"
+  },
+  {
+   "order": 90,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE AES-GCM Key Wrap Encryption / Decryption",
+   "slug": "jwe-aes-gcm-key-wrap-encryption-decryption"
+  },
+  {
+   "order": 91,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE ECDH-ES Encryption / Decryption",
+   "slug": "jwe-ecdh-es-encryption-decryption"
+  },
+  {
+   "order": 92,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE PBES2 Encryption / Decryption",
+   "slug": "jwe-pbes2-encryption-decryption"
+  },
+  {
+   "order": 93,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Direct Encryption / Decryption",
+   "slug": "jwe-direct-encryption-decryption"
+  },
+  {
+   "order": 94,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Nested JWT Generator",
+   "slug": "jwe-nested-jwt-generator"
+  },
+  {
+   "order": 95,
+   "group": "JWE - JSON Web Encryption",
+   "groupSlug": "jwe-json-web-encryption",
+   "name": "JWE Nested JWT Decoder",
+   "slug": "jwe-nested-jwt-decoder"
+  },
+  {
+   "order": 96,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Generator",
+   "slug": "jwk-generator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 97,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Viewer",
+   "slug": "jwk-viewer",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 98,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Editor",
+   "slug": "jwk-editor"
+  },
+  {
+   "order": 99,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Validator",
+   "slug": "jwk-validator"
+  },
+  {
+   "order": 100,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWKS Generator",
+   "slug": "jwks-generator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 101,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWKS Viewer",
+   "slug": "jwks-viewer"
+  },
+  {
+   "order": 102,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWKS Validator",
+   "slug": "jwks-validator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 103,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWKS Key Finder",
+   "slug": "jwks-key-finder"
+  },
+  {
+   "order": 104,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWKS Key Rotation Simulator",
+   "slug": "jwks-key-rotation-simulator"
+  },
+  {
+   "order": 105,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Thumbprint Generator",
+   "slug": "jwk-thumbprint-generator"
+  },
+  {
+   "order": 106,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Key ID Generator",
+   "slug": "jwk-key-id-generator"
+  },
+  {
+   "order": 107,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK to PEM Converter",
+   "slug": "jwk-to-pem-converter",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 108,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "PEM to JWK Converter",
+   "slug": "pem-to-jwk-converter",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 109,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK to DER Converter",
+   "slug": "jwk-to-der-converter"
+  },
+  {
+   "order": 110,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "DER to JWK Converter",
+   "slug": "der-to-jwk-converter"
+  },
+  {
+   "order": 111,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK to X.509 Converter",
+   "slug": "jwk-to-x509-converter"
+  },
+  {
+   "order": 112,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "X.509 to JWK Converter",
+   "slug": "x509-to-jwk-converter"
+  },
+  {
+   "order": 113,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Public Key Extractor",
+   "slug": "jwk-public-key-extractor"
+  },
+  {
+   "order": 114,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "JWK Key Comparison",
+   "slug": "jwk-key-comparison"
+  },
+  {
+   "order": 115,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "RSA JWK Generator",
+   "slug": "rsa-jwk-generator"
+  },
+  {
+   "order": 116,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "EC JWK Generator",
+   "slug": "ec-jwk-generator"
+  },
+  {
+   "order": 117,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "OKP JWK Generator",
+   "slug": "okp-jwk-generator"
+  },
+  {
+   "order": 118,
+   "group": "JWK & JWKS Management",
+   "groupSlug": "jwk-and-jwks-management",
+   "name": "Symmetric JWK Generator",
+   "slug": "symmetric-jwk-generator"
+  },
+  {
+   "order": 119,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Secret Generator",
+   "slug": "jwt-secret-generator",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 120,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "HMAC Secret Generator",
+   "slug": "hmac-secret-generator",
+   "reuse": "crypto-tools",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 121,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "RSA Key Pair Generator",
+   "slug": "rsa-key-pair-generator",
+   "reuse": "crypto-tools",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 122,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "ECC Key Pair Generator",
+   "slug": "ecc-key-pair-generator",
+   "reuse": "crypto-tools",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 123,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "Ed25519 Key Pair Generator",
+   "slug": "ed25519-key-pair-generator",
+   "reuse": "crypto-tools",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 124,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "Ed448 Key Pair Generator",
+   "slug": "ed448-key-pair-generator",
+   "reuse": "crypto-tools",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 125,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Signing Key Generator",
+   "slug": "jwt-signing-key-generator"
+  },
+  {
+   "order": 126,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Verification Key Generator",
+   "slug": "jwt-verification-key-generator"
+  },
+  {
+   "order": 127,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Key Fingerprint Generator",
+   "slug": "jwt-key-fingerprint-generator"
+  },
+  {
+   "order": 128,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Public Key Extractor",
+   "slug": "jwt-public-key-extractor"
+  },
+  {
+   "order": 129,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Key Strength Analyzer",
+   "slug": "jwt-key-strength-analyzer"
+  },
+  {
+   "order": 130,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Secret Strength Analyzer",
+   "slug": "jwt-secret-strength-analyzer"
+  },
+  {
+   "order": 131,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Signing Key Compatibility Checker",
+   "slug": "jwt-signing-key-compatibility-checker"
+  },
+  {
+   "order": 132,
+   "group": "Keys & Secrets",
+   "groupSlug": "keys-and-secrets",
+   "name": "JWT Public and Private Key Matcher",
+   "slug": "jwt-public-and-private-key-matcher"
+  },
+  {
+   "order": 133,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Access Token Inspector",
+   "slug": "oauth-access-token-inspector"
+  },
+  {
+   "order": 134,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Refresh Token Inspector",
+   "slug": "oauth-refresh-token-inspector"
+  },
+  {
+   "order": 135,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Token Response Viewer",
+   "slug": "oauth-token-response-viewer"
+  },
+  {
+   "order": 136,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Scope Inspector",
+   "slug": "oauth-scope-inspector"
+  },
+  {
+   "order": 137,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Authorization URL Generator",
+   "slug": "oauth-authorization-url-generator"
+  },
+  {
+   "order": 138,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Authorization Request Builder",
+   "slug": "oauth-authorization-request-builder"
+  },
+  {
+   "order": 139,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Token Request Builder",
+   "slug": "oauth-token-request-builder"
+  },
+  {
+   "order": 140,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth State Generator",
+   "slug": "oauth-state-generator"
+  },
+  {
+   "order": 141,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Nonce Generator",
+   "slug": "oauth-nonce-generator"
+  },
+  {
+   "order": 142,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth PKCE Code Verifier Generator",
+   "slug": "oauth-pkce-code-verifier-generator"
+  },
+  {
+   "order": 143,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth PKCE Code Challenge Generator",
+   "slug": "oauth-pkce-code-challenge-generator"
+  },
+  {
+   "order": 144,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth PKCE Validator",
+   "slug": "oauth-pkce-validator"
+  },
+  {
+   "order": 145,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Token Introspection Request Generator",
+   "slug": "oauth-token-introspection-request-generator"
+  },
+  {
+   "order": 146,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Token Revocation Request Generator",
+   "slug": "oauth-token-revocation-request-generator"
+  },
+  {
+   "order": 147,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Client Credentials Request Generator",
+   "slug": "oauth-client-credentials-request-generator"
+  },
+  {
+   "order": 148,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Authorization Code Flow Simulator",
+   "slug": "oauth-authorization-code-flow-simulator"
+  },
+  {
+   "order": 149,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Client Credentials Flow Simulator",
+   "slug": "oauth-client-credentials-flow-simulator"
+  },
+  {
+   "order": 150,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Refresh Token Flow Simulator",
+   "slug": "oauth-refresh-token-flow-simulator"
+  },
+  {
+   "order": 151,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OAuth Device Authorization Flow Simulator",
+   "slug": "oauth-device-authorization-flow-simulator"
+  },
+  {
+   "order": 152,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect ID Token Decoder",
+   "slug": "openid-connect-id-token-decoder"
+  },
+  {
+   "order": 153,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect ID Token Validator",
+   "slug": "openid-connect-id-token-validator"
+  },
+  {
+   "order": 154,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect Discovery Document Viewer",
+   "slug": "openid-connect-discovery-document-viewer"
+  },
+  {
+   "order": 155,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect Discovery Document Validator",
+   "slug": "openid-connect-discovery-document-validator"
+  },
+  {
+   "order": 156,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect UserInfo Response Viewer",
+   "slug": "openid-connect-userinfo-response-viewer"
+  },
+  {
+   "order": 157,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect Claims Inspector",
+   "slug": "openid-connect-claims-inspector"
+  },
+  {
+   "order": 158,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect Logout URL Generator",
+   "slug": "openid-connect-logout-url-generator"
+  },
+  {
+   "order": 159,
+   "group": "OAuth 2.0 & OpenID Connect",
+   "groupSlug": "oauth2-and-openid-connect",
+   "name": "OpenID Connect Authentication Flow Simulator",
+   "slug": "openid-connect-authentication-flow-simulator"
+  },
+  {
+   "order": 160,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Security Analyzer",
+   "slug": "jwt-security-analyzer",
+   "alsoInManifests": [
+    "crypto"
+   ]
+  },
+  {
+   "order": 161,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Vulnerability Risk Analyzer",
+   "slug": "jwt-vulnerability-risk-analyzer"
+  },
+  {
+   "order": 162,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Weak Algorithm Detector",
+   "slug": "jwt-weak-algorithm-detector"
+  },
+  {
+   "order": 163,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Unsigned Token Detector",
+   "slug": "jwt-unsigned-token-detector"
+  },
+  {
+   "order": 164,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Algorithm Confusion Risk Checker",
+   "slug": "jwt-algorithm-confusion-risk-checker"
+  },
+  {
+   "order": 165,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Missing Claims Detector",
+   "slug": "jwt-missing-claims-detector"
+  },
+  {
+   "order": 166,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Sensitive Data Detector",
+   "slug": "jwt-sensitive-data-detector"
+  },
+  {
+   "order": 167,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Sensitive Data Masking",
+   "slug": "jwt-sensitive-data-masking"
+  },
+  {
+   "order": 168,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Expiration Risk Checker",
+   "slug": "jwt-expiration-risk-checker"
+  },
+  {
+   "order": 169,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Excessive Lifetime Detector",
+   "slug": "jwt-excessive-lifetime-detector"
+  },
+  {
+   "order": 170,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Replay Risk Analyzer",
+   "slug": "jwt-replay-risk-analyzer"
+  },
+  {
+   "order": 171,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Header Security Analyzer",
+   "slug": "jwt-header-security-analyzer"
+  },
+  {
+   "order": 172,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Payload Security Analyzer",
+   "slug": "jwt-payload-security-analyzer"
+  },
+  {
+   "order": 173,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Key Configuration Analyzer",
+   "slug": "jwt-key-configuration-analyzer"
+  },
+  {
+   "order": 174,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Audience Configuration Analyzer",
+   "slug": "jwt-audience-configuration-analyzer"
+  },
+  {
+   "order": 175,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Issuer Configuration Analyzer",
+   "slug": "jwt-issuer-configuration-analyzer"
+  },
+  {
+   "order": 176,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Token Storage Security Checker",
+   "slug": "jwt-token-storage-security-checker"
+  },
+  {
+   "order": 177,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Cookie Security Checker",
+   "slug": "jwt-cookie-security-checker"
+  },
+  {
+   "order": 178,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Authorization Header Inspector",
+   "slug": "jwt-authorization-header-inspector"
+  },
+  {
+   "order": 179,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Security Configuration Generator",
+   "slug": "jwt-security-configuration-generator"
+  },
+  {
+   "order": 180,
+   "group": "JWT Security & Analysis",
+   "groupSlug": "jwt-security-and-analysis",
+   "name": "JWT Security Best Practices Checker",
+   "slug": "jwt-security-best-practices-checker"
+  },
+  {
+   "order": 181,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Spring Boot JWT Configuration Generator",
+   "slug": "spring-boot-jwt-configuration-generator"
+  },
+  {
+   "order": 182,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Spring Security JWT Configuration Generator",
+   "slug": "spring-security-jwt-configuration-generator"
+  },
+  {
+   "order": 183,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Spring Security OAuth2 Resource Server Generator",
+   "slug": "spring-security-oauth2-resource-server-generator"
+  },
+  {
+   "order": 184,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Spring Security OAuth2 Client Generator",
+   "slug": "spring-security-oauth2-client-generator"
+  },
+  {
+   "order": 185,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Java JWT Code Generator",
+   "slug": "java-jwt-code-generator"
+  },
+  {
+   "order": 186,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "JavaScript JWT Code Generator",
+   "slug": "javascript-jwt-code-generator"
+  },
+  {
+   "order": 187,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "TypeScript JWT Code Generator",
+   "slug": "typescript-jwt-code-generator"
+  },
+  {
+   "order": 188,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Node.js JWT Configuration Generator",
+   "slug": "nodejs-jwt-configuration-generator"
+  },
+  {
+   "order": 189,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Next.js JWT Configuration Generator",
+   "slug": "nextjs-jwt-configuration-generator"
+  },
+  {
+   "order": 190,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Python JWT Code Generator",
+   "slug": "python-jwt-code-generator"
+  },
+  {
+   "order": 191,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Django JWT Configuration Generator",
+   "slug": "django-jwt-configuration-generator"
+  },
+  {
+   "order": 192,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "FastAPI JWT Configuration Generator",
+   "slug": "fastapi-jwt-configuration-generator"
+  },
+  {
+   "order": 193,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "ASP.NET Core JWT Configuration Generator",
+   "slug": "asp-net-core-jwt-configuration-generator"
+  },
+  {
+   "order": 194,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "C# JWT Code Generator",
+   "slug": "csharp-jwt-code-generator"
+  },
+  {
+   "order": 195,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "PHP JWT Code Generator",
+   "slug": "php-jwt-code-generator"
+  },
+  {
+   "order": 196,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Laravel JWT Configuration Generator",
+   "slug": "laravel-jwt-configuration-generator"
+  },
+  {
+   "order": 197,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Go JWT Code Generator",
+   "slug": "go-jwt-code-generator"
+  },
+  {
+   "order": 198,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Kotlin JWT Code Generator",
+   "slug": "kotlin-jwt-code-generator"
+  },
+  {
+   "order": 199,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Ruby JWT Code Generator",
+   "slug": "ruby-jwt-code-generator"
+  },
+  {
+   "order": 200,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Rust JWT Code Generator",
+   "slug": "rust-jwt-code-generator"
+  },
+  {
+   "order": 201,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Keycloak JWT Configuration Generator",
+   "slug": "keycloak-jwt-configuration-generator"
+  },
+  {
+   "order": 202,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "Nginx JWT Authentication Configuration Generator",
+   "slug": "nginx-jwt-authentication-configuration-generator"
+  },
+  {
+   "order": 203,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "API Gateway JWT Configuration Generator",
+   "slug": "api-gateway-jwt-configuration-generator"
+  },
+  {
+   "order": 204,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "JWT Authorization Header Generator",
+   "slug": "jwt-authorization-header-generator"
+  },
+  {
+   "order": 205,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "JWT cURL Request Generator",
+   "slug": "jwt-curl-request-generator"
+  },
+  {
+   "order": 206,
+   "group": "Integration & Configuration",
+   "groupSlug": "integration-and-configuration",
+   "name": "JWT Postman Request Generator",
+   "slug": "jwt-postman-request-generator"
+  },
+  {
+   "order": 207,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Playground",
+   "slug": "jwt-playground"
+  },
+  {
+   "order": 208,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Signing Playground",
+   "slug": "jwt-signing-playground"
+  },
+  {
+   "order": 209,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Verification Playground",
+   "slug": "jwt-verification-playground"
+  },
+  {
+   "order": 210,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Claims Playground",
+   "slug": "jwt-claims-playground"
+  },
+  {
+   "order": 211,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Authentication Flow Simulator",
+   "slug": "jwt-authentication-flow-simulator"
+  },
+  {
+   "order": 212,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Access and Refresh Token Simulator",
+   "slug": "jwt-access-and-refresh-token-simulator"
+  },
+  {
+   "order": 213,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Sample Token Generator",
+   "slug": "jwt-sample-token-generator"
+  },
+  {
+   "order": 214,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Test Case Generator",
+   "slug": "jwt-test-case-generator"
+  },
+  {
+   "order": 215,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Mock Token Generator",
+   "slug": "jwt-mock-token-generator"
+  },
+  {
+   "order": 216,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Expired Token Generator",
+   "slug": "jwt-expired-token-generator"
+  },
+  {
+   "order": 217,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Invalid Token Generator",
+   "slug": "jwt-invalid-token-generator"
+  },
+  {
+   "order": 218,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Token Comparison Tester",
+   "slug": "jwt-token-comparison-tester"
+  },
+  {
+   "order": 219,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Signature Compatibility Tester",
+   "slug": "jwt-signature-compatibility-tester"
+  },
+  {
+   "order": 220,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Encoding Round-Trip Tester",
+   "slug": "jwt-encoding-round-trip-tester"
+  },
+  {
+   "order": 221,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Algorithm Performance Benchmark",
+   "slug": "jwt-algorithm-performance-benchmark"
+  },
+  {
+   "order": 222,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Authentication Error Analyzer",
+   "slug": "jwt-authentication-error-analyzer"
+  },
+  {
+   "order": 223,
+   "group": "Testing & Diagnostics",
+   "groupSlug": "testing-and-diagnostics",
+   "name": "JWT Error Troubleshooter",
+   "slug": "jwt-error-troubleshooter"
+  },
+  {
+   "order": 224,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Reference",
+   "slug": "jwt-reference"
+  },
+  {
+   "order": 225,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Structure Reference",
+   "slug": "jwt-structure-reference"
+  },
+  {
+   "order": 226,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Header Reference",
+   "slug": "jwt-header-reference"
+  },
+  {
+   "order": 227,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Payload Reference",
+   "slug": "jwt-payload-reference"
+  },
+  {
+   "order": 228,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Signature Reference",
+   "slug": "jwt-signature-reference"
+  },
+  {
+   "order": 229,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Registered Claims Reference",
+   "slug": "jwt-registered-claims-reference"
+  },
+  {
+   "order": 230,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Custom Claims Reference",
+   "slug": "jwt-custom-claims-reference"
+  },
+  {
+   "order": 231,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Signing Algorithms Reference",
+   "slug": "jwt-signing-algorithms-reference"
+  },
+  {
+   "order": 232,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Expiration and Lifetime Reference",
+   "slug": "jwt-expiration-and-lifetime-reference"
+  },
+  {
+   "order": 233,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Access Token Reference",
+   "slug": "jwt-access-token-reference"
+  },
+  {
+   "order": 234,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Refresh Token Reference",
+   "slug": "jwt-refresh-token-reference"
+  },
+  {
+   "order": 235,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT ID Token Reference",
+   "slug": "jwt-id-token-reference"
+  },
+  {
+   "order": 236,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWS Reference",
+   "slug": "jws-reference"
+  },
+  {
+   "order": 237,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWE Reference",
+   "slug": "jwe-reference"
+  },
+  {
+   "order": 238,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWK Reference",
+   "slug": "jwk-reference"
+  },
+  {
+   "order": 239,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWKS Reference",
+   "slug": "jwks-reference"
+  },
+  {
+   "order": 240,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OAuth 2.0 Reference",
+   "slug": "oauth2-reference"
+  },
+  {
+   "order": 241,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OpenID Connect Reference",
+   "slug": "openid-connect-reference"
+  },
+  {
+   "order": 242,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OAuth PKCE Reference",
+   "slug": "oauth-pkce-reference"
+  },
+  {
+   "order": 243,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "OAuth Grant Types Reference",
+   "slug": "oauth-grant-types-reference"
+  },
+  {
+   "order": 244,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "Bearer Token Reference",
+   "slug": "bearer-token-reference"
+  },
+  {
+   "order": 245,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Authentication Reference",
+   "slug": "jwt-authentication-reference"
+  },
+  {
+   "order": 246,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Authorization Reference",
+   "slug": "jwt-authorization-reference"
+  },
+  {
+   "order": 247,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Token Rotation Reference",
+   "slug": "jwt-token-rotation-reference"
+  },
+  {
+   "order": 248,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Token Revocation Reference",
+   "slug": "jwt-token-revocation-reference"
+  },
+  {
+   "order": 249,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT vs Session Authentication",
+   "slug": "jwt-vs-session-authentication"
+  },
+  {
+   "order": 250,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT vs Opaque Tokens",
+   "slug": "jwt-vs-opaque-tokens"
+  },
+  {
+   "order": 251,
+   "group": "Learning & References",
+   "groupSlug": "learning-and-references",
+   "name": "JWT Security Best Practices",
+   "slug": "jwt-security-best-practices"
+  }
+ ]
+}

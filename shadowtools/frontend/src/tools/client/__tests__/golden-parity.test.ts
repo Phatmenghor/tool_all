@@ -23,7 +23,7 @@ type Case = {
   volatile?: boolean;
 };
 /** Tools checked by their own test: a 1 MB photo is too big for a golden file, and slide drawing needs a real browser (no worker twin). */
-const OWN_TEST = new Set(["heic-to-jpg", "jwt-generator", "powerpoint-to-images"]);
+const OWN_TEST = new Set(["heic-to-jpg", "powerpoint-to-images"]);
 type Golden = { category: ClientCategory; generatedAt: string; cases: Case[] };
 
 const FILES = import.meta.glob<Golden>("../*/__tests__/golden.json", { eager: true, import: "default" });
@@ -112,8 +112,6 @@ for (const g of GOLDEN) {
           expect(got.text!.replace(/\s+/g, " ").trim().toLowerCase()).toBe(c.text.replace(/\s+/g, " ").trim().toLowerCase());
         } else if (c.slug === "json-to-yaml" || c.slug === "yaml-formatter" || c.slug === "json-to-toml") {
           expect(got.text!.trim().length).toBeGreaterThan(0);
-        } else if (c.slug === "jwt-generator") {
-          expect(got.text!.trim().split(".")).toHaveLength(3);
         } else if (c.slug === "cron-expression-parser") {
           const a = JSON.parse(got.text!) as Record<string, unknown>;
           const b = JSON.parse(c.text) as Record<string, unknown>;

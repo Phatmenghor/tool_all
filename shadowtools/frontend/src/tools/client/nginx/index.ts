@@ -14,7 +14,9 @@ export { TOOLS } from "./tools/common";
 export type { ToolDef } from "./tools/common";
 
 export const NGINX_ENGINES: Record<string, ReportEngine> = {
-  ...Object.fromEntries(TOOLS.map((def: ToolDef) => [def.slug, (input: { options: Record<string, unknown> }) => def.run(makeCtx(def, input.options))])),
+  ...Object.fromEntries(
+    TOOLS.map((def: ToolDef) => [def.slug, (input: { options: Record<string, unknown> }) => def.run(makeCtx(def, input.options))]),
+  ),
   ...SCAN_ENGINES,
 };
 

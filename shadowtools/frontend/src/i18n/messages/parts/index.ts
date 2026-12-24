@@ -9,8 +9,58 @@ import nginxScanEn from "./nginx-scan.en.json";
 import nginxScanKh from "./nginx-scan.kh.json";
 import xmlToolsEn from "./xml-tools.en.json";
 import xmlToolsKh from "./xml-tools.kh.json";
+import yamlToolsEn from "./yaml-tools.en.json";
+import yamlToolsKh from "./yaml-tools.kh.json";
+import yamlCoreEn from "./yaml-core.en.json";
+import yamlCoreKh from "./yaml-core.kh.json";
+import yamlConversionEn from "./yaml-conversion.en.json";
+import yamlConversionKh from "./yaml-conversion.kh.json";
+import yamlPlatformEn from "./yaml-platform.en.json";
+import yamlPlatformKh from "./yaml-platform.kh.json";
+import jwtToolsEn from "./jwt-tools.en.json";
+import jwtToolsKh from "./jwt-tools.kh.json";
+import sqlToolsEn from "./sql-tools.en.json";
+import sqlToolsKh from "./sql-tools.kh.json";
+import colorToolsEn from "./color-tools.en.json";
+import colorToolsKh from "./color-tools.kh.json";
+import apiToolsEn from "./api-tools.en.json";
+import apiToolsKh from "./api-tools.kh.json";
+import uuidToolsEn from "./uuid-tools.en.json";
+import uuidToolsKh from "./uuid-tools.kh.json";
 import docsEn from "./docs.en.json";
 import docsKh from "./docs.kh.json";
 
-export const partsEn: Record<string, unknown>[] = [categoriesEn, docsEn, adminCategoriesEn, nginxToolsEn, nginxScanEn, xmlToolsEn];
-export const partsKh: Record<string, unknown>[] = [categoriesKh, docsKh, adminCategoriesKh, nginxToolsKh, nginxScanKh, xmlToolsKh];
+export const partsEn: Record<string, unknown>[] = [
+  categoriesEn,
+  docsEn,
+  adminCategoriesEn,
+  nginxToolsEn,
+  nginxScanEn,
+  xmlToolsEn,
+  yamlToolsEn,
+  yamlCoreEn,
+  yamlConversionEn,
+  yamlPlatformEn,
+  sqlToolsEn,
+  jwtToolsEn,
+  colorToolsEn,
+  apiToolsEn,
+  uuidToolsEn,
+];
+export const partsKh: Record<string, unknown>[] = [
+  categoriesKh,
+  docsKh,
+  adminCategoriesKh,
+  nginxToolsKh,
+  nginxScanKh,
+  xmlToolsKh,
+  yamlToolsKh,
+  yamlCoreKh,
+  yamlConversionKh,
+  yamlPlatformKh,
+  sqlToolsKh,
+  jwtToolsKh,
+  colorToolsKh,
+  apiToolsKh,
+  uuidToolsKh,
+];

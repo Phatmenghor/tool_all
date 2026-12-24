@@ -12,6 +12,7 @@ export type XmlOption = {
 };
 
 export interface XmlTool {
+  files?: { label: string; accept: string[]; min: number; max: number };
   options: readonly XmlOption[];
   run: ReportEngine;
 }

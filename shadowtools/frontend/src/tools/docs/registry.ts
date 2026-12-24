@@ -2,9 +2,24 @@
 import type { ToolDoc } from "./types";
 import { NGINX_DOCS } from "./nginx";
 import { XML_DOCS } from "./xml";
+import { YAML_DOCS } from "./yaml";
+import { SQL_DOCS } from "./sql";
+import { ENCODING_DOCS } from "./encoding";
+import { API_DOCS } from "./api";
+import { JWT_DOCS } from "./jwt";
+import { UUID_DOCS } from "./uuid";
 
 /** Hand-written documentation modules (append only; e.g. `...NGINX_DOCS` from "./nginx"). */
-export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [NGINX_DOCS, XML_DOCS];
+export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
+  NGINX_DOCS,
+  XML_DOCS,
+  YAML_DOCS,
+  SQL_DOCS,
+  ENCODING_DOCS,
+  API_DOCS,
+  JWT_DOCS,
+  UUID_DOCS,
+];
 
 let index: Map<string, ToolDoc> | null = null;
 

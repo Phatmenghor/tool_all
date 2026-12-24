@@ -1,0 +1,51 @@
+{
+  "sqlTools": {
+    "views": {
+      "table": "Result table",
+      "erDiagram": "ER diagram",
+      "mermaid": "Mermaid ER",
+      "diff": "SQL diff",
+      "downloadSvg": "Download SVG"
+    },
+    "notices": {
+      "mysqlSubset": "MySQL compatibility mode: validates syntax with the real MySQL grammar and executes the compatible SQL subset in an isolated in-memory SQLite (sql.js) engine. Unsupported MySQL-only features (SHOW, DESCRIBE, ENGINE=, AUTO_INCREMENT, ENUM, ON DUPLICATE KEY UPDATE) are rejected rather than faked.",
+      "destructive": "Destructive SQL generator: statements are never executed automatically. Always verify with a backup, transaction wrapper, and SELECT preview before running.",
+      "staticScope": "Static / heuristic analysis: inspects pasted SQL text or schemas without connecting to a live database. Confirm runtime costs with EXPLAIN ANALYZE on your engine."
+    },
+    "errors": {
+      "unsupportedDialect": "Unsupported SQL dialect: {{dialect}}.",
+      "emptyIdentifier": "Identifier cannot be empty.",
+      "inputTooLarge": "SQL input exceeds the {{limit}}-character safety limit.",
+      "tokenLimit": "SQL input exceeds the {{limit}}-token safety limit.",
+      "statementLimit": "SQL script exceeds the {{limit}}-statement safety limit.",
+      "unterminatedComment": "Unterminated block comment starting at line {{line}}, column {{column}}.",
+      "unterminatedString": "Unterminated string literal starting at line {{line}}, column {{column}}.",
+      "unterminatedIdentifier": "Unterminated quoted identifier starting at line {{line}}, column {{column}}.",
+      "nestingLimit": "SQL parentheses exceed maximum nesting depth of {{limit}}.",
+      "unmatchedParen": "Unmatched closing parenthesis at line {{line}}, column {{column}}.",
+      "unclosedParen": "Unclosed parenthesis before line {{line}}, column {{column}}.",
+      "unclosedCase": "Unclosed CASE expression (missing END) before line {{line}}, column {{column}}.",
+      "emptySql": "Enter at least one SQL statement.",
+      "astUnavailable": "AST parser is not bundled for dialect {{dialect}}.",
+      "syntaxErrorAt": "SQL syntax error at line {{line}}, column {{column}}: {{message}}",
+      "sandboxBlocked": "Blocked in browser playground sandbox: {{construct}} is disabled for security.",
+      "invalidJsonRows": "Enter a valid JSON object or non-empty JSON array of row objects.",
+      "noUpdateColumns": "Provide at least one non-key column to update.",
+      "noConvertibleSql": "Enter CREATE TABLE DDL or INSERT INTO ... VALUES statements to convert.",
+      "missingExcelFile": "Upload an .xlsx workbook file.",
+      "excelTooLarge": "Workbook exceeds the 2 MB browser limit.",
+      "emptyWorksheet": "The first worksheet has no rows.",
+      "excelFormulaRejected": "Spreadsheet formulas are rejected for safety; export values only.",
+      "noDdlTables": "No CREATE TABLE statements were found in the SQL input.",
+      "invalidDbml": "No valid DBML Table blocks were found.",
+      "invalidPrisma": "No valid Prisma model blocks were found.",
+      "invalidColumnMapping": "Provide at least one column mapping line in the form source_col -> target_col.",
+      "invalidExplainPlan": "Could not parse pasted {{engine}} execution plan output.",
+      "unrecognizedPlan": "Unrecognized execution plan format. Paste real PostgreSQL, MySQL, Oracle DBMS_XPLAN, or SQL Server Showplan output.",
+      "invalidPrivilege": "Specify at least one valid SQL privilege (SELECT, INSERT, UPDATE, DELETE, REFERENCES, EXECUTE, USAGE, ALL).",
+      "unsupportedMysqlSubset": "Unsupported in MySQL compatibility subset: {{construct}}. Run against a real MySQL 8.4 server to execute this construct.",
+      "emptyResultSet": "Paste a JSON array, CSV, TSV, or pipe-delimited SQL result grid.",
+      "invalidResultSet": "Could not parse the pasted SQL result set."
+    }
+  }
+}

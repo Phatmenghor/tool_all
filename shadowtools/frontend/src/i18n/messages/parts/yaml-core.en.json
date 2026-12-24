@@ -1,0 +1,29 @@
+{
+  "yamlTools": {
+    "core": {
+      "duplicateKey": "This mapping key is already present.",
+      "schemaData": "Use JSON-compatible YAML values for this operation.",
+      "schemaSample": "No sample matching all schema constraints could be generated from the defaults and examples. Add a valid example or simplify the constraints.",
+      "variable": "No template value was provided for {{name}}.",
+      "variableScalar": "Use a scalar value to interpolate {{name}} inside a string.",
+      "environment": "Provide a base mapping and optional dev, stage and prod mappings.",
+      "appConfig": "Provide a non-empty name, an optional port from 1 to 65535 and an optional settings mapping.",
+      "documentList": "Provide a sequence of 1 to 64 documents."
+    },
+    "workspace": {
+      "notes": "Conversion notes",
+      "tree": "YAML tree",
+      "table": "Records",
+      "matches": "Matches",
+      "documents": "Individual documents",
+      "document": "Document {{number}}",
+      "recovery": "Original YAML for recovery",
+      "downloadSample": "Download sample .xlsx"
+    },
+    "profile": {
+      "title": "Supported profile",
+      "supports": "Supported in this browser tool",
+      "excludes": "Outside this profile"
+    }
+  }
+}

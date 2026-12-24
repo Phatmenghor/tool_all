@@ -1,6 +1,7 @@
 /* Checks XML fixtures, round trips and hostile input using the real engines. */
 import { describe, expect, it } from "vitest";
 import { xmlSamples } from "@/tools/docs/xml/samples";
+import { keys, sampleInput } from "./sample-input";
 import { XML_ENGINES } from "..";
 import { CLIENT_CATEGORY_SLUGS } from "../../slugs";
 import { FileOut, TextOut } from "../../shared/report";
@@ -15,7 +16,8 @@ describe("XML engine examples", () => {
 
   it.each(Object.entries(XML_ENGINES))("%s produces the documented result", async (slug, run) => {
     const fixture = xmlSamples[slug];
-    const result = await run({ text: "", options: { source: fixture.source, ...fixture.options } });
+    const input = await sampleInput(slug, fixture);
+    const result = await run({ ...input, text: slug === "xml-digital-signature-validator" ? input.text : "" });
     const actual = result instanceof TextOut ? result.text : result instanceof FileOut ? result.filename : JSON.stringify(result, null, 2);
     expect(actual).toContain(fixture.expected);
     if (fixture.xmlOutput) expect(parseXml(actual).documentElement).toBeTruthy();
@@ -90,5 +92,27 @@ describe("XML boundaries", () => {
         options: { encryptionKey: "02".repeat(32) },
       }),
     ).rejects.toThrow();
+  });
+  it.each(["rsa", "ecdsa"] as const)("validates a %s signature and detects modified signed content", async (algorithm) => {
+    const options = await keys(algorithm);
+    const signed = (await XML_ENGINES["xml-digital-signature-generator"]({
+      text: '<p:order xmlns:p="urn:orders" xmlns="urn:items"><item>Tea</item></p:order>',
+      options,
+    })) as TextOut;
+    const check = (text: string) => XML_ENGINES["xml-digital-signature-validator"]({ text, options });
+    await expect(check(signed.text)).resolves.toMatchObject({ valid: true });
+    await expect(check(signed.text.replace(">Tea<", ">Coffee<"))).resolves.toMatchObject({ valid: false, digestValid: false });
+    await expect(check(signed.text.replace('URI=""', 'URI="https://example.org/"'))).rejects.toThrow();
+  });
+
+  it("rejects XSLT resource loading and accepts a well-formed but schema-invalid document as invalid", async () => {
+    expect(() =>
+      XML_ENGINES["xslt-validator"]({
+        text: '<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"><xsl:include href="example.xsl"/></xsl:stylesheet>',
+        options: {},
+      }),
+    ).toThrow();
+    const fixture = xmlSamples["xml-schema-xsd-validator"];
+    expect(await XML_ENGINES["xml-schema-xsd-validator"]({ text: "<wrong/>", options: fixture.options! })).toMatchObject({ valid: false });
   });
 });

@@ -9,8 +9,15 @@ import { rpcTools } from "./tools/rpc";
 import { processTools } from "./tools/process";
 import { generationTools, integrationTools } from "./tools/protocol";
 import { queryTools } from "./tools/query";
+import { signatureTools } from "./tools/signature";
+import { xqueryTools } from "./tools/xquery";
+import { xsltTools } from "./tools/xslt";
+import { xsdValidatorTools } from "./tools/xsd-validator";
+import { dtdTools } from "./tools/dtd";
 import { schemaTools } from "./tools/schema";
 import { securityTools } from "./tools/security";
+import { wsdlTools } from "./tools/wsdl";
+import { referenceTools } from "./reference";
 import type { XmlTool } from "./tools/spec";
 
 export const XML_TOOLS: Record<string, XmlTool> = {
@@ -26,7 +33,14 @@ export const XML_TOOLS: Record<string, XmlTool> = {
   ...rpcTools,
   ...queryTools,
   ...securityTools,
+  ...signatureTools,
   ...schemaTools,
+  ...dtdTools,
+  ...xsdValidatorTools,
+  ...xqueryTools,
+  ...xsltTools,
+  ...wsdlTools,
+  ...referenceTools,
 };
 
 export const XML_ENGINES: Record<string, ReportEngine> = Object.fromEntries(

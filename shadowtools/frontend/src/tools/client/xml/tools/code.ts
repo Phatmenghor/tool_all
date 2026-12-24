@@ -1,7 +1,7 @@
 /* Generates starter models using the existing language renderers. */
 import { runtimeT } from "@/i18n/runtime";
 import { Opts } from "../../shared/opts";
-import { ClientToolError } from "../../shared/report";
+import { ClientToolError, TextOut } from "../../shared/report";
 import type { J } from "../../json/core";
 import { parseXml } from "../core/parse";
 import { fromText, type XmlTool } from "./spec";
@@ -34,12 +34,15 @@ const render = (language: string): XmlTool =>
       const rootName = opts.str("rootName", "XmlModel", false, null, 64)!;
       if (!/^[A-Z][A-Za-z0-9]*$/.test(rootName)) throw new ClientToolError("INVALID_OPTION", runtimeT("xmlTools.errors.name"));
       const { CODE_TOOLS } = await import("../../json/codegen");
-      return CODE_TOOLS[`json-to-${language}`](
+      const result = CODE_TOOLS[`json-to-${language}`](
         new Opts({
           input: JSON.stringify(typeof sample === "string" ? { value: sample } : sample),
           rootName,
+          ...(language === "java" ? { jackson: false, singleFile: true } : {}),
+          ...(language === "kotlin" ? { library: "none" } : {}),
         }),
       );
+      return language === "java" ? new TextOut(result.text, `${rootName}.java`, result.mime, result.meta) : result;
     },
     [{ name: "rootName", type: "text", default: "XmlModel" }],
   );

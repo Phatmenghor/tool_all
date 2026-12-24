@@ -1,0 +1,426 @@
+{
+  "xml-formatter": [
+    "<order>\n  <item sku=\"A01\">Tea</item>\n  <item sku=\"B02\">Rice</item>\n</order>",
+    "<root>\n    <item/>\n</root>"
+  ],
+  "xml-beautifier": [
+    "<root>\n  <item/>\n</root>",
+    "<root xml:space=\"preserve\">  <item/>  </root>"
+  ],
+  "xml-minifier": [
+    "<root><item/></root>",
+    "<root> a <item/> b </root>"
+  ],
+  "xml-editor": [
+    "<order>\n  <item sku=\"A01\">Tea</item>\n  <item sku=\"B02\">Rice</item>\n</order>",
+    "<invoice>\n    <status>paid</status>\n</invoice>"
+  ],
+  "xml-viewer": [
+    "<order><item sku=\"A01\">Tea</item><item sku=\"B02\">Rice</item></order>",
+    "<?view zoom=\"100\"?><note>Ready</note>"
+  ],
+  "xml-tree-viewer": [
+    "{\n  \"name\": \"order\",\n  \"namespace\": null,\n  \"attributes\": {},\n  \"children\": [\n    {\n      \"name\": \"item\",\n      \"namespace\": null,\n      \"attributes\": {\n        \"sku\": \"A01\"\n      },\n      \"children\": [\n        {\n          \"type\": \"#text\",\n          \"value\": \"Tea\"\n        }\n      ]\n    },\n    {\n      \"name\": \"item\",\n      \"namespace\": null,\n      \"attributes\": {\n        \"sku\": \"B02\"\n      },\n      \"children\": [\n        {\n          \"type\": \"#text\",\n          \"value\": \"Rice\"\n        }\n      ]\n    }\n  ]\n}",
+    "{\n  \"name\": \"o:order\",\n  \"namespace\": \"urn:orders\",\n  \"attributes\": {\n    \"xmlns:o\": \"urn:orders\"\n  },\n  \"children\": [\n    {\n      \"name\": \"o:item\",\n      \"namespace\": \"urn:orders\",\n      \"attributes\": {},\n      \"children\": []\n    }\n  ]\n}"
+  ],
+  "xml-syntax-highlighter": [
+    "<order><item sku=\"A01\">Tea</item><item sku=\"B02\">Rice</item></order>",
+    "<label text=\"tea &amp; rice\"><![CDATA[<sample>]]></label>"
+  ],
+  "xml-comment-remover": [
+    "<order><item/></order>",
+    "<?view compact?><r><![CDATA[kept]]></r>"
+  ],
+  "xml-namespace-editor": [
+    "<root xmlns:p=\"urn:orders\"><item/></root>",
+    "<order xmlns=\"urn:orders\"><item/></order>"
+  ],
+  "xml-attribute-editor": [
+    "<order><item sku=\"C03\">Tea</item><item sku=\"C03\">Rice</item></order>",
+    "<order><item sku=\"x&amp;y&quot;z\"/></order>"
+  ],
+  "xml-validator": [
+    "{\n  \"valid\": true,\n  \"root\": \"order\",\n  \"namespace\": null\n}",
+    "{\n  \"valid\": true,\n  \"root\": \"r\",\n  \"namespace\": \"urn:orders\"\n}"
+  ],
+  "xml-syntax-checker": [
+    "{\n  \"valid\": true,\n  \"root\": \"order\",\n  \"namespace\": null\n}",
+    "{\n  \"valid\": true,\n  \"root\": \"r\",\n  \"namespace\": null\n}"
+  ],
+  "xml-namespace-validator": [
+    "{\n  \"valid\": true,\n  \"namespaces\": [\n    \"urn:orders\",\n    \"http://www.w3.org/2000/xmlns/\"\n  ]\n}",
+    "{\n  \"valid\": true,\n  \"namespaces\": [\n    \"http://www.w3.org/2000/xmlns/\",\n    \"urn:one\",\n    \"urn:two\"\n  ]\n}"
+  ],
+  "xml-structure-analyzer": [
+    "{\n  \"root\": \"order\",\n  \"elements\": [\n    {\n      \"name\": \"order\",\n      \"namespace\": null,\n      \"children\": 2,\n      \"attributes\": 0\n    },\n    {\n      \"name\": \"item\",\n      \"namespace\": null,\n      \"children\": 0,\n      \"attributes\": 1\n    },\n    {\n      \"name\": \"item\",\n      \"namespace\": null,\n      \"children\": 0,\n      \"attributes\": 1\n    }\n  ]\n}",
+    "{\n  \"root\": \"batch\",\n  \"elements\": [\n    {\n      \"name\": \"batch\",\n      \"namespace\": null,\n      \"children\": 1,\n      \"attributes\": 0\n    },\n    {\n      \"name\": \"shipment\",\n      \"namespace\": null,\n      \"children\": 2,\n      \"attributes\": 2\n    },\n    {\n      \"name\": \"line\",\n      \"namespace\": null,\n      \"children\": 0,\n      \"attributes\": 0\n    },\n    {\n      \"name\": \"line\",\n      \"namespace\": null,\n      \"children\": 0,\n      \"attributes\": 0\n    }\n  ]\n}"
+  ],
+  "xml-statistics-analyzer": [
+    "{\n  \"elements\": 3,\n  \"attributes\": 2,\n  \"maxDepth\": 2,\n  \"utf8Bytes\": 68\n}",
+    "{\n  \"elements\": 4,\n  \"attributes\": 0,\n  \"maxDepth\": 4,\n  \"utf8Bytes\": 25\n}"
+  ],
+  "xml-encoding-checker": [
+    "{\n  \"declared\": \"UTF-8\",\n  \"leadingBom\": false,\n  \"utf8Bytes\": 46,\n  \"originalBytesAvailable\": false\n}",
+    "{\n  \"declared\": \"UTF-16\",\n  \"leadingBom\": true,\n  \"utf8Bytes\": 46,\n  \"originalBytesAvailable\": false\n}"
+  ],
+  "xml-duplicate-element-finder": [
+    "{\n  \"duplicates\": [\n    {\n      \"name\": \"item\",\n      \"namespace\": null,\n      \"count\": 2\n    }\n  ]\n}",
+    "{\n  \"duplicates\": [\n    {\n      \"name\": \"item\",\n      \"namespace\": \"urn:x\",\n      \"count\": 2\n    }\n  ]\n}"
+  ],
+  "xml-schema-xsd-validator": [
+    "{\n  \"valid\": true,\n  \"root\": \"order\"\n}",
+    "{\n  \"valid\": false,\n  \"root\": \"notOrder\"\n}"
+  ],
+  "xml-schema-analyzer": [
+    "{\n  \"targetNamespace\": null,\n  \"declarations\": [\n    {\n      \"kind\": \"element\",\n      \"name\": \"order\",\n      \"type\": \"xs:string\",\n      \"namespace\": null,\n      \"schemaLocation\": null\n    }\n  ]\n}",
+    "{\n  \"targetNamespace\": \"urn:demo\",\n  \"declarations\": [\n    {\n      \"kind\": \"complexType\",\n      \"name\": \"Record\",\n      \"type\": null,\n      \"namespace\": null,\n      \"schemaLocation\": null\n    }\n  ]\n}"
+  ],
+  "xml-schema-xsd-generator": [
+    "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"orders\"><xs:complexType><xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\"><xs:element name=\"order\"><xs:complexType><xs:choice minOccurs=\"0\" maxOccurs=\"unbounded\"><xs:element name=\"sku\" type=\"xs:string\"/><xs:element name=\"qty\" type=\"xs:string\"/></xs:choice></xs:complexType></xs:element></xs:choice></xs:complexType></xs:element></xs:schema>",
+    "<xs:schema xmlns:xs=\"http://www.w3.org/2001/XMLSchema\"><xs:element name=\"memo\"><xs:complexType><xs:simpleContent><xs:extension base=\"xs:string\"><xs:attribute name=\"type\" type=\"xs:string\"/></xs:extension></xs:simpleContent></xs:complexType></xs:element></xs:schema>"
+  ],
+  "xml-dtd-validator": [
+    "{\n  \"valid\": true,\n  \"root\": \"order\",\n  \"declarations\": 2\n}",
+    "{\n  \"valid\": true,\n  \"root\": \"order\",\n  \"declarations\": 2\n}"
+  ],
+  "xml-sample-generator-from-dtd": [
+    "<order><item>example</item></order>",
+    "<item code=\"sample\"/>"
+  ],
+  "xml-digital-signature-generator": [
+    "{\n  \"valid\": true,\n  \"digestValid\": true,\n  \"signatureValid\": true,\n  \"algorithm\": \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"\n}",
+    "{\n  \"valid\": true,\n  \"digestValid\": true,\n  \"signatureValid\": true,\n  \"algorithm\": \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"\n}"
+  ],
+  "xml-digital-signature-validator": [
+    "{\n  \"valid\": true,\n  \"digestValid\": true,\n  \"signatureValid\": true,\n  \"algorithm\": \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"\n}",
+    "{\n  \"valid\": false,\n  \"digestValid\": false,\n  \"signatureValid\": true,\n  \"algorithm\": \"http://www.w3.org/2001/04/xmldsig-more#ecdsa-sha256\"\n}"
+  ],
+  "xml-dtd-generator": [
+    "<!ELEMENT orders (#PCDATA|order)*>\n<!ELEMENT order (#PCDATA|sku|qty)*>\n<!ELEMENT sku (#PCDATA)>\n<!ELEMENT qty (#PCDATA)>\n",
+    "<!ELEMENT entry (#PCDATA|label)*>\n<!ATTLIST entry code CDATA #IMPLIED>\n<!ELEMENT label (#PCDATA)>\n"
+  ],
+  "xml-sample-generator-from-xsd": [
+    "<order>example</order>",
+    "<quantity>0</quantity>"
+  ],
+  "xml-sample-data-generator": [
+    "<records>\n  <item><sku>sku-1</sku><qty>qty-1</qty></item>\n  <item><sku>sku-2</sku><qty>qty-2</qty></item>\n  <item><sku>sku-3</sku><qty>qty-3</qty></item>\n</records>",
+    "<records>\n  <item><sku>sku-1</sku><qty>qty-1</qty><unit>unit-1</unit></item>\n  <item><sku>sku-2</sku><qty>qty-2</qty><unit>unit-2</unit></item>\n  <item><sku>sku-3</sku><qty>qty-3</qty><unit>unit-3</unit></item>\n  <item><sku>sku-4</sku><qty>qty-4</qty><unit>unit-4</unit></item>\n</records>"
+  ],
+  "html-to-xml": [
+    "<fragment><p xmlns=\"http://www.w3.org/1999/xhtml\">tea &amp; rice<br />2 boxes</p></fragment>",
+    "<markup><ul xmlns=\"http://www.w3.org/1999/xhtml\"><li>one</li><li>two</li></ul></markup>"
+  ],
+  "xml-to-sql": [
+    "INSERT INTO \"records\" (\"sku\", \"qty\") VALUES\n  (E'A01', E'2'),\n  (E'B02', E'3');\n",
+    "INSERT INTO \"book titles\" (\"name\") VALUES\n  (E'O''Reilly');\n"
+  ],
+  "xml-sanitizer": [
+    "<root><item>Tea</item></root>",
+    "<root><item>Tea</item></root>"
+  ],
+  "wsdl-generator": [
+    "<definitions xmlns=\"http://schemas.xmlsoap.org/wsdl/\" xmlns:tns=\"urn:orders\" xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:orders\" name=\"Orders\">\n  <types><xs:schema targetNamespace=\"urn:orders\"><xs:element name=\"GetOrder\" type=\"xs:string\"/><xs:element name=\"GetOrderResponse\" type=\"xs:string\"/></xs:schema></types>\n  <message name=\"GetOrderRequest\"><part name=\"parameters\" element=\"tns:GetOrder\"/></message>\n  <message name=\"GetOrderResponse\"><part name=\"parameters\" element=\"tns:GetOrderResponse\"/></message>\n  <portType name=\"OrdersPortType\"><operation name=\"GetOrder\"><input message=\"tns:GetOrderRequest\"/><output message=\"tns:GetOrderResponse\"/></operation></portType>\n  <binding name=\"OrdersBinding\" type=\"tns:OrdersPortType\"><soap:binding style=\"document\" transport=\"http://schemas.xmlsoap.org/soap/http\"/><operation name=\"GetOrder\"><soap:operation soapAction=\"urn:orders#GetOrder\"/><input><soap:body use=\"literal\"/></input><output><soap:body use=\"literal\"/></output></operation></binding>\n  <service name=\"Orders\"><port name=\"OrdersPort\" binding=\"tns:OrdersBinding\"><soap:address location=\"https://example.com/soap\"/></port></service>\n</definitions>",
+    "<definitions xmlns=\"http://schemas.xmlsoap.org/wsdl/\" xmlns:tns=\"urn:inventory\" xmlns:soap=\"http://schemas.xmlsoap.org/wsdl/soap/\" xmlns:xs=\"http://www.w3.org/2001/XMLSchema\" targetNamespace=\"urn:inventory\" name=\"Warehouse\">\n  <types><xs:schema targetNamespace=\"urn:inventory\"><xs:element name=\"LookupStock\" type=\"xs:string\"/><xs:element name=\"LookupStockResponse\" type=\"xs:string\"/></xs:schema></types>\n  <message name=\"LookupStockRequest\"><part name=\"parameters\" element=\"tns:LookupStock\"/></message>\n  <message name=\"LookupStockResponse\"><part name=\"parameters\" element=\"tns:LookupStockResponse\"/></message>\n  <portType name=\"WarehousePortType\"><operation name=\"LookupStock\"><input message=\"tns:LookupStockRequest\"/><output message=\"tns:LookupStockResponse\"/></operation></portType>\n  <binding name=\"WarehouseBinding\" type=\"tns:WarehousePortType\"><soap:binding style=\"document\" transport=\"http://schemas.xmlsoap.org/soap/http\"/><operation name=\"LookupStock\"><soap:operation soapAction=\"urn:inventory#LookupStock\"/><input><soap:body use=\"literal\"/></input><output><soap:body use=\"literal\"/></output></operation></binding>\n  <service name=\"Warehouse\"><port name=\"WarehousePort\" binding=\"tns:WarehouseBinding\"><soap:address location=\"https://example.org/warehouse\"/></port></service>\n</definitions>"
+  ],
+  "wsdl-validator": [
+    "{\n  \"valid\": true,\n  \"version\": \"2.0\",\n  \"targetNamespace\": \"urn:orders\",\n  \"components\": 1\n}",
+    "{\n  \"valid\": true,\n  \"version\": \"1.1\",\n  \"targetNamespace\": \"urn:test\",\n  \"components\": 1\n}"
+  ],
+  "wsdl-to-soap-request": [
+    "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><m:GetOrder xmlns:m=\"urn:orders\"/></s:Body></s:Envelope>",
+    "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><m:FindOrder xmlns:m=\"urn:orders\"/></s:Body></s:Envelope>"
+  ],
+  "xml-syntax-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"CDATA\",\n      \"description\": \"Treats markup-like text as character data. The sequence ]]> closes the section.\",\n      \"example\": \"<![CDATA[tea & rice]]>\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"Processing instruction\",\n      \"description\": \"Supplies target-specific information to an application. XML is a reserved target name.\",\n      \"example\": \"<?display mode=compact?>\"\n    }\n  ]\n}"
+  ],
+  "xml-namespace-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"xmlns\",\n      \"description\": \"Declares the default namespace for unprefixed element names in scope.\",\n      \"example\": \"<order xmlns=\\\"urn:orders\\\"/>\"\n    },\n    {\n      \"term\": \"xmlns:prefix\",\n      \"description\": \"Binds a prefix to a namespace identifier for the declaring element and its descendants.\",\n      \"example\": \"<o:order xmlns:o=\\\"urn:orders\\\"/>\"\n    },\n    {\n      \"term\": \"Attribute namespace\",\n      \"description\": \"An unprefixed attribute does not inherit the default element namespace.\",\n      \"example\": \"<item xmlns=\\\"urn:orders\\\" id=\\\"1\\\"/>\"\n    },\n    {\n      \"term\": \"Undeclaration\",\n      \"description\": \"An empty default namespace declaration restores unqualified element names in its scope.\",\n      \"example\": \"<a xmlns=\\\"urn:a\\\"><b xmlns=\\\"\\\"/></a>\"\n    },\n    {\n      \"term\": \"xmlns reserved prefix\",\n      \"description\": \"Namespace declarations use a reserved prefix and namespace identifier.\",\n      \"example\": \"http://www.w3.org/2000/xmlns/\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"Undeclaration\",\n      \"description\": \"An empty default namespace declaration restores unqualified element names in its scope.\",\n      \"example\": \"<a xmlns=\\\"urn:a\\\"><b xmlns=\\\"\\\"/></a>\"\n    }\n  ]\n}"
+  ],
+  "xpath-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"string concat starts-with contains substring-before substring-after substring string-length normalize-space translate\",\n      \"description\": \"XPath 1.0 string functions convert, join, search, slice and normalize text.\",\n      \"example\": \"normalize-space(string(/order/title))\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"preceding / preceding-sibling\",\n      \"description\": \"Select earlier nodes excluding ancestors, or siblings before the context node.\",\n      \"example\": \"preceding-sibling::item[1]\"\n    }\n  ]\n}"
+  ],
+  "xquery-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"FLWOR\",\n      \"description\": \"Use for and let to bind values, where to filter, order by to sort and return to construct results.\",\n      \"example\": \"for $i in /order/item where $i/@available = \\\"yes\\\" return $i\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"group by\",\n      \"description\": \"Groups tuples by the values of the grouping variables.\",\n      \"example\": \"for $i in /order/item group by $kind := $i/@kind return $kind\"\n    }\n  ]\n}"
+  ],
+  "xslt-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"xsl:template / xsl:apply-templates / xsl:call-template\",\n      \"description\": \"Match nodes against templates or call a named template. Use mode to choose template sets.\",\n      \"example\": \"<xsl:apply-templates select=\\\"order/item\\\"/>\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"XSLT 2.0 xsl:result-document\",\n      \"description\": \"Creates a secondary result document with its own serialization settings.\"\n    }\n  ]\n}"
+  ],
+  "xsd-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"length minLength maxLength pattern enumeration whiteSpace\",\n      \"description\": \"Length facets constrain size. pattern constrains lexical forms, enumeration constrains values, and whiteSpace controls normalization.\",\n      \"example\": \"<xs:enumeration value=\\\"ready\\\"/>\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"duration yearMonthDuration dayTimeDuration dateTime dateTimeStamp time date gYearMonth gYear gMonthDay gDay gMonth\",\n      \"description\": \"Temporal types represent durations, timestamps and calendar fragments. dateTimeStamp requires a timezone.\"\n    }\n  ]\n}"
+  ],
+  "dtd-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"ATTLIST\",\n      \"description\": \"Declares attribute names, types and defaulting rules such as #REQUIRED, #IMPLIED and #FIXED.\",\n      \"example\": \"<!ATTLIST item sku CDATA #REQUIRED>\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"DOCTYPE\",\n      \"description\": \"Identifies the root name and any internal subset or external identifier.\",\n      \"example\": \"<!DOCTYPE order [<!ELEMENT order EMPTY>]>\"\n    },\n    {\n      \"term\": \"ELEMENT\",\n      \"description\": \"Declares an element content model using EMPTY, ANY, named particles, or mixed content with #PCDATA.\",\n      \"example\": \"<!ELEMENT order (item+)>\"\n    }\n  ]\n}"
+  ],
+  "soap-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"Envelope\",\n      \"description\": \"The top-level element establishes the SOAP version through its namespace.\",\n      \"example\": \"http://www.w3.org/2003/05/soap-envelope\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"Envelope\",\n      \"description\": \"The top-level element establishes the SOAP version through its namespace.\",\n      \"example\": \"http://www.w3.org/2003/05/soap-envelope\"\n    },\n    {\n      \"term\": \"SOAP over HTTP\",\n      \"description\": \"SOAP 1.2 commonly uses application/soap+xml. SOAP 1.1 uses text/xml and the SOAPAction header for its HTTP binding.\"\n    }\n  ]\n}"
+  ],
+  "wsdl-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"portType / interface\",\n      \"description\": \"Groups abstract operations. WSDL 2.0 uses interface where WSDL 1.1 uses portType.\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"binding\",\n      \"description\": \"Associates abstract operations with a protocol and message format.\"\n    }\n  ]\n}"
+  ],
+  "xml-encoding-reference": [
+    "{\n  \"matches\": [\n    {\n      \"term\": \"UTF-8\",\n      \"description\": \"Unicode encoding with one to four bytes per scalar value. XML processors must accept it.\",\n      \"example\": \"EF BB BF\"\n    },\n    {\n      \"term\": \"Encoding declaration\",\n      \"description\": \"Matches the byte encoding of the external entity. Pasted text gives you characters and no evidence about the original bytes.\",\n      \"example\": \"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"term\": \"UTF-16 / UTF-16BE / UTF-16LE\",\n      \"description\": \"Uses 16-bit code units and surrogate pairs. A BOM distinguishes the byte order in UTF-16.\",\n      \"example\": \"FE FF / FF FE\"\n    }\n  ]\n}"
+  ],
+  "xml-to-json": [
+    "{\n  \"root\": {\n    \"item\": \"Tea\"\n  }\n}\n",
+    "{\n  \"entry\": {\n    \"@code\": \"0042\",\n    \"part\": [\n      \"01\",\n      \"02\"\n    ]\n  }\n}\n"
+  ],
+  "json-to-xml": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root>\n  <item>Tea</item>\n</root>\n",
+    "<inventory>\n  <part sku=\"B02\">Rice &amp; tea</part>\n</inventory>\n"
+  ],
+  "xml-to-yaml": [
+    "events:\n  - kind: open\n    name: order\n  - kind: open\n    name: item\n  - kind: attribute\n    name: sku\n    value: A01\n  - kind: text\n    value: Tea\n  - kind: close\n  - kind: open\n    name: item\n  - kind: attribute\n    name: sku\n    value: B02\n  - kind: text\n    value: Rice\n  - kind: close\n  - kind: close\n",
+    "events:\n  - kind: open\n    name: o:r\n  - kind: attribute\n    name: xmlns:o\n    value: urn:orders\n  - kind: cdata\n    value: a & b\n  - kind: close\n"
+  ],
+  "yaml-to-xml": [
+    "<order>Tea</order>",
+    "<memo><![CDATA[tea & rice]]></memo>"
+  ],
+  "xml-to-csv": [
+    "sku,qty\r\nA01,2\r\nB02,3\r\n",
+    "label,qty\r\n\"'=\"\"Tea\"\"\",02\r\n"
+  ],
+  "csv-to-xml": [
+    "<rows>\n  <row><sku>A01</sku><qty>2</qty></row>\n</rows>",
+    "<inventory>\n  <product><name>Rice, red</name><qty>004</qty></product>\n</inventory>"
+  ],
+  "xml-to-excel": [
+    "{\n  \"filename\": \"records.xlsx\",\n  \"sheet\": \"XML\",\n  \"rows\": [\n    [\n      \"sku\",\n      \"qty\"\n    ],\n    [\n      \"A01\",\n      \"2\"\n    ],\n    [\n      \"B02\",\n      \"3\"\n    ]\n  ]\n}",
+    "{\n  \"filename\": \"records.xlsx\",\n  \"sheet\": \"XML\",\n  \"rows\": [\n    [\n      \"sku\",\n      \"qty\"\n    ],\n    [\n      \"C03\",\n      \"5\"\n    ]\n  ]\n}"
+  ],
+  "excel-to-xml": [
+    "<rows>\n  <row><sku>A01</sku><qty>2</qty></row>\n</rows>",
+    "<order-records>\n  <order><sku>A01</sku><qty>2</qty></order>\n</order-records>"
+  ],
+  "xml-to-html": [
+    "<!doctype html>\n<html lang=\"en\"><meta charset=\"utf-8\"><title>XML</title><table><thead><tr><th>sku</th><th>qty</th></tr></thead><tbody><tr><td>A01</td><td>2</td></tr>\n<tr><td>B02</td><td>3</td></tr></tbody></table></html>",
+    "<!doctype html>\n<html lang=\"en\"><meta charset=\"utf-8\"><title>XML</title><table><thead><tr><th>label</th></tr></thead><tbody><tr><td>&lt;local&gt;</td></tr></tbody></table></html>"
+  ],
+  "xml-to-toml": [
+    "[[events]]\nkind = \"open\"\nname = \"order\"\n\n[[events]]\nkind = \"open\"\nname = \"item\"\n\n[[events]]\nkind = \"attribute\"\nname = \"sku\"\nvalue = \"A01\"\n\n[[events]]\nkind = \"text\"\nvalue = \"Tea\"\n\n[[events]]\nkind = \"close\"\n\n[[events]]\nkind = \"open\"\nname = \"item\"\n\n[[events]]\nkind = \"attribute\"\nname = \"sku\"\nvalue = \"B02\"\n\n[[events]]\nkind = \"text\"\nvalue = \"Rice\"\n\n[[events]]\nkind = \"close\"\n\n[[events]]\nkind = \"close\"\n",
+    "[[events]]\nkind = \"instruction\"\nname = \"note\"\nvalue = \"inspect\"\n\n[[events]]\nkind = \"open\"\nname = \"r\"\n\n[[events]]\nkind = \"comment\"\nvalue = \"kept\"\n\n[[events]]\nkind = \"open\"\nname = \"item\"\n\n[[events]]\nkind = \"text\"\nvalue = \"42\"\n\n[[events]]\nkind = \"close\"\n\n[[events]]\nkind = \"close\"\n"
+  ],
+  "toml-to-xml": [
+    "<order></order>",
+    "<note>A &amp; B</note>"
+  ],
+  "xml-to-plain-text": [
+    "TeaRice",
+    "Tea & rice available"
+  ],
+  "xml-to-java": [
+    "import java.util.List;\n\npublic class XmlModel {\n  private List<Order> order;\n\n  public List<Order> getOrder() { return order; }\n  public void setOrder(List<Order> order) { this.order = order; }\n}\n\nclass Order {\n  private String sku;\n  private String qty;\n\n  public String getSku() { return sku; }\n  public void setSku(String sku) { this.sku = sku; }\n\n  public String getQty() { return qty; }\n  public void setQty(String qty) { this.qty = qty; }\n}\n",
+    "import java.util.List;\n\npublic class ShipmentModel {\n  private List<Box> box;\n\n  public List<Box> getBox() { return box; }\n  public void setBox(List<Box> box) { this.box = box; }\n}\n\nclass Box {\n  private String size;\n\n  public String getSize() { return size; }\n  public void setSize(String size) { this.size = size; }\n}\n"
+  ],
+  "xml-to-typescript": [
+    "export interface XmlModel {\n  order: Order[];\n}\n\nexport interface Order {\n  sku: string;\n  qty: string;\n}\n",
+    "export interface InvoiceModel {\n  \"line-item\": LineItem;\n}\n\nexport interface LineItem {\n  amount: string;\n}\n"
+  ],
+  "xml-to-python": [
+    "from dataclasses import dataclass\nfrom typing import Any, List, Optional\n\n\n@dataclass\nclass Order:\n  sku: str\n  qty: str\n\n\n@dataclass\nclass XmlModel:\n  order: List[Order]\n",
+    "from dataclasses import dataclass\nfrom typing import Any, List, Optional\n\n\n# Note: some JSON keys were renamed to valid Python names, so build objects field by field instead of passing the raw dict.\n\n@dataclass\nclass Product:\n  code: str\n  label: str\n\n\n@dataclass\nclass ProductModel:\n  product: Product\n"
+  ],
+  "xml-to-c-sharp": [
+    "using System.Text.Json.Serialization;\nusing System.Collections.Generic;\n\npublic class XmlModel\n{\n  [JsonPropertyName(\"order\")] public List<Order> Order { get; set; }\n}\n\npublic class Order\n{\n  [JsonPropertyName(\"sku\")] public string Sku { get; set; }\n  [JsonPropertyName(\"qty\")] public string Qty { get; set; }\n}\n",
+    "using System.Text.Json.Serialization;\nusing System.Collections.Generic;\n\npublic class WarehouseModel\n{\n  [JsonPropertyName(\"bin\")] public Bin Bin { get; set; }\n}\n\npublic class Bin\n{\n  [JsonPropertyName(\"capacity\")] public string Capacity { get; set; }\n}\n"
+  ],
+  "xml-to-kotlin": [
+    "data class XmlModel(\n  val order: List<Order>\n)\n\ndata class Order(\n  val sku: String,\n  val qty: String\n)\n",
+    "data class ReceiptModel(\n  val customer: Customer\n)\n\ndata class Customer(\n  val name: String\n)\n"
+  ],
+  "xml-to-go": [
+    "package main\n\ntype XmlModel struct {\n  Order []Order `json:\"order\"`\n}\n\ntype Order struct {\n  Sku string `json:\"sku\"`\n  Qty string `json:\"qty\"`\n}\n",
+    "package main\n\ntype InventoryModel struct {\n  Item Item `json:\"item\"`\n}\n\ntype Item struct {\n  Location string `json:\"location\"`\n}\n"
+  ],
+  "xml-to-php": [
+    "<?php\n\ndeclare(strict_types=1);\n\nclass Order\n{\n  public string $sku;\n  public string $qty;\n}\n\nclass XmlModel\n{\n  /** @var Order[] */\n  public array $order;\n}\n",
+    "<?php\n\ndeclare(strict_types=1);\n\nclass Product\n{\n  public string $amount;\n}\n\nclass PriceModel\n{\n  public Product $product;\n}\n"
+  ],
+  "xquery-tester": [
+    "{\n  \"results\": [\n    \"Tea\"\n  ],\n  \"count\": 1\n}",
+    "{\n  \"count\": 2\n}"
+  ],
+  "xslt-transformer": [
+    "<items><title>Tea</title><title>Rice</title></items>",
+    "<items><title>Tea &amp; rice</title></items>"
+  ],
+  "xslt-validator": [
+    "{\n  \"valid\": true,\n  \"version\": \"1.0\",\n  \"profile\": \"local-xml\"\n}",
+    "{\n  \"valid\": true,\n  \"version\": \"1.0\",\n  \"profile\": \"local-xml\"\n}"
+  ],
+  "xpath-tester": [
+    "{\n  \"type\": \"number\",\n  \"value\": \"2\"\n}",
+    "{\n  \"type\": \"string\",\n  \"value\": \"Tea\"\n}"
+  ],
+  "xpath-generator": [
+    "/*[local-name()='order' and namespace-uri()=''][1]/*[local-name()='item' and namespace-uri()=''][1]",
+    "/*[local-name()='order' and namespace-uri()='urn:inventory'][1]/*[local-name()='line' and namespace-uri()='urn:inventory'][1]"
+  ],
+  "xpath-extractor": [
+    "<item sku=\"A01\">Tea</item>",
+    "01\n02"
+  ],
+  "xml-element-extractor": [
+    "{\n  \"matches\": [\n    \"<item sku=\\\"A01\\\">Tea</item>\",\n    \"<item sku=\\\"B02\\\">Rice</item>\"\n  ]\n}",
+    "{\n  \"matches\": [\n    \"<q:item xmlns:q=\\\"urn:x\\\">West</q:item>\"\n  ]\n}"
+  ],
+  "xml-attribute-extractor": [
+    "{\n  \"matches\": [\n    {\n      \"element\": \"item\",\n      \"value\": \"A01\"\n    },\n    {\n      \"element\": \"item\",\n      \"value\": \"B02\"\n    }\n  ]\n}",
+    "{\n  \"matches\": [\n    {\n      \"element\": \"item\",\n      \"value\": \"003\"\n    },\n    {\n      \"element\": \"label\",\n      \"value\": \"A\"\n    }\n  ]\n}"
+  ],
+  "xml-search-and-replace": [
+    "<order><item sku=\"A01\">Coffee</item><item sku=\"B02\">Rice</item></order>",
+    "<label>Tea &lt; soup</label>"
+  ],
+  "xml-node-filter": [
+    "<root><item/></root>",
+    "<order><line/><line/></order>"
+  ],
+  "xml-node-sorter": [
+    "<root><item n=\"1\"/><item n=\"2\"/></root>",
+    "<root><a/><m/><z/></root>"
+  ],
+  "xml-node-remover": [
+    "<root><item/></root>",
+    "<r><group/><kept/></r>"
+  ],
+  "xml-generator": [
+    "<root>\n  <item>Tea</item>\n  <item>Rice</item>\n</root>",
+    "<sizes>\n  <choice>small &amp; blue</choice>\n  <choice>large</choice>\n</sizes>"
+  ],
+  "xml-sitemap-generator": [
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.org/orders</loc></url>\n</urlset>",
+    "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n  <url><loc>https://example.org/orders</loc></url>\n  <url><loc>https://example.org/items?tax=1&amp;unit=2</loc></url>\n</urlset>"
+  ],
+  "soap-request-generator": [
+    "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><m:GetOrder xmlns:m=\"urn:orders\"/></s:Body></s:Envelope>",
+    "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><o:Find xmlns:o=\"urn:orders\"><o:Id>42</o:Id></o:Find></s:Body></s:Envelope>"
+  ],
+  "soap-response-generator": [
+    "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><m:GetOrderResponse xmlns:m=\"urn:orders\"/></s:Body></s:Envelope>",
+    "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\"><s:Body><o:Found xmlns:o=\"urn:orders\"><o:Status>ready</o:Status></o:Found></s:Body></s:Envelope>"
+  ],
+  "rss-feed-generator": [
+    "<rss version=\"2.0\"><channel><title>Updates</title><link>https://example.org/</link><description>Order news</description></channel></rss>",
+    "<rss version=\"2.0\"><channel><title>Shop news</title><link>https://example.org/shop</link><description>New products</description></channel></rss>"
+  ],
+  "atom-feed-generator": [
+    "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>https://example.org/feed</id><title>Updates</title><updated>2026-01-02T03:04:05Z</updated><author><name>Shop Team</name></author><link href=\"https://example.org/feed\"/><subtitle>Order news</subtitle></feed>",
+    "<feed xmlns=\"http://www.w3.org/2005/Atom\"><id>https://example.org/shop/feed</id><title>Shop news</title><updated>2026-02-03T04:05:06Z</updated><author><name>Shop Team</name></author><link href=\"https://example.org/shop/feed\"/><subtitle>New products</subtitle></feed>"
+  ],
+  "xml-diff-checker": [
+    "<order>\n  <qty>3</qty>\n</order>",
+    "<r>\n  <new/>\n</r>"
+  ],
+  "xml-semantic-comparison": [
+    "{\n  \"equivalent\": true\n}",
+    "{\n  \"equivalent\": false\n}"
+  ],
+  "xml-merge": [
+    "<merged><order/><order/></merged>",
+    "<merged><first xmlns=\"urn:one\"/><second xmlns=\"urn:two\"/></merged>"
+  ],
+  "xml-splitter": [
+    "{\n  \"documents\": [\n    \"<item sku=\\\"A01\\\">Tea</item>\",\n    \"<item sku=\\\"B02\\\">Rice</item>\"\n  ]\n}",
+    "{\n  \"documents\": [\n    \"<p:item xmlns:p=\\\"urn:p\\\"/>\",\n    \"<note/>\"\n  ]\n}"
+  ],
+  "xml-flattener": [
+    "{\n  \"rows\": [\n    {\n      \"path\": \"/order[1]/item[1]/@sku\",\n      \"value\": \"A01\"\n    },\n    {\n      \"path\": \"/order[1]/item[1]/text()[1]\",\n      \"value\": \"Tea\"\n    },\n    {\n      \"path\": \"/order[1]/item[2]/@sku\",\n      \"value\": \"B02\"\n    },\n    {\n      \"path\": \"/order[1]/item[2]/text()[1]\",\n      \"value\": \"Rice\"\n    }\n  ]\n}",
+    "{\n  \"rows\": [\n    {\n      \"path\": \"/batch[1]/order[1]/@id\",\n      \"value\": \"X\"\n    },\n    {\n      \"path\": \"/batch[1]/order[1]/qty[1]/text()[1]\",\n      \"value\": \"002\"\n    }\n  ]\n}"
+  ],
+  "xml-duplicate-remover": [
+    "<root><item>Tea</item></root>",
+    "<r><item n=\"1\"/><item n=\"2\"/></r>"
+  ],
+  "xml-canonicalization": [
+    "<doc a=\"1\" b=\"2\"></doc>",
+    "<!-- audit -->\n<doc a=\"&#xD;\" z=\">\"></doc>"
+  ],
+  "xml-escape": [
+    "Tea &amp; rice &lt; 5",
+    "Quote \"Tea\" &amp; rice &gt; 5"
+  ],
+  "xml-unescape": [
+    "Tea & Rice",
+    "Tea & Rice"
+  ],
+  "xml-cdata-generator": [
+    "<![CDATA[a]]]]><![CDATA[>b]]>",
+    "<![CDATA[a]]]]><![CDATA[>b]]]]><![CDATA[>c]]>"
+  ],
+  "xml-cdata-extractor": [
+    "{\n  \"sections\": [\n    \"a & b\"\n  ]\n}",
+    "{\n  \"sections\": [\n    \"first\",\n    \"second\"\n  ]\n}"
+  ],
+  "xml-security-analyzer": [
+    "{\n  \"indicators\": {\n    \"doctype\": false,\n    \"entityDeclarations\": false,\n    \"externalResources\": false,\n    \"parameterEntities\": false,\n    \"nestedEntities\": false,\n    \"xinclude\": false,\n    \"xsltDocumentFunction\": false,\n    \"stylesheetInstruction\": true\n  },\n  \"activeMarkup\": false\n}",
+    "{\n  \"indicators\": {\n    \"doctype\": false,\n    \"entityDeclarations\": false,\n    \"externalResources\": false,\n    \"parameterEntities\": false,\n    \"nestedEntities\": false,\n    \"xinclude\": false,\n    \"xsltDocumentFunction\": false,\n    \"stylesheetInstruction\": false\n  },\n  \"activeMarkup\": false\n}"
+  ],
+  "xml-xxe-risk-analyzer": [
+    "{\n  \"indicators\": {\n    \"doctype\": true,\n    \"entityDeclarations\": false,\n    \"externalResources\": false,\n    \"parameterEntities\": false,\n    \"nestedEntities\": false,\n    \"xinclude\": false,\n    \"xsltDocumentFunction\": false,\n    \"stylesheetInstruction\": false\n  }\n}",
+    "{\n  \"indicators\": {\n    \"doctype\": false,\n    \"entityDeclarations\": false,\n    \"externalResources\": false,\n    \"parameterEntities\": false,\n    \"nestedEntities\": false,\n    \"xinclude\": false,\n    \"xsltDocumentFunction\": false,\n    \"stylesheetInstruction\": false\n  }\n}"
+  ],
+  "xml-encryption": [
+    "{\n  \"envelope\": \"EncryptedData\",\n  \"algorithm\": \"http://www.w3.org/2009/xmlenc11#aes256-gcm\",\n  \"authenticatedPlaintext\": \"<order/>\"\n}",
+    "{\n  \"envelope\": \"EncryptedData\",\n  \"algorithm\": \"http://www.w3.org/2009/xmlenc11#aes256-gcm\",\n  \"authenticatedPlaintext\": \"<order id=\\\"B02\\\">Rice</order>\"\n}"
+  ],
+  "xml-decryption": [
+    "<order/>",
+    "<order/>"
+  ],
+  "xml-sensitive-data-masking": [
+    "<root><token>[redacted]</token><name>Tea</name></root>",
+    "<entry privateId=\"hidden\"><amount>25</amount></entry>"
+  ],
+  "soap-api-tester": [
+    "{\n  \"version\": \"1.2\",\n  \"fault\": false,\n  \"command\": \"curl --request POST --header 'Content-Type: application/soap+xml; charset=utf-8' --data-binary '<s:Envelope xmlns:s=\\\"http://www.w3.org/2003/05/soap-envelope\\\"><s:Body><m:GetOrder xmlns:m=\\\"urn:orders\\\"><m:Id>42</m:Id></m:GetOrder></s:Body></s:Envelope>' -- 'https://example.org/soap'\",\n  \"note\": \"Browser requests to arbitrary SOAP endpoints are subject to CORS. Run the generated curl command locally, then paste the response here.\"\n}",
+    "{\n  \"version\": \"1.2\",\n  \"fault\": true,\n  \"fields\": [\n    {\n      \"name\": \"Code\",\n      \"value\": \"s:Sender\"\n    },\n    {\n      \"name\": \"Reason\",\n      \"value\": \"Missing order\"\n    }\n  ]\n}"
+  ],
+  "soap-xml-formatter": [
+    "<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\">\n  <s:Body>\n    <m:GetOrder xmlns:m=\"urn:orders\">\n      <m:Id>42</m:Id>\n    </m:GetOrder>\n  </s:Body>\n</s:Envelope>",
+    "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <s:Header/>\n  <s:Body>\n    <Reply/>\n  </s:Body>\n</s:Envelope>"
+  ],
+  "soap-fault-analyzer": [
+    "{\n  \"version\": \"1.2\",\n  \"fault\": true,\n  \"fields\": [\n    {\n      \"name\": \"Code\",\n      \"value\": \"s:Sender\"\n    },\n    {\n      \"name\": \"Reason\",\n      \"value\": \"Missing order\"\n    }\n  ]\n}",
+    "{\n  \"version\": \"1.2\",\n  \"fault\": false\n}"
+  ],
+  "wsdl-viewer": [
+    "{\n  \"version\": \"2.0\",\n  \"targetNamespace\": \"urn:orders\",\n  \"components\": [\n    {\n      \"kind\": \"interface\",\n      \"name\": \"Orders\"\n    },\n    {\n      \"kind\": \"operation\",\n      \"name\": \"GetOrder\"\n    }\n  ]\n}",
+    "{\n  \"version\": \"1.1\",\n  \"targetNamespace\": null,\n  \"components\": [\n    {\n      \"kind\": \"service\",\n      \"name\": \"Inventory\"\n    }\n  ]\n}"
+  ],
+  "xml-rpc-request-generator": [
+    "<?xml version=\"1.0\"?><methodCall><methodName>orders.get</methodName><params><param><value><int>42</int></value></param><param><value><string>Tea</string></value></param></params></methodCall>",
+    "<?xml version=\"1.0\"?><methodCall><methodName>check.status</methodName><params><param><value><boolean>1</boolean></value></param><param><value><struct><member><name>status</name><value><string>ready</string></value></member></struct></value></param></params></methodCall>"
+  ],
+  "xml-rpc-response-parser": [
+    "{\n  \"fault\": false,\n  \"value\": \"Tea\"\n}",
+    "{\n  \"fault\": false,\n  \"value\": [\n    3,\n    true\n  ]\n}"
+  ],
+  "rss-feed-validator": [
+    "{\n  \"valid\": true,\n  \"version\": \"2.0\",\n  \"title\": \"Updates\",\n  \"items\": 1\n}",
+    "{\n  \"valid\": true,\n  \"version\": \"2.0\",\n  \"title\": \"Updates\",\n  \"items\": 2\n}"
+  ],
+  "atom-feed-validator": [
+    "{\n  \"valid\": true,\n  \"title\": \"Updates\",\n  \"entries\": 0\n}",
+    "{\n  \"valid\": true,\n  \"title\": \"Updates\",\n  \"entries\": 1\n}"
+  ],
+  "xml-sitemap-validator": [
+    "{\n  \"valid\": true,\n  \"type\": \"urlset\",\n  \"entries\": 1\n}",
+    "{\n  \"valid\": true,\n  \"type\": \"sitemapindex\",\n  \"entries\": 1\n}"
+  ],
+  "svg-xml-validator": [
+    "{\n  \"valid\": true,\n  \"elements\": 2,\n  \"viewBox\": \"0 0 20 20\"\n}",
+    "{\n  \"valid\": true,\n  \"elements\": 3,\n  \"viewBox\": \"-10 -10 20 20\"\n}"
+  ]
+}

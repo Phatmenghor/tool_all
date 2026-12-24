@@ -1,0 +1,3519 @@
+{
+  "yaml-formatter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 8
+      },
+      {
+        "name": "sortKeys",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "shop: { name: Tea, active: true }\n",
+      "# Store settings\nshop:\n    active: true\n    hours: [ 9, 17 ]\n    name: 'Tea #2' # display name\n"
+    ]
+  },
+  "yaml-minifier": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{ shop: { name: 'Tea #2', active: true, hours: [ 9, 17 ] } }\n",
+      "{ lines: \"tea\\nrice\" }\n"
+    ]
+  },
+  "yaml-editor": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 8
+      },
+      {
+        "name": "sortKeys",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "editor:\n  spaces: 4\n",
+      "shop:\n    name: 'Tea: rice'\n    tags: [ cold, summer ]\n"
+    ]
+  },
+  "yaml-viewer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "message: 'Tea: citrus'\n",
+      "---\ncolor: blue\n---\ncolor: green\n"
+    ]
+  },
+  "yaml-tree-viewer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": 1,\n  \"tree\": [\n    {\n      \"label\": \"$[0] {}\",\n      \"children\": [\n        {\n          \"label\": \"services []\",\n          \"children\": [\n            {\n              \"label\": \"[0] {}\",\n              \"children\": [\n                {\n                  \"label\": \"name: \\\"web\\\"\",\n                  \"children\": []\n                },\n                {\n                  \"label\": \"active: true\",\n                  \"children\": []\n                }\n              ]\n            },\n            {\n              \"label\": \"[1] {}\",\n              \"children\": [\n                {\n                  \"label\": \"name: \\\"worker\\\"\",\n                  \"children\": []\n                },\n                {\n                  \"label\": \"active: false\",\n                  \"children\": []\n                }\n              ]\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+      "{\n  \"documents\": 2,\n  \"tree\": [\n    {\n      \"label\": \"$[0] {}\",\n      \"children\": [\n        {\n          \"label\": \"settings {}\",\n          \"children\": [\n            {\n              \"label\": \"port: \\\"8080\\\"\",\n              \"children\": []\n            }\n          ]\n        },\n        {\n          \"label\": \"backup: *base\",\n          \"children\": []\n        }\n      ]\n    },\n    {\n      \"label\": \"$[1] {}\",\n      \"children\": [\n        {\n          \"label\": \"memo: \\\"Tea: #1\\\"\",\n          \"children\": []\n        }\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-syntax-highlighter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "# Store settings\nshop:\n  name: 'Tea #2' # display name\n  active: true\n  hours: [9, 17]\n",
+      "settings:\n  feature: 'on'\n  region: &local Asia\n  default: *local\n"
+    ]
+  },
+  "yaml-comment-remover": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "title: 'Tea #2'\n",
+      "doc: |-\n  # keep here\nvalue: '# keep here too'\n"
+    ]
+  },
+  "yaml-indentation-fixer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "indent",
+        "type": "number",
+        "default": 2,
+        "min": 1,
+        "max": 8
+      }
+    ],
+    "examples": [
+      "shop:\n  name: Tea\n",
+      "shop:\n    nested:\n        name: Tea\n"
+    ]
+  },
+  "yaml-key-sorter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "a: 1\nz: 2\n",
+      "a: [ 2, 1 ]\nz: { active: false, duration: 3 }\n"
+    ]
+  },
+  "yaml-anchor-and-alias-editor": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "anchor",
+        "type": "text",
+        "default": "base"
+      },
+      {
+        "name": "replacement",
+        "type": "text",
+        "default": "renamed"
+      }
+    ],
+    "examples": [
+      "settings: &renamed\n  port: 8080\nbackup: *renamed\n",
+      "settings: &defaultSettings\n  port: 8080\nbackup: *defaultSettings\ncopy: *defaultSettings\n"
+    ]
+  },
+  "yaml-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1\n}",
+      "{\n  \"valid\": false,\n  \"error\": \"Invalid YAML at line 2, column 1. Flow sequence in block collection must be sufficiently indented and end with a ]\"\n}"
+    ]
+  },
+  "yaml-syntax-checker": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 1\n}"
+    ]
+  },
+  "yaml-schema-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "schema",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"valid\": true,\n      \"errors\": []\n    }\n  ]\n}",
+      "{\n  \"valid\": false,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"valid\": false,\n      \"errors\": [\n        {\n          \"path\": \"/shop\",\n          \"keyword\": \"required\",\n          \"message\": \"must have required property 'name'\"\n        }\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-linter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": false,\n  \"documents\": 1,\n  \"diagnostics\": [\n    {\n      \"line\": 1,\n      \"rule\": \"trailing-whitespace\"\n    }\n  ]\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"diagnostics\": []\n}"
+    ]
+  },
+  "yaml-structure-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    {\n      \"collections\": 3,\n      \"mappings\": 2,\n      \"depth\": 4,\n      \"aliases\": 0,\n      \"anchors\": 0\n    }\n  ]\n}",
+      "{\n  \"documents\": [\n    {\n      \"collections\": 2,\n      \"mappings\": 2,\n      \"depth\": 3,\n      \"aliases\": 1,\n      \"anchors\": 1\n    },\n    {\n      \"collections\": 1,\n      \"mappings\": 1,\n      \"depth\": 2,\n      \"aliases\": 0,\n      \"anchors\": 0\n    },\n    {\n      \"collections\": 1,\n      \"mappings\": 1,\n      \"depth\": 2,\n      \"aliases\": 0,\n      \"anchors\": 0\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-statistics-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": 1,\n  \"lines\": 3,\n  \"characters\": 36,\n  \"bytes\": 36,\n  \"nodes\": 5\n}",
+      "{\n  \"documents\": 3,\n  \"lines\": 6,\n  \"characters\": 49,\n  \"bytes\": 59,\n  \"nodes\": 9\n}"
+    ]
+  },
+  "yaml-duplicate-key-finder": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"count\": 1,\n  \"duplicates\": [\n    {\n      \"document\": 1,\n      \"key\": \"port\",\n      \"offset\": 23\n    }\n  ]\n}",
+      "{\n  \"count\": 1,\n  \"duplicates\": [\n    {\n      \"document\": 1,\n      \"key\": \"port\",\n      \"offset\": 23\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-data-type-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"types\": {\n    \"mapping\": 1,\n    \"sequence\": 1,\n    \"boolean\": 1,\n    \"null\": 1,\n    \"number\": 1,\n    \"string\": 1\n  },\n  \"tags\": [],\n  \"rootValues\": [\n    \"{\\\"values\\\":[true,null,2.5,\\\"2.5\\\"]}\"\n  ]\n}",
+      "{\n  \"types\": {\n    \"mapping\": 1,\n    \"sequence\": 1,\n    \"boolean\": 1,\n    \"integer\": 2\n  },\n  \"tags\": [],\n  \"rootValues\": [\n    \"{\\\"values\\\":[true,493,80]}\"\n  ]\n}"
+    ]
+  },
+  "yaml-indentation-checker": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": false,\n  \"error\": \"Invalid YAML at line 2, column 1. Tabs are not allowed as indentation\",\n  \"tabLines\": [\n    2\n  ]\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"tabLines\": []\n}"
+    ]
+  },
+  "yaml-anchor-and-alias-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": [\n    {\n      \"aliases\": 1,\n      \"anchors\": 1,\n      \"expandedNodes\": 9,\n      \"expandedCharacters\": 22,\n      \"expandedDepth\": 3,\n      \"issues\": []\n    }\n  ]\n}",
+      "{\n  \"valid\": false,\n  \"documents\": [\n    {\n      \"aliases\": 1,\n      \"anchors\": 0,\n      \"expandedNodes\": 2,\n      \"expandedCharacters\": 3,\n      \"expandedDepth\": 2,\n      \"issues\": [\n        {\n          \"anchor\": \"missing\",\n          \"kind\": \"unresolved\",\n          \"offset\": 5\n        }\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-to-json": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.1"
+      },
+      {
+        "name": "indent",
+        "type": "select",
+        "values": [
+          "2",
+          "4",
+          "8",
+          "tab"
+        ],
+        "default": "2"
+      },
+      {
+        "name": "sortKeys",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "{\n  \"name\": \"tea\",\n  \"price\": 2.5,\n  \"inStock\": true\n}\n",
+      "[\n    {\n        \"feature\": \"on\"\n    },\n    {\n        \"feature\": \"off\"\n    }\n]\n"
+    ]
+  },
+  "json-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.1"
+      },
+      {
+        "name": "indent",
+        "type": "select",
+        "values": [
+          "2",
+          "4"
+        ],
+        "default": "2"
+      },
+      {
+        "name": "sortKeys",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "---\nname: tea\nprice: 2.5\ninStock: true\n",
+      "flags:\n    - on\n    - yes\nlimit: 9007199254740993\nmessage: |-\n    tea\n    - rice\n"
+    ]
+  },
+  "yaml-to-xml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "<item>Tea &amp; Rice</item>",
+      "<memo><![CDATA[Tea & Rice]]></memo>"
+    ]
+  },
+  "xml-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "events:\n  - kind: open\n    name: order\n  - kind: attribute\n    name: id\n    value: A01\n  - kind: open\n    name: item\n  - kind: text\n    value: Tea & Rice\n  - kind: close\n  - kind: close\n",
+      "events:\n  - kind: open\n    name: t:order\n  - kind: attribute\n    name: xmlns:t\n    value: urn:shop\n  - kind: comment\n    value: \" note \"\n  - kind: cdata\n    value: tea & rice\n  - kind: close\n"
+    ]
+  },
+  "yaml-to-csv": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "delimiter",
+        "type": "select",
+        "values": [
+          "comma",
+          "semicolon",
+          "tab",
+          "pipe"
+        ],
+        "default": "comma"
+      },
+      {
+        "name": "header",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "protect",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "examples": [
+      "sku,qty\r\nA01,2\r\nB02,3\r\n",
+      "sku;name;qty\r\nA01;Tea | Citrus;\r\nB02;'=1+1;2\r\n"
+    ]
+  },
+  "csv-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "delimiter",
+        "type": "select",
+        "values": [
+          "comma",
+          "semicolon",
+          "tab",
+          "pipe"
+        ],
+        "default": "comma"
+      },
+      {
+        "name": "header",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "name": "autoTypes",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "- sku: A01\n  qty: \"2\"\n- sku: B02\n  qty: \"3\"\n",
+      "- sku: A01\n  qty: 2\n  available: true\n- sku: B02\n  qty: 3\n  available: false\n"
+    ]
+  },
+  "yaml-to-toml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "[service]\nname = \"web\"\nport = 8080\n",
+      "[service]\nport = 8080\npeers = [ \"alpha\", \"beta\" ]\n\n[logging]\nenabled = true\n"
+    ]
+  },
+  "toml-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "service:\n  name: web\n  port: 8080\n",
+      "released: 2024-04-12\nbuild: 9007199254740993\nservice:\n  - name: web\n"
+    ]
+  },
+  "yaml-to-excel": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "{\n  \"file\": \"records.xlsx\",\n  \"sheets\": [\n    {\n      \"name\": \"YAML\",\n      \"rows\": [\n        [\n          \"sku\",\n          \"qty\"\n        ],\n        [\n          \"A01\",\n          \"2\"\n        ],\n        [\n          \"B02\",\n          \"3\"\n        ]\n      ]\n    }\n  ]\n}",
+      "{\n  \"file\": \"records.xlsx\",\n  \"sheets\": [\n    {\n      \"name\": \"YAML\",\n      \"rows\": [\n        [\n          \"sku\",\n          \"name\",\n          \"qty\"\n        ],\n        [\n          \"A01\",\n          \"Tea | Citrus\",\n          \"\"\n        ],\n        [\n          \"B02\",\n          \"=1+1\",\n          \"2\"\n        ]\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "excel-to-yaml": {
+    "options": [
+      {
+        "name": "sheet",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 100
+      },
+      {
+        "name": "header",
+        "type": "boolean",
+        "default": true
+      }
+    ],
+    "files": {
+      "label": "Excel workbook (.xlsx)",
+      "accept": [
+        ".xlsx"
+      ],
+      "min": 1,
+      "max": 1
+    },
+    "examples": [
+      "- sku: A01\n  qty: 2\n",
+      "- column_1: A01\n  column_2: 2\n- column_1: B02\n  column_2: 3\n"
+    ]
+  },
+  "yaml-to-properties": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "server.port=8080\nserver.host=localhost\n",
+      "paths.0=a=b\npaths.1=tea: # citrus\nmessage=line one\\nline two\n"
+    ]
+  },
+  "properties-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "autoTypes",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "server.port: \"8080\"\nserver.host: localhost\n",
+      "server.port: 8080\nmessage: |-\n  tea\n  line two\nfeature.enabled: true\n"
+    ]
+  },
+  "yaml-to-env": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "APP_NAME=\"Tea Shop\"\nPORT=\"8080\"\n",
+      "APP_PROFILE=\"production\"\nAPP_QUERY=\"tea: # citrus\"\nSIGN=\"\\$HOME\"\n"
+    ]
+  },
+  "env-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "autoTypes",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "APP_NAME: Tea Shop\nPORT: \"8080\"\n",
+      "PORT: 8080\nACTIVE: true\nBASE: /srv/tea shop\n"
+    ]
+  },
+  "yaml-to-ini": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "app=\"storefront\"\n\n[server]\nport=\"8080\"\nhost=\"localhost\"\n",
+      "[logging]\nlevel=\"warning\"\npattern=\"tea: citrus #2024\"\n"
+    ]
+  },
+  "ini-to-yaml": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "autoTypes",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "app: storefront\nserver:\n  port: \"8080\"\n  host: localhost\n",
+      "server:\n  port: 8080\n  priority: 2\n  message: \"tea: # citrus\"\n"
+    ]
+  },
+  "yaml-to-sql": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "table",
+        "type": "text",
+        "default": "records"
+      }
+    ],
+    "examples": [
+      "INSERT INTO \"records\" (\"sku\", \"qty\") VALUES\n  (E'A01', 2),\n  (E'B02', 3);\n",
+      "INSERT INTO \"tea inventory\" (\"sku\", \"name\", \"qty\") VALUES\n  (E'A01', E'Tea | Citrus', NULL),\n  (E'B02', E'=1+1', 2);\n"
+    ]
+  },
+  "yaml-to-java": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "public class YamlModel {\n  private String name;\n  private Double price;\n  private Boolean inStock;\n\n  public String getName() { return name; }\n  public void setName(String name) { this.name = name; }\n\n  public Double getPrice() { return price; }\n  public void setPrice(Double price) { this.price = price; }\n\n  public Boolean getInStock() { return inStock; }\n  public void setInStock(Boolean inStock) { this.inStock = inStock; }\n}\n",
+      "import java.util.List;\n\npublic class Product {\n  private Long productId;\n  private String name;\n  private List<String> labels;\n  private Supplier supplier;\n\n  public Long getProductId() { return productId; }\n  public void setProductId(Long productId) { this.productId = productId; }\n\n  public String getName() { return name; }\n  public void setName(String name) { this.name = name; }\n\n  public List<String> getLabels() { return labels; }\n  public void setLabels(List<String> labels) { this.labels = labels; }\n\n  public Supplier getSupplier() { return supplier; }\n  public void setSupplier(Supplier supplier) { this.supplier = supplier; }\n}\n\nclass Supplier {\n  private String city;\n  private Boolean active;\n\n  public String getCity() { return city; }\n  public void setCity(String city) { this.city = city; }\n\n  public Boolean getActive() { return active; }\n  public void setActive(Boolean active) { this.active = active; }\n}\n"
+    ]
+  },
+  "yaml-to-typescript": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "export interface YamlModel {\n  name: string;\n  price: number;\n  inStock: boolean;\n}\n",
+      "export interface Product {\n  \"product-id\": number;\n  name: string;\n  labels: string[];\n  supplier: Supplier;\n}\n\nexport interface Supplier {\n  city: string;\n  active: boolean;\n}\n"
+    ]
+  },
+  "yaml-to-python": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "from dataclasses import dataclass\nfrom typing import Any, List, Optional\n\n\n# Note: some JSON keys were renamed to valid Python names, so build objects field by field instead of passing the raw dict.\n\n@dataclass\nclass YamlModel:\n  name: str\n  price: float\n  in_stock: bool\n",
+      "from dataclasses import dataclass\nfrom typing import Any, List, Optional\n\n\n# Note: some JSON keys were renamed to valid Python names, so build objects field by field instead of passing the raw dict.\n\n@dataclass\nclass Supplier:\n  city: str\n  active: bool\n\n\n@dataclass\nclass Product:\n  product_id: int\n  name: str\n  labels: List[str]\n  supplier: Supplier\n"
+    ]
+  },
+  "yaml-to-c-sharp": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "using System.Text.Json.Serialization;\nusing System.Collections.Generic;\n\npublic class YamlModel\n{\n  [JsonPropertyName(\"name\")] public string Name { get; set; }\n  [JsonPropertyName(\"price\")] public double Price { get; set; }\n  [JsonPropertyName(\"inStock\")] public bool InStock { get; set; }\n}\n",
+      "using System.Text.Json.Serialization;\nusing System.Collections.Generic;\n\npublic class Product\n{\n  [JsonPropertyName(\"product-id\")] public long ProductId { get; set; }\n  [JsonPropertyName(\"name\")] public string Name { get; set; }\n  [JsonPropertyName(\"labels\")] public List<string> Labels { get; set; }\n  [JsonPropertyName(\"supplier\")] public Supplier Supplier { get; set; }\n}\n\npublic class Supplier\n{\n  [JsonPropertyName(\"city\")] public string City { get; set; }\n  [JsonPropertyName(\"active\")] public bool Active { get; set; }\n}\n"
+    ]
+  },
+  "yaml-to-kotlin": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "data class YamlModel(\n  val name: String,\n  val price: Double,\n  val inStock: Boolean\n)\n",
+      "data class Product(\n  val productId: Long,\n  val name: String,\n  val labels: List<String>,\n  val supplier: Supplier\n)\n\ndata class Supplier(\n  val city: String,\n  val active: Boolean\n)\n"
+    ]
+  },
+  "yaml-to-go": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "package models\n\ntype YamlModel struct {\n  Name string `json:\"name\"`\n  Price float64 `json:\"price\"`\n  InStock bool `json:\"inStock\"`\n}\n",
+      "package models\n\ntype Product struct {\n  ProductId int64 `json:\"product-id\"`\n  Name string `json:\"name\"`\n  Labels []string `json:\"labels\"`\n  Supplier Supplier `json:\"supplier\"`\n}\n\ntype Supplier struct {\n  City string `json:\"city\"`\n  Active bool `json:\"active\"`\n}\n"
+    ]
+  },
+  "yaml-to-php": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      },
+      {
+        "name": "rootName",
+        "type": "text",
+        "default": "YamlModel"
+      }
+    ],
+    "examples": [
+      "<?php\n\ndeclare(strict_types=1);\n\nclass YamlModel\n{\n  public string $name;\n  public float $price;\n  public bool $inStock;\n}\n",
+      "<?php\n\ndeclare(strict_types=1);\n\nclass Supplier\n{\n  public string $city;\n  public bool $active;\n}\n\nclass Product\n{\n  public int $productId;\n  public string $name;\n  /** @var string[] */\n  public array $labels;\n  public Supplier $supplier;\n}\n"
+    ]
+  },
+  "yaml-to-markdown": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "values": [
+          "1.2",
+          "1.1"
+        ],
+        "default": "1.2"
+      }
+    ],
+    "examples": [
+      "| sku | qty |\n| --- | --- |\n| A01 | 2 |\n| B02 | 3 |\n",
+      "| sku | name | qty |\n| --- | --- | --- |\n| A01 | Tea \\| Citrus |  |\n| B02 | =1+1 | 2 |\n"
+    ]
+  },
+  "yaml-path-tester": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      }
+    ],
+    "examples": [
+      "{\n  \"count\": 2,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        {\n          \"path\": \"$.services[0].name\",\n          \"value\": \"\\\"web\\\"\"\n        },\n        {\n          \"path\": \"$.services[1].name\",\n          \"value\": \"\\\"worker\\\"\"\n        }\n      ]\n    }\n  ]\n}",
+      "{\n  \"count\": 2,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        {\n          \"path\": \"$[\\\"a.b\\\"].options[0]\",\n          \"value\": \"\\\"left\\\"\"\n        },\n        {\n          \"path\": \"$[\\\"a.b\\\"].options[1]\",\n          \"value\": \"\\\"right\\\"\"\n        }\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-path-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      }
+    ],
+    "examples": [
+      "{\n  \"count\": 3,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"$.services[0]\",\n        \"$.services[0].name\",\n        \"$.services[0].active\"\n      ]\n    }\n  ]\n}",
+      "{\n  \"count\": 6,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"$\",\n        \"$[\\\"special.key\\\"]\",\n        \"$[\\\"special.key\\\"].name\",\n        \"$[\\\"special.key\\\"].colors\",\n        \"$[\\\"special.key\\\"].colors[0]\",\n        \"$[\\\"special.key\\\"].colors[1]\"\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-value-extractor": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      }
+    ],
+    "examples": [
+      "{\n  \"count\": 1,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"false\"\n      ]\n    }\n  ]\n}",
+      "{\n  \"count\": 2,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"\\\"web\\\"\",\n        \"\\\"worker\\\"\"\n      ]\n    },\n    {\n      \"document\": 2,\n      \"matches\": []\n    },\n    {\n      \"document\": 3,\n      \"matches\": []\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-key-extractor": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      }
+    ],
+    "examples": [
+      "{\n  \"count\": 2,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"name\",\n        \"active\"\n      ]\n    }\n  ]\n}",
+      "{\n  \"count\": 2,\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"matches\": [\n        \"port\",\n        \"port\"\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-node-filter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      },
+      {
+        "name": "equals",
+        "type": "text",
+        "default": "true"
+      }
+    ],
+    "examples": [
+      "flags: [ true ]\n",
+      "count: { tea: 2, coffee: 2 }\n"
+    ]
+  },
+  "yaml-node-sorter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      },
+      {
+        "name": "descending",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "items: [ apple, pear, rice ]\n",
+      "items: [ server-10, server-2, server-1 ]\n"
+    ]
+  },
+  "yaml-node-remover": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      }
+    ],
+    "examples": [
+      "services:\n  - name: web\n    active: true\n",
+      "services:\n  - name: web\n  - name: worker\n"
+    ]
+  },
+  "yaml-search-and-replace": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "search",
+        "type": "text",
+        "required": true
+      },
+      {
+        "name": "replacement",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "title: Iced Coffee\n",
+      "title: \"Iced Rice: #2 and Rice: #2 Cake\"\n"
+    ]
+  },
+  "yaml-data-transformer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "path",
+        "type": "text",
+        "default": "$"
+      },
+      {
+        "name": "replacement",
+        "type": "text",
+        "default": "null"
+      }
+    ],
+    "examples": [
+      "services:\n  - name: web\n    active: true\n  - name: worker\n    active: true\n",
+      "message:\n  lines:\n    - one\n    - two\n  # keep\n"
+    ]
+  },
+  "yaml-anchor-resolver": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "settings:\n  port: 8080\nbackup:\n  port: 8080\n",
+      "%YAML 1.1\n---\nbase:\n  port: 8080\n  mode: debug\nprod:\n  port: 8080\n  mode: live\n"
+    ]
+  },
+  "yaml-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "port: 8080\nhosts:\n  - web\n",
+      "message: \"one: # two\"\nports:\n  - 80\n  - 443\n"
+    ]
+  },
+  "yaml-sample-data-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "name: Tea\n",
+      "- tea\n- tea\n"
+    ]
+  },
+  "yaml-schema-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"price\": {\n      \"type\": \"integer\"\n    },\n    \"product\": {\n      \"type\": \"string\"\n    }\n  },\n  \"required\": [\n    \"price\",\n    \"product\"\n  ]\n}\n",
+      "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"array\",\n  \"items\": {\n    \"anyOf\": [\n      {\n        \"type\": \"object\",\n        \"properties\": {\n          \"price\": {\n            \"type\": \"integer\"\n          },\n          \"product\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"price\",\n          \"product\"\n        ]\n      },\n      {\n        \"type\": \"object\",\n        \"properties\": {\n          \"price\": {\n            \"type\": \"number\"\n          },\n          \"product\": {\n            \"type\": \"string\"\n          }\n        },\n        \"required\": [\n          \"price\",\n          \"product\"\n        ]\n      }\n    ]\n  }\n}\n"
+    ]
+  },
+  "yaml-template-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "application: 'Tea Shop'\n",
+      "project: 'Shop #2'\ncolor: 'green'\n"
+    ]
+  },
+  "yaml-configuration-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "service:\n  host: localhost\n  port: 8080\n",
+      "cache:\n  enabled: true\ndb:\n  host: db.internal\n  replicas: 2\n"
+    ]
+  },
+  "yaml-environment-config-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "environment",
+        "type": "select",
+        "values": [
+          "dev",
+          "stage",
+          "prod"
+        ],
+        "default": "dev"
+      }
+    ],
+    "examples": [
+      "port: 8000\n",
+      "service:\n  port: 8443\n  debug: false\n"
+    ]
+  },
+  "yaml-application-config-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "application:\n  name: storefront\n  settings: {}\nserver:\n  port: 8080\n",
+      "application:\n  name: storefront\n  settings:\n    logging: warning\nserver:\n  port: 8443\n"
+    ]
+  },
+  "yaml-multi-document-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "name: tea\n---\nname: rice\n",
+      "kind: Namespace\nmetadata:\n  name: shop\n---\nkind: ConfigMap\ndata:\n  name: tea\n"
+    ]
+  },
+  "yaml-diff-checker": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "@@ $[0].port @@\n- 8080\n+ 8181\n",
+      "@@ $[0].port @@\n- 8080\n+ \"8080\"\n@@ $[0].active @@\n- true\n@@ $[0].added @@\n+ \"green\"\n"
+    ]
+  },
+  "yaml-semantic-comparison": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"equal\": true,\n  \"changes\": [],\n  \"truncated\": false\n}",
+      "{\n  \"equal\": false,\n  \"changes\": [\n    {\n      \"path\": \"$[0].tags[0]\",\n      \"change\": \"modified\",\n      \"before\": \"\\\"a\\\"\",\n      \"after\": \"\\\"b\\\"\"\n    },\n    {\n      \"path\": \"$[0].tags[1]\",\n      \"change\": \"modified\",\n      \"before\": \"\\\"b\\\"\",\n      \"after\": \"\\\"a\\\"\"\n    }\n  ],\n  \"truncated\": false\n}"
+    ]
+  },
+  "yaml-merge": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "strategy",
+        "type": "select",
+        "values": [
+          "deep",
+          "replace",
+          "append",
+          "by-key"
+        ],
+        "default": "deep"
+      },
+      {
+        "name": "key",
+        "type": "text",
+        "default": "id"
+      }
+    ],
+    "examples": [
+      "app:\n  port: 8080\n  debug: true\n",
+      "app:\n  - id: web\n    port: 80\n    active: true\n  - id: worker\n    port: 81\n"
+    ]
+  },
+  "yaml-splitter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "---\ncolor: blue\n---\ncolor: green\n",
+      "---\n# document 1\nservice: tea\n---\n- rice\n- milk\n---\nnull\n"
+    ]
+  },
+  "yaml-flattener": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "style",
+        "type": "select",
+        "values": [
+          "dot",
+          "slash",
+          "bracket"
+        ],
+        "default": "dot"
+      }
+    ],
+    "examples": [
+      "$.shop.regions[0]: eu\n$.shop.regions[1]: asia\n",
+      "/a~1b/items/#0: true\n/a~1b/items/#1: false\n"
+    ]
+  },
+  "yaml-unflattener": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "style",
+        "type": "select",
+        "values": [
+          "dot",
+          "slash",
+          "bracket"
+        ],
+        "default": "dot"
+      }
+    ],
+    "examples": [
+      "shop:\n  regions:\n    - eu\n    - asia\n",
+      "a/b:\n  items:\n    - true\n    - false\n"
+    ]
+  },
+  "yaml-duplicate-key-remover": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "keep",
+        "type": "select",
+        "values": [
+          "first",
+          "last"
+        ],
+        "default": "first"
+      }
+    ],
+    "examples": [
+      "config:\n  port: 8080\n",
+      "config:\n  port: 8181\n"
+    ]
+  },
+  "yaml-escape": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "\"Coffee: #1\\n- milk\"\n",
+      "\"line one\n\n  ---\n\n  &anchor !tag\n\n  \\\"quoted\\\"\"\n"
+    ]
+  },
+  "yaml-unescape": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "Coffee: #1\n- milk",
+      "shop\nstore\tក"
+    ]
+  },
+  "yaml-multi-document-processor": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "operation",
+        "type": "select",
+        "values": [
+          "join",
+          "validate",
+          "reverse"
+        ],
+        "default": "join"
+      },
+      {
+        "name": "other",
+        "type": "textarea",
+        "required": false
+      }
+    ],
+    "examples": [
+      "---\nmode: dev\n---\nmode: prod\n",
+      "---\ncolor: green\n---\ncolor: blue\n"
+    ]
+  },
+  "yaml-security-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"aliases\": {\n        \"aliases\": 0,\n        \"anchors\": 0,\n        \"expandedNodes\": 7,\n        \"expandedCharacters\": 39,\n        \"expandedDepth\": 3,\n        \"issues\": []\n      },\n      \"tags\": [],\n      \"findings\": [\n        {\n          \"rule\": \"secret-key\",\n          \"offset\": 38\n        }\n      ]\n    }\n  ]\n}",
+      "{\n  \"documents\": [\n    {\n      \"document\": 1,\n      \"aliases\": {\n        \"aliases\": 0,\n        \"anchors\": 0,\n        \"expandedNodes\": 7,\n        \"expandedCharacters\": 36,\n        \"expandedDepth\": 3,\n        \"issues\": []\n      },\n      \"tags\": [\n        {\n          \"tag\": \"!DemoTag\",\n          \"ecosystem\": \"custom\",\n          \"offset\": 17\n        }\n      ],\n      \"findings\": [\n        {\n          \"rule\": \"secret-key\",\n          \"offset\": 46\n        },\n        {\n          \"rule\": \"privileged-or-debug\",\n          \"offset\": 18\n        }\n      ]\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-sensitive-data-detector": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    [\n      {\n        \"rule\": \"secret-key\",\n        \"offset\": 22\n      }\n    ]\n  ]\n}",
+      "{\n  \"documents\": [\n    [\n      {\n        \"rule\": \"secret-key\",\n        \"offset\": 47\n      }\n    ]\n  ]\n}"
+    ]
+  },
+  "yaml-sensitive-data-masking": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "replacement",
+        "type": "text",
+        "default": "[REDACTED]"
+      },
+      {
+        "name": "recoveryCopy",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "service:\n  username: demo\n  password: \"[REDACTED]\"\n",
+      "values: &base { password: \"[WITHHELD]\", enabled: true }\ncopy: *base\n"
+    ]
+  },
+  "yaml-secret-scanner": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    []\n  ]\n}",
+      "{\n  \"documents\": [\n    [\n      {\n        \"rule\": \"secret-key\",\n        \"offset\": 15\n      },\n      {\n        \"rule\": \"secret-key\",\n        \"offset\": 57\n      }\n    ]\n  ]\n}"
+    ]
+  },
+  "yaml-unsafe-tag-detector": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    [\n      {\n        \"tag\": \"!ApplicationWidget\",\n        \"ecosystem\": \"custom\",\n        \"offset\": 27\n      }\n    ]\n  ]\n}",
+      "{\n  \"documents\": [\n    [\n      {\n        \"tag\": \"!Custom\",\n        \"ecosystem\": \"custom\",\n        \"offset\": 16\n      }\n    ]\n  ]\n}"
+    ]
+  },
+  "yaml-alias-expansion-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    {\n      \"aliases\": 1,\n      \"anchors\": 1,\n      \"expandedNodes\": 9,\n      \"expandedCharacters\": 22,\n      \"expandedDepth\": 3,\n      \"issues\": []\n    }\n  ]\n}",
+      "{\n  \"documents\": [\n    {\n      \"aliases\": 2,\n      \"anchors\": 1,\n      \"expandedNodes\": 13,\n      \"expandedCharacters\": 30,\n      \"expandedDepth\": 4,\n      \"issues\": []\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-sanitizer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      },
+      {
+        "name": "replacement",
+        "type": "text",
+        "default": "[REDACTED]"
+      }
+    ],
+    "examples": [
+      "service:\n  username: demo\n  password: \"[REDACTED]\"\n",
+      "details: { password: \"[WITHHELD]\", environment: dev }\n"
+    ]
+  },
+  "yaml-configuration-security-checker": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "version",
+        "type": "select",
+        "default": "1.2",
+        "values": [
+          "1.2",
+          "1.1"
+        ]
+      }
+    ],
+    "examples": [
+      "{\n  \"documents\": [\n    [\n      {\n        \"rule\": \"privileged-or-debug\",\n        \"offset\": 13\n      },\n      {\n        \"rule\": \"unpinned-image\",\n        \"offset\": 32\n      }\n    ]\n  ]\n}",
+      "{\n  \"documents\": [\n    [\n      {\n        \"rule\": \"unpinned-image\",\n        \"offset\": 18\n      },\n      {\n        \"rule\": \"privileged-or-debug\",\n        \"offset\": 41\n      }\n    ]\n  ]\n}"
+    ]
+  },
+  "docker-compose-generator": {
+    "options": [
+      {
+        "name": "service",
+        "type": "text",
+        "default": "web"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "nginxinc/nginx-unprivileged:1.28-alpine"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "name": "environment",
+        "type": "textarea",
+        "default": "{}"
+      },
+      {
+        "name": "profile",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "healthcheck",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "services:\n  web:\n    image: nginxinc/nginx-unprivileged:1.28-alpine\n    ports:\n      - 8080:8080\n",
+      "services:\n  storefront:\n    image: nginxinc/nginx-unprivileged:1.28-alpine\n    ports:\n      - 8081:8081\n    healthcheck:\n      test:\n        - CMD\n        - wget\n        - -q\n        - -O\n        - /dev/null\n        - http://localhost:8081\n      interval: 30s\n      timeout: 5s\n      retries: 3\n"
+    ]
+  },
+  "docker-compose-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "docker-compose-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "interpolate",
+        "type": "boolean",
+        "default": false
+      },
+      {
+        "name": "environment",
+        "type": "textarea",
+        "default": "{}"
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"services\": [\n    {\n      \"name\": \"web\",\n      \"image\": \"nginxinc/nginx-unprivileged:1.28-alpine\",\n      \"dependencies\": [],\n      \"profiles\": [],\n      \"healthcheck\": false\n    }\n  ],\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"services\": [\n    {\n      \"name\": \"web\",\n      \"image\": \"nginx:1.28\",\n      \"dependencies\": [],\n      \"profiles\": [],\n      \"healthcheck\": false\n    }\n  ],\n  \"findings\": []\n}"
+    ]
+  },
+  "docker-compose-converter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "target",
+        "type": "select",
+        "default": "spec",
+        "values": [
+          "spec",
+          "v2",
+          "kubernetes",
+          "compose"
+        ]
+      }
+    ],
+    "examples": [
+      "services:\n  web:\n    image: nginxinc/nginx-unprivileged:1.28-alpine\n    ports:\n      - 8080:8080\n",
+      "---\napiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: web\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n---\napiVersion: v1\nkind: Service\nmetadata:\n  name: web\nspec:\n  selector:\n    app: web\n  ports:\n    - name: port-0\n      port: 8080\n      targetPort: 8080\n"
+    ]
+  },
+  "kubernetes-deployment-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "nginxinc/nginx-unprivileged:1.28-alpine"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "name": "replicas",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 1000
+      }
+    ],
+    "examples": [
+      "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: example\n  template:\n    metadata:\n      labels:\n        app: example\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: example\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n",
+      "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  replicas: 3\n  selector:\n    matchLabels:\n      app: storefront\n  template:\n    metadata:\n      labels:\n        app: storefront\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: storefront\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n"
+    ]
+  },
+  "kubernetes-service-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "name": "serviceType",
+        "type": "select",
+        "default": "ClusterIP",
+        "values": [
+          "ClusterIP",
+          "NodePort",
+          "LoadBalancer"
+        ]
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: Service\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  type: ClusterIP\n  selector:\n    app: example\n  ports:\n    - port: 8080\n      targetPort: http\n",
+      "apiVersion: v1\nkind: Service\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  type: ClusterIP\n  selector:\n    app: storefront\n  ports:\n    - port: 8081\n      targetPort: http\n"
+    ]
+  },
+  "kubernetes-configmap-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "data",
+        "type": "textarea",
+        "default": "example: value"
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\ndata:\n  example: value\n",
+      "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: settings\n  namespace: default\n  labels:\n    app: settings\ndata:\n  mode: production\n"
+    ]
+  },
+  "kubernetes-secret-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "data",
+        "type": "textarea",
+        "default": "example: value"
+      },
+      {
+        "name": "secretEncoding",
+        "type": "select",
+        "default": "stringData",
+        "values": [
+          "stringData",
+          "base64"
+        ]
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: Secret\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\ntype: Opaque\nstringData:\n  example: value\n",
+      "apiVersion: v1\nkind: Secret\nmetadata:\n  name: demo-credentials\n  namespace: default\n  labels:\n    app: demo-credentials\ntype: Opaque\ndata:\n  username: ZGVtbw==\n"
+    ]
+  },
+  "kubernetes-ingress-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "host",
+        "type": "text",
+        "default": "example.com"
+      },
+      {
+        "name": "ingressClass",
+        "type": "text",
+        "default": "nginx"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      }
+    ],
+    "examples": [
+      "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  ingressClassName: nginx\n  rules:\n    - host: example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: example\n                port:\n                  number: 8080\n",
+      "apiVersion: networking.k8s.io/v1\nkind: Ingress\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  ingressClassName: nginx\n  rules:\n    - host: shop.example.test\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: storefront\n                port:\n                  number: 8080\n"
+    ]
+  },
+  "kubernetes-namespace-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: example\n  labels:\n    app: example\n",
+      "apiVersion: v1\nkind: Namespace\nmetadata:\n  name: storefront\n  labels:\n    app: storefront\n"
+    ]
+  },
+  "kubernetes-statefulset-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "nginxinc/nginx-unprivileged:1.28-alpine"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "name": "replicas",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 1000
+      },
+      {
+        "name": "serviceName",
+        "type": "text",
+        "default": "example"
+      }
+    ],
+    "examples": [
+      "apiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  replicas: 2\n  serviceName: example\n  selector:\n    matchLabels:\n      app: example\n  template:\n    metadata:\n      labels:\n        app: example\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: example\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n",
+      "apiVersion: apps/v1\nkind: StatefulSet\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  replicas: 3\n  serviceName: storefront\n  selector:\n    matchLabels:\n      app: storefront\n  template:\n    metadata:\n      labels:\n        app: storefront\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: storefront\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n"
+    ]
+  },
+  "kubernetes-daemonset-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "nginxinc/nginx-unprivileged:1.28-alpine"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      }
+    ],
+    "examples": [
+      "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  selector:\n    matchLabels:\n      app: example\n  template:\n    metadata:\n      labels:\n        app: example\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: example\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n",
+      "apiVersion: apps/v1\nkind: DaemonSet\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  selector:\n    matchLabels:\n      app: storefront\n  template:\n    metadata:\n      labels:\n        app: storefront\n    spec:\n      automountServiceAccountToken: false\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n      containers:\n        - name: storefront\n          image: nginxinc/nginx-unprivileged:1.28-alpine\n          ports:\n            - name: http\n              containerPort: 8080\n          readinessProbe:\n            tcpSocket:\n              port: 8080\n          livenessProbe:\n            tcpSocket:\n              port: 8080\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n"
+    ]
+  },
+  "kubernetes-job-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "busybox:1.37"
+      }
+    ],
+    "examples": [
+      "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  template:\n    metadata:\n      labels:\n        app: example\n    spec:\n      automountServiceAccountToken: false\n      restartPolicy: Never\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n        runAsUser: 65532\n        runAsGroup: 65532\n      containers:\n        - name: example\n          image: busybox:1.37\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n          command:\n            - \"true\"\n  backoffLimit: 2\n",
+      "apiVersion: batch/v1\nkind: Job\nmetadata:\n  name: verify-order\n  namespace: default\n  labels:\n    app: verify-order\nspec:\n  template:\n    metadata:\n      labels:\n        app: verify-order\n    spec:\n      automountServiceAccountToken: false\n      restartPolicy: Never\n      securityContext:\n        runAsNonRoot: true\n        seccompProfile:\n          type: RuntimeDefault\n        runAsUser: 65532\n        runAsGroup: 65532\n      containers:\n        - name: verify-order\n          image: busybox:1.37\n          resources:\n            requests:\n              cpu: 50m\n              memory: 32Mi\n            limits:\n              cpu: 250m\n              memory: 128Mi\n          securityContext:\n            allowPrivilegeEscalation: false\n            capabilities:\n              drop:\n                - ALL\n          command:\n            - \"true\"\n  backoffLimit: 2\n"
+    ]
+  },
+  "kubernetes-cronjob-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": "busybox:1.37"
+      },
+      {
+        "name": "schedule",
+        "type": "text",
+        "default": "0 2 * * *"
+      }
+    ],
+    "examples": [
+      "apiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  schedule: 0 2 * * *\n  concurrencyPolicy: Forbid\n  jobTemplate:\n    spec:\n      template:\n        metadata:\n          labels:\n            app: example\n        spec:\n          automountServiceAccountToken: false\n          restartPolicy: Never\n          securityContext:\n            runAsNonRoot: true\n            seccompProfile:\n              type: RuntimeDefault\n            runAsUser: 65532\n            runAsGroup: 65532\n          containers:\n            - name: example\n              image: busybox:1.37\n              resources:\n                requests:\n                  cpu: 50m\n                  memory: 32Mi\n                limits:\n                  cpu: 250m\n                  memory: 128Mi\n              securityContext:\n                allowPrivilegeEscalation: false\n                capabilities:\n                  drop:\n                    - ALL\n              command:\n                - \"true\"\n      backoffLimit: 2\n",
+      "apiVersion: batch/v1\nkind: CronJob\nmetadata:\n  name: verify-order\n  namespace: default\n  labels:\n    app: verify-order\nspec:\n  schedule: 0 6 * * *\n  concurrencyPolicy: Forbid\n  jobTemplate:\n    spec:\n      template:\n        metadata:\n          labels:\n            app: verify-order\n        spec:\n          automountServiceAccountToken: false\n          restartPolicy: Never\n          securityContext:\n            runAsNonRoot: true\n            seccompProfile:\n              type: RuntimeDefault\n            runAsUser: 65532\n            runAsGroup: 65532\n          containers:\n            - name: verify-order\n              image: busybox:1.37\n              resources:\n                requests:\n                  cpu: 50m\n                  memory: 32Mi\n                limits:\n                  cpu: 250m\n                  memory: 128Mi\n              securityContext:\n                allowPrivilegeEscalation: false\n                capabilities:\n                  drop:\n                    - ALL\n              command:\n                - \"true\"\n      backoffLimit: 2\n"
+    ]
+  },
+  "kubernetes-persistentvolume-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "storage",
+        "type": "text",
+        "default": "1Gi"
+      },
+      {
+        "name": "server",
+        "type": "text",
+        "default": "nfs.example.com"
+      },
+      {
+        "name": "exportPath",
+        "type": "text",
+        "default": "/exports/example"
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: example\n  labels:\n    app: example\nspec:\n  capacity:\n    storage: 1Gi\n  accessModes:\n    - ReadWriteMany\n  persistentVolumeReclaimPolicy: Retain\n  nfs:\n    server: nfs.example.com\n    path: /exports/example\n",
+      "apiVersion: v1\nkind: PersistentVolume\nmetadata:\n  name: orders\n  labels:\n    app: orders\nspec:\n  capacity:\n    storage: 5Gi\n  accessModes:\n    - ReadWriteMany\n  persistentVolumeReclaimPolicy: Retain\n  nfs:\n    server: nfs.example.com\n    path: /exports/example\n"
+    ]
+  },
+  "kubernetes-persistentvolumeclaim-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "storage",
+        "type": "text",
+        "default": "1Gi"
+      },
+      {
+        "name": "storageClass",
+        "type": "text",
+        "default": "standard"
+      }
+    ],
+    "examples": [
+      "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: standard\n  resources:\n    requests:\n      storage: 1Gi\n",
+      "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata:\n  name: orders\n  namespace: default\n  labels:\n    app: orders\nspec:\n  accessModes:\n    - ReadWriteOnce\n  storageClassName: standard\n  resources:\n    requests:\n      storage: 5Gi\n"
+    ]
+  },
+  "kubernetes-hpa-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "minReplicas",
+        "type": "number",
+        "default": 1,
+        "min": 1,
+        "max": 1000
+      },
+      {
+        "name": "maxReplicas",
+        "type": "number",
+        "default": 5,
+        "min": 1,
+        "max": 1000
+      },
+      {
+        "name": "cpuTarget",
+        "type": "number",
+        "default": 70,
+        "min": 1,
+        "max": 1000
+      }
+    ],
+    "examples": [
+      "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  minReplicas: 1\n  maxReplicas: 5\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: example\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70\n",
+      "apiVersion: autoscaling/v2\nkind: HorizontalPodAutoscaler\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  minReplicas: 2\n  maxReplicas: 8\n  scaleTargetRef:\n    apiVersion: apps/v1\n    kind: Deployment\n    name: storefront\n  metrics:\n    - type: Resource\n      resource:\n        name: cpu\n        target:\n          type: Utilization\n          averageUtilization: 70\n"
+    ]
+  },
+  "kubernetes-networkpolicy-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "allowFromApp",
+        "type": "text",
+        "default": "frontend"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      }
+    ],
+    "examples": [
+      "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nspec:\n  podSelector:\n    matchLabels:\n      app: example\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - protocol: TCP\n          port: 8080\n",
+      "apiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nspec:\n  podSelector:\n    matchLabels:\n      app: storefront\n  policyTypes:\n    - Ingress\n  ingress:\n    - from:\n        - podSelector:\n            matchLabels:\n              app: frontend\n      ports:\n        - protocol: TCP\n          port: 8080\n"
+    ]
+  },
+  "kubernetes-rbac-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "roleResource",
+        "type": "select",
+        "default": "configmaps",
+        "values": [
+          "configmaps",
+          "pods",
+          "services"
+        ]
+      }
+    ],
+    "examples": [
+      "apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: example\n  namespace: default\n  labels:\n    app: example\nrules:\n  - apiGroups:\n      - \"\"\n    resources:\n      - configmaps\n    verbs:\n      - get\n      - list\n",
+      "apiVersion: rbac.authorization.k8s.io/v1\nkind: Role\nmetadata:\n  name: storefront\n  namespace: default\n  labels:\n    app: storefront\nrules:\n  - apiGroups:\n      - \"\"\n    resources:\n      - services\n    verbs:\n      - get\n      - list\n"
+    ]
+  },
+  "kubernetes-manifest-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 2,\n  \"findings\": []\n}"
+    ]
+  },
+  "kubernetes-manifest-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"resources\": [\n    {\n      \"kind\": \"Service\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"web\"\n    }\n  ],\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 2,\n  \"resources\": [\n    {\n      \"kind\": \"Service\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"web\"\n    },\n    {\n      \"kind\": \"Pod\",\n      \"apiVersion\": \"v1\",\n      \"name\": \"check\"\n    }\n  ],\n  \"findings\": [\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/1/spec/containers/0/resources\",\n      \"message\": \"Set CPU and memory requests and limits.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/1/spec/containers/0/securityContext\",\n      \"message\": \"Set allowPrivilegeEscalation to false and avoid privileged mode.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/1/spec/containers/0/securityContext/runAsNonRoot\",\n      \"message\": \"Run as a non-root user.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/1/spec/containers/0\",\n      \"message\": \"Configure readiness and liveness probes for long-running containers.\"\n    }\n  ]\n}"
+    ]
+  },
+  "kubernetes-security-analyzer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"securityWarnings\": 0,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"securityWarnings\": 4,\n  \"findings\": [\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/0/spec/containers/0/resources\",\n      \"message\": \"Set CPU and memory requests and limits.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/0/spec/containers/0/securityContext\",\n      \"message\": \"Set allowPrivilegeEscalation to false and avoid privileged mode.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/0/spec/containers/0/securityContext/runAsNonRoot\",\n      \"message\": \"Run as a non-root user.\"\n    },\n    {\n      \"severity\": \"warning\",\n      \"path\": \"/0/spec/containers/0\",\n      \"message\": \"Configure readiness and liveness probes for long-running containers.\"\n    }\n  ]\n}"
+    ]
+  },
+  "helm-values-generator": {
+    "options": [
+      {
+        "name": "imageRepository",
+        "type": "text",
+        "default": "nginxinc/nginx-unprivileged"
+      },
+      {
+        "name": "imageTag",
+        "type": "text",
+        "default": "1.28-alpine"
+      },
+      {
+        "name": "replicas",
+        "type": "number",
+        "default": 2,
+        "min": 0,
+        "max": 1000
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 1,
+        "max": 65535
+      }
+    ],
+    "examples": [
+      "replicaCount: 2\nimage:\n  repository: nginxinc/nginx-unprivileged\n  tag: 1.28-alpine\n  pullPolicy: IfNotPresent\nservice:\n  type: ClusterIP\n  port: 8080\n",
+      "replicaCount: 3\nimage:\n  repository: nginxinc/nginx-unprivileged\n  tag: 1.28-alpine\n  pullPolicy: IfNotPresent\nservice:\n  type: ClusterIP\n  port: 8080\n"
+    ]
+  },
+  "helm-values-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "schema",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "kustomize-config-generator": {
+    "options": [
+      {
+        "name": "resources",
+        "type": "textarea",
+        "default": "../base"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      },
+      {
+        "name": "namePrefix",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "patches",
+        "type": "textarea",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources:\n  - ../base\nnamespace: default\n",
+      "apiVersion: kustomize.config.k8s.io/v1beta1\nkind: Kustomization\nresources:\n  - ../base\nnamespace: default\nnamePrefix: stage-\n"
+    ]
+  },
+  "github-actions-workflow-generator": {
+    "options": [
+      {
+        "name": "job",
+        "type": "text",
+        "default": "test"
+      },
+      {
+        "name": "task",
+        "type": "select",
+        "default": "node",
+        "values": [
+          "node",
+          "python"
+        ]
+      },
+      {
+        "name": "branch",
+        "type": "text",
+        "default": "main"
+      }
+    ],
+    "examples": [
+      "name: CI\non:\n  push:\n    branches:\n      - main\n  pull_request: {}\npermissions:\n  contents: read\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\n        with:\n          node-version: \"22\"\n          cache: npm\n      - run: npm ci && npm test\n",
+      "name: CI\non:\n  push:\n    branches:\n      - develop\n  pull_request: {}\npermissions:\n  contents: read\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\n        with:\n          persist-credentials: false\n      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce\n        with:\n          node-version: \"22\"\n          cache: npm\n      - run: npm ci && npm test\n"
+    ]
+  },
+  "github-actions-workflow-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "gitlab-ci-cd-generator": {
+    "options": [
+      {
+        "name": "job",
+        "type": "text",
+        "default": "test"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "task",
+        "type": "select",
+        "default": "node",
+        "values": [
+          "node",
+          "python"
+        ]
+      }
+    ],
+    "examples": [
+      "stages:\n  - test\ntest:\n  image: node:22-alpine\n  stage: test\n  script:\n    - npm ci && npm test\n",
+      "stages:\n  - test\ncheck:\n  image: node:22-alpine\n  stage: test\n  script:\n    - npm ci && npm test\n"
+    ]
+  },
+  "gitlab-ci-cd-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "azure-pipelines-generator": {
+    "options": [
+      {
+        "name": "job",
+        "type": "text",
+        "default": "test"
+      },
+      {
+        "name": "task",
+        "type": "select",
+        "default": "node",
+        "values": [
+          "node",
+          "python"
+        ]
+      },
+      {
+        "name": "branch",
+        "type": "text",
+        "default": "main"
+      }
+    ],
+    "examples": [
+      "trigger:\n  - main\njobs:\n  - job: test\n    pool:\n      vmImage: ubuntu-latest\n    steps:\n      - task: UseNode@1\n        inputs:\n          version: 22.x\n      - script: npm ci && npm test\n",
+      "trigger:\n  - develop\njobs:\n  - job: Check\n    pool:\n      vmImage: ubuntu-latest\n    steps:\n      - task: UseNode@1\n        inputs:\n          version: 22.x\n      - script: npm ci && npm test\n"
+    ]
+  },
+  "azure-pipelines-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "bitbucket-pipelines-generator": {
+    "options": [
+      {
+        "name": "image",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "task",
+        "type": "select",
+        "default": "node",
+        "values": [
+          "node",
+          "python"
+        ]
+      }
+    ],
+    "examples": [
+      "image: node:22-alpine\npipelines:\n  default:\n    - step:\n        name: Run tests\n        script:\n          - npm ci && npm test\n",
+      "image: node:24-alpine\npipelines:\n  default:\n    - step:\n        name: Run tests\n        script:\n          - npm ci && npm test\n"
+    ]
+  },
+  "circleci-config-generator": {
+    "options": [
+      {
+        "name": "job",
+        "type": "text",
+        "default": "test"
+      },
+      {
+        "name": "image",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "task",
+        "type": "select",
+        "default": "node",
+        "values": [
+          "node",
+          "python"
+        ]
+      }
+    ],
+    "examples": [
+      "version: 2.1\njobs:\n  test:\n    docker:\n      - image: cimg/node:22.14\n    steps:\n      - checkout\n      - run: npm ci && npm test\nworkflows:\n  ci:\n    jobs:\n      - test\n",
+      "version: 2.1\njobs:\n  check:\n    docker:\n      - image: cimg/node:22.14\n    steps:\n      - checkout\n      - run: npm ci && npm test\nworkflows:\n  ci:\n    jobs:\n      - check\n"
+    ]
+  },
+  "ansible-playbook-generator": {
+    "options": [
+      {
+        "name": "hosts",
+        "type": "text",
+        "default": "all"
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "default": "Inventory is reachable"
+      },
+      {
+        "name": "gatherFacts",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "- name: Check inventory connectivity\n  hosts: all\n  gather_facts: false\n  tasks:\n    - name: Check connection\n      ansible.builtin.ping: {}\n    - name: Print message\n      ansible.builtin.debug:\n        msg: Inventory is reachable\n",
+      "- name: Check inventory connectivity\n  hosts: all\n  gather_facts: true\n  tasks:\n    - name: Check connection\n      ansible.builtin.ping: {}\n    - name: Print message\n      ansible.builtin.debug:\n        msg: Inventory is reachable\n"
+    ]
+  },
+  "ansible-playbook-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "ansible-inventory-generator": {
+    "options": [
+      {
+        "name": "group",
+        "type": "text",
+        "default": "web"
+      },
+      {
+        "name": "hosts",
+        "type": "textarea",
+        "default": "web01.example.com\nweb02.example.com"
+      },
+      {
+        "name": "remoteUser",
+        "type": "text",
+        "default": "deploy"
+      }
+    ],
+    "examples": [
+      "all:\n  children:\n    web:\n      hosts:\n        web01.example.com:\n          ansible_user: deploy\n        web02.example.com:\n          ansible_user: deploy\n",
+      "all:\n  children:\n    stage:\n      hosts:\n        web1.example.test:\n          ansible_user: deploy\n        web2.example.test:\n          ansible_user: deploy\n"
+    ]
+  },
+  "argo-cd-application-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "repository",
+        "type": "text",
+        "default": "https://github.com/example/platform.git"
+      },
+      {
+        "name": "revision",
+        "type": "text",
+        "default": "main"
+      },
+      {
+        "name": "repositoryPath",
+        "type": "text",
+        "default": "manifests"
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "default": "default"
+      }
+    ],
+    "examples": [
+      "apiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: example\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/example/platform.git\n    targetRevision: main\n    path: manifests\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: default\n",
+      "apiVersion: argoproj.io/v1alpha1\nkind: Application\nmetadata:\n  name: storefront\n  namespace: argocd\nspec:\n  project: default\n  source:\n    repoURL: https://github.com/example/platform.git\n    targetRevision: main\n    path: manifests\n  destination:\n    server: https://kubernetes.default.svc\n    namespace: stage\n"
+    ]
+  },
+  "tekton-pipeline-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "checks"
+      },
+      {
+        "name": "taskName",
+        "type": "text",
+        "default": "run-tests"
+      },
+      {
+        "name": "taskRef",
+        "type": "text",
+        "default": "run-tests"
+      }
+    ],
+    "examples": [
+      "apiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: checks\nspec:\n  tasks:\n    - name: run-tests\n      taskRef:\n        name: run-tests\n",
+      "apiVersion: tekton.dev/v1\nkind: Pipeline\nmetadata:\n  name: storefront\nspec:\n  tasks:\n    - name: run-tests\n      taskRef:\n        name: verify-order\n"
+    ]
+  },
+  "prometheus-config-generator": {
+    "options": [
+      {
+        "name": "job",
+        "type": "text",
+        "default": "app"
+      },
+      {
+        "name": "interval",
+        "type": "text",
+        "default": "30s"
+      },
+      {
+        "name": "targets",
+        "type": "textarea",
+        "default": "localhost:9090"
+      }
+    ],
+    "examples": [
+      "global:\n  scrape_interval: 30s\nscrape_configs:\n  - job_name: app\n    static_configs:\n      - targets:\n          - localhost:9090\n",
+      "global:\n  scrape_interval: 30s\nscrape_configs:\n  - job_name: storefront\n    static_configs:\n      - targets:\n          - storefront.example.test:9090\n"
+    ]
+  },
+  "alertmanager-config-generator": {
+    "options": [
+      {
+        "name": "receiver",
+        "type": "text",
+        "default": "webhook"
+      },
+      {
+        "name": "receiverUrl",
+        "type": "text",
+        "default": "https://alerts.example.com/notify"
+      },
+      {
+        "name": "interval",
+        "type": "text",
+        "default": "4h"
+      }
+    ],
+    "examples": [
+      "route:\n  receiver: webhook\n  group_by:\n    - alertname\n  group_wait: 30s\n  group_interval: 5m\n  repeat_interval: 4h\nreceivers:\n  - name: webhook\n    webhook_configs:\n      - url: https://alerts.example.com/notify\n        send_resolved: true\n",
+      "route:\n  receiver: storefront\n  group_by:\n    - alertname\n  group_wait: 30s\n  group_interval: 5m\n  repeat_interval: 4h\nreceivers:\n  - name: storefront\n    webhook_configs:\n      - url: https://storefront.example.test/alert\n        send_resolved: true\n"
+    ]
+  },
+  "spring-boot-yaml-generator": {
+    "options": [
+      {
+        "name": "applicationName",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "name": "includeActuator",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "spring:\n  application:\n    name: example\nserver:\n  port: 8080\n",
+      "spring:\n  application:\n    name: storefront\nserver:\n  port: 8081\n"
+    ]
+  },
+  "spring-boot-yaml-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"documents\": 1,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"documents\": 2,\n  \"findings\": []\n}"
+    ]
+  },
+  "spring-boot-properties-converter": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "target",
+        "type": "select",
+        "default": "properties",
+        "values": [
+          "properties",
+          "yaml"
+        ]
+      }
+    ],
+    "examples": [
+      "spring.application.name=example\nserver.port=8080\n",
+      "spring:\n  application:\n    name: example\nserver:\n  port: \"8080\"\n"
+    ]
+  },
+  "spring-boot-profile-generator": {
+    "options": [
+      {
+        "name": "applicationName",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 8080,
+        "min": 0,
+        "max": 65535
+      },
+      {
+        "name": "profile",
+        "type": "select",
+        "default": "dev",
+        "values": [
+          "dev",
+          "stage",
+          "prod"
+        ]
+      },
+      {
+        "name": "profilePort",
+        "type": "number",
+        "default": 8081,
+        "min": 0,
+        "max": 65535
+      }
+    ],
+    "examples": [
+      "spring:\n  application:\n    name: example\nserver:\n  port: 8080\n---\nspring:\n  config:\n    activate:\n      on-profile: dev\nserver:\n  port: 8081\n",
+      "spring:\n  application:\n    name: example\nserver:\n  port: 8080\n---\nspring:\n  config:\n    activate:\n      on-profile: stage\nserver:\n  port: 8081\n"
+    ]
+  },
+  "openapi-yaml-generator": {
+    "options": [
+      {
+        "name": "title",
+        "type": "text",
+        "default": "Example API"
+      },
+      {
+        "name": "apiVersion",
+        "type": "text",
+        "default": "1.0.0"
+      },
+      {
+        "name": "specVersion",
+        "type": "select",
+        "default": "3.1.0",
+        "values": [
+          "3.0.3",
+          "3.1.0"
+        ]
+      },
+      {
+        "name": "route",
+        "type": "text",
+        "default": "/health"
+      },
+      {
+        "name": "method",
+        "type": "select",
+        "default": "get",
+        "values": [
+          "get",
+          "put",
+          "post",
+          "delete",
+          "options",
+          "head",
+          "patch",
+          "trace"
+        ]
+      }
+    ],
+    "examples": [
+      "openapi: 3.1.0\ninfo:\n  title: Example API\n  version: 1.0.0\npaths:\n  /health:\n    get:\n      responses:\n        \"200\":\n          description: Success\n",
+      "openapi: 3.1.0\ninfo:\n  title: Storefront API\n  version: 1.0.0\npaths:\n  /orders:\n    get:\n      responses:\n        \"200\":\n          description: Success\n"
+    ]
+  },
+  "openapi-yaml-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "swagger-yaml-viewer": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      },
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"title\": \"Status API\",\n  \"version\": \"3.1.0\",\n  \"operations\": [\n    {\n      \"method\": \"GET\",\n      \"path\": \"/status\",\n      \"title\": \"\",\n      \"parameters\": [],\n      \"responses\": \"200\"\n    }\n  ],\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"title\": \"Status API\",\n  \"version\": \"3.1.0\",\n  \"operations\": [\n    {\n      \"method\": \"GET\",\n      \"path\": \"/status\",\n      \"title\": \"\",\n      \"parameters\": [],\n      \"responses\": \"200\"\n    }\n  ],\n  \"findings\": []\n}"
+    ]
+  },
+  "asyncapi-yaml-generator": {
+    "options": [
+      {
+        "name": "title",
+        "type": "text",
+        "default": "Example API"
+      },
+      {
+        "name": "apiVersion",
+        "type": "text",
+        "default": "1.0.0"
+      },
+      {
+        "name": "specVersion",
+        "type": "select",
+        "default": "3.0.0",
+        "values": [
+          "2.6.0",
+          "3.0.0"
+        ]
+      },
+      {
+        "name": "channel",
+        "type": "text",
+        "default": "events"
+      },
+      {
+        "name": "direction",
+        "type": "select",
+        "default": "send",
+        "values": [
+          "send",
+          "receive"
+        ]
+      }
+    ],
+    "examples": [
+      "asyncapi: 3.0.0\ninfo:\n  title: Example API\n  version: 1.0.0\nchannels:\n  events:\n    address: events\n    messages:\n      event:\n        name: event\n        payload:\n          type: object\n          properties:\n            id:\n              type: string\n          required:\n            - id\noperations:\n  events:\n    action: send\n    channel:\n      $ref: \"#/channels/events\"\n    messages:\n      - $ref: \"#/channels/events/messages/event\"\n",
+      "asyncapi: 3.0.0\ninfo:\n  title: Storefront events\n  version: 1.0.0\nchannels:\n  events:\n    address: orders.created\n    messages:\n      event:\n        name: event\n        payload:\n          type: object\n          properties:\n            id:\n              type: string\n          required:\n            - id\noperations:\n  events:\n    action: send\n    channel:\n      $ref: \"#/channels/events\"\n    messages:\n      - $ref: \"#/channels/events/messages/event\"\n"
+    ]
+  },
+  "asyncapi-yaml-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "traefik-config-generator": {
+    "options": [
+      {
+        "name": "name",
+        "type": "text",
+        "default": "example"
+      },
+      {
+        "name": "host",
+        "type": "text",
+        "default": "example.com"
+      },
+      {
+        "name": "upstreamUrl",
+        "type": "text",
+        "default": "http://web:8080"
+      },
+      {
+        "name": "tls",
+        "type": "boolean",
+        "default": false
+      }
+    ],
+    "examples": [
+      "http:\n  routers:\n    example:\n      rule: Host(`example.com`)\n      service: example\n  services:\n    example:\n      loadBalancer:\n        servers:\n          - url: http://web:8080\n",
+      "http:\n  routers:\n    example:\n      rule: Host(`storefront.example.test`)\n      service: example\n  services:\n    example:\n      loadBalancer:\n        servers:\n          - url: http://storefront:8080\n"
+    ]
+  },
+  "haproxy-data-plane-api-config-generator": {
+    "options": [
+      {
+        "name": "host",
+        "type": "text",
+        "default": "127.0.0.1"
+      },
+      {
+        "name": "port",
+        "type": "number",
+        "default": 5555,
+        "min": 1,
+        "max": 65535
+      },
+      {
+        "name": "configurationFile",
+        "type": "text",
+        "default": "/etc/haproxy/haproxy.cfg"
+      },
+      {
+        "name": "userList",
+        "type": "text",
+        "default": "dataplaneapi"
+      }
+    ],
+    "examples": [
+      "config_version: 2\ndataplaneapi:\n  host: 127.0.0.1\n  port: 5555\n  userlist:\n    userlist: dataplaneapi\nhaproxy:\n  config_file: /etc/haproxy/haproxy.cfg\n  haproxy_bin: /usr/sbin/haproxy\n  reload:\n    reload_strategy: systemd\n    reload_delay: 5\n",
+      "config_version: 2\ndataplaneapi:\n  host: 127.0.0.1\n  port: 5556\n  userlist:\n    userlist: dataplaneapi\nhaproxy:\n  config_file: /etc/haproxy/haproxy.cfg\n  haproxy_bin: /usr/sbin/haproxy\n  reload:\n    reload_strategy: systemd\n    reload_delay: 5\n"
+    ]
+  },
+  "cloudformation-template-generator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "AWSTemplateFormatVersion: 2010-09-09\nResources:\n  Queue:\n    Type: AWS::SQS::Queue\n",
+      "AWSTemplateFormatVersion: 2010-09-09\nResources:\n  Queue:\n    Type: AWS::SQS::Queue\n    Properties:\n      QueueName: !Sub '${AWS::StackName}-events'\n"
+    ]
+  },
+  "cloudformation-template-validator": {
+    "options": [
+      {
+        "name": "source",
+        "type": "textarea",
+        "required": true
+      }
+    ],
+    "examples": [
+      "{\n  \"valid\": true,\n  \"findings\": []\n}",
+      "{\n  \"valid\": true,\n  \"findings\": []\n}"
+    ]
+  },
+  "yaml-syntax-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"mapping\",\n      \"description\": \"A colon followed by space separates a key from its value. Use braces in flow style.\",\n      \"example\": \"port: 8080\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"quoted scalar\",\n      \"description\": \"Use doubled single quotes inside single quotes. Double quotes support escapes such as newline and Unicode.\",\n      \"example\": \"owner: 'Ada''s team'\\nmessage: \\\"one\\\\ntwo\\\"\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-data-types-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"null\",\n      \"description\": \"The 1.2 core schema resolves null variants, ~ and empty scalar nodes as null. An explicitly quoted empty string remains a string.\",\n      \"example\": \"nothing: null\\nempty: ''\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"seq\",\n      \"description\": \"A sequence has ordered items. Items can mix node kinds.\",\n      \"example\": \"items: [blue, 2, {size: small}]\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-anchors-and-aliases-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"&anchor\",\n      \"description\": \"Attach an anchor to identify a node for later references in the same document.\",\n      \"example\": \"main: &service {port: 8080}\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"cycles and expansion\",\n      \"description\": \"A cyclic graph or repeated aliases can overwhelm a consumer that expands the graph into independent nodes. Bound the expanded size before converting.\",\n      \"example\": \"first: &settings {mode: dev}\\nsecond: *settings\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-tags-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"!!null\",\n      \"description\": \"The 1.2 core schema resolves null variants, ~ and empty scalar nodes as null. An explicitly quoted empty string remains a string.\",\n      \"example\": \"nothing: null\\nempty: ''\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"%TAG\",\n      \"description\": \"A directive maps a handle to a prefix within a document.\",\n      \"example\": \"%TAG !app! tag:example.test,2026:\\n---\\nname: !app!id demo\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-multiline-strings-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"| literal\",\n      \"description\": \"Keeps line breaks between content lines.\",\n      \"example\": \"text: |\\n  one\\n  two\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"indent indicator\",\n      \"description\": \"A digit from 1 through 9 sets content indentation relative to the parent block level.\",\n      \"example\": \"text: |2\\n    two leading spaces remain\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-schema-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"failsafe\",\n      \"description\": \"A baseline for representing mappings, sequences and strings.\",\n      \"example\": \"flag: on\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"JSON Schema draft 2020-12\",\n      \"description\": \"A separate validation vocabulary describes fields, constraints and references in data.\",\n      \"example\": \"type: object\\nrequired: [name]\\nproperties: {name: {type: string}}\"\n    }\n  ]\n}"
+    ]
+  },
+  "yaml-1-1-and-1-2-comparison": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"yes/no/on/off\",\n      \"description\": \"These are booleans in YAML 1.1 resolution and strings in YAML 1.2 core. Quote them for compatibility.\",\n      \"example\": \"switch: 'on'\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"merge keys\",\n      \"description\": \"Merge keys are a legacy extension. Enable this extension only when the target consumer supports it.\",\n      \"example\": \"key: '<<'\"\n    }\n  ]\n}"
+    ]
+  },
+  "docker-compose-yaml-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"services\",\n      \"description\": \"Maps a name to each Compose workload. Supply an image or a supported build definition.\",\n      \"example\": \"services:\\n  web:\\n    image: nginx:1.28\"\n    },\n    {\n      \"term\": \"profiles\",\n      \"description\": \"Services assigned to a profile can be enabled by selecting that profile.\",\n      \"example\": \"profiles: [debug]\"\n    },\n    {\n      \"term\": \"secrets / configs\",\n      \"description\": \"Declare named data resources and grant them to individual services. Keep secret files out of source control.\",\n      \"example\": \"secrets:\\n  db-password:\\n    file: ./secrets/db-password.txt\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"secrets / configs\",\n      \"description\": \"Declare named data resources and grant them to individual services. Keep secret files out of source control.\",\n      \"example\": \"secrets:\\n  db-password:\\n    file: ./secrets/db-password.txt\"\n    }\n  ]\n}"
+    ]
+  },
+  "kubernetes-yaml-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"apiVersion / kind\",\n      \"description\": \"Together these identify the resource schema and API version.\",\n      \"example\": \"apiVersion: apps/v1\\nkind: Deployment\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"stable API groups\",\n      \"description\": \"Ingress and NetworkPolicy use networking.k8s.io/v1, HPA uses autoscaling/v2, and CronJob uses batch/v1.\",\n      \"example\": \"apiVersion: batch/v1\\nkind: CronJob\"\n    }\n  ]\n}"
+    ]
+  },
+  "ci-cd-yaml-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"on / trigger / pipelines\",\n      \"description\": \"Event keys vary by provider. GitHub uses on, Azure supports trigger and Bitbucket uses pipelines for its pipeline definitions.\",\n      \"example\": \"'on': [push, pull_request]\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"permissions / actions\",\n      \"description\": \"Limit the workflow token's permissions and review external action references. Pin a reviewed third-party action to a full commit SHA.\",\n      \"example\": \"permissions: {contents: read}\"\n    }\n  ]\n}"
+    ]
+  },
+  "spring-boot-yaml-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"application.yaml\",\n      \"description\": \"Spring Boot reads external configuration from supported sources including YAML and Java properties.\",\n      \"example\": \"server:\\n  port: 8080\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"multi-document precedence\",\n      \"description\": \"Later active documents can override properties from earlier documents in the same file.\",\n      \"example\": \"server: {port: 8080}\\n---\\nspring.config.activate.on-profile: dev\\nserver: {port: 8081}\"\n    }\n  ]\n}"
+    ]
+  },
+  "openapi-yaml-reference": {
+    "options": [
+      {
+        "name": "search",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "examples": [
+      "{\n  \"matches\": [\n    {\n      \"term\": \"openapi / info\",\n      \"description\": \"The openapi field identifies the specification version. info.title and info.version describe the API.\",\n      \"example\": \"openapi: 3.1.1\\ninfo: {title: Shop API, version: 1.0.0}\"\n    }\n  ]\n}",
+      "{\n  \"matches\": [\n    {\n      \"term\": \"securitySchemes / security\",\n      \"description\": \"Declare authentication mechanisms under components and list required schemes at API or operation level.\",\n      \"example\": \"security: [{bearerAuth: []}]\"\n    }\n  ]\n}"
+    ]
+  }
+}
