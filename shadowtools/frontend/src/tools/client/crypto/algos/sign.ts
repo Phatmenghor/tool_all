@@ -47,7 +47,15 @@ export interface SignOut {
   format: string;
 }
 
-export async function signData(alg: SigAlg, keyText: string, pass: string, data: Uint8Array, hash: string, fmt: "der" | "raw", salt?: number): Promise<SignOut> {
+export async function signData(
+  alg: SigAlg,
+  keyText: string,
+  pass: string,
+  data: Uint8Array,
+  hash: string,
+  fmt: "der" | "raw",
+  salt?: number,
+): Promise<SignOut> {
   let key = keyText.trim();
   let generated: string | undefined;
   if (alg === "rsa-pkcs1" || alg === "rsa-pss") {
@@ -59,10 +67,20 @@ export async function signData(alg: SigAlg, keyText: string, pass: string, data:
     }
     const { rsaPublicPems } = await import("./rsa");
     const sig = await rsaSign(key, pass, data, alg === "rsa-pkcs1" ? "pkcs1" : "pss", hash as RsaHash, salt);
-    return { signature: sig, publicKey: (await rsaPublicPems(key, pass)).spki, generatedPrivateKey: generated, format: alg === "rsa-pss" ? "RSASSA-PSS" : "RSASSA-PKCS1-v1_5" };
+    return {
+      signature: sig,
+      publicKey: (await rsaPublicPems(key, pass)).spki,
+      generatedPrivateKey: generated,
+      format: alg === "rsa-pss" ? "RSASSA-PSS" : "RSASSA-PKCS1-v1_5",
+    };
   }
   if (alg === "dsa") {
-    let k = key ? dsaKey(key) : (() => { const p = ffKeyPair(2048); return { bits: 2048 as const, x: p.x, y: p.y }; })();
+    let k = key
+      ? dsaKey(key)
+      : (() => {
+          const p = ffKeyPair(2048);
+          return { bits: 2048 as const, x: p.x, y: p.y };
+        })();
     if (!key) generated = JSON.stringify({ bits: 2048, x: k.x!.toString(16) });
     if (!k.x) fail("badKey", { reason: "private value x missing" });
     const bits = k.bits;
@@ -71,7 +89,12 @@ export async function signData(alg: SigAlg, keyText: string, pass: string, data:
     const pub = k.y ?? (await import("./asym")).modPow(4n, k.x, (await import("./asym")).modpPrime(bits));
     k = { ...k, y: pub };
     const q = bits / 8;
-    return { signature: new Uint8Array([...bigToBytes(r, q), ...bigToBytes(s, q)]) as Bytes, publicKey: JSON.stringify({ bits, y: pub.toString(16) }), generatedPrivateKey: generated, format: "DSA (educational group, r||s)" };
+    return {
+      signature: new Uint8Array([...bigToBytes(r, q), ...bigToBytes(s, q)]) as Bytes,
+      publicKey: JSON.stringify({ bits, y: pub.toString(16) }),
+      generatedPrivateKey: generated,
+      format: "DSA (educational group, r||s)",
+    };
   }
   const want = alg === "ecdsa" ? null : alg;
   let rk: RawKey;
@@ -87,14 +110,28 @@ export async function signData(alg: SigAlg, keyText: string, pass: string, data:
     const sig = new Uint8Array(c.impl.sign(d, rk.priv, { prehash: false, format: fmt === "der" ? "der" : "compact" })) as Bytes;
     return { signature: sig, publicKey: publicPem(rk), generatedPrivateKey: generated, format: fmt === "der" ? "ASN.1 DER" : "raw r||s" };
   }
-  return { signature: new Uint8Array(c.impl.sign(data, rk.priv)) as Bytes, publicKey: publicPem(rk), generatedPrivateKey: generated, format: "EdDSA (RFC 8032)" };
+  return {
+    signature: new Uint8Array(c.impl.sign(data, rk.priv)) as Bytes,
+    publicKey: publicPem(rk),
+    generatedPrivateKey: generated,
+    format: "EdDSA (RFC 8032)",
+  };
 }
 
-export async function verifyData(alg: SigAlg, keyText: string, data: Uint8Array, sig: Uint8Array, hash: string, fmt: "der" | "raw", salt?: number): Promise<boolean> {
+export async function verifyData(
+  alg: SigAlg,
+  keyText: string,
+  data: Uint8Array,
+  sig: Uint8Array,
+  hash: string,
+  fmt: "der" | "raw",
+  salt?: number,
+): Promise<boolean> {
   const key = keyText.trim();
   if (!key) fail("fieldRequired", { field: "publicKey" });
   try {
-    if (alg === "rsa-pkcs1" || alg === "rsa-pss") return await rsaVerify(key, data, sig, alg === "rsa-pkcs1" ? "pkcs1" : "pss", hash as RsaHash, salt);
+    if (alg === "rsa-pkcs1" || alg === "rsa-pss")
+      return await rsaVerify(key, data, sig, alg === "rsa-pkcs1" ? "pkcs1" : "pss", hash as RsaHash, salt);
     if (alg === "dsa") {
       const k = dsaKey(key);
       if (!k.y || sig.length % 2) return false;
@@ -106,7 +143,10 @@ export async function verifyData(alg: SigAlg, keyText: string, data: Uint8Array,
     if (alg === "ecdsa") {
       if (c.family !== "ec") return false;
       const d = await digest(hash === "auto" ? defaultEcHash(c.id) : hash, data);
-      return c.impl.verify(fmt === "der" ? new Uint8Array(ecdsaDerToRaw(sig, c.size)) : sig, d, rk.pub, { prehash: false, format: "compact" });
+      return c.impl.verify(fmt === "der" ? new Uint8Array(ecdsaDerToRaw(sig, c.size)) : sig, d, rk.pub, {
+        prehash: false,
+        format: "compact",
+      });
     }
     return c.id === alg && c.impl.verify(sig, data, rk.pub);
   } catch {

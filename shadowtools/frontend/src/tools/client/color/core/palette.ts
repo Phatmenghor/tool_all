@@ -34,9 +34,11 @@ export function materialScale(base: Col): { key: string; color: Col }[] {
   const keys = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
   const out = keys.map((key, i) => ({
     key,
-    color: i === 5 ? base : fromOklch(Math.max(0.12, Math.min(0.98, ls[i])), i < 5 ? o.c * (0.18 + 0.164 * i) : o.c * (1 - 0.03 * (i - 5)), o.h),
+    color:
+      i === 5 ? base : fromOklch(Math.max(0.12, Math.min(0.98, ls[i])), i < 5 ? o.c * (0.18 + 0.164 * i) : o.c * (1 - 0.03 * (i - 5)), o.h),
   }));
-  for (const [i, key] of ["A100", "A200", "A400", "A700"].entries()) out.push({ key, color: fromOklch(0.8 - i * 0.07, Math.min(0.37, o.c * (1.15 + 0.08 * i)), o.h) });
+  for (const [i, key] of ["A100", "A200", "A400", "A700"].entries())
+    out.push({ key, color: fromOklch(0.8 - i * 0.07, Math.min(0.37, o.c * (1.15 + 0.08 * i)), o.h) });
   return out;
 }
 
@@ -71,7 +73,12 @@ export function sortItems(items: PaletteItem[], key: SortKey, descending = false
     if (key === "hue") return o.c < 0.02 ? -1 : o.h;
     if (key === "lightness") return o.l;
     if (key === "chroma") return o.c;
-    if (key === "luminance") return 0.2126 * channel(convert("lrgb", it.color), "r") + 0.7152 * channel(convert("lrgb", it.color), "g") + 0.0722 * channel(convert("lrgb", it.color), "b");
+    if (key === "luminance")
+      return (
+        0.2126 * channel(convert("lrgb", it.color), "r") +
+        0.7152 * channel(convert("lrgb", it.color), "g") +
+        0.0722 * channel(convert("lrgb", it.color), "b")
+      );
     if (key === "name") return (it.name ?? hexOf(it.color)).toLowerCase();
     return hexOf(it.color);
   };
@@ -87,7 +94,9 @@ export function sortItems(items: PaletteItem[], key: SortKey, descending = false
 export function dedupeItems(items: PaletteItem[], threshold = 0): PaletteItem[] {
   const kept: PaletteItem[] = [];
   for (const it of items) {
-    const dup = kept.some((k) => (threshold <= 0 ? hexOf(k.color, "map", true) === hexOf(it.color, "map", true) : deltaE(k.color, it.color, "ciede2000") < threshold));
+    const dup = kept.some((k) =>
+      threshold <= 0 ? hexOf(k.color, "map", true) === hexOf(it.color, "map", true) : deltaE(k.color, it.color, "ciede2000") < threshold,
+    );
     if (!dup) kept.push(it);
   }
   return kept;
@@ -95,7 +104,8 @@ export function dedupeItems(items: PaletteItem[], threshold = 0): PaletteItem[] 
 
 // ----------------------------------------------------------------------------------------------------------------- output
 
-export const asItems = (cols: Col[], names?: string[]): PaletteItem[] => cols.map((color, i) => ({ color, name: names?.[i], source: hexOf(color) }));
+export const asItems = (cols: Col[], names?: string[]): PaletteItem[] =>
+  cols.map((color, i) => ({ color, name: names?.[i], source: hexOf(color) }));
 
 /** The report shape every palette tool returns. */
 export function paletteReport(items: PaletteItem[], o: Opts, extra: ReportData = {}): ReportData {
@@ -106,8 +116,15 @@ export function paletteReport(items: PaletteItem[], o: Opts, extra: ReportData =
   return {
     ...extra,
     count: items.length,
-    swatches: swatches(cols, items.map((i) => i.name ?? "")),
-    colors: items.map((i, idx) => ({ name: labels[idx], value: formatColor(i.color, fmt, f).text, hex: hexOf(i.color, "map", alphaOf(i.color) < 1, f.upper ?? false) })),
+    swatches: swatches(
+      cols,
+      items.map((i) => i.name ?? ""),
+    ),
+    colors: items.map((i, idx) => ({
+      name: labels[idx],
+      value: formatColor(i.color, fmt, f).text,
+      hex: hexOf(i.color, "map", alphaOf(i.color) < 1, f.upper ?? false),
+    })),
     paletteText: items.map((i, idx) => `${labels[idx]}: ${hexOf(i.color, "map", alphaOf(i.color) < 1)}`).join("\n"),
     hexList: hexList(cols, f),
   };
@@ -123,17 +140,87 @@ interface Recipe {
   c: [number, number];
 }
 export const SEASONS: Record<string, Recipe> = {
-  spring: { hues: [[95, 150], [330, 360], [60, 95]], l: [0.78, 0.92], c: [0.07, 0.16] },
-  summer: { hues: [[190, 250], [40, 100], [10, 30]], l: [0.7, 0.9], c: [0.1, 0.2] },
-  autumn: { hues: [[25, 75], [75, 115], [10, 30]], l: [0.4, 0.7], c: [0.07, 0.15] },
-  winter: { hues: [[230, 290], [200, 230], [290, 330]], l: [0.35, 0.92], c: [0.02, 0.1] },
+  spring: {
+    hues: [
+      [95, 150],
+      [330, 360],
+      [60, 95],
+    ],
+    l: [0.78, 0.92],
+    c: [0.07, 0.16],
+  },
+  summer: {
+    hues: [
+      [190, 250],
+      [40, 100],
+      [10, 30],
+    ],
+    l: [0.7, 0.9],
+    c: [0.1, 0.2],
+  },
+  autumn: {
+    hues: [
+      [25, 75],
+      [75, 115],
+      [10, 30],
+    ],
+    l: [0.4, 0.7],
+    c: [0.07, 0.15],
+  },
+  winter: {
+    hues: [
+      [230, 290],
+      [200, 230],
+      [290, 330],
+    ],
+    l: [0.35, 0.92],
+    c: [0.02, 0.1],
+  },
 };
 export const NATURE: Record<string, Recipe> = {
-  forest: { hues: [[110, 160], [60, 100], [40, 70]], l: [0.3, 0.7], c: [0.05, 0.14] },
-  ocean: { hues: [[190, 250], [160, 200]], l: [0.35, 0.85], c: [0.05, 0.14] },
-  desert: { hues: [[50, 85], [25, 50]], l: [0.55, 0.88], c: [0.05, 0.13] },
-  meadow: { hues: [[100, 150], [330, 360], [80, 100]], l: [0.6, 0.9], c: [0.08, 0.17] },
-  sky: { hues: [[220, 260], [30, 60], [330, 360]], l: [0.6, 0.95], c: [0.03, 0.13] },
+  forest: {
+    hues: [
+      [110, 160],
+      [60, 100],
+      [40, 70],
+    ],
+    l: [0.3, 0.7],
+    c: [0.05, 0.14],
+  },
+  ocean: {
+    hues: [
+      [190, 250],
+      [160, 200],
+    ],
+    l: [0.35, 0.85],
+    c: [0.05, 0.14],
+  },
+  desert: {
+    hues: [
+      [50, 85],
+      [25, 50],
+    ],
+    l: [0.55, 0.88],
+    c: [0.05, 0.13],
+  },
+  meadow: {
+    hues: [
+      [100, 150],
+      [330, 360],
+      [80, 100],
+    ],
+    l: [0.6, 0.9],
+    c: [0.08, 0.17],
+  },
+  sky: {
+    hues: [
+      [220, 260],
+      [30, 60],
+      [330, 360],
+    ],
+    l: [0.6, 0.95],
+    c: [0.03, 0.13],
+  },
 };
 
 export function fromRecipe(r: Recipe, n: number, rand: () => number): Col[] {

@@ -3,7 +3,7 @@
 import { writeFileSync } from "node:fs";
 import { loadCryptoTsBundle } from "./load-crypto-ts.mjs";
 
-const FIXED = Date.parse("2026-06-15T00:00:00Z");
+const FIXED = Date.parse("2027-01-01T00:00:00Z");
 const RealDate = Date;
 globalThis.Date = class extends RealDate {
   constructor(...a) { super(...(a.length ? a : [FIXED])); }
@@ -46,7 +46,8 @@ for (const [slug, tool] of Object.entries(c.CRYPTO_TOOLS)) {
   }
 }
 if (failures.length) console.log(`FAILURES (${failures.length}):\n` + failures.join("\n"));
-if (!only) {
+if (failures.length || (only && !Object.hasOwn(samples, only))) process.exitCode = 1;
+if (!only && failures.length === 0) {
   writeFileSync(new URL("../src/tools/client/crypto/samples/samples.json", import.meta.url), JSON.stringify(samples, null, 1) + "\n");
   writeFileSync(new URL("../src/tools/docs/crypto/expected-outputs.json", import.meta.url), JSON.stringify({ outputs: expected, random }, null, 1) + "\n");
 }

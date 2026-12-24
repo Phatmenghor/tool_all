@@ -14,7 +14,7 @@ describe("adding a tool", () => {
       const engines = await loadCategoryEngines(c);
       expect(Object.keys(engines).sort(), c).toEqual([...CLIENT_CATEGORY_SLUGS[c]].sort());
     }
-  });
+  }, 120_000); // cold first import of every category takes 20 to 30+ s, near the 30 s default
 
   it("no slug is listed twice, and none uses the legacy page", () => {
     const all = CATEGORIES.flatMap((c) => CLIENT_CATEGORY_SLUGS[c].map((s) => [c, s] as const));

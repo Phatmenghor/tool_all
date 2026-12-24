@@ -114,7 +114,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
     @Test
     void oldCategorySlugsAreRecordedForRedirects() throws Exception {
         JsonNode r = pub("categories/redirects", "{}");
-        assertThat(r).hasSize(17);
+        assertThat(r).hasSize(18);
         Map<String, String> m = new java.util.HashMap<>();
         r.forEach(n -> m.put(n.path("oldSlug").asText(), n.path("path").asText()));
         assertThat(m)
@@ -122,6 +122,8 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
                 .containsEntry("document-office-tools", "documents/office-tools")
                 .containsEntry("json-tools", "developer-tools/json-tools")
                 .containsEntry("developer-tools", "developer-tools")
+                .containsEntry("color-tools", "developer-tools/color-tools")
+                .containsEntry("images-design/color-tools", "developer-tools/color-tools")
                 .containsEntry("unit-conversion-tools", "calculators-converters/unit-converters")
                 .containsEntry("security-privacy-tools", "files-data/security-privacy");
     }
@@ -263,8 +265,8 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         JsonNode d =
                 body(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/public/tools/hash-generator")).andReturn())
                         .path("data");
-        assertThat(d.path("tool").path("path").asText()).isEqualTo("developer-tools/security-tools");
-        assertThat(d.path("breadcrumbs")).hasSize(2);
+        assertThat(d.path("tool").path("path").asText()).isEqualTo("developer-tools/security-tools/crypto-hash-generators");
+        assertThat(d.path("breadcrumbs")).hasSize(3);
         assertThat(d.path("breadcrumbs").get(1).path("slug").asText()).isEqualTo("security-tools");
         Set<String> linked = new HashSet<>();
         d.path("links").forEach(l -> linked.add(l.path("slug").asText()));
@@ -437,7 +439,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
             mvc.perform(
                             post("/api/v1/public/categories/node")
                                     .contentType(MediaType.APPLICATION_JSON)
-                                    .content("{\"path\":[\"images-design\",\"color-tools\"]}"))
+                                    .content("{\"path\":[\"developer-tools\",\"color-tools\"]}"))
                     .andExpect(status().isNotFound());
         } finally {
             admOk("categories/update", "{\"id\":\"" + id + "\",\"status\":\"ACTIVE\"}");

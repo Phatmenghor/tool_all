@@ -163,7 +163,12 @@ export function deltaE2000(x: Lab, y: Lab): number {
     if (Math.abs(h1p - h2p) > 180) hbp += h1p + h2p < 360 ? 360 : -360;
     hbp /= 2;
   }
-  const T = 1 - 0.17 * Math.cos((hbp - 30) * rad) + 0.24 * Math.cos(2 * hbp * rad) + 0.32 * Math.cos((3 * hbp + 6) * rad) - 0.2 * Math.cos((4 * hbp - 63) * rad);
+  const T =
+    1 -
+    0.17 * Math.cos((hbp - 30) * rad) +
+    0.24 * Math.cos(2 * hbp * rad) +
+    0.32 * Math.cos((3 * hbp + 6) * rad) -
+    0.2 * Math.cos((4 * hbp - 63) * rad);
   const dTheta = 30 * Math.exp(-(((hbp - 275) / 25) ** 2));
   const Rc = 2 * Math.sqrt(Cbp ** 7 / (Cbp ** 7 + 25 ** 7));
   const Sl = 1 + (0.015 * (Lbp - 50) ** 2) / Math.sqrt(20 + (Lbp - 50) ** 2);
@@ -228,7 +233,8 @@ const VIENOT: Partial<Record<CvdType, M3>> = {
 };
 
 export const CVD_SOURCES = {
-  machado: "Machado, Oliveira & Fernandes (2009), severity 1.0 matrices; intermediate severities are a linear blend with identity (approximation)",
+  machado:
+    "Machado, Oliveira & Fernandes (2009), severity 1.0 matrices; intermediate severities are a linear blend with identity (approximation)",
   vienot: "Viénot, Brettel & Mollon (1999) dichromat matrices (protanopia and deuteranopia only)",
 } as const;
 

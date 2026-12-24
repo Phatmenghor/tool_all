@@ -17,6 +17,9 @@ import { TOKEN_TOOLS } from "./tools/token";
 
 /** Manifest slugs implemented by another tool family; the seed links them into this subcategory. */
 export const LINKED_SLUGS = [
+  "jwt-security-reference",
+  "pem-to-der-converter",
+  "der-to-pem-converter",
   "password-generator",
   "encoding-vs-encryption-vs-hashing",
   "jwt-generator",
@@ -39,15 +42,40 @@ export const LINKED_SLUGS = [
 ] as const;
 
 const FAMILIES: Record<string, CTool>[] = [
-  HASH_TOOLS, SYMMETRIC_TOOLS, ASYM_TOOLS, PASSWORD_TOOLS, OTP_TOOLS, PQ_TOOLS, KEYGEN_TOOLS, CERT_TOOLS, TOKEN_TOOLS, FILEENC_TOOLS, ANALYSIS_TOOLS, REFERENCE_TOOLS,
+  HASH_TOOLS,
+  SYMMETRIC_TOOLS,
+  ASYM_TOOLS,
+  PASSWORD_TOOLS,
+  OTP_TOOLS,
+  PQ_TOOLS,
+  KEYGEN_TOOLS,
+  CERT_TOOLS,
+  TOKEN_TOOLS,
+  FILEENC_TOOLS,
+  ANALYSIS_TOOLS,
+  REFERENCE_TOOLS,
 ];
 
 const ALL: Record<string, CTool> = {};
-for (const family of FAMILIES) for (const [slug, spec] of Object.entries(family)) {
-  if ((LINKED_SLUGS as readonly string[]).includes(slug)) continue;
-  if (ALL[slug]) throw new Error(`Duplicate crypto tool ${slug}`);
-  ALL[slug] = spec;
-}
+for (const family of FAMILIES)
+  for (const [slug, spec] of Object.entries(family)) {
+    if ((LINKED_SLUGS as readonly string[]).includes(slug)) continue;
+    if (ALL[slug]) throw new Error(`Duplicate crypto tool ${slug}`);
+    ALL[slug] = spec;
+  }
+
+/** Built here (the JWT family imports the same key code) but routed by the jwt-tools slug list, so they get no crypto route. */
+const JWT_ROUTED_SLUGS = new Set([
+  "hmac-secret-generator",
+  "rsa-key-pair-generator",
+  "ecc-key-pair-generator",
+  "ed25519-key-pair-generator",
+  "ed448-key-pair-generator",
+]);
 
 export const CRYPTO_TOOLS: Record<string, CTool> = ALL;
-export const CRYPTO_ENGINES: Record<string, ReportEngine> = Object.fromEntries(Object.entries(ALL).map(([slug, spec]) => [slug, spec.run]));
+export const CRYPTO_ENGINES: Record<string, ReportEngine> = Object.fromEntries(
+  Object.entries(ALL)
+    .filter(([slug]) => !JWT_ROUTED_SLUGS.has(slug))
+    .map(([slug, spec]) => [slug, spec.run]),
+);

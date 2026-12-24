@@ -2,7 +2,19 @@
 import type { Opts } from "../../shared/opts";
 import type { ReportData } from "../../shared/report";
 import { BLACK, WHITE, swatches } from "../core/kit";
-import { BLEND_MODES, MIX_SPACES, blend, flatten, fromOklch, interpolateIn, kelvinToRgb, oklchOf, steps, type BlendMode, type MixSpace } from "../core/metrics";
+import {
+  BLEND_MODES,
+  MIX_SPACES,
+  blend,
+  flatten,
+  fromOklch,
+  interpolateIn,
+  kelvinToRgb,
+  oklchOf,
+  steps,
+  type BlendMode,
+  type MixSpace,
+} from "../core/metrics";
 import { mix } from "../core/palette";
 import {
   alphaOf,
@@ -39,24 +51,52 @@ import {
 
 const SPACE = sel("space", MIX_SPACES, "oklab");
 const FMT: ColorOption[] = [formatOpt("format", "hex"), precisionOpt, upperOpt];
-const fmtOf = (o: Opts) => o.choice("format", ["hex", "rgb", "hsl", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "display-p3", "hex8", "rgba", "hsla"], "hex") as FormatId;
+const fmtOf = (o: Opts) =>
+  o.choice(
+    "format",
+    ["hex", "rgb", "hsl", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "display-p3", "hex8", "rgba", "hsla"],
+    "hex",
+  ) as FormatId;
 const show = (c: Col, o: Opts) => formatColor(c, fmtOf(o), formatOptions(o)).text;
 
 const listResult = (inputs: Col[], outs: Col[], o: Opts, extra: ReportData = {}): ReportData => ({
   ...extra,
-  results: inputs.map((c, i) => ({ input: hexOf(c, "map", alphaOf(c) < 1), output: show(outs[i], o), hex: hexOf(outs[i], "map", alphaOf(outs[i]) < 1) })),
-  swatches: swatches(outs, outs.map((_, i) => String(i + 1))),
+  results: inputs.map((c, i) => ({
+    input: hexOf(c, "map", alphaOf(c) < 1),
+    output: show(outs[i], o),
+    hex: hexOf(outs[i], "map", alphaOf(outs[i]) < 1),
+  })),
+  swatches: swatches(
+    outs,
+    outs.map((_, i) => String(i + 1)),
+  ),
 });
 
-const ADJ_EX = [{ colors: "#1e90ff\n#ff7f50", amount: 20 }, { colors: "rebeccapurple", amount: -35, precision: 3 }] as const;
+const ADJ_EX = [
+  { colors: "#1e90ff\n#ff7f50", amount: 20 },
+  { colors: "rebeccapurple", amount: -35, precision: 3 },
+] as const;
 
-function adjuster(amountDef: number, min: number, max: number, fn: (c: Col, amount: number, o: Opts) => Col, extra: ColorOption[] = [], examples: ColorTool["examples"] = ADJ_EX, meta?: Partial<Pick<ColorTool, "status" | "statusNote">>): ColorTool {
+function adjuster(
+  amountDef: number,
+  min: number,
+  max: number,
+  fn: (c: Col, amount: number, o: Opts) => Col,
+  extra: ColorOption[] = [],
+  examples: ColorTool["examples"] = ADJ_EX,
+  meta?: Partial<Pick<ColorTool, "status" | "statusNote">>,
+): ColorTool {
   return makeTool(
     [listOpt("colors", 4), numOpt("amount", amountDef, min, max), ...extra, ...FMT],
     (o) => {
       const { colors } = readColorList(o, "colors", 1, 500);
       const amount = o.num("amount", amountDef, min, max);
-      return listResult(colors, colors.map((c) => fn(c, amount, o)), o, { amount });
+      return listResult(
+        colors,
+        colors.map((c) => fn(c, amount, o)),
+        o,
+        { amount },
+      );
     },
     examples,
     meta,
@@ -69,7 +109,13 @@ const oklchShift = (c: Col, dl: number, dc: number, dh: number) => {
 };
 const hslShift = (c: Col, dl: number, ds: number, dh: number) => {
   const h = convert("hsl", c);
-  return { mode: "hsl", h: (channel(h, "h") + dh + 360) % 360, s: clamp(channel(h, "s") * ds), l: clamp(channel(h, "l") + dl), alpha: alphaOf(c) } as Col;
+  return {
+    mode: "hsl",
+    h: (channel(h, "h") + dh + 360) % 360,
+    s: clamp(channel(h, "s") * ds),
+    l: clamp(channel(h, "l") + dl),
+    alpha: alphaOf(c),
+  } as Col;
 };
 const SPACE2 = sel("space", ["oklch", "hsl"], "oklch");
 
@@ -83,17 +129,30 @@ const mixer = makeTool(
     const t = o.num("ratio", 50, 0, 100) / 100;
     const space = o.choice<MixSpace>("space", MIX_SPACES, "oklab");
     const r = mix(a, b, t, space);
-    return { result: show(r, o), hex: hexOf(r), mixSpace: space, ratioPercentOfB: t * 100, swatches: swatches([a, r, b], ["A", "mix", "B"]) };
+    return {
+      result: show(r, o),
+      hex: hexOf(r),
+      mixSpace: space,
+      ratioPercentOfB: t * 100,
+      swatches: swatches([a, r, b], ["A", "mix", "B"]),
+    };
   },
-  [{ colorA: "#ff0000", colorB: "#0000ff" }, { colorA: "#ffff00", colorB: "#0000ff", ratio: 30, space: "lrgb" }],
+  [
+    { colorA: "#ff0000", colorB: "#0000ff" },
+    { colorA: "#ffff00", colorB: "#0000ff", ratio: 30, space: "lrgb" },
+  ],
 );
 
 const WEIGHTED = /^(.*?)(?:\s*[:@]\s*(\d+(?:\.\d+)?)\s*%?)?$/;
 const multi = makeTool(
   [{ name: "colors", type: "textarea", required: true, rows: 6 }, SPACE, ...FMT],
   (o) => {
-    const lines = (o.str("colors", "", true) ?? "").split(/[\n\r;]+/).map((l) => l.trim()).filter(Boolean);
-    if (lines.length < 2 || lines.length > 100) throw bad("TOO_FEW_COLORS", "Enter between 2 and 100 colours, one per line (optional weight after a colon, e.g. #f00: 3).");
+    const lines = (o.str("colors", "", true) ?? "")
+      .split(/[\n\r;]+/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (lines.length < 2 || lines.length > 100)
+      throw bad("TOO_FEW_COLORS", "Enter between 2 and 100 colours, one per line (optional weight after a colon, e.g. #f00: 3).");
     const parts = lines.map((l) => {
       const m = WEIGHTED.exec(l) ?? [];
       const c = parseColor(m[1], "color");
@@ -109,7 +168,13 @@ const multi = makeTool(
       acc = interpolateIn([acc, p.c], space, p.w / (w + p.w));
       w += p.w;
     }
-    return { result: show(acc, o), hex: hexOf(acc), mixSpace: space, inputs: parts.length, swatches: swatches([...parts.map((p) => p.c), acc], [...parts.map((p) => `w${p.w}`), "mix"]) };
+    return {
+      result: show(acc, o),
+      hex: hexOf(acc),
+      mixSpace: space,
+      inputs: parts.length,
+      swatches: swatches([...parts.map((p) => p.c), acc], [...parts.map((p) => `w${p.w}`), "mix"]),
+    };
   },
   [{ colors: "#ff0000\n#00ff00\n#0000ff" }, { colors: "#ff0000: 3\n#ffffff: 1", space: "oklch" }],
 );
@@ -128,7 +193,10 @@ const rgbMixer = makeTool(
       swatches: swatches([a, gamma, lin, b], ["A", "sRGB mix", "linear mix", "B"]),
     };
   },
-  [{ colorA: "#ff0000", colorB: "#00ff00" }, { colorA: "#102030", colorB: "#f0e0d0", ratio: 25 }],
+  [
+    { colorA: "#ff0000", colorB: "#00ff00" },
+    { colorA: "#102030", colorB: "#f0e0d0", ratio: 25 },
+  ],
 );
 
 const cmykMixer = makeTool(
@@ -146,15 +214,27 @@ const cmykMixer = makeTool(
       result: show(res, o),
       cmyk: m.map((v) => round(v * 100, 2)),
       note: "Averages naive device CMYK ink values. Real inks mix subtractively on paper and depend on the ICC profile, so this is an approximation.",
-      swatches: swatches([parseColor(hexOf({ mode: "rgb", r: a.r, g: a.g, b: a.b })), res, parseColor(hexOf({ mode: "rgb", r: b.r, g: b.g, b: b.b }))], ["A", "mix", "B"]),
+      swatches: swatches(
+        [parseColor(hexOf({ mode: "rgb", r: a.r, g: a.g, b: a.b })), res, parseColor(hexOf({ mode: "rgb", r: b.r, g: b.g, b: b.b }))],
+        ["A", "mix", "B"],
+      ),
     };
   },
-  [{ colorA: "#00aeef", colorB: "#ffed00" }, { colorA: "#ec008c", colorB: "#00aeef", ratio: 70 }],
+  [
+    { colorA: "#00aeef", colorB: "#ffed00" },
+    { colorA: "#ec008c", colorB: "#00aeef", ratio: 70 },
+  ],
   { status: "approximate", statusNote: "naive device CMYK without an ICC profile" },
 );
 
 const blender = makeTool(
-  [colorOpt("source", "#ff7f50"), colorOpt("backdrop", "#1e90ff"), sel("mode", BLEND_MODES, "multiply"), numOpt("opacity", 100, 0, 100), ...FMT],
+  [
+    colorOpt("source", "#ff7f50"),
+    colorOpt("backdrop", "#1e90ff"),
+    sel("mode", BLEND_MODES, "multiply"),
+    numOpt("opacity", 100, 0, 100),
+    ...FMT,
+  ],
   (o) => {
     const src = readColor(o, "source", "source");
     const bd = readColor(o, "backdrop", "backdrop");
@@ -162,9 +242,18 @@ const blender = makeTool(
     const s2: Col = { ...convert("rgb", src), alpha: alphaOf(src) * op };
     const mode = o.choice<BlendMode>("mode", BLEND_MODES, "multiply");
     const r = blend(s2, bd, mode);
-    return { result: show(r, o), mode, opacityPercent: op * 100, spec: "W3C Compositing and Blending Level 1 (gamma-encoded sRGB)", swatches: swatches([src, bd, r], ["source", "backdrop", "result"]) };
+    return {
+      result: show(r, o),
+      mode,
+      opacityPercent: op * 100,
+      spec: "W3C Compositing and Blending Level 1 (gamma-encoded sRGB)",
+      swatches: swatches([src, bd, r], ["source", "backdrop", "result"]),
+    };
   },
-  [{ source: "#ff7f50", backdrop: "#1e90ff", mode: "multiply" }, { source: "#ff7f50", backdrop: "#1e90ff", mode: "soft-light", opacity: 60 }],
+  [
+    { source: "#ff7f50", backdrop: "#1e90ff", mode: "multiply" },
+    { source: "#ff7f50", backdrop: "#1e90ff", mode: "soft-light", opacity: 60 },
+  ],
 );
 
 const interp = makeTool(
@@ -175,7 +264,10 @@ const interp = makeTool(
     const out = steps(colors, o.choice<MixSpace>("space", MIX_SPACES, "oklab"), n);
     return { space: o.choice("space", MIX_SPACES, "oklab"), steps: n, values: out.map((c) => show(c, o)), swatches: swatches(out) };
   },
-  [{ colors: "#ff0000\n#0000ff", steps: 5 }, { colors: "#ff0000\n#ffff00\n#00ff00", steps: 11, space: "oklch" }],
+  [
+    { colors: "#ff0000\n#0000ff", steps: 5 },
+    { colors: "#ff0000\n#ffff00\n#00ff00", steps: 11, space: "oklch" },
+  ],
 );
 
 function ramp(kind: "shade" | "tint" | "tone") {
@@ -188,9 +280,17 @@ function ramp(kind: "shade" | "tint" | "tone") {
       const space = o.choice<MixSpace>("space", MIX_SPACES, "oklab");
       const target = kind === "tint" ? WHITE : kind === "shade" ? BLACK : parseColor("#808080");
       const out = Array.from({ length: n }, (_, i) => mix(c, target, (max * (i + 1)) / n, space));
-      return { kind, base: hexOf(c), values: out.map((x) => show(x, o)), swatches: swatches([c, ...out], ["base", ...out.map((_, i) => `${Math.round(((i + 1) * max * 100) / n)}%`)]) };
+      return {
+        kind,
+        base: hexOf(c),
+        values: out.map((x) => show(x, o)),
+        swatches: swatches([c, ...out], ["base", ...out.map((_, i) => `${Math.round(((i + 1) * max * 100) / n)}%`)]),
+      };
     },
-    [{ color: "#1e90ff", steps: 5 }, { color: "#e4572e", steps: 9, maxPercent: 70, space: "lrgb" }],
+    [
+      { color: "#1e90ff", steps: 5 },
+      { color: "#e4572e", steps: 9, maxPercent: 70, space: "lrgb" },
+    ],
   );
 }
 
@@ -203,11 +303,18 @@ const scaleGen = makeTool(
     const keep = o.bool("keepChroma", true);
     const out = Array.from({ length: n }, (_, i) => {
       const t = i / (n - 1);
-      return fromOklch(a.l + (b.l - a.l) * t, keep ? Math.max(a.c, b.c) * (1 - Math.abs(2 * t - 1) * 0.4) : a.c + (b.c - a.c) * t, a.h + (((((b.h - a.h) % 360) + 540) % 360) - 180) * t);
+      return fromOklch(
+        a.l + (b.l - a.l) * t,
+        keep ? Math.max(a.c, b.c) * (1 - Math.abs(2 * t - 1) * 0.4) : a.c + (b.c - a.c) * t,
+        a.h + (((((b.h - a.h) % 360) + 540) % 360) - 180) * t,
+      );
     });
     return { method: "Equal OKLCH lightness steps between the two ends", values: out.map((x) => show(x, o)), swatches: swatches(out) };
   },
-  [{ from: "#1e1b4b", to: "#eef2ff" }, { from: "#7f1d1d", to: "#fef2f2", steps: 7, keepChroma: false }],
+  [
+    { from: "#1e1b4b", to: "#eef2ff" },
+    { from: "#7f1d1d", to: "#fef2f2", steps: 7, keepChroma: false },
+  ],
 );
 
 const EASINGS: Record<string, (t: number) => number> = {
@@ -226,7 +333,10 @@ const rampGen = makeTool(
     const out = Array.from({ length: n }, (_, i) => interpolateIn(colors, space, ease(i / (n - 1))));
     return { easing: o.choice("easing", Object.keys(EASINGS), "linear"), values: out.map((c) => show(c, o)), swatches: swatches(out) };
   },
-  [{ colors: "#0d0887\n#cc4778\n#f0f921", steps: 8 }, { colors: "#000\n#fff", steps: 10, easing: "ease-in" }],
+  [
+    { colors: "#0d0887\n#cc4778\n#f0f921", steps: 8 },
+    { colors: "#000\n#fff", steps: 10, easing: "ease-in" },
+  ],
 );
 
 // ----------------------------------------------------------------------------------------------------------------- finders and misc
@@ -293,25 +403,57 @@ const transparent = makeTool(
   (o) => {
     const c = readColor(o);
     const raw = o.str("alphas", null);
-    const list = raw ? raw.split(/[\s,;]+/).filter(Boolean).map((v) => Number(v.replace("%", ""))) : [o.num("alpha", 50, 0, 100)];
-    if (list.some((v) => !Number.isFinite(v) || v < 0 || v > 100)) throw bad("INVALID_OPTION", "alphas must be percentages between 0 and 100.");
+    const list = raw
+      ? raw
+          .split(/[\s,;]+/)
+          .filter(Boolean)
+          .map((v) => Number(v.replace("%", "")))
+      : [o.num("alpha", 50, 0, 100)];
+    if (list.some((v) => !Number.isFinite(v) || v < 0 || v > 100))
+      throw bad("INVALID_OPTION", "alphas must be percentages between 0 and 100.");
     const outs = list.map((a) => ({ ...convert("rgb", c), alpha: a / 100 }) as Col);
     return {
-      results: list.map((a, i) => ({ alphaPercent: a, hex8: hexOf(outs[i], "map", true), rgba: formatColor(outs[i], "rgba").text, hsla: formatColor(outs[i], "hsla").text, value: show(outs[i], o) })),
-      swatches: swatches(outs, list.map((a) => `${a}%`)),
+      results: list.map((a, i) => ({
+        alphaPercent: a,
+        hex8: hexOf(outs[i], "map", true),
+        rgba: formatColor(outs[i], "rgba").text,
+        hsla: formatColor(outs[i], "hsla").text,
+        value: show(outs[i], o),
+      })),
+      swatches: swatches(
+        outs,
+        list.map((a) => `${a}%`),
+      ),
     };
   },
-  [{ color: "#1e90ff", alpha: 50 }, { color: "#1e90ff", alphas: "10, 25, 50, 75, 90" }],
+  [
+    { color: "#1e90ff", alpha: 50 },
+    { color: "#1e90ff", alphas: "10, 25, 50, 75, 90" },
+  ],
 );
 
 const alphaCalc = makeTool(
-  [numOpt("value", 50, 0, 255), sel("unit", ["percent", "fraction", "byte", "hex-byte"], "percent"), textOpt0(), colorOpt("background", "#ffffff", false), colorOpt("color", "#1e90ff", false)],
+  [
+    numOpt("value", 50, 0, 255),
+    sel("unit", ["percent", "fraction", "byte", "hex-byte"], "percent"),
+    textOpt0(),
+    colorOpt("background", "#ffffff", false),
+    colorOpt("color", "#1e90ff", false),
+  ],
   (o) => {
     const unit = o.choice("unit", ["percent", "fraction", "byte", "hex-byte"], "percent");
     const raw = unit === "hex-byte" ? parseInt((o.str("hex", "80", false) ?? "80").replace(/^#?0x/i, ""), 16) : o.num("value", 50, 0, 255);
     const a = unit === "percent" ? raw / 100 : unit === "fraction" ? raw : unit === "byte" || unit === "hex-byte" ? raw / 255 : raw;
     if (!(a >= 0 && a <= 1)) throw bad("INVALID_OPTION", "The alpha value is outside its range (percent 0-100, fraction 0-1, byte 0-255).");
-    const out: ReportData = { alphaFraction: round(a, 4), alphaPercent: round(a * 100, 2), alphaByte: Math.round(a * 255), alphaHexByte: Math.round(a * 255).toString(16).padStart(2, "0"), cssSlash: `/ ${round(a, 3)}` };
+    const out: ReportData = {
+      alphaFraction: round(a, 4),
+      alphaPercent: round(a * 100, 2),
+      alphaByte: Math.round(a * 255),
+      alphaHexByte: Math.round(a * 255)
+        .toString(16)
+        .padStart(2, "0"),
+      cssSlash: `/ ${round(a, 3)}`,
+    };
     const c = o.str("color", null);
     if (c) {
       const col = readColor(o);
@@ -323,7 +465,10 @@ const alphaCalc = makeTool(
     }
     return out;
   },
-  [{ value: 50, unit: "percent" }, { value: 0.25, unit: "fraction", color: "#1e90ff", background: "#ffffff" }],
+  [
+    { value: 50, unit: "percent" },
+    { value: 0.25, unit: "fraction", color: "#1e90ff", background: "#ffffff" },
+  ],
 );
 function textOpt0(): ColorOption {
   return { name: "hex", type: "text", default: "80" };
@@ -331,7 +476,15 @@ function textOpt0(): ColorOption {
 
 const OPERATORS = ["over", "in", "out", "atop", "xor", "plus"] as const;
 const compositing = makeTool(
-  [colorOpt("foreground", "#ff0000"), colorOpt("background", "#0000ff"), numOpt("foregroundAlpha", 50, 0, 100), numOpt("backgroundAlpha", 100, 0, 100), sel("operator", OPERATORS, "over"), sel("blendSpace", ["srgb", "linear"], "srgb"), ...FMT],
+  [
+    colorOpt("foreground", "#ff0000"),
+    colorOpt("background", "#0000ff"),
+    numOpt("foregroundAlpha", 50, 0, 100),
+    numOpt("backgroundAlpha", 100, 0, 100),
+    sel("operator", OPERATORS, "over"),
+    sel("blendSpace", ["srgb", "linear"], "srgb"),
+    ...FMT,
+  ],
   (o) => {
     const fg = readColor(o, "foreground", "foreground");
     const bg = readColor(o, "background", "background");
@@ -348,11 +501,25 @@ const compositing = makeTool(
     const [fa, fb] = { over: [1, 1 - aF], in: [aB, 0], out: [1 - aB, 0], atop: [aB, 1 - aF], xor: [1 - aB, 1 - aF], plus: [1, 1] }[op];
     const aOut = clamp(aF * fa + aB * fb);
     const ch = f.map((v, i) => (aOut === 0 ? 0 : clamp((v * aF * fa + b[i] * aB * fb) / aOut)));
-    const res = convert("rgb", space === "linear" ? { mode: "lrgb", r: ch[0], g: ch[1], b: ch[2] } : { mode: "rgb", r: ch[0], g: ch[1], b: ch[2] });
+    const res = convert(
+      "rgb",
+      space === "linear" ? { mode: "lrgb", r: ch[0], g: ch[1], b: ch[2] } : { mode: "rgb", r: ch[0], g: ch[1], b: ch[2] },
+    );
     const out = { ...res, alpha: aOut } as Col;
-    return { operator: op, blendSpace: space, resultAlpha: round(aOut, 4), result: show(out, o), hex8: hexOf(out, "map", true), formula: "Porter-Duff: Co = (Cs*as*Fa + Cb*ab*Fb) / ao, ao = as*Fa + ab*Fb", swatches: swatches([fg, bg, out], ["foreground", "background", "result"]) };
+    return {
+      operator: op,
+      blendSpace: space,
+      resultAlpha: round(aOut, 4),
+      result: show(out, o),
+      hex8: hexOf(out, "map", true),
+      formula: "Porter-Duff: Co = (Cs*as*Fa + Cb*ab*Fb) / ao, ao = as*Fa + ab*Fb",
+      swatches: swatches([fg, bg, out], ["foreground", "background", "result"]),
+    };
   },
-  [{ foreground: "#ff0000", background: "#0000ff", foregroundAlpha: 50 }, { foreground: "#ff0000", background: "#0000ff", foregroundAlpha: 50, blendSpace: "linear", operator: "over" }],
+  [
+    { foreground: "#ff0000", background: "#0000ff", foregroundAlpha: 50 },
+    { foreground: "#ff0000", background: "#0000ff", foregroundAlpha: 50, blendSpace: "linear", operator: "over" },
+  ],
 );
 
 const overlay = makeTool(
@@ -362,7 +529,12 @@ const overlay = makeTool(
     const ov = readColor(o, "overlayColor", "overlayColor");
     const t = o.num("opacity", 40, 0, 100) / 100;
     const res = flatten({ ...convert("rgb", ov), alpha: t * alphaOf(ov) }, base);
-    const out: ReportData = { result: show(res, o), hex: hexOf(res), opacityPercent: t * 100, swatches: swatches([base, ov, res], ["base", "overlay", "result"]) };
+    const out: ReportData = {
+      result: show(res, o),
+      hex: hexOf(res),
+      opacityPercent: t * 100,
+      swatches: swatches([base, ov, res], ["base", "overlay", "result"]),
+    };
     if (o.str("target", null)) {
       const tg = toSrgb(readColor(o, "target", "target"));
       const b = toSrgb(base);
@@ -377,7 +549,10 @@ const overlay = makeTool(
     }
     return out;
   },
-  [{ base: "#ffffff", overlayColor: "#000000", opacity: 40 }, { base: "#1e90ff", overlayColor: "#ff0000", opacity: 25, target: "#8f5a7f" }],
+  [
+    { base: "#ffffff", overlayColor: "#000000", opacity: 40 },
+    { base: "#1e90ff", overlayColor: "#ff0000", opacity: 25, target: "#8f5a7f" },
+  ],
 );
 
 const modeSim = makeTool(
@@ -389,10 +564,16 @@ const modeSim = makeTool(
     return {
       spec: "W3C Compositing and Blending Level 1 (gamma-encoded sRGB, as browsers render CSS mix-blend-mode)",
       modes: rows.map((r) => ({ mode: r.mode, result: show(r.result, o), hex: hexOf(r.result) })),
-      swatches: swatches(rows.map((r) => r.result), rows.map((r) => r.mode)),
+      swatches: swatches(
+        rows.map((r) => r.result),
+        rows.map((r) => r.mode),
+      ),
     };
   },
-  [{ source: "#ff7f50", backdrop: "#1e90ff" }, { source: "rgba(255,255,255,0.5)", backdrop: "#336699", format: "rgb" }],
+  [
+    { source: "#ff7f50", backdrop: "#1e90ff" },
+    { source: "rgba(255,255,255,0.5)", backdrop: "#336699", format: "rgb" },
+  ],
 );
 
 const WB = (k: number) => {
@@ -421,7 +602,10 @@ const tintsAndShades = makeTool(
       swatches: swatches(all),
     };
   },
-  [{ color: "#1e90ff", steps: 4 }, { color: "#e4572e", steps: 6, mode: "tones", space: "lrgb" }],
+  [
+    { color: "#1e90ff", steps: 4 },
+    { color: "#e4572e", steps: 6, mode: "tones", space: "lrgb" },
+  ],
 );
 
 export const mixTools: Record<string, ColorTool> = {
@@ -447,16 +631,39 @@ export const mixTools: Record<string, ColorTool> = {
     const k = (v: number) => clamp((v - 0.5) * f + 0.5);
     return { mode: "rgb", r: k(s.r), g: k(s.g), b: k(s.b), alpha: s.a };
   }),
-  "color-saturation-adjuster": adjuster(25, -100, 200, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1 + a / 100, 0) : oklchShift(c, 0, 1 + a / 100, 0)), [SPACE2]),
-  "color-hue-adjuster": adjuster(30, -360, 360, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1, a) : oklchShift(c, 0, 1, a)), [SPACE2]),
-  "color-lightness-adjuster": adjuster(10, -100, 100, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, a / 100, 1, 0) : oklchShift(c, a / 100, 1, 0)), [SPACE2]),
+  "color-saturation-adjuster": adjuster(
+    25,
+    -100,
+    200,
+    (c, a, o) =>
+      o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1 + a / 100, 0) : oklchShift(c, 0, 1 + a / 100, 0),
+    [SPACE2],
+  ),
+  "color-hue-adjuster": adjuster(
+    30,
+    -360,
+    360,
+    (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1, a) : oklchShift(c, 0, 1, a)),
+    [SPACE2],
+  ),
+  "color-lightness-adjuster": adjuster(
+    10,
+    -100,
+    100,
+    (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, a / 100, 1, 0) : oklchShift(c, a / 100, 1, 0)),
+    [SPACE2],
+  ),
   "color-opacity-adjuster": adjuster(
     50,
     0,
     100,
-    (c, a, o) => ({ ...convert("rgb", c), alpha: o.choice("mode", ["set", "multiply"], "set") === "set" ? a / 100 : alphaOf(c) * (a / 100) }) as Col,
+    (c, a, o) =>
+      ({ ...convert("rgb", c), alpha: o.choice("mode", ["set", "multiply"], "set") === "set" ? a / 100 : alphaOf(c) * (a / 100) }) as Col,
     [sel("mode", ["set", "multiply"], "set")],
-    [{ colors: "#1e90ff\nrgba(255,0,0,0.5)", amount: 40 }, { colors: "rgba(255,0,0,0.5)", amount: 50, mode: "multiply" }],
+    [
+      { colors: "#1e90ff\nrgba(255,0,0,0.5)", amount: 40 },
+      { colors: "rgba(255,0,0,0.5)", amount: 50, mode: "multiply" },
+    ],
   ),
   "color-temperature-adjuster": adjuster(
     6500,
@@ -471,15 +678,36 @@ export const mixTools: Record<string, ColorTool> = {
       return { ...convert("rgb", { mode: "lrgb", r: g("r", 0), g: g("g", 1), b: g("b", 2) }), alpha: s.a } as Col;
     },
     [],
-    [{ colors: "#808080\n#1e90ff", amount: 3200 }, { colors: "#ffffff", amount: 10000 }],
+    [
+      { colors: "#808080\n#1e90ff", amount: 3200 },
+      { colors: "#ffffff", amount: 10000 },
+    ],
     { status: "approximate", statusNote: "white-balance scaling using a black-body curve fit, not a camera profile" },
   ),
-  "color-exposure-adjuster": adjuster(1, -5, 5, (c, ev) => {
-    const s = toSrgb(c);
-    const lin = convert("lrgb", { mode: "rgb", r: s.r, g: s.g, b: s.b });
-    const f = 2 ** ev;
-    return { ...convert("rgb", { mode: "lrgb", r: clamp(channel(lin, "r") * f), g: clamp(channel(lin, "g") * f), b: clamp(channel(lin, "b") * f) }), alpha: s.a } as Col;
-  }, [], [{ colors: "#404040\n#1e90ff", amount: 1 }, { colors: "#ffcc99", amount: -1.5 }]),
+  "color-exposure-adjuster": adjuster(
+    1,
+    -5,
+    5,
+    (c, ev) => {
+      const s = toSrgb(c);
+      const lin = convert("lrgb", { mode: "rgb", r: s.r, g: s.g, b: s.b });
+      const f = 2 ** ev;
+      return {
+        ...convert("rgb", {
+          mode: "lrgb",
+          r: clamp(channel(lin, "r") * f),
+          g: clamp(channel(lin, "g") * f),
+          b: clamp(channel(lin, "b") * f),
+        }),
+        alpha: s.a,
+      } as Col;
+    },
+    [],
+    [
+      { colors: "#404040\n#1e90ff", amount: 1 },
+      { colors: "#ffcc99", amount: -1.5 },
+    ],
+  ),
   "color-inverter": adjuster(
     100,
     0,
@@ -487,18 +715,64 @@ export const mixTools: Record<string, ColorTool> = {
     (c, a, o) => {
       const mode = o.choice("mode", ["rgb", "lightness"], "rgb");
       const s = toSrgb(c);
-      const full: Col = mode === "rgb" ? { mode: "rgb", r: 1 - s.r, g: 1 - s.g, b: 1 - s.b, alpha: s.a } : (() => { const k = oklchOf(c); return fromOklch(1 - k.l, k.c, k.h, s.a); })();
+      const full: Col =
+        mode === "rgb"
+          ? { mode: "rgb", r: 1 - s.r, g: 1 - s.g, b: 1 - s.b, alpha: s.a }
+          : (() => {
+              const k = oklchOf(c);
+              return fromOklch(1 - k.l, k.c, k.h, s.a);
+            })();
       return mix({ ...convert("rgb", c) }, full, a / 100, "rgb");
     },
     [sel("mode", ["rgb", "lightness"], "rgb")],
-    [{ colors: "#1e90ff\n#ffffff", amount: 100 }, { colors: "#1e90ff", amount: 100, mode: "lightness" }],
+    [
+      { colors: "#1e90ff\n#ffffff", amount: 100 },
+      { colors: "#1e90ff", amount: 100, mode: "lightness" },
+    ],
   ),
   "complementary-color-finder": complementary,
   "opposite-color-finder": opposite,
   "grayscale-color-converter": grayscale,
-  "desaturate-color-tool": adjuster(50, 0, 100, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1 - a / 100, 0) : oklchShift(c, 0, 1 - a / 100, 0)), [SPACE2], [{ colors: "#1e90ff\n#ff7f50", amount: 50 }, { colors: "#1e90ff", amount: 100 }]),
-  "lighten-color-tool": adjuster(15, 0, 100, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, ((1 - channel(convert("hsl", c), "l")) * a) / 100, 1, 0) : oklchShift(c, ((1 - oklchOf(c).l) * a) / 100, 1, 0)), [SPACE2], [{ colors: "#1e90ff\n#800000", amount: 20 }, { colors: "#336699", amount: 60, space: "hsl" }]),
-  "darken-color-tool": adjuster(15, 0, 100, (c, a, o) => (o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, (-channel(convert("hsl", c), "l") * a) / 100, 1, 0) : oklchShift(c, (-oklchOf(c).l * a) / 100, 1, 0)), [SPACE2], [{ colors: "#1e90ff\n#ffcc00", amount: 20 }, { colors: "#99ccff", amount: 60, space: "hsl" }]),
+  "desaturate-color-tool": adjuster(
+    50,
+    0,
+    100,
+    (c, a, o) =>
+      o.choice("space", ["oklch", "hsl"], "oklch") === "hsl" ? hslShift(c, 0, 1 - a / 100, 0) : oklchShift(c, 0, 1 - a / 100, 0),
+    [SPACE2],
+    [
+      { colors: "#1e90ff\n#ff7f50", amount: 50 },
+      { colors: "#1e90ff", amount: 100 },
+    ],
+  ),
+  "lighten-color-tool": adjuster(
+    15,
+    0,
+    100,
+    (c, a, o) =>
+      o.choice("space", ["oklch", "hsl"], "oklch") === "hsl"
+        ? hslShift(c, ((1 - channel(convert("hsl", c), "l")) * a) / 100, 1, 0)
+        : oklchShift(c, ((1 - oklchOf(c).l) * a) / 100, 1, 0),
+    [SPACE2],
+    [
+      { colors: "#1e90ff\n#800000", amount: 20 },
+      { colors: "#336699", amount: 60, space: "hsl" },
+    ],
+  ),
+  "darken-color-tool": adjuster(
+    15,
+    0,
+    100,
+    (c, a, o) =>
+      o.choice("space", ["oklch", "hsl"], "oklch") === "hsl"
+        ? hslShift(c, (-channel(convert("hsl", c), "l") * a) / 100, 1, 0)
+        : oklchShift(c, (-oklchOf(c).l * a) / 100, 1, 0),
+    [SPACE2],
+    [
+      { colors: "#1e90ff\n#ffcc00", amount: 20 },
+      { colors: "#99ccff", amount: 60, space: "hsl" },
+    ],
+  ),
   "transparent-color-generator": transparent,
   "alpha-channel-calculator": alphaCalc,
   "alpha-compositing-calculator": compositing,

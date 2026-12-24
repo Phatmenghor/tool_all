@@ -16,6 +16,11 @@ const gen = async (slug: string, options: Record<string, string | number | boole
 };
 const HOSTILE = [`a"b`, `a\\b`, "a'b", "a\nb", "${jndi:x}", "#{1+1}", "`id`", "$(id)", "{{7*7}}", "a\u2028b", "😀é"];
 const have = (cmd: string) => spawnSync(cmd, ["--version"], { stdio: "ignore" }).status !== null;
+/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+const PYTHON = ["python3", "python"].find((cmd) => {
+  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
+  return r.status === 0 && r.stdout.trim() === "3";
+});
 const tmp = mkdtempSync(join(tmpdir(), "jwtgen-"));
 
 describe("string escapers", () => {
@@ -48,10 +53,9 @@ describe("string escapers", () => {
     expect(q.kotlin("$x")).toBe('"\\$x"');
     expect(q.php("a'b\\")).toBe("'a\\'b\\\\'");
   });
-  it("python literal evaluates back when python3 is present", () => {
-    if (!have("python3")) return;
+  it.skipIf(!PYTHON)("python literal evaluates back when python3 is present", () => {
     for (const h of HOSTILE) {
-      const out = execFileSync("python3", ["-c", `import sys;sys.stdout.buffer.write(${q.python(h)}.encode())`]).toString();
+      const out = execFileSync(PYTHON!, ["-c", `import sys;sys.stdout.buffer.write(${q.python(h)}.encode())`]).toString();
       expect(out).toBe(h);
     }
   });
@@ -129,10 +133,12 @@ describe("generators", () => {
       }
     };
     const parsePython = ["-c", "import pathlib, sys; compile(pathlib.Path(sys.argv[1]).read_bytes(), sys.argv[1], 'exec')"];
-    await check("python-jwt-code-generator", "a.py", "python3", parsePython);
-    await check("python-jwt-code-generator", "b.py", "python3", parsePython, { algorithm: "HS256" });
-    await check("fastapi-jwt-configuration-generator", "c.py", "python3", parsePython);
-    await check("django-jwt-configuration-generator", "d.py", "python3", parsePython);
+    if (PYTHON) {
+      await check("python-jwt-code-generator", "a.py", PYTHON, parsePython);
+      await check("python-jwt-code-generator", "b.py", PYTHON, parsePython, { algorithm: "HS256" });
+      await check("fastapi-jwt-configuration-generator", "c.py", PYTHON, parsePython);
+      await check("django-jwt-configuration-generator", "d.py", PYTHON, parsePython);
+    }
     await check("ruby-jwt-code-generator", "e.rb", "ruby", ["-c"]);
     await check("php-jwt-code-generator", "f.php", "php", ["-l"]);
     await check("go-jwt-code-generator", "g.go", "gofmt", ["-e"]);

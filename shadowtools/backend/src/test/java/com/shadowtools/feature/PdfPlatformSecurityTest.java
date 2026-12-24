@@ -165,7 +165,9 @@ class PdfPlatformSecurityTest extends AbstractApiTest {
         var families = com.shadowtools.support.SeededToolFamilies.load(flyway, json);
         // 21 earlier subcategories, minus Other Dev Tools, plus Free APIs; SQL Tools was already one of the 21; the other families add their own.
         assertThat(subcategories).isEqualTo(21 + families.size() - (families.containsKey("sql-tools") ? 1 : 0)
-                - (families.containsKey("encoding") ? 1 : 0) - (families.containsKey("api-tools") ? 1 : 0));
+                - (families.containsKey("encoding") ? 1 : 0) - (families.containsKey("api-tools") ? 1 : 0)
+                - (families.containsKey("color-tools") ? 1 : 0)
+                - (families.containsKey("security-tools") ? 1 : 0));
         int expectedActiveTools = 292 + families.values().stream().mapToInt(family -> family.created().size()).sum();
         var activeTools = toolRepository.findAllActive();
         assertThat(activeTools).hasSize(expectedActiveTools);

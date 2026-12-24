@@ -25,7 +25,7 @@ import {
   modeXyz65,
   parse,
   toGamut,
-  useMode,
+  useMode as registerMode,
   type CuloriColor,
 } from "culori/fn";
 import CSS_COLORS from "../../shared/css-colors.json";
@@ -52,7 +52,7 @@ for (const mode of [
   modeProphoto,
   modeRec2020,
 ]) {
-  useMode(mode);
+  registerMode(mode);
 }
 
 export type Col = CuloriColor;
@@ -168,7 +168,12 @@ const BARE: Record<string, { n: number; make: (v: number[]) => Col }> = {
   hsi: { n: 3, make: (v) => ({ mode: "hsi", h: v[0], s: v[1] / 100, i: v[2] / 100 }) },
   cmyk: {
     n: 4,
-    make: (v) => ({ mode: "rgb", r: (1 - v[0] / 100) * (1 - v[3] / 100), g: (1 - v[1] / 100) * (1 - v[3] / 100), b: (1 - v[2] / 100) * (1 - v[3] / 100) }),
+    make: (v) => ({
+      mode: "rgb",
+      r: (1 - v[0] / 100) * (1 - v[3] / 100),
+      g: (1 - v[1] / 100) * (1 - v[3] / 100),
+      b: (1 - v[2] / 100) * (1 - v[3] / 100),
+    }),
   },
   lab: { n: 3, make: (v) => ({ mode: "lab", l: v[0], a: v[1], b: v[2] }) },
   lch: { n: 3, make: (v) => ({ mode: "lch", l: v[0], c: v[1], h: v[2] }) },
@@ -421,7 +426,13 @@ export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = 
     }
     case "cmyk": {
       const k = rgbToCmyk(srgb.r, srgb.g, srgb.b).map((x) => round(x * 100, p));
-      return meta(`cmyk(${join(k.map((x) => `${x}%`), o)})`, { c: k[0], m: k[1], y: k[2], k: k[3] });
+      return meta(
+        `cmyk(${join(
+          k.map((x) => `${x}%`),
+          o,
+        )})`,
+        { c: k[0], m: k[1], y: k[2], k: k[3] },
+      );
     }
     case "yuv": {
       const y = rgbToYuv(srgb.r, srgb.g, srgb.b).map((x) => round(x, Math.max(p, 3)));
@@ -438,19 +449,31 @@ export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = 
       const keys = id === "lab" ? ["l", "a", "b"] : ["l", "c", "h"];
       const vals = keys.map((k) => round(num(v, k), p));
       const wp = o.whitePoint === "d65" ? "D65" : "D50";
-      return meta(`${id}(${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`, { [keys[0]]: vals[0], [keys[1]]: vals[1], [keys[2]]: vals[2], whitePoint: wp }, true);
+      return meta(
+        `${id}(${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`,
+        { [keys[0]]: vals[0], [keys[1]]: vals[1], [keys[2]]: vals[2], whitePoint: wp },
+        true,
+      );
     }
     case "oklab":
     case "oklch": {
       const v = to(id, c);
       const keys = id === "oklab" ? ["l", "a", "b"] : ["l", "c", "h"];
       const vals = keys.map((k, i) => round(num(v, k), i === 0 ? 4 : id === "oklch" && k === "h" ? p : 4));
-      return meta(`${id}(${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`, { [keys[0]]: vals[0], [keys[1]]: vals[1], [keys[2]]: vals[2] }, true);
+      return meta(
+        `${id}(${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`,
+        { [keys[0]]: vals[0], [keys[1]]: vals[1], [keys[2]]: vals[2] },
+        true,
+      );
     }
     case "xyz": {
       const v = to(o.whitePoint === "d50" ? "xyz50" : "xyz65", c);
       const vals = ["x", "y", "z"].map((k) => round(num(v, k), 5));
-      return meta(`color(xyz-${o.whitePoint} ${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`, { x: vals[0], y: vals[1], z: vals[2] }, true);
+      return meta(
+        `color(xyz-${o.whitePoint} ${vals.join(" ")}${alphaPart(alphaOf(c), { ...o, modern: true })})`,
+        { x: vals[0], y: vals[1], z: vals[2] },
+        true,
+      );
     }
     case "linear-rgb":
     case "display-p3":
@@ -458,7 +481,13 @@ export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = 
     case "rec2020":
     case "prophoto": {
       const mode = { "linear-rgb": "lrgb", "display-p3": "p3", "adobe-rgb": "a98", rec2020: "rec2020", prophoto: "prophoto" }[id];
-      const css = { "linear-rgb": "srgb-linear", "display-p3": "display-p3", "adobe-rgb": "a98-rgb", rec2020: "rec2020", prophoto: "prophoto-rgb" }[id];
+      const css = {
+        "linear-rgb": "srgb-linear",
+        "display-p3": "display-p3",
+        "adobe-rgb": "a98-rgb",
+        rec2020: "rec2020",
+        prophoto: "prophoto-rgb",
+      }[id];
       const v = to(mode, c);
       const raw = ["r", "g", "b"].map((k) => num(v, k));
       // A colour outside the target gamut is mapped with the CSS Color 4 algorithm, not silently clamped.

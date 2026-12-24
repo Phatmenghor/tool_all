@@ -32,7 +32,10 @@ const lightnessRamp = (c: Col, n: number): Col[] => {
   const { c: chroma, h } = oklchOf(c);
   return Array.from({ length: n }, (_, i) => fromOklch(0.97 - (0.9 * i) / (n - 1), chroma, h));
 };
-const ONE: [Record<string, unknown>, Record<string, unknown>] = [{ color: "#1e90ff" }, { color: "oklch(0.7 0.25 150)", precision: 3, modernSyntax: true }];
+const ONE: [Record<string, unknown>, Record<string, unknown>] = [
+  { color: "#1e90ff" },
+  { color: "oklch(0.7 0.25 150)", precision: 3, modernSyntax: true },
+];
 
 /** Channel-slider pickers: numbers in, every format out. */
 function channelPicker(
@@ -43,7 +46,14 @@ function channelPicker(
 ): ColorTool {
   return makeTool(
     [...channels.map((c) => numOpt(c.name, c.def, c.min, c.max)), ...extra, ...FMT],
-    (o) => inspect(build(channels.map((c) => o.num(c.name, c.def, c.min, c.max)), o), o),
+    (o) =>
+      inspect(
+        build(
+          channels.map((c) => o.num(c.name, c.def, c.min, c.max)),
+          o,
+        ),
+        o,
+      ),
     examples,
   );
 }
@@ -51,7 +61,8 @@ function channelPicker(
 const shortHexColor = (o: Opts): Col => {
   const raw = (o.str("hex", "#1e90ff", true, null, 20) ?? "").trim();
   const c = tryParse(raw, "hex");
-  if (!c || !/^#?[0-9a-fA-F]{3,8}$/.test(raw)) throw bad("INVALID_COLOR", `"${raw.slice(0, 20)}" is not a hex colour (3, 4, 6 or 8 digits).`);
+  if (!c || !/^#?[0-9a-fA-F]{3,8}$/.test(raw))
+    throw bad("INVALID_COLOR", `"${raw.slice(0, 20)}" is not a hex colour (3, 4, 6 or 8 digits).`);
   return c;
 };
 
@@ -66,7 +77,8 @@ function randomTool({ style, fixedFormat }: RandomSpec, defCount = 8): ColorTool
     [countOpt(defCount, 1000), ...(fixedFormat ? [] : [formatOpt("format", "hex")]), seedOpt, boolOpt("unique", true), ...FMT],
     (o) => {
       const count = o.int("count", defCount, 1, 1000);
-      const fmt = fixedFormat ?? (o.choice("format", ["hex", "rgb", "hsl", "oklch", "lab", "display-p3", "cmyk", "hsv", "hwb"], "hex") as FormatId);
+      const fmt =
+        fixedFormat ?? (o.choice("format", ["hex", "rgb", "hsl", "oklch", "lab", "display-p3", "cmyk", "hsv", "hwb"], "hex") as FormatId);
       const seed = o.str("seed", null);
       const src = randomSource(seed);
       const f = formatOptions(o);
@@ -83,9 +95,17 @@ function randomTool({ style, fixedFormat }: RandomSpec, defCount = 8): ColorTool
         out.push(text);
         cols.push(c);
       }
-      return textOut(out.join("\n"), `random-${style}-colors.txt`, "text/plain", { count: out.length, style, seeded: src.seeded, format: fmt });
+      return textOut(out.join("\n"), `random-${style}-colors.txt`, "text/plain", {
+        count: out.length,
+        style,
+        seeded: src.seeded,
+        format: fmt,
+      });
     },
-    [{ count: 5, seed: "demo" }, { count: 12, format: "oklch", seed: "brand-2026", precision: 3 }],
+    [
+      { count: 5, seed: "demo" },
+      { count: 12, format: "oklch", seed: "brand-2026", precision: 3 },
+    ],
   );
 }
 
@@ -106,7 +126,10 @@ const seedBased = makeTool(
       colors: cols.map((c) => formatColor(c, fmt, f).text),
     } satisfies ReportData;
   },
-  [{ seed: "Sokha Chan", count: 4 }, { seed: "avatar-42", count: 6, style: "pastel", format: "oklch", precision: 3 }],
+  [
+    { seed: "Sokha Chan", count: 4 },
+    { seed: "avatar-42", count: 6, style: "pastel", format: "oklch", precision: 3 },
+  ],
 );
 
 const colorNameGenerator = makeTool(
@@ -149,7 +172,12 @@ const advancedPicker = makeTool(
     if (other) {
       const b = readColor(o, "compareWith", "compareWith");
       const ratio = contrastRatio(c, b);
-      report.contrast = { against: formatColor(b, "hex").text, ratio: round(ratio, 2), wcag: wcagLevels(ratio), apcaLc: round(apcaContrast(c, b), 1) };
+      report.contrast = {
+        against: formatColor(b, "hex").text,
+        ratio: round(ratio, 2),
+        wcag: wcagLevels(ratio),
+        apcaLc: round(apcaContrast(c, b), 1),
+      };
     }
     return report;
   },
@@ -160,7 +188,10 @@ export const pickTools: Record<string, ColorTool> = {
   "color-picker-inspector": makeTool([colorOpt(), ...FMT], (o) => inspect(readColor(o), o), ONE),
   "color-picker": makeTool([colorOpt(), ...FMT], (o) => inspect(readColor(o), o), ONE),
   "advanced-color-picker": advancedPicker,
-  "hex-color-picker": makeTool([textOpt("hex", "#1e90ff", true), ...FMT], (o) => inspect(shortHexColor(o), o), [{ hex: "#1e90ff" }, { hex: "#f80c", precision: 3 }]),
+  "hex-color-picker": makeTool([textOpt("hex", "#1e90ff", true), ...FMT], (o) => inspect(shortHexColor(o), o), [
+    { hex: "#1e90ff" },
+    { hex: "#f80c", precision: 3 },
+  ]),
   "rgb-color-picker": channelPicker(
     [
       { name: "red", min: 0, max: 255, def: 30 },
@@ -168,7 +199,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "blue", min: 0, max: 255, def: 255 },
     ],
     (v) => ({ mode: "rgb", r: v[0] / 255, g: v[1] / 255, b: v[2] / 255 }),
-    [{ red: 30, green: 144, blue: 255 }, { red: 255, green: 99, blue: 71, precision: 3 }],
+    [
+      { red: 30, green: 144, blue: 255 },
+      { red: 255, green: 99, blue: 71, precision: 3 },
+    ],
   ),
   "rgba-color-picker": channelPicker(
     [
@@ -178,7 +212,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "alpha", min: 0, max: 1, def: 0.5 },
     ],
     (v) => ({ mode: "rgb", r: v[0] / 255, g: v[1] / 255, b: v[2] / 255, alpha: v[3] }),
-    [{ red: 30, green: 144, blue: 255, alpha: 0.5 }, { red: 255, green: 99, blue: 71, alpha: 0.25 }],
+    [
+      { red: 30, green: 144, blue: 255, alpha: 0.5 },
+      { red: 255, green: 99, blue: 71, alpha: 0.25 },
+    ],
   ),
   "hsl-color-picker": channelPicker(
     [
@@ -187,7 +224,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "lightness", min: 0, max: 100, def: 56 },
     ],
     (v) => ({ mode: "hsl", h: v[0], s: v[1] / 100, l: v[2] / 100 }),
-    [{ hue: 210, saturation: 100, lightness: 56 }, { hue: 14, saturation: 80, lightness: 55 }],
+    [
+      { hue: 210, saturation: 100, lightness: 56 },
+      { hue: 14, saturation: 80, lightness: 55 },
+    ],
   ),
   "hsla-color-picker": channelPicker(
     [
@@ -197,7 +237,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "alpha", min: 0, max: 1, def: 0.5 },
     ],
     (v) => ({ mode: "hsl", h: v[0], s: v[1] / 100, l: v[2] / 100, alpha: v[3] }),
-    [{ hue: 210, saturation: 100, lightness: 56, alpha: 0.5 }, { hue: 140, saturation: 60, lightness: 40, alpha: 0.8 }],
+    [
+      { hue: 210, saturation: 100, lightness: 56, alpha: 0.5 },
+      { hue: 140, saturation: 60, lightness: 40, alpha: 0.8 },
+    ],
   ),
   "hsv-color-picker": channelPicker(
     [
@@ -206,7 +249,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "value", min: 0, max: 100, def: 100 },
     ],
     (v) => ({ mode: "hsv", h: v[0], s: v[1] / 100, v: v[2] / 100 }),
-    [{ hue: 210, saturation: 88, value: 100 }, { hue: 30, saturation: 70, value: 90 }],
+    [
+      { hue: 210, saturation: 88, value: 100 },
+      { hue: 30, saturation: 70, value: 90 },
+    ],
   ),
   "cmyk-color-picker": channelPicker(
     [
@@ -215,8 +261,16 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "yellow", min: 0, max: 100, def: 0 },
       { name: "black", min: 0, max: 100, def: 0 },
     ],
-    (v) => ({ mode: "rgb", r: (1 - v[0] / 100) * (1 - v[3] / 100), g: (1 - v[1] / 100) * (1 - v[3] / 100), b: (1 - v[2] / 100) * (1 - v[3] / 100) }),
-    [{ cyan: 88, magenta: 44, yellow: 0, black: 0 }, { cyan: 0, magenta: 80, yellow: 90, black: 10 }],
+    (v) => ({
+      mode: "rgb",
+      r: (1 - v[0] / 100) * (1 - v[3] / 100),
+      g: (1 - v[1] / 100) * (1 - v[3] / 100),
+      b: (1 - v[2] / 100) * (1 - v[3] / 100),
+    }),
+    [
+      { cyan: 88, magenta: 44, yellow: 0, black: 0 },
+      { cyan: 0, magenta: 80, yellow: 90, black: 10 },
+    ],
   ),
   "oklch-color-picker": channelPicker(
     [
@@ -226,7 +280,10 @@ export const pickTools: Record<string, ColorTool> = {
       { name: "alpha", min: 0, max: 1, def: 1 },
     ],
     (v) => ({ mode: "oklch", l: v[0], c: v[1], h: v[2], alpha: v[3] }),
-    [{ lightness: 0.7, chroma: 0.15, hue: 250, alpha: 1 }, { lightness: 0.7, chroma: 0.4, hue: 150, alpha: 1 }],
+    [
+      { lightness: 0.7, chroma: 0.15, hue: 250, alpha: 1 },
+      { lightness: 0.7, chroma: 0.4, hue: 150, alpha: 1 },
+    ],
   ),
   "random-color-generator": randomTool({ style: "any" }),
   "random-hex-color-generator": randomTool({ style: "any", fixedFormat: "hex" }),
@@ -251,7 +308,10 @@ export const pickTools: Record<string, ColorTool> = {
       const lines = Array.from({ length: n }, () => formatColor(generateColor(style, src.next), fmt, f).text);
       return textOut(lines.join("\n"), "bulk-colors.txt", "text/plain", { count: n, style, format: fmt, seeded: src.seeded });
     },
-    [{ count: 10, style: "pastel", seed: "bulk" }, { count: 50, style: "neon", format: "rgb", seed: "bulk-2" }],
+    [
+      { count: 10, style: "pastel", seed: "bulk" },
+      { count: 50, style: "neon", format: "rgb", seed: "bulk-2" },
+    ],
   ),
   "seed-based-color-generator": seedBased,
   "color-name-generator": colorNameGenerator,

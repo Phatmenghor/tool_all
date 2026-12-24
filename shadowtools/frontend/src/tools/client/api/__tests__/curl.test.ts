@@ -18,9 +18,14 @@ const SLUGS = manifest.tools.filter((t) => t.groupSlug === "curl-tools").map((t)
 
 const have = (cmd: string): boolean =>
   spawnSync(cmd, ["--version"], { encoding: "utf8" }).status !== null && !spawnSync(cmd, ["--version"], { encoding: "utf8" }).error;
+/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+const PYTHON = ["python3", "python"].find((cmd) => {
+  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
+  return r.status === 0 && r.stdout.trim() === "3";
+});
 const HAS = {
   node: have("node"),
-  python: have("python3"),
+  python: PYTHON !== undefined,
   ruby: have("ruby"),
   javac: have("javac"),
   java: have("java"),
@@ -176,7 +181,7 @@ describe("codegen: escaping of hostile values", () => {
   });
   it.skipIf(!HAS.python)("python literals evaluate back to the original", () => {
     for (const s of [HOSTILE, "\u0000\u001f\u007f \\x41 \\N{DASH}", "q'\"\\"]) {
-      const r = sh("python3", ["-c", `import sys,json; v=${STRING_LITERALS.python(s)}; sys.stdout.write(json.dumps(v))`]);
+      const r = sh(PYTHON!, ["-c", `import sys,json; v=${STRING_LITERALS.python(s)}; sys.stdout.write(json.dumps(v))`]);
       expect(r.ok, r.out).toBe(true);
       expect(JSON.parse(r.out)).toBe(s);
     }
@@ -245,7 +250,7 @@ describe("codegen: syntax checks with the toolchains of this machine", () => {
     for (const [name, spec] of Object.entries(specs))
       for (const lang of ["python-requests", "python-httpx"]) {
         const f = write(`${name}-${lang}.py`, generateCode(spec, lang, { redact: false }));
-        const r = sh("python3", ["-m", "py_compile", f]);
+        const r = sh(PYTHON!, ["-m", "py_compile", f]);
         expect(r.ok, `${name}/${lang}: ${r.out}`).toBe(true);
       }
   });

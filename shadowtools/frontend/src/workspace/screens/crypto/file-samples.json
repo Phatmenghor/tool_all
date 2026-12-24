@@ -1,0 +1,185 @@
+{
+  "file-md5-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-sha-1-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-sha-256-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-sha-512-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-blake3-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-checksum-generator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-checksum-validator": {
+    "options": {
+      "expected": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-integrity-checker": {
+    "options": {
+      "expected": "b877f461a6dba64d18c774d5afe9d6708994c507284e275ea11ed266957bbf1e5f4162dcb12bfd9e35e92fc04eb54471"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-hash-comparison": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    },
+    "additionalFiles": [
+      {
+        "name": "copy.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    ]
+  },
+  "multiple-file-hash-calculator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "checksum-manifest-generator": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "checksum-manifest-validator": {
+    "options": {
+      "manifest": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c *example.txt"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-signature-generator": {
+    "options": {
+      "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+      "algorithm": "ed25519",
+      "saltLength": 32
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-signature-validator": {
+    "options": {
+      "saltLength": 32,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+      "signature": "SJ2tuIq6BeoDcypfPXekd2FpYstE3C0USM8n3qCnPSaGim1J71TziS6XDPLr7nSPZkgQ6SKkm/0vAAbEWXS3Dg==",
+      "algorithm": "ed25519"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "file-encryption-decryption": {
+    "options": {
+      "password": "correct horse battery staple"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "image-encryption-decryption": {
+    "options": {
+      "password": "correct horse battery staple"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "pdf-encryption-decryption": {
+    "options": {
+      "password": "correct horse battery staple"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "password-based-file-encryption-decryption": {
+    "options": {
+      "password": "correct horse battery staple"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
+  "pgp-file-encryption-decryption": {},
+  "encrypted-file-format-inspector": {
+    "options": {},
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  }
+}

@@ -1,14 +1,7 @@
 /* Typed option specs and builders shared by all crypto tools. Every tool = options + one async engine returning a report object. */
 import { Opts } from "../../shared/opts";
 import type { EngineResult, ReportEngine, ReportData } from "../../shared/report";
-import {
-  IN_ENCODINGS,
-  OUT_ENCODINGS,
-  parseBytes,
-  type Bytes,
-  type InEnc,
-  type OutEnc,
-} from "./bytes";
+import { IN_ENCODINGS, OUT_ENCODINGS, parseBytes, type Bytes, type InEnc, type OutEnc } from "./bytes";
 import { fail } from "./errors";
 
 export interface COption {
@@ -37,7 +30,12 @@ export const sel = (name: string, values: readonly string[], def?: string): COpt
   default: def ?? values[0],
   options: values.map((value) => ({ value })),
 });
-export const text = (name: string, def?: string, required = false): COption => ({ name, type: "text", ...(def !== undefined ? { default: def } : {}), required });
+export const text = (name: string, def?: string, required = false): COption => ({
+  name,
+  type: "text",
+  ...(def !== undefined ? { default: def } : {}),
+  required,
+});
 export const area = (name = "input", required = true): COption => ({ name, type: "textarea", required });
 export const num = (name: string, def: number, min: number, max: number): COption => ({ name, type: "number", default: def, min, max });
 export const bool = (name: string, def = false): COption => ({ name, type: "boolean", default: def });

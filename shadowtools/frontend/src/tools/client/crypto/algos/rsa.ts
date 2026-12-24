@@ -27,13 +27,19 @@ export interface RsaPair {
 export async function generateRsa(bits: number, exponent = 65537): Promise<RsaPair> {
   if (![2048, 3072, 4096].includes(bits)) fail("weakParam", { what: `${bits}-bit RSA`, reason: "use 2048, 3072 or 4096 bits" });
   const pair = await subtle().generateKey(
-    { name: "RSASSA-PKCS1-v1_5", modulusLength: bits, publicExponent: exponent === 3 ? Uint8Array.of(3) : Uint8Array.of(1, 0, 1), hash: "SHA-256" },
+    {
+      name: "RSASSA-PKCS1-v1_5",
+      modulusLength: bits,
+      publicExponent: exponent === 3 ? Uint8Array.of(3) : Uint8Array.of(1, 0, 1),
+      hash: "SHA-256",
+    },
     true,
     ["sign", "verify"],
   );
   const pkcs8 = new Uint8Array(await subtle().exportKey("pkcs8", pair.privateKey));
   const spki = new Uint8Array(await subtle().exportKey("spki", pair.publicKey));
-  const pem = (label: string, d: Uint8Array) => `-----BEGIN ${label}-----\n${(toBase64(d).match(/.{1,64}/g) ?? []).join("\n")}\n-----END ${label}-----\n`;
+  const pem = (label: string, d: Uint8Array) =>
+    `-----BEGIN ${label}-----\n${(toBase64(d).match(/.{1,64}/g) ?? []).join("\n")}\n-----END ${label}-----\n`;
   const forge = await forgeLib();
   const key = forge.pki.privateKeyFromPem(pem("PRIVATE KEY", pkcs8));
   return {
@@ -89,7 +95,13 @@ export async function rsaEncrypt(pubPem: string, data: Uint8Array, scheme: "oaep
   }
 }
 
-export async function rsaDecrypt(privPem: string, passphrase: string, data: Uint8Array, scheme: "oaep" | "pkcs1", hash: RsaHash): Promise<Bytes> {
+export async function rsaDecrypt(
+  privPem: string,
+  passphrase: string,
+  data: Uint8Array,
+  scheme: "oaep" | "pkcs1",
+  hash: RsaHash,
+): Promise<Bytes> {
   const forge = await forgeLib();
   const key = await parsePrivate(privPem, passphrase);
   try {
@@ -100,24 +112,46 @@ export async function rsaDecrypt(privPem: string, passphrase: string, data: Uint
   }
 }
 
-export async function rsaSign(privPem: string, passphrase: string, data: Uint8Array, scheme: "pkcs1" | "pss", hash: RsaHash, saltLength?: number): Promise<Bytes> {
+export async function rsaSign(
+  privPem: string,
+  passphrase: string,
+  data: Uint8Array,
+  scheme: "pkcs1" | "pss",
+  hash: RsaHash,
+  saltLength?: number,
+): Promise<Bytes> {
   const forge = await forgeLib();
   const key = await parsePrivate(privPem, passphrase);
   const m = md(forge, hash);
   m.update(bin(data));
   if (scheme === "pkcs1") return unbin(key.sign(m));
-  const pss = forge.pss.create({ md: md(forge, hash), mgf: forge.mgf.mgf1.create(md(forge, hash)), saltLength: saltLength ?? m.digestLength });
+  const pss = forge.pss.create({
+    md: md(forge, hash),
+    mgf: forge.mgf.mgf1.create(md(forge, hash)),
+    saltLength: saltLength ?? m.digestLength,
+  });
   return unbin(key.sign(m, pss));
 }
 
-export async function rsaVerify(pubPem: string, data: Uint8Array, sig: Uint8Array, scheme: "pkcs1" | "pss", hash: RsaHash, saltLength?: number): Promise<boolean> {
+export async function rsaVerify(
+  pubPem: string,
+  data: Uint8Array,
+  sig: Uint8Array,
+  scheme: "pkcs1" | "pss",
+  hash: RsaHash,
+  saltLength?: number,
+): Promise<boolean> {
   const forge = await forgeLib();
   const pub = await parsePublic(pubPem);
   const m = md(forge, hash);
   m.update(bin(data));
   try {
     if (scheme === "pkcs1") return pub.verify(m.digest().getBytes(), bin(sig));
-    const pss = forge.pss.create({ md: md(forge, hash), mgf: forge.mgf.mgf1.create(md(forge, hash)), saltLength: saltLength ?? m.digestLength });
+    const pss = forge.pss.create({
+      md: md(forge, hash),
+      mgf: forge.mgf.mgf1.create(md(forge, hash)),
+      saltLength: saltLength ?? m.digestLength,
+    });
     return pub.verify(m.digest().getBytes(), bin(sig), pss);
   } catch {
     return false;
@@ -135,14 +169,22 @@ export async function inspectRsa(pem: string, passphrase = "") {
   const problems: string[] = [];
   if (bits < 2048) problems.push(`modulus is only ${bits} bits (use at least 2048)`);
   if (e < 65537) problems.push(`public exponent ${e} is small (65537 recommended)`);
-  const out: Record<string, unknown> = { type: isPrivate ? "private" : "public", modulusBits: bits, publicExponent: e, fingerprintSha256: forge.pki.getPublicKeyFingerprint(pub, { md: forge.md.sha256.create(), encoding: "hex" }) };
+  const out: Record<string, unknown> = {
+    type: isPrivate ? "private" : "public",
+    modulusBits: bits,
+    publicExponent: e,
+    fingerprintSha256: forge.pki.getPublicKeyFingerprint(pub, { md: forge.md.sha256.create(), encoding: "hex" }),
+  };
   if (isPrivate) {
     const k = await parsePrivate(t, passphrase);
     const BI = forge.jsbn.BigInteger;
     const phi = k.p.subtract(BI.ONE).multiply(k.q.subtract(BI.ONE));
     const ok = {
       nEqualsPQ: k.p.multiply(k.q).equals(k.n),
-      edInverse: k.d.multiply(k.e).mod(phi.divide(k.p.subtract(BI.ONE).gcd(k.q.subtract(BI.ONE)))).equals(BI.ONE),
+      edInverse: k.d
+        .multiply(k.e)
+        .mod(phi.divide(k.p.subtract(BI.ONE).gcd(k.q.subtract(BI.ONE))))
+        .equals(BI.ONE),
       pAndQProbablyPrime: k.p.isProbablePrime(20) && k.q.isProbablePrime(20),
       crtConsistent: k.q.multiply(k.qInv).mod(k.p).equals(BI.ONE),
     };

@@ -24,10 +24,15 @@ describe("AES vectors", () => {
   });
   it("GCM test case 4", async () => {
     const p: CryptParams = {
-      cipher: "aes", mode: "gcm", key: h("feffe9928665731c6d6a8f9467308308"), iv: h("cafebabefacedbaddecaf888"),
+      cipher: "aes",
+      mode: "gcm",
+      key: h("feffe9928665731c6d6a8f9467308308"),
+      iv: h("cafebabefacedbaddecaf888"),
       aad: h("feedfacedeadbeeffeedfacedeadbeefabaddad2"),
     };
-    const pt = h("d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39");
+    const pt = h(
+      "d9313225f88406e5a55909c5aff5269a86a7a9531534f7da2e4c303d8a318a721c3c0c95956809532fcf0e2449a6b525b16aedf5aa0de657ba637b39",
+    );
     const out = await enc(p, pt);
     expect(out).toBe(
       "42831ec2217774244b7221b784d0d49ce3aa212f2c02a4e035c17e2329aca12e21d514b25466931c7d8f6a5aac84aa051ba30b396a0aac973d58e091" +
@@ -40,7 +45,12 @@ describe("AES vectors", () => {
   });
   it("CCM RFC 3610 packet vector 1", async () => {
     const p: CryptParams = {
-      cipher: "aes", mode: "ccm", key: h("c0c1c2c3c4c5c6c7c8c9cacbcccdcecf"), iv: h("00000003020100a0a1a2a3a4a5"), aad: h("0001020304050607"), tagLen: 8,
+      cipher: "aes",
+      mode: "ccm",
+      key: h("c0c1c2c3c4c5c6c7c8c9cacbcccdcecf"),
+      iv: h("00000003020100a0a1a2a3a4a5"),
+      aad: h("0001020304050607"),
+      tagLen: 8,
     };
     const pt = h("08090a0b0c0d0e0f101112131415161718191a1b1c1d1e");
     const out = await enc(p, pt);
@@ -49,7 +59,9 @@ describe("AES vectors", () => {
   });
   it("SIV RFC 5297 A.1", async () => {
     const p: CryptParams = {
-      cipher: "aes", mode: "siv", key: h("fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"),
+      cipher: "aes",
+      mode: "siv",
+      key: h("fffefdfcfbfaf9f8f7f6f5f4f3f2f1f0f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff"),
       aad: h("101112131415161718191a1b1c1d1e1f2021222324252627"),
     };
     expect(await enc(p, h("112233445566778899aabbccddee"))).toBe("85632d07c6e8f37f950acd320a2ecc9340c02b9690c4dc04daef7f6afe5c");
@@ -62,12 +74,22 @@ describe("AES vectors", () => {
 
 describe("ChaCha family", () => {
   it("ChaCha20 RFC 8439 2.4.2", async () => {
-    const p: CryptParams = { cipher: "chacha20", mode: "stream", key: Uint8Array.from({ length: 32 }, (_, i) => i), iv: h("000000000000004a00000000"), counter: 1 };
+    const p: CryptParams = {
+      cipher: "chacha20",
+      mode: "stream",
+      key: Uint8Array.from({ length: 32 }, (_, i) => i),
+      iv: h("000000000000004a00000000"),
+      counter: 1,
+    };
     expect((await enc(p, SUN)).slice(0, 64)).toBe("6e2e359a2568f98041ba0728dd0d6981e97e7aec1d4360c20a27afccfd9fae0b");
   });
   it("ChaCha20-Poly1305 RFC 8439 2.8.2", async () => {
     const p: CryptParams = {
-      cipher: "chacha20poly1305", mode: "stream", key: Uint8Array.from({ length: 32 }, (_, i) => 0x80 + i), iv: h("070000004041424344454647"), aad: h("50515253c0c1c2c3c4c5c6c7"),
+      cipher: "chacha20poly1305",
+      mode: "stream",
+      key: Uint8Array.from({ length: 32 }, (_, i) => 0x80 + i),
+      iv: h("070000004041424344454647"),
+      aad: h("50515253c0c1c2c3c4c5c6c7"),
     };
     const out = await enc(p, SUN);
     expect(out.slice(0, 32)).toBe("d31a8d34648e60db7b86afbc53ef7ec2");
@@ -90,14 +112,16 @@ describe("legacy and regional block ciphers", () => {
     expect(await enc(p("ffffffffffffffff"), h("ffffffffffffffff"))).toBe("51866fd5b85ecb8a");
   });
   it("Twofish zero key", async () => {
-    expect(await enc({ cipher: "twofish", mode: "ecb", key: new Uint8Array(16), pad: false }, new Uint8Array(16))).toBe("9f589f5cf6122c32b6bfec2f2ae8c35a");
+    expect(await enc({ cipher: "twofish", mode: "ecb", key: new Uint8Array(16), pad: false }, new Uint8Array(16))).toBe(
+      "9f589f5cf6122c32b6bfec2f2ae8c35a",
+    );
   });
   it("SM4 GB/T 32907 example", async () => {
     const k = h("0123456789abcdeffedcba9876543210");
     expect(await enc({ cipher: "sm4", mode: "ecb", key: k, pad: false }, k)).toBe("681edf34d206965e86b3e94f536e4246");
   });
   it("RC4 RFC 6229 40-bit key", async () => {
-    expect((await enc({ cipher: "rc4", mode: "stream", key: h("0102030405") }, new Uint8Array(16)))).toBe("b2396305f03dc027ccc3524a0a1118a8");
+    expect(await enc({ cipher: "rc4", mode: "stream", key: h("0102030405") }, new Uint8Array(16))).toBe("b2396305f03dc027ccc3524a0a1118a8");
   });
   it("DES / 3DES against the Node OpenSSL oracle", async () => {
     const { createCipheriv, getCiphers } = await import("node:crypto");
@@ -109,13 +133,20 @@ describe("legacy and regional block ciphers", () => {
       expect(await enc({ cipher: "3des", mode: "cbc", key, iv }, utf8("The quick brown fox"))).toBe(expected);
     }
     // FIPS 81 style single DES known answer: key 133457799BBCDFF1, pt 0123456789ABCDEF -> 85E813540F0AB405
-    expect(await enc({ cipher: "des", mode: "ecb", key: h("133457799bbcdff1"), pad: false }, h("0123456789abcdef"))).toBe("85e813540f0ab405");
+    expect(await enc({ cipher: "des", mode: "ecb", key: h("133457799bbcdff1"), pad: false }, h("0123456789abcdef"))).toBe(
+      "85e813540f0ab405",
+    );
   });
   it("round trips with every block mode", async () => {
     for (const cipher of ["des", "3des", "blowfish", "twofish", "sm4"]) {
       for (const mode of ["ecb", "cbc", "ctr"] as const) {
         const keyLen = cipher === "des" ? 8 : cipher === "3des" ? 24 : 16;
-        const p: CryptParams = { cipher, mode, key: new Uint8Array(keyLen).fill(5), iv: mode === "ecb" ? null : new Uint8Array(cipher === "twofish" || cipher === "sm4" ? 16 : 8).fill(3) };
+        const p: CryptParams = {
+          cipher,
+          mode,
+          key: new Uint8Array(keyLen).fill(5),
+          iv: mode === "ecb" ? null : new Uint8Array(cipher === "twofish" || cipher === "sm4" ? 16 : 8).fill(3),
+        };
         const pt = utf8("round trip text spanning more than one block of data!");
         const ct = (await crypt(p, pt, true)).data;
         expect(toHex((await crypt(p, ct, false)).data)).toBe(toHex(pt));
@@ -130,7 +161,9 @@ describe("Camellia and Serpent", () => {
     const k = (hex: string): CryptParams => ({ cipher: "camellia", mode: "ecb", key: h(hex), pad: false });
     expect(await enc(k("0123456789abcdeffedcba9876543210"), pt)).toBe("67673138549669730857065648eabe43");
     expect(await enc(k("0123456789abcdeffedcba98765432100011223344556677"), pt)).toBe("b4993401b3e996f84ee5cee7d79b09b9");
-    expect(await enc(k("0123456789abcdeffedcba98765432100011223344556677 8899aabbccddeeff".replace(" ", "")), pt)).toBe("9acc237dff16d76c20ef7c919e3a7509");
+    expect(await enc(k("0123456789abcdeffedcba98765432100011223344556677 8899aabbccddeeff".replace(" ", "")), pt)).toBe(
+      "9acc237dff16d76c20ef7c919e3a7509",
+    );
     expect(await dec(k("0123456789abcdeffedcba9876543210"), h("67673138549669730857065648eabe43"))).toBe(toHex(pt));
   });
   it("Camellia agrees with OpenSSL", async () => {
@@ -157,7 +190,9 @@ describe("Fernet", () => {
     const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
     const p: CryptParams = { cipher: "fernet", mode: "stream", key: raw, iv: h("000102030405060708090a0b0c0d0e0f"), time: 499162800 };
     const r = await crypt(p, utf8("hello"), true);
-    expect(new TextDecoder().decode(r.data)).toBe("gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==".replace(/=+$/, ""));
+    expect(new TextDecoder().decode(r.data)).toBe(
+      "gAAAAAAdwJ6wAAECAwQFBgcICQoLDA0ODy021cpGVWKZ_eEwCGM4BLLF_5CV9dOPmrhuVUPgJobwOz7JcbmrR64jVmpU4IwqDA==".replace(/=+$/, ""),
+    );
     expect(toHex((await crypt({ ...p, iv: null }, r.data, false)).data)).toBe(toHex(utf8("hello")));
   });
 });

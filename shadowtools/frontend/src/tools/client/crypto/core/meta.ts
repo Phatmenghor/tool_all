@@ -11,7 +11,10 @@ const WARN: Record<Strength, string | null> = {
 export const warningFor = (s: Strength | undefined): string | null => (s ? WARN[s] : null);
 
 /** Adds status (and a warning when the algorithm is weak) to a report object. */
-export function withStatus<T extends Record<string, unknown>>(report: T, s: Strength | undefined): T & { status?: string; warning?: string } {
+export function withStatus<T extends Record<string, unknown>>(
+  report: T,
+  s: Strength | undefined,
+): T & { status?: string; warning?: string } {
   const w = warningFor(s);
   return w ? { ...report, status: s, warning: w } : { ...report, ...(s ? { status: s } : {}) };
 }

@@ -29,7 +29,12 @@ describe("checksum catalogue vectors", () => {
   it("siphash-2-4 reference vectors", () => {
     const key = Uint8Array.from({ length: 16 }, (_, i) => i);
     expect(siphash(key, new Uint8Array())).toBe("310e0edd47db6f72");
-    expect(siphash(key, Uint8Array.from({ length: 15 }, (_, i) => i))).toBe("e545be4961ca29a1");
+    expect(
+      siphash(
+        key,
+        Uint8Array.from({ length: 15 }, (_, i) => i),
+      ),
+    ).toBe("e545be4961ca29a1");
   });
   it("xxhash empty vectors", async () => {
     expect(await xxhash("xxh32", new Uint8Array())).toBe("02cc5d05");

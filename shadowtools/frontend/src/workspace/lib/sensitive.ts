@@ -20,6 +20,7 @@ const SENSITIVE_NODES = new Set([
 ]);
 const SECURITY_TOOL_SLUGS = new Set<string>([
   ...CLIENT_CATEGORY_SLUGS["security-privacy-tools"],
+  ...CLIENT_CATEGORY_SLUGS["crypto-tools"],
   ...CLIENT_CATEGORY_SLUGS["jwt-tools"],
   "hashids-encoder-decoder",
   "session-id-generator",

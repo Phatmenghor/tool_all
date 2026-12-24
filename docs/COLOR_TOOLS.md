@@ -1,0 +1,27 @@
+# Color Tools: Architecture, Standards & Honest Limits
+
+## Overview
+**Developer Tools -> Color Tools** (`color-tools`) provides **389 client-side tools** across **13 groups** (386 tools in `docs/color-tools-manifest.json` plus 3 legacy slugs preserved and upgraded under their original URLs: `tints-and-shades-generator`, `color-contrast-matrix-checker`, `color-picker-inspector`). Two existing slugs (`css-gradient-generator`, `color-harmony-generator`) are upgraded in place and marked `"reuse": "existing"` in the manifest.
+
+Flyway migration **V68 (`V68__color_tools.sql`)** re-parents `color-tools` from `images-design` to `developer-tools` (keeping `level = 1` and all tool URLs unchanged), records the old path in `category_slug_redirects` (`images-design/color-tools` -> `developer-tools/color-tools`), creates all 13 level-2 groups (prefixing `learning-and-references` as `color-learning-and-references` for global slug uniqueness), upgrades the 5 existing tools, and inserts the 384 new tools with full English and Khmer translations.
+
+## Core Architecture
+- **Math engine (`src/tools/client/color/core/space.ts`, `core/metrics.ts`)**: Built on `culori` (`culori/fn`, MIT, tree-shaken) for colour space conversions, CSS Color 4 parsing/formatting, and CSS Color 4 OKLCH gamut mapping (`toGamut("rgb", "oklch")`), supplemented with BT.601 YUV, JFIF YCbCr, naive device CMYK, WCAG 2.x relative luminance/contrast, APCA-W3 `0.0.98G-4g`, Delta E (CIE76, CIE94, CIEDE2000), CVD matrices (Machado 2009 and Viénot 1999), Tanner Helland Kelvin curve fit, McCamy CCT, and all 16 W3C Compositing & Blending Level 1 modes.
+- **Tool modules (`src/tools/client/color/tools/*.ts`)**: 13 modular tables (`pick`, `convert`, `palette`, `gradient`, `mix`, `a11y`, `image`, `css`, `theme`, `analyze`, `charts`, `io`, `reference`) registered in `src/tools/client/color/index.ts`.
+- **Image processing (`core/image.ts`, `tools/image.ts`)**: Reuses `shared/img-canvas.ts` (`decodeImage`) and `shared/png.ts` (`encodePng`). Runs 100% locally in browser memory (never uploads images), enforces a 16 MP decode cap, and downscales to at most 256px for palette/histogram analysis.
+- **Palette import/export (`core/io.ts`, `tools/io.ts`)**: Supports JSON, CSV (with formula-injection neutralization), Excel (`exceljs`), CSS, SCSS, LESS, SVG (with XML entity escaping), PNG (`encodePng`), PDF (`jspdf`), Tailwind, JS, TS, W3C Design Tokens, Adobe Swatch Exchange (ASE v1.0 binary big-endian), Adobe Color Table (ACO v1+v2 binary big-endian with UTF-16BE names), GIMP Palette (GPL), and Sketch Palette (JSON).
+- **Workspace UI (`src/workspace/screens/color/`)**: Keyboard- and touch-accessible swatch grid (copy HEX on click/Enter), live CSS gradient preview (`previewCss`), privacy notice for file-input tools, and explicit approximate/experimental notices.
+- **Bilingual Documentation (`src/tools/docs/color/`)**: 14 sections per tool in English and Khmer, unique per-tool overview/purpose/whenToUse, 1:1 option parity with `COLOR_TOOLS[slug].options`, and 778 engine-verified example outputs in `expected-outputs.json`.
+
+## Honest Limits & Approximate / Experimental Labels
+Every tool whose output is an approximation or an experimental standard is explicitly labelled in the UI (`ColorInputNotice`) and in its documentation:
+- **APCA (`apca-contrast-calculator`, `apca-contrast-reference`)**: Implements **APCA-W3 0.0.98G-4g** (`experimental` — candidate perceptual contrast metric, not yet a normative W3C standard).
+- **CSS Color 5 (`css-color-mix-generator`, `css-relative-color-generator`, `css-color-functions-reference`)**: Labelled `experimental`; verify browser support before shipping without fallbacks.
+- **Colour Vision Deficiency simulators (`color-blindness-simulator`, `protanopia-simulator`, `deuteranopia-simulator`, `tritanopia-simulator`, etc.)**: Uses Machado, Oliveira & Fernandes (2009) or Viénot, Brettel & Mollon (1999) linear-sRGB matrices (`approximate`). Intermediate severities are linearly blended with identity. **Simulation only, not a medical diagnosis.**
+- **CSS Filter tools (`css-color-filter-generator`, `css-filter-to-hex-approximation-tool`, `css-color-filter-reference`)**: `approximate` sRGB matrix optimization/evaluation from `#000000`; browser rendering may differ slightly due to intermediate clamping.
+- **CMYK (`cmyk-color-mixer`, `cmyk-reference`, CMYK converters)**: Naive device CMYK (`K = 1 - max(R, G, B)`) without an ICC print profile (`approximate`).
+- **Colour Temperature (`color-temperature-adjuster`, `color-temperature-calculator`, `color-temperature-chart`, `image-color-temperature-adjuster`)**: Tanner Helland curve fit and McCamy CCT approximation (`approximate`, not CIE Planckian-locus exact).
+- **RAL Classic (`ral-color-reference`)**: Curated subset with `approximate` sRGB equivalents; use official physical RAL fan decks for manufacturing.
+- **Mesh gradients (`mesh-gradient-generator`)**: CSS lacks native mesh gradients; approximated via stacked radial gradients fading to transparent (`approximate`).
+- **Image colour profile & space tools (`image-color-profile-inspector`, `image-color-space-converter`)**: Browser canvas decodes images into 8-bit sRGB RGBA; PNG chunk inspection covers `sRGB`, `gAMA`, `cHRM`, and `iCCP` name only; wide-gamut ICC embedding is not supported in-browser.
+- **Tailwind / Material scales (`tailwind-css-color-*`)**: Generated via OKLCH lightness/chroma curves calibrated to 50–950 steps (`approximate`).

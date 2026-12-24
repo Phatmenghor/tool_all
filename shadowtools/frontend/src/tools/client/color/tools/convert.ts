@@ -2,7 +2,20 @@
 import type { Opts } from "../../shared/opts";
 import type { ReportData } from "../../shared/report";
 import { RAL_CLASSIC, BOOTSTRAP, MATERIAL, TAILWIND } from "../data/palettes";
-import { allFormats, bad, formatColor, hexOf, nearestNamed, NAMED_HEX, parseColor, round, toBytes, tryParse, type Col, type FormatId } from "../core/space";
+import {
+  allFormats,
+  bad,
+  formatColor,
+  hexOf,
+  nearestNamed,
+  NAMED_HEX,
+  parseColor,
+  round,
+  toBytes,
+  tryParse,
+  type Col,
+  type FormatId,
+} from "../core/space";
 import { deltaE, kelvinToRgb, mccamyCct } from "../core/metrics";
 import {
   boolOpt,
@@ -32,9 +45,19 @@ const FMT: ColorOption[] = [precisionOpt, upperOpt, modernOpt, gamutOpt];
 /** Splits input into entries: one colour per line (a line may hold a CSS function with commas). */
 function entries(o: Opts, bareFrom: string): string[] {
   const text = o.str("input", "", true, null, 200_000) ?? "";
-  const lines = bareFrom === "rgb" || bareFrom === "hsl" || bareFrom === "cmyk" || bareFrom === "hsv" || bareFrom === "lab" || bareFrom === "lch" || bareFrom === "hwb"
-    ? text.split(/[\n\r;]+/).map((l) => l.trim()).filter(Boolean)
-    : splitColorText(text);
+  const lines =
+    bareFrom === "rgb" ||
+    bareFrom === "hsl" ||
+    bareFrom === "cmyk" ||
+    bareFrom === "hsv" ||
+    bareFrom === "lab" ||
+    bareFrom === "lch" ||
+    bareFrom === "hwb"
+      ? text
+          .split(/[\n\r;]+/)
+          .map((l) => l.trim())
+          .filter(Boolean)
+      : splitColorText(text);
   if (lines.length > MAX_LIST) throw bad("TOO_MANY_COLORS", runtimeT("colorTools.errors.tooMany", { max: MAX_LIST }));
   return lines;
 }
@@ -54,7 +77,8 @@ export function convertEntries(o: Opts, from: string, to: FormatId): ConvResult 
   list.forEach((raw, i) => {
     const c = tryParse(raw, from === "css" || from === "auto" || from === "name" ? undefined : from);
     if (!c) {
-      if (mode === "fail") throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalidAtLine", { line: i + 1, value: raw.slice(0, 40) }));
+      if (mode === "fail")
+        throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalidAtLine", { line: i + 1, value: raw.slice(0, 40) }));
       if (mode === "mark") lines.push(`! ${raw}`);
       rows.push({ input: raw, output: "", outOfGamut: false, how: "none", error: "invalid" });
       return;
@@ -89,12 +113,20 @@ const pair = (slug: string, from: string, to: FormatId, a: string, b: string, ex
 
 const wide = (slug: string, space: FormatId, label: string): ColorTool =>
   makeTool(
-    [{ name: "input", type: "textarea", required: true, rows: 6 }, sel("direction", [`srgb-to-${label}`, `${label}-to-srgb`], `srgb-to-${label}`), ...FMT, ONINVALID],
+    [
+      { name: "input", type: "textarea", required: true, rows: 6 },
+      sel("direction", [`srgb-to-${label}`, `${label}-to-srgb`], `srgb-to-${label}`),
+      ...FMT,
+      ONINVALID,
+    ],
     (o) => {
       const toWide = o.choice("direction", [`srgb-to-${label}`, `${label}-to-srgb`], `srgb-to-${label}`) === `srgb-to-${label}`;
       return conversionOut(convertEntries(o, toWide ? "rgb" : label, toWide ? space : "rgb"), toWide ? space : "rgb", slug);
     },
-    [{ input: "#1e90ff\n#ff0000", direction: `srgb-to-${label}` }, { input: "0.1 0.55 0.95", direction: `${label}-to-srgb`, precision: 3 }],
+    [
+      { input: "#1e90ff\n#ff0000", direction: `srgb-to-${label}` },
+      { input: "0.1 0.55 0.95", direction: `${label}-to-srgb`, precision: 3 },
+    ],
   );
 
 // ----------------------------------------------------------------------------------------------------------------- data lookups
@@ -103,7 +135,8 @@ const levenshtein = (a: string, b: string) => {
   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
   for (let j = 1; j <= b.length; j++) dp[0][j] = j;
   for (let i = 1; i <= a.length; i++)
-    for (let j = 1; j <= b.length; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
   return dp[a.length][b.length];
 };
 
@@ -112,8 +145,10 @@ export const NAME_PALETTES: readonly NamePalette[] = ["css", "tailwind", "materi
 
 export function namePaletteEntries(p: NamePalette): { name: string; hex: string }[] {
   if (p === "css") return Object.entries(NAMED_HEX).map(([name, hex]) => ({ name, hex }));
-  if (p === "tailwind") return Object.entries(TAILWIND).flatMap(([n, s]) => Object.entries(s).map(([k, hex]) => ({ name: `${n}-${k}`, hex })));
-  if (p === "material") return Object.entries(MATERIAL).flatMap(([n, s]) => Object.entries(s).map(([k, hex]) => ({ name: `${n}-${k}`, hex })));
+  if (p === "tailwind")
+    return Object.entries(TAILWIND).flatMap(([n, s]) => Object.entries(s).map(([k, hex]) => ({ name: `${n}-${k}`, hex })));
+  if (p === "material")
+    return Object.entries(MATERIAL).flatMap(([n, s]) => Object.entries(s).map(([k, hex]) => ({ name: `${n}-${k}`, hex })));
   if (p === "bootstrap") return Object.entries(BOOTSTRAP).map(([name, hex]) => ({ name, hex }));
   return RAL_CLASSIC.map((r) => ({ name: `${r.code} ${r.name}`, hex: r.hex }));
 }
@@ -131,33 +166,51 @@ export function nearestInPalette(c: Col, p: NamePalette, count = 1) {
 const nameToHex = makeTool(
   [{ name: "input", type: "textarea", required: true, rows: 6 }, ...FMT, ONINVALID],
   (o) => {
-    const names = (o.str("input", "", true) ?? "").split(/[\n\r,;]+/).map((s) => s.trim().toLowerCase().replace(/[\s_]+/g, "")).filter(Boolean);
+    const names = (o.str("input", "", true) ?? "")
+      .split(/[\n\r,;]+/)
+      .map((s) =>
+        s
+          .trim()
+          .toLowerCase()
+          .replace(/[\s_]+/g, ""),
+      )
+      .filter(Boolean);
     const mode = o.choice("onInvalid", ["fail", "skip", "mark"], "fail");
     const f = formatOptions(o);
     const lines: string[] = [];
     for (const n of names) {
       if (!(n in NAMED_HEX)) {
         const near = Object.keys(NAMED_HEX).sort((a, b) => levenshtein(n, a) - levenshtein(n, b))[0];
-        if (mode === "fail") throw bad("UNKNOWN_NAME", runtimeT("colorTools.errors.unknownName", { name: n.slice(0, 30), suggestion: near }));
+        if (mode === "fail")
+          throw bad("UNKNOWN_NAME", runtimeT("colorTools.errors.unknownName", { name: n.slice(0, 30), suggestion: near }));
         if (mode === "mark") lines.push(`! ${n}`);
         continue;
       }
       lines.push(formatColor(parseColor(NAMED_HEX[n]), "hex", f).text);
     }
-    return textOut(lines.join("\n"), "color-name-to-hex.txt", "text/plain", { converted: lines.length, standard: "CSS Color 4 named colours (148)" });
+    return textOut(lines.join("\n"), "color-name-to-hex.txt", "text/plain", {
+      converted: lines.length,
+      standard: "CSS Color 4 named colours (148)",
+    });
   },
   [{ input: "rebeccapurple\ncornflowerblue" }, { input: "Dark Orange, tomato\nnotacolor", onInvalid: "skip", uppercase: true }],
 );
 
 const hexToName = makeTool(
-  [{ name: "input", type: "textarea", required: true, rows: 6 }, sel("palette", NAME_PALETTES, "css"), numOpt("matches", 1, 1, 10), ONINVALID],
+  [
+    { name: "input", type: "textarea", required: true, rows: 6 },
+    sel("palette", NAME_PALETTES, "css"),
+    numOpt("matches", 1, 1, 10),
+    ONINVALID,
+  ],
   (o) => {
     const p = o.choice<NamePalette>("palette", NAME_PALETTES, "css");
     const n = o.int("matches", 1, 1, 10);
     const rows = entries(o, "hex").flatMap((raw) => {
       const c = tryParse(raw, "hex");
       if (!c) {
-        if (o.choice("onInvalid", ["fail", "skip", "mark"], "fail") === "fail") throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalid", { label: "color", value: raw.slice(0, 40) }));
+        if (o.choice("onInvalid", ["fail", "skip", "mark"], "fail") === "fail")
+          throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalid", { label: "color", value: raw.slice(0, 40) }));
         return [];
       }
       const best = nearestInPalette(c, p, n);
@@ -167,7 +220,10 @@ const hexToName = makeTool(
       palette: p,
       metric: "CIEDE2000 (CIE Lab, D65)",
       results: rows,
-      swatches: swatches(rows.map((r) => parseColor(r.hex)), rows.map((r) => r.nearest[0].name)),
+      swatches: swatches(
+        rows.map((r) => parseColor(r.hex)),
+        rows.map((r) => r.nearest[0].name),
+      ),
     } satisfies ReportData;
   },
   [{ input: "#1e90ff\n#663399" }, { input: "#2563eb", palette: "tailwind", matches: 3 }],
@@ -176,19 +232,26 @@ const hexToName = makeTool(
 const kelvin = makeTool(
   [{ name: "input", type: "textarea", required: true, rows: 5 }, formatOpt("format", "hex", ["name", "css"]), ...FMT],
   (o) => {
-    const lines = (o.str("input", "", true) ?? "").split(/[\n\r,;]+/).map((s) => s.trim()).filter(Boolean);
+    const lines = (o.str("input", "", true) ?? "")
+      .split(/[\n\r,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
     const f = formatOptions(o);
     const fmt = o.choice("format", ["hex", "rgb", "hsl", "oklch", "lab", "display-p3", "cmyk", "hsv", "hwb"], "hex") as FormatId;
     const rows = lines.map((l) => {
       const k = Number(l.replace(/k$/i, ""));
-      if (!Number.isFinite(k) || k < 1000 || k > 40000) throw bad("INVALID_OPTION", runtimeT("colorTools.errors.kelvinRange", { value: l.slice(0, 20) }));
+      if (!Number.isFinite(k) || k < 1000 || k > 40000)
+        throw bad("INVALID_OPTION", runtimeT("colorTools.errors.kelvinRange", { value: l.slice(0, 20) }));
       const c = kelvinToRgb(k);
       return { kelvin: k, color: formatColor(c, fmt, f).text, hex: hexOf(c), roundTripMcCamyK: Math.round(mccamyCct(c)) };
     });
     return {
       model: "Tanner Helland black-body curve fit (approximate, 1000-40000 K)",
       results: rows,
-      swatches: swatches(rows.map((r) => parseColor(r.hex)), rows.map((r) => `${r.kelvin} K`)),
+      swatches: swatches(
+        rows.map((r) => parseColor(r.hex)),
+        rows.map((r) => `${r.kelvin} K`),
+      ),
     } satisfies ReportData;
   },
   [{ input: "2700\n6500" }, { input: "1900, 5600, 10000", format: "rgb" }],
@@ -197,8 +260,54 @@ const kelvin = makeTool(
 
 // ----------------------------------------------------------------------------------------------------------------- universal tools
 
-const FROM_IDS = ["auto", "hex", "rgb", "hsl", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "xyz", "yuv", "ycbcr", "hsi", "linear-rgb", "display-p3", "adobe-rgb", "rec2020", "prophoto"] as const;
-const TO_IDS = ["hex", "hex8", "rgb", "rgba", "hsl", "hsla", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "xyz", "yuv", "ycbcr", "hsi", "linear-rgb", "display-p3", "adobe-rgb", "rec2020", "prophoto", "name", "css"] as const;
+const FROM_IDS = [
+  "auto",
+  "hex",
+  "rgb",
+  "hsl",
+  "hsv",
+  "hwb",
+  "cmyk",
+  "lab",
+  "lch",
+  "oklab",
+  "oklch",
+  "xyz",
+  "yuv",
+  "ycbcr",
+  "hsi",
+  "linear-rgb",
+  "display-p3",
+  "adobe-rgb",
+  "rec2020",
+  "prophoto",
+] as const;
+const TO_IDS = [
+  "hex",
+  "hex8",
+  "rgb",
+  "rgba",
+  "hsl",
+  "hsla",
+  "hsv",
+  "hwb",
+  "cmyk",
+  "lab",
+  "lch",
+  "oklab",
+  "oklch",
+  "xyz",
+  "yuv",
+  "ycbcr",
+  "hsi",
+  "linear-rgb",
+  "display-p3",
+  "adobe-rgb",
+  "rec2020",
+  "prophoto",
+  "name",
+  "css",
+] as const;
 
 const universal = makeTool(
   [{ name: "input", type: "textarea", required: true, rows: 6 }, sel("from", FROM_IDS, "auto"), ...FMT, whiteOpt, ONINVALID],
@@ -211,7 +320,11 @@ const universal = makeTool(
       if (!c) throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalid", { label: "color", value: raw.slice(0, 40) }));
       return { input: raw, ...allFormats(c, f) };
     });
-    return { count: results.length, results, swatches: swatches(results.map((r) => parseColor(r.hex))) } satisfies ReportData;
+    return {
+      count: results.length,
+      results,
+      swatches: swatches(results.map((r) => parseColor(String((r as Record<string, string>).hex ?? "#000000")))),
+    } satisfies ReportData;
   },
   [{ input: "#1e90ff" }, { input: "oklch(0.7 0.25 150)\nrgb(255 0 128 / 0.5)", whitePoint: "d65", precision: 3 }],
 );
@@ -219,20 +332,41 @@ const universal = makeTool(
 const cssConverter = makeTool(
   [{ name: "input", type: "textarea", required: true, rows: 5 }, sel("to", TO_IDS, "hex"), ...FMT, whiteOpt, ONINVALID],
   (o) => conversionOut(convertEntries(o, "css", o.choice("to", TO_IDS, "hex")), o.choice("to", TO_IDS, "hex"), "css-color-converter"),
-  [{ input: "rebeccapurple\nhsl(210 50% 40% / 0.8)", to: "rgb" }, { input: "color(display-p3 1 0.2 0.3)", to: "oklch", modernSyntax: true }],
+  [
+    { input: "rebeccapurple\nhsl(210 50% 40% / 0.8)", to: "rgb" },
+    { input: "color(display-p3 1 0.2 0.3)", to: "oklch", modernSyntax: true },
+  ],
 );
 
 const spaceConverter = makeTool(
-  [{ name: "input", type: "textarea", required: true, rows: 6 }, sel("from", FROM_IDS, "auto"), sel("to", TO_IDS, "oklch"), ...FMT, whiteOpt, ONINVALID],
+  [
+    { name: "input", type: "textarea", required: true, rows: 6 },
+    sel("from", FROM_IDS, "auto"),
+    sel("to", TO_IDS, "oklch"),
+    ...FMT,
+    whiteOpt,
+    ONINVALID,
+  ],
   (o) => {
     const to = o.choice("to", TO_IDS, "oklch");
     return conversionOut(convertEntries(o, o.choice("from", FROM_IDS, "auto"), to), to, "color-space-converter");
   },
-  [{ input: "#1e90ff", from: "hex", to: "oklab" }, { input: "50 20 -30", from: "lab", to: "display-p3", whitePoint: "d50", precision: 4 }],
+  [
+    { input: "#1e90ff", from: "hex", to: "oklab" },
+    { input: "50 20 -30", from: "lab", to: "display-p3", whitePoint: "d50", precision: 4 },
+  ],
 );
 
 const bulk = makeTool(
-  [{ name: "input", type: "textarea", required: true, rows: 10 }, sel("from", FROM_IDS, "auto"), sel("to", TO_IDS, "hex"), sel("output", ["lines", "csv", "json"], "lines"), ...FMT, whiteOpt, ONINVALID],
+  [
+    { name: "input", type: "textarea", required: true, rows: 10 },
+    sel("from", FROM_IDS, "auto"),
+    sel("to", TO_IDS, "hex"),
+    sel("output", ["lines", "csv", "json"], "lines"),
+    ...FMT,
+    whiteOpt,
+    ONINVALID,
+  ],
   (o) => {
     const to = o.choice("to", TO_IDS, "hex");
     const res = convertEntries(o, o.choice("from", FROM_IDS, "auto"), to);
@@ -242,10 +376,20 @@ const bulk = makeTool(
     const text =
       kind === "csv"
         ? ["input,output,gamut", ...res.rows.map((r) => `${q(r.input)},${q(r.output)},${r.error ? "invalid" : r.how}`)].join("\n")
-        : JSON.stringify(res.rows.map((r) => ({ input: r.input, output: r.output || null, gamut: r.error ? "invalid" : r.how })), null, 2);
-    return textOut(text, `bulk-color-converter.${kind === "csv" ? "csv" : "json"}`, kind === "csv" ? "text/csv" : "application/json", { rows: res.rows.length, target: to });
+        : JSON.stringify(
+            res.rows.map((r) => ({ input: r.input, output: r.output || null, gamut: r.error ? "invalid" : r.how })),
+            null,
+            2,
+          );
+    return textOut(text, `bulk-color-converter.${kind === "csv" ? "csv" : "json"}`, kind === "csv" ? "text/csv" : "application/json", {
+      rows: res.rows.length,
+      target: to,
+    });
   },
-  [{ input: "#ff0000\n#00ff00\n#0000ff", to: "rgb" }, { input: "red\nrgb(0 128 255)\nnope", to: "hsl", output: "csv", onInvalid: "mark" }],
+  [
+    { input: "#ff0000\n#00ff00\n#0000ff", to: "rgb" },
+    { input: "red\nrgb(0 128 255)\nnope", to: "hsl", output: "csv", onInvalid: "mark" },
+  ],
 );
 
 export const convertTools: Record<string, ColorTool> = {

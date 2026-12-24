@@ -3,7 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { CRYPTO_TOOLS, LINKED_SLUGS } from "..";
 
-const manifest = JSON.parse(readFileSync(join(process.cwd(), "..", "..", "docs", "crypto-tools-manifest.json"), "utf8")) as { tools: { slug: string; groupSlug: string }[] };
+const manifest = JSON.parse(readFileSync(join(process.cwd(), "..", "..", "docs", "crypto-tools-manifest.json"), "utf8")) as {
+  tools: { slug: string; groupSlug: string }[];
+};
 
 describe("manifest coverage", () => {
   it("every manifest slug has an engine or is linked from another family", () => {

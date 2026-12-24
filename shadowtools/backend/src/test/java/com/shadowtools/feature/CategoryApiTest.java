@@ -269,7 +269,7 @@ class CategoryApiTest extends AbstractApiTest {
         for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
         assertThat(dev).isNotNull();
         assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
-        int expectedDeveloperTools = 171 + newDeveloperTools();
+        int expectedDeveloperTools = 171 + newDeveloperTools() + (families().containsKey("color-tools") ? 5 : 0);
         assertThat(dev.path("implementedTools").asInt()).isEqualTo(expectedDeveloperTools);
 
         JsonNode list =
@@ -714,7 +714,7 @@ class CategoryApiTest extends AbstractApiTest {
                 .containsEntry("calculators", "ម៉ាស៊ីនគណនា")
                 .containsEntry("unit-converters", "ឧបករណ៍បំលែងឯកតា")
                 .containsEntry("date-time-tools", "កាលបរិច្ឆេទ និងពេលវេលា")
-                .containsEntry("color-tools", "ពណ៌")
+                .containsEntry("color-tools", "ឧបករណ៍ពណ៌")
                 .containsEntry("security-privacy", "សុវត្ថិភាព និងឯកជនភាព")
                 .containsEntry("nginx-tools", "ឧបករណ៍ Nginx");
         JsonNode khTool =

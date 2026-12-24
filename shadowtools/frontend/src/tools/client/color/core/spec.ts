@@ -48,9 +48,20 @@ export const selL = (name: string, values: readonly { value: string; label: stri
   default: def,
   options: values,
 });
-export const numOpt = (name: string, def: number, min: number, max: number): ColorOption => ({ name, type: "number", default: def, min, max });
+export const numOpt = (name: string, def: number, min: number, max: number): ColorOption => ({
+  name,
+  type: "number",
+  default: def,
+  min,
+  max,
+});
 export const boolOpt = (name: string, def = false): ColorOption => ({ name, type: "boolean", default: def });
-export const colorOpt = (name = "color", def = "#1e90ff", required = true): ColorOption => ({ name, type: "color", default: def, required });
+export const colorOpt = (name = "color", def = "#1e90ff", required = true): ColorOption => ({
+  name,
+  type: "color",
+  default: def,
+  required,
+});
 export const textOpt = (name: string, def = "", required = false): ColorOption => ({ name, type: "text", default: def, required });
 export const listOpt = (name = "colors", rows = 6, required = true): ColorOption => ({ name, type: "textarea", required, rows });
 
@@ -74,7 +85,7 @@ export function formatOptions(o: Opts): Partial<FormatOptions> {
     upper: o.bool("uppercase", false),
     modern: o.bool("modernSyntax", false),
     gamut: o.choice<GamutPolicy>("gamut", ["map", "clip"], "map"),
-    whitePoint: o.choice("whitePoint", ["d50", "d65"], "d65"),
+    whitePoint: o.choice<"d50" | "d65">("whitePoint", ["d50", "d65"], "d65"),
   };
 }
 
@@ -100,6 +111,7 @@ export function readColor(o: Opts, name = "color", label = "color", def: string 
 
 /** Splits free text into colour tokens: one per line, `;`, or several on a line (hex, names, rgb()/hsl()/oklch() functions). */
 export function splitColorText(text: string): string[] {
+  if (text.includes("\u0000")) throw bad("INVALID_COLOR", runtimeT("colorTools.errors.invalid", { label: "input", value: "NUL byte" }));
   const out: string[] = [];
   for (const rawLine of text.split(/[\n\r;]+/)) {
     const line = rawLine.trim();
@@ -145,7 +157,8 @@ export function readColorList(o: Opts, name = "colors", min = 1, max = MAX_LIST,
 
 // ----------------------------------------------------------------------------------------------------------------- results
 
-export const textOut = (text: string, filename: string, mime = "text/plain", meta: ReportData = {}) => new TextOut(text, filename, mime, meta);
+export const textOut = (text: string, filename: string, mime = "text/plain", meta: ReportData = {}) =>
+  new TextOut(text, filename, mime, meta);
 
 export interface SwatchItem {
   hex: string;
@@ -153,7 +166,11 @@ export interface SwatchItem {
 }
 
 /** Safe slug for output file names. */
-export const fileSlug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "colors";
+export const fileSlug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "colors";
 
 export const isNamedColor = (s: string) => s.toLowerCase() in NAMED_HEX;
 

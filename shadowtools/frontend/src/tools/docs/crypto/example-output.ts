@@ -6,14 +6,28 @@ import type { CSample } from "@/tools/client/crypto/samples/build";
 /** Builds the engine input of a sample: text in `input`, options merged, optional embedded file. */
 export function sampleInput(sample: CSample): ClientToolInput {
   const options: Record<string, unknown> = { ...(sample.input !== undefined ? { input: sample.input } : {}), ...sample.options };
-  const files = sample.file ? [new File([Uint8Array.from(atob(sample.file.base64), (c) => c.charCodeAt(0))], sample.file.name, { type: sample.file.type ?? "" })] : undefined;
+  const files = sample.file
+    ? [sample.file, ...(sample.additionalFiles ?? [])].map(
+        (file) => new File([Uint8Array.from(atob(file.base64), (c) => c.charCodeAt(0))], file.name, { type: file.type ?? "" }),
+      )
+    : undefined;
   return { text: "", options, ...(files ? { files } : {}) };
 }
 
 /** Deterministic string form of a result (text as is, files as a small JSON summary, reports as pretty JSON). */
 export function cryptoExampleOutput(result: EngineResult): string {
   if (result instanceof TextOut) return result.text.trimEnd();
-  if (result instanceof FileOut) return JSON.stringify({ filename: result.filename, mime: result.blob.type || "application/octet-stream", bytes: result.blob.size, ...(result.summary ?? {}) }, null, 2);
+  if (result instanceof FileOut)
+    return JSON.stringify(
+      {
+        filename: result.filename,
+        mime: result.blob.type || "application/octet-stream",
+        bytes: result.blob.size,
+        ...(result.summary ?? {}),
+      },
+      null,
+      2,
+    );
   return JSON.stringify(result, null, 2);
 }
 

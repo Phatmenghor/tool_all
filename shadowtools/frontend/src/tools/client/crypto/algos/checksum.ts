@@ -13,7 +13,7 @@ export interface CrcModel {
 
 /** Catalogue entries of the Rocksoft CRC model (check = CRC of the ASCII text 123456789). */
 export const CRC_MODELS: Record<string, CrcModel> = {
-  "crc8": { width: 8, poly: 0x07n, init: 0n, refin: false, refout: false, xorout: 0n, check: "f4" },
+  crc8: { width: 8, poly: 0x07n, init: 0n, refin: false, refout: false, xorout: 0n, check: "f4" },
   "crc8-maxim": { width: 8, poly: 0x31n, init: 0n, refin: true, refout: true, xorout: 0n, check: "a1" },
   "crc16-arc": { width: 16, poly: 0x8005n, init: 0n, refin: true, refout: true, xorout: 0n, check: "bb3d" },
   "crc16-ccitt-false": { width: 16, poly: 0x1021n, init: 0xffffn, refin: false, refout: false, xorout: 0n, check: "29b1" },
@@ -21,11 +21,17 @@ export const CRC_MODELS: Record<string, CrcModel> = {
   "crc16-modbus": { width: 16, poly: 0x8005n, init: 0xffffn, refin: true, refout: true, xorout: 0n, check: "4b37" },
   "crc16-kermit": { width: 16, poly: 0x1021n, init: 0n, refin: true, refout: true, xorout: 0n, check: "2189" },
   "crc16-x25": { width: 16, poly: 0x1021n, init: 0xffffn, refin: true, refout: true, xorout: 0xffffn, check: "906e" },
-  "crc32": { width: 32, poly: 0x04c11db7n, init: 0xffffffffn, refin: true, refout: true, xorout: 0xffffffffn, check: "cbf43926" },
+  crc32: { width: 32, poly: 0x04c11db7n, init: 0xffffffffn, refin: true, refout: true, xorout: 0xffffffffn, check: "cbf43926" },
   "crc32-bzip2": { width: 32, poly: 0x04c11db7n, init: 0xffffffffn, refin: false, refout: false, xorout: 0xffffffffn, check: "fc891918" },
-  "crc32c": { width: 32, poly: 0x1edc6f41n, init: 0xffffffffn, refin: true, refout: true, xorout: 0xffffffffn, check: "e3069283" },
+  crc32c: { width: 32, poly: 0x1edc6f41n, init: 0xffffffffn, refin: true, refout: true, xorout: 0xffffffffn, check: "e3069283" },
   "crc64-xz": {
-    width: 64, poly: 0x42f0e1eba9ea3693n, init: 0xffffffffffffffffn, refin: true, refout: true, xorout: 0xffffffffffffffffn, check: "995dc9bbdf1939fa",
+    width: 64,
+    poly: 0x42f0e1eba9ea3693n,
+    init: 0xffffffffffffffffn,
+    refin: true,
+    refout: true,
+    xorout: 0xffffffffffffffffn,
+    check: "995dc9bbdf1939fa",
   },
   "crc64-ecma-182": { width: 64, poly: 0x42f0e1eba9ea3693n, init: 0n, refin: false, refout: false, xorout: 0n, check: "6c40df5f0b497347" },
 };
@@ -112,7 +118,7 @@ export function fnv(bits: 32 | 64 | 128, variant: "1" | "1a", data: Uint8Array):
   const mask = (1n << BigInt(bits)) - 1n;
   let h = offset;
   for (const b of data) {
-    if (variant === "1") h = (h * prime) & mask ^ BigInt(b);
+    if (variant === "1") h = ((h * prime) & mask) ^ BigInt(b);
     else h = ((h ^ BigInt(b)) * prime) & mask;
   }
   return h.toString(16).padStart(bits / 4, "0");
@@ -231,10 +237,20 @@ export function siphash(key: Uint8Array, data: Uint8Array, c = 2, d = 4): string
   let v2 = 0x6c7967656e657261n ^ k0;
   let v3 = 0x7465646279746573n ^ k1;
   const round = () => {
-    v0 = (v0 + v1) & M64; v1 = rotl64(v1, 13n); v1 ^= v0; v0 = rotl64(v0, 32n);
-    v2 = (v2 + v3) & M64; v3 = rotl64(v3, 16n); v3 ^= v2;
-    v0 = (v0 + v3) & M64; v3 = rotl64(v3, 21n); v3 ^= v0;
-    v2 = (v2 + v1) & M64; v1 = rotl64(v1, 17n); v1 ^= v2; v2 = rotl64(v2, 32n);
+    v0 = (v0 + v1) & M64;
+    v1 = rotl64(v1, 13n);
+    v1 ^= v0;
+    v0 = rotl64(v0, 32n);
+    v2 = (v2 + v3) & M64;
+    v3 = rotl64(v3, 16n);
+    v3 ^= v2;
+    v0 = (v0 + v3) & M64;
+    v3 = rotl64(v3, 21n);
+    v3 ^= v0;
+    v2 = (v2 + v1) & M64;
+    v1 = rotl64(v1, 17n);
+    v1 ^= v2;
+    v2 = rotl64(v2, 32n);
   };
   const n = data.length;
   const end = n - (n % 8);

@@ -20,8 +20,16 @@ export function base32Encode(b: Uint8Array, pad = false): string {
   return pad ? out + "=".repeat((8 - (out.length % 8)) % 8) : out;
 }
 export function base32Decode(s: string): Bytes {
-  const t = s.replace(/[\s=-]/g, "").toUpperCase();
-  if (!t || /[^A-Z2-7]/.test(t)) fail("badSecret");
+  const encoded = s.replace(/[\s-]/g, "").toUpperCase();
+  const t = encoded.replace(/=+$/, "");
+  const remainder = t.length % 8;
+  if (
+    !t ||
+    /[^A-Z2-7]/.test(t) ||
+    ![0, 2, 4, 5, 7].includes(remainder) ||
+    (encoded.length !== t.length && encoded.length - t.length !== (8 - remainder) % 8)
+  )
+    fail("badSecret");
   let bits = 0;
   let v = 0;
   const out: number[] = [];
@@ -33,11 +41,13 @@ export function base32Decode(s: string): Bytes {
       bits -= 8;
     }
   }
+  if ((v & ((1 << bits) - 1)) !== 0) fail("badSecret");
   return Uint8Array.from(out) as Bytes;
 }
 
 export type OtpAlg = "sha1" | "sha256" | "sha512";
 export async function hotp(secret: Uint8Array, counter: bigint, digits = 6, alg: OtpAlg = "sha1"): Promise<string> {
+  if (counter < 0n || counter > 0xffffffffffffffffn) fail("badFormat", { what: "counter", reason: "outside uint64 range" });
   const msg = new Uint8Array(8);
   new DataView(msg.buffer).setBigUint64(0, counter);
   const mac = await hmac(alg, secret, msg);
@@ -46,15 +56,20 @@ export async function hotp(secret: Uint8Array, counter: bigint, digits = 6, alg:
   return String(bin % 10 ** digits).padStart(digits, "0");
 }
 export const totpCounter = (unixSeconds: number, period = 30, t0 = 0): bigint => BigInt(Math.floor((unixSeconds - t0) / period));
-export const totp = (secret: Uint8Array, unixSeconds: number, digits = 6, period = 30, alg: OtpAlg = "sha1") => hotp(secret, totpCounter(unixSeconds, period), digits, alg);
+export const totp = (secret: Uint8Array, unixSeconds: number, digits = 6, period = 30, alg: OtpAlg = "sha1") =>
+  hotp(secret, totpCounter(unixSeconds, period), digits, alg);
 
 /** Parses ISO 8601 or Unix seconds; blank means now. */
 export function parseTime(raw: string): number {
   const t = raw.trim();
   if (!t) return Math.floor(Date.now() / 1000);
-  if (/^\d+$/.test(t)) return Number(t);
+  if (/^\d+$/.test(t)) {
+    const seconds = Number(t);
+    if (!Number.isSafeInteger(seconds)) fail("noTime");
+    return seconds;
+  }
   const ms = Date.parse(t);
-  if (Number.isNaN(ms)) fail("noTime");
+  if (Number.isNaN(ms) || ms < 0) fail("noTime");
   return Math.floor(ms / 1000);
 }
 
@@ -69,8 +84,18 @@ export interface OtpUri {
   counter?: number;
 }
 export function buildUri(u: OtpUri): string {
-  const label = u.issuer && !u.label.includes(":") ? `${encodeURIComponent(u.issuer)}:${encodeURIComponent(u.label)}` : encodeURIComponent(u.label).replace(/%3A/g, ":");
-  const q = [`secret=${u.secret.replace(/[\s=-]/g, "").toUpperCase()}`, ...(u.issuer ? [`issuer=${encodeURIComponent(u.issuer)}`] : []), `algorithm=${u.algorithm.toUpperCase()}`, `digits=${u.digits}`, ...(u.type === "totp" ? [`period=${u.period ?? 30}`] : [`counter=${u.counter ?? 0}`])];
+  base32Decode(u.secret);
+  const label =
+    u.issuer && !u.label.includes(":")
+      ? `${encodeURIComponent(u.issuer)}:${encodeURIComponent(u.label)}`
+      : encodeURIComponent(u.label).replace(/%3A/g, ":");
+  const q = [
+    `secret=${u.secret.replace(/[\s=-]/g, "").toUpperCase()}`,
+    ...(u.issuer ? [`issuer=${encodeURIComponent(u.issuer)}`] : []),
+    `algorithm=${u.algorithm.toUpperCase()}`,
+    `digits=${u.digits}`,
+    ...(u.type === "totp" ? [`period=${u.period ?? 30}`] : [`counter=${u.counter ?? 0}`]),
+  ];
   return `otpauth://${u.type}/${label}?${q.join("&")}`;
 }
 export function parseUri(uri: string): OtpUri {
@@ -81,8 +106,14 @@ export function parseUri(uri: string): OtpUri {
   if (!secret) fail("badFormat", { what: "otpauth URI", reason: "secret parameter missing" });
   const label = decodeURIComponent(m[2]);
   return {
-    type: m[1].toLowerCase() as "totp" | "hotp", label, issuer: q.get("issuer") ?? (label.includes(":") ? label.split(":")[0] : undefined), secret,
-    algorithm: (q.get("algorithm") ?? "SHA1").toUpperCase(), digits: Number(q.get("digits") ?? 6), ...(q.has("period") ? { period: Number(q.get("period")) } : m[1].toLowerCase() === "totp" ? { period: 30 } : {}), ...(q.has("counter") ? { counter: Number(q.get("counter")) } : {}),
+    type: m[1].toLowerCase() as "totp" | "hotp",
+    label,
+    issuer: q.get("issuer") ?? (label.includes(":") ? label.split(":")[0] : undefined),
+    secret,
+    algorithm: (q.get("algorithm") ?? "SHA1").toUpperCase(),
+    digits: Number(q.get("digits") ?? 6),
+    ...(q.has("period") ? { period: Number(q.get("period")) } : m[1].toLowerCase() === "totp" ? { period: 30 } : {}),
+    ...(q.has("counter") ? { counter: Number(q.get("counter")) } : {}),
   };
 }
 void concat;

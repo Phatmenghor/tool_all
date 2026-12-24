@@ -3,11 +3,13 @@ import type { ToolDoc } from "./types";
 import { NGINX_DOCS } from "./nginx";
 import { XML_DOCS } from "./xml";
 import { YAML_DOCS } from "./yaml";
+import { CRYPTO_DOCS } from "./crypto";
 import { SQL_DOCS } from "./sql";
 import { ENCODING_DOCS } from "./encoding";
 import { API_DOCS } from "./api";
 import { JWT_DOCS } from "./jwt";
 import { UUID_DOCS } from "./uuid";
+import { COLOR_DOCS } from "./color";
 
 /** Hand-written documentation modules (append only; e.g. `...NGINX_DOCS` from "./nginx"). */
 export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
@@ -19,6 +21,8 @@ export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
   API_DOCS,
   JWT_DOCS,
   UUID_DOCS,
+  CRYPTO_DOCS,
+  COLOR_DOCS,
 ];
 
 let index: Map<string, ToolDoc> | null = null;

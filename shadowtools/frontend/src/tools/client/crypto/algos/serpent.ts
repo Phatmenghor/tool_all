@@ -56,7 +56,8 @@ function ltInv(x: number[]): number[] {
   return [a, b, c, d];
 }
 
-const words = (b: Uint8Array) => Array.from({ length: b.length / 4 }, (_, i) => (b[4 * i] | (b[4 * i + 1] << 8) | (b[4 * i + 2] << 16) | (b[4 * i + 3] << 24)) >>> 0);
+const words = (b: Uint8Array) =>
+  Array.from({ length: b.length / 4 }, (_, i) => (b[4 * i] | (b[4 * i + 1] << 8) | (b[4 * i + 2] << 16) | (b[4 * i + 3] << 24)) >>> 0);
 const bytes = (w: number[]) => Uint8Array.from(w.flatMap((v) => [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]));
 const xor4 = (a: number[], k: number[]) => a.map((v, i) => (v ^ k[i]) >>> 0);
 

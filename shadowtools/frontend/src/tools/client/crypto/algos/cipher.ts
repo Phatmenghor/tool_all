@@ -23,19 +23,136 @@ export interface CipherInfo {
 
 const AES_KEYS = [16, 24, 32] as const;
 export const CIPHERS: Record<string, CipherInfo> = {
-  aes: { id: "aes", label: "AES", modes: ["gcm", "cbc", "ctr", "cfb", "ecb", "ccm", "siv"], defaultMode: "gcm", keySizes: AES_KEYS, strength: "modern", aead: false, note: "FIPS 197" },
-  chacha20: { id: "chacha20", label: "ChaCha20", modes: ["stream"], defaultMode: "stream", keySizes: [32], strength: "modern", aead: false, note: "RFC 8439 (no authentication)" },
-  chacha20poly1305: { id: "chacha20poly1305", label: "ChaCha20-Poly1305", modes: ["stream"], defaultMode: "stream", keySizes: [32], strength: "modern", aead: true, note: "RFC 8439" },
-  xchacha20poly1305: { id: "xchacha20poly1305", label: "XChaCha20-Poly1305", modes: ["stream"], defaultMode: "stream", keySizes: [32], strength: "modern", aead: true, note: "IRTF draft-irtf-cfrg-xchacha" },
-  des: { id: "des", label: "DES", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [8], strength: "broken", aead: false, note: "FIPS 46-3 (withdrawn)" },
-  "3des": { id: "3des", label: "Triple DES", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [16, 24], strength: "legacy", aead: false, note: "SP 800-67" },
-  blowfish: { id: "blowfish", label: "Blowfish", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: Array.from({ length: 14 }, (_, i) => 4 * (i + 1)), strength: "legacy", aead: false, note: "Schneier 1993" },
-  twofish: { id: "twofish", label: "Twofish", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [16, 24, 32], strength: "modern", aead: false, note: "AES finalist" },
-  camellia: { id: "camellia", label: "Camellia", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [16, 24, 32], strength: "modern", aead: false, note: "RFC 3713" },
-  serpent: { id: "serpent", label: "Serpent", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [16, 24, 32], strength: "modern", aead: false, note: "AES finalist" },
-  sm4: { id: "sm4", label: "SM4", modes: ["cbc", "ecb", "ctr"], defaultMode: "cbc", keySizes: [16], strength: "modern", aead: false, note: "GB/T 32907-2016" },
-  rc4: { id: "rc4", label: "RC4", modes: ["stream"], defaultMode: "stream", keySizes: [5, 8, 16, 24, 32], strength: "broken", aead: false, note: "Prohibited in TLS (RFC 7465)" },
-  fernet: { id: "fernet", label: "Fernet", modes: ["stream"], defaultMode: "stream", keySizes: [32], strength: "modern", aead: true, note: "Fernet spec (AES-128-CBC + HMAC-SHA256)" },
+  aes: {
+    id: "aes",
+    label: "AES",
+    modes: ["gcm", "cbc", "ctr", "cfb", "ecb", "ccm", "siv"],
+    defaultMode: "gcm",
+    keySizes: AES_KEYS,
+    strength: "modern",
+    aead: false,
+    note: "FIPS 197",
+  },
+  chacha20: {
+    id: "chacha20",
+    label: "ChaCha20",
+    modes: ["stream"],
+    defaultMode: "stream",
+    keySizes: [32],
+    strength: "modern",
+    aead: false,
+    note: "RFC 8439 (no authentication)",
+  },
+  chacha20poly1305: {
+    id: "chacha20poly1305",
+    label: "ChaCha20-Poly1305",
+    modes: ["stream"],
+    defaultMode: "stream",
+    keySizes: [32],
+    strength: "modern",
+    aead: true,
+    note: "RFC 8439",
+  },
+  xchacha20poly1305: {
+    id: "xchacha20poly1305",
+    label: "XChaCha20-Poly1305",
+    modes: ["stream"],
+    defaultMode: "stream",
+    keySizes: [32],
+    strength: "modern",
+    aead: true,
+    note: "IRTF draft-irtf-cfrg-xchacha",
+  },
+  des: {
+    id: "des",
+    label: "DES",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [8],
+    strength: "broken",
+    aead: false,
+    note: "FIPS 46-3 (withdrawn)",
+  },
+  "3des": {
+    id: "3des",
+    label: "Triple DES",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [16, 24],
+    strength: "legacy",
+    aead: false,
+    note: "SP 800-67",
+  },
+  blowfish: {
+    id: "blowfish",
+    label: "Blowfish",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: Array.from({ length: 14 }, (_, i) => 4 * (i + 1)),
+    strength: "legacy",
+    aead: false,
+    note: "Schneier 1993",
+  },
+  twofish: {
+    id: "twofish",
+    label: "Twofish",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    aead: false,
+    note: "AES finalist",
+  },
+  camellia: {
+    id: "camellia",
+    label: "Camellia",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    aead: false,
+    note: "RFC 3713",
+  },
+  serpent: {
+    id: "serpent",
+    label: "Serpent",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    aead: false,
+    note: "AES finalist",
+  },
+  sm4: {
+    id: "sm4",
+    label: "SM4",
+    modes: ["cbc", "ecb", "ctr"],
+    defaultMode: "cbc",
+    keySizes: [16],
+    strength: "modern",
+    aead: false,
+    note: "GB/T 32907-2016",
+  },
+  rc4: {
+    id: "rc4",
+    label: "RC4",
+    modes: ["stream"],
+    defaultMode: "stream",
+    keySizes: [5, 8, 16, 24, 32],
+    strength: "broken",
+    aead: false,
+    note: "Prohibited in TLS (RFC 7465)",
+  },
+  fernet: {
+    id: "fernet",
+    label: "Fernet",
+    modes: ["stream"],
+    defaultMode: "stream",
+    keySizes: [32],
+    strength: "modern",
+    aead: true,
+    note: "Fernet spec (AES-128-CBC + HMAC-SHA256)",
+  },
 };
 
 /** Strength of a cipher/mode combination (ECB and unauthenticated modes are downgraded). */
@@ -132,7 +249,10 @@ function ccm(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, data: Uint8Arr
     b0[0] = (aad.length ? 64 : 0) | (((tagLen - 2) / 2) << 3) | (L - 1);
     b0.set(nonce, 1);
     for (let k = 0, v = msg.length; k < L; k++, v = Math.floor(v / 256)) b0[15 - k] = v & 255;
-    const aadHead = aad.length < 0xff00 ? Uint8Array.of(aad.length >> 8, aad.length & 255) : Uint8Array.of(0xff, 0xfe, aad.length >>> 24, (aad.length >> 16) & 255, (aad.length >> 8) & 255, aad.length & 255);
+    const aadHead =
+      aad.length < 0xff00
+        ? Uint8Array.of(aad.length >> 8, aad.length & 255)
+        : Uint8Array.of(0xff, 0xfe, aad.length >>> 24, (aad.length >> 16) & 255, (aad.length >> 8) & 255, aad.length & 255);
     const pad = (x: Uint8Array) => concat(x, new Uint8Array((16 - (x.length % 16)) % 16));
     const stream = concat(b0, ...(aad.length ? [pad(concat(aadHead, aad))] : []), pad(msg));
     let x = new Uint8Array(16);
@@ -143,7 +263,9 @@ function ccm(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, data: Uint8Arr
   if (encrypt) {
     const ks = keystream(data.length);
     const ct = data.map((b, i) => b ^ ks[i]);
-    const t = mac(data).slice(0, tagLen).map((b, i) => b ^ s0[i]);
+    const t = mac(data)
+      .slice(0, tagLen)
+      .map((b, i) => b ^ s0[i]);
     return concat(ct, t);
   }
   if (data.length < tagLen) fail("authFailed");
@@ -151,7 +273,9 @@ function ccm(key: Uint8Array, nonce: Uint8Array, aad: Uint8Array, data: Uint8Arr
   const tag = data.subarray(data.length - tagLen);
   const ks = keystream(ct.length);
   const pt = ct.map((b, i) => b ^ ks[i]);
-  const expect = mac(pt).slice(0, tagLen).map((b, i) => b ^ s0[i]);
+  const expect = mac(pt)
+    .slice(0, tagLen)
+    .map((b, i) => b ^ s0[i]);
   if (!ctEqual(expect, tag)) fail("authFailed");
   return pt as Bytes;
 }
@@ -214,11 +338,19 @@ export async function crypt(p: CryptParams, data: Uint8Array, encrypt: boolean):
         withTag(out, 16);
         break;
       case "cbc":
-        out = wrapAead(() => (encrypt ? cbc(p.key, iv!, { disablePadding: p.pad === false }).encrypt(body) : cbc(p.key, iv!, { disablePadding: p.pad === false }).decrypt(body)));
+        out = wrapAead(() =>
+          encrypt
+            ? cbc(p.key, iv!, { disablePadding: p.pad === false }).encrypt(body)
+            : cbc(p.key, iv!, { disablePadding: p.pad === false }).decrypt(body),
+        );
         if (!encrypt && p.pad !== false && body.length % 16) fail("badBlock", { size: 16 });
         break;
       case "ecb":
-        out = wrapAead(() => (encrypt ? ecb(p.key, { disablePadding: p.pad === false }).encrypt(body) : ecb(p.key, { disablePadding: p.pad === false }).decrypt(body)));
+        out = wrapAead(() =>
+          encrypt
+            ? ecb(p.key, { disablePadding: p.pad === false }).encrypt(body)
+            : ecb(p.key, { disablePadding: p.pad === false }).decrypt(body),
+        );
         break;
       case "ctr":
         out = (encrypt ? ctr(p.key, iv!).encrypt(body) : ctr(p.key, iv!).decrypt(body)) as Bytes;

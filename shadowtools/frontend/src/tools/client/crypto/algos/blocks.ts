@@ -30,15 +30,33 @@ async function forgeBlock(name: "DES-ECB" | "3DES-ECB", key: Uint8Array): Promis
 
 export const BLOCKS: Record<string, BlockSpec> = {
   des: {
-    id: "des", label: "DES", block: 8, keySizes: [8], strength: "broken", year: 1977, standard: "FIPS 46-3 (withdrawn)",
+    id: "des",
+    label: "DES",
+    block: 8,
+    keySizes: [8],
+    strength: "broken",
+    year: 1977,
+    standard: "FIPS 46-3 (withdrawn)",
     make: (k) => forgeBlock("DES-ECB", k),
   },
   "3des": {
-    id: "3des", label: "Triple DES (3DES)", block: 8, keySizes: [16, 24], strength: "legacy", year: 1998, standard: "NIST SP 800-67 (retired 2023)",
+    id: "3des",
+    label: "Triple DES (3DES)",
+    block: 8,
+    keySizes: [16, 24],
+    strength: "legacy",
+    year: 1998,
+    standard: "NIST SP 800-67 (retired 2023)",
     make: (k) => forgeBlock("3DES-ECB", k),
   },
   blowfish: {
-    id: "blowfish", label: "Blowfish", block: 8, keySizes: Array.from({ length: 14 }, (_, i) => 4 * (i + 1)), strength: "legacy", year: 1993, standard: "Schneier, 1993",
+    id: "blowfish",
+    label: "Blowfish",
+    block: 8,
+    keySizes: Array.from({ length: 14 }, (_, i) => 4 * (i + 1)),
+    strength: "legacy",
+    year: 1993,
+    standard: "Schneier, 1993",
     async make(key) {
       const { Blowfish } = await import("egoroof-blowfish");
       const bf = new Blowfish(key, Blowfish.MODE.ECB, Blowfish.PADDING.NULL);
@@ -46,7 +64,13 @@ export const BLOCKS: Record<string, BlockSpec> = {
     },
   },
   twofish: {
-    id: "twofish", label: "Twofish", block: 16, keySizes: [16, 24, 32], strength: "modern", year: 1998, standard: "Schneier et al., AES finalist",
+    id: "twofish",
+    label: "Twofish",
+    block: 16,
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    year: 1998,
+    standard: "Schneier et al., AES finalist",
     async make(key) {
       const t = await import("twofish-ts");
       const sess = t.makeSession(key);
@@ -59,20 +83,40 @@ export const BLOCKS: Record<string, BlockSpec> = {
     },
   },
   camellia: {
-    id: "camellia", label: "Camellia", block: 16, keySizes: [16, 24, 32], strength: "modern", year: 2000, standard: "RFC 3713 / ISO/IEC 18033-3",
+    id: "camellia",
+    label: "Camellia",
+    block: 16,
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    year: 2000,
+    standard: "RFC 3713 / ISO/IEC 18033-3",
     make: async (k) => camellia(k),
   },
   serpent: {
-    id: "serpent", label: "Serpent", block: 16, keySizes: [16, 24, 32], strength: "modern", year: 1998, standard: "Anderson, Biham, Knudsen (AES finalist)",
+    id: "serpent",
+    label: "Serpent",
+    block: 16,
+    keySizes: [16, 24, 32],
+    strength: "modern",
+    year: 1998,
+    standard: "Anderson, Biham, Knudsen (AES finalist)",
     make: async (k) => serpent(k),
   },
   sm4: {
-    id: "sm4", label: "SM4", block: 16, keySizes: [16], strength: "modern", year: 2012, standard: "GB/T 32907-2016",
+    id: "sm4",
+    label: "SM4",
+    block: 16,
+    keySizes: [16],
+    strength: "modern",
+    year: 2012,
+    standard: "GB/T 32907-2016",
     async make(key) {
       const mod = (await import("sm-crypto/src/sm4/index.js")) as unknown as { default: Sm4 } & Sm4;
       const sm4 = mod.default ?? mod;
       const run = (b: Uint8Array, enc: boolean) =>
-        Uint8Array.from((enc ? sm4.encrypt : sm4.decrypt)(Array.from(b), Array.from(key), { padding: "none", mode: "ecb", output: "array" }) as number[]);
+        Uint8Array.from(
+          (enc ? sm4.encrypt : sm4.decrypt)(Array.from(b), Array.from(key), { padding: "none", mode: "ecb", output: "array" }) as number[],
+        );
       return { size: 16, encrypt: (b) => run(b, true), decrypt: (b) => run(b, false) };
     },
   },

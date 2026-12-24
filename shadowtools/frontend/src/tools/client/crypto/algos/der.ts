@@ -26,7 +26,7 @@ export function readTlv(b: Uint8Array, off = 0): { tlv: Tlv; next: number } {
 
 export function children(t: Tlv): Tlv[] {
   const out: Tlv[] = [];
-  for (let o = 0; o < t.value.length; ) {
+  for (let o = 0; o < t.value.length;) {
     const r = readTlv(t.value, o);
     out.push(r.tlv);
     o = r.next;
@@ -36,7 +36,8 @@ export function children(t: Tlv): Tlv[] {
 
 export const parseDer = (b: Uint8Array): Tlv => readTlv(b).tlv;
 
-const lenBytes = (n: number): number[] => (n < 128 ? [n] : n < 256 ? [0x81, n] : n < 65536 ? [0x82, n >> 8, n & 255] : [0x83, n >> 16, (n >> 8) & 255, n & 255]);
+const lenBytes = (n: number): number[] =>
+  n < 128 ? [n] : n < 256 ? [0x81, n] : n < 65536 ? [0x82, n >> 8, n & 255] : [0x83, n >> 16, (n >> 8) & 255, n & 255];
 export const tlv = (tag: number, ...parts: Uint8Array[]): Bytes => {
   const body = concat(...parts);
   return concat(Uint8Array.from([tag, ...lenBytes(body.length)]), body);

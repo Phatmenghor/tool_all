@@ -2,7 +2,17 @@
 import type { Opts } from "../../shared/opts";
 import { generateColor, type Style } from "../core/generate";
 import { BLACK, WHITE, describeColor, hexList, parsePaletteText, swatches, type PaletteItem } from "../core/kit";
-import { HARMONIES, contrastRatio, deltaE, fromOklch, harmonyColors, oklchOf, rotateHue, type Harmony, type HueSpace } from "../core/metrics";
+import {
+  HARMONIES,
+  contrastRatio,
+  deltaE,
+  fromOklch,
+  harmonyColors,
+  oklchOf,
+  rotateHue,
+  type Harmony,
+  type HueSpace,
+} from "../core/metrics";
 import {
   NATURE,
   SEASONS,
@@ -92,10 +102,15 @@ function styleGenerator(slug: string, style: Style): ColorTool {
       const src = randomSource(o.str("seed", null));
       const baseText = o.str("color", null);
       const hue = baseText ? oklchOf(readColor(o)).h : undefined;
-      const cols = Array.from({ length: o.int("count", 6, 1, 40) }, (_, i) => generateColor(style, src.next, hue === undefined ? undefined : hue + i * 12));
+      const cols = Array.from({ length: o.int("count", 6, 1, 40) }, (_, i) =>
+        generateColor(style, src.next, hue === undefined ? undefined : hue + i * 12),
+      );
       return paletteReport(asItems(cols), o, { style, seeded: src.seeded, anchoredToBaseHue: hue !== undefined });
     },
-    [{ count: 5, seed: "demo" }, { color: "#e4572e", count: 8, seed: "demo-2", format: "oklch" }],
+    [
+      { count: 5, seed: "demo" },
+      { color: "#e4572e", count: 8, seed: "demo-2", format: "oklch" },
+    ],
   );
 }
 
@@ -109,7 +124,14 @@ function rolePalette(slug: string, build: (base: Col, dark: boolean) => { name: 
       const dark = o.choice("mode", ["light", "dark"], "light") === "dark";
       const roles = build(base, dark);
       const surface = roles.find((r) => r.name === "background")?.color ?? (dark ? BLACK : WHITE);
-      const report = paletteReport(asItems(roles.map((r) => r.color), roles.map((r) => r.name)), o, { mode: dark ? "dark" : "light" });
+      const report = paletteReport(
+        asItems(
+          roles.map((r) => r.color),
+          roles.map((r) => r.name),
+        ),
+        o,
+        { mode: dark ? "dark" : "light" },
+      );
       report.contrast = roles
         .filter((r) => r.name !== "background")
         .map((r) => ({ role: r.name, ratioOnBackground: round(contrastRatio(r.color, surface), 2) }));
@@ -166,7 +188,8 @@ const scaleTool = (kind: "material" | "tailwind" | "bootstrap") =>
     [colorOpt(), ...COMMON],
     (o) => {
       const base = readColor(o);
-      const scale: { key: string | number; color: Col }[] = kind === "material" ? materialScale(base) : kind === "bootstrap" ? bootstrapScale(base) : colorScale(base);
+      const scale: { key: string | number; color: Col }[] =
+        kind === "material" ? materialScale(base) : kind === "bootstrap" ? bootstrapScale(base) : colorScale(base);
       const items = scale.map((s) => ({ color: s.color, name: String(s.key), source: hexOf(s.color) }));
       const extra: Record<string, unknown> = { baseHex: hexOf(base) };
       if (kind === "tailwind") {
@@ -195,7 +218,10 @@ const seasonal = makeTool(
     const src = randomSource(o.str("seed", null));
     return paletteReport(asItems(fromRecipe(SEASONS[season], o.int("count", 6, 1, 30), src.next)), o, { season, seeded: src.seeded });
   },
-  [{ season: "autumn", seed: "demo" }, { season: "winter", count: 10, seed: "demo", format: "oklch" }],
+  [
+    { season: "autumn", seed: "demo" },
+    { season: "winter", count: 10, seed: "demo", format: "oklch" },
+  ],
 );
 
 const nature = makeTool(
@@ -205,7 +231,10 @@ const nature = makeTool(
     const src = randomSource(o.str("seed", null));
     return paletteReport(asItems(fromRecipe(NATURE[scene], o.int("count", 6, 1, 30), src.next)), o, { scene, seeded: src.seeded });
   },
-  [{ scene: "forest", seed: "demo" }, { scene: "ocean", count: 9, seed: "demo", format: "hsl" }],
+  [
+    { scene: "forest", seed: "demo" },
+    { scene: "ocean", count: 9, seed: "demo", format: "hsl" },
+  ],
 );
 
 // ----------------------------------------------------------------------------------------------------------------- editing tools
@@ -228,7 +257,10 @@ const editor = makeTool(
     const dh = o.num("hue", 0, -360, 360);
     items = items.map((it) => {
       const k = oklchOf(it.color);
-      return { ...it, color: fromOklch(Math.min(1, Math.max(0, k.l + dl)), Math.max(0, k.c * (1 + dc)), (k.h + dh + 360) % 360, it.color.alpha ?? 1) };
+      return {
+        ...it,
+        color: fromOklch(Math.min(1, Math.max(0, k.l + dl)), Math.max(0, k.c * (1 + dc)), (k.h + dh + 360) % 360, it.color.alpha ?? 1),
+      };
     });
     if (o.bool("removeDuplicates", false)) items = dedupeItems(items);
     if (o.bool("reverse", false)) items = items.reverse();
@@ -236,7 +268,10 @@ const editor = makeTool(
     if (prefix) items = items.map((it, i) => ({ ...it, name: `${prefix}-${i + 1}` }));
     return paletteReport(items, o, { edits: { lightnessPercent: dl * 100, chromaPercent: dc * 100, hueDegrees: dh } });
   },
-  [{ palette: SAMPLE, lightness: 5 }, { palette: SAMPLE, hue: 30, chroma: 10, reverse: true, namePrefix: "brand", removeDuplicates: true }],
+  [
+    { palette: SAMPLE, lightness: 5 },
+    { palette: SAMPLE, hue: 30, chroma: 10, reverse: true, namePrefix: "brand", removeDuplicates: true },
+  ],
 );
 
 const comparison = makeTool(
@@ -261,13 +296,22 @@ const comparison = makeTool(
       swatches: swatches([...a.map((x) => x.color), ...b.map((x) => x.color)], [...a.map(() => "A"), ...b.map(() => "B")]),
     };
   },
-  [{ paletteA: "#1e90ff\n#ff7f50\n#98ff98", paletteB: "#1f8fff\n#ff0000\n#98fb98" }, { paletteA: SAMPLE, paletteB: "#1e90ff\n#444", threshold: 5 }],
+  [
+    { paletteA: "#1e90ff\n#ff7f50\n#98ff98", paletteB: "#1f8fff\n#ff0000\n#98fb98" },
+    { paletteA: SAMPLE, paletteB: "#1e90ff\n#444", threshold: 5 },
+  ],
 );
 
 const sorter = makeTool(
   [palOpt(), sel("by", SORT_KEYS, "hue"), boolOpt("descending", false), ...COMMON],
-  (o) => paletteReport(sortItems(readPalette(o), o.choice<SortKey>("by", SORT_KEYS, "hue"), o.bool("descending", false)), o, { sortedBy: o.choice("by", SORT_KEYS, "hue") }),
-  [{ palette: SAMPLE, by: "hue" }, { palette: SAMPLE, by: "lightness", descending: true }],
+  (o) =>
+    paletteReport(sortItems(readPalette(o), o.choice<SortKey>("by", SORT_KEYS, "hue"), o.bool("descending", false)), o, {
+      sortedBy: o.choice("by", SORT_KEYS, "hue"),
+    }),
+  [
+    { palette: SAMPLE, by: "hue" },
+    { palette: SAMPLE, by: "lightness", descending: true },
+  ],
 );
 
 const randomizer = makeTool(
@@ -284,12 +328,22 @@ const randomizer = makeTool(
     const res = jit
       ? out.map((it) => {
           const k = oklchOf(it.color);
-          return { ...it, color: fromOklch(Math.min(1, Math.max(0, k.l + (src.next() - 0.5) * 0.2 * jit)), k.c, (k.h + (src.next() - 0.5) * 40 * jit + 360) % 360) };
+          return {
+            ...it,
+            color: fromOklch(
+              Math.min(1, Math.max(0, k.l + (src.next() - 0.5) * 0.2 * jit)),
+              k.c,
+              (k.h + (src.next() - 0.5) * 40 * jit + 360) % 360,
+            ),
+          };
         })
       : out;
     return paletteReport(res, o, { seeded: src.seeded, algorithm: "Fisher-Yates shuffle" });
   },
-  [{ palette: SAMPLE, seed: "demo" }, { palette: SAMPLE, seed: "demo", jitter: 50 }],
+  [
+    { palette: SAMPLE, seed: "demo" },
+    { palette: SAMPLE, seed: "demo", jitter: 50 },
+  ],
 );
 
 const merger = makeTool(
@@ -316,7 +370,13 @@ const merger = makeTool(
 );
 
 const customBuilder = makeTool(
-  [{ name: "colors", type: "textarea", required: true, rows: 8 }, boolOpt("autoName", true), boolOpt("removeDuplicates", true), sel("sort", ["none", ...SORT_KEYS], "none"), ...COMMON],
+  [
+    { name: "colors", type: "textarea", required: true, rows: 8 },
+    boolOpt("autoName", true),
+    boolOpt("removeDuplicates", true),
+    sel("sort", ["none", ...SORT_KEYS], "none"),
+    ...COMMON,
+  ],
   (o) => {
     let items = maxItems(parsePaletteText(o.str("colors", "", true, null, 200_000) ?? ""));
     if (!items.length) throw bad("TOO_FEW_COLORS", runtimeT("colorTools.errors.tooFew", { min: 1 }));
@@ -325,24 +385,43 @@ const customBuilder = makeTool(
     if (sort !== "none") items = sortItems(items, sort as SortKey);
     if (o.bool("autoName", true)) items = items.map((it) => ({ ...it, name: it.name ?? describeColor(it.color) }));
     const report = paletteReport(items, o);
-    report.contrast = items.map((it) => ({ hex: hexOf(it.color), onWhite: round(contrastRatio(it.color, WHITE), 2), onBlack: round(contrastRatio(it.color, BLACK), 2) }));
+    report.contrast = items.map((it) => ({
+      hex: hexOf(it.color),
+      onWhite: round(contrastRatio(it.color, WHITE), 2),
+      onBlack: round(contrastRatio(it.color, BLACK), 2),
+    }));
     return report;
   },
   [{ colors: SAMPLE }, { colors: "rebeccapurple\nhsl(30 90% 55%)\n#663399\nteal", sort: "lightness", autoName: false }],
 );
 
 const randomPalette = makeTool(
-  [countOpt(6, 40), sel("style", ["any", "pastel", "neon", "dark", "light", "warm", "cool", "neutral", "vintage", "earth"], "any"), seedOpt, boolOpt("harmonious", true), ...COMMON],
+  [
+    countOpt(6, 40),
+    sel("style", ["any", "pastel", "neon", "dark", "light", "warm", "cool", "neutral", "vintage", "earth"], "any"),
+    seedOpt,
+    boolOpt("harmonious", true),
+    ...COMMON,
+  ],
   (o) => {
     const src = randomSource(o.str("seed", null));
     const n = o.int("count", 6, 1, 40);
-    const style = o.choice<Style>("style", ["any", "pastel", "neon", "dark", "light", "warm", "cool", "neutral", "vintage", "earth"], "any");
+    const style = o.choice<Style>(
+      "style",
+      ["any", "pastel", "neon", "dark", "light", "warm", "cool", "neutral", "vintage", "earth"],
+      "any",
+    );
     const baseHue = src.next() * 360;
     const harmonious = o.bool("harmonious", true);
-    const cols = Array.from({ length: n }, (_, i) => generateColor(style, src.next, harmonious ? (baseHue + (i % 3) * 120 + (i / 3) * 12) % 360 : undefined));
+    const cols = Array.from({ length: n }, (_, i) =>
+      generateColor(style, src.next, harmonious ? (baseHue + (i % 3) * 120 + (i / 3) * 12) % 360 : undefined),
+    );
     return paletteReport(asItems(cols), o, { style, harmonious, seeded: src.seeded });
   },
-  [{ count: 5, seed: "demo" }, { count: 8, style: "pastel", seed: "demo", harmonious: false }],
+  [
+    { count: 5, seed: "demo" },
+    { count: 8, style: "pastel", seed: "demo", harmonious: false },
+  ],
 );
 
 const harmonyGenerator = makeTool(
@@ -355,7 +434,10 @@ const harmonyGenerator = makeTool(
     const cols = count > hues.length ? expandHarmony(hues, count) : hues;
     return paletteReport(asItems(cols), o, { scheme, baseHex: hexOf(base) });
   },
-  [{ color: "#1e90ff", scheme: "triadic" }, { color: "#e4572e", scheme: "analogous", angle: 20, space: "oklch" }],
+  [
+    { color: "#1e90ff", scheme: "triadic" },
+    { color: "#e4572e", scheme: "analogous", angle: 20, space: "oklch" },
+  ],
 );
 
 const extraSwatches = (cols: Col[]) => hexList(cols);
@@ -367,7 +449,10 @@ export const paletteTools: Record<string, ColorTool> = {
     (o) => {
       const base = readColor(o);
       const scheme = o.choice<Harmony>("scheme", HARMONIES, "analogous");
-      const cols = expandHarmony(harmonyColors(base, scheme, o.choice<HueSpace>("space", ["hsl", "oklch"], "hsl")), o.int("count", 6, 2, 30));
+      const cols = expandHarmony(
+        harmonyColors(base, scheme, o.choice<HueSpace>("space", ["hsl", "oklch"], "hsl")),
+        o.int("count", 6, 2, 30),
+      );
       return paletteReport(asItems(cols), o, { scheme, baseHex: hexOf(base) });
     },
     [{ color: "#1e90ff" }, { color: "#ff7f50", scheme: "square", count: 10, space: "oklch" }],

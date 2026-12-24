@@ -2,19 +2,7 @@
 import { fromOklch } from "./metrics";
 import { fromBytes, type Col } from "./space";
 
-export const STYLES = [
-  "any",
-  "pastel",
-  "neon",
-  "dark",
-  "light",
-  "warm",
-  "cool",
-  "neutral",
-  "vintage",
-  "earth",
-  "web-safe",
-] as const;
+export const STYLES = ["any", "pastel", "neon", "dark", "light", "warm", "cool", "neutral", "vintage", "earth", "web-safe"] as const;
 export type Style = (typeof STYLES)[number];
 
 type Rand = () => number;

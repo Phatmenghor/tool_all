@@ -20,6 +20,6 @@ describe("EC / EdDSA / Montgomery keys", () => {
     expect(importKey(publicPem(k)).pub).toEqual(k.pub);
     expect(importKey(JSON.stringify(toJwk(k))).priv).toEqual(k.priv);
     const derived = openssl(["pkey", "-pubout"], priv);
-    if (derived !== null) expect(derived.trim()).toBe(publicPem(k).trim());
+    if (derived !== null) expect(derived.replace(/\r\n/g, "\n").trim()).toBe(publicPem(k).trim());
   });
 });

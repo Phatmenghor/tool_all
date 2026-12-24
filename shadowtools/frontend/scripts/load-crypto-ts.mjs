@@ -1,7 +1,7 @@
 /* Bundles Crypto TypeScript entrypoints with @/ aliases into an ephemeral CJS module for Node scripts and quick checks. */
 import { createRequire } from "node:module";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const frontendRoot = fileURLToPath(new URL("..", import.meta.url));
@@ -22,7 +22,7 @@ export async function loadCryptoTsBundle(entries) {
       input: entry,
       platform: "node",
       resolve: { alias: { "@": srcDir } },
-      external: (id) => !id.startsWith(".") && !id.startsWith("/") && !id.startsWith("@/"),
+      external: (id) => !id.startsWith(".") && !isAbsolute(id) && !id.startsWith("@/"),
     });
     await bundle.write({ file: out, format: "cjs", codeSplitting: false });
     await bundle.close();

@@ -1,6 +1,20 @@
 /* CSS gradient model: parse, serialise, sample, render to pixels and to SVG. Positions are percentages along the gradient line. */
 import { interpolate } from "culori/fn";
-import { alphaOf, bad, channel, clamp, convert, formatColor, hexOf, parseColor, round, toSrgb, tryParse, type Col, type FormatId } from "./space";
+import {
+  alphaOf,
+  bad,
+  channel,
+  clamp,
+  convert,
+  formatColor,
+  hexOf,
+  parseColor,
+  round,
+  toSrgb,
+  tryParse,
+  type Col,
+  type FormatId,
+} from "./space";
 
 export type GradientType = "linear" | "radial" | "conic";
 export const INTERPOLATIONS = ["srgb", "srgb-linear", "oklab", "oklch", "lab", "lch", "hsl", "hwb"] as const;
@@ -25,8 +39,26 @@ export interface Gradient {
 
 export const MAX_STOPS = 100;
 
-const CSS_SPACE: Record<Interpolation, string> = { srgb: "", "srgb-linear": "srgb-linear", oklab: "oklab", oklch: "oklch", lab: "lab", lch: "lch", hsl: "hsl", hwb: "hwb" };
-const CULORI_MODE: Record<Interpolation, string> = { srgb: "rgb", "srgb-linear": "lrgb", oklab: "oklab", oklch: "oklch", lab: "lab65", lch: "lch65", hsl: "hsl", hwb: "hwb" };
+const CSS_SPACE: Record<Interpolation, string> = {
+  srgb: "",
+  "srgb-linear": "srgb-linear",
+  oklab: "oklab",
+  oklch: "oklch",
+  lab: "lab",
+  lch: "lch",
+  hsl: "hsl",
+  hwb: "hwb",
+};
+const CULORI_MODE: Record<Interpolation, string> = {
+  srgb: "rgb",
+  "srgb-linear": "lrgb",
+  oklab: "oklab",
+  oklch: "oklch",
+  lab: "lab65",
+  lch: "lch65",
+  hsl: "hsl",
+  hwb: "hwb",
+};
 
 /** Fills in missing stop positions the way CSS does: first 0%, last 100%, the rest evenly between known neighbours. */
 export function resolveStops(stops: Stop[]): { color: Col; pos: number }[] {
@@ -113,17 +145,22 @@ export function splitTop(s: string): string[] {
 const n = (v: number) => String(round(v, 2));
 export function stopCss(s: { color: Col; pos: number | null; pos2?: number | null }, fmt: FormatId, precision = 2, modern = false): string {
   const col = formatColor(s.color, fmt, { precision, modern }).text;
-  return [col, s.pos === null ? "" : `${n(s.pos)}%`, s.pos2 === null || s.pos2 === undefined ? "" : `${n(s.pos2)}%`].filter(Boolean).join(" ");
+  return [col, s.pos === null ? "" : `${n(s.pos)}%`, s.pos2 === null || s.pos2 === undefined ? "" : `${n(s.pos2)}%`]
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** The CSS gradient function for this model. */
 export function gradientCss(g: Gradient, fmt: FormatId = "hex", precision = 2, modern = false): string {
   const fn = `${g.repeating ? "repeating-" : ""}${g.type}-gradient`;
   const space = CSS_SPACE[g.interpolation];
-  const inClause = space ? `in ${space}${g.interpolation === "oklch" || g.interpolation === "lch" || g.interpolation === "hsl" || g.interpolation === "hwb" ? " shorter hue" : ""}` : "";
+  const inClause = space
+    ? `in ${space}${g.interpolation === "oklch" || g.interpolation === "lch" || g.interpolation === "hsl" || g.interpolation === "hwb" ? " shorter hue" : ""}`
+    : "";
   let prelude = "";
   if (g.type === "linear") prelude = `${n(g.angle)}deg`;
-  else if (g.type === "radial") prelude = [g.shape, g.position && g.position !== "center" ? `at ${g.position}` : ""].filter(Boolean).join(" ");
+  else if (g.type === "radial")
+    prelude = [g.shape, g.position && g.position !== "center" ? `at ${g.position}` : ""].filter(Boolean).join(" ");
   else prelude = [`from ${n(g.angle)}deg`, g.position && g.position !== "center" ? `at ${g.position}` : ""].filter(Boolean).join(" ");
   const head = [prelude, inClause].filter(Boolean).join(" ");
   const stops = g.stops.map((s) => stopCss(s, fmt, precision, modern));
@@ -131,7 +168,11 @@ export function gradientCss(g: Gradient, fmt: FormatId = "hex", precision = 2, m
 }
 
 export function reverseGradient(g: Gradient): Gradient {
-  const stops = [...g.stops].reverse().map((s) => ({ ...s, pos: s.pos === null ? null : 100 - s.pos, pos2: s.pos2 === null || s.pos2 === undefined ? s.pos2 : 100 - s.pos2 }));
+  const stops = [...g.stops].reverse().map((s) => ({
+    ...s,
+    pos: s.pos === null ? null : 100 - s.pos,
+    pos2: s.pos2 === null || s.pos2 === undefined ? s.pos2 : 100 - s.pos2,
+  }));
   // A double-position stop lists its positions in ascending order.
   for (const s of stops) if (s.pos2 !== null && s.pos2 !== undefined && s.pos !== null && s.pos2 < s.pos) [s.pos, s.pos2] = [s.pos2, s.pos];
   return { ...g, stops };
@@ -139,19 +180,46 @@ export function reverseGradient(g: Gradient): Gradient {
 
 // ----------------------------------------------------------------------------------------------------------------- parsing CSS
 
-const DIRS: Record<string, number> = { top: 0, right: 90, bottom: 180, left: 270, "top right": 45, "right top": 45, "bottom right": 135, "right bottom": 135, "bottom left": 225, "left bottom": 225, "top left": 315, "left top": 315 };
+const DIRS: Record<string, number> = {
+  top: 0,
+  right: 90,
+  bottom: 180,
+  left: 270,
+  "top right": 45,
+  "right top": 45,
+  "bottom right": 135,
+  "right bottom": 135,
+  "bottom left": 225,
+  "left bottom": 225,
+  "top left": 315,
+  "left top": 315,
+};
 
 /** Parses a CSS linear-, radial- or conic-gradient (optionally repeating-). Only percentage stop positions are supported. */
 export function parseGradientCss(text: string): Gradient {
-  const t = text.trim().replace(/;$/, "").replace(/^background(?:-image)?\s*:\s*/i, "");
+  const t = text
+    .trim()
+    .replace(/;$/, "")
+    .replace(/^background(?:-image)?\s*:\s*/i, "");
   const m = /^(repeating-)?(linear|radial|conic)-gradient\((.*)\)$/is.exec(t);
   if (!m) throw bad("INVALID_OPTION", "Expected a CSS linear-gradient(), radial-gradient() or conic-gradient() (optionally repeating-).");
   const items = splitTop(m[3]).map((x) => x.trim());
-  const g: Gradient = { type: m[2] as GradientType, repeating: Boolean(m[1]), angle: m[2] === "linear" ? 180 : 0, shape: m[2] === "radial" ? "ellipse" : "", position: "center", stops: [], interpolation: "srgb" };
+  const g: Gradient = {
+    type: m[2] as GradientType,
+    repeating: Boolean(m[1]),
+    angle: m[2] === "linear" ? 180 : 0,
+    shape: m[2] === "radial" ? "ellipse" : "",
+    position: "center",
+    stops: [],
+    interpolation: "srgb",
+  };
   const first = items[0] ?? "";
   const firstIsColorStop = (() => {
     try {
-      return parseStopItem(first) !== null && !/^(to |from |at |in |circle|ellipse|closest|farthest|-?\d+(\.\d+)?(deg|turn|rad|grad)\b)/i.test(first);
+      return (
+        parseStopItem(first) !== null &&
+        !/^(to |from |at |in |circle|ellipse|closest|farthest|-?\d+(\.\d+)?(deg|turn|rad|grad)\b)/i.test(first)
+      );
     } catch {
       return false;
     }
@@ -185,7 +253,8 @@ export function parseGradientCss(text: string): Gradient {
   if (g.stops.length < 2) throw bad("INVALID_OPTION", "A gradient needs at least two colour stops.");
   return g;
 }
-const toDeg = (v: number, unit: string) => (unit === "turn" ? v * 360 : unit === "rad" ? (v * 180) / Math.PI : unit === "grad" ? v * 0.9 : v);
+const toDeg = (v: number, unit: string) =>
+  unit === "turn" ? v * 360 : unit === "rad" ? (v * 180) / Math.PI : unit === "grad" ? v * 0.9 : v;
 
 // ----------------------------------------------------------------------------------------------------------------- sampling and rendering
 
@@ -220,7 +289,8 @@ export const MAX_PIXELS = 16_000_000;
 
 /** Renders the gradient to RGBA bytes (non-premultiplied). */
 export function renderGradient(g: Gradient, w: number, h: number): Uint8Array {
-  if (w < 1 || h < 1 || w * h > MAX_PIXELS) throw bad("INVALID_OPTION", `Image size must be between 1x1 and ${MAX_PIXELS / 1_000_000} megapixels.`);
+  if (w < 1 || h < 1 || w * h > MAX_PIXELS)
+    throw bad("INVALID_OPTION", `Image size must be between 1x1 and ${MAX_PIXELS / 1_000_000} megapixels.`);
   const f = sampler(g);
   const LUT = 1024;
   const stops = resolveStops(g.stops);
@@ -246,8 +316,9 @@ export function renderGradient(g: Gradient, w: number, h: number): Uint8Array {
       const dx = x + 0.5 - cx;
       const dy = y + 0.5 - cy;
       if (g.type === "linear") p = ((dx * sin - dy * cos) / len + 0.5) * 100;
-      else if (g.type === "radial") p = ellipse ? Math.hypot(dx / (cx * Math.SQRT2 || 1), dy / (cy * Math.SQRT2 || 1)) * 100 : (Math.hypot(dx, dy) / rx) * 100;
-      else p = ((((Math.atan2(dx, -dy) * 180) / Math.PI - g.angle) % 360 + 360) % 360) / 3.6;
+      else if (g.type === "radial")
+        p = ellipse ? Math.hypot(dx / (cx * Math.SQRT2 || 1), dy / (cy * Math.SQRT2 || 1)) * 100 : (Math.hypot(dx, dy) / rx) * 100;
+      else p = (((((Math.atan2(dx, -dy) * 180) / Math.PI - g.angle) % 360) + 360) % 360) / 3.6;
       const idx = Math.max(0, Math.min(LUT, Math.round(((p - lo) / (hi - lo)) * LUT)));
       const px = lut[idx];
       const o = (y * w + x) * 4;
@@ -266,7 +337,8 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /** SVG for a linear or radial gradient. SVG interpolates in sRGB only, so other spaces are approximated with extra stops. */
 export function gradientSvg(g: Gradient, w: number, h: number, id = "g"): string {
-  if (g.type === "conic") throw bad("INVALID_OPTION", "SVG has no conic gradient. Use the gradient image tool (PNG) or keep CSS conic-gradient().");
+  if (g.type === "conic")
+    throw bad("INVALID_OPTION", "SVG has no conic gradient. Use the gradient image tool (PNG) or keep CSS conic-gradient().");
   const stops = resolveStops(g.stops);
   const f = sampler(g);
   const approx = g.interpolation !== "srgb" || g.repeating;
@@ -277,7 +349,10 @@ export function gradientSvg(g: Gradient, w: number, h: number, id = "g"): string
       })
     : stops;
   const stopXml = pts
-    .map((s) => `    <stop offset="${n(clamp(s.pos / 100, 0, 1) * 100)}%" stop-color="${hexOf(s.color)}"${alphaOf(s.color) < 1 ? ` stop-opacity="${round(alphaOf(s.color), 3)}"` : ""}/>`)
+    .map(
+      (s) =>
+        `    <stop offset="${n(clamp(s.pos / 100, 0, 1) * 100)}%" stop-color="${hexOf(s.color)}"${alphaOf(s.color) < 1 ? ` stop-opacity="${round(alphaOf(s.color), 3)}"` : ""}/>`,
+    )
     .join("\n");
   const a = (g.angle * Math.PI) / 180;
   const sin = Math.sin(a);
@@ -297,7 +372,8 @@ export function makeGradient(p: Partial<Gradient> & { stops: Stop[] }): Gradient
   return { type: "linear", repeating: false, angle: 90, shape: "ellipse", position: "center", interpolation: "srgb", ...p };
 }
 
-export const approxHexStops = (g: Gradient) => resolveStops(g.stops).map((s) => ({ hex: hexOf(s.color, "map", alphaOf(s.color) < 1), position: round(s.pos, 2) }));
+export const approxHexStops = (g: Gradient) =>
+  resolveStops(g.stops).map((s) => ({ hex: hexOf(s.color, "map", alphaOf(s.color) < 1), position: round(s.pos, 2) }));
 void channel;
 void convert;
 void parseColor;

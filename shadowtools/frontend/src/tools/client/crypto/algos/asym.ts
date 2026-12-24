@@ -78,7 +78,8 @@ export function ffKeyPair(bits: 1536 | 2048 | 3072, g = 2n): FfKeyPair {
 export function dhShared(bits: 1536 | 2048 | 3072, x: bigint, peerPublic: bigint): bigint {
   const p = modpPrime(bits);
   if (peerPublic <= 1n || peerPublic >= p - 1n) fail("weakParam", { what: "peer public value", reason: "must be in 2..p-2" });
-  if (modPow(peerPublic, (p - 1n) / 2n, p) !== 1n) fail("weakParam", { what: "peer public value", reason: "not in the prime-order subgroup" });
+  if (modPow(peerPublic, (p - 1n) / 2n, p) !== 1n)
+    fail("weakParam", { what: "peer public value", reason: "not in the prime-order subgroup" });
   return modPow(peerPublic, x, p);
 }
 

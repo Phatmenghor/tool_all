@@ -7,26 +7,20 @@ import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import calcGolden from "@/tools/client/calculator/__tests__/calculator-golden.json";
 import unitsGolden from "@/tools/client/units/__tests__/golden.json";
 import dateGolden from "@/tools/client/datetime/__tests__/golden.json";
-import colorGolden from "@/tools/client/color/__tests__/golden.json";
 import { getToolScreen } from "@/workspace/registry";
 import { SAMPLES } from "@/workspace/screens/calc-units-color-qr/family-input";
 import en from "@/i18n/messages/en.json";
 import kh from "@/i18n/messages/kh.json";
 import "@/workspace/screens";
 
-const CATEGORIES = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "color-tools", "qr-barcode-tools"] as const;
+const CATEGORIES = ["calculator-tools", "unit-conversion-tools", "date-time-tools", "qr-barcode-tools"] as const;
 type Case = { slug: string; options: Record<string, unknown>; ok?: unknown };
-const goldenCases: Case[] = [
-  ...(calcGolden as Case[]),
-  ...(unitsGolden.cases as Case[]),
-  ...(dateGolden.cases as Case[]),
-  ...(colorGolden.cases as Case[]),
-];
+const goldenCases: Case[] = [...(calcGolden as Case[]), ...(unitsGolden.cases as Case[]), ...(dateGolden.cases as Case[])];
 
-describe("calc/units/date-time/colour/qr family", () => {
-  it("covers exactly 34 tools, each with a screen", () => {
+describe("calc/units/date-time/qr family", () => {
+  it("covers exactly 29 tools, each with a screen", () => {
     const slugs = CATEGORIES.flatMap((c) => CLIENT_CATEGORY_SLUGS[c]);
-    expect(slugs).toHaveLength(34);
+    expect(slugs).toHaveLength(29);
     for (const c of CATEGORIES)
       for (const slug of CLIENT_CATEGORY_SLUGS[c]) {
         const screen = getToolScreen(slug, c);
@@ -67,7 +61,7 @@ describe("calc/units/date-time/colour/qr family", () => {
         expect(result, slug).toBeTruthy();
         ran++;
       }
-    expect(ran).toBe(32);
+    expect(ran).toBe(27);
   });
 
   it("every label key used by the screens exists in English and Khmer", () => {

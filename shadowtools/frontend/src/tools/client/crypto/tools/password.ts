@@ -22,7 +22,15 @@ const argon2 = async (type: "argon2i" | "argon2d" | "argon2id", password: string
   const p = o.int("parallelism", 1, 1, 16);
   const salt = saltBytes ?? randomBytes(16);
   const fn = type === "argon2i" ? hw.argon2i : type === "argon2d" ? hw.argon2d : hw.argon2id;
-  return fn({ password, salt, parallelism: p, iterations: t, memorySize: mem, hashLength: o.int("hashLength", 32, 4, 128), outputType: "encoded" });
+  return fn({
+    password,
+    salt,
+    parallelism: p,
+    iterations: t,
+    memorySize: mem,
+    hashLength: o.int("hashLength", 32, 4, 128),
+    outputType: "encoded",
+  });
 };
 
 async function scryptPhc(password: string, o: Opts): Promise<string> {
@@ -30,7 +38,13 @@ async function scryptPhc(password: string, o: Opts): Promise<string> {
   const r = o.int("blockSize", 8, 1, 32);
   const p = o.int("parallelism", 1, 1, 16);
   const salt = randomBytes(16);
-  const dk = await scryptAsync(utf8(password), salt, { N: 2 ** ln, r, p, dkLen: o.int("hashLength", 32, 16, 128), maxmem: 1024 * 1024 * 1024 });
+  const dk = await scryptAsync(utf8(password), salt, {
+    N: 2 ** ln,
+    r,
+    p,
+    dkLen: o.int("hashLength", 32, 16, 128),
+    maxmem: 1024 * 1024 * 1024,
+  });
   return `$scrypt$ln=${ln},r=${r},p=${p}$${b64nopad(salt)}$${b64nopad(dk)}`;
 }
 
@@ -57,17 +71,34 @@ export function detectFormat(h: string): { format: HashFormat; detail: string } 
 }
 
 /** Verifies a password against bcrypt, Argon2, scrypt or PBKDF2 (PHC) hashes. */
-export async function verifyPassword(password: string, h: string): Promise<boolean> {
+export async function verifyPassword(password: string, h: string, expected?: HashFormat): Promise<boolean> {
   const s = h.trim();
   const { format } = detectFormat(s);
-  if (format === "bcrypt") return (await import("bcryptjs")).compare(password, s);
-  if (format === "argon2") return (await import("hash-wasm")).argon2Verify({ password, hash: s });
+  if (s.length > 2048) fail("tooLarge", { limit: "2048 characters" });
+  if (expected && expected !== format) fail("badFormat", { what: expected, reason: "algorithm mismatch" });
+  if (format === "bcrypt") {
+    if (Number(s.split("$")[2]) > 15) fail("tooManyIterations", { limit: "bcrypt cost 15" });
+    return (await import("bcryptjs")).compare(password, s);
+  }
+  if (format === "argon2") {
+    const params = /^m=(\d+),t=(\d+),p=(\d+)$/.exec(s.split("$")[3]);
+    if (!params || Number(params[1]) > 262144 || Number(params[2]) > 20 || Number(params[3]) > 16)
+      fail("tooManyIterations", { limit: "262144 KiB, 20 iterations, 16 lanes" });
+    return (await import("hash-wasm")).argon2Verify({ password, hash: s });
+  }
   if (format === "scrypt") {
     const m = /^\$scrypt\$ln=(\d+),r=(\d+),p=(\d+)\$([^$]+)\$([^$]+)$/.exec(s);
     if (!m) fail("badFormat", { what: "scrypt hash", reason: "malformed" });
     const want = unb64(m[5]);
-    if (Number(m[1]) > 18) fail("tooManyIterations", { limit: "N = 2^18" });
-    const dk = await scryptAsync(utf8(password), unb64(m[4]), { N: 2 ** Number(m[1]), r: Number(m[2]), p: Number(m[3]), dkLen: want.length, maxmem: 1024 * 1024 * 1024 });
+    if (Number(m[1]) > 18 || Number(m[2]) > 32 || Number(m[3]) > 16 || want.length > 128)
+      fail("tooManyIterations", { limit: "N ≤ 2^18, r ≤ 32, p ≤ 16, 128 output bytes" });
+    const dk = await scryptAsync(utf8(password), unb64(m[4]), {
+      N: 2 ** Number(m[1]),
+      r: Number(m[2]),
+      p: Number(m[3]),
+      dkLen: want.length,
+      maxmem: 1024 * 1024 * 1024,
+    });
     return ctEqual(dk, want);
   }
   if (format === "pbkdf2") {
@@ -75,13 +106,23 @@ export async function verifyPassword(password: string, h: string): Promise<boole
     if (!m) fail("badFormat", { what: "PBKDF2 hash", reason: "malformed" });
     if (Number(m[2]) > 10_000_000) fail("tooManyIterations", { limit: "10,000,000" });
     const want = unb64(m[4]);
-    return ctEqual(await pbkdf2Async(PBKDF2_HASHES[m[1] as Pb], utf8(password), unb64(m[3]), { c: Number(m[2]), dkLen: want.length }), want);
+    if (want.length > 128) fail("tooLarge", { limit: "128 derived bytes" });
+    return ctEqual(
+      await pbkdf2Async(PBKDF2_HASHES[m[1] as Pb], utf8(password), unb64(m[3]), { c: Number(m[2]), dkLen: want.length }),
+      want,
+    );
   }
   return fail("unsupported", { what: `${detectFormat(s).detail}` });
 }
 
 const pw = pass("password", true);
-const ARGON_OPTS = [pw, num("memoryKiB", 19456, 8, 262144), num("iterations", 2, 1, 20), num("parallelism", 1, 1, 16), num("hashLength", 32, 4, 128)];
+const ARGON_OPTS = [
+  pw,
+  num("memoryKiB", 19456, 8, 262144),
+  num("iterations", 2, 1, 20),
+  num("parallelism", 1, 1, 16),
+  num("hashLength", 32, 4, 128),
+];
 const pwOf = (o: Opts, ctx: { text: string }) => ctx.text || (o.str("password", "", true) ?? "");
 const hashIn = { name: "hash", type: "textarea" as const, required: true };
 
@@ -96,7 +137,8 @@ const analyzeParams = (h: string) => {
   } else if (d.format === "argon2") {
     const a = m(/m=(\d+),t=(\d+),p=(\d+)/)!;
     if (!/argon2id/.test(h)) notes.push("Prefer argon2id over argon2i / argon2d for passwords.");
-    if (Number(a[1]) < 19456 || Number(a[2]) < 2) notes.push("Below OWASP minimum (19 MiB, t=2, p=1); use at least m=19456, t=2 or m=47104, t=1.");
+    if (Number(a[1]) < 19456 || Number(a[2]) < 2)
+      notes.push("Below OWASP minimum (19 MiB, t=2, p=1); use at least m=19456, t=2 or m=47104, t=1.");
   } else if (d.format === "scrypt") {
     const a = m(/ln=(\d+),r=(\d+),p=(\d+)/)!;
     if (Number(a[1]) < 17) notes.push("OWASP minimum: N=2^17, r=8, p=1.");
@@ -114,50 +156,168 @@ export const PASSWORD_TOOLS: Record<string, CTool> = {
     const bytes = utf8(password).length;
     const bc = await import("bcryptjs");
     const hash = await bc.hash(password, o.int("cost", 12, 4, 15));
-    return { algorithm: "bcrypt", hash, cost: o.int("cost", 12, 4, 15), ...(bytes > 72 ? { warning: `bcrypt ignores everything after 72 bytes (your password is ${bytes}).` } : {}) };
+    return {
+      algorithm: "bcrypt",
+      hash,
+      cost: o.int("cost", 12, 4, 15),
+      ...(bytes > 72 ? { warning: `bcrypt ignores everything after 72 bytes (your password is ${bytes}).` } : {}),
+    };
   }),
-  "bcrypt-hash-validator": tool([pw, hashIn], async (o, ctx) => ({ algorithm: "bcrypt", valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "") })),
-  "scrypt-hash-generator": tool([pw, num("costLog2", 15, 4, 18), num("blockSize", 8, 1, 32), num("parallelism", 1, 1, 16), num("hashLength", 32, 16, 128)], async (o, ctx) => ({ algorithm: "scrypt", format: "$scrypt$ln,r,p$salt$hash (Base64, PHC-style)", hash: await scryptPhc(pwOf(o, ctx), o) })),
-  "scrypt-hash-validator": tool([pw, hashIn], async (o, ctx) => ({ algorithm: "scrypt", valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "") })),
-  "argon2i-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({ algorithm: "Argon2i", hash: await argon2("argon2i", pwOf(o, ctx), o), note: "Argon2id is the recommended variant for passwords." })),
-  "argon2d-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({ algorithm: "Argon2d", hash: await argon2("argon2d", pwOf(o, ctx), o), note: "Argon2d is data-dependent (side-channel exposed): not for password hashing on shared hosts." })),
-  "argon2id-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({ algorithm: "Argon2id", hash: await argon2("argon2id", pwOf(o, ctx), o) })),
-  "argon2-hash-validator": tool([pw, hashIn], async (o, ctx) => ({ algorithm: "Argon2", valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "") })),
-  "pbkdf2-key-derivation": tool([pw, { name: "salt", type: "text" }, sel("saltEncoding", ["utf8", "hex", "base64"]), sel("hash", ["sha256", "sha512", "sha384", "sha1"]), num("iterations", 600000, 1, 10000000), num("keyLength", 32, 1, 1024), outputEnc], async (o, ctx) => {
-    const h = o.choice<Pb>("hash", ["sha256", "sha512", "sha384", "sha1"], "sha256");
-    const saltRaw = o.str("salt", "") ?? "";
-    const salt = saltRaw ? parseBytes(saltRaw, o.choice<InEnc>("saltEncoding", ["utf8", "hex", "base64"], "utf8"), "salt") : randomBytes(16);
-    const dk = await pbkdf2Async(PBKDF2_HASHES[h], utf8(pwOf(o, ctx)), salt, { c: o.int("iterations", 600000, 1, 10000000), dkLen: o.int("keyLength", 32, 1, 1024) });
-    return { algorithm: `PBKDF2-HMAC-${h.toUpperCase()}`, iterations: o.int("iterations", 600000, 1, 10000000), salt: toHex(salt), saltGenerated: !saltRaw, derivedKey: formatOut(dk, o), ...(o.int("iterations", 600000) < 100000 ? { warning: "Fewer than 100,000 iterations is weak (OWASP: 600,000 for SHA-256)." } : {}) };
-  }),
-  "hkdf-key-derivation": tool([{ name: "ikm", type: "password", required: true }, sel("ikmEncoding", ["utf8", "hex", "base64"]), { name: "salt", type: "text" }, { name: "info", type: "text" }, sel("hash", ["sha256", "sha512", "sha384", "sha1"]), num("keyLength", 32, 1, 1024), outputEnc], (o, ctx) => {
-    const h = o.choice<Pb>("hash", ["sha256", "sha512", "sha384", "sha1"], "sha256");
-    const ikm = parseBytes(ctx.text || (o.str("ikm", "", true) ?? ""), o.choice<InEnc>("ikmEncoding", ["utf8", "hex", "base64"], "utf8"), "ikm");
-    const L = o.int("keyLength", 32, 1, 1024);
-    if (L > 255 * PBKDF2_HASHES[h].outputLen) fail("badNumber", { field: "keyLength", min: 1, max: 255 * PBKDF2_HASHES[h].outputLen });
-    const okm = hkdf(PBKDF2_HASHES[h], ikm, o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : undefined, utf8(o.str("info", "") ?? ""), L);
-    return { algorithm: `HKDF-${h.toUpperCase()} (RFC 5869)`, okm: formatOut(okm, o), note: "HKDF stretches already-strong key material; it is not a password hash." };
-  }),
-  "scrypt-key-derivation": tool([pw, { name: "salt", type: "text" }, num("costLog2", 15, 4, 18), num("blockSize", 8, 1, 32), num("parallelism", 1, 1, 16), num("keyLength", 32, 1, 128), outputEnc], async (o, ctx) => {
-    const salt = o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : randomBytes(16);
-    const dk = await scryptAsync(utf8(pwOf(o, ctx)), salt, { N: 2 ** o.int("costLog2", 15, 4, 18), r: o.int("blockSize", 8, 1, 32), p: o.int("parallelism", 1, 1, 16), dkLen: o.int("keyLength", 32, 1, 128), maxmem: 1024 * 1024 * 1024 });
-    return { algorithm: "scrypt (RFC 7914)", salt: toHex(salt), derivedKey: formatOut(dk, o) };
-  }),
-  "argon2-key-derivation": tool([...ARGON_OPTS, sel("variant", ["argon2id", "argon2i", "argon2d"]), { name: "salt", type: "text" }, outputEnc], async (o, ctx) => {
-    const hw = await import("hash-wasm");
-    const type = o.choice("variant", ["argon2id", "argon2i", "argon2d"], "argon2id");
-    const salt = o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : randomBytes(16);
-    if (salt.length < 8) fail("badLength", { field: "salt", expected: ">= 8", got: salt.length });
-    const fn = type === "argon2i" ? hw.argon2i : type === "argon2d" ? hw.argon2d : hw.argon2id;
-    const raw = (await fn({ password: pwOf(o, ctx), salt, parallelism: o.int("parallelism", 1, 1, 16), iterations: o.int("iterations", 2, 1, 20), memorySize: o.int("memoryKiB", 19456, 8, 262144), hashLength: o.int("hashLength", 32, 4, 128), outputType: "binary" })) as Uint8Array;
-    return { algorithm: `${type} (RFC 9106)`, salt: toHex(salt), derivedKey: formatOut(raw, o) };
-  }),
-  "password-hash-generator": tool([pw, sel("algorithm", ["argon2id", "bcrypt", "scrypt", "pbkdf2-sha256", "pbkdf2-sha512"])], async (o, ctx) => {
-    const password = pwOf(o, ctx);
-    const alg = o.choice("algorithm", ["argon2id", "bcrypt", "scrypt", "pbkdf2-sha256", "pbkdf2-sha512"], "argon2id");
-    const hash = alg === "argon2id" ? await argon2("argon2id", password, new Opts({})) : alg === "bcrypt" ? await (await import("bcryptjs")).hash(password, 12) : alg === "scrypt" ? await scryptPhc(password, new Opts({})) : await pbkdf2Phc(password, alg === "pbkdf2-sha256" ? "sha256" : "sha512", alg === "pbkdf2-sha256" ? 600000 : 210000);
-    return { algorithm: alg, hash, defaults: "OWASP-recommended", ...analyzeParams(hash) };
-  }),
+  "bcrypt-hash-validator": tool([pw, hashIn], async (o, ctx) => ({
+    algorithm: "bcrypt",
+    valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "", "bcrypt"),
+  })),
+  "scrypt-hash-generator": tool(
+    [pw, num("costLog2", 15, 4, 18), num("blockSize", 8, 1, 32), num("parallelism", 1, 1, 16), num("hashLength", 32, 16, 128)],
+    async (o, ctx) => ({
+      algorithm: "scrypt",
+      format: "$scrypt$ln,r,p$salt$hash (Base64, PHC-style)",
+      hash: await scryptPhc(pwOf(o, ctx), o),
+    }),
+  ),
+  "scrypt-hash-validator": tool([pw, hashIn], async (o, ctx) => ({
+    algorithm: "scrypt",
+    valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "", "scrypt"),
+  })),
+  "argon2i-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({
+    algorithm: "Argon2i",
+    hash: await argon2("argon2i", pwOf(o, ctx), o),
+    note: "Argon2id is the recommended variant for passwords.",
+  })),
+  "argon2d-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({
+    algorithm: "Argon2d",
+    hash: await argon2("argon2d", pwOf(o, ctx), o),
+    note: "Argon2d is data-dependent (side-channel exposed): not for password hashing on shared hosts.",
+  })),
+  "argon2id-hash-generator": tool(ARGON_OPTS, async (o, ctx) => ({
+    algorithm: "Argon2id",
+    hash: await argon2("argon2id", pwOf(o, ctx), o),
+  })),
+  "argon2-hash-validator": tool([pw, hashIn], async (o, ctx) => ({
+    algorithm: "Argon2",
+    valid: await verifyPassword(pwOf(o, ctx), o.str("hash", "", true) ?? "", "argon2"),
+  })),
+  "pbkdf2-key-derivation": tool(
+    [
+      pw,
+      { name: "salt", type: "text" },
+      sel("saltEncoding", ["utf8", "hex", "base64"]),
+      sel("hash", ["sha256", "sha512", "sha384", "sha1"]),
+      num("iterations", 600000, 1, 10000000),
+      num("keyLength", 32, 1, 1024),
+      outputEnc,
+    ],
+    async (o, ctx) => {
+      const h = o.choice<Pb>("hash", ["sha256", "sha512", "sha384", "sha1"], "sha256");
+      const saltRaw = o.str("salt", "") ?? "";
+      const salt = saltRaw
+        ? parseBytes(saltRaw, o.choice<InEnc>("saltEncoding", ["utf8", "hex", "base64"], "utf8"), "salt")
+        : randomBytes(16);
+      const dk = await pbkdf2Async(PBKDF2_HASHES[h], utf8(pwOf(o, ctx)), salt, {
+        c: o.int("iterations", 600000, 1, 10000000),
+        dkLen: o.int("keyLength", 32, 1, 1024),
+      });
+      return {
+        algorithm: `PBKDF2-HMAC-${h.toUpperCase()}`,
+        iterations: o.int("iterations", 600000, 1, 10000000),
+        salt: toHex(salt),
+        saltGenerated: !saltRaw,
+        derivedKey: formatOut(dk, o),
+        ...(o.int("iterations", 600000) < 100000 ? { warning: "Fewer than 100,000 iterations is weak (OWASP: 600,000 for SHA-256)." } : {}),
+      };
+    },
+  ),
+  "hkdf-key-derivation": tool(
+    [
+      { name: "ikm", type: "password", required: true },
+      sel("ikmEncoding", ["utf8", "hex", "base64"]),
+      { name: "salt", type: "text" },
+      { name: "info", type: "text" },
+      sel("hash", ["sha256", "sha512", "sha384", "sha1"]),
+      num("keyLength", 32, 1, 1024),
+      outputEnc,
+    ],
+    (o, ctx) => {
+      const h = o.choice<Pb>("hash", ["sha256", "sha512", "sha384", "sha1"], "sha256");
+      const ikm = parseBytes(
+        ctx.text || (o.str("ikm", "", true) ?? ""),
+        o.choice<InEnc>("ikmEncoding", ["utf8", "hex", "base64"], "utf8"),
+        "ikm",
+      );
+      const L = o.int("keyLength", 32, 1, 1024);
+      if (L > 255 * PBKDF2_HASHES[h].outputLen) fail("badNumber", { field: "keyLength", min: 1, max: 255 * PBKDF2_HASHES[h].outputLen });
+      const okm = hkdf(
+        PBKDF2_HASHES[h],
+        ikm,
+        o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : undefined,
+        utf8(o.str("info", "") ?? ""),
+        L,
+      );
+      return {
+        algorithm: `HKDF-${h.toUpperCase()} (RFC 5869)`,
+        okm: formatOut(okm, o),
+        note: "HKDF stretches already-strong key material; it is not a password hash.",
+      };
+    },
+  ),
+  "scrypt-key-derivation": tool(
+    [
+      pw,
+      { name: "salt", type: "text" },
+      num("costLog2", 15, 4, 18),
+      num("blockSize", 8, 1, 32),
+      num("parallelism", 1, 1, 16),
+      num("keyLength", 32, 1, 128),
+      outputEnc,
+    ],
+    async (o, ctx) => {
+      const salt = o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : randomBytes(16);
+      const dk = await scryptAsync(utf8(pwOf(o, ctx)), salt, {
+        N: 2 ** o.int("costLog2", 15, 4, 18),
+        r: o.int("blockSize", 8, 1, 32),
+        p: o.int("parallelism", 1, 1, 16),
+        dkLen: o.int("keyLength", 32, 1, 128),
+        maxmem: 1024 * 1024 * 1024,
+      });
+      return { algorithm: "scrypt (RFC 7914)", salt: toHex(salt), derivedKey: formatOut(dk, o) };
+    },
+  ),
+  "argon2-key-derivation": tool(
+    [...ARGON_OPTS, sel("variant", ["argon2id", "argon2i", "argon2d"]), { name: "salt", type: "text" }, outputEnc],
+    async (o, ctx) => {
+      const hw = await import("hash-wasm");
+      const type = o.choice("variant", ["argon2id", "argon2i", "argon2d"], "argon2id");
+      const salt = o.str("salt", "") ? utf8(o.str("salt", "") ?? "") : randomBytes(16);
+      if (salt.length < 8) fail("badLength", { field: "salt", expected: ">= 8", got: salt.length });
+      const fn = type === "argon2i" ? hw.argon2i : type === "argon2d" ? hw.argon2d : hw.argon2id;
+      const raw = (await fn({
+        password: pwOf(o, ctx),
+        salt,
+        parallelism: o.int("parallelism", 1, 1, 16),
+        iterations: o.int("iterations", 2, 1, 20),
+        memorySize: o.int("memoryKiB", 19456, 8, 262144),
+        hashLength: o.int("hashLength", 32, 4, 128),
+        outputType: "binary",
+      })) as Uint8Array;
+      return { algorithm: `${type} (RFC 9106)`, salt: toHex(salt), derivedKey: formatOut(raw, o) };
+    },
+  ),
+  "password-hash-generator": tool(
+    [pw, sel("algorithm", ["argon2id", "bcrypt", "scrypt", "pbkdf2-sha256", "pbkdf2-sha512"])],
+    async (o, ctx) => {
+      const password = pwOf(o, ctx);
+      const alg = o.choice("algorithm", ["argon2id", "bcrypt", "scrypt", "pbkdf2-sha256", "pbkdf2-sha512"], "argon2id");
+      const hash =
+        alg === "argon2id"
+          ? await argon2("argon2id", password, new Opts({}))
+          : alg === "bcrypt"
+            ? await (await import("bcryptjs")).hash(password, 12)
+            : alg === "scrypt"
+              ? await scryptPhc(password, new Opts({}))
+              : await pbkdf2Phc(password, alg === "pbkdf2-sha256" ? "sha256" : "sha512", alg === "pbkdf2-sha256" ? 600000 : 210000);
+      return { algorithm: alg, hash, defaults: "OWASP-recommended", ...analyzeParams(hash) };
+    },
+  ),
   "password-hash-validator": tool([pw, hashIn], async (o, ctx) => {
     const h = o.str("hash", "", true) ?? "";
     return { ...detectFormat(h), valid: await verifyPassword(pwOf(o, ctx), h) };
@@ -169,13 +329,24 @@ export const PASSWORD_TOOLS: Record<string, CTool> = {
       Argon2id: { memoryHard: true, status: "modern", defaults: "m=19 MiB, t=2, p=1 (OWASP)", note: "First choice; RFC 9106." },
       scrypt: { memoryHard: true, status: "modern", defaults: "N=2^17, r=8, p=1", note: "Good when Argon2 is unavailable." },
       bcrypt: { memoryHard: false, status: "modern", defaults: "cost >= 10", note: "72-byte password limit; widely supported." },
-      "PBKDF2-HMAC-SHA256": { memoryHard: false, status: "legacy", defaults: "600,000 iterations", note: "FIPS-approved; cheap for GPUs to attack." },
+      "PBKDF2-HMAC-SHA256": {
+        memoryHard: false,
+        status: "legacy",
+        defaults: "600,000 iterations",
+        note: "FIPS-approved; cheap for GPUs to attack.",
+      },
       "MD5 / SHA-1 / SHA-256 (plain)": { memoryHard: false, status: "broken", note: "Never store passwords as plain fast hashes." },
     },
     rule: "Per-user random salt (>= 16 bytes) is stored in the hash string; an optional secret pepper lives outside the database.",
   })),
-  "salt-generator": tool([num("bytes", 16, 8, 1024), num("count", 1, 1, 50), outputEnc], (o) => ({ salts: Array.from({ length: o.int("count", 1, 1, 50) }, () => formatOut(randomBytes(o.int("bytes", 16, 8, 1024)), o)), note: "Unique per password; stored next to the hash; not secret." })),
-  "pepper-generator": tool([num("bytes", 32, 16, 1024), outputEnc], (o) => ({ pepper: formatOut(randomBytes(o.int("bytes", 32, 16, 1024)), o), note: "Keep the pepper out of the database (secret manager / HSM); apply it as HMAC(pepper, password) before the password hash. Never logged or stored by this tool." })),
+  "salt-generator": tool([num("bytes", 16, 8, 1024), num("count", 1, 1, 50), outputEnc], (o) => ({
+    salts: Array.from({ length: o.int("count", 1, 1, 50) }, () => formatOut(randomBytes(o.int("bytes", 16, 8, 1024)), o)),
+    note: "Unique per password; stored next to the hash; not secret.",
+  })),
+  "pepper-generator": tool([num("bytes", 32, 16, 1024), outputEnc], (o) => ({
+    pepper: formatOut(randomBytes(o.int("bytes", 32, 16, 1024)), o),
+    note: "Keep the pepper out of the database (secret manager / HSM); apply it as HMAC(pepper, password) before the password hash. Never logged or stored by this tool.",
+  })),
 };
 void text;
 void bool;

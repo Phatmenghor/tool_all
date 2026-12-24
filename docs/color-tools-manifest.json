@@ -694,7 +694,8 @@
    "group": "Color Palette Tools",
    "groupSlug": "color-palette-tools",
    "name": "Color Harmony Generator",
-   "slug": "color-harmony-generator"
+   "slug": "color-harmony-generator",
+   "reuse": "existing"
   },
   {
    "order": 100,
@@ -750,7 +751,8 @@
    "group": "Gradient Tools",
    "groupSlug": "gradient-tools",
    "name": "CSS Gradient Generator",
-   "slug": "css-gradient-generator"
+   "slug": "css-gradient-generator",
+   "reuse": "existing"
   },
   {
    "order": 108,
@@ -2704,6 +2706,23 @@
    "groupSlug": "learning-and-references",
    "name": "Color Design Best Practices",
    "slug": "color-design-best-practices"
+  }
+ ],
+ "legacyMoved": [
+  {
+   "slug": "tints-and-shades-generator",
+   "name": "Tints and Shades Generator",
+   "groupSlug": "color-mixing-and-adjustment"
+  },
+  {
+   "slug": "color-contrast-matrix-checker",
+   "name": "Color Contrast Matrix Checker",
+   "groupSlug": "color-accessibility-tools"
+  },
+  {
+   "slug": "color-picker-inspector",
+   "name": "Color Picker & Inspector",
+   "groupSlug": "color-pickers-and-generators"
   }
  ]
 }

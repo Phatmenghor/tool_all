@@ -50,3 +50,7 @@ movie/docs/evidence/target/
 
 # agent worktrees
 .claude/worktrees/
+
+# Source folders that share a name with the data/ and logs/ rules above
+!shadowtools/frontend/src/**/data/
+!shadowtools/frontend/src/**/logs/

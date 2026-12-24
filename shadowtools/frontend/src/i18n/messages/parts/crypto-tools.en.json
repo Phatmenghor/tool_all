@@ -1,0 +1,30 @@
+{
+  "cryptoTools": {
+    "errors": {
+      "inputRequired": "Enter the input to process.",
+      "fieldRequired": "{{field}} is required.",
+      "badHex": "{{field}} is not valid hexadecimal (even number of 0-9 a-f digits).",
+      "badBase64": "{{field}} is not valid Base64.",
+      "badLength": "{{field}} must be {{expected}} bytes but is {{got}}.",
+      "badChoice": "{{field}} must be one of: {{choices}}.",
+      "badNumber": "{{field}} must be a number between {{min}} and {{max}}.",
+      "tooLarge": "Input is larger than the {{limit}} limit of the browser engine.",
+      "badPadding": "Invalid padding: wrong key/IV, wrong mode or corrupted ciphertext.",
+      "badBlock": "Ciphertext length must be a multiple of {{size}} bytes.",
+      "unsupported": "{{what}} is not supported by the browser engines of this tool.",
+      "badKey": "The key could not be read: {{reason}}",
+      "badPem": "Expected a PEM block ({{what}}).",
+      "badJson": "The input is not valid JSON: {{reason}}",
+      "badFormat": "Unrecognized or malformed {{what}}: {{reason}}",
+      "verifyFailed": "Verification failed.",
+      "weakParam": "{{what}} is refused: {{reason}}",
+      "needFile": "Choose a file first.",
+      "needFiles": "Choose at least {{min}} file(s).",
+      "tooManyIterations": "The cost parameters exceed the browser safety cap ({{limit}}).",
+      "engineMissing": "{{what}} needs a capability this browser does not provide.",
+      "noTime": "Time value is invalid. Use ISO 8601 or Unix seconds.",
+      "badSecret": "The secret is not valid Base32."
+    },
+    "legacy": "For legacy compatibility or education only."
+  }
+}

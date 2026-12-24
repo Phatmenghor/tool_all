@@ -23,8 +23,10 @@ import { inGamut } from "culori/fn";
 export const WHITE: Col = { mode: "rgb", r: 1, g: 1, b: 1 };
 export const BLACK: Col = { mode: "rgb", r: 0, g: 0, b: 0 };
 
-export const hexList = (cols: Col[], f: Partial<FormatOptions> = {}) => cols.map((c) => hexOf(c, f.gamut ?? "map", false, f.upper ?? false));
-export const swatches = (cols: Col[], labels?: string[]): SwatchItem[] => cols.map((c, i) => ({ hex: hexOf(c, "map", true), ...(labels?.[i] ? { label: labels[i] } : {}) }));
+export const hexList = (cols: Col[], f: Partial<FormatOptions> = {}) =>
+  cols.map((c) => hexOf(c, f.gamut ?? "map", false, f.upper ?? false));
+export const swatches = (cols: Col[], labels?: string[]): SwatchItem[] =>
+  cols.map((c, i) => ({ hex: hexOf(c, "map", true), ...(labels?.[i] ? { label: labels[i] } : {}) }));
 
 /** Best readable text colour (black or white) on a background by WCAG contrast. */
 export function bestText(bg: Col): { color: Col; hex: string; ratio: number } {
@@ -60,7 +62,8 @@ export function inspect(c: Col, o: Opts | null = null): ReportData {
     inDisplayP3: inGamut("p3")(c),
     bytes: { r: b.r, g: b.g, b: b.b },
   };
-  if (!isInSrgb(c)) out.gamutNote = `Outside sRGB: mapped with ${b.how === "css-gamut-map" ? "the CSS Color 4 gamut-mapping algorithm" : "clipping"} for sRGB formats.`;
+  if (!isInSrgb(c))
+    out.gamutNote = `Outside sRGB: mapped with ${b.how === "css-gamut-map" ? "the CSS Color 4 gamut-mapping algorithm" : "clipping"} for sRGB formats.`;
   return out;
 }
 
@@ -102,7 +105,10 @@ export function parsePaletteText(text: string, max = 5000): PaletteItem[] {
     }
   }
   for (const rawLine of t.split(/[\n\r;]+/)) {
-    const line = rawLine.replace(/\/\*.*?\*\//g, "").replace(/^[\s-]*/, "").trim();
+    const line = rawLine
+      .replace(/\/\*.*?\*\//g, "")
+      .replace(/^[\s-]*/, "")
+      .trim();
     if (!line || line.startsWith("//") || line.startsWith("#!")) continue;
     const full = tryParse(line);
     if (full) {
@@ -116,7 +122,13 @@ export function parsePaletteText(text: string, max = 5000): PaletteItem[] {
     }
     const hex = /(#[0-9a-fA-F]{3,8})\b/.exec(line);
     if (hex) {
-      push(hex[1], line.replace(hex[1], "").replace(/[,\s]+$/, "").replace(/^[,\s]+/, ""));
+      push(
+        hex[1],
+        line
+          .replace(hex[1], "")
+          .replace(/[,\s]+$/, "")
+          .replace(/^[,\s]+/, ""),
+      );
       continue;
     }
     const fn = /([a-z-]+\([^()]*\))/i.exec(line);

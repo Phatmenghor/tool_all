@@ -115,20 +115,8 @@ describe("code generators: every language names the root and every field", () =>
 });
 
 describe("schema tools", () => {
-  it("makes a schema that validates its own sample", async () => {
+  it("makes a schema from a sample that yields data of the same shape", async () => {
     const schema = await run("json-to-json-schema", {
-      input: S,
-      rootName: "Root",
-      draft: "2020-12",
-      requireAll: true,
-      additionalPropertiesFalse: false,
-      indent: "2",
-    });
-    const verdict = await run("json-schema-validator", { schema, input: S, draft: "2020-12" });
-    expect(verdict).toMatch(/^Valid/);
-  });
-  it("round-trips schema to sample data", async () => {
-    const schema = await run("json-schema-generator", {
       input: S,
       rootName: "Root",
       draft: "2020-12",
@@ -141,23 +129,12 @@ describe("schema tools", () => {
     const faked = await json("json-schema-faker", { input: schema, indent: "2" });
     expect(Object.keys(faked).sort()).toEqual(Object.keys(SAMPLE).sort());
   });
-  it("reports invalid data with every error", async () => {
-    const out = await run("json-schema-validator", {
-      schema: '{"type":"object","required":["a","b"],"properties":{"a":{"type":"integer"}}}',
-      input: '{"a":"x"}',
-      draft: "draft-07",
-    });
-    expect(out).toMatch(/Invalid/);
-    expect(out).toMatch(/\$\.a|b/);
-  });
-  it("compares schemas, edits and views them", async () => {
+  it("compares schemas", async () => {
     const a = '{"type":"object","required":["id"],"properties":{"id":{"type":"integer"}}}';
     const b = '{"type":"object","required":["id","n"],"properties":{"id":{"type":"string"},"n":{"type":"string"}}}';
     const cmp = await run("json-schema-compare", { input: a, input2: b });
     expect(cmp).toMatch(/id/);
     expect(cmp).toMatch(/n/);
-    expect(await run("json-schema-viewer", { input: a })).toMatch(/id/);
-    expect(JSON.parse(await run("json-schema-editor", { input: a, draft: "2020-12", tidy: true, indent: "2" })).type).toBe("object");
   });
   it("validation libraries and other schema languages", async () => {
     expect(await run("json-to-zod", { input: S, rootName: "User" })).toMatch(/z\.object/);
@@ -529,7 +506,6 @@ describe("bad input gives a clear message, never a crash", () => {
       "json-escape",
       "json-unescape",
       "json-parse",
-      "json-schema-validator",
       "xml-to-json",
       "html-table-to-json",
       "markdown-table-to-json",
@@ -549,8 +525,6 @@ describe("bad input gives a clear message, never a crash", () => {
       "json-data-generator",
       "json-schema-to-json",
       "json-schema-faker",
-      "json-schema-editor",
-      "json-schema-viewer",
       "json-schema-compare",
       "json-schema-to-typescript",
     ]);

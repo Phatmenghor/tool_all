@@ -29,11 +29,12 @@ describe("PDF client-side tools & manifest parity", () => {
     expect([...manifest].sort()).toEqual([...CLIENT_ENGINE_CODES].sort());
   });
 
+  // The long timeout is for loading: a cold first import of the ~2900 engines can exceed 60 s, mostly Vite transforming their modules.
   it("loads every registered client engine dynamically", async () => {
     for (const code of CLIENT_ENGINE_CODES) {
       const mod = await loadClientTool(code);
       expect(mod?.engineCode).toBe(code);
     }
     expect(await loadClientTool("non-existent-engine")).toBeNull();
-  }, 60_000);
+  }, 180_000);
 });

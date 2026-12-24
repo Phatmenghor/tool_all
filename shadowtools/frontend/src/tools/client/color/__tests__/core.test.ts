@@ -1,7 +1,17 @@
 /* Published colour vectors: sRGB/P3, Lab/LCH (D50 and D65), OKLab/OKLCH (Ottosson), Delta E (Sharma et al.), WCAG, APCA, CSS names. */
 import { describe, expect, it } from "vitest";
 import { converter } from "culori/fn";
-import { apcaContrast, contrastRatio, deltaE2000, deltaE76, deltaE94, kelvinToRgb, relativeLuminance, simulateCvd, type Lab } from "../core/metrics";
+import {
+  apcaContrast,
+  contrastRatio,
+  deltaE2000,
+  deltaE76,
+  deltaE94,
+  kelvinToRgb,
+  relativeLuminance,
+  simulateCvd,
+  type Lab,
+} from "../core/metrics";
 import { NAMED_HEX, formatColor, parseColor, tryParse, hexOf, toSrgb } from "../core/space";
 
 const close = (a: number, b: number, tol: number) => expect(Math.abs(a - b)).toBeLessThanOrEqual(tol);

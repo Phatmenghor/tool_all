@@ -6,9 +6,11 @@ import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 
 type Opt = { name: string; type: string; default?: unknown; example?: string; options?: { value: string }[] };
 type Tool = { slug: string; definition: { files: { min: number } | null; options: Opt[] } };
-const category: Tool[] = JSON.parse(
-  readFileSync(path.resolve(__dirname, "../../../../../../backend/seed-history/category/json-tools.json"), "utf8"),
-);
+/* Seeded as JSON tools but now owned and routed by API Tools (tested there). */
+const API_OWNED = new Set<string>(CLIENT_CATEGORY_SLUGS["api-tools"]);
+const category: Tool[] = (
+  JSON.parse(readFileSync(path.resolve(__dirname, "../../../../../../backend/seed-history/category/json-tools.json"), "utf8")) as Tool[]
+).filter((t) => !API_OWNED.has(t.slug));
 
 const SAMPLE = JSON.stringify({
   id: 1001,
@@ -178,17 +180,6 @@ describe("JSON tool behaviour", () => {
       nulls: "union",
     });
     expect(ts).toMatch(/b\?: string/);
-  });
-
-  it("validates against a JSON Schema and lists every error with its path", async () => {
-    const out = await run("json-schema-validator", {
-      schema:
-        '{"type":"object","required":["id","email"],"properties":{"id":{"type":"integer"},"email":{"type":"string","format":"email"}}}',
-      input: '{"id":"1","email":"bad"}',
-      draft: "2020-12",
-    }).catch((e) => String(e.message));
-    expect(out).toContain("$.id");
-    expect(out).toContain("$.email");
   });
 
   it("generates SQL with escaping and refuses UPDATE without keys", async () => {

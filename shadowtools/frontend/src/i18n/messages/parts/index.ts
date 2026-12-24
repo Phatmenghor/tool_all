@@ -19,7 +19,9 @@ import yamlPlatformEn from "./yaml-platform.en.json";
 import yamlPlatformKh from "./yaml-platform.kh.json";
 import jwtToolsEn from "./jwt-tools.en.json";
 import jwtToolsKh from "./jwt-tools.kh.json";
+import cryptoToolsEn from "./crypto-tools.en.json";
 import sqlToolsEn from "./sql-tools.en.json";
+import cryptoToolsKh from "./crypto-tools.kh.json";
 import sqlToolsKh from "./sql-tools.kh.json";
 import colorToolsEn from "./color-tools.en.json";
 import colorToolsKh from "./color-tools.kh.json";
@@ -41,6 +43,7 @@ export const partsEn: Record<string, unknown>[] = [
   yamlCoreEn,
   yamlConversionEn,
   yamlPlatformEn,
+  cryptoToolsEn,
   sqlToolsEn,
   jwtToolsEn,
   colorToolsEn,
@@ -58,6 +61,7 @@ export const partsKh: Record<string, unknown>[] = [
   yamlCoreKh,
   yamlConversionKh,
   yamlPlatformKh,
+  cryptoToolsKh,
   sqlToolsKh,
   jwtToolsKh,
   colorToolsKh,
