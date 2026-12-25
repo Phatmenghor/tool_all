@@ -81,7 +81,15 @@ ensure_env() {
 # ---------------------------------------------------------------------------------- JSON helper
 # project_key <code>: reads the storage "list projects" or "create project" JSON on stdin and prints that project's key.
 project_key() {
-  if command -v python3 >/dev/null; then
+  if command -v node >/dev/null; then
+    node -e '
+let s = ""; process.stdin.on("data", c => s += c).on("end", () => {
+  try {
+    let d = JSON.parse(s); d = d.data || d; let rows = d.content || d; if (!Array.isArray(rows)) rows = [rows];
+    const r = rows.find(x => x && x.code === process.argv[1] && x.projectKey); if (r) console.log(r.projectKey);
+  } catch (e) {}
+});' "$1"
+  else
     python3 -c '
 import sys, json
 code = sys.argv[1]
@@ -95,20 +103,13 @@ rows = [rows] if isinstance(rows, dict) else (rows or [])
 for r in rows:
     if r.get("code") == code and r.get("projectKey"):
         print(r["projectKey"]); break
-' "$1"
-  else
-    node -e '
-let s = ""; process.stdin.on("data", c => s += c).on("end", () => {
-  try {
-    let d = JSON.parse(s); d = d.data || d; let rows = d.content || d; if (!Array.isArray(rows)) rows = [rows];
-    const r = rows.find(x => x && x.code === process.argv[1] && x.projectKey); if (r) console.log(r.projectKey);
-  } catch (e) {}
-});' "$1"
+' "$1" | tr -d '\r'
   fi
 }
 
 storage_api() { # storage_api <curl args...>: admin login is passed through a config, not the command line
-  curl -s --config <(printf 'user = "%s:%s"\n' "$(envget STORAGE_ADMIN_USERNAME)" "$(envget STORAGE_ADMIN_PASSWORD)") "$@"
+  # Piped, not <(...): the native curl that Git Bash uses on Windows cannot open a /dev/fd path.
+  printf 'user = "%s:%s"\n' "$(envget STORAGE_ADMIN_USERNAME)" "$(envget STORAGE_ADMIN_PASSWORD)" | curl -s --config - "$@"
 }
 
 # ------------------------------------------------------------------------------------ services
