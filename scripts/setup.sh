@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One script to move the whole project (code in Docker + all data) to another computer.
 #
-#   OLD computer:  bash scripts/setup.sh export            -> data/migration/tool_all_data_<time>.tar.gz
+#   OLD computer:  bash scripts/setup.sh export            -> data/migration/tool_all_data.tar.gz
 #   NEW computer:  copy that file into <repo>/data/migration/, then
 #                  bash scripts/setup.sh                   (same as: install)
 #                  bash scripts/setup.sh install [bundle.tar.gz] [--all] [--yes]
@@ -195,11 +195,11 @@ export_bundle() {
     echo "flyway: $("${PG[@]}" exec -T postgres psql -U "$DB_USER" -d shadowtools -tAc 'select max(version::int) from flyway_schema_history' 2>/dev/null | tr -d ' \r' || echo unknown)"
   } >"$stage/manifest.txt"
   mkdir -p data/migration
-  out="data/migration/tool_all_data_$(date +%Y%m%d_%H%M%S).tar.gz"
-  tar czf "$out" -C "$stage" .
+  out="data/migration/tool_all_data.tar.gz" # one fixed name: an export replaces the old bundle, never adds a second one
+  tar czf "$out.tmp" -C "$stage" . && mv -f "$out.tmp" "$out"
   chmod 600 "$out"
-  # keep only the newest bundle, so the repository does not grow with every export
-  ls -1t data/migration/tool_all_data_*.tar.gz | tail -n +2 | while read -r old; do rm -f "$old"; done
+  # remove bundles from older versions of this script (timestamped names)
+  for old in data/migration/tool_all_data_2*.tar.gz; do [ -f "$old" ] && rm -f "$old"; done
   say "Bundle ready: $out ($(wc -c <"$out" | tr -d ' ') bytes)"
   note "It holds your .env passwords and all data. It is committed to git on purpose (a public repo means anyone can read it)."
   note "On the new computer: git pull, then run  bash scripts/setup.sh  (it finds the newest bundle in data/migration/)."

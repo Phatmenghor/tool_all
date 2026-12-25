@@ -10,12 +10,25 @@ then builds and starts backend, frontend and free-api.
 bash scripts/setup.sh export
 ```
 
-This writes `data/migration/tool_all_data_<time>.tar.gz` with all three databases (`shadowtools`,
+This writes `data/migration/tool_all_data.tar.gz` with all three databases (`shadowtools`,
 `movie`, `shadowtools_free`), the uploaded files (image storage), your `.env` and a manifest.
 It contains passwords and all data. By the owner's choice it is committed to git (`data/migration/` is the one
-tracked part of `data/`), so a plain `git pull` on the new computer brings the data too; only the newest bundle is
-kept. Because the repository is public, anyone can read it: change the passwords before real use.
-Redis is a cache and is not exported, so people sign in again. Run `export` again and commit before you move.
+tracked part of `data/`), so a plain `git pull` on the new computer brings the data too. The file has one fixed name, so each export
+replaces the old bundle instead of adding a second one. Because the repository is public, anyone can read it:
+change the passwords before real use.
+Redis is a cache and is not exported, so people sign in again.
+
+## Before you push from the computer you worked on
+
+```bash
+bash scripts/setup.sh export     # refresh the bundle with your current data (replaces the old file)
+git pull origin development      # only if you also pushed from another computer
+git add -A && git commit -m "Update code and data" && git push origin development
+```
+
+Export on the computer that holds the newest data, and only when the stack is healthy (an empty install
+would export an empty database). Git history keeps every pushed copy (about 4 MB each), so export when you
+move computers, not after every small change.
 
 ## On the NEW computer
 
