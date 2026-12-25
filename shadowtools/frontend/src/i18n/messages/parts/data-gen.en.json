@@ -1,0 +1,31 @@
+{
+  "dataGen": {
+    "notices": {
+      "synthetic": "Synthetic test data only: every person, account, card, IBAN, SWIFT code and health record is invented and must never be used as a real identity or a real payment credential.",
+      "seed": "Output is pseudo-random and repeats exactly for the same seed, count and options. It is not suitable for passwords, keys or other security uses."
+    },
+    "errors": {
+      "inputTooLarge": "The input is larger than {limit} characters.",
+      "inputRequired": "Enter the input text first.",
+      "invalidDate": "\"{value}\" is not a valid date.",
+      "badField": "The field definition \"{field}\" is not valid. Use name:type or name:type(arg;arg).",
+      "noFields": "Define at least one field.",
+      "unknownField": "Unknown field type \"{field}\".",
+      "badFormat": "Unsupported format \"{format}\".",
+      "rangeOrder": "The minimum ({min}) must not be larger than the maximum ({max}).",
+      "customEmpty": "Enter the custom characters to draw from.",
+      "notEnoughUnique": "There are not enough distinct values in {what} for that count.",
+      "weightsZero": "At least one weight must be greater than zero.",
+      "notRepeatable": "The same seed did not repeat; this is a bug, please report it.",
+      "tooLarge": "The result would exceed {limit} items.",
+      "invalidPattern": "The pattern is not valid ({detail}).",
+      "invalidJson": "The input is not valid JSON.",
+      "invalidSchema": "The schema could not be read: {detail}",
+      "unsupportedBrowser": "This browser cannot create this file type. Use a current Chrome, Edge or Firefox.",
+      "sizeTooLarge": "The requested size is larger than the {limit} limit.",
+      "invalidSize": "Width and height must be whole numbers between 1 and {max}.",
+      "invalidCsv": "The input is not valid CSV: {detail}",
+      "unknownColumn": "The column \"{column}\" is not in the data."
+    }
+  }
+}

@@ -29,6 +29,8 @@ import apiToolsEn from "./api-tools.en.json";
 import apiToolsKh from "./api-tools.kh.json";
 import uuidToolsEn from "./uuid-tools.en.json";
 import uuidToolsKh from "./uuid-tools.kh.json";
+import dataGenEn from "./data-gen.en.json";
+import dataGenKh from "./data-gen.kh.json";
 import docsEn from "./docs.en.json";
 import docsKh from "./docs.kh.json";
 
@@ -49,6 +51,7 @@ export const partsEn: Record<string, unknown>[] = [
   colorToolsEn,
   apiToolsEn,
   uuidToolsEn,
+  dataGenEn,
 ];
 export const partsKh: Record<string, unknown>[] = [
   categoriesKh,
@@ -67,4 +70,5 @@ export const partsKh: Record<string, unknown>[] = [
   colorToolsKh,
   apiToolsKh,
   uuidToolsKh,
+  dataGenKh,
 ];

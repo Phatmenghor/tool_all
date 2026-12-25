@@ -16,7 +16,12 @@ export async function loadUuidTsBundle(entries) {
   const stamp = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
   const entry = join(cacheDir, `entry-${stamp}.ts`);
   const out = join(cacheDir, `bundle-${stamp}.cjs`);
-  writeFileSync(entry, Object.entries(entries).map(([name, rel]) => `export * as ${name} from ${JSON.stringify(rel)};`).join("\n") + "\n");
+  writeFileSync(
+    entry,
+    Object.entries(entries)
+      .map(([name, rel]) => `export * as ${name} from ${JSON.stringify(rel)};`)
+      .join("\n") + "\n",
+  );
   try {
     const bundle = await rolldown({
       input: entry,

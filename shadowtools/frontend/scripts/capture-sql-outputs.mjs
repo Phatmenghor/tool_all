@@ -43,7 +43,10 @@ for (const item of manifest.tools) {
     } else if (slug === "sql-formatter" || slug === "json-to-sql") {
       input = { text: fixture.source ?? "", options: { input: fixture.source ?? "", ...(fixture.options ?? {}) } };
     } else {
-      input = { text: fixture.source ?? "", options: { ...(fixture.source !== undefined ? { source: fixture.source } : {}), ...(fixture.options ?? {}) } };
+      input = {
+        text: fixture.source ?? "",
+        options: { ...(fixture.source !== undefined ? { source: fixture.source } : {}), ...(fixture.options ?? {}) },
+      };
     }
     const res = await run(input);
     outputs.push(await sqlExampleOutput(res));

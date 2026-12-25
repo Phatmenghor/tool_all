@@ -33,8 +33,7 @@ const ownerAliases = {
   "pem-to-der-converter": "pem-to-der",
   "der-to-pem-converter": "der-to-pem",
 };
-const allowed = new Set(manifest.tools
-  .map(({ slug }) => ownerAliases[slug] ?? slug));
+const allowed = new Set(manifest.tools.map(({ slug }) => ownerAliases[slug] ?? slug));
 const slugs = [...new Set(values.tool ?? allowed)];
 for (const slug of slugs) assert.ok(allowed.has(slug), `Unknown Crypto tool: ${slug}`);
 
@@ -51,7 +50,11 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.CRYPTO_PLAYWRIGHT_CORE || "playwright-core");
 const executablePath =
   process.env.CRYPTO_CHROME ||
-  (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : process.platform === "win32" ? join(process.env.ProgramFiles ?? "C:/Program Files", "Google/Chrome/Application/chrome.exe") : "/usr/bin/google-chrome");
+  (process.platform === "darwin"
+    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    : process.platform === "win32"
+      ? join(process.env.ProgramFiles ?? "C:/Program Files", "Google/Chrome/Application/chrome.exe")
+      : "/usr/bin/google-chrome");
 assert.ok(existsSync(executablePath), `System Chrome is unavailable: ${executablePath}`);
 
 const counts = { passed: 0, failed: 0 };
@@ -99,7 +102,9 @@ for (const variant of variantIds) {
           { timeout: 12_000 },
         );
         step = "click Sample";
-        const sampleButton = shell.locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button').first();
+        const sampleButton = shell
+          .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
+          .first();
         await sampleButton.waitFor({ state: "visible" });
         await sampleButton.click();
         step = "run tool";
@@ -113,7 +118,9 @@ for (const variant of variantIds) {
         const pane = shell.getByTestId("result-pane");
         const mobileOutput = shell.getByTestId("mobile-tab-output");
         if (await mobileOutput.isVisible()) await mobileOutput.click();
-        const result = pane.locator('[data-testid="result-download"], [data-testid="result-download-menu"], [data-testid="result-copy"]');
+        const result = pane.locator(
+          '[data-testid="result-download"], [data-testid="result-download-menu"], [data-testid="result-copy"], [data-testid^="client-result-download"]',
+        );
         await result.or(pane.getByTestId("result-error")).first().waitFor({ state: "visible" });
         await shell.getByTestId("status-running").waitFor({ state: "hidden" });
         assert.equal(await pane.getByTestId("result-error").count(), 0, "Tool returned an error");

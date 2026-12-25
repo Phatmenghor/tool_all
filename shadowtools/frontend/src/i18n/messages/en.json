@@ -2829,6 +2829,7 @@
       "couldNotReadTheCertificateThe": "Could not read the certificate - the data is not a valid X.509 certificate.",
       "enterAnOctalModeLike755": "Enter an octal mode like 755 or 4755, a symbolic mode like rwxr-xr-x, or clauses like u=rwx,g=rx,o=rx.",
       "thePatternIsLongerThan1000": "The pattern is longer than 1000 characters.",
+      "thePatternTookTooLong": "The pattern took longer than 2 seconds and was stopped. It probably backtracks badly (for example a repeated group inside a repeated group). Simplify it or shorten the text.",
       "thisPatternHasAQuantifiedGroup": "This pattern has a quantified group that contains its own quantifier, which can be extremely slow on some inputs (catastrophic backtracking). It was run with a strict time limit.",
       "thePatternHasMoreThan50": "The pattern has more than 50 capture groups.",
       "stoppedCountingAfter50000Matches": "Stopped counting after 50,000 matches.",

@@ -31,6 +31,26 @@ describe("FileDropzone", () => {
     expect(onChange).toHaveBeenCalledWith([expect.objectContaining({ name: "dropped.pdf" })]);
   });
 
+  it.each([["*"], ["*/*"]])("accepts any file type when the accept list is %s", async (any) => {
+    const { onChange, container } = setup({ accept: [any] });
+    await userEvent.upload(container.querySelector("input[type=file]")!, file("hello.txt", 30, "text/plain"));
+    expect(onChange).toHaveBeenCalledWith([expect.objectContaining({ name: "hello.txt" })]);
+    expect(screen.getByRole("alert")).toHaveTextContent("");
+  });
+
+  it.each([
+    [["image/png"], "photo.png", "image/png", true],
+    [["image/*"], "scan.dat", "image/webp", true],
+    [["image/png"], "photo.jpg", "image/jpeg", false],
+    [[".png", "image/*"], "x.png", "", true],
+  ])("matches accept %j for %s (%s) -> accepted: %s", async (accept, name, type, ok) => {
+    const { onChange, container } = setup({ accept: accept as string[] });
+    fireEvent.drop(container.firstElementChild!.querySelector("[role=button]") ?? screen.getByRole("button"), {
+      dataTransfer: { files: [file(name as string, 50, type as string)] },
+    });
+    expect(onChange).toHaveBeenCalledWith(ok ? [expect.objectContaining({ name })] : []);
+  });
+
   it("rejects wrong extensions, empty and oversized files with an announced message", () => {
     const { onChange } = setup();
     fireEvent.drop(screen.getByRole("button"), {

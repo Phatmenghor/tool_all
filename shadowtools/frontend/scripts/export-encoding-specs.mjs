@@ -16,18 +16,90 @@ const client = new Set(JSON.parse(read("../src/tools/client-manifest.json")));
 const { ENCODING_TOOLS } = enc;
 
 const GROUPS = {
-  "base-encoding-and-decoding": ["cat_enc_base", "Base Encoding & Decoding", "អ៊ិនកូដ និងឌីកូដ Base", "Base16 to Base91 encoders, decoders, detector, converter and validators.", "អ៊ិនកូដ ឌីកូដ Base16 ដល់ Base91 ព្រមទាំងឧបករណ៍រកឃើញ បម្លែង និងផ្ទៀងផ្ទាត់។"],
-  "url-and-uri-encoding": ["cat_enc_url", "URL & URI Encoding", "ការអ៊ិនកូដ URL និង URI", "Percent, query string, path, form and Punycode encoding with validators.", "ការអ៊ិនកូដ percent query string path form និង Punycode ព្រមទាំងឧបករណ៍ផ្ទៀងផ្ទាត់។"],
-  "html-and-xml-encoding": ["cat_enc_html", "HTML & XML Encoding", "ការអ៊ិនកូដ HTML និង XML", "HTML and XML entities, escaping, attributes and SVG data URIs.", "Entity escape attribute របស់ HTML និង XML និង SVG data URI។"],
-  "unicode-and-character-encoding": ["cat_enc_unicode", "Unicode & Character Encoding", "Unicode និងការអ៊ិនកូដតួអក្សរ", "Unicode inspection, UTF codecs, legacy charsets, BOM and mojibake tools.", "ពិនិត្យ Unicode UTF codec សំណុំតួអក្សរចាស់ BOM និង mojibake។"],
-  "binary-hexadecimal-and-number-conversion": ["cat_enc_numbers", "Binary, Hexadecimal & Number Conversion", "គោលពីរ Hexadecimal និងការបម្លែងលេខ", "Binary, hex, octal, decimal, byte arrays, hex dumps, IEEE 754 and BCD.", "គោលពីរ hex octal decimal byte array hex dump IEEE 754 និង BCD។"],
-  "programming-string-encoding": ["cat_enc_strings", "Programming String Encoding", "ការអ៊ិនកូដខ្សែអក្សរកម្មវិធី", "Language-exact string escapers and unescapers, including injection-safe shell tools.", "Escape និង unescape ខ្សែអក្សរតាមភាសាកម្មវិធី រួមទាំងឧបករណ៍ shell សុវត្ថិភាព។"],
-  "file-and-media-encoding": ["cat_enc_files", "File & Media Encoding", "ការអ៊ិនកូដឯកសារ និងមេឌៀ", "Files to Base64, hex and data URIs, plus MIME and signature detection.", "ឯកសារទៅ Base64 hex និង data URI ព្រមទាំងការរក MIME និង signature។"],
-  "compression-and-decompression": ["cat_enc_compress", "Compression & Decompression", "ការបង្ហាប់ និងពន្លាត", "gzip, zlib, deflate, LZ4, Snappy and more with decompression-bomb guards.", "gzip zlib deflate LZ4 Snappy និងផ្សេងទៀត ជាមួយការការពារ decompression bomb។"],
-  "api-network-and-protocol-encoding": ["cat_enc_protocol", "API, Network & Protocol Encoding", "ការអ៊ិនកូដ API បណ្តាញ និង Protocol", "HTTP, MIME, MessagePack, CBOR, BSON, Protobuf, ASN.1, PEM and certificates.", "HTTP MIME MessagePack CBOR BSON Protobuf ASN.1 PEM និងវិញ្ញាបនបត្រ។"],
-  "text-and-alternative-encoding": ["cat_enc_text", "Text & Alternative Encoding", "ការអ៊ិនកូដអត្ថបទ និងជម្រើស", "Morse, ROT13, Caesar, Braille, NATO, Bacon, Tap code, uuencode and more.", "Morse ROT13 Caesar Braille NATO Bacon Tap code uuencode និងផ្សេងទៀត។"],
-  "detection-validation-and-analysis": ["cat_enc_analysis", "Detection, Validation & Analysis", "ការរក ផ្ទៀងផ្ទាត់ និងវិភាគ", "Auto detection, layered decoding, validators, entropy and troubleshooting.", "ការរកស្វ័យប្រវត្តិ ការឌីកូដច្រើនស្រទាប់ validator entropy និងការដោះស្រាយបញ្ហា។"],
-  "learning-and-references": ["cat_enc_refs", "Learning & References", "ការរៀន និងឯកសារយោង", "Searchable EN and KH references for encodings, Unicode, bases and security.", "ឯកសារយោងអង់គ្លេស និងខ្មែរអំពីការអ៊ិនកូដ Unicode គោលលេខ និងសុវត្ថិភាព។"],
+  "base-encoding-and-decoding": [
+    "cat_enc_base",
+    "Base Encoding & Decoding",
+    "អ៊ិនកូដ និងឌីកូដ Base",
+    "Base16 to Base91 encoders, decoders, detector, converter and validators.",
+    "អ៊ិនកូដ ឌីកូដ Base16 ដល់ Base91 ព្រមទាំងឧបករណ៍រកឃើញ បម្លែង និងផ្ទៀងផ្ទាត់។",
+  ],
+  "url-and-uri-encoding": [
+    "cat_enc_url",
+    "URL & URI Encoding",
+    "ការអ៊ិនកូដ URL និង URI",
+    "Percent, query string, path, form and Punycode encoding with validators.",
+    "ការអ៊ិនកូដ percent query string path form និង Punycode ព្រមទាំងឧបករណ៍ផ្ទៀងផ្ទាត់។",
+  ],
+  "html-and-xml-encoding": [
+    "cat_enc_html",
+    "HTML & XML Encoding",
+    "ការអ៊ិនកូដ HTML និង XML",
+    "HTML and XML entities, escaping, attributes and SVG data URIs.",
+    "Entity escape attribute របស់ HTML និង XML និង SVG data URI។",
+  ],
+  "unicode-and-character-encoding": [
+    "cat_enc_unicode",
+    "Unicode & Character Encoding",
+    "Unicode និងការអ៊ិនកូដតួអក្សរ",
+    "Unicode inspection, UTF codecs, legacy charsets, BOM and mojibake tools.",
+    "ពិនិត្យ Unicode UTF codec សំណុំតួអក្សរចាស់ BOM និង mojibake។",
+  ],
+  "binary-hexadecimal-and-number-conversion": [
+    "cat_enc_numbers",
+    "Binary, Hexadecimal & Number Conversion",
+    "គោលពីរ Hexadecimal និងការបម្លែងលេខ",
+    "Binary, hex, octal, decimal, byte arrays, hex dumps, IEEE 754 and BCD.",
+    "គោលពីរ hex octal decimal byte array hex dump IEEE 754 និង BCD។",
+  ],
+  "programming-string-encoding": [
+    "cat_enc_strings",
+    "Programming String Encoding",
+    "ការអ៊ិនកូដខ្សែអក្សរកម្មវិធី",
+    "Language-exact string escapers and unescapers, including injection-safe shell tools.",
+    "Escape និង unescape ខ្សែអក្សរតាមភាសាកម្មវិធី រួមទាំងឧបករណ៍ shell សុវត្ថិភាព។",
+  ],
+  "file-and-media-encoding": [
+    "cat_enc_files",
+    "File & Media Encoding",
+    "ការអ៊ិនកូដឯកសារ និងមេឌៀ",
+    "Files to Base64, hex and data URIs, plus MIME and signature detection.",
+    "ឯកសារទៅ Base64 hex និង data URI ព្រមទាំងការរក MIME និង signature។",
+  ],
+  "compression-and-decompression": [
+    "cat_enc_compress",
+    "Compression & Decompression",
+    "ការបង្ហាប់ និងពន្លាត",
+    "gzip, zlib, deflate, LZ4, Snappy and more with decompression-bomb guards.",
+    "gzip zlib deflate LZ4 Snappy និងផ្សេងទៀត ជាមួយការការពារ decompression bomb។",
+  ],
+  "api-network-and-protocol-encoding": [
+    "cat_enc_protocol",
+    "API, Network & Protocol Encoding",
+    "ការអ៊ិនកូដ API បណ្តាញ និង Protocol",
+    "HTTP, MIME, MessagePack, CBOR, BSON, Protobuf, ASN.1, PEM and certificates.",
+    "HTTP MIME MessagePack CBOR BSON Protobuf ASN.1 PEM និងវិញ្ញាបនបត្រ។",
+  ],
+  "text-and-alternative-encoding": [
+    "cat_enc_text",
+    "Text & Alternative Encoding",
+    "ការអ៊ិនកូដអត្ថបទ និងជម្រើស",
+    "Morse, ROT13, Caesar, Braille, NATO, Bacon, Tap code, uuencode and more.",
+    "Morse ROT13 Caesar Braille NATO Bacon Tap code uuencode និងផ្សេងទៀត។",
+  ],
+  "detection-validation-and-analysis": [
+    "cat_enc_analysis",
+    "Detection, Validation & Analysis",
+    "ការរក ផ្ទៀងផ្ទាត់ និងវិភាគ",
+    "Auto detection, layered decoding, validators, entropy and troubleshooting.",
+    "ការរកស្វ័យប្រវត្តិ ការឌីកូដច្រើនស្រទាប់ validator entropy និងការដោះស្រាយបញ្ហា។",
+  ],
+  "learning-and-references": [
+    "cat_enc_refs",
+    "Learning & References",
+    "ការរៀន និងឯកសារយោង",
+    "Searchable EN and KH references for encodings, Unicode, bases and security.",
+    "ឯកសារយោងអង់គ្លេស និងខ្មែរអំពីការអ៊ិនកូដ Unicode គោលលេខ និងសុវត្ថិភាព។",
+  ],
 };
 
 const plainQuote = (v) => "'" + String(v).replaceAll("'", "''") + "'";
@@ -58,7 +130,9 @@ function definitionJson(slug, tool, isFile) {
       labelKh: l[1],
       description: d.en,
       descriptionKh: d.kh,
-      ...(opt.options ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) } : {}),
+      ...(opt.options
+        ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) }
+        : {}),
     };
   });
   const examples = tool.files
@@ -103,7 +177,10 @@ for (const [i, [gs, enName]] of groups.entries()) {
   sql.push(`INSERT INTO tool_categories (id, version, created_at, code, name, slug, icon, description, sort_order, status, planned_tools, level, featured, seo_title, seo_description, intro_content, parent_id)
 SELECT ${uid(slug)}, 0, CURRENT_TIMESTAMP, ${quote(code)}, ${quote(enName)}, ${s}, 'Binary', ${quote(enDesc)}, ${i + 1}, 'ACTIVE', ${count}, 2, FALSE, ${quote(enName)}, ${quote(enDesc)}, ${quote(enDesc)}, p.id
 FROM tool_categories p WHERE p.slug = 'encoding' AND NOT EXISTS (SELECT 1 FROM tool_categories c WHERE c.slug = ${s});`);
-  for (const [locale, name, desc] of [["en", enName, enDesc], ["kh", khName, khDesc]]) {
+  for (const [locale, name, desc] of [
+    ["en", enName, enDesc],
+    ["kh", khName, khDesc],
+  ]) {
     sql.push(`INSERT INTO category_translations (id, version, created_at, category_id, locale, name, description, seo_title, seo_description, intro_content, needs_review)
 SELECT ${uid(`${slug}:${locale}`)}, 0, CURRENT_TIMESTAMP, c.id, ${quote(locale)}, ${quote(name)}, ${quote(desc)}, ${quote(name)}, ${quote(desc)}, ${quote(desc)}, FALSE
 FROM tool_categories c WHERE c.slug = ${s} AND NOT EXISTS (SELECT 1 FROM category_translations t WHERE t.category_id = c.id AND t.locale = ${quote(locale)});`);
@@ -111,7 +188,10 @@ FROM tool_categories c WHERE c.slug = ${s} AND NOT EXISTS (SELECT 1 FROM categor
 }
 
 const upsertTranslations = (slug, name, nameKh, enDesc, khDesc) => {
-  for (const [locale, n, d] of [["en", name, enDesc], ["kh", nameKh, khDesc]]) {
+  for (const [locale, n, d] of [
+    ["en", name, enDesc],
+    ["kh", nameKh, khDesc],
+  ]) {
     sql.push(`UPDATE tool_translations SET name = ${quote(n)}, short_description = ${quote(d)}, needs_review = FALSE
 WHERE locale = ${quote(locale)} AND tool_id = (SELECT id FROM tool_definitions WHERE slug = ${quote(slug)});`);
   }
@@ -153,7 +233,10 @@ SELECT ${uid(slug)}, 0, CURRENT_TIMESTAMP, ${quote(code)}, ${quote(item.name)}, 
 FROM tool_categories d, tool_categories s, tool_categories g
 WHERE d.slug = 'developer-tools' AND s.slug = 'encoding' AND s.parent_id = d.id AND g.slug = ${quote(group)} AND g.parent_id = s.id
 AND NOT EXISTS (SELECT 1 FROM tool_definitions t WHERE t.slug = ${quote(slug)});`);
-  for (const [locale, name, desc] of [["en", item.name, enDesc], ["kh", tool.nameKh, khDesc]]) {
+  for (const [locale, name, desc] of [
+    ["en", item.name, enDesc],
+    ["kh", tool.nameKh, khDesc],
+  ]) {
     sql.push(`INSERT INTO tool_translations (id, version, created_at, tool_id, locale, name, short_description, seo_title, seo_description, needs_review)
 SELECT ${uid(`${slug}:${locale}`)}, 0, CURRENT_TIMESTAMP, t.id, ${quote(locale)}, ${quote(name)}, ${quote(desc)}, ${quote(name)}, ${quote(desc)}, FALSE
 FROM tool_definitions t WHERE t.slug = ${quote(slug)}
@@ -163,7 +246,16 @@ AND NOT EXISTS (SELECT 1 FROM tool_translations x WHERE x.tool_id = t.id AND x.l
 }
 
 // Legacy encoding tools from V56 keep their rows and URLs; they are placed in the Base group so none is ungrouped.
-["base64-encoder", "base64-decoder", "base64-to-json", "json-to-base64", "url-encoder", "url-decoder", "json-to-url-parameters", "url-parameters-to-json"].forEach((slug, i) => {
+[
+  "base64-encoder",
+  "base64-decoder",
+  "base64-to-json",
+  "json-to-base64",
+  "url-encoder",
+  "url-decoder",
+  "json-to-url-parameters",
+  "url-parameters-to-json",
+].forEach((slug, i) => {
   sql.push(`UPDATE tool_definitions SET group_id = (SELECT id FROM tool_categories WHERE slug = ${quote(dbGroup("base-encoding-and-decoding"))}), sort_order = ${301 + i}
 WHERE slug = ${quote(slug)} AND group_id IS NULL;`);
 });

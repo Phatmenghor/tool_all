@@ -18,6 +18,24 @@ import org.junit.jupiter.api.Test;
 class CryptoSeedApiTest {
 
     @Test
+    void postQuantumValidatorExamplesCarryTheKeyAndSignature() throws Exception {
+        ObjectMapper json = new ObjectMapper();
+        var datasource = new DriverManagerDataSource(
+                "jdbc:h2:mem:pqExamples;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1", "sa", "");
+        Flyway.configure().dataSource(datasource).load().migrate();
+        JdbcTemplate jdbc = new JdbcTemplate(datasource);
+        for (String slug : new String[] {"ml-dsa-signature-validator", "slh-dsa-signature-validator"}) {
+            String definition = jdbc.queryForObject("select definition_json from tool_definitions where slug = ?", String.class, slug);
+            JsonNode examples = json.readTree(definition).path("workspace").path("examples");
+            assertThat(examples.size()).as(slug + " examples").isEqualTo(2);
+            for (JsonNode example : examples) {
+                assertThat(example.path("options").path("publicKey").asText()).as(slug + " public key").isNotBlank();
+                assertThat(example.path("options").path("signature").asText()).as(slug + " signature").isNotBlank();
+            }
+        }
+    }
+
+    @Test
     void cryptoSeedMatchesManifest() throws Exception {
         ObjectMapper json = new ObjectMapper();
         var datasource = new DriverManagerDataSource(

@@ -1,5 +1,6 @@
 /* Group metadata for all 13 Color Tools groups (EN + KH) and manifest slug-to-group lookup. */
-import manifest from "../../../../../../docs/color-tools-manifest.json";
+/* Slug, name and group of every tool. Mirrors docs/color-tools-manifest.json; the test in __tests__/tools.test.ts fails if they drift. */
+import toolsIndex from "./tools-index.json";
 
 export interface ColorGroupMeta {
   slug: string;
@@ -155,7 +156,7 @@ export interface ManifestToolItem {
   groupSlug: string;
 }
 
-export const ALL_COLOR_ITEMS: readonly ManifestToolItem[] = [...(manifest.tools as ManifestToolItem[]), ...LEGACY_MOVED];
+export const ALL_COLOR_ITEMS: readonly ManifestToolItem[] = [...(toolsIndex as ManifestToolItem[]), ...LEGACY_MOVED];
 
 export const GROUP_OF: Record<string, string> = Object.fromEntries(ALL_COLOR_ITEMS.map((t) => [t.slug, t.groupSlug]));
 export const NAME_OF: Record<string, string> = Object.fromEntries(ALL_COLOR_ITEMS.map((t) => [t.slug, t.name]));

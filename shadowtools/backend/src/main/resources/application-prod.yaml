@@ -84,6 +84,11 @@ logging:
     org.hibernate: WARN
 
 app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+  login-lockout:
+    max-failures: ${LOGIN_MAX_FAILURES:5}
+    window-minutes: ${LOGIN_LOCK_MINUTES:15}
   name: ShadowTools SaaS Platform
   version: 1.0.0
   description: ShadowTools - movie streaming platform API

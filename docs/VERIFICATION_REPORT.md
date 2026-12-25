@@ -1,5 +1,33 @@
 # Verification report
 
+## Current status (2026-12-25)
+
+Branch `development`, local only (nothing pushed or committed by Claude). Only commands run in this session are reported.
+
+| Area | Result |
+|---|---|
+| Active tools | 3,504 in the live database (migrations V1-V71 applied). Developer subcategories (tools placed directly in each): Data Generators 588, API 572, Color 389, Encryption & Hashing 283, UUID & ID 280, Encoding 273, SQL 255, JWT 244, YAML 144, Nginx 115, XML 104, JSON 103 |
+| Frontend | `tsc --noEmit` clean; `eslint src --max-warnings 0` clean; `prettier --check .` clean; `i18n:check` 4,508 keys; `vitest run`: 252 files, 5,620 tests, 0 failures |
+| Backend | `mvn -o test`: 451 tests, 0 failures |
+| Real Chrome, 4 variants each (desktop EN light, desktop KH dark, phone EN dark, phone KH light) | JWT 1,012/1,012; UUID 1,124/1,124; API 2,226 + rerun of 21 failing tools 84/84; Encoding rerun 80/80; Crypto 1,104 + reruns (PGP file and both PQ validators 12/12); Color 1,548 + rerun 8/8; Data Generators 2,344/2,384 then rerun of the 40 failures 52/52 |
+| SQL on real engines | PostgreSQL 16 109/110, MySQL 8 102/103, MariaDB 11 94/103 (8 samples use MySQL-8-only syntax), SQLite 7/7; SQL Server parse-only; Oracle not run. See `docs/SQL_DATABASE_VERIFICATION.md` |
+| Generated code | JS/TS/JSON/YAML always syntax-checked; other languages where the toolchain was available. See `docs/GENERATED_CODE_VERIFICATION.md` |
+
+Fixed in this stretch (each with a regression test): file dropzone rejecting every file when accept was `*/*` or MIME-only; Encoding file/detector tools opening without an input pane; Color tools whose CSS-colour field was hex-only; phone layout where stacked editors covered Run; ML-DSA/SLH-DSA validator and PGP file examples missing keys; 13 Data Generators examples picking formats the tool does not allow; Brotli and Zstd decompression (now bundled, lazy-loaded).
+
+Honest limits:
+- Zstd compression needs a native browser stream and shows a clear error; Zstd decompression and Brotli both ways work.
+- Brotli decode temporarily swaps `globalThis.Uint8Array` for its size guard; it is restored in `finally` and was tested with a 40 MiB bomb, but only in Node, not hand-checked in Chrome beyond the matrix run.
+- Data Generators: WebP writer is hand-written (limited colours); mp4/webm need WebCodecs and were not exercised in Node; PDF text is Latin-only; Khmer name data is composed from a glossary and needs a native speaker's review; avatars are procedural.
+- The browser matrix checks that each tool runs its sample and produces a result in all four variants; it does not judge every output's content. Content correctness is covered by the unit tests, captured expected outputs and the SQL/generated-code checks above.
+- Oracle and SQL Server SQL were not executed. PHP and PowerShell generated code is parse-checked only.
+- Open security items from the earlier review are unchanged: `/actuator/prometheus` public, no login lockout, regex tester can freeze on a bad pattern, CORS `*`.
+- Dev passwords are in tracked YAML/.env by the owner's decision; the repository is public, so rotate them before any real deployment.
+
+---
+
+## Earlier report (2026-12-23, first 292 tools)
+
 Date: 2026-12-23, macOS (16 GB), Docker Desktop. Branch `development`, local only (nothing pushed).
 Only results of commands run in this session are given. Anything not run or only partly run is marked.
 

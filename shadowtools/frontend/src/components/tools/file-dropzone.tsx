@@ -10,6 +10,12 @@ import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-are
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
+/** True when the file's extension is listed (".png") or its MIME type matches an entry ("image/png" or "image/*"). */
+function matchesAccept(file: File, ext: string, accept: string[]): boolean {
+  const type = file.type.toLowerCase();
+  return accept.some((a) => (a.startsWith(".") ? a === ext : a.endsWith("/*") ? type.startsWith(a.slice(0, -1)) : a === type));
+}
+
 /** Formats a byte count as B / KB / MB. */
 export const formatBytes = (n: number) =>
   n < 1024 ? `${n} B` : n < 1024 * 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
@@ -31,9 +37,9 @@ interface Props {
 
 /** Click, keyboard (Enter/Space) and drag-and-drop file picker with ordering for multi-file tools. Validation messages are announced via aria-live. */
 export function FileDropzone({ label, accept, max, files, onChange, disabled, maxFileMb, testPicker }: Props) {
-  // File & Archive Tools accept "*": any file type (the server still checks the real content)
+  // "*" and "*/*" both mean any file type; the tool itself validates the real content
   const normalizedAccept = accept.map((a) => a.trim().toLowerCase()).filter(Boolean);
-  const anyType = normalizedAccept.includes("*");
+  const anyType = normalizedAccept.some((a) => a === "*" || a === "*/*");
   const useTestPicker = Boolean(testPicker);
   const { t } = useOptionalI18n();
   const inputId = useId();
@@ -50,7 +56,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
     for (const f of incoming) {
       const dot = f.name.lastIndexOf(".");
       const ext = dot > 0 ? f.name.slice(dot).toLowerCase() : "";
-      if (!anyType && (!ext || !normalizedAccept.includes(ext)))
+      if (!anyType && !matchesAccept(f, ext, normalizedAccept))
         problems.push(t("workspace.notSupported", { name: f.name, accept: normalizedAccept.join(", ") }));
       else if (f.size === 0) problems.push(t("workspace.emptyFile", { name: f.name }));
       else if (f.size > maxFileMb * 1024 * 1024) problems.push(t("workspace.tooLarge", { name: f.name, mb: maxFileMb }));

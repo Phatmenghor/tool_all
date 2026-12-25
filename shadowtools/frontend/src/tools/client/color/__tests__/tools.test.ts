@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { COLOR_TOOLS } from "../index";
 import { FileOut, TextOut } from "../../shared/report";
+import toolsIndex from "../tools-index.json";
 
 const manifest = JSON.parse(readFileSync(resolve(__dirname, "../../../../../../../docs/color-tools-manifest.json"), "utf8")) as {
   tools: { slug: string; name: string; groupSlug: string }[];
@@ -13,6 +14,10 @@ const manifest = JSON.parse(readFileSync(resolve(__dirname, "../../../../../../.
 const LEGACY_MOVED = ["tints-and-shades-generator", "color-contrast-matrix-checker", "color-picker-inspector"] as const;
 
 describe("Color Tools registry and examples", () => {
+  it("keeps tools-index.json identical to the docs manifest (slug, name, group)", () => {
+    expect(toolsIndex).toEqual(manifest.tools.map(({ slug, name, groupSlug }) => ({ slug, name, groupSlug })));
+  });
+
   it("registers every manifest slug and all 3 legacy moved slugs (389 total)", () => {
     const missing = manifest.tools.filter((t) => !(t.slug in COLOR_TOOLS)).map((t) => t.slug);
     expect(missing).toEqual([]);

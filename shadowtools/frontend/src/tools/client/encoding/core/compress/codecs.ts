@@ -2,6 +2,7 @@
 import { fail, type Pair } from "../errors";
 import { bzip2Decompress } from "./bzip2";
 import { deflateBytes, inflateBytes, nativeSupported, nativeTransform, parseGzip, parseZlib } from "./gzip-stream";
+import { brotliCompressBundled, brotliDecompressBundled, zstdDecompressBundled } from "./bundled";
 import { Guard, Sink } from "./guard";
 import { lz4CompressFrame, lz4DecodeBlock, lz4CompressBlock, lz4DecompressFrame, type Lz4Options } from "./lz4";
 import { lzmaDecodeRaw, lzmaDecompressAlone, lzmaParseProps } from "./lzma";
@@ -50,9 +51,15 @@ const NO_ENCODER: Pair = [
   "ការបង្ហាប់ {algo} មិនមានទេ៖ ឧបករណ៍នេះអាចឌីកូដបានតែប៉ុណ្ណោះ (មិនមានអ៊ិនកូដឌ័រមកជាមួយទេ)។",
 ];
 
-/** Which directions work in the current runtime: "yes", "no", or "browser" when it needs native stream support that is missing. */
+const NO_ZSTD_ENCODER: Pair = [
+  'Zstandard compression is not supported in this browser: this tool bundles only a Zstandard decoder and the browser has no CompressionStream("zstd").',
+  'ការបង្ហាប់ Zstandard មិនត្រូវបានគាំទ្រក្នុងកម្មវិធីរុករកនេះទេ៖ ឧបករណ៍នេះមានតែ decoder Zstandard ហើយកម្មវិធីរុករកគ្មាន CompressionStream("zstd")។',
+];
+
+/** Which directions work in the current runtime. Brotli and Zstandard decoding are bundled; Zstandard encoding needs the browser's native stream. */
 export function support(id: AlgoId): { compress: boolean; decompress: boolean } {
-  if (id === "brotli" || id === "zstd") return { compress: nativeSupported(id, "compress"), decompress: nativeSupported(id, "decompress") };
+  if (id === "brotli") return { compress: true, decompress: true };
+  if (id === "zstd") return { compress: nativeSupported("zstd", "compress"), decompress: true };
   const decodeOnly = id === "bzip2" || id === "lzma" || id === "lzma-raw";
   return { compress: !decodeOnly, decompress: true };
 }
@@ -67,8 +74,13 @@ export async function compressWith(id: AlgoId, data: Uint8Array, o: CodecOptions
     case "deflate-raw":
       return deflateBytes(data, "raw", level);
     case "brotli":
+      // An explicit level needs the bundled encoder (native streams cannot set it, and output must match in every browser).
+      if (o.level === undefined && nativeSupported("brotli", "compress"))
+        return nativeTransform("brotli", "compress", data, new Guard(data.length));
+      return brotliCompressBundled(data, level);
     case "zstd":
-      return nativeTransform(id, "compress", data, new Guard(data.length));
+      if (!nativeSupported("zstd", "compress")) return fail("UNSUPPORTED", NO_ZSTD_ENCODER);
+      return nativeTransform("zstd", "compress", data, new Guard(data.length));
     case "lz4":
       return lz4CompressFrame(data, o.lz4);
     case "lz4-block":
@@ -106,8 +118,19 @@ export async function decompressWith(
     case "deflate-raw":
       return { data: inflateBytes(data, "raw", guard), info: {} };
     case "brotli":
+      return {
+        data: nativeSupported("brotli", "decompress")
+          ? await nativeTransform("brotli", "decompress", data, guard)
+          : await brotliDecompressBundled(data, guard),
+        info: {},
+      };
     case "zstd":
-      return { data: await nativeTransform(id, "decompress", data, guard), info: {} };
+      return {
+        data: nativeSupported("zstd", "decompress")
+          ? await nativeTransform("zstd", "decompress", data, guard)
+          : await zstdDecompressBundled(data, guard),
+        info: {},
+      };
     case "lz4": {
       const r = lz4DecompressFrame(data, guard);
       return {

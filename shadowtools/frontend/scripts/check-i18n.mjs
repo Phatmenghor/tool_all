@@ -50,8 +50,14 @@ for (const [k, v] of Object.entries(khFlat)) {
 }
 for (const k of enKeys) {
   if (!khKeys.has(k)) continue;
-  const enVars = [...String(enFlat[k]).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort().join(",");
-  const khVars = [...String(khFlat[k]).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]).sort().join(",");
+  const enVars = [...String(enFlat[k]).matchAll(/\{\{(\w+)\}\}/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(",");
+  const khVars = [...String(khFlat[k]).matchAll(/\{\{(\w+)\}\}/g)]
+    .map((m) => m[1])
+    .sort()
+    .join(",");
   if (enVars !== khVars) {
     console.error(`Placeholder mismatch for ${k}: en=[${enVars}] kh=[${khVars}]`);
     errors++;

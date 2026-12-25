@@ -16,5 +16,9 @@ for (const [slug, tool] of Object.entries(enc.ENCODING_TOOLS)) {
     count += 1;
   }
 }
-writeFileSync(new URL("../src/tools/docs/encoding/expected-outputs.json", import.meta.url), JSON.stringify(captured, null, 2) + "\n", "utf8");
+writeFileSync(
+  new URL("../src/tools/docs/encoding/expected-outputs.json", import.meta.url),
+  JSON.stringify(captured, null, 2) + "\n",
+  "utf8",
+);
 console.log(`Captured ${count} Encoding example outputs across ${Object.keys(captured).length} tools.`);

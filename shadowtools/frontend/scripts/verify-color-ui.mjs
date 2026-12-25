@@ -1,5 +1,4 @@
-/* Runs the Color Tools workspace smoke matrix in system Chrome via one-click Sample with no per-tool special cases.
- * Designed for the coordinator to run against a running Next.js server; do not run inside memory-constrained sandboxes. */
+/* Runs the Color Tools workspace smoke matrix in system Chrome via one-click Sample with no per-tool special cases. */
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -27,13 +26,10 @@ if (values.help) {
 const base = new URL(values.url || "http://localhost:3300");
 assert.ok(["http:", "https:"].includes(base.protocol) && !base.username && !base.password, "Use an HTTP(S) site URL without credentials");
 const manifest = JSON.parse(readFileSync(new URL("../../../docs/color-tools-manifest.json", import.meta.url), "utf8"));
-const allSlugs = [
-  ...manifest.tools.map((t) => t.slug),
-  ...(manifest.legacyMoved ?? []).map((t) => t.slug),
-];
-const allSet = new Set(allSlugs);
-const slugs = [...new Set(values.tool || allSlugs)];
-for (const slug of slugs) assert.ok(allSet.has(slug), `Unknown Color tool: ${slug}`);
+const legacy = manifest.legacyMoved.map((item) => (typeof item === "string" ? item : item.slug));
+const slugs = [...new Set(values.tool || [...manifest.tools.map(({ slug }) => slug), ...legacy])];
+for (const slug of slugs)
+  assert.ok(manifest.tools.some((item) => item.slug === slug) || legacy.includes(slug), `Unknown Color tool: ${slug}`);
 
 const variants = {
   "desktop-en-light": { locale: "en", theme: "light", viewport: { width: 1440, height: 900 } },
@@ -48,17 +44,12 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.COLOR_PLAYWRIGHT_CORE || "playwright-core");
 const executablePath =
   process.env.COLOR_CHROME ||
-  (process.platform === "darwin"
-    ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    : process.platform === "win32"
-      ? "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
-      : "/usr/bin/google-chrome");
+  (process.platform === "darwin" ? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" : "/usr/bin/google-chrome");
 assert.ok(existsSync(executablePath), `System Chrome is unavailable: ${executablePath}`);
 
 const counts = { passed: 0, failed: 0 };
 const backupsDir = fileURLToPath(new URL("../../../backups", import.meta.url));
 mkdirSync(backupsDir, { recursive: true });
-
 for (const variant of variantIds) {
   const settings = variants[variant];
   const profile = mkdtempSync(join(backupsDir, "color-chrome-"));
@@ -79,40 +70,70 @@ for (const variant of variantIds) {
         localStorage.setItem("shadowtools-theme", theme);
       }
     }, settings);
-
     for (const slug of slugs) {
       const page = await context.newPage();
       page.setDefaultTimeout(15_000);
       const errors = [];
       page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
-      page.on("console", (msg) => {
-        if (msg.type() === "error") errors.push(`console.error: ${msg.text()}`);
+      page.on("console", (message) => {
+        if (message.type() === "error") errors.push(`console: ${message.text()}`);
       });
+      let step = "open tool";
       try {
-        await page.goto(new URL(`/${slug}`, base).href, { waitUntil: "networkidle" });
-        const sampleBtn = page.getByRole("button", { name: /sample|គំរូ/i }).first();
-        if (await sampleBtn.isVisible().catch(() => false)) {
-          await sampleBtn.click();
+        const response = await page.goto(new URL(`/${slug}`, base).href, { waitUntil: "domcontentloaded", timeout: 30_000 });
+        assert.ok(response?.ok(), `HTTP ${response?.status() ?? "response missing"}`);
+        const shell = page.getByTestId("tool-workspace-shell");
+        await shell.waitFor({ state: "visible" });
+        await page.waitForFunction(
+          ({ locale, theme }) =>
+            document.documentElement.lang === (locale === "kh" ? "km" : "en") &&
+            document.documentElement.classList.contains("dark") === (theme === "dark"),
+          settings,
+          { timeout: 12_000 },
+        );
+        step = "click Sample";
+        const sampleButton = shell
+          .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
+          .first();
+        // Tools that open with default input have no empty-state sample button: they run on that input.
+        const hasSample = await sampleButton.waitFor({ state: "visible", timeout: 4_000 }).then(
+          () => true,
+          () => false,
+        );
+        if (hasSample) await sampleButton.click();
+        step = "run tool";
+        const action = shell.getByTestId("workspace-run");
+        // Live tools have no Run button: they run as the sample is typed.
+        if ((await action.count()) > 0) {
+          await action.waitFor({ state: "visible" });
+          await action.click();
         }
-        const runBtn = page.getByRole("button", { name: /run|convert|generate|check|analyze|calculate|ដំណើរការ/i }).first();
-        if (await runBtn.isVisible().catch(() => false)) {
-          await runBtn.click();
-        }
-        await page.waitForSelector('[data-testid="color-report"], [data-testid="result-output"], pre', { timeout: 10_000 });
-        assert.equal(errors.length, 0, errors.join("; "));
+        step = "wait for result";
+        const pane = shell.getByTestId("result-pane");
+        const mobileOutput = shell.getByTestId("mobile-tab-output");
+        if (await mobileOutput.isVisible()) await mobileOutput.click();
+        const result = pane.locator(
+          '[data-testid="result-download"], [data-testid="result-download-menu"], [data-testid="result-copy"], [data-testid^="client-result-download"]',
+        );
+        await result.or(pane.getByTestId("result-error")).first().waitFor({ state: "visible" });
+        await shell.getByTestId("status-running").waitFor({ state: "hidden" });
+        assert.equal(await pane.getByTestId("result-error").count(), 0, "Tool returned an error");
+        assert.ok(await result.first().isVisible(), "Result actions are absent");
+        assert.deepEqual(errors, [], "Browser reported errors");
         counts.passed++;
-      } catch (err) {
+        console.log(`PASS ${variant} ${slug}`);
+      } catch (error) {
         counts.failed++;
-        console.error(`[FAIL] ${variant} ${slug}: ${err.message}`);
+        const message = String(error.message).split("\n")[0];
+        console.error(`FAIL ${variant} ${slug} [${step}]: ${message}${errors.length ? ` (${errors.join("; ")})` : ""}`);
       } finally {
         await page.close();
       }
     }
   } finally {
-    if (context) await context.close();
+    await context?.close();
     rmSync(profile, { recursive: true, force: true });
   }
 }
-
-console.log(`Color UI verification complete: passed=${counts.passed} failed=${counts.failed}`);
-process.exit(counts.failed > 0 ? 1 : 0);
+console.log(`Browser checks: ${counts.passed} passed, ${counts.failed} failed`);
+process.exitCode = Number(counts.failed > 0);

@@ -47,6 +47,10 @@ public class SecurityConfig {
     @Value("${app.otp.expose-test-endpoints}")
     private boolean exposeOtpTestEndpoints;
 
+    /** Browser origins allowed to call the API with credentials (comma separated, set per environment). */
+    @Value("${app.cors.allowed-origins:http://localhost:3000,http://127.0.0.1:3000}")
+    private List<String> corsAllowedOrigins;
+
     /** Applies stateless JWT authentication and endpoint authorization. */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -93,11 +97,10 @@ public class SecurityConfig {
                                     .requestMatchers(
                                             "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
                                     .permitAll()
-                                    .requestMatchers(
-                                            "/actuator/health/**",
-                                            "/actuator/info",
-                                            "/actuator/prometheus")
+                                    .requestMatchers("/actuator/health/**", "/actuator/info")
                                     .permitAll()
+                                    .requestMatchers("/actuator/prometheus")
+                                    .hasAuthority(Access.ADMIN_AUTHORITY)
                                     .requestMatchers("/api/v1/admin/**")
                                     .hasAuthority(
                                             Access.ADMIN_AUTHORITY)
@@ -109,11 +112,11 @@ public class SecurityConfig {
         return http.build();
     }
 
-    /** Builds the CORS rules for all origins. */
+    /** Builds the CORS rules for the configured browser origins only. */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOriginPatterns(List.of("*"));
+        config.setAllowedOrigins(corsAllowedOrigins.stream().map(String::trim).filter(o -> !o.isEmpty()).toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { CODEPOINT2NAME } from "../../shared/html";
 import { REFERENCE_TOOLS } from "../reference";
 import { blockEntries } from "../reference/data-unicode";
-import manifest from "../../../../../../../docs/encoding-tools-manifest.json";
+import { manifest } from "./manifest";
 
 type Match = { section: string; term: string; description: string; example: string; notes: string };
 type Out = {

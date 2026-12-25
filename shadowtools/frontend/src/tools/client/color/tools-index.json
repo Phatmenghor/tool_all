@@ -1,0 +1,1932 @@
+[
+ {
+  "slug": "color-picker",
+  "name": "Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "advanced-color-picker",
+  "name": "Advanced Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "hex-color-picker",
+  "name": "HEX Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "rgb-color-picker",
+  "name": "RGB Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "rgba-color-picker",
+  "name": "RGBA Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "hsl-color-picker",
+  "name": "HSL Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "hsla-color-picker",
+  "name": "HSLA Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "hsv-color-picker",
+  "name": "HSV Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "cmyk-color-picker",
+  "name": "CMYK Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "oklch-color-picker",
+  "name": "OKLCH Color Picker",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "random-color-generator",
+  "name": "Random Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "random-hex-color-generator",
+  "name": "Random HEX Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "random-rgb-color-generator",
+  "name": "Random RGB Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "random-hsl-color-generator",
+  "name": "Random HSL Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "pastel-color-generator",
+  "name": "Pastel Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "neon-color-generator",
+  "name": "Neon Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "dark-color-generator",
+  "name": "Dark Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "light-color-generator",
+  "name": "Light Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "warm-color-generator",
+  "name": "Warm Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "cool-color-generator",
+  "name": "Cool Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "neutral-color-generator",
+  "name": "Neutral Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "web-safe-color-generator",
+  "name": "Web-Safe Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "bulk-color-generator",
+  "name": "Bulk Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "seed-based-color-generator",
+  "name": "Seed-Based Color Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "color-name-generator",
+  "name": "Color Name Generator",
+  "groupSlug": "color-pickers-and-generators"
+ },
+ {
+  "slug": "universal-color-converter",
+  "name": "Universal Color Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-rgb",
+  "name": "HEX to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-hex",
+  "name": "RGB to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-rgba",
+  "name": "HEX to RGBA",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgba-to-hex",
+  "name": "RGBA to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-hsl",
+  "name": "HEX to HSL",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hsl-to-hex",
+  "name": "HSL to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-hsv",
+  "name": "HEX to HSV",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hsv-to-hex",
+  "name": "HSV to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-cmyk",
+  "name": "HEX to CMYK",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "cmyk-to-hex",
+  "name": "CMYK to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-hsl",
+  "name": "RGB to HSL",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hsl-to-rgb",
+  "name": "HSL to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-hsv",
+  "name": "RGB to HSV",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hsv-to-rgb",
+  "name": "HSV to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-cmyk",
+  "name": "RGB to CMYK",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "cmyk-to-rgb",
+  "name": "CMYK to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-lab",
+  "name": "RGB to LAB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "lab-to-rgb",
+  "name": "LAB to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-lch",
+  "name": "RGB to LCH",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "lch-to-rgb",
+  "name": "LCH to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-xyz",
+  "name": "RGB to XYZ",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "xyz-to-rgb",
+  "name": "XYZ to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-oklab",
+  "name": "RGB to OKLAB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "oklab-to-rgb",
+  "name": "OKLAB to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-oklch",
+  "name": "RGB to OKLCH",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "oklch-to-rgb",
+  "name": "OKLCH to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-hwb",
+  "name": "RGB to HWB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hwb-to-rgb",
+  "name": "HWB to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-yuv",
+  "name": "RGB to YUV",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "yuv-to-rgb",
+  "name": "YUV to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-ycbcr",
+  "name": "RGB to YCbCr",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "ycbcr-to-rgb",
+  "name": "YCbCr to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rgb-to-hsi",
+  "name": "RGB to HSI",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hsi-to-rgb",
+  "name": "HSI to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "srgb-to-linear-rgb",
+  "name": "sRGB to Linear RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "linear-rgb-to-srgb",
+  "name": "Linear RGB to sRGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "srgb-to-display-p3",
+  "name": "sRGB to Display P3",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "display-p3-to-srgb",
+  "name": "Display P3 to sRGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "adobe-rgb-converter",
+  "name": "Adobe RGB Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "rec2020-color-converter",
+  "name": "Rec. 2020 Color Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "prophoto-rgb-converter",
+  "name": "ProPhoto RGB Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "color-temperature-to-rgb",
+  "name": "Color Temperature to RGB",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "color-name-to-hex",
+  "name": "Color Name to HEX",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "hex-to-nearest-color-name",
+  "name": "HEX to Nearest Color Name",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "css-color-converter",
+  "name": "CSS Color Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "color-space-converter",
+  "name": "Color Space Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "bulk-color-converter",
+  "name": "Bulk Color Converter",
+  "groupSlug": "color-converters"
+ },
+ {
+  "slug": "color-palette-generator",
+  "name": "Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "random-color-palette-generator",
+  "name": "Random Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "custom-color-palette-builder",
+  "name": "Custom Color Palette Builder",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "image-color-palette-extractor",
+  "name": "Image Color Palette Extractor",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "brand-color-palette-generator",
+  "name": "Brand Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "website-color-palette-generator",
+  "name": "Website Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "dashboard-color-palette-generator",
+  "name": "Dashboard Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "material-design-color-palette-generator",
+  "name": "Material Design Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "tailwind-css-color-palette-generator",
+  "name": "Tailwind CSS Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "bootstrap-color-palette-generator",
+  "name": "Bootstrap Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "pastel-color-palette-generator",
+  "name": "Pastel Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "vintage-color-palette-generator",
+  "name": "Vintage Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "neon-color-palette-generator",
+  "name": "Neon Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "dark-color-palette-generator",
+  "name": "Dark Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "light-color-palette-generator",
+  "name": "Light Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "neutral-color-palette-generator",
+  "name": "Neutral Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "seasonal-color-palette-generator",
+  "name": "Seasonal Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "nature-color-palette-generator",
+  "name": "Nature Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "monochromatic-color-palette-generator",
+  "name": "Monochromatic Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "analogous-color-palette-generator",
+  "name": "Analogous Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "complementary-color-palette-generator",
+  "name": "Complementary Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "split-complementary-color-palette-generator",
+  "name": "Split Complementary Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "triadic-color-palette-generator",
+  "name": "Triadic Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "tetradic-color-palette-generator",
+  "name": "Tetradic Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "square-color-palette-generator",
+  "name": "Square Color Palette Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-harmony-generator",
+  "name": "Color Harmony Generator",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-editor",
+  "name": "Color Palette Editor",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-comparison",
+  "name": "Color Palette Comparison",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-sorter",
+  "name": "Color Palette Sorter",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-randomizer",
+  "name": "Color Palette Randomizer",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-merger",
+  "name": "Color Palette Merger",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-exporter",
+  "name": "Color Palette Exporter",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "color-palette-importer",
+  "name": "Color Palette Importer",
+  "groupSlug": "color-palette-tools"
+ },
+ {
+  "slug": "css-gradient-generator",
+  "name": "CSS Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "linear-gradient-generator",
+  "name": "Linear Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "radial-gradient-generator",
+  "name": "Radial Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "conic-gradient-generator",
+  "name": "Conic Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "repeating-linear-gradient-generator",
+  "name": "Repeating Linear Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "repeating-radial-gradient-generator",
+  "name": "Repeating Radial Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "repeating-conic-gradient-generator",
+  "name": "Repeating Conic Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "mesh-gradient-generator",
+  "name": "Mesh Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "multi-color-gradient-generator",
+  "name": "Multi-Color Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "random-gradient-generator",
+  "name": "Random Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "pastel-gradient-generator",
+  "name": "Pastel Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "neon-gradient-generator",
+  "name": "Neon Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "transparent-gradient-generator",
+  "name": "Transparent Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "animated-gradient-generator",
+  "name": "Animated Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "svg-gradient-generator",
+  "name": "SVG Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "tailwind-css-gradient-generator",
+  "name": "Tailwind CSS Gradient Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-editor",
+  "name": "Gradient Editor",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-reverser",
+  "name": "Gradient Reverser",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-angle-calculator",
+  "name": "Gradient Angle Calculator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-color-stop-generator",
+  "name": "Gradient Color Stop Generator",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-color-extractor",
+  "name": "Gradient Color Extractor",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-interpolation-tool",
+  "name": "Gradient Interpolation Tool",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-to-css-converter",
+  "name": "Gradient to CSS Converter",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-to-svg-converter",
+  "name": "Gradient to SVG Converter",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-to-image-converter",
+  "name": "Gradient to Image Converter",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "gradient-preview-tool",
+  "name": "Gradient Preview Tool",
+  "groupSlug": "gradient-tools"
+ },
+ {
+  "slug": "color-mixer",
+  "name": "Color Mixer",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "multi-color-mixer",
+  "name": "Multi-Color Mixer",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "rgb-color-mixer",
+  "name": "RGB Color Mixer",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "cmyk-color-mixer",
+  "name": "CMYK Color Mixer",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-blender",
+  "name": "Color Blender",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-interpolation-tool",
+  "name": "Color Interpolation Tool",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-shade-generator",
+  "name": "Color Shade Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-tint-generator",
+  "name": "Color Tint Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-tone-generator",
+  "name": "Color Tone Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-scale-generator",
+  "name": "Color Scale Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-ramp-generator",
+  "name": "Color Ramp Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-brightness-adjuster",
+  "name": "Color Brightness Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-contrast-adjuster",
+  "name": "Color Contrast Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-saturation-adjuster",
+  "name": "Color Saturation Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-hue-adjuster",
+  "name": "Color Hue Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-lightness-adjuster",
+  "name": "Color Lightness Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-opacity-adjuster",
+  "name": "Color Opacity Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-temperature-adjuster",
+  "name": "Color Temperature Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-exposure-adjuster",
+  "name": "Color Exposure Adjuster",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-inverter",
+  "name": "Color Inverter",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "complementary-color-finder",
+  "name": "Complementary Color Finder",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "opposite-color-finder",
+  "name": "Opposite Color Finder",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "grayscale-color-converter",
+  "name": "Grayscale Color Converter",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "desaturate-color-tool",
+  "name": "Desaturate Color Tool",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "lighten-color-tool",
+  "name": "Lighten Color Tool",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "darken-color-tool",
+  "name": "Darken Color Tool",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "transparent-color-generator",
+  "name": "Transparent Color Generator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "alpha-channel-calculator",
+  "name": "Alpha Channel Calculator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "alpha-compositing-calculator",
+  "name": "Alpha Compositing Calculator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-overlay-calculator",
+  "name": "Color Overlay Calculator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "color-blend-mode-simulator",
+  "name": "Color Blend Mode Simulator",
+  "groupSlug": "color-mixing-and-adjustment"
+ },
+ {
+  "slug": "wcag-color-contrast-checker",
+  "name": "WCAG Color Contrast Checker",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "wcag-aa-contrast-checker",
+  "name": "WCAG AA Contrast Checker",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "wcag-aaa-contrast-checker",
+  "name": "WCAG AAA Contrast Checker",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "text-and-background-contrast-checker",
+  "name": "Text and Background Contrast Checker",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "ui-component-contrast-checker",
+  "name": "UI Component Contrast Checker",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-contrast-ratio-calculator",
+  "name": "Color Contrast Ratio Calculator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "relative-luminance-calculator",
+  "name": "Relative Luminance Calculator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "accessible-color-generator",
+  "name": "Accessible Color Generator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "accessible-color-palette-generator",
+  "name": "Accessible Color Palette Generator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "accessible-text-color-finder",
+  "name": "Accessible Text Color Finder",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "accessible-background-color-finder",
+  "name": "Accessible Background Color Finder",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-contrast-fixer",
+  "name": "Color Contrast Fixer",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-blindness-simulator",
+  "name": "Color Blindness Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "protanopia-simulator",
+  "name": "Protanopia Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "protanomaly-simulator",
+  "name": "Protanomaly Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "deuteranopia-simulator",
+  "name": "Deuteranopia Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "deuteranomaly-simulator",
+  "name": "Deuteranomaly Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "tritanopia-simulator",
+  "name": "Tritanopia Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "tritanomaly-simulator",
+  "name": "Tritanomaly Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "achromatopsia-simulator",
+  "name": "Achromatopsia Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "achromatomaly-simulator",
+  "name": "Achromatomaly Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-vision-deficiency-simulator",
+  "name": "Color Vision Deficiency Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-blindness-friendly-palette-generator",
+  "name": "Color Blindness-Friendly Palette Generator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "grayscale-accessibility-simulator",
+  "name": "Grayscale Accessibility Simulator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "apca-contrast-calculator",
+  "name": "APCA Contrast Calculator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "color-accessibility-report-generator",
+  "name": "Color Accessibility Report Generator",
+  "groupSlug": "color-accessibility-tools"
+ },
+ {
+  "slug": "image-color-picker",
+  "name": "Image Color Picker",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-pixel-color-inspector",
+  "name": "Image Pixel Color Inspector",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-dominant-color-extractor",
+  "name": "Image Dominant Color Extractor",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-average-color-calculator",
+  "name": "Image Average Color Calculator",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-palette-generator",
+  "name": "Image Color Palette Generator",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-frequency-analyzer",
+  "name": "Image Color Frequency Analyzer",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-histogram",
+  "name": "Image Color Histogram",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-distribution-analyzer",
+  "name": "Image Color Distribution Analyzer",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-replacement",
+  "name": "Image Color Replacement",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-inverter",
+  "name": "Image Color Inverter",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-tint-tool",
+  "name": "Image Color Tint Tool",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-overlay-tool",
+  "name": "Image Color Overlay Tool",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-temperature-adjuster",
+  "name": "Image Color Temperature Adjuster",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-saturation-adjuster",
+  "name": "Image Color Saturation Adjuster",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-contrast-adjuster",
+  "name": "Image Color Contrast Adjuster",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-brightness-adjuster",
+  "name": "Image Color Brightness Adjuster",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-grayscale-converter",
+  "name": "Image Grayscale Converter",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-sepia-converter",
+  "name": "Image Sepia Converter",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-duotone-generator",
+  "name": "Image Duotone Generator",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-tritone-generator",
+  "name": "Image Tritone Generator",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-quantization-tool",
+  "name": "Image Color Quantization Tool",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-reduction-tool",
+  "name": "Image Color Reduction Tool",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-posterization-tool",
+  "name": "Image Color Posterization Tool",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-profile-inspector",
+  "name": "Image Color Profile Inspector",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-space-converter",
+  "name": "Image Color Space Converter",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-transparency-inspector",
+  "name": "Image Transparency Inspector",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-alpha-channel-viewer",
+  "name": "Image Alpha Channel Viewer",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "image-color-comparison",
+  "name": "Image Color Comparison",
+  "groupSlug": "image-color-tools"
+ },
+ {
+  "slug": "css-color-generator",
+  "name": "CSS Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-validator",
+  "name": "CSS Color Validator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-parser",
+  "name": "CSS Color Parser",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-formatter",
+  "name": "CSS Color Formatter",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-variable-generator",
+  "name": "CSS Color Variable Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-custom-properties-generator",
+  "name": "CSS Custom Properties Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-function-converter",
+  "name": "CSS Color Function Converter",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-mix-generator",
+  "name": "CSS Color Mix Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-relative-color-generator",
+  "name": "CSS Relative Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-color-filter-generator",
+  "name": "CSS Color Filter Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-filter-to-hex-approximation-tool",
+  "name": "CSS Filter to HEX Approximation Tool",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-box-shadow-color-generator",
+  "name": "CSS Box Shadow Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-text-shadow-color-generator",
+  "name": "CSS Text Shadow Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-background-color-generator",
+  "name": "CSS Background Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-border-color-generator",
+  "name": "CSS Border Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-outline-color-generator",
+  "name": "CSS Outline Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-selection-color-generator",
+  "name": "CSS Selection Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-scrollbar-color-generator",
+  "name": "CSS Scrollbar Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-accent-color-generator",
+  "name": "CSS Accent Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "css-theme-color-generator",
+  "name": "CSS Theme Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "tailwind-css-color-generator",
+  "name": "Tailwind CSS Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "tailwind-css-color-scale-generator",
+  "name": "Tailwind CSS Color Scale Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "tailwind-css-color-configuration-generator",
+  "name": "Tailwind CSS Color Configuration Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "bootstrap-color-configuration-generator",
+  "name": "Bootstrap Color Configuration Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "material-design-color-generator",
+  "name": "Material Design Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "material-ui-theme-color-generator",
+  "name": "Material UI Theme Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "ant-design-theme-color-generator",
+  "name": "Ant Design Theme Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "shadcn-theme-color-generator",
+  "name": "Shadcn Theme Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "scss-color-variable-generator",
+  "name": "SCSS Color Variable Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "less-color-variable-generator",
+  "name": "LESS Color Variable Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "javascript-color-object-generator",
+  "name": "JavaScript Color Object Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "typescript-color-object-generator",
+  "name": "TypeScript Color Object Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "svg-color-generator",
+  "name": "SVG Color Generator",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "svg-color-replacer",
+  "name": "SVG Color Replacer",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "svg-color-extractor",
+  "name": "SVG Color Extractor",
+  "groupSlug": "css-and-frontend-color-tools"
+ },
+ {
+  "slug": "light-theme-generator",
+  "name": "Light Theme Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "dark-theme-generator",
+  "name": "Dark Theme Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "light-and-dark-theme-generator",
+  "name": "Light and Dark Theme Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "theme-color-editor",
+  "name": "Theme Color Editor",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "theme-color-converter",
+  "name": "Theme Color Converter",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "theme-color-comparison",
+  "name": "Theme Color Comparison",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "semantic-color-generator",
+  "name": "Semantic Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "design-token-color-generator",
+  "name": "Design Token Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "design-system-color-generator",
+  "name": "Design System Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "primary-color-generator",
+  "name": "Primary Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "secondary-color-generator",
+  "name": "Secondary Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "accent-color-generator",
+  "name": "Accent Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "background-color-generator",
+  "name": "Background Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "foreground-color-generator",
+  "name": "Foreground Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "border-color-generator",
+  "name": "Border Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "success-color-generator",
+  "name": "Success Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "warning-color-generator",
+  "name": "Warning Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "error-color-generator",
+  "name": "Error Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "information-color-generator",
+  "name": "Information Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "button-color-generator",
+  "name": "Button Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "hover-color-generator",
+  "name": "Hover Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "active-color-generator",
+  "name": "Active Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "disabled-color-generator",
+  "name": "Disabled Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "focus-color-generator",
+  "name": "Focus Color Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "chart-color-palette-generator",
+  "name": "Chart Color Palette Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "data-visualization-color-palette-generator",
+  "name": "Data Visualization Color Palette Generator",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "brand-color-harmony-checker",
+  "name": "Brand Color Harmony Checker",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "theme-accessibility-checker",
+  "name": "Theme Accessibility Checker",
+  "groupSlug": "theme-and-design-color-tools"
+ },
+ {
+  "slug": "color-comparison-tool",
+  "name": "Color Comparison Tool",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-difference-calculator",
+  "name": "Color Difference Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "delta-e-cie76-calculator",
+  "name": "Delta E CIE76 Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "delta-e-cie94-calculator",
+  "name": "Delta E CIE94 Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "delta-e-ciede2000-calculator",
+  "name": "Delta E CIEDE2000 Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-similarity-checker",
+  "name": "Color Similarity Checker",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "nearest-color-finder",
+  "name": "Nearest Color Finder",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "nearest-css-color-finder",
+  "name": "Nearest CSS Color Finder",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-distance-calculator",
+  "name": "Color Distance Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-brightness-calculator",
+  "name": "Color Brightness Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-luminance-calculator",
+  "name": "Color Luminance Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-saturation-calculator",
+  "name": "Color Saturation Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-hue-calculator",
+  "name": "Color Hue Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-temperature-calculator",
+  "name": "Color Temperature Calculator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-gamut-checker",
+  "name": "Color Gamut Checker",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-gamut-visualizer",
+  "name": "Color Gamut Visualizer",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-gamut-mapping-tool",
+  "name": "Color Gamut Mapping Tool",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-profile-comparison",
+  "name": "Color Profile Comparison",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-harmony-analyzer",
+  "name": "Color Harmony Analyzer",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-format-detector",
+  "name": "Color Format Detector",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-code-validator",
+  "name": "Color Code Validator",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-code-extractor",
+  "name": "Color Code Extractor",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-duplicate-finder",
+  "name": "Color Duplicate Finder",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-duplicate-remover",
+  "name": "Color Duplicate Remover",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-list-sorter",
+  "name": "Color List Sorter",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-frequency-analyzer",
+  "name": "Color Frequency Analyzer",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-channel-inspector",
+  "name": "Color Channel Inspector",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "rgb-channel-splitter",
+  "name": "RGB Channel Splitter",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-space-visualizer",
+  "name": "Color Space Visualizer",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "interactive-color-wheel",
+  "name": "Interactive Color Wheel",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "color-spectrum-visualizer",
+  "name": "Color Spectrum Visualizer",
+  "groupSlug": "color-analysis-and-comparison"
+ },
+ {
+  "slug": "html-color-names-chart",
+  "name": "HTML Color Names Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "css-named-colors-chart",
+  "name": "CSS Named Colors Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "hex-color-chart",
+  "name": "HEX Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "rgb-color-chart",
+  "name": "RGB Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "hsl-color-chart",
+  "name": "HSL Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "hsv-color-chart",
+  "name": "HSV Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "cmyk-color-chart",
+  "name": "CMYK Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "web-safe-color-chart",
+  "name": "Web-Safe Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "material-design-color-chart",
+  "name": "Material Design Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "tailwind-css-color-chart",
+  "name": "Tailwind CSS Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "bootstrap-color-chart",
+  "name": "Bootstrap Color Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "ral-color-reference",
+  "name": "RAL Color Reference",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-temperature-chart",
+  "name": "Color Temperature Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-harmony-chart",
+  "name": "Color Harmony Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-wheel-reference",
+  "name": "Color Wheel Reference",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-shades-chart",
+  "name": "Color Shades Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-tints-chart",
+  "name": "Color Tints Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-tones-chart",
+  "name": "Color Tones Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-accessibility-chart",
+  "name": "Color Accessibility Chart",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-contrast-reference",
+  "name": "Color Contrast Reference",
+  "groupSlug": "color-charts-and-references"
+ },
+ {
+  "slug": "color-palette-to-json",
+  "name": "Color Palette to JSON",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-csv",
+  "name": "Color Palette to CSV",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-excel",
+  "name": "Color Palette to Excel",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-css",
+  "name": "Color Palette to CSS",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-scss",
+  "name": "Color Palette to SCSS",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-less",
+  "name": "Color Palette to LESS",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-svg",
+  "name": "Color Palette to SVG",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-png",
+  "name": "Color Palette to PNG",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-pdf",
+  "name": "Color Palette to PDF",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-tailwind-css",
+  "name": "Color Palette to Tailwind CSS",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-javascript",
+  "name": "Color Palette to JavaScript",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-typescript",
+  "name": "Color Palette to TypeScript",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-design-tokens",
+  "name": "Color Palette to Design Tokens",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-adobe-swatch-exchange",
+  "name": "Color Palette to Adobe Swatch Exchange",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-adobe-color-table",
+  "name": "Color Palette to Adobe Color Table",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-gimp-palette",
+  "name": "Color Palette to GIMP Palette",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-palette-to-sketch-palette",
+  "name": "Color Palette to Sketch Palette",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "json-color-palette-importer",
+  "name": "JSON Color Palette Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "csv-color-palette-importer",
+  "name": "CSV Color Palette Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "css-color-palette-importer",
+  "name": "CSS Color Palette Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "svg-color-palette-importer",
+  "name": "SVG Color Palette Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "adobe-swatch-exchange-importer",
+  "name": "Adobe Swatch Exchange Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "adobe-color-table-importer",
+  "name": "Adobe Color Table Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "gimp-palette-importer",
+  "name": "GIMP Palette Importer",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "bulk-color-exporter",
+  "name": "Bulk Color Exporter",
+  "groupSlug": "color-import-and-export"
+ },
+ {
+  "slug": "color-theory-reference",
+  "name": "Color Theory Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-space-reference",
+  "name": "Color Space Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "hex-color-reference",
+  "name": "HEX Color Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "rgb-and-rgba-reference",
+  "name": "RGB and RGBA Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "hsl-and-hsla-reference",
+  "name": "HSL and HSLA Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "hsv-reference",
+  "name": "HSV Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "cmyk-reference",
+  "name": "CMYK Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "lab-color-reference",
+  "name": "LAB Color Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "lch-color-reference",
+  "name": "LCH Color Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "oklab-reference",
+  "name": "OKLAB Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "oklch-reference",
+  "name": "OKLCH Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "hwb-color-reference",
+  "name": "HWB Color Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "display-p3-reference",
+  "name": "Display P3 Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-gamut-reference",
+  "name": "Color Gamut Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-temperature-reference",
+  "name": "Color Temperature Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-harmony-reference",
+  "name": "Color Harmony Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-mixing-reference",
+  "name": "Color Mixing Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-gradient-reference",
+  "name": "Color Gradient Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "css-color-functions-reference",
+  "name": "CSS Color Functions Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "css-blend-modes-reference",
+  "name": "CSS Blend Modes Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "css-color-filter-reference",
+  "name": "CSS Color Filter Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-accessibility-reference",
+  "name": "Color Accessibility Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "wcag-color-contrast-reference",
+  "name": "WCAG Color Contrast Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "apca-contrast-reference",
+  "name": "APCA Contrast Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-blindness-reference",
+  "name": "Color Blindness Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-psychology-reference",
+  "name": "Color Psychology Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "design-system-color-reference",
+  "name": "Design System Color Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "light-and-dark-theme-reference",
+  "name": "Light and Dark Theme Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-management-reference",
+  "name": "Color Management Reference",
+  "groupSlug": "learning-and-references"
+ },
+ {
+  "slug": "color-design-best-practices",
+  "name": "Color Design Best Practices",
+  "groupSlug": "learning-and-references"
+ }
+]

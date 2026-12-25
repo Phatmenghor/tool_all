@@ -26,7 +26,9 @@ if (values.help) {
 const base = new URL(values.url || "http://localhost:3300");
 assert.ok(["http:", "https:"].includes(base.protocol) && !base.username && !base.password, "Use an HTTP(S) site URL without credentials");
 const manifest = JSON.parse(readFileSync(new URL("../../../docs/api-tools-manifest.json", import.meta.url), "utf8"));
-const slugs = [...new Set(values.tool || manifest.tools.filter((t) => !(t.alsoInManifests && t.alsoInManifests.length)).map(({ slug }) => slug))];
+const slugs = [
+  ...new Set(values.tool || manifest.tools.filter((t) => !(t.alsoInManifests && t.alsoInManifests.length)).map(({ slug }) => slug)),
+];
 for (const slug of slugs)
   assert.ok(
     manifest.tools.some((item) => item.slug === slug),
@@ -66,6 +68,12 @@ for (const variant of variantIds) {
       locale: settings.locale === "kh" ? "km-KH" : "en-US",
     });
     await context.addCookies([{ name: "NEXT_LOCALE", value: settings.locale, url: base.origin }]);
+    // Sample requests target example.com hosts: answer them locally so network tools exercise their response handling without outside traffic.
+    await context.route(/^https?:\/\/([a-z0-9-]+\.)*example\.(com|org|net)(\/|$)/, (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"ok":true}' }),
+    );
+    // Same for WebSocket samples: accept the connection locally and stay quiet.
+    await context.routeWebSocket(/^wss?:\/\/([a-z0-9-]+\.)*example\.(com|org|net)(\/|$)/, () => {});
     await context.addInitScript(({ locale, theme }) => {
       if (location.protocol === "http:" || location.protocol === "https:") {
         localStorage.setItem("shadowtools-locale", locale);
@@ -94,9 +102,15 @@ for (const variant of variantIds) {
           { timeout: 12_000 },
         );
         step = "click Sample";
-        const sampleButton = shell.locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button').first();
-        await sampleButton.waitFor({ state: "visible" });
-        await sampleButton.click();
+        const sampleButton = shell
+          .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
+          .first();
+        // Tools that open with default input have no empty-state sample button: they run on that input.
+        const hasSample = await sampleButton.waitFor({ state: "visible", timeout: 4_000 }).then(
+          () => true,
+          () => false,
+        );
+        if (hasSample) await sampleButton.click();
         step = "run tool";
         const action = shell.getByTestId("workspace-run");
         if ((await action.count()) > 0) {
@@ -107,7 +121,9 @@ for (const variant of variantIds) {
         const pane = shell.getByTestId("result-pane");
         const mobileOutput = shell.getByTestId("mobile-tab-output");
         if (await mobileOutput.isVisible()) await mobileOutput.click();
-        const result = pane.locator('[data-testid="result-download"], [data-testid="result-download-menu"], [data-testid="result-copy"]');
+        const result = pane.locator(
+          '[data-testid="result-download"], [data-testid="result-download-menu"], [data-testid="result-copy"], [data-testid^="client-result-download"]',
+        );
         await result.or(pane.getByTestId("result-error")).first().waitFor({ state: "visible" });
         await shell.getByTestId("status-running").waitFor({ state: "hidden" });
         assert.equal(await pane.getByTestId("result-error").count(), 0, "Tool returned an error");

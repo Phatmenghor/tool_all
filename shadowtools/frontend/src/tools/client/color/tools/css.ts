@@ -254,7 +254,7 @@ const cssValidator = makeTool(
 );
 
 const cssParser = makeTool(
-  [colorOpt("color", "oklch(0.65 0.18 250 / 0.8)")],
+  [textOpt("color", "oklch(0.65 0.18 250 / 0.8)", true)],
   (o) => {
     const raw = o.str("color", "", true) ?? "";
     const c = parseColor(raw, "color");

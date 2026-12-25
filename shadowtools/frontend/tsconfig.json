@@ -36,6 +36,9 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    // Keep the unimported log analyzer drafts out of the project until they are removed or migrated.
+    "src/tools/client/nginx/logs/report-parts.ts",
+    "src/tools/client/nginx/logs/suspicious.ts"
   ]
 }

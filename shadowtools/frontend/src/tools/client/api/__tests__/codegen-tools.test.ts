@@ -415,6 +415,11 @@ describe("generated server behaviour", () => {
       await expect(gen(slug, "GET /a:b/(c)*"), slug).rejects.toThrow();
     }
   });
+  it("ASP.NET DTO records put the property: target once per attribute list (a repeated target does not compile)", async () => {
+    const text = await gen("asp-net-core-api-generator", LIST);
+    expect(text).toContain("[property: Required, JsonPropertyName(");
+    expect(text).not.toMatch(/property: [^\]]*property:/);
+  });
   it("errors are bilingual-aware ClientToolErrors", async () => {
     await expect(gen("go-api-client-generator", "GET /a'b")).rejects.toMatchObject({ code: "INVALID_PATH" });
   });

@@ -26,6 +26,7 @@ const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, Repo
   "crypto-tools": () => import("./crypto").then((m) => m.CRYPTO_ENGINES),
   "sql-tools": () => import("./sql").then((m) => m.SQL_ENGINES),
   "uuid-id-generators": () => import("./uuid").then((m) => m.UUID_ENGINES),
+  "data-generators": () => import("./datagen").then((m) => m.DG_ENGINES),
   "encoding-tools": () => import("./encoding").then((m) => m.ENCODING_ENGINES),
   "nginx-tools": () => import("./nginx").then((m) => m.NGINX_ENGINES),
   "jwt-tools": () => import("./jwt").then((m) => m.JWT_ENGINES),

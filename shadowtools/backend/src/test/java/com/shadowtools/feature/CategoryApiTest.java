@@ -269,7 +269,11 @@ class CategoryApiTest extends AbstractApiTest {
         for (JsonNode c : cats) if (c.path("slug").asText().equals("developer-tools")) dev = c;
         assertThat(dev).isNotNull();
         assertThat(dev.path("name").asText()).isEqualTo("Developer Tools");
-        int expectedDeveloperTools = 171 + newDeveloperTools() + (families().containsKey("color-tools") ? 5 : 0);
+        // Linked tools whose primary category is elsewhere still count here: five Color tools, and Lorem Ipsum (Documents) in Data Generators.
+        int expectedDeveloperTools = 171
+                + newDeveloperTools()
+                + (families().containsKey("color-tools") ? 5 : 0)
+                + (families().containsKey("data-generators") ? 1 : 0);
         assertThat(dev.path("implementedTools").asInt()).isEqualTo(expectedDeveloperTools);
 
         JsonNode list =

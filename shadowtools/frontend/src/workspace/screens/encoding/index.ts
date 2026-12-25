@@ -23,6 +23,11 @@ const FILE_SLUGS = new Set<string>([
   "image-to-data-uri",
   "file-encoding-detector",
   "file-character-encoding-converter",
+  "gzip-to-base64",
+  "zlib-to-base64",
+  "mime-type-detector",
+  "file-signature-detector",
+  "compression-format-detector",
 ]);
 
 const OUTPUT_LANGS: Record<string, CodeLanguage> = {

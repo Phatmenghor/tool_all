@@ -234,8 +234,8 @@ const ratioCalc = textTool(
       { input: "ratio test ratio test ratio test ratio test ratio test ratio test", options: { algorithms: "gzip,lz4", level: 9 } },
     ],
     limits: T(
-      "Ratio is original / compressed (higher is better); savings can be negative when data expands. Text mode compresses up to 8 MiB in the page. Brotli needs browser support.",
-      "អនុបាត = ដើម / បង្ហាប់ (កាន់តែខ្ពស់កាន់តែល្អ)៖ ការសន្សំអាចអវិជ្ជមានពេលទិន្នន័យពង្រីក។ របៀបអត្ថបទបង្ហាប់ដល់ 8 MiB ក្នុងទំព័រ។ Brotli ត្រូវការការគាំទ្រពីកម្មវិធីរុករក។",
+      "Ratio is original / compressed (higher is better); savings can be negative when data expands. Text mode compresses up to 8 MiB in the page. Brotli uses the bundled codec.",
+      "អនុបាត = ដើម / បង្ហាប់ (កាន់តែខ្ពស់កាន់តែល្អ)៖ ការសន្សំអាចអវិជ្ជមានពេលទិន្នន័យពង្រីក។ របៀបអត្ថបទបង្ហាប់ដល់ 8 MiB ក្នុងទំព័រ។ Brotli ប្រើ codec ដែលភ្ជាប់មកជាមួយ។",
     ),
   },
   async (text, o) => {
@@ -258,7 +258,7 @@ const ratioCalc = textTool(
     const unavailable: string[] = [];
     for (const id of parseAlgos(o.str("algorithms", "gzip,zlib,lz4,snappy") ?? "")) {
       if (!support(id).compress) {
-        unavailable.push(`${ALGO_LABELS[id]}: not supported by this browser`);
+        unavailable.push(`${ALGO_LABELS[id]}: no encoder is bundled and the browser has no native stream for it`);
         continue;
       }
       rows.push(row(ALGO_LABELS[id], input.length, (await compressWith(id, input, { level: o.int("level", 6, 1, 9) })).length));
@@ -310,8 +310,8 @@ const comparison = textTool(
       },
     ],
     limits: T(
-      "Sizes only by default (timings are not repeatable). Output is deterministic per browser build; Brotli and Zstandard exist only where the browser provides them and are reported as unavailable otherwise (Zstandard cannot be compared: no encoder here). Up to 8 MiB.",
-      "លំនាំដើមមានតែទំហំ (ពេលវេលាមិនអាចធ្វើឡើងវិញ)។ លទ្ធផលជាកំណត់ក្នុងកំណែកម្មវិធីរុករកនីមួយៗ៖ Brotli មាននៅកន្លែងដែលកម្មវិធីរុករកផ្តល់ បើមិនដូច្នោះរាយការណ៍ថាមិនមាន។ ដល់ 8 MiB។",
+      "Sizes only by default (timings are not repeatable). Output is deterministic: Brotli uses the bundled encoder, so sizes match in every browser (Zstandard cannot be compared: no encoder is bundled). Up to 8 MiB.",
+      "លំនាំដើមមានតែទំហំ (ពេលវេលាមិនអាចធ្វើឡើងវិញ)។ លទ្ធផលជាកំណត់៖ Brotli ប្រើ encoder ដែលភ្ជាប់មកជាមួយ ដូច្នេះទំហំដូចគ្នាក្នុងគ្រប់កម្មវិធីរុករក។ ដល់ 8 MiB។",
     ),
   },
   async (text, o) => {
@@ -324,7 +324,7 @@ const comparison = textTool(
     const unavailable: { algorithm: string; reason: string }[] = [];
     for (const id of parseAlgos(o.str("algorithms", "gzip,zlib,deflate,lz4,snappy") ?? "")) {
       if (!support(id).compress) {
-        unavailable.push({ algorithm: ALGO_LABELS[id], reason: "the browser has no native stream for it" });
+        unavailable.push({ algorithm: ALGO_LABELS[id], reason: "no encoder is bundled and the browser has no native stream for it" });
         continue;
       }
       const t0 = performance.now();

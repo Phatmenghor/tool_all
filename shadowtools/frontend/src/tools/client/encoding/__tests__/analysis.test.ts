@@ -7,7 +7,7 @@ import { ANALYSIS_TOOLS } from "../tools/analysis";
 import { detectEncodings, parseChain, peel } from "../tools/analysis-lib";
 import { checkUtf8 } from "../tools/analysis-validate";
 import { repairMojibake } from "../tools/analysis-checks";
-import manifest from "../../../../../../../docs/encoding-tools-manifest.json";
+import { manifest } from "./manifest";
 
 type Row = Record<string, unknown>;
 const run = async (slug: string, text: string, options: Record<string, unknown> = {}): Promise<Row> => {

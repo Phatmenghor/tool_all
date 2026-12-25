@@ -10,8 +10,16 @@ const { jws, bytes, fx } = await loadJwtTsBundle({
 const hs = { kty: "oct", k: bytes.b64uEncode(bytes.utf8(fx.FX_HS_SECRET)) };
 const text = "Hello, JWS! This payload is signed, not encrypted.";
 const mk = (o) => jws.buildJws(o);
-const compact = await mk({ payload: bytes.utf8(text), signers: [{ alg: "HS256", jwk: hs, protectedExtra: { typ: "JWT" } }], form: "compact" });
-const flattened = await mk({ payload: bytes.utf8(JSON.stringify(fx.FX_PAYLOAD)), signers: [{ alg: "HS256", jwk: hs, unprotected: { kid: "demo-hs" } }], form: "flattened" });
+const compact = await mk({
+  payload: bytes.utf8(text),
+  signers: [{ alg: "HS256", jwk: hs, protectedExtra: { typ: "JWT" } }],
+  form: "compact",
+});
+const flattened = await mk({
+  payload: bytes.utf8(JSON.stringify(fx.FX_PAYLOAD)),
+  signers: [{ alg: "HS256", jwk: hs, unprotected: { kid: "demo-hs" } }],
+  form: "flattened",
+});
 const general = await mk({
   payload: bytes.utf8(JSON.stringify(fx.FX_PAYLOAD)),
   signers: [
@@ -21,8 +29,19 @@ const general = await mk({
   ],
   form: "general",
 });
-const detached = await mk({ payload: bytes.utf8("Detached payload: sent separately."), signers: [{ alg: "HS256", jwk: hs }], form: "compact", detached: true });
-const unenc = await mk({ payload: bytes.utf8("$.02"), signers: [{ alg: "HS256", jwk: hs }], form: "compact", unencoded: true, detached: true });
+const detached = await mk({
+  payload: bytes.utf8("Detached payload: sent separately."),
+  signers: [{ alg: "HS256", jwk: hs }],
+  form: "compact",
+  detached: true,
+});
+const unenc = await mk({
+  payload: bytes.utf8("$.02"),
+  signers: [{ alg: "HS256", jwk: hs }],
+  form: "compact",
+  unencoded: true,
+  detached: true,
+});
 const q = (v) => JSON.stringify(v);
 writeFileSync(
   new URL("../src/tools/client/jwt/core/jws-fixtures.ts", import.meta.url),

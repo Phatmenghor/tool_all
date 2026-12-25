@@ -94,7 +94,9 @@ for (const variant of variantIds) {
           { timeout: 12_000 },
         );
         step = "click Sample";
-        const sampleButton = shell.locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button').first();
+        const sampleButton = shell
+          .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
+          .first();
         await sampleButton.waitFor({ state: "visible" });
         await sampleButton.click();
         step = "run tool";

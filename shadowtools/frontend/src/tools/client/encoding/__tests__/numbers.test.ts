@@ -6,7 +6,7 @@ import { RADIX_LIMITS, formatCustom, parseCustom, checkAlphabet } from "../core/
 import { NUMBER_TOOLS } from "../tools/numbers";
 import { hexDump, parseHexDump, type DumpOptions } from "../tools/numbers-dump";
 import { pythonBytes } from "../tools/numbers-bytes";
-import manifest from "../../../../../../../docs/encoding-tools-manifest.json";
+import { manifest } from "./manifest";
 
 type Run = Awaited<ReturnType<(typeof NUMBER_TOOLS)[string]["run"]>>;
 

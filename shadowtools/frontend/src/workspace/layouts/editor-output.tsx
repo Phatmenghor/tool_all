@@ -73,7 +73,7 @@ export function EditorOutputLayout(props: LayoutProps) {
           />
         </div>
       )}
-      <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60">
+      <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60 overflow-y-auto">
         {CustomInput
           ? CustomInput(props)
           : shape.inputs.map((spec, i) => (

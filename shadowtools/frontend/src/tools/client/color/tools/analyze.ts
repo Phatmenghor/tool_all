@@ -258,7 +258,7 @@ const gamutMapper = makeTool(
 );
 
 const profileCompare = makeTool(
-  [colorOpt("color", "color(display-p3 0.95 0.2 0.15)")],
+  [textOpt("color", "color(display-p3 0.95 0.2 0.15)", true)],
   (o) => {
     const c = readColor(o);
     return {

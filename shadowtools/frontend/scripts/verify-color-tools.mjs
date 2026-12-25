@@ -9,10 +9,7 @@ const beClient = new Set(JSON.parse(read("../../backend/src/main/resources/categ
 const sql = read("../../backend/src/main/resources/db/migration/V68__color_tools.sql");
 const expectedDocs = JSON.parse(read("../src/tools/docs/color/expected-outputs.json"));
 
-const allSlugs = [
-  ...manifest.tools.map((t) => t.slug),
-  ...(manifest.legacyMoved ?? []).map((t) => t.slug),
-];
+const allSlugs = [...manifest.tools.map((t) => t.slug), ...(manifest.legacyMoved ?? []).map((t) => t.slug)];
 
 assert.equal(manifest.tools.length, 386, "Expected 386 manifest tools");
 assert.equal((manifest.legacyMoved ?? []).length, 3, "Expected 3 legacyMoved tools");

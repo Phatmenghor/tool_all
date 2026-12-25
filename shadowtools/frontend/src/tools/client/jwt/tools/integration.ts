@@ -437,7 +437,7 @@ const nimbus = (c: Cfg): string[] => {
     c.hmac
       ? `    processor.setJWSKeySelector(new JWSVerificationKeySelector<>(${alg}, new ImmutableSecret<>(secret)));`
       : `    processor.setJWSKeySelector(new JWSVerificationKeySelector<>(${alg}, source));`,
-    "    processor.setJWTClaimsSetVerifier(new DefaultJWTClaimsSetVerifier<>(",
+    "    processor.setJWTClaimsSetVerifier(new DefaultJWTClaimsVerifier<>(",
     "        AUDIENCES,",
     "        new JWTClaimsSet.Builder().issuer(ISSUER).build(),",
     '        new HashSet<>(Arrays.asList("sub", "exp", "iat")),',

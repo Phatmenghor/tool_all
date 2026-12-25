@@ -172,12 +172,7 @@ const GROUPS = {
 };
 
 // Existing JSON Schema tools in V51 (json-tools / json-schema): keep primary placement there, upgrade definition_json and link into API Tools.
-const EXISTING_JSON_SCHEMA = new Set([
-  "json-schema-editor",
-  "json-schema-viewer",
-  "json-schema-generator",
-  "json-schema-validator",
-]);
+const EXISTING_JSON_SCHEMA = new Set(["json-schema-editor", "json-schema-viewer", "json-schema-generator", "json-schema-validator"]);
 
 const plainQuote = (v) => "'" + String(v).replaceAll("'", "''") + "'";
 /** Quotes a SQL literal; a Flyway placeholder opener is split so it is never interpreted. */
@@ -206,7 +201,9 @@ function definitionJson(tool, isFile) {
       labelKh: l[1],
       description: d[0],
       descriptionKh: d[1],
-      ...(opt.options ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) } : {}),
+      ...(opt.options
+        ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) }
+        : {}),
     };
   });
   const examples = tool.samples.map((s, i) => ({
@@ -354,5 +351,11 @@ WHERE slug = ${quote(slug)} AND group_id IS NULL;`);
 });
 
 void outMod;
-writeFileSync(new URL("../../backend/src/main/resources/db/migration/V69__api_tools.sql", import.meta.url), sql.join("\n\n") + "\n", "utf8");
-console.log(`Generated V69__api_tools.sql: ${created} new tools, ${linkedExisting} existing JSON Schema linked/upgraded, ${linkedExternal} cross-family linked.`);
+writeFileSync(
+  new URL("../../backend/src/main/resources/db/migration/V69__api_tools.sql", import.meta.url),
+  sql.join("\n\n") + "\n",
+  "utf8",
+);
+console.log(
+  `Generated V69__api_tools.sql: ${created} new tools, ${linkedExisting} existing JSON Schema linked/upgraded, ${linkedExternal} cross-family linked.`,
+);

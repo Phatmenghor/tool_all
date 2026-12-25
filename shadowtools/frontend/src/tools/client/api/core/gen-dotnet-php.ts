@@ -155,7 +155,7 @@ function csRecords(defs: DtoDef[], ns: string): string {
   const recs = defs.map((d) => {
     const props = d.fields.map(
       (f) =>
-        `        ${f.required ? (f.type === "string" ? "[property: Required, property: JsonPropertyName(" : "[property: JsonPropertyName(") : "[property: JsonPropertyName("}${CS(f.name)})] ${csT(f)}${f.required ? "" : "?"} ${P(f.ident)}`,
+        `        ${f.required ? (f.type === "string" ? "[property: Required, JsonPropertyName(" : "[property: JsonPropertyName(") : "[property: JsonPropertyName("}${CS(f.name)})] ${csT(f)}${f.required ? "" : "?"} ${P(f.ident)}`,
     );
     return `    public sealed record ${d.name}(\n${props.join(",\n")});`;
   });

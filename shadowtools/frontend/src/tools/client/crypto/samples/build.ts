@@ -518,6 +518,13 @@ export async function chainBasic(slug: string, tool: CTool, s: CSample, run: Run
       const b = await run("diffie-hellman-key-exchange", { options: { groupBits: "2048" } });
       return { options: { groupBits: "2048", privateValue: a.yourPrivateValueHex, peerPublicValue: pick(b, "yourPublicValueHex") } };
     }
+    case "ml-dsa-signature-validator":
+    case "slh-dsa-signature-validator": {
+      // The generator makes an ephemeral key pair when no secret key is given: use its public key and signature.
+      const g = slug.replace("-validator", "-generator");
+      const r = await run(g, { ...(s.input !== undefined ? { input: s.input } : {}), options: { keyEncoding: "hex" } });
+      return { ...s, options: { ...o, keyEncoding: "hex", publicKey: pick(r, "generatedPublicKey"), signature: pick(r, "signature") } };
+    }
     case "ml-kem-encapsulation-decapsulation": {
       const kp = await run("ml-kem-key-pair-generator", { options: { parameterSet: "ml-kem-768", keyEncoding: "hex" } });
       return { options: { ...o, publicKey: pick(kp, "publicKey") } };

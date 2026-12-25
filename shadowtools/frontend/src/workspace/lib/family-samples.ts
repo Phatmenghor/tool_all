@@ -65,6 +65,19 @@ export async function loadFamilySamples(slug: string, kh: boolean): Promise<Fami
         kh,
       );
     }
+    if ((CLIENT_CATEGORY_SLUGS["data-generators"] as readonly string[]).includes(slug)) {
+      const m = await import("@/tools/client/datagen");
+      const tool = m.DG_TOOLS[slug];
+      return toExamples(
+        tool
+          ? tool.samples.map((s) => {
+              const { input, ...rest } = s;
+              return { source: input === undefined ? "" : String(input), options: rest };
+            })
+          : [],
+        kh,
+      );
+    }
   } catch {
     return [];
   }

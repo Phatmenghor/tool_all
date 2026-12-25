@@ -1673,8 +1673,8 @@ export const guidesPart4: Record<string, SqlGuide> = {
   "sql-audit-configuration-generator": {
     nameKh: "កម្មវិធីបង្កើតការកំណត់ Audit SQL",
     overview: [
-      "Generates engine-specific database audit logging setups locally in the browser for PostgreSQL pgaudit, MySQL/MariaDB server_audit, SQL Server Server Audit, and Oracle Unified Auditing.",
-      "បង្កើតការកំណត់កំណត់ហេតុ audit តាមម៉ាស៊ីនផ្ទាល់ក្នុងកម្មវិធីរុករក សម្រាប់ PostgreSQL pgaudit, MySQL/MariaDB server_audit, SQL Server Server Audit និង Oracle Unified Auditing។",
+      "Generates engine-specific database audit logging setups locally in the browser for PostgreSQL pgaudit, MySQL audit_log, MariaDB server_audit, SQL Server Server Audit, and Oracle Unified Auditing.",
+      "បង្កើតការកំណត់កំណត់ហេតុ audit តាមម៉ាស៊ីនផ្ទាល់ក្នុងកម្មវិធីរុករក សម្រាប់ PostgreSQL pgaudit, MySQL audit_log, MariaDB server_audit, SQL Server Server Audit និង Oracle Unified Auditing។",
     ],
     purpose: [
       "Capture tamper-evident trails of schema modifications, role grants, failed logins, and sensitive data writes required by SOC 2, PCI-DSS, and HIPAA without logging plaintext secrets.",

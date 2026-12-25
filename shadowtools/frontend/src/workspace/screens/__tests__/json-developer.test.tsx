@@ -136,21 +136,25 @@ describe("views and helpers", () => {
 const store = () => configureStore({ reducer: { workspace: workspaceReducer } });
 const host = (slug: string) => {
   const found = all.find((x) => x.t.slug === slug)!;
+  const workspaceStore = store();
   render(
-    <Provider store={store()}>
+    <Provider store={workspaceStore}>
       <ToolWorkspaceHost detail={detailOf(found.category, found.t)} />
     </Provider>,
   );
+  return workspaceStore;
 };
 afterEach(() => window.localStorage.clear());
 
 describe("tool screens in the workspace", () => {
   it("json-viewer opens on a tree of the input", async () => {
-    host("json-viewer");
-    fireEvent.click(await screen.findByTestId("input-try-sample"));
-    await waitFor(() => expect(screen.getByTestId("tree-view")).toBeInTheDocument(), { timeout: 5000 });
+    const workspaceStore = host("json-viewer");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
+    fireEvent.click(screen.getByTestId("input-try-sample"));
+
+    const tree = await screen.findByRole("tree");
     expect(screen.getByTestId("view-tab-input-tree")).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByTestId("tree-view")).toHaveTextContent("Example User");
+    expect(tree).toHaveTextContent("Example User");
   });
 
   it("json-diff opens on a coloured change report", async () => {

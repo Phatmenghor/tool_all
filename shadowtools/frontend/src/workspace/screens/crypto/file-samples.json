@@ -173,7 +173,17 @@
       "base64": "SGVsbG8sIGNyeXB0byEK"
     }
   },
-  "pgp-file-encryption-decryption": {},
+  "pgp-file-encryption-decryption": {
+    "options": {
+      "operation": "encrypt",
+      "messagePassword": "correct horse battery staple"
+    },
+    "file": {
+      "name": "example.txt",
+      "type": "text/plain",
+      "base64": "SGVsbG8sIGNyeXB0byEK"
+    }
+  },
   "encrypted-file-format-inspector": {
     "options": {},
     "file": {

@@ -2829,6 +2829,7 @@
       "couldNotReadTheCertificateThe": "មិនអាចអានវិញ្ញាបនបត្របានទេ - ទិន្នន័យមិនមែនជាវិញ្ញាបនបត្រ X.509 ត្រឹមត្រូវទេ។",
       "enterAnOctalModeLike755": "សូមបញ្ចូលរបៀប octal ដូចជា 755 ឬ 4755 របៀបនិមិត្តដូចជា rwxr-xr-x ឬ clauses ដូចជា u=rwx,g=rx,o=rx។",
       "thePatternIsLongerThan1000": "លំនាំវែងជាង 1000 តួអក្សរ។",
+      "thePatternTookTooLong": "លំនាំចំណាយពេលលើសពី 2 វិនាទី ហើយត្រូវបានបញ្ឈប់។ ប្រហែលជាវាត្រលប់ក្រោយច្រើនពេក (ឧទាហរណ៍ ក្រុមដែលធ្វើម្តងទៀតក្នុងក្រុមដែលធ្វើម្តងទៀត)។ សូមធ្វើឱ្យវាសាមញ្ញជាងនេះ ឬកាត់បន្ថយអត្ថបទ។",
       "thisPatternHasAQuantifiedGroup": "លំនាំនេះមានក្រុមដែលមាន quantifier ក្នុងខ្លួន ដែលអាចយឺតខ្លាំងលើទិន្នន័យមួយចំនួន (catastrophic backtracking)។ វាត្រូវបានដំណើរការដោយកំណត់ពេលតឹងរ៉ឹង។",
       "thePatternHasMoreThan50": "លំនាំមាន capture group លើសពី 50។",
       "stoppedCountingAfter50000Matches": "បានឈប់រាប់បន្ទាប់ពីត្រូវគ្នា 50,000។",

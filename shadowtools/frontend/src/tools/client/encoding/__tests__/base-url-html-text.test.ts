@@ -1,6 +1,6 @@
 /* Base, URL, HTML/XML and text-alternative encoding tools: samples, spec vectors, round trips and hostile input. */
 import { describe, expect, it } from "vitest";
-import manifest from "../../../../../../../docs/encoding-tools-manifest.json";
+import { manifest } from "./manifest";
 import { ClientToolError, FileOut, TextOut } from "../../shared/report";
 import type { EncTool } from "../core/spec";
 import { BASE_TOOLS } from "../tools/base";

@@ -14,6 +14,7 @@ import { useToolRunner } from "./hooks/use-tool-runner";
 import { useToolSession } from "./hooks/use-tool-session";
 import { inferShape } from "./lib/infer";
 import { isSensitiveTool } from "./lib/sensitive";
+import { exampleOptions } from "./lib/example-values";
 import { loadFamilySamples, type FamilyExample } from "./lib/family-samples";
 import { mergeDefaults } from "./lib/options";
 import type { LayoutProps } from "./lib/types";
@@ -115,7 +116,7 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
       const ex = examples[i];
       if (!ex) return;
       setText(ex.text);
-      setValues(mergeDefaults(fields, { ...(presetOptions ?? {}), ...(ex.options ?? {}) }));
+      setValues(mergeDefaults(fields, exampleOptions(fields, presetOptions, ex)));
     },
     [examples, fields, presetOptions, setText, setValues],
   );

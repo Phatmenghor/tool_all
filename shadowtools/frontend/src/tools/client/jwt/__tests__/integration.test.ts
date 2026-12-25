@@ -186,4 +186,9 @@ describe("generators", () => {
       expect(out).not.toMatch(/secret\s*=\s*["'][^"']{6,}["']/i);
     }
   });
+  it("java generator names the real Nimbus claims verifier class (DefaultJWTClaimsVerifier, there is no DefaultJWTClaimsSetVerifier)", async () => {
+    const out = await gen("java-jwt-code-generator", { algorithm: "RS256" });
+    expect(out).toContain("new DefaultJWTClaimsVerifier<>(");
+    expect(out).not.toContain("DefaultJWTClaimsSetVerifier");
+  });
 });

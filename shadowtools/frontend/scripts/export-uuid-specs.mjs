@@ -53,7 +53,9 @@ function definitionJson(tool, isFile) {
       labelKh: lbl,
       description: d[0],
       descriptionKh: d[1],
-      ...(opt.options ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) } : {}),
+      ...(opt.options
+        ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) }
+        : {}),
     };
   });
   const examples = tool.samples.map((s, i) => {
@@ -157,5 +159,11 @@ WHERE t.slug = ${quote(slug)} AND g.slug = ${quote(groupSlug)}
 AND NOT EXISTS (SELECT 1 FROM tool_category_links l WHERE l.tool_id = t.id AND l.category_id = g.id);`);
 }
 
-writeFileSync(new URL("../../backend/src/main/resources/db/migration/V65__uuid_id_generators.sql", import.meta.url), sql.join("\n\n") + "\n", "utf8");
-console.log(`Generated V65__uuid_id_generators.sql: ${created} new tools, ${REUSED_LINKS.length} linked existing tools, ${UUID_GROUPS.length} groups.`);
+writeFileSync(
+  new URL("../../backend/src/main/resources/db/migration/V65__uuid_id_generators.sql", import.meta.url),
+  sql.join("\n\n") + "\n",
+  "utf8",
+);
+console.log(
+  `Generated V65__uuid_id_generators.sql: ${created} new tools, ${REUSED_LINKS.length} linked existing tools, ${UUID_GROUPS.length} groups.`,
+);

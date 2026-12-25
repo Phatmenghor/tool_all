@@ -2,6 +2,7 @@ package com.shadowtools.features.auth.service.impl;
 
 import com.shadowtools.enums.Status;
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.component.LoginLockout;
 import com.shadowtools.features.auth.dto.request.GoogleLoginRequest;
 import com.shadowtools.features.auth.dto.request.LoginRequest;
 import com.shadowtools.features.auth.dto.response.LoginResponse;
@@ -46,9 +47,11 @@ public class AuthServiceImpl implements AuthService {
     private final GoogleTokenVerifier googleTokenVerifier;
     private final SecretGenerator secretGenerator;
     private final SecurityUtils securityUtils;
+    private final LoginLockout loginLockout;
 
     @Override
     public LoginResponse login(LoginRequest request) {
+        loginLockout.assertOpen(request.getEmail());
         userRepository
                 .findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
                 .filter(u -> !u.isHasPassword())
@@ -67,10 +70,13 @@ public class AuthServiceImpl implements AuthService {
                                         passwordEncoder.matches(
                                                 request.getPassword(), u.getPassword()))
                         .orElseThrow(
-                                () ->
-                                        BusinessException.unauthorized(
-                                                "The email or password is incorrect.",
-                                                "INVALID_CREDENTIALS"));
+                                () -> {
+                                    loginLockout.recordFailure(request.getEmail());
+                                    return BusinessException.unauthorized(
+                                            "The email or password is incorrect.",
+                                            "INVALID_CREDENTIALS");
+                                });
+        loginLockout.clear(request.getEmail());
         return completeLogin(user);
     }
 

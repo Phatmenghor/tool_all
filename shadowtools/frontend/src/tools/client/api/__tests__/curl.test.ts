@@ -250,7 +250,7 @@ describe("codegen: syntax checks with the toolchains of this machine", () => {
     for (const [name, spec] of Object.entries(specs))
       for (const lang of ["python-requests", "python-httpx"]) {
         const f = write(`${name}-${lang}.py`, generateCode(spec, lang, { redact: false }));
-        const r = sh(PYTHON!, ["-m", "py_compile", f]);
+        const r = sh(PYTHON!, ["-I", "-m", "py_compile", f]);
         expect(r.ok, `${name}/${lang}: ${r.out}`).toBe(true);
       }
   });

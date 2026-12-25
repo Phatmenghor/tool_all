@@ -31,7 +31,7 @@ export interface AccessRecord {
 
 export type ErrorLevel = "debug" | "info" | "notice" | "warn" | "error" | "crit" | "alert" | "emerg";
 
-export interface ErrorRecord {
+interface ErrorRecord {
   time: number | null;
   timeRaw: string;
   level: ErrorLevel;
@@ -86,7 +86,7 @@ export function parseLogTime(raw: string | null | undefined): number | null {
 }
 
 /** Parse nginx error log timestamp ("2026/12/23 02:10:11") into epoch ms. */
-export function parseErrorTime(raw: string): number | null {
+function parseErrorTime(raw: string): number | null {
   const m = /^(\d{4})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2}):(\d{2})$/.exec(raw.trim());
   if (!m) return null;
   return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6]));
@@ -124,7 +124,7 @@ export function parseTimingList(v: unknown): (number | null)[] | null {
 }
 
 /** Split an HTTP request line ("GET /a?x=1 HTTP/1.1") into method, uri, path and protocol. */
-export function splitRequest(req: string | null | undefined): { method: string; uri: string; path: string; protocol: string } {
+function splitRequest(req: string | null | undefined): { method: string; uri: string; path: string; protocol: string } {
   const s = (req ?? "").trim();
   if (!s || s === "-") return { method: "-", uri: "-", path: "-", protocol: "-" };
   const parts = s.split(/\s+/);

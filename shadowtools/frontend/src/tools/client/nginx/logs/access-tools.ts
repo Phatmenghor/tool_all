@@ -19,7 +19,7 @@ import type { AccessRecord } from "./parse";
 
 const G = "Logging & Monitoring" as const;
 
-export const SAMPLE_ACCESS_LOG = `203.0.113.9 - - [23/Dec/2026:02:10:11 +0000] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0" request_time=0.012 upstream_response_time="0.010" upstream_addr="10.0.0.11:3000" upstream_status="200"
+const SAMPLE_ACCESS_LOG = `203.0.113.9 - - [23/Dec/2026:02:10:11 +0000] "GET / HTTP/1.1" 200 5120 "-" "Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0" request_time=0.012 upstream_response_time="0.010" upstream_addr="10.0.0.11:3000" upstream_status="200"
 203.0.113.9 - - [23/Dec/2026:02:10:12 +0000] "GET /static/app.js HTTP/1.1" 200 88211 "https://example.com/" "Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0" request_time=0.003 upstream_response_time="-" upstream_addr="-" upstream_status="-"
 198.51.100.7 - - [23/Dec/2026:02:10:15 +0000] "GET /api/items?id=1%20UNION%20SELECT%20username,password%20FROM%20users HTTP/1.1" 500 162 "-" "sqlmap/1.7.11#stable (https://sqlmap.org)" request_time=0.250 upstream_response_time="0.248" upstream_addr="10.0.0.12:3000" upstream_status="500"
 198.51.100.7 - - [23/Dec/2026:02:10:16 +0000] "GET /.env HTTP/1.1" 404 146 "-" "sqlmap/1.7.11#stable (https://sqlmap.org)" request_time=0.001 upstream_response_time="-" upstream_addr="-" upstream_status="-"

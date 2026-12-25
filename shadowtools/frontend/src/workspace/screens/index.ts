@@ -17,4 +17,5 @@ import "./encoding";
 import "./api";
 import "./jwt";
 import "./uuid";
+import "./datagen";
 import "./color";

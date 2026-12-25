@@ -126,7 +126,7 @@ export function isPrivateIp(ip: string): boolean {
 
 const yieldMain = () => new Promise<void>((r) => setTimeout(r, 0));
 
-export interface StreamMeta {
+interface StreamMeta {
   source: string;
   totalLines: number;
   bytesRead: number;

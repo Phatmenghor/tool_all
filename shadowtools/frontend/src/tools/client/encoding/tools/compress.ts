@@ -69,7 +69,7 @@ interface CodecToolMeta {
 
 /** A compressor / decompressor over text, with Base64 / hex for the compressed side. */
 function codecTool(m: CodecToolMeta): EncTool {
-  const levelled = m.id === "gzip" || m.id === "zlib" || m.id === "deflate-raw";
+  const levelled = m.id === "gzip" || m.id === "zlib" || m.id === "deflate-raw" || m.id === "brotli";
   return textTool(
     {
       nameKh: m.nameKh,
@@ -148,18 +148,18 @@ const zstdTool: EncTool = textTool(
   {
     nameKh: "ឧបករណ៍បង្ហាប់ / ពន្លា Zstandard",
     desc: T(
-      "Compresses and decompresses Zstandard (.zst) data when the browser provides it, and always inspects a zstd frame: window size, content size, checksum flag and block types.",
-      "បង្ហាប់ និងពន្លាទិន្នន័យ Zstandard (.zst) នៅពេលកម្មវិធីរុករកមាន ហើយតែងតែពិនិត្យ frame zstd៖ ទំហំ window ទំហំមាតិកា checksum និងប្រភេទ block។",
+      "Decompresses Zstandard (.zst) data in every browser with a bundled decoder, compresses where the browser has a native encoder, and always inspects a zstd frame: window size, content size, checksum flag and block types.",
+      "ពន្លាទិន្នន័យ Zstandard (.zst) ក្នុងគ្រប់កម្មវិធីរុករកដោយ decoder ដែលភ្ជាប់មកជាមួយ បង្ហាប់នៅកន្លែងដែលកម្មវិធីរុករកមាន encoder ដើម ហើយតែងតែពិនិត្យ frame zstd៖ ទំហំ window ទំហំមាតិកា checksum និងប្រភេទ block។",
     ),
     use: T(
-      'Use it to inspect a .zst payload or, where the browser supports CompressionStream("zstd"), to compress / decompress it. For other formats use the matching tool.',
-      'ប្រើដើម្បីពិនិត្យ payload .zst ឬនៅកន្លែងដែលកម្មវិធីរុករកគាំទ្រ CompressionStream("zstd") ដើម្បីបង្ហាប់ / ពន្លា។ ចំពោះទម្រង់ផ្សេង ប្រើឧបករណ៍ដែលត្រូវគ្នា។',
+      'Use it to inspect or decompress a .zst payload anywhere, or to compress where the browser supports CompressionStream("zstd"). For other formats use the matching tool.',
+      'ប្រើដើម្បីពិនិត្យ ឬពន្លា payload .zst គ្រប់ទីកន្លែង ឬបង្ហាប់នៅកន្លែងដែលកម្មវិធីរុករកគាំទ្រ CompressionStream("zstd")។ ចំពោះទម្រង់ផ្សេង ប្រើឧបករណ៍ដែលត្រូវគ្នា។',
     ),
     options: [O.mode(["inspect", "compress", "decompress"]), O.inputFormat(), O.dataFormat(), O.outputFormat()],
     samples: [S(VEC.zstd), S(VEC.zstdCheck, { dataFormat: "base64" })],
     limits: lim(
-      'Zstandard compress / decompress needs the browser\'s CompressionStream("zstd") (not available in all browsers); when missing you get a clear error. Frame inspection (header and block walk) always works and does not decompress. Dictionaries are not supported.',
-      'ការបង្ហាប់ / ពន្លា Zstandard ត្រូវការ CompressionStream("zstd") របស់កម្មវិធីរុករក (មិនមានគ្រប់កម្មវិធីរុករកទេ) ពេលខ្វះមានកំហុសច្បាស់លាស់។ ការពិនិត្យ frame (header និងការដើរ block) តែងតែដំណើរការ ហើយមិនពន្លាទេ។ មិនគាំទ្រ dictionary។',
+      'Decompression always works (bundled decoder). Compression needs the browser\'s CompressionStream("zstd"); there is no bundled Zstandard encoder, so without it you get an error saying so. Frame inspection (header and block walk) always works and does not decompress. Dictionaries are not supported.',
+      'ការពន្លាតែងតែដំណើរការ (decoder ដែលភ្ជាប់មក)។ ការបង្ហាប់ត្រូវការ CompressionStream("zstd") របស់កម្មវិធីរុករក គ្មាន encoder Zstandard ភ្ជាប់មកទេ ដូច្នេះពេលខ្វះមានកំហុសប្រាប់ច្បាស់។ ការពិនិត្យ frame (header និងការដើរ block) តែងតែដំណើរការ ហើយមិនពន្លាទេ។ មិនគាំទ្រ dictionary។',
     ),
   },
   async (text, o) => {
@@ -262,16 +262,16 @@ export const CODEC_TOOLS: Record<string, EncTool> = {
     id: "brotli",
     nameKh: "ឧបករណ៍បង្ហាប់ / ពន្លា Brotli",
     desc: T(
-      "Compresses and decompresses Brotli (RFC 7932) using the browser's native CompressionStream, feature-detected at run time.",
-      "បង្ហាប់ និងពន្លា Brotli (RFC 7932) ដោយប្រើ CompressionStream ដើមរបស់កម្មវិធីរុករក ដែលត្រូវបានរកឃើញពេលដំណើរការ។",
+      "Compresses and decompresses Brotli (RFC 7932) in every browser with a bundled codec; the browser's native stream is used for decoding when it exists.",
+      "បង្ហាប់ និងពន្លា Brotli (RFC 7932) ក្នុងគ្រប់កម្មវិធីរុករកដោយ codec ដែលភ្ជាប់មកជាមួយ ហើយប្រើ stream ដើមរបស់កម្មវិធីរុករកសម្រាប់ការពន្លាពេលមាន។",
     ),
     use: T(
-      "Pick this for Content-Encoding: br and .br files; Brotli usually beats gzip on text. It cannot run where the browser lacks the format.",
-      "ជ្រើសនេះសម្រាប់ Content-Encoding: br និងឯកសារ .br Brotli ជាទូទៅឈ្នះ gzip លើអត្ថបទ វាមិនអាចដំណើរការនៅកន្លែងដែលកម្មវិធីរុករកខ្វះទម្រង់នេះ។",
+      "Pick this for Content-Encoding: br and .br files; Brotli usually beats gzip on text. Works offline in any browser.",
+      "ជ្រើសនេះសម្រាប់ Content-Encoding: br និងឯកសារ .br Brotli ជាទូទៅឈ្នះ gzip លើអត្ថបទ ដំណើរការក្រៅបណ្តាញក្នុងគ្រប់កម្មវិធីរុករក។",
     ),
     limits: lim(
-      'Needs CompressionStream("brotli") / DecompressionStream("brotli"), which not every browser has yet; otherwise a clear error is shown (no slow fallback is bundled). The compression level is chosen by the browser and cannot be set.',
-      'ត្រូវការ CompressionStream("brotli") / DecompressionStream("brotli") ដែលមិនទាន់មានគ្រប់កម្មវិធីរុករក បើមិនដូច្នោះមានកំហុសច្បាស់លាស់ (មិនមាន fallback យឺតទេ)។ កម្រិតបង្ហាប់ត្រូវបានជ្រើសដោយកម្មវិធីរុករក ហើយកំណត់មិនបាន។',
+      "The bundled codec (loaded on first use) compresses and decompresses without browser support. Levels 1-9 map to Brotli quality 1-6, 8, 9 and 11; the output is identical in every browser. Custom dictionaries are not supported.",
+      "codec ដែលភ្ជាប់មកជាមួយ (ផ្ទុកពេលប្រើលើកដំបូង) បង្ហាប់ និងពន្លាដោយមិនពឹងលើកម្មវិធីរុករក។ កម្រិត 1-9 ត្រូវនឹងគុណភាព Brotli 1-6, 8, 9 និង 11 ហើយលទ្ធផលដូចគ្នាក្នុងគ្រប់កម្មវិធីរុករក។ មិនគាំទ្រ dictionary ផ្ទាល់ខ្លួន។",
     ),
     samples: [S(VEC.text), S(VEC.brotli, { mode: "decompress", outputFormat: "base64" })],
   }),
@@ -416,8 +416,8 @@ const textCompression: EncTool = textTool(
     options: [
       O.mode(["compress", "decompress"]),
       sel("algorithm", TEXT_ALGOS, "gzip", [
-        "Compression algorithm (bzip2 and lzma decompress only; brotli needs browser support).",
-        "algorithm បង្ហាប់ (bzip2 និង lzma ពន្លាបានតែប៉ុណ្ណោះ៖ brotli ត្រូវការការគាំទ្រពីកម្មវិធីរុករក)។",
+        "Compression algorithm (bzip2 and lzma decompress only).",
+        "algorithm បង្ហាប់ (bzip2 និង lzma ពន្លាបានតែប៉ុណ្ណោះ)។",
       ]),
       O.level(),
       O.dataFormat(),

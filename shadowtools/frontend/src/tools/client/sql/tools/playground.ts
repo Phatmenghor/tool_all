@@ -1,7 +1,7 @@
 /* Group 12: Testing & Playground engines (15 tools) backed by real in-memory SQLite (sql.js) and PostgreSQL (PGlite) WASM. */
 import { ClientToolError } from "../../shared/report";
 import { runtimeT } from "@/i18n/runtime";
-import { quoteIdent, quoteQualified } from "../core/dialects";
+import { quoteIdent, quoteLiteral, quoteQualified } from "../core/dialects";
 import { significantTokens, splitSqlStatements } from "../core/lexer";
 import { assertSandboxSafe, parseSqlScript } from "../core/parser";
 import { parseSchemaDdl } from "../core/schema";
@@ -350,18 +350,47 @@ export const playgroundTools: Record<string, SqlTool> = {
       const schema = parseSchemaDdl(source, dialect);
       if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
       const lines = [`-- Idempotent seed script (${dialect})`, "BEGIN;"];
-      for (const tbl of schema.tables) {
+      // Parents first so foreign keys resolve; every key column is seeded with 1 so child rows reference the parent row.
+      const tableNames = new Set(schema.tables.map((t) => t.name.toLowerCase()));
+      const ordered: typeof schema.tables = [];
+      const placed = new Set<string>();
+      const remaining = [...schema.tables];
+      while (remaining.length > 0) {
+        const idx = remaining.findIndex((t) =>
+          t.foreignKeys.every((fk) => {
+            const ref = fk.refTable.toLowerCase();
+            return ref === t.name.toLowerCase() || placed.has(ref) || !tableNames.has(ref);
+          }),
+        );
+        const [next] = remaining.splice(idx === -1 ? 0 : idx, 1);
+        ordered.push(next);
+        placed.add(next.name.toLowerCase());
+      }
+      const intTypes = ["integer", "bigint", "smallint", "serial", "bigserial"];
+      for (const tbl of ordered) {
         const qT = quoteQualified(tbl.name, dialect);
         const qCols = tbl.columns.map((c) => quoteIdent(c.name, dialect)).join(", ");
-        const sampleVals = tbl.columns.map((c, idx) =>
-          c.canonicalType === "boolean"
-            ? dialect === "sqlite" || dialect === "sqlserver"
-              ? "1"
-              : "TRUE"
-            : ["integer", "bigint", "smallint", "serial", "bigserial", "decimal", "float", "double"].includes(c.canonicalType)
-              ? String(idx + 1)
-              : `'seed_${c.name}_1'`,
-        );
+        const sampleVals = tbl.columns.map((c, idx) => {
+          const isFk = tbl.foreignKeys.some((f) => f.columns.some((fc) => fc.toLowerCase() === c.name.toLowerCase()));
+          if (c.canonicalType === "boolean") return dialect === "sqlite" || dialect === "sqlserver" ? "1" : "TRUE";
+          if (intTypes.includes(c.canonicalType)) return c.primaryKey || isFk ? "1" : String(idx + 1);
+          if (["decimal", "float", "double"].includes(c.canonicalType)) return String(idx + 1);
+          switch (c.canonicalType) {
+            case "date":
+              return "'2026-01-01'";
+            case "time":
+              return "'00:00:00'";
+            case "timestamp":
+            case "timestamptz":
+              return "'2026-01-01 00:00:00'";
+            case "uuid":
+              return "'00000000-0000-4000-8000-000000000001'";
+            case "json":
+              return "'{}'";
+            default:
+              return c.enumValues?.[0] ? quoteLiteral(c.enumValues[0], dialect) : `'seed_${c.name}_1'`;
+          }
+        });
         const suffix = dialect === "postgresql" || dialect === "sqlite" ? " ON CONFLICT DO NOTHING" : "";
         lines.push(`INSERT INTO ${qT} (${qCols}) VALUES (${sampleVals.join(", ")})${suffix};`);
       }

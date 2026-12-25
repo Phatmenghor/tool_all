@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import pako from "pako";
 import { FileOut, TextOut } from "../../shared/report";
 import { bzip2Decompress } from "../core/compress/bzip2";
+import { brotliDecompressBundled, zstdDecompressBundled } from "../core/compress/bundled";
 import { compressWith, decompressWith, support } from "../core/compress/codecs";
 import { Guard, crc32c, xxh32 } from "../core/compress/guard";
 import { lz4CompressBlock, lz4CompressFrame, lz4DecompressFrame } from "../core/compress/lz4";
@@ -15,7 +16,7 @@ import { detectTextEncoding } from "../core/filetext";
 import { COMPRESS_TOOLS } from "../tools/compress";
 import { VEC } from "../tools/compress-vectors";
 import { FILE_TOOLS } from "../tools/files";
-import manifest from "../../../../../../../docs/encoding-tools-manifest.json";
+import { manifest } from "./manifest";
 
 type Row = Record<string, unknown>;
 const bytesOf = (b64: string): Uint8Array => new Uint8Array(Buffer.from(b64, "base64"));
@@ -446,16 +447,58 @@ describe("encoders", () => {
     });
     expect(Buffer.compare(big.stdout, Buffer.from(samples[3]))).toBe(0);
   });
-  it("Brotli round trips when supported and errors clearly otherwise", async () => {
-    if (support("brotli").compress) {
-      const c = await compressWith("brotli", samples[2]);
+  it("Brotli round trips at every level with the bundled codec", async () => {
+    expect(support("brotli")).toEqual({ compress: true, decompress: true });
+    for (const level of [1, 3, 6, 9]) {
+      const c = await compressWith("brotli", samples[2], { level });
       expect(Buffer.compare(Buffer.from((await decompressWith("brotli", c)).data), Buffer.from(samples[2]))).toBe(0);
-    } else await rejects(compressWith("brotli", samples[2]), /not supported in this browser/);
+    }
+    const a = await compressWith("brotli", samples[2], { level: 9 });
+    const b = await compressWith("brotli", samples[2], { level: 9 });
+    expect(Buffer.compare(Buffer.from(a), Buffer.from(b))).toBe(0);
+    expect(a.length).toBeLessThan(samples[2].length);
   });
-  it("Zstandard compress and decompress report support honestly", async () => {
-    if (support("zstd").compress) return;
-    await rejects(compressWith("zstd", samples[2]), /Zstandard compression.*not supported/);
-    await rejects(decompressWith("zstd", bytesOf(VEC.zstd)), /Zstandard decompression.*not supported/);
+  it("Brotli decodes the golden vector and Node's own encoder output", async () => {
+    expect(Buffer.from((await decompressWith("brotli", bytesOf(VEC.brotli))).data).toString()).toBe(VEC.text);
+    const zlib = await import("node:zlib");
+    const big = Buffer.from("Brotli bundled decoder check ".repeat(2000) + "end ✓");
+    const viaNode = zlib.brotliCompressSync(big);
+    expect(Buffer.compare(Buffer.from((await decompressWith("brotli", viaNode)).data), big)).toBe(0);
+    // Our encoder must be readable by the reference decoder.
+    const ours = await compressWith("brotli", big, { level: 6 });
+    expect(Buffer.compare(zlib.brotliDecompressSync(ours), big)).toBe(0);
+    const empty = await compressWith("brotli", new Uint8Array(0), { level: 6 });
+    expect((await decompressWith("brotli", empty)).data.length).toBe(0);
+    expect((await brotliDecompressBundled(empty, new Guard(empty.length))).length).toBe(0);
+    // Force the bundled decoder (Node has a native stream, so decompressWith would not reach it).
+    for (const input of [bytesOf(VEC.brotli), viaNode]) {
+      const out = await brotliDecompressBundled(input, new Guard(input.length));
+      expect(Buffer.compare(Buffer.from(out), input === viaNode ? big : Buffer.from(VEC.text))).toBe(0);
+    }
+  });
+  it("Brotli rejects corrupt input and stops a decompression bomb", async () => {
+    const zlib = await import("node:zlib");
+    const whole = zlib.brotliCompressSync(Buffer.from("hello world ".repeat(500)));
+    for (const junk of [whole.subarray(0, whole.length - 5), Uint8Array.from({ length: 200 }, (_, i) => (i * 131 + 7) & 255)]) {
+      await rejects(decompressWith("brotli", junk), /Brotli data is corrupt/);
+      await rejects(brotliDecompressBundled(junk, new Guard(junk.length)), /Brotli data is corrupt/);
+    }
+    const bomb = zlib.brotliCompressSync(Buffer.alloc(40 * 1024 * 1024), { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 } });
+    await rejects(decompressWith("brotli", bomb), /decompression bomb|safe limit/);
+    await rejects(brotliDecompressBundled(bomb, new Guard(bomb.length)), /decompression bomb|safe limit/);
+    expect(globalThis.Uint8Array).toBe(Uint8Array);
+  });
+  it("Zstandard decodes with the bundled decoder and encodes only with native support", async () => {
+    expect(support("zstd").decompress).toBe(true);
+    expect(Buffer.from((await decompressWith("zstd", bytesOf(VEC.zstd))).data).toString()).toBe(VEC.text);
+    expect(Buffer.from((await decompressWith("zstd", bytesOf(VEC.zstdCheck))).data).toString()).toBe(VEC.text);
+    const bad = Uint8Array.from([0x28, 0xb5, 0x2f, 0xfd, 0x00, 0x58]);
+    await rejects(decompressWith("zstd", bad), /Zstandard data is corrupt/);
+    await rejects(zstdDecompressBundled(bad, new Guard(bad.length)), /Zstandard data is corrupt/);
+    const z = bytesOf(VEC.zstdCheck);
+    expect(Buffer.from(await zstdDecompressBundled(z, new Guard(z.length))).toString()).toBe(VEC.text);
+    if (!support("zstd").compress)
+      await rejects(compressWith("zstd", samples[2]), /Zstandard compression is not supported in this browser.*decoder/);
   });
   it("bzip2 and lzma have no encoder and say so", async () => {
     await rejects(compressWith("bzip2", samples[2]), /only decodes/);

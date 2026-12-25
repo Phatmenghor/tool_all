@@ -9,6 +9,7 @@ import { cpLen, cps, csvRow, pyExpand, pyRegex, pySplit, pyStrip } from "../shar
 import { b64encode } from "./encoding";
 import LATIN1 from "./latin1-names.json";
 import { runtimeT } from "@/i18n/runtime";
+import { RegexTimeout, scanRegex } from "./regex-guard";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const linesOf = (t: string) => t.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
@@ -55,7 +56,7 @@ function normalizeReplacementTemplate(tpl: string): string {
   return out;
 }
 
-function regexTester(o: Opts): TextOut {
+async function regexTester(o: Opts): Promise<TextOut> {
   const pattern = o.str("pattern", null, true, null, 1001) || "";
   if (pattern.length > 1000) throw E("PATTERN_TOO_LONG", runtimeT("engineErrors.dev.thePatternIsLongerThan1000"));
   const subject = o.str("input", "", false, null, 200_000) || "";
@@ -82,32 +83,26 @@ function regexTester(o: Opts): TextOut {
   const named = /\(\?<[A-Za-z_]/.test(re.source);
   const cpIndex = (i: number) => cpLen(subject.slice(0, i));
   const matches: PyVal[] = [];
-  let total = 0;
-  re.lastIndex = 0;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(subject))) {
-    total += 1;
-    if (matches.length < maxMatches) {
-      matches.push(
-        new PyDict([
-          ["index", cpIndex(m.index)],
-          ["end", cpIndex(m.index + m[0].length)],
-          ["match", m[0]],
-          ["groups", groupCount ? m.slice(1).map((g) => (g === undefined ? null : g)) : []],
-          [
-            "named",
-            named && m.groups ? new PyDict(Object.entries(m.groups).map(([k, v]) => [k, v === undefined ? null : v])) : new PyDict(),
-          ],
-        ] as [string, PyVal][]),
-      );
-    }
-    if (!globalMatch) break;
-    if (total >= 50_000) {
-      warnings.push(runtimeT("engineErrors.dev.stoppedCountingAfter50000Matches"));
-      break;
-    }
-    if (m[0] === "") re.lastIndex += 1;
+  let scan: Awaited<ReturnType<typeof scanRegex>>;
+  try {
+    scan = await scanRegex(re, subject, globalMatch, maxMatches, 50_000);
+  } catch (e) {
+    if (e instanceof RegexTimeout) throw E("REGEX_TIMEOUT", runtimeT("engineErrors.dev.thePatternTookTooLong"));
+    throw e;
   }
+  const total = scan.total;
+  for (const hit of scan.hits) {
+    matches.push(
+      new PyDict([
+        ["index", cpIndex(hit.index)],
+        ["end", cpIndex(hit.index + hit.text.length)],
+        ["match", hit.text],
+        ["groups", groupCount ? hit.groups : []],
+        ["named", named && hit.named ? new PyDict(hit.named) : new PyDict()],
+      ] as [string, PyVal][]),
+    );
+  }
+  if (scan.capped) warnings.push(runtimeT("engineErrors.dev.stoppedCountingAfter50000Matches"));
   let replaced: string | null = null;
   const repl = o.str("replacement", null, false, null, 5000);
   if (repl !== null) {
@@ -1332,7 +1327,7 @@ function asciiTableGenerator(o: Opts): TextOut {
   return R(text, name, { rows: rows.length });
 }
 
-export const TEXT_DEV_TOOLS: Record<string, (o: Opts) => TextOut> = {
+export const TEXT_DEV_TOOLS: Record<string, (o: Opts) => TextOut | Promise<TextOut>> = {
   "regex-tester": regexTester,
   "text-diff-checker": textDiffChecker,
   "json-diff-checker": jsonDiffChecker,

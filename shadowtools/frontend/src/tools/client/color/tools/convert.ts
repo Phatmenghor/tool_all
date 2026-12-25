@@ -323,7 +323,7 @@ const universal = makeTool(
     return {
       count: results.length,
       results,
-      swatches: swatches(results.map((r) => parseColor(String((r as Record<string, string>).hex ?? "#000000")))),
+      swatches: swatches(results.map((r) => parseColor(r.hex))),
     } satisfies ReportData;
   },
   [{ input: "#1e90ff" }, { input: "oklch(0.7 0.25 150)\nrgb(255 0 128 / 0.5)", whitePoint: "d65", precision: 3 }],

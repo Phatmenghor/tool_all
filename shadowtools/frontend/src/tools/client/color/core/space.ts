@@ -368,8 +368,6 @@ export function nearestNamed(c: Col, count = 1): { name: string; hex: string; di
 export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = {}): Formatted {
   const o = { ...DEFAULT_FORMAT, ...opt };
   const p = o.precision;
-  const wide = id === "lab" || id === "lch" || id === "oklab" || id === "oklch" || id === "xyz" || id === "css";
-  const wideRgb = id === "linear-rgb" || id === "display-p3" || id === "adobe-rgb" || id === "rec2020" || id === "prophoto";
   const srgb = toSrgb(c, o.gamut);
   const sRgbCol: Col = { mode: "rgb", r: srgb.r, g: srgb.g, b: srgb.b, alpha: srgb.a };
   const meta = (text: string, values: Record<string, number | string>, own = false): Formatted => ({
@@ -507,17 +505,15 @@ export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = 
     }
     case "css":
     default: {
-      void wide;
-      void wideRgb;
       return meta(formatCss(c), { css: formatCss(c) }, true);
     }
   }
 }
 
 /** The colour in each common format, for reports. */
-export function allFormats(c: Col, opt: Partial<FormatOptions> = {}): Record<string, string> {
-  const ids: FormatId[] = ["hex", "rgb", "hsl", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "display-p3"];
-  const out: Record<string, string> = {};
+export function allFormats(c: Col, opt: Partial<FormatOptions> = {}): Record<string, string> & { hex: string } {
+  const ids: FormatId[] = ["rgb", "hsl", "hsv", "hwb", "cmyk", "lab", "lch", "oklab", "oklch", "display-p3"];
+  const out: Record<string, string> & { hex: string } = { hex: formatColor(c, "hex", opt).text };
   for (const id of ids) out[id] = formatColor(c, id, opt).text;
   if (alphaOf(c) < 1) out.hex8 = formatColor(c, "hex8", opt).text;
   out.name = formatColor(c, "name", opt).text;
@@ -532,4 +528,3 @@ export function linearSrgb(c: Col, policy: GamutPolicy = "map"): [number, number
 
 export const channel = num;
 export const convert = to;
-export const RGB_BYTE = (c: Col) => toBytes(c);

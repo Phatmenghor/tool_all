@@ -43,13 +43,27 @@ for (const [name, spec] of Object.entries(specs)) {
   const priv = await keys.generateJwk(spec);
   priv.kid = `demo-${name}`;
   const pub = keys.publicJwk(priv);
-  out.keys[name] = { privateJwk: priv, publicJwk: pub, privatePem: keys.jwkToPem(priv, "private"), publicPem: keys.jwkToPem(pub, "public") };
+  out.keys[name] = {
+    privateJwk: priv,
+    publicJwk: pub,
+    privatePem: keys.jwkToPem(priv, "private"),
+    publicPem: keys.jwkToPem(pub, "public"),
+  };
 }
 // self-signed X.509 certificate for the RSA key (forge only builds fixtures here; the app parses certificates itself)
 {
   const priv = out.keys.rsa.privateJwk;
   const bi = (b64u) => new forge.jsbn.BigInteger(Buffer.from(b64u, "base64url").toString("hex"), 16);
-  const privateKey = forge.pki.setRsaPrivateKey(bi(priv.n), bi(priv.e), bi(priv.d), bi(priv.p), bi(priv.q), bi(priv.dp), bi(priv.dq), bi(priv.qi));
+  const privateKey = forge.pki.setRsaPrivateKey(
+    bi(priv.n),
+    bi(priv.e),
+    bi(priv.d),
+    bi(priv.p),
+    bi(priv.q),
+    bi(priv.dp),
+    bi(priv.dq),
+    bi(priv.qi),
+  );
   const publicKey = forge.pki.setRsaPublicKey(bi(priv.n), bi(priv.e));
   const cert = forge.pki.createCertificate();
   cert.publicKey = publicKey;
@@ -64,8 +78,20 @@ for (const [name, spec] of Object.entries(specs)) {
 }
 
 const algKey = {
-  HS256: "hs", HS384: "hs", HS512: "hs", RS256: "rsa", RS384: "rsa", RS512: "rsa", PS256: "rsa", PS384: "rsa", PS512: "rsa",
-  ES256: "p256", ES384: "p384", ES512: "p521", ES256K: "k1", EdDSA: "ed25519",
+  HS256: "hs",
+  HS384: "hs",
+  HS512: "hs",
+  RS256: "rsa",
+  RS384: "rsa",
+  RS512: "rsa",
+  PS256: "rsa",
+  PS384: "rsa",
+  PS512: "rsa",
+  ES256: "p256",
+  ES384: "p384",
+  ES512: "p521",
+  ES256K: "k1",
+  EdDSA: "ed25519",
 };
 out.tokens = {};
 for (const [alg, k] of Object.entries(algKey)) {
@@ -74,7 +100,11 @@ for (const [alg, k] of Object.entries(algKey)) {
   out.tokens[alg] = await jwt.signCompact(header, payload(), jwk);
 }
 out.tokens.EdDSA448 = await jwt.signCompact({ alg: "EdDSA", typ: "JWT", kid: "demo-ed448" }, payload(), out.keys.ed448.privateJwk);
-out.tokens.expired = await jwt.signCompact({ alg: "HS256", typ: "JWT" }, payload({ iat: NOW - 7200, nbf: NOW - 7200, exp: NOW - 3600 }), hsJwk(HS_SECRET));
+out.tokens.expired = await jwt.signCompact(
+  { alg: "HS256", typ: "JWT" },
+  payload({ iat: NOW - 7200, nbf: NOW - 7200, exp: NOW - 3600 }),
+  hsJwk(HS_SECRET),
+);
 out.tokens.wrongSecret = await jwt.signCompact({ alg: "HS256", typ: "JWT" }, payload(), hsJwk(OTHER_SECRET));
 out.tokens.none = jwt.unsecuredCompact({ typ: "JWT" }, payload());
 out.tokens.minimal = await jwt.signCompact({ alg: "HS256", typ: "JWT" }, { sub: "user-1234" }, hsJwk(HS_SECRET));

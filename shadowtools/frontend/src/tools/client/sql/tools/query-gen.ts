@@ -750,7 +750,16 @@ export const queryGenTools: Record<string, SqlTool> = {
       const table = opts.str("table", "products") ?? "products";
       const columns = splitList(opts.str("columns", "id, name, category, price"), ["id", "name"]);
       const searchColumns = splitList(opts.str("searchColumns", "name, category"), ["name"]);
-      const paramStyle = opts.choice("paramStyle", ["dollar", "question", "named_colon", "at_sign"] as const, "dollar");
+      const requestedStyle = opts.choice("paramStyle", ["dollar", "question", "named_colon", "at_sign"] as const, "dollar");
+      // "$1" placeholders only exist in PostgreSQL (and SQLite); other engines get their native positional/named style.
+      const paramStyle =
+        requestedStyle !== "dollar" || dialect === "postgresql" || dialect === "sqlite"
+          ? requestedStyle
+          : dialect === "mysql" || dialect === "mariadb"
+            ? "question"
+            : dialect === "oracle"
+              ? "named_colon"
+              : "at_sign";
 
       const ph = (n: number, name: string) =>
         paramStyle === "dollar" ? `$${n}` : paramStyle === "question" ? "?" : paramStyle === "named_colon" ? `:${name}` : `@${name}`;
@@ -758,10 +767,13 @@ export const queryGenTools: Record<string, SqlTool> = {
       const qCols = columns.map((c) => quoteIdent(c, dialect)).join(", ");
       const clauses = searchColumns.map((c, idx) => {
         const p = ph(idx + 1, c);
-        return `  (${p} IS NULL OR ${quoteIdent(c, dialect)} ${likeOp} ${p})`;
+        // PostgreSQL cannot infer the type of a parameter first seen in "IS NULL", so the null test casts it explicitly.
+        const nullTest = dialect === "postgresql" ? `${p}::text` : p;
+        return `  (${nullTest} IS NULL OR ${quoteIdent(c, dialect)} ${likeOp} ${p})`;
       });
       const sql = [
         `-- Parameterized optional-filter search query (bind NULL to skip a filter, or '%term%' to match)`,
+        ...(paramStyle === "question" ? ["-- Each ? is bound in order, so supply every filter value twice (once per occurrence)."] : []),
         `SELECT ${qCols}`,
         `FROM ${quoteQualified(table, dialect)}`,
         `WHERE`,

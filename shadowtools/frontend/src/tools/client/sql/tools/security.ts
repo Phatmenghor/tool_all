@@ -582,8 +582,11 @@ export const securityTools: Record<string, SqlTool> = {
       if (dialect === "postgresql") {
         const classes = scope === "ddl_and_roles" ? "ddl, role" : scope === "all_writes" ? "ddl, role, write" : "ddl, role, write, read";
         sql = `-- PostgreSQL pgaudit configuration (postgresql.conf / ALTER SYSTEM)\nALTER SYSTEM SET shared_preload_libraries = 'pgaudit';\nALTER SYSTEM SET pgaudit.log = '${classes}';\nALTER SYSTEM SET pgaudit.log_parameter = 'off'; -- avoid logging PII/secrets\nALTER SYSTEM SET log_connections = 'on';\nALTER SYSTEM SET log_disconnections = 'on';\n-- Restart PostgreSQL to load shared_preload_libraries.`;
-      } else if (dialect === "mysql" || dialect === "mariadb") {
-        sql = `-- MySQL / MariaDB Audit Logging\nINSTALL PLUGIN server_audit SONAME 'server_audit.so';\nSET GLOBAL server_audit_events = '${scope === "ddl_and_roles" ? "CONNECT,QUERY_DDL,QUERY_DCL" : "CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML"}';\nSET GLOBAL server_audit_logging = ON;`;
+      } else if (dialect === "mariadb") {
+        sql = `-- MariaDB Audit Plugin (server_audit)\nINSTALL SONAME 'server_audit';\nSET GLOBAL server_audit_events = '${scope === "ddl_and_roles" ? "CONNECT,QUERY_DDL,QUERY_DCL" : "CONNECT,QUERY_DDL,QUERY_DCL,QUERY_DML"}';\nSET GLOBAL server_audit_logging = ON;`;
+      } else if (dialect === "mysql") {
+        // server_audit is a MariaDB-only plugin; MySQL uses audit_log (Enterprise Edition, also shipped by Percona Server).
+        sql = `-- MySQL Enterprise Audit / Percona Server audit_log plugin (MySQL Community Edition ships no audit plugin)\nINSTALL PLUGIN audit_log SONAME 'audit_log.so';\nSET GLOBAL audit_log_connection_policy = 'ALL';\nSET GLOBAL audit_log_statement_policy = 'ALL';`;
       } else if (dialect === "sqlserver") {
         sql = `CREATE SERVER AUDIT SecurityAudit TO FILE (FILEPATH = '/var/opt/mssql/audit/', MAXSIZE = 100 MB);\nALTER SERVER AUDIT SecurityAudit WITH (STATE = ON);\nCREATE SERVER AUDIT SPECIFICATION SecurityAuditSpec FOR SERVER AUDIT SecurityAudit\n  ADD (FAILED_LOGIN_GROUP),\n  ADD (DATABASE_ROLE_MEMBER_CHANGE_GROUP),\n  ADD (SCHEMA_OBJECT_CHANGE_GROUP)\nWITH (STATE = ON);`;
       } else {

@@ -100,7 +100,7 @@ export function PreviewModal({
             "inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+10px)] rounded-t-[22px] border-t border-border/60",
             "data-[state=closed]:slide-out-to-bottom-full data-[state=open]:slide-in-from-bottom-full",
             // Desktop: keep centered anchoring constant so Fullscreen smoothly zooms in/out
-            "sm:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transition-[width,height,max-width,border-radius,border-color,box-shadow] sm:duration-300",
+            "motion-reduce:transition-none sm:inset-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 sm:transition-[width,height,max-width,border-radius,border-color,box-shadow] sm:duration-300 sm:[transition-timing-function:cubic-bezier(0.22,1,0.36,1)]",
             "sm:data-[state=closed]:zoom-out-95 sm:data-[state=open]:zoom-in-95",
             "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
             "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",

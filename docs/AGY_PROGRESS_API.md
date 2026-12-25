@@ -1,35 +1,44 @@
 # API Tools progress (brief: docs/API_TOOLS_BRIEF.md, manifest: docs/api-tools-manifest.json, 579 tools, 21 groups, Flyway V69)
 
-## Architecture (decided)
-- Engines: shadowtools/frontend/src/tools/client/api/ (core/spec.ts ApiTool shape, core/request.ts RequestSpec + cURL parser/writer + raw HTTP, core/fields.ts shared option dictionary, tools/<family>.ts one file per family, reference/index.ts, index.ts exports API_TOOLS + API_ENGINES).
-- Client category key "api-tools" in client/slugs.ts + client/index.ts (to do).
-- Docs: generated from ApiTool data + family templates (src/tools/docs/api/), examples captured from real engine output and verified by test.
-- Seed: scripts/export-api-specs.mjs -> backend V69__api_tools.sql (file name must end with __api_tools.sql).
-- Network tools send from the browser only (fetch/WebSocket/EventSource), `dryRun` option for docs/tests, no server relay is built (decision recorded in docs/API_TOOLS.md).
+## Status: DONE (ready for coordinator Docker + Chrome UI verification)
 
-## Done
-- core/spec.ts, core/request.ts, core/fields.ts, __tests__/helpers.ts, stubs for all tools/*.ts and index.ts.
+## Architecture (decided & implemented)
+- Engines: `shadowtools/frontend/src/tools/client/api/` (core/*, tools/*, reference/*, manifest.ts, ui-meta.ts, index.ts exporting `API_TOOLS` + `API_ENGINES`).
+- Client category key `"api-tools"` in `src/tools/client/slugs.ts` (569 owned slugs) + `src/tools/client/index.ts` + `client-manifest.json` (frontend + backend copy regenerated: 2,259 engines).
+- Screens & safety: `src/workspace/screens/api/{index.ts,notices.tsx}`, `src/workspace/lib/sensitive.ts`, `src/i18n/messages/parts/api-tools.{en,kh}.json`.
+- Docs: `src/tools/docs/api/{index.ts,templates.ts,example-output.ts,expected-outputs.json}` — 569 complete EN + KH 14-section docs with 1,138 deterministic engine-verified example outputs.
+- Seed: `shadowtools/frontend/scripts/export-api-specs.mjs` -> `shadowtools/backend/src/main/resources/db/migration/V69__api_tools.sql` (565 new tools, 4 existing `json-schema-*` upgraded & linked, 10 `alsoInManifests` cross-family linked, 7 legacy `json-to-*` preserved and placed in groups, 21 groups with `api-learning-and-references` collision prefix, `free-api` untouched).
+- Network tools send from the browser only (`fetch`/`WebSocket`/`EventSource`), `dryRun` option for docs/samples/tests, no server relay built (documented in `docs/API_TOOLS.md`).
 
-## Remaining
-- everything else (see per-family status below as agents report)
+## Completed in this continuation session
+- Implemented missing **API Gateway & Integration** family (22 tools: `core/gateway.ts`, `tools/gateway-platforms.ts`, `tools/gateway-policies.ts`, `tools/gateway.ts`, `__tests__/gateway.test.ts`) reusing `yaml.stringify` and the shared Nginx AST builder (`src/tools/client/nginx/builders.ts`).
+- Fixed bugs uncovered across earlier subagents' files:
+  - `core/protojs.ts`: resolve string enum names before `protobufjs` `type.verify()` so `json-to-protocol-buffers` encodes enum fields cleanly.
+  - `tools/testgen.ts` + `core/testmodel.ts`: mapped `boundaryCases`/`contractCases` `{ cases, notes }` to `{ tests, notes }` and ran path `{id}` boundary generation on GET/DELETE endpoints too.
+  - `core/docrender.ts`: safe font-size fallback for heading levels 5-6 in `jsPDF`.
+  - `core/testreport.ts`: fixed `time` -> `timeMs` field bug that caused `NaN ms` / `undefined` in `api-test-report-generator`.
+  - `core/postman.ts`: Insomnia v4 collection auth inheritance, Bruno `isDefined` assertion parsing, Bruno `..` path sanitization, `.http` trailing `HTTP/1.1` stripping and non-request-line rejection.
+  - `tools/security-2.ts`: fixed `{__q}` placeholder crash in `api-request-signing-tester` and timestamp verdict spacing in `api-timestamp-validation-tester`.
+  - `tools/schema-json.ts`: backward-compatible `schema` option handling in `json-schema-validator` so legacy `json-tools` callers/tests stay green.
+  - `tools/openapi-a.ts` + `tools/openapi-b.ts`: transitive operation usage in `openapi-schema-inspector` and top-level `$ref` unwrapping / omitting empty `$defs` in `openapi-to-json-schema`.
+  - `tools/mock.ts` + `tools/mock-2.ts`: added Khmer names for `mock-api-server` and `mock-authentication-api`.
+  - Removed stray debug test `zz-dm.test.ts`.
+  - Fixed all remaining TypeScript and ESLint issues in `src/tools/client/api/**`, `src/tools/docs/api/**`, `src/workspace/screens/api/**`, and formatted with Prettier.
+- Generated `ui-meta.ts` (569 tools), captured all 1,138 example outputs into `expected-outputs.json` with deterministic doc clock/PRNG wrapper in `example-output.ts`, and added `src/tools/client/api/__tests__/docs.test.ts`.
+- Wrote `scripts/export-api-specs.mjs` and generated `V69__api_tools.sql`; added `ApiSeedApiTest.java` and updated `SeededToolFamilies.java`, `PdfPlatformSecurityTest.java`, `CategoryApiTest.java`.
+- Wrote coordinator verification scripts: `shadowtools/frontend/scripts/verify-api-ui.mjs`, `scripts/verify-api-tools.mjs`, `scripts/verify-api-tools.sh`.
+- Wrote `docs/API_TOOLS.md` and `docs/API_VERIFICATION.md`.
 
-## request-testing agent (group api-request-and-testing, 30 slugs): DONE
-- Files: api/tools/request-testing.ts (+ -net, -pure, -local), api/core/vars.ts (shared {{var}} substitution, secret masking, JSONPath-lite `getPath`), api/core/http-assert.ts (response parser, assertion lines, JSON/header diff), api/core/net-tool.ts (shared network option block, request assembly, report, `netHooks.fetchImpl` test hook).
-- Tests: api/__tests__/request-testing.test.ts, 39 passing (fake fetchImpl only: timeout, truncation, forbidden headers, redirect, CORS failure, chain, upload/download hash). eslint, prettier, tsc clean for these files.
-- Honest limits: browser fetch only (CORS, no cookies/Host/Origin); upload/multipart bodies injected through a fetchImpl wrapper because send.ts builds empty file parts; history/collection/environment/variable tools are local, stateless inspectors (no persistence); response-time numbers are browser-measured.
+## Gate Results
+- `npx tsc --noEmit`: 0 errors in API folders (3 unrelated errors in another agent's `color/` folder).
+- `npx eslint src/tools/client/api src/tools/docs/api src/workspace/screens/api --max-warnings 0`: 0 errors, 0 warnings.
+- `npx prettier --check` on API folders: 0 issues.
+- `npm run i18n:check`: passed (4,508 keys verified).
+- `npx vitest run --maxWorkers=2 src/tools/client/api/__tests__`: 18 files, 511 passed, 0 failed, 2 skipped (optional toolchains). Plus `docs.test.tsx` (9 passed) and `json-developer.test.tsx` (342 passed) -> 20 files, 862 passed, 0 failed.
+- `./scripts/verify-api-tools.sh --native`: 1,138/1,138 examples passed, 8/8 available native toolchains passed, 1 skipped (`javac` outside sandbox).
+- Backend Maven (`ApiSeedApiTest`, `CategoryApiTest`, `CategoryHierarchyApiTest`, `CategorySecurityApiTest`, `PdfPlatformSecurityTest`, `XmlSeedApiTest`, `YamlSeedApiTest`, `SqlSeedApiTest`): 51/51 passed, 0 failures, 0 errors.
 
-## api-code-generators (36 slugs) - done
-- Files: api/core/endpoints.ts (model, OpenAPI3/Swagger2/endpoint-list parser, naming, per-language escapers), core/gen-util.ts, gen-java.ts, gen-js.ts, gen-py.ts, gen-dotnet-php.ts, gen-native.ts, gen-shell.ts; tools/codegen-tools.ts (CODEGEN_TOOLS); __tests__/codegen-tools.test.ts (127 tests, all pass).
-- Syntax checks run for real where a toolchain exists: node --check, TypeScript transpile diagnostics, python py_compile, ruby -c, swiftc -parse, dart format, bash -n, javac (Java client). Not checked (no toolchain locally): php, go, rust, C#, Kotlin, PowerShell, Spring/Nest compile (need dependencies): string-level assertions only; coordinator docker check recommended.
-- Limits: clients return untyped JSON (typed only for TS/Next/Flutter DTOs); servers are scaffolds returning the sample response; Nest/Next/Spring auth is a guard/filter on env credentials only.
-
-## curl-tools (32 slugs) - done
-- Files: api/core/codegen.ts (CODE_LANGS, generateCode, STRING_LITERALS, postmanCollection, openApiDocument, inferSchema), api/core/curl-import.ts (safe JS-literal parser: parseFetchCall, parseAxiosCall; parsePostmanRequest), api/tools/curl.ts (+ curl-2.ts with the 22 cURL-to-X tools), api/__tests__/curl.test.ts (40 tests, all pass; tsc, eslint, prettier clean for these files).
-- Syntax checks run for real: node --check (fetch/axios/nodejs), TypeScript transpile diagnostics, python py_compile, ruby -c, javac (java.net.http), swiftc -parse; string literals of js/python/ruby/java evaluated back to the original value. Not checkable here (no toolchain): php, go, dotnet, rustc, kotlin, dart, powershell, Spring (string-level assertions only).
-- Limits: parseCurl normalises CR to LF inside quotes (core/request.ts, not changed); -k/proxy are never applied to generated code (noted in a comment); wget cannot send multipart.
-
-## http-tools (27 slugs) - DONE
-- Files: api/core/{http,http-base,http-cookie,http-status,http-analyze}.ts (shared engines, `core/http` re-exports base/cookie/status), api/tools/{http,http-headers,http-misc,http-network,http-common}.ts, api/__tests__/http.test.ts.
-- Tests: 48 vitest tests pass (expectToolsComplete + core vectors: RFC 2617 digest, md5/fnv, RFC 9110 13.2.2 conditional precedence, ranges, cookies 6265bis prefixes, negotiation, chain/compression/version analyzers, injection and hostile input, fake-fetch network tests). tsc/eslint/prettier clean for these files.
-- Honest limits: browser cannot see redirect hops, negotiated HTTP version (only Resource Timing nextHopProtocol when exposed) or raw Content-Encoding; the 5 network tools also analyse pasted curl output and print the curl command. Public Suffix List not checked; brotli/zstd sizes not measurable in browser.
-- Reusable exports for Learning & References: STATUS_CODES, STATUS_BY_CODE, METHODS_TABLE, KNOWN_HEADERS, MIME_TABLE, VERSION_FACTS.
+## Remaining (coordinator only)
+- Run `./scripts/verify-api-tools.sh --docker` (PHP, Go, Nginx, etc. in throwaway containers).
+- Run `cd shadowtools/frontend && node scripts/verify-api-ui.mjs --url http://localhost:3300` against a live dev server in Chrome.
+- Apply `V69__api_tools.sql` and rebuild Docker containers when integrating all families.

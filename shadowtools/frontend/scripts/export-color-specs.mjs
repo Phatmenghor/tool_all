@@ -91,8 +91,7 @@ function definitionJson(tool) {
 
 const subEnDesc =
   "Pick, convert, harmonize, mix, analyze, check WCAG/APCA contrast, simulate colour vision deficiency, inspect image colours and export palettes in your browser.";
-const subKhDesc =
-  "ជ្រើសរើស បម្លែង ផ្គូផ្គង លាយ វិភាគ ពិនិត្យកម្រិតផ្ទុយ WCAG/APCA ក្លែងធ្វើភាពខ្វះការមើលឃើញពណ៌ ពិនិត្យពណ៌រូបភាព និងនាំចេញក្ដារលាយពណ៌ក្នុងកម្មវិធីរុករក។";
+const subKhDesc = "ជ្រើសរើស បម្លែង ផ្គូផ្គង លាយ វិភាគ ពិនិត្យកម្រិតផ្ទុយ WCAG/APCA ក្លែងធ្វើភាពខ្វះការមើលឃើញពណ៌ ពិនិត្យពណ៌រូបភាព និងនាំចេញក្ដារលាយពណ៌ក្នុងកម្មវិធីរុករក។";
 
 const sql = [
   "-- V68: Color Tools under Developer Tools (re-parents existing `color-tools` from `images-design`, adds 13 groups and 384 new tools; upgrades the 5 existing tools).",

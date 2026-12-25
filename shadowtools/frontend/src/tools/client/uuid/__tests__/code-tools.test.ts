@@ -50,10 +50,10 @@ const have = (cmd: string, args: string[] = ["--version"]) => {
     return false;
   }
 };
-/* Run the candidate: on Windows `python3` can be the Microsoft Store stub, which starts but is not an interpreter. */
+/* Generated Python uses 3.10 type annotations. Run each candidate to verify its version. */
 const PYTHON = ["python3", "python"].find((cmd) => {
-  const r = spawnSync(cmd, ["-c", "import sys; print(sys.version_info[0])"], { encoding: "utf8" });
-  return r.status === 0 && r.stdout.trim() === "3";
+  const r = spawnSync(cmd, ["-I", "-c", "import sys; sys.exit(not ((3, 10) <= sys.version_info[:2] < (4, 0)))"]);
+  return r.status === 0;
 });
 const V5_DNS_EXAMPLE = "2ed6657d-e927-568b-95e1-2665a8aea6a2";
 

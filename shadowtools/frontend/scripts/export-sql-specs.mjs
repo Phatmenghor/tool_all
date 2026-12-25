@@ -177,16 +177,16 @@ AND NOT EXISTS (SELECT 1 FROM tool_category_links l WHERE l.tool_id = t.id AND l
 function definitionJsonFor(slug, spec) {
   const options = spec.options.map((opt) => {
     const desc = sqlFieldDescription(opt.name);
-    const labelEn = opt.name
-      .replace(/([a-z])([A-Z])/g, "$1 $2")
-      .replace(/^./, (c) => c.toUpperCase());
+    const labelEn = opt.name.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
     return {
       ...opt,
       label: labelEn,
       labelKh: labelEn,
       description: desc.en,
       descriptionKh: desc.kh,
-      ...(opt.options ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) } : {}),
+      ...(opt.options
+        ? { options: opt.options.map((o) => ({ value: o.value, label: o.label ?? o.value, labelKh: o.label ?? o.value })) }
+        : {}),
     };
   });
   const [basic, advanced] = getSqlSamples(slug);
@@ -275,4 +275,6 @@ WHERE slug = ${quote(slug)} AND group_id IS NULL;`);
 
 const outPath = new URL("../../backend/src/main/resources/db/migration/V61__sql_tools.sql", import.meta.url);
 writeFileSync(outPath, sql.join("\n\n") + "\n", "utf8");
-console.log(`Generated V61__sql_tools.sql: ${created} new tools, ${existingUpdated} existing grouped, ${linked} sibling linked, 4 legacy grouped.`);
+console.log(
+  `Generated V61__sql_tools.sql: ${created} new tools, ${existingUpdated} existing grouped, ${linked} sibling linked, 4 legacy grouped.`,
+);

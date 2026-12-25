@@ -95,7 +95,40 @@ function generateColumnValue(col: SqlColumnDef, rowIndex: number, rand: () => nu
   }
 }
 
-function generateForSchema(tables: SqlTableDef[], rowCount: number, seed: number, locale: "en" | "kh", dialect: SqlDialect): string {
+/** Boundary-row literal for one column: valid for the column type (NULL, zero, epoch dates, nil UUID, empty JSON, unicode text). */
+function edgeCaseValue(col: SqlColumnDef, idx: number): unknown {
+  const numeric = ["smallint", "integer", "bigint", "serial", "bigserial"].includes(col.canonicalType);
+  if (col.primaryKey && numeric) return 9999 + idx;
+  if (col.nullable && !col.primaryKey) return null;
+  if (col.enumValues && col.enumValues.length > 0) return col.enumValues[0];
+  if (numeric || ["decimal", "float", "double"].includes(col.canonicalType)) return 0;
+  switch (col.canonicalType) {
+    case "boolean":
+      return false;
+    case "date":
+      return "1970-01-01";
+    case "time":
+      return "00:00:00";
+    case "timestamp":
+    case "timestamptz":
+      return "1970-01-01 00:00:00";
+    case "uuid":
+      return "00000000-0000-4000-8000-000000000000";
+    case "json":
+      return "{}";
+    default:
+      return "O'Connor ខ្មែរ";
+  }
+}
+
+function generateForSchema(
+  tables: SqlTableDef[],
+  rowCount: number,
+  seed: number,
+  locale: "en" | "kh",
+  dialect: SqlDialect,
+  includeEdgeRow = false,
+): string {
   const rand = mulberry32(seed);
   // Sort parent tables before FK children
   const ordered: SqlTableDef[] = [];
@@ -143,6 +176,18 @@ function generateForSchema(tables: SqlTableDef[], rowCount: number, seed: number
       tuples.push(`  (${vals.join(", ")})`);
     }
     void generatedKeys;
+    if (includeEdgeRow) {
+      const edgeVals = cols.map((col, idx) => {
+        const fk = tbl.foreignKeys.find((f) => f.columns[0]?.toLowerCase() === col.name.toLowerCase());
+        const pool = fk ? pkValues.get(`${fk.refTable.toLowerCase()}.${(fk.refColumns[0] ?? "id").toLowerCase()}`) : undefined;
+        // A foreign key must point at the parent's boundary row (generated just before), never at a name or text value.
+        const val = pool && pool.length > 0 ? pool[pool.length - 1] : edgeCaseValue(col, idx);
+        const key = `${tbl.name.toLowerCase()}.${col.name.toLowerCase()}`;
+        pkValues.set(key, [...(pkValues.get(key) ?? []), val]);
+        return quoteLiteral(val, dialect);
+      });
+      tuples.push(`  (${edgeVals.join(", ")})`);
+    }
     chunks.push(`INSERT INTO ${qT} (${qCols})\nVALUES\n${tuples.join(",\n")};`);
   }
   return chunks.join("\n\n");
@@ -180,29 +225,8 @@ export const dataGenTools: Record<string, SqlTool> = {
       const includeEdgeCases = opts.bool("includeEdgeCases", true);
       const schema = parseSchemaDdl(source, dialect);
       if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
-      const rand = mulberry32(seed);
-      const parts: string[] = [];
-      for (const tbl of schema.tables) {
-        const qT = quoteQualified(tbl.name, dialect);
-        const qCols = tbl.columns.map((c) => quoteIdent(c.name, dialect)).join(", ");
-        const tuples: string[] = [];
-        for (let i = 0; i < 3; i += 1) {
-          tuples.push(`  (${tbl.columns.map((c) => quoteLiteral(generateColumnValue(c, i, rand, "en"), dialect)).join(", ")})`);
-        }
-        if (includeEdgeCases) {
-          // Boundary row: NULLs on nullable columns, 0 on numbers, empty/unicode strings
-          const edge = tbl.columns.map((c, idx) => {
-            if (c.primaryKey) return quoteLiteral(9999 + idx, dialect);
-            if (c.nullable) return "NULL";
-            if (["integer", "bigint", "smallint", "decimal", "float", "double"].includes(c.canonicalType)) return "0";
-            if (c.canonicalType === "boolean") return quoteLiteral(false, dialect);
-            return quoteLiteral("O'Connor ខ្មែរ", dialect);
-          });
-          tuples.push(`  (${edge.join(", ")})`);
-        }
-        parts.push(`INSERT INTO ${qT} (${qCols})\nVALUES\n${tuples.join(",\n")};`);
-      }
-      return sqlText(parts.join("\n\n"), "test-data.sql", { dialect, tables: schema.tables.length, includeEdgeCases, seed });
+      const sql = generateForSchema(schema.tables, 3, seed, "en", dialect, includeEdgeCases);
+      return sqlText(sql, "test-data.sql", { dialect, tables: schema.tables.length, includeEdgeCases, seed });
     },
     [
       dialectOpt(),
