@@ -3,3 +3,12 @@
 *.p12 binary
 *.pfx binary
 *.der binary
+
+# Shell scripts and compose files must keep LF on Windows too, or bash fails with "\r: command not found".
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+
+# The data bundle from scripts/setup.sh export is binary.
+*.tar.gz binary

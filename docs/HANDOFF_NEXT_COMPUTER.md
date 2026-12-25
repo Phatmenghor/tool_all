@@ -1,90 +1,91 @@
-# Handoff to the next computer (written 2026-12-24)
+# Moving to another computer
 
-All work from this Mac is on `origin/development` (commit `bb4ed30`, nothing ahead), plus a few docs
-(`docs/AGY_PROGRESS_*.md`, `docs/API_VERIFICATION.md`, `docs/UUID_VERIFICATION.md`) that were still
-uncommitted when this file was written. Nothing was ever pushed to `main`. Every job on this Mac was stopped.
+One script does it all: `scripts/setup.sh`. It checks Docker, builds `.env`, creates the volumes,
+starts PostgreSQL / Redis / Resource Storage, restores your data, creates the ShadowTools image key,
+then builds and starts backend, frontend and free-api.
 
-## 1. Set up the new computer (first time only)
+## On the OLD computer: pack the data
 
-Needs Docker Desktop, Git, Node 24, Java 25 (or run Maven through docker), Claude Code, Codex CLI and
-Antigravity (`agy`) logged in to their own accounts.
+```bash
+bash scripts/setup.sh export
+```
+
+This writes `data/migration/tool_all_data_<time>.tar.gz` with all three databases (`shadowtools`,
+`movie`, `shadowtools_free`), the uploaded files (image storage), your `.env` and a manifest.
+It contains passwords and all data. By the owner's choice it is committed to git (`data/migration/` is the one
+tracked part of `data/`), so a plain `git pull` on the new computer brings the data too; only the newest bundle is
+kept. Because the repository is public, anyone can read it: change the passwords before real use.
+Redis is a cache and is not exported, so people sign in again. Run `export` again and commit before you move.
+
+## On the NEW computer
+
+Needs Docker Desktop (running, at least 6 GB memory), Git, `curl`, `openssl`, and `python3` or `node`.
+On Windows use Git Bash.
 
 ```bash
 git clone https://github.com/Phatmenghor/tool_all.git && cd tool_all && git checkout development
-# if the repo already exists: git checkout development && git pull origin development
+bash scripts/setup.sh          # the bundle comes with the clone (data/migration), the newest one is used
 ```
 
-`.env` is tracked in git (development-only values, by the owner's decision), so it arrives with the clone.
+Without a bundle the same command still works and starts an empty system: the app creates the tool
+catalog itself, but your users, settings and uploads are not there.
 
-```bash
-docker volume create tool_all_shadowtools-pg && docker volume create tool_all_movie-storage
-bash scripts/services/postgres.sh start
-for db in movie shadowtools shadowtools_free; do docker compose -f services/postgres.yml --env-file .env exec -T postgres psql -U postgres -c "CREATE DATABASE $db"; done
-bash scripts/deploy/up.sh services
-# create the ShadowTools media key as described in HANDOFF.md, then:
-cd shadowtools/frontend && npm ci
-```
+Options: `bash scripts/setup.sh install [bundle.tar.gz] [--all] [--yes]`
+- `--all` also starts the movie site (default is ShadowTools + free-api).
+- `--yes` skips the "this replaces the data" question (only asked when the computer already has data).
 
-**Flyway warning.** Migrations present: V59-V62, V64-V67, V69. **V63 (Encryption & Hashing) and V68 (Color
-Tools) do not exist yet.** Do NOT start the backend against a database that already ran V64+ before V63 and
-V68 exist, or Flyway will refuse the lower-numbered migrations. On a fresh database, either write V63 and V68
-first, or set `spring.flyway.out-of-order=true` for development only.
+Other commands: `bash scripts/setup.sh status` and `bash scripts/setup.sh down` (stops everything,
+data stays in the Docker volumes).
 
-## 2. Where every tool family stands
+When it finishes it prints the addresses: website `http://localhost:3000`, API `http://localhost:8081`,
+images `http://localhost:8390`, how many tools are active, and the admin e-mail (the password is
+`APP_ADMIN_PASSWORD` in `.env`).
 
-"Agent-reported" means a worker said so; nothing below was re-run by the lead unless it says verified.
+## Windows, step by step
 
-| Family | Tools | Migration | State |
-|---|---|---|---|
-| JSON, data formats, nginx | 103 / 29 / 115 | V56-V58 | done, verified earlier |
-| XML | 106 | V59 | done, verified (engines, docker, 408/424 browser; 3 tools need file/option input) |
-| YAML | 146 | V60 | done, 584/584 browser; 18 docker checks started, result not recorded: rerun `bash scripts/verify-yaml-tools.sh --native --docker` |
-| SQL | 253 | V61 | done, 1,004/1,012 browser; `excel-to-sql`, `csv-to-sql-inserts` need file upload; real PostgreSQL/MySQL/MariaDB runs NOT done |
-| Free APIs (own subcategory) | 1 | V66 | done, applied to the old Mac DB |
-| Other Dev Tools removed | - | V67 | written, category tests pass except one count that follows other families' counts |
-| Encoding & Decoding | 263 | V62 | agent-reported complete, lead check pending (`docs/ENCODING_VERIFICATION.md`) |
-| UUID & ID Generators | 280 | V65 | agent-reported COMPLETE (`docs/UUID_VERIFICATION.md`), lead check pending |
-| API Tools | 569 owned (+10 shared) | V69 | agent-reported DONE (`docs/API_VERIFICATION.md`), lead check pending |
-| JWT Tools | 251 | V64 | agent-reported done: 1,426 JWT tests, 51 backend tests pass (1 skipped waiting on V63); `docs/JWT_VERIFICATION.md` |
-| Encryption & Hashing | 299 | **V63 missing** | PARTIAL: engines exist (hash, symmetric, asymmetric, password, otp-pq, keygen, certs, token, fileenc, analysis, reference); NOT done: `slugs.ts` key, `client/index.ts` wiring, `sensitive.ts`, docs generator and EN+KH docs, screens, i18n parts, seed, tests for the later engines |
-| Color Tools | 386 | **V68 missing** | PARTIAL: core, `pick`, `convert`, `palette`, `mix`, `gradient` written; NOT done: a11y, image, css, theme, analyze, charts, io, learn tools, screens, docs, i18n, manifest tweaks, seed, re-parenting `color-tools` under Developer Tools, test updates |
+1. Install **Docker Desktop** (WSL 2 backend) and **Git for Windows** (it includes Git Bash, `curl`, `openssl`, `tar`),
+   plus **Node.js** or **Python 3** (the script uses one of them to read JSON). Start Docker Desktop and wait until it says running.
+   In Docker Desktop > Settings > Resources give it 8 GB of memory if you can.
+2. Open **Git Bash** (not PowerShell, not cmd) and run:
+   ```bash
+   git clone https://github.com/Phatmenghor/tool_all.git
+   cd tool_all && git checkout development
+   ```
+3. In the same Git Bash window: `bash scripts/setup.sh` (the data bundle came with the clone).
+4. Open http://localhost:3000.
 
-## 3. What the lead (Claude Code on the new computer) must do, in order
+Windows notes: the repo's `.gitattributes` keeps `.sh` files on LF line endings (push it before cloning, otherwise bash
+shows `\r: command not found`); the script converts temp paths to `C:/...` form for Docker. Not tried on Windows yet.
 
-1. Read `docs/CODEX_ENGINEERING_RULES.md`, `docs/FRONTEND_STANDARDS.md`, each `docs/*_TOOLS_BRIEF.md` and each `docs/AGY_PROGRESS_*.md`.
-2. Finish the two partial families with workers (section 4).
-3. Repo-wide gates, fix what other families broke (last full run: tsc 61 diagnostics outside JWT, eslint 10 errors / 75 warnings, vitest 7 failed of 5,542 incl. the `calc-units-color-qr` golden file, Prettier failures in a few files):
-   `npx tsc --noEmit`, `npx eslint src --max-warnings 0`, `npx prettier --check .`, `npm run i18n:check`,
-   `npx vitest run --maxWorkers=2` (frontend); `mvn -o test` (backend, full suite; fix stale count tests: `CategoryApiTest` developer-tools count and implemented-tools total depend on which migrations exist).
-4. Back up the DB (`pg_dump` into `backups/`), rebuild the stack (`bash scripts/deploy/up.sh tools`), confirm Flyway applied everything.
-5. Docker checks the workers could not run: compile the generated C#, Kotlin, Go, PHP, Rust and PowerShell code (UUID code generators, API cURL and API code generators), the YAML toolchain checks, and real PostgreSQL / MySQL / MariaDB runs for generated SQL.
-6. Real-browser checks, one script per family (`shadowtools/frontend/scripts/verify-*-ui.mjs`: xml, yaml, sql, encoding, jwt, uuid, api, crypto, color), 4 layouts each (desktop/phone x English/Khmer x light/dark). Every tool's Sample button must work.
-7. Hand-check the file-input tools that scripts cannot drive, then write `docs/VERIFICATION_REPORT.md` with real counts and honest limits.
-8. Do not commit or push unless the owner asks (the owner's own script commits and pushes).
+## What it does, step by step
 
-## 4. Worker commands (one worker per family, never two on the same family)
+1. Checks Docker is running, tools exist, and warns about low Docker memory.
+2. First time on this computer with a bundle: uses the `.env` from the bundle (keeps yours as
+   `.env.before-restore`). Otherwise keeps your `.env` and only fills missing or `change-me` secrets.
+3. Creates the Docker volumes `tool_all_shadowtools-pg` and `tool_all_movie-storage`, starts PostgreSQL
+   and Redis, creates the three databases.
+4. With a bundle: drops and restores each database, then restores the uploaded files.
+5. Starts Resource Storage, then reads or creates the `shadowtools` image project and writes its key to
+   `SHADOWTOOLS_MEDIA_KEY` in `.env` (the key lives inside the storage database, so this keeps the two in step).
+6. Builds the images one at a time (the Java builds need memory), then starts the apps and waits until healthy.
+   The backend applies any newer database migrations itself on start (Flyway).
 
-Use the account limits: Claude and Codex have 5-hour windows; `agy usage` shows Antigravity's two pools
-(Gemini, Claude/GPT). `bash scripts/agent-status.sh --watch` shows all workers.
+Safe to run again: existing secrets are kept, volumes and databases are reused, and a bundle is only
+restored when you give one (it asks first if the computer already has data).
 
-Codex CLI (Encryption & Hashing):
-```bash
-codex exec -s workspace-write -C "$PWD" "Read docs/CRYPTO_TOOLS_BRIEF.md, docs/CODEX_ENGINEERING_RULES.md and docs/AGY_PROGRESS_CRYPTO.md, check what is on disk, and finish the Encryption & Hashing task: the NOT-done list in HANDOFF section 2 of docs/HANDOFF_NEXT_COMPUTER.md, including V63. Rules: no git write commands, never push, no .env printing, no docker, wrap heavy commands (tsc, vitest --maxWorkers=2, eslint, mvn) so only one runs at a time, keep docs/AGY_PROGRESS_CRYPTO.md current, never fake results, final report with counts and honest limits."
-```
+## Verified and not verified
 
-Antigravity (Color Tools), Gemini or Claude model:
-```bash
-agy -p "Read docs/COLOR_TOOLS_BRIEF.md and docs/AGY_PROGRESS_COLOR.md, check what is on disk, and finish the Color Tools task (the NOT-done list in docs/HANDOFF_NEXT_COMPUTER.md section 2), including V68 and re-parenting color-tools under developer-tools with all tests updated. Rules: no git write commands, never push, no .env printing, no docker, one heavy command at a time, keep docs/AGY_PROGRESS_COLOR.md current, never fake results, final report with counts and honest limits." --model gemini-4-neon-high --mode auto --sandbox
-```
+Checked on the old Mac: `export` produces a complete bundle; restoring the real bundle into a scratch
+database gave the same tool count, Flyway version, users and translations; restoring the files into a
+scratch volume gave an identical file list; the `.env` generator output is accepted by Docker Compose
+for every profile; the key lookup and the `.env` helpers pass their checks.
 
-## 5. One-paste prompt for Claude Code on the new computer
+Not run end to end: the full `install` on a computer with empty volumes, and the path that creates the
+image project from nothing. Do a first run while the old computer is still available. If a step fails the
+script stops with a message that names it; re-running is safe.
 
-```
-Read docs/HANDOFF_NEXT_COMPUTER.md first, then continue all remaining work until everything is complete.
-You are the lead. Start the Encryption & Hashing job on Codex CLI and the Color Tools job on Antigravity
-(commands in section 4), monitor them with scripts/agent-status.sh, and alert me when any worker hits a
-limit so I can swap accounts. While they run, do lead verification of the finished families (Encoding, UUID,
-API, JWT) as in section 3. Do not commit, push, or switch branches; leave everything as uncommitted edits on
-the development branch. Never read or print secrets. Be honest about what is verified and what is not, and
-finish with the report described in section 3.
-```
+## Current state of the project
+
+Every tool family is built, migrated and verified (see `docs/VERIFICATION_REPORT.md`): 3,504 active tools,
+migrations V1-V71. Open limits and the security notes are listed in that report. The repository is
+public and holds development passwords: change them before any real deployment.
