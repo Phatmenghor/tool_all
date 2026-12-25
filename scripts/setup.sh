@@ -4,12 +4,15 @@
 #   OLD computer:  bash scripts/setup.sh export            -> data/migration/tool_all_data.tar.gz
 #   NEW computer:  copy that file into <repo>/data/migration/, then
 #                  bash scripts/setup.sh                   (same as: install)
-#                  bash scripts/setup.sh install [bundle.tar.gz] [--all] [--yes]
+#                  bash scripts/setup.sh install [bundle.tar.gz] [--all] [--keep-data]
 #   Anytime:       bash scripts/setup.sh status | down | help
 #
 # install: checks Docker, builds .env (random secrets the first time), creates the volumes, starts
 # PostgreSQL / Redis / Resource Storage, restores the bundle (databases + uploaded files) when one
 # is given, creates the ShadowTools image key, then builds and starts backend, frontend and free-api.
+# Restoring REPLACES the databases and uploaded files without asking; what was there is first saved
+# in ~/tool_all_backups (the newest 3 are kept). --keep-data leaves the current data alone.
+# If an image cannot be built, the others still start; a failed frontend runs on this computer with npm.
 # --all also starts the movie site. The bundle holds passwords and all data and is committed to git by choice.
 # Works with bash 3.2 (macOS) and Git Bash on Windows.
 set -euo pipefail
@@ -153,14 +156,50 @@ app_compose() { # app_compose <all:0|1> <compose args...>
   if [ "$all" = 1 ]; then docker compose --env-file .env --profile free-api --profile movie "$@"; else docker compose --env-file .env --profile free-api "$@"; fi
 }
 
+# On a network that inspects HTTPS, scripts/export-extra-ca.ps1 (Windows) saves this file once.
+use_extra_ca() {
+  local f="$HOME/.tool_all_extra_ca.pem"
+  [ -z "${EXTRA_CA_FILE:-}" ] && [ -s "$f" ] || return 0
+  if command -v cygpath >/dev/null; then f=$(cygpath -m "$f"); fi
+  export EXTRA_CA_FILE="$f"
+  note "building the frontend with the extra root certificate from $f"
+}
+
+FAILED_BUILDS=""
 build_and_start_apps() {
-  local all=$1 svc services="backend frontend free-api"
+  local all=$1 svc services="backend frontend free-api" built=""
+  use_extra_ca
   [ "$all" = 1 ] && services="$services movie-backend movie-frontend"
   say "Building images one at a time (first build takes several minutes, needs internet)"
-  for svc in $services; do note "building $svc"; app_compose "$all" build "$svc"; done
+  FAILED_BUILDS=""
+  for svc in $services; do
+    note "building $svc"
+    if app_compose "$all" build "$svc"; then built="$built $svc"; else
+      FAILED_BUILDS="$FAILED_BUILDS $svc"
+      note "$svc did not build: continuing with the others"
+    fi
+  done
+  [ -n "$built" ] || return 0
   say "Starting the apps"
   # shellcheck disable=SC2086
-  app_compose "$all" up -d --wait $services
+  app_compose "$all" up -d --wait $built || note "some apps did not become healthy: see docker compose logs"
+}
+
+# Runs after the status table. A frontend that could not be built in Docker runs here with npm instead.
+finish() {
+  [ -n "$FAILED_BUILDS" ] || { say "Done: everything was built and started"; return 0; }
+  say "Not built:$FAILED_BUILDS"
+  case " $FAILED_BUILDS " in
+    *" backend "*) die "The website needs the backend. Fix its build error above, then run this again." ;;
+    *" frontend "*) ;;
+    *) die "The other apps are running. Fix the build errors above, then run this again." ;;
+  esac
+  command -v npm >/dev/null || die "npm is not installed, so the frontend cannot run outside Docker."
+  app_compose 1 stop frontend >/dev/null 2>&1 || true # an older container would hold port 3000
+  cd shadowtools/frontend
+  [ -d node_modules/next ] || npm ci --no-audit --no-fund
+  say "Starting the frontend on this computer: http://localhost:3000  (keep this window open; Ctrl+C stops it)"
+  npm run dev -- -p 3000
 }
 
 # ---------------------------------------------------------------------------------------- data
@@ -206,20 +245,39 @@ export_bundle() {
   note "On the new computer: git pull, then run  bash scripts/setup.sh  (it finds the newest bundle in data/migration/)."
 }
 
-restore_bundle() { # restore_bundle <bundle> <yes:0|1> <fresh_pg:0|1>
-  local bundle=$1 yes=$2 fresh=$3 dir db answer
+# Saves the current databases and uploads before a restore replaces them. Any failure stops the script.
+backup_current() {
+  local root="${BACKUP_DIR:-$HOME/tool_all_backups}" out db user
+  out="$root/$(date '+%Y%m%d-%H%M%S')"
+  say "Saving the current data to $out"
+  mkdir -p "$out"
+  chmod 700 "$root" "$out"
+  user=$(dbuser)
+  for db in $DATABASES; do
+    if db_exists "$db"; then "${PG[@]}" exec -T postgres pg_dump -U "$user" --no-owner --no-privileges "$db" >"$out/db_$db.sql" || die "Could not save $db, so nothing was replaced."; fi
+  done
+  if docker volume inspect "$STORAGE_VOLUME" >/dev/null 2>&1; then
+    docker run --rm -v "$STORAGE_VOLUME":/data:ro -v "$(hostpath "$out")":/out --entrypoint tar "$HELPER_IMAGE" czf /out/storage.tar.gz -C /data . ||
+      die "Could not save the uploaded files, so nothing was replaced."
+  fi
+  # keep the newest 3 (the names are timestamps, so they sort by age)
+  ls -1d "$root"/2*-* | sort -r | tail -n +4 | while IFS= read -r db; do rm -rf "$db"; done
+}
+
+restore_bundle() { # restore_bundle <bundle> <fresh_pg:0|1>
+  local bundle=$1 fresh=$2 dir db
   [ -f "$bundle" ] || die "Bundle not found: $bundle"
   new_tmp; dir=$NEW_TMP
-  tar xzf "$bundle" -C "$dir" || die "Could not read the bundle (is it complete?)."
+  # a bundle made on a Mac carries file tags that GNU tar only warns about
+  local quiet=""
+  if tar --version 2>/dev/null | grep -q GNU; then quiet="--warning=no-unknown-keyword"; fi
+  # shellcheck disable=SC2086
+  tar $quiet -xzf "$bundle" -C "$dir" || die "Could not read the bundle (is it complete?)."
   note "bundle: $(tr '\n' ' ' <"$dir/manifest.txt" 2>/dev/null)"
-  if [ "$yes" != 1 ] && [ "$fresh" != 1 ]; then
-    printf 'This REPLACES the databases and uploaded files on this computer with the bundle. Type yes: '
-    read -r answer
-    [ "$answer" = yes ] || die "Cancelled."
-  fi
   # nothing may use the databases or the file volume while they are replaced
   app_compose 1 down >/dev/null 2>&1 || true
   bash scripts/services/resource-storage.sh stop >/dev/null 2>&1 || true
+  if [ "$fresh" != 1 ]; then backup_current; fi
   local user
   user=$(dbuser)
   for db in $DATABASES; do
@@ -237,11 +295,12 @@ restore_bundle() { # restore_bundle <bundle> <yes:0|1> <fresh_pg:0|1>
 
 # --------------------------------------------------------------------------------------- install
 install() {
-  local bundle="" all=0 yes=0 arg fresh=0
+  local bundle="" all=0 keep=0 arg fresh=0
   for arg in "$@"; do
     case "$arg" in
       --all) all=1 ;;
-      --yes | -y) yes=1 ;;
+      --keep-data) keep=1 ;;
+      --yes | -y) ;; # kept so older commands still work: restoring no longer asks
       -*) die "Unknown option $arg (see: bash scripts/setup.sh help)" ;;
       *) bundle=$arg ;;
     esac
@@ -252,6 +311,7 @@ install() {
   fi
   preflight
   docker volume inspect "$PG_VOLUME" >/dev/null 2>&1 || fresh=1
+  if [ "$keep" = 1 ] && [ "$fresh" != 1 ]; then bundle=""; fi
 
   # A brand new database takes its password from .env, so the bundle's .env can be used as it is.
   if [ -n "$bundle" ] && [ "$fresh" = 1 ]; then
@@ -268,11 +328,12 @@ install() {
   ensure_env
 
   start_shared_services
-  if [ -n "$bundle" ]; then restore_bundle "$bundle" "$yes" "$fresh"; else note "no bundle: starting with an empty database (the app creates the catalog itself)"; fi
+  if [ -n "$bundle" ]; then restore_bundle "$bundle" "$fresh"; else note "no restore: keeping the data that is here (a new database starts empty)"; fi
   bash scripts/services/resource-storage.sh start
   sync_media_key
   build_and_start_apps "$all"
   show_status
+  finish
 }
 
 show_status() {
@@ -296,7 +357,7 @@ stop_all() {
   bash scripts/services/all.sh stop || true
 }
 
-usage() { sed -n '2,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+usage() { sed -n '2,17p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 
 main() {
   case "${1:-install}" in

@@ -43,9 +43,11 @@ bash scripts/setup.sh          # the bundle comes with the clone (data/migration
 Without a bundle the same command still works and starts an empty system: the app creates the tool
 catalog itself, but your users, settings and uploads are not there.
 
-Options: `bash scripts/setup.sh install [bundle.tar.gz] [--all] [--yes]`
+Options: `bash scripts/setup.sh install [bundle.tar.gz] [--all] [--keep-data]`
 - `--all` also starts the movie site (default is ShadowTools + free-api).
-- `--yes` skips the "this replaces the data" question (only asked when the computer already has data).
+- Restoring replaces the data without asking. What was there is first saved in `~/tool_all_backups`
+  (the newest 3 are kept). `--keep-data` skips the restore.
+- If the frontend image cannot be built, it runs on the computer with npm on port 3000 instead.
 
 Other commands: `bash scripts/setup.sh status` and `bash scripts/setup.sh down` (stops everything,
 data stays in the Docker volumes).

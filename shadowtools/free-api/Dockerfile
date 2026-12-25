@@ -4,7 +4,7 @@ COPY pom.xml .
 COPY src src
 RUN mvn -B package -DskipTests
 FROM eclipse-temurin:25-jre
-RUN apt-get update && apt-get install -y --no-install-recommends curl && useradd --system --uid 10002 playground
+RUN useradd --system --uid 10002 playground
 WORKDIR /app
 COPY --from=build /app/target/shadowtools-free-api-1.0.0.jar app.jar
 USER playground
