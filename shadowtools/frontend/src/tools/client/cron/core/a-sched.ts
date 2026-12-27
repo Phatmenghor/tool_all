@@ -129,7 +129,7 @@ export function parseDays(text: string): number[] {
   if (set.size === 0) stop(["Enter at least one weekday.", "សូមបញ្ចូលថ្ងៃក្នុងសប្តាហ៍យ៉ាងហោចណាស់មួយ។"]);
   return [...set].sort((p, q) => p - q);
 }
-export const dowText = (days: number[]): string => (days.length === 7 ? "*" : compress(days, 0, 6));
+export const dowText = (days: number[]): string => (days.length === 7 ? "*" : compress(days, 0, 6, false, true)); // no weekday steps: see cron-format.ts
 
 export function parseIntList(text: string, lo: number, hi: number, name: string): number[] {
   const out = new Set<number>();

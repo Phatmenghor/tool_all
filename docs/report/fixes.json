@@ -1,0 +1,56 @@
+[
+ {
+  "id": "F001",
+  "signature": "[sample] locator.click: Timeout *ms exceeded.",
+  "slugs": [
+   "grpc-client",
+   "grpc-request-tester",
+   "grpc-unary-request-tester",
+   "grpc-server-streaming-tester"
+  ],
+  "owner": "claude",
+  "status": "done",
+  "note": "input pane and fields scroll together on phones",
+  "updated": "2026-12-27T17:20:39.859Z"
+ },
+ {
+  "id": "F002",
+  "signature": "[console] console: Failed to load resource: net::ERR_NAME_NOT_RESOLVED",
+  "slugs": [
+   "rest-api-idempotency-tester",
+   "graphql-playground",
+   "graphql-request-tester"
+  ],
+  "owner": "claude",
+  "status": "done",
+  "note": "samples default to dry run; retest on current build",
+  "updated": "2026-12-27T17:20:39.959Z"
+ },
+ {
+  "id": "F003",
+  "signature": "[layout] long line not wrapped in result-code",
+  "slugs": [
+   "api-test-collection-generator",
+   "api-documentation-exporter",
+   "http-status-codes-reference"
+  ],
+  "owner": "claude",
+  "status": "done",
+  "note": "layout check skipped by-design virtualised documents",
+  "updated": "2026-12-27T17:03:29.436Z"
+ },
+ {
+  "id": "F004",
+  "signature": "[sample] locator.click: Timeout *ms exceeded.",
+  "slugs": [
+   "grpc-client",
+   "grpc-request-tester",
+   "grpc-unary-request-tester",
+   "grpc-server-streaming-tester"
+  ],
+  "owner": "claude",
+  "status": "active",
+  "note": "",
+  "updated": "2026-12-27T17:20:39.749Z"
+ }
+]

@@ -22,7 +22,7 @@ public class VerificationFiles {
 
     private static final Pattern SLUG = Pattern.compile("[a-z0-9-]{1,160}");
     private static final Pattern SCREENSHOT =
-            Pattern.compile("backups/ui-evidence/previews/([a-z-]{1,40})/([a-z0-9-]{1,160}-(?:initial|result)\\.jpg)");
+            Pattern.compile("backups/ui-evidence/previews/([a-z-]{1,40})/([a-z0-9-]{1,160}-(?:initial|result|before)\\.jpg)");
 
     private final Path root;
 
@@ -32,6 +32,10 @@ public class VerificationFiles {
 
     Path status() {
         return existing("report/status/status.json");
+    }
+
+    Path live() {
+        return existing("control/live.json");
     }
 
     Path report() {

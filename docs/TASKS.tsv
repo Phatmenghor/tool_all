@@ -2,7 +2,7 @@ id	status	owner	updated	title	note
 A01	done	claude	2026-12-27 22:53	Review Codex wave-3 tests (K1-K5): run them under the heavy lock, fix failures, confirm each PASS row is really asserted	vitest 13531 pass, 0 fail, 3 skip (399 files); tsc clean; K1 61 FAIL->PASS, K2 158 PASS->NOT TESTED; docs/parallel/reports/A01.md; not committed
 A02	pending	-	-	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	-
 A03	pending	-	-	Correctness: git-tools and docker-tools still NOT TESTED	about 1179 slugs
-A04	pending	-	-	Correctness: cron, color, jwt still NOT TESTED	about 927 slugs
+A04	active	antigravity	2026-12-28 00:20	Correctness: cron, color, jwt still NOT TESTED	cron batch of 80 done by antigravity, verified by claude; color and jwt remain
 A05	pending	-	-	Correctness: api and url tools	about 800 slugs
 A06	pending	-	-	Correctness: data-generators and uuid remainder	about 380 slugs
 A07	pending	-	-	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	about 700 slugs
@@ -23,3 +23,5 @@ A21	pending	-	-	UI/UX improvement per layout group (shared components first) wit
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
 A23	pending	claude	2026-12-27 23:19	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	built: API + admin screen + retest queue + pause + export; UI not yet checked with a signed-in admin; per-tool expected/actual output and before/after comparison not built
 A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-
+A25	pending	-	-	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	-
+A26	pending	-	-	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	-

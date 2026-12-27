@@ -1,0 +1,81 @@
+slug,category,verdict,oracle,note
+advanced-cron-expression-builder,cron-tools,PASS,Quartz 7-field 6#3 rule and 2027 calendar,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+6-field-cron-generator,cron-tools,PASS,Spring 6-field seconds step and 2027 calendar,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+7-field-cron-generator,cron-tools,PASS,Quartz 7-field year bound and Gregorian leap-year rule,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+linux-cron-generator,cron-tools,PASS,crontab(5) percent escaping and /etc/cron.d user column,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+quartz-cron-generator,cron-tools,PASS,Quartz 1-based weekday numbering and CronScheduleBuilder API,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+spring-boot-cron-generator,cron-tools,PASS,Spring @Scheduled 6-field syntax and zone attribute,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+spring-scheduler-cron-generator,cron-tools,PASS,Spring CronTrigger and CronExpression.parse 6-field contract,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+jenkins-cron-generator,cron-tools,PASS,Jenkins H hash substitution and TZ prefix syntax,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+aws-eventbridge-cron-generator,cron-tools,PASS,AWS EventBridge 6-field cron(...) weekday numbering and CLI syntax,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+azure-functions-ncrontab-generator,cron-tools,PASS,Azure Functions 6-field NCRONTAB TimerTrigger format,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+google-cloud-run-job-schedule-generator,cron-tools,PASS,Cloud Run jobs :run URI and gcloud scheduler flags,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+nodejs-cron-generator,cron-tools,PASS,node-cron 5-field vs cron CronJob 6-field syntax and 2027 calendar,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+python-cron-generator,cron-tools,PASS,APScheduler named weekdays and croniter 5-field syntax,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+hangfire-cron-generator,cron-tools,PASS,Hangfire RecurringJob.AddOrUpdate 5-field Cronos expression,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+laravel-scheduler-expression-generator,cron-tools,PASS,Laravel fluent scheduler helper and cron() equivalence,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+wordpress-cron-schedule-generator,cron-tools,PASS,WP-Cron interval arithmetic (hours to seconds) and hook registration,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+docker-cron-expression-generator,cron-tools,PASS,Docker host crontab and foreground cron -f container lines,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+natural-language-to-cron-generator,cron-tools,PASS,English schedule grammar to POSIX cron and unparseable rejection,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+every-second-cron-generator,cron-tools,PASS,6-field sub-minute step and honest Unix refusal,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+biweekly-schedule-generator,cron-tools,PASS,14-day Monday cadence starting 2027-01-04,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+business-hours-cron-generator,cron-tools,PASS,Closing-hour boundary rule (includeEnd true vs false),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+working-days-cron-generator,cron-tools,PASS,Sunday-Thursday workweek (0-4) and 2027 calendar,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+morning-cron-generator,cron-tools,PASS,Fixed morning HH:MM on weekdays in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+evening-cron-generator,cron-tools,PASS,Fixed evening HH:MM on Sat/Sun (0-6) in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+specific-date-schedule-generator,cron-tools,PASS,One-time date across Quartz EventBridge at() and systemd OnCalendar,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+specific-day-of-week-cron-generator,cron-tools,PASS,Shared-minute grouping on Tue/Thu in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+last-day-of-month-schedule-generator,cron-tools,PASS,Quartz L month-end rule across 31/28/31-day months in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+first-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz 1W rule including Saturday May 1 -> Monday May 3 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+last-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz LW rule across Sunday and Wednesday month-ends in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+nth-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz 3#2 (2nd Tuesday) across Jan-Mar 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+custom-time-range-cron-generator,cron-tools,PASS,Exact minute-group decomposition of 08:30-10:00 every 30 min,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+seasonal-schedule-generator,cron-tools,PASS,Meteorological southern summer (Dec-Feb) and Cambodian wet season (May-Oct),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+holiday-aware-schedule-generator,cron-tools,PASS,Weekday schedule skipping Friday Jan 1 and Monday Jan 4 2027 holidays,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-special-character-inspector,cron-tools,PASS,Special-character field positions and dialect support table,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-expression-breakdown,cron-tools,PASS,POSIX 5-field positional breakdown diagram,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-expression-comparison,cron-tools,PASS,Semantic schedule equivalence (@weekly == 0 0 * * 0) and inequality,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-syntax-checker,cron-tools,PASS,Cross-dialect acceptance matrix for 6-field Quartz expression with ? and #,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-field-range-validator,cron-tools,PASS,POSIX field range bounds (0-59 0-23 1-31 1-12 0-7),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-special-character-validator,cron-tools,PASS,Dialect-specific L and ? support rules,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-dialect-detector,cron-tools,PASS,Unique syntax markers for Jenkins H and AWS EventBridge cron(...),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-invalid-date-detector,cron-tools,PASS,Gregorian calendar month lengths (Feb 30 impossible; day 31 in 7 months),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-duplicate-schedule-detector,cron-tools,PASS,Sunday equivalence across 0 7 and @weekly,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-overlapping-schedule-detector,cron-tools,PASS,Same-minute collision of hourly :00 and */20 schedules,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-schedule-conflict-detector,cron-tools,PASS,Near-collision within 5-minute conflict window,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-frequency-analyzer,cron-tools,PASS,Daily noon schedule in non-leap 2027 (365 runs/year; 1 d gap),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-excessive-frequency-detector,cron-tools,PASS,Threshold (>500/day) and GitHub Actions 5-min minimum check,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-schedule-gap-analyzer,cron-tools,PASS,Non-divisor step */25 yields 25 min and 10 min gaps,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-schedule-coverage-analyzer,cron-tools,PASS,Active hours 9-11 Mon-Fri leave 21 idle hours and empty Sat/Sun rows,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-day-of-month-and-day-of-week-analyzer,cron-tools,PASS,Vixie OR rule vs Spring AND rule on 13th and Friday in 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-date-calculator,cron-tools,PASS,Per-day run counts on 1st and 15th across Jan-Feb 2027,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-time-calculator,cron-tools,PASS,Cartesian product of minutes (15/45) and hours (9/14),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-interval-calculator,cron-tools,PASS,Hand-computed min/max/avg gaps for 09:00/12:00/18:00 daily,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-frequency-calculator,cron-tools,PASS,Every-4-hour exact count over 365.2425 days from 2027-01-01 00:00,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-count-calculator,cron-tools,PASS,Exact arithmetic count: 7 days * 24 hours * 4 runs/hour = 672,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-average-execution-interval-calculator,cron-tools,PASS,Every 3 hours = 3 h = 10800 s,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-execution-window-calculator,cron-tools,PASS,Half-open [02:00 04:00) window with */20 gives 6 runs,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-schedule-duration-calculator,cron-tools,PASS,5th run of 0 */6 * * * strictly after 2027-01-01 00:00 is +30 h,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-missed-schedule-calculator,cron-tools,PASS,Missed run count in (lastRun now] and Kubernetes >100 missed-start rule,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-schedule-capacity-calculator,cron-tools,PASS,7-day aggregate count and peak minute/hour across 3 schedules,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-job-runtime-overlap-calculator,cron-tools,PASS,Overlap detection and ceil(runtime / gap) max concurrency,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-resource-usage-estimator,cron-tools,PASS,Hand arithmetic: 365 runs * 3600 s * 2 GB and * $2/h,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-time-zone-comparison,cron-tools,PASS,IANA winter standard offsets on 2027-01-15 12:00Z,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-multi-time-zone-preview,cron-tools,PASS,Same instant 09:00 +07:00 displayed in UTC (+00:00) and Tokyo (+09:00),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-time-zone-validator,cron-tools,PASS,IANA zone validation and DST presence and abbreviation rejection,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-time-zone-offset-calculator,cron-tools,PASS,Summer EDT (-04:00) and Nepal (+05:45) UTC offsets on 2027-07-15,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-daylight-saving-time-analyzer,cron-tools,PASS,US 2027 DST transitions (Mar 14 spring-forward; Nov 7 fall-back),a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-dst-transition-preview,cron-tools,PASS,Vixie fixed-time spring-forward gap runs right after jump at 03:00 EDT,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-ambiguous-local-time-detector,cron-tools,PASS,US fall-back fold 01:00-02:00 on 2027-11-07 runs once on first occurrence,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-missing-local-time-detector,cron-tools,PASS,UK spring-forward gap 01:00-02:00 on 2027-03-28 skipped by Kubernetes model,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-time-zone-schedule-generator,cron-tools,PASS,Multi-platform IANA time zone schedule output and UTC conversion,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-tz-configuration-generator,cron-tools,PASS,CRON_TZ/TZ crontab lines and Asia/Tokyo (+09:00) prior-day UTC rollover,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+spring-scheduler-time-zone-generator,cron-tools,PASS,Spring 6-field @Scheduled zone snippet and UTC instant,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+quartz-scheduler-time-zone-generator,cron-tools,PASS,Quartz inTimeZone snippet with 1-based weekday renumbering,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+kubernetes-cronjob-time-zone-generator,cron-tools,PASS,Kubernetes CronJob manifest spec.schedule + spec.timeZone from Quartz input,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cloud-scheduler-time-zone-generator,cron-tools,PASS,gcloud scheduler --schedule and --time-zone flags with UTC instant,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-to-systemd-timer-converter,cron-tools,PASS,systemd.time(7) OnCalendar syntax and dual-line Vixie OR split,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+systemd-timer-to-cron-converter,cron-tools,PASS,systemd.time(7) OnCalendar to Unix and Quartz cron,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-to-windows-task-scheduler-converter,cron-tools,PASS,Windows schtasks /Create weekly/minute and unsupported L refusal,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-to-kubernetes-cronjob-converter,cron-tools,PASS,Quartz to Kubernetes 5-field conversion and sub-minute refusal,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+cron-to-rrule-converter,cron-tools,PASS,RFC 5545 DTSTART and RRULE for weekday and 3rd-Friday schedules,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix

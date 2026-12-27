@@ -31,6 +31,8 @@ Concurrency, same rules for all three:
 - Editing and reading may run in parallel: one owner per task and file. Use a separate git worktree (and so separate
   build folders) when two workers must change the same area; merge only after its tests pass.
 - Real UI testing, visual review and the definition of done: docs/VERIFICATION.md. All three AIs follow it.
+- UI is built from the shared components (shadowtools/frontend/src/components/custom and shared, workspace/panels).
+  Look there first; improve the shared one instead of writing a second version.
 - Investigate every failing test. Never change an expected value just to pass, and never mark a failed or partly
   tested tool as done. Commit and push verified changes to `development`
 (user instruction, 2026-12-27). Ask the user before downloading new dependency versions or any irreversible production action.

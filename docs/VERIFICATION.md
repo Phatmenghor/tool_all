@@ -45,6 +45,21 @@ Each worker appends to its own file only, after every batch. Rebuild the workboo
 ## Dashboard and evidence
 - Admin > Verification (`/admin/verification`) reads `docs/report/status/status.json`, written by the same build as the
   workbook. Never edit status by hand; write evidence files and rebuild.
-- The sweep (`nohup caffeinate -i bash scripts/report/sweep.sh`) needs no AI. It waits while
-  `docs/report/control/sweep.pause` exists and retests names in `control/queue.txt` first. Pause it before a Docker
-  rebuild. Never edit `sweep.sh` while it runs.
+- Browser testing needs no AI: `nohup caffeinate -i node scripts/report/supervisor.mjs &` runs several workers, publishes
+  `control/live.json` for the dashboard and rebuilds the report. Before a Docker rebuild create
+  `control/sweep.pause`, wait until no worker is active, rebuild, then delete it. One supervisor only.
+- Failures are fixed while testing continues: `node scripts/fix.mjs list | claim <ai> | done <id> "<note>"`, then after
+  the rebuild `node scripts/fix.mjs retest <id>`.
+
+## Standing approval (user instruction, 2026-12-27) and APPROVED status
+- Approved without asking again: fixes, features, UI changes, shared components, translations, performance, security,
+  compatible dependency updates, dev configuration, removing confirmed dead code, commit and push to `development`.
+- Still ask first: production deployment, destructive database work, anything irreversible or paid, business decisions.
+- APPROVED = VERIFIED (every check PASS with evidence) and reviewed by someone other than the author of the last fix
+  (`reviewer` column in docs/report/visual/<worker>.csv). A new failure revokes both.
+
+## Batches: every agent does the whole workflow
+An agent owns a batch end to end: `node scripts/fix.mjs claim <ai>` (failure group) or `bash scripts/task.sh claim <ai>`,
+then test, fix, improve, preview in the real UI, retest, record, and take the next one. No testing-only or fixing-only
+roles. Changes to shared components need a task claim of their own first, so only one agent edits one at a time.
+Another agent reviews before APPROVED. When an agent stops, release its claim with how far it got.

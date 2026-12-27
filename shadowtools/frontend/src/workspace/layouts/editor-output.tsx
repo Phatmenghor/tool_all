@@ -5,6 +5,7 @@ import { useState } from "react";
 import { OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { localizeCategoryText } from "@/i18n/category-text";
 import { outputLabelOf } from "../lib/labels";
 import type { LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
@@ -29,9 +30,9 @@ export function EditorOutputLayout(props: LayoutProps) {
   const inputLabel = (i: number) => {
     const spec = shape.inputs[i];
     if (!spec) return t("studio.input");
-    if (spec.kind === "field") return (kh && spec.field.labelKh?.trim() ? spec.field.labelKh : spec.field.label) || t("studio.input");
+    if (spec.kind === "field") return (kh && spec.field.labelKh?.trim() ? spec.field.labelKh : localizeCategoryText(t, spec.field.label)) || t("studio.input");
     const label = dbLabel ?? engine.inputLabel;
-    return label && label.length <= 36 ? label : t("studio.input");
+    return label && label.length <= 36 ? localizeCategoryText(t, label) : t("studio.input");
   };
 
   const CustomInput = screen?.panels?.input;
@@ -53,44 +54,47 @@ export function EditorOutputLayout(props: LayoutProps) {
     <div className="flex h-full min-h-0 flex-col">
       {screen?.panels?.inputNotice?.(props)}
       {assist}
-      {shape.inlineFields.length > 0 && (
-        <div className="shrink-0 border-b border-border/60 p-3 [container-type:inline-size]" data-testid="inline-fields">
-          <OptionsForm
-            fields={shape.inlineFields}
-            values={session.values}
-            onChange={session.setValues}
-            disabled={runner.running && !shape.live}
-            hideFieldExamples
-          />
+      {/* One scroll area: on a short screen many fields must not squeeze the input out from under the Run bar. */}
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+        {shape.inlineFields.length > 0 && (
+          <div className="shrink-0 border-b border-border/60 p-3 [container-type:inline-size]" data-testid="inline-fields">
+            <OptionsForm
+              fields={shape.inlineFields}
+              values={session.values}
+              onChange={session.setValues}
+              disabled={runner.running && !shape.live}
+              hideFieldExamples
+            />
+          </div>
+        )}
+        <div className="flex min-h-[10rem] flex-1 flex-col divide-y divide-border/60 overflow-y-auto">
+          {CustomInput
+            ? CustomInput(props)
+            : shape.inputs.map((spec, i) => (
+                <div key={spec.id} className="min-h-[7rem] flex-1">
+                  <InputEditor
+                    id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
+                    label={inputLabel(i)}
+                    value={session.inputText(spec.id)}
+                    onChange={(v) => session.setInputText(spec.id, v)}
+                    language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
+                    placeholder={
+                      spec.kind === "field"
+                        ? kh && spec.field.placeholderKh?.trim()
+                          ? spec.field.placeholderKh
+                          : spec.field.placeholder
+                        : dbPlaceholder ||
+                          (dbLabel && dbLabel.length > 36 ? dbLabel : undefined) ||
+                          engine.inputPlaceholder ||
+                          t("workspace.inputPlaceholder")
+                    }
+                    onSample={i === 0 ? (onSample ?? undefined) : undefined}
+                    maxChars={MAX_TEXT}
+                    disabled={runner.running && !shape.live}
+                  />
+                </div>
+              ))}
         </div>
-      )}
-      <div className="flex min-h-0 flex-1 flex-col divide-y divide-border/60 overflow-y-auto">
-        {CustomInput
-          ? CustomInput(props)
-          : shape.inputs.map((spec, i) => (
-              <div key={spec.id} className="min-h-[7rem] flex-1">
-                <InputEditor
-                  id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
-                  label={inputLabel(i)}
-                  value={session.inputText(spec.id)}
-                  onChange={(v) => session.setInputText(spec.id, v)}
-                  language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
-                  placeholder={
-                    spec.kind === "field"
-                      ? kh && spec.field.placeholderKh?.trim()
-                        ? spec.field.placeholderKh
-                        : spec.field.placeholder
-                      : dbPlaceholder ||
-                        (dbLabel && dbLabel.length > 36 ? dbLabel : undefined) ||
-                        engine.inputPlaceholder ||
-                        t("workspace.inputPlaceholder")
-                  }
-                  onSample={i === 0 ? (onSample ?? undefined) : undefined}
-                  maxChars={MAX_TEXT}
-                  disabled={runner.running && !shape.live}
-                />
-              </div>
-            ))}
       </div>
       {(!shape.live || shape.regenerate || runner.reason) && <RunBar shape={shape} session={session} runner={runner} />}
     </div>

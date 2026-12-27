@@ -3,7 +3,7 @@
  * found nothing (sideways overflow, clipped text, unwrapped long lines, result off screen after Run, raw translation
  * keys or "undefined", untranslated pane headers in Khmer). It does not prove output accuracy, options or invalid-input
  * handling. Resumable; --layout re-checks rows recorded before the layout checks and never upgrades their status. */
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +18,7 @@ const { values } = parseArgs({
     concurrency: { type: "string", default: "4" },
     retry: { type: "boolean" },
     layout: { type: "boolean" },
+    worker: { type: "string" }, // set by the supervisor: publish a heartbeat for the live dashboard
     shots: { type: "boolean" }, // keep a screenshot of the initial and result state of every tool, for visual review
   },
 });
@@ -55,6 +56,18 @@ if (!values.tool) {
 }
 if (values.limit) slugs = slugs.slice(0, Number(values.limit));
 
+// Live view: one heartbeat file per worker (supervisor gathers them) and the events worth keeping.
+const control = join(root, "docs/report/control");
+let finished = 0;
+const beat = (slug, step, shot) => {
+  if (!values.worker) return;
+  const file = join(control, "workers", `${values.worker}.json`);
+  const data = { id: values.worker, pid: process.pid, slug, step, shot, variant: values.variant, ...settings, done: finished, total: slugs.length, at: new Date().toISOString() };
+  writeFileSync(`${file}.tmp`, JSON.stringify(data));
+  renameSync(`${file}.tmp`, file);
+};
+if (values.worker) mkdirSync(join(control, "workers"), { recursive: true });
+
 // A first segment of a message key followed by more segments, on screen, means a translation key leaked.
 const namespaces = Object.keys(JSON.parse(readFileSync(join(root, "shadowtools/frontend/src/i18n/messages/en.json"), "utf8")));
 
@@ -87,6 +100,7 @@ function audit({ locale, ran, namespaces }) {
 
   // Long lines must wrap; only documents too large to wrap may scroll sideways.
   for (const el of shell.querySelectorAll('textarea, [data-testid$="code"] [tabindex="0"], [data-testid="code-view"] [tabindex="0"]')) {
+    if (el.querySelector('[style*="max-content"]')) continue; // virtualised large document: one row per line by design
     const text = el.value ?? el.textContent ?? "";
     if (visible(el) && el.scrollWidth - el.clientWidth > 1 && text.length <= 100_000 && text.split("\n").length <= 500) {
       add(`long line not wrapped in ${name(el)}`);
@@ -280,6 +294,12 @@ try {
     const requests = [];
     page.on("response", (r) => r.status() >= 400 && r.status() !== 401 && requests.push(`${r.status()} ${new URL(r.url()).pathname}`));
     page.on("requestfailed", (r) => r.failure()?.errorText !== "net::ERR_ABORTED" && requests.push(`failed ${new URL(r.url()).pathname}`));
+    // Requests to the reserved example domains can never succeed: they prove nothing about the tool either way.
+    let placeholder = 0;
+    let realFailure = 0;
+    const count = (url) => (/(^|\.)example(\.(com|org|net))?$/.test(new URL(url).hostname) ? placeholder++ : realFailure++);
+    page.on("requestfailed", (r) => r.failure()?.errorText !== "net::ERR_ABORTED" && count(r.url()));
+    page.on("websocket", (ws) => ws.on("socketerror", () => count(ws.url().replace(/^ws/, "http"))));
     const perf = {};
     let acted = {};
     let a11y = null;
@@ -295,11 +315,15 @@ try {
     const snap = async (state) => {
       if (!values.shots) return;
       const file = join(previews, `${slug}-${state}.jpg`);
+      // Retest of a failed tool: keep what it looked like before.
+      const before = join(root, previews, `${slug}-before.jpg`);
+      if (state === "result" && done.get(slug)?.status === "FAIL" && existsSync(join(root, file))) copyFileSync(join(root, file), before);
       await page
         .screenshot({ path: join(root, file), type: "jpeg", quality: 60 })
-        .then(() => taken.push(file))
+        .then(() => (taken.push(file), beat(slug, step, file)))
         .catch(() => {});
     };
+    beat(slug, "opening", null);
     const body = async () => {
       const response = await page.goto(new URL(`/${slug}`, base).href, { waitUntil: "domcontentloaded", timeout: 30_000 });
       if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
@@ -410,7 +434,11 @@ try {
     } catch (error) {
       status = "FAIL";
       note = `[${step}] ${String(error.message).split("\n")[0]}`.slice(0, 300);
-      await page.screenshot({ path: join(shots, `${slug}.png`) }).catch(() => {});
+      if (step === "console" && placeholder && !realFailure) {
+        status = "NOT TESTED";
+        note = "no offline sample: Run sends a request to a placeholder address (example.com)";
+      }
+      await snap("result");
     } finally {
       await page.close();
     }
@@ -420,7 +448,13 @@ try {
       note = previous.note;
     }
     counts[status] = (counts[status] || 0) + 1;
-    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, layout, signature, actions: acted, a11y, contrast, requests: [...new Set(requests)].slice(0, 5), errors: errors.length, perf, ...(values.shots ? { shots: taken } : {}), at: new Date().toISOString() })}\n`);
+    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, layout, signature, worker: values.worker, build: process.env.VERIFY_BUILD, actions: acted, a11y, contrast, requests: [...new Set(requests)].slice(0, 5), errors: errors.length, perf, ...(values.shots ? { shots: taken } : {}), at: new Date().toISOString() })}\n`);
+    finished += 1;
+    if (values.worker) {
+      const type = previous?.status === "FAIL" && status === "PASS" ? "fixed-verified" : status.toLowerCase().replace(" ", "-");
+      appendFileSync(join(control, "events.jsonl"), `${JSON.stringify({ at: new Date().toISOString(), type, worker: values.worker, slug, variant: values.variant, note: note.slice(0, 160) })}\n`);
+    }
+    beat(slug, status, taken.at(-1) ?? null);
     if (status !== "PASS") console.log(`${status} ${slug}: ${note}`);
   };
   const worker = async () => {

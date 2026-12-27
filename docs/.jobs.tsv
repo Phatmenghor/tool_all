@@ -31,3 +31,7 @@ K5	83815	2026-12-27 21:35	/private/tmp/claude-501/jobs/K5.log	docs/parallel/repo
 T1	91492	2026-12-27 21:35	/private/tmp/claude-501/jobs/T1.log	docs/parallel/reports/T1.md	Khmer for remaining labels	agy
 rebuild-v88	85889	2026-12-27 22:56	/private/tmp/claude-501/jobs/rebuild-v88.log	/private/tmp/claude-501/jobs/rebuild-v88.exit	rebuild app with upgrades and V88	bash scripts/deploy/up.sh tools
 rebuild-dash	5422	2026-12-27 23:15	/private/tmp/claude-501/jobs/rebuild-dash.log	/private/tmp/claude-501/jobs/rebuild-dash.exit	rebuild app with verification dashboard	bash scripts/deploy/up.sh tools
+rebuild-live	34014	2026-12-27 23:40	/private/tmp/claude-501/jobs/rebuild-live.log	/private/tmp/claude-501/jobs/rebuild-live.exit	rebuild with live dashboard	bash scripts/deploy/up.sh tools
+rebuild-pause	42581	2026-12-27 23:47	/private/tmp/claude-501/jobs/rebuild-pause.log	/private/tmp/claude-501/jobs/rebuild-pause.exit	rebuild dashboard pause fix	bash scripts/deploy/up.sh tools
+rebuild-table	54297	2026-12-28 00:01	/private/tmp/claude-501/jobs/rebuild-table.log	/private/tmp/claude-501/jobs/rebuild-table.exit	simple verification table and phone input fix	bash scripts/deploy/up.sh tools
+rebuild-fix2	28861	2026-12-28 00:18	/private/tmp/claude-501/jobs/rebuild-fix2.log	/private/tmp/claude-501/jobs/rebuild-fix2.exit	weekday fix and Khmer headers	bash scripts/deploy/up.sh tools

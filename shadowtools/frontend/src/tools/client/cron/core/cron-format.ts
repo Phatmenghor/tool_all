@@ -21,14 +21,14 @@ export interface Conversion {
 const note = (kind: Note["kind"], en: string, kh: string): Note => ({ kind, msg: [en, kh] });
 
 /** Compresses ascending values of a field into the shortest cron text: star, star with step, ranges or lists. */
-export function compress(values: readonly number[], min: number, max: number, avoidStar = false): string {
+export function compress(values: readonly number[], min: number, max: number, avoidStar = false, noStep = false): string {
   const vs = [...new Set(values)].sort((a, b) => a - b);
   if (vs.length === 0) return "*";
   const total = max - min + 1;
   if (vs.length === total && !avoidStar) return "*";
   const cands: string[] = [];
   // arithmetic progression
-  if (vs.length >= 2) {
+  if (vs.length >= 2 && !noStep) {
     const s = vs[1] - vs[0];
     if (s >= 2 && vs.every((v, i) => v === vs[0] + i * s)) {
       const last = vs[vs.length - 1];
@@ -63,6 +63,7 @@ export function plainText(c: Cron, key: FieldKey, d: Dialect, avoidStar: boolean
       lo,
       lo + 6,
       avoidStar,
+      true, // day-of-week steps start at a different day in each dialect ("*/6" is Mon and Sun in Spring)
     );
   }
   if (key === "year") return f.star ? "*" : compress(f.values, d.years[0], d.years[1]);

@@ -2607,6 +2607,8 @@
     "schedule_type": "ប្រភេទកាលវិភាគ",
     "start_time": "ពេលចាប់ផ្ដើម",
     "run_as": "ដំណើរការក្នុងនាម",
-    "start_when_available": "ចាប់ផ្ដើមពេលមានលទ្ធភាព"
+    "start_when_available": "ចាប់ផ្ដើមពេលមានលទ្ធភាព",
+    "schema": "គ្រោងទិន្នន័យ (schema)",
+    "headers": "ក្បាលសំណើ (headers)"
   }
 }

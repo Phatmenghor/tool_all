@@ -1,30 +1,32 @@
 "use client";
 /* Admin view of tool verification: totals, per-category progress, every tool, and one tool's real screenshots. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { CheckCircle2, Clock, Download, Eye, Layers, Pause, Play, RefreshCw, RotateCcw, XCircle } from "lucide-react";
+import { Download, Pause, Play, RefreshCw, RotateCcw } from "lucide-react";
 import { AppBadge } from "@/components/custom/app-badge";
 import { AppButton } from "@/components/custom/app-button";
 import { AppDialog, AppDialogContent, AppDialogHeader, AppDialogTitle } from "@/components/custom/app-dialog";
 import { AppNativeSelect } from "@/components/custom/app-native-select";
 import { AppSearchInput } from "@/components/custom/app-search-input";
-import { StatCard } from "@/components/custom/app-stat-card";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
+  fetchLive,
   fetchReport,
-  fetchScreenshot,
   fetchStatus,
   queueRetest,
   setPaused,
   STAGES,
+  type Live,
   type VerificationStatus,
   type VerifiedTool,
 } from "../verification";
+import { Shot } from "./shot";
 
 const PAGE_SIZE = 25;
 const TONE: Record<string, string> = {
   PASS: "bg-green-500/15 text-green-800 dark:text-green-300",
+  APPROVED: "bg-green-500/15 text-green-800 dark:text-green-300",
   VERIFIED: "bg-green-500/15 text-green-800 dark:text-green-300",
   FAIL: "bg-destructive/15 text-destructive",
   FAILED: "bg-destructive/15 text-destructive",
@@ -34,25 +36,6 @@ const Status = ({ value }: { value: string }) => (
     {value}
   </AppBadge>
 );
-
-function Shot({ path }: { path: string }) {
-  const [url, setUrl] = useState<string>();
-  useEffect(() => {
-    let made: string | undefined;
-    let live = true;
-    fetchScreenshot(path)
-      .then((blob) => {
-        if (live) setUrl((made = URL.createObjectURL(blob)));
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-      if (made) URL.revokeObjectURL(made);
-    };
-  }, [path]);
-  // eslint-disable-next-line @next/next/no-img-element -- an authenticated blob, not a public asset
-  return url ? <img src={url} alt={path.split("/").slice(-2).join(" ")} className="w-full rounded-lg border" /> : null;
-}
 
 export function VerificationScreen() {
   const { t } = useOptionalI18n();
@@ -64,6 +47,42 @@ export function VerificationScreen() {
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<VerifiedTool>();
   const [variant, setVariant] = useState("");
+  // What is running right now (seconds old); the rows come from the report file (a couple of minutes old).
+  const [live, setLive] = useState<Live>();
+  const [paused, setLivePaused] = useState(false);
+  useEffect(() => {
+    const poll = () =>
+      fetchLive()
+        .then((d) => {
+          // The supervisor rewrites this every 2 s: an old file means nothing is running, whatever it says.
+          setLive(Date.now() - Date.parse(d.at) < 20_000 ? d : { ...d, state: "stopped", workers: [] });
+          setLivePaused(d.state === "paused");
+        })
+        .catch(() => {});
+    void poll();
+    const timer = setInterval(poll, 3000);
+    return () => clearInterval(timer);
+  }, []);
+  const active = useMemo(() => new Map((live?.workers ?? []).filter((w) => w.state === "active" && w.slug).map((w) => [w.slug!, w])), [live]);
+  const fixing = useMemo(
+    () => new Map((live?.fixes ?? []).filter((f) => f.status === "active").flatMap((f) => f.slugs.map((slug) => [slug, f.owner] as const))),
+    [live],
+  );
+  /** Only a worker or a claimed fix counts as happening now; everything else is waiting. */
+  const activity = (tool: VerifiedTool) => {
+    const worker = active.get(tool.slug);
+    if (worker) {
+      if (["opening", "open", "render"].includes(worker.step ?? "")) return "opening";
+      if (["layout", "console"].includes(worker.step ?? "")) return worker.theme === "dark" ? "checkingDark" : "checkingLight";
+      return "testingNow";
+    }
+    if (fixing.has(tool.slug)) return "fixing";
+    if (tool.stage === "RETESTING") return "queuedRetest";
+    if (tool.stage === "VERIFIED" || tool.stage === "APPROVED") return "done";
+    if (tool.stage === "FAILED") return "waitFix";
+    if (tool.automated !== "PASS") return "waitTest";
+    return tool.checks["Engine correctness"] === "PASS" ? "waitReview" : "waitOutput";
+  };
 
   const load = useCallback(() => {
     fetchStatus()
@@ -75,7 +94,7 @@ export function VerificationScreen() {
   }, []);
   useEffect(() => {
     load();
-    const timer = setInterval(load, 60_000);
+    const timer = setInterval(load, 30_000);
     return () => clearInterval(timer);
   }, [load]);
 
@@ -94,13 +113,16 @@ export function VerificationScreen() {
   }, [tools]);
   const rows = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return tools.filter(
+    const found = tools.filter(
       (x) =>
         (!category || x.category === category) &&
         (!stage || x.stage === stage) &&
         (!q || x.name.toLowerCase().includes(q) || x.slug.includes(q)),
     );
-  }, [tools, search, category, stage]);
+    // Tools a worker or a fix is on right now come first, then the ones with open failures.
+    const rank = (x: VerifiedTool) => (active.has(x.slug) ? 0 : fixing.has(x.slug) ? 1 : x.open ? 2 : 3);
+    return found.sort((a, b) => rank(a) - rank(b));
+  }, [tools, search, category, stage, active, fixing]);
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const shown = rows.slice((Math.min(page, pages) - 1) * PAGE_SIZE, Math.min(page, pages) * PAGE_SIZE);
   const count = (s: string) => tools.filter((x) => x.stage === s).length;
@@ -135,7 +157,7 @@ export function VerificationScreen() {
           <h1 className="text-xl font-semibold">{t("verification.title")}</h1>
           <p className="text-xs text-muted-foreground">
             {t("verification.updated")} {data.generated} · {data.commit}
-            {data.paused ? ` · ${t("verification.paused")}` : ""}
+            {paused ? ` · ${t("verification.paused")}` : ""}
             {data.queued ? ` · ${t("verification.queued")}: ${data.queued}` : ""}
           </p>
         </div>
@@ -146,10 +168,10 @@ export function VerificationScreen() {
           <AppButton
             variant="outline"
             size="sm"
-            leftIcon={data.paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
-            onClick={() => void act(() => setPaused(!data.paused))}
+            leftIcon={paused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            onClick={() => void act(() => setPaused(!paused).then(() => setLivePaused(!paused)))}
           >
-            {t(data.paused ? "verification.resume" : "verification.pause")}
+            {t(paused ? "verification.resume" : "verification.pause")}
           </AppButton>
           <AppButton
             variant="outline"
@@ -166,41 +188,14 @@ export function VerificationScreen() {
         </div>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard icon={Layers} label={t("verification.total")} value={String(tools.length)} hint={`${categories.length} ${t("verification.categories")}`} />
-        <StatCard icon={CheckCircle2} label={t("verification.verified")} value={String(count("VERIFIED"))} hint={`${tools.length ? ((100 * count("VERIFIED")) / tools.length).toFixed(1) : 0}%`} />
-        <StatCard icon={XCircle} label={t("verification.failed")} value={String(count("FAILED"))} />
-        <StatCard icon={Eye} label={t("verification.awaitingReview")} value={String(count("VISUAL REVIEW"))} />
-        <StatCard icon={Clock} label={t("verification.pending")} value={String(count("PENDING"))} />
-        <StatCard icon={RefreshCw} label={t("verification.testing")} value={String(count("TESTING") + count("RETESTING"))} />
-        <StatCard icon={Play} label={t("verification.browserTested")} value={String(tools.filter((x) => x.automated !== "PENDING").length)} />
-        <StatCard icon={CheckCircle2} label={t("verification.browserPassed")} value={String(tools.filter((x) => x.automated === "PASS").length)} />
-      </div>
-
-      <div className="max-h-72 overflow-auto rounded-xl border">
-        <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-muted text-left text-xs">
-            <tr>
-              {["category", "total", "browserTested", "verified", "failed"].map((key) => (
-                <th key={key} className="px-3 py-2 font-medium">
-                  {t(`verification.${key}`)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {categories.map(([name, c]) => (
-              <tr key={name} className="border-t">
-                <td className="px-3 py-1.5">{name}</td>
-                <td className="px-3 py-1.5 tabular-nums">{c.total}</td>
-                <td className="px-3 py-1.5 tabular-nums">{c.tested}</td>
-                <td className="px-3 py-1.5 tabular-nums">{c.verified}</td>
-                <td className="px-3 py-1.5 tabular-nums">{c.failed}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <p className="text-sm tabular-nums" data-testid="live-totals">
+        <AppBadge soft data-testid="live-state">{live?.state ?? t("verification.stopped")}</AppBadge> {t("verification.workers")}: {active.size} ·{" "}
+        {t("verification.total")} {tools.length} · {t("verification.pending")} {count("PENDING") + count("VISUAL REVIEW")} ·{" "}
+        {t("verification.testing")} {[...active.keys()].filter((slug) => !fixing.has(slug)).length} · {t("verification.fixing")} {fixing.size} ·{" "}
+        {t("verification.retesting")} {count("RETESTING")} · {t("verification.failed")} {count("FAILED")} · {t("verification.verified")}{" "}
+        {count("VERIFIED")} · {t("verification.approved")} {count("APPROVED")}
+        {live ? ` · ${t("verification.checks")} ${live.totals.done}/${live.totals.checks}` : ""}
+      </p>
 
       <div className="flex flex-wrap gap-2">
         <div className="min-w-56 flex-1">
@@ -235,10 +230,10 @@ export function VerificationScreen() {
       </div>
 
       <div className="overflow-x-auto rounded-xl border">
-        <table className="w-full min-w-[40rem] text-sm">
+        <table className="w-full min-w-[72rem] text-sm">
           <thead className="bg-muted text-left text-xs">
             <tr>
-              {["tool", "category", "status", "browser", "visualReview", "progress"].map((key) => (
+              {["tool", "category", "status", "activity", "assigned", "browser", "output", "visualReview", "found", "fixedCount", "progress", "lastUpdated", "view"].map((key) => (
                 <th key={key} className="px-3 py-2 font-medium">
                   {t(`verification.${key}`)}
                 </th>
@@ -248,29 +243,38 @@ export function VerificationScreen() {
           <tbody>
             {shown.map((tool) => (
               <tr key={tool.slug} className="border-t">
+                <td className="px-3 py-1.5">{tool.name}</td>
+                <td className="px-3 py-1.5 text-muted-foreground">{tool.category}</td>
+                <td className="px-3 py-1.5">
+                  <Status value={tool.stage} />
+                </td>
+                <td className="px-3 py-1.5">{t(`verification.act.${activity(tool)}`)}</td>
+                <td className="px-3 py-1.5 text-muted-foreground">{active.get(tool.slug)?.id ?? fixing.get(tool.slug) ?? (tool.worker || "-")}</td>
+                <td className="px-3 py-1.5">
+                  <Status value={tool.automated} />
+                </td>
+                <td className="px-3 py-1.5">
+                  <Status value={tool.checks["Engine correctness"] ?? "NOT TESTED"} />
+                </td>
+                <td className="px-3 py-1.5">
+                  <Status value={tool.visual} />
+                </td>
+                <td className="px-3 py-1.5 tabular-nums">{tool.found}</td>
+                <td className="px-3 py-1.5 tabular-nums">{Math.max(0, tool.found - tool.open)}</td>
+                <td className="px-3 py-1.5 tabular-nums">{tool.percent}%</td>
+                <td className="px-3 py-1.5 text-xs text-muted-foreground">{tool.lastTested ? new Date(tool.lastTested).toLocaleString() : "-"}</td>
                 <td className="px-3 py-1.5">
                   <AppButton
-                    bare
-                    className="text-left text-primary hover:underline"
+                    variant="outline"
+                    size="sm"
                     onClick={() => {
                       setOpen(tool);
                       setVariant(Object.keys(tool.variants)[0] ?? "");
                     }}
                   >
-                    {tool.name}
+                    {t("verification.view")}
                   </AppButton>
                 </td>
-                <td className="px-3 py-1.5 text-muted-foreground">{tool.category}</td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.stage} />
-                </td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.automated} />
-                </td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.visual} />
-                </td>
-                <td className="px-3 py-1.5 tabular-nums">{tool.percent}%</td>
               </tr>
             ))}
           </tbody>

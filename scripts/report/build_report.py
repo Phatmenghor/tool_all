@@ -197,8 +197,13 @@ for t, r in zip(inventory, tool_rows):
              "FAILED" if r[col("Overall")] == "FAIL" else "TESTING" if automated == "IN PROGRESS" else
              "VISUAL REVIEW" if automated == "PASS" and r[col("Engine correctness")] == "PASS" else "PENDING")
     checks = [r[col(n)] for n in CHECKS]
+    fixers = {f["owner"] for f in (json.loads((REPORT / "fixes.json").read_text()) if (REPORT / "fixes.json").exists() else []) if slug in f["slugs"]}
+    if stage == "VERIFIED" and any(v.get("reviewer") and v["reviewer"] not in fixers for v in by_tool.get(slug, [])):
+        stage = "APPROVED"
     dash.append({
         "slug": slug, "name": t["name"], "category": t["category"], "subcategory": t["subcategory"], "public": bool(t["public"]),
+        "found": len({i.split(":")[0] for i in r[col("Original issues")].split("; ") if i}),
+        "open": len(failed),
         "stage": stage, "automated": automated, "visual": r[col("Visual review")],
         "percent": round(100 * sum(c in ("PASS", "NOT APPLICABLE") for c in checks) / len(checks)),
         "checks": dict(zip(CHECKS, checks)), "issues": r[col("Original issues")], "performance": r[col("Performance")],

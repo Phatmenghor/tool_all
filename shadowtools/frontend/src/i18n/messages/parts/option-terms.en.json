@@ -2607,6 +2607,8 @@
     "schedule_type": "Schedule Type",
     "start_time": "Start Time",
     "run_as": "Run As",
-    "start_when_available": "Start When Available"
+    "start_when_available": "Start When Available",
+    "schema": "Schema",
+    "headers": "Headers"
   }
 }

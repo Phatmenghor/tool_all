@@ -174,7 +174,7 @@ describe("generators: expression matches the intent and the listed runs match th
     ["monthly-cron-generator", {}, ["0 9 1 * *"]],
     ["yearly-cron-generator", {}, ["0 9 1 1 *"]],
     ["weekday-cron-generator", {}, ["0 9 * * 1-5"]],
-    ["weekend-cron-generator", {}, ["0 3 * * */6"]],
+    ["weekend-cron-generator", {}, ["0 3 * * 0,6"]], // not "*/6": Spring would read that as Monday and Sunday
     ["quarterly-cron-generator", {}, ["0 6 1 */3 *"]],
     ["midnight-cron-generator", {}, ["0 0 * * *"]],
     ["noon-cron-generator", {}, ["0 12 * * *"]],

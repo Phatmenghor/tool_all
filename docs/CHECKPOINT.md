@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-27 23:19 by claude
+Updated: 2026-12-28 00:20 by claude
 - **Last completed:** A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed (2026-12-27 22:53)
-- **Next pending:** sweep running (log /private/tmp/claude-501/jobs/sweep.log). Then: A20 fix FAILs, A16 contact sheets review, check /admin/verification signed in (A23), A03-A07 correctness, A10, A11, A13 (bash scripts/task.sh list)
+- **Next pending:** supervisor running (control/live.json). agy writing color tests tools/client/color/__tests__/a04-color-answers.test.ts: run them, fix engine bugs, set verdicts in antigravity-tools.csv. Then node scripts/fix.mjs list/claim, A26, A03, A05, A16
 - **Running now:** full browser sweep: nohup bash scripts/report/sweep.sh, log /private/tmp/claude-501/jobs/sweep.log; pause with touch docs/report/sweep.pause
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 

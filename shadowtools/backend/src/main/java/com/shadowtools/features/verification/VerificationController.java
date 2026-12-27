@@ -38,6 +38,12 @@ public class VerificationController {
         return file(files.status(), MediaType.APPLICATION_JSON, null);
     }
 
+    /** What the browser workers are doing right now, as written by their supervisor. */
+    @GetMapping("/api/v1/admin/verification/live")
+    public ResponseEntity<Resource> live() {
+        return file(files.live(), MediaType.APPLICATION_JSON, null);
+    }
+
     @GetMapping("/api/v1/admin/verification/screenshot")
     public ResponseEntity<Resource> screenshot(@RequestParam String path) {
         return file(files.screenshot(path), MediaType.IMAGE_JPEG, null);
