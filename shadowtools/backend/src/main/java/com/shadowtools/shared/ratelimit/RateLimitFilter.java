@@ -27,15 +27,17 @@ import org.springframework.web.util.pattern.PathPattern;
 import org.springframework.web.util.pattern.PathPatternParser;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Counts requests per route template and client IP. */
+/**
+ * Counts requests per route template and client IP: in Redis, shared by all instances, and in this
+ * instance's memory while Redis is unreachable.
+ */
 @Component
 @Order(2)
 @Slf4j
@@ -44,6 +46,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private static final PathPattern LOGIN_PATH =
             PathPatternParser.defaultInstance.parse("/api/v1/auth/login");
     static final int MAX_LOCAL_LOGIN_CLIENTS = 10_000;
+    static final int MAX_LOCAL_REQUEST_KEYS = 50_000;
 
     private static final DefaultRedisScript<Long> COUNT = new DefaultRedisScript<>(
             """
@@ -56,9 +59,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final StringRedisTemplate redis;
     private final List<Route> routes;
-    private final Map<String, LoginWindow> localLoginWindows = new HashMap<>();
-    private final AtomicBoolean localLoginLimitActive = new AtomicBoolean();
-    private long lastLocalCleanup = System.nanoTime();
+    private final LocalWindowCounter localLogins = new LocalWindowCounter(MAX_LOCAL_LOGIN_CLIENTS);
+    private final LocalWindowCounter localRequests = new LocalWindowCounter(MAX_LOCAL_REQUEST_KEYS);
+    private final AtomicBoolean localLimitActive = new AtomicBoolean();
 
     public RateLimitFilter(
             RateLimitProperties properties,
@@ -110,7 +113,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
 
         String client = ClientIpUtils.getClientIp(request);
         boolean login = method.equals("POST") && LOGIN_PATH.matches(path);
-        if (allowRequest(routeKey + ":client:" + client, rule, login, client)) {
+        if (allowRequest(routeKey + ":client:" + client, rule, login)) {
             chain.doFilter(request, response);
             return;
         }
@@ -125,7 +128,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     /** Counts the request in Redis so every backend instance shares one limit. */
-    private boolean allowRequest(String key, Rule rule, boolean login, String client) {
+    private boolean allowRequest(String key, Rule rule, boolean login) {
         try {
             Long count =
                     redis.execute(
@@ -133,49 +136,20 @@ public class RateLimitFilter extends OncePerRequestFilter {
                             List.of("shadowtools:rl:" + key),
                             Integer.toString(rule.getSeconds()));
             if (count != null) {
-                if (login && localLoginLimitActive.compareAndSet(true, false)) {
-                    log.info("Redis login rate limiting restored");
+                if (localLimitActive.compareAndSet(true, false)) {
+                    log.info("Redis rate limiting restored");
                 }
                 return count <= rule.getRequests();
             }
         } catch (DataAccessException unavailable) {
             log.debug("Redis rate limiter unavailable");
         }
-        if (!login) {
-            return true;
+        if (localLimitActive.compareAndSet(false, true)) {
+            log.warn("Redis rate limiter unavailable, using per-instance limits");
         }
-        if (localLoginLimitActive.compareAndSet(false, true)) {
-            log.warn("Redis login rate limiter unavailable, using per-instance login limits");
-        }
-        return allowLocalLogin(client, rule);
-    }
-
-    private synchronized boolean allowLocalLogin(String client, Rule rule) {
-        long now = System.nanoTime();
-        if (now - lastLocalCleanup >= TimeUnit.SECONDS.toNanos(1)) {
-            localLoginWindows.values().removeIf(window -> now - window.expiresAt >= 0);
-            lastLocalCleanup = now;
-        }
-        LoginWindow window = localLoginWindows.get(client);
-        if (window == null || now - window.expiresAt >= 0) {
-            if (window == null && localLoginWindows.size() >= MAX_LOCAL_LOGIN_CLIENTS) {
-                return false;
-            }
-            window = new LoginWindow(now + TimeUnit.SECONDS.toNanos(rule.getSeconds()));
-            localLoginWindows.put(client, window);
-        }
-        if (window.requests >= rule.getRequests()) return false;
-        window.requests++;
-        return true;
-    }
-
-    private static final class LoginWindow {
-        private final long expiresAt;
-        private int requests;
-
-        private LoginWindow(long expiresAt) {
-            this.expiresAt = expiresAt;
-        }
+        // Sign-in has its own table, so a flood on other routes cannot take its slots.
+        LocalWindowCounter local = login ? localLogins : localRequests;
+        return local.increment(key, Duration.ofSeconds(rule.getSeconds())) <= rule.getRequests();
     }
 
     @Value

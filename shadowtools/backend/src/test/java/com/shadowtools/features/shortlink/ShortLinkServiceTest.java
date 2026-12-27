@@ -21,11 +21,16 @@ import com.shadowtools.features.shortlink.service.ShortLinkService;
 import com.shadowtools.support.FakeRedis;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.data.redis.RedisConnectionFailureException;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.net.UnknownHostException;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 
 /** Limits and rules that need no database or Spring context. */
 class ShortLinkServiceTest {
@@ -34,12 +39,13 @@ class ShortLinkServiceTest {
     private FakeRedis redis;
     private ShortLinkService service;
     private ShortLinkTargetValidator validator;
+    private AppProperties app;
 
     @BeforeEach
     void setUp() {
         repo = mock(ShortLinkRepository.class);
         redis = new FakeRedis(Clock.systemUTC());
-        AppProperties app = new AppProperties();
+        app = new AppProperties();
         AppProperties.Site site = new AppProperties.Site();
         site.setPublicUrl("https://tools.example.org/");
         site.setIpHashSalt("salt");
@@ -70,6 +76,40 @@ class ShortLinkServiceTest {
         service.create(one("https://a.example.org/1"), "192.0.2.77");
         // FakeRedis keeps only what was written: probe the keys it would hold for the raw address
         assertThat(redis.hasKey("shadowtools:shortlink:create:192.0.2.77")).isFalse();
+    }
+
+    @Test
+    void createLimitStillAppliesWhileRedisIsDown() {
+        StringRedisTemplate down = mock(StringRedisTemplate.class);
+        when(down.opsForValue()).thenThrow(new RedisConnectionFailureException("test outage"));
+        ShortLinkService s = new ShortLinkService(
+                repo, mock(ShortLinkClickRepository.class), mock(PasswordEncoder.class), down, validator, app, 3, 10);
+        for (int i = 0; i < 3; i++) s.create(one("https://a.example.org/" + i), "192.0.2.1");
+        assertThatThrownBy(() -> s.create(one("https://a.example.org/x"), "192.0.2.1"))
+                .isInstanceOfSatisfying(BusinessException.class, e -> assertThat(e.getErrorCode()).isEqualTo("RATE_LIMITED"));
+        s.create(one("https://a.example.org/y"), "192.0.2.2");
+    }
+
+    @Test
+    void passwordGuessingIsStillLimitedWhileRedisIsDown() {
+        StringRedisTemplate down = mock(StringRedisTemplate.class);
+        when(down.opsForValue()).thenThrow(new RedisConnectionFailureException("test outage"));
+        PasswordEncoder encoder = mock(PasswordEncoder.class);
+        ShortLink link = new ShortLink();
+        link.setCode("abc1234");
+        link.setPasswordHash("$2a$hash");
+        when(repo.findByCodeAndIsDeletedFalse("abc1234")).thenReturn(Optional.of(link));
+        ShortLinkService s = new ShortLinkService(
+                repo, mock(ShortLinkClickRepository.class), encoder, down, validator, app, 3, 10);
+        List<String> codes = new ArrayList<>();
+        for (int i = 0; i < 30; i++) {
+            try {
+                s.resolve("abc1234", "guess" + i, "192.0.2.1");
+            } catch (BusinessException e) {
+                codes.add(e.getErrorCode());
+            }
+        }
+        assertThat(codes).contains("PASSWORD_INVALID").endsWith("RATE_LIMITED");
     }
 
     @Test

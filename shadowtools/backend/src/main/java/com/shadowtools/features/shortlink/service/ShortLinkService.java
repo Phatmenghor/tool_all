@@ -15,6 +15,7 @@ import com.shadowtools.features.shortlink.models.ShortLink;
 import com.shadowtools.features.shortlink.repository.ShortLinkClickRepository;
 import com.shadowtools.features.shortlink.repository.ShortLinkRepository;
 import lombok.extern.slf4j.Slf4j;
+import com.shadowtools.shared.ratelimit.LocalWindowCounter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.redis.core.StringRedisTemplate;
@@ -53,6 +54,8 @@ public class ShortLinkService {
     private final ShortLinkClickRepository clicks;
     private final PasswordEncoder encoder;
     private final StringRedisTemplate redis;
+    /** Used while Redis is unreachable. */
+    private final LocalWindowCounter local = new LocalWindowCounter(20_000);
     private final ShortLinkTargetValidator validator;
     private final AppProperties app;
     private final int createPerIpPerHour;
@@ -192,7 +195,15 @@ public class ShortLinkService {
         } catch (BusinessException limited) {
             throw limited;
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, short link create limit skipped: {}", unavailable.getMessage());
+            log.warn("Redis unavailable, using this instance's short link create limit: {}", unavailable.getMessage());
+            long total = 0;
+            for (int i = 0; i < count; i++) {
+                total = local.increment(CREATE_KEY + clientKey(clientIp), CREATE_WINDOW);
+            }
+            if (total > createPerIpPerHour) {
+                throw BusinessException.tooManyRequests(
+                        "Too many short links created. Please try again later.", "RATE_LIMITED");
+            }
         }
     }
 
@@ -255,8 +266,8 @@ public class ShortLinkService {
             String v = redis.opsForValue().get(key);
             return v == null ? 0 : Long.parseLong(v);
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, password attempt limit skipped: {}", unavailable.getMessage());
-            return 0;
+            log.warn("Redis unavailable, using this instance's password attempt limit: {}", unavailable.getMessage());
+            return local.count(key);
         }
     }
 
@@ -265,7 +276,8 @@ public class ShortLinkService {
             Long n = redis.opsForValue().increment(key);
             if (n != null && n == 1L) redis.expire(key, FAIL_WINDOW);
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, wrong password not counted: {}", unavailable.getMessage());
+            log.warn("Redis unavailable, wrong password counted in this instance: {}", unavailable.getMessage());
+            local.increment(key, FAIL_WINDOW);
         }
     }
 

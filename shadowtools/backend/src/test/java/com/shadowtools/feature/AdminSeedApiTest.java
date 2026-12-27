@@ -22,9 +22,10 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
+// Own H2 database; a PostgreSQL run (TEST_DB_URL) uses that database instead, as every other API test does.
 @SpringBootTest(
         properties =
-                "spring.datasource.url=jdbc:h2:mem:admin_seed;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1")
+                "spring.datasource.url=${TEST_DB_URL:jdbc:h2:mem:admin_seed;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class AdminSeedApiTest {

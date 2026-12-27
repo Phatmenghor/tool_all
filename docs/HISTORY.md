@@ -33,3 +33,4 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-27 20:59 [claude] verified tests-wave2: vitest 11103 pass 3 skip, tsc 0, eslint 0, mvn clean test ok
 - 2026-12-27 21:12 [claude] wave 2 integrated: full tests, rebuild, browser checks; committing and pushing to development
 - 2026-12-27 22:53 [claude] A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed
+- 2026-12-28 01:38 [claude] verified backend-full-h2-pg16: 548/0/0 on H2 and on throwaway PostgreSQL 16 (A10/A11/A13)

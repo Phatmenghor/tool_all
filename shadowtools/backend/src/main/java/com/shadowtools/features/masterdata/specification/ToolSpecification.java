@@ -11,6 +11,7 @@ import jakarta.persistence.criteria.Root;
 import jakarta.persistence.criteria.Subquery;
 import org.springframework.data.jpa.domain.Specification;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -23,6 +24,14 @@ public final class ToolSpecification extends BaseSpecification {
     /** Tool statuses that people can actually use. */
     public static final List<ToolStatus> USABLE =
             List.of(ToolStatus.IMPLEMENTED, ToolStatus.TESTED, ToolStatus.READY);
+
+    /**
+     * Every category status but DISABLED. Keep this an IN list: with "status &lt;&gt; ?" PostgreSQL's generic
+     * plan estimates no matching category while all categories share one status, and then nested-loops
+     * millions of rows (public lists took 10 to 30 seconds).
+     */
+    private static final List<CategoryStatus> VISIBLE_NODES =
+            List.copyOf(EnumSet.complementOf(EnumSet.of(CategoryStatus.DISABLED)));
 
     /** Tools placed in, or linked into, any of the given nodes (a node and its descendants). */
     public static Specification<ToolDefinition> inNodes(Set<UUID> nodeIds) {
@@ -66,18 +75,8 @@ public final class ToolSpecification extends BaseSpecification {
             s = s.and((r, q, cb) -> cb.isTrue(r.get("enabled")));
             s = s.and((r, q, cb) -> cb.isTrue(r.get("published")));
             s = s.and((r, q, cb) -> cb.isFalse(r.get("archived")));
-            s =
-                    s.and(
-                            (r, q, cb) ->
-                                    cb.notEqual(
-                                            r.get("category").get("status"),
-                                            CategoryStatus.DISABLED));
-            s =
-                    s.and(
-                            (r, q, cb) ->
-                                    cb.notEqual(
-                                            r.get("subcategory").get("status"),
-                                            CategoryStatus.DISABLED));
+            s = s.and((r, q, cb) -> r.get("category").get("status").in(VISIBLE_NODES));
+            s = s.and((r, q, cb) -> r.get("subcategory").get("status").in(VISIBLE_NODES));
             s = s.and((r, q, cb) -> r.get("status").in(USABLE)); // public: only tools people can
             // actually use
         }

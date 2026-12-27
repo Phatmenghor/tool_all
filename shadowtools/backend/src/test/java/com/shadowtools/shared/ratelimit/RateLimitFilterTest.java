@@ -5,6 +5,7 @@ import static org.mockito.ArgumentMatchers.anyList;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.RateLimitProperties;
@@ -31,7 +32,7 @@ class RateLimitFilterTest {
         rule.setRequests(2);
         properties.setFallback(rule);
         properties.setRoutes(Map.of("POST " + LOGIN_PATH, rule));
-        StringRedisTemplate redis = mock(StringRedisTemplate.class);
+        StringRedisTemplate redis = mock(StringRedisTemplate.class, withSettings().stubOnly());
         when(redis.execute(ArgumentMatchers.<RedisScript<Long>>any(), anyList(), anyString()))
                 .thenThrow(new RedisConnectionFailureException("test outage"));
         filter = new RateLimitFilter(properties, new ObjectMapper().findAndRegisterModules(), redis);
@@ -57,8 +58,30 @@ class RateLimitFilterTest {
         assertThat(login(first)).isEqualTo(429);
     }
 
+    @Test
+    void everyOtherRouteKeepsItsLimitDuringRedisOutage() throws Exception {
+        assertThat(call("GET", "/api/v1/public/sitemap", "192.0.2.1")).isEqualTo(200);
+        assertThat(call("GET", "/api/v1/public/sitemap", "192.0.2.1")).isEqualTo(200);
+        assertThat(call("GET", "/api/v1/public/sitemap", "192.0.2.1")).isEqualTo(429);
+        assertThat(call("GET", "/api/v1/public/sitemap", "192.0.2.2")).isEqualTo(200);
+        assertThat(login("192.0.2.1")).isEqualTo(200);
+    }
+
+    @Test
+    void floodingOtherRoutesLeavesSignInSlotsFree() throws Exception {
+        for (int i = 0; i < RateLimitFilter.MAX_LOCAL_REQUEST_KEYS; i++) {
+            call("GET", "/api/v1/public/sitemap", "client-" + i);
+        }
+        assertThat(call("GET", "/api/v1/public/sitemap", "one-too-many")).isEqualTo(429);
+        assertThat(login("192.0.2.9")).isEqualTo(200);
+    }
+
     private int login(String client) throws Exception {
-        MockHttpServletRequest request = new MockHttpServletRequest("POST", LOGIN_PATH);
+        return call("POST", LOGIN_PATH, client);
+    }
+
+    private int call(String method, String path, String client) throws Exception {
+        MockHttpServletRequest request = new MockHttpServletRequest(method, path);
         request.setRemoteAddr(client);
         MockHttpServletResponse response = new MockHttpServletResponse();
         filter.doFilter(request, response, new MockFilterChain());

@@ -36,3 +36,4 @@ rebuild-pause	42581	2026-12-27 23:47	/private/tmp/claude-501/jobs/rebuild-pause.
 rebuild-table	54297	2026-12-28 00:01	/private/tmp/claude-501/jobs/rebuild-table.log	/private/tmp/claude-501/jobs/rebuild-table.exit	simple verification table and phone input fix	bash scripts/deploy/up.sh tools
 rebuild-fix2	28861	2026-12-28 00:18	/private/tmp/claude-501/jobs/rebuild-fix2.log	/private/tmp/claude-501/jobs/rebuild-fix2.exit	weekday fix and Khmer headers	bash scripts/deploy/up.sh tools
 rebuild-ui	47739	2026-12-28 00:30	/private/tmp/claude-501/jobs/rebuild-ui.log	/private/tmp/claude-501/jobs/rebuild-ui.exit	frontend only: verification table	docker compose up -d --build --no-deps --wait frontend
+rebuild-sec	38559	2026-12-28 01:39	/private/tmp/claude-501/jobs/rebuild-sec.log	/private/tmp/claude-501/jobs/rebuild-sec.exit	backend security, slow list, contrast fix	bash scripts/deploy/up.sh tools

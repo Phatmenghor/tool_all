@@ -6,3 +6,4 @@ security-frontend-refresh	1457d92f51e2	2026-12-27 14:22	Standalone Node/Axios ch
 backend-full	832722bcba82	2026-12-27 14:29	mvn test 516 run, 0 failures, 0 errors (V78, security fixes, count caching)
 shared-design-source	6c709ea77c18	2026-12-27 14:48	git diff --check, CSS and TSX syntax parsing, and WCAG contrast calculations for 16 light/dark token pairs. No build, test runner, server or Docker validation.
 tests-wave2	bfc8306da145	2026-12-27 20:59	vitest 11103 pass 3 skip, tsc 0, eslint 0, mvn clean test ok
+backend-full-h2-pg16	500507caeabe	2026-12-28 01:38	548/0/0 on H2 and on throwaway PostgreSQL 16 (A10/A11/A13)

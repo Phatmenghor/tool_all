@@ -8,10 +8,10 @@ A06	pending	-	-	Correctness: data-generators and uuid remainder	about 380 slugs
 A07	pending	-	-	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	about 700 slugs
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
 A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
-A10	active	claude	2026-12-28 00:22	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	docs/parallel/reports/S1.md
-A11	active	claude	2026-12-28 00:22	Slow public tool list calls (up to 10 s on PostgreSQL): measure and optimise	-
+A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	H2 548/0/0 and throwaway PostgreSQL 16 548/0/0; the two tests use TEST_DB_URL when set; not committed
+A11	done	claude	2026-12-28 01:38	Slow public tool list calls (up to 10 s on PostgreSQL): measure and optimise	cause: category status <> ? gave a 1-row generic plan on PG; now IN list. PG after analyze: categories/node median 26254 -> 200 ms; slowest public call in full PG suite 11131 -> 928 ms; needs backend rebuild; not committed
 A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
-A13	active	claude	2026-12-28 00:22	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	docs/parallel/reports/S1.md
+A13	done	claude	2026-12-28 01:38	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	Redis down: per-instance limits (routes, short links, login lockout), fail-fast client; TRUSTED_PROXIES (default loopback) + TRUSTED_PROXY_HOPS for /s route; compose/.env.example still need both variables; needs rebuild; not committed
 A14	pending	-	-	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
 A15	active	claude	2026-12-27 23:04	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	after A14 build
 A16	pending	-	-	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	6,018 tools

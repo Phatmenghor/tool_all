@@ -2,6 +2,7 @@ package com.shadowtools.exception;
 
 import static com.shadowtools.exception.ErrorResponses.tagResponse;
 
+import com.shadowtools.shared.utils.ClientIpUtils;
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -382,7 +383,6 @@ public class GlobalExceptionHandler {
     }
 
     private String clientIp(HttpServletRequest request) {
-        String xff = request.getHeader("X-Forwarded-For");
-        return xff != null ? xff.split(",")[0].trim() : request.getRemoteAddr();
+        return ClientIpUtils.getClientIp(request);
     }
 }

@@ -16,5 +16,12 @@ spring:
       resolve-lazily: true
 
 server:
+  # X-Forwarded-* is handled by TrustedProxyFilter (app.trusted-proxies) only.
+  forward-headers-strategy: none
   tomcat:
     max-part-count: 8
+
+app:
+  # Addresses or CIDR ranges (comma-separated) of the reverse proxies whose X-Forwarded-For and
+  # X-Forwarded-Proto are believed. Anyone else's headers are ignored. Add the frontend and edge proxy.
+  trusted-proxies: "${TRUSTED_PROXIES:127.0.0.1/32,::1/128}"

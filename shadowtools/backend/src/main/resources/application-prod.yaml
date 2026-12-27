@@ -45,7 +45,6 @@ spring:
     locations: classpath:db/migration
 server:
   port: "${SERVER_PORT:8081}"
-  forward-headers-strategy: native
   compression:
     enabled: true
     mime-types: application/json
