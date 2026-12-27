@@ -366,7 +366,7 @@ try {
             return null;
           };
           // evaluateAll never waits: isDisabled() hangs when the button unmounts between the two calls.
-          if ((await run.evaluateAll((buttons) => buttons.map((b) => b.disabled)))[0]) {
+          if ((await run.evaluateAll((buttons) => buttons.map((b) => b.disabled || b.getAttribute("aria-disabled") === "true")))[0]) {
             note = "Run stays disabled after Sample: needs a file or manual input";
             return "NOT TESTED";
           }
