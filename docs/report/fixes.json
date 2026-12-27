@@ -49,8 +49,8 @@
    "grpc-server-streaming-tester"
   ],
   "owner": "claude",
-  "status": "active",
-  "note": "",
-  "updated": "2026-12-27T17:20:39.749Z"
+  "status": "done",
+  "note": "rechecked on the current build",
+  "updated": "2026-12-27T17:46:19.310Z"
  }
 ]

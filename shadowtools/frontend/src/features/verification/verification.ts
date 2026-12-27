@@ -29,15 +29,38 @@ export type VerificationStatus = { generated: string; commit: string; paused: bo
 
 export const fetchStatus = async (): Promise<VerificationStatus> => (await axiosClientWithAuth.get(`${API}/status`)).data;
 export type Worker = {
-  id: string; state: string; slug?: string; step?: string; category?: string; variant?: string; locale?: string; theme?: string;
-  viewport?: { width: number; height: number }; done?: number; total?: number; shot?: string | null; since?: string; at?: string;
+  id: string;
+  state: string;
+  slug?: string;
+  step?: string;
+  category?: string;
+  variant?: string;
+  locale?: string;
+  theme?: string;
+  viewport?: { width: number; height: number };
+  done?: number;
+  total?: number;
+  shot?: string | null;
+  since?: string;
+  at?: string;
 };
 export type LiveEvent = { at: string; type: string; worker?: string; slug?: string; category?: string; variant?: string; note?: string };
 export type Fix = { id: string; owner: string; status: string; signature: string; slugs: string[]; updated: string };
 export type Live = {
-  at: string; state: string; build: string; commit: string; target: number; max: number; load: number; cpus: number;
-  totals: Record<string, number>; workers: Worker[]; retestQueued: number; fixes: Fix[];
-  tasks: { id: string; owner: string; updated: string; title: string }[]; events: LiveEvent[];
+  at: string;
+  state: string;
+  build: string;
+  commit: string;
+  target: number;
+  max: number;
+  load: number;
+  cpus: number;
+  totals: Record<string, number>;
+  workers: Worker[];
+  retestQueued: number;
+  fixes: Fix[];
+  tasks: { id: string; owner: string; updated: string; title: string }[];
+  events: LiveEvent[];
   failures: { slug: string; variant: string; note: string; at: string }[];
 };
 
@@ -45,7 +68,8 @@ export const fetchLive = async (): Promise<Live> => (await axiosClientWithAuth.g
 export const fetchScreenshot = async (path: string): Promise<Blob> =>
   (await axiosClientWithAuth.get(`${API}/screenshot`, { params: { path }, responseType: "blob" })).data;
 export const fetchReport = async (): Promise<Blob> => (await axiosClientWithAuth.get(`${API}/report`, { responseType: "blob" })).data;
-export const queueRetest = async (slugs: string[]): Promise<number> => (await axiosClientWithAuth.post(`${API}/queue`, { slugs })).data.data;
+export const queueRetest = async (slugs: string[]): Promise<number> =>
+  (await axiosClientWithAuth.post(`${API}/queue`, { slugs })).data.data;
 export const setPaused = async (paused: boolean): Promise<void> => {
   await axiosClientWithAuth.post(`${API}/pause`, { paused });
 };

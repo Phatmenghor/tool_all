@@ -4879,6 +4879,7 @@
     "fixing": "Fixing",
     "retesting": "Retesting",
     "approved": "Approved",
-    "refresh": "Refresh"
+    "refresh": "Refresh",
+    "noResults": "No tools match these filters."
   }
 }

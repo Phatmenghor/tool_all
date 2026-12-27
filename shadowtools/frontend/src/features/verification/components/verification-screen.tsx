@@ -1,13 +1,15 @@
 "use client";
 /* Admin view of tool verification: totals, per-category progress, every tool, and one tool's real screenshots. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, Pause, Play, RefreshCw, RotateCcw } from "lucide-react";
+import { Download, ExternalLink, Eye, Pause, Play, RefreshCw, RotateCcw } from "lucide-react";
 import { AppBadge } from "@/components/custom/app-badge";
 import { AppButton } from "@/components/custom/app-button";
 import { AppDialog, AppDialogContent, AppDialogHeader, AppDialogTitle } from "@/components/custom/app-dialog";
-import { AppNativeSelect } from "@/components/custom/app-native-select";
+import { AppIconButton } from "@/components/custom/app-icon-button";
+import { AppTooltip } from "@/components/custom/app-tooltip";
+import { AppSelect } from "@/components/custom/app-select";
 import { AppSearchInput } from "@/components/custom/app-search-input";
-import { CustomPagination } from "@/components/shared/common/custom-pagination";
+import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
@@ -23,7 +25,11 @@ import {
 } from "../verification";
 import { Shot } from "./shot";
 
-const PAGE_SIZE = 25;
+const ALL = "all";
+const when = (iso: string) =>
+  iso
+    ? new Date(iso).toLocaleString(undefined, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+    : "-";
 const TONE: Record<string, string> = {
   PASS: "bg-green-500/15 text-green-800 dark:text-green-300",
   APPROVED: "bg-green-500/15 text-green-800 dark:text-green-300",
@@ -32,7 +38,7 @@ const TONE: Record<string, string> = {
   FAILED: "bg-destructive/15 text-destructive",
 };
 const Status = ({ value }: { value: string }) => (
-  <AppBadge soft className={TONE[value]}>
+  <AppBadge soft className={`whitespace-nowrap ${TONE[value] ?? ""}`}>
     {value}
   </AppBadge>
 );
@@ -42,8 +48,9 @@ export function VerificationScreen() {
   const [data, setData] = useState<VerificationStatus>();
   const [failed, setFailed] = useState(false);
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
-  const [stage, setStage] = useState("");
+  const [category, setCategory] = useState(ALL);
+  const [stage, setStage] = useState(ALL);
+  const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<VerifiedTool>();
   const [variant, setVariant] = useState("");
@@ -63,7 +70,10 @@ export function VerificationScreen() {
     const timer = setInterval(poll, 3000);
     return () => clearInterval(timer);
   }, []);
-  const active = useMemo(() => new Map((live?.workers ?? []).filter((w) => w.state === "active" && w.slug).map((w) => [w.slug!, w])), [live]);
+  const active = useMemo(
+    () => new Map((live?.workers ?? []).filter((w) => w.state === "active" && w.slug).map((w) => [w.slug!, w])),
+    [live],
+  );
   const fixing = useMemo(
     () => new Map((live?.fixes ?? []).filter((f) => f.status === "active").flatMap((f) => f.slugs.map((slug) => [slug, f.owner] as const))),
     [live],
@@ -115,16 +125,17 @@ export function VerificationScreen() {
     const q = search.trim().toLowerCase();
     const found = tools.filter(
       (x) =>
-        (!category || x.category === category) &&
-        (!stage || x.stage === stage) &&
+        (category === ALL || x.category === category) &&
+        (stage === ALL || x.stage === stage) &&
         (!q || x.name.toLowerCase().includes(q) || x.slug.includes(q)),
     );
     // Tools a worker or a fix is on right now come first, then the ones with open failures.
     const rank = (x: VerifiedTool) => (active.has(x.slug) ? 0 : fixing.has(x.slug) ? 1 : x.open ? 2 : 3);
     return found.sort((a, b) => rank(a) - rank(b));
   }, [tools, search, category, stage, active, fixing]);
-  const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
-  const shown = rows.slice((Math.min(page, pages) - 1) * PAGE_SIZE, Math.min(page, pages) * PAGE_SIZE);
+  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  const current = Math.min(page, pages);
+  const shown = rows.slice((current - 1) * pageSize, current * pageSize);
   const count = (s: string) => tools.filter((x) => x.stage === s).length;
 
   const act = async (work: () => Promise<unknown>) => {
@@ -147,8 +158,72 @@ export function VerificationScreen() {
     });
 
   if (failed && !data) return <p className="p-6 text-sm text-muted-foreground">{t("verification.unavailable")}</p>;
-  if (!data) return <p className="p-6 text-sm text-muted-foreground">{t("verification.loading")}</p>;
 
+  const text = (key: string, label: string, width: string, value: (x: VerifiedTool) => string): TableColumn<VerifiedTool> => ({
+    key,
+    label: t(`verification.${label}`),
+    maxWidth: width,
+    render: (x) => (
+      <AppTooltip content={value(x)}>
+        <span className="block truncate">{value(x)}</span>
+      </AppTooltip>
+    ),
+  });
+  const badge = (key: string, label: string, value: (x: VerifiedTool) => string): TableColumn<VerifiedTool> => ({
+    key,
+    label: t(`verification.${label}`),
+    render: (x) => <Status value={value(x)} />,
+  });
+  const columns: TableColumn<VerifiedTool>[] = [
+    text("name", "tool", "18rem", (x) => x.name),
+    text("category", "category", "11rem", (x) => x.category),
+    badge("stage", "status", (x) => x.stage),
+    text("activity", "activity", "14rem", (x) => t(`verification.act.${activity(x)}`)),
+    text("worker", "assigned", "8rem", (x) => active.get(x.slug)?.id ?? fixing.get(x.slug) ?? (x.worker || "-")),
+    badge("automated", "browser", (x) => x.automated),
+    badge("output", "output", (x) => x.checks["Engine correctness"] ?? "NOT TESTED"),
+    badge("visual", "visualReview", (x) => x.visual),
+    text("found", "found", "6rem", (x) => String(x.found)),
+    text("fixed", "fixedCount", "6rem", (x) => String(Math.max(0, x.found - x.open))),
+    text("percent", "progress", "5rem", (x) => `${x.percent}%`),
+    text("lastTested", "lastUpdated", "8rem", (x) => when(x.lastTested)),
+    {
+      key: "actions",
+      label: t("verification.view"),
+      isPinnedRight: true,
+      truncate: false,
+      render: (x) => (
+        <div className="flex items-center gap-1">
+          <AppTooltip content={t("verification.view")}>
+            <AppIconButton
+              label={t("verification.view")}
+              title=""
+              onClick={() => {
+                setOpen(x);
+                setVariant(Object.keys(x.variants)[0] ?? "");
+              }}
+            >
+              <Eye className="h-4 w-4" />
+            </AppIconButton>
+          </AppTooltip>
+          <AppTooltip content={t("verification.openTool")}>
+            <AppIconButton label={t("verification.openTool")} title="" onClick={() => window.open(`/${x.slug}`, "_blank", "noreferrer")}>
+              <ExternalLink className="h-4 w-4" />
+            </AppIconButton>
+          </AppTooltip>
+          <AppTooltip content={t("verification.retest")}>
+            <AppIconButton label={t("verification.retest")} title="" onClick={() => void act(() => queueRetest([x.slug]))}>
+              <RotateCcw className="h-4 w-4" />
+            </AppIconButton>
+          </AppTooltip>
+        </div>
+      ),
+    },
+  ];
+  const pick = (set: (v: string) => void) => (value: string) => {
+    set(value);
+    setPage(1);
+  };
   const shots = open?.variants[variant]?.shots ?? [];
   return (
     <div className="space-y-6">
@@ -156,9 +231,9 @@ export function VerificationScreen() {
         <div>
           <h1 className="text-xl font-semibold">{t("verification.title")}</h1>
           <p className="text-xs text-muted-foreground">
-            {t("verification.updated")} {data.generated} · {data.commit}
+            {t("verification.updated")} {data ? `${when(data.generated)} · ${data.commit}` : t("verification.loading")}
             {paused ? ` · ${t("verification.paused")}` : ""}
-            {data.queued ? ` · ${t("verification.queued")}: ${data.queued}` : ""}
+            {data?.queued ? ` · ${t("verification.queued")}: ${data.queued}` : ""}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -189,98 +264,60 @@ export function VerificationScreen() {
       </div>
 
       <p className="text-sm tabular-nums" data-testid="live-totals">
-        <AppBadge soft data-testid="live-state">{live?.state ?? t("verification.stopped")}</AppBadge> {t("verification.workers")}: {active.size} ·{" "}
-        {t("verification.total")} {tools.length} · {t("verification.pending")} {count("PENDING") + count("VISUAL REVIEW")} ·{" "}
-        {t("verification.testing")} {[...active.keys()].filter((slug) => !fixing.has(slug)).length} · {t("verification.fixing")} {fixing.size} ·{" "}
+        <AppBadge soft data-testid="live-state">
+          {live?.state ?? t("verification.stopped")}
+        </AppBadge>{" "}
+        {t("verification.workers")}: {active.size} · {t("verification.total")} {tools.length} · {t("verification.pending")}{" "}
+        {count("PENDING") + count("VISUAL REVIEW")} · {t("verification.testing")}{" "}
+        {[...active.keys()].filter((slug) => !fixing.has(slug)).length} · {t("verification.fixing")} {fixing.size} ·{" "}
         {t("verification.retesting")} {count("RETESTING")} · {t("verification.failed")} {count("FAILED")} · {t("verification.verified")}{" "}
         {count("VERIFIED")} · {t("verification.approved")} {count("APPROVED")}
         {live ? ` · ${t("verification.checks")} ${live.totals.done}/${live.totals.checks}` : ""}
       </p>
 
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 md:flex-nowrap">
         <div className="min-w-56 flex-1">
           <AppSearchInput
             value={search}
             aria-label={t("verification.search")}
             placeholder={t("verification.search")}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
+            onChange={(e) => pick(setSearch)(e.target.value)}
           />
         </div>
-        <AppNativeSelect
+        <AppSelect
+          className="w-56"
           aria-label={t("verification.category")}
           value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
-            setPage(1);
-          }}
-          options={[{ value: "", label: t("verification.allCategories") }, ...categories.map(([name]) => ({ value: name }))]}
+          onValueChange={pick(setCategory)}
+          options={[{ value: ALL, label: t("verification.allCategories") }, ...categories.map(([name]) => ({ value: name, label: name }))]}
         />
-        <AppNativeSelect
+        <AppSelect
+          className="w-48"
           aria-label={t("verification.status")}
           value={stage}
-          onChange={(e) => {
-            setStage(e.target.value);
-            setPage(1);
-          }}
-          options={[{ value: "", label: t("verification.allStatuses") }, ...STAGES.map((value) => ({ value }))]}
+          onValueChange={pick(setStage)}
+          options={[{ value: ALL, label: t("verification.allStatuses") }, ...STAGES.map((value) => ({ value, label: value }))]}
         />
       </div>
 
-      <div className="overflow-x-auto rounded-xl border">
-        <table className="w-full min-w-[72rem] text-sm">
-          <thead className="bg-muted text-left text-xs">
-            <tr>
-              {["tool", "category", "status", "activity", "assigned", "browser", "output", "visualReview", "found", "fixedCount", "progress", "lastUpdated", "view"].map((key) => (
-                <th key={key} className="px-3 py-2 font-medium">
-                  {t(`verification.${key}`)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((tool) => (
-              <tr key={tool.slug} className="border-t">
-                <td className="px-3 py-1.5">{tool.name}</td>
-                <td className="px-3 py-1.5 text-muted-foreground">{tool.category}</td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.stage} />
-                </td>
-                <td className="px-3 py-1.5">{t(`verification.act.${activity(tool)}`)}</td>
-                <td className="px-3 py-1.5 text-muted-foreground">{active.get(tool.slug)?.id ?? fixing.get(tool.slug) ?? (tool.worker || "-")}</td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.automated} />
-                </td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.checks["Engine correctness"] ?? "NOT TESTED"} />
-                </td>
-                <td className="px-3 py-1.5">
-                  <Status value={tool.visual} />
-                </td>
-                <td className="px-3 py-1.5 tabular-nums">{tool.found}</td>
-                <td className="px-3 py-1.5 tabular-nums">{Math.max(0, tool.found - tool.open)}</td>
-                <td className="px-3 py-1.5 tabular-nums">{tool.percent}%</td>
-                <td className="px-3 py-1.5 text-xs text-muted-foreground">{tool.lastTested ? new Date(tool.lastTested).toLocaleString() : "-"}</td>
-                <td className="px-3 py-1.5">
-                  <AppButton
-                    variant="outline"
-                    size="sm"
-                    onClick={() => {
-                      setOpen(tool);
-                      setVariant(Object.keys(tool.variants)[0] ?? "");
-                    }}
-                  >
-                    {t("verification.view")}
-                  </AppButton>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <CustomPagination currentPage={Math.min(page, pages)} totalPages={pages} onPageChange={setPage} />
+      <DataTableWithPagination<VerifiedTool>
+        data={data ? shown : null}
+        loading={!data}
+        emptyMessage={t("verification.noResults")}
+        columns={columns}
+        viewable={false}
+        getRowKey={(x) => x.slug}
+        totalElements={rows.length}
+        currentPage={current}
+        totalPages={pages}
+        pageSize={pageSize}
+        pageSizeOptions={[10, 25, 50, 100]}
+        onPageSizeChange={(size) => {
+          setPageSize(size);
+          setPage(1);
+        }}
+        onPageChange={setPage}
+      />
 
       <AppDialog open={!!open} onOpenChange={(v) => !v && setOpen(undefined)}>
         <AppDialogContent className="max-h-[90vh] w-[95vw] max-w-4xl overflow-y-auto">
@@ -294,7 +331,12 @@ export function VerificationScreen() {
                 <a href={`/${open.slug}`} target="_blank" rel="noreferrer" className="text-primary hover:underline">
                   {t("verification.openTool")}
                 </a>
-                <AppButton variant="outline" size="sm" leftIcon={<RotateCcw className="h-4 w-4" />} onClick={() => void act(() => queueRetest([open.slug]))}>
+                <AppButton
+                  variant="outline"
+                  size="sm"
+                  leftIcon={<RotateCcw className="h-4 w-4" />}
+                  onClick={() => void act(() => queueRetest([open.slug]))}
+                >
                   {t("verification.retest")}
                 </AppButton>
               </div>
@@ -316,15 +358,18 @@ export function VerificationScreen() {
               )}
               {variant ? (
                 <>
-                  <AppNativeSelect
+                  <AppSelect
+                    className="w-56"
                     aria-label={t("verification.screen")}
                     value={variant}
-                    onChange={(e) => setVariant(e.target.value)}
-                    options={Object.keys(open.variants).map((value) => ({ value }))}
+                    onValueChange={setVariant}
+                    options={Object.keys(open.variants).map((value) => ({ value, label: value }))}
                   />
                   <p className="break-words text-xs text-muted-foreground">
                     {open.variants[variant]?.status} {open.variants[variant]?.note}{" "}
-                    {Object.entries(open.variants[variant]?.actions ?? {}).map(([k, v]) => `${k}: ${v}`).join(", ")}
+                    {Object.entries(open.variants[variant]?.actions ?? {})
+                      .map(([k, v]) => `${k}: ${v}`)
+                      .join(", ")}
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {shots.map((path) => (

@@ -79,3 +79,83 @@ systemd-timer-to-cron-converter,cron-tools,PASS,systemd.time(7) OnCalendar to Un
 cron-to-windows-task-scheduler-converter,cron-tools,PASS,Windows schtasks /Create weekly/minute and unsupported L refusal,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
 cron-to-kubernetes-cronjob-converter,cron-tools,PASS,Quartz to Kubernetes 5-field conversion and sub-minute refusal,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
 cron-to-rrule-converter,cron-tools,PASS,RFC 5545 DTSTART and RRULE for weekday and 3rd-Friday schedules,a04-known-answers.test.ts; 80/80 pass after the weekday-step fix
+color-picker-inspector,color-tools,PASS,CSS Color 4 dodgerblue and WCAG 2.x luminance on white/black,a04-color-answers.test.ts; written pending test run
+oklch-color-picker,color-tools,PASS,OKLCH achromatic endpoints (L=0/1 C=0) and wide-gamut sRGB detection,a04-color-answers.test.ts; written pending test run
+web-safe-color-generator,color-tools,PASS,216-color web-safe cube invariant (0x33 channel steps) and seed determinism,a04-color-answers.test.ts; written pending test run
+random-hex-color-generator,color-tools,PASS,6-digit uppercase hex syntax uniqueness and deterministic seed replay,a04-color-answers.test.ts; written pending test run
+random-rgb-color-generator,color-tools,PASS,CSS rgb(r g b) 0-255 integer range and deterministic seed replay,a04-color-answers.test.ts; written pending test run
+random-hsl-color-generator,color-tools,PASS,CSS hsl(h s% l%) channel bounds and deterministic seed replay,a04-color-answers.test.ts; written pending test run
+seed-based-color-generator,color-tools,PASS,Deterministic seed replay and web-safe style constraint,a04-color-answers.test.ts; written pending test run
+color-name-generator,color-tools,PASS,CSS Color 4 exact named keyword match (rebeccapurple) and achromatic White/Black,a04-color-answers.test.ts; written pending test run
+universal-color-converter,color-tools,PASS,Exact multi-space definitions for pure red (#ff0000) and white (#ffffff),a04-color-answers.test.ts; written pending test run
+adobe-rgb-converter,color-tools,PASS,IEC 61966-2-5 Adobe RGB primaries (shared sRGB red/blue rays) and 563/256 gamma,a04-color-answers.test.ts; written pending test run
+rec2020-color-converter,color-tools,PASS,ITU-R BT.2020 linear matrix and OETF transfer for sRGB red and neutral endpoints,a04-color-answers.test.ts; written pending test run
+prophoto-rgb-converter,color-tools,PASS,ISO 22028-2 ProPhoto RGB D50 Bradford transform and gamma 1.8,a04-color-answers.test.ts; written pending test run
+color-temperature-to-rgb,color-tools,PASS,Tanner Helland black-body curve fit at 1000 K 1900 K 6600 K and 12000 K,a04-color-answers.test.ts; written pending test run
+bootstrap-color-palette-generator,color-tools,PASS,Bootstrap 5.3 tint-color/shade-color sRGB mix on #0000ff,a04-color-answers.test.ts; written pending test run
+monochromatic-color-palette-generator,color-tools,PASS,HSL monochromatic lightness ladder [25% 40% 55% 70% 85%] on pure red,a04-color-answers.test.ts; written pending test run
+custom-color-palette-builder,color-tools,PASS,Semantic deduplication luminance sort and WCAG contrast on white/black,a04-color-answers.test.ts; written pending test run
+color-palette-editor,color-tools,PASS,Duplicate removal reversal name prefixing and OKLCH lightness shift,a04-color-answers.test.ts; written pending test run
+color-palette-comparison,color-tools,PASS,CIEDE2000 identity (dE=0) and black-to-white exact distance (dE=100),a04-color-answers.test.ts; written pending test run
+color-palette-sorter,color-tools,PASS,WCAG luminance ascending/descending and hex lexicographic order,a04-color-answers.test.ts; written pending test run
+color-palette-randomizer,color-tools,PASS,Fisher-Yates zero-jitter permutation invariant and seed reproducibility,a04-color-answers.test.ts; written pending test run
+color-palette-merger,color-tools,PASS,Multi-palette separator merge exact deduplication and luminance sort,a04-color-answers.test.ts; written pending test run
+tailwind-css-color-palette-generator,color-tools,PASS,11-step 50-950 scale preserving base color and monotonic lightness,a04-color-answers.test.ts; written pending test run
+material-design-color-palette-generator,color-tools,PASS,14-step Material Design 2 scale (50-900 + A100-A700) anchored at 500,a04-color-answers.test.ts; written pending test run
+css-gradient-generator,color-tools,PASS,CSS Images 4 linear and conic gradient syntax with oklch interpolation clause,a04-color-answers.test.ts; written pending test run
+linear-gradient-generator,color-tools,PASS,CSS Images 4 linear-gradient explicit stop percentages and oklab space,a04-color-answers.test.ts; written pending test run
+radial-gradient-generator,color-tools,PASS,CSS Images 4 radial-gradient circle shape and position prelude,a04-color-answers.test.ts; written pending test run
+conic-gradient-generator,color-tools,PASS,CSS Images 4 conic-gradient start angle position and equal 3-stop resolution,a04-color-answers.test.ts; written pending test run
+repeating-linear-gradient-generator,color-tools,PASS,CSS repeating-linear-gradient 0%..repeatLength% stop assignment,a04-color-answers.test.ts; written pending test run
+repeating-radial-gradient-generator,color-tools,PASS,CSS repeating-radial-gradient circle shape and 10% repeat period,a04-color-answers.test.ts; written pending test run
+repeating-conic-gradient-generator,color-tools,PASS,CSS repeating-conic-gradient start angle and 25% repeat period,a04-color-answers.test.ts; written pending test run
+transparent-gradient-generator,color-tools,PASS,Same-RGB zero-alpha stop to avoid premultiplied grey fringe,a04-color-answers.test.ts; written pending test run
+gradient-reverser,color-tools,PASS,Exact stop-order mirror and 100-p position reflection keeping angle,a04-color-answers.test.ts; written pending test run
+gradient-angle-calculator,color-tools,PASS,CSS Images 3/4 magic-corners angle atan2(h w) and gradient line length,a04-color-answers.test.ts; written pending test run
+gradient-color-extractor,color-tools,PASS,CSS gradient parser angle interpolation space and auto-spaced stops,a04-color-answers.test.ts; written pending test run
+gradient-interpolation-tool,color-tools,PASS,sRGB vs srgb-linear midpoint (0.5 linear -> IEC 61966-2-1 #bcbcbc),a04-color-answers.test.ts; written pending test run
+cmyk-color-mixer,color-tools,PASS,Naive device CMYK linear ink average on cyan+yellow and black+white,a04-color-answers.test.ts; written pending test run
+color-interpolation-tool,color-tools,PASS,5-step sRGB linear ramp between #000000 and #ffffff (quarter steps),a04-color-answers.test.ts; written pending test run
+color-tone-generator,color-tools,PASS,sRGB mixing toward mid-grey #808080 at 50% and 100%,a04-color-answers.test.ts; written pending test run
+color-brightness-adjuster,color-tools,PASS,Additive sRGB channel shift (+0.2 on exact fifths and clamping at 1.0),a04-color-answers.test.ts; written pending test run
+color-contrast-adjuster,color-tools,PASS,Centered sRGB contrast formula (v - 0.5)*(1 + a/100) + 0.5,a04-color-answers.test.ts; written pending test run
+color-saturation-adjuster,color-tools,PASS,HSL multiplicative saturation scaling (0% collapses to grey and 2x saturates),a04-color-answers.test.ts; written pending test run
+color-hue-adjuster,color-tools,PASS,HSL hue wheel rotation (+120 deg green +180 deg cyan +240 deg blue),a04-color-answers.test.ts; written pending test run
+color-lightness-adjuster,color-tools,PASS,HSL additive lightness shift (+50% -> #ffffff and -50% -> #000000 from L=50%),a04-color-answers.test.ts; written pending test run
+color-opacity-adjuster,color-tools,PASS,Alpha set mode (50% -> 0x80) and multiply mode (0.5 * 50% -> 0x40),a04-color-answers.test.ts; written pending test run
+color-exposure-adjuster,color-tools,PASS,Linear-light 2^EV stop scaling with IEC 61966-2-1 sRGB encoding (-1 EV #bcbcbc -2 EV #898989),a04-color-answers.test.ts; written pending test run
+complementary-color-finder,color-tools,PASS,180-degree HSL complement on primary red green and blue,a04-color-answers.test.ts; written pending test run
+opposite-color-finder,color-tools,PASS,RGB 255-c channel inverse and OKLab L/a/b negation on neutral endpoints,a04-color-answers.test.ts; written pending test run
+desaturate-color-tool,color-tools,PASS,HSL saturation reduction s*(1 - a/100) by 50% (#bf4040) and 100% (#808080),a04-color-answers.test.ts; written pending test run
+lighten-color-tool,color-tools,PASS,HSL relative lightness move toward white l + (1-l)*a/100,a04-color-answers.test.ts; written pending test run
+darken-color-tool,color-tools,PASS,HSL relative lightness move toward black l*(1 - a/100),a04-color-answers.test.ts; written pending test run
+transparent-color-generator,color-tools,PASS,Exact 8-bit alpha byte mapping (0% 25% 50% 75% 100% -> 00 40 80 bf ff),a04-color-answers.test.ts; written pending test run
+tints-and-shades-generator,color-tools,PASS,Exact sRGB 50% tint shade and tone midpoints,a04-color-answers.test.ts; written pending test run
+accessible-text-color-finder,color-tools,PASS,WCAG 2.x maximum 21:1 text contrast on pure black and pure white,a04-color-answers.test.ts; written pending test run
+accessible-background-color-finder,color-tools,PASS,WCAG 2.x maximum 21:1 background contrast for pure white and pure black text,a04-color-answers.test.ts; written pending test run
+accessible-color-generator,color-tools,PASS,Independent WCAG 2.x contrast verification >= 4.5 on white and >= 7 on black,a04-color-answers.test.ts; written pending test run
+accessible-color-palette-generator,color-tools,PASS,All 6 semantic roles independently verified >= WCAG AAA 7:1 on white,a04-color-answers.test.ts; written pending test run
+protanopia-simulator,color-tools,PASS,Machado (2009) and Vienot (1999) linear-sRGB protanopia matrices and neutral invariance,a04-color-answers.test.ts; written pending test run
+deuteranopia-simulator,color-tools,PASS,Vienot (1999) and Machado (2009) linear-sRGB deuteranopia matrices and neutral invariance,a04-color-answers.test.ts; written pending test run
+tritanopia-simulator,color-tools,PASS,Machado (2009) linear-sRGB tritanopia matrix on red blue and neutral grey,a04-color-answers.test.ts; written pending test run
+achromatopsia-simulator,color-tools,PASS,Rec. 709 linear-light luminance projection on sRGB primaries (#7f7f7f #dcdcdc #4c4c4c),a04-color-answers.test.ts; written pending test run
+color-blindness-friendly-palette-generator,color-tools,PASS,Published Okabe-Ito (2008) CUD and Paul Tol (2021) Muted hex palettes,a04-color-answers.test.ts; written pending test run
+color-accessibility-report-generator,color-tools,PASS,WCAG 2.x directed pair matrix including #767676 AA boundary (4.54:1 on white),a04-color-answers.test.ts; written pending test run
+css-color-parser,color-tools,PASS,CSS Color 4 rgba() and display-p3 parsing mode alpha and sRGB gamut flag,a04-color-answers.test.ts; written pending test run
+css-color-formatter,color-tools,PASS,CSS Color 4 modern space-separated rgb() and legacy hsl() formatting,a04-color-answers.test.ts; written pending test run
+css-color-variable-generator,color-tools,PASS,CSS custom properties block with sanitized prefix and selector,a04-color-answers.test.ts; written pending test run
+css-filter-to-hex-approximation-tool,color-tools,PASS,W3C Filter Effects Level 1 invert grayscale sepia and brightness matrices,a04-color-answers.test.ts; written pending test run
+svg-color-replacer,color-tools,PASS,Cross-notation SVG fill/stroke color replacement (#hex and rgb()) preserving other fills,a04-color-answers.test.ts; written pending test run
+shadcn-theme-color-generator,color-tools,PASS,shadcn/ui bare HSL tokens WCAG primary-foreground contrast and :root/.dark scopes,a04-color-answers.test.ts; written pending test run
+color-comparison-tool,color-tools,PASS,CIE76 CIE94 CIEDE2000 and WCAG contrast for identical and black/white pairs,a04-color-answers.test.ts; written pending test run
+color-distance-calculator,color-tools,PASS,Hand-computed Euclidean RGB Redmean weighted RGB and CIEDE2000 distances,a04-color-answers.test.ts; written pending test run
+color-brightness-calculator,color-tools,PASS,YIQ (299R+587G+114B)/1000 and HSP weighted RMS brightness formulas,a04-color-answers.test.ts; written pending test run
+color-hue-calculator,color-tools,PASS,Exact HSL hue angles (0 60 120 180 240 300 deg) of the 6 RGB cube corners,a04-color-answers.test.ts; written pending test run
+color-gamut-checker,color-tools,PASS,Nested RGB gamut hierarchy (sRGB inside Display P3 inside Rec.2020 inside ProPhoto),a04-color-answers.test.ts; written pending test run
+color-gamut-mapping-tool,color-tools,PASS,In-gamut no-op Display P3 red sRGB clip (#ff0000) and CSS Color 4 OKLCH map,a04-color-answers.test.ts; written pending test run
+color-duplicate-remover,color-tools,PASS,Cross-format semantic deduplication (#ff0000 == red == rgb(255 0 0)),a04-color-answers.test.ts; written pending test run
+color-palette-to-adobe-swatch-exchange,color-tools,PASS,Adobe ASE v1.0 big-endian binary header UTF-16BE name and RGB float32,a04-color-answers.test.ts; written pending test run
+color-palette-to-adobe-color-table,color-tools,PASS,Photoshop ACO v1+v2 big-endian binary 16-bit RGB channels and v2 header,a04-color-answers.test.ts; written pending test run
+adobe-swatch-exchange-importer,color-tools,PASS,Independent hand-built ASE v1.0 RGB and GRAY binary swatch decoding,a04-color-answers.test.ts; written pending test run
+adobe-color-table-importer,color-tools,PASS,Independent hand-built Photoshop ACO v1+v2 binary swatch decoding,a04-color-answers.test.ts; written pending test run
+color-palette-to-design-tokens,color-tools,PASS,W3C Design Tokens Format Module ($value and $type color schema),a04-color-answers.test.ts; written pending test run

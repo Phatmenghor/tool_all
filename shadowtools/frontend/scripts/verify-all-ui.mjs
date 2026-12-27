@@ -340,6 +340,10 @@ try {
         .waitFor({ state: "visible", timeout: 30_000 })
         .then(() => true)
         .catch(() => false);
+      if (!hasShell && new URL(page.url()).pathname.startsWith("/free-api")) {
+        note = "dedicated page, not a tool workspace: needs its own test";
+        return "NOT TESTED";
+      }
       if (!hasShell) {
         throw new Error("workspace did not appear within 30s");
       } else {
@@ -353,15 +357,21 @@ try {
         if (hasSample) await sample.click();
         step = "run";
         const run = shell.getByTestId("workspace-run");
-        if ((await run.count()) > 0) {
-          await run.waitFor({ state: "visible" });
-          if (await run.isDisabled()) {
+        // On phones a live tool may already have switched to the result tab, which hides Run: the result check still applies.
+        await page.waitForTimeout(hasSample ? 300 : 0);
+        if ((await run.count()) > 0 && (await run.isVisible())) {
+          // The button can vanish at any moment here (the tab switches to the result); that is not a failure.
+          const gone = async (error) => {
+            if (await run.isVisible()) throw error;
+            return null;
+          };
+          // evaluateAll never waits: isDisabled() hangs when the button unmounts between the two calls.
+          if ((await run.evaluateAll((buttons) => buttons.map((b) => b.disabled)))[0]) {
             note = "Run stays disabled after Sample: needs a file or manual input";
             return "NOT TESTED";
           }
           perf.runAt = Date.now();
-          await run.click();
-          ran = true;
+          await run.click({ timeout: 5000 }).then(() => (ran = true), gone);
         }
         step = "result";
         const pane = shell.getByTestId("result-pane");

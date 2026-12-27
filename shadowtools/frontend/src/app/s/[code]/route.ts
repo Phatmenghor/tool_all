@@ -22,10 +22,21 @@ type Resolved =
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
 
+/**
+ * The visitor's address, known only when TRUSTED_PROXY_HOPS says how many reverse proxies stand in front of
+ * this server: each appends one entry to X-Forwarded-For, so entries further left came from the visitor and are
+ * not believed. Unset or 0 forwards nothing. The backend must also list this server in TRUSTED_PROXIES.
+ */
+function clientAddress(req: NextRequest): string | undefined {
+  const hops = Number(process.env.TRUSTED_PROXY_HOPS);
+  if (!Number.isInteger(hops) || hops < 1) return undefined;
+  return req.headers.get("x-forwarded-for")?.split(",").at(-hops)?.trim() || undefined;
+}
+
 async function resolve(req: NextRequest, code: string, password?: string): Promise<Resolved> {
   const headers: Record<string, string> = { Accept: "application/json" };
-  const fwd = req.headers.get("x-forwarded-for");
-  if (fwd) headers["X-Forwarded-For"] = fwd;
+  const client = clientAddress(req);
+  if (client) headers["X-Forwarded-For"] = client;
   const url = `${getBackendApiUrl()}/api/v1/public/short-links/${encodeURIComponent(code)}/resolve`;
   try {
     const res = await fetch(

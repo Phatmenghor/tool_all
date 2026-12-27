@@ -2,6 +2,7 @@
 
 /* Interactive output pane for Color Tools: keyboard- and touch-accessible swatches (click/Enter to copy),
  * live CSS gradient preview when `previewCss` is present, and the standard structured report below. */
+import { AppButton } from "@/components/custom/app-button";
 import { copyText } from "@/components/shared/common/copy-text";
 import { useState } from "react";
 import { KeyValueReport } from "@/components/tools/key-value-report";
@@ -33,7 +34,8 @@ function SwatchBar({ items }: { items: SwatchItem[] }) {
       <div className="text-xs font-medium text-muted-foreground">{t("colorTools.views.swatches")}</div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
         {items.slice(0, 66).map((item, idx) => (
-          <button
+          <AppButton
+            bare
             key={`${item.hex}-${idx}`}
             type="button"
             onClick={() => void copyHex(item.hex)}
@@ -47,7 +49,7 @@ function SwatchBar({ items }: { items: SwatchItem[] }) {
               </span>
               {item.label ? <span className="truncate text-muted-foreground">{item.label}</span> : null}
             </span>
-          </button>
+          </AppButton>
         ))}
       </div>
     </div>

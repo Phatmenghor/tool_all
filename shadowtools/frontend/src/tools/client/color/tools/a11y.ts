@@ -49,7 +49,8 @@ function fixLightness(moving: Col, fixed: Col, target: number): { color: Col; ra
     let best: Col | null = null;
     for (let i = 0; i < 24; i++) {
       const mid = (lo + hi) / 2;
-      const cand = fromOklch(mid, o.c, o.h, alphaOf(moving));
+      // Judge the colour as it will be written: rounding to 8 bits can take 7.00:1 down to 6.97:1.
+      const cand = parseColor(hexOf(fromOklch(mid, o.c, o.h, alphaOf(moving))));
       const r = contrastRatio(cand, fixed);
       if (r >= target) {
         best = cand;
