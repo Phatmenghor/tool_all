@@ -2,6 +2,7 @@
 
 /* Interactive output pane for Color Tools: keyboard- and touch-accessible swatches (click/Enter to copy),
  * live CSS gradient preview when `previewCss` is present, and the standard structured report below. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { useState } from "react";
 import { KeyValueReport } from "@/components/tools/key-value-report";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -22,13 +23,9 @@ function SwatchBar({ items }: { items: SwatchItem[] }) {
   const [copied, setCopied] = useState<string | null>(null);
 
   const copyHex = async (hex: string) => {
-    try {
-      await navigator.clipboard?.writeText(hex);
-      setCopied(hex);
-      window.setTimeout(() => setCopied((prev) => (prev === hex ? null : prev)), 1500);
-    } catch {
-      /* clipboard may be unavailable in restricted contexts */
-    }
+    if (!(await copyText(hex))) return;
+    setCopied(hex);
+    window.setTimeout(() => setCopied((prev) => (prev === hex ? null : prev)), 1500);
   };
 
   return (

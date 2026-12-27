@@ -94,7 +94,7 @@ export function FormResultLayout(props: LayoutProps) {
       inputLabel={t("studio.inputs")}
       outputLabel={outputLabelOf(engine, locale, t)}
       status={<StatusContent {...props} />}
-      completedResult={!runner.running && !runner.stale && (!shape.live || shape.regenerate) ? runner.output : null}
+      completedResult={!runner.running && !runner.stale && (!shape.live || shape.regenerate) ? (runner.output ?? runner.error) : null}
       mobilePane={mobilePane}
       onMobilePane={setMobilePane}
       previewMode={props.previewMode}

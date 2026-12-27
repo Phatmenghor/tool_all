@@ -17,7 +17,8 @@ export function rowGenerator(
     const c: Ctx = { r, loc, i, row, memo: { ...init }, anchor, args: [] };
     for (const s of specs) {
       c.args = s.args;
-      row[s.name] = fieldFn(s.type)(c);
+      // defineProperty so a column named "__proto__" stays an ordinary column.
+      Object.defineProperty(row, s.name, { value: fieldFn(s.type)(c), enumerable: true, writable: true, configurable: true });
     }
     return row;
   };

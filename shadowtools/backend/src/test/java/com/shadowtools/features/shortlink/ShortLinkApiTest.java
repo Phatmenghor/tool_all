@@ -283,6 +283,21 @@ class ShortLinkApiTest extends AbstractApiTest {
     }
 
     @Test
+    void changingAddressDoesNotReopenPasswordGuessing() throws Exception {
+        JsonNode item = created("{\"url\":\"" + uniqueUrl() + "\",\"password\":\"right-pass\"}");
+        String code = item.path("code").asText();
+        for (int i = 0; i < 100; i++) {
+            String address = "192.0.2." + (i + 1);
+            mvc.perform(post(BASE + "/" + code + "/resolve").with(r -> { r.setRemoteAddr(address); return r; })
+                            .contentType(MediaType.APPLICATION_JSON).content("{\"password\":\"nope\"}"))
+                    .andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post(BASE + "/" + code + "/resolve").with(r -> { r.setRemoteAddr("192.0.2.200"); return r; })
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"password\":\"right-pass\"}"))
+                .andExpect(status().isTooManyRequests()).andExpect(jsonPath("$.data.errorCode").value("RATE_LIMITED"));
+    }
+
+    @Test
     void repeatedWrongPasswordsAreThrottledPerClient() throws Exception {
         JsonNode item = created("{\"url\":\"" + uniqueUrl() + "\",\"password\":\"right-pass\"}");
         String code = item.path("code").asText();

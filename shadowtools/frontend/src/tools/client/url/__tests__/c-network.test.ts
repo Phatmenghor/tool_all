@@ -342,3 +342,74 @@ describe("network tools", () => {
     await expect(run("domain-rdap-lookup", {}, "8.8.8.8")).rejects.toThrow();
   });
 });
+
+describe("known scanner responses", () => {
+  const start = "https://example.net/start";
+  const end = "https://example.org/docs?utm_source=letter&edition=2";
+  const redirected = (code: number, from = start, to = end) => http({
+    finalUrl: to,
+    redirectCount: 1,
+    hops: [hop(0, from, code, to), hop(1, to, 200)],
+  });
+
+  it.each([
+    ["url-redirect-checker", 301, { redirects: 1, finalUrl: end, finalStatus: 200 }],
+    ["url-final-destination-checker", 302, { finalUrl: end, redirects: 1 }],
+    ["http-status-code-checker", 303, { firstStatus: 303, finalStatus: 200 }],
+    ["permanent-redirect-checker", 308, { pass: true, redirects: 1 }],
+    ["temporary-redirect-checker", 307, { pass: true, redirects: 1 }],
+    ["short-url-expander", 302, { shortUrl: start, destination: end, destinationStatus: 200 }],
+    ["short-url-destination-inspector", 307, { host: "example.org", path: "/docs", trackingParameters: ["utm_source"], parameters: ["utm_source", "edition"] }],
+    ["short-url-redirect-analyzer", 308, { finalUrl: end, redirects: 1, permanentOnly: true, temporaryOnly: false }],
+  ] as const)("%s computes the report for HTTP %i", async (slug, code, expected) => {
+    const from = `${start}-${code}-${slug}`;
+    scan.scanHttp.mockResolvedValue(redirected(code, from, end));
+    const output = { ...expected, ...("shortUrl" in expected ? { shortUrl: from } : {}) };
+    expect(await run(slug, {}, from)).toMatchObject(output);
+    expect(scan.scanHttp.mock.calls[0][0].url).toBe(from);
+  });
+
+  it("url-availability-checker requires a successful final response", async () => {
+    scan.scanHttp.mockResolvedValue(redirected(301));
+    expect(await run("url-availability-checker", {}, start)).toMatchObject({ available: true, redirects: 1, finalUrl: end });
+    scan.scanHttp.mockResolvedValue(http({ status: 302, finalUrl: start, hops: [hop(0, start, 302)] }));
+    expect(await run("url-availability-checker", {}, start)).toMatchObject({ available: false, redirects: 0 });
+    scan.scanHttp.mockResolvedValue(http({ status: 103, finalUrl: start, hops: [hop(0, start, 103)] }));
+    expect((await run("url-availability-checker", {}, start)).available).toBe(false);
+  });
+
+  it.each([
+    ["www-redirect-checker", "https://example.net/start", "https://www.example.net/start", "https://www.example.org/start"],
+    ["non-www-redirect-checker", "https://www.example.org/start", "https://example.org/start", "https://example.net/start"],
+  ] as const)("%s recognizes the matching host in either direction", async (slug, source, canonical, unrelated) => {
+    scan.scanHttp.mockResolvedValue(redirected(301, source, canonical));
+    expect(await run(slug, {}, source)).toMatchObject({ pass: true, finalHost: new URL(canonical).hostname });
+    scan.scanHttp.mockResolvedValue(redirected(301, source, unrelated));
+    expect(await run(slug, {}, source)).toMatchObject({ pass: false, finalHost: new URL(unrelated).hostname });
+  });
+
+  it("url-response-size-checker treats an absent size as unknown and identity as uncompressed", async () => {
+    scan.scanHttp.mockResolvedValue(http({ contentLength: null, contentEncoding: "Identity", bodyBytes: 5 }));
+    expect(await run("url-response-size-checker", {}, "https://example.net/size")).toMatchObject({
+      contentLength: null, sizeKnown: false, compressed: false, bytesRead: 5,
+    });
+  });
+
+  it("http-response-header-checker filters case-insensitively and hides cookie values", async () => {
+    scan.scanHttp.mockResolvedValue(http({ headers: [
+      { name: "Set-Cookie", value: "sid=test-value" },
+      { name: "Cache-Control", value: "no-cache" },
+    ] }));
+    expect(await run("http-response-header-checker", { filter: "COOKIE" }, "https://example.net/headers")).toMatchObject({
+      headerCount: 2, shown: 1, headers: ["Set-Cookie: (value hidden)"],
+    });
+  });
+
+  it("url-cors-header-checker recognizes Origin in a comma-separated Vary header", async () => {
+    scan.scanHttp.mockResolvedValue(http({ headers: [
+      { name: "Access-Control-Allow-Origin", value: "https://example.org" },
+      { name: "Vary", value: "Accept-Encoding, origin" },
+    ] }));
+    expect(await run("url-cors-header-checker", {}, "https://example.net/cors")).toMatchObject({ issues: [] });
+  });
+});

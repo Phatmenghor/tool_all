@@ -1,9 +1,9 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-27 21:12 by claude
-- **Last completed:** wave 2 integrated: full tests, rebuild, browser checks; committing and pushing to development (2026-12-27 21:12)
-- **Next pending:** 1) review Codex design diff (docs/review/codex_design_report.md), tsc/eslint/vitest, rebuild (V79 + header 320px) 2) after ui-sweep: triage failures 3) remaining DB findings 4,7-21 4) duplicate tools BUG-01..03
-- **Running now:** wave 2: W1-W4 Claude subagents, C1 C2 codex, A1 agy (docs/parallel/BOARD.md); then integrate, full tests, rebuild, commit, push
-- **Blockers:** codex-db-fix (T08) stopped mid-task: Codex sign-in could not be refreshed (logged out / other account). Files changed are kept; Claude lead finishes and verifies. Other workers unaffected.
+Updated: 2026-12-27 22:53 by claude
+- **Last completed:** A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed (2026-12-27 22:53)
+- **Next pending:** wait for A01 triage agent; then full vitest+tsc, commit, A14 build + browser run with --layout --shots, A10 A02.. (bash scripts/task.sh list)
+- **Running now:** wave 3 (docs/parallel/BOARD.md): codex K1-K5 correctness, claude U1 UI, S1 backend/security, agy T1 Khmer; then integrate, reviews, full tests, 4-variant sweep, commit, push
+- **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 
 ## Resume in 3 steps
 1. `bash scripts/resume.sh`: shows jobs, locks, containers, images, migrations, checks already passed, AI accounts.

@@ -270,7 +270,7 @@ export interface ParsedCommand {
 }
 
 /** Parses the words of one docker command line. Flags stop at the first positional word for run, create, exec (the rest is the container command). */
-export function parseDockerWords(words: readonly string[]): ParsedCommand {
+export function parseDockerWords(words: readonly string[], onShortFlag?: (index: number, name: string) => void): ParsedCommand {
   const w = words.filter((x) => x !== "\n");
   let d = w.findIndex((x) => x === "docker" || x.endsWith("/docker") || x === "podman");
   const warnings: string[] = [];
@@ -291,15 +291,20 @@ export function parseDockerWords(words: readonly string[]): ParsedCommand {
     res.sub === "run" || res.sub === "create" || res.sub === "exec" || res.sub === "compose run" || res.sub === "compose exec" ? 1 : 0;
   for (; i < w.length; i += 1) {
     const x = w[i];
+    if (stopAtPositional && positionals >= need) {
+      args.push(...w.slice(i));
+      break;
+    }
     if (x === "--") {
       args.push(...w.slice(i + 1));
       break;
     }
-    if (x.startsWith("-") && x.length > 1 && !(stopAtPositional && positionals >= need && need > 0)) {
+    if (x.startsWith("-") && x.length > 1) {
       const def = findFlag(res.table, x);
       const eq = x.startsWith("--") ? x.indexOf("=") : -1;
       if (def) {
         const name = def.long;
+        if (/^-[a-zA-Z]$/.test(x)) onShortFlag?.(i, name);
         if (x.startsWith("--") && eq > 0) flags.push({ name, value: x.slice(eq + 1), raw: x, known: true });
         else if (def.kind === "b") {
           // short clusters such as -dit or -itd

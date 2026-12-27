@@ -662,11 +662,15 @@ export const geoTools: Record<string, Body> = {
       rows.map((r, i) => {
         const x = rr(run, i, "rs");
         const code = Number(r.status);
+        const reason = B.HTTP_STATUS.find((s) => s[0] === code)?.[1];
+        // RFC 9110: 1xx, 204 and 304 carry no content; Date is an IMF-fixdate.
+        const body = code < 200 || code === 204 || code === 304 ? null : code >= 400 ? { error: reason } : { ok: true, id: x.int(1, 999) };
+        const content = body && { "Content-Type": "application/json", "Content-Length": new TextEncoder().encode(JSON.stringify(body)).length };
         return {
           status: code,
-          reason: B.HTTP_STATUS.find((s) => s[0] === code)?.[1],
-          headers: { "Content-Type": "application/json", "Content-Length": x.int(20, 2000), Date: isoDateTime(run.anchor) },
-          body: code >= 400 ? { error: B.HTTP_STATUS.find((s) => s[0] === code)?.[1] } : { ok: true, id: x.int(1, 999) },
+          reason,
+          headers: { ...content, Date: new Date(run.anchor).toUTCString() },
+          body,
         };
       }),
   }),

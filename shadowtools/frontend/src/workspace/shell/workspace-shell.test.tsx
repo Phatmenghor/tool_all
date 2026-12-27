@@ -125,3 +125,14 @@ it("keeps the primary pane action visible and offers secondary actions in narrow
   await user.keyboard("{Escape}");
   await waitFor(() => expect(more).toHaveFocus());
 });
+
+it("scrolls a workspace that is partly off screen back into view when a result or error arrives", () => {
+  const scroll = vi.fn();
+  Element.prototype.scrollIntoView = scroll;
+  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ top: -300, bottom: 400 } as DOMRect);
+  const finish = setup(false);
+  expect(scroll).not.toHaveBeenCalled();
+  finish({ text: "first" });
+  expect(scroll).toHaveBeenCalledWith({ block: "nearest" });
+  vi.restoreAllMocks();
+});

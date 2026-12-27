@@ -596,8 +596,12 @@ const extractKeys: Fn = (o) => {
   const { value } = readJson(o);
   const mode = o.str("mode", "paths") ?? "paths";
   const set = new Set<string>();
-  walk(value, (x, p) => {
-    if (isObj(x)) for (const k of Object.keys(x)) set.add(mode === "names" ? k : p === "$" ? k : `${p.slice(2)}.${k}`.replace(/^\./, ""));
+  walk(value, (x, path) => {
+    if (!isObj(x)) return;
+    for (const key of Object.keys(x)) {
+      const child = /^[A-Za-z_]\w*$/.test(key) ? `${path}.${key}` : `${path}[${JSON.stringify(key)}]`;
+      set.add(mode === "names" ? key : child.replace(/^\$\.?/, ""));
+    }
   });
   const list = [...set];
   return out(dump(list, indentOf(o)) + "\n", "keys.json", { keys: list.length });
@@ -608,7 +612,7 @@ const extractValues: Fn = (o) => {
   const vals: J[] = [];
   if (key)
     walk(value, (x) => {
-      if (isObj(x) && key in x) vals.push(x[key]);
+      if (isObj(x) && Object.hasOwn(x, key)) vals.push(x[key]);
     });
   else
     walk(value, (x) => {

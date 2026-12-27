@@ -66,7 +66,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserResponse createUser(UserCreateRequest request) {
-        if (userRepository.existsByEmailIgnoreCase(request.getEmail())) {
+        if (userRepository.existsByEmailIgnoreCase(User.normalizeEmail(request.getEmail()))) {
             throw BusinessException.conflict("Email is already registered", "EMAIL_TAKEN");
         }
         User user = userMapper.toEntity(request);

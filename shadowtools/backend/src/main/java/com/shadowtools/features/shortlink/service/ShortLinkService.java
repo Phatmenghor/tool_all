@@ -43,6 +43,8 @@ public class ShortLinkService {
     private static final String CREATE_KEY = "shadowtools:shortlink:create:";
     private static final String FAIL_KEY = "shadowtools:shortlink:pwfail:";
     private static final int MAX_PASSWORD_FAILS = 10;
+    /** Across all addresses, so changing (or forging) the client address does not reopen guessing. */
+    private static final int MAX_PASSWORD_FAILS_PER_LINK = 100;
     private static final Duration FAIL_WINDOW = Duration.ofMinutes(15);
     private static final Duration CREATE_WINDOW = Duration.ofHours(1);
     private static final int MAX_BULK = 25;
@@ -233,11 +235,13 @@ public class ShortLinkService {
                 throw BusinessException.unauthorized("This link is password protected.", "PASSWORD_REQUIRED");
             }
             String failKey = FAIL_KEY + link.getCode() + ":" + clientKey(clientIp);
-            if (failures(failKey) >= MAX_PASSWORD_FAILS) {
+            String linkKey = FAIL_KEY + link.getCode();
+            if (failures(failKey) >= MAX_PASSWORD_FAILS || failures(linkKey) >= MAX_PASSWORD_FAILS_PER_LINK) {
                 throw BusinessException.tooManyRequests("Too many wrong passwords. Try again later.", "RATE_LIMITED");
             }
             if (!encoder.matches(password, link.getPasswordHash())) {
                 recordFailure(failKey);
+                recordFailure(linkKey);
                 throw BusinessException.unauthorized("The password is not correct.", "PASSWORD_INVALID");
             }
         }

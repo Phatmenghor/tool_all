@@ -1,6 +1,7 @@
 "use client";
 
 /** App code editor component (custom area). */
+import { copyText } from "@/components/shared/common/copy-text";
 import { Check, Code2, Copy, Loader2, Maximize2, Minimize2, RotateCcw, Sparkles, X } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -93,13 +94,9 @@ export function AppCodeEditor({
   };
 
   const handleCopy = async () => {
-    try {
-      await navigator?.clipboard?.writeText?.(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    } catch {
-      // ignore
-    }
+    if (!(await copyText(value))) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1400);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {

@@ -60,4 +60,60 @@ class DatabaseUpgradeTest {
                 select limitations from tool_definitions where slug = 'aes-gcm-text-encryptor'
                 """, String.class)).doesNotContain("runs on our server");
     }
+
+    @Test
+    void emailUpgradeStopsOnCaseDuplicatesWithoutChangingAccounts() {
+        var dataSource = database("v88-duplicates");
+        Flyway.configure().dataSource(dataSource).target("87").load().migrate();
+        var jdbc = new JdbcTemplate(dataSource);
+        UUID first = account(jdbc, "Twin@Example.test");
+        UUID second = account(jdbc, "twin@example.test");
+
+        assertThatThrownBy(() -> Flyway.configure().dataSource(dataSource).load().migrate())
+                .hasStackTraceContaining("2 accounts share an address")
+                .hasStackTraceContaining(first.toString())
+                .hasStackTraceContaining(second.toString());
+
+        assertThat(jdbc.queryForList("select email from users where id in (?, ?)", String.class, first, second))
+                .containsExactlyInAnyOrder("Twin@Example.test", "twin@example.test");
+    }
+
+    @Test
+    void emailUpgradeNormalisesStoredAddressesAndKeepsThemUnique() {
+        var dataSource = database("v88-normalise");
+        Flyway.configure().dataSource(dataSource).target("87").load().migrate();
+        var jdbc = new JdbcTemplate(dataSource);
+        UUID mixed = account(jdbc, " Mixed.Case@Example.test");
+
+        Flyway.configure().dataSource(dataSource).load().migrate();
+
+        assertThat(jdbc.queryForObject("select email from users where id = ?", String.class, mixed))
+                .isEqualTo("mixed.case@example.test");
+        assertThatThrownBy(() -> account(jdbc, "mixed.case@example.test"))
+                .isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> account(jdbc, "MIXED.case@example.test"))
+                .isInstanceOf(DataIntegrityViolationException.class);
+    }
+
+    /** The URL may point at a real PostgreSQL through TEST_UPGRADE_DB_URL, with one schema per test. */
+    private static DriverManagerDataSource database(String name) {
+        String postgres = System.getenv("TEST_UPGRADE_DB_URL");
+        if (postgres != null) {
+            String schema = name.replace('-', '_') + "_" + System.nanoTime();
+            var admin = new DriverManagerDataSource(postgres, "postgres", "");
+            new JdbcTemplate(admin).execute("create schema " + schema);
+            return new DriverManagerDataSource(postgres + "?currentSchema=" + schema, "postgres", "");
+        }
+        return new DriverManagerDataSource(
+                "jdbc:h2:mem:" + name + ";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1", "sa", "");
+    }
+
+    private static UUID account(JdbcTemplate jdbc, String email) {
+        UUID id = UUID.randomUUID();
+        jdbc.update("""
+                insert into users (id, created_at, email, password, full_name, role, status)
+                values (?, current_timestamp, ?, 'x', 'Upgrade', 'ADMIN', 'ACTIVE')
+                """, id, email);
+        return id;
+    }
 }

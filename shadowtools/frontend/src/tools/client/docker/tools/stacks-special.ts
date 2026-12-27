@@ -195,7 +195,7 @@ export const stackSpecial: Record<string, DockerTool> = {
       ];
       if (svcs.some((s) => infra.includes(s.name) || s.name === "gateway"))
         fail("badInput", { message: "a service name collides with postgres, redis, rabbitmq or gateway" });
-      const b = buildStack(infra, so);
+      const b = buildStack(infra, { ...so, publish: "none" });
       const cond = so.healthchecks ? "service_healthy" : "service_started";
       for (const s of svcs) {
         const svc: Json = {
@@ -261,7 +261,7 @@ export const stackSpecial: Record<string, DockerTool> = {
       const blocks = [...new Set(lines(o.str("blocks", "") ?? "").map((l) => l.toLowerCase()))];
       if (blocks.length === 0) fail("emptyInput", { name: "block" });
       if (blocks.length > 30) fail("tooManyItems", { max: 30 });
-      const unknown = blocks.filter((b) => !(b in PARTS));
+      const unknown = blocks.filter((b) => !Object.hasOwn(PARTS, b));
       if (unknown.length)
         fail("badInput", { message: `unknown block ${unknown.slice(0, 3).join(", ")}. Known: ${Object.keys(PARTS).join(", ")}` });
       const apps = blocks.filter((b) => APP_PARTS.includes(b));

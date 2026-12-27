@@ -110,6 +110,23 @@ export function extractDominantColors(img: RgbaImage, k = 6): QuantizedColor[] {
     { length: n },
     (_, i) => [...samples[Math.min(i * step, samples.length - 1)]] as [number, number, number],
   );
+  // Evenly spaced seeds can land on the same colour, which would leave a cluster empty and blend distinct colours together.
+  // Move each repeated seed to the sample farthest from the other seeds.
+  const dist = (p: readonly number[], q: readonly number[]) => (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2;
+  for (let c = 1; c < n; c++) {
+    if (!centers.slice(0, c).some((q) => dist(q, centers[c]) === 0)) continue;
+    let far = 0;
+    let farD = 0;
+    for (let i = 0; i < samples.length; i++) {
+      let d = Infinity;
+      for (let j = 0; j < c; j++) d = Math.min(d, dist(samples[i], centers[j]));
+      if (d > farD) {
+        farD = d;
+        far = i;
+      }
+    }
+    centers[c] = [...samples[far]] as [number, number, number];
+  }
   const assign = new Int32Array(samples.length);
   for (let iter = 0; iter < 10; iter++) {
     let changed = false;

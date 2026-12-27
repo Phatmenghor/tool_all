@@ -365,8 +365,9 @@ export const ASYM_TOOLS: Record<string, CTool> = {
       const y = modPow(2n, mine.x, p);
       const out: Record<string, unknown> = {
         group: `RFC 3526 ${bits}-bit MODP (g = 2)`,
-        yourPrivateValueHex: mine.x.toString(16),
-        yourPublicValueHex: y.toString(16),
+        // Whole bytes: an odd number of hex digits is decoded wrongly by byte-oriented peers.
+        yourPrivateValueHex: mine.x.toString(16).padStart(Math.ceil(mine.x.toString(16).length / 2) * 2, "0"),
+        yourPublicValueHex: y.toString(16).padStart(bits / 4, "0"),
       };
       const peer = o.str("peerPublicValue", "") ?? "";
       if (peer) {

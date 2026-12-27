@@ -1,6 +1,7 @@
 "use client";
 
 /* Small building blocks shared by the calculator, converter, date/time, colour and QR screens: big result cards, stat tiles, tables, bars. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { Check, Copy } from "lucide-react";
 import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -46,7 +47,7 @@ export function useCopy(): { copied: string | null; copy: (text: string, id?: st
       if (timer.current) window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => setCopied(null), 1400);
     };
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(done, () => undefined);
+    void copyText(text).then((ok) => ok && done());
   }, []);
   return { copied, copy };
 }

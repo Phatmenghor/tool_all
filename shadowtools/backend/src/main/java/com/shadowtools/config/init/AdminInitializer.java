@@ -35,13 +35,13 @@ public class AdminInitializer implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         AppProperties.Init init = props.getInit();
         if (!init.getCreateAdmin()) return;
-        if (userRepository.existsByEmailIgnoreCase(init.getAdminEmail())) return;
+        if (userRepository.existsByEmailIgnoreCase(User.normalizeEmail(init.getAdminEmail()))) return;
         if (!StringUtils.hasText(init.getAdminPassword())) {
             log.warn("Initial admin creation skipped because APP_ADMIN_PASSWORD is blank");
             return;
         }
         User admin = new User();
-        admin.setEmail(init.getAdminEmail().toLowerCase());
+        admin.setEmail(init.getAdminEmail());
         admin.setFullName("Administrator");
         admin.setPassword(passwordEncoder.encode(init.getAdminPassword()));
         // the seeded system role with admin access

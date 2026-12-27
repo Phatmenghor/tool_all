@@ -1,0 +1,266 @@
+slug,category,verdict,oracle,note
+account-balance-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+actor-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+address-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+application-metrics-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+assignment-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+attendance-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+audit-log-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+authentication-log-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+bank-account-test-number-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+bank-branch-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+bank-product-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+bank-transaction-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+bulk-csv-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in csv
+bulk-excel-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in xlsx
+bulk-json-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in json
+bulk-random-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in json
+bulk-record-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in json
+bulk-sql-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in sql
+bulk-xml-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in xml
+bulk-yaml-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in yaml
+business-industry-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+business-intelligence-dataset-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+business-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+business-registration-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+cambodia-address-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+cambodia-location-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+cambodia-phone-number-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+chinese-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+cif-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+classroom-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+clinic-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+company-address-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+company-email-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+company-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+company-profile-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+contact-list-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+country-calling-code-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+country-code-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+country-iso-code-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+course-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+crm-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+csv-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in csv
+custom-dataset-builder,data-generators,PASS,Independent output assertion,asserted in datagen/__tests__/wave3-structured.test.ts
+customer-order-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+database-record-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+database-row-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+database-table-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+date-of-birth-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+delivery-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+department-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+deposit-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+director-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+emergency-contact-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+employee-directory-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+employee-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+english-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+exam-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+exam-score-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+excel-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in xlsx
+expense-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+faculty-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-company-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-customer-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-email-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-person-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-profile-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fake-user-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+file-metadata-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+first-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+full-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+fund-transfer-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+gpa-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+grade-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+hospital-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+html-table-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in html
+iban-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+incident-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+interest-rate-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+international-address-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+inventory-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+japanese-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+job-position-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+json-array-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+json-lines-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+json-object-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+khmer-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+korean-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+laboratory-result-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+large-dataset-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in json
+last-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+loan-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+markdown-table-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in markdown
+medical-appointment-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+medical-billing-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+medical-record-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+middle-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+mock-user-session-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-category-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-description-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-genre-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-poster-url-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-rating-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-release-date-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-review-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+movie-title-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+network-device-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+network-traffic-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+notification-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+null-value-generator,data-generators,PASS,Independent output assertion,asserted in datagen/__tests__/wave3-structured.test.ts
+order-item-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+order-status-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+partner-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+patient-registration-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+payment-status-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+payment-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+payroll-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-attribute-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-brand-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-catalog-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-category-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-description-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-discount-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-image-url-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-name-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-price-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-rating-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-review-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-sku-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+product-stock-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+production-company-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+promotion-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+random-appointment-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+random-country-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+random-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+random-object-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+random-region-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+refund-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+regression-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+salary-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+sales-order-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+school-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+security-event-log-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+server-inventory-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+shipping-address-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+shopping-cart-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+statistical-dataset-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+streaming-catalog-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+student-attendance-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+student-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+student-enrollment-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+subject-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+supplier-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+swift-bic-format-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+synthetic-bank-account-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+synthetic-bank-customer-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+synthetic-doctor-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+synthetic-kyc-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+synthetic-patient-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+teacher-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+test-csv-file-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+test-excel-file-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+timetable-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+toml-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in toml
+transaction-reference-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+tsv-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in tsv
+tv-series-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+unit-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+university-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+vendor-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+watch-history-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+watchlist-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+windows-event-log-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+withdrawal-test-data-generator,data-generators,NOT TESTED,,Only the shared serializer was asserted with the tool's fields replaced; its own default fields and output are unchecked.
+xml-data-generator,data-generators,PASS,Independent output assertion,encodes custom sequence values in xml
+yaml-data-generator,data-generators,PASS,Independent output assertion,asserted in datagen/__tests__/wave3-structured.test.ts
+large-dataset-generator,data-generators,PASS,Independent output assertion,"preserves all 50,000 values through CSV"
+custom-dataset-builder,data-generators,PASS,Independent output assertion,rejects an unknown field and empty field list
+random-number-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-integer-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-decimal-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-float-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-boolean-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-string-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-character-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-array-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-list-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-range-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-weighted-value-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+seed-based-random-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+regex-based-data-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+gender-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+age-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+business-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+weekend-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-time-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-date-and-time-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+iso-8601-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+date-sequence-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+time-sequence-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+future-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+past-date-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-year-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+sequential-text-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+text-pattern-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+matrix-data-generator,data-generators,PASS,Independent output assertion,matches an exact boundary or fixed-input result
+random-alphanumeric-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-hexadecimal-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-binary-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-byte-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+pattern-based-data-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-email-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+email-address-list-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+phone-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+mobile-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+telephone-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+fax-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+international-phone-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+street-address-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+street-name-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+house-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+apartment-number-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+city-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+province-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+district-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+commune-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+village-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+postal-code-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+username-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+nickname-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+biography-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-word-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-paragraph-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-title-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-description-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-comment-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-review-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-quote-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-hashtag-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-keyword-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-slug-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-file-name-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-file-path-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+domain-name-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-domain-name-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+subdomain-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+hostname-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-image-url-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-unicode-text-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+random-markdown-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+khmer-placeholder-text-generator,data-generators,PASS,Independent output assertion,"matches the requested alphabet, layout or locale"
+ipv4-address-generator,data-generators,PASS,Independent output assertion,Node net parses the requested IP version and scope
+ipv6-address-generator,data-generators,PASS,Independent output assertion,Node net parses the requested IP version and scope
+private-ip-address-generator,data-generators,PASS,Independent output assertion,Node net parses the requested IP version and scope
+url-generator,data-generators,PASS,Independent output assertion,URL parser resolves only the requested synthetic HTTPS URL format
+random-url-generator,data-generators,PASS,Independent output assertion,URL parser resolves only the requested synthetic HTTPS URL format
+random-alphabet-generator,data-generators,PASS,Independent output assertion,produces a permutation of the uppercase Latin alphabet
+random-sequence-generator,data-generators,PASS,Independent output assertion,shuffles all values of an arithmetic progression
+unique-random-value-generator,data-generators,PASS,Independent output assertion,exhausts a three-value space exactly
+random-percentage-generator,data-generators,PASS,Independent output assertion,four shares sum to exactly one hundred
+random-text-generator,data-generators,PASS,Independent output assertion,uses the requested number of words
+random-html-generator,data-generators,PASS,Independent output assertion,builds three parsed articles with two sections each
+random-list-generator,data-generators,PASS,Independent output assertion,rejects empty lists and impossible unique counts

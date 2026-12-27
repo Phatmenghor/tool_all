@@ -1,6 +1,7 @@
 "use client";
 
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { useCallback, useId, useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabPanels, AppTabs } from "@/components/custom";
@@ -115,14 +116,10 @@ export function ResultPane({
   const copy = useCallback(async () => {
     const value = resultText(output);
     if (!value) return;
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      showToast.error(t("studio.copyFailed"));
-    }
-  }, [output, t]);
+    if (!(await copyText(value))) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1500);
+  }, [output]);
 
   const openPreview = () => {
     if (!output) return;
@@ -150,30 +147,31 @@ export function ResultPane({
         data-testid="result-download-menu"
       />
     ) : null;
-  const primaryAction = hasText ? (
-    <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} testId="result-copy">
-      {copied ? t("workspace.copied") : t("workspace.copy")}
-    </PaneButton>
-  ) : fileOnly && output ? (
-    <PaneButton
-      icon={<Download />}
-      testId="result-download"
-      onClick={() => {
-        const blob = toBlob(output);
-        if (blob) {
-          try {
-            saveBlobAs(blob, downloadName);
-          } catch {
-            /* empty blob */
+  const primaryAction =
+    hasText || (report && !fileOnly) ? (
+      <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} testId="result-copy">
+        {copied ? t("workspace.copied") : t("workspace.copy")}
+      </PaneButton>
+    ) : fileOnly && output ? (
+      <PaneButton
+        icon={<Download />}
+        testId="result-download"
+        onClick={() => {
+          const blob = toBlob(output);
+          if (blob) {
+            try {
+              saveBlobAs(blob, downloadName);
+            } catch (failed) {
+              showToast.error(failed instanceof Error ? failed.message : t("studio.copyFailed"));
+            }
           }
-        }
-      }}
-    >
-      {t("workspace.download")}
-    </PaneButton>
-  ) : (
-    downloadMenu
-  );
+        }}
+      >
+        {t("workspace.download")}
+      </PaneButton>
+    ) : (
+      downloadMenu
+    );
   const actions = output ? (
     <>
       {(output.file ? isPreviewableFile(output.file.name) : Boolean(hasText || report)) && (
@@ -184,7 +182,7 @@ export function ResultPane({
       {(hasText || report) && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug) && (
         <SendMenu slug={tool.slug} text={resultText(output)} kind={outputKind(resultText(output))} />
       )}
-      {hasText && downloadMenu}
+      {(hasText || (report && !fileOnly)) && downloadMenu}
     </>
   ) : null;
 
@@ -203,10 +201,10 @@ export function ResultPane({
   let body: React.ReactNode;
   if (error && !output) {
     body = (
-      <div className="p-3">
+      <div className="max-h-full overflow-auto p-3">
         <AppAlert variant="destructive" role="alert" data-testid="result-error">
           <AlertTriangle className="h-4 w-4" />
-          <AppAlertTitle>{error}</AppAlertTitle>
+          <AppAlertTitle className="[overflow-wrap:anywhere]">{error}</AppAlertTitle>
         </AppAlert>
       </div>
     );

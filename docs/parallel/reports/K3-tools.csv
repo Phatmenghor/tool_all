@@ -1,0 +1,51 @@
+slug,category,verdict,oracle,note
+rest-api-client,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: dryRun sends nothing
+http-request-builder,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: builder writes all formats with redaction
+api-request-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: redirect flag and final URL
+get-request-tester,api-tools,PASS,independent expected field or fixture in existing test,"request-testing.test.ts: GET reports status, pretty JSON, redacted cURL, never sends a body"
+post-request-tester,api-tools,PASS,independent expected field or fixture in existing test,"request-testing.test.ts: forbidden headers are reported, not sent"
+options-request-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: method testers force their method
+api-request-editor,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: editor converts and lists changes
+api-request-validator,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: validator finds the problems
+api-request-formatter,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: formatter normalises
+api-request-comparison,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: comparison diffs structurally across formats
+api-response-viewer,api-tools,PASS,independent expected field or fixture in existing test,"request-testing.test.ts: viewer reports cookie flags, redirect and redacts"
+api-response-formatter,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: formatter variants
+api-response-validator,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: validator and comparison
+api-response-comparison,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: validator and comparison
+api-response-time-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: response time tester computes stats and stops after 3 failures
+api-request-history,api-tools,PASS,independent expected field or fixture in existing test,"request-testing.test.ts: history filters, sorts, redacts, stores nothing"
+api-request-collection-manager,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: collection add / remove / validate / curl
+api-environment-manager,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: environment audit / diff / check / export
+api-variable-manager,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: variable manager masks secrets and finds cycles
+batch-api-request-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: batch limits to 25 and reports each
+api-request-chain-builder,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: chain extracts values into the next request
+api-request-replay-tool,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: replay compares with the recorded status
+api-file-upload-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: upload sends the real bytes as multipart and hashes them
+api-file-download-tester,api-tools,PASS,independent expected field or fixture in existing test,"request-testing.test.ts: download hashes, names the file and detects the type"
+multipart-form-data-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: multipart tester builds text and file parts
+form-url-encoded-request-tester,api-tools,PASS,independent expected field or fixture in existing test,request-testing.test.ts: form url encoded encodes and sets the header
+http-header-generator,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: header generator: presets, injection"
+http-header-parser,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: header parser, validator, formatter, comparison"
+http-header-validator,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: header parser, validator, formatter, comparison"
+http-header-formatter,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: header parser, validator, formatter, comparison"
+http-header-comparison,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: header parser, validator, formatter, comparison"
+http-request-parser,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: request and response parsers
+http-response-parser,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: request and response parsers
+http-status-code-lookup,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: status and method references
+http-status-code-inspector,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: status inspector
+http-method-reference,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: status and method references
+http-content-type-detector,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: content type tools
+http-content-type-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: content type tools
+http-accept-header-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: accept and authorization generators
+http-authorization-header-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: accept and authorization generators
+http-cache-control-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: cache-control generator
+http-cookie-parser,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: cookie tools
+http-cookie-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: cookie tools
+http-cookie-validator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: cookie tools
+http-set-cookie-generator,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: cookie tools
+http-redirect-checker,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: redirect checker
+http-redirect-chain-analyzer,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: redirect chain analyzer
+http-compression-inspector,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: compression inspector
+http-content-negotiation-tester,api-tools,PASS,independent expected field or fixture in existing test,http.test.ts: content negotiation tester
+http-etag-generator,api-tools,PASS,independent expected field or fixture in existing test,"http.test.ts: etag, conditional and range builders"

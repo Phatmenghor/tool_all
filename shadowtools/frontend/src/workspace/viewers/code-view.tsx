@@ -12,6 +12,9 @@ export const LINE_HEIGHT = 20;
 const OVERSCAN = 20;
 /** Past this many characters per document the tint is skipped; the text itself is always shown in full. */
 export const HIGHLIGHT_LIMIT = 400_000;
+/** Long lines wrap up to this size; bigger documents keep one row per line (and scroll sideways) so they can be virtualised. */
+export const WRAP_LINES = 500;
+export const WRAP_CHARS = 100_000;
 
 /** One highlighted line of code. */
 export const Line = memo(function Line({ text, lang, tint }: { text: string; lang: CodeLanguage; tint: boolean }) {
@@ -51,6 +54,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
   const [plain, setPlain] = useState(false);
   const lines = useMemo(() => text.split("\n"), [text]);
   const tint = text.length <= HIGHLIGHT_LIMIT && language !== "text";
+  const wrap = lines.length <= WRAP_LINES && text.length <= WRAP_CHARS;
   const ref = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [height, setHeight] = useState(400);
@@ -67,8 +71,8 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
   }, []);
 
   const total = lines.length;
-  const first = Math.max(0, Math.floor(scrollTop / LINE_HEIGHT) - OVERSCAN);
-  const last = Math.min(total, Math.ceil((scrollTop + height) / LINE_HEIGHT) + OVERSCAN);
+  const first = wrap ? 0 : Math.max(0, Math.floor(scrollTop / LINE_HEIGHT) - OVERSCAN);
+  const last = wrap ? total : Math.min(total, Math.ceil((scrollTop + height) / LINE_HEIGHT) + OVERSCAN);
   const gutter = String(total).length;
   const complete = total <= OVERSCAN;
 
@@ -91,7 +95,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
           value={text}
           readOnly
           spellCheck={false}
-          wrap="off"
+          wrap={wrap ? "soft" : "off"}
         />
       )}
       <div
@@ -105,13 +109,17 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
         className="relative min-h-0 flex-1 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
-        <div style={{ height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
+        <div style={wrap ? undefined : { height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
           <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>
             {lines.slice(first, last).map((line, i) => {
               const n = first + i + 1;
               const bad = errorLine === n;
               return (
-                <div key={n} style={{ height: LINE_HEIGHT }} className={cn("flex whitespace-pre leading-5", bad && "bg-destructive/10")}>
+                <div
+                  key={n}
+                  style={wrap ? { minHeight: LINE_HEIGHT } : { height: LINE_HEIGHT }}
+                  className={cn("flex leading-5", wrap ? "whitespace-pre-wrap" : "whitespace-pre", bad && "bg-destructive/10")}
+                >
                   <span
                     aria-hidden="true"
                     style={{ minWidth: `${gutter + 2}ch` }}
@@ -122,7 +130,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
                   >
                     {n}
                   </span>
-                  <span className="px-3">
+                  <span className={cn("px-3", wrap && "min-w-0 flex-1 [overflow-wrap:anywhere]")}>
                     <Line text={line} lang={language} tint={tint} />
                   </span>
                 </div>

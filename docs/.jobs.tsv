@@ -3,7 +3,6 @@ rebuild-fixes	84910	2026-12-27 14:31	/private/tmp/claude-501/jobs/rebuild-fixes.
 rebuild-design	37611	2026-12-27 15:07	/private/tmp/claude-501/jobs/rebuild-design.log	/private/tmp/claude-501/jobs/rebuild-design.exit	rebuild with design pass, header fix, V79	bash scripts/deploy/up.sh tools
 rebuild-ui2	68552	2026-12-27 15:21	/private/tmp/claude-501/jobs/rebuild-ui2.log	/private/tmp/claude-501/jobs/rebuild-ui2.exit	rebuild with pagination, logo, breadcrumbs, hero text	bash scripts/deploy/up.sh tools
 rebuild-header	83957	2026-12-27 15:27	/private/tmp/claude-501/jobs/rebuild-header.log	/private/tmp/claude-501/jobs/rebuild-header.exit	rebuild with the minimal tool header	bash scripts/deploy/up.sh tools
-ui-sweep	32186	2026-12-27 15:52	/private/tmp/claude-501/jobs/ui-sweep.log	/private/tmp/claude-501/jobs/ui-sweep.exit	browser sweep of all public tools, 4 variants	bash scripts/report/sweep.sh
 codex-sizes	55105	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-sizes.log	docs/parallel/reports/codex-sizes.md	unify control sizes	codex exec
 codex-ux-review	55116	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-ux-review.log	docs/parallel/reports/codex-ux-review.md	UX and accessibility review	codex exec
 codex-media	55127	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-media.log	docs/parallel/reports/codex-media.md	SEC-06 media ownership	codex exec
@@ -22,3 +21,11 @@ C1	72198	2026-12-27 19:07	/private/tmp/claude-501/jobs/C1.log	docs/parallel/repo
 C2	72209	2026-12-27 19:07	/private/tmp/claude-501/jobs/C2.log	docs/parallel/reports/C2.md	dead code and duplicate audit	codex
 A1	72220	2026-12-27 19:07	/private/tmp/claude-501/jobs/A1.log	docs/parallel/reports/A1.md	visual review of screenshots	agy
 rebuild-wave2	16781	2026-12-27 20:59	/private/tmp/claude-501/jobs/rebuild-wave2.log	/private/tmp/claude-501/jobs/rebuild-wave2.exit	integrated build of wave 2	bash scripts/deploy/up.sh tools
+rebuild-final	43590	2026-12-27 21:13	/private/tmp/claude-501/jobs/rebuild-final.log	/private/tmp/claude-501/jobs/rebuild-final.exit	final build incl. YAML tree viewer fix	bash scripts/deploy/up.sh tools
+ui-sweep	43597	2026-12-27 21:13	/private/tmp/claude-501/jobs/ui-sweep.log	docs/report/results	full browser regression on the final build, 4 variants	bash scripts/report/sweep.sh
+K1	83771	2026-12-27 21:35	/private/tmp/claude-501/jobs/K1.log	docs/parallel/reports/K1.md	correctness batch K1	codex
+K2	83782	2026-12-27 21:35	/private/tmp/claude-501/jobs/K2.log	docs/parallel/reports/K2.md	correctness batch K2	codex
+K3	83793	2026-12-27 21:35	/private/tmp/claude-501/jobs/K3.log	docs/parallel/reports/K3.md	correctness batch K3	codex
+K4	83804	2026-12-27 21:35	/private/tmp/claude-501/jobs/K4.log	docs/parallel/reports/K4.md	correctness batch K4	codex
+K5	83815	2026-12-27 21:35	/private/tmp/claude-501/jobs/K5.log	docs/parallel/reports/K5.md	correctness batch K5	codex
+T1	91492	2026-12-27 21:35	/private/tmp/claude-501/jobs/T1.log	docs/parallel/reports/T1.md	Khmer for remaining labels	agy

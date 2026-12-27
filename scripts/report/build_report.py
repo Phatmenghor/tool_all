@@ -20,8 +20,9 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 REPORT = ROOT / "docs/report"
 VARIANTS = ["desktop-en-light", "desktop-kh-dark", "phone-en-dark", "phone-kh-light"]
+EXTRA_VARIANTS = ["tablet-en-light", "tablet-kh-dark"]
 NT = "NOT TESTED"
-FILLS = {"PASS": "C6EFCE", "FAIL": "FFC7CE", "BLOCKED": "FFEB9C", NT: "EDEDED", "IN PROGRESS": "DDEBF7", "NOT APPLICABLE": "F2F2F2"}
+FILLS = {"PASS": "C6EFCE", "FAIL": "FFC7CE", "BLOCKED": "FFEB9C", NT: "EDEDED", "IN PROGRESS": "DDEBF7", "PENDING": "FFF2CC", "NOT APPLICABLE": "F2F2F2"}
 
 
 def jsonl(path):
@@ -63,7 +64,7 @@ def sheet(wb, title, header, rows, widths=None):
 
 
 inventory = jsonl(REPORT / "inventory.jsonl")
-ui = {v: {r["slug"]: r for r in jsonl(REPORT / f"results/ui-{v}.jsonl")} for v in VARIANTS}
+ui = {v: {r["slug"]: r for r in jsonl(REPORT / f"results/ui-{v}.jsonl")} for v in VARIANTS + EXTRA_VARIANTS}
 for results in ui.values():
     for row in results.values():
         # A placeholder host in a network tool's sample cannot resolve: the live request is unverified, not broken.
@@ -75,7 +76,7 @@ runs = rows_csv("testruns.csv")
 public = [t for t in inventory if t["public"]]
 # Known-answer tests of the engines (not the UI), one row per tool, written by the accuracy workers.
 accuracy = {}
-for part in sorted((ROOT / "docs/parallel/reports").glob("W*-tools.csv")):
+for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv")):
     with part.open(newline="") as handle:
         accuracy.update({r["slug"]: r for r in csv.DictReader(handle)})
 
@@ -89,169 +90,175 @@ def smoke(slug):
     return "PASS" if all(s == "PASS" for s in states) else NT
 
 
+import subprocess
+
+PENDING = "PENDING"
+COMMIT = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+visual = [r for f in sorted((REPORT / "visual").glob("*.csv")) for r in csv.DictReader(f.open(newline=""))]
+by_tool = collections.defaultdict(list)
+for r in visual:
+    by_tool[r["slug"]].append(r)
+
+
+def worst(states, empty=NT):
+    if not states:
+        return empty
+    for s in ("FAIL", "BLOCKED", "IN PROGRESS"):
+        if s in states:
+            return s
+    return "PASS" if all(s in ("PASS", "NOT APPLICABLE") for s in states) else PENDING
+
+
+def seen(slug, key, value):
+    rows = [r["verdict"] for r in by_tool.get(slug, []) if r.get(key, "").startswith(value)]
+    return worst(rows)
+
+
+def smoke(slug):
+    return worst([ui[v].get(slug, {}).get("status", NT) for v in VARIANTS])
+
+
+# Tools with the same signature share layout and controls. A representative review is information, never a PASS for the others.
+signature = {}
+for results in ui.values():
+    for slug, row in results.items():
+        if row.get("signature"):
+            signature.setdefault(slug, row["signature"])
+names = {s: f"L{i:03d}" for i, s in enumerate(sorted(set(signature.values())), 1)}
+reviewed_groups = collections.defaultdict(set)
+for r in visual:
+    if r["slug"] in signature:
+        reviewed_groups[names[signature[r["slug"]]]].add(r["verdict"])
+
+HEADER = ["Tool ID", "Tool name", "Category", "Subcategory", "Group", "Tool URL", "Availability",
+          "Backend testing", "Frontend testing", "Engine correctness", "Real browser execution", "On-screen output correctness",
+          "Desktop UI", "Tablet UI", "Mobile UI", "English", "Khmer", "Light mode", "Dark mode", "Visual review",
+          "Input validation", "Copy and download", "Accessibility", "Performance", "Console errors", "Bugs",
+          "Bug fix status", "Retest", "Screenshot evidence", "Layout group", "Group representative verdict", "Test log", "Worker", "Commit tested", "Last verified",
+          "Overall", "Remaining actions and notes"]
+CHECKS = HEADER[9:23]
+tool_rows = []
+for t in inventory:
+    slug = t["slug"]
+    engine = accuracy.get(slug, {}).get("verdict", NT)
+    browser = smoke(slug)
+    results = [ui[v][slug] for v in VARIANTS if slug in ui[v]]
+    notes = "; ".join(f"{r['variant']}: {r['note']}" for r in results if r.get("note"))
+    console = "FAIL" if any("console" in r.get("note", "") for r in results) else ("PASS" if results else NT)
+    checks = [engine, browser, NT, seen(slug, "viewport", "desktop"), seen(slug, "viewport", "tablet"), seen(slug, "viewport", "mobile"),
+              seen(slug, "locale", "en"), seen(slug, "locale", "kh"), seen(slug, "theme", "light"), seen(slug, "theme", "dark"),
+              worst([r["verdict"] for r in by_tool.get(slug, [])]), NT, NT, NT]
+    bug = [b for b in bugs if slug in b.get("Description", "") or slug in b.get("Feature", "")]
+    overall = "FAIL" if "FAIL" in checks else "BLOCKED" if "BLOCKED" in checks else (
+        "PASS" if all(c in ("PASS", "NOT APPLICABLE") for c in checks) else
+        "IN PROGRESS" if any(c == "PASS" for c in checks) else PENDING)
+    todo = ", ".join(name for name, c in zip(CHECKS, checks) if c not in ("PASS", "NOT APPLICABLE"))
+    tool_rows.append([
+        t["code"], t["name"], t["category"], t["subcategory"], t["group"] or "", f"/{slug}",
+        "public" if t["public"] else "not public", NT, "PASS" if engine == "PASS" else NT, *checks, NT, console,
+        ", ".join(b.get("Bug ID", "") for b in bug), worst([b.get("Status", "") for b in bug], ""), "",
+        "; ".join([r["screenshot"] for r in by_tool.get(slug, [])[:4]] or [p for row in results[:1] for p in row.get("shots", [])]), names.get(signature.get(slug), ""), worst(list(reviewed_groups.get(names.get(signature.get(slug), ""), [])), ""),
+        "docs/report/results/" if results else "",
+        accuracy.get(slug, {}).get("note", "")[:0] or ", ".join(sorted({r.get("worker", "") for r in by_tool.get(slug, [])} - {""})),
+        "", max((r.get("at", "") for r in results), default=""), overall,
+        ("Open: " + todo if todo else "") + (" | " + notes if notes else "")])
+
+col = lambda name: HEADER.index(name)
+pick = lambda names, rows=tool_rows: [[r[col(n)] for n in names] for r in rows]
+ID = ["Tool name", "Category", "Subcategory", "Tool URL"]
+
 wb = Workbook()
 wb.remove(wb.active)
-summary = wb.create_sheet("01 Executive Summary")
-
-tool_header = ["Tool ID", "Category", "Subcategory", "Group", "Tool name", "Tool URL", "Implementation", "Public",
-               "Sample run (4 variants)", *VARIANTS, "Output correctness (engine tests)", "UI/UX review", "English text", "Khmer text",
-               "Evidence / remarks", "Final status"]
-tool_rows = []
-for i, t in enumerate(inventory, 2):
-    slug = t["slug"]
-    states = [ui[v].get(slug, {}).get("status", NT) for v in VARIANTS]
-    notes = "; ".join(f"{v}: {ui[v][slug]['note']}" for v in VARIANTS if ui[v].get(slug, {}).get("note"))
-    state = smoke(slug)
-    depth = accuracy.get(slug, {}).get("verdict", NT)
-    final = "FAIL" if "FAIL" in (state, depth) else "BLOCKED" if state == "BLOCKED" else NT
-    tool_rows.append([t["code"], t["category"], t["subcategory"], t["group"] or "", t["name"], f"/{slug}", t["status"],
-                      "yes" if t["public"] else "no", state, *states, depth, NT,
-                      "present" if t["english"] else "missing", "present" if t["khmer"] else "missing", notes, final])
+summary = wb.create_sheet("Summary Dashboard")
+sheet(wb, "All Tools Inventory", HEADER, tool_rows, {"Tool name": 40, "Tool URL": 44, "Remaining actions and notes": 80})
 
 groups = collections.defaultdict(list)
-for t in public:
-    groups[(t["category"], t["subcategory"])].append(t)
-inv_rows = []
-for r, ((cat, sub), tools) in enumerate(sorted(groups.items()), 2):
-    count = collections.Counter(smoke(t["slug"]) for t in tools)
-    inv_rows.append([cat, sub, len({t["group"] for t in tools if t["group"]}), len(tools), count["PASS"], count["FAIL"],
-                     count["BLOCKED"], count[NT], f"=IFERROR(E{r}/D{r},0)"])
-ws = sheet(wb, "02 Categories", ["Category", "Subcategory", "Groups", "Public tools", "Sample PASS", "Sample FAIL",
-                                  "Blocked", "Not tested", "Sample pass %"], inv_rows, {"Category": 26, "Subcategory": 32})
-for cell in ws["I"][1:]:
-    cell.number_format = "0.0%"
+for r in tool_rows:
+    groups[(r[col("Category")], r[col("Subcategory")])].append(r)
+cat_rows = []
+for i, ((cat, sub), rows) in enumerate(sorted(groups.items()), 2):
+    c = collections.Counter(r[col("Overall")] for r in rows)
+    e = sum(r[col("Engine correctness")] == "PASS" for r in rows)
+    b = sum(r[col("Real browser execution")] == "PASS" for r in rows)
+    cat_rows.append([cat, sub, len(rows), c["PASS"], c["FAIL"], c["BLOCKED"], c["IN PROGRESS"], c[PENDING], e, b,
+                     f"=IFERROR(D{i}/C{i},0)", f"=IFERROR(I{i}/C{i},0)"])
+ws = sheet(wb, "Category Progress", ["Category", "Subcategory", "Tools", "Complete", "Failed", "Blocked", "In progress",
+           "Pending", "Engine PASS", "Browser PASS", "Complete %", "Engine %"], cat_rows, {"Category": 24, "Subcategory": 32})
+for letter in "KL":
+    for cell in ws[letter][1:]:
+        cell.number_format = "0.0%"
 
-sheet(wb, "03 Tool Verification", tool_header, tool_rows,
-      {"Tool name": 40, "Tool URL": 44, "Subcategory": 28, "Evidence / remarks": 60})
-
-case_rows = [[f"UI-{v}-{slug}", slug, v, "one-click sample runs without error, no sideways scroll", r["status"], r["note"],
-              r["at"], f"docs/report/results/ui-{v}.jsonl"] for v in VARIANTS for slug, r in ui[v].items()]
-sheet(wb, "04 Test Cases", ["Test case ID", "Tool", "Variant (viewport, language, theme)", "Scenario", "Result",
-                            "Actual", "Tested at", "Evidence"], case_rows, {"Test case ID": 48, "Scenario": 50, "Actual": 60})
-
-pages = ["/", "/categories", "/tools", "/favorites", "/profile", "/privacy", "/terms", "/free-api/*", "/login",
-         "/register", "/forgot-password", "/account", "/account/favorites", "/account/history", "/admin",
-         "/admin/users", "/admin/roles", "/admin/tools", "/admin/categories", "/admin/settings", "/admin/feedback",
-         "/admin/tool-usage", "/admin/free-api", "/admin/profile", "/maintenance", "/forbidden"]
-sheet(wb, "05 Pages", ["Page", "Status", "Evidence"], [[p, NT, ""] for p in pages])
-theme_rows = []
-for theme in ["light", "dark", "system"]:
-    matched = [r for v in VARIANTS if v.endswith(theme) for r in ui[v].values()]
-    count = collections.Counter(r["status"] for r in matched)
-    theme_rows.append([theme, len(matched), count["PASS"], count["FAIL"],
-                       "sample sweep only; contrast and visual states not reviewed" if matched else NT])
-sheet(wb, "06 Themes", ["Theme", "Checks run", "PASS", "FAIL", "Note"], theme_rows, {"Note": 60})
-size_rows = []
-for width in [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560]:
-    matched = [r for v in VARIANTS if (width == 390 and v.startswith("phone")) or (width == 1440 and v.startswith("desktop")) for r in ui[v].values()]
-    count = collections.Counter(r["status"] for r in matched)
-    size_rows.append([width, len(matched), count["PASS"], count["FAIL"], "" if matched else NT])
-sheet(wb, "07 Responsive", ["Viewport width", "Checks run", "PASS", "FAIL", "Note"], size_rows)
-flows = ["Register", "Login and logout", "Password reset", "Session and token refresh", "Profile and preferences",
-         "User management", "Role management", "Category management", "Tool management", "Favorites and history",
-         "Feedback", "Free API access", "Authorization restrictions"]
-sheet(wb, "08 Workflows", ["Workflow", "Status", "Evidence"], [[f, NT, ""] for f in flows], {"Workflow": 34})
-sheet(wb, "09 API", ["Endpoint", "Method", "Scenario", "Expected", "Actual", "Result", "Evidence"], [])
-sheet(wb, "10 Database", ["Check", "Result", "Evidence"],
-      [["Flyway migrations applied through V87", "PASS", "rebuild-wave2; backend tests"],
-       ["Database findings from the review", "PASS", "docs/parallel/reports/W1.md (two left open there)"],
-       ["Backup and restore before the legacy drop (V84)", "PASS", "test restore into a temporary database"]], {"Check": 46, "Evidence": 60})
-sheet(wb, "11 Code Review", ["Area", "Reviewer", "Status", "Report"],
-      [["Backend bugs and security", "Claude W1", "PASS", "docs/parallel/reports/W1.md"],
-       ["Khmer text", "Claude W2", "IN PROGRESS", "docs/parallel/reports/W2.md (unreviewed by a native speaker)"],
-       ["Accessibility and shared components", "Codex C1", "PASS", "docs/parallel/reports/C1.md"],
-       ["Unused and duplicate code", "Codex C2", "IN PROGRESS", "docs/parallel/reports/C2.md"],
-       ["Visual review of screenshots", "Antigravity A1", "IN PROGRESS", "docs/parallel/reports/A1.md"]], {"Area": 36, "Report": 60})
+sheet(wb, "Functional Correctness", ID + ["Verdict", "Independent oracle", "Note"],
+      [[*pick(ID, [r])[0], accuracy.get(r[5][1:], {}).get("verdict", NT), accuracy.get(r[5][1:], {}).get("oracle", ""),
+        accuracy.get(r[5][1:], {}).get("note", "")] for r in tool_rows], {"Tool name": 40, "Independent oracle": 40, "Note": 60})
+sheet(wb, "Real Browser Testing", ["Tool", "Variant", "Result", "Actual", "Tested at", "Evidence"],
+      [[s, v, r["status"], r["note"], r["at"], f"docs/report/results/ui-{v}.jsonl"] for v in VARIANTS for s, r in ui[v].items()],
+      {"Tool": 44, "Actual": 70})
+vis_header = ["slug", "viewport", "locale", "theme", "verdict", "screenshot", "note", "commit", "date"]
+sheet(wb, "UI UX Visual Review", vis_header, [[r.get(h, "") for h in vis_header] for r in visual], {"slug": 40, "screenshot": 60, "note": 60})
+sheet(wb, "Responsive Testing", ID + ["Desktop UI", "Tablet UI", "Mobile UI"], pick(ID + ["Desktop UI", "Tablet UI", "Mobile UI"]), {"Tool name": 40})
+sheet(wb, "Translation Testing", ID + ["English", "Khmer"], pick(ID + ["English", "Khmer"]), {"Tool name": 40})
 
 
 def from_csv(title, rows, header, widths):
     sheet(wb, title, header, [[r.get(h, "") for h in header] for r in rows], widths)
 
 
-from_csv("12 Security", security, ["Finding ID", "Feature", "Severity", "Issue", "Fix", "Retest", "Status"],
-         {"Issue": 70, "Fix": 60, "Feature": 26})
-sheet(wb, "13 Performance", ["Measurement", "Before", "After", "Note"], [])
-from_csv("14 Bugs", bugs, ["Bug ID", "Feature", "Severity", "Description", "Root cause", "Fix", "Retest", "Review", "Status"],
+from_csv("Security Testing", security, ["Finding ID", "Feature", "Severity", "Issue", "Fix", "Retest", "Status"],
+         {"Issue": 70, "Fix": 60})
+sheet(wb, "Performance Testing", ["Measurement", "Before", "After", "Note"], [])
+from_csv("Bugs and Issues", bugs, ["Bug ID", "Feature", "Severity", "Description", "Root cause", "Fix", "Status"],
          {"Description": 70, "Root cause": 40, "Fix": 50})
-sheet(wb, "15 Cleanup", ["Item", "Action", "Verification"],
-      [["Duplicate tool names: Basic Authentication Generator, HTTP Redirect Checker, SSH Key Pair Generator", "to review", NT],
-       ["Soft-deleted SecRev test categories and tool in the local database", "confirm before removal", NT]], {"Item": 90})
-loc_rows = [["Database name and description rows", len(public), sum(t["english"] for t in public),
-             sum(t["khmer"] for t in public), "presence only; wording not reviewed"]]
-sheet(wb, "16 Docs and Translation", ["Area", "Public tools", "English", "Khmer", "Note"], loc_rows, {"Area": 40, "Note": 44})
-from_csv("17 Automated Tests", runs, ["Suite", "Result", "Passed", "Failed", "When", "Evidence"], {"Suite": 40, "Evidence": 50})
-sheet(wb, "18 Deployment", ["Check", "Result", "Evidence"],
-      [["Production build and rebuild with scripts/deploy/up.sh tools", "PASS", "job rebuild-wave2, 2026-12-27"],
-       ["Restart and failure recovery", NT, ""]], {"Check": 56, "Evidence": 40})
-sheet(wb, "19 Agents", ["Agent", "Role", "Scope", "Status"],
-      [["Claude (main)", "Lead", "coordination, integration, verification", "IN PROGRESS"],
-       *[[f"Claude {i}", "Worker", scope, "PASS"] for i, scope in [("W1", "backend"), ("W2", "Khmer"), ("W3", "correctness group A"), ("W4", "correctness group B")]],
-       ["Codex C1, C2", "Worker", "UI/accessibility, cleanup audit", "PASS"],
-       ["Antigravity A1", "Worker", "visual review", "PASS"]], {"Scope": 44, "Role": 20})
-sheet(wb, "20 Acceptance", ["Criterion", "Status"],
-      [[c, NT] for c in ["Every tool function tested", "All pages tested in a browser", "All roles and workflows",
-                         "All themes", "All required widths", "API endpoints", "Database verified", "Security resolved",
-                         "Performance addressed", "Translations verified", "Documentation complete",
-                         "Automated tests pass", "Independent review complete"]], {"Criterion": 40})
+from_csv("Retest Results", bugs, ["Bug ID", "Feature", "Retest", "Review", "Status"], {"Retest": 70})
+workers = collections.Counter()
+for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv")):
+    with part.open(newline="") as handle:
+        for r in csv.DictReader(handle):
+            workers[(part.name.split("-")[0], r["verdict"])] += 1
+tasks = list(csv.DictReader((ROOT / "docs/TASKS.tsv").open(), delimiter="\t"))
+sheet(wb, "Worker Progress", ["Task or worker", "Owner", "Status", "Detail"],
+      [[t["id"], t["owner"], t["status"], t["title"] + " | " + t["note"]] for t in tasks]
+      + [[w, "", v, f"{n} tools"] for (w, v), n in sorted(workers.items())], {"Detail": 110})
+from_csv("Test Evidence", runs, ["Suite", "Result", "Passed", "Failed", "When", "Evidence"], {"Suite": 40, "Evidence": 60})
+
+history = REPORT / "history.csv"
+overall = collections.Counter(r[col("Overall")] for r in tool_rows)
+entry = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), COMMIT, len(tool_rows), overall["PASS"], overall["FAIL"],
+         sum(r[col("Engine correctness")] == "PASS" for r in tool_rows), len(visual)]
+with history.open("a", newline="") as handle:
+    w = csv.writer(handle)
+    if handle.tell() == 0:
+        w.writerow(["When", "Commit", "Tools", "Complete", "Failed", "Engine PASS", "Visual reviews"])
+    w.writerow(entry)
+with history.open(newline="") as handle:
+    hist = list(csv.reader(handle))
+sheet(wb, "Verification History", hist[0], hist[1:], {"When": 20})
 
 last = len(tool_rows) + 1
-col = lambda name: get_column_letter(tool_header.index(name) + 1)
-rng = lambda name: f"'03 Tool Verification'!{col(name)}2:{col(name)}{last}"
+rng = lambda name: f"'All Tools Inventory'!{get_column_letter(col(name) + 1)}2:{get_column_letter(col(name) + 1)}{last}"
 summary.append(["Measure", "Value"])
+count = lambda name, value: f'=COUNTIF({rng(name)},"{value}")'
 for label, value in [
-    ("Generated", datetime.datetime.now().strftime("%Y-%m-%d %H:%M")),
-    ("Categories", len({t["category"] for t in public})),
-    ("Subcategories", len(groups)),
-    ("Tool groups", len({(t["subcategory"], t["group"]) for t in public if t["group"]})),
-    ("Registered tools (not deleted)", f"=COUNTA('03 Tool Verification'!A2:A{last})"),
-    ("Public tools", f'=COUNTIF({rng("Public")},"yes")'),
-    ("Sample run PASS in all 4 variants", f'=COUNTIF({rng("Sample run (4 variants)")},"PASS")'),
-    ("Sample run FAIL", f'=COUNTIF({rng("Sample run (4 variants)")},"FAIL")'),
-    ("Sample run BLOCKED", f'=COUNTIF({rng("Sample run (4 variants)")},"BLOCKED")'),
-    ("Sample run not tested / incomplete", f'=COUNTIF({rng("Sample run (4 variants)")},"NOT TESTED")'),
-    ("Sample pass rate", "=IFERROR(B8/B7,0)"),
-    ("Output correctness PASS (engine tests)", f'=COUNTIF({rng("Output correctness (engine tests)")},"PASS")'),
-    ("Output correctness FAIL", f'=COUNTIF({rng("Output correctness (engine tests)")},"FAIL")'),
-    ("Output correctness not tested", f'=COUNTIF({rng("Output correctness (engine tests)")},"NOT TESTED")'),
-    ("Fully verified tools (function and UI)", f'=COUNTIF({rng("Final status")},"PASS")'),
-    ("Bugs recorded", len(bugs)),
-    ("Bugs fixed and retested", sum(b.get("Status") == "PASS" for b in bugs)),
-    ("Security findings", len(security)),
-    ("Overall status", "IN PROGRESS"),
+    ("Generated", entry[0]), ("Commit", COMMIT), ("Total tools", f"=COUNTA('All Tools Inventory'!A2:A{last})"),
+    ("Completed (every check PASS)", count("Overall", "PASS")), ("Failed", count("Overall", "FAIL")),
+    ("Blocked", count("Overall", "BLOCKED")), ("In progress", count("Overall", "IN PROGRESS")), ("Pending", count("Overall", PENDING)),
+    ("Overall verification progress", "=IFERROR(B5/B4,0)"),
+    ("Engine correctness PASS", count("Engine correctness", "PASS")), ("Engine correctness not tested", count("Engine correctness", NT)),
+    ("Real browser execution PASS", count("Real browser execution", "PASS")),
+    ("Visual review PASS", count("Visual review", "PASS")), ("Bugs recorded", len(bugs)),
 ]:
     summary.append([label, value])
-summary["B12"].number_format = "0.0%"
+summary["B10"].number_format = "0.0%"
 summary.column_dimensions["A"].width = 40
 summary.column_dimensions["B"].width = 22
 for cell in summary[1]:
     cell.font = Font(bold=True)
-for row in summary.iter_rows(min_col=2, max_col=2):
-    row[0].alignment = Alignment(horizontal="right")
-
 pie = PieChart()
-pie.title = "Sample sweep (all 4 variants)"
-pie.add_data(Reference(summary, min_col=2, min_row=8, max_row=11))
-pie.set_categories(Reference(summary, min_col=1, min_row=8, max_row=11))
+pie.title = "Overall completion"
+pie.add_data(Reference(summary, min_col=2, min_row=5, max_row=9))
+pie.set_categories(Reference(summary, min_col=1, min_row=5, max_row=9))
 summary.add_chart(pie, "D2")
-
-
-def bar(title, data, anchor, row):
-    summary.cell(row=row, column=1, value=title).font = Font(bold=True)
-    for i, (label, value) in enumerate(data, 1):
-        summary.cell(row=row + i, column=1, value=label)
-        summary.cell(row=row + i, column=2, value=value)
-    chart = BarChart()
-    chart.title = title
-    chart.legend = None
-    chart.add_data(Reference(summary, min_col=2, min_row=row + 1, max_row=row + len(data)))
-    chart.set_categories(Reference(summary, min_col=1, min_row=row + 1, max_row=row + len(data)))
-    summary.add_chart(chart, anchor)
-
-
-bar("Checks run per variant", [(v, len(ui[v])) for v in VARIANTS], "D18", 20)
-severity = collections.Counter(r.get("Severity", "") for r in bugs + security)
-bar("Findings by severity", [(s, severity[s]) for s in ["Critical", "High", "Medium", "Low"]], "D34", 27)
 
 out = REPORT / "ShadowTools_Full_Project_Verification_Report.xlsx"
 wb.save(out)
-print(out, f"tools={len(inventory)}", {v: len(ui[v]) for v in VARIANTS})
+print(out, f"tools={len(tool_rows)}", {v: len(ui[v]) for v in VARIANTS})

@@ -56,3 +56,4 @@ movie/docs/evidence/target/
 # Source folders that share a name with the data/ and logs/ rules above
 !shadowtools/frontend/src/**/data/
 !shadowtools/frontend/src/**/logs/
+target-cli/

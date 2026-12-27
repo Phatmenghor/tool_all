@@ -20,7 +20,9 @@ JOBS=$(ps -axo pid,etime,command | grep -E "deploy/up\.sh|docker( compose)? .*bu
 if [ -n "$JOBS" ]; then echo "$JOBS" | sed 's/^/  running: /'; else echo "  no heavy job running"; fi
 if [ -d "$LOCK" ]; then
   age=$(( $(date +%s) - $(stat -f %m "$LOCK") ))
-  if [ -n "$JOBS" ]; then echo "  heavy.lock held (${age}s) by the job above: leave it"
+  owner=$(awk 'NR==1{print $1}' "$LOCK.owner" 2>/dev/null)
+  if [ -n "$owner" ] && kill -0 "$owner" 2>/dev/null; then echo "  heavy.lock held (${age}s) by $(cat "$LOCK.owner"): leave it"
+  elif [ -n "$JOBS" ]; then echo "  heavy.lock held (${age}s) by the job above: leave it"
   elif [ "$age" -gt 60 ]; then rmdir "$LOCK" && echo "  ${Y}stale heavy.lock (${age}s old, no job running): removed${X}"
   else echo "  heavy.lock is ${age}s old: checking again in a moment is safer"; fi
 else echo "  no heavy.lock"; fi

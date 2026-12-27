@@ -788,7 +788,7 @@ export const perfTools: Record<string, SqlTool> = {
     for (let i = 0; i < lines.length; i += 1) {
       const l = lines[i];
       const modeMatch =
-        /(AccessExclusiveLock|ExclusiveLock|ShareUpdateExclusiveLock|RowExclusiveLock|ShareLock|X|S|IX|IS|LCK_M_[A-Z]+)/.exec(l);
+        /\b(AccessExclusiveLock|ExclusiveLock|ShareUpdateExclusiveLock|RowExclusiveLock|ShareLock|X|S|IX|IS|LCK_M_[A-Z]+)\b/.exec(l);
       const isWaiting = /\bfalse\b|\bWAITING\b|\bblocked\b|\bwait\b/i.test(l);
       if (modeMatch || isWaiting) {
         waitingLocks.push({ line: i + 1, text: l.trim(), lockMode: modeMatch?.[1], granted: !isWaiting });

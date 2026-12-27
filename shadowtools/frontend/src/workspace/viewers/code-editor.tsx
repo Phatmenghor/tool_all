@@ -25,6 +25,9 @@ interface Props {
 
 /** Lines past this are not tinted while editing (the copy behind the textarea would cost more than it helps). */
 const EDIT_TINT_LINES = 3000;
+/** Typing wraps long lines up to this size; past it one row per line keeps typing responsive. */
+const EDIT_WRAP_LINES = 500;
+const EDIT_WRAP_CHARS = 100_000;
 
 /** Editable text area with line numbers and highlighting. */
 export function CodeEditor({
@@ -48,6 +51,8 @@ export function CodeEditor({
   const lines = useMemo(() => value.split("\n"), [value]);
   const tint = language !== "text" && value.length <= HIGHLIGHT_LIMIT && lines.length <= EDIT_TINT_LINES;
   const digits = String(lines.length).length;
+  const wrap = lines.length <= EDIT_WRAP_LINES && value.length <= EDIT_WRAP_CHARS;
+  const gutterWidth = `${digits + 2}ch`;
 
   const syncScroll = () => {
     const a = area.current;
@@ -81,37 +86,65 @@ export function CodeEditor({
 
   return (
     <div className={cn("relative flex h-full min-h-0 overflow-hidden bg-card font-mono text-[13px]", className)} data-testid="code-editor">
-      <div
-        ref={gutter}
-        aria-hidden="true"
-        className="shrink-0 select-none overflow-hidden border-r border-border bg-muted/30 py-2 text-right tabular-nums text-muted-foreground"
-        style={{ minWidth: `${digits + 2}ch` }}
-      >
-        {lines.map((_, i) => (
-          <div
-            key={i}
-            style={{ height: LINE_HEIGHT }}
-            className={cn("px-2 leading-5", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}
-          >
-            {i + 1}
-          </div>
-        ))}
-      </div>
-      <div className="relative min-w-0 flex-1">
-        {tint && (
-          <div ref={tintRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden py-2">
-            <div style={{ minWidth: "max-content" }}>
-              {lines.map((l, i) => (
-                <div
-                  key={i}
-                  style={{ height: LINE_HEIGHT }}
-                  className={cn("whitespace-pre px-3 leading-5", bad === i + 1 && "bg-destructive/10")}
-                >
-                  <Line text={l} lang={language} tint />
-                </div>
-              ))}
+      {!wrap && (
+        <div
+          ref={gutter}
+          aria-hidden="true"
+          className="shrink-0 select-none overflow-hidden border-r border-border bg-muted/30 py-2 text-right tabular-nums text-muted-foreground"
+          style={{ minWidth: gutterWidth }}
+        >
+          {lines.map((_, i) => (
+            <div
+              key={i}
+              style={{ height: LINE_HEIGHT }}
+              className={cn("px-2 leading-5", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}
+            >
+              {i + 1}
             </div>
+          ))}
+        </div>
+      )}
+      <div className="relative min-w-0 flex-1">
+        {wrap ? (
+          // Numbers and tinted text share one row per line, so a wrapped line keeps its number beside it.
+          <div
+            ref={tintRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden py-2 [scrollbar-gutter:stable]"
+          >
+            {lines.map((l, i) => (
+              <div key={i} style={{ minHeight: LINE_HEIGHT }} className={cn("flex leading-5", bad === i + 1 && "bg-destructive/10")}>
+                <div
+                  className={cn(
+                    "shrink-0 select-none border-r border-border bg-muted/30 px-2 text-right tabular-nums text-muted-foreground",
+                    bad === i + 1 && "bg-destructive/20 font-semibold text-destructive",
+                  )}
+                  style={{ width: gutterWidth }}
+                >
+                  {i + 1}
+                </div>
+                <div className={cn("min-w-0 flex-1 whitespace-pre-wrap break-words px-3", !tint && "invisible")}>
+                  <Line text={l} lang={language} tint={tint} />
+                </div>
+              </div>
+            ))}
           </div>
+        ) : (
+          tint && (
+            <div ref={tintRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden py-2">
+              <div style={{ minWidth: "max-content" }}>
+                {lines.map((l, i) => (
+                  <div
+                    key={i}
+                    style={{ height: LINE_HEIGHT }}
+                    className={cn("whitespace-pre px-3 leading-5", bad === i + 1 && "bg-destructive/10")}
+                  >
+                    <Line text={l} lang={language} tint />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )
         )}
         <AppTextarea
           ref={area}
@@ -128,12 +161,13 @@ export function CodeEditor({
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          wrap="off"
+          wrap={wrap ? "soft" : "off"}
           aria-label={aria["aria-label"]}
           aria-describedby={aria["aria-describedby"]}
-          style={{ lineHeight: `${LINE_HEIGHT}px` }}
+          style={{ lineHeight: `${LINE_HEIGHT}px`, ...(wrap && { left: gutterWidth, width: `calc(100% - ${gutterWidth})` }) }}
           className={cn(
-            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto whitespace-pre rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
+            wrap ? "whitespace-pre-wrap break-words [scrollbar-gutter:stable]" : "whitespace-pre",
+            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
             tint ? "text-transparent caret-foreground selection:bg-primary/25 selection:text-transparent" : "text-foreground",
           )}
           data-testid="code-editor-input"

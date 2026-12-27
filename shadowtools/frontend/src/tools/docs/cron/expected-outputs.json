@@ -652,7 +652,7 @@
     "1 expression(s): 1 converted, 0 not converted\n\n0 0 12 1 1 ? 2030  (Quartz -> Quartz)\n  0 0 12 1 1 ?\n  - [lost] The year restriction was dropped.\n  - Source and target dialect are the same.\n  !! WARNING: the run times differ (first difference at 2030-01-01T12:00:00.000Z). Do not use the result without review."
   ],
   "cron-macro-to-expression-converter": [
-    "@daily  ->  @daily\n@weekly  ->  @weekly\n@reboot  ->  cannot convert: @reboot runs once when the daemon starts and has no calendar time",
+    "@daily  ->  0 0 * * *\n@weekly  ->  0 0 * * 0\n@reboot  ->  cannot convert: @reboot runs once when the daemon starts and has no calendar time",
     "@monthly  ->  0 0 0 1 * ?\n@hourly  ->  0 0 * * * ?"
   ],
   "cron-expression-to-macro-converter": [

@@ -136,7 +136,7 @@ export function encodeSvg(items: PaletteItem[], swatchW = 120, swatchH = 120): s
   const w = Math.max(1, items.length) * swatchW;
   const rects = items
     .map((it, i) => {
-      const hex = hexOf(it.color, "map", false);
+      const hex = hexOf(it.color, "map", alphaOf(it.color) < 1);
       const label = escapeXml(safeName(it.name, i));
       return `  <g transform="translate(${i * swatchW},0)"><rect width="${swatchW}" height="${swatchH}" fill="${hex}" /><text x="8" y="${swatchH - 10}" font-family="sans-serif" font-size="11" fill="#ffffff">${label}</text></g>`;
     })

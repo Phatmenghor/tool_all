@@ -79,6 +79,22 @@ class ProfileConfigurationTest {
     }
 
     @Test
+    void prodHasNoRepositoryKnownServicePasswords() {
+        context.withPropertyValues(
+                        "spring.profiles.active=prod", "MEDIA_KEY=test-media-key",
+                        "app.site.ip-hash-salt=test-salt", "jwt.secret=" + "j".repeat(64))
+                .run(
+                        result ->
+                                assertThat(result.getStartupFailure())
+                                        .hasStackTraceContaining("DB_PASSWORD must be set"));
+        production()
+                .run(
+                        result ->
+                                assertThat(result.getEnvironment().getProperty("spring.data.redis.password"))
+                                        .doesNotContain("No1Access"));
+    }
+
+    @Test
     void aMissingNestedSettingFailsBinding() {
         new ApplicationContextRunner()
                 .withUserConfiguration(PropertyBinding.class)

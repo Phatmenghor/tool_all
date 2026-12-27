@@ -637,24 +637,24 @@ const idemTester = defineTool({
   ],
   kind: "network",
   options: [
-    areaOpt("input", "curl -X POST https://api.example.com/v1/payments -H 'Content-Type: application/json' -d '{\"amount\":1000}'", [
+    areaOpt("input", "curl -X POST https://example.com/v1/payments -H 'Content-Type: application/json' -d '{\"amount\":1000}'", [
       "The request: a cURL command, a raw HTTP request or a URL.",
       "សំណើ៖ ពាក្យបញ្ជា cURL សំណើ HTTP ដើម ឬ URL។",
     ]),
     textOpt("headerName", "Idempotency-Key", ["Header that carries the key.", "header ដែលផ្ទុក key។"]),
     textOpt("key", "", ["The key to reuse (empty = generate a random UUID).", "key ដែលត្រូវប្រើឡើងវិញ (ទទេ = បង្កើត UUID ចៃដន្យ)។"]),
     numOpt("attempts", 2, 2, 5, ["How many identical requests to send (2-5).", "ចំនួនសំណើដូចគ្នាដែលត្រូវផ្ញើ (2-5)។"]),
-    boolOpt("dryRun", false),
+    boolOpt("dryRun", true),
     boolOpt("redact", true),
     numOpt("timeoutMs", 15000, 1000, LIMITS.timeoutMs),
   ],
   samples: [
     {
-      input: "curl -X POST https://api.example.com/v1/payments -H 'Content-Type: application/json' -d '{\"amount\":1000}'",
+      input: "curl -X POST https://example.com/v1/payments -H 'Content-Type: application/json' -d '{\"amount\":1000}'",
       options: { dryRun: true },
     },
     {
-      input: "curl -X POST https://api.example.com/v1/orders -H 'Authorization: Bearer abc' -d 'sku=1'",
+      input: "curl -X POST https://example.org/v1/orders -H 'Authorization: Bearer abc' -d 'sku=1'",
       options: { dryRun: true, key: "order-1", attempts: 3, headerName: "X-Idempotency-Key" },
     },
   ],
@@ -678,7 +678,7 @@ const idemTester = defineTool({
     const redactCurl = o.bool("redact", true) ? prev.curl : toCurl(spec, { multiline: true });
     const natural = ["GET", "HEAD", "PUT", "DELETE", "OPTIONS"].includes(spec.method);
     const head = `# Request (sent ${attempts}x with the same ${hn}: ${key})\n${redactCurl}\n\nTarget: ${prev.target.host} (${prev.target.kind})${prev.notes.length ? "\n" + prev.notes.join("\n") : ""}\n${natural ? `Note: ${spec.method} is idempotent by definition, so this test only proves replay behaviour for POST/PATCH.\n` : ""}`;
-    if (o.bool("dryRun", false))
+    if (o.bool("dryRun", true))
       return out(`${head}\nDry run: nothing was sent.\n`, "idempotency-test.txt", "text/plain", { dryRun: true });
     const results = [];
     for (let i = 0; i < attempts; i++)

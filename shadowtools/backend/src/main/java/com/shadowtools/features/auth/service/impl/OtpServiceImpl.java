@@ -62,7 +62,7 @@ public class OtpServiceImpl implements OtpService {
         try {
             String delivery =
                     emailService.sendOtpEmail(
-                            request.getEmail().trim().toLowerCase(),
+                            norm(request.getEmail()),
                             otp.getCode(),
                             request.getPurpose(),
                             otp.getExpiresInSeconds() / 60);

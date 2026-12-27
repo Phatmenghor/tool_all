@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 interface MobileResultOptions {
   mobile: boolean;
@@ -30,4 +30,25 @@ export function useMobileResult({ mobile, inputActive, result, onShowResult }: M
   }, [mobile, inputActive, result, onShowResult]);
 
   return { panel, resultTab };
+}
+
+/** Height of the sticky site header that would cover the top of the workspace. */
+const HEADER = 64;
+
+/** After a run, scroll a workspace that is partly off screen back so its result or error can be read. */
+export function useResultInView(result: unknown) {
+  const shell = useRef<HTMLElement>(null);
+  const previous = useRef(result);
+
+  useEffect(() => {
+    const fresh = result && result !== previous.current;
+    previous.current = result;
+    const element = shell.current;
+    if (!fresh || !element) return;
+    const box = element.getBoundingClientRect();
+    // At the very top of the page nothing has scrolled away, so a tool that generates on load stays put.
+    if (box.top < HEADER || (window.scrollY > 0 && box.bottom > window.innerHeight)) element.scrollIntoView?.({ block: "nearest" });
+  }, [result]);
+
+  return shell;
 }

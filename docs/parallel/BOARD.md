@@ -38,3 +38,20 @@ Report to docs/parallel/reports/<ID>.md: files changed, commands run with result
 | C1 | codex-ui | remaining UX/a11y findings 2,5,13,14 and agy visual findings; consistent components and responsive layout | frontend/src/{components,workspace,features}/** |
 | C2 | codex-cleanup | list unused, duplicate, dev-only and outdated code/docs with evidence. Deletes nothing | read-only |
 | A1 | agy-ui | visual review of current screenshots per category family | read-only |
+
+## Wave 3 (2026-12-27 21:35). Same rules as above. Work list: docs/parallel/unverified.tsv (category, slug, status).
+Correctness rows: expected values come from an independent oracle, never from the engine. Cover normal, invalid, empty, edge and large
+input where applicable. A template family may share one test table, but every slug needs its own asserted case with its own inputs to be PASS.
+Append to docs/parallel/reports/<ID>-tools.csv (slug,category,verdict,oracle,note) after every batch of ~50, so a stopped worker can be resumed:
+skip slugs already listed in any *-tools.csv with PASS. Never delete or weaken a test to make it pass.
+
+| ID | Worker | Task | Owns (write) |
+|----|--------|------|--------------|
+| K1 | codex | correctness: git-tools, docker-tools | frontend/src/tools/client/{git,docker}/** and src/tools/docs for those |
+| K2 | codex | correctness: data-generators, uuid-id-generators | frontend/src/tools/client/{datagen,uuid}/** (+their docs) |
+| K3 | codex | correctness: api-tools, url-tools; replace placeholder-host samples with safe ones | frontend/src/tools/client/{api,url}/** (+their docs) |
+| K4 | codex | correctness: cron, color, jwt | frontend/src/tools/client/{cron,color,color-new,jwt}/** (+their docs) |
+| K5 | codex | correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, tools with no client engine | frontend/src/tools/client/{sql,yaml,json,xml,nginx,crypto,encoding,image,video,audio,office,archive,qr,sec}/** (+their docs) |
+| U1 | claude-ui | clipped long lines, result visible after Run, shared copy/download/reset/sample/loading/error behaviour; per-tool layout checks in the browser run | frontend/src/{components,workspace,features}/**, frontend/scripts/verify-all-ui.mjs |
+| S1 | claude-backend | case-insensitive email uniqueness, SSRF and rate-limit review of network tools, dependency/config review | backend/** except resources/category; migrations V88-V94 |
+| T1 | agy | Khmer for docs/parallel/reports/W2-remaining-labels.tsv | only docs/parallel/reports/T1-khmer.json |

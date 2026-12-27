@@ -446,7 +446,7 @@ const channelInspector = makeTool(
     const ok = oklchOf(c);
     return {
       hex: hexOf(c, "map", alphaOf(c) < 1),
-      rgbBytes: { r: b.r, g: b.g, b: b.b, a: b.a },
+      rgbBytes: { r: b.r, g: b.g, b: b.b, a: Math.round(b.a * 255) },
       hsl: { h: round(channel(hsl, "h"), 2), s: round(channel(hsl, "s") * 100, 2), l: round(channel(hsl, "l") * 100, 2) },
       oklch: { l: round(ok.l, 4), c: round(ok.c, 4), h: round(ok.h, 2) },
       swatches: swatches(

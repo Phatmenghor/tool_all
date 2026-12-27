@@ -136,8 +136,6 @@ export const validatorTool = mk({
   },
 });
 
-export const FLAG_LONG = (sub: string): Map<string, string> =>
-  new Map((FLAG_TABLE[sub] ?? []).filter((f) => f.short).map((f) => [f.short as string, f.long]));
 export const formatterTool = mk({
   kh: "កម្មវិធីរៀបចំទម្រង់ពាក្យបញ្ជា Docker",
   ov: [
@@ -184,13 +182,9 @@ export const formatterTool = mk({
     const words = cmdInput(t, from);
     if (words.some((w) => ["|", "&&", "||", ";"].includes(w)))
       fail("badInput", { message: "enter a single docker command (no pipe, && or ;)" });
-    const p = parseDockerWords(words);
-    let w = words;
-    if (o.choice("flagStyle", ["keep", "long"] as const, "keep") === "long") {
-      const m = FLAG_LONG(p.sub);
-      w = [];
-      for (const x of words) w.push(/^-[a-zA-Z]$/.test(x) && m.has(x[1]) ? `--${m.get(x[1])}` : x);
-    }
+    const w = [...words];
+    const expand = o.choice("flagStyle", ["keep", "long"] as const, "keep") === "long";
+    const p = parseDockerWords(words, expand ? (index, name) => (w[index] = `--${name}`) : undefined);
     return out(joinCommand(w, to === "same" ? from : to, o.bool("multiline", true)), "docker-command.txt", { flags: p.flags.length });
   },
 });

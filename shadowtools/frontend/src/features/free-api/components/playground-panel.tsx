@@ -1,6 +1,7 @@
 "use client";
 
 /* Free API request/response panel for one endpoint. Send runs the real request; responses show as JSON, raw, headers or table. */
+import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -183,7 +184,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
       <h2 className="break-all font-mono">
         <b className={methodColors[op.method]}>{op.method}</b> {url}
       </h2>
-      <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(url)}>
+      <AppButton variant="outline" size="sm" onClick={() => void copyText(url, { announce: true })}>
         {t("freeApi.playground.copyUrl")}
       </AppButton>
       <p>{op.description}</p>
@@ -326,7 +327,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
                 </div>
                 {!accountOnly && !path.includes("/auth/") && (
                   <div className="flex flex-wrap gap-2">
-                    <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(result.text)}>
+                    <AppButton variant="outline" size="sm" onClick={() => void copyText(result.text, { announce: true })}>
                       {t("freeApi.common.copy")}
                     </AppButton>
                     <AppButton variant="outline" size="sm" onClick={() => downloadText("response.json", result.text)}>

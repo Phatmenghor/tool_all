@@ -1,0 +1,20 @@
+id	status	owner	updated	title	note
+A01	done	claude	2026-12-27 22:53	Review Codex wave-3 tests (K1-K5): run them under the heavy lock, fix failures, confirm each PASS row is really asserted	vitest 13531 pass, 0 fail, 3 skip (399 files); tsc clean; K1 61 FAIL->PASS, K2 158 PASS->NOT TESTED; docs/parallel/reports/A01.md; not committed
+A02	pending	-	-	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	-
+A03	pending	-	-	Correctness: git-tools and docker-tools still NOT TESTED	about 1179 slugs
+A04	pending	-	-	Correctness: cron, color, jwt still NOT TESTED	about 927 slugs
+A05	pending	-	-	Correctness: api and url tools	about 800 slugs
+A06	pending	-	-	Correctness: data-generators and uuid remainder	about 380 slugs
+A07	pending	-	-	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	about 700 slugs
+A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
+A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
+A10	pending	-	-	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	docs/parallel/reports/S1.md
+A11	pending	-	-	Slow public tool list calls (up to 10 s on PostgreSQL): measure and optimise	-
+A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
+A13	pending	-	-	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	docs/parallel/reports/S1.md
+A14	pending	-	-	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
+A15	pending	-	-	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	after A14 build
+A16	pending	-	-	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	6,018 tools
+A17	pending	-	-	Screen-level correctness: typed input, Run, compare on-screen result with expected value	uses the known-answer cases
+A18	pending	-	-	Actions and states per tool: copy, download, reset, sample, invalid and empty input, keyboard	-
+A19	pending	-	-	Admin, account and unpublished tool screens: inventory and test	-

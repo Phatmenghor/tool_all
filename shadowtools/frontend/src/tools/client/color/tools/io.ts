@@ -27,7 +27,7 @@ import {
   encodeTailwind,
 } from "../core/io";
 import { parsePaletteText, swatches, type PaletteItem } from "../core/kit";
-import { bad, hexOf } from "../core/space";
+import { alphaOf, bad, hexOf } from "../core/space";
 import { listOpt, makeTool, sel, textOpt, textOut, type ColorTool } from "../core/spec";
 
 const SAMPLE_PALETTE = "Primary: #2563eb\nSecondary: #7c3aed\nSuccess: #10b981\nWarning: #f59e0b\nDanger: #ef4444";
@@ -78,7 +78,10 @@ const importReport = (format: string, items: PaletteItem[]) => {
   return {
     format,
     count: items.length,
-    colors: items.map((it) => ({ name: it.name ?? hexOf(it.color), hex: hexOf(it.color) })),
+    colors: items.map((it) => {
+      const hex = hexOf(it.color, "map", alphaOf(it.color) < 1);
+      return { name: it.name ?? hex, hex };
+    }),
     swatches: swatches(
       items.map((it) => it.color),
       items.map((it) => it.name ?? hexOf(it.color)),

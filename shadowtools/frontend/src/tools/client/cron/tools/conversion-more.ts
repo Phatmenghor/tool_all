@@ -79,7 +79,7 @@ export const conversionMoreTools: Record<string, CronTool> = {
           return `${l}  ->  ${say(["cannot convert: @reboot runs once when the daemon starts and has no calendar time", "មិនអាចបម្លែង៖ @reboot ដំណើរការម្តងពេល daemon ចាប់ផ្តើម ហើយគ្មានម៉ោងប្រតិទិន"], lang)}`;
         if (!MACRO_EXPANSION[m])
           return `${l}  ->  ${l.startsWith("@") ? say(["unknown macro", "macro មិនស្គាល់"], lang) : say(["not a macro (unchanged)", "មិនមែន macro (មិនប្តូរ)"], lang)}`;
-        const r = parseCron(m, "unix").cron;
+        const r = parseCron(MACRO_EXPANSION[m], "unix").cron;
         const c = r ? convertCron(r, target) : null;
         return `${m}  ->  ${c?.ok ? c.expressions.join("  |  ") : MACRO_EXPANSION[m]}`;
       });

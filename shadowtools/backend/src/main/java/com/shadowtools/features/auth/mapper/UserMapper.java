@@ -38,7 +38,6 @@ public interface UserMapper {
     List<UserResponse> toResponseList(List<User> users);
 
     /** Maps an administrator user-creation request into a new {@link User} entity. */
-    @Mapping(target = "email", expression = "java(request.getEmail().toLowerCase())")
     @Mapping(target = "password", ignore = true)
     @Mapping(target = "role", ignore = true)
     @Mapping(target = "description", source = "description", qualifiedByName = "blankToNull")
@@ -49,7 +48,6 @@ public interface UserMapper {
     User toEntity(UserCreateRequest request);
 
     /** Maps a public registration request into a new {@link User} entity. */
-    @Mapping(target = "email", expression = "java(request.getEmail().toLowerCase())")
     @Mapping(target = "password", ignore = true)
     User toEntity(RegisterRequest request);
 

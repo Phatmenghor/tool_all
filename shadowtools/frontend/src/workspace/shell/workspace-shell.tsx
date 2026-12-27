@@ -7,7 +7,7 @@ import { AppButton, AppDialog, AppDialogContent, AppDialogTitle, AppTabs } from 
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { ToolTitle } from "@/components/site/tool-title";
-import { useMobileResult } from "../hooks/use-mobile-result";
+import { useMobileResult, useResultInView } from "../hooks/use-mobile-result";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
 import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
@@ -61,6 +61,7 @@ export function WorkspaceShell({
   const opener = useRef<HTMLButtonElement>(null);
   const exit = useRef<HTMLButtonElement>(null);
   const tabsId = useId();
+  const shell = useResultInView(completedResult);
   const { panel, resultTab } = useMobileResult({
     mobile: mobile && !single,
     inputActive: mobilePane === "input",
@@ -73,6 +74,7 @@ export function WorkspaceShell({
 
   const node = (
     <section
+      ref={shell}
       aria-label={title}
       data-testid="tool-workspace-shell"
       data-focus={focus ? "true" : "false"}

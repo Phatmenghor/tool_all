@@ -317,7 +317,7 @@ export const TEMPLATES: Record<string, Template> = {
       "build/",
       ".gradle/",
       "local.properties",
-      ".idea/",
+      ".idea/*",
       "*.iml",
       "captures/",
       ".externalNativeBuild/",
@@ -352,7 +352,7 @@ export const TEMPLATES: Record<string, Template> = {
     kind: "ide",
     title: "JetBrains / IntelliJ IDEA",
     lines: [
-      ".idea/",
+      ".idea/*",
       "*.iml",
       "*.ipr",
       "*.iws",

@@ -1,6 +1,7 @@
 "use client";
 
 /** Key/value report for structured tool results (calculators, units, colour, time, random, fonts): friendly labels, tables and copy blocks. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { calcGroupOf } from "@/lib/calc-tools";
 import { timeGroupOf } from "@/lib/time-tools";
 import { unitGroupOf } from "@/lib/unit-tools";
@@ -88,19 +89,7 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
   const { t } = useOptionalI18n();
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-    }
+    if (!(await copyText(text))) return;
     setCopied(true);
     setTimeout(() => setCopied(false), 1800);
   };

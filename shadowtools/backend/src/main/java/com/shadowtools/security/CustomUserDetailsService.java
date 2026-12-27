@@ -1,5 +1,6 @@
 package com.shadowtools.security;
 
+import com.shadowtools.features.auth.models.User;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.component.RoleRegistry;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ public class CustomUserDetailsService implements UserDetailsService {
     @Transactional(readOnly = true)
     public CustomUserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         return userRepository
-                .findByEmailIgnoreCaseAndIsDeletedFalse(email)
+                .findByEmailIgnoreCaseAndIsDeletedFalse(User.normalizeEmail(email))
                 .map(u -> new CustomUserDetails(u, roleRegistry.authoritiesOf(u.getRole())))
                 .orElseThrow(() -> new UsernameNotFoundException("User not found: " + email));
     }

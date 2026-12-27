@@ -1,6 +1,7 @@
 "use client";
 
 /* Small building blocks shared by the text, CSV and security screens. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { Check, Copy, Eye, EyeOff, Send } from "lucide-react";
 import {
   AppButton,
@@ -278,13 +279,9 @@ export function CopyButton({ text, testId = "tds-copy", label }: { text: string;
       testId={testId}
       disabled={!text}
       onClick={async () => {
-        try {
-          await navigator.clipboard.writeText(text);
-          setDone(true);
-          window.setTimeout(() => setDone(false), 1500);
-        } catch {
-          /* clipboard blocked */
-        }
+        if (!(await copyText(text))) return;
+        setDone(true);
+        window.setTimeout(() => setDone(false), 1500);
       }}
     >
       {done ? t("workspace.copied") : (label ?? t("workspace.copy"))}

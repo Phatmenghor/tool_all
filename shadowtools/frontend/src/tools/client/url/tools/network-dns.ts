@@ -313,7 +313,7 @@ function rdapTools(): Record<string, UrlTool> {
               ? "not found in RDAP: probably not registered (a hint, not a guarantee)"
               : "unknown: RDAP gave no clear answer",
       }),
-      [{ input: "example.com" }, { input: "some-name-that-probably-does-not-exist-123456.com" }],
+      [{ input: "example.com" }, { input: "example.invalid" }],
     ),
   };
 }

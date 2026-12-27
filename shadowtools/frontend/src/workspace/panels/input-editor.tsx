@@ -89,7 +89,7 @@ export function InputEditor({
           >
             {t("studio.sample")}
           </PaneButton>
-        ) : !hideUpload ? (
+        ) : !hideUpload && !empty ? (
           <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
             {t("studio.upload")}
           </PaneButton>
@@ -97,11 +97,6 @@ export function InputEditor({
       }
       secondaryActions={
         <>
-          {empty && !hideUpload && !disabled && (sample !== undefined || onSample) && (
-            <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} testId="input-upload">
-              {t("studio.upload")}
-            </PaneButton>
-          )}
           {isJson && (
             <>
               <PaneButton icon={<Braces />} onClick={() => reformat(2)} disabled={!parsed?.ok || disabled} testId="input-format">
@@ -147,6 +142,7 @@ export function InputEditor({
               size="sm"
               onClick={() => fileRef.current?.click()}
               className="pointer-events-auto rounded-full px-3.5"
+              data-testid="input-upload"
             >
               <FileUp aria-hidden="true" />
               {t("studio.upload")}
@@ -158,7 +154,7 @@ export function InputEditor({
         <p
           id={`ws-input-${id}-note`}
           role="status"
-          className="absolute inset-x-0 bottom-0 truncate border-t border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive"
+          className="absolute inset-x-0 bottom-0 max-h-16 overflow-auto break-words border-t border-destructive/30 bg-destructive/10 px-3 py-1 text-xs font-medium text-destructive"
         >
           {tooLong ? t("studio.textTooLong") : t("studio.jsonError", { line: err?.line ?? 1, message: err?.message ?? "" })}
         </p>

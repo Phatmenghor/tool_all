@@ -1,6 +1,7 @@
 "use client";
 
 /* Free API: copyable request samples, status codes and downloadable collections for one endpoint. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { useState } from "react";
 import { AppButton, AppCard, AppSelect } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -46,7 +47,7 @@ export default function DocsSnippets({ op, url, json }: Props) {
         options={LANGUAGES.map((x) => ({ value: x, label: x }))}
       />
       <pre className="overflow-auto text-xs">{snippet}</pre>
-      <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(snippet)}>
+      <AppButton variant="outline" size="sm" onClick={() => void copyText(snippet, { announce: true })}>
         {t("freeApi.docs.copyRequest")}
       </AppButton>
       <ul className="text-sm">

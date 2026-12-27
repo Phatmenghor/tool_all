@@ -7,4 +7,31 @@ Start every session (Claude Desktop, Claude Code CLI, Codex CLI, Antigravity) wi
 3. `docs/PROJECT_MEMORY.md`: rules, map of the repo, status.
 
 After every finished task run `bash scripts/checkpoint.sh done|next|running|verified ...` so a swapped account or a
-restarted session continues in under a minute without repeating finished work. Do not commit or push unless the user asks.
+restarted session continues in under a minute without repeating finished work. Commit and push rules are in the protocol below.
+
+## Shared multi-AI protocol (Claude Code, Codex CLI, Antigravity)
+
+All three have the same duties and may do any part of the project. These three files (CLAUDE.md, AGENTS.md, GEMINI.md)
+stay identical: edit CLAUDE.md, then copy it over the other two. Do not rely on any chat history; the repository is the memory.
+
+Before work: `bash scripts/resume.sh`, read docs/CHECKPOINT.md, `bash scripts/task.sh list`, `git status`, `git log -5`.
+
+Work: `bash scripts/task.sh claim <claude|codex|antigravity> [id]`, then `task.sh done|fail|block <id> "<note>"`.
+One owner per task and per file. If an owner stopped (limit, crash), check no process of theirs is running, then
+`task.sh release <id> "<how far it got>"` and continue from its report in docs/parallel/reports/ and its changed files.
+Record per-tool results in docs/parallel/reports/<worker>-tools.csv (slug,category,verdict,oracle,note) as you go.
+
+Acceptance, the same for every AI: a tool is PASS only when its output was asserted against an independent answer;
+page load or a sample without error is not enough. Report failed, skipped, blocked and untested as such.
+
+Concurrency, same rules for all three:
+- Anything that cleans, builds, tests, migrates, rebuilds Docker or drives a full browser run goes through the shared lock:
+  `bash scripts/with-lock.sh <label> -- <command>` (backend tests: `bash scripts/test-backend.sh`, own folder target-cli).
+  Long jobs: `bash scripts/job.sh start ...` (same lock). Never delete a lock whose owner is alive.
+- Editing and reading may run in parallel: one owner per task and file. Use a separate git worktree (and so separate
+  build folders) when two workers must change the same area; merge only after its tests pass.
+- Real UI testing, visual review and the definition of done: docs/VERIFICATION.md. All three AIs follow it.
+- Investigate every failing test. Never change an expected value just to pass, and never mark a failed or partly
+  tested tool as done. Commit and push verified changes to `development`
+(user instruction, 2026-12-27). Ask the user before downloading new dependency versions or any irreversible production action.
+Before stopping, run `bash scripts/checkpoint.sh next "<exact next action>"`.

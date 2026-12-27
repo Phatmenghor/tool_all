@@ -831,31 +831,31 @@ const sizeCalc: JwtTool = {
   run: form((o) => {
     const t = parseCompact(tokenIn(o));
     const raw = t.raw.length;
-    const cookie = (o.str("cookieName", "session") ?? "session").length + 1 + raw;
+    const cookie = utf8(o.str("cookieName", "session") ?? "session").length + 1 + raw;
+    const authorizationHeaderBytes = utf8(`Authorization: Bearer ${t.raw}`).length;
+    const headerBytes = utf8(t.headerText).length;
     const claims = isObject(t.payload)
       ? Object.entries(t.payload)
-          .map(([k, v]) => ({ claim: k, jsonBytes: utf8(JSON.stringify(v)).length + k.length + 4 }))
+          .map(([k, v]) => ({ claim: k, jsonBytes: utf8(`${JSON.stringify(k)}:${JSON.stringify(v)}`).length }))
           .sort((x, y) => y.jsonBytes - x.jsonBytes)
           .slice(0, 10)
       : [];
-    const decoded = t.headerText.length + t.payloadBytes.length + t.signature.length;
+    const decoded = headerBytes + t.payloadBytes.length + t.signature.length;
     return {
       verification: decodeOnly(),
       characters: raw,
       bytes: utf8(t.raw).length,
       parts: {
-        header: { chars: t.parts[0].length, decodedBytes: utf8(t.headerText).length },
+        header: { chars: t.parts[0].length, decodedBytes: headerBytes },
         payload: { chars: t.parts[1].length, decodedBytes: t.payloadBytes.length },
         signature: { chars: t.parts[2].length, decodedBytes: t.signature.length },
       },
       base64urlOverheadPercent: decoded ? Math.round(((raw - 2 - decoded) / decoded) * 1000) / 10 : 0,
-      authorizationHeaderBytes: "Authorization: Bearer ".length + raw,
-      fits: LIMITS.map((l) => ({
-        limit: l.name,
-        limitBytes: l.bytes,
-        usedBytes: l.bytes === 4096 ? cookie : l.bytes === 8190 ? "Authorization: Bearer ".length + raw : raw,
-        fits: (l.bytes === 4096 ? cookie : l.bytes === 8190 ? 22 + raw : raw) <= l.bytes,
-      })),
+      authorizationHeaderBytes,
+      fits: LIMITS.map((l) => {
+        const usedBytes = l.bytes === 4096 ? cookie : l.bytes === 8190 ? authorizationHeaderBytes : raw;
+        return { limit: l.name, limitBytes: l.bytes, usedBytes, fits: usedBytes <= l.bytes };
+      }),
       largestClaims: claims,
     };
   }),

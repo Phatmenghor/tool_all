@@ -1,6 +1,7 @@
 "use client";
 
 /* Free API "My API Keys": create, rename, extend, regenerate, enable, disable, reset, revoke, delete. The full secret shows once. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { useEffect, useState } from "react";
 import { AppAlert, AppButton, AppCard, AppInput, AppSelect } from "@/components/custom";
 import { ConfirmModal } from "@/components/shared/modal";
@@ -137,7 +138,7 @@ export default function KeysPanel({ onUseKey }: Props) {
           <p>{t("freeApi.keys.secretOnce")}</p>
           <code className="break-all">X-API-Key: {newSecret}</code>
           <div className="flex flex-wrap gap-2">
-            <AppButton variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(newSecret)}>
+            <AppButton variant="outline" size="sm" onClick={() => void copyText(newSecret, { announce: true })}>
               {t("freeApi.common.copy")}
             </AppButton>
             <AppButton variant="outline" size="sm" onClick={() => onUseKey(newSecret)}>

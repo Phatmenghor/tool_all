@@ -567,11 +567,13 @@ export const SCHEMA_JSON_TOOLS: ApiToolMap = {
       const { draft, note } = draftOf(o, doc);
       compileSchema(schema, draft);
       const ordered = orderSchema(schema, o.choice("keyOrder", ["canonical", "alphabetical", "keep"] as const, "canonical"));
-      return out(emit(ordered, o, o.choice("format", ["json", "yaml"] as const, "json")), "schema.json", "application/json", {
-        operations: log.length,
-        draft,
-        ...(note ? { note } : {}),
-      });
+      const format = o.choice("format", ["json", "yaml"] as const, "json");
+      return out(
+        emit(ordered, o, format),
+        format === "yaml" ? "schema.yaml" : "schema.json",
+        format === "yaml" ? "application/yaml" : "application/json",
+        { operations: log.length, draft, ...(note ? { note } : {}) },
+      );
     }),
   }),
 

@@ -386,11 +386,12 @@ export const domainTools: Record<string, UrlTool> = {
       const b = unicodeSafe(b0).replace(/\.+$/, "");
       const strip = (s: string) => s.replace(/^www\./, "");
       const [ia, ib] = [await hostInfo(a, o.bool("privateDomains")), await hostInfo(b, o.bool("privateDomains"))];
+      const hasUnicode = (host: string) => /[^\x00-\x7f]/.test(host);
       const relation =
         a0 === b0
           ? "identical text"
           : a === b
-            ? toUnicodeHost(a) === a0.toLowerCase() || toUnicodeHost(b) === b0.toLowerCase()
+            ? hasUnicode(a0) !== hasUnicode(b0)
               ? "same name, Unicode versus Punycode spelling"
               : "same name (case or trailing dot differs)"
             : strip(a) === strip(b)

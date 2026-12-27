@@ -668,17 +668,34 @@ genTool({
     });
     if (!rows.length) fail("Add at least one redirect.");
     const q = c.o.bool("keepQuery", true);
-    const target = (to: string) => (q && !to.includes("?") && !to.includes("$1") ? to : to);
+    const target = (to: string) => {
+      if (!q) return to;
+      const fragmentAt = to.indexOf("#");
+      const address = fragmentAt < 0 ? to : to.slice(0, fragmentAt);
+      const fragment = fragmentAt < 0 ? "" : to.slice(fragmentAt);
+      const separator = !address.includes("?")
+        ? "$is_args$args"
+        : /[?&]$/.test(address)
+          ? "$args"
+          : "$redirect_extra_args";
+      return address + separator + fragment;
+    };
     const style = c.o.str("style", "location");
     const nodes = scaffold(c, {
       domain: domainOpt(c),
       http(h) {
+        if (rows.some((row) => target(row.to).includes("$redirect_extra_args"))) {
+          h.sub("map", ["$args", "$redirect_extra_args"], "free", (m) => {
+            m.entry('""', '""');
+            m.entry("default", '"&$args"');
+          });
+        }
         if (style !== "map") return;
         h.sub("map", ["$uri", "$redirect_target"], "free", (m) => {
           m.entry("default", '""');
           for (const r of rows) {
-            if (r.from.endsWith("*")) m.entry(`~^${r.from.slice(0, -1).replace(/[.+?^${}()|[\]\\]/g, "\\$&")}(.*)$`, `"${r.to}"`);
-            else m.entry(r.from, `"${r.to}"`);
+            if (r.from.endsWith("*")) m.entry(`~^${r.from.slice(0, -1).replace(/[.+?^${}()|[\]\\]/g, "\\$&")}(.*)$`, `"${target(r.to)}"`);
+            else m.entry(r.from, `"${target(r.to)}"`);
           }
         });
       },
@@ -692,7 +709,7 @@ genTool({
               `The map style uses one status code for every redirect; ${rows[0].code} is used. Pick the location style for mixed codes.`,
             );
           s.sub("if", ["($redirect_target", "!=", '"")'], "i", (i) =>
-            i.d("return", rows[0].code, q ? "$redirect_target$is_args$args" : "$redirect_target"),
+            i.d("return", rows[0].code, "$redirect_target"),
           );
         } else {
           for (const r of rows) {

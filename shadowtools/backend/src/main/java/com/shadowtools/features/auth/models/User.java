@@ -1,5 +1,6 @@
 package com.shadowtools.features.auth.models;
 
+import java.util.Locale;
 import com.shadowtools.enums.AuthProvider;
 import com.shadowtools.enums.Status;
 import com.shadowtools.shared.domain.BaseUUIDEntity;
@@ -102,4 +103,13 @@ public class User extends BaseUUIDEntity {
                         ? (hasPassword ? AuthProvider.BOTH : AuthProvider.GOOGLE)
                         : AuthProvider.LOCAL;
     }
+    /** The stored and compared form of an address: trimmed and lower-cased in any locale. */
+    public static String normalizeEmail(String email) {
+        return email == null ? null : email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    public void setEmail(String email) {
+        this.email = normalizeEmail(email);
+    }
+
 }

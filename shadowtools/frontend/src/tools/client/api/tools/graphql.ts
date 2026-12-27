@@ -42,7 +42,7 @@ const SCHEMA_OPT = (required = false) =>
     "A GraphQL schema in SDL" + (required ? "." : " (optional; enables type-aware checks)."),
     "schema GraphQL ជា SDL" + (required ? "។" : " (ជាជម្រើស បើកការត្រួតពិនិត្យតាមប្រភេទ)។"),
   ]);
-const URL_OPT = textOpt("url", "https://api.example.com/graphql", ["The GraphQL endpoint URL.", "URL នៃ GraphQL endpoint។"]);
+const URL_OPT = textOpt("url", "https://example.com/graphql", ["The GraphQL endpoint URL.", "URL នៃ GraphQL endpoint។"]);
 const VARS_OPT = areaOpt("variables", "", ["Variables as a JSON object (optional).", "variables ជា object JSON (ជាជម្រើស)។"]);
 const OPNAME_OPT = textOpt("operationName", "", [
   "Name of the operation to run when the document has several.",
@@ -140,7 +140,7 @@ async function netRun(
   const curl = redact ? prev.curl : toCurl(spec, { multiline: true });
   const local = extra.localCheck ? extra.localCheck(g, doc) : [];
   const head = `# Request\nPOST ${spec.url}\nBody: ${mode === "introspect" ? "introspection query" : `${query.length} chars of GraphQL${vars ? `, ${Object.keys(vars).length} variables` : ""}${opName ? `, operationName ${opName}` : ""}`}\n${local.length ? `Local validation: ${local.join("; ")}\n` : "Local validation: ok\n"}Target: ${prev.target.host} (${prev.target.kind})${prev.notes.length ? "\n" + prev.notes.join("\n") : ""}\n\n# cURL${redact ? " (secrets redacted)" : ""}\n${curl}\n`;
-  if (o.bool("dryRun", false))
+  if (o.bool("dryRun", true))
     return out(
       `${head}\nDry run: nothing was sent.\nNote: browsers can only read the answer when the server allows CORS for this site.\n`,
       "graphql-request.txt",
@@ -160,25 +160,28 @@ async function netRun(
     );
   let pretty = res.bodyText;
   let summary = "";
+  let failedOnErrors = false;
   try {
     const j = JSON.parse(res.bodyText);
     pretty = JSON.stringify(j, null, 2);
     const { summarizeResponse } = await import("../core/gql-gen");
-    summary = summarizeResponse(j).lines.join("\n");
+    const info = summarizeResponse(j);
+    failedOnErrors = o.bool("failOnErrors", false) && info.errors > 0;
+    summary = info.lines.join("\n");
   } catch {
     summary = "The body is not JSON.";
   }
   const ct = res.headers.find((h) => h.name.toLowerCase() === "content-type")?.value ?? "";
   return out(
-    `${head}\n# Response\n${res.status} ${res.statusText}  ${res.timeMs} ms  ${res.bodyBytes} bytes${res.truncated ? " (truncated)" : ""}\nContent-Type: ${ct}\n${res.notes.map((n) => "Note: " + n).join("\n")}\n\n${summary}\n\n${pretty}\n`,
+    `${head}\n# Response\n${res.status} ${res.statusText}  ${res.timeMs} ms  ${res.bodyBytes} bytes${res.truncated ? " (truncated)" : ""}\nContent-Type: ${ct}\n${res.notes.map((n) => "Note: " + n).join("\n")}\n\n${failedOnErrors ? "FAIL: GraphQL response contains errors.\n" : ""}${summary}\n\n${pretty}\n`,
     "graphql-response.txt",
     "text/plain",
-    { status: res.status, timeMs: res.timeMs },
+    { status: res.status, timeMs: res.timeMs, ...(failedOnErrors ? { failed: true } : {}) },
   );
 }
 
 const NET_OPTS = [
-  boolOpt("dryRun", false),
+  boolOpt("dryRun", true),
   boolOpt("redact", true),
   numOpt("timeoutMs", 15000, 1000, LIMITS.timeoutMs),
   numOpt("maxBodyKb", 512, 1, 4096),
@@ -212,7 +215,7 @@ const playground = defineTool({
     { input: SAMPLE_QUERY, options: { dryRun: true, variables: '{"id": "1"}', schema: SAMPLE_SDL } },
     {
       input: "{ __typename }",
-      options: { dryRun: true, mode: "introspect", url: "http://localhost:4000/graphql", headers: "Authorization: Bearer abc123" },
+      options: { dryRun: true, mode: "introspect", url: "https://example.org/graphql", headers: "Authorization: Bearer abc123" },
     },
   ],
   sensitive: true,
@@ -272,7 +275,7 @@ const requestTester = defineTool({
         variables: '{"id":"7"}',
         operationName: "Del",
         headers: "Authorization: Bearer secret-token\nX-Trace: 1",
-        url: "https://staging.example.com/graphql",
+        url: "https://example.org/graphql",
       },
     },
   ],
@@ -305,7 +308,7 @@ const subscriptionTester = defineTool({
       "The subscription operation.",
       "operation subscription។",
     ]),
-    textOpt("url", "wss://api.example.com/graphql", ["WebSocket endpoint (ws:// or wss://).", "WebSocket endpoint (ws:// ឬ wss://)។"]),
+    textOpt("url", "wss://example.com/graphql", ["WebSocket endpoint (ws:// or wss://).", "WebSocket endpoint (ws:// ឬ wss://)។"]),
     VARS_OPT,
     OPNAME_OPT,
     areaOpt("connectionParams", "", [
@@ -318,7 +321,7 @@ const subscriptionTester = defineTool({
     ]),
     numOpt("maxMessages", 5, 1, 100, ["Stop after this many events.", "បញ្ឈប់បន្ទាប់ពីព្រឹត្តិការណ៍ចំនួននេះ។"]),
     numOpt("durationMs", 10000, 1000, 30000, ["Stop after this many milliseconds.", "បញ្ឈប់បន្ទាប់ពីមិល្លីវិនាទីចំនួននេះ។"]),
-    boolOpt("dryRun", false),
+    boolOpt("dryRun", true),
     boolOpt("redact", true),
   ],
   samples: [
@@ -331,7 +334,7 @@ const subscriptionTester = defineTool({
       options: {
         dryRun: true,
         protocol: "graphql-ws",
-        url: "ws://localhost:4000/graphql",
+        url: "wss://example.org/graphql",
         connectionParams: '{"authToken":"abc"}',
         maxMessages: 3,
       },
@@ -387,7 +390,7 @@ const subscriptionTester = defineTool({
     ];
     const websocat = `websocat -n1 --protocol ${proto} ${JSON.stringify(u.toString())}`;
     const head = `# Message sequence (${proto})\n${seq.join("\n")}\n\n# Equivalent command\n${websocat}\n# then send the messages above, one per line\n\nTarget: ${u.host}\nNote: browsers cannot set headers on WebSocket requests; send credentials in connection_init (connectionParams) or a short-lived ticket in the URL.\n`;
-    if (o.bool("dryRun", false))
+    if (o.bool("dryRun", true))
       return out(`${head}\nDry run: nothing was opened.\n`, "graphql-subscription.txt", "text/plain", { dryRun: true });
     const WS = (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
     if (!WS) return fail("UNSUPPORTED", ["WebSocket is not supported in this browser.", "កម្មវិធីរុករកនេះមិនគាំទ្រ WebSocket ទេ។"]);

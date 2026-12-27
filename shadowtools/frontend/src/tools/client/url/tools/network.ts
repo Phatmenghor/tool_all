@@ -78,18 +78,16 @@ const httpTools: Record<string, UrlTool> = {
     methodChoice: true,
     related: ["url-reachability-checker", "http-status-code-checker", "bulk-url-availability-checker"],
     refs: ["rfc9110", "mdn-http-status"],
-    analyze: (r) => ({
-      available: r.status !== null && r.status >= 200 && r.status < 400 && r.outcome === "OK",
-      verdict:
-        r.status === null
-          ? `no response (${r.outcome})`
-          : r.status < 400 && r.outcome === "OK"
-            ? "available"
-            : `not available: ${meaning(r.status)}`,
-      finalUrl: r.finalUrl,
-      redirects: r.redirectCount,
-      totalMs: r.totalMs,
-    }),
+    analyze: (r) => {
+      const available = r.outcome === "OK" && r.status !== null && r.status >= 200 && r.status < 300;
+      return {
+        available,
+        verdict: r.status === null ? `no response (${r.outcome})` : available ? "available" : `not available: ${meaning(r.status)}`,
+        finalUrl: r.finalUrl,
+        redirects: r.redirectCount,
+        totalMs: r.totalMs,
+      };
+    },
   }),
   "http-status-code-checker": netTool({
     kh: "កម្មវិធីពិនិត្យកូដស្ថានភាព HTTP",
@@ -324,7 +322,7 @@ const httpTools: Record<string, UrlTool> = {
       return {
         requestedHost: new URL(u).hostname,
         finalHost: fin,
-        pass: fin.startsWith("www.") && c.redirects > 0,
+        pass: fin === new URL(wwwSwap(new URL(u), true)).hostname && c.redirects > 0,
         firstStatus: r.hops[0]?.status ?? null,
         chain: c.hops,
         issues: c.issues,
@@ -352,7 +350,7 @@ const httpTools: Record<string, UrlTool> = {
       return {
         requestedHost: new URL(u).hostname,
         finalHost: fin,
-        pass: !fin.startsWith("www.") && c.redirects > 0,
+        pass: fin === new URL(wwwSwap(new URL(u), false)).hostname && c.redirects > 0,
         firstStatus: r.hops[0]?.status ?? null,
         chain: c.hops,
         issues: c.issues,
@@ -440,7 +438,7 @@ const httpTools: Record<string, UrlTool> = {
       contentLength: r.contentLength,
       sizeKnown: r.contentLength !== null,
       contentEncoding: r.contentEncoding,
-      compressed: !!r.contentEncoding && r.contentEncoding !== "identity",
+      compressed: !!r.contentEncoding && r.contentEncoding.trim().toLowerCase() !== "identity",
       bytesRead: r.bodyBytes,
       bodyTruncated: r.bodyTruncated,
       transferEncoding: hdr(r, "transfer-encoding"),
@@ -521,7 +519,7 @@ const httpTools: Record<string, UrlTool> = {
       const issues: string[] = [];
       if (acao === "*" && acac?.toLowerCase() === "true")
         issues.push("Allow-Origin * with Allow-Credentials true is invalid: browsers reject it");
-      if (acao && acao !== "*" && acao !== "null" && !/vary/i.test(hdr(r, "vary") ?? ""))
+      if (acao && acao !== "*" && acao !== "null" && !(hdr(r, "vary") ?? "").split(",").some((name) => ["origin", "*"].includes(name.trim().toLowerCase())))
         issues.push("a specific origin is allowed but Vary: Origin is missing: caches may serve it to other origins");
       if (acao === "null") issues.push("Allow-Origin null is dangerous: sandboxed pages and local files send Origin null");
       return {
@@ -628,7 +626,7 @@ const httpTools: Record<string, UrlTool> = {
       "មិនប្រាប់ថាគោលដៅសុវត្ថិភាពទេ។ ដើរតាមតែ redirect ៥ ហើយគ្មានអ្វីដំណើរការទេ៖ ទំព័រដែល redirect ដោយ JavaScript បញ្ឈប់ខ្សែសង្វាក់។",
     ],
     method: "HEAD",
-    samples: [{ input: "https://t.co/example" }, { input: "https://bit.ly/3example" }],
+    samples: [{ input: "https://example.org/" }, { input: "https://example.net/" }],
     related: ["short-url-destination-inspector", "short-url-redirect-analyzer", "url-final-destination-checker"],
     refs: ["rfc9110", "owasp-redirects"],
     analyze: (r, u) => {
@@ -658,7 +656,7 @@ const httpTools: Record<string, UrlTool> = {
       "សញ្ញាជាសញ្ញាណែនាំ heuristic (host IP punycode ព័ត៌មានចូលប្រើ query វែងខ្លាំង)។ វាមិនមែនជាសេចក្តីសម្រេចថាតំណសុវត្ថិភាព ឬគ្រោះថ្នាក់ទេ។",
     ],
     method: "HEAD",
-    samples: [{ input: "https://t.co/example" }, { input: "https://example.com/go?utm_source=a" }],
+    samples: [{ input: "https://example.org/" }, { input: "https://example.com/go?utm_source=a" }],
     related: ["short-url-expander", "short-url-redirect-analyzer", "utm-parameter-reference"],
     refs: ["rfc3986", "ga-utm", "owasp-redirects"],
     analyze: (r, u) => {
@@ -703,7 +701,7 @@ const httpTools: Record<string, UrlTool> = {
       "Click counting shortener use 302 or 307 so every click reaches them; 301 and 308 can be cached and skip the count.",
       "shortener ដែលរាប់ការចុចប្រើ 302 ឬ 307 ដើម្បីឲ្យគ្រប់ការចុចទៅដល់ពួកវា៖ 301 និង 308 អាចត្រូវបាន cache ហើយរំលងការរាប់។",
     ],
-    samples: [{ input: "https://t.co/example" }, { input: "http://example.com" }],
+    samples: [{ input: "https://example.org/" }, { input: "http://example.com" }],
     related: ["short-url-expander", "url-redirect-chain-analyzer", "url-shortening-reference"],
     refs: ["rfc9110", "mdn-redirections"],
     analyze: (r, u) => {

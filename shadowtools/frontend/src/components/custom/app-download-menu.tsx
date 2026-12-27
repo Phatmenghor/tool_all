@@ -4,6 +4,7 @@
 import { Check, ChevronDown, Download, FileCode, FileSpreadsheet, FileText, Globe, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppButton, type AppButtonProps } from "@/components/custom/app-button";
+import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
   DropdownMenu,
@@ -81,6 +82,8 @@ export function AppDownloadMenu({
       await exportResultFile({ text, data, filename, title, format });
       setSavedFormat(format);
       window.setTimeout(() => setSavedFormat(null), 1500);
+    } catch (failed) {
+      showToast.error(failed instanceof Error ? failed.message : String(failed));
     } finally {
       setBusyFormat(null);
     }

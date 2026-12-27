@@ -81,4 +81,24 @@ class BackendRegressionApiTest extends AbstractApiTest {
         assertThat(send("/api/v1/auth/login", Map.of("email", ADMIN_EMAIL, "password", "ក".repeat(30)))
                 .getResponse().getStatus()).isEqualTo(401);
     }
+
+    @Test
+    void anAddressIsOneAccountInAnyLetterCase() throws Exception {
+        String id = uid();
+        var body = Map.of("email", "Case.User-" + id + "@Test.Local", "fullName", "Case User",
+                "password", "UserPass123!");
+        var created = send("/api/v1/auth/register", body);
+        assertThat(created.getResponse().getStatus()).isBetween(200, 201);
+        String stored = "case.user-" + id + "@test.local";
+        assertThat(jdbc.queryForObject("select email from users where lower(email) = ?", String.class, stored))
+                .isEqualTo(stored);
+
+        var again = send("/api/v1/auth/register", Map.of("email", stored.toUpperCase(java.util.Locale.ROOT),
+                "fullName", "Other", "password", "UserPass123!"));
+        assertThat(again.getResponse().getStatus()).isEqualTo(409);
+        assertThat(login("CASE.user-" + id + "@test.LOCAL", "UserPass123!")).isNotBlank();
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> jdbc.update(
+                        "update users set email = ? where email = ?", "Case.User-" + id + "@test.local", stored))
+                .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+    }
 }

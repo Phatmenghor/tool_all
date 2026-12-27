@@ -42,14 +42,17 @@ const yamlScalar = (v: unknown): string => {
   if (v === null || v === undefined) return "null";
   if (typeof v === "number" || typeof v === "boolean") return String(v);
   const s = String(v);
-  return s === "" || /^[\s\-?:,[\]{}#&*!|>'"%@`]|[:#]\s|\s$|^(true|false|null|yes|no|~|[-+]?[\d.]+)$/i.test(s) ? JSON.stringify(s) : s;
+  const ambiguous =
+    /^[\s\-?:,[\]{}#&*!|>'"%@`]|:(\s|$)|\s#|[\n\r\t]|\s$/.test(s) ||
+    /^(true|false|null|yes|no|on|off|~|[-+]?(\d[\d_]*(\.\d*)?|\.\d+)(e[-+]?\d+)?|0x[\da-f]+|0o[0-7]+|[-+]?\.(inf|nan))$/i.test(s);
+  return s === "" || ambiguous ? JSON.stringify(s) : s;
 };
 
 function yamlValue(v: unknown, indent: string): string {
   if (Array.isArray(v)) return v.length ? "\n" + v.map((x) => `${indent}- ${yamlInline(x, indent + "  ")}`).join("\n") : " []";
   if (v && typeof v === "object") {
     const e = Object.entries(v as Row);
-    return e.length ? "\n" + e.map(([k, x]) => `${indent}${k}:${yamlValue(x, indent + "  ")}`).join("\n") : " {}";
+    return e.length ? "\n" + e.map(([k, x]) => `${indent}${yamlScalar(k)}:${yamlValue(x, indent + "  ")}`).join("\n") : " {}";
   }
   return ` ${yamlScalar(v)}`;
 }
@@ -57,7 +60,7 @@ function yamlInline(v: unknown, indent: string): string {
   if (v && typeof v === "object" && !Array.isArray(v)) {
     const e = Object.entries(v as Row);
     if (!e.length) return "{}";
-    return e.map(([k, x], i) => (i === 0 ? "" : indent) + `${k}:${yamlValue(x, indent + "  ")}`).join("\n");
+    return e.map(([k, x], i) => (i === 0 ? "" : indent) + `${yamlScalar(k)}:${yamlValue(x, indent + "  ")}`).join("\n");
   }
   return Array.isArray(v) ? (v.length ? yamlValue(v, indent).trimStart() : "[]") : yamlScalar(v);
 }

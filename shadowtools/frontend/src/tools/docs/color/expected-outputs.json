@@ -756,7 +756,7 @@
     "{\"colorCount\":4,\"pairCount\":12,\"passingAA\":6,\"passingAAA\":6,\"passingLargeAA\":6,\"apcaVersion\":\"APCA-W3 0.0.98G-4g (sRGB, 'SAPC' constants)\",\"pairs\":[{\"fg\":\"#0f172a\",\"bg\":\"#38bdf8\",\"ratio\":8.33,\"aa\":true,\"aaa\":true,\"largeAA\":true,\"apcaLc\":60.9},{\"fg\":\"#0f172a\",\"bg\":\"#22c55e\",\"ratio\":7.83,\"aa\":true,\"aaa\":true,\"largeAA\":tr…"
   ],
   "image-color-palette-extractor": [
-    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#f27128\",\"palette\":[{\"hex\":\"#f27128\",\"rgb\":\"rgb(242, 113, 40)\",\"percent\":50},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25}],\"swatches\":[{\"hex\":\"#f27128ff\",\"label\":\"50%\"},{\"hex\":\"#1e90ffff\",\"…",
+    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#ef4444\",\"palette\":[{\"hex\":\"#ef4444\",\"rgb\":\"rgb(239, 68, 68)\",\"percent\":25},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25},{\"hex\":\"#f59e0b\",\"rgb\":\"rgb(245, 158, 11)\",\"percent\":25}],\"swatches\"…",
     "{\"source\":\"sample:sunset\",\"imageSize\":\"64x64\",\"dominantColor\":\"#5ca296\",\"palette\":[{\"hex\":\"#5ca296\",\"rgb\":\"rgb(92, 162, 150)\",\"percent\":15.63},{\"hex\":\"#b3cf96\",\"rgb\":\"rgb(179, 207, 150)\",\"percent\":14.06},{\"hex\":\"#74b096\",\"rgb\":\"rgb(116, 176, 150)\",\"percent\":14.06},{\"hex\":\"#9ec896\",\"rgb\":\"rgb(158, 200, 150)\",\"percent\":1…"
   ],
   "image-color-picker": [
@@ -768,7 +768,7 @@
     "{\"source\":\"sample:sunset\",\"imageSize\":\"64x64\",\"coordinates\":{\"x\":48,\"y\":48},\"sampleAreaPx\":25,\"input\":\"color(srgb 0.4627450980392157 0.6941176470588235 0.7098039215686275)\",\"hex\":\"#76b1b5\",\"swatches\":[{\"hex\":\"#76b1b5ff\",\"label\":\"color\"}],\"formats\":{\"hex\":\"#76b1b5\",\"rgb\":\"rgb(118, 177, 181)\",\"hsl\":\"hsl(183.81, 29.86%, 5…"
   ],
   "image-dominant-color-extractor": [
-    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#f27128\",\"palette\":[{\"hex\":\"#f27128\",\"rgb\":\"rgb(242, 113, 40)\",\"percent\":50},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25}],\"swatches\":[{\"hex\":\"#f27128ff\",\"label\":\"50%\"},{\"hex\":\"#1e90ffff\",\"…",
+    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#ef4444\",\"palette\":[{\"hex\":\"#ef4444\",\"rgb\":\"rgb(239, 68, 68)\",\"percent\":25},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25},{\"hex\":\"#f59e0b\",\"rgb\":\"rgb(245, 158, 11)\",\"percent\":25}],\"swatches\"…",
     "{\"source\":\"sample:sunset\",\"imageSize\":\"64x64\",\"dominantColor\":\"#5ca296\",\"palette\":[{\"hex\":\"#5ca296\",\"rgb\":\"rgb(92, 162, 150)\",\"percent\":15.63},{\"hex\":\"#b3cf96\",\"rgb\":\"rgb(179, 207, 150)\",\"percent\":14.06},{\"hex\":\"#74b096\",\"rgb\":\"rgb(116, 176, 150)\",\"percent\":14.06},{\"hex\":\"#9ec896\",\"rgb\":\"rgb(158, 200, 150)\",\"percent\":1…"
   ],
   "image-average-color-calculator": [
@@ -776,7 +776,7 @@
     "{\"source\":\"sample:checker\",\"imageSize\":\"64x64\",\"sampledPixels\":4096,\"input\":\"color(srgb 0.5294117647058824 0.7529411764705882 0.9725490196078431)\",\"hex\":\"#87c0f8\",\"swatches\":[{\"hex\":\"#87c0f8ff\",\"label\":\"color\"}],\"formats\":{\"hex\":\"#87c0f8\",\"rgb\":\"rgb(135, 192, 248)\",\"hsl\":\"hsl(209.73, 88.98%, 75.1%)\",\"hsv\":\"hsv(209.73, …"
   ],
   "image-color-palette-generator": [
-    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#f27128\",\"palette\":[{\"hex\":\"#f27128\",\"rgb\":\"rgb(242, 113, 40)\",\"percent\":50},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25}],\"swatches\":[{\"hex\":\"#f27128ff\",\"label\":\"50%\"},{\"hex\":\"#1e90ffff\",\"…",
+    "{\"source\":\"sample:blocks\",\"imageSize\":\"64x64\",\"dominantColor\":\"#ef4444\",\"palette\":[{\"hex\":\"#ef4444\",\"rgb\":\"rgb(239, 68, 68)\",\"percent\":25},{\"hex\":\"#1e90ff\",\"rgb\":\"rgb(30, 144, 255)\",\"percent\":25},{\"hex\":\"#22c55e\",\"rgb\":\"rgb(34, 197, 94)\",\"percent\":25},{\"hex\":\"#f59e0b\",\"rgb\":\"rgb(245, 158, 11)\",\"percent\":25}],\"swatches\"…",
     "{\"source\":\"sample:sunset\",\"imageSize\":\"64x64\",\"dominantColor\":\"#5ca296\",\"palette\":[{\"hex\":\"#5ca296\",\"rgb\":\"rgb(92, 162, 150)\",\"percent\":15.63},{\"hex\":\"#b3cf96\",\"rgb\":\"rgb(179, 207, 150)\",\"percent\":14.06},{\"hex\":\"#74b096\",\"rgb\":\"rgb(116, 176, 150)\",\"percent\":14.06},{\"hex\":\"#9ec896\",\"rgb\":\"rgb(158, 200, 150)\",\"percent\":1…"
   ],
   "image-color-frequency-analyzer": [
@@ -868,7 +868,7 @@
     "[File: alpha-mask.png (image/png)]"
   ],
   "image-color-comparison": [
-    "{\"imageA\":{\"source\":\"sample:blocks\",\"size\":\"64x64\",\"dominant\":\"#f27128\"},\"imageB\":{\"source\":\"sample:sunset\",\"size\":\"64x64\",\"dominant\":\"#c5c373\"},\"dominantDeltaE2000\":36.06,\"swatches\":[{\"hex\":\"#f27128ff\",\"label\":\"A1\"},{\"hex\":\"#1e90ffff\",\"label\":\"A2\"},{\"hex\":\"#22c55eff\",\"label\":\"A3\"},{\"hex\":\"#c5c373ff\",\"label\":\"B1\"},{\"he…",
+    "{\"imageA\":{\"source\":\"sample:blocks\",\"size\":\"64x64\",\"dominant\":\"#ef4444\"},\"imageB\":{\"source\":\"sample:sunset\",\"size\":\"64x64\",\"dominant\":\"#c5c373\"},\"dominantDeltaE2000\":48.95,\"swatches\":[{\"hex\":\"#ef4444ff\",\"label\":\"A1\"},{\"hex\":\"#1e90ffff\",\"label\":\"A2\"},{\"hex\":\"#22c55eff\",\"label\":\"A3\"},{\"hex\":\"#c5c373ff\",\"label\":\"B1\"},{\"he…",
     "{\"imageA\":{\"source\":\"sample:portrait-tones\",\"size\":\"64x64\",\"dominant\":\"#1e3a8a\"},\"imageB\":{\"source\":\"sample:checker\",\"size\":\"64x64\",\"dominant\":\"#1e90ff\"},\"dominantDeltaE2000\":32.58,\"swatches\":[{\"hex\":\"#1e3a8aff\",\"label\":\"A1\"},{\"hex\":\"#0f766eff\",\"label\":\"A2\"},{\"hex\":\"#e0ac87ff\",\"label\":\"A3\"},{\"hex\":\"#1e90ffff\",\"label\":\"…"
   ],
   "css-color-generator": [
@@ -1228,12 +1228,12 @@
     "{\"total\":3,\"unique\":2,\"frequencies\":[{\"hex\":\"#ff0000\",\"count\":2,\"percent\":66.67},{\"hex\":\"#0000ff\",\"count\":1,\"percent\":33.33}],\"swatches\":[{\"hex\":\"#ff0000ff\",\"label\":\"2x\"},{\"hex\":\"#0000ffff\",\"label\":\"1x\"}]}"
   ],
   "color-channel-inspector": [
-    "{\"hex\":\"#1e90ff\",\"rgbBytes\":{\"r\":30,\"g\":144,\"b\":255,\"a\":1},\"hsl\":{\"h\":209.6,\"s\":100,\"l\":55.88},\"oklch\":{\"l\":0.652,\"c\":0.1901,\"h\":253.21},\"swatches\":[{\"hex\":\"#1e90ffff\",\"label\":\"full\"},{\"hex\":\"#1e0000ff\",\"label\":\"R 30\"},{\"hex\":\"#009000ff\",\"label\":\"G 144\"},{\"hex\":\"#0000ffff\",\"label\":\"B 255\"}]}",
-    "{\"hex\":\"#e11d48\",\"rgbBytes\":{\"r\":225,\"g\":29,\"b\":72,\"a\":1},\"hsl\":{\"h\":346.84,\"s\":77.17,\"l\":49.8},\"oklch\":{\"l\":0.5858,\"c\":0.222,\"h\":17.58},\"swatches\":[{\"hex\":\"#e11d48ff\",\"label\":\"full\"},{\"hex\":\"#e10000ff\",\"label\":\"R 225\"},{\"hex\":\"#001d00ff\",\"label\":\"G 29\"},{\"hex\":\"#000048ff\",\"label\":\"B 72\"}]}"
+    "{\"hex\":\"#1e90ff\",\"rgbBytes\":{\"r\":30,\"g\":144,\"b\":255,\"a\":255},\"hsl\":{\"h\":209.6,\"s\":100,\"l\":55.88},\"oklch\":{\"l\":0.652,\"c\":0.1901,\"h\":253.21},\"swatches\":[{\"hex\":\"#1e90ffff\",\"label\":\"full\"},{\"hex\":\"#1e0000ff\",\"label\":\"R 30\"},{\"hex\":\"#009000ff\",\"label\":\"G 144\"},{\"hex\":\"#0000ffff\",\"label\":\"B 255\"}]}",
+    "{\"hex\":\"#e11d48\",\"rgbBytes\":{\"r\":225,\"g\":29,\"b\":72,\"a\":255},\"hsl\":{\"h\":346.84,\"s\":77.17,\"l\":49.8},\"oklch\":{\"l\":0.5858,\"c\":0.222,\"h\":17.58},\"swatches\":[{\"hex\":\"#e11d48ff\",\"label\":\"full\"},{\"hex\":\"#e10000ff\",\"label\":\"R 225\"},{\"hex\":\"#001d00ff\",\"label\":\"G 29\"},{\"hex\":\"#000048ff\",\"label\":\"B 72\"}]}"
   ],
   "rgb-channel-splitter": [
-    "{\"hex\":\"#1e90ff\",\"rgbBytes\":{\"r\":30,\"g\":144,\"b\":255,\"a\":1},\"hsl\":{\"h\":209.6,\"s\":100,\"l\":55.88},\"oklch\":{\"l\":0.652,\"c\":0.1901,\"h\":253.21},\"swatches\":[{\"hex\":\"#1e90ffff\",\"label\":\"full\"},{\"hex\":\"#1e0000ff\",\"label\":\"R 30\"},{\"hex\":\"#009000ff\",\"label\":\"G 144\"},{\"hex\":\"#0000ffff\",\"label\":\"B 255\"}]}",
-    "{\"hex\":\"#e11d48\",\"rgbBytes\":{\"r\":225,\"g\":29,\"b\":72,\"a\":1},\"hsl\":{\"h\":346.84,\"s\":77.17,\"l\":49.8},\"oklch\":{\"l\":0.5858,\"c\":0.222,\"h\":17.58},\"swatches\":[{\"hex\":\"#e11d48ff\",\"label\":\"full\"},{\"hex\":\"#e10000ff\",\"label\":\"R 225\"},{\"hex\":\"#001d00ff\",\"label\":\"G 29\"},{\"hex\":\"#000048ff\",\"label\":\"B 72\"}]}"
+    "{\"hex\":\"#1e90ff\",\"rgbBytes\":{\"r\":30,\"g\":144,\"b\":255,\"a\":255},\"hsl\":{\"h\":209.6,\"s\":100,\"l\":55.88},\"oklch\":{\"l\":0.652,\"c\":0.1901,\"h\":253.21},\"swatches\":[{\"hex\":\"#1e90ffff\",\"label\":\"full\"},{\"hex\":\"#1e0000ff\",\"label\":\"R 30\"},{\"hex\":\"#009000ff\",\"label\":\"G 144\"},{\"hex\":\"#0000ffff\",\"label\":\"B 255\"}]}",
+    "{\"hex\":\"#e11d48\",\"rgbBytes\":{\"r\":225,\"g\":29,\"b\":72,\"a\":255},\"hsl\":{\"h\":346.84,\"s\":77.17,\"l\":49.8},\"oklch\":{\"l\":0.5858,\"c\":0.222,\"h\":17.58},\"swatches\":[{\"hex\":\"#e11d48ff\",\"label\":\"full\"},{\"hex\":\"#e10000ff\",\"label\":\"R 225\"},{\"hex\":\"#001d00ff\",\"label\":\"G 29\"},{\"hex\":\"#000048ff\",\"label\":\"B 72\"}]}"
   ],
   "color-space-visualizer": [
     "{\"view\":\"space\",\"base\":\"#1e90ff\",\"inSrgb\":true,\"inDisplayP3\":true,\"steps\":[\"#000532\",\"#00154c\",\"#002669\",\"#003788\",\"#0049a8\",\"#005dc7\",\"#0072df\",\"#0e88f6\",\"#359eff\",\"#6ab6ff\",\"#95ccff\",\"#bde2ff\"],\"swatches\":[{\"hex\":\"#000532ff\"},{\"hex\":\"#00154cff\"},{\"hex\":\"#002669ff\"},{\"hex\":\"#003788ff\"},{\"hex\":\"#0049a8ff\"},{\"hex\":\"#005…",

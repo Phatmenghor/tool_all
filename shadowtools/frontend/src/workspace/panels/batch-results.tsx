@@ -1,6 +1,7 @@
 "use client";
 
 /* Result list for file tools: one row per processed file with preview, copy and download, plus Download all. */
+import { copyText } from "@/components/shared/common/copy-text";
 import { Archive, Check, CheckCircle2, Copy, Download, Eye } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppButton } from "@/components/custom";
@@ -133,13 +134,9 @@ export function BatchResults({
                       title={t("workspace.copy")}
                       leftIcon={copiedIdx === idx ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                       onClick={async () => {
-                        try {
-                          await navigator.clipboard.writeText(item.text ?? "");
-                          setCopiedIdx(idx);
-                          window.setTimeout(() => setCopiedIdx((c) => (c === idx ? null : c)), 1500);
-                        } catch {
-                          /* clipboard blocked */
-                        }
+                        if (!(await copyText(item.text ?? ""))) return;
+                        setCopiedIdx(idx);
+                        window.setTimeout(() => setCopiedIdx((c) => (c === idx ? null : c)), 1500);
                       }}
                     >
                       <span className="sr-only sm:not-sr-only">{copiedIdx === idx ? t("workspace.copied") : t("workspace.copy")}</span>

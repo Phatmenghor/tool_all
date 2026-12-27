@@ -626,11 +626,11 @@ function compare(a: J, b: J, arrays: "index" | "unordered" | string, path = "$",
   if (isObj(a) && isObj(b)) {
     for (const k of Object.keys(a)) {
       const p = /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${esc(k)}]`;
-      if (!(k in b)) res.push({ kind: "removed", path: p, a: a[k] });
+      if (!Object.hasOwn(b, k)) res.push({ kind: "removed", path: p, a: a[k] });
       else compare(a[k], b[k], arrays, p, res, depth + 1);
     }
     for (const k of Object.keys(b))
-      if (!(k in a)) res.push({ kind: "added", path: /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${esc(k)}]`, b: b[k] });
+      if (!Object.hasOwn(a, k)) res.push({ kind: "added", path: /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${esc(k)}]`, b: b[k] });
     return res;
   }
   if (!deepEqual(a, b)) res.push({ kind: "changed", path, a, b });

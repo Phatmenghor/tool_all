@@ -147,6 +147,8 @@ function validateAsyncApi(value: unknown): Finding[] {
   const version = String(value.asyncapi);
   if (!/^[23]\.\d+\.\d+$/.test(version)) found.push(finding("/asyncapi", platformMessage("expectedAnAsyncAPI2XOr")));
   if (version.startsWith("2.") && !mapping(value.channels)) found.push(finding("/channels", platformMessage("asyncapi2RequiresChannels")));
+  else if (value.channels !== undefined && !mapping(value.channels))
+    found.push(finding("/channels", platformMessage("channelMustBeAMapping")));
   for (const [key, channel] of Object.entries(map(value.channels))) {
     if (!mapping(channel)) found.push(finding("/channels/" + key, platformMessage("channelMustBeAMapping")));
     if (mapping(channel) && version.startsWith("2."))

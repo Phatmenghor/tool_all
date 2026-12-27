@@ -64,7 +64,7 @@ function ctx(run: Run, i: number): LogCtx {
   const errPct = run.o.num("errorPercent", 10, 0, 100) / 100;
   const isErr = x.bool(errPct);
   const status = isErr ? x.pick([400, 401, 403, 404, 500, 502, 503]) : x.pick([200, 200, 200, 201, 204, 301, 304]);
-  const level = isErr ? x.pick(["ERROR", "WARN"]) : x.pick(LEVELS.filter((l) => l !== "ERROR"));
+  const level = isErr ? "ERROR" : x.pick(LEVELS.filter((l) => l !== "ERROR"));
   return {
     run,
     x,
@@ -243,7 +243,7 @@ export const logTools: Record<string, Body> = {
     related: ["java-exception-log-generator", "application-log-generator", "structured-log-generator"],
     name: "spring-boot",
     fmt: (c) =>
-      `${iso(c.t).replace("Z", "").replace("T", " ")}.${pad(c.x.int(0, 999), 3)}  ${c.level.padEnd(5)} ${c.x.int(1000, 9999)} --- [${c.x.pick(["main", "http-nio-8080-exec-1", "scheduling-1", "task-2"])}] ${c.x.pick(["c.example.demo.OrderService", "o.s.web.servlet.DispatcherServlet", "com.zaxxer.hikari.HikariPool"])} : ${c.msg}`,
+      `${iso(c.t).replace("Z", "").replace("T", " ")}  ${c.level.padEnd(5)} ${c.x.int(1000, 9999)} --- [${c.x.pick(["main", "http-nio-8080-exec-1", "scheduling-1", "task-2"])}] ${c.x.pick(["c.example.demo.OrderService", "o.s.web.servlet.DispatcherServlet", "com.zaxxer.hikari.HikariPool"])} : ${c.msg}`,
   }),
   "java-exception-log-generator": logTool({
     what: ["Java exception stack traces", "ដានស្តាក់ការលើកលែង Java"],

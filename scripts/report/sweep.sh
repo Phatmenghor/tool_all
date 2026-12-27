@@ -5,7 +5,7 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)" || exit 1
 LOCK=/private/tmp/claude-501/heavy.lock
 export TOOLS_PLAYWRIGHT_CORE="${TOOLS_PLAYWRIGHT_CORE:-/Users/shadow/Freelance/movie/tests/node_modules/playwright-core}"
 total=$(grep -c '"public" : true' docs/report/inventory.jsonl)
-[ $# -gt 0 ] || set -- desktop-en-light desktop-kh-dark phone-en-dark phone-kh-light
+[ $# -gt 0 ] || set -- phone-kh-light desktop-en-light desktop-kh-dark phone-en-dark tablet-en-light tablet-kh-dark
 for v in "$@"; do
   out=docs/report/results/ui-$v.jsonl
   while :; do
@@ -14,7 +14,7 @@ for v in "$@"; do
     while ! mkdir "$LOCK" 2>/dev/null; do sleep 15; done
     # A hung server would record every tool as failed; stop instead.
     curl -sf -m 30 -o /dev/null http://localhost:3000/ || { rmdir "$LOCK"; echo "site not responding, stopping"; exit 1; }
-    node shadowtools/frontend/scripts/verify-all-ui.mjs --variant "$v" --limit 200
+    node shadowtools/frontend/scripts/verify-all-ui.mjs --variant "$v" --limit 200 --shots --layout
     rmdir "$LOCK"
     after=$(grep -o '^{"slug":"[^"]*"' "$out" 2>/dev/null | sort -u | wc -l)
     echo "$v: $after/$total"

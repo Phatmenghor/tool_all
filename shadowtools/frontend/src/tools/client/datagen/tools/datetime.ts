@@ -98,12 +98,12 @@ export const datetimeTools: Record<string, Body> = {
     what: ["random dates with times", "កាលបរិច្ឆេទ និងម៉ោងចៃដន្យ"],
     gen: (run) => {
       const [lo, hi] = span(run);
-      const ms = run.rng.int(Math.floor(lo / 1000), Math.floor(hi / 1000)) * 1000;
+      const ms = run.rng.int(lo, hi);
       const off = run.o.str("offset", "Z") ?? "Z";
       if (off === "Z") return isoDateTime(ms);
       const sign = off[0] === "-" ? -1 : 1;
       const [oh, om] = off.slice(1).split(":").map(Number);
-      return new Date(ms + sign * (oh * 60 + om) * 60000).toISOString().replace(/\.000Z$/, off);
+      return new Date(ms + sign * (oh * 60 + om) * 60000).toISOString().replace(/(?:\.000)?Z$/, off);
     },
     related: ["random-date-generator", "random-timestamp-generator", "iso-8601-date-generator"],
     refs: ["iso8601"],
@@ -118,8 +118,11 @@ export const datetimeTools: Record<string, Body> = {
     what: ["random timestamps", "ត្រាពេលវេលាចៃដន្យ"],
     gen: (run) => {
       const [lo, hi] = span(run);
-      const s = run.rng.int(Math.floor(lo / 1000), Math.floor(hi / 1000));
-      return run.o.str("unit", "seconds") === "milliseconds" ? s * 1000 + run.rng.int(0, 999) : s;
+      if (run.o.str("unit", "seconds") === "milliseconds") return run.rng.int(lo, hi);
+      const first = Math.ceil(lo / 1000);
+      const last = Math.floor(hi / 1000);
+      if (first > last) fail("rangeOrder", { min: first, max: last });
+      return run.rng.int(first, last);
     },
     related: ["unix-timestamp-generator", "random-date-and-time-generator", "random-duration-generator"],
     samples: [
@@ -224,7 +227,7 @@ export const datetimeTools: Record<string, Body> = {
     what: ["time sequences", "លំដាប់ម៉ោង"],
     gen: (run, i) => {
       const m = /^(\d{1,2}):(\d{2})$/.exec(run.o.str("start", "08:00") ?? "");
-      if (!m) fail("invalidDate", { value: String(run.o.str("start", "")) });
+      if (!m || +m[1] > 23 || +m[2] > 59) fail("invalidDate", { value: String(run.o.str("start", "")) });
       const t = (+m[1] * 60 + +m[2] + i * run.o.int("stepMinutes", 30, 1, 1440)) % 1440;
       return run.o.str("clock", "24h") === "12h" ? t12(t) : hm(t);
     },

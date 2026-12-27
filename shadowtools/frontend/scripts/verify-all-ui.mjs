@@ -1,6 +1,8 @@
 /* Runs every inventoried tool in system Chrome (one-click Sample, then Run) and records one evidence line per check.
- * A PASS here means only: the page opened, the sample ran without a tool or console error and the layout did not
- * overflow sideways. It does not prove output accuracy, options or invalid-input handling. Resumable. */
+ * A PASS here means only: the page opened, the sample ran without a tool or console error and the layout checks below
+ * found nothing (sideways overflow, clipped text, unwrapped long lines, result off screen after Run, raw translation
+ * keys or "undefined", untranslated pane headers in Khmer). It does not prove output accuracy, options or invalid-input
+ * handling. Resumable; --layout re-checks rows recorded before the layout checks and never upgrades their status. */
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -15,6 +17,8 @@ const { values } = parseArgs({
     limit: { type: "string" },
     concurrency: { type: "string", default: "4" },
     retry: { type: "boolean" },
+    layout: { type: "boolean" },
+    shots: { type: "boolean" }, // keep a screenshot of the initial and result state of every tool, for visual review
   },
 });
 const variants = {
@@ -22,6 +26,8 @@ const variants = {
   "desktop-kh-dark": { locale: "kh", theme: "dark", viewport: { width: 1440, height: 900 } },
   "phone-en-dark": { locale: "en", theme: "dark", viewport: { width: 390, height: 844 } },
   "phone-kh-light": { locale: "kh", theme: "light", viewport: { width: 390, height: 844 } },
+  "tablet-en-light": { locale: "en", theme: "light", viewport: { width: 820, height: 1180 } },
+  "tablet-kh-dark": { locale: "kh", theme: "dark", viewport: { width: 820, height: 1180 } },
 };
 const settings = variants[values.variant];
 if (!settings) throw new Error(`Unknown variant ${values.variant}`);
@@ -32,15 +38,105 @@ const outDir = join(root, "docs/report/results");
 const shots = join(root, "backups/ui-evidence", values.variant);
 mkdirSync(outDir, { recursive: true });
 mkdirSync(shots, { recursive: true });
+const previews = join("backups/ui-evidence/previews", values.variant); // relative, as recorded in the result line
+mkdirSync(join(root, previews), { recursive: true });
 const outFile = join(outDir, `ui-${values.variant}.jsonl`);
-const done = new Map(lines(outFile).map((row) => [row.slug, row.status]));
+const done = new Map(lines(outFile).map((row) => [row.slug, row]));
 let slugs =
   values.tool ||
   lines(join(root, "docs/report/inventory.jsonl"))
     .filter((t) => t.public)
     .map((t) => t.slug);
-if (!values.tool) slugs = slugs.filter((slug) => !done.has(slug) || (values.retry && done.get(slug) === "FAIL"));
+if (!values.tool) {
+  slugs = slugs.filter((slug) => {
+    const row = done.get(slug);
+    return !row || (values.retry && row.status === "FAIL") || (values.layout && !row.layout) || (values.shots && !row.shots);
+  });
+}
 if (values.limit) slugs = slugs.slice(0, Number(values.limit));
+
+// A first segment of a message key followed by more segments, on screen, means a translation key leaked.
+const namespaces = Object.keys(JSON.parse(readFileSync(join(root, "shadowtools/frontend/src/i18n/messages/en.json"), "utf8")));
+
+/** Layout and text checks of the tool page as it is after Run. Returns a list of findings (empty = clean). */
+function audit({ locale, ran, namespaces }) {
+  const issues = [];
+  const shell = document.querySelector('[data-testid="tool-workspace-shell"]');
+  if (!shell) return issues;
+  const name = (el) =>
+    el.getAttribute("data-testid") || el.closest("[data-testid]")?.getAttribute("data-testid") || el.tagName.toLowerCase();
+  const sample = (text) => text.replace(/\s+/g, " ").trim().slice(0, 40);
+  const add = (issue) => issues.length < 8 && !issues.includes(issue) && issues.push(issue);
+  const visible = (el) => {
+    const box = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    return box.width > 1 && box.height > 1 && style.visibility !== "hidden" && style.opacity !== "0" && !el.closest(".sr-only");
+  };
+
+  const sideways = document.documentElement.scrollWidth - window.innerWidth;
+  if (sideways > 1) add(`page scrolls sideways by ${sideways}px`);
+
+  if (ran) {
+    const target = shell.querySelector('[data-testid="result-error"]') || shell.querySelector('[data-testid="result-pane"]');
+    if (target) {
+      const box = target.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.left + box.width / 2, box.top + Math.min(20, box.height / 2));
+      if (!hit || !target.contains(hit)) add("result is off screen after Run");
+    }
+  }
+
+  // Long lines must wrap; only documents too large to wrap may scroll sideways.
+  for (const el of shell.querySelectorAll('textarea, [data-testid$="code"] [tabindex="0"], [data-testid="code-view"] [tabindex="0"]')) {
+    const text = el.value ?? el.textContent ?? "";
+    if (visible(el) && el.scrollWidth - el.clientWidth > 1 && text.length <= 100_000 && text.split("\n").length <= 500) {
+      add(`long line not wrapped in ${name(el)}`);
+    }
+  }
+
+  const edge = shell.getBoundingClientRect().right;
+  const chrome = [];
+  for (const el of shell.querySelectorAll("*")) {
+    const own = [...el.childNodes]
+      .filter((n) => n.nodeType === 3)
+      .map((n) => n.textContent)
+      .join("")
+      .trim();
+    if (!own || !visible(el)) continue;
+    const style = getComputedStyle(el);
+    const clips = style.overflowX === "hidden" || style.overflowX === "clip";
+    const truncated = style.textOverflow === "ellipsis" || style.webkitLineClamp !== "none";
+    if (clips && !truncated && el.scrollWidth - el.clientWidth > 1) add(`clipped text in ${name(el)}: ${sample(own)}`);
+    let contained = false;
+    for (let up = el.parentElement; up && up !== shell; up = up.parentElement) {
+      if (getComputedStyle(up).overflowX !== "visible") {
+        contained = true;
+        break;
+      }
+    }
+    if (!contained && el.getBoundingClientRect().right - edge > 1) add(`text overflows the workspace in ${name(el)}: ${sample(own)}`);
+    // What the visitor typed or the tool produced may legitimately contain these words.
+    if (
+      !el.closest(
+        'textarea, pre, code, [data-testid="code-view"], [data-testid="code-editor"], [data-testid="tree-view"], [data-testid="table-view"], [data-testid="result-code"]',
+      )
+    ) {
+      chrome.push([el, own]);
+    }
+  }
+
+  const rawKey = new RegExp(`(^|\\s)(${namespaces.join("|")})(\\.[a-z][A-Za-z0-9_]*)+(?=$|\\s|:)`);
+  for (const [el, text] of chrome) {
+    if (rawKey.test(text)) add(`raw translation key: ${sample(text)}`);
+    if (/\bundefined\b|\[object Object\]/.test(text)) add(`"undefined" on screen in ${name(el)}: ${sample(text)}`);
+  }
+  if (locale === "kh") {
+    for (const el of shell.querySelectorAll('h3, [role="tab"]')) {
+      const text = el.textContent.trim();
+      if (visible(el) && /[a-z]{3,}/.test(text) && !/[\u1780-\u17ff]/.test(text)) add(`untranslated header: ${sample(text)}`);
+    }
+  }
+  return issues;
+}
 
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.TOOLS_PLAYWRIGHT_CORE || "playwright-core");
@@ -74,6 +170,18 @@ try {
     let step = "open";
     let status = "PASS";
     let note = "";
+    let layout = null; // stays null when the audit was never reached
+    let ran = false;
+    let signature = ""; // which shared layout and controls the page is made of; tools with the same one look alike
+    const taken = [];
+    const snap = async (state) => {
+      if (!values.shots) return;
+      const file = join(previews, `${slug}-${state}.jpg`);
+      await page
+        .screenshot({ path: join(root, file), type: "jpeg", quality: 60 })
+        .then(() => taken.push(file))
+        .catch(() => {});
+    };
     const body = async () => {
       const response = await page.goto(new URL(`/${slug}`, base).href, { waitUntil: "domcontentloaded", timeout: 30_000 });
       if (!response?.ok()) throw new Error(`HTTP ${response?.status()}`);
@@ -93,6 +201,7 @@ try {
       if (!hasShell) {
         throw new Error("workspace did not appear within 30s");
       } else {
+        await snap("initial");
         step = "sample";
         const sample = shell
           .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
@@ -108,11 +217,15 @@ try {
             return "NOT TESTED";
           }
           await run.click();
+          ran = true;
         }
         step = "result";
         const pane = shell.getByTestId("result-pane");
         const mobileOutput = shell.getByTestId("mobile-tab-output");
-        if (await mobileOutput.isVisible()) await mobileOutput.click();
+        // Do not click a tab that is already selected: the click would scroll the page and hide an off-screen result.
+        if ((await mobileOutput.isVisible()) && (await mobileOutput.getAttribute("aria-selected")) !== "true") {
+          await mobileOutput.click();
+        }
         // Text, file and custom screens mark success differently; any one of these counts.
         const result = shell.locator(
           '[data-testid="status-done"], [data-testid="status-valid"], [data-testid^="result-"]:not([data-testid="result-pane"]):not([data-testid="result-empty"]), [data-testid$="-result"], [data-testid="scan-results"], [data-testid="client-batch-results"], [data-testid="batch-pdf-results"]',
@@ -130,6 +243,9 @@ try {
           throw new Error("no result after Sample and Run");
         }
         await shell.getByTestId("status-running").waitFor({ state: "hidden" });
+        // Two frames so the workspace has scrolled to its result.
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        layout = await page.evaluate(audit, { locale: settings.locale, ran, namespaces });
         if ((await pane.getByTestId("result-error").count()) > 0) {
           const text = (await pane.getByTestId("result-error").first().innerText()).replace(/\s+/g, " ").slice(0, 200);
           if (!hasSample && /choose|drop|upload|paste|enter|add |ជ្រើស|បិទភ្ជាប់|បញ្ចូល/i.test(text)) {
@@ -143,9 +259,23 @@ try {
         }
         if (!hasSample) note = "no sample control; ran with defaults";
       }
+      await snap("result");
+      signature = await page
+        .evaluate(() => {
+          const shell = document.querySelector('[data-testid="tool-workspace-shell"]');
+          if (!shell) return "";
+          const count = (q) => Math.min(shell.querySelectorAll(q).length, 6);
+          const ids = [...shell.querySelectorAll("[data-testid]")]
+            .map((e) => e.dataset.testid)
+            .filter((id) => /pane|layout|editor|tree|table|preview|result-|batch|file|form|chart|diff/.test(id));
+          const controls = ["input:not([type=checkbox])", "select,[role=combobox]", "textarea", "[role=switch],input[type=checkbox]", "[role=tab]", "table", "canvas,img,svg.recharts-surface"];
+          return `${[...new Set(ids)].sort().join(",")}|${controls.map(count).join("")}`;
+        })
+        .catch(() => "");
       step = "layout";
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 1) throw new Error(`page scrolls sideways by ${overflow}px`);
+      if (layout?.length) throw new Error(layout.join("; "));
       step = "console";
       if (errors.length && status === "PASS") throw new Error(errors[0]);
       return status;
@@ -159,8 +289,13 @@ try {
     } finally {
       await page.close();
     }
+    const previous = done.get(slug);
+    if (values.layout && previous && !previous.layout && previous.status !== "PASS" && status === "PASS") {
+      status = previous.status;
+      note = previous.note;
+    }
     counts[status] = (counts[status] || 0) + 1;
-    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, at: new Date().toISOString() })}\n`);
+    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, layout, signature, ...(values.shots ? { shots: taken } : {}), at: new Date().toISOString() })}\n`);
     if (status !== "PASS") console.log(`${status} ${slug}: ${note}`);
   };
   const worker = async () => {

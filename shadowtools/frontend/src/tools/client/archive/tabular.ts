@@ -15,6 +15,7 @@ import {
   MAX_ROWS,
   needInputs,
   parseCsv,
+  protectCell,
   toCsvText,
   uniqueHeaders,
 } from "../shared/tabular";
@@ -275,7 +276,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
     for (const ws of chosen) {
       const rws = sheetRows(ws).map((r) => r.map(cellText));
       const text = quoteAll
-        ? rws.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n")
+        ? rws.map((r) => r.map((c) => `"${(protect ? protectCell(c) : c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n")
         : toCsvText(rws, delim, protect, crlf);
       outputs.push({ title: ws.name, text: bom ? `\ufeff${text}` : text, rows: rws.length });
     }

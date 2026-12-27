@@ -62,7 +62,9 @@ const CULORI_MODE: Record<Interpolation, string> = {
 
 /** Fills in missing stop positions the way CSS does: first 0%, last 100%, the rest evenly between known neighbours. */
 export function resolveStops(stops: Stop[]): { color: Col; pos: number }[] {
-  const s = stops.map((x) => ({ ...x, pos: x.pos === null ? null : x.pos }));
+  const s = stops.flatMap(({ color, pos, pos2 }) =>
+    pos2 === undefined || pos2 === null ? [{ color, pos }] : [{ color, pos }, { color, pos: pos2 }],
+  );
   if (s.length < 2) throw bad("INVALID_OPTION", "A gradient needs at least two colour stops.");
   if (s[0].pos === null) s[0].pos = 0;
   if (s[s.length - 1].pos === null) s[s.length - 1].pos = 100;
@@ -82,12 +84,7 @@ export function resolveStops(stops: Stop[]): { color: Col; pos: number }[] {
       for (let k = i; k < j; k++) s[k].pos = a + ((b - a) * (k - i + 1)) / (j - i + 1);
     }
   }
-  const out: { color: Col; pos: number }[] = [];
-  for (const x of s) {
-    out.push({ color: x.color, pos: x.pos as number });
-    if (x.pos2 !== undefined && x.pos2 !== null) out.push({ color: x.color, pos: Math.max(x.pos2, x.pos as number) });
-  }
-  return out;
+  return s.map(({ color, pos }) => ({ color, pos: pos as number }));
 }
 
 /** Parses "color [pos%] [pos%]" lines (or comma-separated) into stops. */

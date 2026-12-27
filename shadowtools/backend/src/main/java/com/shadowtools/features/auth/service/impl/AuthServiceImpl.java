@@ -54,7 +54,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse login(LoginRequest request) {
         loginLockout.assertOpen(request.getEmail());
-        User user = userRepository.findLockedByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
+        User user = userRepository.findLockedByEmailIgnoreCaseAndIsDeletedFalse(User.normalizeEmail(request.getEmail()))
                 .orElse(null);
         if (user != null && !user.isHasPassword()) {
             throw BusinessException.unauthorized(
@@ -74,7 +74,7 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse googleLogin(GoogleLoginRequest request) {
         GoogleIdentity g = googleTokenVerifier.verify(request.getIdToken());
-        String email = g.getEmail().toLowerCase(Locale.ROOT);
+        String email = User.normalizeEmail(g.getEmail());
 
         User user = userRepository.findLockedByGoogleSubAndIsDeletedFalse(g.getSub()).orElse(null);
         if (user == null) {
@@ -160,10 +160,11 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public UserResponse register(RegisterRequest request) {
-        if (userRepository.existsByEmailIgnoreCase(request.getEmail())) {
+        String requested = User.normalizeEmail(request.getEmail());
+        if (userRepository.existsByEmailIgnoreCase(requested)) {
             boolean googleOnly =
                     userRepository
-                            .findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
+                            .findByEmailIgnoreCaseAndIsDeletedFalse(requested)
                             .map(u -> !u.isHasPassword())
                             .orElse(false);
             throw BusinessException.conflict(

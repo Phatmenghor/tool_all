@@ -191,7 +191,7 @@ export const vendorTools: Record<string, IdTool> = {
         ]),
         "",
         "SELECT NEWID();",
-        `INSERT INTO ${t} (${c}) OUTPUT inserted.${c} DEFAULT VALUES;`,
+        `INSERT INTO ${t} OUTPUT inserted.${c} DEFAULT VALUES;`,
         `SELECT LOWER(CONVERT(CHAR(36), ${c})) AS ${c} FROM ${t};  -- SQL Server prints GUIDs in upper case`,
         "",
         comment(["Sample values made in your browser:", ...samples]),

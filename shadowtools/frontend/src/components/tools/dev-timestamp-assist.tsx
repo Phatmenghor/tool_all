@@ -1,6 +1,7 @@
 "use client";
 
 /** Dev timestamp assist component (tools area). */
+import { copyText } from "@/components/shared/common/copy-text";
 import { Check, Copy, Maximize2, RotateCcw, Terminal, X } from "lucide-react";
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -368,13 +369,9 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
   const handleCopy = async () => {
     const content = hasCustomView ? text : draftText;
     if (!content) return;
-    try {
-      await navigator?.clipboard?.writeText?.(content);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
-    } catch {
-      // ignore clipboard errors
-    }
+    if (!(await copyText(content))) return;
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1400);
   };
 
   const panelNode = (

@@ -299,8 +299,19 @@ export const playgroundTools: Record<string, SqlTool> = {
         );
       const aKeys = a.rows.map(canon);
       const bKeys = b.rows.map(canon);
-      const onlyInFirst = a.rows.filter((_, i) => !bKeys.includes(aKeys[i]));
-      const onlyInSecond = b.rows.filter((_, i) => !aKeys.includes(bKeys[i]));
+      const unmatched = (rows: Record<string, unknown>[], keys: string[], otherKeys: string[]) => {
+        const counts = new Map<string, number>();
+        for (const key of otherKeys) counts.set(key, (counts.get(key) ?? 0) + 1);
+        return rows.filter((_, index) => {
+          const key = keys[index];
+          const remaining = counts.get(key) ?? 0;
+          if (remaining === 0) return true;
+          counts.set(key, remaining - 1);
+          return false;
+        });
+      };
+      const onlyInFirst = unmatched(a.rows, aKeys, bKeys);
+      const onlyInSecond = unmatched(b.rows, bKeys, aKeys);
       const equal = ignoreRowOrder
         ? onlyInFirst.length === 0 && onlyInSecond.length === 0 && a.rows.length === b.rows.length
         : JSON.stringify(aKeys) === JSON.stringify(bKeys);

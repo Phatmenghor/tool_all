@@ -699,7 +699,7 @@ genTool({
     const ulimit = intOpt(c, "ulimit", 1024, 256, 10000000);
     const workers = cores;
     const fdNeeded = Math.ceil((clients * w.fdPerClient) / workers);
-    const wc = Math.max(512, Math.min(65535, 2 ** Math.ceil(Math.log2(Math.max(fdNeeded / w.fdPerClient, 512)))));
+    const wc = Math.max(512, Math.min(65535, 2 ** Math.ceil(Math.log2(Math.max(fdNeeded, 512)))));
     const rlimit = Math.max(wc * 2, 1024);
     const maxClients = Math.floor((workers * wc) / w.fdPerClient);
     const memMb = Math.round((((wc * workers) / w.fdPerClient) * w.perConn) / 1024);

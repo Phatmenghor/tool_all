@@ -595,7 +595,9 @@ export const PERF_CALC_TOOLS: ApiToolMap = {
           ...PERIODS.map(([, s]) => fmtDuration(s * (1 - x / 100))),
         ]),
       );
-      const per = PERIODS.find((p) => p[0] === o.str("period", "Month (30 days)"))!;
+      const period = o.str("period", "Month (30 days)");
+      const per = PERIODS.find(([label]) => label === period);
+      if (!per) return fail("INVALID_INPUT", ["Choose a supported SLA period.", "ជ្រើសរើសរយៈពេល SLA ដែលគាំទ្រ។"]);
       const budget = per[1] * (1 - t);
       const used = o.num("outageMinutes", 0, 0) * 60;
       return out(
