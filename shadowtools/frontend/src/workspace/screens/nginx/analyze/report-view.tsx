@@ -1,6 +1,7 @@
 "use client";
 
 /* Draws a ScanReport (verdict, score, findings, tables, charts, commands, notes) and offers JSON / Markdown / CSV export. */
+import { localizeCategoryText } from "@/i18n/category-text";
 import { useMemo } from "react";
 import { AppBadge, AppButton, AppCard, AppCardContent, AppCardHeader, AppCardTitle } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -156,7 +157,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
 
       {report.tables.map((tb, k) => (
         <section key={k} className="space-y-1" data-testid="scan-table">
-          <h3 className="font-semibold">{tb.title}</h3>
+          <h3 className="font-semibold">{localizeCategoryText(t, tb.title)}</h3>
           <div className="overflow-x-auto rounded-xl border">
             <table className="w-full text-left text-xs">
               <thead className="bg-muted/60">

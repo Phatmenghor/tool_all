@@ -1,6 +1,7 @@
 "use client";
 
 /* Pane frame with a thin header, plus the small action button used in pane headers. */
+import { localizeCategoryText } from "@/i18n/category-text";
 import { Ellipsis } from "lucide-react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { forwardRef, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
@@ -47,7 +48,7 @@ export function PaneFrame({
           ref={header}
           className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/20 px-2 py-1 [container-type:inline-size] sm:px-3"
         >
-          <h3 className="min-w-0 break-words text-xs font-semibold text-foreground">{label}</h3>
+          <h3 className="min-w-0 break-words text-xs font-semibold text-foreground">{localizeCategoryText(t, label)}</h3>
           {(actions || secondaryActions) && (
             <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-0.5">
               {actions}
