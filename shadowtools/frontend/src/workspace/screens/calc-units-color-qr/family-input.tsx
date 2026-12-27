@@ -1,13 +1,10 @@
 "use client";
 
 /* The input pane for this family: fills empty required fields with the field's own example once (so a live result shows straight away), then the tool's form. */
-import { Sparkles } from "lucide-react";
-import { AppButton } from "@/components/custom";
 import { useEffect, useRef, type ReactNode } from "react";
 import { OptionsForm } from "@/components/tools/options-form";
 import type { LayoutProps } from "../../lib/types";
 import { useWorkspaceStorage } from "../../state/hooks";
-import { useMsg } from "./messages";
 
 /** Starter values for generators whose fields have no example of their own. Plain, obviously-sample text. */
 export const SAMPLES: Record<string, Record<string, string | number | boolean>> = {
@@ -31,7 +28,6 @@ const isEmpty = (v: unknown) => v === undefined || v === null || String(v).trim(
 /** Input form for the calculator, unit, date and colour families. */
 export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill?: boolean }) {
   const { detail, session, shape, runner, children, prefill = true } = props;
-  const { m } = useMsg();
   const { hydrated } = useWorkspaceStorage();
   const latest = useRef(session.values);
   useEffect(() => {
@@ -65,27 +61,8 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, slug]);
 
-  const sample = SAMPLES[slug];
-  const emptyForm =
-    sample &&
-    Object.keys(sample).every(
-      (k) => isEmpty(session.values[k]) || session.values[k] === (fields?.find((f) => f.name === k)?.default ?? ""),
-    );
   return (
     <div className="space-y-4">
-      {sample && emptyForm && (
-        <AppButton
-          type="button"
-          variant="soft"
-          size="sm"
-          onClick={() => session.setValues({ ...session.values, ...sample })}
-          data-testid="family-sample"
-          className="h-7 rounded-full px-3"
-        >
-          <Sparkles aria-hidden="true" />
-          {m("u.trySample")}
-        </AppButton>
-      )}
       {children ?? (
         <OptionsForm
           fields={shape.formFields}

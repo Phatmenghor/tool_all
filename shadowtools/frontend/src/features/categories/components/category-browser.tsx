@@ -9,17 +9,16 @@ import { CategoryIcon } from "@/components/site/category-icon";
 import { EmptyState } from "@/components/site/empty-state";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { categoryGlow, categoryGradient } from "@/lib/category-tone";
 import { filterTree } from "@/lib/category-path";
 import { ChildGrid } from "./node-overview";
 import type { CategoryNode } from "@/features/categories";
 
 /** The /categories screen body. */
 export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const [query, setQuery] = useState("");
   const shown = useMemo(() => filterTree(tree, query), [tree, query]);
-  const toolsLabel = t("category.tools");
+  const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
   return (
     <div className="space-y-6">
       <Breadcrumbs
@@ -33,7 +32,10 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{t("nav.categories")}</h1>
           <p className="mt-1 text-muted-foreground">
-            {t("category.indexSummary", { categories: tree.length, tools: tree.reduce((n, c) => n + c.implementedTools, 0) })}
+            {t("category.indexSummary", {
+              categories: numbers.format(tree.length),
+              tools: numbers.format(tree.reduce((n, c) => n + c.implementedTools, 0)),
+            })}
           </p>
         </div>
         <div className="sm:w-80">
@@ -44,7 +46,6 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
             clearLabel={t("category.clearSearch")}
             placeholder={t("category.searchCategories")}
             aria-label={t("category.searchCategories")}
-            className="h-10"
           />
         </div>
       </div>
@@ -55,21 +56,29 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
         shown.map((c) => (
           <section key={c.id} aria-labelledby={`cat-${c.slug}`} data-testid={`category-${c.slug}`} className="space-y-3">
             <div className="flex items-center justify-between gap-3">
-              <h2 id={`cat-${c.slug}`} className="flex items-center gap-3 text-xl font-bold tracking-tight">
-                <span
-                  className="flex h-9 w-9 items-center justify-center rounded-xl text-white"
-                  style={{ background: categoryGradient(c.slug), boxShadow: categoryGlow(c.slug) }}
-                >
-                  <CategoryIcon name={c.icon} className="h-5 w-5" />
+              <div className="flex min-w-0 items-start gap-2">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                  <CategoryIcon name={c.icon} className="size-5" />
                 </span>
-                {c.name}
-                <span className="text-sm font-medium text-muted-foreground">{`${c.implementedTools} ${toolsLabel.toLowerCase()}`}</span>
-              </h2>
-              <AppLink href={ROUTES.PUBLIC.CATEGORY(c.path)} className="text-sm font-medium text-primary hover:underline">
+                <div className="min-w-0">
+                  <h2 id={`cat-${c.slug}`} className="break-words text-lg font-bold tracking-tight">
+                    {c.name}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {c.implementedTools === 1
+                      ? t("category.toolCountOne")
+                      : t("category.toolCount", { count: numbers.format(c.implementedTools) })}
+                  </p>
+                </div>
+              </div>
+              <AppLink
+                href={ROUTES.PUBLIC.CATEGORY(c.path)}
+                className="flex min-h-11 shrink-0 items-center text-sm font-medium text-primary hover:underline"
+              >
                 {t("common.viewAll")}
               </AppLink>
             </div>
-            <ChildGrid nodes={c.children} tone={c.slug} toolsLabel={toolsLabel} />
+            <ChildGrid nodes={c.children} />
           </section>
         ))
       )}

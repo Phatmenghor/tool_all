@@ -66,12 +66,12 @@ class OtpApiTest extends AbstractApiTest {
     void sendThenVerifyOnce() throws Exception {
         String to = "otp-" + uid() + "@test.local";
         when(email.sendOtpEmail(anyString(), anyString(), anyString(), anyInt()))
-                .thenReturn("LOGGED");
+                .thenReturn("SMTP");
         MvcResult s = send(to);
         assertEquals(200, s.getResponse().getStatus(), s.getResponse().getContentAsString());
         assertTrue(body(s).path("data").path("sent").asBoolean());
         assertEquals(300, body(s).path("data").path("expiresInSeconds").asInt());
-        assertEquals("LOGGED", body(s).path("data").path("delivery").asText());
+        assertEquals("SMTP", body(s).path("data").path("delivery").asText());
         String code = sentCode(to);
         assertFalse(
                 s.getResponse().getContentAsString().contains(code),
@@ -88,7 +88,7 @@ class OtpApiTest extends AbstractApiTest {
     void threeWrongCodesBanTheEmail() throws Exception {
         String to = "ban-" + uid() + "@test.local";
         when(email.sendOtpEmail(anyString(), anyString(), anyString(), anyInt()))
-                .thenReturn("LOGGED");
+                .thenReturn("SMTP");
         assertEquals(200, send(to).getResponse().getStatus());
         String real = sentCode(to);
         String bad = real.equals("000000") ? "111111" : "000000";
@@ -118,7 +118,7 @@ class OtpApiTest extends AbstractApiTest {
                 .thenThrow(
                         BusinessException.badGateway(
                                 "smtp down", "EMAIL_SEND_FAILED"))
-                .thenReturn("LOGGED");
+                .thenReturn("SMTP");
         assertEquals(502, send(to).getResponse().getStatus());
         assertEquals(200, send(to).getResponse().getStatus()); // immediately retry-able
     }

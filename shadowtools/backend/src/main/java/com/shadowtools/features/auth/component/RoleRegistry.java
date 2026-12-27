@@ -52,12 +52,13 @@ public class RoleRegistry {
      * auto-applies it.)
      */
     @Named("requireRole")
-    @Transactional(readOnly = true)
+    @Transactional
     public String require(String code) {
-        Snapshot s = snapshot(code);
-        if (s == null)
-            throw BusinessException.badRequest("Unknown role: " + code, "ROLE_NOT_FOUND", null);
-        return s.getCode();
+        // Serialize assignment with role retirement until the caller's user write commits.
+        return roleRepository.findLockedByCodeIgnoreCaseAndIsDeletedFalse(code)
+                .orElseThrow(() -> BusinessException.badRequest(
+                        "Unknown role: " + code, "ROLE_NOT_FOUND", null))
+                .getCode();
     }
 
     /** Role given to new public registrations. */

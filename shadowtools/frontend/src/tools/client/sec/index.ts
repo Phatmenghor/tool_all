@@ -835,7 +835,7 @@ export const SEC_ENGINES = xkitEngine(category, {
       type: label,
       bits,
       fingerprintSha256: fp,
-      privateKeyProtected: p.passphrase ? "yes" : "no",
+      privateKeyProtected: "no",
       publicKey: pubLine,
       privateKey: privPem,
     };

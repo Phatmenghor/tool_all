@@ -71,8 +71,8 @@ export function AppCheckboxField({
           if (!disabled) onChange(!checked);
         }}
         className={cn(
-          "flex h-10 w-full items-center gap-2.5 rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 text-sm transition-colors",
-          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-border hover:bg-[var(--bg-surface-hover)]",
+          "ui-field flex min-h-[var(--control-md)] w-full items-center gap-2 px-3 text-sm coarse:min-h-[var(--touch-target)]",
+          disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-muted",
         )}
       >
         <Checkbox

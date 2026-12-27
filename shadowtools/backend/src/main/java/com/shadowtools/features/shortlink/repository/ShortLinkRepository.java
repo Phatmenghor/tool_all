@@ -23,11 +23,8 @@ public interface ShortLinkRepository extends JpaRepository<ShortLink, UUID> {
     @Query("update ShortLink l set l.clickCount = l.clickCount + 1 where l.code = :code")
     int addClick(@Param("code") String code);
 
-    /** Codes of links that expired before the cutoff (for the cleanup job). */
-    @Query("select l.code from ShortLink l where l.expiresAt is not null and l.expiresAt < :cutoff")
-    java.util.List<String> findCodesExpiredBefore(@Param("cutoff") LocalDateTime cutoff);
-
+    /** The database cascades this delete to daily click counters. */
     @Modifying
-    @Query("delete from ShortLink l where l.code in :codes")
-    int deleteByCodes(@Param("codes") java.util.Collection<String> codes);
+    @Query("delete from ShortLink l where l.isDeleted = false and l.expiresAt < :cutoff")
+    int deleteExpiredBefore(@Param("cutoff") LocalDateTime cutoff);
 }

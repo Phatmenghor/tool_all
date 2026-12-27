@@ -71,7 +71,7 @@ export function AppMarginInput({
         onChange={(e) => set(side, e.target.value)}
         disabled={disabled}
         aria-label={`${cap(side)} margin (${unit})`}
-        className="h-9 w-[4.5rem] px-2 text-center tabular-nums"
+        className="w-[4.5rem] px-2 text-center tabular-nums"
         data-testid={`margin-${side}`}
       />
     </div>

@@ -43,9 +43,8 @@ public abstract class ToolContentMapper {
     @Mapping(target = "active", expression = "java(Boolean.TRUE.equals(faq.getActive()))")
     public abstract FaqItemDto toDto(ToolFaq faq);
 
-    @Mapping(target = "sortOrder", defaultValue = "0")
-    @Mapping(target = "plannedTools", defaultValue = "0")
-    public abstract GroupResponse toGroup(ToolCategory category);
+    @Mapping(target = "sortOrder", source = "category.sortOrder", defaultValue = "0")
+    public abstract GroupResponse toGroup(ToolCategory category, int plannedTools);
 
     public abstract ToolTranslationDto toDto(ToolTranslation translation);
 

@@ -86,7 +86,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
         aria-label={label}
         data-testid={`split-${key}`}
         onChange={(e) => setValues({ [key]: e.target.value === "" ? "" : Number(e.target.value) })}
-        className="h-9 w-24 rounded-lg text-center"
+        className="h-[var(--control-md)] w-24 rounded-lg text-center"
       />
       <span className="text-sm text-muted-foreground">{suffix}</span>
     </div>

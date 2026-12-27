@@ -12,7 +12,11 @@ export const registerSchema = z
   .object({
     email: z.string().min(1, "validation.emailRequired").email("validation.emailInvalid"),
     fullName: z.string().min(1, "validation.nameRequired").max(120, "validation.max120"),
-    password: z.string().min(8, "validation.passwordMin").max(100, "validation.max100"),
+    password: z
+      .string()
+      .min(8, "validation.passwordMin")
+      .max(100, "validation.max100")
+      .refine((v) => new TextEncoder().encode(v).length <= 72, "validation.passwordBytes"),
     confirmPassword: z.string().min(1, "validation.passwordConfirm"),
   })
   .refine((v) => v.password === v.confirmPassword, {
@@ -47,7 +51,11 @@ export const profileSchema = z.object({
 export const changePasswordSchema = z
   .object({
     currentPassword: z.string().min(1, "validation.currentPasswordRequired"),
-    newPassword: z.string().min(8, "validation.passwordMin").max(100, "validation.max100"),
+    newPassword: z
+      .string()
+      .min(8, "validation.passwordMin")
+      .max(100, "validation.max100")
+      .refine((v) => new TextEncoder().encode(v).length <= 72, "validation.passwordBytes"),
     confirmPassword: z.string().min(1, "validation.passwordConfirmNew"),
   })
   .refine((v) => v.newPassword === v.confirmPassword, { path: ["confirmPassword"], message: "validation.passwordMismatch" })
@@ -56,7 +64,11 @@ export const changePasswordSchema = z
 /** Google-only accounts set their first password without a current one. */
 export const setPasswordSchema = z
   .object({
-    newPassword: z.string().min(8, "validation.passwordMin").max(100, "validation.max100"),
+    newPassword: z
+      .string()
+      .min(8, "validation.passwordMin")
+      .max(100, "validation.max100")
+      .refine((v) => new TextEncoder().encode(v).length <= 72, "validation.passwordBytes"),
     confirmPassword: z.string().min(1, "validation.passwordConfirmNew"),
   })
   .refine((v) => v.newPassword === v.confirmPassword, { path: ["confirmPassword"], message: "validation.passwordMismatch" });

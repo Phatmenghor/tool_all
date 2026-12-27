@@ -3,10 +3,11 @@
 "use client";
 
 import { AppButton } from "@/components/custom/app-button";
-import { AppInput } from "@/components/custom/app-input";
-import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AppSearchInput } from "@/components/custom/app-search-input";
+import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { ROUTES } from "@/constants/app-routes/routes";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Loader2, Search, X } from "lucide-react";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
 import { CategoryIcon } from "@/components/site/category-icon";
@@ -16,7 +17,6 @@ import { useI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
-import { categoryGradient } from "@/lib/category-tone";
 import { searchPublicTools } from "@/features/categories/services/public-category.service";
 import { useCategoryTree } from "@/features/categories/hooks/use-category-tree";
 import type { Paged, ToolSummary } from "@/features/categories";
@@ -102,11 +102,6 @@ export function ToolsExplorer({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trimmed, category, group, page]);
 
-  const submitSearch = (e: FormEvent) => {
-    e.preventDefault();
-    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
-    submitted.current = query; // Enter with an unchanged trimmed search is a no-op (dedupe key)
-  };
   const request = useRef(0);
   const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
   const activeCategory = useMemo(() => categories.find((c) => c.slug === category), [categories, category]);
@@ -140,9 +135,17 @@ export function ToolsExplorer({
   }, [load, trimmed, category, group, page, locale]);
 
   const total = data?.totalElements ?? 0;
+  const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
 
   return (
     <div className="space-y-6">
+      <Breadcrumbs
+        label={t("category.breadcrumb")}
+        items={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("nav.tools"), href: ROUTES.PUBLIC.TOOLS },
+        ]}
+      />
       {/* header: title on the left, category combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
@@ -152,7 +155,7 @@ export function ToolsExplorer({
               ? t("category.loading")
               : total === 1
                 ? t("category.readyCountOne")
-                : t("category.readyCount", { count: total })}
+                : t("category.readyCount", { count: numbers.format(total) })}
           </p>
         </div>
 
@@ -161,6 +164,8 @@ export function ToolsExplorer({
             <div className="sm:w-64">
               <AppCombobox
                 value={category}
+                variant="field"
+                className="border-slate-500 dark:border-slate-400"
                 onValueChange={(v) => {
                   setCategory(v);
                   setGroup("");
@@ -169,12 +174,9 @@ export function ToolsExplorer({
                 options={categories.map((c) => ({
                   value: c.slug,
                   label: c.name,
-                  hint: String(c.implementedTools),
+                  hint: numbers.format(c.implementedTools),
                   icon: (
-                    <span
-                      className="flex h-7 w-7 items-center justify-center rounded-lg text-white"
-                      style={{ background: categoryGradient(c.slug) }}
-                    >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
                     </span>
                   ),
@@ -189,44 +191,17 @@ export function ToolsExplorer({
             </div>
           )}
 
-          <form role="search" onSubmit={submitSearch} className="flex items-center gap-2 sm:w-96">
-            <div className="relative min-w-0 flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <AppInput
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={t("category.searchTools")}
-                aria-label={t("category.searchTools")}
-                maxLength={100}
-                className="h-11 w-full rounded-full border-0 bg-card pl-11 pr-10 text-sm shadow-none outline-none ring-1 ring-border/70 transition placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary"
-              />
-              {loading ? (
-                <Loader2 className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />
-              ) : query ? (
-                <AppButton
-                  bare
-                  type="button"
-                  aria-label={t("category.clearSearch")}
-                  onClick={() => {
-                    setQuery("");
-                    // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
-                    submitted.current = "";
-                  }}
-                  className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent"
-                >
-                  <X className="h-3 w-3" />
-                </AppButton>
-              ) : null}
-            </div>
-            <AppButton
-              bare
-              type="submit"
-              data-testid="category-search-submit"
-              className="h-11 shrink-0 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition hover:opacity-90"
-            >
-              {t("common.search")}
-            </AppButton>
-          </form>
+          <div role="search" className="min-w-0 sm:flex-1 lg:w-80">
+            <AppSearchInput
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onClear={() => setQuery("")}
+              clearLabel={t("category.clearSearch")}
+              placeholder={t("category.searchTools")}
+              aria-label={t("category.searchTools")}
+              maxLength={100}
+            />
+          </div>
         </div>
       </div>
 

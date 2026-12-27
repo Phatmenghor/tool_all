@@ -171,7 +171,11 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                     variant="ghost"
                   />
                 )}
-                {title && <h1 className="truncate text-lg font-bold tracking-tight text-foreground">{title}</h1>}
+                {title && (
+                  <h1 title={title} className="truncate text-lg font-bold tracking-tight text-foreground">
+                    {title}
+                  </h1>
+                )}
               </div>
               {hasNew && (
                 <div className="flex min-w-0 max-w-full items-center gap-2 max-sm:w-full max-sm:[&>*]:min-w-0 max-sm:[&>*]:flex-1">
@@ -199,7 +203,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                       enterKeyHint="search"
                       placeholder={searchPlaceholder}
                       aria-label={searchPlaceholder}
-                      className="h-10 w-full min-w-0 pl-9 pr-8 max-md:min-h-[44px]"
+                      className="h-10 w-full min-w-0 pl-9 pr-11 coarse:min-h-[var(--touch-target)] coarse:pr-14"
                       value={searchValue ?? ""}
                       onChange={onSearchChange}
                     />
@@ -210,7 +214,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                         title={t("common.clear")}
                         data-testid="search-clear"
                         onClick={clearSearch}
-                        className="absolute right-2 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+                        className="absolute right-2 top-1/2 flex h-[var(--control-sm)] w-[var(--control-sm)] -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
                       >
                         <X className="h-3.5 w-3.5" />
                       </AppIconButton>

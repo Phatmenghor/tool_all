@@ -52,14 +52,14 @@ export function ToolUsageDashboard() {
   return (
     <section aria-labelledby="usage-heading" className="flex flex-col gap-4" data-testid="tool-usage-dashboard">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="usage-heading" className="text-lg font-semibold tracking-tight sm:text-xl">
+        <div className="min-w-0">
+          <h2 id="usage-heading" title={t("admin.usage.stats.title")} className="truncate text-lg font-semibold tracking-tight sm:text-xl">
             {t("admin.usage.stats.title")}
           </h2>
           <p className="text-sm text-muted-foreground">{t("admin.usage.stats.subtitle")}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium">
+          <label className="inline-flex h-[var(--control-md)] cursor-pointer items-center gap-2 rounded-full border border-border bg-card px-3.5 text-sm font-medium coarse:min-h-[var(--touch-target)]">
             <Checkbox
               checked={includeTest}
               onCheckedChange={(c) => dispatch(setUsageIncludeTest(c === true))}
@@ -70,7 +70,7 @@ export function ToolUsageDashboard() {
           <div
             role="group"
             aria-label={t("admin.chart.days")}
-            className="inline-flex h-9 overflow-hidden rounded-full border border-border bg-card text-sm font-medium"
+            className="inline-flex h-[var(--control-md)] overflow-hidden rounded-full border border-border bg-card text-sm font-medium coarse:min-h-[var(--touch-target)]"
           >
             {WINDOWS.map((w) => (
               <AppButton
@@ -94,13 +94,13 @@ export function ToolUsageDashboard() {
             onClick={refresh}
             disabled={isStatsLoading}
             aria-label={t("admin.usage.refresh")}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-muted disabled:opacity-60"
+            className="inline-flex h-[var(--control-md)] w-[var(--control-md)] items-center justify-center rounded-full border border-border bg-card transition-colors hover:bg-muted disabled:opacity-60"
           >
             <RefreshCw className={cn("h-4 w-4", isStatsLoading && "animate-spin")} aria-hidden="true" />
           </AppButton>
           <AppLink
             href={ROUTES.DASHBOARD.TOOL_USAGE}
-            className="inline-flex h-9 items-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+            className="inline-flex h-[var(--control-md)] items-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground hover:opacity-90 coarse:min-h-[var(--touch-target)]"
           >
             {t("admin.usage.stats.manage")}
           </AppLink>

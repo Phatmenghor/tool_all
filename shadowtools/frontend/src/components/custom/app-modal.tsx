@@ -33,7 +33,7 @@ export function AppModal({ open, onClose, size = "lg", className, children }: Ap
         data-testid="app-modal"
         data-size={size}
         className={cn(
-          "flex max-h-[92vh] w-[calc(100vw-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0 text-card-foreground shadow-2xl",
+          "flex max-h-[92vh] w-[calc(100vw-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0 text-card-foreground shadow-xl",
           APP_MODAL_SIZES[size],
           className,
         )}
@@ -47,11 +47,11 @@ export function AppModal({ open, onClose, size = "lg", className, children }: Ap
 export type AppModalTone = "primary" | "edit" | "detail" | "danger" | "warning" | "info";
 const TONES: Record<AppModalTone, string> = {
   primary: "bg-primary/10 text-primary",
-  edit: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  edit: "bg-amber-500/10 text-warning",
   detail: "bg-muted text-foreground",
   danger: "bg-destructive/10 text-destructive",
-  warning: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  info: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+  warning: "bg-amber-500/10 text-warning",
+  info: "bg-blue-500/10 text-info",
 };
 
 /** Round icon badge used as the header `leading` element. */
@@ -66,7 +66,11 @@ export function AppModalIcon({
 }) {
   return (
     <span
-      className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full [&_svg]:h-5 [&_svg]:w-5", TONES[tone], className)}
+      className={cn(
+        "flex h-[var(--control-md)] w-[var(--control-md)] shrink-0 items-center justify-center rounded-full [&_svg]:h-5 [&_svg]:w-5",
+        TONES[tone],
+        className,
+      )}
     >
       {children}
     </span>
@@ -87,12 +91,14 @@ export function AppModalHeader({ title, description, leading, badge, className }
   return (
     <header
       data-testid="app-modal-header"
-      className={cn("flex shrink-0 items-start gap-3 border-b border-border/80 px-6 py-4 pr-14", className)}
+      className={cn("flex shrink-0 items-start gap-3 border-b border-border/80 px-6 py-3 pr-16", className)}
     >
       {leading}
       <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <DialogTitle className="truncate text-lg font-semibold leading-snug tracking-tight">{title}</DialogTitle>
+        <div className="flex min-h-[var(--control-md)] min-w-0 items-center gap-2 coarse:min-h-[var(--touch-target)]">
+          <DialogTitle title={title} className="min-w-0 truncate text-lg font-semibold [line-height:var(--line-ui)]">
+            {title}
+          </DialogTitle>
           {badge}
         </div>
         {description ? (

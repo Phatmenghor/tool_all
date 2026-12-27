@@ -1,12 +1,13 @@
 /* Shared tool detail page with workspace, how-to steps, FAQ, and related tools. */
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { FreeApiScreen as FreeApi } from "@/features/free-api";
 import { ToolWorkspace } from "@/components/tools/tool-workspace";
 import { ToolOpenTracker } from "@/workspace/tracking/tool-open-tracker";
 import { JsonLd } from "@/components/site/json-ld";
 import { ToolCard } from "@/components/site/tool-card";
+import { ToolHeader } from "@/components/site/tool-header";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { AppBadge, AppLink } from "@/components/custom";
 import { pick, ToolContentPayload, ToolDetailsSection } from "@/features/categories/components/tool-details-section";
@@ -103,44 +104,36 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
   const related = d.related.length > 0 ? d.related : siblings;
 
   return (
-    <div className="space-y-5 sm:space-y-6">
+    <div className="space-y-3 sm:space-y-4">
       <ScrollToTop />
       <JsonLd data={breadcrumbLd(crumbs.map((c) => ({ name: c.name, path: c.href })))} />
       {faq.length > 0 && live && <JsonLd data={faqLd(faq)} />}
       {live && <JsonLd data={softwareLd(tool.name, d.seoDescription || tool.shortDescription || tool.name, path, "BusinessApplication")} />}
 
-      <Breadcrumbs items={crumbs} label={t("category.breadcrumb")} />
-
-      <header className="shadow-2xs flex items-center gap-2.5 rounded-2xl border border-border bg-card px-2.5 py-2 sm:gap-4 sm:px-4 sm:py-3">
-        <AppLink
-          href={backHref}
-          title={backLabel}
-          aria-label={backLabel}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-0 rounded-full border border-border px-0 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:w-auto sm:gap-1.5 sm:px-3"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">{backLabel}</span>
-        </AppLink>
-        <span
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white sm:h-10 sm:w-10"
-          style={{ background: visual.gradient, boxShadow: visual.glow }}
-          aria-hidden="true"
-        >
-          <visual.Icon className="h-4 w-4 sm:h-5 sm:w-5" strokeWidth={1.9} />
+      {/* The visible trail is just where the tool lives; the structured data above keeps the full path. */}
+      <div className="hidden sm:block">{trail.length > 0 && <Breadcrumbs items={trail} label={t("category.breadcrumb")} allLinks />}</div>
+      <AppLink href={backHref} variant="muted" className="flex min-h-11 min-w-0 items-center gap-2 text-sm sm:hidden">
+        <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+        <span className="truncate" title={backLabel}>
+          {backLabel}
         </span>
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 sm:gap-x-2.5 sm:gap-y-1">
-            <h1 className="truncate text-sm font-bold leading-snug tracking-tight text-foreground sm:text-xl">{tool.name}</h1>
-            {!live && (
-              <AppBadge variant="outline">{tool.status === "BLOCKED" ? t("tool.unavailableBadge") : t("tool.comingSoonBadge")}</AppBadge>
-            )}
-          </div>
-          {tool.shortDescription && (
-            <p className="line-clamp-1 text-xs leading-relaxed text-muted-foreground sm:text-sm">{tool.shortDescription}</p>
-          )}
-        </div>
-        <FavoriteToolButton tool={tool} compact />
-      </header>
+      </AppLink>
+
+      <ToolHeader
+        title={tool.name}
+        description={tool.slug === "color-picker" ? t("studio.colorPickerDescription") : (tool.shortDescription ?? undefined)}
+        visual={visual}
+        slug={tool.slug}
+        backHref={backHref}
+        backLabel={backLabel}
+        backInMobileTrail
+        badge={
+          !live && (
+            <AppBadge variant="outline">{tool.status === "BLOCKED" ? t("tool.unavailableBadge") : t("tool.comingSoonBadge")}</AppBadge>
+          )
+        }
+        action={<FavoriteToolButton tool={tool} iconOnly className="h-10 w-10 bg-transparent" />}
+      />
 
       <ToolOpenTracker slug={tool.slug} name={tool.name} enabled={tool.subcategorySlug !== "security-tools"} />
       {tool.slug === "free-api" ? <FreeApi tab="" kh={locale === "kh"} /> : <ToolWorkspace detail={d} content={content} />}
@@ -156,7 +149,7 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
           <h2 id="related" className="text-2xl font-semibold">
             {t("tool.related")}
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (
               <ToolCard key={r.id} tool={r} />
             ))}

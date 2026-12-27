@@ -53,6 +53,13 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
+    void databaseUniqueViolationUsesSqlStateAndConstraintName() throws Exception {
+        assertEnvelope(mvc.perform(get("/errors/unique")), 409, "CONFLICT")
+                .andExpect(jsonPath("$.data.field").value("slug"));
+        assertEnvelope(mvc.perform(get("/errors/foreign-key")), 400, "VALIDATION_ERROR");
+    }
+
+    @Test
     void invalidFieldDoesNotEchoSubmittedValue() throws Exception {
         assertEnvelope(
                         mvc.perform(
@@ -131,6 +138,19 @@ class GlobalExceptionHandlerTest {
         @GetMapping("/errors/integrity")
         void integrity() {
             throw new DataIntegrityViolationException(INTERNAL + " users_email");
+        }
+
+        @GetMapping("/errors/unique")
+        void unique() {
+            var sql = new java.sql.SQLException(INTERNAL, "23505");
+            throw new DataIntegrityViolationException(INTERNAL,
+                    new org.hibernate.exception.ConstraintViolationException(INTERNAL, sql, "uk_tool_slug"));
+        }
+
+        @GetMapping("/errors/foreign-key")
+        void foreignKey() {
+            throw new DataIntegrityViolationException(INTERNAL,
+                    new java.sql.SQLException("foreign key " + INTERNAL, "23503"));
         }
 
         @GetMapping("/errors/denied")

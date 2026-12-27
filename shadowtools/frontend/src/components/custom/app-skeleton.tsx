@@ -11,7 +11,7 @@ export function AppSkeleton({ className, ...props }: React.HTMLAttributes<HTMLDi
 export function AppGridSkeleton({
   count = 4,
   itemClassName = "h-28",
-  className = "grid gap-4 sm:grid-cols-2 lg:grid-cols-4",
+  className = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4",
 }: {
   count?: number;
   itemClassName?: string;
@@ -49,7 +49,7 @@ function ToolCardSkeleton() {
 /* Full animated grid of ToolCardSkeleton items. */
 export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
   return (
-    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading tools">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading tools">
       {Array.from({ length: count }).map((_, i) => (
         <ToolCardSkeleton key={i} />
       ))}
@@ -60,7 +60,7 @@ export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
 /* Full animated grid of CategoryCard skeletons. */
 export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading categories">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading categories">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card p-3 shadow-sm sm:p-3.5">
           <AppSkeleton className="h-9 w-9 shrink-0 rounded-lg" />
@@ -111,7 +111,7 @@ export function ToolWorkspaceSkeleton() {
         <AppSkeleton className="h-9 w-72 rounded-xl" />
         <AppSkeleton className="h-5 w-full max-w-2xl rounded-lg" />
       </div>
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <AppSkeleton className="h-64 w-full rounded-2xl lg:col-span-2" />
         <AppSkeleton className="h-64 w-full rounded-2xl" />
       </div>
@@ -127,7 +127,7 @@ export function AccountPageSkeleton() {
         <AppSkeleton className="h-7 w-44 rounded-lg" />
         <AppSkeleton className="h-4 w-72 rounded-md" />
       </div>
-      <AppGridSkeleton count={3} className="grid gap-4 sm:grid-cols-3" itemClassName="h-24" />
+      <AppGridSkeleton count={3} className="grid grid-cols-1 gap-4 sm:grid-cols-3" itemClassName="h-24" />
       <AppSkeleton className="h-48 w-full rounded-2xl" />
     </div>
   );

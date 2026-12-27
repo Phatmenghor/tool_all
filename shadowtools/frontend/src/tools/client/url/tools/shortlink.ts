@@ -187,20 +187,22 @@ export const shortlinkTools: Record<string, UrlTool> = {
       "ម៉ាស៊ីនបម្រើរក្សាទុកការផុតកំណត់ជា UTC ដោយបង្គត់ជានាទីពេញពីឥឡូវ។ " + ABUSE[1],
     ],
     ["temporary-short-url-generator", "short-url-expiration-checker", "url-shortener"],
-    [
-      S({ input: "https://example.com/event", expiresAt: "2099-01-01T00:00" }),
-      S({ input: "https://example.org/offer", expiresAt: "2099-06-30T23:59" }),
-    ],
+    [S({ input: "https://example.com/event", expiresAt: "+30d" }), S({ input: "https://example.org/offer", expiresAt: "+90d" })],
     [
       opt(
         "expiresAt",
         "text",
-        ["Expiry date and time, like 2026-12-31T23:59 (your local time).", "កាលបរិច្ឆេទ និងម៉ោងផុតកំណត់ ដូចជា 2026-12-31T23:59 (ម៉ោងក្នុងតំបន់របស់អ្នក)។"],
+        [
+          "Expiry date and time, like 2026-12-31T23:59 (your local time), or a number of days from now, like +30d.",
+          "កាលបរិច្ឆេទ និងម៉ោងផុតកំណត់ ដូចជា 2026-12-31T23:59 (ម៉ោងក្នុងតំបន់របស់អ្នក) ឬចំនួនថ្ងៃពីឥឡូវ ដូចជា +30d។",
+        ],
         { default: "" },
       ),
     ],
     (o, url) => {
-      const t = Date.parse(o.str("expiresAt", "") ?? "");
+      const raw = (o.str("expiresAt", "") ?? "").trim();
+      const days = /^\+(\d{1,3})d$/.exec(raw);
+      const t = days ? Date.now() + Number(days[1]) * 86_400_000 : Date.parse(raw);
       if (!Number.isFinite(t)) invalid("enter a date and time like 2026-12-31T23:59");
       const minutes = Math.ceil((t - Date.now()) / 60000);
       if (minutes < 1) invalid("the expiry must be in the future");

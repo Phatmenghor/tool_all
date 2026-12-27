@@ -18,17 +18,20 @@ class ScannerConfigTest {
     }
 
     @Test
-    void productionRefusesToStartWithTestExemptions() {
+    void onlyIsolatedTestProfileAllowsExemptions() {
         ScannerProperties props = new ScannerProperties();
         props.setTestAllowedHosts(List.of("scan.test"));
-        MockEnvironment prod = new MockEnvironment();
-        prod.setActiveProfiles("prod");
-        assertThatThrownBy(() -> new ScannerConfig(props, prod).failFastOnUnsafeSwitch())
-                .isInstanceOf(IllegalStateException.class);
+        for (String[] profiles : List.of(new String[] {}, new String[] {"prod"},
+                new String[] {"dev"}, new String[] {"local"}, new String[] {"test", "prod"})) {
+            MockEnvironment env = new MockEnvironment();
+            env.setActiveProfiles(profiles);
+            assertThatThrownBy(() -> new ScannerConfig(props, env).failFastOnUnsafeSwitch())
+                    .isInstanceOf(IllegalStateException.class);
+            new ScannerConfig(new ScannerProperties(), env).failFastOnUnsafeSwitch();
+        }
         MockEnvironment test = new MockEnvironment();
         test.setActiveProfiles("test");
         new ScannerConfig(props, test).failFastOnUnsafeSwitch();
-        new ScannerConfig(new ScannerProperties(), prod).failFastOnUnsafeSwitch();
     }
 
     @Test

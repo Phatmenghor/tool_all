@@ -1,0 +1,8 @@
+backend-seed-tests-v77	d68ec29beba2	2026-12-27 13:48	UrlSeed, DockerSeed, CronSeed, GitSeed 3/3 each; CategoryApiTest 19/19; with V77 present
+browser-smoke-4x4	d68ec29beba2	2026-12-27 13:48	15 of 16 passed; the failing URL tools had stale stored examples (bit.ly), fixed by V77 and pending its rebuild
+rebuild-and-migrations	9ea571428215	2026-12-27 14:04	V77 applied to Postgres, containers healthy, counts URL 407 Docker 670 Cron 567 Git 870
+security-junit-h2	1457d92f51e2	2026-12-27 14:22	66 focused tests passed; after fixing the test mapper, both rate-limit tests passed on rerun (68 total). H2 Flyway reached V78.
+security-frontend-refresh	1457d92f51e2	2026-12-27 14:22	Standalone Node/Axios checks passed for concurrent and late 401s, expired-access logout, and cross-tab lock coordination; Vitest and real browser unrun.
+backend-full	832722bcba82	2026-12-27 14:29	mvn test 516 run, 0 failures, 0 errors (V78, security fixes, count caching)
+shared-design-source	6c709ea77c18	2026-12-27 14:48	git diff --check, CSS and TSX syntax parsing, and WCAG contrast calculations for 16 light/dark token pairs. No build, test runner, server or Docker validation.
+tests-wave2	bfc8306da145	2026-12-27 20:59	vitest 11103 pass 3 skip, tsc 0, eslint 0, mvn clean test ok

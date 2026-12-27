@@ -3,7 +3,11 @@ import { render, screen, waitFor } from "@testing-library/react";
 
 const popular = vi.hoisted(() => vi.fn());
 const trending = vi.hoisted(() => vi.fn());
-vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", () => ({ fetchPopularTools: popular, fetchTrendingTools: trending }));
+vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  fetchPopularTools: popular,
+  fetchTrendingTools: trending,
+}));
 const lookup = vi.hoisted(() => vi.fn());
 vi.mock("@/utils/axios", () => ({ axiosClient: { post: lookup } }));
 vi.mock("@/components/site/favorite-tool-button", () => ({ FavoriteToolButton: () => null }));

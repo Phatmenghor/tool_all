@@ -25,8 +25,7 @@
    "options": {
     "type": "ed25519",
     "bits": "3072",
-    "comment": "me@laptop",
-    "passphrase": ""
+    "comment": "me@laptop"
    },
    "ok": {
     "answer": "ssh-ed25519 key pair created",

@@ -1,6 +1,7 @@
 package com.shadowtools.features.masterdata.service.impl;
 
 import com.shadowtools.features.masterdata.component.CategoryLookup;
+import com.shadowtools.features.masterdata.component.CategoryTree;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.response.FaqItemDto;
 import com.shadowtools.features.masterdata.dto.response.GroupResponse;
@@ -17,6 +18,8 @@ import com.shadowtools.features.masterdata.service.ToolContentService;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -29,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class ToolContentServiceImpl implements ToolContentService {
 
     private final CategoryLookup categoryLookup;
+    private final CategoryTree categoryTree;
     private final ToolCategoryRepository categoryRepository;
     private final ToolContentSectionRepository sectionRepository;
     private final ToolFaqRepository faqRepository;
@@ -36,17 +40,15 @@ public class ToolContentServiceImpl implements ToolContentService {
 
     @Override
     public List<GroupResponse> getGroups(String categorySlug) {
-        return categoryRepository
-                .findBySlugAndIsDeletedFalse(categorySlug)
-                .map(
-                        parent ->
-                                categoryRepository
-                                        .findByParentIdAndIsDeletedFalseOrderBySortOrderAsc(
-                                                parent.getId())
-                                        .stream()
-                                        .map(toolContentMapper::toGroup)
-                                        .toList())
-                .orElse(List.of());
+        var parent = categoryRepository.findBySlugAndIsDeletedFalse(categorySlug);
+        if (parent.isEmpty()) return List.of();
+        var groups = categoryRepository.findByParentIdAndIsDeletedFalseOrderBySortOrderAsc(
+                parent.get().getId());
+        if (groups.isEmpty()) return List.of();
+        var tree = categoryTree.load();
+        return groups.stream()
+                .map(group -> toolContentMapper.toGroup(group, tree.counts(group.getId())[0]))
+                .toList();
     }
 
     @Override
@@ -101,7 +103,7 @@ public class ToolContentServiceImpl implements ToolContentService {
         ToolDefinition tool = categoryLookup.requireTool(toolId);
         ToolContentSection s =
                 sectionRepository
-                        .findByToolIdAndSectionKeyAndIsDeletedFalse(toolId, input.getSectionKey())
+                        .findByToolIdAndSectionKey(toolId, input.getSectionKey())
                         .orElseGet(
                                 () -> {
                                     ToolContentSection created = new ToolContentSection();
@@ -109,6 +111,7 @@ public class ToolContentServiceImpl implements ToolContentService {
                                     created.setSectionKey(input.getSectionKey());
                                     return created;
                                 });
+        s.restore();
         toolContentMapper.updateEntity(input, s);
         ToolContentSection saved = sectionRepository.save(s);
         return toolContentMapper.toDto(saved);
@@ -121,7 +124,7 @@ public class ToolContentServiceImpl implements ToolContentService {
                 sectionRepository
                         .findByIdAndToolIdAndIsDeletedFalse(sectionId, toolId)
                         .orElseThrow(() -> BusinessException.notFound("Section not found"));
-        s.setIsDeleted(true);
+        s.softDelete();
         sectionRepository.save(s);
     }
 
@@ -187,6 +190,8 @@ public class ToolContentServiceImpl implements ToolContentService {
     @Transactional
     public void syncSections(UUID toolId, List<SectionDto> desired) {
         ToolDefinition tool = categoryLookup.requireTool(toolId);
+        var existingByKey = sectionRepository.findByToolId(toolId).stream()
+                .collect(Collectors.toMap(ToolContentSection::getSectionKey, Function.identity()));
         Set<String> keys = new HashSet<>();
         for (int i = 0; i < desired.size(); i++) {
             SectionDto in = desired.get(i);
@@ -199,25 +204,20 @@ public class ToolContentServiceImpl implements ToolContentService {
             if (!keys.add(key))
                 throw BusinessException.badRequest(
                         "Duplicate sectionKey: " + key, "INVALID_SECTION", null);
-            ToolContentSection s =
-                    sectionRepository
-                            .findByToolIdAndSectionKey(toolId, key)
-                            .orElseGet(
-                                    () -> {
-                                        ToolContentSection created = new ToolContentSection();
-                                        created.setTool(tool);
-                                        created.setSectionKey(key);
-                                        return created;
-                                    });
-            s.setIsDeleted(false);
+            ToolContentSection s = existingByKey.get(key);
+            if (s == null) {
+                s = new ToolContentSection();
+                s.setTool(tool);
+                s.setSectionKey(key);
+            }
+            s.restore();
             toolContentMapper.updateEntity(in, s);
             if (in.getSortOrder() <= 0) s.setSortOrder(i + 1);
             sectionRepository.save(s);
         }
-        for (ToolContentSection existing :
-                sectionRepository.findByToolIdAndIsDeletedFalseOrderBySortOrderAsc(toolId)) {
-            if (!keys.contains(existing.getSectionKey())) {
-                existing.setIsDeleted(true);
+        for (ToolContentSection existing : existingByKey.values()) {
+            if (!Boolean.TRUE.equals(existing.getIsDeleted()) && !keys.contains(existing.getSectionKey())) {
+                existing.softDelete();
                 sectionRepository.save(existing);
             }
         }

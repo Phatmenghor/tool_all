@@ -1,7 +1,9 @@
 package com.shadowtools.features.auth.repository;
 
 import com.shadowtools.features.auth.models.User;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -18,9 +20,17 @@ public interface UserRepository extends JpaRepository<User, UUID>, JpaSpecificat
 
     Optional<User> findByIdAndIsDeletedFalse(UUID id);
 
-    Optional<User> findByGoogleSubAndIsDeletedFalse(String googleSub);
-
     Optional<User> findByEmailIgnoreCaseAndIsDeletedFalse(String email);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from User u where u.id = :id and u.isDeleted = false")
+    Optional<User> findForUpdate(@Param("id") UUID id);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<User> findLockedByGoogleSubAndIsDeletedFalse(String googleSub);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    Optional<User> findLockedByEmailIgnoreCaseAndIsDeletedFalse(String email);
 
     boolean existsByEmailIgnoreCase(String email);
 

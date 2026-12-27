@@ -13,7 +13,7 @@ import org.mapstruct.ReportingPolicy;
 @Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface RoleMapper {
 
-    /** {@code userCount} is computed by the caller (one count query per role). */
+    /** {@code userCount} is computed by the caller. */
     RoleResponse toResponse(Role role, long userCount);
 
     /** Maps a create request into a new {@link Role} entity (code is normalized by caller). */

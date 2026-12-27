@@ -46,7 +46,7 @@ public class LoginLockout {
         } catch (BusinessException locked) {
             throw locked;
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, sign-in lockout skipped: {}", unavailable.getMessage());
+            log.debug("Redis unavailable, email-based sign-in lockout skipped");
         }
     }
 
@@ -61,7 +61,7 @@ public class LoginLockout {
                 redis.delete(FAILS + id);
             }
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, failed sign-in not counted: {}", unavailable.getMessage());
+            log.debug("Redis unavailable, email-based sign-in failure not counted");
         }
     }
 
@@ -70,7 +70,7 @@ public class LoginLockout {
         try {
             redis.delete(FAILS + normalize(email));
         } catch (RuntimeException unavailable) {
-            log.warn("Redis unavailable, failed sign-in count kept: {}", unavailable.getMessage());
+            log.debug("Redis unavailable, email-based sign-in count kept");
         }
     }
 

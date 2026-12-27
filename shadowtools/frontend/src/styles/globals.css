@@ -23,179 +23,168 @@
   grid-template-columns: repeat(var(--cols), minmax(200px, 1fr));
 }
 
-@layer base {
-  :root {
-    /* IntelliJ New UI Light Tokens */
-    --bg-page: #f7f8fa;
-    --bg-surface: #ffffff;
-    --bg-surface-hover: #ebecf0;
-    --bg-hero: linear-gradient(135deg, #edf2fd 0%, #f7f8fa 55%, #e7eefc 100%);
-    --border-subtle-hex: #dfe1e5;
-    --border-hover: #b8bdc7;
-    --text-primary: #1e1f22;
-    --text-secondary: #5a5d6b;
-    --text-muted: #6c707e;
-    --brand-primary: #3574f0;
-    --brand-hover: #2e65d8;
-    --brand-accent: #467ff2;
+/* Shared theme tokens */
+:root {
+  --bg-page: hsl(var(--background));
+  --bg-surface: hsl(var(--card));
+  --bg-surface-hover: hsl(var(--secondary-hover));
+  --bg-hero: radial-gradient(120% 80% at 50% 0%, #e3eeff 0%, #f3f5f8 60%);
+  --border-subtle-hex: rgba(15, 23, 42, 0.14);
+  --border-hover: rgba(6, 98, 214, 0.45);
+  --text-primary: hsl(var(--foreground));
+  --text-secondary: #374151;
+  --text-muted: hsl(var(--muted-foreground));
+  --brand-primary: #0662d6;
+  --brand-hover: #0551b2;
+  --brand-accent: #4f46e5;
+  --background: 220 20% 96%;
+  --foreground: 222 24% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --popover: 0 0% 100%;
+  --popover-foreground: var(--foreground);
+  --primary: 214 95% 39%;
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 214 95% 34%;
+  --primary-active: 214 95% 30%;
+  --secondary: 220 14% 92%;
+  --secondary-foreground: 225 6% 13%;
+  --secondary-hover: 220 14% 87%;
+  --muted: 220 14% 93%;
+  --muted-foreground: 220 14% 36%;
+  --muted-hover: 220 14% 88%;
+  --accent: 214 95% 94%;
+  --accent-foreground: 214 95% 36%;
+  --accent-hover: 214 95% 89%;
+  --destructive: 0 74% 44%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-hover: 0 74% 38%;
+  --border: 220 13% 83%;
+  --border-strong: 220 12% 68%;
+  --border-subtle: 220 13% 88%;
+  --input: 220 10% 49%;
+  --ring: 214 95% 39%;
+  --success: 145 72% 29%;
+  --success-foreground: 0 0% 98%;
+  --success-50: 146 79% 96%;
+  --success-100: 146 79% 91%;
+  --success-hover: 145 72% 25%;
+  --warning: 32 95% 31%;
+  --warning-foreground: 0 0% 98%;
+  --warning-50: 39 85% 96%;
+  --warning-100: 39 85% 91%;
+  --warning-hover: 32 95% 28%;
+  --error: 0 74% 44%;
+  --error-foreground: 0 0% 98%;
+  --error-50: 2 85% 96%;
+  --error-100: 2 85% 91%;
+  --error-hover: 0 74% 38%;
+  --info: 214 95% 43%;
+  --info-foreground: 0 0% 98%;
+  --info-50: 215 79% 96%;
+  --info-100: 215 79% 91%;
+  --info-hover: 214 95% 37%;
+  --chart-1: 243 70% 39%;
+  --chart-2: 39 85% 55%;
+  --chart-3: 215 79% 55%;
+  --chart-4: 146 79% 41%;
+  --chart-5: 2 85% 55%;
+  --radius: 0.625rem;
+  --card-radius: 1.125rem;
+  --sidebar-background: 220 20% 97%;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: 220 13% 84%;
+  --sidebar-ring: var(--ring);
+  --surface-1: var(--card);
+  --surface-2: var(--background);
+  --surface-3: var(--muted);
+  --transition-fast: 120ms;
+  --transition-normal: 160ms;
+  --transition-slow: 200ms;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.08);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 0.12);
+  --shadow-xl: 0 24px 60px rgb(0 0 0 / 0.16);
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 44px;
+  --touch-target: var(--control-lg);
+  --line-ui: 1.5;
+}
 
-    /* Semantic HSL Tokens (IntelliJ New UI Light) */
-    --background: 220 20% 97%;
-    --foreground: 225 6% 13%;
-    --card: 0 0% 100%;
-    --card-foreground: 225 6% 13%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 225 6% 13%;
-
-    --primary: 220 86% 57%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 220 75% 51%;
-    --primary-active: 220 75% 45%;
-
-    --secondary: 225 14% 94%;
-    --secondary-foreground: 225 6% 13%;
-    --secondary-hover: 225 14% 90%;
-
-    --muted: 225 14% 93%;
-    --muted-foreground: 227 8% 42%;
-    --muted-hover: 225 14% 89%;
-
-    --accent: 221 83% 95%;
-    --accent-foreground: 220 75% 48%;
-    --accent-hover: 221 83% 91%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 100%;
-    --destructive-hover: 0 72% 45%;
-
-    --border: 223 11% 88%;
-    --border-strong: 222 10% 72%;
-    --border-subtle: 223 11% 90%;
-    --input: 223 11% 82%;
-    --input-focus: 220 86% 57%;
-    --ring: 220 86% 57%;
-
-    --success: 146 79% 41%;
-    --success-foreground: 0 0% 98%;
-    --success-50: 146 79% 96%;
-    --success-100: 146 79% 91%;
-    --success-hover: 146 79% 36%;
-
-    --warning: 39 85% 55%;
-    --warning-foreground: 0 0% 98%;
-    --warning-50: 39 85% 96%;
-    --warning-100: 39 85% 91%;
-    --warning-hover: 39 85% 50%;
-
-    --error: 2 85% 55%;
-    --error-foreground: 0 0% 98%;
-    --error-50: 2 85% 96%;
-    --error-100: 2 85% 91%;
-    --error-hover: 2 85% 50%;
-
-    --info: 215 79% 55%;
-    --info-foreground: 0 0% 98%;
-    --info-50: 215 79% 96%;
-    --info-100: 215 79% 91%;
-    --info-hover: 215 79% 50%;
-
-    --chart-1: 243 70% 39%;
-    --chart-2: 39 85% 55%;
-    --chart-3: 215 79% 55%;
-    --chart-4: 146 79% 41%;
-    --chart-5: 2 85% 55%;
-
-    --radius: 0.75rem;
-    --card-radius: 1rem;
-    --button-radius: 0.75rem;
-
-    --sidebar-background: 225 16% 96%;
-    --sidebar-foreground: 225 6% 13%;
-    --sidebar-primary: 220 86% 57%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 221 83% 94%;
-    --sidebar-accent-foreground: 220 75% 51%;
-    --sidebar-border: 223 11% 88%;
-    --sidebar-ring: 220 86% 57%;
-
-    --surface-1: 0 0% 100%;
-    --surface-2: 225 16% 96%;
-    --surface-3: 225 14% 93%;
-
-    --transition-fast: 150ms;
-    --transition-normal: 250ms;
-    --transition-slow: 350ms;
-
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  }
-
-  .dark {
-    /* Enhanced Midnight Slate SaaS Dark Tokens */
-    --bg-page: #0b1120;
-    --bg-surface: #111827;
-    --bg-surface-hover: #1e293b;
-    --bg-hero: radial-gradient(circle at top center, #1e1b4b 0%, #0f172a 60%, #0b1120 100%);
-    --border-subtle-hex: rgba(148, 163, 184, 0.14);
-    --border-hover: rgba(96, 165, 250, 0.45);
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --brand-primary: #3b82f6;
-    --brand-hover: #60a5fa;
-    --brand-accent: #818cf8;
-
-    --background: 222 47% 8%;
-    --foreground: 210 40% 98%;
-    --card: 222 39% 12%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 39% 12%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 213 94% 68%;
-    --primary-active: 217 91% 50%;
-
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --secondary-hover: 217 33% 22%;
-
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 70%;
-    --muted-hover: 217 33% 22%;
-
-    --accent: 217 55% 22%;
-    --accent-foreground: 213 94% 74%;
-    --accent-hover: 217 55% 27%;
-
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
-    --destructive-hover: 0 72% 45%;
-
-    --border: 217 33% 20%;
-    --border-strong: 217 33% 30%;
-    --border-subtle: 217 33% 16%;
-    --input: 217 33% 24%;
-    --input-focus: 217 91% 60%;
-    --ring: 217 91% 60%;
-
-    --sidebar-background: 222 47% 10%;
-    --sidebar-foreground: 210 40% 96%;
-    --sidebar-primary: 217 91% 60%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 217 65% 22%;
-    --sidebar-accent-foreground: 213 94% 74%;
-    --sidebar-border: 217 33% 18%;
-    --sidebar-ring: 217 91% 60%;
-
-    --surface-1: 222 39% 12%;
-    --surface-2: 222 47% 10%;
-    --surface-3: 217 33% 17%;
-  }
+.dark {
+  --bg-page: hsl(var(--background));
+  --bg-surface: hsl(var(--card));
+  --bg-surface-hover: hsl(var(--secondary-hover));
+  --bg-hero: radial-gradient(120% 80% at 50% 0%, #0a2a57 0%, #000000 62%);
+  --border-subtle-hex: rgba(84, 84, 88, 0.55);
+  --border-hover: rgba(10, 132, 255, 0.55);
+  --text-primary: hsl(var(--foreground));
+  --text-secondary: rgba(235, 235, 245, 0.74);
+  --text-muted: hsl(var(--muted-foreground));
+  --brand-primary: #0a84ff;
+  --brand-hover: #409cff;
+  --brand-accent: #5e5ce6;
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 240 3% 11%;
+  --card-foreground: var(--foreground);
+  --popover: 240 3% 14%;
+  --popover-foreground: var(--foreground);
+  --primary: 211 100% 69%;
+  --primary-foreground: 222 50% 9%;
+  --primary-hover: 211 100% 75%;
+  --primary-active: 211 100% 72%;
+  --secondary: 240 2% 18%;
+  --secondary-foreground: 210 40% 98%;
+  --secondary-hover: 240 2% 23%;
+  --muted: 240 2% 18%;
+  --muted-foreground: 240 5% 66%;
+  --muted-hover: 240 2% 23%;
+  --accent: 211 70% 18%;
+  --accent-foreground: 211 100% 70%;
+  --accent-hover: 211 70% 23%;
+  --destructive: 3 100% 69%;
+  --destructive-foreground: 222 50% 9%;
+  --destructive-hover: 3 100% 75%;
+  --border: 240 3% 22%;
+  --border-strong: 240 3% 32%;
+  --border-subtle: 240 3% 17%;
+  --input: 240 4% 55%;
+  --ring: 211 100% 69%;
+  --sidebar-background: 240 3% 8%;
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: 240 3% 18%;
+  --sidebar-ring: var(--ring);
+  --surface-1: var(--card);
+  --surface-2: var(--background);
+  --surface-3: var(--muted);
+  --success: 135 59% 64%;
+  --warning: 35 100% 55%;
+  --error: 3 100% 69%;
+  --info: 211 100% 69%;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.5);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.55);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 0.6);
+  --shadow-xl: 0 24px 60px rgb(0 0 0 / 0.65);
+  --success-foreground: 222 50% 9%;
+  --success-hover: var(--success);
+  --warning-foreground: 222 50% 9%;
+  --warning-hover: var(--warning);
+  --error-foreground: 222 50% 9%;
+  --error-hover: var(--error);
+  --info-foreground: 222 50% 9%;
+  --info-hover: var(--info);
 }
 
 @layer base {
@@ -203,31 +192,33 @@
     @apply border-border;
   }
 
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   html,
   body {
-    @apply bg-[var(--bg-page)] text-[var(--text-primary)] antialiased;
-    font-family: var(--font-jakarta), var(--font-khmer), sans-serif;
-    font-feature-settings:
-      "rlig" 1,
-      "calt" 1;
-    line-height: 1.65;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-jakarta), var(--font-khmer), system-ui, sans-serif;
+    line-height: var(--line-ui);
   }
 
-  :lang(km) body,
-  html[lang="km"] body {
-    line-height: 1.7;
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
   }
 
-  :lang(km) h1,
-  :lang(km) h2,
-  :lang(km) h3,
-  :lang(km) h4,
-  html[lang="km"] h1,
-  html[lang="km"] h2,
-  html[lang="km"] h3,
-  html[lang="km"] h4 {
-    line-height: 1.35;
-    letter-spacing: 0 !important;
+  :lang(km) {
+    --line-ui: 1.7;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6):lang(km) {
+    line-height: var(--line-ui);
+    letter-spacing: normal;
   }
 
   .badge-kh {
@@ -258,33 +249,109 @@
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
+    background: transparent;
   }
 
   ::-webkit-scrollbar-thumb {
     background: hsl(var(--border-strong));
-    border-radius: 4px;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary));
+    background-color: hsl(var(--muted-foreground));
   }
 
   dialog {
     @apply bg-card p-0 text-card-foreground shadow-xl;
     border: 1px solid hsl(var(--border));
     border-radius: var(--card-radius);
-    backdrop-filter: blur(8px);
   }
 
   dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
+  }
+}
+
+/* Keep the focus outline outside controls, or inside scrollable menu rows. */
+:where(button, a[href], input:not([type="hidden"]), select, textarea, [role], [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+:where([role="option"], [role="tab"], [role^="menuitem"]):focus-visible {
+  outline-offset: -2px;
+  outline-color: currentColor;
+}
+
+.ui-swatch:has(:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@layer components {
+  .ui-field {
+    @apply rounded-xl border border-input bg-card transition-colors placeholder:text-muted-foreground;
+  }
+}
+
+@media (pointer: coarse) {
+  :where(button, [role="button"], [role="tab"], [role="option"], [role^="menuitem"], .ui-hit-target) {
+    min-block-size: var(--touch-target);
+    min-inline-size: var(--touch-target);
+  }
+
+  :is(
+    .ui-field:is(input, select),
+    input:where(
+      :not([type]),
+      [type="text"],
+      [type="search"],
+      [type="number"],
+      [type="email"],
+      [type="password"],
+      [type="tel"],
+      [type="url"],
+      [type="date"],
+      [type="time"],
+      [type="datetime-local"]
+    ),
+    select
+  ) {
+    font-size: max(16px, 1rem);
+    min-block-size: var(--touch-target);
+  }
+
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  /* Keep the checkbox glyph compact inside its larger hit area. */
+  .ui-checkbox[data-state] {
+    display: inline-grid;
+    place-items: center;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .ui-checkbox::before {
+    content: "";
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid hsl(var(--input));
+    border-radius: calc(var(--radius) - 0.25rem);
+  }
+
+  .ui-checkbox:is([data-state="checked"], [data-state="indeterminate"])::before {
+    border-color: hsl(var(--primary));
+    background-color: hsl(var(--primary));
   }
 }
 
@@ -344,74 +411,6 @@
   .pagination {
     @apply mt-6 flex items-center justify-between rounded-lg bg-card px-4 py-3;
     @apply border border-border shadow-sm;
-  }
-
-  .bg-success {
-    background-color: hsl(var(--success));
-  }
-
-  .bg-success\/10 {
-    background-color: hsl(var(--success) / 0.1);
-  }
-
-  .text-success {
-    color: hsl(var(--success));
-  }
-
-  .bg-warning {
-    background-color: hsl(var(--warning));
-  }
-
-  .bg-warning\/10 {
-    background-color: hsl(var(--warning) / 0.1);
-  }
-
-  .text-warning {
-    color: hsl(var(--warning));
-  }
-
-  .bg-info {
-    background-color: hsl(var(--info));
-  }
-
-  .bg-info\/10 {
-    background-color: hsl(var(--info) / 0.1);
-  }
-
-  .text-info {
-    color: hsl(var(--info));
-  }
-
-  .bg-error {
-    background-color: hsl(var(--error));
-  }
-
-  .bg-error\/10 {
-    background-color: hsl(var(--error) / 0.1);
-  }
-
-  .text-error {
-    color: hsl(var(--error));
-  }
-
-  .bg-primary\/5 {
-    background-color: hsl(var(--primary) / 0.05);
-  }
-
-  .bg-primary\/10 {
-    background-color: hsl(var(--primary) / 0.1);
-  }
-
-  .bg-primary\/20 {
-    background-color: hsl(var(--primary) / 0.2);
-  }
-
-  .hover\:bg-primary\/5:hover {
-    background-color: hsl(var(--primary) / 0.05);
-  }
-
-  .hover\:bg-primary\/10:hover {
-    background-color: hsl(var(--primary) / 0.1);
   }
 
   .hover\:bg-muted\/30:hover {
@@ -521,288 +520,6 @@
   }
 }
 
-/* ==========================================================================
-   iOS-style design system (latest iOS look): system colors, grouped
-   backgrounds, large continuous radii, translucent "material" bars,
-   spring-like motion. Overrides the tokens above for light + dark.
-   ========================================================================== */
-:root {
-  --bg-page: #f3f5f8;
-  --bg-surface: #ffffff;
-  --bg-surface-hover: #e8ecf2;
-  --bg-hero: radial-gradient(120% 80% at 50% 0%, #e3eeff 0%, #f3f5f8 60%);
-  --border-subtle-hex: rgba(15, 23, 42, 0.14);
-  --border-hover: rgba(6, 98, 214, 0.45);
-  --text-primary: #141820;
-  --text-secondary: #374151;
-  --text-muted: #525b6b;
-  --brand-primary: #0662d6;
-  --brand-hover: #0551b2;
-  --brand-accent: #4f46e5;
-
-  --background: 220 20% 96%;
-  --foreground: 222 24% 10%;
-  --card: 0 0% 100%;
-  --card-foreground: 222 24% 10%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 24% 10%;
-  --primary: 214 95% 43%;
-  --primary-hover: 214 95% 37%;
-  --primary-active: 214 95% 32%;
-  --secondary: 220 14% 92%;
-  --secondary-hover: 220 14% 87%;
-  --muted: 220 14% 93%;
-  --muted-foreground: 220 14% 36%;
-  --muted-hover: 220 14% 88%;
-  --accent: 214 95% 94%;
-  --accent-foreground: 214 95% 36%;
-  --accent-hover: 214 95% 89%;
-  --destructive: 0 74% 44%;
-  --destructive-hover: 0 74% 38%;
-  --border: 220 13% 83%;
-  --border-strong: 220 12% 68%;
-  --border-subtle: 220 13% 88%;
-  --input: 220 13% 76%;
-  --input-focus: 214 95% 43%;
-  --ring: 214 95% 43%;
-  --success: 145 72% 29%;
-  --warning: 32 95% 34%;
-  --error: 0 74% 44%;
-  --info: 214 95% 43%;
-  --sidebar-background: 220 20% 97%;
-  --sidebar-primary: 214 95% 43%;
-  --sidebar-accent: 214 95% 94%;
-  --sidebar-accent-foreground: 214 95% 36%;
-  --sidebar-border: 220 13% 84%;
-  --sidebar-ring: 214 95% 43%;
-  --surface-1: 0 0% 100%;
-  --surface-2: 220 20% 96%;
-  --surface-3: 220 14% 93%;
-
-  --radius: 1rem;
-  --card-radius: 1.375rem;
-  --button-radius: 0.875rem;
-  --material: rgba(249, 249, 251, 0.72);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04);
-  --shadow: 0 2px 8px rgb(0 0 0 / 0.06);
-  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.08);
-  --shadow-lg: 0 14px 40px rgb(0 0 0 / 0.12);
-  --shadow-xl: 0 24px 60px rgb(0 0 0 / 0.16);
-  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
-}
-
-.dark {
-  --bg-page: #000000;
-  --bg-surface: #1c1c1e;
-  --bg-surface-hover: #2c2c2e;
-  --bg-hero: radial-gradient(120% 80% at 50% 0%, #0a2a57 0%, #000000 62%);
-  --border-subtle-hex: rgba(84, 84, 88, 0.55);
-  --border-hover: rgba(10, 132, 255, 0.55);
-  --text-primary: #ffffff;
-  --text-secondary: rgba(235, 235, 245, 0.74);
-  --text-muted: rgba(235, 235, 245, 0.55);
-  --brand-primary: #0a84ff;
-  --brand-hover: #409cff;
-  --brand-accent: #5e5ce6;
-
-  --background: 0 0% 0%;
-  --foreground: 0 0% 100%;
-  --card: 240 3% 11%;
-  --card-foreground: 0 0% 100%;
-  --popover: 240 3% 14%;
-  --popover-foreground: 0 0% 100%;
-  --primary: 211 100% 52%;
-  --primary-hover: 211 100% 63%;
-  --primary-active: 211 100% 45%;
-  --secondary: 240 2% 18%;
-  --secondary-hover: 240 2% 23%;
-  --muted: 240 2% 18%;
-  --muted-foreground: 240 5% 66%;
-  --muted-hover: 240 2% 23%;
-  --accent: 211 70% 18%;
-  --accent-foreground: 211 100% 70%;
-  --accent-hover: 211 70% 23%;
-  --destructive: 3 100% 61%;
-  --destructive-hover: 3 100% 68%;
-  --border: 240 3% 22%;
-  --border-strong: 240 3% 32%;
-  --border-subtle: 240 3% 17%;
-  --input: 240 3% 26%;
-  --input-focus: 211 100% 52%;
-  --ring: 211 100% 52%;
-  --success: 135 59% 49%;
-  --warning: 35 100% 55%;
-  --error: 3 100% 61%;
-  --info: 211 100% 52%;
-  --sidebar-background: 240 3% 8%;
-  --sidebar-primary: 211 100% 52%;
-  --sidebar-accent: 211 70% 18%;
-  --sidebar-accent-foreground: 211 100% 70%;
-  --sidebar-border: 240 3% 18%;
-  --sidebar-ring: 211 100% 52%;
-  --surface-1: 240 3% 11%;
-  --surface-2: 0 0% 0%;
-  --surface-3: 240 2% 18%;
-
-  --material: rgba(28, 28, 30, 0.72);
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.5);
-  --shadow: 0 2px 8px rgb(0 0 0 / 0.5);
-  --shadow-md: 0 6px 20px rgb(0 0 0 / 0.55);
-  --shadow-lg: 0 14px 40px rgb(0 0 0 / 0.6);
-  --shadow-xl: 0 24px 60px rgb(0 0 0 / 0.65);
-}
-
-html,
-body {
-  font-family:
-    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-jakarta), var(--font-khmer), "Segoe UI", system-ui,
-    sans-serif;
-  letter-spacing: -0.011em;
-  -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: transparent;
-  line-height: 1.5;
-  text-rendering: optimizeLegibility;
-}
-h1,
-h2,
-h3 {
-  letter-spacing: -0.022em;
-  font-weight: 700;
-}
-:lang(km) body,
-html[lang="km"] body {
-  letter-spacing: 0;
-  line-height: 1.7;
-}
-
-/* Translucent "material" navigation bars */
-header,
-[class*="backdrop-blur"] {
-  -webkit-backdrop-filter: saturate(180%) blur(22px);
-  backdrop-filter: saturate(180%) blur(22px);
-}
-header.sticky,
-header[class*="sticky"],
-header[class*="fixed"] {
-  background-color: var(--material) !important;
-  border-color: var(--border-subtle-hex) !important;
-}
-
-/* Continuous, softer surfaces */
-.rounded-lg {
-  border-radius: 0.625rem;
-}
-.rounded-xl {
-  border-radius: 0.75rem;
-}
-.rounded-2xl {
-  border-radius: 1.125rem;
-}
-.rounded-3xl {
-  border-radius: 1.5rem;
-}
-.table-container,
-.pagination {
-  border-radius: var(--card-radius);
-  box-shadow: var(--shadow-sm);
-}
-[class*="bg-card"].border,
-.border.bg-card {
-  border-color: var(--border-subtle-hex);
-}
-
-@layer base {
-  button,
-  [role="button"],
-  a[href],
-  input,
-  select,
-  textarea {
-    transition:
-      background-color 0.2s ease,
-      color 0.2s ease,
-      box-shadow 0.25s ease,
-      border-color 0.2s ease,
-      opacity 0.2s ease;
-  }
-}
-input,
-select,
-textarea {
-  border-radius: 0.75rem;
-}
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  box-shadow: 0 0 0 4px hsl(var(--primary) / 0.22);
-  outline: none;
-}
-:focus-visible {
-  outline: 2px solid hsl(var(--primary));
-  outline-offset: 2px;
-}
-
-/* Thin overlay-style scrollbars */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: hsl(var(--border-strong));
-  border-radius: 999px;
-  border: 3px solid transparent;
-  background-clip: content-box;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
-  background-clip: content-box;
-}
-
-dialog,
-[role="dialog"] {
-  border-radius: 1.5rem;
-  box-shadow: var(--shadow-xl);
-}
-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(14px);
-}
-
-/* Mobile: safe areas, comfortable 44px touch targets, no iOS input zoom */
-body {
-  padding-left: env(safe-area-inset-left);
-  padding-right: env(safe-area-inset-right);
-}
-@media (max-width: 768px) {
-  input,
-  select,
-  textarea {
-    font-size: 16px;
-  }
-  button:not([role="checkbox"]),
-  [role="button"],
-  a.button {
-    min-height: 44px;
-  }
-  .rounded-2xl {
-    border-radius: 1.25rem;
-  }
-}
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark light;
-  }
-}
-html.dark {
-  color-scheme: dark;
-}
-html:not(.dark) {
-  color-scheme: light;
-}
-
 /* ---- Rich content rendered from the database (tool guide, FAQs) and shown inside the admin editor ---- */
 .rt-content {
   overflow-wrap: anywhere;
@@ -899,7 +616,6 @@ html:not(.dark) {
   height: auto;
   border-radius: 0.75rem;
 }
-:lang(km) .rt-content,
 .rt-content:lang(km) {
   line-height: 1.9;
 }

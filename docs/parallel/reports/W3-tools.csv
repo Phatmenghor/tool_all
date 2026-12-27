@@ -1,0 +1,852 @@
+slug,category,verdict,oracle,note
+age-calculator,calculator,PASS,Date.UTC + Intl weekday; month end: 31 Jan to 1 Mar is 1 month 1 day; leap-day birth; no negative parts for any pair in 2024-2025,
+bmi-calculator,calculator,PASS,w/m^2 metric; imperial with exact lb/in; Asian cut-off 23,
+compound-interest-calculator,calculator,PASS,1000*1.01^12; 1000*1.1^2; ordinary annuity; annuity due,
+discount-calculator,calculator,PASS,80 -25% -10% +10% tax,
+loan-emi-calculator,calculator,PASS,annuity formula; zero interest,
+mortgage-calculator,calculator,PASS,annuity formula + tax/12 + insurance/12,
+percentage-calculator,calculator,PASS,hand,
+sales-tax-vat-calculator,calculator,PASS,hand; VAT removed: 110/1.1,
+scientific-calculator,calculator,PASS,hand/BigInt; sin 30 deg = 1/2; sin pi/2 rad = 1; log10 1000 = 3; ln e = 1,
+tip-bill-split-calculator,calculator,PASS,115/3; rounded up,
+adler-32-calculator,crypto,PASS,published test vector,
+aes-128-encryption-decryption,crypto,PASS,node:crypto aes-128-gcm encrypt; node:crypto aes-128-gcm ciphertext decrypts,
+aes-192-encryption-decryption,crypto,PASS,node:crypto aes-192-gcm encrypt; node:crypto aes-192-gcm ciphertext decrypts,
+aes-256-encryption-decryption,crypto,PASS,node:crypto aes-256-gcm encrypt; node:crypto aes-256-gcm ciphertext decrypts,
+aes-cbc-encryption-decryption,crypto,PASS,node:crypto aes-256-cbc encrypt; node:crypto aes-256-cbc ciphertext decrypts,
+aes-ccm-encryption-decryption,crypto,PASS,node:crypto aes-256-ccm encrypt; node:crypto aes-256-ccm ciphertext decrypts,
+aes-cmac-generator,crypto,PASS,RFC4493 example 2,
+aes-cmac-validator,crypto,PASS,RFC4493 example 2,
+aes-ctr-encryption-decryption,crypto,PASS,node:crypto aes-256-ctr encrypt; node:crypto aes-256-ctr ciphertext decrypts,
+aes-ecb-encryption-decryption,crypto,PASS,node:crypto aes-256-ecb encrypt; node:crypto aes-256-ecb ciphertext decrypts,
+aes-encryption-decryption,crypto,PASS,node:crypto aes-128-gcm encrypt; node:crypto aes-128-gcm ciphertext decrypts; node:crypto aes-192-gcm encrypt; node:crypto aes-192-gcm ciphertext decrypts; node,
+aes-gcm-encryption-decryption,crypto,PASS,node:crypto aes-256-gcm encrypt; node:crypto aes-256-gcm ciphertext decrypts,
+aes-key-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+aes-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+aes-siv-encryption-decryption,crypto,PASS,RFC5297 A.1 vector,
+api-key-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+argon2-hash-validator,crypto,PASS,node:crypto argon2id hash,
+argon2-key-derivation,crypto,PASS,node:crypto argon2id,
+argon2-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+argon2d-hash-generator,crypto,PASS,node:crypto argon2 recomputes PHC hash,
+argon2i-hash-generator,crypto,PASS,node:crypto argon2 recomputes PHC hash,
+argon2id-hash-generator,crypto,PASS,node:crypto argon2 recomputes PHC hash,
+asymmetric-encryption-algorithm-comparison,crypto,NOT TESTED,,static reference/comparison page; content not verified
+asymmetric-encryption-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+bcrypt-hash-generator,crypto,PASS,Apache htpasswd verifies the hash,
+bcrypt-hash-validator,crypto,PASS,hash made by Apache htpasswd,
+bcrypt-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+blake2b-hash-generator,crypto,PASS,"node:crypto blake2b512; node:crypto blake2b512 (empty-ish, base64)",
+blake2s-hash-generator,crypto,PASS,"node:crypto blake2s256; node:crypto blake2s256 (empty-ish, base64)",
+blake3-hash-generator,crypto,PASS,published test vector,
+blowfish-encryption-decryption,crypto,PASS,Schneier Blowfish vector,
+camellia-encryption-decryption,crypto,PASS,node:crypto camellia-128-cbc encrypt; node:crypto camellia-128-cbc ciphertext decrypts,
+certificate-and-pki-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+certificate-and-private-key-matcher,crypto,PASS,matching and other key,
+certificate-chain-validator,crypto,PASS,self-signed trusted root,
+certificate-expiry-checker,crypto,PASS,100 day certificate,
+certificate-fingerprint-generator,crypto,PASS,equals node fingerprint256,
+certificate-signing-request-decoder,crypto,PASS,openssl CSR,
+certificate-signing-request-generator,crypto,PASS,openssl req -verify accepts it,
+chacha20-encryption-decryption,crypto,PASS,node:crypto chacha20 (counter 0),
+chacha20-poly1305-encryption-decryption,crypto,PASS,node:crypto chacha20-poly1305 encrypt; node:crypto chacha20-poly1305 ciphertext decrypts,
+chacha20-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+checksum-manifest-generator,crypto,PASS,sha256sum format,
+checksum-manifest-validator,crypto,PASS,sha256sum format,
+crc16-calculator,crypto,PASS,published test vector,
+crc32-calculator,crypto,PASS,published test vector; node:zlib crc32,
+crc32c-calculator,crypto,PASS,published test vector,
+crc64-calculator,crypto,PASS,published test vector,
+crc8-calculator,crypto,PASS,published test vector,
+cryptographic-algorithm-compatibility-checker,crypto,NOT TESTED,,no correctness assertion written
+cryptographic-configuration-analyzer,crypto,PASS,TLS 1.0 and RC4 are deprecated,
+cryptographic-key-strength-analyzer,crypto,PASS,NIST SP 800-57: AES-256; NIST SP 800-57: RSA-1024 is weak,
+cryptographic-padding-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+cryptographic-randomness-analyzer,crypto,PASS,all-zero bytes have entropy 0,
+cryptography-best-practices,crypto,NOT TESTED,,static reference/comparison page; content not verified
+csrf-token-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+der-key-viewer,crypto,PASS,DER length and SHA-256 from node,
+des-encryption-decryption,crypto,PASS,textbook DES vector,
+diffie-hellman-key-exchange,crypto,PASS,both sides derive the same secret (RFC3526 group checked by node),
+digital-signature-generator,crypto,PASS,signature verified by node:crypto (ed25519),
+digital-signature-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+digital-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ed25519),
+dsa-signature-generator,crypto,PASS,"signature satisfies the DSA equation (independent BigInt, OpenSSL modp14 prime)",
+dsa-signature-validator,crypto,PASS,validator agrees with generator and rejects tampering,
+ecc-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (ecprime256v1); node:crypto parses the generated key pair (ecsecp256k1),
+ecc-key-validator,crypto,PASS,node EC key,
+ecc-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+ecdh-key-exchange,crypto,PASS,shared secret equals node diffieHellman,
+ecdsa-signature-generator,crypto,PASS,signature verified by node:crypto (ec),
+ecdsa-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ec); accepts an OpenSSL high-S signature on P-256; accepts an OpenSSL high-S signature on P-384;,
+ecies-encryption-decryption,crypto,PASS,round trip + tamper,round trip and tamper only; envelope not checked by a second implementation
+ed25519-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (ed25519),
+ed25519-signature-generator,crypto,PASS,signature verified by node:crypto (ed25519),
+ed25519-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ed25519),
+ed448-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (ed448),
+ed448-signature-generator,crypto,PASS,signature verified by node:crypto (ed448),
+ed448-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ed448),
+elgamal-encryption-decryption,crypto,PASS,round trip + tamper,round trip and tamper only; envelope not checked by a second implementation
+encrypted-file-format-inspector,crypto,NOT TESTED,,no correctness assertion written
+encryption-key-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+encryption-key-size-calculator,crypto,PASS,NIST SP 800-57: RSA-3072 = 128-bit,
+encryption-mode-comparison,crypto,NOT TESTED,,static reference/comparison page; content not verified
+encryption-modes-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+encryption-output-size-calculator,crypto,PASS,AES-GCM: n + 16 tag + 12 IV; AES-CBC PKCS7: 1008 + 16 IV,
+encryption-performance-benchmark,crypto,NOT TESTED,,no correctness assertion written
+encryption-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+fernet-encryption-decryption,crypto,PASS,token verified and decrypted by node:crypto (Fernet spec),
+file-blake3-calculator,crypto,PASS,BLAKE3 vector,
+file-checksum-generator,crypto,PASS,node:crypto,
+file-checksum-validator,crypto,PASS,node:crypto; wrong digest,
+file-encryption-decryption,crypto,PASS,"node:crypto opens the file, decrypt restores it, wrong password fails",
+file-hash-comparison,crypto,PASS,same bytes; different bytes,
+file-integrity-checker,crypto,PASS,node:crypto,
+file-md5-calculator,crypto,PASS,node:crypto,
+file-sha-1-calculator,crypto,PASS,node:crypto,
+file-sha-256-calculator,crypto,PASS,node:crypto,
+file-sha-512-calculator,crypto,PASS,node:crypto,
+file-signature-generator,crypto,PASS,signature verified by node:crypto (ed25519),
+file-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ed25519),
+fletcher-checksum-calculator,crypto,PASS,published test vector,
+fnv-1-hash-generator,crypto,PASS,published test vector,
+fnv-1a-hash-generator,crypto,PASS,published test vector,
+gpg-key-pair-generator,crypto,PASS,gpg imports the generated keys,
+hash-algorithm-comparison,crypto,PASS,node:crypto,
+hash-algorithm-identifier,crypto,PASS,node:crypto digest,
+hash-avalanche-effect-visualizer,crypto,PASS,node:crypto,
+hash-collision-demonstrator,crypto,PASS,node:crypto re-hashes the colliding pair,
+hash-comparison-tool,crypto,PASS,node:crypto; hand: differ,
+hash-format-detector,crypto,PASS,node:crypto digest,
+hash-format-validator,crypto,PASS,node:crypto digest length; one char short,
+hash-length-calculator,crypto,PASS,FIPS 180-4 sizes,
+hash-performance-benchmark,crypto,NOT TESTED,,no correctness assertion written
+hashing-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+hkdf-key-derivation,crypto,PASS,node:crypto hkdf,
+hkdf-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+hmac-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-md5-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+hmac-secret-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+hmac-sha1-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-sha224-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-sha256-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-sha3-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-sha384-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-sha512-generator,crypto,PASS,node:crypto HMAC; node:crypto HMAC long utf8 key,
+hmac-validator,crypto,PASS,node:crypto HMAC; tampered,
+hotp-counter-calculator,crypto,PASS,8-byte big-endian counter by BigInt,
+hotp-generator,crypto,PASS,RFC4226 appendix D,
+hotp-validator,crypto,PASS,RFC4226 appendix D; wrong code,
+hybrid-encryption-decryption,crypto,PASS,round trip + tamper,round trip and tamper only; envelope not checked by a second implementation
+image-encryption-decryption,crypto,PASS,"node:crypto opens the file, decrypt restores it, wrong password fails",
+initialization-vector-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+jks-keystore-generator,crypto,PASS,keytool lists the generated keystore,
+jks-keystore-viewer,crypto,PASS,keytool-made JKS,
+jks-to-pkcs12-converter,crypto,PASS,openssl opens the converted file,
+json-encryption-decryption,crypto,PASS,node:crypto opens the envelope; round trip + wrong password,
+keccak-256-hash-generator,crypto,PASS,published test vector,
+keccak-512-hash-generator,crypto,PASS,published test vector,
+key-exchange-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+key-fingerprint-generator,crypto,PASS,node hash of the DER SPKI,
+md2-hash-generator,crypto,PASS,published test vector,
+md4-hash-generator,crypto,PASS,published test vector,
+md5-hash-generator,crypto,PASS,"node:crypto md5; node:crypto md5 (empty-ish, base64)",
+message-authentication-code-generator,crypto,PASS,node:crypto HMAC,
+message-authentication-code-validator,crypto,PASS,node:crypto HMAC,
+message-signature-generator,crypto,PASS,signature verified by node:crypto (ec),
+message-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (ec),
+ml-dsa-key-pair-generator,crypto,PASS,OpenSSL verifies a signature made with the generated secret key,
+ml-dsa-signature-generator,crypto,PASS,OpenSSL verifies the signature,
+ml-dsa-signature-validator,crypto,PASS,accepts an OpenSSL signature and rejects tampering,
+ml-kem-encapsulation-decapsulation,crypto,PASS,OpenSSL decapsulates to the same secret,
+ml-kem-key-pair-generator,crypto,PASS,OpenSSL encapsulates to the generated public key,
+multi-hash-generator,crypto,PASS,node:crypto,
+multiple-file-hash-calculator,crypto,PASS,node:crypto,
+murmurhash-generator,crypto,PASS,published test vector,
+nonce-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+oauth-token-inspector,crypto,PASS,expired at currentTime,
+openid-connect-id-token-inspector,crypto,PASS,claims match,
+otp-authentication-qr-code-generator,crypto,NOT TESTED,,generated code not executed (no toolchain/framework here)
+otp-authentication-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+otp-authentication-uri-generator,crypto,PASS,Google key URI format,
+otp-authentication-uri-parser,crypto,PASS,Google key URI format,
+otp-secret-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+padding-format-inspector,crypto,PASS,PKCS7 by hand,
+passphrase-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+password-based-file-encryption-decryption,crypto,PASS,"node:crypto opens the file, decrypt restores it, wrong password fails",
+password-entropy-calculator,crypto,PASS,length*log2(pool),
+password-hash-format-detector,crypto,PASS,published bcrypt string,
+password-hash-generator,crypto,PASS,Apache htpasswd verifies bcrypt choice,
+password-hash-parameter-analyzer,crypto,PASS,PHC string by hand,
+password-hash-validator,crypto,PASS,node:crypto argon2id hash,
+password-hashing-algorithm-comparison,crypto,NOT TESTED,,static reference/comparison page; content not verified
+password-hashing-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+password-strength-checker,crypto,PASS,'password' is in every common list,
+pbkdf2-key-derivation,crypto,PASS,node:crypto pbkdf2,
+pbkdf2-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+pdf-encryption-decryption,crypto,PASS,"node:crypto opens the file, decrypt restores it, wrong password fails",
+pem-key-viewer,crypto,PASS,"RSA type, DER length and SHA-256 from node",
+pem-to-pkcs12-converter,crypto,PASS,openssl pkcs12 opens the file,
+pepper-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+pgp-file-encryption-decryption,crypto,PASS,gpg decrypts the encrypted file,
+pgp-key-inspector,crypto,PASS,fingerprint equals gpg,
+pgp-message-encryption-decryption,crypto,PASS,gpg decrypts tool output; tool decrypts gpg output,
+pgp-signature-generator,crypto,PASS,gpg verifies the cleartext signature,
+pgp-signature-validator,crypto,PASS,accepts a gpg signature and rejects tampering,
+pkcs1-key-converter,crypto,PASS,same bytes as node:crypto export,
+pkcs12-generator,crypto,PASS,openssl pkcs12 opens the file,
+pkcs12-to-jks-converter,crypto,PASS,keytool lists the converted keystore,
+pkcs12-to-pem-converter,crypto,PASS,openssl-made PKCS#12,
+pkcs12-viewer,crypto,PASS,openssl-made PKCS#12,
+pkcs7-padding-unpadding,crypto,PASS,RFC5652 by hand,
+pkcs8-key-converter,crypto,PASS,same bytes as node:crypto export,
+poly1305-generator,crypto,PASS,RFC8439 2.5.2,
+poly1305-validator,crypto,PASS,RFC8439 2.5.2,
+post-quantum-algorithm-comparison,crypto,NOT TESTED,,static reference/comparison page; content not verified
+post-quantum-cryptography-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+private-key-encryption-decryption,crypto,PASS,openssl-compatible encrypted PKCS#8 opens with node,
+private-key-passphrase-changer,crypto,PASS,node opens the key with the new passphrase only,
+public-and-private-key-matcher,crypto,PASS,matching and non-matching node pairs,
+public-key-fingerprint-generator,crypto,PASS,SHA-256 of the SPKI DER,
+rc4-encryption-decryption,crypto,PASS,RFC6229 40-bit key keystream,
+recovery-code-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+ripemd-160-hash-generator,crypto,PASS,"node:crypto ripemd160; node:crypto ripemd160 (empty-ish, base64)",
+rsa-encryption-decryption,crypto,PASS,interoperates with node:crypto oaep,
+rsa-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (rsa),
+rsa-key-validator,crypto,PASS,"node key valid, corrupted key invalid",
+rsa-oaep-encryption-decryption,crypto,PASS,interoperates with node:crypto oaep,
+rsa-pkcs1-v15-encryption-decryption,crypto,PASS,interoperates with node:crypto pkcs1,
+rsa-pss-signature-generator,crypto,PASS,signature verified by node:crypto (rsa),
+rsa-pss-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (rsa),
+rsa-public-key-extractor,crypto,PASS,node:crypto public key,
+rsa-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+rsa-signature-generator,crypto,PASS,signature verified by node:crypto (rsa),
+rsa-signature-validator,crypto,PASS,accepts a node:crypto signature and rejects a tampered message (rsa),
+salt-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+salt-pepper-iv-and-nonce-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+scrypt-hash-generator,crypto,PASS,node:crypto recomputes the hash,
+scrypt-hash-validator,crypto,PASS,node:crypto scrypt hash,
+scrypt-key-derivation,crypto,PASS,node:crypto scrypt,
+scrypt-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+secure-random-bytes-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+secure-random-number-generator,crypto,PASS,unique values stay in range,
+secure-random-string-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+secure-token-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+self-signed-certificate-generator,crypto,PASS,node X509Certificate verifies self-signature,
+serpent-encryption-decryption,crypto,PASS,Serpent published vector,
+session-secret-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+sha-1-hash-generator,crypto,PASS,"node:crypto sha1; node:crypto sha1 (empty-ish, base64)",
+sha-224-hash-generator,crypto,PASS,"node:crypto sha224; node:crypto sha224 (empty-ish, base64)",
+sha-256-hash-generator,crypto,PASS,"node:crypto sha256; node:crypto sha256 (empty-ish, base64)",
+sha-384-hash-generator,crypto,PASS,"node:crypto sha384; node:crypto sha384 (empty-ish, base64)",
+sha-512-224-hash-generator,crypto,PASS,"node:crypto sha512-224; node:crypto sha512-224 (empty-ish, base64)",
+sha-512-256-hash-generator,crypto,PASS,"node:crypto sha512-256; node:crypto sha512-256 (empty-ish, base64)",
+sha-512-hash-generator,crypto,PASS,"node:crypto sha512; node:crypto sha512 (empty-ish, base64)",
+sha-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+sha3-224-hash-generator,crypto,PASS,"node:crypto sha3-224; node:crypto sha3-224 (empty-ish, base64)",
+sha3-256-hash-generator,crypto,PASS,"node:crypto sha3-256; node:crypto sha3-256 (empty-ish, base64)",
+sha3-384-hash-generator,crypto,PASS,"node:crypto sha3-384; node:crypto sha3-384 (empty-ish, base64)",
+sha3-512-hash-generator,crypto,PASS,"node:crypto sha3-512; node:crypto sha3-512 (empty-ish, base64)",
+shake128-hash-generator,crypto,PASS,node:crypto,
+shake256-hash-generator,crypto,PASS,node:crypto,
+signature-format-converter,crypto,PASS,OpenSSL DER and IEEE-P1363 encodings of real signatures,
+siphash-generator,crypto,PASS,SipHash-2-4 reference vector (len 15),
+slh-dsa-key-pair-generator,crypto,PASS,OpenSSL verifies a signature made with the generated secret key,
+slh-dsa-signature-generator,crypto,PASS,OpenSSL verifies the signature,
+slh-dsa-signature-validator,crypto,PASS,accepts an OpenSSL signature and rejects tampering,
+sm3-hash-generator,crypto,PASS,"node:crypto sm3; node:crypto sm3 (empty-ish, base64)",
+sm4-encryption-decryption,crypto,PASS,node:crypto sm4-cbc encrypt; node:crypto sm4-cbc ciphertext decrypts,
+ssh-key-format-converter,crypto,PASS,ssh-keygen PKCS8 export,
+ssh-key-pair-generator,crypto,PASS,ssh-keygen reads the key pair,
+ssh-public-key-viewer,crypto,PASS,fingerprint equals ssh-keygen -l,
+ssl-certificate-decoder,crypto,PASS,openssl certificate fields,
+ssl-tls-cryptography-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+symmetric-encryption-algorithm-comparison,crypto,NOT TESTED,,static reference/comparison page; content not verified
+symmetric-encryption-reference,crypto,NOT TESTED,,static reference/comparison page; content not verified
+text-encryption-decryption,crypto,PASS,node:crypto opens the envelope; round trip + wrong password,
+tiger-hash-generator,crypto,PASS,published test vector,
+token-claims-viewer,crypto,PASS,node:crypto-built JWT,
+token-expiration-calculator,crypto,PASS,exp - iat,
+token-signature-inspector,crypto,PASS,node:crypto HMAC; wrong secret,
+totp-generator,crypto,PASS,RFC6238 appendix B,
+totp-time-step-calculator,crypto,PASS,RFC6238 T=(t-T0)/X,
+totp-validator,crypto,PASS,RFC6238 appendix B; outside window,
+triple-des-encryption-decryption,crypto,PASS,node:crypto des-ede3-cbc encrypt; node:crypto des-ede3-cbc ciphertext decrypts,
+twofish-encryption-decryption,crypto,PASS,Twofish paper vector,
+weak-algorithm-detector,crypto,PASS,MD5 and DES are broken,
+webhook-secret-generator,crypto,PASS,output format/length and non-repetition,format/length/distinctness only; randomness quality not measured
+whirlpool-hash-generator,crypto,PASS,published test vector,
+x25519-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (x25519),
+x448-key-pair-generator,crypto,PASS,node:crypto parses the generated key pair (x448),
+x509-certificate-decoder,crypto,PASS,openssl certificate fields,
+x509-certificate-generator,crypto,PASS,node X509Certificate verifies self-signature,
+xchacha20-poly1305-encryption-decryption,crypto,PASS,draft-irtf-cfrg-xchacha A.3.1,
+xml-encryption-decryption,crypto,PASS,node:crypto opens the envelope; round trip + wrong password,
+xxh3-hash-generator,crypto,PASS,published test vector,
+xxhash-generator,crypto,PASS,published test vector,
+yaml-encryption-decryption,crypto,PASS,node:crypto opens the envelope; round trip + wrong password,
+add-subtract-time-calculator,datetime,PASS,month end clamps; leap year clamp; DST spring forward: 01:30 + 1h = 03:30; Date.UTC arithmetic,
+countdown-target-calculator,datetime,PASS,non-leap year length; past target,
+timezone-converter,datetime,PASS,Intl (ICU); repeated hour flagged,
+working-days-calculator,datetime,PASS,count by Date.getUTCDay; two weekday holidays; Fri + 5 working days,
+world-clock-meeting-planner,datetime,PASS,09-17 overlap UTC+0/UTC+7 is one 60-min start; same zone: 09:00..16:00 every 30 min = 15 starts; UTC+0 and UTC+12 never overlap,
+ascii-character-table,encoding,NOT TESTED,,static reference/comparison page; content not verified
+ascii-encoder-decoder,encoding,PASS,ASCII table,
+ascii-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+ascii-validator,encoding,PASS,hand,
+ascii85-encoder-decoder,encoding,PASS,python base64.a85encode,
+asn-1-decoder,encoding,PASS,X.690 by hand,
+asn-1-structure-viewer,encoding,PASS,X.690 by hand,
+atbash-cipher-encoder-decoder,encoding,PASS,Atbash table,
+audio-to-base64,encoding,PASS,Buffer,
+automatic-encoding-decoder,encoding,PASS,Buffer,
+automatic-encoding-detector,encoding,PASS,Buffer,
+bacon-cipher-encoder-decoder,encoding,PASS,Bacon 26-letter table,
+base-encoding-converter,encoding,PASS,Buffer + test base32,
+base-encoding-detector,encoding,PASS,Buffer,
+base-encoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+base-encoding-validator,encoding,PASS,Buffer; hand: bad length,
+base16-encoder-decoder,encoding,PASS,Buffer,
+base32-encoder-decoder,encoding,PASS,test reimplementation of RFC4648; RFC4648 vector,
+base32-validator,encoding,PASS,RFC4648 vector; hand: '1' not in alphabet,
+base32hex-encoder-decoder,encoding,PASS,RFC4648 vector,
+base36-encoder-decoder,encoding,PASS,BigInt toString(36),
+base45-encoder-decoder,encoding,PASS,RFC9285 vectors,
+base58-encoder-decoder,encoding,PASS,published base58 vector; test BigInt reimplementation,
+base58-validator,encoding,PASS,published base58 vector; hand: 0 O I l excluded,
+base58check-encoder-decoder,encoding,PASS,Bitcoin genesis address,
+base62-encoder-decoder,encoding,PASS,test BigInt reimplementation,
+base64-encoder-decoder,encoding,PASS,Buffer; RFC4648 vector,
+base64-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+base64-to-audio,encoding,PASS,Buffer,
+base64-to-file,encoding,PASS,Buffer,
+base64-to-font,encoding,PASS,Buffer,
+base64-to-gzip,encoding,PASS,node:zlib,
+base64-to-image,encoding,PASS,Buffer,
+base64-to-pdf,encoding,PASS,Buffer,
+base64-to-svg,encoding,PASS,Buffer,
+base64-to-video,encoding,PASS,Buffer,
+base64-to-zlib,encoding,PASS,node:zlib,
+base64-validator,encoding,PASS,Buffer; hand: illegal chars,
+base64url-encoder-decoder,encoding,PASS,Buffer,
+base64url-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+base85-encoder-decoder,encoding,PASS,python base64.b85encode; python base64.a85encode,
+base91-encoder-decoder,encoding,PASS,basE91 reference vector,
+big5-converter,encoding,PASS,python codecs,
+binary-coded-decimal-encoder-decoder,encoding,PASS,hand packed BCD,
+binary-data-viewer,encoding,PASS,Buffer,
+binary-entropy-calculator,encoding,PASS,Shannon by hand: 4 distinct bytes,
+binary-number-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+binary-to-decimal,encoding,PASS,BigInt,
+binary-to-file,encoding,PASS,Buffer,
+binary-to-hexadecimal,encoding,PASS,BigInt,
+binary-to-octal,encoding,PASS,BigInt,
+binary-to-text,encoding,PASS,Buffer,
+binary-validator,encoding,PASS,hand,
+braille-text-converter,encoding,PASS,Grade 1 braille dots,
+braille-text-decoder,encoding,PASS,Grade 1 braille dots,
+brotli-compressor-decompressor,encoding,PASS,node:zlib decompresses output; node:zlib compresses input,
+bson-encoder-decoder,encoding,PASS,bsonspec.org example,
+byte-array-converter,encoding,PASS,Buffer,
+byte-array-to-hexadecimal,encoding,PASS,Buffer,
+byte-array-to-text,encoding,PASS,Buffer,
+byte-frequency-analyzer,encoding,PASS,count by hand,
+byte-length-calculator,encoding,PASS,Buffer.byteLength,
+byte-order-mark-detector,encoding,PASS,Unicode BOM table,
+byte-order-mark-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+byte-order-mark-remover,encoding,PASS,Unicode BOM table,
+bzip2-compressor-decompressor,encoding,PASS,python bz2,
+c-string-escape-unescape,encoding,PASS,C lexical rules by hand,
+caesar-cipher-encoder-decoder,encoding,PASS,hand shift 3,
+cbor-encoder-decoder,encoding,PASS,RFC8949 appendix A,
+certificate-base64-decoder,encoding,PASS,openssl-generated certificate,
+character-encoding-converter,encoding,PASS,python shift_jis,
+character-encoding-detector,encoding,PASS,UTF-8 of Khmer,
+character-encoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+character-encoding-validator,encoding,PASS,RFC3629,
+character-frequency-analyzer,encoding,PASS,count by hand,
+compression-comparison-tool,encoding,PASS,node:zlib size,
+compression-format-detector,encoding,PASS,node:zlib,
+compression-ratio-calculator,encoding,PASS,hand 1e6/250e3,
+compression-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+control-character-detector,encoding,PASS,C0 table: BEL,
+control-character-remover,encoding,PASS,C0 table,
+cpp-string-escape-unescape,encoding,PASS,C lexical rules by hand,
+csharp-string-escape-unescape,encoding,PASS,language lexical rules by hand,
+css-escape-unescape,encoding,PASS,CSSOM CSS.escape rules,
+csv-string-escape-unescape,encoding,PASS,RFC4180,
+custom-radix-converter,encoding,PASS,BigInt toString(2),
+data-uri-generator,encoding,PASS,Buffer,
+data-uri-parser,encoding,PASS,hand (RFC2397),
+data-uri-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+data-uri-to-file,encoding,PASS,Buffer,
+data-uri-to-image,encoding,PASS,Buffer,
+data-uri-to-svg,encoding,PASS,decodeURIComponent,
+data-uri-validator,encoding,PASS,hand (RFC2397),
+decimal-ascii-to-text,encoding,PASS,Buffer,
+decimal-to-binary,encoding,PASS,BigInt,
+decimal-to-hexadecimal,encoding,PASS,BigInt,
+decimal-to-octal,encoding,PASS,BigInt,
+deflate-compressor-decompressor,encoding,PASS,node:zlib decompresses output; node:zlib compresses input,
+der-to-pem,encoding,PASS,RFC7468 by hand,
+encoded-data-size-calculator,encoding,PASS,base64 4*ceil(n/3),
+encoded-text-analyzer,encoding,PASS,Buffer base64,
+encoding-and-decoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+encoding-chain-builder,encoding,PASS,Buffer,
+encoding-chain-decoder,encoding,PASS,Buffer,
+encoding-comparison-tool,encoding,PASS,Buffer,
+encoding-compatibility-checker,encoding,PASS,Khmer not in latin1,
+encoding-error-troubleshooter,encoding,PASS,mojibake cp1252,
+encoding-overhead-calculator,encoding,PASS,base64 4*ceil(n/3),
+encoding-round-trip-tester,encoding,PASS,lossless codecs must pass,
+encoding-security-best-practices,encoding,NOT TESTED,,static reference/comparison page; content not verified
+encoding-vs-encryption-vs-hashing,encoding,NOT TESTED,,static reference/comparison page; content not verified
+endianness-converter,encoding,PASS,Buffer.swap32,
+endianness-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+euc-jp-converter,encoding,PASS,python codecs,
+euc-kr-converter,encoding,PASS,python codecs,
+file-character-encoding-converter,encoding,PASS,Buffer utf16le,
+file-encoding-detector,encoding,PASS,UTF-16LE BOM,
+file-signature-detector,encoding,PASS,PDF signature,
+file-to-base64,encoding,PASS,Buffer,
+file-to-binary,encoding,PASS,Number.toString(2),
+file-to-data-uri,encoding,PASS,Buffer,
+file-to-hexadecimal,encoding,PASS,Buffer,
+font-to-base64,encoding,PASS,Buffer,
+form-url-encoder-decoder,encoding,PASS,URLSearchParams,
+gb18030-converter,encoding,PASS,python codecs,
+gbk-converter,encoding,PASS,python codecs,
+go-string-escape-unescape,encoding,PASS,language lexical rules by hand,
+gzip-compressor-decompressor,encoding,PASS,node:zlib decompresses output; node:zlib compresses input,
+gzip-to-base64,encoding,PASS,node:zlib decompresses output,
+hex-dump-decoder,encoding,PASS,xxd format by hand,
+hex-dump-generator,encoding,PASS,xxd format by hand,
+hexadecimal-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+hexadecimal-to-binary,encoding,PASS,BigInt,
+hexadecimal-to-byte-array,encoding,PASS,Buffer,
+hexadecimal-to-decimal,encoding,PASS,BigInt,
+hexadecimal-to-file,encoding,PASS,Buffer,
+hexadecimal-to-octal,encoding,PASS,BigInt,
+hexadecimal-to-text,encoding,PASS,Buffer,
+hexadecimal-validator,encoding,PASS,hand,
+hexadecimal-viewer,encoding,PASS,Buffer,
+html-entity-encoder-decoder,encoding,PASS,WHATWG entity table,
+html-entity-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+html-escape-unescape,encoding,PASS,HTML spec by hand,
+html-named-entity-encoder,encoding,PASS,WHATWG entity table,
+html-numeric-entity-encoder,encoding,PASS,code points,
+http-authorization-header-parser,encoding,PASS,RFC7617 example,
+http-basic-authentication-encoder-decoder,encoding,PASS,RFC7617 example,
+http-chunked-transfer-encoder-decoder,encoding,PASS,RFC9112 7.1 format by hand,
+http-content-encoding-inspector,encoding,PASS,RFC9110 q-values by hand,
+http-transfer-encoding-inspector,encoding,PASS,RFC9112 by hand,
+ieee-754-floating-point-converter,encoding,PASS,DataView,
+image-to-base64,encoding,PASS,Buffer,
+image-to-data-uri,encoding,PASS,Buffer,
+internationalized-domain-name-encoder-decoder,encoding,PASS,node:url domainToASCII,
+iso-8859-1-converter,encoding,PASS,python codecs,
+java-string-escape-unescape,encoding,PASS,language lexical rules by hand,
+javascript-string-escape-unescape,encoding,PASS,ECMAScript by hand,
+json-string-escape-unescape,encoding,PASS,JSON.stringify,
+jwt-encoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+kotlin-string-escape-unescape,encoding,PASS,language lexical rules by hand,
+leetspeak-encoder-decoder,encoding,PASS,conventional basic map,
+lz4-compressor-decompressor,encoding,PASS,LZ4 block spec: literal-only block,
+lzma-compressor-decompressor,encoding,PASS,python lzma (alone format),
+markdown-escape-unescape,encoding,PASS,CommonMark backslash escapes,
+messagepack-encoder-decoder,encoding,PASS,msgpack spec by hand,
+mime-encoder-decoder,encoding,PASS,Buffer,
+mime-encoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+mime-header-encoder-decoder,encoding,PASS,Buffer RFC2047; Buffer,
+mime-type-detector,encoding,PASS,PNG signature,
+mojibake-detector,encoding,PASS,python utf-8 read as cp1252,
+mojibake-repair-tool,encoding,PASS,python utf-8 read as cp1252,
+morse-code-encoder-decoder,encoding,PASS,ITU-R M.1677,
+multipart-form-data-encoder,encoding,PASS,RFC7578 by hand,
+multipart-form-data-parser,encoding,PASS,RFC7578 by hand,
+multiple-encoding-layer-analyzer,encoding,PASS,Buffer two layers,
+nato-phonetic-alphabet-converter,encoding,PASS,ICAO alphabet,
+non-printable-character-remover,encoding,PASS,Unicode categories,
+number-base-conversion-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+number-base-converter,encoding,PASS,BigInt toString(36),
+octal-number-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+octal-to-binary,encoding,PASS,BigInt,
+octal-to-decimal,encoding,PASS,BigInt,
+octal-to-hexadecimal,encoding,PASS,BigInt,
+octal-to-text,encoding,PASS,Buffer,
+pdf-to-base64,encoding,PASS,Buffer,
+pem-encoder-decoder,encoding,PASS,RFC7468 by hand,
+pem-to-der,encoding,PASS,Buffer,
+percent-encoder-decoder,encoding,PASS,RFC3986 unreserved via python quote; python unquote,
+percent-encoding-validator,encoding,PASS,RFC3986,
+php-string-escape-unescape,encoding,PASS,PHP double-quoted rules,
+powershell-argument-escaper,encoding,PASS,PowerShell single-quote doubling,
+printable-character-detector,encoding,PASS,Unicode categories,
+protocol-buffers-encoder-decoder,encoding,PASS,protobuf.dev encoding guide 08 96 01; protobuf.dev encoding guide string field,
+punycode-encoder-decoder,encoding,PASS,RFC3492 / Node url; RFC3492,
+python-string-escape-unescape,encoding,PASS,python repr,
+quoted-printable-encoder-decoder,encoding,PASS,python quopri,
+regex-escape-unescape,encoding,PASS,ECMAScript metacharacters,
+rfc-2047-encoder-decoder,encoding,PASS,Buffer RFC2047; Buffer,
+rfc-5987-encoder-decoder,encoding,PASS,RFC5987 3.2.2 example,
+rot13-encoder-decoder,encoding,PASS,python codecs rot13,
+rot47-encoder-decoder,encoding,PASS,ROT47 by hand,
+ruby-string-escape-unescape,encoding,PASS,Ruby double-quoted rules,
+shell-argument-escaper,encoding,PASS,POSIX sh: echoed by real sh; POSIX sh quoting rules,
+shift-jis-converter,encoding,PASS,python codecs,
+signed-and-unsigned-integer-converter,encoding,PASS,BigInt.asIntN,
+snappy-compressor-decompressor,encoding,PASS,Snappy format spec: literal block,
+sql-string-escape-unescape,encoding,PASS,SQL standard quote doubling,
+svg-to-base64,encoding,PASS,Buffer,
+svg-to-data-uri,encoding,PASS,decodeURIComponent round trip,
+tap-code-encoder-decoder,encoding,PASS,tap code 5x5 square,
+text-compression-decompression,encoding,PASS,node:zlib decompresses output,
+text-entropy-calculator,encoding,PASS,Shannon by hand,
+text-to-binary,encoding,PASS,Number.toString,
+text-to-byte-array,encoding,PASS,JSON of Buffer,
+text-to-decimal-ascii,encoding,PASS,Buffer; hand padded,
+text-to-hexadecimal,encoding,PASS,Buffer,
+text-to-octal,encoding,PASS,Number.toString,
+tis-620-converter,encoding,PASS,python codecs,
+twos-complement-converter,encoding,PASS,hand: -5 in 8 bits; hand,
+unicode-character-counter,encoding,PASS,Intl.Segmenter / spread,
+unicode-character-finder,encoding,PASS,python unicodedata name,
+unicode-character-inspector,encoding,PASS,Unicode names (python unicodedata),
+unicode-code-point-converter,encoding,PASS,codePointAt; fromCodePoint,
+unicode-confusable-character-detector,encoding,PASS,UTS39: Cyrillic a,
+unicode-encoder-decoder,encoding,PASS,codePointAt,
+unicode-escape-unescape,encoding,PASS,UTF-16 code units,
+unicode-invisible-character-detector,encoding,PASS,Unicode: U+200B; Unicode: U+200B removed,
+unicode-normalizer,encoding,PASS,String.prototype.normalize,
+unicode-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+unicode-replacement-character-detector,encoding,PASS,U+FFFD position,
+unicode-surrogate-pair-converter,encoding,PASS,UTF-16 formula,
+unicode-validator,encoding,PASS,lone surrogate is invalid; well-formed text,
+uri-component-encoder-decoder,encoding,PASS,encodeURIComponent; decodeURIComponent,
+uri-encoder-decoder,encoding,PASS,encodeURI; decodeURI,
+url-double-encoding-detector,encoding,PASS,encodeURIComponent twice,
+url-encoder-decoder,encoding,PASS,RFC3986 (encodeURIComponent + !'()*); decodeURIComponent; encodeURI,
+url-encoding-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+url-encoding-validator,encoding,PASS,RFC3986: space; RFC3986,
+url-path-encoder-decoder,encoding,PASS,RFC3986 pchar; RFC3986,
+url-query-string-encoder-decoder,encoding,PASS,python urlencode; python parse_qs,
+utf-16-encoder-decoder,encoding,PASS,python codecs,
+utf-16-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+utf-16be-encoder-decoder,encoding,PASS,python codecs,
+utf-16le-encoder-decoder,encoding,PASS,python codecs,
+utf-32-encoder-decoder,encoding,PASS,python codecs,
+utf-32-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+utf-8-encoder-decoder,encoding,PASS,python codecs,
+utf-8-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+utf-8-validator,encoding,PASS,RFC3629 overlong; Buffer,
+uuencoder-uudecoder,encoding,PASS,python binascii.b2a_uu,
+video-to-base64,encoding,PASS,Buffer,
+windows-1251-converter,encoding,PASS,python codecs,
+windows-1252-converter,encoding,PASS,python codecs,
+xml-attribute-encoder-decoder,encoding,PASS,XML 1.0 predefined entities,
+xml-entity-encoder-decoder,encoding,PASS,XML 1.0 predefined entities,
+xml-entity-reference,encoding,NOT TESTED,,static reference/comparison page; content not verified
+xml-escape-unescape,encoding,PASS,XML 1.0 predefined entities,
+xxencoder-xxdecoder,encoding,PASS,hand: XX alphabet of 'Cat',
+yaml-string-escape-unescape,encoding,PASS,YAML 1.2 single-quoted; YAML 1.2 double-quoted,
+z85-encoder-decoder,encoding,PASS,ZeroMQ spec 32/Z85 vector,
+zlib-compressor-decompressor,encoding,PASS,node:zlib decompresses output; node:zlib compresses input,
+zlib-to-base64,encoding,PASS,node:zlib decompresses output,
+zstandard-compressor-decompressor,encoding,PASS,node:zlib zstd,
+compare-lists,text,PASS,set algebra,
+extract-emails,text,PASS,hand; json + sort,
+extract-urls,text,PASS,trailing punctuation and brackets; Khmer full stop ends a URL,
+find-and-replace-text,text,PASS,"String.replaceAll; case-insensitive; whole word; regex groups; Khmer, limit 1",
+remove-empty-lines,text,PASS,hand; collapse,
+remove-extra-spaces,text,PASS,hand; keep indent,
+remove-line-breaks,text,PASS,"hand; comma; paragraphs kept, Khmer",
+word-frequency-counter,text,PASS,"count by hand; csv, Khmer words split by spaces",
+area-converter,units,PASS,unit definition; inverse direction,
+css-typography-unit-converter,units,PASS,unit definition; inverse direction,
+data-storage-converter,units,PASS,unit definition; inverse direction,
+length-distance-converter,units,PASS,unit definition; inverse direction,
+speed-velocity-converter,units,PASS,unit definition; inverse direction,
+temperature-converter,units,PASS,scale definitions,
+volume-capacity-converter,units,PASS,unit definition; inverse direction,
+weight-mass-converter,units,PASS,unit definition; inverse direction,
+alphabetic-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+alphanumeric-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+ambiguous-character-free-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+asset-id-generator,uuid,PASS,hand expansion of template,
+base32-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+base36-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+base58-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+base58-to-uuid,uuid,PASS,Buffer/BigInt,
+base62-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+base62-to-uuid,uuid,PASS,Buffer/BigInt,
+base64-to-uuid,uuid,PASS,Buffer/BigInt,
+base64url-to-uuid,uuid,PASS,Buffer/BigInt,
+batch-id-generator,uuid,PASS,hand expansion of template,
+binary-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+binary-to-uuid,uuid,PASS,Buffer/BigInt,
+booking-reference-generator,uuid,PASS,hand expansion of template,
+bulk-id-comparison,uuid,PASS,set difference,
+bulk-id-converter,uuid,PASS,toUpperCase,
+bulk-id-formatter,uuid,PASS,hand,
+bulk-id-generator,uuid,PASS,"UUIDv4 layout, distinct",format/length/distinctness only; randomness quality not measured
+bulk-id-validator,uuid,PASS,RFC9562,
+bulk-random-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+bulk-uuid-generator,uuid,PASS,"RFC9562 layout, distinct",format/length/distinctness only; randomness quality not measured
+byte-array-to-uuid,uuid,PASS,Buffer/BigInt,
+case-insensitive-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+case-sensitive-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+check-digit-algorithms-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+compact-uuid-to-standard-format,uuid,PASS,Buffer/BigInt,
+correlation-id-generator,uuid,PASS,hand expansion of template,
+cryptographically-secure-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+csharp-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+cuid-and-cuid2-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+cuid-generator,uuid,PASS,base36 ms after c,
+cuid-validator,uuid,PASS,base36 ms,
+cuid2-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+cuid2-validator,uuid,PASS,cuid2 alphabet,
+custom-alphabet-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+custom-check-digit-generator,uuid,PASS,"hand 1,2,3 weights",
+custom-nano-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+custom-sequence-generator,uuid,PASS,hand expansion of template,
+custom-uuid-generator,uuid,PASS,pattern layout,
+customer-id-generator,uuid,PASS,hand expansion of template,
+daily-sequence-generator,uuid,PASS,hand expansion of template,
+damm-check-digit-calculator,uuid,PASS,published example / hand sum,
+damm-validator,uuid,PASS,published example,
+dart-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+database-id-indexing-analyzer,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+database-id-migration-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+database-primary-key-comparison,uuid,NOT TESTED,,static reference/comparison page; content not verified
+database-primary-key-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+database-primary-key-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+database-sequence-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+date-based-id-generator,uuid,PASS,hand expansion of template,
+distributed-id-capacity-calculator,uuid,PASS,2^bits,
+distributed-id-collision-calculator,uuid,PASS,birthday bound 80 bits,
+distributed-id-comparison,uuid,PASS,Crockford decode,
+distributed-id-format-detector,uuid,PASS,known specimens,
+distributed-id-generator-code,uuid,PASS,python3 builds the expected snowflake; javac accepts the Java version,python executed; java compiled only; ts/js/go not run
+distributed-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+distributed-unique-id-generator,uuid,PASS,BigInt decode of snowflake,
+document-reference-generator,uuid,PASS,hand expansion of template,
+ean-13-generator-validator,uuid,PASS,published example,
+ean-8-generator-validator,uuid,PASS,published example,
+employee-id-generator,uuid,PASS,hand expansion of template,
+event-id-generator,uuid,PASS,hand expansion of template,
+file-id-generator,uuid,PASS,hand expansion of template,
+firebase-push-id-decoder,uuid,PASS,push-id alphabet decode,
+firebase-push-id-generator,uuid,PASS,push-id alphabet decode,
+fixed-length-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+flake-id-generator,uuid,PASS,64-bit ms prefix,
+go-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+gs1-check-digit-calculator,uuid,PASS,GS1 manual: 629104150021 -> 3,
+gtin-generator-validator,uuid,PASS,published example,
+guid-generator,uuid,PASS,"RFC9562 layout, distinct",format/length/distinctness only; randomness quality not measured
+guid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+guid-to-uuid,uuid,PASS,Buffer/BigInt,
+hashids-encoder-decoder,uuid,PASS,hashids.org example,
+hexadecimal-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+hexadecimal-to-uuid,uuid,PASS,Buffer/BigInt,
+hibernate-uuid-configuration-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+human-readable-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+id-collision-analyzer,uuid,PASS,count by hand,
+id-collision-probability-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+id-duplicate-finder,uuid,PASS,count by hand,
+id-duplicate-remover,uuid,PASS,hand,
+id-entropy-calculator,uuid,PASS,length*log2(alphabet),
+id-entropy-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+id-format-detector,uuid,PASS,RFC9562,
+id-frequency-analyzer,uuid,PASS,count by hand,
+id-length-analyzer,uuid,PASS,count by hand,
+id-list-filter,uuid,PASS,length filter,
+id-list-merger,uuid,PASS,set union; set intersection,
+id-list-randomizer,uuid,PASS,same multiset,
+id-list-sorter,uuid,PASS,Array.sort,
+id-list-splitter,uuid,PASS,chunks of 2,
+id-list-to-csv,uuid,PASS,RFC4180,
+id-list-to-excel,uuid,PASS,unzip reads header and values from the workbook,
+id-list-to-json,uuid,PASS,JSON.parse,
+id-list-to-sql-insert,uuid,PASS,SQL quoting by hand,
+id-list-to-text,uuid,PASS,hand,
+id-pattern-extractor,uuid,PASS,UUID in text,
+id-prefix-remover,uuid,PASS,hand,
+id-suffix-remover,uuid,PASS,hand,
+id-uniqueness-probability-calculator,uuid,PASS,birthday bound,
+incremental-id-generator,uuid,PASS,hand,
+instagram-style-id-generator,uuid,PASS,BigInt >> 23 + instagram epoch,
+integer-id-to-uuid-migration-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+integer-to-uuid,uuid,PASS,Buffer/BigInt,
+invoice-number-generator,uuid,PASS,hand expansion of template,
+isbn-10-generator-validator,uuid,PASS,published example,
+isbn-10-to-isbn-13-converter,uuid,PASS,ISBN manual example,
+isbn-13-generator-validator,uuid,PASS,published example,
+issn-generator-validator,uuid,PASS,published example,
+java-uuid-code-generator,uuid,PASS,javac + java run v4/v5/v7,executed for v4/v5/v7
+javascript-uuid-code-generator,uuid,PASS,node runs v4/v5/v7,executed for v4/v5/v7
+job-id-generator,uuid,PASS,hand expansion of template,
+kotlin-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+ksuid-generator,uuid,PASS,"base62 decode, epoch 1400000000",
+ksuid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+ksuid-timestamp-extractor,uuid,PASS,segmentio README example,
+ksuid-validator,uuid,PASS,segmentio README example,
+luhn-check-digit-calculator,uuid,PASS,published example / hand sum,
+luhn-validator,uuid,PASS,published example,
+mariadb-uuid-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+max-uuid-generator,uuid,PASS,RFC9562 5.10,
+message-id-generator,uuid,PASS,RFC5322 msg-id with fixed date,
+modulo-10-check-digit-calculator,uuid,PASS,"hand 3,1 weights",
+modulo-11-check-digit-calculator,uuid,PASS,ISBN-10 weights by hand,
+mongodb-objectid-generator,uuid,PASS,4-byte seconds,
+mongodb-objectid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+monotonic-ulid-generator,uuid,PASS,Crockford decode,
+monthly-sequence-generator,uuid,PASS,hand expansion of template,
+mysql-auto-increment-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+mysql-uuid-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+name-based-uuid-generator,uuid,PASS,node:crypto,
+namespace-uuid-generator,uuid,PASS,node:crypto,
+nano-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+nano-id-generator-code,uuid,PASS,python3 and javac produce 21 url-safe chars,python executed; java compiled only; js/ts/go not run
+nano-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+nano-id-validator,uuid,PASS,21 url-safe chars,
+nextjs-id-generator-code,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+nil-uuid-generator,uuid,PASS,RFC9562 5.9,
+nodejs-id-generator-code,uuid,PASS,node runs newId() as UUIDv7,
+notification-id-generator,uuid,PASS,hand expansion of template,
+numeric-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+objectid-generator,uuid,PASS,4-byte seconds,
+objectid-timestamp-extractor,uuid,PASS,4-byte seconds,
+objectid-validator,uuid,PASS,24 hex,
+oracle-sequence-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+oracle-sys-guid-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+order-id-generator,uuid,PASS,hand expansion of template,
+pattern-based-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+payment-reference-generator,uuid,PASS,hand expansion of template,
+php-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+postgresql-identity-column-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+postgresql-sequence-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+postgresql-uuid-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+prefix-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+product-id-generator,uuid,PASS,hand expansion of template,
+python-uuid-code-generator,uuid,PASS,python3 runs v4/v5/v7,executed for v4/v5/v7
+random-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+random-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+receipt-number-generator,uuid,PASS,hand expansion of template,
+redis-id-generator,uuid,PASS,INCR command,command text checked; no Redis server
+redis-stream-id-generator,uuid,PASS,XADD syntax: ms-seq ids,command text checked; no Redis server
+regex-based-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+request-id-generator,uuid,PASS,hand expansion of template,
+ruby-uuid-code-generator,uuid,PASS,ruby runs v4/v5/v7,executed for v4/v5/v7
+rust-uuid-code-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+sequential-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+sequential-number-generator,uuid,PASS,hand,
+sequential-uuid-generator,uuid,PASS,"48-bit Unix ms prefix, sorted",
+session-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+short-unique-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+sku-generator,uuid,PASS,hand expansion of template,
+snowflake-epoch-calculator,uuid,PASS,BigInt <<22,
+snowflake-id-decoder,uuid,PASS,BigInt,
+snowflake-id-generator,uuid,PASS,BigInt >> 22 + twitter epoch,
+snowflake-id-generator-code,uuid,PASS,node runs the TypeScript Snowflake generator,
+snowflake-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+snowflake-sequence-extractor,uuid,PASS,BigInt,
+snowflake-timestamp-extractor,uuid,PASS,BigInt,
+snowflake-worker-id-extractor,uuid,PASS,BigInt,
+sonyflake-id-decoder,uuid,PASS,hand-built value,
+sonyflake-id-generator,uuid,PASS,10ms units since 2014-09-01,
+sonyflake-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+span-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+spring-boot-id-generator-code,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+spring-data-jpa-uuid-configuration-generator,uuid,NOT TESTED,,generated code not executed (no toolchain/framework here)
+sqids-encoder-decoder,uuid,PASS,sqids.org example,
+sql-binary-to-uuid,uuid,PASS,Buffer/BigInt,
+sql-server-newid-generator,uuid,NOT TESTED,,generated SQL not executed (no matching database)
+sql-server-newsequentialid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+sqlite-id-generator,uuid,PASS,real sqlite3 executes the rowid DDL; real sqlite3 executes the autoincrement DDL; real sqlite3 executes the uuid-text DDL; real sqlite3 executes the hex-random-,DDL executed in sqlite3
+sscc-generator-validator,uuid,PASS,published example,
+student-id-generator,uuid,PASS,hand expansion of template,
+suffix-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+swift-uuid-code-generator,uuid,PASS,swiftc runs v4/v5/v7,executed for v4/v5/v7
+ticket-id-generator,uuid,PASS,hand expansion of template,
+time-based-uuid-generator,uuid,PASS,"48-bit Unix ms prefix, sorted",
+time-sortable-id-generator,uuid,PASS,Crockford decode,
+time-sortable-id-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+timestamp-based-id-generator,uuid,PASS,hand expansion of template,
+trace-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+transaction-id-generator,uuid,PASS,hand expansion of template,
+tsid-decoder,uuid,PASS,Crockford decode,
+tsid-generator,uuid,PASS,"Crockford decode, epoch 2020",
+tsid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+typeid-decoder,uuid,PASS,UUIDv7 bytes of suffix,
+typeid-generator,uuid,PASS,UUIDv7 time in suffix,
+typeid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+typeid-validator,uuid,PASS,TypeID spec,
+typescript-uuid-code-generator,uuid,PASS,node runs v4/v5/v7,executed for v4/v5/v7
+ulid-generator,uuid,PASS,Crockford decode,
+ulid-generator-code,uuid,PASS,node runs the TypeScript ULID generator,
+ulid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+ulid-timestamp-extractor,uuid,PASS,ULID spec example,
+ulid-validator,uuid,PASS,ULID spec,
+unique-id-generation-best-practices,uuid,NOT TESTED,,static reference/comparison page; content not verified
+upc-a-generator-validator,uuid,PASS,published example,
+upc-e-generator-validator,uuid,PASS,published example,
+url-safe-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+urn-to-uuid,uuid,PASS,Buffer/BigInt,
+uuid-byte-order-converter,uuid,PASS,.NET Guid byte order,
+uuid-collision-probability-calculator,uuid,PASS,birthday bound 1-exp(-n^2/2^123),
+uuid-comparison,uuid,PASS,hand: same value; hand: differ,
+uuid-duplicate-finder,uuid,PASS,count by hand,
+uuid-duplicate-remover,uuid,PASS,hand,
+uuid-format-checker,uuid,PASS,hand,
+uuid-generation-benchmark,uuid,PASS,all generated values distinct,
+uuid-inspector,uuid,PASS,RFC9562 A.1,
+uuid-list-generator,uuid,PASS,"RFC9562 layout, distinct",format/length/distinctness only; randomness quality not measured
+uuid-namespace-inspector,uuid,PASS,RFC9562 A.4,
+uuid-namespace-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-parser,uuid,PASS,RFC9562 A.1,
+uuid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-rfc-9562-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-sorter,uuid,PASS,byte order by hand,
+uuid-statistics-analyzer,uuid,PASS,count by hand,
+uuid-storage-size-calculator,uuid,PASS,16 bytes per key,
+uuid-timestamp-extractor,uuid,PASS,RFC9562 A.1/A.6,
+uuid-to-base58,uuid,PASS,Buffer/BigInt,
+uuid-to-base62,uuid,PASS,Buffer/BigInt,
+uuid-to-base64,uuid,PASS,Buffer/BigInt,
+uuid-to-base64url,uuid,PASS,Buffer/BigInt,
+uuid-to-binary,uuid,PASS,Buffer/BigInt,
+uuid-to-byte-array,uuid,PASS,Buffer/BigInt,
+uuid-to-compact-format,uuid,PASS,Buffer/BigInt,
+uuid-to-guid,uuid,PASS,Buffer/BigInt,
+uuid-to-hexadecimal,uuid,PASS,Buffer/BigInt,
+uuid-to-integer,uuid,PASS,Buffer/BigInt,
+uuid-to-lowercase,uuid,PASS,toLowerCase,
+uuid-to-sql-binary,uuid,PASS,Buffer/BigInt,
+uuid-to-uppercase,uuid,PASS,toUpperCase,
+uuid-to-urn,uuid,PASS,Buffer/BigInt,
+uuid-v1-generator,uuid,PASS,BigInt decode of timestamp,
+uuid-v1-to-uuid-v6-converter,uuid,PASS,RFC9562 A.1/A.5,
+uuid-v3-generator,uuid,PASS,"RFC9562 A.2; node:crypto md5, Khmer name, url ns",
+uuid-v4-generator,uuid,PASS,"RFC9562 layout, distinct",format/length/distinctness only; randomness quality not measured
+uuid-v4-vs-uuid-v7,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-v5-generator,uuid,PASS,"RFC9562 A.4; node:crypto sha1, Khmer name",
+uuid-v6-generator,uuid,PASS,BigInt decode of timestamp,
+uuid-v7-generator,uuid,PASS,"48-bit Unix ms prefix, sorted",
+uuid-v8-generator,uuid,PASS,version/variant bits set by hand,
+uuid-validator,uuid,PASS,RFC9562 layout,
+uuid-variant-detector,uuid,PASS,variant bits,
+uuid-version-detector,uuid,PASS,RFC9562 A,
+uuid-versions-comparison,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-vs-auto-increment,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-vs-nano-id,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-vs-snowflake,uuid,NOT TESTED,,static reference/comparison page; content not verified
+uuid-vs-ulid,uuid,NOT TESTED,,static reference/comparison page; content not verified
+variable-length-id-generator,uuid,PASS,format and distinctness of 50,format/length/distinctness only; randomness quality not measured
+verhoeff-check-digit-calculator,uuid,PASS,published example / hand sum,
+verhoeff-validator,uuid,PASS,published example,
+xid-decoder,uuid,PASS,rs/xid README example,
+xid-generator,uuid,PASS,base32hex seconds,
+xid-reference,uuid,NOT TESTED,,static reference/comparison page; content not verified
+xid-validator,uuid,PASS,rs/xid alphabet,
+year-based-id-generator,uuid,PASS,hand expansion of template,

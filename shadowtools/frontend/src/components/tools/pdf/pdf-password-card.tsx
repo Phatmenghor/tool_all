@@ -70,7 +70,7 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
             value={value}
             disabled={disabled || unlocking}
             onChange={(e) => onChange(e.target.value)}
-            className={cn("h-9 pr-9 text-sm", bad && "border-destructive focus-visible:ring-destructive/40")}
+            className={cn("h-[var(--control-md)] pr-9 text-sm", bad && "border-destructive focus-visible:ring-destructive/40")}
           />
           <AppIconButton
             bare
@@ -84,7 +84,7 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
         <AppButton
           type="submit"
           size="sm"
-          className="h-9 gap-1.5 px-4"
+          className="h-[var(--control-md)] gap-1.5 px-4"
           leftIcon={<LockOpen className="h-3.5 w-3.5" />}
           loading={!!unlocking}
           disabled={disabled || !value}

@@ -455,7 +455,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 title={t("common.clear")}
                 onClick={onClear}
                 leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
-                className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
+                className="h-[var(--control-sm)] gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
               >
                 <span className="sr-only sm:not-sr-only">{t("common.clear")}</span>
               </AppButton>
@@ -469,7 +469,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               aria-pressed={fullscreen}
               onClick={() => setFullscreen((f) => !f)}
               leftIcon={fullscreen ? <X className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-              className="h-8 gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
+              className="h-[var(--control-sm)] gap-0 rounded-xl px-2 sm:gap-1.5 sm:px-2.5"
             >
               <span className="sr-only sm:not-sr-only">{fullscreen ? t("devSummary.exit") : t("devSummary.fullscreen")}</span>
             </AppButton>
@@ -494,7 +494,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               onClick={() => void handleCopy()}
               disabled={!text}
               leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              className="h-8 gap-0 rounded-xl px-2.5 shadow-sm shadow-primary/25 sm:gap-1.5 sm:px-3"
+              className="h-[var(--control-sm)] gap-0 rounded-xl px-2.5 shadow-sm shadow-primary/25 sm:gap-1.5 sm:px-3"
             >
               <span className="sr-only sm:not-sr-only">{copied ? t("devSummary.copied") : t("devSummary.copy")}</span>
             </AppButton>

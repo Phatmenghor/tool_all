@@ -110,10 +110,10 @@ export function AppDiffViewer({
               row.kind === "context" && "text-foreground/80",
             )}
           >
-            <span className="select-none border-r border-border/40 px-1.5 py-0.5 text-right text-[11px] tabular-nums text-muted-foreground/80">
+            <span className="select-none border-r border-border/40 px-1.5 py-0.5 text-right text-[11px] tabular-nums text-muted-foreground">
               {row.oldLine ?? ""}
             </span>
-            <span className="select-none border-r border-border/40 px-1.5 py-0.5 text-right text-[11px] tabular-nums text-muted-foreground/80">
+            <span className="select-none border-r border-border/40 px-1.5 py-0.5 text-right text-[11px] tabular-nums text-muted-foreground">
               {row.newLine ?? ""}
             </span>
             <span

@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,14 +28,14 @@ class ToolContentAndSettingsApiTest extends AbstractApiTest {
     @Test
     void sectionsAndFaqsCanBeSavedReorderedAndDeleted() throws Exception {
         String id = toolId();
+        String sectionKey = "k-" + uid();
         JsonNode section =
                 body(mvc.perform(
                                         admin(put("/api/v1/admin/tools/" + id + "/sections"))
                                                 .contentType(MediaType.APPLICATION_JSON)
-                                                .content(
-                                                        "{\"sectionKey\":\"k-"
-                                                                + uid()
-                                                                + "\",\"titleEn\":\"T\",\"bodyHtmlEn\":\"<p>x</p>\",\"sortOrder\":1,\"visible\":true}"))
+                                                .content(json.writeValueAsString(Map.of(
+                                                        "sectionKey", sectionKey, "titleEn", "T",
+                                                        "bodyHtmlEn", "<p>x</p>", "sortOrder", 1, "visible", true))))
                                 .andExpect(status().isOk())
                                 .andReturn())
                         .path("data");
@@ -71,6 +72,13 @@ class ToolContentAndSettingsApiTest extends AbstractApiTest {
                                                 + "/sections/"
                                                 + section.path("id").asText())))
                 .andExpect(status().isOk());
+        JsonNode restored = body(mvc.perform(admin(put("/api/v1/admin/tools/" + id + "/sections"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("sectionKey", sectionKey, "titleEn", "Restored"))))
+                .andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(restored.path("id").asText()).isEqualTo(section.path("id").asText());
+        assertThat(jdbc.queryForObject("select deleted_at is null from tool_content_sections where id = ?",
+                Boolean.class, java.util.UUID.fromString(section.path("id").asText()))).isTrue();
         mvc.perform(admin(delete("/api/v1/admin/tools/" + id + "/faqs/" + faq.path("id").asText())))
                 .andExpect(status().isOk());
     }

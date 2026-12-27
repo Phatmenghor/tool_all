@@ -41,14 +41,14 @@ export function Pair({
         {area ? (
           <Textarea id={`${id}-en`} rows={rows} value={en ?? ""} onChange={(e) => onEn(e.target.value)} />
         ) : (
-          <AppInput id={`${id}-en`} className="h-10" value={en ?? ""} onChange={(e) => onEn(e.target.value)} />
+          <AppInput id={`${id}-en`} className="h-[var(--control-md)]" value={en ?? ""} onChange={(e) => onEn(e.target.value)} />
         )}
       </FieldShell>
       <FieldShell id={`${id}-kh`} label={`${label} · ${t("admin.toolStudio.langKh")}`}>
         {area ? (
           <Textarea id={`${id}-kh`} lang="km" rows={rows} value={kh ?? ""} onChange={(e) => onKh(e.target.value)} />
         ) : (
-          <AppInput id={`${id}-kh`} lang="km" className="h-10" value={kh ?? ""} onChange={(e) => onKh(e.target.value)} />
+          <AppInput id={`${id}-kh`} lang="km" className="h-[var(--control-md)]" value={kh ?? ""} onChange={(e) => onKh(e.target.value)} />
         )}
       </FieldShell>
     </>

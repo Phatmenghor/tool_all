@@ -5,7 +5,11 @@ import { z } from "zod";
 export const createUserSchema = z.object({
   email: z.string().min(1, "validation.emailRequired").email("validation.emailInvalid"),
   fullName: z.string().min(1, "validation.nameRequired").max(120, "validation.max120"),
-  password: z.string().min(8, "validation.passwordMin").max(100, "validation.max100"),
+  password: z
+    .string()
+    .min(8, "validation.passwordMin")
+    .max(100, "validation.max100")
+    .refine((v) => new TextEncoder().encode(v).length <= 72, "validation.passwordBytes"),
   role: z.string().min(1, "validation.roleRequired"),
   description: z.string().max(500, "validation.max500").optional(),
   jobTitle: z.string().max(120, "validation.max120").optional(),

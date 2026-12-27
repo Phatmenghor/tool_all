@@ -33,10 +33,13 @@ export function ToolWorkspace({ detail: rawDetail, previewMode = false, content 
 
   if (!tool.usable && !previewMode) {
     const planned = tool.status === "PLANNED" || tool.status === "DESIGNED" || tool.status === "IN_PROGRESS";
+    const title = planned ? t("toolAssist.comingSoon") : t("toolAssist.unavailable");
     return (
       <AppCard className="border-dashed p-8 text-center" role="status">
         <Sparkles className="mx-auto mb-3 h-8 w-8 text-primary" aria-hidden="true" />
-        <h2 className="text-lg font-semibold">{planned ? t("toolAssist.comingSoon") : t("toolAssist.unavailable")}</h2>
+        <h2 title={title} className="truncate text-lg font-semibold">
+          {title}
+        </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
           {planned
             ? t("toolAssist.comingSoonBody")
@@ -63,14 +66,15 @@ export function ToolWorkspace({ detail: rawDetail, previewMode = false, content 
     },
   ];
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       <AppTabs
         look="underline"
         aria-label={t("toolDocs.tabsLabel")}
         items={items}
         value={tab}
         onValueChange={selectTab}
-        className="rounded-xl border"
+        className="grid grid-cols-3 bg-transparent px-0 sm:flex"
+        tabClassName="h-auto min-h-11 min-w-0 justify-center whitespace-normal break-words px-1.5 sm:px-3"
       />
       {/* The workspace stays mounted while another tab is open, so its input and result are not lost. */}
       <div id="tool-panel-tool" role="tabpanel" aria-labelledby="tool-tab-tool" hidden={tab !== "tool"}>

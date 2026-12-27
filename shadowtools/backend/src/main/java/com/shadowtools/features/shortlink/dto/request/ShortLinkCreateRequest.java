@@ -1,5 +1,6 @@
 package com.shadowtools.features.shortlink.dto.request;
 
+import com.shadowtools.shared.validation.BcryptPassword;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -32,5 +33,6 @@ public class ShortLinkCreateRequest {
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Size(min = 4, max = 128, message = "Password must be 4 to 128 characters")
+    @BcryptPassword
     private String password;
 }

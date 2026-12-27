@@ -43,9 +43,15 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   const { t } = useOptionalI18n();
   const shownLabel = label ?? t("common.selectOption");
   const sizeClasses = {
-    sm: "h-10 text-sm",
-    md: "h-10 text-sm",
-    lg: "h-10 text-base",
+    sm: "text-sm",
+    md: "text-sm",
+    lg: "text-base",
+  };
+
+  const triggerHeights = {
+    sm: "h-[var(--control-sm)]",
+    md: undefined,
+    lg: "h-[var(--control-lg)]",
   };
 
   return (
@@ -57,7 +63,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
         </AppLabel>
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-        <SelectTrigger className={`w-full min-w-0 ${sizeClasses[size]} ${className}`}>
+        <SelectTrigger className={`w-full min-w-0 ${triggerHeights[size] ?? ""} ${sizeClasses[size]} ${className}`}>
           <SelectValue placeholder={placeholder ?? t("common.selectOption")} />
         </SelectTrigger>
         <SelectContent>

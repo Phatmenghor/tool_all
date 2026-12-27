@@ -6,7 +6,6 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -39,11 +38,5 @@ public class ShortLinkClickRepository {
                 },
                 code, java.sql.Date.valueOf(from));
         return out;
-    }
-
-    public int deleteForCodes(Collection<String> codes) {
-        if (codes.isEmpty()) return 0;
-        String marks = String.join(",", java.util.Collections.nCopies(codes.size(), "?"));
-        return jdbc.update("delete from short_link_clicks_daily where code in (" + marks + ")", codes.toArray());
     }
 }

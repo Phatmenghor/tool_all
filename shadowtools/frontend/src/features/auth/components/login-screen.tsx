@@ -60,13 +60,13 @@ function LoginForm() {
       footer={
         <>
           <p>
-            <AppLink href={ROUTES.AUTH.FORGOT} variant="muted" className="underline">
+            <AppLink href={ROUTES.AUTH.FORGOT} variant="primary" className="underline">
               {t("auth.login.forgot")}
             </AppLink>
           </p>
           <p className="text-muted-foreground">
             {t("auth.login.noAccount")}{" "}
-            <AppLink href={ROUTES.AUTH.REGISTER} variant="primary">
+            <AppLink href={ROUTES.AUTH.REGISTER} variant="primary" className="underline">
               {t("auth.common.createAccount")}
             </AppLink>
           </p>
@@ -94,7 +94,7 @@ function LoginForm() {
           onTogglePassword={() => setShowPassword((v) => !v)}
           required
         />
-        <AppButton type="submit" className="w-full" loading={isLoading}>
+        <AppButton type="submit" className="w-full" size="lg" loading={isLoading}>
           {t("auth.common.signIn")}
         </AppButton>
       </form>

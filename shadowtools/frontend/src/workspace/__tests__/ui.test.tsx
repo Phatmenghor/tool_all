@@ -157,7 +157,7 @@ describe("WorkspaceShell", () => {
     expect(screen.getByTestId("tool-workspace-shell")).toHaveAttribute("data-focus", "false");
     fireEvent.click(screen.getByTestId("focus-button"));
     expect(screen.getByTestId("tool-workspace-shell")).toHaveAttribute("data-focus", "true");
-    fireEvent.keyDown(window, { key: "Escape" });
+    fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.getByTestId("tool-workspace-shell")).toHaveAttribute("data-focus", "false");
   });
 });

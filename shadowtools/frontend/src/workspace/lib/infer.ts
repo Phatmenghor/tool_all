@@ -65,7 +65,8 @@ export function inferShape(detail: ToolDetail, engine?: EngineTraits | null, scr
   }
   const inputNames = new Set(inputs.flatMap((i) => (i.kind === "field" ? [i.field.name] : [])));
 
-  const layout = screen?.layout ?? (files ? "file-batch" : inputs.length > 0 ? "editor-output" : "form-result");
+  // A screen that names its form fields is a form, even when one of them is a multi-line note: the editor layout would hide the rest.
+  const layout = screen?.layout ?? (files ? "file-batch" : inputs.length > 0 && !screen?.formFields ? "editor-output" : "form-result");
 
   let formFields: OptionField[] = [];
   let inlineFields: OptionField[] = [];

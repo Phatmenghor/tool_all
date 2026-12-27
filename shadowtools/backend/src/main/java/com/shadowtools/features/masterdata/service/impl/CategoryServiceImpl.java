@@ -78,6 +78,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -187,7 +188,6 @@ public class CategoryServiceImpl implements CategoryService {
         Map<UUID, CategoryTranslation> ct = catTranslations(locale);
         ToolCategory node = resolvePath(snap, q.getPath());
         Set<UUID> ids = snap.subtreeIds(node.getId());
-        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
 
         ToolFilterRequest f = new ToolFilterRequest();
         f.setSearch(q.getSearch());
@@ -196,14 +196,9 @@ public class CategoryServiceImpl implements CategoryService {
         f.setPopular(q.getPopular());
         Specification<ToolDefinition> spec = ToolSpecification.filter(f, false, List.of(ids));
         Page<ToolDefinition> page = toolRepository.findAll(spec, nodePageable(q));
-        PaginationResponse<ToolSummary> tools =
-                paginationMapper.toPaginationResponse(
-                        page,
-                        list -> list.stream().map(t -> nodeTool(t, ids, tt, ct)).toList());
-
         ToolFilterRequest featuredFilter = new ToolFilterRequest();
         featuredFilter.setFeatured(true);
-        List<ToolSummary> featured =
+        List<ToolDefinition> featuredRows =
                 toolRepository
                         .findAll(
                                 ToolSpecification.filter(featuredFilter, false, List.of(ids)),
@@ -211,9 +206,8 @@ public class CategoryServiceImpl implements CategoryService {
                                         0,
                                         HIGHLIGHT_SIZE,
                                         Sort.by("subcategory.sortOrder", "sortOrder", "name")))
-                        .map(t -> nodeTool(t, ids, tt, ct))
                         .getContent();
-        List<ToolSummary> popular =
+        List<ToolDefinition> popularRows =
                 toolRepository
                         .findAll(
                                 ToolSpecification.filter(new ToolFilterRequest(), false, List.of(ids)),
@@ -224,8 +218,20 @@ public class CategoryServiceImpl implements CategoryService {
                                                         Sort.Order.desc("popularFlag"),
                                                         Sort.Order.desc("useCount"))
                                                 .and(Sort.by("sortOrder", "name"))))
-                        .map(t -> nodeTool(t, ids, tt, ct))
                         .getContent();
+
+        List<ToolDefinition> shown = new ArrayList<>(page.getContent());
+        shown.addAll(featuredRows);
+        shown.addAll(popularRows);
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale, shown);
+        PaginationResponse<ToolSummary> tools =
+                paginationMapper.toPaginationResponse(
+                        page,
+                        list -> list.stream().map(t -> nodeTool(t, ids, tt, ct)).toList());
+        List<ToolSummary> featured =
+                featuredRows.stream().map(t -> nodeTool(t, ids, tt, ct)).toList();
+        List<ToolSummary> popular =
+                popularRows.stream().map(t -> nodeTool(t, ids, tt, ct)).toList();
 
         List<CategorySummary> children =
                 snap.children(node.getId()).stream()
@@ -348,7 +354,8 @@ public class CategoryServiceImpl implements CategoryService {
         addNodeFilter(nodeFilters, snap, f.getGroupSlug(), 2);
         Page<ToolDefinition> page =
                 toolRepository.findAll(ToolSpecification.filter(f, admin, nodeFilters), pageable);
-        Map<UUID, ToolTranslation> tt = admin ? Map.of() : toolTranslations(locale);
+        Map<UUID, ToolTranslation> tt =
+                admin ? Map.of() : toolTranslations(locale, page.getContent());
         Map<UUID, CategoryTranslation> ct = admin ? Map.of() : catTranslations(locale);
         return paginationMapper.toPaginationResponse(
                 page,
@@ -390,13 +397,13 @@ public class CategoryServiceImpl implements CategoryService {
 
     private ToolDetail buildToolDetail(
             ToolDefinition t, String slug, String locale) {
-        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale, List.of(t));
         Map<UUID, CategoryTranslation> ct = catTranslations(locale);
         CategoryTree.Snapshot snap = categoryTree.load();
         JsonNode def = readDefinition(t);
         JsonNode presetOptions = readPresetOptions(t);
         String presetOfSlug = t.getPresetOf() != null ? t.getPresetOf().getSlug() : null;
-        List<ToolSummary> related = relatedTools(t, tt, ct);
+        List<ToolSummary> related = relatedTools(t, locale, ct);
         String canonical = props.getSite().getPublicUrl() + "/" + slug;
         ToolTranslation tr = tt.get(t.getId());
         String seoTitle = nonBlank(tr != null ? tr.getSeoTitle() : null, t.getSeoTitle());
@@ -445,7 +452,7 @@ public class CategoryServiceImpl implements CategoryService {
 
     private List<ToolSummary> relatedTools(
             ToolDefinition t,
-            Map<UUID, ToolTranslation> tt,
+            String locale,
             Map<UUID, CategoryTranslation> ct) {
         List<String> slugs =
                 Arrays.stream(Optional.ofNullable(t.getRelatedSlugs()).orElse("").split(","))
@@ -457,6 +464,7 @@ public class CategoryServiceImpl implements CategoryService {
                 toolRepository.findBySlugInAndIsDeletedFalseAndActiveTrue(slugs).stream()
                         .filter(x -> toolUsability.isPubliclyVisibleAndUsable(x))
                         .collect(Collectors.toMap(ToolDefinition::getSlug, x -> x, (a, b) -> a));
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale, bySlug.values());
         return slugs.stream()
                 .map(bySlug::get)
                 .filter(Objects::nonNull)
@@ -473,9 +481,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Cacheable(cacheNames = CacheNames.POPULAR_TOOLS, key = "#limit + ':' + #locale", sync = true)
     public List<ToolSummary> getPopular(int limit, String locale) {
-        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        List<ToolDefinition> rows =
+                toolRepository.findPopular(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit)));
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale, rows);
         Map<UUID, CategoryTranslation> ct = catTranslations(locale);
-        return toolRepository.findPopular(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
+        return rows.stream()
                 .map(t -> tool(t, false, tt.get(t.getId()), ct))
                 .toList();
     }
@@ -489,9 +499,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     @Cacheable(cacheNames = CacheNames.RECENT_TOOLS, key = "#limit + ':' + #locale", sync = true)
     public List<ToolSummary> getRecent(int limit, String locale) {
-        Map<UUID, ToolTranslation> tt = toolTranslations(locale);
+        List<ToolDefinition> rows =
+                toolRepository.findRecent(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit)));
+        Map<UUID, ToolTranslation> tt = toolTranslations(locale, rows);
         Map<UUID, CategoryTranslation> ct = catTranslations(locale);
-        return toolRepository.findRecent(ToolSpecification.USABLE, PageRequest.of(0, clamp(limit))).stream()
+        return rows.stream()
                 .map(t -> tool(t, false, tt.get(t.getId()), ct))
                 .toList();
     }
@@ -778,10 +790,15 @@ public class CategoryServiceImpl implements CategoryService {
                 .collect(Collectors.toMap(ct -> ct.getCategory().getId(), ct -> ct, (a, b) -> a));
     }
 
-    private Map<UUID, ToolTranslation> toolTranslations(String locale) {
-        if (!LOCALE_KH.equals(locale)) return Map.of();
-        return toolTranslationRepository.findByLocale(LOCALE_KH).stream()
-                .collect(Collectors.toMap(tt -> tt.getTool().getId(), tt -> tt, (a, b) -> a));
+    /** Only the rendered tools' rows: there are thousands of translations, so never load a whole locale. */
+    private Map<UUID, ToolTranslation> toolTranslations(
+            String locale, Collection<ToolDefinition> tools) {
+        if (!LOCALE_KH.equals(locale) || tools.isEmpty()) return Map.of();
+        return toolTranslationRepository
+                .findByLocaleAndToolIdIn(
+                        LOCALE_KH, tools.stream().map(ToolDefinition::getId).toList())
+                .stream()
+                .collect(Collectors.toMap(tt -> tt.getTool().getId(), tt -> tt, (x, y) -> x));
     }
 
     private ToolSummary tool(ToolDefinition t, boolean admin) {

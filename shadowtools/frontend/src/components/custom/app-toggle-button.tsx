@@ -14,9 +14,9 @@ export interface AppToggleButtonProps extends Omit<AppButtonProps, "bare" | "var
   inactiveClassName?: string;
 }
 
-const PILL = "rounded-full px-3 py-1 text-xs font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60";
-const PILL_ACTIVE = "shadow-xs bg-primary text-primary-foreground";
-const PILL_INACTIVE = "bg-card text-muted-foreground ring-1 ring-border/70 hover:text-foreground";
+const PILL = "rounded-full px-3 py-1 text-xs font-medium transition-colors";
+const PILL_ACTIVE = "bg-primary text-primary-foreground";
+const PILL_INACTIVE = "bg-card text-muted-foreground ring-1 ring-input hover:text-foreground";
 
 /* One selectable option: use inside a tablist, radiogroup or chip row. */
 export const AppToggleButton = React.forwardRef<HTMLButtonElement, AppToggleButtonProps>(

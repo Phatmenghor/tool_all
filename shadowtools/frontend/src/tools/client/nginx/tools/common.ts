@@ -17,10 +17,12 @@ export interface OptSpec {
   min?: number;
   max?: number;
   help?: string;
+  labelKh?: string;
+  helpKh?: string;
   placeholder?: string;
   example?: string;
   rows?: number;
-  options?: { value: string; label: string }[];
+  options?: { value: string; label: string; labelKh?: string }[];
 }
 
 export const txt = (name: string, label: string, def: string, o: Partial<OptSpec> = {}): OptSpec => ({

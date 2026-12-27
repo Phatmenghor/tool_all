@@ -46,5 +46,12 @@ export type ErrParams = Record<string, string | number>;
 
 /** Throws a user-facing error in the page language. */
 export function fail(key: ErrKey, params?: ErrParams, code = "INVALID_INPUT"): never {
-  throw new ClientToolError(code, runtimeT(`cryptoTools.errors.${key}`, params));
+  const path = `cryptoTools.errors.${key}`;
+  let message = runtimeT(path, params);
+  // A key missing from the i18n parts must never reach the user; this table is the source those parts are exported from.
+  if (message === path) {
+    const km = typeof document !== "undefined" && document.documentElement.lang === "km";
+    message = ERR[key][km ? 1 : 0].replace(/\{\{(\w+)\}\}/g, (all, name: string) => String(params?.[name] ?? all));
+  }
+  throw new ClientToolError(code, message);
 }

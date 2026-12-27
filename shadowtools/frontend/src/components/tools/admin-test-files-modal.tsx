@@ -230,7 +230,7 @@ export function AdminTestFilesModal({
                 onChange={(e) => setSearch(e.target.value)}
                 data-testid="test-files-search"
                 placeholder={t("admin.testFiles.searchPlaceholder")}
-                className="h-9 text-sm"
+                className="h-[var(--control-md)] text-sm"
               />
             </div>
           </div>
@@ -319,7 +319,7 @@ export function AdminTestFilesModal({
                         variant="soft"
                         data-testid={`use-test-file-${item.name}`}
                         disabled={busyLoadingFiles}
-                        className="h-7 shrink-0 rounded-lg px-2.5 text-xs"
+                        className="h-[var(--control-sm)] shrink-0 rounded-lg px-2.5 text-xs"
                         onClick={() => void loadEntries([item])}
                       >
                         {t("admin.testFiles.useFile")}

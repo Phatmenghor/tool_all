@@ -129,13 +129,13 @@ export function AppCombobox({
           className={cn(
             isField
               ? cn(
-                  "shadow-2xs group flex h-10 w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 py-2 text-left text-sm text-foreground ring-offset-background transition-colors",
-                  "hover:border-border hover:bg-[var(--bg-surface-hover)] focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50",
-                  ariaInvalid && "border-destructive focus:ring-destructive/30",
+                  "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
+                  "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
+                  ariaInvalid && "border-destructive",
                 )
               : cn(
-                  "flex h-11 w-full items-center gap-2.5 rounded-full bg-card px-4 text-left text-sm ring-1 ring-border/70 transition",
-                  "hover:ring-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50",
+                  "flex h-[var(--control-lg)] w-full items-center gap-2.5 rounded-full border border-input bg-card px-4 text-left text-sm transition-colors",
+                  "hover:bg-muted disabled:opacity-50",
                   isOpen && "ring-2 ring-primary",
                 ),
             className,
@@ -164,17 +164,13 @@ export function AppCombobox({
                 e.stopPropagation();
                 pick("");
               }}
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent"
+              className="flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground hover:bg-accent coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
             >
               <X className="h-3 w-3" />
             </span>
           ) : (
             <ChevronDown
-              className={cn(
-                "h-4 w-4 shrink-0 transition-transform",
-                isField ? "text-muted-foreground/70 duration-200" : "text-muted-foreground",
-                isOpen && "rotate-180",
-              )}
+              className={cn("h-4 w-4 shrink-0 text-muted-foreground transition-transform", isOpen && "rotate-180")}
               aria-hidden="true"
             />
           )}
@@ -204,10 +200,8 @@ export function AppCombobox({
             data-testid={searchInputTestId}
             placeholder={searchPlaceholder}
             className={cn(
-              "w-full outline-none placeholder:text-muted-foreground",
-              isField
-                ? "h-9 rounded-xl bg-muted/60 pl-8 pr-8 text-xs focus:bg-muted"
-                : "h-10 rounded-full bg-muted/70 pl-9 pr-9 text-sm focus:bg-muted",
+              "ui-field h-[var(--control-md)] w-full bg-muted coarse:min-h-[var(--touch-target)]",
+              isField ? "pl-8 pr-8 text-xs" : "rounded-full pl-9 pr-9 text-sm",
             )}
           />
           {loading && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />}

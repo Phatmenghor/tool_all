@@ -125,7 +125,7 @@ registerToolScreen("encrypted-file-vault", {
 });
 registerToolScreen("ssh-keypair-generator", {
   layout: "form-result",
-  panelOptions: ["type", "bits", "comment", "passphrase"],
+  panelOptions: ["type", "bits", "comment"],
   panels: { input: panel(SshInput), output: panel(SshOutput) },
 });
 registerToolScreen("totp-2fa-authenticator-helper", {

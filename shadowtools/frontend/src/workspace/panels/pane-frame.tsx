@@ -1,14 +1,17 @@
 "use client";
 
 /* Pane frame with a thin header, plus the small action button used in pane headers. */
-import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Ellipsis } from "lucide-react";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { forwardRef, useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { AppButton } from "@/components/custom";
+import { AppButton, AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/components/custom";
 
 /** One pane: a thin header (label left, actions right) over its content. */
 export function PaneFrame({
   label,
   actions,
+  secondaryActions,
   children,
   className,
   testId,
@@ -16,17 +19,59 @@ export function PaneFrame({
 }: {
   label: string;
   actions?: ReactNode;
+  secondaryActions?: ReactNode;
   children: ReactNode;
   className?: string;
   testId?: string;
   hideHeader?: boolean;
 }) {
+  const { t } = useOptionalI18n();
+  const header = useRef<HTMLDivElement>(null);
+  const [narrow, setNarrow] = useState(false);
+  const [overflowOpen, setOverflowOpen] = useState(false);
+
+  const hasSecondaryActions = Boolean(secondaryActions);
+  useEffect(() => {
+    const element = header.current;
+    if (!hasSecondaryActions || !element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => setNarrow(entry.contentRect.width < 420));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [hideHeader, hasSecondaryActions]);
+
+  const overflowLabel = t("studio.paneActions", { pane: label });
   return (
     <div className={cn("flex h-full min-h-0 flex-col bg-background", className)} data-testid={testId}>
       {!hideHeader && (
-        <div className="flex min-h-9 shrink-0 items-center justify-between gap-2 border-b border-border/60 bg-muted/20 px-3 py-1 [container-type:inline-size]">
-          <h3 className="truncate text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</h3>
-          <div className="flex shrink-0 items-center gap-0.5">{actions}</div>
+        <div
+          ref={header}
+          className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/20 px-2 py-1 [container-type:inline-size] sm:px-3"
+        >
+          <h3 className="min-w-0 break-words text-xs font-semibold text-foreground">{label}</h3>
+          {(actions || secondaryActions) && (
+            <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-0.5">
+              {actions}
+              {secondaryActions &&
+                (narrow || overflowOpen ? (
+                  <AppPopover open={overflowOpen} onOpenChange={setOverflowOpen}>
+                    <AppPopoverTrigger asChild>
+                      <PaneButton icon={<Ellipsis />} aria-label={overflowLabel} className="[&>span]:sr-only">
+                        {overflowLabel}
+                      </PaneButton>
+                    </AppPopoverTrigger>
+                    <AppPopoverContent
+                      align="end"
+                      aria-label={overflowLabel}
+                      className="flex w-max max-w-[calc(100vw-2rem)] flex-col items-start gap-1 p-2 [&_button>span]:not-sr-only [&_button]:w-full [&_button]:justify-start"
+                    >
+                      {secondaryActions}
+                    </AppPopoverContent>
+                  </AppPopover>
+                ) : (
+                  <div className="flex flex-wrap justify-end gap-0.5">{secondaryActions}</div>
+                ))}
+            </div>
+          )}
         </div>
       )}
       <div className="relative min-h-0 flex-1">{children}</div>
@@ -49,7 +94,7 @@ export const PaneButton = forwardRef<
       title={typeof children === "string" ? children : undefined}
       {...rest}
       className={cn(
-        "inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
+        "inline-flex min-h-[var(--control-sm)] shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
         className,
       )}
     >

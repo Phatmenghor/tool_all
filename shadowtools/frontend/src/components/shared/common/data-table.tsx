@@ -210,9 +210,24 @@ export function DataTableWithPagination<T = unknown>({
   };
 
   const sizeClasses = {
-    sm: { button: "h-8 px-3 text-xs", icon: "h-3 w-3", pageButton: "h-8 min-w-8 text-xs" },
-    md: { button: "h-9 px-4 text-sm", icon: "h-4 w-4", pageButton: "h-9 min-w-9 text-sm" },
-    lg: { button: "h-10 px-5 text-base", icon: "h-5 w-5", pageButton: "h-10 min-w-10 text-base" },
+    sm: {
+      button: "h-[var(--control-sm)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-3 text-xs",
+      icon: "h-3 w-3",
+      pageButton:
+        "h-[var(--control-sm)] min-w-[var(--control-sm)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-xs",
+    },
+    md: {
+      button: "h-[var(--control-md)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-4 text-sm",
+      icon: "h-4 w-4",
+      pageButton:
+        "h-[var(--control-md)] min-w-[var(--control-md)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-sm",
+    },
+    lg: {
+      button: "h-[var(--control-lg)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-5 text-base",
+      icon: "h-5 w-5",
+      pageButton:
+        "h-[var(--control-lg)] min-w-[var(--control-lg)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-base",
+    },
   };
   const classes = sizeClasses[paginationSize];
 
@@ -323,8 +338,12 @@ export function DataTableWithPagination<T = unknown>({
       <div className={cn("shadow-2xs overflow-hidden rounded-2xl border border-border/80 bg-card", className)}>
         {hasToolbar && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-4 py-2.5">
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              {tableTitle && <span className="font-semibold text-foreground">{tableTitle}</span>}
+            <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
+              {tableTitle && (
+                <span title={tableTitle} className="min-w-0 truncate font-semibold text-foreground">
+                  {tableTitle}
+                </span>
+              )}
               {totalElements !== undefined && (
                 <span>
                   {totalElements} {totalElements === 1 ? "entry" : "entries"}
@@ -339,7 +358,7 @@ export function DataTableWithPagination<T = unknown>({
                     type="button"
                     variant="outline"
                     size="icon"
-                    className="h-7 w-7 rounded-lg"
+                    className="h-[var(--control-sm)] w-[var(--control-sm)] rounded-lg"
                     disabled={!canScrollLeft}
                     onClick={() => scrollByAmount(-240)}
                     aria-label={t("table.scrollLeft")}
@@ -350,7 +369,7 @@ export function DataTableWithPagination<T = unknown>({
                     type="button"
                     variant="outline"
                     size="icon"
-                    className="h-7 w-7 rounded-lg"
+                    className="h-[var(--control-sm)] w-[var(--control-sm)] rounded-lg"
                     disabled={!canScrollRight}
                     onClick={() => scrollByAmount(240)}
                     aria-label={t("table.scrollRight")}
@@ -428,6 +447,7 @@ export function DataTableWithPagination<T = unknown>({
                 <span>{t("table.rowsPerPage")}</span>
                 <AppNativeSelect
                   data-testid="page-size-select"
+                  className={classes.pageButton}
                   aria-label={t("table.rowsPerPage")}
                   value={pageSize}
                   onChange={(e) => onPageSizeChange?.(Number(e.target.value))}

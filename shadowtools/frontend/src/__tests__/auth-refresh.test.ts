@@ -5,7 +5,7 @@ vi.mock("sonner", () => ({ toast: { message: vi.fn(), error: vi.fn(), success: v
 
 import { clearToken, getRefreshToken, getToken, hasAuthSession, storeRefreshToken, storeToken } from "@/utils/local-storage/token";
 import { clearUserInfo, getUserInfo, storeUserInfo } from "@/utils/local-storage/userInfo";
-import { AUTH_REFRESHED_EVENT, axiosClientWithAuth } from "@/utils/axios";
+import { AUTH_REFRESHED_EVENT, axiosClientWithAuth, refreshAuthSession } from "@/utils/axios";
 
 function ensureMemoryLocalStorage() {
   if (typeof window.localStorage?.clear === "function") return;
@@ -85,12 +85,15 @@ describe("persistent token cookies and auto-refresh", () => {
     expect(getRefreshToken()).toBe("ref");
   });
 
-  it("intercepts concurrent 401s, performs a single refresh call, and retries with new Bearer token", async () => {
-    storeToken("expired-access");
+  it.each([false, true])("shares one rotation across concurrent 401s (late response: %s)", async (late) => {
+    const claims = btoa(JSON.stringify({ sid: "shared-session" }));
+    const expired = `header.${claims}.expired`;
+    const fresh = `header.${claims}.fresh`;
+    storeToken(expired);
     storeRefreshToken("valid-refresh");
 
     const refreshedSession = {
-      accessToken: "fresh-access",
+      accessToken: fresh,
       refreshToken: "fresh-refresh",
       tokenType: "Bearer",
       expiresIn: 86400,
@@ -100,12 +103,14 @@ describe("persistent token cookies and auto-refresh", () => {
     const refreshSpy = vi.spyOn(axios, "post").mockResolvedValue({ data: { data: refreshedSession } });
     const onRefreshed = vi.fn();
     window.addEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+    const rotated = new Promise<void>((resolve) => window.addEventListener(AUTH_REFRESHED_EVENT, () => resolve(), { once: true }));
 
     let apiAttempts = 0;
     axiosClientWithAuth.defaults.adapter = async (config: InternalAxiosRequestConfig) => {
       apiAttempts += 1;
       const auth = config.headers?.Authorization ?? config.headers?.get?.("Authorization");
-      if (auth === "Bearer expired-access") {
+      if (auth === `Bearer ${expired}`) {
+        if (late && config.url === "/api/v1/admin/users/all") await rotated;
         throw new AxiosError(
           "Unauthorized",
           "401",
@@ -135,13 +140,74 @@ describe("persistent token cookies and auto-refresh", () => {
       expect.any(Object),
     );
     expect(apiAttempts).toBe(4); // 2 initial 401s + 2 retried 200s
-    expect(r1.data).toEqual({ ok: true, usedAuth: "Bearer fresh-access" });
-    expect(r2.data).toEqual({ ok: true, usedAuth: "Bearer fresh-access" });
-    expect(getToken()).toBe("fresh-access");
+    expect(r1.data).toEqual({ ok: true, usedAuth: `Bearer ${fresh}` });
+    expect(r2.data).toEqual({ ok: true, usedAuth: `Bearer ${fresh}` });
+    expect(getToken()).toBe(fresh);
     expect(getRefreshToken()).toBe("fresh-refresh");
     expect(onRefreshed).toHaveBeenCalledTimes(1);
 
     window.removeEventListener(AUTH_REFRESHED_EVENT, onRefreshed);
+  });
+
+  it("reuses a rotation completed in another tab while waiting for the lock", async () => {
+    storeToken("expired-access");
+    storeRefreshToken("initial-refresh");
+    const rotated = {
+      accessToken: "rotated-access",
+      refreshToken: "rotated-refresh",
+      tokenType: "Bearer",
+      expiresIn: 86400,
+      user: { id: "u1", email: "admin@test.local", fullName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+    };
+    const previousLocks = Object.getOwnPropertyDescriptor(navigator, "locks");
+    Object.defineProperty(navigator, "locks", {
+      configurable: true,
+      value: {
+        async request(_name: string, callback: () => unknown) {
+          storeToken(rotated.accessToken);
+          storeRefreshToken(rotated.refreshToken);
+          storeUserInfo(rotated);
+          return callback();
+        },
+      },
+    });
+    const refreshSpy = vi.spyOn(axios, "post");
+    try {
+      await expect(refreshAuthSession()).resolves.toEqual(rotated);
+      expect(refreshSpy).not.toHaveBeenCalled();
+    } finally {
+      if (previousLocks) Object.defineProperty(navigator, "locks", previousLocks);
+      else Reflect.deleteProperty(navigator, "locks");
+    }
+  });
+
+  it("refreshes an expired session before retrying logout", async () => {
+    storeRefreshToken("valid-refresh");
+    const session = {
+      accessToken: "fresh-access",
+      refreshToken: "fresh-refresh",
+      tokenType: "Bearer",
+      expiresIn: 86400,
+      user: { id: "u1", email: "admin@test.local", fullName: "Admin", role: "ADMIN", status: "ACTIVE" as const, createdAt: "2026-12-05" },
+    };
+    const refreshSpy = vi.spyOn(axios, "post").mockResolvedValue({ data: { data: session } });
+    const authorize = vi.fn((config: InternalAxiosRequestConfig) => {
+      if (config.headers.get("Authorization") !== "Bearer fresh-access") {
+        throw new AxiosError(
+          "Unauthorized",
+          "401",
+          config,
+          {},
+          { status: 401, statusText: "Unauthorized", headers: new AxiosHeaders(), config, data: { success: false } },
+        );
+      }
+      return Promise.resolve({ status: 200, statusText: "OK", headers: new AxiosHeaders(), config, data: {} });
+    });
+    axiosClientWithAuth.defaults.adapter = authorize;
+
+    await expect(axiosClientWithAuth.post("/api/v1/auth/logout")).resolves.toMatchObject({ status: 200 });
+    expect(refreshSpy).toHaveBeenCalledTimes(1);
+    expect(authorize).toHaveBeenCalledTimes(2);
   });
 
   it("clears tokens when /api/v1/auth/refresh fails", async () => {

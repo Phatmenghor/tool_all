@@ -195,10 +195,14 @@ const metricCalc = (kind: "brightness" | "luminance" | "saturation" | "hue" | "t
           return { hex: hexOf(c), hslSaturationPercent: round(channel(h, "s") * 100, 2), oklchChroma: round(k.c, 4) };
         if (kind === "hue") return { hex: hexOf(c), hslHueDeg: round(channel(h, "h"), 2), oklchHueDeg: round(k.h, 2) };
         const cct = mccamyCct(c);
+        // Saturated colours are far from the Planckian locus and give meaningless (even negative) values.
+        const meaningful = cct >= 1000 && cct <= 40000;
         return {
           hex: hexOf(c),
-          approximateCctKelvin: round(cct, 0),
-          note: "McCamy approximation (best near Planckian locus, 2000-12500 K)",
+          approximateCctKelvin: meaningful ? round(cct, 0) : null,
+          note: meaningful
+            ? "McCamy approximation (best near Planckian locus, 2000-12500 K)"
+            : "Outside 1000-40000 K: this colour has no meaningful colour temperature",
         };
       });
       return { metric: kind, results, swatches: swatches(colors) };

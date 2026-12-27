@@ -17,7 +17,11 @@ export interface AppSwatchPickerProps {
 export function AppSwatchPicker({ value, onChange, swatches, disabled, className, ...aria }: AppSwatchPickerProps) {
   const { t } = useOptionalI18n();
   return (
-    <div className={cn("flex items-center gap-1.5", className)} role="group" aria-label={aria["aria-label"] ?? t("colour.colour")}>
+    <div
+      className={cn("flex flex-wrap items-center gap-1.5", className)}
+      role="group"
+      aria-label={aria["aria-label"] ?? t("colour.colour")}
+    >
       {swatches.map((c) => (
         <button
           key={c}
@@ -27,7 +31,7 @@ export function AppSwatchPicker({ value, onChange, swatches, disabled, className
           aria-pressed={value.toLowerCase() === c.toLowerCase()}
           onClick={() => onChange(c)}
           className={cn(
-            "h-5 w-5 rounded-full border-2 border-white shadow ring-1 ring-border transition hover:scale-110 disabled:opacity-50",
+            "h-5 w-5 rounded-full border-2 border-white shadow-sm ring-1 ring-input disabled:opacity-50",
             value.toLowerCase() === c.toLowerCase() && "ring-2 ring-primary",
           )}
           style={{ backgroundColor: c }}
@@ -35,7 +39,7 @@ export function AppSwatchPicker({ value, onChange, swatches, disabled, className
       ))}
       <label
         title={t("colour.pickAny")}
-        className="relative inline-flex h-6 w-6 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-white shadow ring-1 ring-border transition hover:scale-110"
+        className="ui-swatch ui-hit-target relative inline-flex h-6 w-6 cursor-pointer items-center justify-center overflow-hidden rounded-full border-2 border-white shadow-sm ring-1 ring-input"
         style={{ background: "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)" }}
       >
         <span className="sr-only">{t("colour.pickAny")}</span>

@@ -1,5 +1,6 @@
 package com.shadowtools.features.masterdata.service.impl;
 
+import com.shadowtools.features.masterdata.component.ToolUsability;
 import com.shadowtools.features.masterdata.mapper.CategoryMapper;
 import com.shadowtools.exception.BusinessException;
 import com.shadowtools.features.masterdata.dto.response.ToolSummary;
@@ -25,14 +26,17 @@ public class FavoriteServiceImpl implements FavoriteService {
     private final ToolDefinitionRepository toolRepository;
     private final SecurityUtils securityUtils;
     private final CategoryMapper categoryMapper;
+    private final ToolUsability toolUsability;
 
     @Override
     @Transactional(readOnly = true)
     public List<ToolSummary> list() {
         return favoriteRepository
-                .findByUserIdOrderByCreatedAtDesc(securityUtils.currentUserId())
+                .findVisibleFavorites(securityUtils.currentUserId())
                 .stream()
-                .map(f -> categoryMapper.toSummary(f.getTool(), false, null, null))
+                .map(FavoriteTool::getTool)
+                .filter(toolUsability::isPubliclyVisibleAndUsable)
+                .map(tool -> categoryMapper.toSummary(tool, false, null, null))
                 .toList();
     }
 
@@ -42,12 +46,19 @@ public class FavoriteServiceImpl implements FavoriteService {
         ToolDefinition tool =
                 toolRepository
                         .findByIdAndIsDeletedFalse(toolId)
+                        // A hidden tool must not be readable by guessing its id.
+                        .filter(toolUsability::isPubliclyVisibleAndUsable)
                         .orElseThrow(() -> BusinessException.notFound("Tool not found"));
-        if (!favoriteRepository.existsByUserIdAndToolId(uid, toolId)) {
-            FavoriteTool f = new FavoriteTool();
-            f.setUserId(uid);
-            f.setTool(tool);
-            favoriteRepository.save(f);
+        FavoriteTool favorite = favoriteRepository.findByUserIdAndToolId(uid, toolId)
+                .orElseGet(() -> {
+                    FavoriteTool created = new FavoriteTool();
+                    created.setUserId(uid);
+                    created.setTool(tool);
+                    return created;
+                });
+        if (favorite.getId() == null || Boolean.TRUE.equals(favorite.getIsDeleted())) {
+            favorite.restore();
+            favoriteRepository.save(favorite);
         }
         return categoryMapper.toSummary(tool, false, null, null);
     }

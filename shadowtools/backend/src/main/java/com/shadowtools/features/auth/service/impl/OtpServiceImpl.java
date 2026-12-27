@@ -106,7 +106,6 @@ public class OtpServiceImpl implements OtpService {
         String key = P + "code:" + e + ":" + pur;
         String stored = get(key);
         if (stored == null) {
-            registerFailure(e, key);
             throw BusinessException.badRequest(
                     "The code has expired or is not valid. Request a new one.",
                     "OTP_EXPIRED_OR_INVALID",

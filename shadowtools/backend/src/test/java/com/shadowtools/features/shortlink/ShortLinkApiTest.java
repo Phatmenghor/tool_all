@@ -236,6 +236,19 @@ class ShortLinkApiTest extends AbstractApiTest {
     }
 
     @Test
+    void scheduledCleanupKeepsDeletedCodesReserved() throws Exception {
+        JsonNode item = created("{\"url\":\"" + uniqueUrl() + "\"}");
+        String code = item.path("code").asText();
+        jdbc.update("update short_links set is_deleted = true, expires_at = ? where code = ?",
+                LocalDateTime.now(ZoneOffset.UTC).minusDays(31), code);
+
+        cleanup.run();
+
+        assertThat(jdbc.queryForObject("select is_deleted from short_links where code = ?",
+                Boolean.class, code)).isTrue();
+    }
+
+    @Test
     void linksWithoutExpiryNeverExpireAndAreNotPurged() throws Exception {
         JsonNode item = created("{\"url\":\"" + uniqueUrl() + "\"}");
         cleanup.purge(LocalDateTime.now(ZoneOffset.UTC).plusYears(50));

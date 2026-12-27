@@ -21,5 +21,5 @@ public interface AuthService {
     LoginResponse refresh(RefreshTokenRequest request);
 
     /** Revokes the provided session tokens. */
-    void logout(String accessToken);
+    void logout();
 }

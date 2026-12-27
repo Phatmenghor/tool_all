@@ -19,7 +19,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class Role extends BaseUUIDEntity {
 
-    @Column(name = "code", nullable = false, length = 50, updatable = false)
+    @Column(name = "code", nullable = false, length = 50)
     private String code;
 
     @Column(name = "name", nullable = false, length = 100)

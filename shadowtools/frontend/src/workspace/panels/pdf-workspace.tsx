@@ -4,9 +4,10 @@
  * Left: files, their passwords, settings and Run. Right: Pages (a thumbnail grid you can pick from, reorder or just look at, and a large page) and Result.
  * Every engine is the same one the previous page used, so output is identical. */
 import { localizeCategoryText } from "@/i18n/category-text";
-import { AlertTriangle, ArrowDown, ArrowUp, Eye, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
-import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppTabs } from "@/components/custom";
+import { AlertTriangle, ArrowDown, ArrowUp, Eye, FileText, Loader2, LockOpen, RotateCcw, Sparkles, Trash2, X } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import { AppAlert, AppAlertTitle, AppButton, AppFileInput, AppTabPanels, AppTabs } from "@/components/custom";
+import { RunStatusAnnouncement } from "./status-content";
 import { ActivityProgress } from "@/components/tools/activity-progress";
 import { AdminTestFilesModal } from "@/components/tools/admin-test-files-modal";
 import { formatBytes } from "@/components/tools/file-dropzone";
@@ -17,13 +18,10 @@ import { SplitPlanner, planSplit } from "@/components/tools/pdf/split-planner";
 import { PageNumberLivePreview, WatermarkLivePreview } from "@/components/tools/pdf/tool-live-previews";
 import { FileTypeTile, UploadDropArea } from "@/components/tools/upload-drop-area";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { toolBackPath } from "@/lib/category-path";
 import { cn } from "@/lib/utils";
 import type { MigratedPdfToolConfig } from "@/tools/pdf";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { usePdfBatch } from "../hooks/use-pdf-batch";
-import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 import type { LayoutProps } from "../lib/types";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { PagesBigPreview } from "../viewers/pages-big-preview";
@@ -67,9 +65,11 @@ export function PdfWorkspace(props: LayoutProps) {
   const b = usePdfBatch(slug);
   const { config } = b;
   const submitLabel = locale === "kh" ? t("tool.runTool") : config.submitLabel;
-  const mobile = useMediaQuery(MOBILE_QUERY);
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
-  const [tab, setTab] = useState<"pages" | "result">("pages");
+  const tabsId = useId();
+  const submitHintId = useId();
+  const [pageView, setPageView] = useState<{ results: typeof b.results; tab: "pages" | "result" }>();
+  const tab = pageView?.results === b.results ? pageView.tab : b.results.length ? "result" : "pages";
   const [fileIndex, setFileIndex] = useState(0);
   const [page, setPage] = useState(1);
   const [dragging, setDragging] = useState(false);
@@ -77,19 +77,6 @@ export function PdfWorkspace(props: LayoutProps) {
   const [viewFile, setViewFile] = useState<FilePreviewTarget | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const [rightRef, rightWidth] = useWidth<HTMLDivElement>();
-
-  // Show the result as soon as it exists (and on a phone, the pane it is in).
-  const hadResults = useRef(false);
-  useEffect(() => {
-    const has = b.results.length > 0;
-    if (has && !hadResults.current) {
-      setTab("result");
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
-      if (mobile) setMobilePane("output");
-    }
-    if (!has) setTab("pages");
-    hadResults.current = has;
-  }, [b.results.length, mobile]);
 
   const items: PagesPickerFile[] = useMemo(
     () => b.validItems.map((q) => ({ id: q.id, name: q.file.name, file: q.file, pageCount: q.pageCount ?? 0, password: q.password })),
@@ -315,7 +302,7 @@ export function PdfWorkspace(props: LayoutProps) {
           )}
 
           {config.options.length > 0 && (
-            <section className="space-y-2" aria-label={t("studio.options")}>
+            <section className="space-y-2 border-t border-border pt-3" aria-label={t("studio.options")}>
               <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("studio.options")}</h4>
               <PdfOptionsPanel config={config} values={b.values} effective={v} setValue={b.setValue} disabled={b.busy} />
             </section>
@@ -331,48 +318,41 @@ export function PdfWorkspace(props: LayoutProps) {
 
         <div className="shrink-0 space-y-2 border-t border-border/60 bg-muted/20 px-3 py-2" data-testid="run-bar">
           {b.running && <ActivityProgress label={t("workspace.processing")} percent={b.progress || 1} />}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="min-w-0 flex-1 truncate text-xs text-muted-foreground" aria-live="polite" data-testid="submit-hint">
-              {b.running ? "" : hint}
-            </p>
-            <div className="flex shrink-0 items-center gap-2">
-              <AppButton
-                type="button"
-                size="sm"
-                variant="ghost"
-                leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
-                onClick={b.reset}
-                disabled={b.busy || (b.queue.length === 0 && Object.keys(b.values).length === 0)}
-                data-testid="workspace-clear"
-              >
-                {t("workspace.clear")}
-              </AppButton>
-              {b.running ? (
-                <AppButton
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  leftIcon={<X className="h-3.5 w-3.5" />}
-                  onClick={b.cancel}
-                  data-testid="workspace-cancel"
-                >
-                  {t("studio.cancel")}
-                </AppButton>
-              ) : (
-                <AppButton
-                  type="button"
-                  size="sm"
-                  disabled={b.busy || Boolean(b.reason)}
-                  leftIcon={<Sparkles className="h-3.5 w-3.5" />}
-                  onClick={() => void b.run()}
-                  data-testid="batch-pdf-submit-btn"
-                >
-                  {b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable
-                    ? `${submitLabel} (${b.validItems.length})`
-                    : submitLabel}
-                </AppButton>
-              )}
-            </div>
+          <p id={submitHintId} className="break-words text-xs text-muted-foreground empty:hidden" data-testid="submit-hint">
+            {!b.running && hint}
+          </p>
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <AppButton
+              type="button"
+              size="sm"
+              variant="ghost"
+              leftIcon={<RotateCcw />}
+              onClick={b.reset}
+              disabled={b.busy || (b.queue.length === 0 && Object.keys(b.values).length === 0)}
+              data-testid="workspace-clear"
+            >
+              {t("workspace.clear")}
+            </AppButton>
+            <AppButton
+              type="button"
+              size="sm"
+              variant={b.running ? "outline" : "default"}
+              aria-disabled={!b.running && (b.busy || Boolean(b.reason))}
+              aria-describedby={!b.running && hint ? submitHintId : undefined}
+              className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+              leftIcon={b.running ? <X /> : <Sparkles />}
+              onClick={() => {
+                if (b.running) b.cancel();
+                else if (!b.busy && !b.reason) void b.run();
+              }}
+              data-testid={b.running ? "workspace-cancel" : "batch-pdf-submit-btn"}
+            >
+              {b.running
+                ? t("studio.cancel")
+                : b.validItems.length > 1 && config.minFiles !== 2 && !config.reorderable
+                  ? `${submitLabel} (${b.validItems.length})`
+                  : submitLabel}
+            </AppButton>
           </div>
         </div>
       </div>
@@ -499,12 +479,15 @@ export function PdfWorkspace(props: LayoutProps) {
     );
   } else pagesBody = gridAndBig("view");
 
+  const activeTab = b.results.length > 0 ? tab : "pages";
   const output = (
     <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane" ref={rightRef}>
       <AppTabs
         look="tint"
-        value={tab}
-        onValueChange={setTab}
+        aria-label={t("pdfws.pagesAndResult")}
+        panelIdPrefix={tabsId}
+        value={activeTab}
+        onValueChange={(value) => setPageView({ results: b.results, tab: value })}
         items={[
           { value: "pages", label: t("pdfws.pages"), "data-testid": "right-tab-pages" },
           {
@@ -515,8 +498,8 @@ export function PdfWorkspace(props: LayoutProps) {
           },
         ]}
       />
-      <div className="relative min-h-0 flex-1">
-        {tab === "result" && b.results.length > 0 ? (
+      <AppTabPanels idPrefix={tabsId} values={["pages", "result"]} activeValue={activeTab} className="relative min-h-0 flex-1">
+        {activeTab === "result" ? (
           <PdfResultsPanel
             results={b.results}
             sources={sources}
@@ -527,7 +510,7 @@ export function PdfWorkspace(props: LayoutProps) {
         ) : (
           pagesBody
         )}
-      </div>
+      </AppTabPanels>
       <FilePreviewModal target={viewFile} onClose={() => setViewFile(null)} />
     </div>
   );
@@ -536,6 +519,7 @@ export function PdfWorkspace(props: LayoutProps) {
   const outTotal = b.results.reduce((n, r) => n + (r.kind === "tables" ? 0 : r.sizeBytes), 0);
   const status = (
     <>
+      <RunStatusAnnouncement running={b.running} failed={Boolean(b.error)} completed={b.results.length > 0} />
       {b.running ? (
         <span className="inline-flex items-center gap-1.5 text-primary" data-testid="status-running">
           <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -574,13 +558,13 @@ export function PdfWorkspace(props: LayoutProps) {
       <WorkspaceShell
         slug={detail.tool.slug}
         title={detail.tool.name}
-        backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(detail.tool))}
         toolbar={null}
         input={input}
         output={output}
         inputLabel={t("studio.files")}
         outputLabel={t("pdfws.pagesAndResult")}
         status={status}
+        completedResult={!b.busy && b.results.length ? b.results : null}
         mobilePane={mobilePane}
         onMobilePane={setMobilePane}
         previewMode={previewMode}
@@ -591,7 +575,8 @@ export function PdfWorkspace(props: LayoutProps) {
 
 function EmptyPages({ text }: { text: string }) {
   return (
-    <div className="flex h-full items-center justify-center p-6 text-center">
+    <div className="flex h-full flex-col items-center justify-center p-6 text-center">
+      <FileText className="mx-auto mb-2 size-8 text-muted-foreground" aria-hidden="true" />
       <p className="max-w-xs text-sm text-muted-foreground" data-testid="pages-empty">
         {text}
       </p>

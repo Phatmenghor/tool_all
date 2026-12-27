@@ -2,13 +2,14 @@
 
 /* Shows whatever the tool produced: text (with Tree / Table / Diff views when they make sense), a report, or a file. */
 import { AlertTriangle, Check, Copy, Download, Eye, Loader2, Wand2 } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
-import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabs } from "@/components/custom";
+import { useCallback, useId, useMemo, useState } from "react";
+import { AppAlert, AppAlertTitle, AppDownloadMenu, AppTabPanels, AppTabs } from "@/components/custom";
 import { DevResultView, STRUCTURED_REPORT_SLUGS } from "@/components/tools/dev-timestamp-assist";
 import { FilePreviewModal, isPreviewableFile, type FilePreviewTarget } from "@/components/tools/file-preview-modal";
 import { KeyValueReport, reportStyleFor } from "@/components/tools/key-value-report";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
+import { showToast } from "@/components/shared/common/show-toast";
 import { cn } from "@/lib/utils";
 import type { ClientToolOutput } from "@/tools/types";
 import { lineDiff, outputKind, toTable, tryParseJson } from "../lib/json-views";
@@ -68,6 +69,7 @@ export function ResultPane({
   renderReport?: (data: Record<string, unknown>) => React.ReactNode;
 }) {
   const { t, locale } = useOptionalI18n();
+  const tabsId = useId();
   const { tool } = detail;
   const { output, error, running, stale } = runner;
   const [chosen, setChosen] = useState<View | null>(null);
@@ -118,9 +120,9 @@ export function ResultPane({
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1500);
     } catch {
-      /* clipboard blocked */
+      showToast.error(t("studio.copyFailed"));
     }
-  }, [output]);
+  }, [output, t]);
 
   const openPreview = () => {
     if (!output) return;
@@ -135,6 +137,43 @@ export function ResultPane({
   const fileOnly = Boolean(output?.file) && !hasText;
   const downloadName = output?.file?.name ?? engine.downloadFilename ?? `${tool.slug}.${parsed.ok ? "json" : "txt"}`;
 
+  const downloadMenu =
+    output && !fileOnly ? (
+      <AppDownloadMenu
+        text={resultText(output)}
+        data={report}
+        filename={downloadName}
+        title={tool.name}
+        size="sm"
+        variant="ghost"
+        iconOnlyMobile
+        data-testid="result-download-menu"
+      />
+    ) : null;
+  const primaryAction = hasText ? (
+    <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} testId="result-copy">
+      {copied ? t("workspace.copied") : t("workspace.copy")}
+    </PaneButton>
+  ) : fileOnly && output ? (
+    <PaneButton
+      icon={<Download />}
+      testId="result-download"
+      onClick={() => {
+        const blob = toBlob(output);
+        if (blob) {
+          try {
+            saveBlobAs(blob, downloadName);
+          } catch {
+            /* empty blob */
+          }
+        }
+      }}
+    >
+      {t("workspace.download")}
+    </PaneButton>
+  ) : (
+    downloadMenu
+  );
   const actions = output ? (
     <>
       {(output.file ? isPreviewableFile(output.file.name) : Boolean(hasText || report)) && (
@@ -142,49 +181,18 @@ export function ResultPane({
           {t("nUp.previewFile")}
         </PaneButton>
       )}
-      {hasText && (
-        <PaneButton icon={copied ? <Check /> : <Copy />} onClick={() => void copy()} testId="result-copy">
-          {copied ? t("workspace.copied") : t("workspace.copy")}
-        </PaneButton>
-      )}
       {(hasText || report) && !isSensitiveTool(tool.slug, tool.categorySlug, tool.subcategorySlug) && (
         <SendMenu slug={tool.slug} text={resultText(output)} kind={outputKind(resultText(output))} />
       )}
-      {fileOnly ? (
-        <PaneButton
-          icon={<Download />}
-          testId="result-download"
-          onClick={() => {
-            const blob = toBlob(output);
-            if (blob) {
-              try {
-                saveBlobAs(blob, downloadName);
-              } catch {
-                /* empty blob */
-              }
-            }
-          }}
-        >
-          {t("workspace.download")}
-        </PaneButton>
-      ) : (
-        <AppDownloadMenu
-          text={resultText(output)}
-          data={report}
-          filename={downloadName}
-          title={tool.name}
-          size="sm"
-          variant="ghost"
-          iconOnlyMobile
-          data-testid="result-download-menu"
-        />
-      )}
+      {hasText && downloadMenu}
     </>
   ) : null;
 
-  const tabs = views.length > 1 && (
+  const hasTabs = Boolean(output) && views.length > 1;
+  const tabs = hasTabs && (
     <AppTabs
       look="underline"
+      panelIdPrefix={tabsId}
       aria-label={t("studio.views")}
       value={view}
       onValueChange={setView}
@@ -220,7 +228,20 @@ export function ResultPane({
     );
   } else if (extraViews?.some((x) => x.id === view)) {
     body = extraViews.find((x) => x.id === view)!.render();
-  } else if (useDevView) {
+  } else if (
+    view === "result" &&
+    hasText &&
+    ["password-generator", "uuid-generator"].includes(tool.slug) &&
+    !output.text?.trimEnd().includes("\n")
+  ) {
+    body = (
+      <div className="grid min-h-full place-items-center p-3">
+        <p className="max-w-full select-all rounded-xl border border-border bg-card p-4 font-mono text-lg text-foreground [overflow-wrap:anywhere]">
+          {output.text?.trimEnd()}
+        </p>
+      </div>
+    );
+  } else if (useDevView && view === preferred) {
     body = (
       <div className="h-full overflow-auto p-3">
         <DevResultView slug={tool.slug} text={text!} filename={output.file?.name} loading={running} sourceInput={sourceText || undefined} />
@@ -260,9 +281,15 @@ export function ResultPane({
   }
 
   return (
-    <PaneFrame label={label ?? outputLabelOf(engine, locale, t)} actions={actions} testId="result-pane" hideHeader={hideHeader}>
+    <PaneFrame
+      label={label ?? outputLabelOf(engine, locale, t)}
+      actions={primaryAction}
+      secondaryActions={actions}
+      testId="result-pane"
+      hideHeader={hideHeader}
+    >
       <div className="flex h-full min-h-0 flex-col">
-        {output && tabs}
+        {tabs}
         {error && output && (
           <p
             role="alert"
@@ -280,8 +307,19 @@ export function ResultPane({
             {t("workspace.settingsChanged")}
           </p>
         )}
-        <div className={cn("relative min-h-0 flex-1 transition-opacity motion-reduce:transition-none", running && output && "opacity-60")}>
-          {body}
+        <div
+          className={cn(
+            "relative flex min-h-0 flex-1 flex-col transition-opacity motion-reduce:transition-none",
+            running && output && "opacity-60",
+          )}
+        >
+          {hasTabs ? (
+            <AppTabPanels idPrefix={tabsId} values={views.map((v) => v.id)} activeValue={view} className="relative min-h-0 flex-1">
+              {body}
+            </AppTabPanels>
+          ) : (
+            body
+          )}
         </div>
       </div>
       <FilePreviewModal target={preview} onClose={() => setPreview(null)} />

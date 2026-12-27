@@ -454,7 +454,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-8 gap-1 px-2.5"
+                className="h-[var(--control-md)] gap-1 px-2.5"
                 leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
                 onClick={() => setDrillTarget(null)}
               >
@@ -466,7 +466,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                className="h-[var(--control-md)] w-[var(--control-md)] gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                 leftIcon={<Code2 className="h-3.5 w-3.5" />}
                 onClick={() => setHtmlSourceMode((p) => !p)}
               >
@@ -478,7 +478,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                className="h-[var(--control-md)] w-[var(--control-md)] gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                 leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 onClick={() =>
                   void copyText(loaded.text).then((ok) => {
@@ -496,7 +496,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             <AppButton
               type="button"
               size="sm"
-              className="h-9 w-9 gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3.5"
+              className="h-[var(--control-md)] w-[var(--control-md)] gap-0 rounded-xl px-0 sm:w-auto sm:gap-1.5 sm:px-3.5"
               leftIcon={<Download className="h-3.5 w-3.5" />}
               loading={downloading}
               disabled={!file || downloading}
@@ -643,7 +643,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               type="button"
                               size="icon"
                               variant="ghost"
-                              className="h-7 w-7"
+                              className="h-[var(--control-sm)] w-[var(--control-sm)]"
                               aria-label={t("toolAssist.previewName", { name: entry.name })}
                               onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                             >
@@ -653,7 +653,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               type="button"
                               size="sm"
                               variant="soft"
-                              className="h-7 px-2"
+                              className="h-[var(--control-sm)] px-2"
                               leftIcon={<Download className="h-3 w-3" />}
                               loading={savingEntry === entry.name}
                               disabled={savingEntry !== null}
@@ -687,7 +687,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                               type="button"
                               size="sm"
                               variant="ghost"
-                              className="h-7 px-2"
+                              className="h-[var(--control-sm)] px-2"
                               leftIcon={<Eye className="h-3.5 w-3.5" />}
                               onClick={() => setDrillTarget({ file: entry.blob, filename: entry.name })}
                             >
@@ -698,7 +698,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                             type="button"
                             size="sm"
                             variant="soft"
-                            className="h-7 px-2.5"
+                            className="h-[var(--control-sm)] px-2.5"
                             leftIcon={<Download className="h-3 w-3" />}
                             loading={savingEntry === entry.name}
                             disabled={savingEntry !== null}

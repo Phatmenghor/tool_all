@@ -8,6 +8,7 @@ import com.shadowtools.features.masterdata.repository.ToolCategoryLinkRepository
 import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
 import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -35,6 +36,10 @@ public class CategoryTree {
     private final ToolCategoryLinkRepository linkRepository;
     private final ToolUsability toolUsability;
 
+    private record Counted(String stamp, Map<UUID, int[]> counts) {}
+
+    private volatile Counted counted;
+
     /** Builds a snapshot inside the caller's transaction. */
     public Snapshot load() {
         List<ToolCategory> all = categoryRepository.findByIsDeletedFalseOrderBySortOrderAsc();
@@ -59,11 +64,30 @@ public class CategoryTree {
         roots.sort(order);
         children.values().forEach(l -> l.sort(order));
         Snapshot s = new Snapshot(byId, bySlug, children, roots);
-        s.countTools(
-                toolRepository.findAllActive(),
-                linkRepository.findByIsDeletedFalse(),
-                toolUsability);
+        String stamp = stamp(all);
+        Counted last = counted;
+        if (last != null && last.stamp().equals(stamp)) {
+            s.counts.putAll(last.counts());
+        } else {
+            // Reads every tool row, so only after something actually changed.
+            s.countTools(
+                    toolRepository.findAllActive(),
+                    linkRepository.findByIsDeletedFalse(),
+                    toolUsability);
+            counted = new Counted(stamp, Map.copyOf(s.counts));
+        }
         return s;
+    }
+
+    /** Fingerprint of everything the counts depend on; read from the database, so instances agree. */
+    private String stamp(List<ToolCategory> all) {
+        StringBuilder out = new StringBuilder();
+        for (ToolCategory c : all) {
+            out.append(c.getId()).append(c.getUpdatedAt()).append(c.getStatus()).append(';');
+        }
+        for (Object[] row : toolRepository.changeStamp()) out.append(Arrays.toString(row));
+        for (Object[] row : linkRepository.changeStamp()) out.append(Arrays.toString(row));
+        return out.toString();
     }
 
     /** Immutable view of the hierarchy and its counts. */

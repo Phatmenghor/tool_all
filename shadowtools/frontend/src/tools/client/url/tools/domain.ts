@@ -89,7 +89,10 @@ export function checkDomain(
   let h = host;
   if (h.endsWith(".")) h = h.slice(0, -1);
   if (!h) return { valid: false, problems: ["empty name"], labels: 0, length: 0 };
-  if (opts.allowIp && (/^\d{1,3}(\.\d{1,3}){3}$/.test(h) || (h.includes(":") && /^[0-9a-f:.]+$/i.test(h))))
+  if (
+    opts.allowIp &&
+    ((/^\d{1,3}(\.\d{1,3}){3}$/.test(h) && h.split(".").every((o) => Number(o) <= 255)) || (h.includes(":") && /^[0-9a-f:.]+$/i.test(h)))
+  )
     return { valid: true, problems: [], labels: 1, length: h.length };
   let a = h;
   if (/[^\x00-\x7f]/.test(h)) {

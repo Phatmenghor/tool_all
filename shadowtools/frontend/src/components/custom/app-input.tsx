@@ -11,17 +11,13 @@ export interface AppInputProps extends React.InputHTMLAttributes<HTMLInputElemen
 /* Application-level Input wrapping shadcn Input with optional left icon and right action/addon. */
 export const AppInput = React.forwardRef<HTMLInputElement, AppInputProps>(({ className, leftIcon, rightElement, ...props }, ref) => {
   if (!leftIcon && !rightElement) {
-    return <Input ref={ref} className={cn("border-[var(--border-subtle-hex)] bg-[var(--bg-surface)]", className)} {...props} />;
+    return <Input ref={ref} className={className} {...props} />;
   }
 
   return (
     <div className="relative flex w-full items-center">
       {leftIcon && <span className="pointer-events-none absolute left-3 flex items-center text-[var(--text-muted)]">{leftIcon}</span>}
-      <Input
-        ref={ref}
-        className={cn("border-[var(--border-subtle-hex)] bg-[var(--bg-surface)]", leftIcon && "pl-9", rightElement && "pr-10", className)}
-        {...props}
-      />
+      <Input ref={ref} className={cn(leftIcon && "pl-9", rightElement && "pr-11 coarse:pr-14", className)} {...props} />
       {rightElement && <span className="absolute right-2 flex items-center">{rightElement}</span>}
     </div>
   );

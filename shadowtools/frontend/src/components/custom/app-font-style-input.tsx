@@ -47,8 +47,8 @@ export function AppFontStyleInput({
 }: AppFontStyleInputProps) {
   const ownColor = parseColor(value.color);
   const shownColor = ownColor ?? defaults.color;
-  // showHex (a full-width default style) matches regular inputs at h-10; per-item controls stay compact at h-9
-  const h = showHex ? "h-10" : "h-9";
+  // Match the default field height for the full-width style and use the small size for each item.
+  const height = showHex ? "h-[var(--control-md)]" : "h-[var(--control-sm)]";
   const ownBold = typeof value.bold === "boolean";
   const isBold = ownBold ? (value.bold as boolean) : !!defaults.bold;
   const custom = value.size !== "" || !!ownColor || ownBold;
@@ -63,7 +63,8 @@ export function AppFontStyleInput({
       title={isBold ? "Bold (click for regular)" : "Regular (click for bold)"}
       className={cn(
         "shadow-2xs flex shrink-0 items-center justify-center rounded-lg border",
-        showHex ? "h-10 w-10" : "h-9 w-9",
+        height,
+        showHex ? "w-[var(--control-md)]" : "w-[var(--control-sm)]",
         "transition disabled:cursor-not-allowed disabled:opacity-50",
         isBold
           ? "border-primary/60 bg-primary/15 text-primary"
@@ -90,9 +91,9 @@ export function AppFontStyleInput({
   const sizeBox = (
     <div
       className={cn(
-        "flex items-center rounded-lg border",
-        h,
-        "shadow-2xs border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] pl-2 pr-2 focus-within:border-primary/70 focus-within:ring-2 focus-within:ring-primary/20",
+        "flex items-center rounded-lg border coarse:min-h-[var(--touch-target)]",
+        height,
+        "border-input bg-card px-2",
         disabled && "opacity-50",
       )}
       title="Font size"
@@ -110,7 +111,7 @@ export function AppFontStyleInput({
         onBlur={onSizeBlur}
         disabled={disabled}
         aria-label={`${label} font size (pt)`}
-        className="h-8 w-11 rounded-none border-0 bg-transparent px-1 text-center tabular-nums shadow-none focus-visible:ring-0"
+        className="h-[var(--control-sm)] w-11 rounded-none border-0 bg-transparent px-1 text-center tabular-nums shadow-none focus-visible:-outline-offset-2"
         data-testid={id ? `${id}-size` : "font-size"}
       />
       <span className="text-[11px] text-muted-foreground">pt</span>
@@ -140,7 +141,7 @@ export function AppFontStyleInput({
       {boldBtn}
       <label
         className={cn(
-          "shadow-2xs relative h-9 w-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border transition focus-within:ring-2 focus-within:ring-primary/30 hover:border-primary/60",
+          "ui-swatch ui-hit-target relative h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 cursor-pointer overflow-hidden rounded-lg border border-input",
           ownColor ? "border-[var(--border-subtle-hex)]" : "border-dashed border-muted-foreground/40",
           disabled && "cursor-not-allowed opacity-50",
         )}
@@ -167,7 +168,7 @@ export function AppFontStyleInput({
           onClick={() => onChange({ size: "", color: "", bold: "" })}
           title="Use the default style"
           aria-label={`${label}: use the default style`}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
+          className="flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
           data-testid={id ? `${id}-reset` : "font-reset"}
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />

@@ -208,8 +208,12 @@ export function AppStatusPage({
             { href: ROUTES.ACCOUNT.FAVORITES, label: t("account.favorites"), icon: Star },
           ]
         : [
-            { href: ROUTES.PUBLIC.HOME, label: t("nav.home"), icon: Home },
-            { href: ROUTES.PUBLIC.TOOLS, label: t("errors.browseTools"), icon: Compass },
+            ...(variant === "notFound"
+              ? []
+              : [
+                  { href: ROUTES.PUBLIC.HOME, label: t("nav.home"), icon: Home },
+                  { href: ROUTES.PUBLIC.TOOLS, label: t("errors.browseTools"), icon: Compass },
+                ]),
             { href: ROUTES.PUBLIC.CATEGORIES, label: t("nav.categories"), icon: FolderTree },
           ];
 
@@ -353,7 +357,11 @@ export function AppStatusPage({
             className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-border/60 pt-5 text-xs font-medium text-muted-foreground"
           >
             {quickLinks.map(({ href, label, icon: LinkIcon }) => (
-              <Link key={href} href={href} className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
+              <Link
+                key={href}
+                href={href}
+                className="inline-flex min-h-[var(--control-md)] items-center gap-1.5 transition-colors hover:text-foreground coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
+              >
                 <LinkIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{label}</span>
               </Link>

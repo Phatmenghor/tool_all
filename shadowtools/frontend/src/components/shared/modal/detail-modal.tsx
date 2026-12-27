@@ -86,7 +86,9 @@ export function DetailSection({
 }) {
   return (
     <section className={cn("rounded-2xl bg-muted/40 p-4 ring-1 ring-border/50", className)}>
-      <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{title}</h3>
+      <h3 title={title} className="mb-1 truncate text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        {title}
+      </h3>
       <dl
         className={cn(
           columns === 2

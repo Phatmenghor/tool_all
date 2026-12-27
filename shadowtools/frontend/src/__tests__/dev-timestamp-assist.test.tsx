@@ -298,9 +298,9 @@ describe("Developer Tools IDE assists & smart options", () => {
     ];
     render(<OptionsForm fields={pairedFields} values={{ original: "", modified: "", singleNotes: "" }} onChange={() => undefined} />);
 
-    expect(screen.getByTestId("opt-field-original").className).not.toContain("md:col-span-2");
-    expect(screen.getByTestId("opt-field-modified").className).not.toContain("md:col-span-2");
-    expect(screen.getByTestId("opt-field-singleNotes").className).toContain("md:col-span-2");
+    expect(screen.getByTestId("opt-field-original").className).not.toContain("col-span-2");
+    expect(screen.getByTestId("opt-field-modified").className).not.toContain("col-span-2");
+    expect(screen.getByTestId("opt-field-singleNotes").className).toContain("col-span-2");
   });
 
   it("supports multi-format download (.txt, .pdf, .json, .md, .csv, .html, original) via exportResultFile & AppDownloadMenu", async () => {

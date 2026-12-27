@@ -12,12 +12,14 @@ import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
 import java.util.Date;
 import java.util.Optional;
+import java.util.UUID;
 
 /** Issues and validates application access and refresh tokens. */
 @Component
 @Slf4j
 public class JWTGenerator {
 
+    public static final String CLAIM_SESSION_ID = "sid";
     public static final String TYPE_ACCESS = "access";
     public static final String TYPE_REFRESH = "refresh";
 
@@ -45,29 +47,34 @@ public class JWTGenerator {
         this.signingKey = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** Issues a token for authenticating API requests. */
-    public String generateAccessToken(String userId, String email, String role) {
-        return build(userId, email, role, TYPE_ACCESS, jwtExpiration);
-    }
+    public record TokenPair(String access, String refresh, long expiresAt) {}
 
-    /** Issues a token for renewing an authenticated session. */
-    public String generateRefreshToken(String userId, String email, String role) {
-        return build(userId, email, role, TYPE_REFRESH, refreshTokenExpiration);
+    public TokenPair generatePair(String userId, String email, String role,
+                                  UUID sessionId, UUID refreshId) {
+        Date now = new Date();
+        long accessExpiry = now.getTime() + jwtExpiration;
+        long refreshExpiry = now.getTime() + refreshTokenExpiration;
+        return new TokenPair(
+                build(userId, email, role, sessionId, UUID.randomUUID(), TYPE_ACCESS, now, accessExpiry),
+                build(userId, email, role, sessionId, refreshId, TYPE_REFRESH, now, refreshExpiry),
+                Math.max(accessExpiry, refreshExpiry));
     }
 
     public long getAccessTokenTtlSeconds() {
         return jwtExpiration / 1000;
     }
 
-    private String build(String userId, String email, String role, String type, long ttl) {
-        Date now = new Date();
+    private String build(String userId, String email, String role, UUID sessionId, UUID tokenId,
+                         String type, Date now, long expiresAt) {
         return Jwts.builder()
                 .subject(email)
+                .id(tokenId.toString())
                 .claim("userId", userId)
                 .claim("role", role)
                 .claim("type", type)
+                .claim(CLAIM_SESSION_ID, sessionId.toString())
                 .issuedAt(now)
-                .expiration(new Date(now.getTime() + ttl))
+                .expiration(new Date(expiresAt))
                 .signWith(signingKey, Jwts.SIG.HS512)
                 .compact();
     }
@@ -82,7 +89,7 @@ public class JWTGenerator {
                             .parseSignedClaims(token)
                             .getPayload());
         } catch (Exception e) {
-            log.debug("JWT parsing failed: {}", e.getMessage());
+            log.debug("JWT parsing failed: {}", e.getClass().getSimpleName());
             return Optional.empty();
         }
     }

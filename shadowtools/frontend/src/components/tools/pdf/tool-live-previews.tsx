@@ -101,7 +101,7 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
             data-testid="wm-pdf-apply-all"
             leftIcon={<Files className="h-3.5 w-3.5" />}
             onClick={() => setValues({ pages: "" })}
-            className="h-7 px-2 text-xs"
+            className="h-[var(--control-sm)] px-2 text-xs"
           >
             {tr("Apply to all")}
           </AppButton>
@@ -115,7 +115,7 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
             data-testid="wm-pdf-only-page"
             leftIcon={<FileIcon className="h-3.5 w-3.5" />}
             onClick={() => setValues({ pages: String(page) })}
-            className="h-7 px-2 text-xs"
+            className="h-[var(--control-sm)] px-2 text-xs"
           >
             {tr("Only this page")}
           </AppButton>

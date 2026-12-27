@@ -1565,39 +1565,39 @@
     },
     "ok": {
       "bmi": 22.9,
-      "catalog": "Healthy weight",
+      "category": "Healthy weight",
       "standard": "WHO",
       "healthyWeightRange": "56.7 kg to 76.5 kg",
       "healthyBmiRange": "18.5 to 24.9",
       "toReachHealthy": "you are already in the healthy range",
       "ranges": [
         {
-          "catalog": "Underweight",
+          "category": "Underweight",
           "bmiFrom": "0",
           "bmiTo": "18.5"
         },
         {
-          "catalog": "Healthy weight",
+          "category": "Healthy weight",
           "bmiFrom": "18.5",
           "bmiTo": "25"
         },
         {
-          "catalog": "Overweight",
+          "category": "Overweight",
           "bmiFrom": "25",
           "bmiTo": "30"
         },
         {
-          "catalog": "Obese class I",
+          "category": "Obese class I",
           "bmiFrom": "30",
           "bmiTo": "35"
         },
         {
-          "catalog": "Obese class II",
+          "category": "Obese class II",
           "bmiFrom": "35",
           "bmiTo": "40"
         },
         {
-          "catalog": "Obese class III",
+          "category": "Obese class III",
           "bmiFrom": "40",
           "bmiTo": "above"
         }
@@ -1616,39 +1616,39 @@
     },
     "ok": {
       "bmi": 31,
-      "catalog": "Obese class I",
+      "category": "Obese class I",
       "standard": "Asian-Pacific",
       "healthyWeightRange": "125.3 lb to 155.6 lb",
       "healthyBmiRange": "18.5 to 22.9",
       "toReachHealthy": "lose about 54.4 lb",
       "ranges": [
         {
-          "catalog": "Underweight",
+          "category": "Underweight",
           "bmiFrom": "0",
           "bmiTo": "18.5"
         },
         {
-          "catalog": "Healthy weight",
+          "category": "Healthy weight",
           "bmiFrom": "18.5",
           "bmiTo": "23"
         },
         {
-          "catalog": "Overweight",
+          "category": "Overweight",
           "bmiFrom": "23",
           "bmiTo": "27.5"
         },
         {
-          "catalog": "Obese class I",
+          "category": "Obese class I",
           "bmiFrom": "27.5",
           "bmiTo": "32.5"
         },
         {
-          "catalog": "Obese class II",
+          "category": "Obese class II",
           "bmiFrom": "32.5",
           "bmiTo": "37.5"
         },
         {
-          "catalog": "Obese class III",
+          "category": "Obese class III",
           "bmiFrom": "37.5",
           "bmiTo": "above"
         }
@@ -1665,39 +1665,39 @@
     },
     "ok": {
       "bmi": 13.9,
-      "catalog": "Underweight",
+      "category": "Underweight",
       "standard": "WHO",
       "healthyWeightRange": "59.9 kg to 81 kg",
       "healthyBmiRange": "18.5 to 24.9",
       "toReachHealthy": "gain about 14.9 kg",
       "ranges": [
         {
-          "catalog": "Underweight",
+          "category": "Underweight",
           "bmiFrom": "0",
           "bmiTo": "18.5"
         },
         {
-          "catalog": "Healthy weight",
+          "category": "Healthy weight",
           "bmiFrom": "18.5",
           "bmiTo": "25"
         },
         {
-          "catalog": "Overweight",
+          "category": "Overweight",
           "bmiFrom": "25",
           "bmiTo": "30"
         },
         {
-          "catalog": "Obese class I",
+          "category": "Obese class I",
           "bmiFrom": "30",
           "bmiTo": "35"
         },
         {
-          "catalog": "Obese class II",
+          "category": "Obese class II",
           "bmiFrom": "35",
           "bmiTo": "40"
         },
         {
-          "catalog": "Obese class III",
+          "category": "Obese class III",
           "bmiFrom": "40",
           "bmiTo": "above"
         }

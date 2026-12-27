@@ -20,17 +20,19 @@ export function SearchBox({ placeholder, size = "md", initial = "" }: { placehol
 
   if (size === "lg") {
     return (
-      <form onSubmit={submit} role="search" className="relative flex w-full items-center">
-        <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.85} aria-hidden="true" />
-        <AppInput
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder={placeholder}
-          aria-label={placeholder}
-          maxLength={100}
-          className="h-12 rounded-full border-0 bg-card pl-11 pr-28 text-base shadow-sm ring-1 ring-border/60 focus-visible:ring-2 focus-visible:ring-primary"
-        />
-        <AppButton type="submit" className="absolute right-1.5 h-9 rounded-full px-5 text-sm">
+      <form onSubmit={submit} role="search" className="flex w-full items-center gap-2">
+        <div className="relative flex min-w-0 flex-1 items-center">
+          <Search className="pointer-events-none absolute left-4 h-4 w-4 text-[var(--text-muted)]" strokeWidth={1.85} aria-hidden="true" />
+          <AppInput
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder={placeholder}
+            aria-label={placeholder}
+            maxLength={100}
+            className="h-[var(--control-lg)] rounded-full border-0 bg-card pl-11 text-base shadow-sm ring-1 ring-border/60 focus-visible:ring-2 focus-visible:ring-primary"
+          />
+        </div>
+        <AppButton type="submit" size="lg" className="shrink-0 rounded-full">
           {t("common.search")}
         </AppButton>
       </form>
@@ -46,7 +48,7 @@ export function SearchBox({ placeholder, size = "md", initial = "" }: { placehol
         placeholder={placeholder}
         aria-label={placeholder}
         maxLength={100}
-        className="h-10 rounded-full border-0 bg-muted/70 pl-9 text-sm shadow-none focus-visible:bg-muted"
+        className="rounded-full border-0 bg-muted/70 pl-9 text-sm shadow-none focus-visible:bg-muted"
       />
     </form>
   );

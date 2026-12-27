@@ -22,10 +22,7 @@ import lombok.Setter;
         name = "tool_definitions",
         uniqueConstraints = {
             @UniqueConstraint(name = "uk_tool_code", columnNames = "code"),
-            @UniqueConstraint(name = "uk_tool_slug", columnNames = "slug"),
-            @UniqueConstraint(
-                    name = "uk_tool_cat_slug",
-                    columnNames = {"category_id", "slug"})
+            @UniqueConstraint(name = "uk_tool_slug", columnNames = "slug")
         },
         indexes = @Index(name = "idx_tool_status", columnList = "status, active"))
 @Getter

@@ -2,13 +2,11 @@
 
 /* Drop files on the left, results on the right. For PDF, image, office, archive, audio and video tools. */
 import { OptionsForm } from "@/components/tools/options-form";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { toolBackPath } from "@/lib/category-path";
 import { outputLabelOf } from "../lib/labels";
 import type { LayoutProps } from "../lib/types";
 import { BatchResults } from "../panels/batch-results";
@@ -18,7 +16,6 @@ import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
-import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 
 /** Local files are read in the tab; this cap keeps very large files from freezing it. */
 export const MAX_LOCAL_FILE_MB = 200;
@@ -27,18 +24,14 @@ export const MAX_LOCAL_FILE_MB = 200;
 export function FileBatchLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, previewMode } = props;
   const { t, locale } = useOptionalI18n();
-  const mobile = useMediaQuery(MOBILE_QUERY);
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
-  const wasRunning = useRef(false);
-  useEffect(() => {
-    if (mobile && wasRunning.current && !runner.running && runner.output) setMobilePane("output");
-    wasRunning.current = runner.running;
-  }, [mobile, runner.running, runner.output]);
 
   const rules = shape.files!;
   const { tool, definition } = detail;
   const out = runner.output;
-  const useBatch = Boolean(out && ((out.items && out.items.length > 0) || out.file));
+  // A plain report (detectors, inspectors) is something to read, not a file to download: show it in the result pane.
+  const isReport = Boolean(out?.json && !out.items && out.file && out.file.mime === "application/json" && out.file.content === out.text);
+  const useBatch = Boolean(out && ((out.items && out.items.length > 0) || (out.file && !isReport)));
   const CustomInput = screen?.panels?.input;
   const CustomOutput = screen?.panels?.output;
 
@@ -112,13 +105,13 @@ export function FileBatchLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={tool.slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} />}
       input={input}
       output={output}
       inputLabel={t("studio.files")}
       outputLabel={outputLabelOf(engine, locale, t)}
       status={<StatusContent {...props} />}
+      completedResult={!runner.running && !runner.stale && (!shape.live || shape.regenerate) ? runner.output : null}
       mobilePane={mobilePane}
       onMobilePane={setMobilePane}
       previewMode={previewMode}

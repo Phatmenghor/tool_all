@@ -38,6 +38,15 @@ public class SecurityUtils {
         return getCurrentUser().getId();
     }
 
+    /** Database session identifier from the authenticated access token. */
+    public UUID currentSessionId() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth != null && auth.isAuthenticated() && auth.getCredentials() instanceof UUID id) {
+            return id;
+        }
+        throw BusinessException.unauthorized("User not authenticated");
+    }
+
     /** Email of the signed-in user, or a 401 - used as the actor in soft deletes. */
     public String currentEmail() {
         return getCurrentUser().getEmail();

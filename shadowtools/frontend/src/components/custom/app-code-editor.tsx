@@ -2,11 +2,12 @@
 
 /** App code editor component (custom area). */
 import { Check, Code2, Copy, Loader2, Maximize2, Minimize2, RotateCcw, Sparkles, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AppButton } from "@/components/custom/app-button";
 import { AppDownloadMenu } from "@/components/custom/app-download-menu";
 import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
 export type CodeEditorLanguage = "json" | "yaml" | "csv" | "sql" | "diff" | "html" | "markdown" | "text";
@@ -44,6 +45,8 @@ export function AppCodeEditor({
   "aria-label": ariaLabel = "Code editor",
 }: AppCodeEditorProps) {
   void _showFileActions;
+  const { t } = useOptionalI18n();
+  const shortcutHintId = useId();
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const gutterRef = useRef<HTMLDivElement>(null);
@@ -100,7 +103,7 @@ export function AppCodeEditor({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (readOnly || e.key !== "Tab") return;
+    if (readOnly || !e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.key !== "]") return;
     e.preventDefault();
     const el = e.currentTarget;
     const start = el.selectionStart ?? 0;
@@ -142,7 +145,7 @@ export function AppCodeEditor({
       className={cn(
         "flex flex-col overflow-hidden bg-background/80",
         fullscreen
-          ? "fixed inset-0 z-[9999] h-dvh w-screen rounded-none border-0 bg-background shadow-2xl"
+          ? "fixed inset-0 z-[9999] h-dvh w-screen rounded-none border-0 bg-background shadow-xl"
           : "rounded-xl border border-border/70",
         className,
       )}
@@ -160,18 +163,14 @@ export function AppCodeEditor({
               data-testid="code-editor-status"
               className={cn(
                 "inline-flex items-center gap-1.5 text-[11px] font-medium",
-                jsonState.valid ? "text-emerald-600 dark:text-emerald-400" : "text-destructive",
+                jsonState.valid ? "text-success" : "text-destructive",
               )}
             >
               <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-emerald-500" : "bg-destructive")} aria-hidden="true" />
               {jsonState.valid ? "Valid JSON" : "Invalid JSON"}
             </span>
           )}
-          {modified && (
-            <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-600 dark:text-amber-400">
-              Modified
-            </span>
-          )}
+          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">Modified</span>}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -281,7 +280,7 @@ export function AppCodeEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-[11px] tabular-nums leading-6 text-muted-foreground/70"
+          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-[11px] tabular-nums leading-6 text-muted-foreground"
         >
           {lines.map((n) => (
             <div key={n}>{n}</div>
@@ -295,12 +294,14 @@ export function AppCodeEditor({
           onKeyDown={handleKeyDown}
           readOnly={readOnly}
           aria-label={ariaLabel}
+          aria-describedby={readOnly ? undefined : shortcutHintId}
+          aria-keyshortcuts={readOnly ? undefined : "Control+]"}
           data-testid="code-editor-textarea"
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
           className={cn(
-            "min-w-0 flex-1 resize-none bg-transparent px-3.5 py-3 font-mono text-xs leading-6 text-foreground outline-none transition-opacity duration-150",
+            "min-w-0 flex-1 resize-none bg-transparent px-3.5 py-3 font-mono text-xs leading-6 text-foreground transition-opacity focus-visible:-outline-offset-2",
             fullscreen ? "h-full overflow-y-auto" : "overflow-y-hidden",
             loading && "pointer-events-none opacity-40",
             language === "text" || language === "markdown"
@@ -316,7 +317,7 @@ export function AppCodeEditor({
             role="status"
             aria-live="polite"
             data-testid="code-editor-loading"
-            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-background/45 backdrop-blur-[1px]"
+            className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-background/70"
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-sm">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden="true" />
@@ -342,7 +343,7 @@ export function AppCodeEditor({
         <span>
           {lines.length} {lines.length === 1 ? "line" : "lines"} · {value.length} chars
         </span>
-        <span>{readOnly ? "Read-only" : "Editable (Tab = 2 spaces)"}</span>
+        <span id={shortcutHintId}>{t(readOnly ? "codeEditor.readOnly" : "codeEditor.indentShortcut")}</span>
       </div>
     </div>
   );

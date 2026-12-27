@@ -1,7 +1,6 @@
 /** App button component (custom area). */
 import * as React from "react";
 import { Button, type ButtonProps } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 export interface AppButtonProps extends ButtonProps {
   leftIcon?: React.ReactNode;
@@ -24,14 +23,14 @@ export const AppButton = React.forwardRef<HTMLButtonElement, AppButtonProps>(
 
     if (asChild) {
       return (
-        <Button ref={ref} asChild className={cn("leading-normal", className)} {...props}>
+        <Button ref={ref} asChild className={className} {...props}>
           {children}
         </Button>
       );
     }
 
     return (
-      <Button ref={ref} loading={loading} className={cn("leading-normal", className)} {...props}>
+      <Button ref={ref} loading={loading} className={className} {...props}>
         {!loading && leftIcon}
         {children}
         {!loading && rightIcon}

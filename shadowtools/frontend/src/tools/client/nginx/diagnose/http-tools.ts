@@ -363,7 +363,7 @@ defineScanTool({
 // ------------------------------------------------------------------------------------------------ redirect checker
 defineScanTool({
   slug: "nginx-http-redirect-checker",
-  name: "HTTP Redirect Checker",
+  name: "Nginx HTTP Redirect Checker",
   group: "Testing & Diagnostics",
   kind: "checker",
   options: netOpts(SAMPLE_CURL_I, "curl -IL output (local mode)", "http://example.com/"),

@@ -460,7 +460,6 @@ export function TotpInput(props: LayoutProps) {
         />
         <AppButton
           type="button"
-          size="sm"
           variant="outline"
           leftIcon={<Sparkles className="h-3.5 w-3.5" />}
           onClick={() => session.setValue("secret", randomBase32())}
@@ -564,15 +563,19 @@ export function TotpOutput(props: LayoutProps) {
               >
                 {group(str(r, "currentCode"))}
               </p>
-              <AppProgress
-                className="mx-auto mt-2 h-1.5 w-full max-w-xs bg-muted"
-                indicatorClassName={remaining <= 5 ? "bg-red-500" : "bg-primary"}
-                value={pct}
-                aria-label={tds("expiresIn", { seconds: fmt(remaining) })}
-              />
-              <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" data-testid="totp-expires">
-                {tds("expiresIn", { seconds: fmt(remaining) })}
-              </p>
+              {!fixedTime && (
+                <>
+                  <AppProgress
+                    className="mx-auto mt-2 h-1.5 w-full max-w-xs bg-muted"
+                    indicatorClassName={remaining <= 5 ? "bg-red-500" : "bg-primary"}
+                    value={pct}
+                    aria-label={tds("expiresIn", { seconds: fmt(remaining) })}
+                  />
+                  <p className="mt-1.5 text-xs tabular-nums text-muted-foreground" data-testid="totp-expires">
+                    {tds("expiresIn", { seconds: fmt(remaining) })}
+                  </p>
+                </>
+              )}
               <div className="mt-2 flex justify-center">
                 <CopyButton text={str(r, "currentCode")} testId="totp-copy-code" />
               </div>
@@ -588,8 +591,13 @@ export function TotpOutput(props: LayoutProps) {
                 <QrSvg text={uri} label={tds("scanToAdd")} />
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("scanToAdd")}</h4>
-                  <p className="break-all font-mono text-[11px] text-muted-foreground" data-testid="totp-uri">
-                    {uri}
+                  <p className="font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]" data-testid="totp-uri">
+                    {uri.split(/(?=[?&])/).map((segment, i) => (
+                      <span key={i}>
+                        <wbr />
+                        {segment}
+                      </span>
+                    ))}
                   </p>
                   <CopyButton text={uri} testId="totp-copy-uri" label={tds("setupLink")} />
                 </div>

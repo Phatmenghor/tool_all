@@ -48,18 +48,10 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
 
   return (
     <>
-      {chips.length > 0 && (
-        <p
-          className="hidden min-w-0 max-w-[14rem] truncate pr-1 text-xs text-muted-foreground lg:block xl:max-w-sm"
-          data-testid="options-summary"
-          title={chips.join(" · ")}
-        >
-          {chips.join(" · ")}
-        </p>
-      )}
       {shape.optionFields.length > 0 && (
         <OptionsPopover
           fields={shape.optionFields}
+          summary={chips.join(" · ")}
           basicNames={shape.basicNames}
           values={session.values}
           onChange={session.setValues}
@@ -87,9 +79,9 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
           onClick={() => void share()}
           title={t("studio.share")}
           data-testid="share-button"
-          leftIcon={shared ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+          leftIcon={shared ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
         >
-          <span className="sr-only xl:not-sr-only">{shared ? t("studio.shareCopiedShort") : t("studio.share")}</span>
+          <span className="sr-only">{shared ? t("studio.shareCopiedShort") : t("studio.share")}</span>
         </AppButton>
       )}
       {!previewMode && !sensitive && (
@@ -119,9 +111,9 @@ function HistoryMenu({ slug, onRestore, canRestore }: { slug: string; onRestore:
           size="sm"
           title={t("studio.history")}
           data-testid="history-button"
-          leftIcon={<History className="h-3.5 w-3.5" />}
+          leftIcon={<History className="h-4 w-4" />}
         >
-          <span className="sr-only xl:not-sr-only">{t("studio.history")}</span>
+          <span className="sr-only">{t("studio.history")}</span>
         </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-80 w-72 overflow-y-auto">

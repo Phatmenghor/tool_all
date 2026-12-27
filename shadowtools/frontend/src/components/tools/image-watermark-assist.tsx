@@ -242,7 +242,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
                     if (values.apply_to === "current") onChange({ ...values, target_index: i });
                   }}
                   data-testid={`wm-file-pill-${i}`}
-                  className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
+                  className="h-[var(--control-sm)] max-w-[11rem] truncate px-2.5 text-xs"
                 >
                   {f.name}
                 </AppButton>
@@ -265,7 +265,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
                 onClick={() => onChange({ ...values, apply_to: "all" })}
                 leftIcon={<Files className="h-3.5 w-3.5" />}
                 data-testid="wm-apply-all"
-                className="h-7 px-2.5 text-xs"
+                className="h-[var(--control-sm)] px-2.5 text-xs"
               >
                 {t("toolUi.applyAll")}
               </AppButton>
@@ -277,7 +277,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
                 onClick={() => onChange({ ...values, apply_to: "current", target_index: idx })}
                 leftIcon={<FileIcon className="h-3.5 w-3.5" />}
                 data-testid="wm-only-current"
-                className="h-7 px-2.5 text-xs"
+                className="h-[var(--control-sm)] px-2.5 text-xs"
               >
                 {t("toolUi.onlyThisImage")}
               </AppButton>
@@ -291,7 +291,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             onClick={() => setShowGrid((g) => !g)}
             leftIcon={<Grid3X3 className="h-3.5 w-3.5" />}
             data-testid="wm-grid-toggle"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {t("toolAssist.grid")}
           </AppButton>
@@ -309,7 +309,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             }
             leftIcon={<RotateCw className="h-3.5 w-3.5" />}
             data-testid="wm-rotate-15"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             +15°
           </AppButton>
@@ -321,7 +321,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
             onClick={() => onChange({ ...values, offset_x: 0, offset_y: 0 })}
             leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
             data-testid="wm-reset-pos"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {t("toolUi.reset")}
           </AppButton>

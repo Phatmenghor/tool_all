@@ -92,7 +92,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
               variant="ghost"
               size="icon"
               onClick={onToggleCollapse}
-              className={cn("h-8 w-8 rounded-full hover:bg-accent", isCollapsed && "mx-auto")}
+              className={cn("h-[var(--control-sm)] w-[var(--control-sm)] rounded-full hover:bg-accent", isCollapsed && "mx-auto")}
               aria-label={t("adminNav.toggleSidebar")}
             >
               <ChevronLeft className={cn("h-4 w-4 transition-transform duration-200", isCollapsed && "rotate-180")} />
@@ -119,7 +119,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                           variant="ghost"
                           asChild
                           className={cn(
-                            "mx-auto flex h-9 w-9 items-center justify-center rounded-xl p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                            "mx-auto flex w-[var(--control-md)] items-center justify-center rounded-xl p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
                             isActive(sub.href) &&
                               "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))]",
                           )}
@@ -172,7 +172,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                               variant="ghost"
                               asChild
                               className={cn(
-                                "h-9 w-full justify-start rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                                "w-full justify-start rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
                                 isActive(sub.href) &&
                                   "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
                               )}
@@ -196,8 +196,8 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                   variant="ghost"
                   asChild
                   className={cn(
-                    "h-9 w-full rounded-xl transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
-                    isCollapsed ? "mx-auto w-9 justify-center p-0" : "justify-start px-3",
+                    "w-full rounded-xl transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                    isCollapsed ? "mx-auto w-[var(--control-md)] justify-center p-0" : "justify-start px-3",
                     isActive(route.href) &&
                       "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
                   )}

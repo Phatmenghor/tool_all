@@ -7,8 +7,8 @@ export function AppBadge({ className, soft = false, ...props }: BadgeProps & { s
   return (
     <Badge
       className={cn(
-        "rounded-full px-2.5 py-0.5 text-xs font-medium leading-normal",
-        soft && "border-transparent bg-primary/15 text-primary shadow-none hover:bg-primary/15",
+        "rounded-full px-2.5 py-0.5 text-xs font-medium",
+        soft && "border-transparent bg-accent text-accent-foreground",
         className,
       )}
       {...props}

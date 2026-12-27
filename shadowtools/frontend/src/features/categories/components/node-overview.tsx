@@ -1,42 +1,49 @@
+"use client";
+
 /* Overview blocks of a node page: subcategory/group cards, popular and featured rows, related nodes. */
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ToolCard } from "@/components/site/tool-card";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { categoryGlow, categoryGradient } from "@/lib/category-tone";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import type { CategorySummary, ToolSummary } from "@/features/categories";
 
 /** Card linking to a child node with its icon and tool count. */
-function ChildCard({ node, tone, toolsLabel }: { node: CategorySummary; tone: string; toolsLabel: string }) {
+function ChildCard({ node }: { node: CategorySummary }) {
+  const { t, locale } = useOptionalI18n();
+  const count = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US").format(node.implementedTools);
   return (
     <AppLink
       href={ROUTES.PUBLIC.CATEGORY(node.path)}
       data-testid={`child-${node.slug}`}
-      className="group flex h-full items-center gap-4 rounded-2xl bg-card p-4 ring-1 ring-border/60 transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-primary/40"
+      className="group flex h-full min-w-0 flex-col items-start gap-2 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/40"
     >
-      <span
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"
-        style={{ background: categoryGradient(tone), boxShadow: categoryGlow(tone) }}
-      >
-        <CategoryIcon name={node.icon} className="h-5 w-5" />
+      <span className="flex w-full min-w-0 items-center gap-2">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+          <CategoryIcon name={node.icon} className="size-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate font-semibold" title={node.name}>
+            {node.name}
+          </span>
+          <span className="block text-xs text-muted-foreground">
+            {node.implementedTools === 1 ? t("category.toolCountOne") : t("category.toolCount", { count })}
+          </span>
+        </span>
+        <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate font-semibold">{node.name}</span>
-        <span className="block text-xs text-muted-foreground">{`${node.implementedTools} ${toolsLabel.toLowerCase()}`}</span>
-        {node.description && <span className="mt-1 line-clamp-2 block text-xs text-muted-foreground">{node.description}</span>}
-      </span>
-      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1" aria-hidden="true" />
+      {node.description && <span className="line-clamp-2 text-xs text-muted-foreground">{node.description}</span>}
     </AppLink>
   );
 }
 
 /** Responsive grid of child nodes. */
-export function ChildGrid({ nodes, tone, toolsLabel }: { nodes: readonly CategorySummary[]; tone: string; toolsLabel: string }) {
+export function ChildGrid({ nodes }: { nodes: readonly CategorySummary[] }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {nodes.map((n) => (
-        <ChildCard key={n.id} node={n} tone={tone} toolsLabel={toolsLabel} />
+        <ChildCard key={n.id} node={n} />
       ))}
     </div>
   );
@@ -48,7 +55,7 @@ export function ToolRow({ title, tools, testId }: { title: string; tools: readon
   return (
     <section aria-label={title} data-testid={testId} className="space-y-3">
       <h2 className="text-lg font-bold tracking-tight">{title}</h2>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {tools.slice(0, 8).map((t) => (
           <ToolCard key={t.id} tool={t} />
         ))}

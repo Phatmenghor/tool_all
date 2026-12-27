@@ -115,13 +115,13 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
             onValueChange={(v) => setKeyId(Number(v))}
             options={keys.map((k) => ({ value: String(k.id), label: `${k.name} · ${k.maskedKey}` }))}
           />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {tiles.map(([icon, label, value]) => (
               <StatCard key={label} icon={icon} label={label} value={String(value ?? "–")} />
             ))}
           </div>
           {statistics && (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <AppCard className={panel}>
                 <h3>{t("freeApi.dashboard.daily")}</h3>
                 {statistics.daily.map((d) => (

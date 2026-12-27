@@ -1,0 +1,34 @@
+# History (append-only; the short current state is in docs/CHECKPOINT.md)
+One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh done|verified` appends here.
+
+- 2026-12-22 [claude] Handoff to a second computer: free-api and frontend verified, setup script written (HANDOFF.md).
+- 2026-12 [claude+codex+antigravity] Category/subcategory migration done; Nginx, XML, YAML, SQL tools built; category UI and server-to-client moves finished.
+- 2026-12 [claude+agents] Encoding, Crypto, JWT, UUID, Color, API and Data Generator families built, tested in a browser and pushed.
+- 2026-12-26 [claude+agents] URL family (407 tools, V72, V73) built, deployed once; browser matrix 1,686 of 1,748 passed; sample, token-masking and referrer fixes made in source.
+- 2026-12-26 [claude+agents] Docker (670, V74), Cron (567, V75) and Git (870, V76) built; seed tests and category test pass on H2; first rebuild failed on Node heap, fixed with a 5 GB heap in shadowtools/frontend/Dockerfile.
+- 2026-12-27 13:12 [user] git-push.sh committed and pushed everything as 83d6b42b.
+- 2026-12-27 [claude] scripts/ai-usage.sh and the Claude status-line hook (scripts/claude-statusline.sh) added; shared memory, resume.sh and checkpoint.sh added.
+- 2026-12-27 13:43 [claude] verified rebuild-and-migrations: up.sh tools EXIT=0; Flyway V72-V76 success; counts url 407, docker 670, cron 567, git 870; /s referrer no-referrer; 4 family pages 200
+- 2026-12-27 13:43 [claude] Rebuild finished: V72-V76 applied, all 2,514 new tools in the database, URL referrer/sample fixes live
+- 2026-12-27 13:48 [claude] verified backend-seed-tests-v77: UrlSeed, DockerSeed, CronSeed, GitSeed 3/3 each; CategoryApiTest 19/19; with V77 present
+- 2026-12-27 13:48 [claude] verified browser-smoke-4x4: 15 of 16 passed; the failing URL tools had stale stored examples (bit.ly), fixed by V77 and pending its rebuild
+- 2026-12-27 13:49 [claude] V77 migration written (21 stale tool examples: url 4, docker 2, cron 15); backend seed tests pass; job.sh + resume.sh + checkpoint.sh + shared memory added
+- 2026-12-27 13:49 [claude] Handover prompt for the next account saved in docs/NEXT_ACCOUNT_PROMPT.md
+- 2026-12-27 14:04 [claude] verified rebuild-and-migrations: V77 applied to Postgres, containers healthy, counts URL 407 Docker 670 Cron 567 Git 870
+- 2026-12-27 14:04 [claude] V77 applied; inventory exported (6018 non-deleted tools) via scripts/report/inventory.sh
+- 2026-12-27 14:10 [claude] Codex security review in docs/review/codex_backend_security.md (1 critical, 4 high, 8 medium, 2 low), not yet fixed
+- 2026-12-27 14:22 [codex] Implemented backend security brief, including V78 auth sessions and contained scanner/OTP hardening
+- 2026-12-27 14:22 [codex] verified security-junit-h2: 66 focused tests passed; after fixing the test mapper, both rate-limit tests passed on rerun (68 total). H2 Flyway reached V78.
+- 2026-12-27 14:22 [codex] verified security-frontend-refresh: Standalone Node/Axios checks passed for concurrent and late 401s, expired-access logout, and cross-tab lock coordination; Vitest and real browser unrun.
+- 2026-12-27 14:29 [claude] verified backend-full: mvn test 516 run, 0 failures, 0 errors (V78, security fixes, count caching)
+- 2026-12-27 14:31 [claude] Codex security fixes + BUG-06 speed fix + header/320px fixes: backend 516 tests, tsc, eslint, 466 frontend tests pass
+- 2026-12-27 14:48 [codex] Shared design-system polish completed in globals.css, Tailwind config, and shared components. Source and contrast checks passed; build and browser validation were excluded from the brief.
+- 2026-12-27 14:48 [codex] verified shared-design-source: git diff --check, CSS and TSX syntax parsing, and WCAG contrast calculations for 16 light/dark token pairs. No build, test runner, server or Docker validation.
+- 2026-12-27 15:52 [claude] minimal shared tool header + icon toolbar (rebuilt, width checks 126/0); sweep checker fixed (result detection, 30s), sweep restarted
+- 2026-12-27 17:42 [claude] integrated parallel workers (520 backend, 9316 frontend tests, V80-V84 applied); 320px touch header fix rebuilt
+- 2026-12-27 18:17 [claude] Nginx option fields restored (V85, 115/115 browser PASS), 320px touch overflow fixed (126/0), workbook updated
+- 2026-12-27 18:34 [claude] Khmer nginx field text (V86), browser checked; workbook updated
+- 2026-12-27 18:43 [claude] BUG-11 layouts, renames + SSH passphrase field removal + Khmer nginx choices (V87 written, not yet applied)
+- 2026-12-27 19:13 [claude] V87 applied and browser-checked (soft404, renames, detector inline, SSH field, expiring sample, Khmer choices). Open: vCard Try a sample leaves form empty (workspace/screens/calc-units-color-qr.tsx, fix after C1 finishes)
+- 2026-12-27 20:59 [claude] verified tests-wave2: vitest 11103 pass 3 skip, tsc 0, eslint 0, mvn clean test ok
+- 2026-12-27 21:12 [claude] wave 2 integrated: full tests, rebuild, browser checks; committing and pushing to development

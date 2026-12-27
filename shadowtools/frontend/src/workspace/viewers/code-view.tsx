@@ -2,6 +2,8 @@
 
 /* Read-only code view with line numbers and syntax tint. Only the visible lines are drawn, so a result of a hundred thousand lines scrolls smoothly. */
 import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { AppButton, AppTextarea } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import type { CodeLanguage } from "../lib/types";
 import { TOKEN_CLASS, tokenizeLine } from "./highlight";
@@ -44,6 +46,9 @@ interface Props {
 
 /** Read-only highlighted code view. */
 export function CodeView({ text, language = "text", errorLine, className, "aria-label": ariaLabel, ...rest }: Props) {
+  const { t } = useOptionalI18n();
+  const plainLabel = t("categoryText.plain_text");
+  const [plain, setPlain] = useState(false);
   const lines = useMemo(() => text.split("\n"), [text]);
   const tint = text.length <= HIGHLIGHT_LIMIT && language !== "text";
   const ref = useRef<HTMLDivElement>(null);
@@ -65,45 +70,65 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
   const first = Math.max(0, Math.floor(scrollTop / LINE_HEIGHT) - OVERSCAN);
   const last = Math.min(total, Math.ceil((scrollTop + height) / LINE_HEIGHT) + OVERSCAN);
   const gutter = String(total).length;
+  const complete = total <= OVERSCAN;
 
   return (
-    <div
-      ref={ref}
-      role="textbox"
-      aria-readonly="true"
-      aria-multiline="true"
-      aria-label={ariaLabel}
-      tabIndex={0}
-      onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-      className={cn(
-        "relative h-full min-h-0 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-        className,
+    <div className={cn("flex h-full min-h-0 flex-col", className)} data-testid={rest["data-testid"] ?? "code-view"}>
+      <AppButton
+        type="button"
+        variant="ghost"
+        size="sm"
+        className="shrink-0 self-end"
+        aria-pressed={plain}
+        onClick={() => setPlain((current) => !current)}
+      >
+        {plainLabel}
+      </AppButton>
+      {plain && (
+        <AppTextarea
+          aria-label={ariaLabel ? `${ariaLabel} · ${plainLabel}` : plainLabel}
+          className="min-h-0 flex-1 resize-none font-mono text-[13px]"
+          value={text}
+          readOnly
+          spellCheck={false}
+          wrap="off"
+        />
       )}
-      data-testid={rest["data-testid"] ?? "code-view"}
-    >
-      <div style={{ height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
-        <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>
-          {lines.slice(first, last).map((line, i) => {
-            const n = first + i + 1;
-            const bad = errorLine === n;
-            return (
-              <div key={n} style={{ height: LINE_HEIGHT }} className={cn("flex whitespace-pre leading-5", bad && "bg-destructive/10")}>
-                <span
-                  aria-hidden="true"
-                  style={{ minWidth: `${gutter + 2}ch` }}
-                  className={cn(
-                    "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground/70",
-                    bad && "bg-destructive/20 font-semibold text-destructive",
-                  )}
-                >
-                  {n}
-                </span>
-                <span className="px-3">
-                  <Line text={line} lang={language} tint={tint} />
-                </span>
-              </div>
-            );
-          })}
+      <div
+        ref={ref}
+        hidden={plain}
+        role={complete ? "textbox" : "region"}
+        aria-readonly={complete ? true : undefined}
+        aria-multiline={complete ? true : undefined}
+        aria-label={ariaLabel}
+        tabIndex={0}
+        onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
+        className="relative min-h-0 flex-1 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        <div style={{ height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
+          <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>
+            {lines.slice(first, last).map((line, i) => {
+              const n = first + i + 1;
+              const bad = errorLine === n;
+              return (
+                <div key={n} style={{ height: LINE_HEIGHT }} className={cn("flex whitespace-pre leading-5", bad && "bg-destructive/10")}>
+                  <span
+                    aria-hidden="true"
+                    style={{ minWidth: `${gutter + 2}ch` }}
+                    className={cn(
+                      "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground/70",
+                      bad && "bg-destructive/20 font-semibold text-destructive",
+                    )}
+                  >
+                    {n}
+                  </span>
+                  <span className="px-3">
+                    <Line text={line} lang={language} tint={tint} />
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

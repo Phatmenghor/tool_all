@@ -35,31 +35,26 @@ public class EmailServiceImpl implements EmailService {
 
     @Override
     public String sendOtpEmail(String toEmail, String code, String purpose, int expiryMinutes) {
-        String action = actionOf(purpose);
-        String subject = "Your ShadowTools verification code: " + code;
-        String text = text(code, action, expiryMinutes);
         JavaMailSender sender = mailSender.getIfAvailable();
         if (username.isBlank() || password.isBlank() || sender == null) {
-            // unconfigured (tests / local dev): show the mail in the log instead of failing
-            log.info(
-                    "[MAIL NOT SENT - SMTP not configured] to={} subject=\"{}\"\n{}",
-                    toEmail,
-                    subject,
-                    text);
-            return "LOGGED";
+            log.warn("OTP email delivery unavailable because SMTP is not configured");
+            throw BusinessException.serviceUnavailable(
+                    "Email delivery is unavailable. Please try again later.", "EMAIL_SEND_FAILED");
         }
         try {
+            String action = actionOf(purpose);
             MimeMessage msg = sender.createMimeMessage();
             MimeMessageHelper h = new MimeMessageHelper(msg, true, StandardCharsets.UTF_8.name());
             h.setFrom(new InternetAddress(from));
             h.setTo(toEmail);
-            h.setSubject(subject);
-            h.setText(text, html(code, action, expiryMinutes));
+            h.setSubject("Your ShadowTools verification code: " + code);
+            h.setText(text(code, action, expiryMinutes), html(code, action, expiryMinutes));
             sender.send(msg);
             log.info("OTP email sent to={} purpose={}", mask(toEmail), purpose);
             return "SMTP";
         } catch (Exception e) {
-            log.error("Could not send OTP email to {}: {}", mask(toEmail), e.getMessage());
+            log.error("Could not send OTP email to {} ({})",
+                    mask(toEmail), e.getClass().getSimpleName());
             throw BusinessException.badGateway(
                     "We could not send the email right now. Please try again in a moment.",
                     "EMAIL_SEND_FAILED");

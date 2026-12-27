@@ -2,7 +2,7 @@
 
 /* Options live behind one button. Desktop: a popover. Phone: a bottom sheet. The form is generated from the tool's option schema. */
 import { RotateCcw, SlidersHorizontal } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   AppButton,
   AppPopover as Popover,
@@ -13,6 +13,7 @@ import {
   AppSheetDescription as SheetDescription,
   AppSheetHeader as SheetHeader,
   AppSheetTitle as SheetTitle,
+  AppSheetTrigger as SheetTrigger,
 } from "@/components/custom";
 import { OptionsForm, isFieldHidden, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -22,6 +23,7 @@ import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 
 interface Props {
   fields: OptionField[];
+  summary?: string;
   basicNames: string[];
   values: OptionValues;
   onChange: (v: OptionValues) => void;
@@ -33,10 +35,11 @@ interface Props {
 }
 
 /** Popover that holds a tool's option fields. */
-export function OptionsPopover({ fields, basicNames, values, onChange, onReset, changedCount, disabled, footer }: Props) {
+export function OptionsPopover({ fields, summary, basicNames, values, onChange, onReset, changedCount, disabled, footer }: Props) {
   const { t } = useOptionalI18n();
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [open, setOpen] = useState(false);
+  const titleId = useId();
 
   const visible = useMemo(() => fields.filter((f) => !isFieldHidden(f, fields, values)), [fields, values]);
   const basic = visible.filter((f) => basicNames.includes(f.name));
@@ -44,6 +47,7 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
   // Keep the form's own field order inside each group.
   const body = (
     <div className="space-y-4" data-testid="options-body">
+      {summary && <p className="break-words text-xs text-muted-foreground">{summary}</p>}
       <div className="[&>div]:!grid-cols-1">
         <OptionsForm fields={basic.length ? basic : visible} values={values} onChange={onChange} disabled={disabled} hideFieldExamples />
       </div>
@@ -64,7 +68,7 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
           type="button"
           variant="ghost"
           size="sm"
-          leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
+          leftIcon={<RotateCcw className="h-4 w-4" />}
           onClick={onReset}
           disabled={changedCount === 0}
           data-testid="options-reset"
@@ -82,16 +86,20 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
   const trigger = (
     <AppButton
       type="button"
-      variant={open ? "soft" : "ghost"}
+      variant={open ? "soft" : "outline"}
       size="sm"
-      aria-expanded={open}
       aria-haspopup="dialog"
       data-testid="options-button"
-      leftIcon={<SlidersHorizontal className="h-3.5 w-3.5" />}
-      onClick={mobile ? () => setOpen(true) : undefined}
+      leftIcon={<SlidersHorizontal className="h-4 w-4" />}
+      title={summary ? `${t("studio.options")} · ${summary}` : t("studio.options")}
       className="relative"
     >
-      {t("studio.options")}
+      <span className="sr-only">{t("studio.options")}</span>
+      {summary && (
+        <span aria-hidden="true" className="hidden max-w-40 truncate xl:block">
+          {summary}
+        </span>
+      )}
       {changedCount > 0 && (
         <span
           aria-label={t("studio.optionsCount", { count: changedCount })}
@@ -106,18 +114,16 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
 
   if (mobile) {
     return (
-      <>
-        {trigger}
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl">
-            <SheetHeader>
-              <SheetTitle>{t("studio.options")}</SheetTitle>
-              <SheetDescription className="sr-only">{t("studio.optionsHelp")}</SheetDescription>
-            </SheetHeader>
-            <div className="pt-3">{body}</div>
-          </SheetContent>
-        </Sheet>
-      </>
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger asChild>{trigger}</SheetTrigger>
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl">
+          <SheetHeader>
+            <SheetTitle>{t("studio.options")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("studio.optionsHelp")}</SheetDescription>
+          </SheetHeader>
+          <div className="pt-3">{body}</div>
+        </SheetContent>
+      </Sheet>
     );
   }
 
@@ -129,8 +135,12 @@ export function OptionsPopover({ fields, basicNames, values, onChange, onReset, 
         sideOffset={8}
         collisionPadding={12}
         className={cn("max-h-[min(70dvh,560px)] w-[min(92vw,420px)] overflow-y-auto p-4")}
+        aria-labelledby={titleId}
         data-testid="options-popover"
       >
+        <h2 id={titleId} className="mb-3 text-sm font-semibold">
+          {t("studio.options")}
+        </h2>
         {body}
       </PopoverContent>
     </Popover>

@@ -201,15 +201,6 @@
           "default": "me@laptop",
           "placeholder": "me@laptop",
           "example": "me@laptop"
-        },
-        {
-          "name": "passphrase",
-          "label": "Passphrase for the private key (optional)",
-          "type": "text",
-          "required": false,
-          "default": "",
-          "placeholder": "Leave empty for none",
-          "example": ""
         }
       ],
       "output": "json"

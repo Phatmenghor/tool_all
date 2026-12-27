@@ -301,7 +301,7 @@
    "order": 43,
    "group": "Security",
    "groupSlug": "security",
-   "name": "Basic Authentication Generator",
+   "name": "Nginx Basic Auth (htpasswd) Generator",
    "slug": "nginx-basic-authentication-generator"
   },
   {
@@ -574,7 +574,7 @@
    "order": 82,
    "group": "Testing & Diagnostics",
    "groupSlug": "testing-and-diagnostics",
-   "name": "HTTP Redirect Checker",
+   "name": "Nginx HTTP Redirect Checker",
    "slug": "nginx-http-redirect-checker"
   },
   {

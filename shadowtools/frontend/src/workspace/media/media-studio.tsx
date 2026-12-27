@@ -16,8 +16,6 @@ import {
 } from "@/components/custom";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import { withDefaults, type OptionValues } from "@/components/tools/options-form";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { toolBackPath } from "@/lib/category-path";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { MAX_LOCAL_FILE_MB } from "../layouts/file-batch";
@@ -544,7 +542,6 @@ export function MediaStudio(props: LayoutProps) {
     <WorkspaceShell
       slug={tool.slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} shape={{ ...shape, optionFields: [] }} />}
       input={null}
       output={null}

@@ -120,7 +120,7 @@ export function splitColorText(text: string): string[] {
       out.push(line);
       continue;
     }
-    const toks = line.match(/#[0-9a-fA-F]{3,8}\b|[a-zA-Z-]+\([^()]*\)|[A-Za-z]+|[0-9a-fA-F]{6}\b/g);
+    const toks = line.match(/#[0-9a-fA-F]{3,8}\b|[a-zA-Z-]+\([^()]*\)|(?<![\w.])[0-9a-fA-F]{6}(?!\w|\.\d)|[A-Za-z]+/g);
     if (!toks) {
       out.push(line);
       continue;

@@ -1,14 +1,13 @@
 "use client";
 
 /* The frame every tool shares: a slim top bar, two resizable panes (tabs on a phone), a status bar and a Focus mode that fills the screen. */
-import { ArrowLeft, Columns2, Maximize2, Minimize2, Rows2, ShieldCheck } from "lucide-react";
-import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, type ReactNode } from "react";
-import { createPortal } from "react-dom";
-import { AppButton, AppTabs } from "@/components/custom";
+import { ArrowLeft, Columns2, Maximize2, Rows2, ShieldCheck } from "lucide-react";
+import { useCallback, useId, useRef, type ReactNode } from "react";
+import { AppButton, AppDialog, AppDialogContent, AppDialogTitle, AppTabs } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
+import { ToolTitle } from "@/components/site/tool-title";
+import { useMobileResult } from "../hooks/use-mobile-result";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
 import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
@@ -19,7 +18,6 @@ export type MobilePane = "input" | "output";
 interface Props {
   slug: string;
   title: string;
-  backHref?: string;
   /** Right side of the top bar: summary chips and the Options button. */
   toolbar: ReactNode;
   input: ReactNode;
@@ -33,13 +31,14 @@ interface Props {
   /** The workspace shows its own file panels instead of two code panes (no divider). */
   single?: ReactNode;
   previewMode?: boolean;
+  completedResult?: unknown;
+  compact?: boolean;
 }
 
 /** Two-pane shell: input and output side by side, or tabs on a phone. */
 export function WorkspaceShell({
   slug,
   title,
-  backHref,
   toolbar,
   input,
   output,
@@ -50,62 +49,60 @@ export function WorkspaceShell({
   onMobilePane,
   single,
   previewMode,
+  completedResult,
+  compact,
 }: Props) {
   const { t } = useOptionalI18n();
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [layout, setLayout] = useToolLayout(slug);
-  const focus = layout.focus;
+  const focus = layout.focus && !previewMode;
   const place = dataPlace(slug);
   const exitFocus = useCallback(() => setLayout({ focus: false }), [setLayout]);
-  useFullscreenOverlay(focus && !previewMode, exitFocus);
-  const root = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+  const exit = useRef<HTMLButtonElement>(null);
   const tabsId = useId();
-
-  // Focus mode puts keyboard focus inside the workspace and returns it afterwards.
-  const wasFocus = useRef(false);
-  useEffect(() => {
-    if (focus && !wasFocus.current) root.current?.focus();
-    wasFocus.current = focus;
-  }, [focus]);
+  const { panel, resultTab } = useMobileResult({
+    mobile: mobile && !single,
+    inputActive: mobilePane === "input",
+    result: completedResult,
+    onShowResult: () => onMobilePane("output"),
+  });
+  const frameSize = compact ? "h-[min(34rem,calc(100dvh-12rem))] min-h-[24rem]" : "h-[calc(100dvh-12rem)] min-h-[24rem]";
 
   const stacked = layout.stacked && !mobile;
 
   const node = (
     <section
-      ref={root}
-      tabIndex={-1}
       aria-label={title}
       data-testid="tool-workspace-shell"
       data-focus={focus ? "true" : "false"}
       className={cn(
         "flex min-h-0 scroll-mt-16 flex-col overflow-hidden border border-border/80 bg-card text-card-foreground outline-none",
-        focus && !previewMode ? "fixed inset-0 z-50 rounded-none border-0" : "h-[calc(100dvh-5rem)] min-h-[520px] rounded-2xl shadow-sm",
+        focus ? "h-full border-0" : cn(frameSize, "rounded-2xl shadow-sm"),
       )}
     >
-      <header className={cn("flex shrink-0 items-center gap-2 border-b border-border/70 bg-muted/30 px-2 py-1.5 sm:px-3", focus && "py-1")}>
+      <header
+        className={cn(
+          "flex shrink-0 items-center gap-2 border-b border-border/70 bg-muted/30 px-2 py-1.5 sm:px-3",
+          focus && "flex-wrap py-1",
+        )}
+      >
         {focus ? (
           <AppButton
+            ref={exit}
             type="button"
             variant="ghost"
             size="sm"
-            leftIcon={<ArrowLeft className="h-3.5 w-3.5" />}
+            title={t("studio.exitFocus")}
+            leftIcon={<ArrowLeft className="h-4 w-4" />}
             onClick={exitFocus}
             data-testid="focus-exit"
           >
-            {t("studio.exitFocus")}
+            <span className="sr-only sm:not-sr-only">{t("studio.exitFocus")}</span>
           </AppButton>
-        ) : (
-          backHref && (
-            <Link
-              href={backHref}
-              aria-label={t("studio.back")}
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )
-        )}
-        {!focus && <h2 className="min-w-0 truncate text-sm font-semibold max-sm:flex-1">{title}</h2>}
+        ) : null}
+        {/* The page header above already shows the name and the way back; Focus mode covers it, so repeat the name there. */}
+        {focus && <ToolTitle title={title} as="h2" className="flex-1 text-sm font-semibold" />}
         {!focus && (
           <span
             className={cn(
@@ -121,7 +118,7 @@ export function WorkspaceShell({
             {t(place === "server" ? "studio.onServer" : place === "maybe" ? "studio.mayUseServer" : "studio.onDevice")}
           </span>
         )}
-        <div className="ml-auto flex min-w-0 items-center gap-1">
+        <div className={cn("ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1", focus && "basis-full lg:basis-auto")}>
           {toolbar}
           {!mobile && !single && (
             <AppButton
@@ -132,23 +129,26 @@ export function WorkspaceShell({
               aria-pressed={layout.stacked}
               title={t("studio.flip")}
               data-testid="flip-button"
-              leftIcon={layout.stacked ? <Columns2 className="h-3.5 w-3.5" /> : <Rows2 className="h-3.5 w-3.5" />}
+              leftIcon={layout.stacked ? <Columns2 className="h-4 w-4" /> : <Rows2 className="h-4 w-4" />}
             >
-              <span className="sr-only xl:not-sr-only">{t("studio.flip")}</span>
+              <span className="sr-only">{t("studio.flip")}</span>
             </AppButton>
           )}
-          <AppButton
-            type="button"
-            variant={focus ? "soft" : "ghost"}
-            size="sm"
-            onClick={() => setLayout({ focus: !focus })}
-            aria-pressed={focus}
-            title={focus ? t("studio.exitFocus") : t("studio.focus")}
-            data-testid="focus-button"
-            leftIcon={focus ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-          >
-            <span className="sr-only xl:not-sr-only">{focus ? t("studio.exitFocus") : t("studio.focus")}</span>
-          </AppButton>
+          {!previewMode && !focus && (
+            <AppButton
+              ref={opener}
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setLayout({ focus: true })}
+              aria-haspopup="dialog"
+              title={t("studio.focus")}
+              data-testid="focus-button"
+              leftIcon={<Maximize2 className="h-4 w-4" />}
+            >
+              <span className="sr-only">{t("studio.focus")}</span>
+            </AppButton>
+          )}
         </div>
       </header>
 
@@ -157,12 +157,15 @@ export function WorkspaceShell({
       ) : mobile ? (
         <>
           <AppTabs
-            look="bar"
+            look="segmented"
+            className="mx-2 my-1 flex shrink-0"
+            tabClassName="h-auto min-h-11 min-w-0 flex-1 whitespace-normal break-words"
             aria-label={title}
             value={mobilePane}
             onValueChange={onMobilePane}
             items={(["input", "output"] as const).map((p) => ({
               value: p,
+              ref: p === "output" ? resultTab : undefined,
               label: p === "input" ? inputLabel : outputLabel,
               id: `${tabsId}-${p}`,
               controls: `${tabsId}-panel`,
@@ -170,6 +173,7 @@ export function WorkspaceShell({
             }))}
           />
           <div
+            ref={panel}
             role="tabpanel"
             id={`${tabsId}-panel`}
             aria-labelledby={`${tabsId}-${mobilePane}`}
@@ -190,23 +194,44 @@ export function WorkspaceShell({
       )}
 
       <footer
-        className="flex shrink-0 items-center gap-3 border-t border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground"
+        className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground"
         data-testid="status-bar"
-        aria-live="polite"
       >
         {status}
       </footer>
     </section>
   );
 
-  // Focus mode is lifted to <body> so no transformed ancestor can offset the full-screen layer; a spacer keeps the page from jumping.
-  if (focus && !previewMode && typeof document !== "undefined") {
-    return (
-      <>
-        <div aria-hidden="true" className="h-[calc(100dvh-5rem)] min-h-[520px]" />
-        {createPortal(node, document.body)}
-      </>
-    );
-  }
-  return node;
+  return (
+    <AppDialog
+      open={focus}
+      onOpenChange={(open) => {
+        if (!open) exitFocus();
+      }}
+    >
+      {focus ? (
+        <>
+          <div aria-hidden="true" className={frameSize} />
+          <AppDialogContent
+            hideCloseButton
+            aria-describedby={undefined}
+            className="inset-0 block h-dvh max-w-none translate-x-0 translate-y-0 rounded-none border-0 p-0 data-[state=closed]:animate-none data-[state=open]:animate-none"
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+              exit.current?.focus();
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              opener.current?.focus();
+            }}
+          >
+            <AppDialogTitle className="sr-only">{title}</AppDialogTitle>
+            {node}
+          </AppDialogContent>
+        </>
+      ) : (
+        node
+      )}
+    </AppDialog>
+  );
 }

@@ -91,7 +91,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
       </div>
 
       {!favoritesLoaded ? (
-        <AppGridSkeleton count={3} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" />
+        <AppGridSkeleton count={3} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" />
       ) : favorites.length === 0 ? (
         <EmptyState
           icon={<Heart className="h-7 w-7 text-rose-500" aria-hidden="true" />}
@@ -166,7 +166,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               }
             />
           ) : (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((tool) => (
                 <ToolCard key={tool.id} tool={tool} showCategory />
               ))}

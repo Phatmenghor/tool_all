@@ -236,9 +236,12 @@ export interface ToolVisual {
   gradient: string;
   /** soft glow colour for the tile shadow */
   glow: string;
+  /** solid category colour for a bare icon */
+  color: string;
 }
 
-const g = (h1: number, h2: number): Pick<ToolVisual, "gradient" | "glow"> => ({
+const g = (h1: number, h2: number): Pick<ToolVisual, "gradient" | "glow" | "color"> => ({
+  color: `hsl(${h1} 72% 48%)`,
   gradient: `linear-gradient(135deg, hsl(${h1} 88% 62%), hsl(${h2} 88% 50%))`,
   glow: `0 10px 24px -10px hsl(${h1} 88% 55% / 0.6)`,
 });

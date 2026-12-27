@@ -30,10 +30,10 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
 
   if (!complex) {
     return (
-      <div className="flex py-0.5 pl-5 leading-5">
+      <li className="flex py-0.5 pl-5 leading-5">
         {label}
         <Scalar v={value} />
-      </div>
+      </li>
     );
   }
   const isArr = Array.isArray(value);
@@ -42,7 +42,7 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
     : Object.entries(value as Record<string, unknown>);
   const summary = isArr ? `[${entries.length}]` : `{${entries.length}}`;
   return (
-    <div>
+    <li>
       <AppButton
         bare
         type="button"
@@ -58,31 +58,33 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
         <span className="text-muted-foreground">{summary}</span>
       </AppButton>
       {open && (
-        <div className="ml-2 border-l border-border/60 pl-2">
+        <ul role="list" className="ml-2 border-l border-border/60 pl-2">
           {entries.slice(0, shown).map(([k, v]) => (
             <Node key={k} name={k} value={v} depth={depth + 1} openDepth={openDepth} />
           ))}
           {entries.length > shown && (
-            <AppButton
-              bare
-              type="button"
-              onClick={() => setShown((s) => s + PAGE)}
-              className="py-1 pl-5 text-xs font-medium text-primary hover:underline"
-            >
-              + {entries.length - shown}
-            </AppButton>
+            <li>
+              <AppButton
+                bare
+                type="button"
+                onClick={() => setShown((s) => s + PAGE)}
+                className="py-1 pl-5 text-xs font-medium text-primary hover:underline"
+              >
+                + {entries.length - shown}
+              </AppButton>
+            </li>
           )}
-        </div>
+        </ul>
       )}
-    </div>
+    </li>
   );
 }
 
 /** `openDepth`: how many levels start expanded (the root counts as the first). */
 export function TreeView({ value, className, openDepth = 2 }: { value: unknown; className?: string; openDepth?: number }) {
   return (
-    <div className={cn("h-full overflow-auto bg-background p-3 font-mono text-[13px]", className)} data-testid="tree-view" role="tree">
+    <ul className={cn("h-full overflow-auto bg-background p-3 font-mono text-[13px]", className)} data-testid="tree-view" role="list">
       <Node key={openDepth} value={value} depth={0} openDepth={openDepth} />
-    </div>
+    </ul>
   );
 }

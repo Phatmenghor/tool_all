@@ -15,10 +15,7 @@ export interface AppNativeSelectProps extends Omit<React.SelectHTMLAttributes<HT
 export const AppNativeSelect = React.forwardRef<HTMLSelectElement, AppNativeSelectProps>(({ options, className, ...props }, ref) => (
   <select
     ref={ref}
-    className={cn(
-      "h-8 rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus:ring-2 focus:ring-ring",
-      className,
-    )}
+    className={cn("ui-field h-[var(--control-md)] rounded-lg px-2 text-xs coarse:min-h-[var(--touch-target)]", className)}
     {...props}
   >
     {options.map((o) => (

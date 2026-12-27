@@ -1,6 +1,7 @@
 "use client";
 
 /* The inputs as a strip of thumbnails under the stage: pick one to preview, remove, reorder (collage) and add more. Shows each file's result size once a batch has run. */
+import { useLayoutEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, ImagePlus, X } from "lucide-react";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -27,10 +28,27 @@ interface Props {
 /** Row of image thumbnails with add, remove and reorder actions. */
 export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, onAdd, items, stale, all }: Props) {
   const { t } = useOptionalI18n();
+  const list = useRef<HTMLUListElement>(null);
+  const pendingMove = useRef<{ file: File; to: number } | null>(null);
+
+  useLayoutEffect(() => {
+    const move = pendingMove.current;
+    pendingMove.current = null;
+    if (move && files[move.to] === move.file) {
+      list.current?.querySelectorAll<HTMLButtonElement>("[data-filmstrip-select]")[move.to]?.focus();
+    }
+  }, [files]);
+
+  const moveImage = (from: number, to: number) => {
+    pendingMove.current = { file: files[from], to };
+    onMove?.(from, to);
+  };
+
   return (
-    <div
+    <ul
+      ref={list}
       className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-white/[0.07] bg-[#11141a] px-2 py-2"
-      role="listbox"
+      role="list"
       aria-label={t("imageStudio.filmstrip")}
       data-testid="image-filmstrip"
     >
@@ -43,24 +61,26 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
           active={all || i === selected}
           onSelect={() => onSelect(i)}
           onRemove={() => onRemove(i)}
-          onMove={onMove}
+          onMove={onMove && moveImage}
           item={items?.[i]}
           stale={stale}
         />
       ))}
       {onAdd && (
-        <AppButton
-          bare
-          type="button"
-          onClick={onAdd}
-          data-testid="filmstrip-add"
-          className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/20 text-[11px] text-zinc-400 hover:border-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-        >
-          <ImagePlus className="h-5 w-5" aria-hidden="true" />
-          {t("imageStudio.add")}
-        </AppButton>
+        <li className="shrink-0">
+          <AppButton
+            bare
+            type="button"
+            onClick={onAdd}
+            data-testid="filmstrip-add"
+            className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/20 text-[11px] text-zinc-400 hover:border-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+          >
+            <ImagePlus className="h-5 w-5" aria-hidden="true" />
+            {t("imageStudio.add")}
+          </AppButton>
+        </li>
       )}
-    </div>
+    </ul>
   );
 }
 
@@ -89,11 +109,14 @@ function Thumb({
   const { image } = useDisplayImage(file, file.name);
   const failed = item?.status === "error";
   return (
-    <div role="option" aria-selected={active} data-testid={`filmstrip-item-${index}`} className="group relative shrink-0">
+    <li data-testid={`filmstrip-item-${index}`} className="group relative shrink-0">
       <AppButton
         bare
         type="button"
         onClick={onSelect}
+        data-filmstrip-select=""
+        aria-label={file.name}
+        aria-pressed={active}
         title={failed ? `${file.name}: ${item?.error}` : file.name}
         className={cn(
           "flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:12px_12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
@@ -116,25 +139,25 @@ function Thumb({
         onClick={onRemove}
         aria-label={`${t("imageStudio.remove")}: ${file.name}`}
         data-testid={`filmstrip-remove-${index}`}
-        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:focus-visible:opacity-100 md:group-hover:opacity-100"
+        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
       >
         <X className="h-3 w-3" aria-hidden="true" />
       </AppButton>
       {onMove && total > 1 && (
-        <div className="absolute bottom-5 left-1 right-1 flex justify-between opacity-100 md:opacity-0 md:group-hover:opacity-100">
+        <div className="absolute bottom-5 left-1 right-1 flex justify-between opacity-100 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
           <AppButton
             bare
             type="button"
             disabled={index === 0}
             onClick={() => onMove(index, index - 1)}
-            aria-label={t("imageStudio.moveLeft")}
+            aria-label={`${t("imageStudio.moveLeft")}: ${file.name}`}
             className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronLeft className="h-3 w-3" aria-hidden="true" />
           </AppButton>
           <AppIconButton
             bare
-            label={t("imageStudio.moveRight")}
+            label={`${t("imageStudio.moveRight")}: ${file.name}`}
             disabled={index === total - 1}
             onClick={() => onMove(index, index + 1)}
             className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
@@ -152,6 +175,6 @@ function Thumb({
       >
         {failed ? t("imageStudio.failed") : item?.sizeBytes !== undefined ? formatBytes(item.sizeBytes) : formatBytes(file.size)}
       </p>
-    </div>
+    </li>
   );
 }

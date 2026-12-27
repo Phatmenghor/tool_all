@@ -2,9 +2,12 @@ package com.shadowtools.features.middleware.files.component;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.security.SecurityUtils;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +22,9 @@ class MediaUrlsTest {
         props.setMedia(media);
         media.setPublicUrl("https://img.example.test/");
         media.setProject("shadowtools");
-        return new MediaUrls(props);
+        SecurityUtils security = mock(SecurityUtils.class);
+        when(security.currentUserId()).thenReturn(UUID.randomUUID());
+        return new MediaUrls(props, mock(MediaOwnership.class), security);
     }
 
     @Test

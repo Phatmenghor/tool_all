@@ -13,6 +13,8 @@ function ymdBetween(a: Ymd, b: Ymd): [number, number, number] {
     const pm = b.m - 1 || 12;
     const py = b.m > 1 ? b.y : b.y - 1;
     d += daysInMonth(py, pm);
+    // still negative: the birth day does not exist in that month (31 Jan -> February), so count from its last day
+    if (d < 0) d = b.d;
   }
   if (m < 0) {
     y -= 1;

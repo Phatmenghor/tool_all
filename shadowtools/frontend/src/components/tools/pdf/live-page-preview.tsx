@@ -215,7 +215,7 @@ export function LivePagePreview({
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="h-7 w-12 rounded-lg px-1.5 text-center text-xs"
+            className="h-[var(--control-sm)] w-12 rounded-lg px-1.5 text-center text-xs"
           />
           <span className="text-muted-foreground">/ {pageCount}</span>
           <AppButton
@@ -243,7 +243,7 @@ export function LivePagePreview({
             data-testid="live-grid-toggle"
             leftIcon={<Grid3X3 className="h-3.5 w-3.5" />}
             onClick={() => setShowGrid((g) => !g)}
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {tr("Grid")}
           </AppButton>
@@ -257,7 +257,7 @@ export function LivePagePreview({
               title={tr("Rotate 15°")}
               leftIcon={<RotateCw className="h-3.5 w-3.5" />}
               onClick={() => angle.onChange(((((angle.value + 15 + 180) % 360) + 360) % 360) - 180)}
-              className="h-7 px-2.5 text-xs"
+              className="h-[var(--control-sm)] px-2.5 text-xs"
             >
               +15°
             </AppButton>
@@ -271,7 +271,7 @@ export function LivePagePreview({
             title={tr("Reset position")}
             leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
             onClick={() => onOffsetChange({ x: 0, y: 0 })}
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {tr("Reset")}
           </AppButton>

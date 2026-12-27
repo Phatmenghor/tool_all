@@ -2,6 +2,9 @@ package com.shadowtools.features.middleware.files.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.exception.BusinessException;
@@ -9,10 +12,9 @@ import com.shadowtools.features.middleware.files.component.MediaStorageClient;
 import com.shadowtools.features.middleware.files.component.MediaUrls;
 import com.shadowtools.features.middleware.files.dto.response.MediaResponse;
 import com.shadowtools.features.middleware.files.service.impl.MediaServiceImpl;
-import com.shadowtools.features.auth.repository.UserRepository;
-import java.lang.reflect.Proxy;
-import java.util.ArrayList;
-import java.util.List;
+import com.shadowtools.features.middleware.files.component.MediaOwnership;
+import com.shadowtools.security.SecurityUtils;
+import java.util.HexFormat;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,9 +26,8 @@ class MediaServiceImplTest {
     private static final String ID = "0b0e5f0e-7d3f-4c61-9b52-5f1d4f0a9c11";
     private static final String PATH = "/media/shadowtools/2026-12/" + ID;
 
-    private final List<UUID> deleted = new ArrayList<>();
-    private boolean failDelete;
-    private boolean inUse;
+    private static final UUID OWNER = UUID.randomUUID();
+    private final MediaOwnership ownership = mock(MediaOwnership.class);
     private MediaServiceImpl service;
 
     @BeforeEach
@@ -52,24 +53,18 @@ class MediaServiceImplTest {
 
                     @Override
                     public void delete(UUID id) {
-                        if (failDelete) throw BusinessException.badGateway("down", "X");
-                        deleted.add(id);
+                        throw new AssertionError("Unexpected storage deletion");
                     }
                 };
-        UserRepository users =
-                (UserRepository)
-                        Proxy.newProxyInstance(
-                                UserRepository.class.getClassLoader(),
-                                new Class<?>[] {UserRepository.class},
-                                (proxy, method, args) ->
-                                        method.getName().startsWith("existsByAvatarUrl")
-                                                ? inUse
-                                                : null);
-        service = new MediaServiceImpl(fake, new MediaUrls(props), users, props);
+        SecurityUtils security = mock(SecurityUtils.class);
+        when(security.currentUserId()).thenReturn(OWNER);
+        service = new MediaServiceImpl(fake, new MediaUrls(props, ownership, security),
+                ownership, security, props);
     }
 
     private static MockMultipartFile image(String name) {
-        return new MockMultipartFile("file", name, "image/png", new byte[] {1, 2, 3});
+        return new MockMultipartFile(
+                "file", name, "image/png", HexFormat.of().parseHex("89504e470d0a1a0a"));
     }
 
     @Test
@@ -78,6 +73,7 @@ class MediaServiceImplTest {
 
         assertThat(r.getUrl()).isEqualTo(PATH);
         assertThat(r.getUrls()).isNull();
+        verify(ownership).record(UUID.fromString(ID), OWNER);
     }
 
     @Test
@@ -89,6 +85,7 @@ class MediaServiceImplTest {
                 .containsEntry("o", PATH)
                 .containsEntry("sm", PATH + "?size=sm")
                 .containsEntry("md", PATH + "?size=md");
+        verify(ownership).record(UUID.fromString(ID), OWNER);
     }
 
     @Test
@@ -122,34 +119,20 @@ class MediaServiceImplTest {
     }
 
     @Test
-    void deleteRefusesAnImageAnAccountStillUses() {
-        inUse = true;
-        assertThatThrownBy(() -> service.delete(UUID.fromString(ID)))
+    void rejectsUnsupportedSignaturesAndMismatchedImageTypes() throws java.io.IOException {
+        MockMultipartFile unknownBytes =
+                new MockMultipartFile("file", "a.png", "image/png", new byte[] {1, 2, 3});
+        MockMultipartFile mismatchedType =
+                new MockMultipartFile("file", "a.jpg", "image/jpeg", image("a.png").getBytes());
+
+        assertThatThrownBy(() -> service.upload(unknownBytes, null))
                 .isInstanceOfSatisfying(
                         BusinessException.class,
-                        e -> assertThat(e.getStatus()).isEqualTo(HttpStatus.CONFLICT));
-        assertThat(deleted).isEmpty();
+                        e -> assertThat(e.getErrorCode()).isEqualTo("FILE_NOT_IMAGE"));
+        assertThatThrownBy(() -> service.uploadMulti(mismatchedType))
+                .isInstanceOfSatisfying(
+                        BusinessException.class,
+                        e -> assertThat(e.getErrorCode()).isEqualTo("FILE_NOT_IMAGE"));
     }
 
-    @Test
-    void deleteRemovesAnUnusedImage() {
-        service.delete(UUID.fromString(ID));
-        assertThat(deleted).containsExactly(UUID.fromString(ID));
-    }
-
-    @Test
-    void deleteReplacedRemovesOnlyChangedOwnImages() {
-        service.deleteReplaced(PATH, PATH);
-        service.deleteReplaced("https://lh3.google.com/a.jpg", null);
-        assertThat(deleted).isEmpty();
-
-        service.deleteReplaced(PATH, null);
-        assertThat(deleted).containsExactly(UUID.fromString(ID));
-    }
-
-    @Test
-    void deleteReplacedNeverThrows() {
-        failDelete = true;
-        service.deleteReplaced(PATH, null);
-    }
 }

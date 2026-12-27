@@ -1,5 +1,6 @@
 package com.shadowtools.features.auth.dto.request;
 
+import com.shadowtools.shared.validation.BcryptPassword;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -23,6 +24,7 @@ public class UserCreateRequest {
 
     @NotBlank
     @Size(min = 8, max = 100)
+    @BcryptPassword
     private String password;
 
     @NotBlank private String role;

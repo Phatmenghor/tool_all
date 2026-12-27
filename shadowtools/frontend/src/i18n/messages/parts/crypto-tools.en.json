@@ -7,6 +7,7 @@
       "badBase64": "{{field}} is not valid Base64.",
       "badLength": "{{field}} must be {{expected}} bytes but is {{got}}.",
       "badChoice": "{{field}} must be one of: {{choices}}.",
+      "authFailed": "Authentication failed: wrong key, nonce or tag, or the data was modified. Nothing was decrypted.",
       "badNumber": "{{field}} must be a number between {{min}} and {{max}}.",
       "tooLarge": "Input is larger than the {{limit}} limit of the browser engine.",
       "badPadding": "Invalid padding: wrong key/IV, wrong mode or corrupted ciphertext.",

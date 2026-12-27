@@ -25,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
@@ -167,7 +168,9 @@ public class ShortLinkService {
     }
 
     private void checkCreateBudget(String clientIp, int count) {
-        LocalDateTime startOfDay = LocalDate.now().atStartOfDay();
+        // Auditing stores createdAt as server-local wall time.
+        LocalDateTime startOfDay = nowUtc().toLocalDate().atStartOfDay(ZoneOffset.UTC)
+                .withZoneSameInstant(ZoneId.systemDefault()).toLocalDateTime();
         if (links.countByCreatedAtGreaterThanEqual(startOfDay) + count > dailyCap) {
             throw BusinessException.tooManyRequests(
                     "The daily limit for new short links was reached. Try again tomorrow.", "DAILY_CAP_REACHED");

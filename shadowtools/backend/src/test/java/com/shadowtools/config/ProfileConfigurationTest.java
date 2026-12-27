@@ -45,7 +45,11 @@ class ProfileConfigurationTest {
                             assertThat(app.getInit().getCreateAdmin()).isTrue();
                             assertThat(app.getInit().getAdminEmail())
                                     .isEqualTo("phatmenghor19@gmail.com");
-                            assertThat(app.getInit().getAdminPassword()).isEqualTo("88889999");
+                            if (profile.equals("prod")) {
+                                assertThat(app.getInit().getAdminPassword()).isEmpty();
+                            } else {
+                                assertThat(app.getInit().getAdminPassword()).isEqualTo("88889999");
+                            }
                             RateLimitProperties limits = result.getBean(RateLimitProperties.class);
                             assertThat(limits.isEnabled()).isTrue();
                             assertThat(limits.getRoutes()).containsKey("POST /api/v1/auth/login");

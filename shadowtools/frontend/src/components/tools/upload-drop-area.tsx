@@ -94,7 +94,9 @@ export function UploadDropArea({
           <Plus className="h-5 w-5" />
         </span>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-sm font-semibold text-foreground">{compactTitle ?? title}</span>
+          <span title={compactTitle ?? title} className="truncate text-sm font-semibold text-foreground">
+            {compactTitle ?? title}
+          </span>
           <span className="truncate text-xs text-muted-foreground">{t("workspace.dropFiles")}</span>
         </span>
         {hintEl}

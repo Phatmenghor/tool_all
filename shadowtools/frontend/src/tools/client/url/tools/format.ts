@@ -19,7 +19,8 @@ const dangerous = (s: string): boolean =>
 
 // ------------------------------------------------------------------------------------------------- cleaner / sanitizer
 function unwrap(raw: string): string {
-  let s = raw.trim();
+  // Sentence punctuation after a wrapped URL ("<url>." or "\"url\",") would otherwise stop the unwrapping below.
+  let s = raw.trim().replace(/(?<=[>")\]'`])[.,;:!?]+$/, "");
   const md = /^\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)$/.exec(s);
   if (md) s = md[1];
   s = s.replace(/^(?:url|link|href)\s*[:=]\s*/i, "");

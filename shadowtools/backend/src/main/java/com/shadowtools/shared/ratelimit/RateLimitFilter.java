@@ -29,8 +29,11 @@ import org.springframework.web.util.pattern.PathPatternParser;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Counts requests per route template and client IP. */
 @Component
@@ -38,6 +41,10 @@ import java.util.Map;
 @Slf4j
 @ConditionalOnProperty(name = "app.rate-limits.enabled", havingValue = "true", matchIfMissing = true)
 public class RateLimitFilter extends OncePerRequestFilter {
+    private static final PathPattern LOGIN_PATH =
+            PathPatternParser.defaultInstance.parse("/api/v1/auth/login");
+    static final int MAX_LOCAL_LOGIN_CLIENTS = 10_000;
+
     private static final DefaultRedisScript<Long> COUNT = new DefaultRedisScript<>(
             """
             local count = redis.call('INCR', KEYS[1])
@@ -49,6 +56,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final StringRedisTemplate redis;
     private final List<Route> routes;
+    private final Map<String, LoginWindow> localLoginWindows = new HashMap<>();
+    private final AtomicBoolean localLoginLimitActive = new AtomicBoolean();
+    private long lastLocalCleanup = System.nanoTime();
 
     public RateLimitFilter(
             RateLimitProperties properties,
@@ -98,7 +108,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
             }
         }
 
-        if (allowRequest(routeKey + ":client:" + ClientIpUtils.getClientIp(request), rule)) {
+        String client = ClientIpUtils.getClientIp(request);
+        boolean login = method.equals("POST") && LOGIN_PATH.matches(path);
+        if (allowRequest(routeKey + ":client:" + client, rule, login, client)) {
             chain.doFilter(request, response);
             return;
         }
@@ -113,17 +125,56 @@ public class RateLimitFilter extends OncePerRequestFilter {
     }
 
     /** Counts the request in Redis so every backend instance shares one limit. */
-    private boolean allowRequest(String key, Rule rule) {
+    private boolean allowRequest(String key, Rule rule, boolean login, String client) {
         try {
             Long count =
                     redis.execute(
                             COUNT,
                             List.of("shadowtools:rl:" + key),
                             Integer.toString(rule.getSeconds()));
-            return count == null || count <= rule.getRequests();
+            if (count != null) {
+                if (login && localLoginLimitActive.compareAndSet(true, false)) {
+                    log.info("Redis login rate limiting restored");
+                }
+                return count <= rule.getRequests();
+            }
         } catch (DataAccessException unavailable) {
-            log.warn("Redis unavailable, request allowed without a limit: {}", unavailable.getMessage());
+            log.debug("Redis rate limiter unavailable");
+        }
+        if (!login) {
             return true;
+        }
+        if (localLoginLimitActive.compareAndSet(false, true)) {
+            log.warn("Redis login rate limiter unavailable, using per-instance login limits");
+        }
+        return allowLocalLogin(client, rule);
+    }
+
+    private synchronized boolean allowLocalLogin(String client, Rule rule) {
+        long now = System.nanoTime();
+        if (now - lastLocalCleanup >= TimeUnit.SECONDS.toNanos(1)) {
+            localLoginWindows.values().removeIf(window -> now - window.expiresAt >= 0);
+            lastLocalCleanup = now;
+        }
+        LoginWindow window = localLoginWindows.get(client);
+        if (window == null || now - window.expiresAt >= 0) {
+            if (window == null && localLoginWindows.size() >= MAX_LOCAL_LOGIN_CLIENTS) {
+                return false;
+            }
+            window = new LoginWindow(now + TimeUnit.SECONDS.toNanos(rule.getSeconds()));
+            localLoginWindows.put(client, window);
+        }
+        if (window.requests >= rule.getRequests()) return false;
+        window.requests++;
+        return true;
+    }
+
+    private static final class LoginWindow {
+        private final long expiresAt;
+        private int requests;
+
+        private LoginWindow(long expiresAt) {
+            this.expiresAt = expiresAt;
         }
     }
 

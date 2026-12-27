@@ -289,14 +289,14 @@ const bmi: Render = (c) => {
   const value = num(c.d.bmi);
   const ranges = rows(c.d.ranges);
   c.used.add("ranges");
-  const idx = ranges.findIndex((r) => String(r.catalog) === String(c.d.catalog));
+  const idx = ranges.findIndex((r) => String(r.category) === String(c.d.category));
   const lo = 12;
   const hi = 45;
   const pos = Math.min(100, Math.max(0, ((value - lo) / (hi - lo)) * 100));
   const bounds = ranges.map((r, i) => {
     const from = i === 0 ? lo : Math.max(lo, num(r.bmiFrom));
     const to = r.bmiTo === "above" ? hi : Math.min(hi, num(r.bmiTo));
-    return { i, w: Math.max(0, ((to - from) / (hi - lo)) * 100), name: String(r.catalog) };
+    return { i, w: Math.max(0, ((to - from) / (hi - lo)) * 100), name: String(r.category) };
   });
   const tone = idx === 1 ? "good" : idx === 0 || idx === 2 ? "warn" : "bad";
   return (
@@ -304,7 +304,7 @@ const bmi: Render = (c) => {
       <HeroCard
         label={c.m("h.yourBmi")}
         value={c.v("bmi")}
-        sub={c.m.val(String(c.d.catalog))}
+        sub={c.m.val(String(c.d.category))}
         copyText={c.raw("bmi")}
         tone={tone}
         testId="bmi-hero"
@@ -351,7 +351,7 @@ const bmi: Render = (c) => {
           rows={ranges}
           rowClass={(_, i) => (i === idx ? "bg-primary/10 font-semibold" : undefined)}
           columns={[
-            { key: "catalog", label: c.m("k.category"), render: (r) => c.m.val(String(r.catalog)) },
+            { key: "category", label: c.m("k.category"), render: (r) => c.m.val(String(r.category)) },
             { key: "bmiFrom", label: c.m("k.bmiFrom"), align: "right" },
             {
               key: "bmiTo",
@@ -363,7 +363,7 @@ const bmi: Render = (c) => {
         />
       )}
       {typeof c.d.note === "string" && <Note>{c.raw("note")}</Note>}
-      {c.used.add("catalog") && null}
+      {c.used.add("category") && null}
     </>
   );
 };

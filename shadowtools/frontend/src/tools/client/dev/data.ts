@@ -637,12 +637,32 @@ const SQL_DIALECTS = [
 ] as const;
 const AUTO_ORDER = ["sql", "postgresql", "mysql", "tsql", "sqlite", "plsql", "bigquery"] as const;
 
+/** Applies `code` outside string literals, quoted names and comments, and `comment` to each comment. */
+function mapSql(sql: string, code: (s: string) => string, comment: (s: string) => string = (s) => s): string {
+  const token = /('(?:''|\\.|[^'\\])*'?|"(?:""|[^"])*"?|`(?:``|[^`])*`?)|(--[^\n]*|\/\*[\s\S]*?(?:\*\/|$))/g;
+  let out = "";
+  let last = 0;
+  for (const m of sql.matchAll(token)) {
+    out += code(sql.slice(last, m.index)) + (m[1] ?? comment(m[2]));
+    last = m.index + m[0].length;
+  }
+  return out + code(sql.slice(last));
+}
+
+/** Moves a line-ending comma to the start of the next line. */
+const commasFirst = (sql: string) => mapSql(sql, (s) => s.replace(/,[ \t]*\n([ \t]*)/g, "\n$1, "));
+
 function sqlFormatter(o: Opts): TextOut {
   const text = textIn(o, "input", true, undefined, "some SQL");
   const kc = o.choice("keywordCase", ["upper", "lower", "capitalize", "preserve"] as const, "upper");
   const wanted = o.choice("dialect", ["auto", ...SQL_DIALECTS] as const, "auto");
   let src = text;
-  if (o.bool("stripComments", false)) src = src.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g, "");
+  if (o.bool("stripComments", false))
+    src = mapSql(
+      src,
+      (s) => s,
+      () => " ",
+    );
   const base = {
     tabWidth: Number(o.choice("indent", ["2", "4", "8"] as const, "2")),
     keywordCase: kc === "capitalize" ? "preserve" : kc,
@@ -652,7 +672,6 @@ function sqlFormatter(o: Opts): TextOut {
     denseOperators: o.bool("denseOperators", false),
     newlineBeforeSemicolon: o.bool("newlineBeforeSemicolon", false),
     expressionWidth: o.int("expressionWidth", 50, 20, 200) || 50,
-    ...(o.bool("commaFirst", false) ? { commaPosition: "before" as const } : {}),
   };
   const tryDialects = wanted === "auto" ? AUTO_ORDER : [wanted];
   let firstError = "";
@@ -660,7 +679,8 @@ function sqlFormatter(o: Opts): TextOut {
     try {
       let out = sqlFormat(src, { ...base, language } as Parameters<typeof sqlFormat>[1]);
       if (kc === "capitalize")
-        out = out.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w));
+        out = mapSql(out, (s) => s.replace(/\b[A-Za-z_]+\b/g, (w) => (/^[A-Z_]+$/.test(w) ? w.charAt(0) + w.slice(1).toLowerCase() : w)));
+      if (o.bool("commaFirst", false)) out = commasFirst(out);
       // the dialect is reported only when it is not plain SQL, so the usual result is unchanged
       return language === "sql" ? R(out.trim() + "\n", "formatted.sql") : R(out.trim() + "\n", "formatted.sql", { dialect: language });
     } catch (e) {

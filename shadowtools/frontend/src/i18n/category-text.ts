@@ -19,9 +19,12 @@ export function categoryTextKey(english: string): string {
 /** True for a shouting word such as "UPPERCASE", which can mean something else than its lower-case twin ("Uppercase"). */
 const isAllCaps = (english: string) => /[A-Z]{2}/.test(english) && !/[a-z]/.test(english);
 
+/** Literal values that share a key with a translated label ("max-age" and "Max Age"); the user must see them as written. */
+const LITERALS = new Set([".env", "__Host-", "max-age", "non-ascii", "url-safe", "env_file", "read-only", "no-edit"]);
+
 /** The translation of an English category string, or undefined when none exists. */
 export function lookupCategoryText(t: (key: string) => string, english: string | undefined | null): string | undefined {
-  if (!english) return undefined;
+  if (!english || LITERALS.has(english)) return undefined;
   const slug = categoryTextKey(english);
   // An all-caps string may have its own `<key>_caps` entry because the key itself ignores case.
   const keys = isAllCaps(english) ? [`categoryText.${slug}_caps`, `categoryText.${slug}`] : [`categoryText.${slug}`];

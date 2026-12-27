@@ -5,20 +5,34 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 import com.shadowtools.exception.BusinessException;
+import com.shadowtools.features.auth.dto.request.OtpSendRequest;
 import com.shadowtools.features.auth.service.OtpService.IssuedOtp;
+import com.shadowtools.features.middleware.mail.service.EmailService;
+import com.shadowtools.features.middleware.mail.service.impl.EmailServiceImpl;
+import com.shadowtools.shared.component.SecretGenerator;
+import com.shadowtools.shared.constants.AuthConstants;
 import com.shadowtools.support.FakeRedis;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.beans.factory.support.StaticListableBeanFactory;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
+import org.springframework.mail.MailSendException;
+import org.springframework.mail.javamail.JavaMailSender;
 
 /** OTP rules on the in-memory store with a controllable clock (no Redis, no sleeping). */
+@ExtendWith(OutputCaptureExtension.class)
 class OtpServiceTest {
 
     /** A clock the test can move forward. */
@@ -161,10 +175,14 @@ class OtpServiceTest {
     }
 
     @Test
-    void expiredOrMissingCodesCountTowardsTheBan() {
+    void expiredOrMissingChallengesDoNotBlockTheRecipient() {
         fails(() -> otp.verify(EMAIL, "123456", "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID");
         fails(() -> otp.verify(EMAIL, "123456", "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID");
-        fails(() -> otp.verify(EMAIL, "123456", "REGISTER"), 429, "OTP_EMAIL_BANNED");
+        IssuedOtp issued = otp.issue(EMAIL, "REGISTER");
+        clock.advance(Duration.ofMinutes(6));
+        fails(() -> otp.verify(EMAIL, issued.getCode(), "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID");
+        IssuedOtp fresh = otp.issue(EMAIL, "REGISTER");
+        otp.verify(EMAIL, fresh.getCode(), "REGISTER");
     }
 
     @Test
@@ -199,5 +217,51 @@ class OtpServiceTest {
         otp.issue(EMAIL, "REGISTER");
         otp.discard(EMAIL, "REGISTER");
         assertNotNull(otp.issue(EMAIL, "REGISTER")); // no cooldown left
+    }
+
+    @Test
+    void missingSmtpDiscardsTheCodeWithoutLoggingIt(CapturedOutput output) {
+        String code = "761092";
+        StaticListableBeanFactory beans = new StaticListableBeanFactory();
+        EmailService mail = new EmailServiceImpl(
+                beans.getBeanProvider(JavaMailSender.class), "", "", "test@example.com");
+        otp = otpWithMail(beans, mail, code);
+        OtpSendRequest request = new OtpSendRequest();
+        request.setEmail(EMAIL);
+
+        fails(() -> otp.send(request), 503, "EMAIL_SEND_FAILED");
+        fails(() -> otp.verify(EMAIL, code, "REGISTER"), 400, "OTP_EXPIRED_OR_INVALID");
+        assertNotNull(otp.issue(EMAIL, "REGISTER"));
+        assertFalse(output.getAll().contains(code));
+    }
+
+    @Test
+    void smtpExceptionsDoNotLogTheirMessage(CapturedOutput output) {
+        String code = "783013";
+        StaticListableBeanFactory beans = new StaticListableBeanFactory();
+        JavaMailSender sender = mock(JavaMailSender.class);
+        when(sender.createMimeMessage()).thenThrow(new MailSendException("SMTP rejected " + code));
+        beans.addBean("sender", sender);
+        EmailService mail = new EmailServiceImpl(
+                beans.getBeanProvider(JavaMailSender.class),
+                "configured",
+                "configured",
+                "test@example.com");
+        otp = otpWithMail(beans, mail, code);
+        OtpSendRequest request = new OtpSendRequest();
+        request.setEmail(EMAIL);
+
+        fails(() -> otp.send(request), 502, "EMAIL_SEND_FAILED");
+        assertFalse(output.getAll().contains(code));
+    }
+
+    private OtpServiceImpl otpWithMail(
+            StaticListableBeanFactory beans, EmailService mail, String code) {
+        beans.addBean("mail", mail);
+        SecretGenerator secrets = mock(SecretGenerator.class);
+        when(secrets.randomNumericCode(AuthConstants.OTP_CODE_DIGITS)).thenReturn(code);
+        when(secrets.randomBytes(anyInt())).thenReturn(new byte[AuthConstants.OTP_SALT_BYTES]);
+        return new OtpServiceImpl(
+                new FakeRedis(clock), beans.getBeanProvider(EmailService.class), secrets);
     }
 }

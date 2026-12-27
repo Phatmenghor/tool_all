@@ -1,0 +1,24 @@
+rebuild-v77	28441	2026-12-27 14:02	/private/tmp/claude-501/jobs/rebuild-v77.log	/private/tmp/claude-501/jobs/rebuild-v77.exit	apply V77	bash scripts/deploy/up.sh tools
+rebuild-fixes	84910	2026-12-27 14:31	/private/tmp/claude-501/jobs/rebuild-fixes.log	/private/tmp/claude-501/jobs/rebuild-fixes.exit	rebuild with security, performance and UI fixes	bash scripts/deploy/up.sh tools
+rebuild-design	37611	2026-12-27 15:07	/private/tmp/claude-501/jobs/rebuild-design.log	/private/tmp/claude-501/jobs/rebuild-design.exit	rebuild with design pass, header fix, V79	bash scripts/deploy/up.sh tools
+rebuild-ui2	68552	2026-12-27 15:21	/private/tmp/claude-501/jobs/rebuild-ui2.log	/private/tmp/claude-501/jobs/rebuild-ui2.exit	rebuild with pagination, logo, breadcrumbs, hero text	bash scripts/deploy/up.sh tools
+rebuild-header	83957	2026-12-27 15:27	/private/tmp/claude-501/jobs/rebuild-header.log	/private/tmp/claude-501/jobs/rebuild-header.exit	rebuild with the minimal tool header	bash scripts/deploy/up.sh tools
+ui-sweep	32186	2026-12-27 15:52	/private/tmp/claude-501/jobs/ui-sweep.log	/private/tmp/claude-501/jobs/ui-sweep.exit	browser sweep of all public tools, 4 variants	bash scripts/report/sweep.sh
+codex-sizes	55105	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-sizes.log	docs/parallel/reports/codex-sizes.md	unify control sizes	codex exec
+codex-ux-review	55116	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-ux-review.log	docs/parallel/reports/codex-ux-review.md	UX and accessibility review	codex exec
+codex-media	55127	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-media.log	docs/parallel/reports/codex-media.md	SEC-06 media ownership	codex exec
+codex-db	55138	2026-12-27 16:05	/private/tmp/claude-501/jobs/codex-db.log	docs/parallel/reports/codex-db.md	verify DB findings	codex exec
+agy-phone	66598	2026-12-27 16:09	/Users/shadow/Freelance/tool_all/docs/parallel/reports/agy-phone.md	/private/tmp/claude-501/jobs/agy-phone.exit	visual review phone	agy -p
+codex-db-fix	70285	2026-12-27 16:11	/private/tmp/claude-501/jobs/codex-db-fix.log	docs/parallel/reports/codex-db-fix.md	fix DB findings	codex exec
+codex-a11y	70296	2026-12-27 16:11	/private/tmp/claude-501/jobs/codex-a11y.log	docs/parallel/reports/codex-a11y.md	accessibility fixes in media/studio/viewers	codex exec
+agy-desktop	80832	2026-12-27 16:15	/Users/shadow/Freelance/tool_all/docs/parallel/reports/agy-desktop.md	/private/tmp/claude-501/jobs/agy-desktop.exit	visual review desktop retry	agy -p
+rebuild-integrated	83826	2026-12-27 17:13	/private/tmp/claude-501/jobs/rebuild-integrated.log	/private/tmp/claude-501/jobs/rebuild-integrated.exit	rebuild with all worker changes, migrations V80-V84 (CSS fix)	bash scripts/deploy/up.sh tools
+rebuild-navbar	17759	2026-12-27 17:32	/private/tmp/claude-501/jobs/rebuild-navbar.log	/private/tmp/claude-501/jobs/rebuild-navbar.exit	rebuild with 320px header fix	bash scripts/deploy/up.sh tools
+rebuild-nginx	78210	2026-12-27 18:04	/private/tmp/claude-501/jobs/rebuild-nginx.log	/private/tmp/claude-501/jobs/rebuild-nginx.exit	rebuild: nginx option fields (V85), feedback row wrap	bash scripts/deploy/up.sh tools
+rebuild-khmer	19273	2026-12-27 18:27	/private/tmp/claude-501/jobs/rebuild-khmer.log	/private/tmp/claude-501/jobs/rebuild-khmer.exit	rebuild with Khmer nginx field text (V86)	bash scripts/deploy/up.sh tools
+codex-ux-fix	42291	2026-12-27 18:39	/private/tmp/claude-501/jobs/codex-ux-fix.log	docs/parallel/reports/codex-ux-fix.md	UX findings fixes	codex exec
+rebuild-doall	61207	2026-12-27 19:01	/private/tmp/claude-501/jobs/rebuild-doall.log	/private/tmp/claude-501/jobs/rebuild-doall.exit	rebuild with open-bug, UX and Khmer choice fixes (V87)	bash scripts/deploy/up.sh tools
+C1	72198	2026-12-27 19:07	/private/tmp/claude-501/jobs/C1.log	docs/parallel/reports/C1.md	remaining UX findings	codex
+C2	72209	2026-12-27 19:07	/private/tmp/claude-501/jobs/C2.log	docs/parallel/reports/C2.md	dead code and duplicate audit	codex
+A1	72220	2026-12-27 19:07	/private/tmp/claude-501/jobs/A1.log	docs/parallel/reports/A1.md	visual review of screenshots	agy
+rebuild-wave2	16781	2026-12-27 20:59	/private/tmp/claude-501/jobs/rebuild-wave2.log	/private/tmp/claude-501/jobs/rebuild-wave2.exit	integrated build of wave 2	bash scripts/deploy/up.sh tools

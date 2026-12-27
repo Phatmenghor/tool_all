@@ -301,7 +301,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               type="button"
               size="icon"
               variant="ghost"
-              className="h-7 w-7 text-[#444]"
+              className="h-[var(--control-sm)] w-[var(--control-sm)] text-[#444]"
               onClick={() => go(index - 1)}
               disabled={index === 0}
               aria-label={t("toolUi.prevSlide")}
@@ -312,7 +312,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               type="button"
               size="icon"
               variant="ghost"
-              className="h-7 w-7 text-[#444]"
+              className="h-[var(--control-sm)] w-[var(--control-sm)] text-[#444]"
               onClick={() => go(index + 1)}
               disabled={index === slides.length - 1}
               aria-label={t("toolUi.nextSlide")}

@@ -118,6 +118,12 @@ const validate = (source: string, version: ReturnType<typeof versionOf>, aliases
         const duplicates = duplicateKeys(doc);
         if (duplicates.length) yamlError("duplicate", { key: duplicates[0].key });
       }
+    } else {
+      // An alias to an anchor that was never defined is a syntax error in the YAML specification.
+      for (const doc of docs) {
+        const missing = inspectAliases(doc).issues.find((issue) => issue.kind === "unresolved");
+        if (missing) yamlError("unresolved", { anchor: missing.anchor });
+      }
     }
     return { valid: true, documents: docs.length };
   } catch (error) {

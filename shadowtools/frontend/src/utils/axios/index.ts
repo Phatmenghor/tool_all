@@ -2,7 +2,7 @@
 import { getPublicApiUrl } from "@/config/env";
 import axios, { AxiosError, AxiosInstance, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 import { clearToken, getRefreshToken, getToken, storeRefreshToken, storeToken } from "../local-storage/token";
-import { clearUserInfo, storeUserInfo } from "../local-storage/userInfo";
+import { clearUserInfo, getUserInfo, storeUserInfo } from "../local-storage/userInfo";
 import type { UserAuthResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { toast } from "sonner";
 import { tError } from "@/lib/errors";
@@ -25,9 +25,21 @@ declare module "axios" {
 /** Window event fired after the access token is refreshed. */
 export const AUTH_REFRESHED_EVENT = "st:auth-refreshed";
 
-const SKIP_REFRESH_PATHS = ["/api/v1/auth/login", "/api/v1/auth/google", "/api/v1/auth/refresh", "/api/v1/auth/logout"];
+const SKIP_REFRESH_PATHS = ["/api/v1/auth/login", "/api/v1/auth/google", "/api/v1/auth/refresh"];
 
 let activeRefreshPromise: Promise<UserAuthResponseModel | null> | null = null;
+
+// The server still validates the JWT. This only keeps retries bound to the original session.
+function sessionId(bearer: unknown): string | undefined {
+  if (typeof bearer !== "string") return undefined;
+  try {
+    const payload = bearer.split(".")[1];
+    const sid = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))).sid;
+    return typeof sid === "string" ? sid : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /**
  * Single-flight refresh of the access/refresh token pair using POST /api/v1/auth/refresh.
@@ -40,28 +52,36 @@ export async function refreshAuthSession(): Promise<UserAuthResponseModel | null
   const refreshToken = getRefreshToken();
   if (!refreshToken) return null;
 
-  activeRefreshPromise = (async () => {
-    try {
-      const baseURL = getPublicApiUrl() ?? "";
-      const res = await axios.post<{ data?: UserAuthResponseModel }>(
-        `${baseURL}/api/v1/auth/refresh`,
-        { refreshToken },
-        { timeout: 15000, headers: { "Content-Type": "application/json" } },
-      );
-      const session = res.data?.data;
-      if (!session?.accessToken) return null;
-
-      storeToken(session.accessToken, session.expiresIn);
-      storeRefreshToken(session.refreshToken);
-      storeUserInfo(session);
-      window.dispatchEvent(new CustomEvent(AUTH_REFRESHED_EVENT, { detail: session }));
-      return session;
-    } catch {
-      return null;
-    } finally {
-      activeRefreshPromise = null;
+  const refresh = async () => {
+    if (getRefreshToken() !== refreshToken) {
+      const current = getUserInfo();
+      return current?.refreshToken === getRefreshToken() && current?.accessToken === getToken() ? current : null;
     }
-  })();
+
+    const baseURL = getPublicApiUrl() ?? "";
+    const res = await axios.post<{ data?: UserAuthResponseModel }>(
+      `${baseURL}/api/v1/auth/refresh`,
+      { refreshToken },
+      { timeout: 15000, headers: { "Content-Type": "application/json" } },
+    );
+    const session = res.data?.data;
+    if (!session?.accessToken || !session.refreshToken || getRefreshToken() !== refreshToken) return null;
+
+    storeToken(session.accessToken, session.expiresIn);
+    storeRefreshToken(session.refreshToken);
+    storeUserInfo(session);
+    window.dispatchEvent(new CustomEvent(AUTH_REFRESHED_EVENT, { detail: session }));
+    return session;
+  };
+
+  // Tabs share cookies. Recheck the token inside the lock because another tab may have rotated it.
+  const locked = async (): Promise<UserAuthResponseModel | null> =>
+    navigator.locks ? await navigator.locks.request("shadowtools-auth-refresh", refresh) : refresh();
+  activeRefreshPromise = locked()
+    .catch(() => null)
+    .finally(() => {
+      activeRefreshPromise = null;
+    });
 
   return activeRefreshPromise;
 }
@@ -291,7 +311,8 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       }
 
       // Handle authentication
-      if (requiresAuth) {
+      // A retry already carries the access token selected for its original session.
+      if (requiresAuth && !(config._retry && config.headers.has("Authorization"))) {
         const token = getToken();
 
         if (token) {
@@ -421,16 +442,26 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       if (err.response?.status === 401 && isBrowser) {
         const reqUrl = originalConfig?.url ?? "";
         const skipRefresh = SKIP_REFRESH_PATHS.some((p) => reqUrl.includes(p));
+        const failedBearer = originalConfig?.headers.get("Authorization");
+        const refreshAtFailure = getRefreshToken();
+        const current = getToken();
+        const usedOlderAccess = Boolean(current && failedBearer && failedBearer !== `Bearer ${current}`);
+        if (usedOlderAccess && requiresAuth) {
+          const failedSession = sessionId(failedBearer);
+          if (!failedSession || failedSession !== sessionId(current)) return Promise.reject(error);
+        }
 
         if (requiresAuth && originalConfig && !originalConfig._retry && !skipRefresh) {
           originalConfig._retry = true;
-          const refreshed = await refreshAuthSession();
-          if (refreshed?.accessToken) {
-            originalConfig.headers = originalConfig.headers || {};
-            originalConfig.headers["Authorization"] = `Bearer ${refreshed.accessToken}`;
+          // A late 401 may belong to a request sent before rotation completed.
+          const accessToken = current && failedBearer !== `Bearer ${current}` ? current : (await refreshAuthSession())?.accessToken;
+          if (accessToken) {
+            originalConfig.headers["Authorization"] = `Bearer ${accessToken}`;
             return axiosInstance(originalConfig);
           }
         }
+
+        if (refreshAtFailure !== getRefreshToken()) return Promise.reject(error);
 
         // Refresh unavailable or failed: drop stale credentials and bounce protected areas to sign-in.
         const path = window.location.pathname;

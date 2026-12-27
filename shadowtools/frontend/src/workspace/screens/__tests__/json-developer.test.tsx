@@ -152,7 +152,7 @@ describe("tool screens in the workspace", () => {
     await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
     fireEvent.click(screen.getByTestId("input-try-sample"));
 
-    const tree = await screen.findByRole("tree");
+    const tree = await screen.findByTestId("tree-view");
     expect(screen.getByTestId("view-tab-input-tree")).toHaveAttribute("aria-selected", "true");
     expect(tree).toHaveTextContent("Example User");
   });

@@ -91,7 +91,7 @@ export function AppDatePicker({
   };
 
   const navBtn =
-    "flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground";
+    "flex h-[var(--control-sm)] w-[var(--control-sm)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground";
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -102,8 +102,8 @@ export function AppDatePicker({
           disabled={disabled}
           aria-label={label ? `Date: ${label}` : placeholder}
           className={cn(
-            "flex h-10 w-full items-center gap-3 rounded-xl border bg-background px-3 text-left text-sm shadow-sm transition-colors",
-            "hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+            "flex h-[var(--control-md)] w-full items-center gap-3 rounded-xl border bg-background px-3 text-left text-sm shadow-sm transition-colors coarse:min-h-[var(--touch-target)]",
+            "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
             invalid ? "border-destructive" : "border-input",
             className,
           )}
@@ -115,7 +115,7 @@ export function AppDatePicker({
         </button>
       </PopoverTrigger>
 
-      <PopoverContent align="start" className="w-[19.5rem] rounded-3xl p-3 shadow-xl">
+      <PopoverContent align="start" className="w-[19.5rem] max-w-[calc(100vw-1rem)] rounded-2xl p-3 shadow-lg coarse:p-2">
         {/* header */}
         <div className="mb-2 flex items-center justify-between">
           <button
@@ -130,7 +130,7 @@ export function AppDatePicker({
           </button>
           <button
             type="button"
-            className="rounded-full px-3 py-1 text-sm font-semibold hover:bg-muted"
+            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-semibold hover:bg-muted coarse:min-h-[var(--touch-target)]"
             onClick={() => setView(view === "days" ? "months" : view === "months" ? "years" : "days")}
           >
             {view === "days" && `${MONTHS[cursor.m]} ${cursor.y}`}
@@ -150,15 +150,15 @@ export function AppDatePicker({
         </div>
 
         {view === "days" && (
-          <>
-            <div className="grid grid-cols-7 text-center text-[11px] font-medium text-muted-foreground">
+          <div className="coarse:overflow-x-auto">
+            <div className="grid grid-cols-7 text-center text-[11px] font-medium text-muted-foreground coarse:min-w-[calc(7*var(--touch-target))]">
               {WEEKDAYS.map((d) => (
                 <span key={d} className="py-1">
                   {d}
                 </span>
               ))}
             </div>
-            <div className="grid grid-cols-7 gap-y-0.5">
+            <div className="grid grid-cols-7 gap-y-0.5 coarse:min-w-[calc(7*var(--touch-target))]">
               {cells.map((d, i) => {
                 if (d === null) return <span key={i} />;
                 const key = toKey(cursor.y, cursor.m, d);
@@ -172,9 +172,9 @@ export function AppDatePicker({
                     onClick={() => pick(key)}
                     aria-pressed={isSel}
                     className={cn(
-                      "mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm transition",
+                      "mx-auto flex h-[var(--control-sm)] w-[var(--control-sm)] items-center justify-center rounded-full text-sm transition coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
                       isSel ? "bg-primary font-semibold text-primary-foreground shadow" : "hover:bg-muted",
-                      !isSel && key === todayKey && "font-semibold text-primary ring-1 ring-primary/40",
+                      !isSel && key === todayKey && "font-semibold text-primary ring-1 ring-primary",
                       off && "cursor-not-allowed opacity-30 hover:bg-transparent",
                     )}
                   >
@@ -183,7 +183,7 @@ export function AppDatePicker({
                 );
               })}
             </div>
-          </>
+          </div>
         )}
 
         {view === "months" && (
@@ -197,7 +197,7 @@ export function AppDatePicker({
                   setView("days");
                 }}
                 className={cn(
-                  "rounded-xl py-2.5 text-sm transition hover:bg-muted",
+                  "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
                   cursor.m === i && "bg-primary/10 font-semibold text-primary",
                 )}
               >
@@ -218,7 +218,7 @@ export function AppDatePicker({
                   setView("months");
                 }}
                 className={cn(
-                  "rounded-xl py-2.5 text-sm transition hover:bg-muted",
+                  "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
                   cursor.y === y && "bg-primary/10 font-semibold text-primary",
                 )}
               >
@@ -232,7 +232,7 @@ export function AppDatePicker({
         <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
           <button
             type="button"
-            className="rounded-full px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary/10"
+            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-semibold text-primary hover:bg-primary/10 coarse:min-h-[var(--touch-target)]"
             onClick={() => !isDisabledDay(todayKey) && pick(todayKey)}
           >
             Today
@@ -240,7 +240,7 @@ export function AppDatePicker({
           {clearable && value ? (
             <button
               type="button"
-              className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted"
+              className="flex h-[var(--control-sm)] items-center gap-1 rounded-full px-3 text-sm text-muted-foreground hover:bg-muted coarse:min-h-[var(--touch-target)]"
               onClick={() => {
                 onChange("");
                 setOpen(false);

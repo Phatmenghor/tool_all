@@ -45,19 +45,13 @@ const FMT: ColorOption[] = [precisionOpt, upperOpt, modernOpt, gamutOpt];
 /** Splits input into entries: one colour per line (a line may hold a CSS function with commas). */
 function entries(o: Opts, bareFrom: string): string[] {
   const text = o.str("input", "", true, null, 200_000) ?? "";
-  const lines =
-    bareFrom === "rgb" ||
-    bareFrom === "hsl" ||
-    bareFrom === "cmyk" ||
-    bareFrom === "hsv" ||
-    bareFrom === "lab" ||
-    bareFrom === "lch" ||
-    bareFrom === "hwb"
-      ? text
-          .split(/[\n\r;]+/)
-          .map((l) => l.trim())
-          .filter(Boolean)
-      : splitColorText(text);
+  // Bare numbers (also decimals and exponents) are read one colour per line, never tokenised.
+  const lines = ["css", "auto", "name", "hex"].includes(bareFrom)
+    ? splitColorText(text)
+    : text
+        .split(/[\n\r;]+/)
+        .map((l) => l.trim())
+        .filter(Boolean);
   if (lines.length > MAX_LIST) throw bad("TOO_MANY_COLORS", runtimeT("colorTools.errors.tooMany", { max: MAX_LIST }));
   return lines;
 }

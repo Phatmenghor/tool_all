@@ -44,6 +44,14 @@ class AccountContentApiTest extends AbstractApiTest {
                                         .andReturn())
                                 .path("data"))
                 .isEmpty();
+        jdbc.update("update favorite_tools set is_deleted = true where user_id = ? and tool_id = ?",
+                UUID.fromString(u.get("id")), UUID.fromString(id));
+        assertThat(body(mvc.perform(bearer(get("/api/v1/account/favorites"), u.get("token")))
+                .andReturn()).path("data")).isEmpty();
+        mvc.perform(bearer(put("/api/v1/account/favorites/" + id), u.get("token")))
+                .andExpect(status().isOk());
+        assertThat(body(mvc.perform(bearer(get("/api/v1/account/favorites"), u.get("token")))
+                .andReturn()).path("data")).hasSize(1);
         mvc.perform(bearer(delete("/api/v1/account/favorites/" + id), u.get("token")))
                 .andExpect(status().isOk());
         assertThat(

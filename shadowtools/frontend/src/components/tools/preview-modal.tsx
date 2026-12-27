@@ -121,10 +121,13 @@ export function PreviewModal({
             <div className="flex justify-center pb-1 pt-2 sm:hidden" aria-hidden="true">
               <span className="h-1.5 w-10 rounded-full bg-muted-foreground/30" />
             </div>
-            <div className="flex items-center justify-between gap-2 px-3 pb-2.5 sm:px-5 sm:py-3.5">
+            <div className="flex min-h-[var(--control-md)] items-center justify-between gap-2 px-3 pb-2.5 coarse:min-h-[var(--touch-target)] sm:px-5 sm:py-3.5">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <DialogPrimitive.Title className="truncate text-[15px] font-semibold leading-tight text-foreground sm:text-base">
+                  <DialogPrimitive.Title
+                    title={title}
+                    className="truncate text-[15px] font-semibold leading-tight text-foreground sm:text-base"
+                  >
                     {title}
                   </DialogPrimitive.Title>
                   {badge}
@@ -144,7 +147,7 @@ export function PreviewModal({
                     onClick={() => setIsFullscreen((prev) => !prev)}
                     title={fullscreenLabel}
                     aria-label={fullscreenLabel}
-                    className="hidden h-9 w-9 rounded-xl px-0 sm:inline-flex md:w-auto md:gap-1.5 md:px-3"
+                    className="hidden h-[var(--control-md)] w-[var(--control-md)] rounded-xl px-0 sm:inline-flex md:w-auto md:gap-1.5 md:px-3"
                   >
                     {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
                     <span className="sr-only md:not-sr-only">{fullscreenLabel}</span>
@@ -154,7 +157,7 @@ export function PreviewModal({
                   bare
                   onClick={() => onOpenChange(false)}
                   label={closeLabel}
-                  className="inline-flex h-9 items-center justify-center rounded-xl px-2 text-[15px] font-semibold text-primary transition-colors hover:bg-primary/10 sm:w-9 sm:px-0 sm:text-muted-foreground sm:hover:bg-muted sm:hover:text-foreground"
+                  className="inline-flex h-[var(--control-md)] items-center justify-center rounded-xl px-2 text-[15px] font-semibold text-primary transition-colors hover:bg-primary/10 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] sm:w-[var(--control-md)] sm:px-0 sm:text-muted-foreground sm:hover:bg-muted sm:hover:text-foreground"
                 >
                   <span className="sm:hidden" aria-hidden="true">
                     {t("previewModal.done")}

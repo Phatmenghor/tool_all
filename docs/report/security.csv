@@ -1,0 +1,15 @@
+Finding ID,Feature,Severity,Issue,Fix,Retest,Status
+SEC-01,Admin bootstrap,Critical,Production profile can create an administrator with a repository-known fallback password,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-02,JWT keys,High,local and dev profiles ship usable JWT signing keys; default profile is local,see docs/review/codex_backend_security.md,Owner decision pending,FAIL
+SEC-03,Admin password reset,High,"Reset assigns one shared, repository-known password",Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-04,Google sign-in,High,Linking by email keeps a password set by someone who claimed the address first,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-05,Refresh tokens,High,"Refresh tokens stay usable after refresh, logout and password change",Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-06,Media delete,Medium,No ownership check on media deletion or attachment,SEC-06: media ownership records (V80); current picture and admins allowed,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-07,Token revocation,Medium,Redis errors silently disable access-token revocation,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-08,Login throttling,Medium,Redis outage removes both password-login limits,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-09,Uploads,Medium,Multipart limit far larger than the accepted image size,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-10,Free API proxy,Medium,Request and response bodies buffered without a size limit,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-11,Uploads,Medium,Upload type check trusts the declared media type,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-12,Scanner,Medium,Private-network exemption is usable outside tests,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-13,Mail,Low,One-time codes written to INFO logs when SMTP is missing,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS
+SEC-14,OTP test routes,Low,A caller can block another recipient from getting a code,Fixed in backend; see docs/review/codex_security_fix_report.md,Backend mvn test 520/520 pass 2026-12-27; no live penetration test,PASS

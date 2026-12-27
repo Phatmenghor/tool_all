@@ -16,6 +16,7 @@ import { inferShape } from "./lib/infer";
 import { isSensitiveTool } from "./lib/sensitive";
 import { exampleOptions } from "./lib/example-values";
 import { loadFamilySamples, type FamilyExample } from "./lib/family-samples";
+import { SAMPLES } from "./screens/calc-units-color-qr/family-input";
 import { mergeDefaults } from "./lib/options";
 import type { LayoutProps } from "./lib/types";
 import { EditorOutputLayout } from "./layouts/editor-output";
@@ -48,14 +49,18 @@ export function ToolWorkspaceHost({ detail, previewMode = false }: ToolWorkspace
 function WorkspaceSkeleton() {
   return (
     <div
-      className="h-[calc(100dvh-5rem)] min-h-[520px] overflow-hidden rounded-2xl border border-border/80 bg-card"
+      className="flex min-h-64 flex-col overflow-hidden rounded-2xl border border-border bg-card md:min-h-96"
       aria-busy="true"
       data-testid="workspace-skeleton"
     >
       <AppSkeleton className="h-10 w-full rounded-none" />
-      <div className="grid h-full grid-cols-1 md:grid-cols-2">
-        <AppSkeleton className="m-3 h-[70%] rounded-xl" />
-        <AppSkeleton className="m-3 h-[70%] rounded-xl" />
+      <div className="mx-3 mt-2 grid grid-cols-2 gap-2 md:hidden" aria-hidden="true">
+        <AppSkeleton className="h-8" />
+        <AppSkeleton className="h-8" />
+      </div>
+      <div className="grid flex-1 grid-cols-1 gap-3 p-3 md:grid-cols-2">
+        <AppSkeleton className="min-h-32 rounded-xl" />
+        <AppSkeleton className="hidden min-h-32 rounded-xl md:block" />
       </div>
     </div>
   );
@@ -102,13 +107,14 @@ function LoadedWorkspace({ detail, engine: loaded, previewMode }: { detail: Tool
   }, [ws, kh, engine, familySamples]);
 
   const examplePatch = useMemo(() => {
-    const patch: OptionValues = {};
+    // Starter values for generators whose fields have no example of their own (vCard, Wi-Fi, barcode).
+    const patch: OptionValues = { ...SAMPLES[detail.tool.slug] };
     for (const f of fields) {
       const ex = kh && f.exampleKh?.trim() ? f.exampleKh : f.example;
       if (ex !== undefined && (f.type === "textarea" || f.type === "text" || f.type === "password")) patch[f.name] = ex;
     }
     return patch;
-  }, [fields, kh]);
+  }, [detail.tool.slug, fields, kh]);
 
   const { setText, setValues, values } = session;
   const applyExample = useCallback(

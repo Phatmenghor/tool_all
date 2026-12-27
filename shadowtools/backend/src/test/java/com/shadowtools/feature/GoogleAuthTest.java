@@ -76,8 +76,32 @@ class GoogleAuthTest extends AbstractApiTest {
     }
 
     @Test
-    void existingLocalUserLinksGoogleAndKeepsPassword() throws Exception {
+    void linkingUnverifiedEmailDisablesOldPasswordAndRevokesSessions() throws Exception {
         Map<String, String> local = newUser();
+        JsonNode oldSession = body(passwordLogin(local.get("email"), "UserPass123!")).path("data");
+        identity("tok-claim", "sub-" + uid(), local.get("email"));
+        JsonNode claimed = body(google("tok-claim")).path("data");
+
+        assertEquals(local.get("id"), claimed.path("user").path("id").asText());
+        assertEquals("GOOGLE", claimed.path("user").path("authProvider").asText());
+        assertFalse(claimed.path("user").path("hasPassword").asBoolean());
+        assertTrue(claimed.path("user").path("emailVerified").asBoolean());
+        assertEquals(401, passwordLogin(local.get("email"), "UserPass123!").getResponse().getStatus());
+        mvc.perform(bearer(get("/api/v1/users/profile"), local.get("token")))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(post("/api/v1/auth/refresh").contentType(APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "refreshToken", oldSession.path("refreshToken").asText()))))
+                .andExpect(status().isUnauthorized());
+        mvc.perform(bearer(get("/api/v1/users/profile"), claimed.path("accessToken").asText()))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void verifiedLocalUserLinksGoogleAndKeepsPassword() throws Exception {
+        Map<String, String> local = newUser();
+        jdbc.update("UPDATE users SET email_verified = true WHERE id = ?",
+                java.util.UUID.fromString(local.get("id")));
         identity("tok-link", "sub-" + uid(), local.get("email"));
         JsonNode u = body(google("tok-link")).path("data").path("user");
         assertEquals(local.get("id"), u.path("id").asText());
@@ -135,7 +159,7 @@ class GoogleAuthTest extends AbstractApiTest {
                                         .content(
                                                 json.writeValueAsString(
                                                         Map.of("newPassword", "Another12345!"))),
-                                d.path("accessToken").asText()))
+                                body(ok).path("data").path("accessToken").asText()))
                 .andExpect(status().isBadRequest());
     }
 

@@ -7,7 +7,6 @@ import com.shadowtools.features.auth.dto.request.RefreshTokenRequest;
 import com.shadowtools.features.auth.dto.request.RegisterRequest;
 import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.service.AuthService;
-import com.shadowtools.shared.constants.AuthConstants;
 import com.shadowtools.shared.dto.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +14,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -60,10 +58,8 @@ public class AuthController {
 
     /** Revokes the available session credentials. */
     @PostMapping("/logout")
-    public ResponseEntity<ApiResponse<Void>> logout(
-            @RequestHeader(value = AuthConstants.AUTHORIZATION_HEADER, required = false)
-                    String authorization) {
-        authService.logout(authorization);
+    public ResponseEntity<ApiResponse<Void>> logout() {
+        authService.logout();
         return ResponseEntity.ok(ApiResponse.success("Logged out successfully"));
     }
 }

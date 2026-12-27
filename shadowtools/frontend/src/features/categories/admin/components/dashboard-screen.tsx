@@ -82,7 +82,7 @@ export function DashboardScreen() {
       <ToolUsageDashboard />
 
       {/* KPI tiles */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           icon={Users}
           label={t("admin.dashboard.users")}
@@ -107,7 +107,7 @@ export function DashboardScreen() {
       </div>
 
       {/* Users & feedback over time */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ChartCard
           title={t("admin.dashboard.newUsers")}
           subtitle={t("admin.dashboard.signupsSub", { count: m.signups30.toLocaleString() })}
@@ -141,7 +141,7 @@ export function DashboardScreen() {
       </div>
 
       {/* Category, feedback review and ratings */}
-      <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
         <ChartCard
           title={t("admin.dashboard.toolCategory")}
           subtitle={t("admin.dashboard.activeTools", { count: (m.live + m.building + m.planned + m.blocked).toLocaleString() })}
@@ -201,7 +201,7 @@ export function DashboardScreen() {
       </div>
 
       {/* Feedback lists */}
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ChartCard
           title={t("admin.dashboard.latestFeedback")}
           subtitle={t("admin.dashboard.latestSub")}

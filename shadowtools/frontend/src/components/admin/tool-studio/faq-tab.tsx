@@ -160,17 +160,16 @@ export function FaqTab({
 
   const setField = <K extends keyof AdminFaq>(k: K, v: AdminFaq[K]) => setDraft((prev) => ({ ...prev, [k]: v }));
 
+  const cardTitle = `${t("admin.toolStudio.faqs.heading")} (${filtered.length}${isFiltered ? ` / ${list.length}` : ""})`;
+
   return (
     <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="faq-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
-          <AppCardTitle className="text-base">
-            {t("admin.toolStudio.faqs.heading")} ({filtered.length}
-            {isFiltered ? ` / ${list.length}` : ""})
-          </AppCardTitle>
+        <div className="min-w-0 space-y-1">
+          <AppCardTitle className="text-base">{cardTitle}</AppCardTitle>
           <p className="text-xs text-muted-foreground">{t("admin.toolStudio.faqs.intro")}</p>
         </div>
-        <AppButton className="h-10 shrink-0" leftIcon={<Plus />} onClick={openCreate}>
+        <AppButton className="h-[var(--control-md)] shrink-0" leftIcon={<Plus />} onClick={openCreate}>
           {t("admin.toolStudio.faqs.add")}
         </AppButton>
       </AppCardHeader>
@@ -183,7 +182,7 @@ export function FaqTab({
               placeholder={t("admin.toolStudio.searchFaqs")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="h-10"
+              className="h-[var(--control-md)]"
               leftIcon={<Search className="h-4 w-4" />}
               rightElement={
                 search ? (
@@ -217,7 +216,7 @@ export function FaqTab({
               type="button"
               variant="ghost"
               size="icon"
-              className="h-10 w-10 shrink-0 text-muted-foreground hover:text-foreground"
+              className="h-[var(--control-md)] w-[var(--control-md)] shrink-0 text-muted-foreground hover:text-foreground"
               aria-label={t("admin.toolStudio.clearFilters")}
               title={t("admin.toolStudio.clearFilters")}
               data-testid="filters-clear"

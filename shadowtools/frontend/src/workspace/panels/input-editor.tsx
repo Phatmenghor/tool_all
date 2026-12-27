@@ -80,7 +80,28 @@ export function InputEditor({
       hideHeader={hideHeader}
       testId={`input-pane-${id}`}
       actions={
+        empty && !disabled && (sample !== undefined || onSample) ? (
+          <PaneButton
+            icon={<Sparkles />}
+            onClick={() => (onSample ? onSample() : onChange(sample ?? ""))}
+            testId="input-try-sample"
+            className="[&>span]:not-sr-only"
+          >
+            {t("studio.sample")}
+          </PaneButton>
+        ) : !hideUpload ? (
+          <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
+            {t("studio.upload")}
+          </PaneButton>
+        ) : null
+      }
+      secondaryActions={
         <>
+          {empty && !hideUpload && !disabled && (sample !== undefined || onSample) && (
+            <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} testId="input-upload">
+              {t("studio.upload")}
+            </PaneButton>
+          )}
           {isJson && (
             <>
               <PaneButton icon={<Braces />} onClick={() => reformat(2)} disabled={!parsed?.ok || disabled} testId="input-format">
@@ -90,11 +111,6 @@ export function InputEditor({
                 {t("studio.minify")}
               </PaneButton>
             </>
-          )}
-          {!hideUpload && (
-            <PaneButton icon={<FileUp />} onClick={() => fileRef.current?.click()} disabled={disabled} testId="input-upload">
-              {t("studio.upload")}
-            </PaneButton>
           )}
           <PaneButton icon={<Eraser />} onClick={() => onChange("")} disabled={empty || disabled} testId="input-clear">
             {t("studio.clear")}
@@ -124,19 +140,6 @@ export function InputEditor({
           className="pointer-events-none absolute inset-x-0 bottom-6 flex flex-wrap items-center justify-center gap-2 px-3"
           data-testid="input-empty-state"
         >
-          {(sample !== undefined || onSample) && (
-            <AppButton
-              type="button"
-              variant="soft"
-              size="sm"
-              onClick={() => (onSample ? onSample() : onChange(sample ?? ""))}
-              data-testid="input-try-sample"
-              className="pointer-events-auto rounded-full px-3.5"
-            >
-              <Sparkles aria-hidden="true" />
-              {t("studio.trySample")}
-            </AppButton>
-          )}
           {!hideUpload && (
             <AppButton
               type="button"

@@ -1062,7 +1062,7 @@ genTool({
 // ------------------------------------------------------------------------------------------------ basic authentication
 genTool({
   slug: "nginx-basic-authentication-generator",
-  name: "Basic Authentication Generator",
+  name: "Nginx Basic Auth (htpasswd) Generator",
   group: G,
   basic: ["username", "password", "algorithm", "scope"],
   modules: [],

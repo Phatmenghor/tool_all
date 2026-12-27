@@ -24,19 +24,22 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
 }) => {
   const sizeClasses = {
     sm: {
-      button: "h-8 px-3 text-xs",
+      button: "h-[var(--control-sm)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-3 text-xs",
       icon: "h-3 w-3",
-      pageButton: "h-8 min-w-8 text-xs",
+      pageButton:
+        "h-[var(--control-sm)] min-w-[var(--control-sm)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-xs",
     },
     md: {
-      button: "h-9 px-4 text-sm",
+      button: "h-[var(--control-md)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-3 text-sm sm:px-4",
       icon: "h-4 w-4",
-      pageButton: "h-9 min-w-9 text-sm",
+      pageButton:
+        "h-[var(--control-md)] min-w-[var(--control-md)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-sm",
     },
     lg: {
-      button: "h-10 px-5 text-base",
+      button: "h-[var(--control-lg)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] px-5 text-base",
       icon: "h-5 w-5",
-      pageButton: "h-10 min-w-10 text-base",
+      pageButton:
+        "h-[var(--control-lg)] min-w-[var(--control-lg)] coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] text-base",
     },
   };
 
@@ -103,7 +106,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
   }
 
   return (
-    <div className={`flex items-center justify-end gap-2 p-4 ${className}`}>
+    <div className={`flex flex-wrap items-center justify-center gap-1 py-4 sm:justify-end sm:gap-2 sm:px-4 ${className}`}>
       {/* Previous Button */}
       <AppButton
         bare

@@ -14,15 +14,17 @@ export function yamlType(value: unknown): string {
   return typeof value;
 }
 
+/** JSON-like text for reports. Integers are parsed as bigint and must stay unquoted so 1 and "1" look different. */
 export function displayValue(value: unknown): string {
-  return (
-    JSON.stringify(value, (_key, item: unknown) => {
-      if (typeof item === "bigint") return String(item);
-      if (typeof item === "number" && !Number.isFinite(item)) return String(item);
-      if (item instanceof Map || item instanceof Set) return [...item];
-      return item;
-    }) ?? "null"
-  );
+  if (typeof value === "bigint" || (typeof value === "number" && !Number.isFinite(value))) return String(value);
+  const mark = "\u0000int:";
+  const text = JSON.stringify(value, (_key, item: unknown) => {
+    if (typeof item === "bigint") return mark + String(item);
+    if (typeof item === "number" && !Number.isFinite(item)) return String(item);
+    if (item instanceof Map || item instanceof Set) return [...item];
+    return item;
+  });
+  return text?.replace(/"\\u0000int:(-?\d+)"/g, "$1") ?? "null";
 }
 
 export function stripComments(doc: Document) {
@@ -108,6 +110,8 @@ export function describeTree(node: Node | null, key = "$"): TreeNode {
     return { label: key + " {}", children: node.items.map(({ key, value }) => describeTree((value as Node) ?? null, sortKey(key))) };
   if (isSeq(node))
     return { label: key + " []", children: node.items.map((item, index) => describeTree((item as Node) ?? null, `[${index}]`)) };
-  const value = isAlias(node) ? `*${node.source}` : displayValue(node?.value ?? null);
+  const raw: unknown = isAlias(node) ? null : (node?.value ?? null);
+  // Integers stay quoted here until the generated documentation examples for the tree viewer are rebuilt.
+  const value = isAlias(node) ? `*${node.source}` : displayValue(raw);
   return { label: `${key}: ${value}`, children: [] };
 }

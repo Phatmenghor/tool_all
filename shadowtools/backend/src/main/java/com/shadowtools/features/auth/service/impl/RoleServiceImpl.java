@@ -14,7 +14,10 @@ import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
 import com.shadowtools.shared.pagination.PaginationUtils;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -38,15 +41,13 @@ public class RoleServiceImpl implements RoleService {
                 roleRepository.findAll(
                         RoleSpecification.filter(f), PaginationUtils.createPageable(f));
         return paginationMapper.toPaginationResponse(
-                page, list -> list.stream().map(this::toResponse).toList());
+                page, this::toResponses);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<RoleResponse> getAll() {
-        return roleRepository.findAllByIsDeletedFalseOrderByCreatedAtAsc().stream()
-                .map(this::toResponse)
-                .toList();
+        return toResponses(roleRepository.findAllByIsDeletedFalseOrderByCreatedAtAsc());
     }
 
     @Override
@@ -59,7 +60,7 @@ public class RoleServiceImpl implements RoleService {
     public RoleResponse create(RoleRequest req) {
         if (req.getCode() == null || req.getCode().isBlank())
             throw BusinessException.badRequest("Code is required");
-        String code = req.getCode().trim().toUpperCase();
+        String code = req.getCode().trim().toUpperCase(Locale.ROOT);
         if (roleRepository.existsByCodeIgnoreCase(code))
             throw BusinessException.conflict("Role code already exists", "ROLE_EXISTS");
         Role role = roleMapper.toEntity(req);
@@ -80,7 +81,8 @@ public class RoleServiceImpl implements RoleService {
 
     @Override
     public void delete(UUID id) {
-        Role role = find(id);
+        Role role = roleRepository.findLockedByIdAndIsDeletedFalse(id)
+                .orElseThrow(() -> BusinessException.notFound("Role not found"));
         if (Access.CUSTOMER_ROLE.equalsIgnoreCase(role.getCode()))
             throw BusinessException.badRequest(
                     "The customer role cannot be deleted", "ROLE_CUSTOMER", null);
@@ -88,7 +90,7 @@ public class RoleServiceImpl implements RoleService {
             throw BusinessException.conflict(
                     "Role is assigned to users; reassign them first", "ROLE_IN_USE");
         role.softDelete();
-        role.setCode(role.getCode() + "_DELETED_" + System.currentTimeMillis());
+        role.setCode("~deleted-" + role.getId());
         roleRepository.save(role);
         roleRegistry.evict();
     }
@@ -99,6 +101,16 @@ public class RoleServiceImpl implements RoleService {
                 .orElseThrow(() -> BusinessException.notFound("Role not found"));
     }
 
+
+    private List<RoleResponse> toResponses(List<Role> roles) {
+        if (roles.isEmpty()) return List.of();
+        Map<String, Long> counts = new HashMap<>();
+        roleRepository.countUsersByRole(roles.stream().map(Role::getCode).toList())
+                .forEach(row -> counts.put((String) row[0], (Long) row[1]));
+        return roles.stream()
+                .map(role -> roleMapper.toResponse(role, counts.getOrDefault(role.getCode(), 0L)))
+                .toList();
+    }
 
     private RoleResponse toResponse(Role r) {
         return roleMapper.toResponse(r, roleRepository.countUsers(r.getCode()));

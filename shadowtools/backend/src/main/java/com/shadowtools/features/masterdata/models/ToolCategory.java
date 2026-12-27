@@ -63,8 +63,6 @@ public class ToolCategory extends BaseUUIDEntity {
     @Column(name = "intro_content", length = 4000)
     private String introContent;
 
-    @Column(name = "planned_tools", nullable = false)
-    private Integer plannedTools = 0;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parent_id")

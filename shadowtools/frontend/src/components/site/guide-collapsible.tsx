@@ -27,7 +27,7 @@ export function GuideCollapsible({
   const id = useId();
   return (
     <div>
-      <h3 className="m-0">
+      <h3 title={typeof title === "string" ? title : undefined} className="m-0">
         <AppButton
           bare
           id={`${id}-trigger`}
@@ -35,13 +35,13 @@ export function GuideCollapsible({
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((o) => !o)}
           className={cn(
-            "group -mx-1.5 flex w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-            variant === "section" ? "py-3.5 text-sm font-semibold text-foreground" : "py-3 text-sm font-medium text-foreground",
+            "group -mx-1.5 flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring coarse:min-h-[var(--touch-target)]",
+            variant === "section" ? "text-sm font-semibold text-foreground" : "text-sm font-medium text-foreground",
           )}
         >
           <span className="flex min-w-0 items-center gap-2.5">
             {icon && <span className="pointer-events-none inline-flex shrink-0 items-center">{icon}</span>}
-            <span className="min-w-0">{title}</span>
+            <span className="min-w-0 truncate">{title}</span>
           </span>
           <ChevronDown
             className={cn(

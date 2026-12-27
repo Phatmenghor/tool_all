@@ -7,24 +7,23 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent text-sm font-semibold tracking-[-0.01em] transition-all duration-150 active:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-45 data-[loading=true]:opacity-90 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "ui-hit-target inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-transparent text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 hover:shadow-md hover:shadow-primary/25",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm shadow-destructive/20 hover:bg-destructive/90",
-        outline: "border-border/70 bg-background/60 text-foreground shadow-2xs hover:border-border hover:bg-muted/60",
-        secondary: "bg-secondary/85 text-foreground hover:bg-secondary",
-        soft: "bg-primary/12 text-primary hover:bg-primary/20 dark:bg-primary/20 dark:hover:bg-primary/30",
+        default: "bg-primary text-primary-foreground hover:bg-[hsl(var(--primary-hover))] active:bg-[hsl(var(--primary-active))]",
+        destructive: "bg-destructive text-destructive-foreground hover:bg-[hsl(var(--destructive-hover))]",
+        outline: "border-input bg-card text-foreground hover:bg-muted",
+        secondary: "bg-secondary text-secondary-foreground hover:bg-[hsl(var(--secondary-hover))]",
+        soft: "bg-accent text-accent-foreground hover:bg-[hsl(var(--accent-hover))]",
         ghost: "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 text-sm",
-        sm: "h-8 px-3 text-xs rounded-lg [&_svg]:size-3.5",
-        lg: "h-10 px-5 text-sm",
-        icon: "h-9 w-9",
+        default: "h-[var(--control-md)] px-4 text-sm",
+        sm: "h-[var(--control-sm)] px-3 text-xs rounded-lg [&_svg]:size-3.5",
+        lg: "h-[var(--control-lg)] px-5 text-sm",
+        icon: "h-[var(--control-md)] w-[var(--control-md)]",
       },
     },
     defaultVariants: {

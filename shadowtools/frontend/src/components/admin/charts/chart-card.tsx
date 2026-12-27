@@ -56,7 +56,9 @@ export function ChartCard({
     <section className={cn("shadow-2xs flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-5", className)}>
       <header className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-sm font-semibold text-foreground sm:text-base">{title}</h2>
+          <h2 title={title} className="truncate text-sm font-semibold text-foreground sm:text-base">
+            {title}
+          </h2>
           {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-1">
@@ -66,7 +68,7 @@ export function ChartCard({
               bare
               type="button"
               onClick={() => setView(view === "chart" ? "table" : "chart")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-[var(--control-sm)] w-[var(--control-sm)] items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
               title={switchLabel}
               aria-label={switchLabel}
             >

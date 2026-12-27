@@ -7,6 +7,35 @@ import { jsonErrorLine } from "../lib/json-views";
 import { formatBytes } from "@/components/tools/file-dropzone";
 import type { LayoutProps } from "../lib/types";
 
+/** Announces run milestones independently of the visible status and metrics. */
+export function RunStatusAnnouncement({
+  running,
+  failed,
+  completed,
+  automatic = false,
+}: {
+  running: boolean;
+  failed: boolean;
+  completed: boolean;
+  automatic?: boolean;
+}) {
+  const { t } = useOptionalI18n();
+  const message = running
+    ? automatic
+      ? ""
+      : t("workspace.processing")
+    : failed
+      ? t("studio.status.error")
+      : completed && !automatic
+        ? t("studio.status.done")
+        : "";
+  return (
+    <span role="status" aria-atomic="true" className="sr-only">
+      {message}
+    </span>
+  );
+}
+
 const byteLength = (s: string) => new TextEncoder().encode(s).length;
 
 /** The status bar: what the input is, how big, and how the run went. */
@@ -28,6 +57,12 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
 
   return (
     <>
+      <RunStatusAnnouncement
+        running={runner.running}
+        failed={Boolean(runner.error)}
+        completed={Boolean(out) && !runner.stale}
+        automatic={shape.live && !shape.regenerate}
+      />
       {runner.running ? (
         <span className="inline-flex items-center gap-1.5 text-primary" data-testid="status-running">
           <Loader2 className="h-3.5 w-3.5 animate-spin motion-reduce:animate-none" aria-hidden="true" />

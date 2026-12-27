@@ -56,11 +56,13 @@ export function AppColorInput({
 
   return (
     <div className={cn("space-y-1", className)}>
-      <div className="flex items-stretch gap-2">
+      <div className="flex items-stretch">
         <label
           className={cn(
-            "shadow-2xs relative shrink-0 cursor-pointer overflow-hidden rounded-lg border border-[var(--border-subtle-hex)] transition focus-within:ring-2 focus-within:ring-ring/50 hover:border-primary/60",
-            swatchClassName ?? "h-10 w-12",
+            "ui-swatch ui-hit-target relative shrink-0 cursor-pointer overflow-hidden rounded-lg border border-input",
+            swatchClassName ?? "h-[var(--control-md)] w-12",
+            "focus-within:z-10 focus-within:ring-2 focus-within:ring-ring coarse:min-h-[var(--touch-target)]",
+            !swatchOnly && "rounded-r-none border-r-0",
             disabled && "cursor-not-allowed opacity-60",
           )}
           title={t("colour.pick")}
@@ -96,10 +98,7 @@ export function AppColorInput({
             aria-invalid={invalid || undefined}
             aria-label={aria["aria-label"]}
             aria-describedby={[aria["aria-describedby"], invalid ? errorId : undefined].filter(Boolean).join(" ") || undefined}
-            className={cn(
-              "h-10 flex-1 border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] font-mono text-sm",
-              invalid && "border-destructive focus-visible:ring-destructive/30",
-            )}
+            className={cn("min-w-0 flex-1 rounded-l-none font-mono text-sm", invalid && "border-destructive")}
             data-testid="color-text"
           />
         )}

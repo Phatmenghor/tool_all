@@ -2,7 +2,9 @@ package com.shadowtools.features.masterdata.repository;
 
 import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
@@ -20,6 +22,10 @@ import java.util.UUID;
 @Repository
 public interface ToolDefinitionRepository
         extends JpaRepository<ToolDefinition, UUID>, JpaSpecificationExecutor<ToolDefinition> {
+
+    @Override
+    @EntityGraph(attributePaths = {"category", "subcategory", "group", "presetOf"})
+    Page<ToolDefinition> findAll(Specification<ToolDefinition> spec, Pageable pageable);
 
     Optional<ToolDefinition> findByCode(String code);
 
@@ -61,6 +67,10 @@ public interface ToolDefinitionRepository
             "select t from ToolDefinition t where t.isDeleted = false and t.active = true order by"
                     + " t.sortOrder")
     List<ToolDefinition> findAllActive();
+
+    /** Changes whenever a tool is added, removed or edited; cheap enough to ask on every request. */
+    @Query("select count(t), max(t.createdAt), max(t.updatedAt) from ToolDefinition t")
+    List<Object[]> changeStamp();
 
     @EntityGraph(attributePaths = {"category", "subcategory", "group", "presetOf"})
     @Query(

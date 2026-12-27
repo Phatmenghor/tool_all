@@ -34,8 +34,6 @@ import { AppButton, AppFileInput, AppToggleButton, AppTabs, AppIconButton, AppIm
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
 import type { OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { toolBackPath } from "@/lib/category-path";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
@@ -851,7 +849,6 @@ export function ImageStudioLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={slug}
       title={tool.name}
-      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(tool))}
       toolbar={<ToolbarControls {...props} shape={{ ...shape, optionFields: [] }} />}
       input={null}
       output={null}

@@ -100,7 +100,12 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
             <span id="fb-rating" className="text-xs font-medium text-muted-foreground">
               {t("feedback.rating")}
             </span>
-            <div className="flex items-center gap-1" role="radiogroup" aria-labelledby="fb-rating" onMouseLeave={() => setHover(0)}>
+            <div
+              className="flex flex-wrap items-center gap-1"
+              role="radiogroup"
+              aria-labelledby="fb-rating"
+              onMouseLeave={() => setHover(0)}
+            >
               {[1, 2, 3, 4, 5].map((n) => (
                 <AppToggleButton
                   key={n}
@@ -143,7 +148,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
             {errors.message && <p className="text-sm text-destructive">{errors.message}</p>}
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-2">
               <AppLabel htmlFor="fb-name" className="text-xs font-medium text-muted-foreground">
                 {t("feedback.name")}

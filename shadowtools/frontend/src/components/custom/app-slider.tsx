@@ -55,7 +55,7 @@ export function AppSlider({
         data-testid={aria["data-testid"]}
         onChange={(e) => onValueChange(Number(e.target.value))}
         className={cn(
-          "h-4 cursor-pointer accent-primary disabled:cursor-not-allowed",
+          "ui-hit-target h-4 cursor-pointer accent-primary disabled:cursor-not-allowed",
           fullWidth ? "w-full min-w-0 flex-1" : "w-24",
           inputClassName,
         )}

@@ -452,7 +452,8 @@ export function CsvOutput(props: LayoutProps) {
     <PaneFrame
       label={label}
       testId="result-pane"
-      actions={
+      actions={<CopyButton text={(text ?? "").replace(/^\ufeff/, "")} testId="result-copy" />}
+      secondaryActions={
         <>
           {isCsv && (
             <>
@@ -480,7 +481,6 @@ export function CsvOutput(props: LayoutProps) {
               </AppButton>
             </>
           )}
-          <CopyButton text={(text ?? "").replace(/^\ufeff/, "")} testId="result-copy" />
           {isCsv && (
             <SendToMenu
               text={(text ?? "").replace(/^\ufeff/, "")}

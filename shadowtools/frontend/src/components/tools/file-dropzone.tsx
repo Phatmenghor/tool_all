@@ -136,7 +136,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
             size="sm"
             title={t("workspace.clear")}
             aria-label={t("workspace.clear")}
-            className="absolute right-4 top-1/2 h-9 -translate-y-1/2 rounded-xl px-3 text-xs font-medium text-muted-foreground hover:bg-muted/80 hover:text-foreground"
+            className="absolute right-4 top-1/2 h-[var(--control-md)] -translate-y-1/2 rounded-xl px-3 text-xs font-medium text-muted-foreground hover:bg-muted/80 hover:text-foreground"
             leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
             disabled={disabled}
             onClick={(e) => {
@@ -182,7 +182,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="inline-flex h-8 w-8"
+                        className="inline-flex h-[var(--control-sm)] w-[var(--control-sm)]"
                         onClick={() => move(i, -1)}
                         disabled={disabled || i === 0}
                         aria-label={t("toolAssist.moveUp", { name: f.name })}
@@ -193,7 +193,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className="inline-flex h-8 w-8"
+                        className="inline-flex h-[var(--control-sm)] w-[var(--control-sm)]"
                         onClick={() => move(i, 1)}
                         disabled={disabled || i === files.length - 1}
                         aria-label={t("toolAssist.moveDown", { name: f.name })}
@@ -209,7 +209,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                       size="sm"
                       title={t("nUp.previewFile")}
                       aria-label={t("toolAssist.previewName", { name: f.name })}
-                      className="h-8 w-8 gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3"
+                      className="h-[var(--control-sm)] w-[var(--control-sm)] gap-0 rounded-lg px-0 sm:w-auto sm:gap-1.5 sm:px-3"
                       leftIcon={<Eye className="h-3.5 w-3.5" />}
                       onClick={() => setPreviewTarget({ file: f, filename: f.name })}
                     >
@@ -220,7 +220,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
                     type="button"
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                    className="h-[var(--control-sm)] w-[var(--control-sm)] text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
                     onClick={() => onChange(files.filter((_, k) => k !== i))}
                     disabled={disabled}
                     aria-label={t("toolAssist.removeName", { name: f.name })}

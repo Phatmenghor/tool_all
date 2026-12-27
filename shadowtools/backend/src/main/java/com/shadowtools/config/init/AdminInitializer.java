@@ -13,6 +13,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 /**
  * Creates the first ADMIN account from configuration when none exists. Never overwrites an existing
@@ -35,6 +36,10 @@ public class AdminInitializer implements ApplicationRunner {
         AppProperties.Init init = props.getInit();
         if (!init.getCreateAdmin()) return;
         if (userRepository.existsByEmailIgnoreCase(init.getAdminEmail())) return;
+        if (!StringUtils.hasText(init.getAdminPassword())) {
+            log.warn("Initial admin creation skipped because APP_ADMIN_PASSWORD is blank");
+            return;
+        }
         User admin = new User();
         admin.setEmail(init.getAdminEmail().toLowerCase());
         admin.setFullName("Administrator");

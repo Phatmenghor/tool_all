@@ -129,7 +129,7 @@ export async function HomeScreen() {
               <AppLink href={ROUTES.PUBLIC.TOOLS}>{t("hero.browse")}</AppLink>
             </AppButton>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
               { icon: Lock, title: t("home.whyPrivateTitle"), text: t("home.whyPrivateText") },
               { icon: ShieldCheck, title: t("home.whyHonestTitle"), text: t("home.whyHonestText") },

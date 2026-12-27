@@ -1,6 +1,7 @@
-# Handoff: continue on another machine (2026-12-22)
+# Handoff (superseded)
 
-Read this first, then continue the remaining tasks without stopping. Branch: `development`.
+The current shared memory is `docs/PROJECT_MEMORY.md`: read that first. This file keeps the older free-api checklist below.
+
 
 ## Done and checked at handoff
 

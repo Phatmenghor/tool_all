@@ -10,6 +10,7 @@ import {
   AppColorInput,
   AppInput,
   AppSelect,
+  AppSwitch,
   AppTextarea,
   AppTimezoneSelect,
 } from "@/components/custom";
@@ -143,7 +144,9 @@ export interface ValidationI18n {
 }
 
 function msg(i18n: ValidationI18n | undefined, key: string, en: string, vars: Record<string, string | number>): string {
-  return i18n ? i18n.t(`tool.${key}`, vars) : en;
+  // Outside a language provider `t` echoes the key; the English sentence is better than that.
+  const text = i18n?.t(`tool.${key}`, vars);
+  return text && text !== `tool.${key}` ? text : en;
 }
 
 function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): { schema: z.ZodTypeAny; resolved: unknown } {
@@ -270,7 +273,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
     onChange({ ...values, [name]: v });
   };
 
-  const errorMap = validateOptionsMap(fields, values);
+  const errorMap = validateOptionsMap(fields, values, { t, kh });
   const visibleFields = fields.filter((f) => !isFieldHidden(f, fields, values));
   const pairedTextareaNames = new Set<string>();
   for (let i = 0; i < visibleFields.length - 1; i++) {
@@ -287,8 +290,37 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
   const toggleSet = new Set(useMulti ? toggleFields.map((f) => f.name) : []);
   const firstToggle = useMulti ? toggleFields[0].name : "";
 
+  const longFields = new Set([
+    "pattern",
+    "image",
+    "containerImage",
+    "container_image",
+    "command",
+    "profile",
+    "exclude",
+    "excludeChars",
+    "timestamp",
+    "currentTime",
+    "current_time",
+  ]);
+  const fullWidth = new Set<string>();
+  let pending: string | undefined;
+  for (const field of visibleFields) {
+    if (toggleSet.has(field.name) && field.name !== firstToggle) continue;
+    const wide =
+      field.name === firstToggle || longFields.has(field.name) || (field.type === "textarea" && !pairedTextareaNames.has(field.name));
+    if (wide) {
+      fullWidth.add(field.name);
+      if (pending) fullWidth.add(pending);
+      pending = undefined;
+    } else {
+      pending = pending ? undefined : field.name;
+    }
+  }
+  if (pending) fullWidth.add(pending);
+
   return (
-    <div className="grid grid-cols-1 gap-x-5 gap-y-4 md:grid-cols-2">
+    <div className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-4 [@container(min-width:480px)]:grid-cols-2">
       {visibleFields.map((f) => {
         if (toggleSet.has(f.name)) {
           return f.name === firstToggle ? (
@@ -307,7 +339,6 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
         const placeholder = L(f.placeholderKh, f.placeholder);
         const help = L(f.helpKh, f.help);
         const example = L(f.exampleKh, f.example);
-        const wide = f.type === "textarea" && !pairedTextareaNames.has(f.name);
         const err = errorMap[f.name];
         const hasValue = values[f.name] !== undefined && values[f.name] !== "";
         const showErr = Boolean(err) && (touched[f.name] || hasValue);
@@ -317,18 +348,39 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
           <div
             key={f.name}
             data-testid={`opt-field-${f.name}`}
-            className={wide ? "space-y-2 md:col-span-2" : f.type === "boolean" ? "flex flex-col space-y-2" : "space-y-2"}
+            className={cn("flex min-w-0 flex-col gap-2", fullWidth.has(f.name) && "[@container(min-width:480px)]:col-span-2")}
           >
             {f.type === "boolean" ? (
               <>
-                <AppCheckboxField
-                  id={id}
-                  label={label}
-                  required={f.required}
-                  checked={values[f.name] === true}
-                  onChange={(c) => set(f.name, c)}
-                  disabled={disabled}
-                />
+                {f.required ? (
+                  <AppCheckboxField
+                    id={id}
+                    label={label}
+                    required
+                    checked={values[f.name] === true}
+                    onChange={(c) => set(f.name, c)}
+                    disabled={disabled}
+                  />
+                ) : (
+                  <div className="flex min-h-[var(--control-md)] items-center justify-between gap-2">
+                    <AppLabel htmlFor={id} className="break-words text-xs font-medium">
+                      {label}
+                    </AppLabel>
+                    <AppSwitch
+                      id={id}
+                      checked={(values[f.name] ?? f.default) === true}
+                      onCheckedChange={(checked) => set(f.name, checked)}
+                      disabled={disabled}
+                      aria-describedby={describedBy}
+                      className="focus-visible:ring-2 focus-visible:ring-ring coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
+                    />
+                  </div>
+                )}
+                {help && (
+                  <p id={`${id}-help`} className="text-xs text-muted-foreground">
+                    {help}
+                  </p>
+                )}
                 {showErr && (
                   <AppAlert look="compact" id={`${id}-error`} data-testid={`opt-error-${f.name}`}>
                     {err}
@@ -337,7 +389,7 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
               </>
             ) : (
               <>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-1 items-end justify-between gap-2">
                   <AppLabel htmlFor={id} className="block text-xs font-medium text-foreground/80">
                     {label}
                     {f.required && <span className="text-destructive"> *</span>}

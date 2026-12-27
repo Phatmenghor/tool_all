@@ -92,17 +92,14 @@ export function AppMultiSelect({
           data-testid={aria["data-testid"]}
           disabled={disabled}
           className={cn(
-            "shadow-2xs group flex h-10 w-full cursor-pointer select-none items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 py-2 text-left text-sm text-foreground transition-colors",
-            "hover:border-border hover:bg-[var(--bg-surface-hover)] focus:border-primary/70 focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50",
+            "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
+            "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
             className,
           )}
         >
           <span className={cn("min-w-0 flex-1 truncate", summary ? "font-medium" : "text-muted-foreground")}>{summary ?? placeholder}</span>
           <span className="flex shrink-0 items-center">
-            <ChevronDown
-              className={cn("size-4 text-muted-foreground/70 transition-transform duration-200", open && "rotate-180")}
-              aria-hidden
-            />
+            <ChevronDown className={cn("size-4 text-muted-foreground transition-transform", open && "rotate-180")} aria-hidden />
           </span>
         </button>
       </PopoverTrigger>
@@ -138,7 +135,7 @@ export function AppMultiSelect({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-9 w-full rounded-xl bg-muted/60 pl-8 pr-3 text-xs outline-none placeholder:text-muted-foreground focus:bg-muted"
+              className="ui-field h-[var(--control-md)] w-full bg-muted pl-8 pr-3 text-xs coarse:min-h-[var(--touch-target)]"
             />
           </div>
         )}
@@ -157,12 +154,12 @@ export function AppMultiSelect({
                   aria-selected={active}
                   disabled={o.disabled}
                   onClick={() => toggle(o.value)}
-                  className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+                  className="flex min-h-[var(--control-md)] w-full items-center gap-2.5 rounded-xl px-2.5 py-1 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 coarse:min-h-[var(--touch-target)]"
                 >
                   <span
                     className={cn(
                       "flex size-4 shrink-0 items-center justify-center rounded border",
-                      active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-transparent",
+                      active ? "border-primary bg-primary text-primary-foreground" : "border-input bg-transparent",
                     )}
                   >
                     {active && <Check className="size-3" aria-hidden />}

@@ -146,6 +146,8 @@ export async function verifyData(
       return c.impl.verify(fmt === "der" ? new Uint8Array(ecdsaDerToRaw(sig, c.size)) : sig, d, rk.pub, {
         prehash: false,
         format: "compact",
+        // OpenSSL, Java and HSMs emit either S half; noble rejects high-S unless told otherwise.
+        lowS: false,
       });
     }
     return c.id === alg && c.impl.verify(sig, data, rk.pub);

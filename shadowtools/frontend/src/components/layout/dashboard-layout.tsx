@@ -60,7 +60,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           size="icon"
           variant="secondary"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-30 h-10 w-10 rounded-full border border-border/70 shadow-lg"
+          className="fixed bottom-6 right-6 z-30 h-[var(--control-md)] w-[var(--control-md)] rounded-full border border-border/70 shadow-lg"
           aria-label={t("adminNav.scrollTop")}
         >
           <ChevronUp className="h-4 w-4" />

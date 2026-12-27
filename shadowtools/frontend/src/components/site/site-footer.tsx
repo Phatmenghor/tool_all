@@ -18,7 +18,8 @@ interface Labels {
 /** Minimal footer: brand, four useful links, copyright. */
 export function SiteFooter({ labels }: { labels: Labels }) {
   const { t } = useOptionalI18n();
-  const link = "text-muted-foreground transition-colors hover:text-foreground";
+  const link =
+    "inline-flex h-[var(--control-md)] coarse:min-h-[var(--touch-target)] items-center text-muted-foreground transition-colors hover:text-foreground";
   return (
     <footer className="mt-12 border-t border-border">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">

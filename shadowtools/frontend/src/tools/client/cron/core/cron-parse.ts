@@ -698,7 +698,9 @@ export function parseCron(input: string, dialect: DialectId | "auto" = "auto", o
   if (!order) {
     const hint =
       n === 5 && d.counts.includes(6)
-        ? " Add a seconds field first."
+        ? d.id === "eventbridge"
+          ? " Add the year field at the end (for example *)."
+          : " Add a seconds field first."
         : n === 6 && d.counts.includes(5)
           ? " This looks like a 6-field expression with seconds; this dialect has five fields."
           : "";

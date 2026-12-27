@@ -11,6 +11,7 @@ import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.dto.request.UserUpdateRequest;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.auth.repository.AuthSessionRepository;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.features.auth.service.UserService;
@@ -22,7 +23,8 @@ import com.shadowtools.shared.mapper.PaginationMapper;
 import com.shadowtools.shared.pagination.PaginationUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
+import com.shadowtools.shared.component.SecretGenerator;
+import com.shadowtools.shared.constants.AuthConstants;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,6 +47,8 @@ public class UserServiceImpl implements UserService {
     private final SecurityUtils securityUtils;
     private final MediaService mediaService;
     private final RoleRegistry roleRegistry;
+    private final AuthSessionRepository sessions;
+    private final SecretGenerator secretGenerator;
 
     @Override
     @Transactional(readOnly = true)
@@ -93,21 +97,17 @@ public class UserServiceImpl implements UserService {
         return userMapper.toResponse(saved);
     }
 
-    @Value("${app.default-password}")
-    private String defaultPassword;
-
     @Override
     public ResetPasswordResponse resetPassword(UUID id) {
-        User user = find(id);
+        User user = findForUpdate(id);
         if (securityUtils.currentUserId().equals(id)) {
             throw BusinessException.badRequest(
                     "Use Change password in your profile to change your own password");
         }
-        user.setPassword(passwordEncoder.encode(defaultPassword));
-        user.setHasPassword(true);
-        user.refreshAuthProvider();
-        userRepository.save(user);
-        return new ResetPasswordResponse(defaultPassword);
+        String temporaryPassword = secretGenerator.randomUrlSafeSecret(
+                AuthConstants.PLACEHOLDER_PASSWORD_BYTES);
+        replacePassword(user, temporaryPassword);
+        return new ResetPasswordResponse(temporaryPassword);
     }
 
     @Override
@@ -141,7 +141,11 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void changePassword(PasswordChangeRequest request) {
-        User user = find(securityUtils.currentUserId());
+        User user = findForUpdate(securityUtils.currentUserId());
+        if (user.getStatus() != Status.ACTIVE
+                || !sessions.isActive(user.getId(), securityUtils.currentSessionId())) {
+            throw BusinessException.unauthorized("User not authenticated");
+        }
         if (user.isHasPassword()) {
             if (request.getCurrentPassword() == null
                     || request.getCurrentPassword().isBlank()
@@ -152,10 +156,20 @@ public class UserServiceImpl implements UserService {
         }
         // a Google-only account may set its first password without a current one; afterwards both
         // sign-in methods work
-        user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        replacePassword(user, request.getNewPassword());
+    }
+
+    private void replacePassword(User user, String password) {
+        user.setPassword(passwordEncoder.encode(password));
         user.setHasPassword(true);
         user.refreshAuthProvider();
         userRepository.save(user);
+        sessions.revokeAll(user.getId());
+    }
+
+    private User findForUpdate(UUID id) {
+        return userRepository.findForUpdate(id)
+                .orElseThrow(() -> BusinessException.notFound("User not found"));
     }
 
     private User find(UUID id) {

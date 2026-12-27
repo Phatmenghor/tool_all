@@ -1,4 +1,8 @@
 {
+  "codeEditor": {
+    "readOnly": "Read-only",
+    "indentShortcut": "Indent with Ctrl+]"
+  },
   "common": {
     "search": "Search",
     "viewAll": "View All",
@@ -85,7 +89,7 @@
     "titlePrefix": "All-in-One",
     "titleHighlight": "Online Tools",
     "title": "Every online tool you need, in one place",
-    "subtitle": "Merge, split, compress and convert PDFs in seconds. Fast, private and free to start - with more tool categories on the way.",
+    "subtitle": "Thousands of free tools for developers, documents, images, audio and video. Most run privately in your browser.",
     "searchPlaceholder": "Search tools, e.g. compress PDF",
     "fastSecure": "Fast & Secure",
     "freeToStart": "100% Free",
@@ -1291,6 +1295,10 @@
     "errSend": "Could not send your feedback. Please try again."
   },
   "studio": {
+    "sample": "Sample",
+    "colorPickerDescription": "Choose a color and copy its HEX, RGB, or HSL value.",
+    "fullToolTitle": "Show full tool name",
+    "paneActions": "More actions for {{pane}}",
     "back": "Back to tools",
     "onDevice": "On your device",
     "onServer": "Sent to our server",
@@ -1304,6 +1312,8 @@
     "flip": "Flip layout",
     "focus": "Focus",
     "exitFocus": "Exit focus",
+    "resizePresets": "Pane size presets",
+    "resizePreset": "{{percent}}% first pane",
     "resize": "Resize panels",
     "input": "Input",
     "inputs": "Inputs",
@@ -1384,7 +1394,8 @@
       "chars": "chars",
       "lines": "lines",
       "files": "files"
-    }
+    },
+    "copyFailed": "Copy failed. Select the text or download the result."
   },
   "imageStudio": {
     "resetField": "Reset to default",
@@ -2219,6 +2230,7 @@
     "emailInvalid": "Enter a valid email",
     "nameRequired": "Name is required",
     "passwordRequired": "Password is required",
+    "passwordBytes": "Password is too long: at most 72 bytes (about 72 English or 24 Khmer characters).",
     "passwordMin": "Password must be at least 8 characters",
     "passwordConfirm": "Please confirm your password",
     "passwordConfirmNew": "Please confirm the new password",

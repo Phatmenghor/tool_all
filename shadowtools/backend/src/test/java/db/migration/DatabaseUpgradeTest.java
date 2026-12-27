@@ -1,0 +1,63 @@
+package db.migration;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import java.util.List;
+import java.util.UUID;
+import org.flywaydb.core.Flyway;
+import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+class DatabaseUpgradeTest {
+
+    @Test
+    void populatedUpgradeRetainsHistoricalViolationsAndRejectsNewOnes() {
+        var dataSource = new DriverManagerDataSource(
+                "jdbc:h2:mem:t08-upgrade;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
+                "sa", "");
+        Flyway.configure().dataSource(dataSource).target("79").load().migrate();
+        var jdbc = new JdbcTemplate(dataSource);
+        UUID feedback = UUID.randomUUID();
+        String insertFeedback = """
+                insert into tool_feedback (id, created_at, tool_slug, tool_name, rating, message)
+                values (?, current_timestamp, 'example', 'Example', ?, 'existing feedback')
+                """;
+        jdbc.update(insertFeedback, feedback, 9);
+        jdbc.update("insert into short_link_clicks_daily values ('legacy-orphan', current_date, 7)");
+        jdbc.update("update tool_categories set is_deleted = false where slug = 'other-dev-tools'");
+
+        Flyway.configure().dataSource(dataSource).load().migrate();
+
+        assertThat(jdbc.queryForObject("select rating from tool_feedback where id = ?", Integer.class, feedback))
+                .isEqualTo(9);
+        assertThat(jdbc.queryForObject("select click_count from short_link_clicks_daily where code = 'legacy-orphan'",
+                Long.class)).isEqualTo(7L);
+        assertThatThrownBy(() -> jdbc.update(insertFeedback, UUID.randomUUID(), 9))
+                .isInstanceOf(DataIntegrityViolationException.class);
+        assertThatThrownBy(() -> jdbc.update("insert into short_link_clicks_daily values ('new-orphan', current_date, 1)"))
+                .isInstanceOf(DataIntegrityViolationException.class);
+        assertThat(jdbc.queryForObject("""
+                select is_deleted from category_slug_redirects where old_slug = 'other-dev-tools'
+                """, Boolean.class)).isTrue();
+        assertThat(jdbc.queryForObject("""
+                select count(*) from category_slug_redirects
+                where old_slug = 'developer-tools' and new_path = 'developer-tools' and is_deleted = false
+                """, Integer.class)).isEqualTo(1);
+
+        List<String> related = jdbc.queryForList("""
+                select related_slugs from tool_definitions
+                where slug in ('pdf-to-word', 'delete-pdf-pages', 'extract-pdf-pages',
+                    'rearrange-pdf-pages', 'rotate-pdf', 'protect-pdf', 'unlock-pdf', 'sign-pdf')
+                  and related_slugs is not null
+                """, String.class);
+        assertThat(related).isNotEmpty();
+        assertThat(related.stream().flatMap(csv -> List.of(csv.split(",")).stream()).map(String::strip))
+                .doesNotContain("pdf-comparison", "html-to-pdf", "text-to-pdf", "pdf-metadata-viewer", "edit-pdf");
+        assertThat(jdbc.queryForObject("""
+                select limitations from tool_definitions where slug = 'aes-gcm-text-encryptor'
+                """, String.class)).doesNotContain("runs on our server");
+    }
+}

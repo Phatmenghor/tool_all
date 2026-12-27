@@ -84,6 +84,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
   const [zip, setZip] = useState<JSZip | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<Set<string>>(new Set());
+  const [filterClosed, setFilterClosed] = useState<Set<string>>(new Set());
   const [ticked, setTicked] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState<string | null>(null);
@@ -120,26 +121,33 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
   const tree = useMemo(() => (state ? buildTree(state.entries) : null), [state]);
   const q = query.trim().toLowerCase();
   const rows = useMemo(() => {
-    if (!tree) return [] as { node: Node; depth: number }[];
-    const out: { node: Node; depth: number }[] = [];
-    const walk = (n: Node, depth: number) => {
-      for (const c of n.children) {
+    const out: Node[] = [];
+    const walk = (parent: Node) => {
+      for (const node of parent.children) {
         if (q) {
-          if (c.dir) {
-            if (filesUnder(c).some((e) => e.filename.toLowerCase().includes(q))) {
-              out.push({ node: c, depth });
-              walk(c, depth + 1);
-            }
-          } else if (c.path.toLowerCase().includes(q)) out.push({ node: c, depth });
-        } else {
-          out.push({ node: c, depth });
-          if (c.dir && open.has(c.path)) walk(c, depth + 1);
+          const matches = node.dir
+            ? filesUnder(node).some((entry) => entry.filename.toLowerCase().includes(q))
+            : node.path.toLowerCase().includes(q);
+          if (!matches) continue;
         }
+        out.push(node);
+        if (node.dir && (q ? !filterClosed.has(node.path) : open.has(node.path))) walk(node);
       }
     };
-    walk(tree, 0);
+    if (tree) walk(tree);
     return out;
-  }, [tree, open, q]);
+  }, [tree, open, q, filterClosed]);
+
+  const visibleChildren = useMemo(() => {
+    const children = new Map<string, Node[]>();
+    for (const node of rows.slice(0, limit)) {
+      const parent = node.path.slice(0, Math.max(0, node.path.lastIndexOf("/")));
+      const siblings = children.get(parent) ?? [];
+      siblings.push(node);
+      children.set(parent, siblings);
+    }
+    return children;
+  }, [rows, limit]);
 
   const files = state?.entries.filter((e) => !e.isDir) ?? [];
   const totalRaw = files.reduce((n, e) => n + e.fileSize, 0);
@@ -215,6 +223,88 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
       return next;
     });
 
+  const renderRows = (parent: string): React.ReactNode =>
+    visibleChildren.get(parent)?.map((node) => {
+      const isOpen = q ? !filterClosed.has(node.path) : open.has(node.path);
+      const e = node.entry;
+      return (
+        <li key={node.path + (node.dir ? "/" : "")} data-testid={node.dir ? "archive-folder" : "archive-file"}>
+          <div
+            className={cn("flex items-center gap-1.5 px-2 py-0.5 hover:bg-muted/50", !node.dir && picked === node.path && "bg-primary/10")}
+          >
+            {extract && (
+              <AppCheckbox
+                checked={ticked.has(node.path)}
+                onCheckedChange={() => toggleTick(node)}
+                aria-label={node.name}
+                className="h-3.5 w-3.5 shrink-0"
+              />
+            )}
+            {node.dir ? (
+              <AppButton
+                bare
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() =>
+                  (q ? setFilterClosed : setOpen)((prev) => {
+                    const n = new Set(prev);
+                    if (n.has(node.path)) n.delete(node.path);
+                    else n.add(node.path);
+                    return n;
+                  })
+                }
+                className="flex min-w-0 flex-1 items-center gap-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                {isOpen ? (
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                ) : (
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                )}
+                <FolderOpen className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <span className="truncate font-medium">{node.name}</span>
+              </AppButton>
+            ) : (
+              <AppButton
+                bare
+                type="button"
+                onClick={() => setPicked(node.path)}
+                aria-current={picked === node.path || undefined}
+                className="flex min-w-0 flex-1 items-center gap-1.5 pl-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                title={node.path}
+              >
+                <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <span className="truncate">{node.name}</span>
+                {e?.problem && <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-label={e.problem} />}
+              </AppButton>
+            )}
+            {e && (
+              <>
+                <span className="hidden shrink-0 text-xs tabular-nums text-muted-foreground sm:inline">{formatBytes(e.fileSize)}</span>
+                {extract && (
+                  <AppButton
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    className="h-6 w-6 shrink-0"
+                    disabled={busy}
+                    aria-label={t("filews.downloadEntry", { name: node.name })}
+                    onClick={() => void saveOne(e)}
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                  </AppButton>
+                )}
+              </>
+            )}
+          </div>
+          {node.dir && isOpen && visibleChildren.has(node.path) && (
+            <ul role="list" className="pl-4">
+              {renderRows(node.path)}
+            </ul>
+          )}
+        </li>
+      );
+    });
+
   return (
     <div className="flex h-full min-h-0 flex-col" data-testid="archive-tree">
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border/60 px-3 py-2">
@@ -234,7 +324,10 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
           />
           <AppInput
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setFilterClosed(new Set());
+            }}
             placeholder={t("filews.filter")}
             aria-label={t("filews.filter")}
             className="h-8 rounded-lg pl-7 text-xs"
@@ -271,84 +364,8 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
         </p>
       )}
 
-      <ul className="min-h-0 flex-1 overflow-auto py-1 text-sm" role="tree" aria-label={name}>
-        {rows.slice(0, limit).map(({ node, depth }) => {
-          const isOpen = open.has(node.path);
-          const e = node.entry;
-          return (
-            <li
-              key={node.path + (node.dir ? "/" : "")}
-              role="treeitem"
-              aria-expanded={node.dir ? isOpen : undefined}
-              aria-selected={picked === node.path}
-              className={cn("flex items-center gap-1.5 px-2 py-0.5 hover:bg-muted/50", picked === node.path && "bg-primary/10")}
-              style={{ paddingLeft: 8 + depth * 16 }}
-              data-testid={node.dir ? "archive-folder" : "archive-file"}
-            >
-              {extract && (
-                <AppCheckbox
-                  checked={ticked.has(node.path)}
-                  onCheckedChange={() => toggleTick(node)}
-                  aria-label={node.name}
-                  className="h-3.5 w-3.5 shrink-0"
-                />
-              )}
-              {node.dir ? (
-                <AppButton
-                  bare
-                  type="button"
-                  onClick={() =>
-                    setOpen((prev) => {
-                      const n = new Set(prev);
-                      if (n.has(node.path)) n.delete(node.path);
-                      else n.add(node.path);
-                      return n;
-                    })
-                  }
-                  className="flex min-w-0 flex-1 items-center gap-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                >
-                  {isOpen || q ? (
-                    <ChevronDown className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  ) : (
-                    <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  )}
-                  <FolderOpen className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
-                  <span className="truncate font-medium">{node.name}</span>
-                </AppButton>
-              ) : (
-                <AppButton
-                  bare
-                  type="button"
-                  onClick={() => setPicked(node.path)}
-                  className="flex min-w-0 flex-1 items-center gap-1.5 pl-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-                  title={node.path}
-                >
-                  <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                  <span className="truncate">{node.name}</span>
-                  {e?.problem && <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-label={e.problem} />}
-                </AppButton>
-              )}
-              {e && (
-                <>
-                  <span className="hidden shrink-0 text-xs tabular-nums text-muted-foreground sm:inline">{formatBytes(e.fileSize)}</span>
-                  {extract && (
-                    <AppButton
-                      type="button"
-                      size="icon"
-                      variant="ghost"
-                      className="h-6 w-6 shrink-0"
-                      disabled={busy}
-                      aria-label={t("filews.downloadEntry", { name: node.name })}
-                      onClick={() => void saveOne(e)}
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                    </AppButton>
-                  )}
-                </>
-              )}
-            </li>
-          );
-        })}
+      <ul className="min-h-0 flex-1 overflow-auto py-1 text-sm" role="list" aria-label={name}>
+        {renderRows("")}
         {rows.length > limit && (
           <li className="px-3 py-2">
             <AppButton bare type="button" onClick={() => setLimit((l) => l + 400)} className="text-xs text-muted-foreground underline">

@@ -47,11 +47,10 @@ export function LocaleSwitcher({
         <AppButton
           type="button"
           variant={variant}
-          size="sm"
           aria-label={ariaLabel ?? t("language.label")}
           className={cn(
             variant === "outline"
-              ? "h-10 gap-2 px-3 text-sm font-medium"
+              ? "gap-2 px-3 text-sm font-medium"
               : "gap-1.5 rounded-full px-2.5 text-muted-foreground hover:text-foreground",
             className,
           )}

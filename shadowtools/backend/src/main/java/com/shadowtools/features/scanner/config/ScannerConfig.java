@@ -3,10 +3,10 @@ package com.shadowtools.features.scanner.config;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.env.Environment;
-import org.springframework.core.env.Profiles;
+import java.util.Arrays;
 import org.springframework.stereotype.Component;
 
-/** Refuses to start when the test-only host exemption list is set in production. */
+/** Refuses to start when the test-only host exemption list is set outside tests. */
 @Component
 @RequiredArgsConstructor
 public class ScannerConfig {
@@ -16,9 +16,9 @@ public class ScannerConfig {
 
     @PostConstruct
     public void failFastOnUnsafeSwitch() {
-        if (!properties.getTestAllowedHosts().isEmpty() && environment.acceptsProfiles(Profiles.of("prod"))) {
+        if (!properties.getTestAllowedHosts().isEmpty() && !Arrays.equals(environment.getActiveProfiles(), new String[] {"test"})) {
             throw new IllegalStateException(
-                    "app.scanner.test-allowed-hosts must be empty in production");
+                    "app.scanner.test-allowed-hosts must be empty outside the isolated test profile");
         }
     }
 }

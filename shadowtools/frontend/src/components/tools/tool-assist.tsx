@@ -542,7 +542,7 @@ function EditorAssist({
                   disabled={disabled}
                   onClick={() => setActiveIdx(i)}
                   data-testid={`editor-file-pill-${i}`}
-                  className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
+                  className="h-[var(--control-sm)] max-w-[11rem] truncate px-2.5 text-xs"
                 >
                   {f.name}
                 </AppButton>
@@ -566,7 +566,7 @@ function EditorAssist({
             onClick={() => setCompareOriginal((v) => !v)}
             leftIcon={<Eye className="h-3.5 w-3.5" />}
             data-testid="editor-compare-toggle"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {compareOriginal ? t("toolAssist.showingOriginal") : t("toolAssist.compareOriginal")}
           </AppButton>
@@ -578,7 +578,7 @@ function EditorAssist({
             onClick={resetEdits}
             leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
             data-testid="editor-reset-btn"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {t("toolUi.resetEdits")}
           </AppButton>

@@ -1176,7 +1176,7 @@
     "{\"metric\":\"hue\",\"results\":[{\"hex\":\"#ffffff\",\"hslHueDeg\":0,\"oklchHueDeg\":0},{\"hex\":\"#fff4e5\",\"hslHueDeg\":34.62,\"oklchHueDeg\":75.86},{\"hex\":\"#cce4ff\",\"hslHueDeg\":211.76,\"oklchHueDeg\":251.41}],\"swatches\":[{\"hex\":\"#ffffffff\"},{\"hex\":\"#fff4e5ff\"},{\"hex\":\"#cce4ffff\"}]}"
   ],
   "color-temperature-calculator": [
-    "{\"metric\":\"temperature\",\"results\":[{\"hex\":\"#1e90ff\",\"approximateCctKelvin\":-1662386,\"note\":\"McCamy approximation (best near Planckian locus, 2000-12500 K)\"},{\"hex\":\"#ff7f50\",\"approximateCctKelvin\":1860,\"note\":\"McCamy approximation (best near Planckian locus, 2000-12500 K)\"},{\"hex\":\"#111827\",\"approximateCctKelvin\":33728…",
+    "{\"metric\":\"temperature\",\"results\":[{\"hex\":\"#1e90ff\",\"approximateCctKelvin\":null,\"note\":\"Outside 1000-40000 K: this colour has no meaningful colour temperature\"},{\"hex\":\"#ff7f50\",\"approximateCctKelvin\":1860,\"note\":\"McCamy approximation (best near Planckian locus, 2000-12500 K)\"},{\"hex\":\"#111827\",\"approximateCctKelvin\":3…",
     "{\"metric\":\"temperature\",\"results\":[{\"hex\":\"#ffffff\",\"approximateCctKelvin\":6505,\"note\":\"McCamy approximation (best near Planckian locus, 2000-12500 K)\"},{\"hex\":\"#fff4e5\",\"approximateCctKelvin\":5645,\"note\":\"McCamy approximation (best near Planckian locus, 2000-12500 K)\"},{\"hex\":\"#cce4ff\",\"approximateCctKelvin\":9318,\"not…"
   ],
   "color-gamut-checker": [

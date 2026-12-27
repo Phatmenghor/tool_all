@@ -3,3 +3,18 @@ spring:
     import: classpath:api-rate-limits.yml
   profiles:
     active: "${SPRING_PROFILES_ACTIVE:local}"
+  mvc:
+    # The API uses JSON and multipart. Leave other request bodies to bounded readers.
+    formcontent:
+      filter:
+        enabled: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 0B
+      resolve-lazily: true
+
+server:
+  tomcat:
+    max-part-count: 8

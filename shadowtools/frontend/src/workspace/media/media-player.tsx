@@ -11,7 +11,9 @@ import { clamp, clockLabel } from "./media-utils";
 import { TimelineTrim, type TimelineFade } from "./timeline-trim";
 import { useFilmstrip } from "./timeline-filmstrip";
 import { useWaveform } from "./waveform-data";
-import { AppToggleButton, AppSlider, AppIconButton, AppImage } from "@/components/custom";
+import { AppToggleButton, AppSlider, AppIconButton, AppImage, AppInput } from "@/components/custom";
+import { useOptionalI18n } from "@/context/i18n-provider";
+import { playbackMessages } from "./playback-messages";
 import { useLatest } from "@/hooks/use-latest";
 
 export interface PreviewEffects {
@@ -155,6 +157,8 @@ function SoundMeter({ analyser, playing }: { analyser: AnalyserNode | null; play
 
 /** Player stage with the waveform or video frame. */
 export function MediaStage({ t, source, original, effects, trim, range, onRange, fade, disabled, onInfo, onDuration }: Props) {
+  const { locale } = useOptionalI18n();
+  const playback = playbackMessages[locale];
   const mediaRef = useRef<HTMLMediaElement | null>(null);
   const stageBox = useRef<HTMLDivElement>(null);
   const box = useBox(stageBox);
@@ -308,6 +312,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
       if (Number.isFinite(el.duration)) setMetaDur(el.duration);
       if (el instanceof HTMLVideoElement) setNatural({ w: el.videoWidth, h: el.videoHeight });
     },
+    onTimeUpdate: (e: React.SyntheticEvent<HTMLMediaElement>) => setNow(e.currentTarget.currentTime),
     onEnded: () => {
       setPlaying(false);
       stopLoop();
@@ -341,6 +346,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
     }
   }
   const shown = dur ? Math.min(now, dur) : now;
+  const seekEnd = Math.ceil(dur * 10) / 10;
   const mutedNow = userMuted || (original && effects.muted);
 
   return (
@@ -398,7 +404,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
       </div>
 
       {!isImage && (
-        <div className="flex items-center gap-2 rounded-xl bg-zinc-900 px-2.5 py-1.5" data-testid="transport">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-zinc-900 px-2.5 py-1.5" data-testid="transport">
           <AppIconButton
             bare
             label={playing ? t("pause") : activeRange ? t("playSelection") : t("play")}
@@ -409,7 +415,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
           >
             {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
           </AppIconButton>
-          <p className="min-w-0 text-xs tabular-nums text-zinc-300" data-testid="stage-time">
+          <p className="min-w-0 whitespace-nowrap text-xs tabular-nums text-zinc-300" data-testid="stage-time">
             {clockLabel(shown)} <span className="text-zinc-400">/ {dur ? clockLabel(dur) : "–"}</span>
           </p>
           {activeRange && (
@@ -459,6 +465,18 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               inputClassName="h-1 w-20 accent-violet-400"
             />
           </div>
+          <AppInput
+            type="range"
+            min={0}
+            max={seekEnd}
+            step={0.1}
+            value={shown === dur ? seekEnd : Math.floor(shown * 10) / 10}
+            onChange={(e) => seek(e.currentTarget.valueAsNumber)}
+            disabled={disabled || !dur || broken}
+            aria-label={playback.seek}
+            aria-valuetext={dur ? playback.position(clockLabel(shown), clockLabel(dur)) : undefined}
+            className="ui-hit-target h-5 w-full cursor-pointer border-0 bg-transparent p-0 accent-violet-400 disabled:cursor-not-allowed"
+          />
         </div>
       )}
 

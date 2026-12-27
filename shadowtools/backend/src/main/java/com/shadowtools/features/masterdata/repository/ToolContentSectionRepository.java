@@ -16,6 +16,8 @@ public interface ToolContentSectionRepository extends JpaRepository<ToolContentS
 
     Optional<ToolContentSection> findByIdAndToolIdAndIsDeletedFalse(UUID id, UUID toolId);
 
+    List<ToolContentSection> findByToolId(UUID toolId);
+
     Optional<ToolContentSection> findByToolIdAndSectionKeyAndIsDeletedFalse(
             UUID toolId, String sectionKey);
 

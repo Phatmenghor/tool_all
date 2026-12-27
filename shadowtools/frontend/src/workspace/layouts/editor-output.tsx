@@ -1,12 +1,10 @@
 "use client";
 
 /* Editor on the left, result on the right. For tools that read text and write text: the JSON, developer, text and CSV families. */
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { OptionsForm } from "@/components/tools/options-form";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { ROUTES } from "@/constants/app-routes/routes";
-import { toolBackPath } from "@/lib/category-path";
 import { outputLabelOf } from "../lib/labels";
 import type { LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
@@ -16,7 +14,6 @@ import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { MAX_TEXT } from "../hooks/use-tool-runner";
-import { useMediaQuery, MOBILE_QUERY } from "../hooks/use-media-query";
 
 /** Layout with a text editor on the left and the result on the right. */
 export function EditorOutputLayout(props: LayoutProps) {
@@ -27,20 +24,14 @@ export function EditorOutputLayout(props: LayoutProps) {
   const dbLabel = (kh && ws?.inputLabelKh?.trim() ? ws.inputLabelKh : ws?.inputLabelEn?.trim()) || null;
   const dbPlaceholder = (kh && ws?.inputPlaceholderKh?.trim() ? ws.inputPlaceholderKh : ws?.inputPlaceholderEn?.trim()) || null;
 
-  const mobile = useMediaQuery(MOBILE_QUERY);
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");
-  // On a phone, a finished manual run jumps to the result.
-  const wasRunning = useRef(false);
-  useEffect(() => {
-    if (mobile && wasRunning.current && !runner.running && runner.output && !shape.live) setMobilePane("output");
-    wasRunning.current = runner.running;
-  }, [mobile, runner.running, runner.output, shape.live]);
 
   const inputLabel = (i: number) => {
     const spec = shape.inputs[i];
     if (!spec) return t("studio.input");
     if (spec.kind === "field") return (kh && spec.field.labelKh?.trim() ? spec.field.labelKh : spec.field.label) || t("studio.input");
-    return dbLabel ?? engine.inputLabel ?? t("studio.input");
+    const label = dbLabel ?? engine.inputLabel;
+    return label && label.length <= 36 ? label : t("studio.input");
   };
 
   const CustomInput = screen?.panels?.input;
@@ -63,7 +54,7 @@ export function EditorOutputLayout(props: LayoutProps) {
       {screen?.panels?.inputNotice?.(props)}
       {assist}
       {shape.inlineFields.length > 0 && (
-        <div className="shrink-0 border-b border-border/60 p-3" data-testid="inline-fields">
+        <div className="shrink-0 border-b border-border/60 p-3 [container-type:inline-size]" data-testid="inline-fields">
           <OptionsForm
             fields={shape.inlineFields}
             values={session.values}
@@ -89,7 +80,10 @@ export function EditorOutputLayout(props: LayoutProps) {
                       ? kh && spec.field.placeholderKh?.trim()
                         ? spec.field.placeholderKh
                         : spec.field.placeholder
-                      : (dbPlaceholder ?? engine.inputPlaceholder ?? t("workspace.inputPlaceholder"))
+                      : dbPlaceholder ||
+                        (dbLabel && dbLabel.length > 36 ? dbLabel : undefined) ||
+                        engine.inputPlaceholder ||
+                        t("workspace.inputPlaceholder")
                   }
                   onSample={i === 0 ? (onSample ?? undefined) : undefined}
                   maxChars={MAX_TEXT}
@@ -106,13 +100,13 @@ export function EditorOutputLayout(props: LayoutProps) {
     <WorkspaceShell
       slug={detail.tool.slug}
       title={detail.tool.name}
-      backHref={ROUTES.PUBLIC.CATEGORY(toolBackPath(detail.tool))}
       toolbar={<ToolbarControls {...props} />}
       input={input}
       output={CustomOutput ? CustomOutput(props) : <ResultPane {...props} />}
       inputLabel={t("studio.input")}
       outputLabel={outputLabelOf(engine, locale, t)}
       status={<StatusContent {...props} />}
+      completedResult={!runner.running && !runner.stale && (!shape.live || shape.regenerate) ? runner.output : null}
       mobilePane={mobilePane}
       onMobilePane={setMobilePane}
       previewMode={props.previewMode}

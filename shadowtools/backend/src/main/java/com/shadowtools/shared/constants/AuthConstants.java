@@ -9,7 +9,6 @@ public final class AuthConstants {
     public static final int RESULT_TOKEN_BYTES = 32;
     public static final int OTP_CODE_DIGITS = 6;
     public static final int OTP_SALT_BYTES = 16;
-    public static final long MIN_BLACKLIST_TTL_MS = 1_000L;
 
     public static final String AUTHORIZATION_HEADER = "Authorization";
     public static final String TOKEN_TYPE_BEARER = "Bearer";

@@ -99,7 +99,7 @@ public class SecurityConfig {
                                     .permitAll()
                                     .requestMatchers("/actuator/health/**", "/actuator/info")
                                     .permitAll()
-                                    .requestMatchers("/actuator/prometheus")
+                                    .requestMatchers("/actuator/**")
                                     .hasAuthority(Access.ADMIN_AUTHORITY)
                                     .requestMatchers("/api/v1/admin/**")
                                     .hasAuthority(

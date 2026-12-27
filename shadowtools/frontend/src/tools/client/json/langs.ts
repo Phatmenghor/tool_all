@@ -168,7 +168,8 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
   c.m.classes.forEach((cl, idx) => {
     const fs = fields(cl, "camel", "java", true);
     const isRoot = idx === 0;
-    const visibility = isRoot || !o.bool("singleFile", false) ? "public " : "";
+    // The download is one .java file, so only the root class may be public.
+    const visibility = isRoot || !o.bool("singleFile", true) ? "public " : "";
     const ann = (f: Fld) => (jack ? `@JsonProperty(${q(f.key)}) ` : "");
     const name = nm(cl.name);
     if (mode === "entity") {
@@ -197,7 +198,7 @@ export function java(c: Ctx, mode: "class" | "record" | "lombok" | "dto" | "enti
       blocks.push(`${visibility}record ${name}(\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}${jt(f.type)} ${f.id}`).join(",\n")}\n) {}`);
     else if (lombok)
       blocks.push(
-        `@Data\n${o.bool("builder", false) ? "@Builder\n" : ""}@NoArgsConstructor\n@AllArgsConstructor\npublic class ${name} {\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}private ${jt(f.type)} ${f.id};`).join("\n")}\n}`,
+        `@Data\n${o.bool("builder", false) ? "@Builder\n" : ""}@NoArgsConstructor\n@AllArgsConstructor\n${visibility}class ${name} {\n${fs.map((f) => `${c.ind}${ann(f)}${v(f)}private ${jt(f.type)} ${f.id};`).join("\n")}\n}`,
       );
     else {
       const cap = (s: string) => s[0].toUpperCase() + s.slice(1);

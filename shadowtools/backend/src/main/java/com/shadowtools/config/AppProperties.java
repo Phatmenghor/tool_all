@@ -28,7 +28,7 @@ public class AppProperties {
     public static class Init {
         @NotNull private Boolean createAdmin;
         @NotBlank @Email private String adminEmail;
-        @NotBlank private String adminPassword;
+        private String adminPassword;
     }
 
     /**

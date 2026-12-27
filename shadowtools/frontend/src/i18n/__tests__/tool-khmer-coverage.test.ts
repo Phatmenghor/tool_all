@@ -137,6 +137,33 @@ describe("Khmer mode shows no English tool text", () => {
     );
   });
 
+  it("leaves commands inside code blocks as written", () => {
+    const pairs = new Map([["path", "ផ្លូវ"]]);
+    expect(localizeGuideHtml("<p>path <code>git path</code></p><pre><code>path</code></pre>", pairs)).toBe(
+      "<p>ផ្លូវ <code>git path</code></p><pre><code>path</code></pre>",
+    );
+  });
+
+  it("has Khmer for common option labels and choices, and keeps technical values", () => {
+    const options = [
+      { name: "a", label: "Input", type: "text" },
+      {
+        name: "b",
+        label: "Timezone",
+        type: "select",
+        options: [
+          { value: "all", label: "all" },
+          { value: "json", label: "json" },
+        ],
+      },
+    ];
+    const out = localizeToolDetail(kh, { definition: { files: null, options } } as unknown as ToolDetail, true).definition.options;
+    expect(out[0].labelKh).toMatch(KHMER);
+    expect(out[1].labelKh).toMatch(KHMER);
+    expect(out[1].options?.[0].labelKh).toMatch(KHMER);
+    expect(out[1].options?.[1].labelKh ?? "json").toBe("json");
+  });
+
   it("tells an upper-case entry from its lower-case twin", () => {
     expect(kh("categoryText.uppercase")).not.toBe(kh("categoryText.uppercase_caps"));
   });

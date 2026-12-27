@@ -16,6 +16,7 @@ export interface AppTabItem<T extends string = string> {
   /** Id of this tab and of the panel it controls (for aria-controls). */
   id?: string;
   controls?: string;
+  ref?: React.Ref<HTMLButtonElement>;
   "data-testid"?: string;
   className?: string;
 }
@@ -25,6 +26,8 @@ export interface AppTabsProps<T extends string = string> {
   value: T;
   onValueChange: (value: T) => void;
   look?: AppTabsLook;
+  /** Shared ID prefix for tabs and their AppTabPanels. */
+  panelIdPrefix?: string;
   "aria-label"?: string;
   /** Extra classes for the tablist. */
   className?: string;
@@ -37,40 +40,40 @@ export interface AppTabsProps<T extends string = string> {
 
 /* Per look: list classes, shared tab classes, active and inactive tab classes. */
 const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: string }> = {
-  pill: { list: "flex flex-wrap items-center gap-1.5", tab: "", on: "", off: "" },
+  pill: { list: "flex flex-wrap items-center gap-1.5", tab: "focus-visible:ring-2 focus-visible:ring-ring", on: "", off: "" },
   underline: {
     list: "flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2",
-    tab: "h-8 border-b-2 px-3 text-xs font-medium outline-none transition-colors focus-visible:bg-muted motion-reduce:transition-none",
+    tab: "border-b-2 px-3 text-xs font-medium transition-colors focus-visible:bg-muted motion-reduce:transition-none",
     on: "border-primary text-primary",
     off: "border-transparent text-muted-foreground hover:text-foreground",
   },
   bar: {
     list: "flex shrink-0 border-b border-border/70 bg-muted/20",
-    tab: "flex-1 border-b-2 px-3 py-2.5 text-sm font-medium outline-none transition-colors focus-visible:bg-muted motion-reduce:transition-none",
+    tab: "flex-1 border-b-2 px-3 text-sm font-medium transition-colors focus-visible:bg-muted motion-reduce:transition-none",
     on: "border-primary text-primary",
     off: "border-transparent text-muted-foreground",
   },
   tint: {
-    list: "flex min-h-9 shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1",
-    tab: "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-40 motion-reduce:transition-none",
+    list: "flex shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1",
+    tab: "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors disabled:opacity-40 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     on: "bg-primary/10 text-primary",
     off: "text-muted-foreground hover:text-foreground",
   },
   segmented: {
-    list: "inline-flex rounded-lg bg-zinc-900 p-0.5 text-xs",
-    tab: "rounded-md px-3 py-1.5 font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-300",
-    on: "bg-violet-500 text-white",
-    off: "text-zinc-400 hover:text-zinc-100",
+    list: "inline-flex rounded-lg bg-muted p-0.5 text-xs",
+    tab: "rounded-md px-3 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    on: "bg-card text-foreground shadow-sm",
+    off: "text-muted-foreground hover:text-foreground",
   },
   sheet: {
     list: "flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1",
-    tab: "shrink-0 rounded-t-md px-3 py-1 text-xs outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#107c41]",
+    tab: "shrink-0 rounded-t-md px-3 py-1 text-xs focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     on: "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm",
     off: "text-[#444] hover:bg-[#e6e6e6]",
   },
   plain: {
     list: "flex gap-1",
-    tab: "outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring/60",
+    tab: "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     on: "",
     off: "",
   },
@@ -82,6 +85,7 @@ export function AppTabs<T extends string = string>({
   value,
   onValueChange,
   look = "pill",
+  panelIdPrefix,
   className,
   tabClassName,
   activeClassName,
@@ -129,20 +133,21 @@ export function AppTabs<T extends string = string>({
         return (
           <AppToggleButton
             key={item.value}
+            ref={item.ref}
             type="button"
             role="tab"
             look={look === "pill" ? "pill" : "plain"}
             active={active}
             disabled={item.disabled}
-            id={item.id}
-            aria-controls={item.controls}
+            id={panelIdPrefix ? tabId(panelIdPrefix, item.value) : item.id}
+            aria-controls={panelIdPrefix ? panelId(panelIdPrefix, item.value) : item.controls}
             tabIndex={item.value === focusable ? 0 : -1}
             data-testid={item["data-testid"]}
             onClick={() => onValueChange(item.value)}
             className={cn(
+              "inline-flex h-[var(--control-md)] items-center gap-1.5 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
               style.tab,
               active ? style.on : style.off,
-              look !== "pill" && "inline-flex items-center gap-1.5",
               tabClassName,
               active ? activeClassName : inactiveClassName,
               item.className,
@@ -156,4 +161,35 @@ export function AppTabs<T extends string = string>({
       })}
     </div>
   );
+}
+
+const tabId = (prefix: string, value: string) => `${prefix}-tab-${value}`;
+const panelId = (prefix: string, value: string) => `${prefix}-panel-${value}`;
+
+interface AppTabPanelsProps {
+  idPrefix: string;
+  values: readonly string[];
+  activeValue: string;
+  className?: string;
+  children: React.ReactNode;
+}
+
+/** Links each tab to a panel and mounts content only for the active view. */
+export function AppTabPanels({ idPrefix, values, activeValue, className, children }: AppTabPanelsProps) {
+  return values.map((value) => {
+    const active = value === activeValue;
+    return (
+      <div
+        key={value}
+        role="tabpanel"
+        id={panelId(idPrefix, value)}
+        aria-labelledby={tabId(idPrefix, value)}
+        hidden={!active}
+        tabIndex={active ? 0 : undefined}
+        className={active ? className : undefined}
+      >
+        {active ? children : null}
+      </div>
+    );
+  });
 }

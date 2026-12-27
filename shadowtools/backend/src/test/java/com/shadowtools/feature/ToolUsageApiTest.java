@@ -370,6 +370,40 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(adminRaw("export", filter("maxRows", 0)).getResponse().getStatus()).isEqualTo(400);
     }
 
+    @Test
+    void exportContinuesThroughRowsWithTheSameTimestamp() throws Exception {
+        String slug = slugs.get(19);
+        var toolId = jdbc.queryForObject("select id from tool_definitions where slug = ?", java.util.UUID.class, slug);
+        var stamp = java.time.LocalDateTime.of(2025, 2, 3, 4, 5);
+        String marker = "export-" + uid();
+        var ids = java.util.stream.IntStream.range(0, 1002)
+                .mapToObj(i -> java.util.UUID.randomUUID()).toList();
+        jdbc.batchUpdate("""
+                insert into tool_usage_logs (id, created_at, tool_id, tool_slug, open_id, source, occurred_at, guest_key)
+                values (?, current_timestamp, ?, ?, ?, 'MANUAL', ?, ?)
+                """, ids, 1002, (statement, id) -> {
+            statement.setObject(1, id);
+            statement.setObject(2, toolId);
+            statement.setString(3, slug);
+            statement.setString(4, id.toString());
+            statement.setObject(5, stamp);
+            statement.setString(6, marker);
+        });
+        try {
+            var expected = jdbc.queryForList("select id from tool_usage_logs where guest_key = ? order by id desc",
+                    java.util.UUID.class, marker);
+            var result = mvc.perform(admin(post(ADMIN + "export")).contentType(MediaType.APPLICATION_JSON)
+                            .content(json.writeValueAsString(filter("toolSlugs", List.of(slug),
+                                    "from", stamp, "to", stamp, "maxRows", 1001))))
+                    .andExpect(status().isOk()).andReturn();
+            var exported = result.getResponse().getContentAsString().lines().skip(1)
+                    .map(line -> java.util.UUID.fromString(line.substring(1, 37))).toList();
+            assertThat(exported).containsExactlyElementsOf(expected.subList(0, 1001));
+        } finally {
+            jdbc.update("delete from tool_usage_logs where guest_key = ?", marker);
+        }
+    }
+
     // ---------------------------------------------------------------- statistics
 
     @Test

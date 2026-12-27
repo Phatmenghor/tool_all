@@ -236,7 +236,9 @@ const keyToPkcs8Der = async (key: import("node-forge").pki.rsa.PrivateKey): Prom
 
 /** SSH public key blob parser (RFC 4253 section 6.6). */
 function parseSshPublic(line: string) {
-  const m = /^\s*(ssh-rsa|ssh-ed25519|ecdsa-sha2-nistp(?:256|384|521)|sk-[a-z0-9@.-]+|ssh-dss)\s+([A-Za-z0-9+/=]+)\s*(.*)$/.exec(line);
+  const m = /^\s*(ssh-rsa|ssh-ed25519|ecdsa-sha2-nistp(?:256|384|521)|sk-[a-z0-9@.-]+|ssh-dss)\s+([A-Za-z0-9+/=]+)\s*(.*)$/.exec(
+    line.trim(),
+  );
   if (!m) return fail("badFormat", { what: "SSH public key", reason: "expected '<type> <base64> [comment]'" });
   const blob = fromBase64(m[2], "ssh key");
   const dv = new DataView(blob.buffer, blob.byteOffset, blob.byteLength);

@@ -212,7 +212,7 @@ export function ProfileForms() {
               <AppLabel>{t("profile.form.email")}</AppLabel>
               <p className="rounded-xl bg-muted/60 px-3 py-2.5 text-sm">{currentUser.email}</p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <TextField
                 control={profileForm.control}
                 name="jobTitle"

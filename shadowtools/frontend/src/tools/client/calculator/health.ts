@@ -41,7 +41,7 @@ export const bmiCalculator: ReportEngine = ({ options: o, files }) => {
   const hi = cuts[1].mul(m).mul(m).sub("0.05");
   const out: ReportData = {
     bmi: num(bmi, 1),
-    catalog: cat,
+    category: cat,
     standard: std === "who" ? "WHO" : "Asian-Pacific",
     healthyWeightRange: `${kgText(lo, units)} to ${kgText(hi, units)}`,
     healthyBmiRange: `${cuts[0].toString()} to ${cuts[1].sub("0.1").toString()}`,
@@ -50,7 +50,7 @@ export const bmiCalculator: ReportEngine = ({ options: o, files }) => {
   else if (bmi.gte(cuts[1])) out.toReachHealthy = `lose about ${kgText(w.sub(hi), units)}`;
   else out.toReachHealthy = "you are already in the healthy range";
   out.ranges = names.map((n, i) => ({
-    catalog: n,
+    category: n,
     bmiFrom: i === 0 ? "0" : cuts[i - 1].toString(),
     bmiTo: i < cuts.length ? cuts[i].toString() : "above",
   }));

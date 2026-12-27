@@ -634,7 +634,9 @@ const svgGen = makeTool(
   ],
 );
 
-const COLOR_RE = /#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\([^)]+\)/gi;
+// The last branch takes named colours, only where a colour is expected (attribute or style property).
+const COLOR_RE =
+  /#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch|oklab|lab|lch|hwb)\([^)]+\)|(?<=(?:fill|stroke|color)\s*(?:=\s*["']|:\s*))(?!(?:none|transparent|inherit|currentcolor)\b)[a-z]+(?![\w(-])/gi;
 
 const svgReplacer = makeTool(
   [{ name: "svg", type: "textarea", required: true, rows: 6 }, colorOpt("fromColor", "#2563eb"), colorOpt("toColor", "#10b981")],

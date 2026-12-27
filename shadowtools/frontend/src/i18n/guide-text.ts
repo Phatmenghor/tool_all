@@ -40,8 +40,17 @@ export function localizeGuideHtml(html: string, pairs: Map<string, string>): str
     "g",
   );
   const byEscaped = new Map(sorted.map((en) => [escapeHtml(en), pairs.get(en) as string]));
+  let inCode = 0;
   return html
     .split(/(<[^>]*>)/)
-    .map((part) => (part.startsWith("<") ? part : part.replace(pattern, (m) => escapeHtml(byEscaped.get(m) ?? m))))
+    .map((part) => {
+      if (part.startsWith("<")) {
+        // Commands and samples inside <code> or <pre> are copied by the user, so they keep their words.
+        if (/^<(code|pre)[\s>]/i.test(part)) inCode += 1;
+        else if (/^<\/(code|pre)\s*>/i.test(part)) inCode -= 1;
+        return part;
+      }
+      return inCode > 0 ? part : part.replace(pattern, (m) => escapeHtml(byEscaped.get(m) ?? m));
+    })
     .join("");
 }

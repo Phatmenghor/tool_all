@@ -8,8 +8,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.support.AbstractApiTest;
+import jakarta.servlet.MultipartConfigElement;
+import java.util.Base64;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.autoconfigure.web.ServerProperties;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 
@@ -17,10 +21,24 @@ import org.springframework.mock.web.MockMultipartFile;
 class MediaApiTest extends AbstractApiTest {
     private static final String PATH =
             "/media/shadowtools/2026-12/0b0e5f0e-7d3f-4c61-9b52-5f1d4f0a9c11";
+    private static final byte[] PNG =
+            Base64.getDecoder()
+                    .decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jPioAAAAASUVORK5CYII=");
+
+    @Autowired private MultipartConfigElement multipartConfig;
+    @Autowired private ServerProperties serverProperties;
+
+    @Test
+    void servletMultipartLimitsMatchTheImageBudget() {
+        assertThat(multipartConfig.getMaxFileSize()).isEqualTo(5L * 1024 * 1024);
+        assertThat(multipartConfig.getMaxRequestSize()).isEqualTo(6L * 1024 * 1024);
+        assertThat(serverProperties.getTomcat().getMaxPartCount()).isEqualTo(8);
+    }
 
     @Test
     void profileStoresRelativeAvatarAndReturnsPublicUrl() throws Exception {
         Map<String, String> u = newUser();
+        own(u);
         JsonNode data =
                 body(mvc.perform(
                                         bearer(put("/api/v1/users/profile"), u.get("token"))
@@ -67,7 +85,7 @@ class MediaApiTest extends AbstractApiTest {
 
     @Test
     void uploadMultiNeedsLoginAndReportsStorageOutageAs503() throws Exception {
-        MockMultipartFile png = new MockMultipartFile("file", "a.png", "image/png", new byte[] {1});
+        MockMultipartFile png = new MockMultipartFile("file", "a.png", "image/png", PNG);
         mvc.perform(multipart("/api/v1/files/upload/multi").file(png))
                 .andExpect(status().isUnauthorized());
         Map<String, String> u = newUser();
@@ -83,6 +101,7 @@ class MediaApiTest extends AbstractApiTest {
         String id = PATH.substring(PATH.lastIndexOf('/') + 1);
         mvc.perform(delete("/api/v1/files/" + id)).andExpect(status().isUnauthorized());
         Map<String, String> u = newUser();
+        own(u);
         mvc.perform(
                         bearer(put("/api/v1/users/profile"), u.get("token"))
                                 .contentType(MediaType.APPLICATION_JSON)
@@ -90,5 +109,15 @@ class MediaApiTest extends AbstractApiTest {
                 .andExpect(status().isOk());
         mvc.perform(bearer(delete("/api/v1/files/" + id), u.get("token")))
                 .andExpect(status().isConflict());
+    }
+
+    /** Records the user as the uploader of the test image, as a real upload would. */
+    private void own(Map<String, String> user) {
+        String id = PATH.substring(PATH.lastIndexOf('/') + 1);
+        jdbc.update("DELETE FROM media_ownership WHERE image_id = ?", java.util.UUID.fromString(id));
+        jdbc.update(
+                "INSERT INTO media_ownership (image_id, user_id) SELECT ?, id FROM users WHERE email = ?",
+                java.util.UUID.fromString(id),
+                user.get("email"));
     }
 }

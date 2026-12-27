@@ -346,7 +346,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
           onClick={toggle}
           disabled={disabled || !dur}
           label={playing ? t("toolAssist.pause") : sel ? t("toolAssist.playPart") : t("toolAssist.play")}
-          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm transition hover:opacity-90 disabled:opacity-50"
+          className="grid h-[var(--control-md)] w-[var(--control-md)] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-sm transition hover:opacity-90 disabled:opacity-50"
           data-testid="wave-play"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-px" />}

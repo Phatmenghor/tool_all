@@ -26,6 +26,10 @@ public class FreeApiProxy {
                     "/api/v1/api-keys(?:/all|/[0-9]+(?:/(?:regenerate|extend|enable|disable|revoke|reset|usage|statistics))?)?");
     private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(2);
     private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(8);
+    private static final int MAX_RESPONSE_BYTES = 2 * 1024 * 1024;
+    static final HttpResponse.BodyHandler<byte[]> RESPONSE_BODY_HANDLER =
+            HttpResponse.BodyHandlers.limiting(
+                    HttpResponse.BodyHandlers.ofByteArray(), MAX_RESPONSE_BYTES);
 
     private final HttpClient client =
             HttpClient.newBuilder().connectTimeout(CONNECT_TIMEOUT).build();
@@ -52,7 +56,7 @@ public class FreeApiProxy {
             HttpResponse<byte[]> response =
                     client.send(
                             buildRequest(method, path, actor, body),
-                            HttpResponse.BodyHandlers.ofByteArray());
+                            RESPONSE_BODY_HANDLER);
             return ResponseEntity.status(response.statusCode())
                     .cacheControl(CacheControl.noStore())
                     .contentType(MediaType.APPLICATION_JSON)
@@ -61,7 +65,7 @@ public class FreeApiProxy {
             Thread.currentThread().interrupt();
             throw unavailable();
         } catch (IOException e) {
-            log.warn("free-api unreachable: {}", e.getClass().getSimpleName());
+            log.warn("free-api request failed: {}", e.getClass().getSimpleName());
             throw unavailable();
         }
     }

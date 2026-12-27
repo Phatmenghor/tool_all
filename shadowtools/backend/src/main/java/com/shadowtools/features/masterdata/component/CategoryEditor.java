@@ -315,9 +315,14 @@ public class CategoryEditor {
                 || (t.getGroup() != null && n.equals(t.getGroup().getId())))
             throw BusinessException.conflict(
                     "The tool already belongs to this node", "ALREADY_PLACED");
-        if (linkRepository.findByToolIdAndCategoryIdAndIsDeletedFalse(t.getId(), n).isPresent())
-            throw BusinessException.conflict("The tool is already linked here", "ALREADY_LINKED");
-        ToolCategoryLink l = new ToolCategoryLink();
+        ToolCategoryLink l = linkRepository.findByToolIdAndCategoryId(t.getId(), n)
+                .map(existing -> {
+                    if (!Boolean.TRUE.equals(existing.getIsDeleted()))
+                        throw BusinessException.conflict("The tool is already linked here", "ALREADY_LINKED");
+                    existing.restore();
+                    return existing;
+                })
+                .orElseGet(ToolCategoryLink::new);
         l.setTool(t);
         l.setCategory(node);
         linkRepository.save(l);

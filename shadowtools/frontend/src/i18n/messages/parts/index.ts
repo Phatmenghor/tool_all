@@ -59,6 +59,8 @@ import gitToolsDEn from "./git-tools-d.en.json";
 import gitToolsDKh from "./git-tools-d.kh.json";
 import docsEn from "./docs.en.json";
 import docsKh from "./docs.kh.json";
+import optionTermsEn from "./option-terms.en.json";
+import optionTermsKh from "./option-terms.kh.json";
 
 export const partsEn: Record<string, unknown>[] = [
   categoriesEn,
@@ -91,6 +93,7 @@ export const partsEn: Record<string, unknown>[] = [
   gitToolsBEn,
   gitToolsCEn,
   gitToolsDEn,
+  optionTermsEn,
 ];
 export const partsKh: Record<string, unknown>[] = [
   categoriesKh,
@@ -123,4 +126,5 @@ export const partsKh: Record<string, unknown>[] = [
   gitToolsBKh,
   gitToolsCKh,
   gitToolsDKh,
+  optionTermsKh,
 ];

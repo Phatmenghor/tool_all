@@ -79,7 +79,11 @@ export function PopularTools({
           .then((r) => r?.content.find((x) => x.slug === p.slug))
           .catch(() => undefined),
       ),
-    ).then((rs) => live && setFound((f) => ({ ...f, ...Object.fromEntries(rs.filter(Boolean).map((x) => [x!.slug, x!])) })));
+    ).then((rs) => {
+      // Only update when something was found: a new, unchanged object would re-run this effect and repeat the lookup for ever.
+      const hits = rs.filter(Boolean).map((x) => [x!.slug, x!]);
+      if (live && hits.length) setFound((f) => ({ ...f, ...Object.fromEntries(hits) }));
+    });
     return () => {
       live = false;
     };

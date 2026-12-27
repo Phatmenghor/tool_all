@@ -11,6 +11,7 @@ import com.shadowtools.features.auth.dto.request.RegisterRequest;
 import com.shadowtools.features.auth.dto.response.UserResponse;
 import com.shadowtools.features.auth.mapper.UserMapper;
 import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.auth.repository.AuthSessionRepository;
 import com.shadowtools.features.auth.repository.UserRepository;
 import com.shadowtools.features.auth.service.AuthService;
 import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier;
@@ -18,7 +19,7 @@ import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier.Go
 import com.shadowtools.features.auth.component.RoleRegistry;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.security.jwt.JWTGenerator;
-import com.shadowtools.security.jwt.TokenBlacklistService;
+import com.shadowtools.security.jwt.JWTGenerator.TokenPair;
 import com.shadowtools.shared.component.SecretGenerator;
 import com.shadowtools.shared.constants.AuthConstants;
 import io.jsonwebtoken.Claims;
@@ -29,6 +30,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.Locale;
 import java.util.UUID;
 
 /** Handles sign-in, registration and token lifecycle operations. */
@@ -42,7 +44,7 @@ public class AuthServiceImpl implements AuthService {
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
     private final JWTGenerator jwtGenerator;
-    private final TokenBlacklistService tokenBlacklistService;
+    private final AuthSessionRepository sessions;
     private final RoleRegistry roleRegistry;
     private final GoogleTokenVerifier googleTokenVerifier;
     private final SecretGenerator secretGenerator;
@@ -52,30 +54,19 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse login(LoginRequest request) {
         loginLockout.assertOpen(request.getEmail());
-        userRepository
-                .findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
-                .filter(u -> !u.isHasPassword())
-                .ifPresent(
-                        u -> {
-                            throw BusinessException.unauthorized(
-                                    "This account uses Google sign-in. Sign in with Google or set a"
-                                            + " password in Account Settings.",
-                                    "GOOGLE_ONLY_ACCOUNT");
-                        });
-        User user =
-                userRepository
-                        .findByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
-                        .filter(
-                                u ->
-                                        passwordEncoder.matches(
-                                                request.getPassword(), u.getPassword()))
-                        .orElseThrow(
-                                () -> {
-                                    loginLockout.recordFailure(request.getEmail());
-                                    return BusinessException.unauthorized(
-                                            "The email or password is incorrect.",
-                                            "INVALID_CREDENTIALS");
-                                });
+        User user = userRepository.findLockedByEmailIgnoreCaseAndIsDeletedFalse(request.getEmail())
+                .orElse(null);
+        if (user != null && !user.isHasPassword()) {
+            throw BusinessException.unauthorized(
+                    "This account uses Google sign-in. Sign in with Google or set a"
+                            + " password in Account Settings.",
+                    "GOOGLE_ONLY_ACCOUNT");
+        }
+        if (user == null || !passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+            loginLockout.recordFailure(request.getEmail());
+            throw BusinessException.unauthorized(
+                    "The email or password is incorrect.", "INVALID_CREDENTIALS");
+        }
         loginLockout.clear(request.getEmail());
         return completeLogin(user);
     }
@@ -83,11 +74,11 @@ public class AuthServiceImpl implements AuthService {
     @Override
     public LoginResponse googleLogin(GoogleLoginRequest request) {
         GoogleIdentity g = googleTokenVerifier.verify(request.getIdToken());
-        String email = g.getEmail().toLowerCase();
+        String email = g.getEmail().toLowerCase(Locale.ROOT);
 
-        User user = userRepository.findByGoogleSubAndIsDeletedFalse(g.getSub()).orElse(null);
+        User user = userRepository.findLockedByGoogleSubAndIsDeletedFalse(g.getSub()).orElse(null);
         if (user == null) {
-            user = userRepository.findByEmailIgnoreCaseAndIsDeletedFalse(email).orElse(null);
+            user = userRepository.findLockedByEmailIgnoreCaseAndIsDeletedFalse(email).orElse(null);
             if (user != null) {
                 // Case A: an existing account (email + password) signs in with Google -> link it
                 if (user.getGoogleSub() != null && !user.getGoogleSub().equals(g.getSub())) {
@@ -96,6 +87,10 @@ public class AuthServiceImpl implements AuthService {
                             "GOOGLE_ACCOUNT_MISMATCH");
                 }
                 requireActive(user);
+                if (!user.isEmailVerified()) {
+                    disablePassword(user);
+                    sessions.revokeAll(user.getId());
+                }
                 user.setGoogleSub(g.getSub());
             } else if (userRepository.existsByEmailIgnoreCase(email)) {
                 throw BusinessException.conflict(
@@ -106,11 +101,7 @@ public class AuthServiceImpl implements AuthService {
                 user = new User();
                 user.setEmail(email);
                 user.setFullName(googleFullName(g, email));
-                user.setPassword(
-                        passwordEncoder.encode(
-                                secretGenerator.randomUrlSafeSecret(
-                                        AuthConstants.PLACEHOLDER_PASSWORD_BYTES))); // keeps NOT NULL; nobody knows it
-                user.setHasPassword(false);
+                disablePassword(user);
                 user.setRole(roleRegistry.defaultRoleCode());
                 user.setStatus(Status.ACTIVE);
                 user.setGoogleSub(g.getSub());
@@ -129,6 +120,12 @@ public class AuthServiceImpl implements AuthService {
                             : g.getPicture());
         }
         return completeLogin(user);
+    }
+
+    private void disablePassword(User user) {
+        user.setPassword(passwordEncoder.encode(
+                secretGenerator.randomUrlSafeSecret(AuthConstants.PLACEHOLDER_PASSWORD_BYTES)));
+        user.setHasPassword(false);
     }
 
     private static void requireActive(User user) {
@@ -152,9 +149,13 @@ public class AuthServiceImpl implements AuthService {
     private LoginResponse completeLogin(User user) {
         requireActive(user);
         user.setLastLoginAt(LocalDateTime.now());
-        user = userRepository.save(user);
+        user = userRepository.saveAndFlush(user);
         log.info("User logged in: id={}", user.getId());
-        return buildTokens(user);
+        UUID sessionId = UUID.randomUUID();
+        UUID refreshId = UUID.randomUUID();
+        TokenPair tokens = generatePair(user, sessionId, refreshId);
+        sessions.create(user.getId(), sessionId, refreshId, tokens.expiresAt());
+        return response(user, tokens);
     }
 
     @Override
@@ -181,58 +182,47 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public LoginResponse refresh(RefreshTokenRequest request) {
-        Claims claims =
-                jwtGenerator
-                        .parseClaimsQuietly(request.getRefreshToken())
-                        .filter(
-                                c ->
-                                        JWTGenerator.TYPE_REFRESH.equals(
-                                                c.get(AuthConstants.CLAIM_TYPE, String.class)))
-                        .orElseThrow(
-                                () ->
-                                        BusinessException.unauthorized(
-                                                "Invalid refresh token", "INVALID_REFRESH_TOKEN"));
-        if (tokenBlacklistService.isBlacklisted(request.getRefreshToken())) {
-            throw BusinessException.unauthorized("Refresh token has been revoked", "TOKEN_REVOKED");
+        Claims claims = jwtGenerator.parseClaimsQuietly(request.getRefreshToken())
+                .filter(c -> JWTGenerator.TYPE_REFRESH.equals(c.get(AuthConstants.CLAIM_TYPE, String.class)))
+                .filter(c -> c.get(JWTGenerator.CLAIM_SESSION_ID, String.class) != null && c.getId() != null)
+                .orElseThrow(this::invalidRefreshToken);
+        UUID userId = UUID.fromString(claims.get(AuthConstants.CLAIM_USER_ID, String.class));
+        UUID sessionId = UUID.fromString(claims.get(JWTGenerator.CLAIM_SESSION_ID, String.class));
+        UUID presented = UUID.fromString(claims.getId());
+        User user = userRepository.findForUpdate(userId)
+                .filter(u -> u.getStatus() == Status.ACTIVE)
+                .orElseThrow(this::invalidRefreshToken);
+        if (claims.getExpiration().getTime() <= System.currentTimeMillis()) {
+            throw invalidRefreshToken();
         }
-        User user =
-                userRepository
-                        .findByIdAndIsDeletedFalse(
-                                UUID.fromString(claims.get(AuthConstants.CLAIM_USER_ID, String.class)))
-                        .filter(u -> u.getStatus() == Status.ACTIVE)
-                        .orElseThrow(
-                                () ->
-                                        BusinessException.unauthorized(
-                                                "Invalid refresh token", "INVALID_REFRESH_TOKEN"));
-        return buildTokens(user);
+
+        UUID replacement = UUID.randomUUID();
+        TokenPair tokens = generatePair(user, sessionId, replacement);
+        if (!sessions.rotate(userId, sessionId, presented, replacement, tokens.expiresAt())) {
+            throw invalidRefreshToken();
+        }
+        return response(user, tokens);
+    }
+
+    private BusinessException invalidRefreshToken() {
+        return BusinessException.unauthorized("Invalid refresh token", "INVALID_REFRESH_TOKEN");
     }
 
     @Override
-    public void logout(String accessToken) {
-        String token =
-                accessToken != null && accessToken.startsWith(AuthConstants.BEARER_PREFIX)
-                        ? securityUtils.extractBearerToken(accessToken)
-                        : accessToken;
-        if (token == null || token.isBlank()) return;
-        jwtGenerator
-                .parseClaimsQuietly(token)
-                .ifPresent(
-                        c -> {
-                            long ttl =
-                                    Math.max(
-                                            AuthConstants.MIN_BLACKLIST_TTL_MS,
-                                            c.getExpiration().getTime()
-                                                    - System.currentTimeMillis());
-                            tokenBlacklistService.blacklist(token, ttl);
-                        });
+    public void logout() {
+        // The security filter already validated the bearer and bound it to an active session.
+        sessions.revoke(securityUtils.currentUserId(), securityUtils.currentSessionId());
     }
 
-    private LoginResponse buildTokens(User user) {
-        String id = user.getId().toString();
+    private TokenPair generatePair(User user, UUID sessionId, UUID refreshId) {
+        return jwtGenerator.generatePair(
+                user.getId().toString(), user.getEmail(), user.getRole(), sessionId, refreshId);
+    }
+
+    private LoginResponse response(User user, TokenPair tokens) {
         return LoginResponse.builder()
-                .accessToken(jwtGenerator.generateAccessToken(id, user.getEmail(), user.getRole()))
-                .refreshToken(
-                        jwtGenerator.generateRefreshToken(id, user.getEmail(), user.getRole()))
+                .accessToken(tokens.access())
+                .refreshToken(tokens.refresh())
                 .tokenType(AuthConstants.TOKEN_TYPE_BEARER)
                 .expiresIn(jwtGenerator.getAccessTokenTtlSeconds())
                 .user(userMapper.toResponse(user))

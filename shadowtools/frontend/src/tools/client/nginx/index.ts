@@ -8,10 +8,19 @@ import "./tools/performance";
 import "./tools/deployment";
 import "./tools/testers";
 import "./tools/logging";
-import { SCAN_ENGINES } from "./scan-tools";
+import { SCAN_ENGINES, SCAN_TOOLS } from "./scan-tools";
+import { CHOICE_KH, HELP_KH, LABEL_KH } from "./tools/fields-kh";
 
 export { TOOLS } from "./tools/common";
 export type { ToolDef } from "./tools/common";
+
+// Attach the Khmer field text; a missing entry falls back to English in the form.
+for (const option of [...TOOLS, ...SCAN_TOOLS].flatMap((def) => def.options)) {
+  if (LABEL_KH[option.label]) option.labelKh = LABEL_KH[option.label];
+  if (option.help && HELP_KH[option.help]) option.helpKh = HELP_KH[option.help];
+  // New objects: choice lists are shared between tools.
+  if (option.options) option.options = option.options.map((c) => (CHOICE_KH[c.label] ? { ...c, labelKh: CHOICE_KH[c.label] } : c));
+}
 
 export const NGINX_ENGINES: Record<string, ReportEngine> = {
   ...Object.fromEntries(

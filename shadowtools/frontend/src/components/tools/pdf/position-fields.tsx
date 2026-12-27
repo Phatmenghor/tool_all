@@ -45,7 +45,7 @@ function OffsetBox({
       aria-label={label}
       placeholder={placeholder}
       disabled={disabled}
-      className="h-10"
+      className="h-[var(--control-md)]"
       value={text}
       onChange={(e) => {
         setDraft(e.target.value);
@@ -85,7 +85,7 @@ export function PositionFields({ x, y, disabled, onChange }: Props) {
           aria-label={tr("Reset position")}
           title={tr("Reset position")}
           disabled={disabled || (x === 0 && y === 0)}
-          className="size-10 shrink-0"
+          className="size-[var(--control-md)] shrink-0"
           onClick={() => onChange({ x: 0, y: 0 })}
         >
           <RotateCcw className="size-4" aria-hidden />

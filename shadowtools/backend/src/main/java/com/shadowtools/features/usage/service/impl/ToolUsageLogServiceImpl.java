@@ -22,6 +22,9 @@ import com.shadowtools.features.usage.specification.ToolUsageSpecification;
 import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.criteria.JoinType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -58,6 +61,9 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
     private static final int EXPORT_CHUNK = 1000;
     private static final int DELETE_CHUNK = 500;
     private static final char BOM = '\uFEFF';
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     private final ToolUsageLogRepository repository;
     private final UsageToolResolver resolver;
@@ -170,6 +176,7 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
                 tools.add(row.getTool().getId());
             }
             repository.saveAllAndFlush(batch.getContent());
+            entityManager.clear();
             deleted += batch.getNumberOfElements();
         }
 
@@ -191,13 +198,18 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
                         + "source,test,openId\r\n");
 
         // Chunk by chunk, so a large export never sits in memory.
+        Specification<ToolUsageLog> exportSpec = spec.and((root, query, cb) -> {
+            root.fetch("tool", JoinType.INNER).fetch("category", JoinType.INNER);
+            root.fetch("user", JoinType.LEFT);
+            return cb.conjunction();
+        });
         int written = 0;
-        for (int pageNo = 0; written < max; pageNo++) {
+        Specification<ToolUsageLog> cursor = (root, query, cb) -> cb.conjunction();
+        while (written < max) {
             int size = Math.min(EXPORT_CHUNK, max - written);
-            Page<ToolUsageLog> chunk =
-                    repository.findAll(spec, PageRequest.of(pageNo, EXPORT_CHUNK, sort));
+            var chunk = repository.findBy(exportSpec.and(cursor), q -> q.sortBy(sort).limit(size).all());
             if (chunk.isEmpty()) break;
-            for (ToolUsageLog row : chunk.getContent().subList(0, Math.min(size, chunk.getNumberOfElements()))) {
+            for (ToolUsageLog row : chunk) {
                 ToolUsageLogResponse r = mapper.toResponse(row);
                 out.write(
                         String.join(
@@ -217,8 +229,15 @@ public class ToolUsageLogServiceImpl implements ToolUsageLogService {
                 out.write("\r\n");
                 written++;
             }
+            ToolUsageLog last = chunk.getLast();
+            LocalDateTime time = last.getOccurredAt();
+            UUID id = last.getId();
+            cursor = (root, query, cb) -> cb.or(
+                    cb.lessThan(root.get("occurredAt"), time),
+                    cb.and(cb.equal(root.get("occurredAt"), time), cb.lessThan(root.get("id"), id)));
+            entityManager.clear();
             out.flush();
-            if (!chunk.hasNext()) break;
+            if (chunk.size() < size) break;
         }
     }
 

@@ -1,6 +1,7 @@
 package com.shadowtools.feature;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -406,12 +407,18 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         assertThat(inA.path("content")).hasSize(1);
         assertThat(inA.path("content").get(0).path("linked").asBoolean()).isTrue();
         assertThat(find(admOk("categories/tree", "{}"), subASlug(subA)).path("plannedTools").asInt()).isEqualTo(1);
+        JsonNode groups = body(mvc.perform(get("/api/v1/public/categories/" + subASlug(top) + "/groups"))
+                .andExpect(status().isOk()).andReturn()).path("data");
+        assertThat(find(groups, subASlug(subA)).path("plannedTools").asInt()).isEqualTo(1);
         // nodes that still have linked tools cannot be deleted
         assertThat(admStatus("categories/delete", "{\"id\":\"" + subA + "\"}")).isEqualTo(409);
         JsonNode after = admOk("categories/tools/unlink", "{\"toolId\":\"" + toolId + "\",\"nodeId\":\"" + subA + "\"}");
         assertThat(after.path("links")).hasSize(2);
         assertThat(admStatus("categories/tools/unlink", "{\"toolId\":\"" + toolId + "\",\"nodeId\":\"" + subA + "\"}"))
                 .isEqualTo(404);
+        assertThat(admOk("categories/tools/link", "{\"toolId\":\"" + toolId + "\",\"nodeId\":\"" + subA + "\"}")
+                .path("links")).hasSize(3);
+        admOk("categories/tools/unlink", "{\"toolId\":\"" + toolId + "\",\"nodeId\":\"" + subA + "\"}");
         // move the primary placement and move it back
         String original = idOf("security-tools");
         JsonNode moved = admOk("categories/tools/move", "{\"toolId\":\"" + toolId + "\",\"subcategoryId\":\"" + subB + "\"}");

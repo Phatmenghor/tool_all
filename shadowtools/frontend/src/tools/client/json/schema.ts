@@ -109,9 +109,25 @@ export function sampleFromJsonSchema(schema: J, root: J, depth = 0): J {
       return Array.from({ length: Math.min(n, 3) }, () => sampleFromJsonSchema(schema.items ?? {}, root, depth + 1));
     }
     case "integer":
-      return typeof schema.minimum === "number" ? Math.ceil(schema.minimum) : 1;
-    case "number":
-      return typeof schema.minimum === "number" ? schema.minimum : 1.5;
+    case "number": {
+      const int = type === "integer";
+      const step = int ? 1 : 0.5;
+      const lo =
+        typeof schema.exclusiveMinimum === "number"
+          ? schema.exclusiveMinimum + step
+          : typeof schema.minimum === "number"
+            ? schema.minimum
+            : null;
+      const hi =
+        typeof schema.exclusiveMaximum === "number"
+          ? schema.exclusiveMaximum - step
+          : typeof schema.maximum === "number"
+            ? schema.maximum
+            : null;
+      let n = lo ?? (int ? 1 : 1.5);
+      if (hi !== null && n > hi) n = hi;
+      return int ? (lo !== null ? Math.ceil(n) : Math.floor(n)) : n;
+    }
     case "boolean":
       return true;
     case "null":
@@ -124,7 +140,8 @@ export function sampleFromJsonSchema(schema: J, root: J, depth = 0): J {
       if (f === "uri" || f === "url") return "https://example.com";
       if (f === "uuid") return "123e4567-e89b-42d3-a456-426614174000";
       const s = "string";
-      return typeof schema.minLength === "number" && schema.minLength > s.length ? s.padEnd(schema.minLength, "x") : s;
+      const long = typeof schema.minLength === "number" && schema.minLength > s.length ? s.padEnd(schema.minLength, "x") : s;
+      return typeof schema.maxLength === "number" ? long.slice(0, Math.max(schema.maxLength, 0)) : long;
     }
   }
 }

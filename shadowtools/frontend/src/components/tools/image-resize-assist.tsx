@@ -169,7 +169,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
                   disabled={disabled}
                   onClick={() => setActiveIdx(i)}
                   data-testid={`resize-file-pill-${i}`}
-                  className="h-7 max-w-[11rem] truncate px-2.5 text-xs"
+                  className="h-[var(--control-sm)] max-w-[11rem] truncate px-2.5 text-xs"
                 >
                   {f.name}
                 </AppButton>
@@ -191,7 +191,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               onClick={() => onChange({ ...values, keep_aspect: !keepAspect })}
               leftIcon={keepAspect ? <Lock className="h-3.5 w-3.5" /> : <Unlock className="h-3.5 w-3.5" />}
               data-testid="resize-lock-aspect"
-              className="h-7 px-2.5 text-xs"
+              className="h-[var(--control-sm)] px-2.5 text-xs"
             >
               {keepAspect ? t("toolAssist.ratioLocked") : t("toolAssist.freeRatio")}
             </AppButton>
@@ -205,7 +205,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               disabled={disabled}
               onClick={() => applyScalePreset(pct)}
               data-testid={`resize-preset-${pct}`}
-              className="h-7 px-2 text-xs tabular-nums"
+              className="h-[var(--control-sm)] px-2 text-xs tabular-nums"
             >
               {pct}%
             </AppButton>
@@ -218,7 +218,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
             onClick={() => onChange({ ...values, width: undefined, height: undefined, percent: undefined })}
             leftIcon={<RotateCcw className="h-3.5 w-3.5" />}
             data-testid="resize-reset"
-            className="h-7 px-2.5 text-xs"
+            className="h-[var(--control-sm)] px-2.5 text-xs"
           >
             {t("toolUi.reset")}
           </AppButton>

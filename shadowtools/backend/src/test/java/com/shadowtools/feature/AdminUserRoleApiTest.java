@@ -22,7 +22,8 @@ class AdminUserRoleApiTest extends AbstractApiTest {
 
     @Test
     void roleCrudAndErrors() throws Exception {
-        String code = "R" + uid();
+        String base = "R" + uid();
+        String code = base + "X".repeat(50 - base.length());
         JsonNode created =
                 body(mvc.perform(
                                         admin(post("/api/v1/admin/roles"))
@@ -62,6 +63,10 @@ class AdminUserRoleApiTest extends AbstractApiTest {
 
         mvc.perform(admin(delete("/api/v1/admin/roles/" + id))).andExpect(status().isOk());
         mvc.perform(admin(delete("/api/v1/admin/roles/" + id))).andExpect(status().isNotFound());
+        mvc.perform(admin(post("/api/v1/admin/roles"))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(roleBody(code)))
+                .andExpect(status().isCreated());
     }
 
     @Test

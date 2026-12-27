@@ -43,12 +43,6 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
-  servlet:
-    multipart:
-      max-file-size: 260MB
-      max-request-size: 1200MB
-      file-size-threshold: 2MB
-
 server:
   port: 8081
   forward-headers-strategy: native

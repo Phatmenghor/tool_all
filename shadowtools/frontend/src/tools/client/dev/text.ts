@@ -987,7 +987,8 @@ function cronExpressionParser(o: Opts): TextOut {
   const runs: string[] = [];
   const d0 = new Date(start);
   let day = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate());
-  const limit = day + 366 * 8 * 86_400_000;
+  // Long enough for 50 runs of the rarest schedule (29 February).
+  const limit = day + 366 * 210 * 86_400_000;
   const [sm, sh, sdom, smon, sdow] = sets;
   const [domStar, dowStar] = [stars[2], stars[4]];
   outer: while (day <= limit && runs.length < count) {

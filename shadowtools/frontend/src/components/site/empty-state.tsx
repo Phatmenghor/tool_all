@@ -46,8 +46,10 @@ export function EmptyState({ variant = "default", icon, title, description, acti
       <span className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", cfg.wrap)}>
         {icon ?? <DefaultIcon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />}
       </span>
-      <div className="space-y-1">
-        <p className="text-sm font-semibold text-foreground">{title}</p>
+      <div className="min-w-0 max-w-full space-y-1">
+        <p title={title} className="truncate text-sm font-semibold text-foreground">
+          {title}
+        </p>
         {description && <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">{description}</p>}
       </div>
       {(action || onRetry) && (

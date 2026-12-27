@@ -66,8 +66,8 @@ export function CodeEditor({
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (readOnly) return;
-    // Tab inserts two spaces (like an editor); Escape or Shift+Tab leaves the box so keyboard users are never trapped.
-    if (e.key === "Tab" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    // Match the shared editor shortcut so Tab and Shift+Tab can move focus.
+    if (e.key === "]" && !e.shiftKey && (e.ctrlKey || e.metaKey) && !e.altKey) {
       e.preventDefault();
       const a = e.currentTarget;
       const { selectionStart: s, selectionEnd: en } = a;
@@ -80,14 +80,11 @@ export function CodeEditor({
   const bad = errorLine && errorLine > 0 ? errorLine : null;
 
   return (
-    <div
-      className={cn("relative flex h-full min-h-0 overflow-hidden bg-background font-mono text-[13px]", className)}
-      data-testid="code-editor"
-    >
+    <div className={cn("relative flex h-full min-h-0 overflow-hidden bg-card font-mono text-[13px]", className)} data-testid="code-editor">
       <div
         ref={gutter}
         aria-hidden="true"
-        className="shrink-0 select-none overflow-hidden bg-muted/40 py-2 text-right tabular-nums text-muted-foreground/70"
+        className="shrink-0 select-none overflow-hidden border-r border-border bg-muted/30 py-2 text-right tabular-nums text-muted-foreground"
         style={{ minWidth: `${digits + 2}ch` }}
       >
         {lines.map((_, i) => (
@@ -123,6 +120,7 @@ export function CodeEditor({
           onChange={(e) => onChange(e.target.value)}
           onScroll={syncScroll}
           onKeyDown={onKeyDown}
+          aria-keyshortcuts={readOnly ? undefined : "Control+] Meta+]"}
           placeholder={placeholder}
           readOnly={readOnly}
           disabled={disabled}
@@ -135,7 +133,7 @@ export function CodeEditor({
           aria-describedby={aria["aria-describedby"]}
           style={{ lineHeight: `${LINE_HEIGHT}px` }}
           className={cn(
-            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto whitespace-pre rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground/60 hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
+            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto whitespace-pre rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
             tint ? "text-transparent caret-foreground selection:bg-primary/25 selection:text-transparent" : "text-foreground",
           )}
           data-testid="code-editor-input"
