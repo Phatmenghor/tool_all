@@ -134,9 +134,17 @@ HEADER = ["Tool ID", "Tool name", "Category", "Subcategory", "Group", "Tool URL"
           "Backend testing", "Frontend testing", "Engine correctness", "Real browser execution", "On-screen output correctness",
           "Desktop UI", "Tablet UI", "Mobile UI", "English", "Khmer", "Light mode", "Dark mode", "Visual review",
           "Input validation", "Copy and download", "Accessibility", "Performance", "Console errors", "Bugs",
-          "Bug fix status", "Retest", "Screenshot evidence", "Layout group", "Group representative verdict", "Test log", "Worker", "Commit tested", "Last verified",
+          "Bug fix status", "Retest", "Original issues", "Screenshot evidence", "Layout group", "Group representative verdict", "Test log", "Worker", "Commit tested", "Last verified",
           "Overall", "Remaining actions and notes"]
 CHECKS = HEADER[9:23]
+# Every failure ever recorded stays visible, also after it was fixed and retested.
+first_failures = collections.defaultdict(list)
+for folder in ("results-before-final", "results"):
+    for path in sorted((REPORT / folder).glob("ui-*.jsonl")):
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            if row["status"] == "FAIL":
+                first_failures[row["slug"]].append(f"{row['variant']}: {row['note'][:120]}")
 tool_rows = []
 for t in inventory:
     slug = t["slug"]
@@ -144,19 +152,28 @@ for t in inventory:
     browser = smoke(slug)
     results = [ui[v][slug] for v in VARIANTS if slug in ui[v]]
     notes = "; ".join(f"{r['variant']}: {r['note']}" for r in results if r.get("note"))
-    console = "FAIL" if any("console" in r.get("note", "") for r in results) else ("PASS" if results else NT)
+    measured = [r for r in results if "perf" in r]  # rows from the runner that records requests, actions and timing
+    console = "FAIL" if any(r["errors"] or r["requests"] for r in measured) else ("PASS" if measured else NT)
+    states = [s for r in measured for n, s in r["actions"].items() if n != "empty"]
+    copy_download = "FAIL" if "FAIL" in states else "PASS" if states else NT
+    validation = "FAIL" if any(r["actions"].get("empty") == "FAIL" for r in measured) else PENDING
+    access = "FAIL" if any(r.get("a11y") or r.get("contrast") for r in measured) else PENDING  # keyboard and screen reader use not covered
+    timing = [r["perf"] for r in measured if "loadMs" in r["perf"]]
+    speed = (f"load {max(p['loadMs'] for p in timing)} ms, run {max(p.get('runMs', 0) for p in timing)} ms (slowest variant)"
+             if timing else NT)
     checks = [engine, browser, NT, seen(slug, "viewport", "desktop"), seen(slug, "viewport", "tablet"), seen(slug, "viewport", "mobile"),
               seen(slug, "locale", "en"), seen(slug, "locale", "kh"), seen(slug, "theme", "light"), seen(slug, "theme", "dark"),
-              worst([r["verdict"] for r in by_tool.get(slug, [])]), NT, NT, NT]
+              worst([r["verdict"] for r in by_tool.get(slug, [])]), validation, copy_download, access]
     bug = [b for b in bugs if slug in b.get("Description", "") or slug in b.get("Feature", "")]
+    original = "; ".join(sorted(set(first_failures.get(slug, []))))[:500]
     overall = "FAIL" if "FAIL" in checks else "BLOCKED" if "BLOCKED" in checks else (
         "PASS" if all(c in ("PASS", "NOT APPLICABLE") for c in checks) else
         "IN PROGRESS" if any(c == "PASS" for c in checks) else PENDING)
     todo = ", ".join(name for name, c in zip(CHECKS, checks) if c not in ("PASS", "NOT APPLICABLE"))
     tool_rows.append([
         t["code"], t["name"], t["category"], t["subcategory"], t["group"] or "", f"/{slug}",
-        "public" if t["public"] else "not public", NT, "PASS" if engine == "PASS" else NT, *checks, NT, console,
-        ", ".join(b.get("Bug ID", "") for b in bug), worst([b.get("Status", "") for b in bug], ""), "",
+        "public" if t["public"] else "not public", NT, "PASS" if engine == "PASS" else NT, *checks, speed, console,
+        ", ".join(b.get("Bug ID", "") for b in bug), worst([b.get("Status", "") for b in bug], ""), "", original,
         "; ".join([r["screenshot"] for r in by_tool.get(slug, [])[:4]] or [p for row in results[:1] for p in row.get("shots", [])]), names.get(signature.get(slug), ""), worst(list(reviewed_groups.get(names.get(signature.get(slug), ""), [])), ""),
         "docs/report/results/" if results else "",
         accuracy.get(slug, {}).get("note", "")[:0] or ", ".join(sorted({r.get("worker", "") for r in by_tool.get(slug, [])} - {""})),
@@ -164,6 +181,36 @@ for t in inventory:
         ("Open: " + todo if todo else "") + (" | " + notes if notes else "")])
 
 col = lambda name: HEADER.index(name)
+
+# The admin dashboard reads this file: same rows as the workbook, so the two cannot disagree.
+CONTROL = REPORT / "control"
+queued = set((CONTROL / "queue.txt").read_text().split()) if (CONTROL / "queue.txt").exists() else set()
+dash = []
+for t, r in zip(inventory, tool_rows):
+    slug = t["slug"]
+    latest = {v: ui[v][slug] for v in VARIANTS + EXTRA_VARIANTS if slug in ui[v]}
+    failed = [v for v, row in latest.items() if row["status"] == "FAIL"]
+    automated = ("FAIL" if failed else "PENDING" if not latest else
+                 "IN PROGRESS" if len(latest) < 6 else
+                 "PASS" if all(row["status"] == "PASS" for row in latest.values()) else "NOT TESTED")
+    stage = ("RETESTING" if slug in queued else "VERIFIED" if r[col("Overall")] == "PASS" else
+             "FAILED" if r[col("Overall")] == "FAIL" else "TESTING" if automated == "IN PROGRESS" else
+             "VISUAL REVIEW" if automated == "PASS" and r[col("Engine correctness")] == "PASS" else "PENDING")
+    checks = [r[col(n)] for n in CHECKS]
+    dash.append({
+        "slug": slug, "name": t["name"], "category": t["category"], "subcategory": t["subcategory"], "public": bool(t["public"]),
+        "stage": stage, "automated": automated, "visual": r[col("Visual review")],
+        "percent": round(100 * sum(c in ("PASS", "NOT APPLICABLE") for c in checks) / len(checks)),
+        "checks": dict(zip(CHECKS, checks)), "issues": r[col("Original issues")], "performance": r[col("Performance")],
+        "worker": r[col("Worker")], "lastTested": r[col("Last verified")],
+        "variants": {v: {"status": row["status"], "note": row.get("note", ""), "shots": row.get("shots", []),
+                         "actions": row.get("actions", {})} for v, row in latest.items()},
+    })
+(REPORT / "status").mkdir(exist_ok=True)
+tmp = REPORT / "status/status.tmp"
+tmp.write_text(json.dumps({"generated": datetime.datetime.now().isoformat(timespec="seconds"), "commit": COMMIT,
+                           "paused": (CONTROL / "sweep.pause").exists(), "queued": len(queued), "tools": dash}, separators=(",", ":")))
+tmp.replace(REPORT / "status/status.json")
 pick = lambda names, rows=tool_rows: [[r[col(n)] for n in names] for r in rows]
 ID = ["Tool name", "Category", "Subcategory", "Tool URL"]
 
@@ -206,7 +253,7 @@ def from_csv(title, rows, header, widths):
 
 from_csv("Security Testing", security, ["Finding ID", "Feature", "Severity", "Issue", "Fix", "Retest", "Status"],
          {"Issue": 70, "Fix": 60})
-sheet(wb, "Performance Testing", ["Measurement", "Before", "After", "Note"], [])
+sheet(wb, "Performance Testing", ID + ["Performance"], pick(ID + ["Performance"]), {"Tool name": 40, "Performance": 50})
 from_csv("Bugs and Issues", bugs, ["Bug ID", "Feature", "Severity", "Description", "Root cause", "Fix", "Status"],
          {"Description": 70, "Root cause": 40, "Fix": 50})
 from_csv("Retest Results", bugs, ["Bug ID", "Feature", "Retest", "Review", "Status"], {"Retest": 70})

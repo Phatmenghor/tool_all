@@ -32,3 +32,19 @@ Each worker appends to its own file only, after every batch. Rebuild the workboo
 3. Review sheets first (Khmer, phone and complex layouts first), then individual tools as capacity allows.
 4. A representative review is shown next to the other tools of its group but never marks them PASS; their Visual review
    stays PENDING until someone looked at their own screenshots.
+
+## Fix and improve, not only report (user instruction, 2026-12-27)
+- Every failure is fixed, retested in the real UI and only then marked resolved. Keep the original failing row and
+  add the retest; never delete or overwrite history. Investigate every skipped, blocked and untested case.
+- A passing tool is still reviewed: correct, easy to use, consistent with the shared design. Improve shared components
+  first, then individual tools. Add a missing useful option or action; remove duplication and clutter; no feature bloat.
+- Light and dark get equal attention (shared theme tokens only, no hardcoded colors), on desktop, tablet and mobile,
+  in English and Khmer, including empty, filled, result and error states. Same for account and admin pages.
+- Compare before and after screenshots for every UI change.
+
+## Dashboard and evidence
+- Admin > Verification (`/admin/verification`) reads `docs/report/status/status.json`, written by the same build as the
+  workbook. Never edit status by hand; write evidence files and rebuild.
+- The sweep (`nohup caffeinate -i bash scripts/report/sweep.sh`) needs no AI. It waits while
+  `docs/report/control/sweep.pause` exists and retests names in `control/queue.txt` first. Pause it before a Docker
+  rebuild. Never edit `sweep.sh` while it runs.

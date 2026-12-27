@@ -156,7 +156,117 @@ await context.addInitScript(({ locale, theme }) => {
     localStorage.setItem("shadowtools-locale", locale);
     localStorage.setItem("shadowtools-theme", theme);
   }
+  // Record copies per page: the real clipboard is shared by the concurrent tabs.
+  if (navigator.clipboard) navigator.clipboard.writeText = async (text) => void (window.__copied = String(text));
 }, settings);
+
+/** Copy, download, clear and empty-run behaviour of the finished result. Each is PASS, FAIL or absent. */
+async function actions(page, shell, errors) {
+  const out = {};
+  const attempt = async (name, fn) => {
+    try {
+      const verdict = await fn();
+      if (verdict !== undefined) out[name] = verdict ? "PASS" : "FAIL";
+    } catch {
+      out[name] = "FAIL";
+    }
+  };
+  const first = async (testId) => {
+    const el = shell.getByTestId(testId).first();
+    return (await el.isVisible()) && (await el.isEnabled()) ? el : null;
+  };
+  await attempt("copy", async () => {
+    const button = await first("result-copy");
+    if (!button) return undefined;
+    await button.click();
+    await page.waitForFunction(() => window.__copied?.length > 0, null, { timeout: 3000 });
+    return true;
+  });
+  await attempt("download", async () => {
+    const button = (await first("result-download-menu")) || (await first("download-all"));
+    if (!button) return undefined;
+    const download = page.waitForEvent("download", { timeout: 5000 });
+    download.catch(() => {});
+    await button.click();
+    const item = page.getByRole("menuitem").first();
+    if (await item.waitFor({ state: "visible", timeout: 800 }).then(() => true, () => false)) await item.click();
+    return !(await (await download).failure());
+  });
+  await attempt("clear", async () => {
+    const button = await first("workspace-clear");
+    if (!button) return undefined;
+    await button.click();
+    await shell.getByTestId("status-done").waitFor({ state: "hidden", timeout: 3000 });
+    return true;
+  });
+  await attempt("empty", async () => {
+    if (out.clear !== "PASS") return undefined;
+    const run = await first("workspace-run");
+    const before = errors.length;
+    if (run) await run.click();
+    await page.waitForTimeout(150);
+    return errors.length === before;
+  });
+  return out;
+}
+
+/** Text that is hard to read against its background (ratio under 3:1) in the current theme. */
+function lowContrast() {
+  const shell = document.querySelector('[data-testid="tool-workspace-shell"]');
+  if (!shell) return [];
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 1;
+  const g = canvas.getContext("2d", { willReadFrequently: true });
+  const paint = (colors) => {
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, 1, 1);
+    for (const c of colors) {
+      g.fillStyle = c;
+      g.fillRect(0, 0, 1, 1);
+    }
+    return [...g.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const light = (rgb) => {
+    const [r, gr, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r + 0.7152 * gr + 0.0722 * b;
+  };
+  const found = [];
+  for (const el of shell.querySelectorAll("*")) {
+    if (found.length >= 5) break;
+    const text = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join("");
+    if (!text || !el.offsetParent || el.closest("[disabled],[aria-disabled=true],[aria-hidden=true]")) continue;
+    const layers = [];
+    let skip = false;
+    for (let e = el; e; e = e.parentElement) {
+      const s = getComputedStyle(e);
+      if (s.backgroundImage !== "none" || Number(s.opacity) < 1) skip = true;
+      layers.unshift(s.backgroundColor);
+    }
+    const color = getComputedStyle(el).color;
+    if (skip || color === "rgba(0, 0, 0, 0)" || /\/ 0\)$/.test(color)) continue; // editors draw highlighted text under a clear field
+    const bg = paint(layers);
+    const fg = paint([...layers, color]);
+    const [hi, lo] = [light(fg), light(bg)].sort((a, b) => b - a);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    if (ratio < 3) found.push(`"${text.slice(0, 24)}" ${ratio.toFixed(1)}:1`);
+  }
+  return found;
+}
+
+/** Buttons and fields a screen reader could not name. Basic automated check only, not a full accessibility review. */
+function unnamed() {
+  const shell = document.querySelector('[data-testid="tool-workspace-shell"]');
+  if (!shell) return [];
+  return [...shell.querySelectorAll("button, input, select, textarea, [role=button], [role=combobox], [role=switch]")]
+    .filter((el) => el.offsetParent && el.type !== "hidden")
+    .filter(
+      (el) =>
+        !(el.getAttribute("aria-label") || el.getAttribute("aria-labelledby") || el.getAttribute("title") ||
+          el.getAttribute("placeholder") || el.labels?.length || el.textContent.trim()),
+    )
+    .slice(0, 5)
+    .map((el) => `${el.tagName.toLowerCase()}[${el.getAttribute("data-testid") || el.type || el.getAttribute("role") || ""}]`);
+}
 
 const counts = {};
 try {
@@ -167,6 +277,14 @@ try {
     const errors = [];
     page.on("pageerror", (err) => errors.push(`pageerror: ${err.message}`));
     page.on("console", (m) => m.type() === "error" && errors.push(`console: ${m.text()}`));
+    const requests = [];
+    page.on("response", (r) => r.status() >= 400 && r.status() !== 401 && requests.push(`${r.status()} ${new URL(r.url()).pathname}`));
+    page.on("requestfailed", (r) => r.failure()?.errorText !== "net::ERR_ABORTED" && requests.push(`failed ${new URL(r.url()).pathname}`));
+    const perf = {};
+    let acted = {};
+    let a11y = null;
+    let contrast = null;
+    const started = Date.now();
     let step = "open";
     let status = "PASS";
     let note = "";
@@ -203,6 +321,7 @@ try {
       } else {
         await snap("initial");
         step = "sample";
+        perf.loadMs = Date.now() - started;
         const sample = shell
           .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
           .first();
@@ -216,6 +335,7 @@ try {
             note = "Run stays disabled after Sample: needs a file or manual input";
             return "NOT TESTED";
           }
+          perf.runAt = Date.now();
           await run.click();
           ran = true;
         }
@@ -243,6 +363,8 @@ try {
           throw new Error("no result after Sample and Run");
         }
         await shell.getByTestId("status-running").waitFor({ state: "hidden" });
+        if (perf.runAt) perf.runMs = Date.now() - perf.runAt;
+        delete perf.runAt;
         // Two frames so the workspace has scrolled to its result.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
         layout = await page.evaluate(audit, { locale: settings.locale, ran, namespaces });
@@ -272,10 +394,13 @@ try {
           return `${[...new Set(ids)].sort().join(",")}|${controls.map(count).join("")}`;
         })
         .catch(() => "");
+      a11y = await page.evaluate(unnamed).catch(() => null);
+      contrast = await page.evaluate(lowContrast).catch(() => null);
       step = "layout";
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 1) throw new Error(`page scrolls sideways by ${overflow}px`);
       if (layout?.length) throw new Error(layout.join("; "));
+      if (layout !== null) acted = await actions(page, page.getByTestId("tool-workspace-shell"), errors);
       step = "console";
       if (errors.length && status === "PASS") throw new Error(errors[0]);
       return status;
@@ -295,7 +420,7 @@ try {
       note = previous.note;
     }
     counts[status] = (counts[status] || 0) + 1;
-    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, layout, signature, ...(values.shots ? { shots: taken } : {}), at: new Date().toISOString() })}\n`);
+    appendFileSync(outFile, `${JSON.stringify({ slug, variant: values.variant, status, note, layout, signature, actions: acted, a11y, contrast, requests: [...new Set(requests)].slice(0, 5), errors: errors.length, perf, ...(values.shots ? { shots: taken } : {}), at: new Date().toISOString() })}\n`);
     if (status !== "PASS") console.log(`${status} ${slug}: ${note}`);
   };
   const worker = async () => {

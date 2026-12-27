@@ -29,3 +29,5 @@ K3	83793	2026-12-27 21:35	/private/tmp/claude-501/jobs/K3.log	docs/parallel/repo
 K4	83804	2026-12-27 21:35	/private/tmp/claude-501/jobs/K4.log	docs/parallel/reports/K4.md	correctness batch K4	codex
 K5	83815	2026-12-27 21:35	/private/tmp/claude-501/jobs/K5.log	docs/parallel/reports/K5.md	correctness batch K5	codex
 T1	91492	2026-12-27 21:35	/private/tmp/claude-501/jobs/T1.log	docs/parallel/reports/T1.md	Khmer for remaining labels	agy
+rebuild-v88	85889	2026-12-27 22:56	/private/tmp/claude-501/jobs/rebuild-v88.log	/private/tmp/claude-501/jobs/rebuild-v88.exit	rebuild app with upgrades and V88	bash scripts/deploy/up.sh tools
+rebuild-dash	5422	2026-12-27 23:15	/private/tmp/claude-501/jobs/rebuild-dash.log	/private/tmp/claude-501/jobs/rebuild-dash.exit	rebuild app with verification dashboard	bash scripts/deploy/up.sh tools

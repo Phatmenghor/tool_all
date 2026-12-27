@@ -1,8 +1,8 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-27 22:53 by claude
+Updated: 2026-12-27 23:19 by claude
 - **Last completed:** A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed (2026-12-27 22:53)
-- **Next pending:** wait for A01 triage agent; then full vitest+tsc, commit, A14 build + browser run with --layout --shots, A10 A02.. (bash scripts/task.sh list)
-- **Running now:** wave 3 (docs/parallel/BOARD.md): codex K1-K5 correctness, claude U1 UI, S1 backend/security, agy T1 Khmer; then integrate, reviews, full tests, 4-variant sweep, commit, push
+- **Next pending:** sweep running (log /private/tmp/claude-501/jobs/sweep.log). Then: A20 fix FAILs, A16 contact sheets review, check /admin/verification signed in (A23), A03-A07 correctness, A10, A11, A13 (bash scripts/task.sh list)
+- **Running now:** full browser sweep: nohup bash scripts/report/sweep.sh, log /private/tmp/claude-501/jobs/sweep.log; pause with touch docs/report/sweep.pause
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 
 ## Resume in 3 steps

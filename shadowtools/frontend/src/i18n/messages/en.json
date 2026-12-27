@@ -2267,7 +2267,8 @@
     "toggleSidebar": "Toggle sidebar",
     "toggleMenu": "Toggle menu",
     "breadcrumb": "Breadcrumb",
-    "scrollTop": "Scroll to top"
+    "scrollTop": "Scroll to top",
+    "verification": "Verification"
   },
   "files": {
     "notImage": "Please choose an image file",
@@ -4819,5 +4820,43 @@
     "search": "Search city, country, zone, or UTC+7…",
     "empty": "No matching timezone found",
     "useMine": "Use my timezone: "
+  },
+  "verification": {
+    "title": "Tool verification",
+    "updated": "Updated",
+    "paused": "testing paused",
+    "queued": "queued",
+    "refresh": "Refresh",
+    "pause": "Pause testing",
+    "resume": "Resume testing",
+    "queueShown": "Retest filtered",
+    "retest": "Queue retest",
+    "export": "Export Excel",
+    "total": "Tools",
+    "categories": "categories",
+    "verified": "Verified",
+    "failed": "Failed",
+    "awaitingReview": "Awaiting visual review",
+    "pending": "Pending",
+    "testing": "Testing or queued",
+    "browserTested": "Tested in browser",
+    "browserPassed": "Passed automated browser checks",
+    "search": "Search tools",
+    "category": "Category",
+    "allCategories": "All categories",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "tool": "Tool",
+    "browser": "Browser checks",
+    "visualReview": "Visual review",
+    "progress": "Progress",
+    "openTool": "Open tool page",
+    "issues": "Issues found",
+    "screen": "Screen and theme",
+    "noEvidence": "Not tested in the browser yet.",
+    "loading": "Loading verification results…",
+    "unavailable": "Verification results are not available on this server.",
+    "saved": "Done",
+    "actionFailed": "That did not work. Try again."
   }
 }

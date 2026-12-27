@@ -57,3 +57,5 @@ movie/docs/evidence/target/
 !shadowtools/frontend/src/**/data/
 !shadowtools/frontend/src/**/logs/
 target-cli/
+docs/report/control/
+docs/report/status/

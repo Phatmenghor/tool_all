@@ -13,8 +13,13 @@ A11	pending	-	-	Slow public tool list calls (up to 10 s on PostgreSQL): measure 
 A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
 A13	pending	-	-	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	docs/parallel/reports/S1.md
 A14	pending	-	-	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
-A15	pending	-	-	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	after A14 build
+A15	active	claude	2026-12-27 23:04	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	after A14 build
 A16	pending	-	-	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	6,018 tools
 A17	pending	-	-	Screen-level correctness: typed input, Run, compare on-screen result with expected value	uses the known-answer cases
 A18	pending	-	-	Actions and states per tool: copy, download, reset, sample, invalid and empty input, keyboard	-
 A19	pending	-	-	Admin, account and unpublished tool screens: inventory and test	-
+A20	pending	-	-	Fix every FAIL from the browser run, retest, keep both rows	after A15
+A21	pending	-	-	UI/UX improvement per layout group (shared components first) with before/after screenshots	after A16
+A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
+A23	pending	claude	2026-12-27 23:19	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	built: API + admin screen + retest queue + pause + export; UI not yet checked with a signed-in admin; per-tool expected/actual output and before/after comparison not built
+A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-

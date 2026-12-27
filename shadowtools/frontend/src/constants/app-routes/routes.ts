@@ -46,6 +46,7 @@ export const ROUTES = {
     SETTINGS: "/admin/settings",
     FEEDBACK: "/admin/feedback",
     TOOL_USAGE: "/admin/tool-usage",
+    VERIFICATION: "/admin/verification",
     PROFILE: "/admin/profile",
   },
 } as const;
@@ -86,6 +87,7 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     ],
   },
   { title: "Tool usage", titleKey: "adminNav.toolUsage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
+  { title: "Verification", titleKey: "adminNav.verification", href: ROUTES.DASHBOARD.VERIFICATION, icon: Activity },
   { title: "Feedback", titleKey: "adminNav.feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
   {
     title: "System",
@@ -125,6 +127,7 @@ const ADMIN_LABELS: Record<string, string> = {
   "/admin/settings": "Settings",
   "/admin/feedback": "Feedback",
   "/admin/tool-usage": "Tool usage logs",
+  "/admin/verification": "Verification",
   "/admin/profile": "My profile",
 };
 

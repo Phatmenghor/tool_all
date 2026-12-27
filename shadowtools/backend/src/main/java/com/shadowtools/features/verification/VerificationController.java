@@ -1,0 +1,74 @@
+package com.shadowtools.features.verification;
+
+import com.shadowtools.shared.dto.ApiResponse;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.CacheControl;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+/** Tool verification progress for administrators. Everything under /api/v1/admin/** requires the admin authority. */
+@RestController
+@RequiredArgsConstructor
+@Validated
+public class VerificationController {
+
+    private final VerificationFiles files;
+
+    public record QueueRequest(@NotNull @Size(min = 1, max = 7000) List<String> slugs) {}
+
+    public record PauseRequest(boolean paused) {}
+
+    @GetMapping("/api/v1/admin/verification/status")
+    public ResponseEntity<Resource> status() {
+        return file(files.status(), MediaType.APPLICATION_JSON, null);
+    }
+
+    @GetMapping("/api/v1/admin/verification/screenshot")
+    public ResponseEntity<Resource> screenshot(@RequestParam String path) {
+        return file(files.screenshot(path), MediaType.IMAGE_JPEG, null);
+    }
+
+    @GetMapping("/api/v1/admin/verification/report")
+    public ResponseEntity<Resource> report() {
+        return file(
+                files.report(),
+                MediaType.parseMediaType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"),
+                "ShadowTools_Full_Project_Verification_Report.xlsx");
+    }
+
+    @PostMapping("/api/v1/admin/verification/queue")
+    public ResponseEntity<ApiResponse<Integer>> queue(@Valid @RequestBody QueueRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Queued for retesting", files.queue(request.slugs())));
+    }
+
+    @PostMapping("/api/v1/admin/verification/pause")
+    public ResponseEntity<ApiResponse<Boolean>> pause(@RequestBody PauseRequest request) {
+        files.pause(request.paused());
+        return ResponseEntity.ok(ApiResponse.success("Saved", request.paused()));
+    }
+
+    private static ResponseEntity<Resource> file(java.nio.file.Path path, MediaType type, String downloadName) {
+        if (path == null) return ResponseEntity.notFound().build();
+        var response = ResponseEntity.ok().contentType(type).cacheControl(CacheControl.noStore());
+        if (downloadName != null) {
+            response.header(HttpHeaders.CONTENT_DISPOSITION,
+                    ContentDisposition.attachment().filename(downloadName).build().toString());
+        }
+        return response.body(new FileSystemResource(path));
+    }
+}
