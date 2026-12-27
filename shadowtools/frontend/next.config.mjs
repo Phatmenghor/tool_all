@@ -61,6 +61,11 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
         ],
       },
+      // Short links forward to other sites: send no Referer at all, so the destination does not learn where the link was shared.
+      {
+        source: "/s/:code*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
     ];
   },
 };

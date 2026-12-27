@@ -1,0 +1,20 @@
+{
+  "dockerTools": {
+    "errors": {
+      "inputTooLarge": "The input is larger than the safe limit of {{limit}} characters.",
+      "countOutOfRange": "The count must be a whole number from 1 to {{max}}.",
+      "emptyInput": "Enter a {{name}} first.",
+      "lineTooLong": "Line {{line}} is longer than {{max}} characters.",
+      "tooManyLines": "There are more than {{max}} lines. Split the input into smaller runs.",
+      "nullByte": "The input contains a NUL byte (binary data), which is not text.",
+      "unterminatedQuote": "A quote is not closed in the command.",
+      "invalidJson": "The JSON could not be read: {{message}}",
+      "composeNotMapping": "The Compose file must be a mapping with keys such as services.",
+      "composeMultiDoc": "The Compose file contains more than one YAML document; keep one.",
+      "composeTooDeep": "The Compose file is nested too deeply to merge safely.",
+      "invalidDockerfile": "This does not look like a Dockerfile: {{message}}",
+      "badInput": "The input is not valid: {{message}}",
+      "tooManyItems": "There are more than {{max}} items; split the input into smaller runs."
+    }
+  }
+}

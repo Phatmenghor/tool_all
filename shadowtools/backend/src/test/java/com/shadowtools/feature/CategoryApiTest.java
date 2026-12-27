@@ -555,7 +555,7 @@ class CategoryApiTest extends AbstractApiTest {
     void everyCategoryHasTheExpectedClientAndServerSplit() throws Exception {
         Map<String, int[]> actual = new HashMap<>();
         int seen = 0;
-        for (int page = 1; page <= 50; page++) {
+        for (int page = 1; page <= 200; page++) {
             JsonNode list =
                     body(mvc.perform(
                                             post("/api/v1/public/tools/all")

@@ -1,0 +1,24 @@
+{
+  "gitTools": {
+    "errors": {
+      "inputTooLarge": "The input is larger than the safe limit of {{limit}} characters.",
+      "countOutOfRange": "The count must be a whole number from 1 to {{max}}.",
+      "emptyInput": "Enter a {{name}} first.",
+      "lineTooLong": "Line {{line}} is longer than {{max}} characters.",
+      "tooManyLines": "There are more than {{max}} lines. Split the input into smaller runs.",
+      "engine": "{{message}}",
+      "aNul": "The input contains a NUL character, so it is not plain text. Paste the text output of the Git command.",
+      "aUnsafe": "{{name}} contains a line break or control character that cannot be quoted safely.",
+      "aOptionStart": "{{name}} must not start with a dash: Git would read it as an option.",
+      "aBadRef": "{{name}} is not a valid Git reference name: {{detail}}",
+      "aBadUrl": "{{name}} is not a valid Git remote URL.",
+      "aBadValue": "{{name}} has an unsupported value.",
+      "aNoCommits": "No commits were recognised. Paste the output of: {{command}}",
+      "aNothing": "Nothing recognisable was found in the input. Expected: {{expected}}",
+      "aBadVersion": "\"{{value}}\" is not a valid semantic version (expected MAJOR.MINOR.PATCH).",
+      "aTwoBlocks": "Paste two blocks separated by a line that contains only ---.",
+      "aBadRange": "\"{{value}}\" is not a valid version range: {{detail}}",
+      "aFlagNeedsDash": "Each flag line must start with a dash."
+    }
+  }
+}

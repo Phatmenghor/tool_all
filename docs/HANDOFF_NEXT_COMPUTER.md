@@ -21,10 +21,12 @@ Redis is a cache and is not exported, so people sign in again.
 ## Before you push from the computer you worked on
 
 ```bash
+git pull origin development      # first: the bundle is one binary file, git cannot merge two versions of it
 bash scripts/setup.sh export     # refresh the bundle with your current data (replaces the old file)
-git pull origin development      # only if you also pushed from another computer
 git add -A && git commit -m "Update code and data" && git push origin development
 ```
+
+The same three lines work on macOS (Terminal) and Windows (Git Bash).
 
 Export on the computer that holds the newest data, and only when the stack is healthy (an empty install
 would export an empty database). Git history keeps every pushed copy (about 4 MB each), so export when you

@@ -1,0 +1,26 @@
+{
+  "urlTools": {
+    "errors": {
+      "cInvalid": "Invalid input: {{detail}}",
+      "cUnsupported": "Not supported: {{detail}}",
+      "cEmpty": "Enter a value in the text box first.",
+      "cLineTooLong": "A line is longer than {{max}} characters.",
+      "cTooMany": "Too many entries: at most {{max}} per run."
+    }
+  },
+  "shortLink": {
+    "notFoundTitle": "Link not found",
+    "notFoundText": "This short link does not exist or was removed.",
+    "expiredTitle": "Link expired",
+    "expiredText": "This short link has expired and no longer works.",
+    "passwordTitle": "Password needed",
+    "passwordText": "The owner of this link protected it with a password.",
+    "passwordLabel": "Password",
+    "passwordButton": "Continue",
+    "passwordWrong": "Wrong password. Try again.",
+    "limitedTitle": "Too many tries",
+    "limitedText": "Too many requests. Wait a few minutes and try again.",
+    "errorTitle": "Something went wrong",
+    "errorText": "The link could not be checked right now. Try again later."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "cronTools": {
+    "errors": {
+      "bNulByte": "The input contains a NUL byte, which no scheduler accepts.",
+      "bSingleLine": "{{name}} must be one line without line breaks.",
+      "bBadName": "{{name}} has characters that are not allowed. Use letters, digits and . _ - only (as the field describes).",
+      "bBadSchedule": "The schedule is not valid: {{detail}}",
+      "bBadAssignment": "This is not a valid NAME=value assignment: {{line}}",
+      "bBadAddress": "This is not a valid address or host: {{value}}",
+      "bBadDir": "This is not a safe absolute path: {{value}}",
+      "bBadPath": "This is not a valid path: {{value}}",
+      "bNoPerms": "No permission string such as -rw-r--r-- or 0644 was found.",
+      "bBadCalendar": "The OnCalendar expression is not valid: {{detail}}",
+      "bBadTimespan": "{{name}} is not a valid systemd time span: {{value}}",
+      "bNeedAbsolute": "Use an absolute path that starts with /.",
+      "bBadZone": "Unknown time zone: {{value}}. Use an IANA name such as Asia/Phnom_Penh.",
+      "bBadDate": "This is not a valid date: {{value}}",
+      "bNeedTrigger": "Add at least one trigger (a schedule or an on-calendar value).",
+      "bBadUrl": "This is not a valid https URL: {{value}}",
+      "bUrlCredentials": "The URL contains a user name or password. Remove it and use the platform secret store.",
+      "bUrlSecret": "The URL contains a token or key parameter. Remove it and use authentication in the platform instead.",
+      "bK8sName": "{{name}} must be a valid Kubernetes name of at most {{max}} characters (lowercase letters, digits and -).",
+      "bBadQuantity": "{{name}} is not a valid Kubernetes quantity: {{value}}",
+      "bBadNumber": "{{name}} is not a valid number for this option.",
+      "bSecretInConfigMap": "{{name}} looks like a secret. Put it in a Secret, not in a ConfigMap.",
+      "bNeedSource": "Paste a CronJob manifest or provide the options first.",
+      "bBadYaml": "The YAML could not be read: {{detail}}",
+      "bConvert": "This schedule cannot be written on this platform: {{detail}}"
+    }
+  }
+}

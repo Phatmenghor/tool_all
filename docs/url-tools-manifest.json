@@ -1,0 +1,3539 @@
+{
+ "category": "developer-tools",
+ "subcategory": "url-tools",
+ "title": "URL Tools",
+ "groups": [
+  {
+   "slug": "url-encoding-decoding",
+   "name": "URL Encoding & Decoding",
+   "count": 12
+  },
+  {
+   "slug": "url-parsing-analysis",
+   "name": "URL Parsing & Analysis",
+   "count": 23
+  },
+  {
+   "slug": "url-builders-generators",
+   "name": "URL Builders & Generators",
+   "count": 30
+  },
+  {
+   "slug": "url-query-parameter-tools",
+   "name": "URL Query Parameter Tools",
+   "count": 24
+  },
+  {
+   "slug": "url-formatting-normalization",
+   "name": "URL Formatting & Normalization",
+   "count": 26
+  },
+  {
+   "slug": "url-validation-verification",
+   "name": "URL Validation & Verification",
+   "count": 25
+  },
+  {
+   "slug": "url-shortening-expansion",
+   "name": "URL Shortening & Expansion",
+   "count": 15
+  },
+  {
+   "slug": "url-redirect-http-checking",
+   "name": "URL Redirect & HTTP Checking",
+   "count": 25
+  },
+  {
+   "slug": "url-security-tools",
+   "name": "URL Security Tools",
+   "count": 31
+  },
+  {
+   "slug": "seo-url-tools",
+   "name": "SEO URL Tools",
+   "count": 28
+  },
+  {
+   "slug": "utm-marketing-url-tools",
+   "name": "UTM & Marketing URL Tools",
+   "count": 23
+  },
+  {
+   "slug": "url-extraction-bulk-processing",
+   "name": "URL Extraction & Bulk Processing",
+   "count": 38
+  },
+  {
+   "slug": "domain-hostname-tools",
+   "name": "Domain & Hostname Tools",
+   "count": 23
+  },
+  {
+   "slug": "url-pattern-routing-tools",
+   "name": "URL Pattern & Routing Tools",
+   "count": 22
+  },
+  {
+   "slug": "special-url-protocol-tools",
+   "name": "Special URL & Protocol Tools",
+   "count": 29
+  },
+  {
+   "slug": "programming-integration",
+   "name": "Programming & Integration",
+   "count": 24
+  },
+  {
+   "slug": "learning-references",
+   "name": "Learning & References",
+   "count": 40
+  }
+ ],
+ "reusedExisting": [
+  "api-security-header-checker",
+  "data-uri-generator",
+  "data-uri-parser",
+  "data-uri-reference",
+  "data-uri-validator",
+  "domain-name-generator",
+  "form-url-encoder-decoder",
+  "http-status-codes-reference",
+  "json-to-url-parameters",
+  "nginx-cache-header-checker",
+  "nginx-compression-checker",
+  "nginx-rewrite-rule-tester",
+  "nginx-ssl-certificate-checker",
+  "nginx-url-redirect-generator",
+  "nginx-url-rewrite-generator",
+  "percent-encoder-decoder",
+  "punycode-encoder-decoder",
+  "random-url-generator",
+  "subdomain-generator",
+  "uri-component-encoder-decoder",
+  "uri-encoder-decoder",
+  "url-double-encoding-detector",
+  "url-encoder-decoder",
+  "url-encoding-reference",
+  "url-encoding-validator",
+  "url-parameters-to-json",
+  "url-path-encoder-decoder",
+  "url-query-string-encoder-decoder",
+  "xml-sitemap-generator",
+  "xml-sitemap-validator"
+ ],
+ "links": [
+  {
+   "slug": "url-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URL Encoder / Decoder"
+  },
+  {
+   "slug": "uri-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URI Encoder / Decoder"
+  },
+  {
+   "slug": "uri-component-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URI Component Encoder / Decoder"
+  },
+  {
+   "slug": "percent-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "Percent Encoder / Decoder"
+  },
+  {
+   "slug": "url-path-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URL Path Encoder / Decoder"
+  },
+  {
+   "slug": "url-query-string-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URL Query String Encoder / Decoder"
+  },
+  {
+   "slug": "form-url-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "Form URL Encoder / Decoder"
+  },
+  {
+   "slug": "url-double-encoding-detector",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URL Double Encoding Detector"
+  },
+  {
+   "slug": "url-encoding-validator",
+   "groupSlug": "url-encoding-decoding",
+   "name": "URL Encoding Validator"
+  },
+  {
+   "slug": "punycode-encoder-decoder",
+   "groupSlug": "url-encoding-decoding",
+   "name": "Punycode Encoder / Decoder"
+  },
+  {
+   "slug": "random-url-generator",
+   "groupSlug": "url-builders-generators",
+   "name": "Random URL Generator"
+  },
+  {
+   "slug": "data-uri-generator",
+   "groupSlug": "url-builders-generators",
+   "name": "Data URL Generator"
+  },
+  {
+   "slug": "url-parameters-to-json",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter to JSON"
+  },
+  {
+   "slug": "json-to-url-parameters",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "JSON to Query Parameter"
+  },
+  {
+   "slug": "url-encoding-validator",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Encoding Validator"
+  },
+  {
+   "slug": "nginx-url-redirect-generator",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Redirect Rule Generator"
+  },
+  {
+   "slug": "nginx-url-rewrite-generator",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Rewrite Rule Generator"
+  },
+  {
+   "slug": "nginx-rewrite-rule-tester",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Rewrite Rule Tester"
+  },
+  {
+   "slug": "nginx-compression-checker",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Compression Checker"
+  },
+  {
+   "slug": "nginx-cache-header-checker",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Cache Header Checker"
+  },
+  {
+   "slug": "api-security-header-checker",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Security Header Checker"
+  },
+  {
+   "slug": "nginx-ssl-certificate-checker",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL SSL Certificate Checker"
+  },
+  {
+   "slug": "xml-sitemap-generator",
+   "groupSlug": "seo-url-tools",
+   "name": "XML Sitemap Generator"
+  },
+  {
+   "slug": "xml-sitemap-validator",
+   "groupSlug": "seo-url-tools",
+   "name": "XML Sitemap Validator"
+  },
+  {
+   "slug": "domain-name-generator",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Name Generator"
+  },
+  {
+   "slug": "subdomain-generator",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Subdomain Generator"
+  },
+  {
+   "slug": "data-uri-parser",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Data URI Parser"
+  },
+  {
+   "slug": "data-uri-validator",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Data URI Validator"
+  },
+  {
+   "slug": "url-encoding-reference",
+   "groupSlug": "learning-references",
+   "name": "URL Encoding Reference"
+  },
+  {
+   "slug": "http-status-codes-reference",
+   "groupSlug": "learning-references",
+   "name": "HTTP Status Code Reference"
+  },
+  {
+   "slug": "data-uri-reference",
+   "groupSlug": "learning-references",
+   "name": "Data URI Reference"
+  }
+ ],
+ "tools": [
+  {
+   "order": 1,
+   "group": "URL Encoding & Decoding",
+   "groupSlug": "url-encoding-decoding",
+   "name": "Internationalized Domain Name Converter",
+   "slug": "internationalized-domain-name-converter",
+   "mode": "client"
+  },
+  {
+   "order": 2,
+   "group": "URL Encoding & Decoding",
+   "groupSlug": "url-encoding-decoding",
+   "name": "Bulk URL Encoder / Decoder",
+   "slug": "bulk-url-encoder-decoder",
+   "mode": "client"
+  },
+  {
+   "order": 3,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Parser",
+   "slug": "url-parser",
+   "mode": "client"
+  },
+  {
+   "order": 4,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URI Parser",
+   "slug": "uri-parser",
+   "mode": "client"
+  },
+  {
+   "order": 5,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Inspector",
+   "slug": "url-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 6,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Analyzer",
+   "slug": "url-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 7,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Component Extractor",
+   "slug": "url-component-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 8,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Protocol Extractor",
+   "slug": "url-protocol-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 9,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Domain Extractor",
+   "slug": "url-domain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 10,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Subdomain Extractor",
+   "slug": "url-subdomain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 11,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Hostname Extractor",
+   "slug": "url-hostname-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 12,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Port Extractor",
+   "slug": "url-port-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 13,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Origin Extractor",
+   "slug": "url-origin-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 14,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Path Extractor",
+   "slug": "url-path-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 15,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Query Parameter Extractor",
+   "slug": "url-query-parameter-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 16,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Fragment Extractor",
+   "slug": "url-fragment-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 17,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL File Name Extractor",
+   "slug": "url-file-name-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 18,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL File Extension Extractor",
+   "slug": "url-file-extension-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 19,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Credentials Detector",
+   "slug": "url-credentials-detector",
+   "mode": "client"
+  },
+  {
+   "order": 20,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Length Calculator",
+   "slug": "url-length-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 21,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Structure Analyzer",
+   "slug": "url-structure-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 22,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Comparison Tool",
+   "slug": "url-comparison-tool",
+   "mode": "client"
+  },
+  {
+   "order": 23,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Format Detector",
+   "slug": "url-format-detector",
+   "mode": "client"
+  },
+  {
+   "order": 24,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Character Analyzer",
+   "slug": "url-character-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 25,
+   "group": "URL Parsing & Analysis",
+   "groupSlug": "url-parsing-analysis",
+   "name": "URL Path Segment Extractor",
+   "slug": "url-path-segment-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 26,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Builder",
+   "slug": "url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 27,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URI Builder",
+   "slug": "uri-builder",
+   "mode": "client"
+  },
+  {
+   "order": 28,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Custom URL Generator",
+   "slug": "custom-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 29,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Dynamic URL Generator",
+   "slug": "dynamic-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 30,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Relative URL Generator",
+   "slug": "relative-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 31,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Absolute URL Generator",
+   "slug": "absolute-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 32,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Path Builder",
+   "slug": "url-path-builder",
+   "mode": "client"
+  },
+  {
+   "order": 33,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Query String Builder",
+   "slug": "url-query-string-builder",
+   "mode": "client"
+  },
+  {
+   "order": 34,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Fragment Builder",
+   "slug": "url-fragment-builder",
+   "mode": "client"
+  },
+  {
+   "order": 35,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Template Builder",
+   "slug": "url-template-builder",
+   "mode": "client"
+  },
+  {
+   "order": 36,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Template Expander",
+   "slug": "url-template-expander",
+   "mode": "client"
+  },
+  {
+   "order": 37,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Pattern Generator",
+   "slug": "url-pattern-generator",
+   "mode": "client"
+  },
+  {
+   "order": 38,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "URL Slug Generator",
+   "slug": "url-slug-generator",
+   "mode": "client"
+  },
+  {
+   "order": 39,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "SEO-Friendly URL Generator",
+   "slug": "seo-friendly-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 40,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Canonical URL Generator",
+   "slug": "canonical-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 41,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Deep Link Generator",
+   "slug": "deep-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 42,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Universal Link Generator",
+   "slug": "universal-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 43,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Android App Link Generator",
+   "slug": "android-app-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 44,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Mobile App URL Scheme Generator",
+   "slug": "mobile-app-url-scheme-generator",
+   "mode": "client"
+  },
+  {
+   "order": 45,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "File URL Generator",
+   "slug": "file-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 46,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Mailto Link Generator",
+   "slug": "mailto-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 47,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Telephone Link Generator",
+   "slug": "telephone-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 48,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "SMS Link Generator",
+   "slug": "sms-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 49,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "WhatsApp Link Generator",
+   "slug": "whatsapp-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 50,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Telegram Link Generator",
+   "slug": "telegram-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 51,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Google Maps Link Generator",
+   "slug": "google-maps-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 52,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "Calendar Event Link Generator",
+   "slug": "calendar-event-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 53,
+   "group": "URL Builders & Generators",
+   "groupSlug": "url-builders-generators",
+   "name": "QR Code URL Generator",
+   "slug": "qr-code-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 54,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Builder",
+   "slug": "query-parameter-builder",
+   "mode": "client"
+  },
+  {
+   "order": 55,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Parser",
+   "slug": "query-parameter-parser",
+   "mode": "client"
+  },
+  {
+   "order": 56,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Editor",
+   "slug": "query-parameter-editor",
+   "mode": "client"
+  },
+  {
+   "order": 57,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Validator",
+   "slug": "query-parameter-validator",
+   "mode": "client"
+  },
+  {
+   "order": 58,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Formatter",
+   "slug": "query-parameter-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 59,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Sorter",
+   "slug": "query-parameter-sorter",
+   "mode": "client"
+  },
+  {
+   "order": 60,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Extractor",
+   "slug": "query-parameter-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 61,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Remover",
+   "slug": "query-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 62,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Replacer",
+   "slug": "query-parameter-replacer",
+   "mode": "client"
+  },
+  {
+   "order": 63,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Merger",
+   "slug": "query-parameter-merger",
+   "mode": "client"
+  },
+  {
+   "order": 64,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Comparison",
+   "slug": "query-parameter-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 65,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Duplicate Detector",
+   "slug": "query-parameter-duplicate-detector",
+   "mode": "client"
+  },
+  {
+   "order": 66,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter Duplicate Remover",
+   "slug": "query-parameter-duplicate-remover",
+   "mode": "client"
+  },
+  {
+   "order": 67,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Empty Query Parameter Remover",
+   "slug": "empty-query-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 68,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter to Object",
+   "slug": "query-parameter-to-object",
+   "mode": "client"
+  },
+  {
+   "order": 69,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Object to Query Parameter",
+   "slug": "object-to-query-parameter",
+   "mode": "client"
+  },
+  {
+   "order": 70,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter to CSV",
+   "slug": "query-parameter-to-csv",
+   "mode": "client"
+  },
+  {
+   "order": 71,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "CSV to Query Parameter",
+   "slug": "csv-to-query-parameter",
+   "mode": "client"
+  },
+  {
+   "order": 72,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Query Parameter to Form Data",
+   "slug": "query-parameter-to-form-data",
+   "mode": "client"
+  },
+  {
+   "order": 73,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Form Data to Query Parameter",
+   "slug": "form-data-to-query-parameter",
+   "mode": "client"
+  },
+  {
+   "order": 74,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Nested Query Parameter Builder",
+   "slug": "nested-query-parameter-builder",
+   "mode": "client"
+  },
+  {
+   "order": 75,
+   "group": "URL Query Parameter Tools",
+   "groupSlug": "url-query-parameter-tools",
+   "name": "Array Query Parameter Builder",
+   "slug": "array-query-parameter-builder",
+   "mode": "client"
+  },
+  {
+   "order": 76,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Formatter",
+   "slug": "url-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 77,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Normalizer",
+   "slug": "url-normalizer",
+   "mode": "client"
+  },
+  {
+   "order": 78,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Canonicalizer",
+   "slug": "url-canonicalizer",
+   "mode": "client"
+  },
+  {
+   "order": 79,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Cleaner",
+   "slug": "url-cleaner",
+   "mode": "client"
+  },
+  {
+   "order": 80,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Sanitizer",
+   "slug": "url-sanitizer",
+   "mode": "client"
+  },
+  {
+   "order": 81,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Whitespace Remover",
+   "slug": "url-whitespace-remover",
+   "mode": "client"
+  },
+  {
+   "order": 82,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Trailing Slash Remover",
+   "slug": "url-trailing-slash-remover",
+   "mode": "client"
+  },
+  {
+   "order": 83,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Trailing Slash Adder",
+   "slug": "url-trailing-slash-adder",
+   "mode": "client"
+  },
+  {
+   "order": 84,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Duplicate Slash Remover",
+   "slug": "url-duplicate-slash-remover",
+   "mode": "client"
+  },
+  {
+   "order": 85,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Path Normalizer",
+   "slug": "url-path-normalizer",
+   "mode": "client"
+  },
+  {
+   "order": 86,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Dot Segment Resolver",
+   "slug": "url-dot-segment-resolver",
+   "mode": "client"
+  },
+  {
+   "order": 87,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Default Port Remover",
+   "slug": "url-default-port-remover",
+   "mode": "client"
+  },
+  {
+   "order": 88,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Fragment Remover",
+   "slug": "url-fragment-remover",
+   "mode": "client"
+  },
+  {
+   "order": 89,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Query String Remover",
+   "slug": "url-query-string-remover",
+   "mode": "client"
+  },
+  {
+   "order": 90,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Tracking Parameter Remover",
+   "slug": "url-tracking-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 91,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Credential Remover",
+   "slug": "url-credential-remover",
+   "mode": "client"
+  },
+  {
+   "order": 92,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Lowercase Hostname Converter",
+   "slug": "url-lowercase-hostname-converter",
+   "mode": "client"
+  },
+  {
+   "order": 93,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "HTTP to HTTPS URL Converter",
+   "slug": "http-to-https-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 94,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "HTTPS to HTTP URL Converter",
+   "slug": "https-to-http-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 95,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "Relative to Absolute URL Converter",
+   "slug": "relative-to-absolute-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 96,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "Absolute to Relative URL Converter",
+   "slug": "absolute-to-relative-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 97,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Base Path Replacer",
+   "slug": "url-base-path-replacer",
+   "mode": "client"
+  },
+  {
+   "order": 98,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Domain Replacer",
+   "slug": "url-domain-replacer",
+   "mode": "client"
+  },
+  {
+   "order": 99,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Protocol Replacer",
+   "slug": "url-protocol-replacer",
+   "mode": "client"
+  },
+  {
+   "order": 100,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Path Replacer",
+   "slug": "url-path-replacer",
+   "mode": "client"
+  },
+  {
+   "order": 101,
+   "group": "URL Formatting & Normalization",
+   "groupSlug": "url-formatting-normalization",
+   "name": "URL Batch Formatter",
+   "slug": "url-batch-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 102,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Validator",
+   "slug": "url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 103,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URI Validator",
+   "slug": "uri-validator",
+   "mode": "client"
+  },
+  {
+   "order": 104,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "HTTP URL Validator",
+   "slug": "http-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 105,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "HTTPS URL Validator",
+   "slug": "https-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 106,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "FTP URL Validator",
+   "slug": "ftp-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 107,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "WebSocket URL Validator",
+   "slug": "websocket-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 108,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "Relative URL Validator",
+   "slug": "relative-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 109,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "Absolute URL Validator",
+   "slug": "absolute-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 110,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "Domain URL Validator",
+   "slug": "domain-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 111,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Hostname Validator",
+   "slug": "url-hostname-validator",
+   "mode": "client"
+  },
+  {
+   "order": 112,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Port Validator",
+   "slug": "url-port-validator",
+   "mode": "client"
+  },
+  {
+   "order": 113,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Path Validator",
+   "slug": "url-path-validator",
+   "mode": "client"
+  },
+  {
+   "order": 114,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Query String Validator",
+   "slug": "url-query-string-validator",
+   "mode": "client"
+  },
+  {
+   "order": 115,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Fragment Validator",
+   "slug": "url-fragment-validator",
+   "mode": "client"
+  },
+  {
+   "order": 116,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Scheme Validator",
+   "slug": "url-scheme-validator",
+   "mode": "client"
+  },
+  {
+   "order": 117,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Character Validator",
+   "slug": "url-character-validator",
+   "mode": "client"
+  },
+  {
+   "order": 118,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Pattern Validator",
+   "slug": "url-pattern-validator",
+   "mode": "client"
+  },
+  {
+   "order": 119,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Regex Validator",
+   "slug": "url-regex-validator",
+   "mode": "client"
+  },
+  {
+   "order": 120,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Template Validator",
+   "slug": "url-template-validator",
+   "mode": "client"
+  },
+  {
+   "order": 121,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Syntax Checker",
+   "slug": "url-syntax-checker",
+   "mode": "client"
+  },
+  {
+   "order": 122,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Reachability Checker",
+   "slug": "url-reachability-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 123,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "URL Availability Checker",
+   "slug": "url-availability-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 124,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "Broken Link Checker",
+   "slug": "broken-link-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 125,
+   "group": "URL Validation & Verification",
+   "groupSlug": "url-validation-verification",
+   "name": "Bulk URL Validator",
+   "slug": "bulk-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 126,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "URL Shortener",
+   "slug": "url-shortener",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 127,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Custom Short URL Generator",
+   "slug": "custom-short-url-generator",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 128,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Bulk URL Shortener",
+   "slug": "bulk-url-shortener",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 129,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Temporary Short URL Generator",
+   "slug": "temporary-short-url-generator",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 130,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Expiring Short URL Generator",
+   "slug": "expiring-short-url-generator",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 131,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Password-Protected Short URL Generator",
+   "slug": "password-protected-short-url-generator",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 132,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL QR Code Generator",
+   "slug": "short-url-qr-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 133,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Alias Generator",
+   "slug": "short-url-alias-generator",
+   "mode": "client"
+  },
+  {
+   "order": 134,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Alias Validator",
+   "slug": "short-url-alias-validator",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 135,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Expander",
+   "slug": "short-url-expander",
+   "mode": "server-network"
+  },
+  {
+   "order": 136,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Destination Inspector",
+   "slug": "short-url-destination-inspector",
+   "mode": "server-network"
+  },
+  {
+   "order": 137,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Redirect Analyzer",
+   "slug": "short-url-redirect-analyzer",
+   "mode": "server-network"
+  },
+  {
+   "order": 138,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Management",
+   "slug": "short-url-management",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 139,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Click Analytics",
+   "slug": "short-url-click-analytics",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 140,
+   "group": "URL Shortening & Expansion",
+   "groupSlug": "url-shortening-expansion",
+   "name": "Short URL Expiration Checker",
+   "slug": "short-url-expiration-checker",
+   "mode": "server-shortlink"
+  },
+  {
+   "order": 141,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Redirect Checker",
+   "slug": "url-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 142,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Redirect Chain Analyzer",
+   "slug": "url-redirect-chain-analyzer",
+   "mode": "server-network"
+  },
+  {
+   "order": 143,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Redirect Loop Detector",
+   "slug": "url-redirect-loop-detector",
+   "mode": "server-network"
+  },
+  {
+   "order": 144,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Final Destination Checker",
+   "slug": "url-final-destination-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 145,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "HTTP Status Code Checker",
+   "slug": "http-status-code-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 146,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "HTTP Response Header Checker",
+   "slug": "http-response-header-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 147,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "HTTP to HTTPS Redirect Checker",
+   "slug": "http-to-https-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 148,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "WWW Redirect Checker",
+   "slug": "www-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 149,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "Non-WWW Redirect Checker",
+   "slug": "non-www-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 150,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "Permanent Redirect Checker",
+   "slug": "permanent-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 151,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "Temporary Redirect Checker",
+   "slug": "temporary-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 152,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "Nginx Redirect Rule Generator",
+   "slug": "nginx-redirect-rule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 153,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "Apache Redirect Rule Generator",
+   "slug": "apache-redirect-rule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 154,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Response Time Checker",
+   "slug": "url-response-time-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 155,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Response Size Checker",
+   "slug": "url-response-size-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 156,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL Content Type Checker",
+   "slug": "url-content-type-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 157,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL CORS Header Checker",
+   "slug": "url-cors-header-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 158,
+   "group": "URL Redirect & HTTP Checking",
+   "groupSlug": "url-redirect-http-checking",
+   "name": "URL TLS Configuration Checker",
+   "slug": "url-tls-configuration-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 159,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Security Analyzer",
+   "slug": "url-security-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 160,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "Suspicious URL Detector",
+   "slug": "suspicious-url-detector",
+   "mode": "client"
+  },
+  {
+   "order": 161,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "Phishing URL Heuristic Analyzer",
+   "slug": "phishing-url-heuristic-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 162,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Reputation Checker",
+   "slug": "url-reputation-checker",
+   "mode": "client"
+  },
+  {
+   "order": 163,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Homograph Detector",
+   "slug": "url-homograph-detector",
+   "mode": "client"
+  },
+  {
+   "order": 164,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Unicode Confusable Detector",
+   "slug": "url-unicode-confusable-detector",
+   "mode": "client"
+  },
+  {
+   "order": 165,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Punycode Security Analyzer",
+   "slug": "url-punycode-security-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 166,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Obfuscation Detector",
+   "slug": "url-obfuscation-detector",
+   "mode": "client"
+  },
+  {
+   "order": 167,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Hidden Character Detector",
+   "slug": "url-hidden-character-detector",
+   "mode": "client"
+  },
+  {
+   "order": 168,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Sensitive Parameter Detector",
+   "slug": "url-sensitive-parameter-detector",
+   "mode": "client"
+  },
+  {
+   "order": 169,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Sensitive Data Masking Tool",
+   "slug": "url-sensitive-data-masking-tool",
+   "mode": "client"
+  },
+  {
+   "order": 170,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Embedded Credentials Detector",
+   "slug": "url-embedded-credentials-detector",
+   "mode": "client"
+  },
+  {
+   "order": 171,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Unsafe Scheme Detector",
+   "slug": "url-unsafe-scheme-detector",
+   "mode": "client"
+  },
+  {
+   "order": 172,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Mixed Content Checker",
+   "slug": "url-mixed-content-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 173,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Open Redirect Risk Analyzer",
+   "slug": "url-open-redirect-risk-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 174,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Path Traversal Pattern Detector",
+   "slug": "url-path-traversal-pattern-detector",
+   "mode": "client"
+  },
+  {
+   "order": 175,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL SSRF Risk Analyzer",
+   "slug": "url-ssrf-risk-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 176,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Injection Pattern Detector",
+   "slug": "url-injection-pattern-detector",
+   "mode": "client"
+  },
+  {
+   "order": 177,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Encoded Payload Inspector",
+   "slug": "url-encoded-payload-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 178,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Multiple Encoding Analyzer",
+   "slug": "url-multiple-encoding-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 179,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Private IP Detector",
+   "slug": "url-private-ip-detector",
+   "mode": "client"
+  },
+  {
+   "order": 180,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Loopback Address Detector",
+   "slug": "url-loopback-address-detector",
+   "mode": "client"
+  },
+  {
+   "order": 181,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Reserved IP Detector",
+   "slug": "url-reserved-ip-detector",
+   "mode": "client"
+  },
+  {
+   "order": 182,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Allowlist Validator",
+   "slug": "url-allowlist-validator",
+   "mode": "client"
+  },
+  {
+   "order": 183,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Blocklist Validator",
+   "slug": "url-blocklist-validator",
+   "mode": "client"
+  },
+  {
+   "order": 184,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Security Checklist Generator",
+   "slug": "url-security-checklist-generator",
+   "mode": "client"
+  },
+  {
+   "order": 185,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "Signed URL Generator",
+   "slug": "signed-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 186,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "Signed URL Validator",
+   "slug": "signed-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 187,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Signature Generator",
+   "slug": "url-signature-generator",
+   "mode": "client"
+  },
+  {
+   "order": 188,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Signature Validator",
+   "slug": "url-signature-validator",
+   "mode": "client"
+  },
+  {
+   "order": 189,
+   "group": "URL Security Tools",
+   "groupSlug": "url-security-tools",
+   "name": "URL Expiration Calculator",
+   "slug": "url-expiration-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 190,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "SEO URL Analyzer",
+   "slug": "seo-url-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 191,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "SEO-Friendly URL Checker",
+   "slug": "seo-friendly-url-checker",
+   "mode": "client"
+  },
+  {
+   "order": 192,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "SEO Slug Generator",
+   "slug": "seo-slug-generator",
+   "mode": "client"
+  },
+  {
+   "order": 193,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Keyword Extractor",
+   "slug": "url-keyword-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 194,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Keyword Analyzer",
+   "slug": "url-keyword-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 195,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Readability Checker",
+   "slug": "url-readability-checker",
+   "mode": "client"
+  },
+  {
+   "order": 196,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Length SEO Checker",
+   "slug": "url-length-seo-checker",
+   "mode": "client"
+  },
+  {
+   "order": 197,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Depth Analyzer",
+   "slug": "url-depth-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 198,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Structure SEO Checker",
+   "slug": "url-structure-seo-checker",
+   "mode": "client"
+  },
+  {
+   "order": 199,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Canonical URL Checker",
+   "slug": "canonical-url-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 200,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Canonical Tag Generator",
+   "slug": "canonical-tag-generator",
+   "mode": "client"
+  },
+  {
+   "order": 201,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Canonical Tag Extractor",
+   "slug": "canonical-tag-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 202,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Duplicate URL Detector",
+   "slug": "duplicate-url-detector",
+   "mode": "client"
+  },
+  {
+   "order": 203,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Duplicate Content URL Analyzer",
+   "slug": "duplicate-content-url-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 204,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Robots.txt URL Rule Tester",
+   "slug": "robots-txt-url-rule-tester",
+   "mode": "client"
+  },
+  {
+   "order": 205,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Sitemap URL Extractor",
+   "slug": "sitemap-url-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 206,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Sitemap URL Comparison",
+   "slug": "sitemap-url-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 207,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Sitemap URL Filter",
+   "slug": "sitemap-url-filter",
+   "mode": "client"
+  },
+  {
+   "order": 208,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Hreflang URL Generator",
+   "slug": "hreflang-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 209,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Hreflang URL Validator",
+   "slug": "hreflang-url-validator",
+   "mode": "client"
+  },
+  {
+   "order": 210,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Internal Link Extractor",
+   "slug": "internal-link-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 211,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "External Link Extractor",
+   "slug": "external-link-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 212,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Broken Internal Link Checker",
+   "slug": "broken-internal-link-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 213,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "Broken External Link Checker",
+   "slug": "broken-external-link-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 214,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "URL Migration Mapping Generator",
+   "slug": "url-migration-mapping-generator",
+   "mode": "client"
+  },
+  {
+   "order": 215,
+   "group": "SEO URL Tools",
+   "groupSlug": "seo-url-tools",
+   "name": "SEO Redirect Mapping Generator",
+   "slug": "seo-redirect-mapping-generator",
+   "mode": "client"
+  },
+  {
+   "order": 216,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM URL Builder",
+   "slug": "utm-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 217,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Campaign URL Generator",
+   "slug": "utm-campaign-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 218,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Parameter Generator",
+   "slug": "utm-parameter-generator",
+   "mode": "client"
+  },
+  {
+   "order": 219,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Parameter Extractor",
+   "slug": "utm-parameter-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 220,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Parameter Validator",
+   "slug": "utm-parameter-validator",
+   "mode": "client"
+  },
+  {
+   "order": 221,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Parameter Editor",
+   "slug": "utm-parameter-editor",
+   "mode": "client"
+  },
+  {
+   "order": 222,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM Parameter Remover",
+   "slug": "utm-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 223,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "UTM URL Comparison",
+   "slug": "utm-url-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 224,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Bulk UTM URL Generator",
+   "slug": "bulk-utm-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 225,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Campaign Tracking URL Generator",
+   "slug": "campaign-tracking-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 226,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Google Analytics Campaign URL Builder",
+   "slug": "google-analytics-campaign-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 227,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Social Media Campaign URL Builder",
+   "slug": "social-media-campaign-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 228,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Email Campaign URL Builder",
+   "slug": "email-campaign-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 229,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Affiliate Link Builder",
+   "slug": "affiliate-link-builder",
+   "mode": "client"
+  },
+  {
+   "order": 230,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Referral Link Generator",
+   "slug": "referral-link-generator",
+   "mode": "client"
+  },
+  {
+   "order": 231,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Referral Parameter Extractor",
+   "slug": "referral-parameter-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 232,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Tracking Parameter Detector",
+   "slug": "tracking-parameter-detector",
+   "mode": "client"
+  },
+  {
+   "order": 233,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Tracking Parameter Cleaner",
+   "slug": "tracking-parameter-cleaner",
+   "mode": "client"
+  },
+  {
+   "order": 234,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Facebook Tracking Parameter Remover",
+   "slug": "facebook-tracking-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 235,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Google Tracking Parameter Remover",
+   "slug": "google-tracking-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 236,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Microsoft Tracking Parameter Remover",
+   "slug": "microsoft-tracking-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 237,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Marketing URL Formatter",
+   "slug": "marketing-url-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 238,
+   "group": "UTM & Marketing URL Tools",
+   "groupSlug": "utm-marketing-url-tools",
+   "name": "Campaign URL Exporter",
+   "slug": "campaign-url-exporter",
+   "mode": "client"
+  },
+  {
+   "order": 239,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from Text",
+   "slug": "url-extractor-from-text",
+   "mode": "client"
+  },
+  {
+   "order": 240,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from HTML",
+   "slug": "url-extractor-from-html",
+   "mode": "client"
+  },
+  {
+   "order": 241,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from JSON",
+   "slug": "url-extractor-from-json",
+   "mode": "client"
+  },
+  {
+   "order": 242,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from XML",
+   "slug": "url-extractor-from-xml",
+   "mode": "client"
+  },
+  {
+   "order": 243,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from YAML",
+   "slug": "url-extractor-from-yaml",
+   "mode": "client"
+  },
+  {
+   "order": 244,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from CSV",
+   "slug": "url-extractor-from-csv",
+   "mode": "client"
+  },
+  {
+   "order": 245,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from Markdown",
+   "slug": "url-extractor-from-markdown",
+   "mode": "client"
+  },
+  {
+   "order": 246,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from CSS",
+   "slug": "url-extractor-from-css",
+   "mode": "client"
+  },
+  {
+   "order": 247,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from JavaScript",
+   "slug": "url-extractor-from-javascript",
+   "mode": "client"
+  },
+  {
+   "order": 248,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from Log Files",
+   "slug": "url-extractor-from-log-files",
+   "mode": "client"
+  },
+  {
+   "order": 249,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from Sitemap",
+   "slug": "url-extractor-from-sitemap",
+   "mode": "client"
+  },
+  {
+   "order": 250,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Extractor from Uploaded Files",
+   "slug": "url-extractor-from-uploaded-files",
+   "mode": "client"
+  },
+  {
+   "order": 251,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Parser",
+   "slug": "bulk-url-parser",
+   "mode": "client"
+  },
+  {
+   "order": 252,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Normalizer",
+   "slug": "bulk-url-normalizer",
+   "mode": "client"
+  },
+  {
+   "order": 253,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Cleaner",
+   "slug": "bulk-url-cleaner",
+   "mode": "client"
+  },
+  {
+   "order": 254,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Availability Checker",
+   "slug": "bulk-url-availability-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 255,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Redirect Checker",
+   "slug": "bulk-url-redirect-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 256,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Status Code Checker",
+   "slug": "bulk-url-status-code-checker",
+   "mode": "server-network"
+  },
+  {
+   "order": 257,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Domain Extractor",
+   "slug": "bulk-url-domain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 258,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "Bulk URL Parameter Remover",
+   "slug": "bulk-url-parameter-remover",
+   "mode": "client"
+  },
+  {
+   "order": 259,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Duplicate Finder",
+   "slug": "url-duplicate-finder",
+   "mode": "client"
+  },
+  {
+   "order": 260,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL Duplicate Remover",
+   "slug": "url-duplicate-remover",
+   "mode": "client"
+  },
+  {
+   "order": 261,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Sorter",
+   "slug": "url-list-sorter",
+   "mode": "client"
+  },
+  {
+   "order": 262,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Filter",
+   "slug": "url-list-filter",
+   "mode": "client"
+  },
+  {
+   "order": 263,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Merger",
+   "slug": "url-list-merger",
+   "mode": "client"
+  },
+  {
+   "order": 264,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Splitter",
+   "slug": "url-list-splitter",
+   "mode": "client"
+  },
+  {
+   "order": 265,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Comparison",
+   "slug": "url-list-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 266,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Randomizer",
+   "slug": "url-list-randomizer",
+   "mode": "client"
+  },
+  {
+   "order": 267,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Group by Domain",
+   "slug": "url-list-group-by-domain",
+   "mode": "client"
+  },
+  {
+   "order": 268,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Group by Protocol",
+   "slug": "url-list-group-by-protocol",
+   "mode": "client"
+  },
+  {
+   "order": 269,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Group by Status Code",
+   "slug": "url-list-group-by-status-code",
+   "mode": "client"
+  },
+  {
+   "order": 270,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List Statistics Analyzer",
+   "slug": "url-list-statistics-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 271,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to JSON",
+   "slug": "url-list-to-json",
+   "mode": "client"
+  },
+  {
+   "order": 272,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to CSV",
+   "slug": "url-list-to-csv",
+   "mode": "client"
+  },
+  {
+   "order": 273,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to Excel",
+   "slug": "url-list-to-excel",
+   "mode": "client"
+  },
+  {
+   "order": 274,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to Markdown",
+   "slug": "url-list-to-markdown",
+   "mode": "client"
+  },
+  {
+   "order": 275,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to HTML Links",
+   "slug": "url-list-to-html-links",
+   "mode": "client"
+  },
+  {
+   "order": 276,
+   "group": "URL Extraction & Bulk Processing",
+   "groupSlug": "url-extraction-bulk-processing",
+   "name": "URL List to Text",
+   "slug": "url-list-to-text",
+   "mode": "client"
+  },
+  {
+   "order": 277,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Name Extractor",
+   "slug": "domain-name-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 278,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Root Domain Extractor",
+   "slug": "root-domain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 279,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Registrable Domain Extractor",
+   "slug": "registrable-domain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 280,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Subdomain Extractor",
+   "slug": "subdomain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 281,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Top-Level Domain Extractor",
+   "slug": "top-level-domain-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 282,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Public Suffix Detector",
+   "slug": "public-suffix-detector",
+   "mode": "client"
+  },
+  {
+   "order": 283,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Name Validator",
+   "slug": "domain-name-validator",
+   "mode": "client"
+  },
+  {
+   "order": 284,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Hostname Validator",
+   "slug": "hostname-validator",
+   "mode": "client"
+  },
+  {
+   "order": 285,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Name Normalizer",
+   "slug": "domain-name-normalizer",
+   "mode": "client"
+  },
+  {
+   "order": 286,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Name Comparison",
+   "slug": "domain-name-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 287,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain DNS Lookup",
+   "slug": "domain-dns-lookup",
+   "mode": "server-network"
+  },
+  {
+   "order": 288,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain IP Lookup",
+   "slug": "domain-ip-lookup",
+   "mode": "server-network"
+  },
+  {
+   "order": 289,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Reverse DNS Lookup",
+   "slug": "reverse-dns-lookup",
+   "mode": "server-network"
+  },
+  {
+   "order": 290,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain RDAP Lookup",
+   "slug": "domain-rdap-lookup",
+   "mode": "server-rdap"
+  },
+  {
+   "order": 291,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain WHOIS Lookup",
+   "slug": "domain-whois-lookup",
+   "mode": "server-rdap"
+  },
+  {
+   "order": 292,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Registration Information Checker",
+   "slug": "domain-registration-information-checker",
+   "mode": "server-rdap"
+  },
+  {
+   "order": 293,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Expiration Checker",
+   "slug": "domain-expiration-checker",
+   "mode": "server-rdap"
+  },
+  {
+   "order": 294,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain Availability Checker",
+   "slug": "domain-availability-checker",
+   "mode": "server-rdap"
+  },
+  {
+   "order": 295,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Internationalized Domain Name Inspector",
+   "slug": "internationalized-domain-name-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 296,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain List Extractor",
+   "slug": "domain-list-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 297,
+   "group": "Domain & Hostname Tools",
+   "groupSlug": "domain-hostname-tools",
+   "name": "Domain List Duplicate Remover",
+   "slug": "domain-list-duplicate-remover",
+   "mode": "client"
+  },
+  {
+   "order": 298,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Regex Generator",
+   "slug": "url-regex-generator",
+   "mode": "client"
+  },
+  {
+   "order": 299,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Regex Tester",
+   "slug": "url-regex-tester",
+   "mode": "client"
+  },
+  {
+   "order": 300,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Pattern Builder",
+   "slug": "url-pattern-builder",
+   "mode": "client"
+  },
+  {
+   "order": 301,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Pattern Matcher",
+   "slug": "url-pattern-matcher",
+   "mode": "client"
+  },
+  {
+   "order": 302,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Route Matcher",
+   "slug": "url-route-matcher",
+   "mode": "client"
+  },
+  {
+   "order": 303,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Route Generator",
+   "slug": "url-route-generator",
+   "mode": "client"
+  },
+  {
+   "order": 304,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Dynamic Route Generator",
+   "slug": "dynamic-route-generator",
+   "mode": "client"
+  },
+  {
+   "order": 305,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Path Variable Extractor",
+   "slug": "url-path-variable-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 306,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Path Parameter Builder",
+   "slug": "url-path-parameter-builder",
+   "mode": "client"
+  },
+  {
+   "order": 307,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Route Parameter Validator",
+   "slug": "url-route-parameter-validator",
+   "mode": "client"
+  },
+  {
+   "order": 308,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Wildcard Pattern Generator",
+   "slug": "url-wildcard-pattern-generator",
+   "mode": "client"
+  },
+  {
+   "order": 309,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Wildcard Pattern Tester",
+   "slug": "url-wildcard-pattern-tester",
+   "mode": "client"
+  },
+  {
+   "order": 310,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Template Variable Extractor",
+   "slug": "url-template-variable-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 311,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Template Comparison",
+   "slug": "url-template-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 312,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Route Conflict Detector",
+   "slug": "url-route-conflict-detector",
+   "mode": "client"
+  },
+  {
+   "order": 313,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "URL Routing Rule Analyzer",
+   "slug": "url-routing-rule-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 314,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Next.js Route Generator",
+   "slug": "nextjs-route-generator",
+   "mode": "client"
+  },
+  {
+   "order": 315,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Spring Boot Route Generator",
+   "slug": "spring-boot-route-generator",
+   "mode": "client"
+  },
+  {
+   "order": 316,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Express Route Generator",
+   "slug": "express-route-generator",
+   "mode": "client"
+  },
+  {
+   "order": 317,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Nginx Location Pattern Generator",
+   "slug": "nginx-location-pattern-generator",
+   "mode": "client"
+  },
+  {
+   "order": 318,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "Apache Rewrite Pattern Generator",
+   "slug": "apache-rewrite-pattern-generator",
+   "mode": "client"
+  },
+  {
+   "order": 319,
+   "group": "URL Pattern & Routing Tools",
+   "groupSlug": "url-pattern-routing-tools",
+   "name": "API Gateway Route Pattern Generator",
+   "slug": "api-gateway-route-pattern-generator",
+   "mode": "client"
+  },
+  {
+   "order": 320,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Data URI Builder",
+   "slug": "data-uri-builder",
+   "mode": "client"
+  },
+  {
+   "order": 321,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Blob URL Reference",
+   "slug": "blob-url-reference",
+   "mode": "client"
+  },
+  {
+   "order": 322,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "File URI Builder",
+   "slug": "file-uri-builder",
+   "mode": "client"
+  },
+  {
+   "order": 323,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "File URI Parser",
+   "slug": "file-uri-parser",
+   "mode": "client"
+  },
+  {
+   "order": 324,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "FTP URL Builder",
+   "slug": "ftp-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 325,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "SFTP URL Builder",
+   "slug": "sftp-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 326,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "WebSocket URL Builder",
+   "slug": "websocket-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 327,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "JDBC URL Builder",
+   "slug": "jdbc-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 328,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "JDBC URL Parser",
+   "slug": "jdbc-url-parser",
+   "mode": "client"
+  },
+  {
+   "order": 329,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "PostgreSQL Connection URL Builder",
+   "slug": "postgresql-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 330,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "MySQL Connection URL Builder",
+   "slug": "mysql-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 331,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "MariaDB Connection URL Builder",
+   "slug": "mariadb-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 332,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Oracle JDBC URL Builder",
+   "slug": "oracle-jdbc-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 333,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "SQL Server Connection URL Builder",
+   "slug": "sql-server-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 334,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "MongoDB Connection URI Builder",
+   "slug": "mongodb-connection-uri-builder",
+   "mode": "client"
+  },
+  {
+   "order": 335,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Redis Connection URL Builder",
+   "slug": "redis-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 336,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "AMQP Connection URL Builder",
+   "slug": "amqp-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 337,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "MQTT Connection URL Builder",
+   "slug": "mqtt-connection-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 338,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "LDAP URL Builder",
+   "slug": "ldap-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 339,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "SSH Connection URI Builder",
+   "slug": "ssh-connection-uri-builder",
+   "mode": "client"
+  },
+  {
+   "order": 340,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Git Repository URL Converter",
+   "slug": "git-repository-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 341,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Git SSH to HTTPS URL Converter",
+   "slug": "git-ssh-to-https-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 342,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Git HTTPS to SSH URL Converter",
+   "slug": "git-https-to-ssh-url-converter",
+   "mode": "client"
+  },
+  {
+   "order": 343,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Docker Registry URL Parser",
+   "slug": "docker-registry-url-parser",
+   "mode": "client"
+  },
+  {
+   "order": 344,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "Maven Repository URL Builder",
+   "slug": "maven-repository-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 345,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "S3 Object URL Builder",
+   "slug": "s3-object-url-builder",
+   "mode": "client"
+  },
+  {
+   "order": 346,
+   "group": "Special URL & Protocol Tools",
+   "groupSlug": "special-url-protocol-tools",
+   "name": "S3 Presigned URL Generator",
+   "slug": "s3-presigned-url-generator",
+   "mode": "client"
+  },
+  {
+   "order": 347,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Java URL Parser Code Generator",
+   "slug": "java-url-parser-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 348,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Java URI Builder Code Generator",
+   "slug": "java-uri-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 349,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Spring Boot URL Builder Code Generator",
+   "slug": "spring-boot-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 350,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Spring UriComponentsBuilder Generator",
+   "slug": "spring-uricomponentsbuilder-generator",
+   "mode": "client"
+  },
+  {
+   "order": 351,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "JavaScript URL API Code Generator",
+   "slug": "javascript-url-api-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 352,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "JavaScript URLSearchParams Code Generator",
+   "slug": "javascript-urlsearchparams-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 353,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "TypeScript URL Builder Code Generator",
+   "slug": "typescript-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 354,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Next.js URL Builder Code Generator",
+   "slug": "nextjs-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 355,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Node.js URL Parser Code Generator",
+   "slug": "nodejs-url-parser-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 356,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Python URL Parser Code Generator",
+   "slug": "python-url-parser-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 357,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Python URL Builder Code Generator",
+   "slug": "python-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 358,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "C# URL Builder Code Generator",
+   "slug": "csharp-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 359,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "PHP URL Builder Code Generator",
+   "slug": "php-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 360,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Go URL Builder Code Generator",
+   "slug": "go-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 361,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Kotlin URL Builder Code Generator",
+   "slug": "kotlin-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 362,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Rust URL Builder Code Generator",
+   "slug": "rust-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 363,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Ruby URL Builder Code Generator",
+   "slug": "ruby-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 364,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Swift URL Builder Code Generator",
+   "slug": "swift-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 365,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "Dart URL Builder Code Generator",
+   "slug": "dart-url-builder-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 366,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "URL Validation Code Generator",
+   "slug": "url-validation-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 367,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "URL Encoding Code Generator",
+   "slug": "url-encoding-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 368,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "URL Normalization Code Generator",
+   "slug": "url-normalization-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 369,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "URL Query Parameter Code Generator",
+   "slug": "url-query-parameter-code-generator",
+   "mode": "client"
+  },
+  {
+   "order": 370,
+   "group": "Programming & Integration",
+   "groupSlug": "programming-integration",
+   "name": "URL Redirect Configuration Generator",
+   "slug": "url-redirect-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 371,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Reference",
+   "slug": "url-reference",
+   "mode": "client"
+  },
+  {
+   "order": 372,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URI Reference",
+   "slug": "uri-reference",
+   "mode": "client"
+  },
+  {
+   "order": 373,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URN Reference",
+   "slug": "urn-reference",
+   "mode": "client"
+  },
+  {
+   "order": 374,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL vs URI vs URN",
+   "slug": "url-vs-uri-vs-urn",
+   "mode": "client"
+  },
+  {
+   "order": 375,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Structure Reference",
+   "slug": "url-structure-reference",
+   "mode": "client"
+  },
+  {
+   "order": 376,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Scheme Reference",
+   "slug": "url-scheme-reference",
+   "mode": "client"
+  },
+  {
+   "order": 377,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Protocol Reference",
+   "slug": "url-protocol-reference",
+   "mode": "client"
+  },
+  {
+   "order": 378,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Hostname Reference",
+   "slug": "url-hostname-reference",
+   "mode": "client"
+  },
+  {
+   "order": 379,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Port Reference",
+   "slug": "url-port-reference",
+   "mode": "client"
+  },
+  {
+   "order": 380,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Path Reference",
+   "slug": "url-path-reference",
+   "mode": "client"
+  },
+  {
+   "order": 381,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Query Parameter Reference",
+   "slug": "url-query-parameter-reference",
+   "mode": "client"
+  },
+  {
+   "order": 382,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Fragment Reference",
+   "slug": "url-fragment-reference",
+   "mode": "client"
+  },
+  {
+   "order": 383,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Percent Encoding Reference",
+   "slug": "percent-encoding-reference",
+   "mode": "client"
+  },
+  {
+   "order": 384,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Reserved Characters Reference",
+   "slug": "url-reserved-characters-reference",
+   "mode": "client"
+  },
+  {
+   "order": 385,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Unreserved Characters Reference",
+   "slug": "url-unreserved-characters-reference",
+   "mode": "client"
+  },
+  {
+   "order": 386,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Absolute and Relative URL Reference",
+   "slug": "absolute-and-relative-url-reference",
+   "mode": "client"
+  },
+  {
+   "order": 387,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Normalization Reference",
+   "slug": "url-normalization-reference",
+   "mode": "client"
+  },
+  {
+   "order": 388,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Canonicalization Reference",
+   "slug": "url-canonicalization-reference",
+   "mode": "client"
+  },
+  {
+   "order": 389,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Template Reference",
+   "slug": "url-template-reference",
+   "mode": "client"
+  },
+  {
+   "order": 390,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Pattern Reference",
+   "slug": "url-pattern-reference",
+   "mode": "client"
+  },
+  {
+   "order": 391,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Redirect Reference",
+   "slug": "url-redirect-reference",
+   "mode": "client"
+  },
+  {
+   "order": 392,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Domain Name Reference",
+   "slug": "domain-name-reference",
+   "mode": "client"
+  },
+  {
+   "order": 393,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Public Suffix Reference",
+   "slug": "public-suffix-reference",
+   "mode": "client"
+  },
+  {
+   "order": 394,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Punycode Reference",
+   "slug": "punycode-reference",
+   "mode": "client"
+  },
+  {
+   "order": 395,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Internationalized Domain Name Reference",
+   "slug": "internationalized-domain-name-reference",
+   "mode": "client"
+  },
+  {
+   "order": 396,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "UTM Parameter Reference",
+   "slug": "utm-parameter-reference",
+   "mode": "client"
+  },
+  {
+   "order": 397,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Shortening Reference",
+   "slug": "url-shortening-reference",
+   "mode": "client"
+  },
+  {
+   "order": 398,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Signed URL Reference",
+   "slug": "signed-url-reference",
+   "mode": "client"
+  },
+  {
+   "order": 399,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "Deep Link Reference",
+   "slug": "deep-link-reference",
+   "mode": "client"
+  },
+  {
+   "order": 400,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "JDBC Connection URL Reference",
+   "slug": "jdbc-connection-url-reference",
+   "mode": "client"
+  },
+  {
+   "order": 401,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Security Reference",
+   "slug": "url-security-reference",
+   "mode": "client"
+  },
+  {
+   "order": 402,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL SEO Best Practices",
+   "slug": "url-seo-best-practices",
+   "mode": "client"
+  },
+  {
+   "order": 403,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "URL Development Best Practices",
+   "slug": "url-development-best-practices",
+   "mode": "client"
+  },
+  {
+   "order": 404,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "RFC 3986 Reference",
+   "slug": "rfc-3986-reference",
+   "mode": "client"
+  },
+  {
+   "order": 405,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "RFC 3987 Reference",
+   "slug": "rfc-3987-reference",
+   "mode": "client"
+  },
+  {
+   "order": 406,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "RFC 6570 Reference",
+   "slug": "rfc-6570-reference",
+   "mode": "client"
+  },
+  {
+   "order": 407,
+   "group": "Learning & References",
+   "groupSlug": "learning-references",
+   "name": "WHATWG URL Standard Reference",
+   "slug": "whatwg-url-standard-reference",
+   "mode": "client"
+  }
+ ]
+}

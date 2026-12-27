@@ -1293,6 +1293,8 @@
   "studio": {
     "back": "Back to tools",
     "onDevice": "On your device",
+    "onServer": "Sent to our server",
+    "mayUseServer": "Can use our server",
     "options": "Options",
     "optionsCount": "{{count}} changed from default",
     "optionsHelp": "Change how this tool works.",

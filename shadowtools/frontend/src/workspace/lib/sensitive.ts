@@ -3,6 +3,10 @@ import type { OptionField } from "@/features/categories";
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { API_UI } from "@/tools/client/api/ui-meta";
 import { NGINX_LOG_SLUGS } from "@/tools/client/nginx/logs/slugs";
+import { URL_SENSITIVE_SLUGS } from "@/workspace/screens/url/slug-sets";
+import { DOCKER_SENSITIVE_SLUGS } from "@/workspace/screens/docker/slug-sets";
+import { GIT_SENSITIVE_SLUGS } from "@/workspace/screens/git/slug-sets";
+import { CRON_SENSITIVE_SLUGS } from "@/workspace/screens/cron/slug-sets";
 
 const SENSITIVE_SLUG =
   /password|passphrase|secret|jwt|encrypt|decrypt|cipher|private|token|hmac|aes|rsa|pgp|key-?pair|otp|totp|signature|connection-string|ssl-connection|pgbouncer|hba-configuration|sensitive-data|create-user|alter-user|permission-analyzer/i;
@@ -23,6 +27,10 @@ const SECURITY_TOOL_SLUGS = new Set<string>([
   ...CLIENT_CATEGORY_SLUGS["security-privacy-tools"],
   ...CLIENT_CATEGORY_SLUGS["crypto-tools"],
   ...CLIENT_CATEGORY_SLUGS["jwt-tools"],
+  ...URL_SENSITIVE_SLUGS,
+  ...DOCKER_SENSITIVE_SLUGS,
+  ...GIT_SENSITIVE_SLUGS,
+  ...CRON_SENSITIVE_SLUGS,
   "hashids-encoder-decoder",
   "session-id-generator",
   "cryptographically-secure-id-generator",

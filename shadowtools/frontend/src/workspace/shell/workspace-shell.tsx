@@ -11,6 +11,7 @@ import { useFullscreenOverlay } from "@/hooks/use-fullscreen-overlay";
 import { cn } from "@/lib/utils";
 import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
 import { useToolLayout } from "../state/hooks";
+import { dataPlace } from "../lib/server-backed";
 import { ResizablePanels } from "./resizable-panels";
 
 export type MobilePane = "input" | "output";
@@ -54,6 +55,7 @@ export function WorkspaceShell({
   const mobile = useMediaQuery(MOBILE_QUERY);
   const [layout, setLayout] = useToolLayout(slug);
   const focus = layout.focus;
+  const place = dataPlace(slug);
   const exitFocus = useCallback(() => setLayout({ focus: false }), [setLayout]);
   useFullscreenOverlay(focus && !previewMode, exitFocus);
   const root = useRef<HTMLElement>(null);
@@ -106,11 +108,17 @@ export function WorkspaceShell({
         {!focus && <h2 className="min-w-0 truncate text-sm font-semibold max-sm:flex-1">{title}</h2>}
         {!focus && (
           <span
-            className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 sm:inline-flex"
+            className={cn(
+              "hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-flex",
+              place === "device"
+                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                : "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+            )}
             data-testid="on-device-pill"
+            data-place={place}
           >
             <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-            {t("studio.onDevice")}
+            {t(place === "server" ? "studio.onServer" : place === "maybe" ? "studio.mayUseServer" : "studio.onDevice")}
           </span>
         )}
         <div className="ml-auto flex min-w-0 items-center gap-1">

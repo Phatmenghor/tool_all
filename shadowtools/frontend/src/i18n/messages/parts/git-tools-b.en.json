@@ -1,0 +1,15 @@
+{
+  "gitTools": {
+    "errors": {
+      "bBadRev": "\"{{value}}\" is not a safe revision: it must not start with a dash or contain spaces, quotes or shell characters.",
+      "bBadRef": "\"{{value}}\" is not a valid branch or tag name (see git check-ref-format).",
+      "bBadPath": "\"{{value}}\" is not a safe path: no control characters, no leading dash.",
+      "bParse": "{{what}}: {{detail}}",
+      "bPrivateKey": "This looks like a PRIVATE key. The tool never accepts private keys: paste only the public key line (.pub) and rotate the key if it left your machine.",
+      "bSections": "Expected the sections separated by marker lines: {{markers}}.",
+      "bScript": "Simulator script problem: {{detail}}",
+      "bTooBig": "The input has more than {{max}} {{what}}. Split it into smaller runs.",
+      "bNothing": "Nothing to do: {{detail}}"
+    }
+  }
+}

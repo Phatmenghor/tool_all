@@ -11,6 +11,10 @@ import { JWT_DOCS } from "./jwt";
 import { UUID_DOCS } from "./uuid";
 import { COLOR_DOCS } from "./color";
 import { DATAGEN_DOCS } from "./datagen";
+import { URL_DOCS } from "./url";
+import { CRON_DOCS } from "./cron";
+import { DOCKER_DOCS } from "./docker";
+import { GIT_DOCS } from "./git";
 
 /** Hand-written documentation modules (append only; e.g. `...NGINX_DOCS` from "./nginx"). */
 export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
@@ -25,6 +29,10 @@ export const DOC_SOURCES: readonly (readonly ToolDoc[])[] = [
   CRYPTO_DOCS,
   COLOR_DOCS,
   DATAGEN_DOCS,
+  URL_DOCS,
+  CRON_DOCS,
+  DOCKER_DOCS,
+  GIT_DOCS,
 ];
 
 let index: Map<string, ToolDoc> | null = null;

@@ -32,7 +32,7 @@ export function optionSummary(fields: OptionField[], values: OptionValues, local
       if (v === undefined || v === "") return null;
       const label = locale === "kh" && f.labelKh?.trim() ? f.labelKh : f.label;
       if (typeof v === "boolean") return v ? label : `${label}: ${off}`;
-      const shown = displayValue(f, v, locale, on, off);
+      const shown = isSensitiveField(f) ? "••••••" : displayValue(f, v, locale, on, off);
       return f.type === "select" ? shown : `${label}: ${shown}`;
     })
     .filter((x): x is string => Boolean(x));

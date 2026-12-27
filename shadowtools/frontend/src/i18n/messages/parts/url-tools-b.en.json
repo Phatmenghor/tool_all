@@ -1,0 +1,33 @@
+{
+  "urlTools": {
+    "errors": {
+      "bEmptyInput": "Enter at least one non-empty line first.",
+      "bTooManyLines": "There are more than {max} lines. Split the list into smaller runs.",
+      "bNeedWebUrl": "Enter a web URL that starts with http:// or https://.",
+      "bNeedValue": "Enter a value in both fields first.",
+      "bRequiredFields": "These required fields are missing: {fields}.",
+      "bRegexUnsafe": "This pattern is refused because it could run for a very long time (nested quantifiers, backreferences, lookarounds or more than 200 characters).",
+      "bRegexInvalid": "The regular expression is not valid.",
+      "bBadSitemap": "The text is not a readable sitemap (expected a urlset, a sitemap index or one URL per line).",
+      "bNoWebCrypto": "This browser does not provide WebCrypto (crypto.subtle), which is needed for signing. Use a current browser over HTTPS.",
+      "bNoRules": "Enter at least one rule first.",
+      "bNoHreflang": "Enter at least one language and URL pair first.",
+      "bNeedUrls": "Enter at least one URL first.",
+      "bNeedTwoUrls": "Enter two URLs to compare.",
+      "bNeedSecret": "Enter the secret key first. It is used only in this browser and is never shown in the result.",
+      "bNeedPattern": "Enter a pattern or value to filter by.",
+      "bNeedNames": "Enter at least one parameter name.",
+      "bNeedKeyword": "Enter at least one keyword.",
+      "bNeedEdit": "Enter at least one parameter to set or remove.",
+      "bNeedCodes": "Enter at least one code first.",
+      "bNeedChannels": "Enter at least one channel first.",
+      "bNeedAccessKey": "Enter the access key ID first.",
+      "bBadTime": "The time \"{value}\" is not valid: use an ISO date such as 2026-01-31T12:00:00Z or a Unix timestamp.",
+      "bBadPair": "The line \"{line}\" must be in the form from => to.",
+      "bBadKeyValue": "The line \"{line}\" must be in the form name=value.",
+      "bBadHreflangLine": "The line \"{line}\" must be a language code and a URL, for example en https://example.com/.",
+      "bBadChannel": "The channel \"{line}\" is not valid.",
+      "bBadBase": "The base URL must be absolute and start with http:// or https://."
+    }
+  }
+}

@@ -78,6 +78,58 @@ export async function loadFamilySamples(slug: string, kh: boolean): Promise<Fami
         kh,
       );
     }
+    if ((CLIENT_CATEGORY_SLUGS["url-tools"] as readonly string[]).includes(slug)) {
+      const m = await import("@/tools/client/url");
+      const tool = m.URL_TOOLS[slug];
+      return toExamples(
+        tool
+          ? tool.samples.map((s) => {
+              const { input, ...rest } = s;
+              return { source: input === undefined ? "" : String(input), options: rest };
+            })
+          : [],
+        kh,
+      );
+    }
+    if ((CLIENT_CATEGORY_SLUGS["docker-tools"] as readonly string[]).includes(slug)) {
+      const m = await import("@/tools/client/docker");
+      const tool = m.DOCKER_TOOLS[slug];
+      return toExamples(
+        tool
+          ? tool.samples.map((s) => {
+              const { input, ...rest } = s;
+              return { source: input === undefined ? "" : String(input), options: rest };
+            })
+          : [],
+        kh,
+      );
+    }
+    if ((CLIENT_CATEGORY_SLUGS["cron-tools"] as readonly string[]).includes(slug)) {
+      const m = await import("@/tools/client/cron");
+      const tool = m.CRON_TOOLS[slug];
+      return toExamples(
+        tool
+          ? tool.samples.map((s) => {
+              const { input, ...rest } = s;
+              return { source: input === undefined ? "" : String(input), options: rest };
+            })
+          : [],
+        kh,
+      );
+    }
+    if ((CLIENT_CATEGORY_SLUGS["git-tools"] as readonly string[]).includes(slug)) {
+      const m = await import("@/tools/client/git");
+      const tool = m.GIT_TOOLS[slug];
+      return toExamples(
+        tool
+          ? tool.samples.map((s) => {
+              const { input, ...rest } = s;
+              return { source: input === undefined ? "" : String(input), options: rest };
+            })
+          : [],
+        kh,
+      );
+    }
   } catch {
     return [];
   }

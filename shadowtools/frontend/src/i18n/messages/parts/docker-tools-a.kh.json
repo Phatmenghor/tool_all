@@ -1,0 +1,20 @@
+{
+  "dockerTools": {
+    "errors": {
+      "inputTooLarge": "ធាតុចូលធំជាងកម្រិតសុវត្ថិភាព {{limit}} តួអក្សរ។",
+      "countOutOfRange": "ចំនួនត្រូវជាលេខគត់ពី ១ ដល់ {{max}}។",
+      "emptyInput": "សូមបញ្ចូល {{name}} ជាមុន។",
+      "lineTooLong": "បន្ទាត់ទី {{line}} វែងជាង {{max}} តួអក្សរ។",
+      "tooManyLines": "មានលើស {{max}} បន្ទាត់។ សូមបំបែកធាតុចូលជាការដំណើរការតូចៗ។",
+      "nullByte": "ធាតុចូលមានបៃ NUL (ទិន្នន័យគោលពីរ) ដែលមិនមែនជាអត្ថបទ។",
+      "unterminatedQuote": "សញ្ញាសម្រង់មួយមិនត្រូវបានបិទក្នុងពាក្យបញ្ជា។",
+      "invalidJson": "មិនអាចអាន JSON បានទេ៖ {{message}}",
+      "composeNotMapping": "ឯកសារ Compose ត្រូវតែជា mapping ដែលមានគ្រាប់ចុចដូចជា services។",
+      "composeMultiDoc": "ឯកសារ Compose មាន YAML document ច្រើនជាងមួយ សូមរក្សាតែមួយ។",
+      "composeTooDeep": "ឯកសារ Compose ស្រទាប់ជ្រៅពេកមិនអាចបញ្ចូលគ្នាដោយសុវត្ថិភាពបានទេ។",
+      "invalidDockerfile": "នេះមិនមើលទៅដូច Dockerfile ទេ៖ {{message}}",
+      "badInput": "ធាតុចូលមិនត្រឹមត្រូវ៖ {{message}}",
+      "tooManyItems": "មានធាតុលើស {{max}} សូមបំបែកធាតុចូលជាការដំណើរការតូចៗ។"
+    }
+  }
+}

@@ -1,0 +1,4675 @@
+{
+ "category": "developer-tools",
+ "subcategory": "cron-tools",
+ "title": "Cron Tools",
+ "groups": [
+  {
+   "slug": "cron-expression-generators",
+   "name": "Cron Expression Generators",
+   "count": 25
+  },
+  {
+   "slug": "cron-common-schedule-generators",
+   "name": "Common Schedule Generators",
+   "count": 37
+  },
+  {
+   "slug": "cron-parsing-and-explanation",
+   "name": "Cron Parsing & Explanation",
+   "count": 22
+  },
+  {
+   "slug": "cron-validation-and-analysis",
+   "name": "Cron Validation & Analysis",
+   "count": 26
+  },
+  {
+   "slug": "cron-execution-calculators",
+   "name": "Cron Execution Calculators",
+   "count": 25
+  },
+  {
+   "slug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Tools",
+   "count": 19
+  },
+  {
+   "slug": "cron-conversion-tools",
+   "name": "Cron Conversion Tools",
+   "count": 27
+  },
+  {
+   "slug": "crontab-management-tools",
+   "name": "Crontab Management Tools",
+   "count": 29
+  },
+  {
+   "slug": "cron-linux-cron-command-generators",
+   "name": "Linux Cron Command Generators",
+   "count": 21
+  },
+  {
+   "slug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Tools",
+   "count": 19
+  },
+  {
+   "slug": "cron-docker-cron-tools",
+   "name": "Docker Cron Tools",
+   "count": 21
+  },
+  {
+   "slug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Tools",
+   "count": 19
+  },
+  {
+   "slug": "cron-application-scheduler-tools",
+   "name": "Application Scheduler Tools",
+   "count": 35
+  },
+  {
+   "slug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Cloud & CI/CD Scheduler Tools",
+   "count": 22
+  },
+  {
+   "slug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Job Tools",
+   "count": 21
+  },
+  {
+   "slug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Task & Automation Generators",
+   "count": 36
+  },
+  {
+   "slug": "cron-monitoring-and-logging",
+   "name": "Cron Monitoring & Logging",
+   "count": 33
+  },
+  {
+   "slug": "cron-reliability-and-security",
+   "name": "Cron Reliability & Security",
+   "count": 28
+  },
+  {
+   "slug": "cron-visualization-and-testing",
+   "name": "Cron Visualization & Testing",
+   "count": 31
+  },
+  {
+   "slug": "cron-troubleshooting-tools",
+   "name": "Cron Troubleshooting Tools",
+   "count": 29
+  },
+  {
+   "slug": "cron-learning-and-references",
+   "name": "Learning & References",
+   "count": 45
+  }
+ ],
+ "reusedExisting": [
+  "cron-expression-parser",
+  "docker-scheduled-cleanup-generator",
+  "kubernetes-cronjob-generator"
+ ],
+ "links": [
+  {
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Expression Parser",
+   "slug": "cron-expression-parser"
+  },
+  {
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Generator",
+   "slug": "kubernetes-cronjob-generator"
+  },
+  {
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Cleanup Generator",
+   "slug": "docker-scheduled-cleanup-generator"
+  }
+ ],
+ "tools": [
+  {
+   "order": 1,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Cron Expression Generator",
+   "slug": "cron-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 2,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Advanced Cron Expression Builder",
+   "slug": "advanced-cron-expression-builder",
+   "mode": "client"
+  },
+  {
+   "order": 3,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Standard 5-Field Cron Generator",
+   "slug": "standard-5-field-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 4,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "6-Field Cron Generator",
+   "slug": "6-field-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 5,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "7-Field Cron Generator",
+   "slug": "7-field-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 6,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Unix Cron Generator",
+   "slug": "unix-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 7,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Linux Cron Generator",
+   "slug": "linux-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 8,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Quartz Cron Generator",
+   "slug": "quartz-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 9,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Spring Boot Cron Generator",
+   "slug": "spring-boot-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 10,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Spring Scheduler Cron Generator",
+   "slug": "spring-scheduler-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 11,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Kubernetes CronJob Expression Generator",
+   "slug": "kubernetes-cronjob-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 12,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "GitHub Actions Cron Generator",
+   "slug": "github-actions-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 13,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "GitLab CI Cron Generator",
+   "slug": "gitlab-ci-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 14,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Jenkins Cron Generator",
+   "slug": "jenkins-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 15,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "AWS EventBridge Cron Generator",
+   "slug": "aws-eventbridge-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 16,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Azure Functions NCRONTAB Generator",
+   "slug": "azure-functions-ncrontab-generator",
+   "mode": "client"
+  },
+  {
+   "order": 17,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Google Cloud Scheduler Cron Generator",
+   "slug": "google-cloud-scheduler-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 18,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Google Cloud Run Job Schedule Generator",
+   "slug": "google-cloud-run-job-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 19,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Node.js Cron Generator",
+   "slug": "nodejs-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 20,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Python Cron Generator",
+   "slug": "python-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 21,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Hangfire Cron Generator",
+   "slug": "hangfire-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 22,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Laravel Scheduler Expression Generator",
+   "slug": "laravel-scheduler-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 23,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "WordPress Cron Schedule Generator",
+   "slug": "wordpress-cron-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 24,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Docker Cron Expression Generator",
+   "slug": "docker-cron-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 25,
+   "group": "Cron Expression Generators",
+   "groupSlug": "cron-expression-generators",
+   "name": "Natural Language to Cron Generator",
+   "slug": "natural-language-to-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 26,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every Second Cron Generator",
+   "slug": "every-second-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 27,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every Minute Cron Generator",
+   "slug": "every-minute-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 28,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every 5 Minutes Cron Generator",
+   "slug": "every-5-minutes-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 29,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every 10 Minutes Cron Generator",
+   "slug": "every-10-minutes-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 30,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every 15 Minutes Cron Generator",
+   "slug": "every-15-minutes-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 31,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every 30 Minutes Cron Generator",
+   "slug": "every-30-minutes-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 32,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Hourly Cron Generator",
+   "slug": "hourly-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 33,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Every N Hours Cron Generator",
+   "slug": "every-n-hours-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 34,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Daily Cron Generator",
+   "slug": "daily-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 35,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Twice Daily Cron Generator",
+   "slug": "twice-daily-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 36,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Weekly Cron Generator",
+   "slug": "weekly-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 37,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Biweekly Schedule Generator",
+   "slug": "biweekly-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 38,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Monthly Cron Generator",
+   "slug": "monthly-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 39,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Quarterly Cron Generator",
+   "slug": "quarterly-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 40,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Yearly Cron Generator",
+   "slug": "yearly-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 41,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Weekday Cron Generator",
+   "slug": "weekday-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 42,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Weekend Cron Generator",
+   "slug": "weekend-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 43,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Business Hours Cron Generator",
+   "slug": "business-hours-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 44,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Working Days Cron Generator",
+   "slug": "working-days-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 45,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Midnight Cron Generator",
+   "slug": "midnight-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 46,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Noon Cron Generator",
+   "slug": "noon-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 47,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Morning Cron Generator",
+   "slug": "morning-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 48,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Evening Cron Generator",
+   "slug": "evening-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 49,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Specific Date Schedule Generator",
+   "slug": "specific-date-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 50,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Specific Time Cron Generator",
+   "slug": "specific-time-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 51,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Specific Day of Week Cron Generator",
+   "slug": "specific-day-of-week-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 52,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Specific Day of Month Cron Generator",
+   "slug": "specific-day-of-month-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 53,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "First Day of Month Cron Generator",
+   "slug": "first-day-of-month-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 54,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Last Day of Month Schedule Generator",
+   "slug": "last-day-of-month-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 55,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "First Weekday of Month Schedule Generator",
+   "slug": "first-weekday-of-month-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 56,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Last Weekday of Month Schedule Generator",
+   "slug": "last-weekday-of-month-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 57,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Nth Weekday of Month Schedule Generator",
+   "slug": "nth-weekday-of-month-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 58,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Multiple Daily Times Cron Generator",
+   "slug": "multiple-daily-times-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 59,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Custom Interval Schedule Generator",
+   "slug": "custom-interval-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 60,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Custom Time Range Cron Generator",
+   "slug": "custom-time-range-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 61,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Seasonal Schedule Generator",
+   "slug": "seasonal-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 62,
+   "group": "Common Schedule Generators",
+   "groupSlug": "cron-common-schedule-generators",
+   "name": "Holiday-Aware Schedule Generator",
+   "slug": "holiday-aware-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 63,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Expression Decoder",
+   "slug": "cron-expression-decoder",
+   "mode": "client"
+  },
+  {
+   "order": 64,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Expression Explainer",
+   "slug": "cron-expression-explainer",
+   "mode": "client"
+  },
+  {
+   "order": 65,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron to Human-Readable Text",
+   "slug": "cron-to-human-readable-text",
+   "mode": "client"
+  },
+  {
+   "order": 66,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron to Natural Language",
+   "slug": "cron-to-natural-language",
+   "mode": "client"
+  },
+  {
+   "order": 67,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Field Inspector",
+   "slug": "cron-field-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 68,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Minute Field Parser",
+   "slug": "cron-minute-field-parser",
+   "mode": "client"
+  },
+  {
+   "order": 69,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Hour Field Parser",
+   "slug": "cron-hour-field-parser",
+   "mode": "client"
+  },
+  {
+   "order": 70,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Day of Month Parser",
+   "slug": "cron-day-of-month-parser",
+   "mode": "client"
+  },
+  {
+   "order": 71,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Month Field Parser",
+   "slug": "cron-month-field-parser",
+   "mode": "client"
+  },
+  {
+   "order": 72,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Day of Week Parser",
+   "slug": "cron-day-of-week-parser",
+   "mode": "client"
+  },
+  {
+   "order": 73,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Seconds Field Parser",
+   "slug": "cron-seconds-field-parser",
+   "mode": "client"
+  },
+  {
+   "order": 74,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Year Field Parser",
+   "slug": "cron-year-field-parser",
+   "mode": "client"
+  },
+  {
+   "order": 75,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Special Character Inspector",
+   "slug": "cron-special-character-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 76,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Wildcard Inspector",
+   "slug": "cron-wildcard-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 77,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Range Inspector",
+   "slug": "cron-range-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 78,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Step Value Inspector",
+   "slug": "cron-step-value-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 79,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron List Value Inspector",
+   "slug": "cron-list-value-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 80,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Macro Inspector",
+   "slug": "cron-macro-inspector",
+   "mode": "client"
+  },
+  {
+   "order": 81,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Expression Breakdown",
+   "slug": "cron-expression-breakdown",
+   "mode": "client"
+  },
+  {
+   "order": 82,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Cron Expression Comparison",
+   "slug": "cron-expression-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 83,
+   "group": "Cron Parsing & Explanation",
+   "groupSlug": "cron-parsing-and-explanation",
+   "name": "Bulk Cron Expression Explainer",
+   "slug": "bulk-cron-expression-explainer",
+   "mode": "client"
+  },
+  {
+   "order": 84,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Expression Validator",
+   "slug": "cron-expression-validator",
+   "mode": "client"
+  },
+  {
+   "order": 85,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Standard Cron Validator",
+   "slug": "standard-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 86,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Quartz Cron Validator",
+   "slug": "quartz-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 87,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Spring Cron Validator",
+   "slug": "spring-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 88,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Kubernetes Cron Validator",
+   "slug": "kubernetes-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 89,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "GitHub Actions Cron Validator",
+   "slug": "github-actions-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 90,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "GitLab CI Cron Validator",
+   "slug": "gitlab-ci-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 91,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Jenkins Cron Validator",
+   "slug": "jenkins-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 92,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "AWS EventBridge Cron Validator",
+   "slug": "aws-eventbridge-cron-validator",
+   "mode": "client"
+  },
+  {
+   "order": 93,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Azure NCRONTAB Validator",
+   "slug": "azure-ncrontab-validator",
+   "mode": "client"
+  },
+  {
+   "order": 94,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Syntax Checker",
+   "slug": "cron-syntax-checker",
+   "mode": "client"
+  },
+  {
+   "order": 95,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Field Range Validator",
+   "slug": "cron-field-range-validator",
+   "mode": "client"
+  },
+  {
+   "order": 96,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Special Character Validator",
+   "slug": "cron-special-character-validator",
+   "mode": "client"
+  },
+  {
+   "order": 97,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Expression Compatibility Checker",
+   "slug": "cron-expression-compatibility-checker",
+   "mode": "client"
+  },
+  {
+   "order": 98,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Dialect Detector",
+   "slug": "cron-dialect-detector",
+   "mode": "client"
+  },
+  {
+   "order": 99,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Invalid Date Detector",
+   "slug": "cron-invalid-date-detector",
+   "mode": "client"
+  },
+  {
+   "order": 100,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Impossible Schedule Detector",
+   "slug": "cron-impossible-schedule-detector",
+   "mode": "client"
+  },
+  {
+   "order": 101,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Duplicate Schedule Detector",
+   "slug": "cron-duplicate-schedule-detector",
+   "mode": "client"
+  },
+  {
+   "order": 102,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Overlapping Schedule Detector",
+   "slug": "cron-overlapping-schedule-detector",
+   "mode": "client"
+  },
+  {
+   "order": 103,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Schedule Conflict Detector",
+   "slug": "cron-schedule-conflict-detector",
+   "mode": "client"
+  },
+  {
+   "order": 104,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Execution Frequency Analyzer",
+   "slug": "cron-execution-frequency-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 105,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Excessive Frequency Detector",
+   "slug": "cron-excessive-frequency-detector",
+   "mode": "client"
+  },
+  {
+   "order": 106,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Schedule Gap Analyzer",
+   "slug": "cron-schedule-gap-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 107,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Schedule Coverage Analyzer",
+   "slug": "cron-schedule-coverage-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 108,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Cron Day-of-Month and Day-of-Week Analyzer",
+   "slug": "cron-day-of-month-and-day-of-week-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 109,
+   "group": "Cron Validation & Analysis",
+   "groupSlug": "cron-validation-and-analysis",
+   "name": "Bulk Cron Expression Validator",
+   "slug": "bulk-cron-expression-validator",
+   "mode": "client"
+  },
+  {
+   "order": 110,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Next Execution Calculator",
+   "slug": "cron-next-execution-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 111,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Previous Execution Calculator",
+   "slug": "cron-previous-execution-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 112,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Next N Executions Calculator",
+   "slug": "cron-next-n-executions-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 113,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Previous N Executions Calculator",
+   "slug": "cron-previous-n-executions-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 114,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Date Calculator",
+   "slug": "cron-execution-date-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 115,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Time Calculator",
+   "slug": "cron-execution-time-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 116,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Interval Calculator",
+   "slug": "cron-execution-interval-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 117,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Frequency Calculator",
+   "slug": "cron-execution-frequency-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 118,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Executions Per Hour Calculator",
+   "slug": "cron-executions-per-hour-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 119,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Executions Per Day Calculator",
+   "slug": "cron-executions-per-day-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 120,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Executions Per Week Calculator",
+   "slug": "cron-executions-per-week-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 121,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Executions Per Month Calculator",
+   "slug": "cron-executions-per-month-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 122,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Executions Per Year Calculator",
+   "slug": "cron-executions-per-year-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 123,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Count Calculator",
+   "slug": "cron-execution-count-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 124,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Time Until Next Execution",
+   "slug": "cron-time-until-next-execution",
+   "mode": "client"
+  },
+  {
+   "order": 125,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Time Since Last Scheduled Execution",
+   "slug": "cron-time-since-last-scheduled-execution",
+   "mode": "client"
+  },
+  {
+   "order": 126,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Average Execution Interval Calculator",
+   "slug": "cron-average-execution-interval-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 127,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Minimum Execution Interval Calculator",
+   "slug": "cron-minimum-execution-interval-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 128,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Maximum Execution Interval Calculator",
+   "slug": "cron-maximum-execution-interval-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 129,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Execution Window Calculator",
+   "slug": "cron-execution-window-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 130,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Schedule Duration Calculator",
+   "slug": "cron-schedule-duration-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 131,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Missed Schedule Calculator",
+   "slug": "cron-missed-schedule-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 132,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Schedule Capacity Calculator",
+   "slug": "cron-schedule-capacity-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 133,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Job Runtime Overlap Calculator",
+   "slug": "cron-job-runtime-overlap-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 134,
+   "group": "Cron Execution Calculators",
+   "groupSlug": "cron-execution-calculators",
+   "name": "Cron Resource Usage Estimator",
+   "slug": "cron-resource-usage-estimator",
+   "mode": "client"
+  },
+  {
+   "order": 135,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Converter",
+   "slug": "cron-time-zone-converter",
+   "mode": "client"
+  },
+  {
+   "order": 136,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron UTC to Local Time Converter",
+   "slug": "cron-utc-to-local-time-converter",
+   "mode": "client"
+  },
+  {
+   "order": 137,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Local Time to UTC Converter",
+   "slug": "cron-local-time-to-utc-converter",
+   "mode": "client"
+  },
+  {
+   "order": 138,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron UTC to Cambodia Time Converter",
+   "slug": "cron-utc-to-cambodia-time-converter",
+   "mode": "client"
+  },
+  {
+   "order": 139,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Cambodia Time to UTC Converter",
+   "slug": "cron-cambodia-time-to-utc-converter",
+   "mode": "client"
+  },
+  {
+   "order": 140,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Comparison",
+   "slug": "cron-time-zone-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 141,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Multi-Time-Zone Preview",
+   "slug": "cron-multi-time-zone-preview",
+   "mode": "client"
+  },
+  {
+   "order": 142,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Validator",
+   "slug": "cron-time-zone-validator",
+   "mode": "client"
+  },
+  {
+   "order": 143,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Offset Calculator",
+   "slug": "cron-time-zone-offset-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 144,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Daylight Saving Time Analyzer",
+   "slug": "cron-daylight-saving-time-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 145,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron DST Transition Preview",
+   "slug": "cron-dst-transition-preview",
+   "mode": "client"
+  },
+  {
+   "order": 146,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Ambiguous Local Time Detector",
+   "slug": "cron-ambiguous-local-time-detector",
+   "mode": "client"
+  },
+  {
+   "order": 147,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Missing Local Time Detector",
+   "slug": "cron-missing-local-time-detector",
+   "mode": "client"
+  },
+  {
+   "order": 148,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cron Time Zone Schedule Generator",
+   "slug": "cron-time-zone-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 149,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "CRON_TZ Configuration Generator",
+   "slug": "cron-tz-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 150,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Spring Scheduler Time Zone Generator",
+   "slug": "spring-scheduler-time-zone-generator",
+   "mode": "client"
+  },
+  {
+   "order": 151,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Quartz Scheduler Time Zone Generator",
+   "slug": "quartz-scheduler-time-zone-generator",
+   "mode": "client"
+  },
+  {
+   "order": 152,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Kubernetes CronJob Time Zone Generator",
+   "slug": "kubernetes-cronjob-time-zone-generator",
+   "mode": "client"
+  },
+  {
+   "order": 153,
+   "group": "Cron Time Zone Tools",
+   "groupSlug": "cron-time-zone-tools",
+   "name": "Cloud Scheduler Time Zone Generator",
+   "slug": "cloud-scheduler-time-zone-generator",
+   "mode": "client"
+  },
+  {
+   "order": 154,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Unix Cron to Quartz Cron",
+   "slug": "unix-cron-to-quartz-cron",
+   "mode": "client"
+  },
+  {
+   "order": 155,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Quartz Cron to Unix Cron",
+   "slug": "quartz-cron-to-unix-cron",
+   "mode": "client"
+  },
+  {
+   "order": 156,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Unix Cron to Spring Cron",
+   "slug": "unix-cron-to-spring-cron",
+   "mode": "client"
+  },
+  {
+   "order": 157,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Spring Cron to Unix Cron",
+   "slug": "spring-cron-to-unix-cron",
+   "mode": "client"
+  },
+  {
+   "order": 158,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Quartz Cron to Spring Cron",
+   "slug": "quartz-cron-to-spring-cron",
+   "mode": "client"
+  },
+  {
+   "order": 159,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Spring Cron to Quartz Cron",
+   "slug": "spring-cron-to-quartz-cron",
+   "mode": "client"
+  },
+  {
+   "order": 160,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "5-Field to 6-Field Cron Converter",
+   "slug": "5-field-to-6-field-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 161,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "6-Field to 5-Field Cron Converter",
+   "slug": "6-field-to-5-field-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 162,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "6-Field to 7-Field Cron Converter",
+   "slug": "6-field-to-7-field-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 163,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "7-Field to 6-Field Cron Converter",
+   "slug": "7-field-to-6-field-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 164,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron Macro to Expression Converter",
+   "slug": "cron-macro-to-expression-converter",
+   "mode": "client"
+  },
+  {
+   "order": 165,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron Expression to Macro Converter",
+   "slug": "cron-expression-to-macro-converter",
+   "mode": "client"
+  },
+  {
+   "order": 166,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to Systemd Timer Converter",
+   "slug": "cron-to-systemd-timer-converter",
+   "mode": "client"
+  },
+  {
+   "order": 167,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Systemd Timer to Cron Converter",
+   "slug": "systemd-timer-to-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 168,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to Windows Task Scheduler Converter",
+   "slug": "cron-to-windows-task-scheduler-converter",
+   "mode": "client"
+  },
+  {
+   "order": 169,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to Kubernetes CronJob Converter",
+   "slug": "cron-to-kubernetes-cronjob-converter",
+   "mode": "client"
+  },
+  {
+   "order": 170,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to GitHub Actions Schedule Converter",
+   "slug": "cron-to-github-actions-schedule-converter",
+   "mode": "client"
+  },
+  {
+   "order": 171,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to GitLab CI Schedule Converter",
+   "slug": "cron-to-gitlab-ci-schedule-converter",
+   "mode": "client"
+  },
+  {
+   "order": 172,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to AWS EventBridge Schedule Converter",
+   "slug": "cron-to-aws-eventbridge-schedule-converter",
+   "mode": "client"
+  },
+  {
+   "order": 173,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to Azure Functions Schedule Converter",
+   "slug": "cron-to-azure-functions-schedule-converter",
+   "mode": "client"
+  },
+  {
+   "order": 174,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to Google Cloud Scheduler Converter",
+   "slug": "cron-to-google-cloud-scheduler-converter",
+   "mode": "client"
+  },
+  {
+   "order": 175,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to RRULE Converter",
+   "slug": "cron-to-rrule-converter",
+   "mode": "client"
+  },
+  {
+   "order": 176,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "RRULE to Cron Converter",
+   "slug": "rrule-to-cron-converter",
+   "mode": "client"
+  },
+  {
+   "order": 177,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to iCalendar Converter",
+   "slug": "cron-to-icalendar-converter",
+   "mode": "client"
+  },
+  {
+   "order": 178,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to JSON Converter",
+   "slug": "cron-to-json-converter",
+   "mode": "client"
+  },
+  {
+   "order": 179,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Cron to YAML Converter",
+   "slug": "cron-to-yaml-converter",
+   "mode": "client"
+  },
+  {
+   "order": 180,
+   "group": "Cron Conversion Tools",
+   "groupSlug": "cron-conversion-tools",
+   "name": "Bulk Cron Dialect Converter",
+   "slug": "bulk-cron-dialect-converter",
+   "mode": "client"
+  },
+  {
+   "order": 181,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Generator",
+   "slug": "crontab-generator",
+   "mode": "client"
+  },
+  {
+   "order": 182,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Editor",
+   "slug": "crontab-editor",
+   "mode": "client"
+  },
+  {
+   "order": 183,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Parser",
+   "slug": "crontab-parser",
+   "mode": "client"
+  },
+  {
+   "order": 184,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Formatter",
+   "slug": "crontab-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 185,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Validator",
+   "slug": "crontab-validator",
+   "mode": "client"
+  },
+  {
+   "order": 186,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Linter",
+   "slug": "crontab-linter",
+   "mode": "client"
+  },
+  {
+   "order": 187,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Analyzer",
+   "slug": "crontab-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 188,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Comparison",
+   "slug": "crontab-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 189,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Merger",
+   "slug": "crontab-merger",
+   "mode": "client"
+  },
+  {
+   "order": 190,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Duplicate Remover",
+   "slug": "crontab-duplicate-remover",
+   "mode": "client"
+  },
+  {
+   "order": 191,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Job Extractor",
+   "slug": "crontab-job-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 192,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Command Extractor",
+   "slug": "crontab-command-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 193,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Schedule Extractor",
+   "slug": "crontab-schedule-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 194,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Environment Variable Extractor",
+   "slug": "crontab-environment-variable-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 195,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Environment Variable Generator",
+   "slug": "crontab-environment-variable-generator",
+   "mode": "client"
+  },
+  {
+   "order": 196,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab User Configuration Generator",
+   "slug": "crontab-user-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 197,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab System Configuration Generator",
+   "slug": "crontab-system-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 198,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Root Configuration Generator",
+   "slug": "crontab-root-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 199,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab MAILTO Configuration Generator",
+   "slug": "crontab-mailto-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 200,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab PATH Configuration Generator",
+   "slug": "crontab-path-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 201,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab SHELL Configuration Generator",
+   "slug": "crontab-shell-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 202,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Comment Generator",
+   "slug": "crontab-comment-generator",
+   "mode": "client"
+  },
+  {
+   "order": 203,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Backup Script Generator",
+   "slug": "crontab-backup-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 204,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Restore Script Generator",
+   "slug": "crontab-restore-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 205,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Installation Script Generator",
+   "slug": "crontab-installation-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 206,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Migration Script Generator",
+   "slug": "crontab-migration-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 207,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Permission Checker",
+   "slug": "crontab-permission-checker",
+   "mode": "client"
+  },
+  {
+   "order": 208,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab File Configuration Analyzer",
+   "slug": "crontab-file-configuration-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 209,
+   "group": "Crontab Management Tools",
+   "groupSlug": "crontab-management-tools",
+   "name": "Crontab Job Enable / Disable Generator",
+   "slug": "crontab-job-enable-disable-generator",
+   "mode": "client"
+  },
+  {
+   "order": 210,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Crontab List Command Generator",
+   "slug": "crontab-list-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 211,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Crontab Edit Command Generator",
+   "slug": "crontab-edit-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 212,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Crontab Install Command Generator",
+   "slug": "crontab-install-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 213,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Crontab Remove Command Generator",
+   "slug": "crontab-remove-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 214,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Crontab User Command Generator",
+   "slug": "crontab-user-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 215,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Status Command Generator",
+   "slug": "cron-service-status-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 216,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Start Command Generator",
+   "slug": "cron-service-start-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 217,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Stop Command Generator",
+   "slug": "cron-service-stop-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 218,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Restart Command Generator",
+   "slug": "cron-service-restart-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 219,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Enable Command Generator",
+   "slug": "cron-service-enable-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 220,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Disable Command Generator",
+   "slug": "cron-service-disable-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 221,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Service Log Command Generator",
+   "slug": "cron-service-log-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 222,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Journalctl Command Generator",
+   "slug": "cron-journalctl-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 223,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Job Verification Command Generator",
+   "slug": "cron-job-verification-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 224,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Installation Command Generator",
+   "slug": "cron-installation-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 225,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron File Permission Command Generator",
+   "slug": "cron-file-permission-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 226,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Ownership Command Generator",
+   "slug": "cron-ownership-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 227,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Job Manual Execution Command Generator",
+   "slug": "cron-job-manual-execution-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 228,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Job Environment Test Command Generator",
+   "slug": "cron-job-environment-test-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 229,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Job Dry-Run Script Generator",
+   "slug": "cron-job-dry-run-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 230,
+   "group": "Linux Cron Command Generators",
+   "groupSlug": "cron-linux-cron-command-generators",
+   "name": "Cron Job Debug Script Generator",
+   "slug": "cron-job-debug-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 231,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Generator",
+   "slug": "systemd-timer-generator",
+   "mode": "client"
+  },
+  {
+   "order": 232,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Editor",
+   "slug": "systemd-timer-editor",
+   "mode": "client"
+  },
+  {
+   "order": 233,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Validator",
+   "slug": "systemd-timer-validator",
+   "mode": "client"
+  },
+  {
+   "order": 234,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Analyzer",
+   "slug": "systemd-timer-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 235,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Service Generator",
+   "slug": "systemd-service-generator",
+   "mode": "client"
+  },
+  {
+   "order": 236,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd OnCalendar Expression Generator",
+   "slug": "systemd-oncalendar-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 237,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd OnCalendar Expression Validator",
+   "slug": "systemd-oncalendar-expression-validator",
+   "mode": "client"
+  },
+  {
+   "order": 238,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd OnCalendar Expression Explainer",
+   "slug": "systemd-oncalendar-expression-explainer",
+   "mode": "client"
+  },
+  {
+   "order": 239,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Next Execution Calculator",
+   "slug": "systemd-timer-next-execution-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 240,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Monotonic Timer Generator",
+   "slug": "systemd-monotonic-timer-generator",
+   "mode": "client"
+  },
+  {
+   "order": 241,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Realtime Timer Generator",
+   "slug": "systemd-realtime-timer-generator",
+   "mode": "client"
+  },
+  {
+   "order": 242,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Persistent Timer Generator",
+   "slug": "systemd-persistent-timer-generator",
+   "mode": "client"
+  },
+  {
+   "order": 243,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Randomized Delay Generator",
+   "slug": "systemd-randomized-delay-generator",
+   "mode": "client"
+  },
+  {
+   "order": 244,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Dependency Generator",
+   "slug": "systemd-timer-dependency-generator",
+   "mode": "client"
+  },
+  {
+   "order": 245,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Installation Script Generator",
+   "slug": "systemd-timer-installation-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 246,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Status Command Generator",
+   "slug": "systemd-timer-status-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 247,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer List Command Generator",
+   "slug": "systemd-timer-list-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 248,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Enable / Disable Generator",
+   "slug": "systemd-timer-enable-disable-generator",
+   "mode": "client"
+  },
+  {
+   "order": 249,
+   "group": "Systemd Timer Tools",
+   "groupSlug": "cron-systemd-timer-tools",
+   "name": "Systemd Timer Troubleshooting Tool",
+   "slug": "systemd-timer-troubleshooting-tool",
+   "mode": "client"
+  },
+  {
+   "order": 250,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Container Generator",
+   "slug": "docker-cron-container-generator",
+   "mode": "client"
+  },
+  {
+   "order": 251,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Dockerfile Generator",
+   "slug": "docker-cron-dockerfile-generator",
+   "mode": "client"
+  },
+  {
+   "order": 252,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Compose Cron Service Generator",
+   "slug": "docker-compose-cron-service-generator",
+   "mode": "client"
+  },
+  {
+   "order": 253,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Start Generator",
+   "slug": "docker-scheduled-container-start-generator",
+   "mode": "client"
+  },
+  {
+   "order": 254,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Stop Generator",
+   "slug": "docker-scheduled-container-stop-generator",
+   "mode": "client"
+  },
+  {
+   "order": 255,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Restart Generator",
+   "slug": "docker-scheduled-container-restart-generator",
+   "mode": "client"
+  },
+  {
+   "order": 256,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Rebuild Generator",
+   "slug": "docker-scheduled-container-rebuild-generator",
+   "mode": "client"
+  },
+  {
+   "order": 257,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Health Check Generator",
+   "slug": "docker-scheduled-container-health-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 258,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Image Backup Generator",
+   "slug": "docker-scheduled-image-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 259,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Volume Backup Generator",
+   "slug": "docker-scheduled-volume-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 260,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Database Backup Generator",
+   "slug": "docker-scheduled-database-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 261,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Log Rotation Generator",
+   "slug": "docker-scheduled-log-rotation-generator",
+   "mode": "client"
+  },
+  {
+   "order": 262,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Image Prune Generator",
+   "slug": "docker-scheduled-image-prune-generator",
+   "mode": "client"
+  },
+  {
+   "order": 263,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Container Prune Generator",
+   "slug": "docker-scheduled-container-prune-generator",
+   "mode": "client"
+  },
+  {
+   "order": 264,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Cache Cleanup Generator",
+   "slug": "docker-scheduled-cache-cleanup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 265,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Scheduled Service Verification Generator",
+   "slug": "docker-scheduled-service-verification-generator",
+   "mode": "client"
+  },
+  {
+   "order": 266,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Environment Configuration Generator",
+   "slug": "docker-cron-environment-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 267,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Logging Configuration Generator",
+   "slug": "docker-cron-logging-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 268,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Permission Analyzer",
+   "slug": "docker-cron-permission-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 269,
+   "group": "Docker Cron Tools",
+   "groupSlug": "cron-docker-cron-tools",
+   "name": "Docker Cron Troubleshooting Tool",
+   "slug": "docker-cron-troubleshooting-tool",
+   "mode": "client"
+  },
+  {
+   "order": 270,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Editor",
+   "slug": "kubernetes-cronjob-editor",
+   "mode": "client"
+  },
+  {
+   "order": 271,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Validator",
+   "slug": "kubernetes-cronjob-validator",
+   "mode": "client"
+  },
+  {
+   "order": 272,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Analyzer",
+   "slug": "kubernetes-cronjob-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 273,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob YAML Generator",
+   "slug": "kubernetes-cronjob-yaml-generator",
+   "mode": "client"
+  },
+  {
+   "order": 274,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Resource Limit Generator",
+   "slug": "kubernetes-cronjob-resource-limit-generator",
+   "mode": "client"
+  },
+  {
+   "order": 275,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Environment Generator",
+   "slug": "kubernetes-cronjob-environment-generator",
+   "mode": "client"
+  },
+  {
+   "order": 276,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Secret Configuration Generator",
+   "slug": "kubernetes-cronjob-secret-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 277,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob ConfigMap Generator",
+   "slug": "kubernetes-cronjob-configmap-generator",
+   "mode": "client"
+  },
+  {
+   "order": 278,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Volume Configuration Generator",
+   "slug": "kubernetes-cronjob-volume-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 279,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Concurrency Policy Generator",
+   "slug": "kubernetes-cronjob-concurrency-policy-generator",
+   "mode": "client"
+  },
+  {
+   "order": 280,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Starting Deadline Generator",
+   "slug": "kubernetes-cronjob-starting-deadline-generator",
+   "mode": "client"
+  },
+  {
+   "order": 281,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob History Limit Generator",
+   "slug": "kubernetes-cronjob-history-limit-generator",
+   "mode": "client"
+  },
+  {
+   "order": 282,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Restart Policy Generator",
+   "slug": "kubernetes-cronjob-restart-policy-generator",
+   "mode": "client"
+  },
+  {
+   "order": 283,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Suspend Configuration Generator",
+   "slug": "kubernetes-cronjob-suspend-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 284,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Retry Configuration Generator",
+   "slug": "kubernetes-cronjob-retry-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 285,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Manual Execution Command Generator",
+   "slug": "kubernetes-cronjob-manual-execution-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 286,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Monitoring Configuration Generator",
+   "slug": "kubernetes-cronjob-monitoring-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 287,
+   "group": "Kubernetes CronJob Tools",
+   "groupSlug": "cron-kubernetes-cronjob-tools",
+   "name": "Kubernetes CronJob Troubleshooting Tool",
+   "slug": "kubernetes-cronjob-troubleshooting-tool",
+   "mode": "client"
+  },
+  {
+   "order": 288,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Boot Scheduled Task Generator",
+   "slug": "spring-boot-scheduled-task-generator",
+   "mode": "client"
+  },
+  {
+   "order": 289,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring @Scheduled Annotation Generator",
+   "slug": "spring-scheduled-annotation-generator",
+   "mode": "client"
+  },
+  {
+   "order": 290,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Fixed Rate Scheduler Generator",
+   "slug": "spring-fixed-rate-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 291,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Fixed Delay Scheduler Generator",
+   "slug": "spring-fixed-delay-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 292,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Cron Scheduler Generator",
+   "slug": "spring-cron-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 293,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring TaskScheduler Configuration Generator",
+   "slug": "spring-taskscheduler-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 294,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Scheduling Thread Pool Generator",
+   "slug": "spring-scheduling-thread-pool-generator",
+   "mode": "client"
+  },
+  {
+   "order": 295,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring Distributed Scheduler Configuration Generator",
+   "slug": "spring-distributed-scheduler-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 296,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Spring ShedLock Configuration Generator",
+   "slug": "spring-shedlock-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 297,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz Job Generator",
+   "slug": "quartz-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 298,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz Trigger Generator",
+   "slug": "quartz-trigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 299,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz CronTrigger Generator",
+   "slug": "quartz-crontrigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 300,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz SimpleTrigger Generator",
+   "slug": "quartz-simpletrigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 301,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz Scheduler Configuration Generator",
+   "slug": "quartz-scheduler-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 302,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz Misfire Policy Generator",
+   "slug": "quartz-misfire-policy-generator",
+   "mode": "client"
+  },
+  {
+   "order": 303,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz JDBC Job Store Configuration Generator",
+   "slug": "quartz-jdbc-job-store-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 304,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Quartz Cluster Configuration Generator",
+   "slug": "quartz-cluster-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 305,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Java ScheduledExecutorService Generator",
+   "slug": "java-scheduledexecutorservice-generator",
+   "mode": "client"
+  },
+  {
+   "order": 306,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Java TimerTask Generator",
+   "slug": "java-timertask-generator",
+   "mode": "client"
+  },
+  {
+   "order": 307,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Node.js node-cron Generator",
+   "slug": "nodejs-node-cron-generator",
+   "mode": "client"
+  },
+  {
+   "order": 308,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Node.js node-schedule Generator",
+   "slug": "nodejs-node-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 309,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "NestJS Schedule Generator",
+   "slug": "nestjs-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 310,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Python APScheduler Generator",
+   "slug": "python-apscheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 311,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Python Celery Beat Generator",
+   "slug": "python-celery-beat-generator",
+   "mode": "client"
+  },
+  {
+   "order": 312,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Python Schedule Library Generator",
+   "slug": "python-schedule-library-generator",
+   "mode": "client"
+  },
+  {
+   "order": 313,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Django Scheduled Task Generator",
+   "slug": "django-scheduled-task-generator",
+   "mode": "client"
+  },
+  {
+   "order": 314,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "FastAPI Scheduled Task Generator",
+   "slug": "fastapi-scheduled-task-generator",
+   "mode": "client"
+  },
+  {
+   "order": 315,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Laravel Task Scheduler Generator",
+   "slug": "laravel-task-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 316,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "PHP Cron Script Generator",
+   "slug": "php-cron-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 317,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "ASP.NET Core Background Service Generator",
+   "slug": "asp-net-core-background-service-generator",
+   "mode": "client"
+  },
+  {
+   "order": 318,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Hangfire Recurring Job Generator",
+   "slug": "hangfire-recurring-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 319,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Go Cron Scheduler Generator",
+   "slug": "go-cron-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 320,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Kotlin Scheduled Task Generator",
+   "slug": "kotlin-scheduled-task-generator",
+   "mode": "client"
+  },
+  {
+   "order": 321,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Ruby Whenever Scheduler Generator",
+   "slug": "ruby-whenever-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 322,
+   "group": "Application Scheduler Tools",
+   "groupSlug": "cron-application-scheduler-tools",
+   "name": "Rust Cron Scheduler Generator",
+   "slug": "rust-cron-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 323,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "GitHub Actions Scheduled Workflow Generator",
+   "slug": "github-actions-scheduled-workflow-generator",
+   "mode": "client"
+  },
+  {
+   "order": 324,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "GitLab CI Scheduled Pipeline Generator",
+   "slug": "gitlab-ci-scheduled-pipeline-generator",
+   "mode": "client"
+  },
+  {
+   "order": 325,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Jenkins Scheduled Build Generator",
+   "slug": "jenkins-scheduled-build-generator",
+   "mode": "client"
+  },
+  {
+   "order": 326,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Jenkins Poll SCM Schedule Generator",
+   "slug": "jenkins-poll-scm-schedule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 327,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Azure DevOps Scheduled Pipeline Generator",
+   "slug": "azure-devops-scheduled-pipeline-generator",
+   "mode": "client"
+  },
+  {
+   "order": 328,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Bitbucket Scheduled Pipeline Configuration Generator",
+   "slug": "bitbucket-scheduled-pipeline-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 329,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "AWS EventBridge Rule Generator",
+   "slug": "aws-eventbridge-rule-generator",
+   "mode": "client"
+  },
+  {
+   "order": 330,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "AWS EventBridge Scheduler Generator",
+   "slug": "aws-eventbridge-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 331,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "AWS Lambda Scheduled Trigger Generator",
+   "slug": "aws-lambda-scheduled-trigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 332,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "AWS Rate Expression Generator",
+   "slug": "aws-rate-expression-generator",
+   "mode": "client"
+  },
+  {
+   "order": 333,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Azure Functions Timer Trigger Generator",
+   "slug": "azure-functions-timer-trigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 334,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Azure Logic Apps Recurrence Generator",
+   "slug": "azure-logic-apps-recurrence-generator",
+   "mode": "client"
+  },
+  {
+   "order": 335,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Google Cloud Scheduler Job Generator",
+   "slug": "google-cloud-scheduler-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 336,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Google Cloud Run Scheduled Job Generator",
+   "slug": "google-cloud-run-scheduled-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 337,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Google Cloud Functions Scheduled Trigger Generator",
+   "slug": "google-cloud-functions-scheduled-trigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 338,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Vercel Cron Job Generator",
+   "slug": "vercel-cron-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 339,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Cloudflare Cron Trigger Generator",
+   "slug": "cloudflare-cron-trigger-generator",
+   "mode": "client"
+  },
+  {
+   "order": 340,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Scheduled CI/CD Deployment Generator",
+   "slug": "scheduled-ci-cd-deployment-generator",
+   "mode": "client"
+  },
+  {
+   "order": 341,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Scheduled CI/CD Test Generator",
+   "slug": "scheduled-ci-cd-test-generator",
+   "mode": "client"
+  },
+  {
+   "order": 342,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Scheduled CI/CD Security Scan Generator",
+   "slug": "scheduled-ci-cd-security-scan-generator",
+   "mode": "client"
+  },
+  {
+   "order": 343,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Scheduled CI/CD Backup Generator",
+   "slug": "scheduled-ci-cd-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 344,
+   "group": "Cloud & CI/CD Scheduler Tools",
+   "groupSlug": "cron-cloud-and-ci-cd-scheduler-tools",
+   "name": "Scheduled CI/CD Cleanup Generator",
+   "slug": "scheduled-ci-cd-cleanup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 345,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL pg_cron Job Generator",
+   "slug": "postgresql-pg-cron-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 346,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL pg_cron Configuration Generator",
+   "slug": "postgresql-pg-cron-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 347,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL pgAgent Job Generator",
+   "slug": "postgresql-pgagent-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 348,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL Scheduled Backup Generator",
+   "slug": "postgresql-scheduled-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 349,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL Scheduled Vacuum Generator",
+   "slug": "postgresql-scheduled-vacuum-generator",
+   "mode": "client"
+  },
+  {
+   "order": 350,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL Scheduled Analyze Generator",
+   "slug": "postgresql-scheduled-analyze-generator",
+   "mode": "client"
+  },
+  {
+   "order": 351,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL Scheduled Maintenance Generator",
+   "slug": "postgresql-scheduled-maintenance-generator",
+   "mode": "client"
+  },
+  {
+   "order": 352,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "PostgreSQL Scheduled Replication Check Generator",
+   "slug": "postgresql-scheduled-replication-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 353,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "MySQL Event Scheduler Generator",
+   "slug": "mysql-event-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 354,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "MariaDB Event Scheduler Generator",
+   "slug": "mariadb-event-scheduler-generator",
+   "mode": "client"
+  },
+  {
+   "order": 355,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Oracle DBMS_SCHEDULER Job Generator",
+   "slug": "oracle-dbms-scheduler-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 356,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "SQL Server Agent Job Generator",
+   "slug": "sql-server-agent-job-generator",
+   "mode": "client"
+  },
+  {
+   "order": 357,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Cleanup Generator",
+   "slug": "database-scheduled-cleanup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 358,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Report Generator",
+   "slug": "database-scheduled-report-generator",
+   "mode": "client"
+  },
+  {
+   "order": 359,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Data Export Generator",
+   "slug": "database-scheduled-data-export-generator",
+   "mode": "client"
+  },
+  {
+   "order": 360,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Data Import Generator",
+   "slug": "database-scheduled-data-import-generator",
+   "mode": "client"
+  },
+  {
+   "order": 361,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Archiving Generator",
+   "slug": "database-scheduled-archiving-generator",
+   "mode": "client"
+  },
+  {
+   "order": 362,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Retention Generator",
+   "slug": "database-scheduled-retention-generator",
+   "mode": "client"
+  },
+  {
+   "order": 363,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Partition Maintenance Generator",
+   "slug": "database-scheduled-partition-maintenance-generator",
+   "mode": "client"
+  },
+  {
+   "order": 364,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Health Check Generator",
+   "slug": "database-scheduled-health-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 365,
+   "group": "Database Scheduled Job Tools",
+   "groupSlug": "cron-database-scheduled-job-tools",
+   "name": "Database Scheduled Backup Verification Generator",
+   "slug": "database-scheduled-backup-verification-generator",
+   "mode": "client"
+  },
+  {
+   "order": 366,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Shell Script Generator",
+   "slug": "scheduled-shell-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 367,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Bash Script Generator",
+   "slug": "scheduled-bash-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 368,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Python Script Generator",
+   "slug": "scheduled-python-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 369,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled PowerShell Script Generator",
+   "slug": "scheduled-powershell-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 370,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Windows Task Scheduler Configuration Generator",
+   "slug": "windows-task-scheduler-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 371,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled API Request Generator",
+   "slug": "scheduled-api-request-generator",
+   "mode": "client"
+  },
+  {
+   "order": 372,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled HTTP Health Check Generator",
+   "slug": "scheduled-http-health-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 373,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Website Availability Check Generator",
+   "slug": "scheduled-website-availability-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 374,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled File Download Generator",
+   "slug": "scheduled-file-download-generator",
+   "mode": "client"
+  },
+  {
+   "order": 375,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled File Upload Generator",
+   "slug": "scheduled-file-upload-generator",
+   "mode": "client"
+  },
+  {
+   "order": 376,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled File Transfer Generator",
+   "slug": "scheduled-file-transfer-generator",
+   "mode": "client"
+  },
+  {
+   "order": 377,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled File Synchronization Generator",
+   "slug": "scheduled-file-synchronization-generator",
+   "mode": "client"
+  },
+  {
+   "order": 378,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled File Backup Generator",
+   "slug": "scheduled-file-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 379,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Directory Backup Generator",
+   "slug": "scheduled-directory-backup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 380,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Log Rotation Generator",
+   "slug": "scheduled-log-rotation-generator",
+   "mode": "client"
+  },
+  {
+   "order": 381,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Log Archiving Generator",
+   "slug": "scheduled-log-archiving-generator",
+   "mode": "client"
+  },
+  {
+   "order": 382,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Report Generator",
+   "slug": "scheduled-report-generator",
+   "mode": "client"
+  },
+  {
+   "order": 383,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Email Notification Generator",
+   "slug": "scheduled-email-notification-generator",
+   "mode": "client"
+  },
+  {
+   "order": 384,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Webhook Generator",
+   "slug": "scheduled-webhook-generator",
+   "mode": "client"
+  },
+  {
+   "order": 385,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Cache Refresh Generator",
+   "slug": "scheduled-cache-refresh-generator",
+   "mode": "client"
+  },
+  {
+   "order": 386,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Cache Cleanup Generator",
+   "slug": "scheduled-cache-cleanup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 387,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Temporary File Cleanup Generator",
+   "slug": "scheduled-temporary-file-cleanup-generator",
+   "mode": "client"
+  },
+  {
+   "order": 388,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Disk Usage Check Generator",
+   "slug": "scheduled-disk-usage-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 389,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled CPU Usage Check Generator",
+   "slug": "scheduled-cpu-usage-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 390,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Memory Usage Check Generator",
+   "slug": "scheduled-memory-usage-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 391,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Network Connectivity Check Generator",
+   "slug": "scheduled-network-connectivity-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 392,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled SSL Certificate Expiry Check Generator",
+   "slug": "scheduled-ssl-certificate-expiry-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 393,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Service Health Check Generator",
+   "slug": "scheduled-service-health-check-generator",
+   "mode": "client"
+  },
+  {
+   "order": 394,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Nginx Start Generator",
+   "slug": "scheduled-nginx-start-generator",
+   "mode": "client"
+  },
+  {
+   "order": 395,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Nginx Stop Generator",
+   "slug": "scheduled-nginx-stop-generator",
+   "mode": "client"
+  },
+  {
+   "order": 396,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Nginx Restart Generator",
+   "slug": "scheduled-nginx-restart-generator",
+   "mode": "client"
+  },
+  {
+   "order": 397,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Nginx Reload Generator",
+   "slug": "scheduled-nginx-reload-generator",
+   "mode": "client"
+  },
+  {
+   "order": 398,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Application Restart Generator",
+   "slug": "scheduled-application-restart-generator",
+   "mode": "client"
+  },
+  {
+   "order": 399,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled System Maintenance Generator",
+   "slug": "scheduled-system-maintenance-generator",
+   "mode": "client"
+  },
+  {
+   "order": 400,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Data Retention Generator",
+   "slug": "scheduled-data-retention-generator",
+   "mode": "client"
+  },
+  {
+   "order": 401,
+   "group": "Scheduled Task & Automation Generators",
+   "groupSlug": "cron-scheduled-task-and-automation-generators",
+   "name": "Scheduled Security Scan Configuration Generator",
+   "slug": "scheduled-security-scan-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 402,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Viewer",
+   "slug": "cron-log-viewer",
+   "mode": "client"
+  },
+  {
+   "order": 403,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Parser",
+   "slug": "cron-log-parser",
+   "mode": "client"
+  },
+  {
+   "order": 404,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Formatter",
+   "slug": "cron-log-formatter",
+   "mode": "client"
+  },
+  {
+   "order": 405,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Analyzer",
+   "slug": "cron-log-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 406,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Filter",
+   "slug": "cron-log-filter",
+   "mode": "client"
+  },
+  {
+   "order": 407,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Search Tool",
+   "slug": "cron-log-search-tool",
+   "mode": "client"
+  },
+  {
+   "order": 408,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Error Log Extractor",
+   "slug": "cron-error-log-extractor",
+   "mode": "client"
+  },
+  {
+   "order": 409,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Execution History Analyzer",
+   "slug": "cron-execution-history-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 410,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Execution Duration Analyzer",
+   "slug": "cron-execution-duration-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 411,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Execution Delay Analyzer",
+   "slug": "cron-execution-delay-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 412,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Failure Analyzer",
+   "slug": "cron-job-failure-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 413,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Success Rate Calculator",
+   "slug": "cron-job-success-rate-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 414,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Failure Rate Calculator",
+   "slug": "cron-job-failure-rate-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 415,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Runtime Calculator",
+   "slug": "cron-job-runtime-calculator",
+   "mode": "client"
+  },
+  {
+   "order": 416,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Missed Execution Detector",
+   "slug": "cron-missed-execution-detector",
+   "mode": "client"
+  },
+  {
+   "order": 417,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Duplicate Execution Detector",
+   "slug": "cron-duplicate-execution-detector",
+   "mode": "client"
+  },
+  {
+   "order": 418,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Overlapping Execution Detector",
+   "slug": "cron-overlapping-execution-detector",
+   "mode": "client"
+  },
+  {
+   "order": 419,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Long-Running Job Detector",
+   "slug": "cron-long-running-job-detector",
+   "mode": "client"
+  },
+  {
+   "order": 420,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Stuck Job Detector",
+   "slug": "cron-stuck-job-detector",
+   "mode": "client"
+  },
+  {
+   "order": 421,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Heartbeat Configuration Generator",
+   "slug": "cron-job-heartbeat-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 422,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Job Exit Code Analyzer",
+   "slug": "cron-job-exit-code-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 423,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Redirection Generator",
+   "slug": "cron-log-redirection-generator",
+   "mode": "client"
+  },
+  {
+   "order": 424,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Standard Output Configuration Generator",
+   "slug": "cron-standard-output-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 425,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Standard Error Configuration Generator",
+   "slug": "cron-standard-error-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 426,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Rotation Generator",
+   "slug": "cron-log-rotation-generator",
+   "mode": "client"
+  },
+  {
+   "order": 427,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Log Retention Generator",
+   "slug": "cron-log-retention-generator",
+   "mode": "client"
+  },
+  {
+   "order": 428,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Failure Notification Generator",
+   "slug": "cron-failure-notification-generator",
+   "mode": "client"
+  },
+  {
+   "order": 429,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Success Notification Generator",
+   "slug": "cron-success-notification-generator",
+   "mode": "client"
+  },
+  {
+   "order": 430,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Monitoring Script Generator",
+   "slug": "cron-monitoring-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 431,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Monitoring Configuration Generator",
+   "slug": "cron-monitoring-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 432,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Prometheus Metrics Configuration Generator",
+   "slug": "cron-prometheus-metrics-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 433,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Health Check Configuration Generator",
+   "slug": "cron-health-check-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 434,
+   "group": "Cron Monitoring & Logging",
+   "groupSlug": "cron-monitoring-and-logging",
+   "name": "Cron Monitoring Report Generator",
+   "slug": "cron-monitoring-report-generator",
+   "mode": "client"
+  },
+  {
+   "order": 435,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Security Analyzer",
+   "slug": "cron-job-security-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 436,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Privileged Execution Detector",
+   "slug": "cron-privileged-execution-detector",
+   "mode": "client"
+  },
+  {
+   "order": 437,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Unsafe Command Detector",
+   "slug": "cron-unsafe-command-detector",
+   "mode": "client"
+  },
+  {
+   "order": 438,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Hardcoded Secret Detector",
+   "slug": "cron-hardcoded-secret-detector",
+   "mode": "client"
+  },
+  {
+   "order": 439,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Sensitive Environment Variable Detector",
+   "slug": "cron-sensitive-environment-variable-detector",
+   "mode": "client"
+  },
+  {
+   "order": 440,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron File Permission Analyzer",
+   "slug": "cron-file-permission-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 441,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron File Ownership Analyzer",
+   "slug": "cron-file-ownership-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 442,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Unsafe PATH Detector",
+   "slug": "cron-unsafe-path-detector",
+   "mode": "client"
+  },
+  {
+   "order": 443,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Relative Path Detector",
+   "slug": "cron-relative-path-detector",
+   "mode": "client"
+  },
+  {
+   "order": 444,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Command Injection Risk Analyzer",
+   "slug": "cron-command-injection-risk-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 445,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Least Privilege Configuration Generator",
+   "slug": "cron-least-privilege-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 446,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Secure Environment Generator",
+   "slug": "cron-secure-environment-generator",
+   "mode": "client"
+  },
+  {
+   "order": 447,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Timeout Generator",
+   "slug": "cron-job-timeout-generator",
+   "mode": "client"
+  },
+  {
+   "order": 448,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Retry Generator",
+   "slug": "cron-job-retry-generator",
+   "mode": "client"
+  },
+  {
+   "order": 449,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Exponential Backoff Generator",
+   "slug": "cron-exponential-backoff-generator",
+   "mode": "client"
+  },
+  {
+   "order": 450,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Lock Generator",
+   "slug": "cron-job-lock-generator",
+   "mode": "client"
+  },
+  {
+   "order": 451,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Flock Command Generator",
+   "slug": "cron-flock-command-generator",
+   "mode": "client"
+  },
+  {
+   "order": 452,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Concurrent Execution Prevention Generator",
+   "slug": "cron-concurrent-execution-prevention-generator",
+   "mode": "client"
+  },
+  {
+   "order": 453,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Distributed Lock Configuration Generator",
+   "slug": "cron-distributed-lock-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 454,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Idempotency Configuration Generator",
+   "slug": "cron-idempotency-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 455,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Graceful Shutdown Configuration Generator",
+   "slug": "cron-graceful-shutdown-configuration-generator",
+   "mode": "client"
+  },
+  {
+   "order": 456,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Failure Recovery Script Generator",
+   "slug": "cron-failure-recovery-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 457,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Missed Job Recovery Planner",
+   "slug": "cron-missed-job-recovery-planner",
+   "mode": "client"
+  },
+  {
+   "order": 458,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Dependency Generator",
+   "slug": "cron-job-dependency-generator",
+   "mode": "client"
+  },
+  {
+   "order": 459,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Execution Order Generator",
+   "slug": "cron-job-execution-order-generator",
+   "mode": "client"
+  },
+  {
+   "order": 460,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Maintenance Window Generator",
+   "slug": "cron-maintenance-window-generator",
+   "mode": "client"
+  },
+  {
+   "order": 461,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Job Resource Limit Generator",
+   "slug": "cron-job-resource-limit-generator",
+   "mode": "client"
+  },
+  {
+   "order": 462,
+   "group": "Cron Reliability & Security",
+   "groupSlug": "cron-reliability-and-security",
+   "name": "Cron Security Checklist Generator",
+   "slug": "cron-security-checklist-generator",
+   "mode": "client"
+  },
+  {
+   "order": 463,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Expression Playground",
+   "slug": "cron-expression-playground",
+   "mode": "client"
+  },
+  {
+   "order": 464,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Simulator",
+   "slug": "cron-schedule-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 465,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Calendar",
+   "slug": "cron-schedule-calendar",
+   "mode": "client"
+  },
+  {
+   "order": 466,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Timeline",
+   "slug": "cron-schedule-timeline",
+   "mode": "client"
+  },
+  {
+   "order": 467,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Daily Schedule Visualizer",
+   "slug": "cron-daily-schedule-visualizer",
+   "mode": "client"
+  },
+  {
+   "order": 468,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Weekly Schedule Visualizer",
+   "slug": "cron-weekly-schedule-visualizer",
+   "mode": "client"
+  },
+  {
+   "order": 469,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Monthly Schedule Visualizer",
+   "slug": "cron-monthly-schedule-visualizer",
+   "mode": "client"
+  },
+  {
+   "order": 470,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Yearly Schedule Visualizer",
+   "slug": "cron-yearly-schedule-visualizer",
+   "mode": "client"
+  },
+  {
+   "order": 471,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Execution Heatmap",
+   "slug": "cron-execution-heatmap",
+   "mode": "client"
+  },
+  {
+   "order": 472,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Multiple Job Timeline",
+   "slug": "cron-multiple-job-timeline",
+   "mode": "client"
+  },
+  {
+   "order": 473,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Overlap Visualizer",
+   "slug": "cron-schedule-overlap-visualizer",
+   "mode": "client"
+  },
+  {
+   "order": 474,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Frequency Chart",
+   "slug": "cron-schedule-frequency-chart",
+   "mode": "client"
+  },
+  {
+   "order": 475,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Comparison",
+   "slug": "cron-schedule-comparison",
+   "mode": "client"
+  },
+  {
+   "order": 476,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Conflict Simulator",
+   "slug": "cron-schedule-conflict-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 477,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Time Zone Simulator",
+   "slug": "cron-time-zone-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 478,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Daylight Saving Time Simulator",
+   "slug": "cron-daylight-saving-time-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 479,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Leap Year Schedule Tester",
+   "slug": "cron-leap-year-schedule-tester",
+   "mode": "client"
+  },
+  {
+   "order": 480,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Month-End Schedule Tester",
+   "slug": "cron-month-end-schedule-tester",
+   "mode": "client"
+  },
+  {
+   "order": 481,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Business Day Schedule Tester",
+   "slug": "cron-business-day-schedule-tester",
+   "mode": "client"
+  },
+  {
+   "order": 482,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Expression Test Case Generator",
+   "slug": "cron-expression-test-case-generator",
+   "mode": "client"
+  },
+  {
+   "order": 483,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Boundary Date Tester",
+   "slug": "cron-boundary-date-tester",
+   "mode": "client"
+  },
+  {
+   "order": 484,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Dry-Run Simulator",
+   "slug": "cron-schedule-dry-run-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 485,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Misfire Simulator",
+   "slug": "cron-misfire-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 486,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Retry Simulator",
+   "slug": "cron-retry-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 487,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Concurrent Execution Simulator",
+   "slug": "cron-concurrent-execution-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 488,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Job Duration Simulator",
+   "slug": "cron-job-duration-simulator",
+   "mode": "client"
+  },
+  {
+   "order": 489,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule Exporter",
+   "slug": "cron-schedule-exporter",
+   "mode": "client"
+  },
+  {
+   "order": 490,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule to CSV",
+   "slug": "cron-schedule-to-csv",
+   "mode": "client"
+  },
+  {
+   "order": 491,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule to JSON",
+   "slug": "cron-schedule-to-json",
+   "mode": "client"
+  },
+  {
+   "order": 492,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule to Excel",
+   "slug": "cron-schedule-to-excel",
+   "mode": "client"
+  },
+  {
+   "order": 493,
+   "group": "Cron Visualization & Testing",
+   "groupSlug": "cron-visualization-and-testing",
+   "name": "Cron Schedule to iCalendar",
+   "slug": "cron-schedule-to-icalendar",
+   "mode": "client"
+  },
+  {
+   "order": 494,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Error Analyzer",
+   "slug": "cron-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 495,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Syntax Error Analyzer",
+   "slug": "cron-syntax-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 496,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Job Not Running Analyzer",
+   "slug": "cron-job-not-running-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 497,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Service Not Running Analyzer",
+   "slug": "cron-service-not-running-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 498,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Permission Error Analyzer",
+   "slug": "cron-permission-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 499,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Environment Variable Error Analyzer",
+   "slug": "cron-environment-variable-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 500,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron PATH Error Analyzer",
+   "slug": "cron-path-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 501,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Shell Compatibility Analyzer",
+   "slug": "cron-shell-compatibility-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 502,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Command Not Found Analyzer",
+   "slug": "cron-command-not-found-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 503,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron File Not Found Analyzer",
+   "slug": "cron-file-not-found-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 504,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Working Directory Error Analyzer",
+   "slug": "cron-working-directory-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 505,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Bad File Mode Analyzer",
+   "slug": "cron-bad-file-mode-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 506,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Missing Newline Detector",
+   "slug": "cron-missing-newline-detector",
+   "mode": "client"
+  },
+  {
+   "order": 507,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Invalid User Analyzer",
+   "slug": "cron-invalid-user-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 508,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Time Zone Error Analyzer",
+   "slug": "cron-time-zone-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 509,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Execution Time Mismatch Analyzer",
+   "slug": "cron-execution-time-mismatch-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 510,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Daylight Saving Time Error Analyzer",
+   "slug": "cron-daylight-saving-time-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 511,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Duplicate Execution Analyzer",
+   "slug": "cron-duplicate-execution-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 512,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Job Timeout Analyzer",
+   "slug": "cron-job-timeout-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 513,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Job Lock Error Analyzer",
+   "slug": "cron-job-lock-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 514,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Logging Error Analyzer",
+   "slug": "cron-logging-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 515,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Email Notification Error Analyzer",
+   "slug": "cron-email-notification-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 516,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Docker Execution Error Analyzer",
+   "slug": "cron-docker-execution-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 517,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron SELinux Permission Error Analyzer",
+   "slug": "cron-selinux-permission-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 518,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Kubernetes Execution Error Analyzer",
+   "slug": "cron-kubernetes-execution-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 519,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Spring Scheduler Error Analyzer",
+   "slug": "cron-spring-scheduler-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 520,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Quartz Scheduler Error Analyzer",
+   "slug": "cron-quartz-scheduler-error-analyzer",
+   "mode": "client"
+  },
+  {
+   "order": 521,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Diagnostic Script Generator",
+   "slug": "cron-diagnostic-script-generator",
+   "mode": "client"
+  },
+  {
+   "order": 522,
+   "group": "Cron Troubleshooting Tools",
+   "groupSlug": "cron-troubleshooting-tools",
+   "name": "Cron Troubleshooting Report Generator",
+   "slug": "cron-troubleshooting-report-generator",
+   "mode": "client"
+  },
+  {
+   "order": 523,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Reference",
+   "slug": "cron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 524,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Crontab Reference",
+   "slug": "crontab-reference",
+   "mode": "client"
+  },
+  {
+   "order": 525,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Expression Syntax Reference",
+   "slug": "cron-expression-syntax-reference",
+   "mode": "client"
+  },
+  {
+   "order": 526,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Field Reference",
+   "slug": "cron-field-reference",
+   "mode": "client"
+  },
+  {
+   "order": 527,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Special Characters Reference",
+   "slug": "cron-special-characters-reference",
+   "mode": "client"
+  },
+  {
+   "order": 528,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Wildcard Reference",
+   "slug": "cron-wildcard-reference",
+   "mode": "client"
+  },
+  {
+   "order": 529,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Range Reference",
+   "slug": "cron-range-reference",
+   "mode": "client"
+  },
+  {
+   "order": 530,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Step Value Reference",
+   "slug": "cron-step-value-reference",
+   "mode": "client"
+  },
+  {
+   "order": 531,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Macro Reference",
+   "slug": "cron-macro-reference",
+   "mode": "client"
+  },
+  {
+   "order": 532,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Environment Variable Reference",
+   "slug": "cron-environment-variable-reference",
+   "mode": "client"
+  },
+  {
+   "order": 533,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Time Zone Reference",
+   "slug": "cron-time-zone-reference",
+   "mode": "client"
+  },
+  {
+   "order": 534,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Daylight Saving Time Reference",
+   "slug": "cron-daylight-saving-time-reference",
+   "mode": "client"
+  },
+  {
+   "order": 535,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Execution Frequency Reference",
+   "slug": "cron-execution-frequency-reference",
+   "mode": "client"
+  },
+  {
+   "order": 536,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Linux Cron Command Reference",
+   "slug": "linux-cron-command-reference",
+   "mode": "client"
+  },
+  {
+   "order": 537,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Linux Crond Service Reference",
+   "slug": "linux-crond-service-reference",
+   "mode": "client"
+  },
+  {
+   "order": 538,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Anacron Reference",
+   "slug": "anacron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 539,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Systemd Timer Reference",
+   "slug": "systemd-timer-reference",
+   "mode": "client"
+  },
+  {
+   "order": 540,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Quartz Cron Reference",
+   "slug": "quartz-cron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 541,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Spring Scheduler Reference",
+   "slug": "spring-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 542,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Kubernetes CronJob Reference",
+   "slug": "kubernetes-cronjob-reference",
+   "mode": "client"
+  },
+  {
+   "order": 543,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Docker Cron Reference",
+   "slug": "docker-cron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 544,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "GitHub Actions Schedule Reference",
+   "slug": "github-actions-schedule-reference",
+   "mode": "client"
+  },
+  {
+   "order": 545,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "GitLab CI Schedule Reference",
+   "slug": "gitlab-ci-schedule-reference",
+   "mode": "client"
+  },
+  {
+   "order": 546,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Jenkins Cron Reference",
+   "slug": "jenkins-cron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 547,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "AWS EventBridge Scheduler Reference",
+   "slug": "aws-eventbridge-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 548,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Azure NCRONTAB Reference",
+   "slug": "azure-ncrontab-reference",
+   "mode": "client"
+  },
+  {
+   "order": 549,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Google Cloud Scheduler Reference",
+   "slug": "google-cloud-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 550,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "PostgreSQL pg_cron Reference",
+   "slug": "postgresql-pg-cron-reference",
+   "mode": "client"
+  },
+  {
+   "order": 551,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "MySQL Event Scheduler Reference",
+   "slug": "mysql-event-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 552,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Oracle DBMS_SCHEDULER Reference",
+   "slug": "oracle-dbms-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 553,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Windows Task Scheduler Reference",
+   "slug": "windows-task-scheduler-reference",
+   "mode": "client"
+  },
+  {
+   "order": 554,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Job Logging Reference",
+   "slug": "cron-job-logging-reference",
+   "mode": "client"
+  },
+  {
+   "order": 555,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Job Locking Reference",
+   "slug": "cron-job-locking-reference",
+   "mode": "client"
+  },
+  {
+   "order": 556,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Job Retry Reference",
+   "slug": "cron-job-retry-reference",
+   "mode": "client"
+  },
+  {
+   "order": 557,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Job Misfire Reference",
+   "slug": "cron-job-misfire-reference",
+   "mode": "client"
+  },
+  {
+   "order": 558,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Anacron",
+   "slug": "cron-vs-anacron",
+   "mode": "client"
+  },
+  {
+   "order": 559,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Systemd Timer",
+   "slug": "cron-vs-systemd-timer",
+   "mode": "client"
+  },
+  {
+   "order": 560,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Quartz Scheduler",
+   "slug": "cron-vs-quartz-scheduler",
+   "mode": "client"
+  },
+  {
+   "order": 561,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Fixed Rate Scheduler",
+   "slug": "cron-vs-fixed-rate-scheduler",
+   "mode": "client"
+  },
+  {
+   "order": 562,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Fixed Delay Scheduler",
+   "slug": "cron-vs-fixed-delay-scheduler",
+   "mode": "client"
+  },
+  {
+   "order": 563,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Kubernetes CronJob",
+   "slug": "cron-vs-kubernetes-cronjob",
+   "mode": "client"
+  },
+  {
+   "order": 564,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron vs Windows Task Scheduler",
+   "slug": "cron-vs-windows-task-scheduler",
+   "mode": "client"
+  },
+  {
+   "order": 565,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Scheduling Best Practices",
+   "slug": "cron-scheduling-best-practices",
+   "mode": "client"
+  },
+  {
+   "order": 566,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Security Best Practices",
+   "slug": "cron-security-best-practices",
+   "mode": "client"
+  },
+  {
+   "order": 567,
+   "group": "Learning & References",
+   "groupSlug": "cron-learning-and-references",
+   "name": "Cron Production Deployment Best Practices",
+   "slug": "cron-production-deployment-best-practices",
+   "mode": "client"
+  }
+ ]
+}

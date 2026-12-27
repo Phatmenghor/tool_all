@@ -1,0 +1,10 @@
+{
+  "gitTools": {
+    "errors": {
+      "cInvalid": "Invalid input: {{detail}}",
+      "cEmpty": "Enter a value in the text box first.",
+      "cLineTooLong": "A line is longer than {{max}} characters.",
+      "cTooMany": "Too many lines: at most {{max}} per run."
+    }
+  }
+}

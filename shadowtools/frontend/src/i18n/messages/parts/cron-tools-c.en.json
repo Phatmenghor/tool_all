@@ -1,0 +1,13 @@
+{
+  "cronTools": {
+    "errors": {
+      "cInvalid": "Invalid input: {{detail}}",
+      "cUnsupported": "Not supported: {{detail}}",
+      "cEmpty": "Enter a value in the text box first.",
+      "cLineTooLong": "A line is longer than {{max}} characters.",
+      "cTooMany": "Too many entries: at most {{max}} per run.",
+      "cBadSchedule": "The schedule is not valid: {{detail}}",
+      "cNoMatch": "Nothing matched: {{detail}}"
+    }
+  }
+}

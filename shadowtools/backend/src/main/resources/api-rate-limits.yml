@@ -129,6 +129,15 @@ app:
       "[POST /api/v1/public/scan/http]": {requests: 20, seconds: 60}
       "[POST /api/v1/public/scan/tls]": {requests: 10, seconds: 60}
       "[POST /api/v1/public/scan/dns]": {requests: 30, seconds: 60}
+      "[POST /api/v1/public/scan/rdap]": {requests: 20, seconds: 60}
+
+      # PublicShortLinkController (creating is also limited per hour and per day inside the service)
+      "[POST /api/v1/public/short-links]": {requests: 10, seconds: 60}
+      "[GET /api/v1/public/short-links/{code}/resolve]": {requests: 120, seconds: 60}
+      "[POST /api/v1/public/short-links/{code}/resolve]": {requests: 30, seconds: 60}
+      "[GET /api/v1/public/short-links/{code}/manage]": {requests: 60, seconds: 60}
+      "[DELETE /api/v1/public/short-links/{code}/manage]": {requests: 30, seconds: 60}
+      "[GET /api/v1/public/short-links/alias/{alias}]": {requests: 60, seconds: 60}
 
       # FreeApiProxyController
       "[GET /api/v1/api-keys]": {requests: 240, seconds: 60}

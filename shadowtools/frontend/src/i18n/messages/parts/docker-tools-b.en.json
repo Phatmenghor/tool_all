@@ -1,0 +1,10 @@
+{
+  "dockerTools": {
+    "errors": {
+      "bBadJson": "The input is not valid JSON: {{detail}}",
+      "bBadName": "{{name}} has an invalid value ({{value}}): use letters, digits, '_', '.' or '-'.",
+      "bBadValue": "{{name}} is not valid: {{detail}}",
+      "bNoData": "No {{what}} was found in the input."
+    }
+  }
+}

@@ -31,6 +31,32 @@ import uuidToolsEn from "./uuid-tools.en.json";
 import uuidToolsKh from "./uuid-tools.kh.json";
 import dataGenEn from "./data-gen.en.json";
 import dataGenKh from "./data-gen.kh.json";
+import urlToolsAEn from "./url-tools-a.en.json";
+import urlToolsAKh from "./url-tools-a.kh.json";
+import urlToolsBEn from "./url-tools-b.en.json";
+import urlToolsBKh from "./url-tools-b.kh.json";
+import urlToolsCEn from "./url-tools-c.en.json";
+import urlToolsCKh from "./url-tools-c.kh.json";
+import dockerToolsAEn from "./docker-tools-a.en.json";
+import dockerToolsAKh from "./docker-tools-a.kh.json";
+import dockerToolsBEn from "./docker-tools-b.en.json";
+import dockerToolsBKh from "./docker-tools-b.kh.json";
+import dockerToolsCEn from "./docker-tools-c.en.json";
+import dockerToolsCKh from "./docker-tools-c.kh.json";
+import cronToolsAEn from "./cron-tools-a.en.json";
+import cronToolsAKh from "./cron-tools-a.kh.json";
+import cronToolsBEn from "./cron-tools-b.en.json";
+import cronToolsBKh from "./cron-tools-b.kh.json";
+import cronToolsCEn from "./cron-tools-c.en.json";
+import cronToolsCKh from "./cron-tools-c.kh.json";
+import gitToolsAEn from "./git-tools-a.en.json";
+import gitToolsAKh from "./git-tools-a.kh.json";
+import gitToolsBEn from "./git-tools-b.en.json";
+import gitToolsBKh from "./git-tools-b.kh.json";
+import gitToolsCEn from "./git-tools-c.en.json";
+import gitToolsCKh from "./git-tools-c.kh.json";
+import gitToolsDEn from "./git-tools-d.en.json";
+import gitToolsDKh from "./git-tools-d.kh.json";
 import docsEn from "./docs.en.json";
 import docsKh from "./docs.kh.json";
 
@@ -52,6 +78,19 @@ export const partsEn: Record<string, unknown>[] = [
   apiToolsEn,
   uuidToolsEn,
   dataGenEn,
+  urlToolsAEn,
+  urlToolsBEn,
+  urlToolsCEn,
+  dockerToolsAEn,
+  dockerToolsBEn,
+  dockerToolsCEn,
+  cronToolsAEn,
+  cronToolsBEn,
+  cronToolsCEn,
+  gitToolsAEn,
+  gitToolsBEn,
+  gitToolsCEn,
+  gitToolsDEn,
 ];
 export const partsKh: Record<string, unknown>[] = [
   categoriesKh,
@@ -71,4 +110,17 @@ export const partsKh: Record<string, unknown>[] = [
   apiToolsKh,
   uuidToolsKh,
   dataGenKh,
+  urlToolsAKh,
+  urlToolsBKh,
+  urlToolsCKh,
+  dockerToolsAKh,
+  dockerToolsBKh,
+  dockerToolsCKh,
+  cronToolsAKh,
+  cronToolsBKh,
+  cronToolsCKh,
+  gitToolsAKh,
+  gitToolsBKh,
+  gitToolsCKh,
+  gitToolsDKh,
 ];

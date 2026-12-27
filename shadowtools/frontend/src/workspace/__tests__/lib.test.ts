@@ -138,6 +138,11 @@ describe("options helpers", () => {
   it("summaries show the changed options first", () => {
     expect(optionSummary(fields, { kind: "type" }, "en")).toEqual(["type"]);
   });
+  it("never shows a secret value in the summary line", () => {
+    const line = optionSummary(fields, { pw: "my-secret-token" }, "en").join(" ");
+    expect(line).toContain("Pw");
+    expect(line).not.toContain("my-secret-token");
+  });
   it("never remembers secrets or defaults", () => {
     expect(rememberable(fields, { kind: "type", rootName: "Root", pw: "secret" })).toEqual({ kind: "type" });
   });

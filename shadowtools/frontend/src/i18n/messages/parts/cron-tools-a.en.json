@@ -1,0 +1,12 @@
+{
+  "cronTools": {
+    "errors": {
+      "inputTooLarge": "The input is larger than the safe limit of {{limit}} characters.",
+      "countOutOfRange": "The count must be a whole number from 1 to {{max}}.",
+      "emptyInput": "Enter a {{name}} first.",
+      "lineTooLong": "Line {{line}} is longer than {{max}} characters.",
+      "tooManyLines": "There are more than {{max}} lines. Split the input into smaller runs.",
+      "engine": "{{message}}"
+    }
+  }
+}

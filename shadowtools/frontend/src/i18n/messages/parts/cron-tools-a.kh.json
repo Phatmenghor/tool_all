@@ -1,0 +1,12 @@
+{
+  "cronTools": {
+    "errors": {
+      "inputTooLarge": "ធាតុចូលធំជាងកម្រិតសុវត្ថិភាព {{limit}} តួអក្សរ។",
+      "countOutOfRange": "ចំនួនត្រូវជាលេខគត់ពី ១ ដល់ {{max}}។",
+      "emptyInput": "សូមបញ្ចូល {{name}} ជាមុន។",
+      "lineTooLong": "បន្ទាត់ទី {{line}} វែងជាង {{max}} តួអក្សរ។",
+      "tooManyLines": "មានលើស {{max}} បន្ទាត់។ សូមបំបែកធាតុចូលជាការដំណើរការតូចៗ។",
+      "engine": "{{message}}"
+    }
+  }
+}

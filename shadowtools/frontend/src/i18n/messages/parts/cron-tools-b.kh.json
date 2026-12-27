@@ -1,0 +1,31 @@
+{
+  "cronTools": {
+    "errors": {
+      "bNulByte": "ទិន្នន័យបញ្ចូលមានបៃ NUL ដែលគ្មាន scheduler ណាទទួលយក។",
+      "bSingleLine": "{{name}} ត្រូវតែជាមួយបន្ទាត់ដោយគ្មានការបំបែកបន្ទាត់។",
+      "bBadName": "{{name}} មានតួអក្សរដែលមិនអនុញ្ញាត។ ប្រើតែអក្សរ លេខ និង . _ - ដូចដែលវាលពិពណ៌នា។",
+      "bBadSchedule": "កាលវិភាគមិនត្រឹមត្រូវ៖ {{detail}}",
+      "bBadAssignment": "នេះមិនមែនជាការកំណត់ NAME=value ត្រឹមត្រូវទេ៖ {{line}}",
+      "bBadAddress": "នេះមិនមែនជាអាសយដ្ឋាន ឬម៉ាស៊ីនត្រឹមត្រូវទេ៖ {{value}}",
+      "bBadDir": "នេះមិនមែនជាផ្លូវពេញដែលសុវត្ថិភាពទេ៖ {{value}}",
+      "bBadPath": "នេះមិនមែនជាផ្លូវត្រឹមត្រូវទេ៖ {{value}}",
+      "bNoPerms": "រកមិនឃើញខ្សែអក្សរសិទ្ធិដូចជា -rw-r--r-- ឬ 0644 ទេ។",
+      "bBadCalendar": "កន្សោម OnCalendar មិនត្រឹមត្រូវ៖ {{detail}}",
+      "bBadTimespan": "{{name}} មិនមែនជារយៈពេល systemd ត្រឹមត្រូវទេ៖ {{value}}",
+      "bNeedAbsolute": "ប្រើផ្លូវពេញដែលចាប់ផ្តើមដោយ /។",
+      "bBadZone": "មិនស្គាល់ល្វែងម៉ោង៖ {{value}}។ ប្រើឈ្មោះ IANA ដូចជា Asia/Phnom_Penh។",
+      "bBadDate": "នេះមិនមែនជាកាលបរិច្ឆេទត្រឹមត្រូវទេ៖ {{value}}",
+      "bNeedTrigger": "បន្ថែម trigger យ៉ាងតិចមួយ (កាលវិភាគ ឬតម្លៃ on-calendar)។",
+      "bBadUrl": "នេះមិនមែនជា URL https ត្រឹមត្រូវទេ៖ {{value}}",
+      "bUrlCredentials": "URL មានឈ្មោះអ្នកប្រើ ឬពាក្យសម្ងាត់។ សូមដកវាចេញ ហើយប្រើកន្លែងផ្ទុកអាថ៌កំបាំងរបស់វេទិកា។",
+      "bUrlSecret": "URL មានប៉ារ៉ាម៉ែត្រ token ឬ key។ សូមដកវាចេញ ហើយប្រើការផ្ទៀងផ្ទាត់ក្នុងវេទិកាជំនួស។",
+      "bK8sName": "{{name}} ត្រូវតែជាឈ្មោះ Kubernetes ត្រឹមត្រូវមិនលើស {{max}} តួអក្សរ (អក្សរតូច លេខ និង -)។",
+      "bBadQuantity": "{{name}} មិនមែនជា quantity របស់ Kubernetes ត្រឹមត្រូវទេ៖ {{value}}",
+      "bBadNumber": "{{name}} មិនមែនជាលេខត្រឹមត្រូវសម្រាប់ជម្រើសនេះទេ។",
+      "bSecretInConfigMap": "{{name}} មើលទៅដូចអាថ៌កំបាំង។ ដាក់វាក្នុង Secret មិនមែន ConfigMap ទេ។",
+      "bNeedSource": "បិទភ្ជាប់ manifest CronJob ឬផ្តល់ជម្រើសជាមុន។",
+      "bBadYaml": "មិនអាចអាន YAML បានទេ៖ {{detail}}",
+      "bConvert": "កាលវិភាគនេះមិនអាចសរសេរលើវេទិកានេះបានទេ៖ {{detail}}"
+    }
+  }
+}

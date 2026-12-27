@@ -19,3 +19,7 @@ import "./jwt";
 import "./uuid";
 import "./datagen";
 import "./color";
+import "./url";
+import "./docker";
+import "./cron";
+import "./git";
