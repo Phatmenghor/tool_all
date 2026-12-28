@@ -224,7 +224,7 @@ export const testingTools: Record<string, Body> = {
         { label: "text null", value: "null" },
         { label: "text undefined", value: "undefined" },
         { label: "text empty", value: "empty" },
-      ].map((r) => ({ ...r, value: typeof r.value === "string" ? JSON.stringify(r.value) : r.value })),
+      ],
   }),
   "null-value-generator": rec({
     fields: "id:seq(1),name:fullName,email,phone,city",

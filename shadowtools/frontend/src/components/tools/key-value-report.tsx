@@ -152,7 +152,8 @@ function DataTable({
         key: c,
         header: heading(c),
         headerClassName: "px-3 py-1.5",
-        className: "max-w-[28rem] truncate px-3 py-1",
+        // On a phone a long message wraps (Khmer has no spaces, so any letter may break); wider screens truncate with the full text as title.
+        className: "max-w-[16rem] whitespace-normal px-3 py-1 [overflow-wrap:anywhere] sm:max-w-[28rem] sm:truncate sm:whitespace-nowrap",
         title: (r: Cell[]) => (r[k] === null ? "" : String(r[k])),
         render: (r: Cell[]) => <CellValue value={r[k]} friendly={friendly} />,
       }))}
@@ -259,8 +260,8 @@ export function KeyValueReport({
             </div>
           ) : (
             <div key={k} className="flex min-w-0 justify-between gap-4 border-b py-1.5">
-              <dt className="text-muted-foreground">{nice(k)}</dt>
-              <dd className="min-w-0 max-w-[60%] text-right font-medium [overflow-wrap:anywhere]">
+              <dt className="min-w-0 flex-1 text-muted-foreground [overflow-wrap:anywhere]">{nice(k)}</dt>
+              <dd className="min-w-0 max-w-[60%] shrink-0 text-right font-medium [overflow-wrap:anywhere]">
                 {typeof v === "object" ? (
                   "-"
                 ) : swatches && typeof v === "string" && HEX_COLOR.test(v) ? (

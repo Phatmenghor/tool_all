@@ -296,14 +296,16 @@ export function statsOf(values: readonly number[]): Stats {
 
 export function fmtSeconds(sec: number): string {
   if (!Number.isFinite(sec)) return "-";
-  if (sec < 1) return `${Math.round(sec * 1000)} ms`;
-  if (sec < 60) return `${Math.round(sec * 10) / 10} s`;
+  const kh = isKh();
+  const U = { ms: "ms", s: kh ? "វិនាទី" : "s", min: kh ? "នាទី" : "min", h: kh ? "ម៉ោង" : "h", d: kh ? "ថ្ងៃ" : "d" };
+  if (sec < 1) return `${Math.round(sec * 1000)} ${U.ms}`;
+  if (sec < 60) return `${Math.round(sec * 10) / 10} ${U.s}`;
   const m = Math.floor(sec / 60);
   const s = Math.round(sec % 60);
-  if (m < 60) return `${m} min ${s} s`;
+  if (m < 60) return `${m} ${U.min} ${s} ${U.s}`;
   const h = Math.floor(m / 60);
-  if (h < 48) return `${h} h ${m % 60} min`;
-  return `${Math.round((h / 24) * 10) / 10} d`;
+  if (h < 48) return `${h} ${U.h} ${m % 60} ${U.min}`;
+  return `${Math.round((h / 24) * 10) / 10} ${U.d}`;
 }
 
 /** "90", "90s", "1m30s", "1h2m3s", "250ms", "00:01:30", "1:30" -> seconds. */
@@ -330,13 +332,121 @@ export function parseDuration(text: string): number | null {
 export const isoZ = (ms: number | null): string =>
   ms === null || !Number.isFinite(ms) ? "-" : new Date(ms).toISOString().replace(".000Z", "Z");
 
+/** Khmer table headings (English text stays for unknown headings, which are then supplied bilingual by the caller). */
+const KH_HEAD: Record<string, string> = {
+  "#": "#",
+  date: "កាលបរិច្ឆេទ",
+  "day length": "រយៈពេលថ្ងៃ",
+  weekday: "ថ្ងៃក្នុងសប្តាហ៍",
+  note: "កំណត់ចំណាំ",
+  room: "កន្លែងនៅសល់",
+  "room in the tightest gap (min)": "កន្លែងនៅសល់ក្នុងគម្លាតតឹងបំផុត (នាទី)",
+  total: "សរុប",
+  average: "មធ្យម",
+  shortest: "ខ្លីបំផុត",
+  typical: "ធម្មតា",
+  title: "ចំណងជើង",
+  path: "ផ្លូវ",
+  reason: "មូលហេតុ",
+  name: "ឈ្មោះ",
+  field: "វាល",
+  items: "ធាតុ",
+  status: "ស្ថានភាព",
+  schedule: "កាលវិភាគ",
+  expression: "កន្សោម",
+  hour: "ម៉ោង",
+  minute: "នាទី",
+  jobs: "ការងារ",
+  "same minute": "នាទីដូចគ្នា",
+  UTC: "UTC",
+  "actual start (UTC)": "ចាប់ផ្តើមជាក់ស្តែង (UTC)",
+  age: "អាយុ",
+  apart: "ចន្លោះ",
+  check: "ការត្រួតពិនិត្យ",
+  code: "កូដ",
+  command: "ពាក្យបញ្ជា",
+  "command or job": "ពាក្យបញ្ជា ឬការងារ",
+  "command or message": "ពាក្យបញ្ជា ឬសារ",
+  count: "ចំនួន",
+  delay: "ការយឺត",
+  difference: "ភាពខុសគ្នា",
+  "distance of the others from the previous slot": "ចម្ងាយនៃអ្នកផ្សេងពីចន្លោះមុន",
+  duration: "រយៈពេល",
+  entry: "ធាតុ",
+  "evidence (masked)": "ភស្តុតាង (បានបិទបាំង)",
+  exit: "exit",
+  failed: "បរាជ័យ",
+  file: "ឯកសារ",
+  first: "ដំបូង",
+  "first end": "បញ្ចប់ដំបូង",
+  "first start": "ចាប់ផ្តើមដំបូង",
+  flag: "ទង់",
+  "instant (UTC)": "ពេលវេលា (UTC)",
+  job: "ការងារ",
+  "job or user": "ការងារ ឬអ្នកប្រើ",
+  kind: "ប្រភេទ",
+  last: "ចុងក្រោយ",
+  "latest end": "បញ្ចប់ចុងក្រោយ",
+  line: "បន្ទាត់",
+  lines: "បន្ទាត់",
+  longest: "វែងបំផុត",
+  max: "អតិបរមា",
+  "max gap": "ចន្លោះអតិបរមា",
+  mean: "មធ្យម",
+  "mean gap": "ចន្លោះមធ្យម",
+  "mean time": "ពេលមធ្យម",
+  measure: "រង្វាស់",
+  median: "មធ្យទាន",
+  message: "សារ",
+  min: "អប្បបរមា",
+  "min gap": "ចន្លោះអប្បបរមា",
+  minutes: "នាទី",
+  mode: "ម៉ូដ",
+  "next start": "ចាប់ផ្តើមបន្ទាប់",
+  "no end": "គ្មានការបញ្ចប់",
+  overlap: "ការត្រួតគ្នា",
+  "owner:group": "ម្ចាស់៖ក្រុម",
+  p95: "p95",
+  pattern: "លំនាំ",
+  "possible meaning": "អត្ថន័យអាចមាន",
+  "reading of the schedule": "ការអានកាលវិភាគ",
+  result: "លទ្ធផល",
+  runs: "ការដំណើរការ",
+  "runs that fit": "ការដំណើរការដែលសមស្រប",
+  "scheduled (UTC)": "កំណត់ពេល (UTC)",
+  second: "ទីពីរ",
+  "second start": "ចាប់ផ្តើមទីពីរ",
+  severity: "កម្រិតធ្ងន់ធ្ងរ",
+  start: "ចាប់ផ្តើម",
+  started: "បានចាប់ផ្តើម",
+  starts: "ចាប់ផ្តើម",
+  "time (UTC)": "ពេលវេលា (UTC)",
+  times: "ដង",
+  user: "អ្នកប្រើ",
+  users: "អ្នកប្រើ",
+  "usual meaning": "អត្ថន័យធម្មតា",
+  value: "តម្លៃ",
+  "what to check": "អ្វីដែលត្រូវពិនិត្យ",
+  "what to consider": "អ្វីដែលត្រូវពិចារណា",
+  "what to do": "អ្វីដែលត្រូវធ្វើ",
+  "what was matched": "អ្វីដែលត្រូវគ្នា",
+  "why it matters": "ហេតុអ្វីសំខាន់",
+};
+export const khHeader = (h: string): string => {
+  const hit = KH_HEAD[h];
+  if (hit) return hit;
+  const m = /^local in (.+)$/.exec(h);
+  return m ? `ម៉ោងក្នុងតំបន់ ${m[1]}` : h;
+};
+
 const cellEsc = (s: string): string => s.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
 
 /** Markdown table; shows at most `max` rows and says how many were left out. */
 export function table(head: readonly string[], rows: readonly (readonly (string | number)[])[], max = 500): string {
   const shown = rows.slice(0, max);
+  const khHead = isKh() ? head.map(khHeader) : head;
   const out = [
-    `| ${head.map(cellEsc).join(" | ")} |`,
+    `| ${khHead.map(cellEsc).join(" | ")} |`,
     `| ${head.map(() => "---").join(" | ")} |`,
     ...shown.map((r) => `| ${r.map((c) => cellEsc(String(c))).join(" | ")} |`),
   ];

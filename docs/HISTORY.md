@@ -104,3 +104,6 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-28 23:50 [claude] verified v016-cron: 343 targeted Cron tests passed, including seven V016 localization regressions
 - 2026-12-28 23:50 [claude] V016 reviewed 300 screenshots for 50 Cron tools; 69 PASS and 81 FAIL pairs; see docs/parallel/reports/V016.md
 - 2026-12-28 23:54 [claude] F008 50 PASS; frontend tsc/eslint/vitest green; cron examples recaptured
+- 2026-12-29 00:05 [claude] Lock priority for backend/build; Java policy; V017-V026 partial reviews; follow-up tasks VI01 VT01 VK01 added
+- 2026-12-29 00:13 [claude] verified backend-h2: mvn clean test via test-backend.sh: 549 run, 0 fail, 0 err, 0 skip; Flyway validated 92 migrations incl V91 V92 (2026-12-29)
+- 2026-12-29 00:13 [claude] verified postgres-migrations: all 89 migration files V1-V92 applied in order on a scratch PostgreSQL DB (single-transaction each), no error; scratch DB dropped; app-level tests on PostgreSQL not run

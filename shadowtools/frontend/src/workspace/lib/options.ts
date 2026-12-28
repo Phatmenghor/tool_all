@@ -24,7 +24,9 @@ function displayValue(f: OptionField, v: unknown, locale: string, onLabel = "on"
 /** The small grey summary beside the Options button: the options that are not at their default, otherwise the first few. */
 export function optionSummary(fields: OptionField[], values: OptionValues, locale: string, limit = 3, on = "on", off = "off"): string[] {
   const changed = changedFields(fields, values);
-  const pool = changed.length ? changed : fields.filter((f) => !isFieldHidden(f, fields, values));
+  // Nothing changed: show the first few fields, but not a number whose 0 only means "automatic" ("Year: 0").
+  const automatic = (f: OptionField) => f.type === "number" && Number(values[f.name] ?? f.default) === 0 && /\b0\s*(=|means)/i.test(f.help ?? "");
+  const pool = changed.length ? changed : fields.filter((f) => !isFieldHidden(f, fields, values) && !automatic(f));
   return pool
     .slice(0, limit)
     .map((f) => {

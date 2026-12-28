@@ -594,7 +594,7 @@ const runtimeCalc = tool({
             [bilingual("median", "មធ្យមភាគ"), fmtSeconds(st.p50)],
             ["p95", fmtSeconds(st.p95)],
             [bilingual("longest", "វែងបំផុត"), fmtSeconds(st.max)],
-            [bilingual("suggested timeout", "timeout ដែលបានណែនាំ"), `${timeout} s`],
+            [bilingual("suggested timeout", "timeout ដែលបានណែនាំ"), fmtSeconds(timeout)],
           ],
         ),
         ...(iv !== null

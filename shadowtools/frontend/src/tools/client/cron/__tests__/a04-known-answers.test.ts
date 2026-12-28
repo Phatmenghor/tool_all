@@ -860,13 +860,14 @@ kat(category, "cron-execution-interval-calculator", "Hand-computed min/max/avg g
   expect(result).toContain("Average: 8 h");
 });
 
-kat(category, "cron-execution-frequency-calculator", "Every-4-hour exact count over 365.2425 days from 2027-01-01 00:00", async () => {
+kat(category, "cron-execution-frequency-calculator", "Every-4-hour exact count over 365 days from 2027-01-01 00:00", async () => {
   const result = await check("cron-execution-frequency-calculator", {
     input: "0 */4 * * *",
     from: "2027-01-01 00:00",
   });
-  // 365*6 = 2190 in 2027 + 2028-01-01 00:00 & 04:00 (before +5h49m12s) = 2192.
-  expect(result).toContain("Per year:   2192 (exact, next 365 days)");
+  // 365 days * 6 runs/day = 2190 exactly (window 2027-01-01 00:00 up to, not including, 2028-01-01 00:00).
+  expect(result).toContain("Per year:   2190 (exact, next 365 days)");
+  expect(result).toContain("Per day:    6\n");
   expect(result).toContain("One run every 4 h (average)");
 });
 

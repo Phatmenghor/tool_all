@@ -14,10 +14,35 @@ import { RunBar } from "../panels/run-bar";
 import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
+import { MOBILE_QUERY, useMediaQuery } from "../hooks/use-media-query";
+import type { OptionField } from "@/features/categories";
+import type { ToolShape } from "../lib/types";
 import { AppButton } from "@/components/custom";
 
+/** On a phone the form pane is short: more fields than this would sit below the fold with no hint, so the rest go to the Options sheet. */
+export const PHONE_INLINE_FIELDS = 3;
+
+/** Phone only: keep the first few fields (required ones first) in the form and move the others behind the Options button. */
+export function phoneShape(shape: ToolShape, customForm: boolean): ToolShape {
+  if (customForm || shape.formFields.length <= PHONE_INLINE_FIELDS + 1) return shape;
+  const rank = (f: OptionField) => (f.required ? 0 : 1);
+  const keep = new Set(
+    [...shape.formFields].sort((a, b) => rank(a) - rank(b)).slice(0, PHONE_INLINE_FIELDS).map((f) => f.name),
+  );
+  const moved = shape.formFields.filter((f) => !keep.has(f.name));
+  return {
+    ...shape,
+    formFields: shape.formFields.filter((f) => keep.has(f.name)),
+    optionFields: [...moved, ...shape.optionFields],
+    basicNames: [...moved.map((f) => f.name), ...shape.basicNames],
+  };
+}
+
 /** Layout with an option form and a result view. */
-export function FormResultLayout(props: LayoutProps) {
+export function FormResultLayout(rawProps: LayoutProps) {
+  const phone = useMediaQuery(MOBILE_QUERY);
+  const customForm = Boolean(rawProps.screen?.panels?.input || rawProps.screen?.formFields);
+  const props = phone ? { ...rawProps, shape: phoneShape(rawProps.shape, customForm) } : rawProps;
   const { detail, engine, shape, session, runner, screen, examples, onSample, applyExample } = props;
   const { t, locale } = useOptionalI18n();
   const [mobilePane, setMobilePane] = useState<MobilePane>("input");

@@ -210,8 +210,15 @@ export const datetimeTools: Record<string, Body> = {
       const step = run.o.int("step", 1, 1, 3650) * i;
       const u = run.o.str("unit", "day");
       const base = new Date(s);
-      if (u === "month") base.setUTCMonth(base.getUTCMonth() + step);
-      else if (u === "year") base.setUTCFullYear(base.getUTCFullYear() + step);
+      // Month/year steps clamp to the last day of the target month (Jan 31 + 1 month = Feb 28, never Mar 3).
+      const addMonths = (months: number) => {
+        const day = base.getUTCDate();
+        base.setUTCDate(1);
+        base.setUTCMonth(base.getUTCMonth() + months);
+        base.setUTCDate(Math.min(day, new Date(Date.UTC(base.getUTCFullYear(), base.getUTCMonth() + 1, 0)).getUTCDate()));
+      };
+      if (u === "month") addMonths(step);
+      else if (u === "year") addMonths(step * 12);
       else base.setTime(s + step * (u === "week" ? 7 : 1) * DAY);
       return fmtDate(base.getTime(), run.o.str("dateFormat", "iso") ?? "iso");
     },
@@ -250,6 +257,11 @@ export const datetimeTools: Record<string, Body> = {
     what: ["business-day calculations", "ការគណនាថ្ងៃធ្វើការ"],
     related: ["business-date-generator", "weekend-date-generator", "date-sequence-generator"],
     extra: [n("addDays", 5, 1, 365), d("from"), d("to")],
+    hideTable: true,
+    samples: [
+      { count: 3, seed: "demo", format: "json", addDays: 5, from: "2026-01-05", to: "2026-03-31" },
+      { count: 5, seed: "second", format: "csv", addDays: 10, from: "2026-06-01", to: "2026-06-30" },
+    ],
     name: "business-days",
     post: (rows, run) => {
       const add = run.o.int("addDays", 5, 1, 365);

@@ -1,19 +1,20 @@
-# Handoff (generated 2026-12-28T16:54Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-28T17:30Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
 
 ## Progress
-- Fully completed: 953 of 6018 (15.8%)
-- Correctness passed: 6001. Screenshots captured: 6018. Visually reviewed: 1857, with a failure: 887. Browser run failing: 44.
-- Queue: 64 done, 0 active, 86 pending, 2 blocked or failed.
+- Fully completed: 1330 of 6018 (22.1%)
+- Correctness passed: 6001. Screenshots captured: 6018. Visually reviewed: 2332, with a failure: 980. Browser run failing: 44.
+- Queue: 73 done, 2 active, 75 pending, 2 blocked or failed.
 
 ## Git
-- Branch development, 6b479037 Handoff: correctness batches F001-F007 evidence and open failures
-- Uncommitted files: 150 (keep them; they may belong to a running worker)
+- Branch development, e01a7471 Docs: Java and backend tests are forbidden only on GIT-MENGHOR, authorized on the MacBook
+- Uncommitted files: 84 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
-- none
+- V023 claude since 2026-12-29 00:00
+- V025 claude since 2026-12-29 00:00
 
 ## Blocked
 - F010: see docs/parallel/reports/F010.md

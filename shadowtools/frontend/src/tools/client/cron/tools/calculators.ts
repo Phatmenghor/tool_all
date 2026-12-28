@@ -30,7 +30,7 @@ function countTool(
   rel: string[],
   samples: [string, string],
 ): CronTool {
-  const ms = { hour: 3_600_000, day: 86_400_000, week: 7 * 86_400_000, month: 30.436875 * 86_400_000, year: 365.2425 * 86_400_000 }[unit];
+  const ms = { hour: 3_600_000, day: 86_400_000, week: 7 * 86_400_000, month: 30.436875 * 86_400_000, year: 365 * 86_400_000 }[unit];
   const th = { hour: ["ម៉ោង"], day: ["ថ្ងៃ"], week: ["សប្តាហ៍"], month: ["ខែ"], year: ["ឆ្នាំ"] }[unit][0];
   return mk({
     kh,

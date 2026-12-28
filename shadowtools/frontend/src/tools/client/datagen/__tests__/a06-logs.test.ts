@@ -69,7 +69,7 @@ const PARSERS: Record<string, (l: string) => Parsed> = {
     return { t: time(`${m[1]}T${m[2]}Z`), error: m[3] === "ERROR" };
   },
   "java-exception-log-generator": (l) => {
-    const m = match(l, `${ISO} ERROR (java\\.[\\w.]+(?:Exception)): (Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)(\\n\\tat [\\w./$]+\\([\\w]+\\.java:\\d+\\)){3}`);
+    const m = match(l, `${ISO} ERROR (java\\.[\\w.]+(?:Exception)): (Cannot invoke .+|Connection refused: .+|Connection reset by peer|Order is already shipped and cannot be changed|Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)(\\n\\tat [\\w./$]+\\([\\w]+\\.java:\\d+\\)){3}`);
     return { t: time(m[1]), error: true };
   },
   "python-error-log-generator": (l) => {

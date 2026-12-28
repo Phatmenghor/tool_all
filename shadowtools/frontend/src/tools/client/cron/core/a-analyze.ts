@@ -283,14 +283,14 @@ export interface Frequency {
   perYear: number;
   perHourMax: number;
 }
-/** Exact counts over the year that starts at `from`, and averages derived from it. */
+/** Exact counts over the 365 days that start at `from`, and averages derived from it. */
 export function frequency(c: Cron, zone: Zone, from: number): Frequency {
-  const year = 365.2425 * 86_400_000;
+  const year = 365 * 86_400_000;
   const total = countRuns(c, from, from + year, { zone });
   return {
     perYear: total,
-    perDay: total / 365.2425,
-    perWeek: (total / 365.2425) * 7,
+    perDay: total / 365,
+    perWeek: (total / 365) * 7,
     perMonth: total / 12,
     perHourMax: c.fields.minute.values.length * c.fields.second.values.length,
   };

@@ -160,7 +160,7 @@ export const geoTools: Record<string, Body> = {
     name: "regions",
   }),
   "country-iso-code-generator": rec({
-    fields: "country,iso2:countryIso2,iso3:countryIso3,currency",
+    fields: "country,iso2:countryIso2,iso3:countryIso3,currency:countryCurrency",
     what: ["country ISO codes", "កូដ ISO ប្រទេស"],
     related: ["country-calling-code-generator", "random-country-generator", "currency-code-generator"],
     refs: ["iso3166"],
@@ -208,7 +208,9 @@ export const geoTools: Record<string, Body> = {
       const feats = Array.from({ length: run.count }, (_, i) => {
         const x = rr(run, i, "gj");
         const g = kind === "mixed" ? x.pick(["Point", "LineString", "Polygon"]) : kind;
-        const props = makeRows({ ...run, count: 1, rng: x }, "id:seq(1),name:city,population:int(1000;5000000)")[0];
+        const props = makeRows({ ...run, count: 1, rng: x }, "id:seq(1),population:int(1000;5000000)")[0];
+        // Coordinates are random inside the box, so the feature gets a neutral name instead of a real city it may not lie in.
+        props.name = `Site ${i + 1}`;
         const geometry =
           g === "Point"
             ? { type: "Point", coordinates: pt(run, b, x) }
@@ -441,12 +443,14 @@ export const geoTools: Record<string, Body> = {
 
   // ---- network
   "ipv4-address-generator": fieldList("ipv4", {
+    noLocale: true,
     what: ["IPv4 addresses", "អាសយដ្ឋាន IPv4"],
     related: ["private-ip-address-generator", "documentation-ip-address-generator", "cidr-test-data-generator"],
     name: "ipv4",
     refs: ["rfc5737"],
   }),
   "ipv6-address-generator": fieldList("ipv6", {
+    noLocale: true,
     what: ["IPv6 addresses", "អាសយដ្ឋាន IPv6"],
     related: ["ipv4-address-generator", "documentation-ip-address-generator", "mac-address-generator"],
     name: "ipv6",
@@ -666,10 +670,11 @@ export const geoTools: Record<string, Body> = {
         // RFC 9110: 1xx, 204 and 304 carry no content; Date is an IMF-fixdate.
         const body = code < 200 || code === 204 || code === 304 ? null : code >= 400 ? { error: reason } : { ok: true, id: x.int(1, 999) };
         const content = body && { "Content-Type": "application/json", "Content-Length": new TextEncoder().encode(JSON.stringify(body)).length };
+        const location = code >= 300 && code < 400 && code !== 304 ? { Location: `https://example.test/items/${x.int(1, 999)}` } : {};
         return {
           status: code,
           reason,
-          headers: { ...content, Date: new Date(run.anchor).toUTCString() },
+          headers: { ...content, ...location, Date: new Date(run.anchor).toUTCString() },
           body,
         };
       }),

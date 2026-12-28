@@ -210,8 +210,8 @@ export const validationMoreTools: Record<string, CronTool> = {
     ),
     use: T("Use it to see the load a schedule creates before you enable it.", "ប្រើដើម្បីមើលបន្ទុកដែលកាលវិភាគបង្កើត មុនពេលបើកវា។"),
     lim: T(
-      `${L[0]} Counts cover the 365.2425 days after the reference time, so the DST days of that year are included.`,
-      `${L[1]} ចំនួនគ្របដណ្តប់ 365.2425 ថ្ងៃបន្ទាប់ពីម៉ោងយោង ដូច្នេះថ្ងៃ DST នៃឆ្នាំនោះត្រូវបានរួមបញ្ចូល។`,
+      `${L[0]} Counts cover the 365 days after the reference time, so the DST days of that period are included.`,
+      `${L[1]} ចំនួនគ្របដណ្តប់ 365 ថ្ងៃបន្ទាប់ពីម៉ោងយោង ដូច្នេះថ្ងៃ DST នៃរយៈពេលនោះត្រូវបានរួមបញ្ចូល។`,
     ),
     opts: base(),
     s: S("*/15 9-17 * * 1-5", "0 0 1 * *"),
@@ -231,18 +231,18 @@ export const validationMoreTools: Record<string, CronTool> = {
       const r = (n: number) => (Math.round(n * 100) / 100).toString();
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           `${explainText(l.c, l.lang)}`,
           "",
-          `Per year (exact): ${f.perYear}`,
-          `Per month (average): ${r(f.perMonth)}`,
-          `Per week (average): ${r(f.perWeek)}`,
-          `Per day (average): ${r(f.perDay)}`,
-          `Per hour (average): ${r(f.perDay / 24)}`,
+          `${say(["Per year (exact)", "ក្នុងមួយឆ្នាំ (ពិតប្រាកដ)"], l.lang)}: ${f.perYear}`,
+          `${say(["Per month (average)", "ក្នុងមួយខែ (មធ្យម)"], l.lang)}: ${r(f.perMonth)}`,
+          `${say(["Per week (average)", "ក្នុងមួយសប្តាហ៍ (មធ្យម)"], l.lang)}: ${r(f.perWeek)}`,
+          `${say(["Per day (average)", "ក្នុងមួយថ្ងៃ (មធ្យម)"], l.lang)}: ${r(f.perDay)}`,
+          `${say(["Per hour (average)", "ក្នុងមួយម៉ោង (មធ្យម)"], l.lang)}: ${r(f.perDay / 24)}`,
           "",
-          `Shortest gap: ${runs.length > 1 ? duration(st.min, l.lang) : "-"}`,
-          `Longest gap: ${runs.length > 1 ? duration(st.max, l.lang) : "-"}`,
-          `Average gap: ${runs.length > 1 ? duration(st.avg, l.lang) : "-"}`,
+          `${say(["Shortest gap", "ចន្លោះខ្លីបំផុត"], l.lang)}: ${runs.length > 1 ? duration(st.min, l.lang) : "-"}`,
+          `${say(["Longest gap", "ចន្លោះវែងបំផុត"], l.lang)}: ${runs.length > 1 ? duration(st.max, l.lang) : "-"}`,
+          `${say(["Average gap", "ចន្លោះមធ្យម"], l.lang)}: ${runs.length > 1 ? duration(st.avg, l.lang) : "-"}`,
           `(${say(["gaps measured over the next", "ចន្លោះវាស់លើ"], l.lang)} ${runs.length} ${say(["runs", "ការដំណើរការបន្ទាប់"], l.lang)})`,
         ].join("\n"),
         "cron-frequency.txt",
@@ -340,20 +340,20 @@ export const validationMoreTools: Record<string, CronTool> = {
       const l = loadCron(o, text);
       const runs = nextRuns(l.c, l.from, o.int("count", 200, 2, 1000), { zone: l.zone });
       if (runs.length < 2)
-        return out(`Expression: ${l.expr}\n${say(["Fewer than two runs exist.", "មានការដំណើរការតិចជាងពីរ។"], l.lang)}`, "cron-gaps.txt");
+        return out(`${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}\n${say(["Fewer than two runs exist.", "មានការដំណើរការតិចជាងពីរ។"], l.lang)}`, "cron-gaps.txt");
       const st = intervalStats(runs);
       return out(
         [
-          `Expression: ${l.expr}`,
-          `${runs.length} runs: ${runs[0].local} -> ${runs[runs.length - 1].local}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+          `${runs.length} ${say(["runs", "ការដំណើរការ"], l.lang)}: ${runs[0].local} -> ${runs[runs.length - 1].local}`,
           "",
-          `Shortest: ${duration(st.min, l.lang)}`,
-          `Longest: ${duration(st.max, l.lang)}`,
-          `Average: ${duration(st.avg, l.lang)}`,
+          `${say(["Shortest", "ខ្លីបំផុត"], l.lang)}: ${duration(st.min, l.lang)}`,
+          `${say(["Longest", "វែងបំផុត"], l.lang)}: ${duration(st.max, l.lang)}`,
+          `${say(["Average", "មធ្យម"], l.lang)}: ${duration(st.avg, l.lang)}`,
           "",
-          "Gaps (most common first):",
+          say(["Gaps (most common first):", "ចន្លោះ (ញឹកញាប់បំផុតមុន)៖"], l.lang),
           ...st.distinct.map((d) => `  ${duration(d.gap, l.lang).padEnd(18)} x ${d.times}`),
-          st.min === st.max ? "\nEvenly spaced." : "\nUneven: the gaps differ.",
+          "\n" + (st.min === st.max ? say(["Evenly spaced.", "ចន្លោះស្មើគ្នា។"], l.lang) : say(["Uneven: the gaps differ.", "មិនស្មើ៖ ចន្លោះខុសគ្នា។"], l.lang)),
         ].join("\n"),
         "cron-gaps.txt",
         { min: st.min, max: st.max },
@@ -395,10 +395,10 @@ export const validationMoreTools: Record<string, CronTool> = {
         const wd = new Date(Date.UTC(y, m - 1, dd)).getUTCDay();
         grid[wd][Number(t.slice(0, 2))] += 1;
       }
-      const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const names = l.lang === "kh" ? ["អា", "ច", "អ", "ព", "ព្រ", "សុ", "ស"] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
       const res = [
-        `Expression: ${l.expr}`,
-        `${runs.length}${runs.length >= 1000 ? "+" : ""} runs in 90 days (${l.zoneName})`,
+        `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+        `${runs.length}${runs.length >= 1000 ? "+" : ""} ${say(["runs in 90 days", "ការដំណើរការក្នុង 90 ថ្ងៃ"], l.lang)} (${l.zoneName})`,
         "",
         "     " + Array.from({ length: 24 }, (_, h) => String(h).padStart(3, " ")).join(""),
       ];
@@ -545,7 +545,9 @@ function overlapTool(slug: string, kh: string, kind: "overlap" | "conflict", rel
       ),
     ],
     s: [
-      { input: "0 * * * *\n*/15 * * * *", from: FROM },
+      kind === "conflict"
+        ? { input: "0 2 * * *\n3 2 * * *\n30 3 * * *", from: FROM }
+        : { input: "0 * * * *\n*/15 * * * *", from: FROM },
       { input: "0 2 * * *\n5 2 * * *\n30 3 * * *", from: FROM, window: 10 },
     ],
     rel,
@@ -572,8 +574,12 @@ function overlapTool(slug: string, kh: string, kind: "overlap" | "conflict", rel
         }
       hits.sort((x, y) => x.t - y.t);
       const res = [
-        `${p.crons.length} schedules (${p.name})`,
+        `${p.crons.length} ${say(["schedules", "កាលវិភាគ"], lang)} (${p.name})`,
         ...p.ps.map((q, i) => `  ${i + 1}. ${q.expr}  -  ${explainText(p.crons[i], lang)}`),
+        "",
+        win
+          ? `${say(["Counting runs that start within", "រាប់ការដំណើរការដែលចាប់ផ្តើមក្នុងរយៈ"], lang)} ${win / 60_000} ${say(["min of each other (conflicts)", "នាទីពីគ្នា (ការប៉ះទង្គិច)"], lang)}`
+          : say(["Counting only runs in the same minute (overlaps); set Window to also catch near misses.", "រាប់តែការដំណើរការក្នុងនាទីតែមួយ (ការត្រួតគ្នា)។ កំណត់ Window ដើម្បីចាប់ការជិតគ្នាផងដែរ។"], lang),
         "",
       ];
       if (!hits.length) res.push(say(["No overlap found in the next runs.", "រកមិនឃើញការត្រួតគ្នាក្នុងការដំណើរការបន្ទាប់ទេ។"], lang));
@@ -581,7 +587,7 @@ function overlapTool(slug: string, kh: string, kind: "overlap" | "conflict", rel
         res.push(`${hits.length}${hits.length > 5000 ? "+" : ""} ${say(["collisions. First ones", "ការប៉ះគ្នា។ ដំបូងៗ"], lang)}:`);
         for (const h of hits.slice(0, 15))
           res.push(
-            `  ${new Date(h.t).toISOString().slice(0, 16).replace("T", " ")}Z  #${h.a + 1} & #${h.b + 1}${h.d ? `  (+${Math.round(h.d / 60_000)} min)` : "  (same minute)"}`,
+            `  ${new Date(h.t).toISOString().slice(0, 16).replace("T", " ")}Z  #${h.a + 1} & #${h.b + 1}${h.d ? `  (+${Math.round(h.d / 60_000)} ${say(["min", "នាទី"], lang)})` : `  (${say(["same minute", "នាទីដូចគ្នា"], lang)})`}`,
           );
       }
       return out(res.join("\n"), `${slug}.txt`, { collisions: hits.length });

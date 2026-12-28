@@ -277,13 +277,13 @@ const cfg = (kh: string, kind: Cfg["kind"], subj: [string, string], rel: string[
     kh,
     subj,
     lim: L,
-    opts: cfgOpts,
+    opts: kind === "root" ? cfgOpts.filter((x) => x.name !== "user") : cfgOpts,
     s: [
-      { user: "deploy" },
+      kind === "root" ? {} : { user: "deploy" },
       {
         schedule: "@daily",
         command: "/usr/bin/apt-get -qq update",
-        user: "root",
+        ...(kind === "root" ? {} : { user: "root" }),
         mailto: "root",
         extra: "# weekly\n0 4 * * 0 root /usr/local/bin/weekly.sh",
       },

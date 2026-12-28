@@ -1,5 +1,6 @@
 /* Field catalog: every generator field type (person, address, finance, network, text, ...) as one seeded function over a row context. */
 import * as B from "./banks";
+import { CITY_REGION } from "./geo-data";
 import type { Loc } from "./banks";
 import type { Rng } from "./rng";
 
@@ -84,10 +85,17 @@ const khMobile = (c: Ctx, intl: boolean) =>
   (intl ? "+855 " : "0") + c.r.pick(KH_MOBILE).replace(/^0/, "") + " " + digits(c, 3) + " " + digits(c, 3);
 const khLand = (c: Ctx, intl: boolean) => (intl ? "+855 " : "0") + `23 ${digits(c, 3)} ${digits(c, 3)}`;
 function intlPhone(c: Ctx): string {
-  const country = c.r.pick(B.COUNTRIES);
+  const country = COUNTRY_MEMO(c);
   return `+${country.call} ${digits(c, 3)} ${digits(c, 3)} ${digits(c, 4)}`;
 }
-const phone = (c: Ctx) => (kh(c) ? khMobile(c, true) : intlPhone(c));
+/** Khmer-locale rows describe a Cambodian record, so their country is Cambodia (phone, address and city agree). */
+const khHome = (c: Ctx) => {
+  if (kh(c)) c.memo.country ??= B.COUNTRIES.find((x) => x.iso2 === "KH");
+};
+const phone = (c: Ctx) => {
+  khHome(c);
+  return kh(c) ? khMobile(c, true) : intlPhone(c);
+};
 
 // ---- address
 const provIdx = (c: Ctx) => (c.memo.prov ??= c.r.int(0, B.PROVINCES.length - 1)) as number;
@@ -108,10 +116,50 @@ const cambodiaAddress = (c: Ctx) =>
     ? `ផ្ទះលេខ ${khDigits(c.r.int(1, 300))}, ${street(c)}, សង្កាត់${B.form(c.r.pick(B.COMMUNES), true)}, ខណ្ឌ${B.form(c.r.pick(B.DISTRICTS), true)}, ${province(c)} ${khDigits(postalKh(c))}`
     : `No. ${c.r.int(1, 300)}, ${street(c)}, Sangkat ${B.form(c.r.pick(B.COMMUNES), false)}, Khan ${B.form(c.r.pick(B.DISTRICTS), false)}, ${province(c)} ${postalKh(c)}`;
 const intlAddress = (c: Ctx) => {
-  const co = c.r.pick(B.COUNTRIES);
-  return `${intlStreet(c)}, ${B.form(c.r.pick(B.CITIES), false)}, ${c.r.pick(B.STATES)} ${digits(c, 5)}, ${co.name}`;
+  const co = COUNTRY_MEMO(c);
+  const loc = cityRegion(c);
+  return `${intlStreet(c)}, ${loc.city}, ${loc.region} ${digits(c, 5)}, ${co.name}`;
 };
-const COUNTRY_MEMO = (c: Ctx) => (c.memo.country ??= c.r.pick(B.COUNTRIES)) as B.Country;
+/** Country of this row: walks a seeded shuffle of the country table (no repeats while rows <= pool), else random. */
+/** Department of the row; job titles are drawn from this department so the two always fit. */
+const deptOf = (c: Ctx): string => (c.memo.dept ??= c.r.pick(B.DEPARTMENTS)) as string;
+const jobOf = (c: Ctx): string => {
+  if (!c.memo.job) {
+    const names = B.DEPT_TITLES[B.form(deptOf(c), false)] ?? [];
+    const pool = B.JOB_TITLES.filter((t) => names.includes(B.form(t, false)));
+    c.memo.job = c.r.pick(pool.length ? pool : B.JOB_TITLES);
+  }
+  return c.memo.job as string;
+};
+const occupationOf = (c: Ctx): string => (c.memo.occupation ??= c.r.pick(B.OCCUPATIONS)) as string;
+const COUNTRY_MEMO = (c: Ctx): B.Country => {
+  if (!c.memo.country) {
+    const perm = c.memo.countryPerm as number[] | undefined;
+    c.memo.country = perm ? B.COUNTRIES[perm[c.i % perm.length]] : c.r.pick(B.COUNTRIES);
+  }
+  return c.memo.country as B.Country;
+};
+/** City and region of the row's country; Cambodia keeps its own provinces and native names. */
+function cityRegion(c: Ctx): { city: string; region: string } {
+  if (c.memo.cityRegion) return c.memo.cityRegion as { city: string; region: string };
+  const co = COUNTRY_MEMO(c);
+  let v: { city: string; region: string };
+  if (co.iso2 === "KH") {
+    const p = province(c);
+    v = { city: p, region: p };
+  } else {
+    const list = CITY_REGION[co.iso2];
+    if (list) {
+      const [city, region] = c.r.pick(list);
+      v = { city, region };
+    } else {
+      const city = co.tz.split("/").pop()!.replaceAll("_", " ");
+      v = { city, region: city };
+    }
+  }
+  c.memo.cityRegion = v;
+  return v;
+}
 const lat = (c: Ctx) => +c.r.float(arg(c, 0, -90), arg(c, 1, 90)).toFixed(6);
 const lng = (c: Ctx) => +c.r.float(arg(c, 0, -180), arg(c, 1, 180)).toFixed(6);
 
@@ -145,7 +193,7 @@ const domain = (c: Ctx) =>
     .replace(/[^a-z]/g, "")}${c.r.pick(["", "-", ""])}${c.r.pick(B.WORDS)}.${c.r.pick(["example", "test", "invalid"])}`;
 const url = (c: Ctx) => `https://${domain(c)}/${slugOf(c)}`;
 const fileName = (c: Ctx) => `${c.r.pick(B.WORDS)}_${c.r.int(1, 999)}.${c.r.pick(B.FILE_EXT)}`;
-const filePath = (c: Ctx) => `/${Array.from({ length: c.r.int(1, 3) }, () => c.r.pick(B.FILE_DIRS)).join("/")}/${fileName(c)}`;
+const filePath = (c: Ctx) => `/${c.r.shuffle(B.FILE_DIRS).slice(0, c.r.int(1, 3)).join("/")}/${fileName(c)}`;
 
 // ---- business and commerce
 const company = (c: Ctx) =>
@@ -233,17 +281,21 @@ const FIELDS: Record<string, FieldFn> = {
   gender: (c) => gender(c),
   age,
   dob: (c) => isoDate(dobMs(c)),
+  /** University-age student (18-30). */
+  studentDob: (c) => isoDate(c.anchor - c.r.int(18 * 365, 30 * 365) * DAY),
+  /** School-age student (12-19). */
+  schoolDob: (c) => isoDate(c.anchor - c.r.int(12 * 365, 19 * 365) * DAY),
   nationality: (c) => pickForm(c, B.NATIONALITIES),
-  occupation: (c) => pickForm(c, B.OCCUPATIONS),
-  jobTitle: (c) => pickForm(c, B.JOB_TITLES),
+  occupation: (c) => B.form(occupationOf(c), kh(c)),
+  jobTitle: (c) => B.form(jobOf(c), kh(c)),
   username,
   nickname,
   email,
   avatarUrl: (c) => `https://avatars.example.test/${hex(c, 12)}.png`,
   bio: (c) =>
     kh(c)
-      ? `${fullName(c)} ជា${pickForm(c, B.OCCUPATIONS)} នៅ${province(c)}។ ${sentence(c, 5)}`
-      : `${fullName(c)} is a ${B.form(c.r.pick(B.OCCUPATIONS), false).toLowerCase()} based in ${B.form(c.r.pick(B.CITIES), false)}. ${sentence(c, 6)}`,
+      ? `${fullName(c)} ជា${B.form(occupationOf(c), true)} នៅ${province(c)}។ ${sentence(c, 5)}`
+      : `${fullName(c)} is a ${B.form(occupationOf(c), false).toLowerCase()} based in ${cityRegion(c).city}. ${sentence(c, 6)}`,
   relation: (c) => pickForm(c, B.RELATIONS),
   maritalStatus: (c) => c.r.pick(["single", "married", "divorced", "widowed"]),
   bloodType: (c) => c.r.pick(B.BLOOD),
@@ -253,11 +305,12 @@ const FIELDS: Record<string, FieldFn> = {
   landline: (c) => (kh(c) ? khLand(c, false) : `(${digits(c, 3)}) ${digits(c, 3)}-${digits(c, 4)}`),
   fax: (c) => (kh(c) ? khLand(c, true) : `+1 ${digits(c, 3)} ${digits(c, 3)} ${digits(c, 4)}`),
   intlPhone: intlPhone,
+  intlPhoneOf: intlPhone,
   khPhone: (c) => khMobile(c, true),
   khMobile: (c) => khMobile(c, false),
   countryCode: (c) => `+${COUNTRY_MEMO(c).call}`,
   // address
-  address: (c) => (kh(c) ? cambodiaAddress(c) : intlAddress(c)),
+  address: (c) => (khHome(c), kh(c) ? cambodiaAddress(c) : intlAddress(c)),
   cambodiaAddress,
   intlAddress,
   street,
@@ -265,9 +318,11 @@ const FIELDS: Record<string, FieldFn> = {
   streetAddress: (c) => (kh(c) ? `ផ្ទះលេខ ${khDigits(c.r.int(1, 300))}, ${street(c)}` : intlStreet(c)),
   houseNumber: (c) => num(c, c.r.int(1, 999)),
   apartment: (c) => (kh(c) ? `បន្ទប់ ${khDigits(c.r.int(1, 30) * 100 + c.r.int(1, 20))}` : `Apt ${c.r.int(1, 30)}${c.r.chars(1, "ABCD")}`),
-  city: (c) => pickForm(c, B.CITIES),
+  city: (c) => (khHome(c), cityRegion(c).city),
   province,
-  state: (c) => (kh(c) ? province(c) : c.r.pick(B.STATES)),
+  /** Provincial capital city of the row's Cambodian province (same name as the province). */
+  provinceCity: province,
+  state: (c) => (kh(c) ? province(c) : cityRegion(c).region),
   district: (c) => pickForm(c, B.DISTRICTS),
   commune: (c) => pickForm(c, B.COMMUNES),
   village: (c) => pickForm(c, B.VILLAGES),
@@ -279,6 +334,8 @@ const FIELDS: Record<string, FieldFn> = {
   continent: (c) => (kh(c) ? (B.CONTINENTS_KH[B.CONTINENTS.indexOf(COUNTRY_MEMO(c).continent)] ?? "") : COUNTRY_MEMO(c).continent),
   region: (c) => COUNTRY_MEMO(c).region,
   currency: (c) => c.r.pick(B.CURRENCIES).split("|")[0],
+  /** ISO 4217 currency of the row's country. */
+  countryCurrency: (c) => COUNTRY_MEMO(c).currency,
   timezone: (c) => c.r.pick(B.TIME_ZONES),
   latitude: lat,
   longitude: lng,
@@ -319,9 +376,10 @@ const FIELDS: Record<string, FieldFn> = {
   company,
   companyName: company,
   otherCompany: (c) => `${c.r.pick(B.COMPANY_A)} ${c.r.pick(B.COMPANY_B)} ${c.r.pick(B.COMPANY_SUFFIX)}`,
+  supportEmail: (c) => `support@${slug(company(c))}.example.com`,
   companyEmail: (c) => `info@${slug(company(c))}.example.com`,
   industry: (c) => pickForm(c, B.INDUSTRIES),
-  department: (c) => pickForm(c, B.DEPARTMENTS),
+  department: (c) => B.form(deptOf(c), kh(c)),
   employeeId: (c) => `EMP${pad(c.i + 1, 5)}`,
   salary: (c) => c.r.int(25, 400) * 10,
   hireDate: (c) => isoDate(c.anchor - c.r.int(30, 3650) * DAY),
@@ -358,6 +416,8 @@ const FIELDS: Record<string, FieldFn> = {
   bankProduct: (c) => c.r.pick(B.BANK_PRODUCTS),
   branch: (c) => c.r.pick(B.BANK_BRANCHES),
   interestRate: (c) => +c.r.float(0.5, 18).toFixed(2),
+  /** Deposit-product rate in percent: realistic 0.25-6 %. */
+  depositRate: (c) => +c.r.float(0.25, 6).toFixed(2),
   exchangeRate: (c) => +c.r.float(0.0001, 5000).toFixed(4),
   // healthcare (synthetic)
   patientId: (c) => `PAT-${digits(c, 7)}`,

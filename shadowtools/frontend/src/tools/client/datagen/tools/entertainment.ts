@@ -262,7 +262,7 @@ export const entertainmentTools: Record<string, Body> = {
 
   // ---- education
   "student-data-generator": rec({
-    fields: "studentId,fullName,gender,dob,email,phone,address,grade:pick(7;8;9;10;11;12),guardian:otherName",
+    fields: "studentId,fullName,gender,dob:schoolDob,email,phone,address,grade:pick(7;8;9;10;11;12),guardian:otherName",
     what: ["students", "សិស្ស"],
     related: ["teacher-data-generator", "student-enrollment-generator", "school-data-generator"],
     name: "students",
@@ -333,6 +333,7 @@ export const entertainmentTools: Record<string, Body> = {
     what: ["exams", "ការប្រឡង"],
     related: ["exam-score-generator", "subject-data-generator", "timetable-generator"],
     name: "exams",
+    post: (rows) => rows.map((r) => ({ ...r, durationMinutes: Number(r.durationMinutes), maxScore: Number(r.maxScore) })),
   }),
   "exam-score-generator": rec({
     fields: "studentId,examId:int(1;100),subject",
@@ -371,6 +372,7 @@ export const entertainmentTools: Record<string, Body> = {
     what: ["assignments", "កិច្ចការ"],
     related: ["exam-data-generator", "course-data-generator", "student-enrollment-generator"],
     name: "assignments",
+    post: (rows) => rows.map((r) => ({ ...r, maxPoints: Number(r.maxPoints) })),
   }),
   "timetable-generator": rec({
     fields: "subject,teacher:fullName,room:classroom",
@@ -449,7 +451,7 @@ export const entertainmentTools: Record<string, Body> = {
     what: ["a linked education dataset", "សំណុំទិន្នន័យអប់រំដែលភ្ជាប់គ្នា"],
     run: (o) => {
       const run = startRun(o, { count: 1, format: "json" });
-      const students = makeRows({ ...run, count: o.int("students", 10, 1, 5000) }, "studentId,fullName,gender,dob,email");
+      const students = makeRows({ ...run, count: o.int("students", 10, 1, 5000) }, "studentId,fullName,gender,dob:studentDob,email");
       const courses = makeRows(
         { ...run, count: o.int("courses", 5, 1, 500), rng: run.rng.fork("c") },
         "courseId:seq(1),title:subject,credits:int(1;6),teacher:fullName",

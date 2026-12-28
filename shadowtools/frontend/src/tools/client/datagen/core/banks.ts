@@ -70,8 +70,23 @@ export const OCCUPATIONS = L(
   "Teacher|គ្រូបង្រៀន,Engineer|វិស្វករ,Doctor|វេជ្ជបណ្ឌិត,Nurse|គិលានុបដ្ឋាយិកា,Accountant|គណនេយ្យករ,Farmer|កសិករ,Driver|អ្នកបើកបរ,Designer|អ្នករចនា,Software Developer|អ្នកអភិវឌ្ឍកម្មវិធី,Lawyer|មេធាវី,Shopkeeper|ម្ចាស់ហាង,Chef|ចុងភៅ,Tour Guide|មគ្គុទេសក៍ទេសចរណ៍,Banker|បុគ្គលិកធនាគារ,Journalist|អ្នកសារព័ត៌មាន,Electrician|អគ្គិសនីករ,Photographer|ជាងថតរូប,Student|និស្សិត,Pharmacist|ឱសថការី,Architect|ស្ថាបត្យករ",
 );
 export const JOB_TITLES = L(
-  "Software Engineer|វិស្វករកម្មវិធី,Project Manager|ប្រធានគម្រោង,Data Analyst|អ្នកវិភាគទិន្នន័យ,HR Officer|មន្ត្រីធនធានមនុស្ស,Sales Executive|មន្ត្រីលក់,Marketing Manager|ប្រធានទីផ្សារ,Accountant|គណនេយ្យករ,Customer Support Agent|ភ្នាក់ងារគាំទ្រអតិថិជន,DevOps Engineer|វិស្វករ DevOps,QA Engineer|វិស្វករធានាគុណភាព,Branch Manager|ប្រធានសាខា,Operations Lead|ប្រធានប្រតិបត្តិការ,Product Owner|ម្ចាស់ផលិតផល,UX Designer|អ្នករចនា UX,Finance Officer|មន្ត្រីហិរញ្ញវត្ថុ",
+  "Software Engineer|វិស្វករកម្មវិធី,Project Manager|ប្រធានគម្រោង,Data Analyst|អ្នកវិភាគទិន្នន័យ,HR Officer|មន្ត្រីធនធានមនុស្ស,Sales Executive|មន្ត្រីលក់,Marketing Manager|ប្រធានទីផ្សារ,Accountant|គណនេយ្យករ,Customer Support Agent|ភ្នាក់ងារគាំទ្រអតិថិជន,DevOps Engineer|វិស្វករ DevOps,QA Engineer|វិស្វករធានាគុណភាព,Branch Manager|ប្រធានសាខា,Operations Lead|ប្រធានប្រតិបត្តិការ,Product Owner|ម្ចាស់ផលិតផល,UX Designer|អ្នករចនា UX,Finance Officer|មន្ត្រីហិរញ្ញវត្ថុ,Legal Counsel|ទីប្រឹក្សាច្បាប់,Procurement Officer|មន្ត្រីលទ្ធកម្ម,Administrative Officer|មន្ត្រីរដ្ឋបាល",
 );
+/** Job titles that belong to each department (English names). */
+export const DEPT_TITLES: Record<string, string[]> = {
+  "Human Resources": ["HR Officer"],
+  Finance: ["Accountant", "Finance Officer"],
+  Engineering: ["Software Engineer", "DevOps Engineer", "UX Designer", "Product Owner"],
+  Sales: ["Sales Executive"],
+  Marketing: ["Marketing Manager"],
+  Operations: ["Operations Lead", "Project Manager", "Branch Manager"],
+  "Customer Support": ["Customer Support Agent"],
+  Legal: ["Legal Counsel"],
+  Procurement: ["Procurement Officer"],
+  IT: ["DevOps Engineer", "Data Analyst", "Software Engineer"],
+  "Quality Assurance": ["QA Engineer"],
+  Administration: ["Administrative Officer"],
+};
 export const GENDERS = L("male|ប្រុស,female|ស្រី");
 export const BLOOD = L("A+,A-,B+,B-,AB+,AB-,O+,O-");
 export const RELATIONS = L(

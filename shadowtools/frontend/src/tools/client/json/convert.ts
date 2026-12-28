@@ -361,7 +361,10 @@ const jsonToProps: Fn = (o) => {
   ]);
 };
 const propsToJson: Fn = (o) => {
-  const pairs = fromProperties(readText(o, "input", "a .properties file")).map(([k, v]) => [k, guess(v, auto(o))] as [string, J]);
+  const pairs = fromProperties(readText(o, "input", "a .properties file")).map(
+    // Spring Boot binds indexed keys such as app.tags[0]=a as list elements; treat [n] like the .n form used by json-to-properties.
+    ([k, v]) => [k.replace(/\[(\d+)\]/g, ".$1"), guess(v, auto(o))] as [string, J],
+  );
   return out(dump(unflattenPairs(pairs, ".", true), indentOf(o)) + "\n", "data.json", { entries: pairs.length });
 };
 const jsonToEnv: Fn = (o) => {

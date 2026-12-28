@@ -65,7 +65,7 @@ export const commerceTools: Record<string, Body> = {
     name: "company-addresses",
   }),
   "company-email-generator": rec({
-    fields: "company,email:companyEmail,support:companyEmail",
+    fields: "company,email:companyEmail,support:supportEmail",
     what: ["company email addresses", "អ៊ីមែលក្រុមហ៊ុន"],
     related: ["fake-email-generator", "company-address-generator", "fake-company-generator"],
     name: "company-emails",
@@ -114,6 +114,7 @@ export const commerceTools: Record<string, Body> = {
     related: ["employee-directory-generator", "payroll-test-data-generator", "salary-test-data-generator"],
     name: "employees",
     synthetic: true,
+    post: (rows) => rows.map((r) => ({ ...r, currency: "USD", salaryPeriod: "monthly" })),
   }),
   "employee-directory-generator": rec({
     fields: "employeeId,fullName,jobTitle,department,email,phone,city",

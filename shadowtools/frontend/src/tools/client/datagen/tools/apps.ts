@@ -86,10 +86,18 @@ export const appTools: Record<string, Body> = {
       rows.map((r, i) => {
         const s = Number(r.status);
         const ok = s < 400;
+        const noBody = s === 204 || s === 304 || (s >= 300 && s < 400);
+        const redirect = s >= 300 && s < 400 && s !== 304;
         return {
           status: s,
-          headers: { "Content-Type": "application/json", "X-Request-Id": uuidV4(rr(run, i, "rs")) },
-          body: ok
+          headers: {
+            ...(noBody ? {} : { "Content-Type": "application/json" }),
+            ...(redirect ? { Location: `https://api.example.com/v2/items/${i + 1}` } : {}),
+            "X-Request-Id": uuidV4(rr(run, i, "rs")),
+          },
+          body: noBody
+            ? null
+            : ok
             ? { data: { id: i + 1, name: rr(run, i, "nm").pick(B.WORDS) }, meta: { requestedAt: isoDateTime(run.anchor) } }
             : { error: { code: s, message: B.HTTP_STATUS.find((x) => x[0] === s)?.[1] } },
         };

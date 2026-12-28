@@ -42,6 +42,8 @@ const first = (c: Ctx) => c.rows[0] ?? {};
 const isIdx = (t: string) => t === "seq" || t === "id";
 
 /** Faker-library program. */
+/** Go exported field name with the standard initialisms (ID, URL, IP). */
+const goName = (s: string): string => pascal(s).replace(/(Id|Url|Ip|Uuid)(?=[A-Z0-9]|$)/g, (m) => m.toUpperCase());
 function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body {
   const render = (c: Ctx): string => {
     const E = c.entity,
@@ -60,12 +62,11 @@ function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body
       case "js":
       case "ts": {
         const t = lib === "ts";
-        return `import { faker } from "@faker-js/faker";\n\nfaker.seed(${c.seedNum});\n\n${exprs
+        const jsSamples = exprs
           .filter((e) => !e.call && !e.idx)
           .map((e) => `const ${camel(e.f.name)}Samples = ${L(e)("c")};`)
-          .join(
-            "\n",
-          )}\n${t ? `\nexport interface ${pascal(E)} {\n${exprs.map((e) => `  ${e.f.name}: ${tsType(first(c)[e.f.name])};`).join("\n")}\n}\n` : ""}\nexport function make${pascal(E)}(i${t ? ": number" : ""})${t ? `: ${pascal(E)}` : ""} {\n  return {\n${exprs.map((e) => `    ${e.f.name}: ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i % ${e.lit.length}]`)},`).join("\n")}\n  };\n}\n\nexport const records = Array.from({ length: ${c.count} }, (_, i) => make${pascal(E)}(i));\nconsole.log(JSON.stringify(records, null, 2));`;
+          .join("\n");
+        return `import { faker } from "@faker-js/faker";\n\nfaker.seed(${c.seedNum});\n${jsSamples ? "\n" + jsSamples + "\n" : ""}${t ? `\nexport interface ${pascal(E)} {\n${exprs.map((e) => `  ${e.f.name}: ${tsType(first(c)[e.f.name])};`).join("\n")}\n}\n` : ""}\nexport function make${pascal(E)}(i${t ? ": number" : ""})${t ? `: ${pascal(E)}` : ""} {\n  return {\n${exprs.map((e) => `    ${e.f.name}: ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i % ${e.lit.length}]`)},`).join("\n")}\n  };\n}\n\nexport const records = Array.from({ length: ${c.count} }, (_, i) => make${pascal(E)}(i));\nconsole.log(JSON.stringify(records, null, 2));`;
       }
       case "python":
         return `from faker import Faker\n\nFaker.seed(${c.seedNum})\nfake = Faker()\n\n${exprs
@@ -92,12 +93,13 @@ function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body
             "\n",
           )}\n\nfun main() {\n    val faker = Faker(Random(${c.seedNum}L))\n    val rows = (0 until ${c.count}).map { i ->\n        mapOf(\n${exprs.map((e) => `            "${e.f.name}" to ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i % ${e.lit.length}]`)}`).join(",\n")}\n        )\n    }\n    rows.forEach(::println)\n}`;
       case "csharp":
-        return `using System;\nusing System.Linq;\nusing Bogus;\n\nRandomizer.Seed = new Random(${c.seedNum});\n\n${exprs
+      {
+        const samples = exprs
           .filter((e) => !e.call && !e.idx)
           .map((e) => `string[] ${camel(e.f.name)}Samples = ${L(e)("c").replace("[", "{ ").replace(/\]$/, " }")};`)
-          .join(
-            "\n",
-          )}\nvar index = 0;\n\nvar faker = new Faker<${pascal(E)}>()\n${exprs.map((e) => `    .RuleFor(x => x.${pascal(e.f.name)}, ${e.idx ? `f => ++index + ${startN - 1}` : e.call ? `f => ${e.call}` : `f => ${camel(e.f.name)}Samples[(index++) % ${e.lit.length}].ToString()`})`).join("\n")};\n\nforeach (var row in faker.Generate(${c.count}))\n    Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(row));\n\npublic class ${pascal(E)}\n{\n${exprs.map((e) => `    public ${csType(first(c)[e.f.name])} ${pascal(e.f.name)} { get; set; }`).join("\n")}\n}`;
+          .join("\n");
+        return `using System;\nusing System.Linq;\nusing Bogus;\n\nRandomizer.Seed = new Random(${c.seedNum});\n\n${samples ? samples + "\n\n" : ""}var index = 0;\n\nvar faker = new Faker<${pascal(E)}>()\n${exprs.map((e) => `    .RuleFor(x => x.${pascal(e.f.name)}, ${e.idx ? `f => ++index + ${startN - 1}` : e.call ? `f => ${e.call}` : `f => ${camel(e.f.name)}Samples[(index++) % ${e.lit.length}].ToString()`})`).join("\n")};\n\nforeach (var row in faker.Generate(${c.count}))\n    Console.WriteLine(System.Text.Json.JsonSerializer.Serialize(row));\n\npublic class ${pascal(E)}\n{\n${exprs.map((e) => `    public ${csType(first(c)[e.f.name])} ${pascal(e.f.name)} { get; set; }`).join("\n")}\n}`;
+      }
       case "php":
         return `<?php\nrequire_once 'vendor/autoload.php';\n\n$faker = Faker\\Factory::create();\n$faker->seed(${c.seedNum});\n\n${exprs
           .filter((e) => !e.call && !e.idx)
@@ -113,7 +115,7 @@ function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body
             "\n",
           )}\n\nrows = Array.new(${c.count}) do |i|\n  {\n${exprs.map((e) => `    ${snake(e.f.name)}: ${e.idx ? `i + ${startN}` : (e.call ?? `${snake(e.f.name).toUpperCase()}_SAMPLES[i % ${e.lit.length}]`)}`).join(",\n")}\n  }\nend\nputs JSON.pretty_generate(rows)`;
       case "go":
-        return `package main\n\nimport (\n\t"encoding/json"\n\t"fmt"\n\n\t"github.com/brianvoe/gofakeit/v7"\n)\n\ntype ${pascal(E)} struct {\n${exprs.map((e) => `\t${pascal(e.f.name)} ${typeof first(c)[e.f.name] === "boolean" ? "bool" : typeof first(c)[e.f.name] === "number" ? (Number.isInteger(first(c)[e.f.name]) ? "int" : "float64") : "string"} \`json:"${e.f.name}"\``).join("\n")}\n}\n\nfunc main() {\n\tgofakeit.Seed(${c.seedNum})\n${exprs
+        return `package main\n\nimport (\n\t"encoding/json"\n\t"fmt"\n\n\t"github.com/brianvoe/gofakeit/v7"\n)\n\ntype ${pascal(E)} struct {\n${exprs.map((e) => `\t${goName(e.f.name)} ${typeof first(c)[e.f.name] === "boolean" ? "bool" : typeof first(c)[e.f.name] === "number" ? (Number.isInteger(first(c)[e.f.name]) ? "int" : "float64") : "string"} \`json:"${e.f.name}"\``).join("\n")}\n}\n\nfunc main() {\n\tgofakeit.Seed(${c.seedNum})\n${exprs
           .filter((e) => !e.call && !e.idx)
           .map(
             (e) =>
@@ -121,7 +123,7 @@ function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body
           )
           .join(
             "\n",
-          )}\n\trows := make([]${pascal(E)}, 0, ${c.count})\n\tfor i := 0; i < ${c.count}; i++ {\n\t\trows = append(rows, ${pascal(E)}{\n${exprs.map((e) => `\t\t\t${pascal(e.f.name)}: ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i%${e.lit.length}]`)},`).join("\n")}\n\t\t})\n\t}\n\tout, _ := json.MarshalIndent(rows, "", "  ")\n\tfmt.Println(string(out))\n}`;
+          )}\n\trows := make([]${pascal(E)}, 0, ${c.count})\n\tfor i := 0; i < ${c.count}; i++ {\n\t\trows = append(rows, ${pascal(E)}{\n${exprs.map((e) => `\t\t\t${goName(e.f.name)}: ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i%${e.lit.length}]`)},`).join("\n")}\n\t\t})\n\t}\n\tout, _ := json.MarshalIndent(rows, "", "  ")\n\tfmt.Println(string(out))\n}`;
       case "rust":
         return `use fake::faker::address::en::*;\nuse fake::faker::company::en::*;\nuse fake::faker::internet::en::*;\nuse fake::faker::name::en::*;\nuse fake::faker::phone_number::en::*;\nuse fake::Fake;\nuse rand::{rngs::StdRng, SeedableRng};\n\n#[derive(Debug)]\nstruct ${pascal(E)} {\n${exprs.map((e) => `    ${snake(e.f.name)}: ${typeof first(c)[e.f.name] === "boolean" ? "bool" : typeof first(c)[e.f.name] === "number" ? (Number.isInteger(first(c)[e.f.name]) ? "i64" : "f64") : "String"},`).join("\n")}\n}\n\nfn main() {\n    let mut rng = StdRng::seed_from_u64(${c.seedNum});\n${exprs
           .filter((e) => !e.call && !e.idx)
@@ -398,7 +400,7 @@ export const programmingTools: Record<string, Body> = {
             `            new ${pascal(x.entity)} { Id = ${i + 1}, ${entityFields(x)
               .map(
                 (f) =>
-                  `${pascal(f.name)} = ${typeof r[f.name] === "string" ? J(r[f.name]) : typeof r[f.name] === "number" && !Number.isInteger(r[f.name]) ? `${String(r[f.name])}m` : String(r[f.name])}`,
+                  `${pascal(f.name)} = ${typeof r[f.name] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(String(r[f.name])) ? `new DateTime(${String(r[f.name]).split("-").map(Number).join(", ")})` : typeof r[f.name] === "string" ? J(r[f.name]) : typeof r[f.name] === "number" && !Number.isInteger(r[f.name]) ? `${String(r[f.name])}m` : String(r[f.name])}`,
               )
               .join(", ")} }`,
         )

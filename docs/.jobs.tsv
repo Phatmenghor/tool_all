@@ -43,3 +43,4 @@ rebuild-notice	15094	2026-12-28 07:35	/private/tmp/claude-501/jobs/rebuild-notic
 rebuild-v1	46816	2026-12-28 09:09	/private/tmp/claude-501/jobs/rebuild-v1.log	/private/tmp/claude-501/jobs/rebuild-v1.exit	deploy verified engine fixes	docker compose up -d --build --no-deps --wait frontend
 rebuild-v2	49962	2026-12-28 09:11	/private/tmp/claude-501/jobs/rebuild-v2.log	/private/tmp/claude-501/jobs/rebuild-v2.exit	deploy verified engine fixes	docker compose up -d --build --no-deps --wait frontend
 rebuild-vis	4359	2026-12-28 09:44	/private/tmp/claude-501/jobs/rebuild-vis.log	/private/tmp/claude-501/jobs/rebuild-vis.exit	deploy tool and visual fixes	docker compose up -d --build --no-deps --wait frontend
+backend-test	87210	2026-12-29 00:01	/private/tmp/claude-501/jobs/backend-test.log	/private/tmp/claude-501/jobs/backend-test.exit	backend tests H2 incl V91/V92	bash scripts/test-backend.sh

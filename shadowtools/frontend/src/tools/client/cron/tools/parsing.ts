@@ -43,8 +43,8 @@ const base = (): CronOption[] => [exprOpt(), dialectOpt(), langOpt];
 const withZone = (): CronOption[] => [exprOpt(), dialectOpt(), tzOpt(), fromOpt, countOpt(5, 100), seedOpt, langOpt];
 
 const head = (l: ReturnType<typeof loadCron>): string[] => [
-  `Expression: ${l.expr}`,
-  `Dialect: ${DIALECTS[l.dialect].label}${l.command ? `\nCommand part (ignored): ${l.command}` : ""}`,
+  `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+  `${say(["Dialect", "គ្រាមភាសា"], l.lang)}: ${DIALECTS[l.dialect].label}${l.command ? `\n${say(["Command part (ignored)", "ផ្នែកពាក្យបញ្ជា (មិនគិត)"], l.lang)}: ${l.command}` : ""}`,
 ];
 const issuesOf = (l: ReturnType<typeof loadCron>): string[] =>
   l.pr.issues.filter((i) => i.severity !== "error").map((i) => issueText(i, l.lang));
@@ -471,7 +471,7 @@ export const parsingTools: Record<string, CronTool> = {
         const all = f.items.flatMap((i) => i.values);
         const dup = all.filter((v, i) => all.indexOf(v) !== i);
         lines.push(
-          `${say(FIELD_LABEL[key], l.lang)}: ${f.items.length} items -> ${f.values.length} distinct values`,
+          `${say(FIELD_LABEL[key], l.lang)}: ${f.items.length} ${say(["items", "ធាតុ"], l.lang)} -> ${f.values.length} ${say(["distinct values", "តម្លៃខុសគ្នា"], l.lang)}`,
           `  ${f.items.map((i) => `${i.text} (${i.values.length})`).join("  ")}`,
         );
         if (dup.length)

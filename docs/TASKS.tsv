@@ -7,7 +7,7 @@ A05	done	claude	2026-12-28 09:31	Correctness: api and url tools	api/url: 798 row
 A06	done	claude	2026-12-28 21:25	Correctness: data-generators and uuid remainder	covered by W26: 829 PASS, 39 NOT TESTED (see W26.md)
 A07	done	claude	2026-12-28 11:52	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	98 PASS, 25 need a real browser (audio, video, image convert, office)
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
-A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
+A09	pending	claude	2026-12-29 00:00	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	claimed by mistake by cV7, untouched
 A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	H2 548/0/0 and throwaway PostgreSQL 16 548/0/0; the two tests use TEST_DB_URL when set; not committed
 A11	done	claude	2026-12-28 01:38	Slow public tool list calls (up to 10 s on PostgreSQL): measure and optimise	cause: category status <> ? gave a 1-row generic plan on PG; now IN list. PG after analyze: categories/node median 26254 -> 200 ms; slowest public call in full PG suite 11131 -> 928 ms; needs backend rebuild; not committed
 A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
@@ -88,18 +88,18 @@ V013	done	codex	2026-12-28 23:46	Visual review batch (docs/parallel/BRIEF_VERIFY
 V014	done	codex	2026-12-28 23:48	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	implemented by codex; see docs/parallel/reports/V014.md; browser verification pending
 V015	done	codex	2026-12-28 23:49	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	implemented by codex; see docs/parallel/reports/V015.md; browser verification pending
 V016	done	codex	2026-12-28 23:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	implemented by codex; see docs/parallel/reports/V016.md; browser verification pending
-V017	pending	codex	2026-12-28 23:52	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	codex stopped (exit 1) before finishing; released for another agent
-V018	pending	codex	2026-12-28 23:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	codex stopped (exit 1) before finishing; released for another agent
-V019	pending	codex	2026-12-28 23:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	codex stopped (exit 1) before finishing; released for another agent
-V020	pending	codex	2026-12-28 23:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	codex stopped (exit 1) before finishing; released for another agent
-V021	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V022	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V023	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V024	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V025	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V026	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V027	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V028	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V017	done	claude	2026-12-28 23:59	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	50 tools; desktop-en 50 PASS; phone-kh 35 PASS/15 FAIL (Khmer untranslated table headers/labels); label mismatch 365 vs 365.2425 days; toolbar inconsistency on 3 tools
+V018	done	claude	2026-12-28 23:59	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	50 tools reviewed (result images desktop-en-light + phone-kh-light); 14 FAIL rows, mostly Khmer table headers and raw HTML results; see reports/V018.md
+V019	done	claude	2026-12-28 23:59	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	reviewed 100 result images; 13 raw-HTML FAIL (shared pane), 14 Khmer gaps, header clamp; see reports/V019.md
+V020	done	claude	2026-12-29 00:09	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 rows (18 FAIL); result images only; monitoring-c heading fix + expected-outputs.json updated, cron vitest rerun pending on shared lock
+V021	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	50 tools reviewed, 10 FAIL (shared result pane raw HTML x2, phone-kh stat values missing x4, Khmer English table headers x4); report docs/parallel/reports/V021.md
+V022	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; 2 FAIL (docker-cron-troubleshooting-tool), shared tab-state notes
+V023	active	claude	2026-12-29 00:00	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V024	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; 2 tool FAIL (logrotate <jobName> literal, cache-refresh phone shows input tab) + shared markdown/toolbar issues; see reports/V024.md
+V025	active	claude	2026-12-29 00:00	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V026	done	claude	2026-12-29 00:05	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	cV9 reviewed slugs 26-50; toggle defects on phone for tsv/xml, address-generator data incoherent; see report
+V027	pending	claude	2026-12-29 00:07	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	slugs 1-25 reviewed; continue at slug 26, append to same CSV
+V028	done	claude	2026-12-29 00:06	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; FAIL: 7 reference tools raw markdown, 4 phone toggle, country-iso currency; see report
 V029	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 V030	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 V031	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
@@ -177,3 +177,6 @@ V102	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 F000	done	claude	2026-12-28 23:03	Correctness batch: make the 3 short-url tool samples work against a test fixture in the LOCAL dev database only (alias aB3xY9, manage token token-from-creation; script it under scripts/, never touch production)	PASS 3 / FAIL 0 / NOT TESTED 0 (browser not rebuilt)
 W38	blocked	codex	2026-12-28 23:38	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	see docs/parallel/reports/W38.md
 W39	done	codex	2026-12-28 23:40	UI/UX pass: dashboard section 15 of docs/MASTER_REQUIREMENTS.md: English/Khmer/desktop/tablet/mobile verified counts, swap and CPU, latest commit, search and filter of failing tools with details and screenshot path (scripts/dashboard.mjs)	implemented by codex; see docs/parallel/reports/W39.md; browser verification pending
+VI01	pending	-	-	Follow-up: open the INITIAL-state images (desktop-en-light, phone-kh-light) for every V batch that only had result images reviewed (V017-V019, V021, V022, V024, V026); use contact sheets first, individual images only for unclear cases; append rows, never mark the batch complete before this	-
+VT01	pending	-	-	Follow-up: review tablet captures (all variants, en/kh, light/dark) for every V batch; contact sheets first; 25 tools per assignment	-
+VK01	pending	-	-	Follow-up: review desktop-kh-dark captures for every V batch; contact sheets first; 25 tools per assignment	-

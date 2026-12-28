@@ -71,6 +71,8 @@ export interface RecCfg {
   formats?: readonly string[];
   /** Fix the locale (hides the locale option). */
   forceLoc?: Loc;
+  /** Drop the SQL table-name option (for calculators whose output is never SQL). */
+  hideTable?: boolean;
   name?: string;
 }
 
@@ -82,7 +84,7 @@ export function records(c: RecCfg): Body {
         .filter((x) => !(c.forceLoc && x.name === "locale"))
         .map((x) => (c.formats && x.name === "format" ? formatOpt(c.format ?? c.formats[0], c.formats) : x)),
       ...(c.fixed ? [] : [fieldsOpt(c.fields)]),
-      tableOpt,
+      ...(c.hideTable ? [] : [tableOpt]),
       ...(c.extra ?? []),
     ],
     samples: c.samples ?? allowedFormats(defaultSamples(c.fixed ? {} : { fields: c.fields }, Boolean(c.forceLoc)), c.formats, c.format),
@@ -173,11 +175,11 @@ export function list(c: ListCfg): Body {
 /** A field-type shortcut: a list of one field type (first names, cities, IPs, ...). */
 export function fieldList(
   type: string,
-  c: Partial<ListCfg> & { args?: string; argOpt?: string; init?: (o: Opts) => Record<string, unknown> } = {},
+  c: Partial<ListCfg> & { noLocale?: boolean; args?: string; argOpt?: string; init?: (o: Opts) => Record<string, unknown> } = {},
 ): Body {
   return list({
     ...c,
-    locale: true,
+    locale: !c.noLocale,
     gen: () => 0,
     finish: (_v, run) =>
       makeRows(

@@ -3,6 +3,7 @@ import { T, mk, FROM } from "../core/a-kit";
 import { TZ_LIMIT, TZ_REFS, dstReport, hasDst, namedZone, zoneOpt } from "../core/a-tz";
 import { DIALECTS, DIALECT_NAMES, type DialectId } from "../core/cron-dialects";
 import { convertCron } from "../core/cron-format";
+import { toOnCalendar } from "../core/a-conv";
 import { nextRuns } from "../core/cron-next";
 import {
   dialectOpt,
@@ -306,8 +307,7 @@ export const timezoneMoreTools: Record<string, CronTool> = {
       const z = namedZone(o, "timezone", l.c.tz ?? "Asia/Phnom_Penh");
       const u = convertCron(l.c, "unix");
       if (!u.ok) stop(u.error ?? ["Cannot write this as a Vixie crontab line.", "មិនអាចសរសេរជាបន្ទាត់ crontab Vixie បានទេ។"]);
-      const sy = convertCron(l.c, "unix");
-      void sy;
+      const sd = toOnCalendar(l.c, z.id);
       const lang = l.lang;
       return out(
         [
@@ -319,7 +319,9 @@ export const timezoneMoreTools: Record<string, CronTool> = {
           `TZ=${z.id}`,
           "",
           `# ${say(["Option 3: systemd timer (OnCalendar accepts a zone name as the last word)", "ជម្រើស 3៖ systemd timer (OnCalendar ទទួលឈ្មោះតំបន់ជាពាក្យចុងក្រោយ)"], lang)}`,
-          `OnCalendar=${convertCron(l.c, "unix").ok ? "see the Cron to systemd timer converter" : ""} ${z.id}`.trim(),
+          ...(sd.ok
+            ? sd.lines.map((x) => `OnCalendar=${x}`)
+            : [`# ${say(sd.reason, lang)}`]),
           "",
           `# ${say(["Next runs", "ការដំណើរការបន្ទាប់"], lang)} (${z.id})`,
           ...runList(nextRuns(l.c, l.from, 3, { zone: z }), lang)

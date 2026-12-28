@@ -82,7 +82,7 @@ const RULES: Record<string, Rule> = {
   segment: oneOf("retail|premium|sme|corporate|online|wholesale"), ledgerBalance: money, holds: money, availableBalance: money,
   txRef: code(/^TXN[0-9A-Z]{10}$/), payer: words, payee: words, method: words, number: re(/^\d[\d ]{12,22}\d$/),
   expiry: re(/^(0[1-9]|1[0-2])\/\d{2}$/), cvv: re(/^\d{3,4}$/), holder: words, testOnly: (v) => v === true,
-  formatted: words, pair: re(/^[A-Z]{3}\/[A-Z]{3}$/), rate: num(0.000001, 1_000_000, 4), inverse: num(0.000001, 1_000_000, 6),
+  formatted: words, pair: re(/^[A-Z]{3}\/[A-Z]{3}$/), rate: num(0.000001, 1_000_000, 6), inverse: num(0.000001, 1_000_000, 6),
   year: int(1900, 2100), revenue: num(0, 100_000_000, 2), costOfGoodsSold: money, operatingExpenses: money,
   netIncome: num(-10_000_000, 10_000_000, 2), cash: money, receivables: money, fixedAssets: money, totalAssets: money,
   totalLiabilities: money, equity: num(-10_000_000, 10_000_000, 2), check: words, openingBalance: money, reference: code(/^TXN[0-9A-Z]{10}$/),
@@ -107,7 +107,7 @@ const RULES: Record<string, Rule> = {
   building: words, projector: bool, floor: int(0, 100), enrollmentId: seqId, term: re(/^\d{4}-S[12]$/), enrolledOn: date,
   examId: or(seqId, int(1, 100000)), room: code(/^[A-Z]-\d{3}$/), maxScore: (v) => Number(v) === 100 || Number(v) === 50,
   passed: bool, gpa: num(0, 4, 2), standing: oneOf("probation|good|honors|warning"), assignmentId: seqId, assigned: date,
-  maxPoints: re(/^\d{1,3}$/), event: words, patientId: code(/^PAT-\d{7}$/), bloodType: oneOf("A+|A-|B+|B-|AB+|AB-|O+|O-"),
+  maxPoints: int(10, 100), salaryPeriod: oneOf("monthly"), Location: re(/^https:\/\/[\w.-]+\/\S+$/), event: words, patientId: code(/^PAT-\d{7}$/), bloodType: oneOf("A+|A-|B+|B-|AB+|AB-|O+|O-"),
   emergencyContact: words, doctorId: seqId, specialty: words, hospital: words, licenseNo: code(/^TEST-[0-9A-Z]{8}$/),
   hospitalId: seqId, beds: int(1, 10000), clinicId: seqId, openHours: re(/^\d{2}:\d{2}-\d{2}:\d{2}$/), doctor: words,
   recordId: or(seqId, int(1, 1_000_000)), diagnosis: re(/^SYN-[A-Z]\d{2}\|Synthetic /), notes: words, heartRate: int(40, 200),
@@ -497,7 +497,7 @@ const EXTRA: Record<string, (doc: any, i: number) => void> = {
   "file-metadata-generator": (d) => d.forEach((r: Row) => ok(r.name.endsWith(`.${r.extension}`) && r.path.endsWith(`/${r.name}`), `${r.path} ${r.name} ${r.extension}`)),
   "random-location-generator": (d) => d.forEach((r: Row) => ok(typeof r.lat === "number" && typeof r.lng === "number" && r.timezone.includes("/"), "coordinates and zone")),
   "http-status-code-generator": (d) => d.forEach((r: Row) => ok(STATUS_CODES[r.status] === r.reason, `${r.status} ${r.reason}`)),
-  "api-response-data-generator": (d) => d.forEach((r: Row) => r.body.error && ok(r.body.error.code === r.status && r.body.error.message === STATUS_CODES[r.status], "error body")),
+  "api-response-data-generator": (d) => d.forEach((r: Row) => r.body?.error && ok(r.body.error.code === r.status && r.body.error.message === STATUS_CODES[r.status], "error body")),
 };
 
 const t = (slug: string) => DG_TOOLS[slug];

@@ -227,7 +227,7 @@ const redirTool = (kind: RedirKind) => {
       const r = redirLine(kind, mode, cmd, job, outF, errF);
       const needsBash = /<\(|>\(|pipefail/.test(r.line) || mode === "syslog";
       const text = [
-        `# ${names[0]}`,
+        `# ${bilingual({ all: "Cron log redirection generator", out: "Cron standard output configuration generator", err: "Cron standard error configuration generator" }[kind], names[1])}`,
         "",
         fence([...(needsBash ? ["SHELL=/bin/bash"] : []), `${schedule} ${r.line}`].join("\n"), "crontab"),
         "",

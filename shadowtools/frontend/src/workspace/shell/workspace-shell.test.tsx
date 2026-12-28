@@ -136,3 +136,19 @@ it("scrolls a workspace that is partly off screen back into view when a result o
   expect(scroll).toHaveBeenCalledWith({ block: "nearest" });
   vi.restoreAllMocks();
 });
+
+it("phone: the highlighted segment always matches the visible pane, also after the auto-switch on a result", async () => {
+  const user = userEvent.setup();
+  const rerender = setup(true);
+  const selected = () => screen.getAllByRole("tab").filter((t) => t.getAttribute("aria-selected") === "true").map((t) => t.textContent);
+  expect(selected()).toEqual(["Input"]);
+  expect(screen.getByText("Submit")).toBeInTheDocument();
+  rerender({ done: true });
+  await waitFor(() => expect(selected()).toEqual(["Result"]));
+  expect(screen.getByText("Download")).toBeInTheDocument();
+  expect(screen.queryByText("Submit")).toBeNull();
+  await user.click(screen.getByTestId("mobile-tab-input"));
+  expect(selected()).toEqual(["Input"]);
+  expect(screen.getByText("Submit")).toBeInTheDocument();
+  expect(screen.queryByText("Download")).toBeNull();
+});

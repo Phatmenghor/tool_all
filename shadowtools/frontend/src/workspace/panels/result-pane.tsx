@@ -20,6 +20,7 @@ import type { LayoutProps } from "../lib/types";
 import { CodeView } from "../viewers/code-view";
 import { DiffView } from "../viewers/diff-view";
 import { FilePreview } from "../viewers/file-preview";
+import { markdownToHtml } from "../lib/markdown-preview";
 import { TableView } from "../viewers/table-view";
 import { TreeView } from "../viewers/tree-view";
 import { PaneButton, PaneFrame } from "./pane-frame";
@@ -29,7 +30,7 @@ type View = string;
 
 /** Cron visual tools return a small HTML report (table, SVG chart). It is drawn in a script-less sandbox; the source stays under Raw. */
 const PREVIEW_STYLE =
-  "<style>body{font:14px system-ui,sans-serif;margin:12px}table{border-collapse:collapse}th,td{border:1px solid;padding:4px 8px;text-align:left}figure{margin:0;overflow-x:auto}svg{max-width:100%;height:auto}</style>";
+  "<style>body{font:14px system-ui,sans-serif;margin:12px}table{border-collapse:collapse}th,td{border:1px solid;padding:4px 8px;text-align:left}figure{margin:0;overflow-x:auto}svg{max-width:100%;height:auto}pre{overflow-x:auto;padding:8px;background:#f4f4f5}code{font-family:ui-monospace,monospace}</style>";
 
 /** A family-supplied view of the same result (for example a tree of the input JSON). Shown as one more tab. */
 export interface ExtraView {
@@ -98,7 +99,12 @@ export function ResultPane({
   const resultLabel = label ?? outputLabelOf(engine, locale, t);
   const report = output?.json ?? null;
   const showReport = Boolean(report);
-  const htmlPage = tool.categorySlug === "cron-tools" && output?.file?.mime === "text/html" && hasText;
+  // "cron-tools" is the subcategory of Developer Tools, so the category alone never matches in the running site.
+  const cronTool = tool.categorySlug === "cron-tools" || tool.subcategorySlug === "cron-tools";
+  const outputMime = output?.file?.mime;
+  // A Markdown report is drawn for every tool except those whose job is to edit Markdown text (the source is the answer there).
+  const markdownPage = outputMime === "text/markdown" && hasText && shape.outputLanguage !== "markdown" && shape.inputLanguage !== "markdown";
+  const htmlPage = (cronTool && outputMime === "text/html" && hasText) || markdownPage;
   const hasTree = parsed.ok && typeof parsed.value === "object" && parsed.value !== null;
   const views = useMemo(() => {
     const v: { id: View; label: string }[] = [];
@@ -271,7 +277,7 @@ export function ResultPane({
       <iframe
         title={t("filews.preview")}
         sandbox=""
-        srcDoc={PREVIEW_STYLE + text}
+        srcDoc={PREVIEW_STYLE + (markdownPage ? markdownToHtml(text!) : text)}
         className="h-full min-h-72 w-full border-0 bg-white"
         data-testid="html-preview"
       />

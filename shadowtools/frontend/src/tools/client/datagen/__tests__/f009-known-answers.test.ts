@@ -94,7 +94,7 @@ const generators: [string, string, RegExp, RegExp][] = [
     /\.RuleFor\(x => x\.Id, f => \+\+index \+ 6\)/,
     /faker\.Generate\(2\)/,
   ],
-  ["go-fake-data-code-generator", "Go initializer produces two records starting at ID 7", /Id:\s+i \+ 7,/, /for i := 0; i < 2; i\+\+/],
+  ["go-fake-data-code-generator", "Go initializer produces two records starting at ID 7", /ID:\s+i \+ 7,/, /for i := 0; i < 2; i\+\+/],
   ["kotlin-fake-data-code-generator", "Kotlin map produces two records starting at ID 7", /"id" to i \+ 7/, /\(0 until 2\)\.map/],
   ["php-faker-code-generator", "PHP array produces two records starting at ID 7", /'id' => \$i \+ 7,/, /\$i < 2; \$i\+\+/],
   ["rust-fake-data-code-generator", "Rust struct initializer produces two records starting at ID 7", /id: i \+ 7,/, /\(0\.\.2\)\.map/],

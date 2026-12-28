@@ -146,7 +146,7 @@ export function WorkspaceShell({
           <AppTabs
             look="segmented"
             className="mx-2 my-1 flex shrink-0"
-            tabClassName="h-auto min-h-11 min-w-0 flex-1 whitespace-normal break-words"
+            tabClassName="h-auto min-h-11 min-w-0 flex-1 whitespace-normal break-words transition-none"
             aria-label={title}
             value={mobilePane}
             onValueChange={onMobilePane}

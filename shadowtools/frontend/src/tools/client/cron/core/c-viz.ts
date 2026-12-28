@@ -4,6 +4,7 @@ import type { Opts } from "../../shared/opts";
 import { out, pick, selD, txt, num, isKh, invalid, type CronOption, type Pair } from "./c-kit";
 import { cronOf, isoUtc, parseWhen, zoneOf } from "./c-engine";
 import { now } from "./clock";
+import { khHeader } from "./c-log";
 import { DIALECT_IDS, type DialectId } from "./cron-dialects";
 import { MAX_RUNS, runsBetween, countRuns, type Run } from "./cron-next";
 import { localToInstants, type Zone } from "./cron-zone";
@@ -186,7 +187,7 @@ export function laneChart(
 
 export function htmlTable(head: string[], rows: (string | number)[][], max = 300): string {
   const shown = rows.slice(0, max);
-  return `<table><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${shown.map((r) => `<tr>${r.map((c) => `<td>${esc(String(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>${rows.length > max ? `<p>${esc(T(`Showing ${max} of ${rows.length} rows.`, `បង្ហាញ ${max} ពី ${rows.length} ជួរ។`))}</p>` : ""}`;
+  return `<table><thead><tr>${head.map((h) => `<th>${esc(isKh() ? khHeader(h) : h)}</th>`).join("")}</tr></thead><tbody>${shown.map((r) => `<tr>${r.map((c) => `<td>${esc(String(c))}</td>`).join("")}</tr>`).join("")}</tbody></table>${rows.length > max ? `<p>${esc(T(`Showing ${max} of ${rows.length} rows.`, `បង្ហាញ ${max} ពី ${rows.length} ជួរ។`))}</p>` : ""}`;
 }
 
 /** The result page: heading, summary, figure (SVG) and a text alternative table. */

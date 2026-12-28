@@ -33,3 +33,5 @@ v013-color-panels	f0f4ffd62d04	2026-12-28 23:46	7 targeted Vitest tests passed u
 v014-color	a0af696a665a	2026-12-28 23:48	8 of 8 color workspace tests passed; verified 150 evidence rows against capture records
 v015-color	7e2ad7de0edc	2026-12-28 23:49	494 targeted color engine, docs and workspace tests passed; 150 screenshot pairs recorded
 v016-cron	43c6d6b153bb	2026-12-28 23:50	343 targeted Cron tests passed, including seven V016 localization regressions
+backend-h2	6a2df0095cdf	2026-12-29 00:13	mvn clean test via test-backend.sh: 549 run, 0 fail, 0 err, 0 skip; Flyway validated 92 migrations incl V91 V92 (2026-12-29)
+postgres-migrations	6a2df0095cdf	2026-12-29 00:13	all 89 migration files V1-V92 applied in order on a scratch PostgreSQL DB (single-transaction each), no error; scratch DB dropped; app-level tests on PostgreSQL not run

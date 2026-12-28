@@ -324,9 +324,9 @@ const durationSim = tool({
     const g0 = Math.min(...gaps);
     const g1 = Math.max(...gaps);
     const rows = [
-      ["shortest", o.int("minMinutes", 3, 0, 100000)],
-      ["typical", o.int("typicalMinutes", 8, 0, 100000)],
-      ["longest", o.int("maxMinutes", 20, 0, 100000)],
+      [T("shortest", "ខ្លីបំផុត"), o.int("minMinutes", 3, 0, 100000)],
+      [T("typical", "ធម្មតា"), o.int("typicalMinutes", 8, 0, 100000)],
+      [T("longest", "វែងបំផុត"), o.int("maxMinutes", 20, 0, 100000)],
     ].map(([n, v]) => [
       n,
       v,
@@ -336,7 +336,7 @@ const durationSim = tool({
     return viz(
       page(
         T("Job duration check", "ការពិនិត្យរយៈពេលការងារ"),
-        [`${T("Gap between runs", "គម្លាតរវាងការដំណើរការ")}: ${g0} .. ${g1} min (${runs.length} ${T("runs", "ការដំណើរការ")})`],
+        [`${T("Gap between runs", "គម្លាតរវាងការដំណើរការ")}: ${g0} .. ${g1} ${T("min", "នាទី")} (${runs.length} ${T("runs", "ការដំណើរការ")})`],
         "",
         ["duration", "minutes", "room in the tightest gap (min)", "result"],
         rows,

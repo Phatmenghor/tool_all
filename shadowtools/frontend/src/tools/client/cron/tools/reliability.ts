@@ -84,7 +84,19 @@ const analyzer = (
     refs: slugRefs,
     run: (o, text) => {
       const r = scan(text, cats, o.bool("system", false));
-      return out(report(title, r.hits, r.jobs, r.scanned), "cron-security.md", { issues: r.hits.length }, "text/markdown");
+      const extra: string[] = [];
+      if (cats.length === 1 && cats[0] === "unsafe") {
+        const other = scan(text, ["secret", "env"], o.bool("system", false)).hits.length;
+        if (other)
+          extra.push(
+            "",
+            bilingual(
+              `Note: ${other} other line(s) look like written-in secrets or sensitive variables (DB_PASSWORD=, --token=, -pPASS). This tool checks command shapes only; run the Cron hardcoded secret detector on the same text.`,
+              `ចំណាំ៖ មាន ${other} បន្ទាត់ផ្សេងទៀតដែលមើលទៅដូចអាថ៌កំបាំង ឬអថេរងាយរងគ្រោះដែលសរសេរក្នុងអត្ថបទ (DB_PASSWORD=, --token=, -pPASS)។ ឧបករណ៍នេះពិនិត្យតែរូបរាងពាក្យបញ្ជា សូមដំណើរការឧបករណ៍រកអាថ៌កំបាំងនៃ Cron លើអត្ថបទដូចគ្នា។`,
+            ),
+          );
+      }
+      return out(report(title, r.hits, r.jobs, r.scanned, extra), "cron-security.md", { issues: r.hits.length }, "text/markdown");
     },
   });
 

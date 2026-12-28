@@ -83,14 +83,14 @@ export const financeTools: Record<string, Body> = {
     name: "account-numbers",
   }),
   "bank-branch-data-generator": rec({
-    fields: "branchCode:seq(1),branch,city,province,address,phone,manager:fullName",
+    fields: "branchCode:seq(1),branch,province,city:provinceCity,address:cambodiaAddress,phone:khPhone,manager:fullName",
     what: ["bank branches", "សាខាធនាគារ"],
     related: ["bank-product-data-generator", "synthetic-bank-account-generator", "address-generator"],
     name: "branches",
     post: (rows) => rows.map((r) => ({ ...r, branchCode: `BR${String(r.branchCode).padStart(4, "0")}`, bank: "Test Bank (synthetic)" })),
   }),
   "bank-product-data-generator": rec({
-    fields: "productId:seq(1),product:bankProduct,interestRate,minBalance:int(0;1000),monthlyFee:decimal(0;10;2),currency:pick(USD;KHR)",
+    fields: "productId:seq(1),product:bankProduct,interestRate:depositRate,minBalance:int(0;1000),monthlyFee:decimal(0;10;2),currency:pick(USD;KHR)",
     what: ["bank products", "ផលិតផលធនាគារ"],
     related: ["interest-rate-test-data-generator", "loan-test-data-generator", "deposit-test-data-generator"],
     name: "bank-products",
@@ -229,10 +229,14 @@ export const financeTools: Record<string, Body> = {
     post: (rows, run) =>
       rows.map((r, i) => {
         const x = rr(run, i, "fx");
-        const rate = +x.float(0.0005, 5000).toFixed(4);
+        // Plausible USD value of one unit (invented reference table); cross rates divide two of them so they stay consistent.
+        const USD: Record<string, number> = { USD: 1, EUR: 1.08, GBP: 1.27, JPY: 0.0067, THB: 0.028, KHR: 0.00025, SGD: 0.74, VND: 0.00004, CNY: 0.14 };
+        const base = String(r.base);
+        const quote = String(r.quote) === base ? (base === "USD" ? "KHR" : "USD") : String(r.quote);
+        const rate = +((USD[base] / USD[quote]) * x.float(0.97, 1.03)).toFixed(6);
         return {
           date: isoDate(run.anchor - x.int(0, 30) * DAY),
-          pair: `${r.base}/${r.quote}`,
+          pair: `${base}/${quote}`,
           rate,
           inverse: +(1 / rate).toFixed(6),
           note: "Invented rate for testing, not market data",
@@ -320,22 +324,18 @@ export const financeTools: Record<string, Body> = {
       let bal = o.num("openingBalance", 1000, 0);
       const rows = Array.from({ length: o.int("transactions", 15, 1, 5000) }, (_, i) => {
         const x = run.rng.fork(`bs${i}`);
-        const credit = x.bool(0.4);
         const amt = r2(x.float(2, 800));
+        const wantCredit = x.bool(0.4);
+        const DEBITS = ["Grocery", "ATM withdrawal", "Utility bill", "Coffee shop", "Mobile top-up"];
+        const CREDITS = ["Salary", "Transfer in", "Refund"];
+        // Credits (salary, transfer in, refund) raise the balance; debits never overdraw it.
+        const credit = wantCredit || amt > bal;
+        const description = x.pick(credit ? CREDITS : DEBITS);
         bal = r2(bal + (credit ? amt : -amt));
         return {
           date: isoDate(run.anchor - (30 - Math.min(29, i)) * DAY),
           reference: `TXN${x.chars(10, "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ")}`,
-          description: x.pick([
-            "Salary",
-            "Grocery",
-            "Transfer in",
-            "ATM withdrawal",
-            "Utility bill",
-            "Refund",
-            "Coffee shop",
-            "Mobile top-up",
-          ]),
+          description,
           debit: credit ? "" : amt,
           credit: credit ? amt : "",
           balance: bal,

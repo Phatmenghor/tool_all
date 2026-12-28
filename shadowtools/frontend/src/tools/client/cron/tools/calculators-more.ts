@@ -1,7 +1,7 @@
 /* Cron execution calculators (part 2): counts, time until and since, interval extremes, windows, missed runs, capacity, runtime overlap and resource estimates. */
 import { T, mk } from "../core/a-kit";
 import { countRuns, nextRuns, prevRuns, runsBetween } from "../core/cron-next";
-import { duration, explainText, fmtInstant, fmtRun, intervalStats, loadCron, numOpt, readWhen, say, toOpt } from "../core/cron-common";
+import { duration, explainText, fmtInstant, fmtRun, intervalStats, langOf, loadCron, numOpt, readWhen, say, toOpt } from "../core/cron-common";
 import { out, type CronTool } from "../core/spec";
 import { CREFS, CS, L_CALC, cbase } from "../core/a-calc";
 
@@ -410,12 +410,14 @@ export const calculatorMoreTools: Record<string, CronTool> = {
     refs: CREFS,
     input: true,
     run: (o, text) => {
+      const l0 = { lang: langOf(o) };
       const lines = text
         .split(/\r?\n/)
         .map((x) => x.trim())
         .filter((x) => x && !x.startsWith("#"));
-      if (!lines.length) return out("Enter schedules, one per line.", "capacity.txt");
+      if (!lines.length) return out(say(["Enter schedules, one per line.", "បញ្ចូលកាលវិភាគ មួយបន្ទាត់មួយ។"], l0.lang), "capacity.txt");
       const first = loadCron(o, lines[0]);
+      const L = (e: string, k: string) => say([e, k], first.lang);
       const perMinute = new Map<number, number>();
       const perHour = new Map<number, number>();
       let total = 0;
@@ -434,14 +436,14 @@ export const calculatorMoreTools: Record<string, CronTool> = {
       const topH = [...perHour].sort((a, b) => b[1] - a[1] || a[0] - b[0])[0];
       return out(
         [
-          `${lines.length} schedules, 7 days from ${fmtInstant(first.from, first.zone).split("  ")[0]}`,
-          `Total runs counted: ${total} (each schedule capped at 1000)`,
-          `Average per hour: ${Math.round((total / 168) * 100) / 100}`,
+          `${lines.length} ${L("schedules, 7 days from", "កាលវិភាគ 7 ថ្ងៃចាប់ពី")} ${fmtInstant(first.from, first.zone).split("  ")[0]}`,
+          `${L("Total runs counted", "ការដំណើរការសរុបដែលបានរាប់")}: ${total} (${L("each schedule capped at 1000", "កាលវិភាគនីមួយៗកំណត់ត្រឹម 1000")})`,
+          `${L("Average per hour", "មធ្យមក្នុងមួយម៉ោង")}: ${Math.round((total / 168) * 100) / 100}`,
           topM
-            ? `Busiest minute: ${new Date(topM[0] * 60_000).toISOString().slice(0, 16).replace("T", " ")}Z with ${topM[1]} jobs starting`
+            ? `${L("Busiest minute", "នាទីកកស្ទះបំផុត")}: ${new Date(topM[0] * 60_000).toISOString().slice(0, 16).replace("T", " ")}Z ${L("with", "ជាមួយ")} ${topM[1]} ${L("jobs starting", "ការងារចាប់ផ្តើម")}`
             : "",
           topH
-            ? `Busiest hour: ${new Date(topH[0] * 3_600_000).toISOString().slice(0, 13).replace("T", " ")}:00Z with ${topH[1]} runs`
+            ? `${L("Busiest hour", "ម៉ោងកកស្ទះបំផុត")}: ${new Date(topH[0] * 3_600_000).toISOString().slice(0, 13).replace("T", " ")}:00Z ${L("with", "ជាមួយ")} ${topH[1]} ${L("runs", "ការដំណើរការ")}`
             : "",
         ].join("\n"),
         "capacity.txt",
@@ -564,19 +566,18 @@ export const calculatorMoreTools: Record<string, CronTool> = {
       const hours = (n * sec) / 3600;
       const gbs = n * sec * (mem / 1024);
       const f = (x: number) => (Math.round(x * 100) / 100).toLocaleString("en-US");
+      const L = (e: string, k: string) => say([e, k], l.lang);
+      const u = { h: L("h", "ម៉ោង"), d: L("day", "ថ្ងៃ"), m: L("month", "ខែ") };
       return out(
         [
-          `Expression: ${l.expr}  (${explainText(l.c, "en")})`,
-          `Runs per year: ${n}`,
+          `${L("Expression", "កន្សោម")}: ${l.expr}  (${explainText(l.c, l.lang)})`,
+          `${L("Runs per year", "ការដំណើរការក្នុងមួយឆ្នាំ")}: ${n}`,
           "",
-          `Compute time per year: ${f(hours)} h  (${f(hours / 365.2425)} h/day, ${f(hours / 12)} h/month)`,
-          `GB-seconds per year: ${f(gbs)}`,
-          `Cost per year: ${f(hours * price)}  (${f((hours * price) / 12)} per month, ${f((hours * price) / 365.2425)} per day)`,
+          `${L("Compute time per year", "ពេលគណនាក្នុងមួយឆ្នាំ")}: ${f(hours)} ${u.h}  (${f(hours / 365.2425)} ${u.h}/${u.d}, ${f(hours / 12)} ${u.h}/${u.m})`,
+          `${L("GB-seconds per year", "GB-វិនាទីក្នុងមួយឆ្នាំ")}: ${f(gbs)}`,
+          `${L("Cost per year", "ថ្លៃដើមក្នុងមួយឆ្នាំ")}: ${f(hours * price)}  (${f((hours * price) / 12)} ${L("per month", "ក្នុងមួយខែ")}, ${f((hours * price) / 365.2425)} ${L("per day", "ក្នុងមួយថ្ងៃ")})`,
           "",
-          say(
-            ["Estimate only: no free tier, rounding or other charges.", "គ្រាន់តែជាការប៉ាន់ស្មាន៖ មិនគិតកម្រិតឥតគិតថ្លៃ ការបង្គត់ ឬថ្លៃផ្សេងទេ។"],
-            l.lang,
-          ),
+          L("Estimate only: no free tier, rounding or other charges.", "គ្រាន់តែជាការប៉ាន់ស្មាន៖ មិនគិតកម្រិតឥតគិតថ្លៃ ការបង្គត់ ឬថ្លៃផ្សេងទេ។"),
         ].join("\n"),
         "resource-usage.txt",
         { runs: n },

@@ -87,7 +87,8 @@ function ctx(run: Run, i: number): LogCtx {
     path: x.pick(B.API_PATHS),
     method: x.pick(B.HTTP_METHODS.slice(0, 4)),
     status,
-    bytes: x.int(120, 90000),
+    // 204 and 304 responses carry no content (RFC 9110).
+    bytes: status === 204 || status === 304 ? 0 : x.int(120, 90000),
     ua: x.pick(B.USER_AGENTS),
     service: x.pick(SERVICES),
     user: `user${x.int(1, 500)}`,
@@ -264,13 +265,13 @@ export const logTools: Record<string, Body> = {
     related: ["spring-boot-log-generator", "python-error-log-generator", "node-js-log-generator"],
     name: "java-exception",
     fmt: (c) => {
-      const ex = c.x.pick([
-        "java.lang.NullPointerException",
-        "java.sql.SQLException",
-        "java.io.IOException",
-        "java.lang.IllegalStateException",
+      const [ex, msg] = c.x.pick([
+        ["java.lang.NullPointerException", 'Cannot invoke "com.example.demo.model.Order.getId()" because "order" is null'],
+        ["java.sql.SQLException", "Connection refused: could not reach jdbc:postgresql://db.example.test:5432/orders"],
+        ["java.io.IOException", "Connection reset by peer"],
+        ["java.lang.IllegalStateException", "Order is already shipped and cannot be changed"],
       ]);
-      return `${iso(c.t)} ERROR ${ex}: ${failure(c)}\n\tat com.example.demo.service.OrderService.place(OrderService.java:${c.x.int(20, 300)})\n\tat com.example.demo.web.OrderController.create(OrderController.java:${c.x.int(20, 120)})\n\tat java.base/java.lang.Thread.run(Thread.java:1583)`;
+      return `${iso(c.t)} ERROR ${ex}: ${msg}\n\tat com.example.demo.service.OrderService.place(OrderService.java:${c.x.int(20, 300)})\n\tat com.example.demo.web.OrderController.create(OrderController.java:${c.x.int(20, 120)})\n\tat java.base/java.lang.Thread.run(Thread.java:1583)`;
     },
   }),
   "python-error-log-generator": logTool({
