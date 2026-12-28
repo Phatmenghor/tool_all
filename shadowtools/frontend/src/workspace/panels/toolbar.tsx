@@ -126,7 +126,7 @@ function HistoryMenu({ slug, onRestore, canRestore }: { slug: string; onRestore:
             data-testid="history-item"
           >
             <span className="w-full truncate font-mono text-xs">{h.preview || "…"}</span>
-            <span className="text-[11px] text-muted-foreground">{formatDate(h.at)}</span>
+            <span className="text-xs text-muted-foreground">{formatDate(h.at)}</span>
           </DropdownMenuItem>
         ))}
         {items.length > 0 && (

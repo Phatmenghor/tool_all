@@ -58,7 +58,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
                 strokeWidth={1}
                 strokeDasharray={t === 0 ? undefined : "2 3"}
               />
-              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">
+              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-xs tabular-nums">
                 {compact(t)}
               </text>
             </g>
@@ -85,7 +85,7 @@ export function StackedBarChart({ data, series, height = 220, emptyText }: Stack
                   );
                 })}
                 {i % labelEvery === 0 && (
-                  <text x={M.left + band * i + band / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+                  <text x={M.left + band * i + band / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-xs">
                     {shortDate(d.date)}
                   </text>
                 )}

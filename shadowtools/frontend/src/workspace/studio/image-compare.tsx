@@ -34,13 +34,13 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
       <AppImage local src={afterUrl} alt={afterLabel} draggable={false} className={img} style={{ clipPath: `inset(0 0 0 ${position}%)` }} />
       <span
         style={{ transform: `scale(${inv})`, transformOrigin: "top left" }}
-        className="pointer-events-none absolute left-2 top-2 rounded bg-popover/90 px-1.5 py-0.5 text-[11px] font-medium text-foreground"
+        className="pointer-events-none absolute left-2 top-2 rounded bg-popover/90 px-1.5 py-0.5 text-xs font-medium text-foreground"
       >
         {beforeLabel}
       </span>
       <span
         style={{ transform: `scale(${inv})`, transformOrigin: "top right" }}
-        className="pointer-events-none absolute right-2 top-2 rounded bg-primary/90 px-1.5 py-0.5 text-[11px] font-medium text-primary-foreground"
+        className="pointer-events-none absolute right-2 top-2 rounded bg-primary/90 px-1.5 py-0.5 text-xs font-medium text-primary-foreground"
       >
         {afterLabel}
       </span>
@@ -74,7 +74,7 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
           style={{ width: Math.max(1, 2 * inv) }}
         />
         <span
-          className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full border border-input bg-card text-[10px] font-semibold text-foreground shadow-lg"
+          className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full border border-input bg-card text-xs font-semibold text-foreground shadow-lg"
           style={{ width: 30, height: 30, transform: `translate(-50%, -50%) scale(${inv})` }}
           aria-hidden="true"
         >

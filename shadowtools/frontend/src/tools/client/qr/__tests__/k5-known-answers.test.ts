@@ -35,7 +35,7 @@ async function pixels(blob: Blob) {
 
 it.each([
   ["styled-qr-code-generator", { text: "https://store.test/item/24", shape: "square" }, "https://store.test/item/24"],
-  ["wifi-qr-generator", { ssid: "Guest; WiFi", security: "nopass", hidden: true }, "WIFI:T:nopass;S:Guest\\; WiFi;H:true;;"],
+  ["wifi-qr-generator", { ssid: "Guest; WiFi", security: "nopass", password: "old\npassword", hidden: true }, "WIFI:T:nopass;S:Guest\\; WiFi;H:true;;"],
   ["vcard-qr-generator", { firstName: "Ada", lastName: "River", organization: "Books, Inc." },
     "BEGIN:VCARD\r\nVERSION:3.0\r\nN:River;Ada;;;\r\nFN:Ada River\r\nORG:Books\\, Inc.\r\nEND:VCARD"],
 ])("%s stores the expected payload as read by an independent QR decoder", async (slug, options, payload) => {

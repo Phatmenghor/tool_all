@@ -1,10 +1,10 @@
 id	status	owner	updated	title	note
 A01	done	claude	2026-12-27 22:53	Review Codex wave-3 tests (K1-K5): run them under the heavy lock, fix failures, confirm each PASS row is really asserted	vitest 13531 pass, 0 fail, 3 skip (399 files); tsc clean; K1 61 FAIL->PASS, K2 158 PASS->NOT TESTED; docs/parallel/reports/A01.md; not committed
-A02	pending	-	-	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	-
+A02	done	-	2026-12-28 21:25	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	covered by W25: already fixed by A01/A03; git+docker tests 3016 passed
 A03	done	claude	2026-12-28 09:53	Correctness: git-tools and docker-tools still NOT TESTED	1179/1179 git+docker slugs PASS (claude-a03-tools.csv); git+docker tests 3013 pass, 1 skip; tsc clean; captures regenerated; not committed
 A04	done	antigravity	2026-12-28 11:01	Correctness: cron, color, jwt still NOT TESTED	antigravity wrote color and jwt tests (450), claude ran them: all pass after 4 engine fixes and 6 corrected assertions
 A05	done	claude	2026-12-28 09:31	Correctness: api and url tools	api/url: 798 rows PASS in antigravity-tools.csv; 8 engine bugs fixed; api+url+docs vitest 2035 pass, 2 skip; tsc clean for api/url; not committed
-A06	pending	claude	2026-12-28 10:06	Correctness: data-generators and uuid remainder	released 2026-12-28: owner was on the previous computer; progress in docs/parallel/reports/claude-a06-tools.csv
+A06	done	claude	2026-12-28 21:25	Correctness: data-generators and uuid remainder	covered by W26: 829 PASS, 39 NOT TESTED (see W26.md)
 A07	done	claude	2026-12-28 11:52	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	98 PASS, 25 need a real browser (audio, video, image convert, office)
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
 A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
@@ -23,5 +23,36 @@ A21	pending	-	-	UI/UX improvement per layout group (shared components first) wit
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
 A23	pending	claude	2026-12-28 09:55	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
 A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-
-A25	pending	-	-	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	-
+A25	done	-	2026-12-28 21:17	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	covered by W27 (components/shared, workspace/panels, shell)
 A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest
+W01	done	codex	2026-12-28 20:41	UI/UX pass: git	implemented by codex; see docs/parallel/reports/W01.md; browser verification pending
+W02	done	antigravity	2026-12-28 20:46	UI/UX pass: docker	implemented by antigravity; see docs/parallel/reports/W02.md; browser verification pending
+W03	done	claude	2026-12-28 20:44	UI/UX pass: datagen	datagen EN/KH option texts; 885 tests pass; form labels need a new migration (see report)
+W04	done	codex	2026-12-28 20:45	UI/UX pass: cron	implemented by codex; see docs/parallel/reports/W04.md; browser verification pending
+W05	done	claude	2026-12-28 20:46	UI/UX pass: api	api option labels: acronyms/units; 1136 tests pass; form needs new migration (see report)
+W06	done	codex	2026-12-28 20:50	UI/UX pass: url	implemented by codex; see docs/parallel/reports/W06.md; browser verification pending
+W07	done	codex	2026-12-28 20:51	UI/UX pass: color	implemented by codex; see docs/parallel/reports/W07.md; browser verification pending
+W08	done	antigravity	2026-12-28 20:56	UI/UX pass: uuid	implemented by antigravity; see docs/parallel/reports/W08.md; browser verification pending
+W09	done	codex	2026-12-28 20:57	UI/UX pass: crypto	implemented by codex; see docs/parallel/reports/W09.md; browser verification pending
+W10	done	codex	2026-12-28 20:58	UI/UX pass: encoding	implemented by codex; see docs/parallel/reports/W10.md; browser verification pending
+W11	done	antigravity	2026-12-28 21:09	UI/UX pass: jwt	implemented by antigravity; see docs/parallel/reports/W11.md; browser verification pending
+W12	done	codex	2026-12-28 21:04	UI/UX pass: sql	implemented by codex; see docs/parallel/reports/W12.md; browser verification pending
+W13	done	codex	2026-12-28 21:06	UI/UX pass: json	implemented by codex; see docs/parallel/reports/W13.md; browser verification pending
+W14	done	antigravity	2026-12-28 21:23	UI/UX pass: yaml	implemented by antigravity; see docs/parallel/reports/W14.md; browser verification pending
+W15	done	codex	2026-12-28 21:09	UI/UX pass: nginx	implemented by codex; see docs/parallel/reports/W15.md; browser verification pending
+W16	done	antigravity	2026-12-28 21:12	UI/UX pass: xml	implemented by antigravity; see docs/parallel/reports/W16.md; browser verification pending
+W17	done	claude	2026-12-28 21:15	UI/UX pass: calculator units datetime text	units swap/precision, repeated-hour note, word chart; 313+4 tests pass; browser pending
+W18	done	claude	2026-12-28 21:17	UI/UX pass: image video audio qr	fixed EXIF 5-8 rotation bug; 101 tests pass; browser pending
+W19	done	antigravity	2026-12-28 21:21	UI/UX pass: pdf office archive csv	implemented by antigravity; see docs/parallel/reports/W19.md; browser verification pending
+W20	done	claude	2026-12-28 21:18	UI/UX pass: dev sec specs	12px fixes; 53 tests pass; per-screen UX review and browser check not done
+W21	done	claude	2026-12-28 21:36	UI/UX pass: color-new and the Free API pages (src/tools/client/color-new, src/features/free-api)	free-api finished (color-new folder empty); targeted tests pass; tsc/lint/browser not run
+W22	done	claude	2026-12-28 21:36	UI/UX pass: PDF tools (src/tools/pdf, src/components/tools/pdf, src/workspace/screens/pdf.ts)	PDF UI pass finished; targeted tests pass; tsc/lint/browser not run
+W23	done	claude	2026-12-28 21:16	UI/UX pass: admin pages (src/app/admin, src/features/*/admin, src/features/verification, src/components/admin, src/components/tables)	retry on failed dashboard/verification load; not browser-verified
+W24	done	claude	2026-12-28 21:16	UI/UX pass: public, sign-in and account pages (src/features/categories/components, src/features/auth, src/features/legal, src/features/feedback, src/components/site)	wrapping titles, register consistency, history labels; not browser-verified
+W25	done	claude	2026-12-28 21:21	UI/UX pass: finish old task A02, fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (src/tools/client/git, src/tools/client/docker)	no code change: 61 FAILs already fixed (A01/A03); git+docker 3016 pass, 1 skip; A02 is covered
+W26	done	claude	2026-12-28 21:23	UI/UX pass: finish old task A06, correctness of the remaining data generator and uuid tools, see docs/parallel/reports/claude-a06-tools.csv (src/tools/client/datagen, src/tools/client/uuid)	no code change: 829 PASS, 39 stay NOT TESTED (prose, missing compilers, Hibernate 7, browser video); datagen+uuid 1589 pass
+W27	done	claude	2026-12-28 21:17	UI/UX pass: old task A25, replace hand-made controls that duplicate components/custom (src/components/shared, src/workspace/panels, src/workspace/shell)	audit clean; CustomSelect label linked; reduced-motion spinners; not browser-verified
+W28	done	claude	2026-12-28 21:26	UI/UX pass: old task A09, open UI items in docs/parallel/reports/U1.md and A1.md (src/workspace/layouts, src/workspace/viewers)	tree string escaping, table 500+ note, download-all toast; other A1 items are outside these folders; 6 unrelated workspace test failures noted
+W29	done	claude	2026-12-28 21:25	UI/UX pass: dev sec specs, per-screen UX review not done in W20 (wording, grouping, samples, error states)	code review + empty/bad-input probe, no code change; 57 tests pass; small items in W29.md; not browser-verified
+W30	done	claude	2026-12-28 21:27	UI/UX pass: visual findings in docs/parallel/reports/visual-v2.md: connection URI breaking mid-word (src/components/tools/key-value-report.tsx), unrounded average-colour floats and English report labels (src/tools/client/color)	labels added by coordinator; URI wrap and float rounding fixed by worker E
+W31	done	claude	2026-12-28 21:24	UI/UX pass: natural Khmer titles for colour tools (seeded in V68__color_tools.sql): add a NEW Flyway migration in shadowtools/backend, never edit an applied one; see docs/parallel/reports/visual-v2.md	V89 migration renames 389 kh colour titles; 5 backend tests pass on H2; not deployed or browser-checked

@@ -69,7 +69,7 @@ function Row({ node, index, count, ...a }: RowProps) {
           <span className="block truncate text-sm font-medium">{node.name}</span>
           <span className="block truncate text-xs text-muted-foreground">/{node.path}</span>
         </span>
-        <AppBadge variant="outline" className="text-[11px]">
+        <AppBadge variant="outline" className="text-xs">
           {t(LEVEL_KEYS[node.level])}
         </AppBadge>
         <span className="text-xs tabular-nums text-muted-foreground" title={t("admin.categories.countsHint")}>

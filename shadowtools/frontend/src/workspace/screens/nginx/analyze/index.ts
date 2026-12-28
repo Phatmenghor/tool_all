@@ -9,6 +9,8 @@ import { ScanOutput } from "./report-view";
 for (const t of SCAN_TOOLS) {
   const log = NGINX_LOG_SLUGS.has(t.slug);
   const screen: ToolScreen = {
+    ...(log ? { layout: "editor-output", textOnly: true } : {}),
+    live: false,
     ...(t.inline?.length ? { inlineOptions: t.inline } : {}),
     ...(t.basic?.length ? { basicOptions: t.basic } : {}),
     inputLanguage: "text",

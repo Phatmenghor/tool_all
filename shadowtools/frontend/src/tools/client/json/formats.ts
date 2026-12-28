@@ -716,14 +716,9 @@ export function b64bytes(text: string): Uint8Array {
 }
 export function binaryInput(text: string): Uint8Array {
   const t = text.trim();
-  const hex = t.replace(/\s+/g, "").replace(/^0x/i, "");
-  if (
-    /^(?:[0-9a-fA-F]{2})+$/.test(hex) &&
-    hex.length >= 2 &&
-    !/^[A-Za-z0-9+/]*={1,2}$/.test(t) &&
-    /[a-fA-F]|^\d+$/.test(hex) &&
-    t.replace(/\s/g, "").length === hex.length
-  )
+  const compact = t.replace(/\s+/g, "");
+  const hex = compact.replace(/^0x/i, "");
+  if (/^(?:[0-9a-fA-F]{2})+$/.test(hex))
     return Uint8Array.from(hex.match(/../g)!.map((h) => parseInt(h, 16)));
   return b64bytes(t);
 }

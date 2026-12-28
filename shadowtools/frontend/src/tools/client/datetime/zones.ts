@@ -35,7 +35,8 @@ export function timezoneConverter(o: Options): ReportData {
   const targets = zonesIn(optStr(o, "toZones", "") ?? "", "time zones to convert to");
   const raw = (optStr(o, "dateTime", "") ?? "").trim();
   const naive = raw ? parseDt(raw, "the date and time", [12, 0, 0]) : nowNaiveMinute();
-  const [a, twice] = localize(naive, ztz, optStr(o, "ambiguous", "earlier") || "earlier");
+  const occurrence = optStr(o, "ambiguous", "earlier") || "earlier";
+  const [a, twice] = localize(naive, ztz, occurrence);
   const rows = targets.map(([name, tz]) => {
     const b = toZone(a, tz);
     const shift = dayDiff(wall(b), naive);
@@ -59,7 +60,11 @@ export function timezoneConverter(o: Options): ReportData {
   };
   if (twice)
     out.note =
-      "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).";
+      occurrence !== "earlier"
+        ? typeof document !== "undefined" && document.documentElement.lang === "km"
+          ? "ម៉ោងនេះកើតឡើងពីរដងដោយសារការបង្វិលនាឡិកាថយក្រោយ។ លទ្ធផលប្រើម៉ោងលើកទីពីរ។"
+          : "This clock time happens twice because the clocks go back. The result uses the second occurrence."
+        : "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).";
   return out;
 }
 

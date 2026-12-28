@@ -3,6 +3,7 @@
 /* Drop files on the left, results on the right. For PDF, image, office, archive, audio and video tools. */
 import { OptionsForm } from "@/components/tools/options-form";
 import { useState } from "react";
+import { showToast } from "@/components/shared/common/show-toast";
 import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -40,8 +41,8 @@ export function FileBatchLayout(props: LayoutProps) {
     const blob = out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime });
     try {
       saveBlobAs(blob, out.file.name);
-    } catch {
-      /* empty blob */
+    } catch (failed) {
+      showToast.error(failed instanceof Error ? failed.message : t("workspace.downloadFailed"));
     }
   };
 

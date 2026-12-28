@@ -7,10 +7,12 @@ import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { FIXED_NOW, now, withFrozenNow } from "../core/clock";
 import { runSample } from "@/tools/docs/git/samples";
 import { GIT_EDITOR_SLUGS, GIT_SENSITIVE_SLUGS } from "@/workspace/screens/git/slug-sets";
+import { TextOut } from "../../shared/report";
+import { LIMITS } from "../core/errors";
 import { describeOption } from "../core/fields";
 import { LINKS } from "../core/links";
 import { GROUP_OF, REUSED_EXISTING, GIT_GROUPS, GIT_SLUGS, dbGroupSlug } from "../groups";
-import { GIT_TOOLS } from "..";
+import { GIT_ENGINES, GIT_TOOLS } from "..";
 
 interface Manifest {
   groups: { slug: string; name: string; count: number }[];
@@ -99,6 +101,20 @@ describe("clock and slug uniqueness", () => {
 });
 
 describe.skipIf(registryEmpty)("registered engines", () => {
+  it("reads the textarea option when the main text is empty", async () => {
+    const run = GIT_ENGINES["git-log-to-csv-converter"];
+    const result = await run({ text: "", options: { input: "1a2b3c4 fix parser" } });
+    expect(result).toBeInstanceOf(TextOut);
+    expect((result as TextOut).text).toBe("hash,author,email,date,subject,files,added,deleted,merge\n1a2b3c4,,,,fix parser,0,0,0,no\n");
+  });
+
+  it("rejects oversized text from both the editor and the textarea option", () => {
+    const run = GIT_ENGINES["git-log-search-tool"];
+    const input = "a".repeat(LIMITS.maxChars + 1);
+    expect(() => run({ text: input, options: {} })).toThrow(expect.objectContaining({ code: "INPUT_TOO_LARGE" }));
+    expect(() => run({ text: "", options: { input } })).toThrow(expect.objectContaining({ code: "INPUT_TOO_LARGE" }));
+  });
+
   it.skipIf(only.length > 0)("implement exactly the 870 manifest tools", () => {
     expect(registered.sort()).toEqual([...GIT_SLUGS].sort());
   });

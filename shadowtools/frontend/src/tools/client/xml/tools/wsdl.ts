@@ -59,7 +59,12 @@ export const wsdlTools = {
       if (!/^[A-Za-z][A-Za-z0-9+.-]*:[^\s]+$/.test(target)) invalid();
       const operation = xmlName(opts.str("operation", "GetOrder")!);
       const name = xmlName(opts.str("service", "Orders")!);
-      const url = new URL(opts.str("endpoint", "https://example.com/soap")!);
+      let url: URL;
+      try {
+        url = new URL(opts.str("endpoint", "https://example.com/soap")!);
+      } catch {
+        invalid();
+      }
       if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.hash) invalid();
       const ns = escapeAttribute(target);
       const result = [

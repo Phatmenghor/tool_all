@@ -13,20 +13,21 @@ export interface PagePreview {
 }
 
 /** Renders one PDF page as a picture for the placers (96 dpi is plenty for an on-screen preview). */
-export function usePdfPagePreview(pdf: File | null, pageNo: number): { page: PagePreview | null; error: boolean } {
+export function usePdfPagePreview(pdf: File | null, pageNo: number, password?: string): { page: PagePreview | null; error: boolean } {
   const [page, setPage] = useState<PagePreview | null>(null);
   const [error, setError] = useState(false);
   useEffect(() => {
     if (!pdf) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
       setPage(null);
+      setError(false);
       return;
     }
     let cancelled = false;
     let url: string | null = null;
     setError(false);
     setPage(null);
-    renderPdfPagesToImages(pdf, "preview", { pages: String(pageNo), dpi: 96, format: "png" })
+    renderPdfPagesToImages(pdf, "preview", { pages: String(pageNo), dpi: 96, format: "png", password })
       .then(([r]) => {
         if (cancelled || !r) return;
         url = URL.createObjectURL(r.blob);
@@ -37,6 +38,6 @@ export function usePdfPagePreview(pdf: File | null, pageNo: number): { page: Pag
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, [pdf, pageNo]);
+  }, [pdf, pageNo, password]);
   return { page, error };
 }

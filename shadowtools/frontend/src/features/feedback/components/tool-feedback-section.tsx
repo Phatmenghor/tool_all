@@ -71,7 +71,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
           <MessageSquareHeart className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 id="feedback-title" className="text-lg font-medium sm:text-xl">
+          <h2 id="feedback-title" className="title-section">
             {t("feedback.title")}
           </h2>
           <p className="text-sm text-muted-foreground">{t("feedback.subtitle", { tool: toolName })}</p>
@@ -113,7 +113,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
                   className="rounded p-0.5 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <Star
-                    className={cn("h-7 w-7", n <= shown ? "fill-warning text-warning" : "text-muted-foreground/40")}
+                    className={cn("h-7 w-7", n <= shown ? "fill-warning text-warning" : "text-muted-foreground")}
                     aria-hidden="true"
                   />
                 </AppToggleButton>

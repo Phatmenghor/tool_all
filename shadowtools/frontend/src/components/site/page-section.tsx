@@ -21,7 +21,7 @@ export function PageSection({ title, description, icon, href, linkLabel, action,
     <section className={cn("space-y-4", className)} aria-label={title}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 title={title} className="flex items-center gap-2 text-xl font-medium tracking-tight sm:text-2xl">
+          <h2 title={title} className="title-section flex items-center gap-2">
             {icon}
             <span className="truncate">{title}</span>
           </h2>

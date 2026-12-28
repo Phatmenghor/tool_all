@@ -182,7 +182,7 @@ function TrimPlayer({
           </>
         )}
       </div>
-      <p className="text-[11px] text-muted-foreground">{t("toolAssist.trimHelp", { start: t("toolUi.startHere"), end: endLabel })}</p>
+      <p className="text-xs text-muted-foreground">{t("toolAssist.trimHelp", { start: t("toolUi.startHere"), end: endLabel })}</p>
     </div>
   );
 }
@@ -364,7 +364,7 @@ function CropAssist({
           </div>
         )}
       </div>
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         {nat ? `${t("toolAssist.cropSize", { w: Math.round((r.w / 100) * nat.w), h: Math.round((r.h / 100) * nat.h) })} ` : ""}
         {t("toolAssist.cropHelp")}
       </p>
@@ -549,7 +549,7 @@ function EditorAssist({
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="editor-dims">
+          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="editor-dims">
             {previewBase
               ? outDims && (outDims.w !== previewBase.natW || outDims.h !== previewBase.natH) && !compareOriginal
                 ? `${previewBase.natW} × ${previewBase.natH} → ${outDims.w} × ${outDims.h} px`
@@ -621,7 +621,7 @@ function EditorAssist({
           </div>
         )}
       </div>
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         {compareOriginal ? t("toolAssist.originalHint") : t("toolAssist.liveHint")}
       </p>
     </div>
@@ -782,7 +782,7 @@ function CsvAssist({
           };
         })}
       />
-      <p className="text-[11px] text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         {t("toolAssist.firstRows", { n: body.length })} {targets.length ? t("toolAssist.boxesUpdate") : ""}
       </p>
     </div>

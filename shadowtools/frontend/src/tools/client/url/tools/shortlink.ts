@@ -11,6 +11,7 @@ import {
   type CreateBody,
   type CreatedLink,
 } from "../core/c-shortlink-api";
+import { BULK_LIFETIME_HELP } from "../core/fields";
 import { out, type Pair, type Sample, type UrlTool } from "../core/spec";
 
 const URL_HELP: Pair = [
@@ -80,15 +81,23 @@ const createReport = (res: Awaited<ReturnType<typeof createLinks>>, extra: Recor
   failed: res.failed,
   links: res.links.map(shown),
   ...extra,
-  important: "Copy the manage token now: it is shown only once and is needed to see statistics or delete the link.",
+  important: pick([
+    "Copy the manage token now. It is shown only once and is needed to see statistics or delete the link.",
+    "សូមចម្លងថូខឹនសម្រាប់គ្រប់គ្រងតំណឥឡូវនេះ។ វាបង្ហាញតែម្តង ហើយត្រូវការដើម្បីមើលស្ថិតិ ឬលុបតំណ។",
+  ]),
 });
 
 const minutesOpt = (def: number) =>
-  opt("expiresInMinutes", "number", ["Lifetime in minutes (1 to 525600, one year).", "អាយុជានាទី (១ ដល់ ៥២៥៦០០ មួយឆ្នាំ)។"], {
-    default: def,
-    min: 1,
-    max: 525600,
-  });
+  opt(
+    "expiresInMinutes",
+    "number",
+    def === 0 ? BULK_LIFETIME_HELP : ["Lifetime in minutes (1 to 525,600, one year).", "រយៈពេលគិតជានាទី (១ ដល់ ៥២៥ ៦០០ ស្មើមួយឆ្នាំ)។"],
+    {
+      default: def,
+      min: 1,
+      max: 525600,
+    },
+  );
 const tokenOpt = opt(
   "manageToken",
   "password",
@@ -128,7 +137,7 @@ const createTool = (
     related,
     run: async (o, text) => {
       const url = text.trim();
-      if (!url) invalid("enter an address");
+      if (!url) invalid(pick(["enter an address", "បញ្ចូលអាសយដ្ឋាន URL"]));
       const body = build(o, url);
       return createReport(await run(() => createLinks(body)));
     },
@@ -185,7 +194,7 @@ export const shortlinkTools: Record<string, UrlTool> = {
     [aliasOpt],
     (o, url) => {
       const alias = (o.str("alias", "") ?? "").trim().replace(/\{rand\}/g, randomPart);
-      if (!alias) invalid("enter an alias");
+      if (!alias) invalid(pick(["enter an alias", "បញ្ចូលឈ្មោះកាត់"]));
       return { url, alias };
     },
   ),
@@ -233,10 +242,10 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const raw = (o.str("expiresAt", "") ?? "").trim();
       const days = /^\+(\d{1,3})d$/.exec(raw);
       const t = days ? Date.now() + Number(days[1]) * 86_400_000 : Date.parse(raw);
-      if (!Number.isFinite(t)) invalid("enter a date and time like 2026-12-31T23:59");
+      if (!Number.isFinite(t)) invalid(pick(["enter a date and time like 2026-12-31T23:59", "បញ្ចូលកាលបរិច្ឆេទ និងម៉ោង ដូចជា 2026-12-31T23:59"]));
       const minutes = Math.ceil((t - Date.now()) / 60000);
-      if (minutes < 1) invalid("the expiry must be in the future");
-      if (minutes > 525600) invalid("the expiry can be at most one year ahead");
+      if (minutes < 1) invalid(pick(["the expiry must be in the future", "ពេលផុតកំណត់ត្រូវស្ថិតនៅពេលអនាគត"]));
+      if (minutes > 525600) invalid(pick(["the expiry can be at most one year ahead", "ពេលផុតកំណត់អាចនៅយ៉ាងយូរមួយឆ្នាំខាងមុខ"]));
       return { url, expiresInMinutes: minutes };
     },
   ),
@@ -261,7 +270,8 @@ export const shortlinkTools: Record<string, UrlTool> = {
     [pwOpt],
     (o, url) => {
       const password = o.str("password", "") ?? "";
-      if (password.length < 4 || password.length > 128) invalid("the password must be 4 to 128 characters");
+      if (password.length < 4 || password.length > 128)
+        invalid(pick(["the password must be 4 to 128 characters", "ពាក្យសម្ងាត់ត្រូវមានពី ៤ ដល់ ១២៨ តួអក្សរ"]));
       return { url, password };
     },
   ),
@@ -308,7 +318,7 @@ export const shortlinkTools: Record<string, UrlTool> = {
     related: ["custom-short-url-generator", "url-shortener", "short-url-management"],
     run: async (_o, text) => {
       const alias = text.trim();
-      if (!alias) invalid("enter an alias");
+      if (!alias) invalid(pick(["enter an alias", "បញ្ចូលឈ្មោះកាត់"]));
       const local = /^[a-z0-9_-]{3,32}$/.test(alias);
       const r = await run(() => checkAlias(alias));
       return {
@@ -356,17 +366,18 @@ export const shortlinkTools: Record<string, UrlTool> = {
     run: async (o, text) => {
       const code = codeOf(text);
       const token = o.str("manageToken", "") ?? "";
-      if (!code) invalid("enter a short link or its code");
-      if (!token) invalid("enter the manage token");
+      if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
+      if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
       if (token === SAMPLE_TOKEN)
         return sampleHelp([
           "the destination, creation time, expiry, password flag and click counts, and you can delete the link",
           "គោលដៅ ពេលបង្កើត ការផុតកំណត់ ទង់ពាក្យសម្ងាត់ ចំនួនចុច ហើយអ្នកអាចលុបតំណ",
         ]);
       if (o.bool("delete", false)) {
-        if (!o.bool("confirmDelete", false)) invalid("to delete the link, turn on 'I confirm the delete'");
+        if (!o.bool("confirmDelete", false))
+          invalid(pick(["confirm permanent deletion before deleting the link", "ដើម្បីលុបតំណ សូមបើក «បញ្ជាក់ការលុបជាអចិន្ត្រៃយ៍»"]));
         const r = await run(() => manageDelete(code as string, token));
-        return { code: r.code, deleted: r.deleted, note: "The link no longer works and cannot be restored." };
+        return { code: r.code, deleted: r.deleted, note: pick(["The link has been permanently deleted.", "តំណត្រូវបានលុបជាអចិន្ត្រៃយ៍។"]) };
       }
       const m = await run(() => manageGet(code as string, token));
       return {
@@ -402,10 +413,13 @@ export const shortlinkTools: Record<string, UrlTool> = {
     run: async (o, text) => {
       const code = codeOf(text);
       const token = o.str("manageToken", "") ?? "";
-      if (!code) invalid("enter a short link or its code");
-      if (!token) invalid("enter the manage token");
+      if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
+      if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
       if (token === SAMPLE_TOKEN)
-        return sampleHelp(["total clicks, clicks of the last 30 days, the busiest day and clicks per day", "ចុចសរុប ចុចក្នុង ៣០ ថ្ងៃចុងក្រោយ ថ្ងៃដែលចុចច្រើនបំផុត និងចុចតាមថ្ងៃ"]);
+        return sampleHelp([
+          "total clicks, clicks of the last 30 days, the busiest day and clicks per day",
+          "ចុចសរុប ចុចក្នុង ៣០ ថ្ងៃចុងក្រោយ ថ្ងៃដែលចុចច្រើនបំផុត និងចុចតាមថ្ងៃ",
+        ]);
       const m = await run(() => manageGet(code as string, token));
       const best = m.daily.reduce((a, b) => (b.count > a.count ? b : a), { day: "", count: 0 });
       return {
@@ -414,7 +428,7 @@ export const shortlinkTools: Record<string, UrlTool> = {
         clicksLast30Days: m.clicksLast30Days,
         busiestDay: best.count ? best : null,
         daily: m.daily.map((d) => `${d.day}: ${d.count}`),
-        note: "Counts include link-preview bots and scanners.",
+        note: pick(["Counts include link-preview bots and scanners.", "ចំនួនចុចរួមបញ្ចូលកម្មវិធីមើលតំណជាមុន និងកម្មវិធីស្កែន។"]),
       };
     },
   }),
@@ -441,10 +455,13 @@ export const shortlinkTools: Record<string, UrlTool> = {
     run: async (o, text) => {
       const code = codeOf(text);
       const token = o.str("manageToken", "") ?? "";
-      if (!code) invalid("enter a short link or its code");
-      if (!token) invalid("enter the manage token");
+      if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
+      if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
       if (token === SAMPLE_TOKEN)
-        return sampleHelp(["the expiry date, whether the link has expired and how much time is left", "កាលបរិច្ឆេទផុតកំណត់ ថាតើតំណផុតកំណត់ហើយឬនៅ និងពេលនៅសល់"]);
+        return sampleHelp([
+          "the expiry date, whether the link has expired and how much time is left",
+          "កាលបរិច្ឆេទផុតកំណត់ ថាតើតំណផុតកំណត់ហើយឬនៅ និងពេលនៅសល់",
+        ]);
       const m = await run(() => manageGet(code as string, token));
       const left = m.expiresAt ? Date.parse(m.expiresAt) - Date.now() : null;
       return {

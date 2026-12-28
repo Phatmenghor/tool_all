@@ -1,6 +1,8 @@
 /** Custom select component (common area). */
 "use client";
 
+import { useId } from "react";
+
 import {
   AppSelectRoot as Select,
   AppSelectContent as SelectContent,
@@ -42,6 +44,7 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
 }) => {
   const { t } = useOptionalI18n();
   const shownLabel = label ?? t("common.selectOption");
+  const id = useId();
   const sizeClasses = {
     sm: "text-sm",
     md: "text-sm",
@@ -57,13 +60,13 @@ export const CustomSelect: React.FC<CustomSelectProps> = ({
   return (
     <div className="w-full min-w-0 space-y-1">
       {shownLabel && (
-        <AppLabel className="text-xs font-medium text-muted-foreground">
+        <AppLabel htmlFor={id} className="text-xs font-medium text-muted-foreground">
           {shownLabel}
           {required && <span className="ml-1 text-destructive">*</span>}
         </AppLabel>
       )}
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-        <SelectTrigger className={`w-full min-w-0 ${triggerHeights[size] ?? ""} ${sizeClasses[size]} ${className}`}>
+        <SelectTrigger id={id} className={`w-full min-w-0 ${triggerHeights[size] ?? ""} ${sizeClasses[size]} ${className}`}>
           <SelectValue placeholder={placeholder ?? t("common.selectOption")} />
         </SelectTrigger>
         <SelectContent>

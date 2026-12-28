@@ -152,7 +152,7 @@ export function FileTypeTile({ filename, status, className }: { filename: string
       aria-hidden="true"
     >
       <kind.Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
-      {ext && <span className="text-[8px] font-medium leading-none tracking-wide">{ext}</span>}
+      {ext && <span className="text-xs font-medium leading-none tracking-wide">{ext}</span>}
     </span>
   );
 }

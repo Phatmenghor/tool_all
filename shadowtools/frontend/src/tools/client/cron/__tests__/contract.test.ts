@@ -9,8 +9,9 @@ import { runSample } from "@/tools/docs/cron/samples";
 import { CRON_EDITOR_SLUGS, CRON_SENSITIVE_SLUGS } from "@/workspace/screens/cron/slug-sets";
 import { describeOption } from "../core/fields";
 import { LINKS } from "../core/links";
+import { LIMITS } from "../core/errors";
 import { GROUP_OF, REUSED_EXISTING, CRON_GROUPS, CRON_SLUGS, dbGroupSlug } from "../groups";
-import { CRON_TOOLS } from "..";
+import { CRON_ENGINES, CRON_TOOLS } from "..";
 
 interface Manifest {
   groups: { slug: string; name: string; count: number }[];
@@ -109,6 +110,12 @@ describe.skipIf(registryEmpty)("registered engines", () => {
     if (only.length > 0) return;
     expect([...CRON_EDITOR_SLUGS].sort()).toEqual(CRON_SLUGS.filter((s) => CRON_TOOLS[s].input).sort());
     expect([...CRON_SENSITIVE_SLUGS].sort()).toEqual(CRON_SLUGS.filter((s) => CRON_TOOLS[s].sensitive === true).sort());
+  });
+  it("rejects oversized pasted input through either editor submission path", () => {
+    const run = CRON_ENGINES["cron-expression-validator"];
+    const oversized = " ".repeat(LIMITS.maxChars + 1);
+    expect(() => run({ options: {}, text: oversized })).toThrow(expect.objectContaining({ code: "INPUT_TOO_LARGE" }));
+    expect(() => run({ options: { input: oversized }, text: "" })).toThrow(expect.objectContaining({ code: "INPUT_TOO_LARGE" }));
   });
 });
 

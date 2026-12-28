@@ -248,7 +248,7 @@ function FieldControl({
   return (
     <div data-field={f.name}>
       {body}
-      {help && <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{help}</p>}
+      {help && <p className="mt-1 text-xs leading-snug text-muted-foreground">{help}</p>}
     </div>
   );
 }

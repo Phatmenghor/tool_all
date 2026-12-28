@@ -31,7 +31,10 @@ const def = (inL: CodeLanguage, outL: CodeLanguage, basic: string[], extra: Tool
 });
 
 /** JSON in, source code out. */
-const codegen = (slugs: string[], out: CodeLanguage, basic: string[]) => group(slugs, def(J, out, basic));
+const codegen = (slugs: string[], out: CodeLanguage, basic: string[]) => {
+  const name = basic.find((option) => option === "rootName" || option === "collection");
+  return group(slugs, def(J, out, basic.filter((option) => option !== name), name ? { inlineOptions: [name] } : {}));
+};
 
 const JSON_DEVELOPER_SCREENS: Entry[] = [
   // ---- JSON to source code ----
@@ -77,7 +80,7 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   codegen(["json-to-mongodb-document"], K, ["collection", "dates"]),
   group(["json-schema-to-typescript"], def(J, TS, ["rootName"])),
   group(["json-to-avro-schema"], def(J, J, ["rootName", "namespace", "indent"])),
-  group(["json-to-openapi"], def(J, J, ["rootName", "path", "indent"])),
+  group(["json-to-openapi"], def(J, J, ["rootName", "indent"], { inlineOptions: ["path"] })),
   group(["json-to-json-schema", "json-schema-generator"], def(J, J, ["rootName", "draft", "requireAll", "additionalPropertiesFalse"])),
 
   // ---- JSON to SQL / requests / forms ----
@@ -122,12 +125,15 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
 
   // ---- view, check and compare ----
   group(["json-beautifier"], def(J, J, ["indent", "sortKeys"])),
-  group(["json-editor"], def(J, J, ["mode", "indent", "sortKeys"])),
+  group(["json-editor"], def(J, J, ["indent", "sortKeys"], { inlineOptions: ["mode"] })),
   group(["json-validator"], def(J, X, [], { panels: { output: extraOutput("report", "studio.json.report") } })),
   group(["json-viewer", "json-tree-viewer"], def(J, X, ["depth"], { panels: { output: extraOutput("tree", "studio.view.tree") } })),
   group(
     ["json-table-viewer"],
-    def(J, X, ["search", "sortBy", "order", "pageSize"], { panels: { output: extraOutput("table", "studio.view.table") } }),
+    def(J, X, ["sortBy", "order", "pageSize"], {
+      inlineOptions: ["search", "page"],
+      panels: { output: extraOutput("table", "studio.view.table") },
+    }),
   ),
   group(["json-graph-viewer"], def(J, X, ["maxNodes"], { panels: { output: extraOutput("file", "studio.json.graph") } })),
   group(
@@ -139,7 +145,7 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["json-escape"], def(X, X, ["quotes"])),
   group(["json-unescape"], def(X, X, [])),
   group(["json-stringify"], def(J, X, ["mode", "sortKeys"])),
-  group(["json-parse"], def(J, J, ["indent"])),
+  group(["json-parse"], def(K, J, ["indent"])),
   group(
     ["json-size-calculator", "json-structure-analyzer", "json-statistics", "json-array-counter", "json-depth-calculator"],
     def(J, X, []),
@@ -173,7 +179,7 @@ const JSON_DEVELOPER_SCREENS: Entry[] = [
   group(["json-data-generator"], def(X, J, ["count", "seed", "indent"], { regenerate: true })),
   group(["json-redactor"], def(J, J, ["action", "indent"], { fieldLanguages: { fields: X } })),
   group(["json-anonymizer"], def(J, J, ["salt", "indent"], { fieldLanguages: { fields: X } })),
-  group(["json-array-pagination"], def(J, J, ["page", "pageSize", "meta", "indent"])),
+  group(["json-array-pagination"], def(J, J, ["meta", "indent"], { inlineOptions: ["page", "pageSize"] })),
   group(["json-array-group-by"], def(J, J, ["output", "indent"], { inlineOptions: ["key"] })),
   group(["json-array-filter"], def(J, J, ["indent"], { inlineOptions: ["condition"] })),
   group(["json-array-aggregator"], def(J, J, ["indent"], { inlineOptions: ["field", "groupBy", "operations"] })),

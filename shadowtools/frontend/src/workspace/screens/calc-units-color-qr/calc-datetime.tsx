@@ -328,7 +328,7 @@ const bmi: Render = (c) => {
               aria-hidden="true"
             />
           </div>
-          <div className="mt-1 flex justify-between text-[11px] tabular-nums text-muted-foreground">
+          <div className="mt-1 flex justify-between text-xs tabular-nums text-muted-foreground">
             <span>{lo}</span>
             <span>18.5</span>
             <span>25</span>
@@ -402,7 +402,7 @@ const scientific: Render = (c) => {
         label={c.m("h.answer")}
         value={c.v("answer", "text")}
         copyText={c.raw("answer")}
-        sub={<span className="font-mono">{c.raw("expression")}</span>}
+        sub={<span className="font-mono [overflow-wrap:anywhere]">{c.raw("expression")}</span>}
         testId="calc-answer"
       />
       <StatGrid items={[{ label: c.m("k.angleUnit"), value: deg ? c.m("v.degrees") : c.m("v.radians") }]} />
@@ -429,11 +429,12 @@ const timezone: Render = (c) => {
       <StatGrid
         items={compact([
           c.stat("utc", "text"),
-          c.stat("fromOffset", "text"),
-          c.d.happensTwice ? { label: c.m("k.happensTwice"), value: c.m("v.yes") } : null,
+          conv.length === 1 ? { label: c.m("k.offset"), value: String(first?.offset ?? "") } : null,
+          conv.length === 1 ? { label: c.m("k.abbreviation"), value: String(first?.abbreviation ?? "") } : null,
+          conv.length === 1 ? { label: c.m("k.dayShift"), value: DAY_SHIFT(c, first?.dayShift) } : null,
         ])}
       />
-      {conv.length > 0 && (
+      {conv.length > 1 && (
         <DataTable
           testId="conversions"
           title={c.m("h.convertedTimes")}
@@ -504,7 +505,7 @@ const worldClock: Render = (c) => {
           }))}
         />
       )}
-      {typeof c.d.tip === "string" && <Note>{c.raw("tip")}</Note>}
+      {typeof c.d.tip === "string" && <Note>{engineText(c.t, c.raw("tip"))}</Note>}
       {["answer", "firstZone", "zones", "meetingMinutes", "workDay", "date", "goodStartTimes"].forEach((k) => c.used.add(k))}
     </>
   );
@@ -586,11 +587,13 @@ const countdown: Render = (c) => {
         tone={passed ? "warn" : "primary"}
         testId="countdown-hero"
       >
-        <div className="mt-3 grid grid-cols-4 gap-2" data-testid="countdown-tiles">
+        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="countdown-tiles">
           {tiles.map(([k, unit]) => (
             <div key={k} className="rounded-xl border border-border/70 bg-card px-1 py-2 text-center">
-              <div className="text-2xl font-semibold tabular-nums sm:text-3xl">{formatValue(c.d[k], "num", c.intl)}</div>
-              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">{c.m(unit + "s")}</div>
+              <div className="text-2xl font-medium tabular-nums [overflow-wrap:anywhere] sm:text-3xl">
+                {formatValue(c.d[k], "num", c.intl)}
+              </div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">{c.m(unit + "s")}</div>
             </div>
           ))}
         </div>

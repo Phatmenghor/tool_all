@@ -16,6 +16,7 @@ export interface PreviewItem {
   name: string;
   file: File;
   pageCount: number;
+  password?: string;
 }
 
 interface Common {
@@ -27,6 +28,14 @@ interface Common {
 
 const num = (v: unknown, d: number) =>
   typeof v === "number" && Number.isFinite(v) ? v : Number.isFinite(Number(v)) && v !== "" && v !== undefined && v !== null ? Number(v) : d;
+
+function safeParsePages(spec: string, total: number): number[] {
+  try {
+    return parsePageSelection(spec, total);
+  } catch {
+    return [];
+  }
+}
 
 /** PDF picker + page state shared by both previews. */
 function usePreviewTarget(items: PreviewItem[]) {
@@ -68,18 +77,22 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
   const font = (typeof values.font === "string" ? values.font : "sans") as WatermarkFont;
   const text = String(values.text ?? "").trim() || "CONFIDENTIAL";
   const pages = String(values.pages ?? "");
-  const included = new Set(parsePageSelection(pages, pageCount).map((i) => i + 1));
+  const indices = safeParsePages(pages, pageCount);
+  const included = new Set(indices.map((i) => i + 1));
+  const noMatch = Boolean(pages.trim()) && indices.length === 0;
   const only = pages.trim() === String(page);
   const rawOpacity = num(values.opacity, Math.round((style.opacity ?? 0.35) * 100));
   const normOpacity = Math.max(0.05, Math.min(1, rawOpacity > 1 ? rawOpacity / 100 : rawOpacity));
   return (
     <LivePagePreview
       pdf={cur?.file ?? null}
+      password={cur?.password}
       pageCount={pageCount}
       page={page}
       onPageChange={setPage}
       disabled={disabled}
       skipped={!included.has(page)}
+      skippedText={noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined}
       shadow={values.shadow !== false}
       outline={values.outline === true}
       outlineColor={String(values.outlineColor ?? "#000000")}
@@ -97,6 +110,7 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
             variant={pages.trim() === "" ? "default" : "ghost"}
             disabled={disabled}
             aria-label={tr("Apply to all")}
+            aria-pressed={pages.trim() === ""}
             title={tr("Apply to all pages")}
             data-testid="wm-pdf-apply-all"
             leftIcon={<Files className="h-3.5 w-3.5" />}
@@ -111,6 +125,7 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
             variant={only ? "default" : "ghost"}
             disabled={disabled}
             aria-label={tr("Only this page")}
+            aria-pressed={only}
             title={tr("Only this page")}
             data-testid="wm-pdf-only-page"
             leftIcon={<FileIcon className="h-3.5 w-3.5" />}
@@ -147,21 +162,24 @@ export function PageNumberLivePreview({ items, values, setValues, disabled }: Co
   const tr = usePdfUi();
   const { cur, pageCount, page, setPage, swap } = usePreviewTarget(items);
   const pages = String(values.pages ?? "");
-  const indices = parsePageSelection(pages, pageCount);
+  const indices = safeParsePages(pages, pageCount);
   const pos = indices.indexOf(page - 1);
-  const start = Number.isFinite(Number(values.startNumber)) ? Number(values.startNumber) : 1;
+  const noMatch = Boolean(pages.trim()) && indices.length === 0;
+  const start = num(values.startNumber, 1);
   const fmt = String(values.format ?? "n-of-total");
   const n = start + Math.max(0, pos);
-  const text = formatPageNumber(fmt, n, start + indices.length - 1);
+  const text = formatPageNumber(fmt, n, start + Math.max(1, indices.length) - 1);
   return (
     <LivePagePreview
       pdf={cur?.file ?? null}
+      password={cur?.password}
       pageCount={pageCount}
       page={page}
       onPageChange={setPage}
       disabled={disabled}
       bold={false}
       skipped={pos < 0}
+      skippedText={noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined}
       offset={{ x: num(values.offsetX, 0), y: num(values.offsetY, 0) }}
       onOffsetChange={(o) => setValues({ offsetX: o.x, offsetY: o.y })}
       toolbar={swap}

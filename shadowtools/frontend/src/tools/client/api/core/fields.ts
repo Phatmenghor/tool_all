@@ -45,7 +45,23 @@ export const FIELD_DESCRIPTIONS: Record<string, Pair> = {
   mode: ["Operating mode of the tool.", "របៀបដំណើរការនៃឧបករណ៍។"],
 };
 
-const humanize = (name: string): string => name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
+/** Words written as acronyms or product names. Only case changes, so the Khmer lookup key of a label stays the same. */
+const CASED: Record<string, string> = Object.fromEntries(
+  "API CA CIDRs CORS CSV DNS ETag gRPC HMAC HTML HTTP HTTPS ID JSON JWKS JWT KB MB p95 PII PKCE QoS RPS SHA256 TLS TOC TTL URI URL VUs WS WSDL XML XPath"
+    .split(" ")
+    .map((w) => [w.toLowerCase(), w]),
+);
+const UNITS: Record<string, string> = { ms: "(ms)", sec: "(sec)", kb: "(KB)", mb: "(MB)" };
+
+/** "maxBodyKb" -> "Max body (KB)", "tokenUrl" -> "Token URL". */
+export const humanize = (name: string): string => {
+  const words = name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .toLowerCase()
+    .split(" ");
+  const out = words.map((w, i) => (i > 0 && i === words.length - 1 && UNITS[w]) || CASED[w] || w).join(" ");
+  return CASED[words[0]] ? out : out.replace(/^./, (c) => c.toUpperCase());
+};
 
 /** EN label of an option (derived from its name unless the tool provides one). */
 export const optionLabel = (o: ApiOption): Pair => o.label ?? [humanize(o.name), humanize(o.name)];

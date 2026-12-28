@@ -83,7 +83,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
               </div>
               <div className="flex flex-col">
                 <span className="text-sm font-medium leading-tight tracking-tight text-foreground">ShadowTools</span>
-                <span className="text-[11px] font-medium text-muted-foreground">{t("adminNav.console")}</span>
+                <span className="text-xs font-medium text-muted-foreground">{t("adminNav.console")}</span>
               </div>
             </AppLink>
           )}
@@ -217,7 +217,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                     {!isCollapsed && <span className="truncate text-sm">{t(route.titleKey)}</span>}
                     {!isCollapsed && badgeValue(route.badge) > 0 && (
                       <span
-                        className="ml-auto rounded-full bg-primary px-1.5 py-px text-[11px] font-medium tabular-nums text-primary-foreground"
+                        className="ml-auto rounded-full bg-primary px-1.5 py-px text-xs font-medium tabular-nums text-primary-foreground"
                         aria-label={t("admin.feedback.unread", { count: badgeValue(route.badge) })}
                       >
                         {badgeValue(route.badge) > 99 ? "99+" : badgeValue(route.badge)}

@@ -99,7 +99,7 @@ export function WorkspaceShell({
         {!focus && (
           <span
             className={cn(
-              "hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-flex",
+              "hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex",
               place === "device"
                 ? "bg-success/10 text-success"
                 : "bg-warning/10 text-warning",

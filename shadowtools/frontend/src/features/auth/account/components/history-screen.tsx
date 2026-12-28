@@ -19,7 +19,7 @@ export function HistoryScreen() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-medium tracking-tight">{t("studio.history")}</h1>
+        <h1 className="title-page">{t("studio.history")}</h1>
         {history.length > 0 && (
           <AppButton type="button" variant="outline" size="sm" onClick={() => dispatch(workspaceActions.clearHistory(undefined))}>
             {t("studio.clearHistory")}
@@ -28,7 +28,7 @@ export function HistoryScreen() {
       </div>
       <p className="text-sm text-muted-foreground">{t("studio.historyEmpty")}</p>
       {history.length === 0 ? (
-        <EmptyState title={t("studio.history")} />
+        <EmptyState title={t("admin.feedback.historyEmpty")} />
       ) : (
         <AppSimpleTable
           className="rounded-xl border bg-card"
@@ -38,21 +38,21 @@ export function HistoryScreen() {
           columns={[
             {
               key: "tool",
-              header: t("studio.history"),
+              header: t("admin.chart.tool"),
               headerClassName: "sr-only",
               className: "p-3 font-medium",
               render: (h) => <AppLink href={`/${h.slug}`}>{h.name}</AppLink>,
             },
             {
               key: "at",
-              header: t("studio.history"),
+              header: t("admin.feedback.date"),
               headerClassName: "sr-only",
               className: "p-3 text-muted-foreground",
               render: (h) => dateTimeFormat(new Date(h.at).toISOString()),
             },
             {
               key: "preview",
-              header: t("studio.history"),
+              header: t("studio.json.preview"),
               headerClassName: "sr-only",
               className: "max-w-[24ch] truncate p-3 text-muted-foreground",
               title: (h) => h.preview,
@@ -60,20 +60,20 @@ export function HistoryScreen() {
             },
             {
               key: "size",
-              header: t("studio.history"),
+              header: t("fieldLabels.size"),
               headerClassName: "sr-only",
               className: "p-3 text-muted-foreground",
               render: (h) => (h.size ? formatBytes(h.size) : "—"),
             },
             {
               key: "remove",
-              header: t("studio.clearHistory"),
+              header: t("table.actions"),
               headerClassName: "sr-only",
               className: "p-3 text-right",
               render: (h) => (
                 <ActionButton
                   icon={<Trash2 className="h-4 w-4" />}
-                  tooltip={t("studio.clearHistory")}
+                  tooltip={t("screens.media.remove")}
                   onClick={() => dispatch(workspaceActions.removeHistory(h.id))}
                 />
               ),

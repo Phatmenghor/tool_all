@@ -71,7 +71,8 @@ export const TRANSFORM_HANDLERS: Record<string, ImgHandler> = {
   "crop-image": (p, files) =>
     runImageBatch(files, 20, RASTER_EXT, "image", "cropped-images.zip", async (f) => {
       const dec = await decodeImageEx(f.bytes, f.name);
-      const im = dec.frames[0];
+      const orient = exifOrientation(f.bytes);
+      const im = orient > 1 ? applyExifOrientation(dec.frames[0], orient) : dec.frames[0];
       const unit = String(p.unit ?? "percent");
       const rx = unit === "pixels" ? Number(p.x ?? 0) : (Number(p.x ?? 0) / 100) * im.width;
       const ry = unit === "pixels" ? Number(p.y ?? 0) : (Number(p.y ?? 0) / 100) * im.height;

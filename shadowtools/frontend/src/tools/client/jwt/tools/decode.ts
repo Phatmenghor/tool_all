@@ -277,7 +277,7 @@ const decoder: JwtTool = {
     { token: FX_TOKENS.none, now: NOW },
   ],
   related: "jwt-validator",
-  limits: P("Decode only. It cannot tell a genuine token from a forged one.", "ឌិកូដតែប៉ុណ្ណោះ។ វាមិនអាចបែងចែក token ពិតពី tokenក្លែងក្លាយបានទេ។"),
+  limits: P("Decode only. It cannot tell a genuine token from a forged one.", "ឌិកូដតែប៉ុណ្ណោះ។ វាមិនអាចបែងចែក token ពិតពី token ក្លែងក្លាយបានទេ។"),
   verifyLabel: VERIFY_DECODE,
   verifyCommand: NODE_DECODE,
 };

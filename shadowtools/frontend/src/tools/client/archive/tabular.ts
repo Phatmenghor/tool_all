@@ -35,6 +35,7 @@ function coerceCell(s: string): unknown {
   const t = s.trim();
   if (!t) return null;
   if (/^(true|false)$/i.test(t)) return t.toLowerCase() === "true";
+  if (/^[+-]?0\d/.test(t)) return s;
   if (/^[+-]?\d{1,14}$/.test(t)) {
     const n = Number(t);
     if (Number.isSafeInteger(n)) return n;
@@ -277,7 +278,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
       const rows = sheetRows(ws);
       const columns = rows.reduce((max, row) => Math.max(max, row.length), 0);
       if (rows.length * columns > MAX_CELLS)
-        throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan2", { MAX_CELLS: MAX_CELLS.toLocaleString("en-US") }));
+        throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan2", { US: MAX_CELLS.toLocaleString("en-US") }));
       const rws = rows.map((row) => Array.from({ length: columns }, (_, index) => cellText(row[index])));
       const text = quoteAll
         ? rws.map((r) => r.map((c) => `"${(protect ? protectCell(c) : c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n")

@@ -919,7 +919,7 @@ genTool({
   slug: "nginx-upstream-failover-generator",
   name: "Upstream Failover Generator",
   group: G,
-  basic: ["domain", "primary", "backup", "fallback"],
+  basic: ["domain", "primary", "backup", "lastResort"],
   options: [
     txt("domain", "Domain", "app.example.com"),
     area("primary", "Primary servers", "10.0.0.11:8080\n10.0.0.12:8080", { required: true, rows: 3 }),

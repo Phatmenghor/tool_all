@@ -75,7 +75,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           <AppFileInput ref={avatarInput} accept="image/*" hidden onFiles={([f]) => change("avatarUrl", f)} />
         </div>
         <div className="min-w-0 pb-2">
-          <h1 className="truncate text-3xl font-medium tracking-tight">{name}</h1>
+          <h1 className="title-page truncate">{name}</h1>
           <p className="truncate text-sm text-muted-foreground">
             {handle}
             {currentUser.roleName && ` · ${currentUser.roleName}`}

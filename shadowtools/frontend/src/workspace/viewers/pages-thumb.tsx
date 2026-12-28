@@ -105,7 +105,7 @@ export function PageThumb({
       ) : (
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
           {failed ? (
-            <span className="text-[10px]">!</span>
+            <span className="text-xs">!</span>
           ) : (
             <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
           )}

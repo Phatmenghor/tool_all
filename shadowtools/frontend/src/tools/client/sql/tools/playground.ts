@@ -1,5 +1,6 @@
 /* Group 12: Testing & Playground engines (15 tools) backed by real in-memory SQLite (sql.js) and PostgreSQL (PGlite) WASM. */
 import { ClientToolError } from "../../shared/report";
+import { parseCsv } from "../../shared/tabular";
 import { runtimeT } from "@/i18n/runtime";
 import { quoteIdent, quoteLiteral, quoteQualified } from "../core/dialects";
 import { significantTokens, splitSqlStatements } from "../core/lexer";
@@ -138,38 +139,46 @@ const UNSUPPORTED_MYSQL_SUBSET_PATTERNS: { pattern: RegExp; name: string }[] = [
 function parseResultSetText(raw: string): { columns: string[]; rows: Record<string, unknown>[] } {
   const trimmed = raw.trim();
   if (!trimmed) throw new ClientToolError("EMPTY_RESULT_SET", runtimeT("sqlTools.errors.emptyResultSet"));
-  if (trimmed.startsWith("[")) {
-    const parsed = JSON.parse(trimmed) as unknown;
-    if (!Array.isArray(parsed) || parsed.length === 0 || typeof parsed[0] !== "object") {
+  if (trimmed.startsWith("[") || trimmed.startsWith("{")) {
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
+    }
+    if (!Array.isArray(parsed) || parsed.some((row) => row === null || typeof row !== "object" || Array.isArray(row))) {
       throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
     }
     const rows = parsed as Record<string, unknown>[];
     const columns = [...new Set(rows.flatMap((r) => Object.keys(r)))];
     return { columns, rows };
   }
-  // Parse CSV/TSV or psql/MySQL pipe tables
-  const lines = trimmed
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter((l) => l && !/^[+\-|=\s]+$/.test(l) && !/^\(\d+\s+rows?\)$/i.test(l));
-  if (lines.length === 0) throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
-  const sep = lines[0].includes("|") ? "|" : lines[0].includes("\t") ? "\t" : ",";
-  const splitRow = (line: string) =>
-    line
-      .replace(/^\|/, "")
-      .replace(/\|$/, "")
-      .split(sep)
-      .map((cell) => cell.trim());
-  const columns = splitRow(lines[0]);
-  const rows = lines.slice(1).map((line) => {
-    const cells = splitRow(line);
-    const rec: Record<string, unknown> = {};
-    columns.forEach((c, i) => {
-      rec[c] = cells[i] ?? "";
-    });
-    return rec;
-  });
-  return { columns, rows };
+  // Console grids have borders or a header separator. Leave quoted CSV/TSV intact for the shared parser.
+  const lines = trimmed.split(/\r?\n/);
+  const isBorder = (line: string) => /^[+\-|=\s]+$/.test(line) && /[-=]/.test(line);
+  const isFooter = (line: string) => /^\(\d+\s+rows?\)$/i.test(line);
+  const isGrid =
+    lines[0].startsWith("|") ||
+    isBorder(lines[0]) ||
+    (isBorder(lines[1] ?? "") && (lines[0].includes("|") || isFooter(lines.at(-1) ?? "")));
+  const gridRows = isGrid
+    ? lines
+        .map((line) => line.trim())
+        .filter((line) => line && !isBorder(line) && !isFooter(line))
+        .map((line) =>
+          line
+            .replace(/^\|/, "")
+            .replace(/\|$/, "")
+            .split("|")
+            .map((cell) => cell.trim()),
+        )
+    : parseCsv(raw)[0];
+  const [columns, ...records] = gridRows;
+  if (!columns) throw new ClientToolError("INVALID_RESULT_SET", runtimeT("sqlTools.errors.invalidResultSet"));
+  return {
+    columns,
+    rows: records.map((cells) => Object.fromEntries(columns.map((column, index) => [column, cells[index] ?? ""]))),
+  };
 }
 
 export const PRACTICE_EXERCISES = [

@@ -35,7 +35,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
             </span>
           </div>
           <p className="text-xs font-medium uppercase tracking-widest text-destructive">{t("globalError.badge")}</p>
-          <h1 className="mt-2 text-2xl font-medium tracking-tight">{t("globalError.title")}</h1>
+          <h1 className="title-page mt-2">{t("globalError.title")}</h1>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t("globalError.text")}</p>
           {error?.digest && (
             <p className="mt-3 font-mono text-xs text-muted-foreground">{t("globalError.reference", { id: error.digest })}</p>

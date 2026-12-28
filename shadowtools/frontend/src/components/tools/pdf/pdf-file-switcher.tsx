@@ -49,7 +49,7 @@ export function PdfFileSwitcher({
 
   if (compact) {
     return (
-      <div className={cn("min-w-0 sm:max-w-[200px]", className)}>
+      <div className={cn("min-w-0 max-w-full sm:max-w-[200px]", className)}>
         <AppSelect
           size="sm"
           aria-label={switchLabel}
@@ -77,7 +77,7 @@ export function PdfFileSwitcher({
         />
       </div>
       {showCount && (
-        <span className="truncate text-xs text-muted-foreground" data-testid={countTestId}>
+        <span className="truncate text-xs tabular-nums text-muted-foreground" data-testid={countTestId}>
           {t("toolAssist.pdfOf", { n: safeIdx + 1, total: items.length })}
         </span>
       )}

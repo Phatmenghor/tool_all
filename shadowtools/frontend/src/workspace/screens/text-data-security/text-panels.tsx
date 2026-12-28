@@ -2,8 +2,8 @@
 
 /* Result panels for the text tools: a summary row for the cleaners, extractors and list comparer, and a ranked bar chart for the word counter. */
 import { BarChart3, FileText } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
-import { withDefaults } from "@/components/tools/options-form";
+import { useState } from "react";
+import type { WordFrequencyRow } from "@/tools/client/text";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { LayoutProps } from "../../lib/types";
 import { outputLabelOf } from "../../lib/labels";
@@ -44,60 +44,22 @@ export function statsPanel(chips: ChipSpec[]) {
   return StatsPanel;
 }
 
-interface WordRow {
-  rank: number;
-  word: string;
-  count: number;
-  percent: number;
-}
-interface WordReport {
-  totalWords: number;
-  uniqueWords: number;
-  words: WordRow[];
-}
-
-/** The ranked words as bars. The engine is asked for its JSON form so the numbers are exactly the ones the Raw view shows. */
+/** Chart and raw text both use the last completed run. */
 export function WordFrequencyOutput(props: LayoutProps) {
-  const { detail, engine, runner, session } = props;
+  const { engine, runner } = props;
   const tds = useTds();
   const { t, locale } = useOptionalI18n();
   const [view, setView] = useState<"chart" | "raw">("chart");
-  const [report, setReport] = useState<WordReport | null>(null);
   const output = runner.output;
-  const fields = useMemo(() => detail.definition.options ?? [], [detail.definition.options]);
-  const chartable = String(session.values.format ?? "table") === "table";
-  const values = session.values;
-
-  useEffect(() => {
-    let off = false;
-    if (!output || !chartable) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
-      setReport(null);
-      return;
-    }
-    const options = { ...withDefaults(fields, values), format: "json" };
-    Promise.resolve(engine.run({ text: "", options }))
-      .then((o) => {
-        if (off) return;
-        try {
-          setReport(o.text ? (JSON.parse(o.text) as WordReport) : null);
-        } catch {
-          setReport(null);
-        }
-      })
-      .catch(() => !off && setReport(null));
-    return () => {
-      off = true;
-    };
-  }, [output, chartable, engine, fields, values]);
-
-  const max = useMemo(() => Math.max(1, ...(report?.words.map((w) => w.count) ?? [1])), [report]);
+  const data = output?.meta?.words;
+  const words = Array.isArray(data) ? (data as WordFrequencyRow[]) : null;
+  const max = words?.[0]?.count ?? 1;
   const fmt = (n: number) => n.toLocaleString(numberLocale(locale));
 
-  if (!output || runner.error || !chartable || view === "raw" || !report) {
+  if (!output || runner.error || view === "raw" || !words) {
     return (
       <div className="flex h-full min-h-0 flex-col">
-        {output && chartable && !runner.error && report && (
+        {output && !runner.error && words && (
           <div className="flex shrink-0 justify-end border-b border-border/60 px-2 py-1">
             <PaneButton icon={<BarChart3 />} onClick={() => setView("chart")} testId="wf-show-chart">
               {tds("viewChart")}
@@ -125,30 +87,36 @@ export function WordFrequencyOutput(props: LayoutProps) {
       }
     >
       <div className="flex h-full min-h-0 flex-col" data-testid="word-chart">
+        {runner.stale && !runner.running && (
+          <p role="status" className="shrink-0 border-b border-warning/30 bg-warning/10 px-3 py-1 text-xs text-warning">
+            {t("workspace.settingsChanged")}
+          </p>
+        )}
         <StatChips
           chips={[
             { key: "totalWords", label: "statTotalWords" },
             { key: "uniqueWords", label: "statUniqueWords" },
           ]}
-          meta={{ totalWords: report.totalWords, uniqueWords: report.uniqueWords }}
+          meta={output.meta}
         />
-        {report.words.length === 0 ? (
+        {words.length === 0 ? (
           <p className="p-6 text-center text-sm text-muted-foreground">{tds("noWords")}</p>
         ) : (
           <ol className="min-h-0 flex-1 divide-y divide-border/40 overflow-auto" data-testid="word-rows">
-            {report.words.map((w) => (
+            {words.map((w) => (
               <li
                 key={w.word}
-                className="grid grid-cols-[2rem_minmax(5rem,10rem)_1fr_auto] items-center gap-2 px-3 py-1.5 text-sm sm:grid-cols-[2.5rem_minmax(6rem,12rem)_1fr_auto]"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 px-3 py-2 text-sm sm:grid-cols-[2.5rem_minmax(0,12rem)_minmax(0,1fr)_auto]"
               >
-                <span className="text-xs tabular-nums text-muted-foreground">{w.rank}</span>
-                <span className="truncate font-medium" title={w.word}>
-                  {w.word}
-                </span>
-                <span className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                <span className="text-xs tabular-nums text-muted-foreground">{fmt(w.rank)}</span>
+                <span className="min-w-0 font-medium [overflow-wrap:anywhere]">{w.word}</span>
+                <span
+                  className="col-span-2 col-start-2 row-start-2 h-2 overflow-hidden rounded-full bg-muted sm:col-span-1 sm:col-start-auto sm:row-start-auto"
+                  aria-hidden="true"
+                >
                   <span className="block h-full rounded-full bg-primary/70" style={{ width: `${Math.max(2, (w.count / max) * 100)}%` }} />
                 </span>
-                <span className="text-right text-xs tabular-nums text-muted-foreground">
+                <span className="col-start-3 row-start-1 text-right text-xs tabular-nums text-muted-foreground sm:col-start-auto sm:row-start-auto">
                   <span className="font-medium text-foreground">{fmt(w.count)}</span> ·{" "}
                   {w.percent.toLocaleString(numberLocale(locale), { maximumFractionDigits: 2 })}%
                 </span>

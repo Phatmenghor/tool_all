@@ -18,10 +18,12 @@ import {
   sizeText,
   splitPath,
   typeOf,
+  tableCell,
   walk,
   file,
 } from "./core";
-import { deepMerge, flatten, maskValue } from "./edit";
+import { deepMerge, maskValue } from "./edit";
+import { jsonTablePage } from "./table";
 
 type Fn = (o: Opts) => TextOut | FileOut;
 const esc = (s: string) => JSON.stringify(s);
@@ -712,46 +714,19 @@ const treeViewer: Fn = (o) => {
 };
 const tableViewer: Fn = (o) => {
   const { value } = readJson(o);
-  const items: J[] = Array.isArray(value) ? value : isObj(value) ? Object.keys(value).map((k) => ({ key: k, value: value[k] })) : [value];
-  const cols: string[] = [];
-  const rows = items.map((it) => {
-    const f = isObj(it) ? flatten(it, ".", false) : { value: it };
-    for (const k of Object.keys(f)) if (!cols.includes(k)) cols.push(k);
-    return f;
-  });
-  const q = (o.str("search", "") ?? "").toLowerCase();
-  let list = rows.filter(
-    (r) =>
-      !q ||
-      Object.values(r).some((v) =>
-        String(v ?? "")
-          .toLowerCase()
-          .includes(q),
-      ),
-  );
-  const sort = (o.str("sortBy", "") ?? "").trim();
-  if (sort && cols.includes(sort))
-    list = [...list].sort((a, b) => {
-      const x = a[sort] ?? null,
-        y = b[sort] ?? null;
-      const r = typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y));
-      return o.str("order", "asc") === "desc" ? -r : r;
-    });
-  const size = o.int("pageSize", 20, 1, 1000) ?? 20;
-  const pages = Math.max(1, Math.ceil(list.length / size));
-  const page = Math.min(pages, o.int("page", 1, 1, 100000) ?? 1);
-  const slice = list.slice((page - 1) * size, page * size);
-  const cell = (v: J | undefined) => {
-    const s = v === undefined || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v);
+  const table = jsonTablePage(value, o);
+  const { columns, rows, total, from, to, page, pages } = table;
+  const cell = (row: Record<string, J>, column: string) => {
+    const s = tableCell(row, column);
     return s.length > 40 ? s.slice(0, 37) + "..." : s;
   };
-  const width = cols.map((c) => Math.min(40, Math.max(c.length, ...slice.map((r) => cell(r[c]).length))));
+  const width = columns.map((c) => Math.min(40, Math.max(c.length, ...rows.map((r) => cell(r, c).length))));
   const line = (cells: string[]) => cells.map((c, i) => c.padEnd(width[i])).join(" | ");
-  const text = [line(cols), width.map((w) => "-".repeat(w)).join("-+-"), ...slice.map((r) => line(cols.map((c) => cell(r[c]))))].join("\n");
+  const text = [line(columns), width.map((w) => "-".repeat(w)).join("-+-"), ...rows.map((r) => line(columns.map((c) => cell(r, c))))].join("\n");
   return out(
-    `${text}\n\nRows ${list.length ? (page - 1) * size + 1 : 0}-${(page - 1) * size + slice.length} of ${list.length} (page ${page} of ${pages})\n`,
+    `${text}\n\nRows ${from}-${to} of ${total} (page ${page} of ${pages})\n`,
     "table.txt",
-    { rows: list.length, columns: cols.length },
+    { rows: total, columns: columns.length, table },
   );
 };
 const graphViewer: Fn = (o) => {

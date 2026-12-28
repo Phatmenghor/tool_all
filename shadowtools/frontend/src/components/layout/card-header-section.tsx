@@ -172,7 +172,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   />
                 )}
                 {title && (
-                  <h1 title={title} className="truncate text-lg font-medium tracking-tight text-foreground">
+                  <h1 title={title} className="title-page truncate text-foreground">
                     {title}
                   </h1>
                 )}

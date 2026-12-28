@@ -69,7 +69,7 @@ export async function wordToPdf(file: Blob, name: string): Promise<GeneratedPdfO
       filename: `${stemOf(name)}.pdf`,
       blob: new Blob([blob], { type: "application/pdf" }),
       pageCount: pages.length,
-      summary: `${pages.length} page(s)`,
+      summary: `${pages.length} ${pages.length === 1 ? "page" : "pages"}`,
     };
   } finally {
     host.remove();
@@ -130,7 +130,7 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
       filename: `${stemOf(name)}.pdf`,
       blob: new Blob([blob], { type: "application/pdf" }),
       pageCount: slides.length,
-      summary: `${slides.length} slide(s)`,
+      summary: `${slides.length} ${slides.length === 1 ? "slide" : "slides"}`,
     };
   } finally {
     host.remove();
@@ -366,6 +366,8 @@ export async function excelToPdf(file: Blob, name: string): Promise<GeneratedPdf
     filename: `${stemOf(name)}.pdf`,
     blob: new Blob([pdf!.output("blob")], { type: "application/pdf" }),
     pageCount,
-    summary: notes.join("; ") || `${sheets.length} sheet(s) · ${pageCount} page(s)`,
+    summary:
+      notes.join("; ") ||
+      `${sheets.length} ${sheets.length === 1 ? "sheet" : "sheets"} · ${pageCount} ${pageCount === 1 ? "page" : "pages"}`,
   };
 }

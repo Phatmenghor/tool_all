@@ -43,7 +43,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
             const isLast = index === breadcrumbs.length - 1;
             return (
               <div key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
-                {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/50" />}
+                {index > 0 && <ChevronRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />}
                 {crumb.href && !isLast ? (
                   <AppLinkButton
                     onClick={() => router.push(crumb.href!)}

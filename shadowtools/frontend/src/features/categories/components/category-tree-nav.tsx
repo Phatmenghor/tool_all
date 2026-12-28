@@ -44,7 +44,7 @@ function Row({ node, depth, active, onNavigate }: { node: CategoryNode; depth: n
         )}
         <span className="truncate">{node.name}</span>
       </span>
-      <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{count(node)}</span>
+      <span className={cn("shrink-0 text-xs tabular-nums", active ? "text-primary" : "text-muted-foreground")}>{count(node)}</span>
     </AppLink>
   );
 }

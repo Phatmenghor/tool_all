@@ -166,7 +166,7 @@ export function AppMultiSelect({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className={cn("block truncate", active ? "font-medium text-foreground" : "text-foreground/85")}>{o.label}</span>
-                    {o.description && <span className="block truncate text-[11px] text-muted-foreground">{o.description}</span>}
+                    {o.description && <span className="block truncate text-xs text-muted-foreground">{o.description}</span>}
                   </span>
                 </button>
               );

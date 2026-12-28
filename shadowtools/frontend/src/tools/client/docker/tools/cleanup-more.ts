@@ -90,9 +90,10 @@ export const cleanupMoreTools: Record<string, DockerTool> = {
           sizes,
           cmt("2. Last lines of one container log before you truncate it: docker logs --tail 50 NAME"),
           cmt(
-            force ? "3. Truncate (you ticked 'I understand'; no prompt):" : "3. Truncate (review, then run by hand; nothing asks again):",
+            force ? "3. Truncate (you ticked 'I understand'; no prompt):" : "3. Truncate (commented out: tick 'I understand', or remove the # after checking the target):",
           ),
-          trunc,
+          // the deleting lines only run once the user has acknowledged the loss
+          force ? trunc : trunc.replace(/^(?!#)/gm, "# "),
           cmt(
             "4. Permanent fix: /etc/docker/daemon.json, then 'sudo systemctl restart docker' and re-create the containers (the setting applies to new containers only).",
           ),

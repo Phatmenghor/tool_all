@@ -4,11 +4,11 @@ import { getToolScreen } from "../registry";
 import "../screens/encoding";
 
 describe("encoding file tools", () => {
-  it("opens every tool that declares a file input in the file layout, so the file chooser is always shown", () => {
-    const wrong = Object.entries(ENCODING_TOOLS)
-      .filter(([, tool]) => (tool as { files?: unknown }).files)
-      .filter(([slug]) => getToolScreen(slug)?.layout !== "file-batch")
-      .map(([slug]) => slug);
-    expect(wrong).toEqual([]);
+  it("assigns every encoding tool a layout that matches its input", () => {
+    for (const [slug, tool] of Object.entries(ENCODING_TOOLS)) {
+      const hasMainEditor = tool.options.some(({ name, type }) => name === "input" && type === "textarea");
+      const expected = tool.files ? "file-batch" : hasMainEditor && slug !== "ascii-character-table" ? "editor-output" : "form-result";
+      expect(getToolScreen(slug)?.layout, slug).toBe(expected);
+    }
   });
 });

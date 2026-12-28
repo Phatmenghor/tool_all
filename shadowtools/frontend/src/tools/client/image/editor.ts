@@ -21,10 +21,11 @@ export function applyExifOrientation(im: RgbaImage, orient: number): RgbaImage {
   if (orient === 2) return flipRgba(im, true);
   if (orient === 3) return rotateExact(im, 180);
   if (orient === 4) return flipRgba(im, false);
-  if (orient === 5) return flipRgba(rotateExact(im, 90), true);
-  if (orient === 6) return rotateExact(im, 90);
-  if (orient === 7) return flipRgba(rotateExact(im, 270), true);
-  if (orient === 8) return rotateExact(im, 270);
+  // rotateExact turns counter-clockwise: 270 is a quarter turn clockwise.
+  if (orient === 5) return flipRgba(rotateExact(im, 270), true);
+  if (orient === 6) return rotateExact(im, 270);
+  if (orient === 7) return flipRgba(rotateExact(im, 90), true);
+  if (orient === 8) return rotateExact(im, 90);
   return im;
 }
 

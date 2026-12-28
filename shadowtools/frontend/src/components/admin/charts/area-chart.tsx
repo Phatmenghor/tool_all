@@ -63,7 +63,7 @@ export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, e
                 stroke="hsl(var(--border))"
                 strokeDasharray={t === 0 ? undefined : "2 3"}
               />
-              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-[10px] tabular-nums">
+              <text x={M.left - 6} y={y(t)} dy="0.32em" textAnchor="end" className="fill-muted-foreground text-xs tabular-nums">
                 {compact(t)}
               </text>
             </g>
@@ -71,7 +71,7 @@ export function AreaChart({ data, label, color = "var(--viz-1)", height = 180, e
           {data.map(
             (d, i) =>
               i % labelEvery === 0 && (
-                <text key={d.date} x={x(i)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+                <text key={d.date} x={x(i)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-xs">
                   {shortDate(d.date)}
                 </text>
               ),

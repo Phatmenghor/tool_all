@@ -238,7 +238,7 @@
       "domain",
       "primary",
       "backup",
-      "fallback"
+      "lastResort"
     ],
     "in": "text",
     "out": "nginx",
@@ -757,7 +757,9 @@
   "nginx-management-command-generator": {
     "basic": [
       "manager",
-      "tasks"
+      "name",
+      "service",
+      "reload"
     ],
     "in": "text",
     "out": "text",

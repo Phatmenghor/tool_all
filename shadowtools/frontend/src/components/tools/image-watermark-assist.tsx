@@ -249,7 +249,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="wm-dims">
+          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="wm-dims">
             {nat ? `${nat.w} × ${nat.h} px` : file?.name}
           </span>
         </div>
@@ -400,7 +400,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
         </div>
       </div>
 
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         {noBox ? t("toolAssist.watermarkHintPattern") : t("toolAssist.watermarkHintBox")}
       </p>
     </div>

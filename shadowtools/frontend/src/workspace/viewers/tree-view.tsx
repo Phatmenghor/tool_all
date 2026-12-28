@@ -11,7 +11,7 @@ const PAGE = 100;
 
 function Scalar({ v }: { v: unknown }) {
   if (v === null) return <span className={TOKEN_CLASS.keyword}>null</span>;
-  if (typeof v === "string") return <span className={cn(TOKEN_CLASS.string, "break-all")}>&quot;{v}&quot;</span>;
+  if (typeof v === "string") return <span className={cn(TOKEN_CLASS.string, "break-all")}>{JSON.stringify(v)}</span>;
   if (typeof v === "number") return <span className={TOKEN_CLASS.number}>{String(v)}</span>;
   return <span className={TOKEN_CLASS.keyword}>{String(v)}</span>;
 }

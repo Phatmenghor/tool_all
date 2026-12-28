@@ -125,7 +125,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                 {n.isFav && <Heart className="h-3.5 w-3.5" aria-hidden="true" />}
                 <span>{n.label}</span>
                 {n.badge > 0 && (
-                  <AppBadge soft className="px-1.5 text-[11px] font-medium tabular-nums leading-none">
+                  <AppBadge soft className="px-1.5 text-xs font-medium tabular-nums leading-none">
                     {n.badge}
                   </AppBadge>
                 )}
@@ -149,7 +149,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           >
             <Heart className="h-4 w-4" aria-hidden="true" />
             {isAuthenticated && favCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-error px-1 text-[10px] font-medium tabular-nums leading-none text-error-foreground">
+              <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-error px-1 text-xs font-medium tabular-nums leading-none text-error-foreground">
                 {favCount > 99 ? "99+" : favCount}
               </span>
             )}

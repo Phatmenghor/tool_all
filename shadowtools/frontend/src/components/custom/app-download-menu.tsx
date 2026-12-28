@@ -122,7 +122,7 @@ export function AppDownloadMenu({
         </AppButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="z-[10000] min-w-44">
-        <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">{t("download.downloadAs")}</DropdownMenuLabel>
+        <DropdownMenuLabel className="text-xs font-medium text-muted-foreground">{t("download.downloadAs")}</DropdownMenuLabel>
         <DropdownMenuSeparator />
         {effectiveFormats.map((fmt) => {
           const isOrig = fmt === "original";
@@ -140,7 +140,7 @@ export function AppDownloadMenu({
                 <span>{isOrig ? meta.label : t((meta as { labelKey: string }).labelKey)}</span>
               </span>
               {meta.ext && (
-                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">{meta.ext}</span>
+                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">{meta.ext}</span>
               )}
             </DropdownMenuItem>
           );

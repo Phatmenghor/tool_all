@@ -57,7 +57,7 @@ export function AppMarginInput({
 
   const box = (side: MarginSide, pos: string) => (
     <div className={cn("flex flex-col items-center gap-0.5", pos)}>
-      <label htmlFor={`${idPrefix}${cap(side)}`} className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+      <label htmlFor={`${idPrefix}${cap(side)}`} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
         {cap(side)}
       </label>
       <Input
@@ -96,7 +96,7 @@ export function AppMarginInput({
             aria-pressed={linked}
             title={linked ? "Unlink: set each side on its own" : "Link: one value for all sides"}
             className={cn(
-              "flex items-center gap-1 rounded-md px-2 py-1 text-[11px] transition hover:bg-muted",
+              "flex items-center gap-1 rounded-md px-2 py-1 text-xs transition hover:bg-muted",
               linked ? "text-primary" : "text-muted-foreground",
             )}
             data-testid="margin-link"
@@ -132,7 +132,7 @@ export function AppMarginInput({
           })}
         </div>
       )}
-      {hint && <p className="text-[11px] text-muted-foreground sm:max-w-sm">{hint}</p>}
+      {hint && <p className="text-xs text-muted-foreground sm:max-w-sm">{hint}</p>}
     </fieldset>
   );
 }

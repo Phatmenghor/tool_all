@@ -663,3 +663,211 @@ image-editor,image-tools,NOT TESTED,,No verified media or document fixture run i
 watermark-image,image-tools,NOT TESTED,,No verified media or document fixture run in this batch
 image-collage-maker,image-tools,NOT TESTED,,No verified media or document fixture run in this batch
 strip-image-metadata,image-tools,NOT TESTED,,No verified media or document fixture run in this batch
+git-log-viewer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-parser,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-formatter,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-filter,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-search-tool,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-statistics-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-shortlog-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-contributor-statistics-generator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-author-statistics-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-commit-count-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-commit-frequency-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-commit-timeline-generator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-contribution-heatmap-generator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-file-change-frequency-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-code-churn-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-lines-added-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-lines-deleted-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-file-ownership-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-blame-output-viewer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-blame-statistics-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-repository-growth-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-large-file-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-branch-activity-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-release-frequency-analyzer,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-lead-time-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-pull-request-metrics-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-merge-request-metrics-calculator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-development-activity-report-generator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-repository-statistics-report-generator,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-to-json-converter,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-to-csv-converter,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-statistics-exporter,git-tools,PASS,Hand-computed fixture output,"W01 locked Vitest, a03-calc-stats.test.ts"
+git-log-to-excel-converter,git-tools,PASS,Hand-computed worksheet rows and headings,"W01 locked Vitest, a03-calc-stats.test.ts"
+6-field-cron-generator,cron-tools,PASS,Spring 6-field seconds step and 2027 calendar,Independent output asserted in locked W04 Vitest run
+7-field-cron-generator,cron-tools,PASS,Quartz 7-field year bound and Gregorian leap-year rule,Independent output asserted in locked W04 Vitest run
+advanced-cron-expression-builder,cron-tools,PASS,Quartz 7-field 6#3 rule and 2027 calendar,Independent output asserted in locked W04 Vitest run
+aws-eventbridge-cron-generator,cron-tools,PASS,AWS EventBridge 6-field cron(...) weekday numbering and CLI syntax,Independent output asserted in locked W04 Vitest run
+aws-eventbridge-cron-validator,cron-tools,PASS,vendor cron reference accept/reject,Independent output asserted in locked W04 Vitest run
+azure-functions-ncrontab-generator,cron-tools,PASS,Azure Functions 6-field NCRONTAB TimerTrigger format,Independent output asserted in locked W04 Vitest run
+azure-ncrontab-validator,cron-tools,PASS,vendor cron reference accept/reject,Independent output asserted in locked W04 Vitest run
+biweekly-schedule-generator,cron-tools,PASS,14-day Monday cadence starting 2027-01-04,Independent output asserted in locked W04 Vitest run
+bulk-cron-expression-explainer,cron-tools,PASS,hand-written meanings,Independent output asserted in locked W04 Vitest run
+bulk-cron-expression-validator,cron-tools,PASS,hand counts,Independent output asserted in locked W04 Vitest run
+business-hours-cron-generator,cron-tools,PASS,Closing-hour boundary rule (includeEnd true vs false),Independent output asserted in locked W04 Vitest run
+cloud-scheduler-time-zone-generator,cron-tools,PASS,gcloud scheduler --schedule and --time-zone flags with UTC instant,Independent output asserted in locked W04 Vitest run
+cron-ambiguous-local-time-detector,cron-tools,PASS,US fall-back fold 01:00-02:00 on 2027-11-07 runs once on first occurrence,Independent output asserted in locked W04 Vitest run
+cron-average-execution-interval-calculator,cron-tools,PASS,Every 3 hours = 3 h = 10800 s,Independent output asserted in locked W04 Vitest run
+cron-day-of-month-and-day-of-week-analyzer,cron-tools,PASS,Vixie OR rule vs Spring AND rule on 13th and Friday in 2027,Independent output asserted in locked W04 Vitest run
+cron-daylight-saving-time-analyzer,cron-tools,PASS,"US 2027 DST transitions (Mar 14 spring-forward, Nov 7 fall-back)",Independent output asserted in locked W04 Vitest run
+cron-dialect-detector,cron-tools,PASS,Unique syntax markers for Jenkins H and AWS EventBridge cron(...),Independent output asserted in locked W04 Vitest run
+cron-dst-transition-preview,cron-tools,PASS,Vixie fixed-time spring-forward gap runs right after jump at 03:00 EDT,Independent output asserted in locked W04 Vitest run
+cron-duplicate-schedule-detector,cron-tools,PASS,"Sunday equivalence across 0, 7 and @weekly",Independent output asserted in locked W04 Vitest run
+cron-excessive-frequency-detector,cron-tools,PASS,Threshold (>500/day) and GitHub Actions 5-min minimum check,Independent output asserted in locked W04 Vitest run
+cron-execution-count-calculator,cron-tools,PASS,Exact arithmetic count: 7 days * 24 hours * 4 runs/hour = 672,Independent output asserted in locked W04 Vitest run
+cron-execution-date-calculator,cron-tools,PASS,Per-day run counts on 1st and 15th across Jan-Feb 2027,Independent output asserted in locked W04 Vitest run
+cron-execution-frequency-analyzer,cron-tools,PASS,"Daily noon schedule in non-leap 2027 (365 runs/year, 1 d gap)",Independent output asserted in locked W04 Vitest run
+cron-execution-frequency-calculator,cron-tools,PASS,Every-4-hour exact count over 365.2425 days from 2027-01-01 00:00,Independent output asserted in locked W04 Vitest run
+cron-execution-interval-calculator,cron-tools,PASS,"Hand-computed min/max/avg gaps for 09:00, 12:00, 18:00 daily",Independent output asserted in locked W04 Vitest run
+cron-execution-time-calculator,cron-tools,PASS,"Cartesian product of minutes (15,45) and hours (9,14)",Independent output asserted in locked W04 Vitest run
+cron-execution-window-calculator,cron-tools,PASS,"Half-open [02:00, 04:00) window with */20 gives 6 runs",Independent output asserted in locked W04 Vitest run
+cron-executions-per-day-calculator,cron-tools,PASS,brute-force count,Independent output asserted in locked W04 Vitest run
+cron-executions-per-hour-calculator,cron-tools,PASS,brute-force count,Independent output asserted in locked W04 Vitest run
+cron-executions-per-month-calculator,cron-tools,PASS,brute-force count,Independent output asserted in locked W04 Vitest run
+cron-executions-per-week-calculator,cron-tools,PASS,brute-force count,Independent output asserted in locked W04 Vitest run
+cron-executions-per-year-calculator,cron-tools,PASS,brute-force count,Independent output asserted in locked W04 Vitest run
+cron-expression-breakdown,cron-tools,PASS,POSIX 5-field positional breakdown diagram,Independent output asserted in locked W04 Vitest run
+cron-expression-comparison,cron-tools,PASS,Semantic schedule equivalence (@weekly == 0 0 * * 0) and inequality,Independent output asserted in locked W04 Vitest run
+cron-expression-compatibility-checker,cron-tools,PASS,hand dialect forms,Independent output asserted in locked W04 Vitest run
+cron-expression-decoder,cron-tools,PASS,hand-written meanings,Independent output asserted in locked W04 Vitest run
+cron-expression-explainer,cron-tools,PASS,hand-written meanings,Independent output asserted in locked W04 Vitest run
+cron-expression-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-expression-validator,cron-tools,PASS,hand accept/reject table,Independent output asserted in locked W04 Vitest run
+cron-field-range-validator,cron-tools,PASS,"POSIX field range bounds (0-59, 0-23, 1-31, 1-12, 0-7)",Independent output asserted in locked W04 Vitest run
+cron-impossible-schedule-detector,cron-tools,PASS,calendar,Independent output asserted in locked W04 Vitest run
+cron-invalid-date-detector,cron-tools,PASS,"Gregorian calendar month lengths (Feb 30 impossible, day 31 in 7 months)",Independent output asserted in locked W04 Vitest run
+cron-job-runtime-overlap-calculator,cron-tools,PASS,Overlap detection and ceil(runtime / gap) max concurrency,Independent output asserted in locked W04 Vitest run
+cron-maximum-execution-interval-calculator,cron-tools,PASS,hand-computed gaps,Independent output asserted in locked W04 Vitest run
+cron-minimum-execution-interval-calculator,cron-tools,PASS,hand-computed gaps,Independent output asserted in locked W04 Vitest run
+cron-missed-schedule-calculator,cron-tools,PASS,"Missed run count in (lastRun, now] and Kubernetes >100 missed-start rule",Independent output asserted in locked W04 Vitest run
+cron-missing-local-time-detector,cron-tools,PASS,UK spring-forward gap 01:00-02:00 on 2027-03-28 skipped by Kubernetes model,Independent output asserted in locked W04 Vitest run
+cron-multi-time-zone-preview,cron-tools,PASS,Same instant 09:00 +07:00 displayed in UTC (+00:00) and Tokyo (+09:00),Independent output asserted in locked W04 Vitest run
+cron-next-execution-calculator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-next-n-executions-calculator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-overlapping-schedule-detector,cron-tools,PASS,Same-minute collision of hourly :00 and */20 schedules,Independent output asserted in locked W04 Vitest run
+cron-previous-execution-calculator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-previous-n-executions-calculator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-resource-usage-estimator,cron-tools,PASS,Hand arithmetic: 365 runs * 3600 s * 2 GB and * $2/h,Independent output asserted in locked W04 Vitest run
+cron-schedule-capacity-calculator,cron-tools,PASS,7-day aggregate count and peak minute/hour across 3 schedules,Independent output asserted in locked W04 Vitest run
+cron-schedule-conflict-detector,cron-tools,PASS,Near-collision within 5-minute conflict window,Independent output asserted in locked W04 Vitest run
+cron-schedule-coverage-analyzer,cron-tools,PASS,Active hours 9-11 Mon-Fri leave 21 idle hours and empty Sat/Sun rows,Independent output asserted in locked W04 Vitest run
+cron-schedule-duration-calculator,cron-tools,PASS,5th run of 0 */6 * * * strictly after 2027-01-01 00:00 is +30 h,Independent output asserted in locked W04 Vitest run
+cron-schedule-gap-analyzer,cron-tools,PASS,Non-divisor step */25 yields 25 min and 10 min gaps,Independent output asserted in locked W04 Vitest run
+cron-special-character-inspector,cron-tools,PASS,Special-character field positions and dialect support table,Independent output asserted in locked W04 Vitest run
+cron-special-character-validator,cron-tools,PASS,Dialect-specific L and ? support rules,Independent output asserted in locked W04 Vitest run
+cron-syntax-checker,cron-tools,PASS,Cross-dialect acceptance matrix for 6-field Quartz expression with ? and #,Independent output asserted in locked W04 Vitest run
+cron-time-since-last-scheduled-execution,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-time-until-next-execution,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+cron-time-zone-comparison,cron-tools,PASS,IANA winter standard offsets on 2027-01-15 12:00Z,Independent output asserted in locked W04 Vitest run
+cron-time-zone-offset-calculator,cron-tools,PASS,Summer EDT (-04:00) and Nepal (+05:45) UTC offsets on 2027-07-15,Independent output asserted in locked W04 Vitest run
+cron-time-zone-schedule-generator,cron-tools,PASS,Multi-platform IANA time zone schedule output and UTC conversion,Independent output asserted in locked W04 Vitest run
+cron-time-zone-validator,cron-tools,PASS,"IANA zone validation, DST presence and abbreviation rejection",Independent output asserted in locked W04 Vitest run
+cron-to-human-readable-text,cron-tools,PASS,hand-written meanings,Independent output asserted in locked W04 Vitest run
+cron-to-kubernetes-cronjob-converter,cron-tools,PASS,Quartz to Kubernetes 5-field conversion and sub-minute refusal,Independent output asserted in locked W04 Vitest run
+cron-to-rrule-converter,cron-tools,PASS,RFC 5545 DTSTART and RRULE for weekday and 3rd-Friday schedules,Independent output asserted in locked W04 Vitest run
+cron-to-systemd-timer-converter,cron-tools,PASS,systemd.time(7) OnCalendar syntax and dual-line Vixie OR split,Independent output asserted in locked W04 Vitest run
+cron-to-windows-task-scheduler-converter,cron-tools,PASS,"Windows schtasks /Create weekly, minute and unsupported L refusal",Independent output asserted in locked W04 Vitest run
+cron-tz-configuration-generator,cron-tools,PASS,CRON_TZ/TZ crontab lines and Asia/Tokyo (+09:00) prior-day UTC rollover,Independent output asserted in locked W04 Vitest run
+custom-interval-schedule-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+custom-time-range-cron-generator,cron-tools,PASS,Exact minute-group decomposition of 08:30-10:00 every 30 min,Independent output asserted in locked W04 Vitest run
+daily-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+docker-cron-expression-generator,cron-tools,PASS,Docker host crontab and foreground cron -f container lines,Independent output asserted in locked W04 Vitest run
+evening-cron-generator,cron-tools,PASS,"Fixed evening HH:MM on Sat/Sun (0,6) in 2027",Independent output asserted in locked W04 Vitest run
+every-10-minutes-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-15-minutes-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-30-minutes-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-5-minutes-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-minute-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-n-hours-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+every-second-cron-generator,cron-tools,PASS,6-field sub-minute step and honest Unix refusal,Independent output asserted in locked W04 Vitest run
+first-day-of-month-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+first-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz 1W rule including Saturday May 1 -> Monday May 3 2027,Independent output asserted in locked W04 Vitest run
+github-actions-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+gitlab-ci-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+google-cloud-run-job-schedule-generator,cron-tools,PASS,Cloud Run jobs :run URI and gcloud scheduler flags,Independent output asserted in locked W04 Vitest run
+google-cloud-scheduler-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+hangfire-cron-generator,cron-tools,PASS,Hangfire RecurringJob.AddOrUpdate 5-field Cronos expression,Independent output asserted in locked W04 Vitest run
+holiday-aware-schedule-generator,cron-tools,PASS,Weekday schedule skipping Friday Jan 1 and Monday Jan 4 2027 holidays,Independent output asserted in locked W04 Vitest run
+hourly-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+jenkins-cron-generator,cron-tools,PASS,Jenkins H hash substitution and TZ prefix syntax,Independent output asserted in locked W04 Vitest run
+kubernetes-cron-validator,cron-tools,PASS,hand accept/reject table,Independent output asserted in locked W04 Vitest run
+kubernetes-cronjob-expression-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+kubernetes-cronjob-time-zone-generator,cron-tools,PASS,Kubernetes CronJob manifest spec.schedule + spec.timeZone from Quartz input,Independent output asserted in locked W04 Vitest run
+laravel-scheduler-expression-generator,cron-tools,PASS,Laravel fluent scheduler helper and cron() equivalence,Independent output asserted in locked W04 Vitest run
+last-day-of-month-schedule-generator,cron-tools,PASS,Quartz L month-end rule across 31/28/31-day months in 2027,Independent output asserted in locked W04 Vitest run
+last-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz LW rule across Sunday and Wednesday month-ends in 2027,Independent output asserted in locked W04 Vitest run
+linux-cron-generator,cron-tools,PASS,crontab(5) percent escaping and /etc/cron.d user column,Independent output asserted in locked W04 Vitest run
+midnight-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+monthly-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+morning-cron-generator,cron-tools,PASS,Fixed morning HH:MM on weekdays in 2027,Independent output asserted in locked W04 Vitest run
+multiple-daily-times-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+natural-language-to-cron-generator,cron-tools,PASS,English schedule grammar to POSIX cron and unparseable rejection,Independent output asserted in locked W04 Vitest run
+nodejs-cron-generator,cron-tools,PASS,node-cron 5-field vs cron CronJob 6-field syntax and 2027 calendar,Independent output asserted in locked W04 Vitest run
+noon-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+nth-weekday-of-month-schedule-generator,cron-tools,PASS,Quartz 3#2 (2nd Tuesday) across Jan-Mar 2027,Independent output asserted in locked W04 Vitest run
+python-cron-generator,cron-tools,PASS,APScheduler named weekdays and croniter 5-field syntax,Independent output asserted in locked W04 Vitest run
+quarterly-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+quartz-cron-generator,cron-tools,PASS,Quartz 1-based weekday numbering and CronScheduleBuilder API,Independent output asserted in locked W04 Vitest run
+quartz-cron-validator,cron-tools,PASS,vendor cron reference accept/reject,Independent output asserted in locked W04 Vitest run
+quartz-scheduler-time-zone-generator,cron-tools,PASS,Quartz inTimeZone snippet with 1-based weekday renumbering,Independent output asserted in locked W04 Vitest run
+seasonal-schedule-generator,cron-tools,PASS,Meteorological southern summer (Dec-Feb) and Cambodian wet season (May-Oct),Independent output asserted in locked W04 Vitest run
+specific-date-schedule-generator,cron-tools,PASS,"One-time date across Quartz, EventBridge at() and systemd OnCalendar",Independent output asserted in locked W04 Vitest run
+specific-day-of-month-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+specific-day-of-week-cron-generator,cron-tools,PASS,"Shared-minute grouping on Tue/Thu (2,4) in 2027",Independent output asserted in locked W04 Vitest run
+specific-time-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+spring-boot-cron-generator,cron-tools,PASS,Spring @Scheduled 6-field syntax and zone attribute,Independent output asserted in locked W04 Vitest run
+spring-cron-validator,cron-tools,PASS,vendor cron reference accept/reject,Independent output asserted in locked W04 Vitest run
+spring-scheduler-cron-generator,cron-tools,PASS,Spring CronTrigger and CronExpression.parse 6-field contract,Independent output asserted in locked W04 Vitest run
+spring-scheduler-time-zone-generator,cron-tools,PASS,Spring 6-field @Scheduled zone snippet and UTC instant,Independent output asserted in locked W04 Vitest run
+standard-5-field-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+standard-cron-validator,cron-tools,PASS,hand accept/reject table,Independent output asserted in locked W04 Vitest run
+systemd-timer-to-cron-converter,cron-tools,PASS,systemd.time(7) OnCalendar to Unix and Quartz cron,Independent output asserted in locked W04 Vitest run
+twice-daily-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+unix-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+weekday-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+weekend-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+weekly-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+wordpress-cron-schedule-generator,cron-tools,PASS,WP-Cron interval arithmetic (hours to seconds) and hook registration,Independent output asserted in locked W04 Vitest run
+working-days-cron-generator,cron-tools,PASS,Sunday-Thursday workweek (0-4) and 2027 calendar,Independent output asserted in locked W04 Vitest run
+yearly-cron-generator,cron-tools,PASS,brute-force matcher,Independent output asserted in locked W04 Vitest run
+url-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",W06 locked rerun of a05-url-batch4-code-learn.test.ts; engine only
+url-shortener,url-tools,PASS,Creates short link via POST /api/v1/public/short-links,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+custom-short-url-generator,url-tools,PASS,Expands {rand} placeholder and submits custom alias,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+temporary-short-url-generator,url-tools,PASS,Forwards expiresInMinutes to short-link creation API,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+expiring-short-url-generator,url-tools,PASS,Converts +30d relative date to exact minutes (30 * 1440 = 43200),W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+password-protected-short-url-generator,url-tools,PASS,Sends password payload and flags passwordProtected,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+bulk-url-shortener,url-tools,PASS,Sends batch urls array and optional expiresInMinutes,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+short-url-alias-validator,url-tools,PASS,Local wellFormed check + server RESERVED/available meaning,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+short-url-management,url-tools,PASS,"Extracts code from /s/<code> URL, passes X-Manage-Token header & handles delete",W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+short-url-click-analytics,url-tools,PASS,Computes busiestDay maximum and formats daily click series,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+short-url-expiration-checker,url-tools,PASS,Computes exact days/hours/minutes timeLeft and neverExpires flag,W06 locked rerun of a05-url-batch5-net-shortlink.test.ts; engine only
+url-protocol-extractor,url-tools,PASS,FTP URL scheme,W06 panels.test.tsx asserts ftp from the edited value
+image-color-palette-extractor,color-tools,PASS,Four equal-color quadrants in an uploaded PNG,W07 engine assertions passed for the four exact colors and their proportions; browser verification pending
+linear-gradient-generator,color-tools,PASS,CSS Images 4 stop percentages with OKLab interpolation,W07 engine assertions passed for explicit stops and interpolation space; browser verification pending
+web-safe-color-chart,color-tools,PASS,216 RGB combinations using the six web-safe channel values,W07 engine assertions passed for count and endpoint colors; browser verification pending
+sha-256-hash-generator,crypto-tools,PASS,Node.js SHA-256 of abc,W09 edited sample engine assertion; browser verification pending
+file-sha-256-calculator,crypto-tools,PASS,Node.js SHA-256 of literal fixture bytes,W09 file example engine assertion; browser verification pending
+file-checksum-validator,crypto-tools,PASS,Node.js SHA-256 of literal fixture bytes,W09 advanced example engine assertion; browser verification pending
+file-integrity-checker,crypto-tools,PASS,Independently generated SHA-256 of advanced fixture bytes,W09 advanced example engine assertion; browser verification pending
+file-hash-comparison,crypto-tools,PASS,Distinct literal fixture bytes,W09 advanced example engine assertion; browser verification pending
+checksum-manifest-validator,crypto-tools,PASS,Independently generated SHA-256 and exact matching filename,W09 advanced example engine assertion; browser verification pending
+file-signature-validator,crypto-tools,PASS,Node.js Ed25519 verification of detached signature and file,W09 advanced hexadecimal signature fixture; browser verification pending
+base64-encoder-decoder,encoding-tools,PASS,RFC 4648 foobar vector,W10 edited workspace sample matched in locked Vitest
+file-to-base64,encoding-tools,PASS,Base64 of hello encoding,W10 embedded file matched inline with Copy available in locked Vitest
+mime-type-detector,encoding-tools,PASS,PNG and PDF signature bytes,W10 verified plain prefixed and colon-delimited PNG hex and the embedded PDF paste sample
+file-signature-detector,encoding-tools,PASS,RFC 1952 Gzip signature,W10 pasted fixture matched in the inline report in locked Vitest
+file-encoding-detector,encoding-tools,PASS,UTF-8 bytes for héllo,W10 pasted data URI matched in the inline report in locked Vitest
+compression-format-detector,encoding-tools,PASS,RFC 1952 Gzip header,W10 pasted Base64 fixture matched in the inline report in locked Vitest
+sqlite-playground,sql-tools,PASS,SQLite CLI and hand-counted capped rows,W12 engine regressions passed; browser pending
+sql-query-result-viewer,sql-tools,PASS,Hand-decoded multiline CSV and one- and two-column psql grids,W12 engine regressions passed; browser pending
+sql-query-result-comparison,sql-tools,PASS,Hand-counted row multiplicity and order,W12 engine retest passed; browser pending
+json-tree-viewer,json-tools,PENDING,JSON false,W13 workspace asserted the scalar tree value. Browser and visual review pending.
+json-table-viewer,json-tools,PENDING,"Literal array search matches only the row with [1,2]",W13 workspace asserted the visible and raw rows. Browser and visual review pending.
+bson-to-json,json-tools,PENDING,Hand-encoded BSON int32 field x=42,W13 workspace asserted decoded output from the upload control. Browser and visual review pending.
+messagepack-to-json,json-tools,PENDING,MessagePack fixarray bytes 92 01 02,W13 engine asserted the two-element array from prefixed hex. Browser and visual review pending.
+yaml-formatter,yaml-tools,PENDING,Hand-written expected YAML qty 2,W14 asserted output uses the edited source after the example is loaded
+excel-to-yaml,yaml-tools,PENDING,Hand-mapped second worksheet with generated column names,W14 asserted both rows in the advanced workbook conversion
+yaml-diff-checker,yaml-tools,PENDING,Equivalent flow and block mappings,W14 asserted empty diff and the visible no-change result
+yaml-path-tester,yaml-tools,PENDING,Absent key in a single document,W14 asserted zero matches and Khmer result feedback

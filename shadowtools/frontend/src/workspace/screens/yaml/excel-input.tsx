@@ -1,105 +1,106 @@
 "use client";
 
-/* File input panel for Excel to YAML with a one-click built-in sample workbook. */
-import { Download, Sparkles } from "lucide-react";
+/* Workbook picker with Basic/Advanced sample loaders and downloadable .xlsx fixture for Excel to YAML. */
+import { Download } from "lucide-react";
 import { useState } from "react";
-import { AppButton } from "@/components/custom";
+import { AppAlert, AppButton } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
-import { conversionSamples } from "@/tools/client/yaml/tools/convert-samples";
-import { MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
+import { XLSX_LIMIT } from "@/tools/client/xml/core/xlsx";
+import { advancedConversionSamples, conversionSamples } from "@/tools/client/yaml/tools/convert-samples";
+import { yamlSampleInput } from "@/tools/docs/yaml/sample-input";
+import { mergeDefaults } from "../../lib/options";
 import type { LayoutProps } from "../../lib/types";
+import { enrichYamlField } from "./labels";
 
-const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
-
-async function buildSampleWorkbook(): Promise<File> {
-  const ExcelJS = (await import("exceljs")).default;
-  const book = new ExcelJS.Workbook();
-  const sample = conversionSamples["excel-to-yaml"];
-  for (const sheet of sample.workbook?.sheets ?? []) {
-    book.addWorksheet(sheet.name).addRows(sheet.rows);
-  }
-  const bytes = new Uint8Array(await book.xlsx.writeBuffer());
-  return new File([bytes], "sample-orders.xlsx", { type: XLSX_MIME });
-}
+const workbooks = [conversionSamples["excel-to-yaml"], advancedConversionSamples["excel-to-yaml"]];
+const buttonClass = "h-auto min-h-[var(--control-sm)] max-w-full whitespace-normal text-xs font-medium [overflow-wrap:anywhere]";
 
 function ExcelYamlInputPanel({ detail, shape, session, runner, previewMode }: LayoutProps) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
+  const kh = locale === "kh";
   const [loadingSample, setLoadingSample] = useState(false);
+  const [sampleError, setSampleError] = useState(false);
   const rules = shape.files!;
   const { tool } = detail;
+  const busy = runner.running || loadingSample;
 
-  const loadSample = async () => {
+  const prepareWorkbook = async (index: number, download = false) => {
+    setSampleError(false);
     setLoadingSample(true);
     try {
-      const file = await buildSampleWorkbook();
-      session.setFiles([file]);
-      session.setValues({ ...session.values, sheet: 1, header: true });
+      const fixture = workbooks[index];
+      const input = await yamlSampleInput(fixture);
+      const file = input.files?.[0];
+      if (!file) throw new Error();
+      if (download) {
+        saveBlobAs(file, "sample-orders.xlsx");
+      } else {
+        session.setFiles([file]);
+        session.setValues(mergeDefaults(detail.definition.options, { ...detail.presetOptions, ...fixture.options }));
+      }
+    } catch {
+      setSampleError(true);
     } finally {
       setLoadingSample(false);
     }
   };
 
-  const downloadSample = async () => {
-    setLoadingSample(true);
-    try {
-      const file = await buildSampleWorkbook();
-      saveBlobAs(file, file.name);
-    } finally {
-      setLoadingSample(false);
-    }
-  };
+  const fields = shape.inlineFields.map((field) => enrichYamlField(field, tool.slug));
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2" data-testid="examples-row">
+    <div className="min-w-0 space-y-4 [container-type:inline-size]">
+      <div className="flex flex-wrap items-center gap-2" data-testid="examples-row" aria-busy={loadingSample}>
+        <span className="text-xs text-muted-foreground">{t("studio.examples")}</span>
         <AppButton
-          bare
           type="button"
-          disabled={runner.running || loadingSample}
-          onClick={() => void loadSample()}
+          variant="outline"
+          size="sm"
+          className={buttonClass}
+          disabled={busy}
+          onClick={() => void prepareWorkbook(0)}
           data-testid="workspace-try-example"
-          className="inline-flex h-7 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-xs font-medium text-primary outline-none hover:bg-primary/20 focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
         >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          {t("studio.trySample")}
+          {kh ? "ឧទាហរណ៍មូលដ្ឋាន" : "Basic example"}
+        </AppButton>
+        <AppButton type="button" variant="outline" size="sm" className={buttonClass} disabled={busy} onClick={() => void prepareWorkbook(1)}>
+          {kh ? "ឧទាហរណ៍កម្រិតខ្ពស់" : "Advanced example"}
         </AppButton>
         <AppButton
-          bare
           type="button"
-          disabled={runner.running || loadingSample}
-          onClick={() => void downloadSample()}
-          className="inline-flex h-7 items-center gap-1.5 rounded-full border border-border/70 px-3 text-xs font-medium text-muted-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50"
+          variant="outline"
+          size="sm"
+          className={buttonClass}
+          leftIcon={<Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+          disabled={busy}
+          onClick={() => void prepareWorkbook(0, true)}
         >
-          <Download className="h-3.5 w-3.5" aria-hidden="true" />
           {t("yamlTools.workspace.downloadSample")}
         </AppButton>
       </div>
+      {sampleError && (
+        <AppAlert variant="destructive" role="alert">
+          {kh ? "មិនអាចបង្កើតឯកសារគំរូ Excel បានទេ។ សូមសាកល្បងម្តងទៀត។" : "Could not create the sample workbook. Try again."}
+        </AppAlert>
+      )}
       <FileDropzone
-        label={rules.label || t("workspace.selectLocalFile", { accept: rules.accept.join(", ") })}
+        label={kh ? "សៀវភៅបញ្ជី Excel (.xlsx)" : "Excel workbook (.xlsx)"}
         accept={rules.accept}
         max={rules.max}
         files={session.files}
         onChange={session.setFiles}
-        disabled={runner.running}
-        maxFileMb={MAX_LOCAL_FILE_MB}
+        disabled={busy}
+        maxFileMb={XLSX_LIMIT / 1024 ** 2}
         testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
       />
-      {shape.inlineFields.length > 0 && (
-        <OptionsForm
-          fields={shape.inlineFields}
-          values={session.values}
-          onChange={session.setValues}
-          disabled={runner.running}
-          hideFieldExamples
-        />
-      )}
+      <OptionsForm fields={fields} values={session.values} onChange={session.setValues} disabled={busy} hideFieldExamples />
     </div>
   );
 }
 
+/** Custom file input panel for Excel to YAML. */
 export function excelYamlInput(props: LayoutProps) {
   return <ExcelYamlInputPanel {...props} />;
 }

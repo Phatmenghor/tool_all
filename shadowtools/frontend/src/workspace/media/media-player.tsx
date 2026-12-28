@@ -494,10 +494,10 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         />
       )}
       {!isImage && wave.status === "none" && (
-        <p className="text-[11px] text-muted-foreground">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>
+        <p className="text-xs text-muted-foreground">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>
       )}
       {!isImage && dur > 0 && (
-        <p className="text-[11px] text-muted-foreground">
+        <p className="text-xs text-muted-foreground">
           {trimmable ? (isVideo ? t("trimHintVideo") : t("trimHintAudio")) : isVideo ? t("seekHintVideo") : t("seekHintAudio")}
         </p>
       )}

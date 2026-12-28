@@ -169,7 +169,7 @@ export function TimelineTrim({
 
   return (
     <div className={cn("select-none", className)} data-testid="timeline">
-      <div className="relative h-5 overflow-hidden text-[10px] tabular-nums text-muted-foreground" aria-hidden>
+      <div className="relative h-5 overflow-hidden text-xs tabular-nums text-muted-foreground" aria-hidden>
         {ticks.map((x) => (
           <span key={x} className="absolute top-0 h-full border-l border-border pl-1 leading-5" style={{ left: `${pct(x)}%` }}>
             {clockLabel(x)}

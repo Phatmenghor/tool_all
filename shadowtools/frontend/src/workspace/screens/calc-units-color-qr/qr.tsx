@@ -1,17 +1,19 @@
 "use client";
 
-/* QR and barcode tools: a live preview with the size and colours you chose, PNG and SVG download, and readable scan results. */
+/* QR and barcode tools: a live preview with the size and colours you chose, a download of the previewed file, and readable scan results. */
 import { AlertTriangle, Check, Copy, Download, ImageIcon, Loader2, QrCode } from "lucide-react";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { AppAlert, AppAlertTitle, AppButton, AppImage } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { withDefaults } from "@/components/tools/options-form";
+import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
+import { loadCategoryTool } from "@/tools/client";
 import type { ClientToolOutput } from "@/tools/types";
+import { MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import type { LayoutProps } from "../../lib/types";
-import { PaneButton, PaneFrame } from "../../panels/pane-frame";
+import { PaneFrame } from "../../panels/pane-frame";
 import { useObjectUrl } from "../../viewers/file-preview";
 import { CopyButton, Note, StatGrid, type Rec, type StatItem } from "./kit";
 import { useMsg } from "./messages";
@@ -38,6 +40,95 @@ export function LogoPicker(props: LayoutProps) {
         maxFileMb={10}
       />
     </div>
+  );
+}
+
+/** The password is only relevant for secured networks. */
+export function WifiQrInput({ detail, shape, session, runner }: LayoutProps) {
+  const security = session.values.security ?? shape.formFields.find((field) => field.name === "security")?.default;
+  const fields = shape.formFields.flatMap((field) =>
+    field.name !== "password" ? [field] : security === "nopass" ? [] : [{ ...field, type: "password" as const }],
+  );
+  return (
+    <OptionsForm
+      fields={fields}
+      values={session.values}
+      onChange={session.setValues}
+      disabled={runner.running && !shape.live}
+      hideFieldExamples
+    />
+  );
+}
+
+/** Use the same upload control for an example and the user's own images. */
+export function ScanInput({ detail, shape, session, runner, previewMode }: LayoutProps) {
+  const { t, locale } = useOptionalI18n();
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const rules = shape.files;
+  if (!rules) return null;
+  const { tool } = detail;
+
+  const trySample = async () => {
+    setLoading(true);
+    setFailed(false);
+    try {
+      const qr = tool.slug === "qr-code-scanner";
+      const generator = await loadCategoryTool("qr-barcode-tools", qr ? "styled-qr-code-generator" : "barcode-generator");
+      const output = await generator.run({
+        text: "",
+        options: qr ? { text: "https://example.com", shape: "square" } : { type: "ean13", value: "400638133393", format: "png" },
+      });
+      const blob = toBlob(output);
+      if (!blob || !output.file) throw new Error("Missing sample image");
+      session.setFiles([new File([blob], output.file.name, { type: blob.type })]);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <FileDropzone
+        label={rules.label}
+        accept={rules.accept}
+        max={rules.max}
+        files={session.files}
+        onChange={(files) => {
+          setFailed(false);
+          session.setFiles(files);
+        }}
+        disabled={runner.running || loading}
+        maxFileMb={MAX_LOCAL_FILE_MB}
+        testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
+      />
+      {session.files.length === 0 && (
+        <AppButton
+          type="button"
+          variant="outline"
+          disabled={loading || runner.running}
+          onClick={() => void trySample()}
+        >
+          {loading ? t("workspace.processing") : t("studio.trySample")}
+        </AppButton>
+      )}
+      {failed && (
+        <p role="alert" className="text-sm text-destructive">
+          {locale === "kh" ? "មិនអាចផ្ទុករូបភាពគំរូបានទេ។ សូមសាកម្តងទៀត ឬផ្ទុករូបភាពរបស់អ្នក។" : "Could not load the sample image. Try again or upload your own."}
+        </p>
+      )}
+      {shape.inlineFields.length > 0 && (
+        <OptionsForm
+          fields={shape.inlineFields}
+          values={session.values}
+          onChange={session.setValues}
+          disabled={runner.running}
+          hideFieldExamples
+        />
+      )}
+    </>
   );
 }
 
@@ -70,59 +161,40 @@ function infoItems(
   };
 }
 
-/** Result pane of the generators: the picture, what it is, and PNG / SVG downloads. */
+/** Result pane of the generators: the picture, its details, and a download. */
 export function QrPreviewOutput(props: LayoutProps) {
-  const { detail, engine, runner, session } = props;
+  const { detail, runner } = props;
   const { m } = useMsg();
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const out = runner.output;
   const blob = useMemo(() => (out ? toBlob(out) : null), [out]);
   const url = useObjectUrl(blob);
-  const [busy, setBusy] = useState<"png" | "svg" | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
+  const [copiedBlob, setCopiedBlob] = useState<Blob | null>(null);
+  const copied = blob !== null && copiedBlob === blob;
   const mime = out?.file?.mime ?? "";
   const isPng = mime === "image/png";
   const isSvg = mime === "image/svg+xml";
-  const canSvg = detail.tool.slug !== "styled-qr-code-generator";
-  const stem = (out?.file?.name ?? detail.tool.slug).replace(/\.[a-z0-9]+$/i, "");
+  const exporting = runner.running || runner.stale;
 
-  const download = useCallback(
-    async (kind: "png" | "svg") => {
-      if (!out) return;
-      setFailed(null);
-      try {
-        if ((kind === "png" && isPng) || (kind === "svg" && isSvg)) {
-          const b = toBlob(out);
-          if (b) saveBlobAs(b, `${stem}.${kind}`);
-          return;
-        }
-        setBusy(kind);
-        const res = await engine.run({
-          text: "",
-          options: { ...withDefaults(detail.definition.options ?? [], session.values), format: kind },
-          files: session.files,
-        });
-        const b = res ? toBlob(res) : null;
-        if (!b) throw new Error("empty");
-        saveBlobAs(b, `${stem}.${kind}`);
-      } catch (e) {
-        setFailed(e instanceof Error ? e.message : m("u.downloadFailed"));
-      } finally {
-        setBusy(null);
-      }
-    },
-    [out, isPng, isSvg, stem, engine, detail.definition.options, session.values, session.files, m],
-  );
+  const download = () => {
+    if (!blob || !out?.file) return;
+    setFailed(null);
+    try {
+      saveBlobAs(blob, out.file.name);
+    } catch {
+      setFailed(m("u.downloadFailed"));
+    }
+  };
 
   const copyImage = async () => {
     if (!blob || !isPng || typeof ClipboardItem === "undefined") return;
+    setFailed(null);
     try {
       await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1400);
+      setCopiedBlob(blob);
     } catch {
-      /* clipboard blocked */
+      setFailed(locale === "kh" ? "មិនអាចចម្លងរូបភាពបានទេ។ សូមទាញយក PNG។" : "Could not copy the image. Download the PNG to save it.");
     }
   };
 
@@ -157,7 +229,7 @@ export function QrPreviewOutput(props: LayoutProps) {
   } else {
     body = (
       <div className={cn("h-full space-y-3 overflow-auto p-3 sm:p-4", runner.running && "opacity-70")} data-testid="qr-result">
-        <div className="flex items-center justify-center rounded-2xl border border-border/70 bg-[repeating-conic-gradient(hsl(var(--secondary))_0%_25%,hsl(var(--card))_0%_50%)] bg-[length:16px_16px] p-4">
+        <div className="flex items-center justify-center rounded-2xl border border-border/70 bg-muted p-4">
           {url ? (
             <AppImage
               local
@@ -171,27 +243,16 @@ export function QrPreviewOutput(props: LayoutProps) {
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2" data-testid="qr-downloads">
-          <AppButton
-            type="button"
-            size="sm"
-            leftIcon={busy === "png" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-            onClick={() => void download("png")}
-            disabled={busy !== null}
-            data-testid="download-png"
-          >
-            {m("u.downloadPng")}
-          </AppButton>
-          {canSvg && (
+          {blob && (
             <AppButton
               type="button"
               size="sm"
-              variant="outline"
-              leftIcon={busy === "svg" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Download className="h-3.5 w-3.5" />}
-              onClick={() => void download("svg")}
-              disabled={busy !== null}
-              data-testid="download-svg"
+              leftIcon={<Download className="h-4 w-4" aria-hidden="true" />}
+              onClick={download}
+              disabled={exporting}
+              data-testid={isSvg ? "download-svg" : "download-png"}
             >
-              {m("u.downloadSvg")}
+              {isSvg ? m("u.downloadSvg") : m("u.downloadPng")}
             </AppButton>
           )}
           {isPng && typeof ClipboardItem !== "undefined" && (
@@ -201,6 +262,7 @@ export function QrPreviewOutput(props: LayoutProps) {
               variant="ghost"
               leftIcon={copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               onClick={() => void copyImage()}
+              disabled={exporting}
               data-testid="copy-image"
             >
               {copied ? m("u.copied") : m("u.copyImage")}
@@ -223,24 +285,14 @@ export function QrPreviewOutput(props: LayoutProps) {
             {m("u.scansBackNo")}
           </p>
         )}
-        {info && info.note && <Note>{info.note}</Note>}
+        {info?.note && info.scans !== false && <Note>{info.note}</Note>}
         {info && <StatGrid items={info.stats} cols={3} />}
       </div>
     );
   }
 
   return (
-    <PaneFrame
-      label={label}
-      testId="result-pane"
-      actions={
-        out ? (
-          <PaneButton icon={<Download />} onClick={() => void download(isSvg ? "svg" : "png")} testId="result-download">
-            {t("workspace.download")}
-          </PaneButton>
-        ) : null
-      }
-    >
+    <PaneFrame label={label} testId="result-pane">
       {body}
     </PaneFrame>
   );
@@ -270,14 +322,13 @@ interface ScanFile extends Rec {
   codes?: ScanCode[];
 }
 
-function parseScan(text: string | undefined): { total: number; files: ScanFile[]; note: string | null } | null {
+function parseScan(text: string | undefined): { total: number; files: ScanFile[] } | null {
   if (!text) return null;
   try {
     const v = JSON.parse(text) as Rec;
     return {
       total: Number(v.totalCodes ?? 0),
       files: Array.isArray(v.files) ? (v.files as ScanFile[]) : [],
-      note: typeof v.note === "string" ? v.note : null,
     };
   } catch {
     return null;
@@ -288,7 +339,7 @@ function parseScan(text: string | undefined): { total: number; files: ScanFile[]
 export function ScanResultsOutput(props: LayoutProps) {
   const { runner } = props;
   const { m } = useMsg();
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const out = runner.output;
   const scan = parseScan(out?.text);
   let body: React.ReactNode;
@@ -328,7 +379,13 @@ export function ScanResultsOutput(props: LayoutProps) {
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("h.scanFound")}</p>
           <p className="text-3xl font-semibold tabular-nums">{scan.total}</p>
         </section>
-        {scan.note && <Note>{scan.note}</Note>}
+        {scan.total === 0 && (
+          <Note>
+            {locale === "kh"
+              ? "សាកល្បងរូបភាពច្បាស់ជាងមុន ដែលបង្ហាញកូដទាំងមូល និងមានចន្លោះទំនេរជុំវិញ។"
+              : "Try a sharper picture that shows the whole code with clear space around it."}
+          </Note>
+        )}
         {scan.files.map((f, fi) => (
           <section key={fi} className="space-y-2">
             <h4 className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-muted-foreground">
@@ -342,16 +399,16 @@ export function ScanResultsOutput(props: LayoutProps) {
             {(f.codes ?? []).map((code, ci) => (
               <article key={ci} className="space-y-1.5 rounded-xl border border-border/70 bg-card p-3" data-testid="scan-code">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                     {String(code.type ?? "")}
                   </span>
                   {code.contentType && (
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                    <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                       {m.val(String(code.contentType))}
                     </span>
                   )}
                   {code.characters !== undefined && (
-                    <span className="text-[11px] tabular-nums text-muted-foreground">{m("u.characters", { count: code.characters })}</span>
+                    <span className="text-xs tabular-nums text-muted-foreground">{m("u.characters", { count: code.characters })}</span>
                   )}
                 </div>
                 <div className="flex items-start gap-2">
@@ -361,7 +418,7 @@ export function ScanResultsOutput(props: LayoutProps) {
                   <CopyButton text={String(code.text ?? "")} id={`scan-${fi}-${ci}`} />
                 </div>
                 {code.wifi && (
-                  <p className="text-xs text-muted-foreground">
+                  <p className="break-words text-xs text-muted-foreground">
                     {m("k.network")}: <span className="font-medium text-foreground">{String(code.wifi.network ?? "")}</span> ·{" "}
                     {m("k.security")}: <span className="font-medium text-foreground">{String(code.wifi.security ?? "")}</span> ·{" "}
                     {m("k.hasPassword")}: {code.wifi.hasPassword ? m("v.yes") : m("v.no")}

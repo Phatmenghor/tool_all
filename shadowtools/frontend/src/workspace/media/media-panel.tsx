@@ -20,7 +20,7 @@ const SPEED_CHIPS_VIDEO = [0.25, 0.5, 1, 1.5, 2, 4];
 function Section({ title, children, testId }: { title: string; children: React.ReactNode; testId?: string }) {
   return (
     <section className="space-y-2.5 rounded-xl border border-border/70 bg-muted/20 p-3" data-testid={testId}>
-      <h4 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{title}</h4>
+      <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{title}</h4>
       {children}
     </section>
   );
@@ -144,7 +144,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
             disabled={disabled || loud}
             testId="gain-slider"
           />
-          {loud && <p className="text-[11px] text-muted-foreground">{t("gainOff")}</p>}
+          {loud && <p className="text-xs text-muted-foreground">{t("gainOff")}</p>}
         </div>
       )}
       {quick.includes("rotate") && (
@@ -223,7 +223,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
           />
         </div>
       )}
-      <p className="text-[11px] text-muted-foreground">{t("previewNote")}</p>
+      <p className="text-xs text-muted-foreground">{t("previewNote")}</p>
     </Section>
   );
 }
@@ -254,7 +254,7 @@ export function OptionsPanel({
   return (
     <div className="space-y-2" data-testid="options-panel">
       <div className="flex items-center justify-between">
-        <h4 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("studio.options")}</h4>
+        <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("studio.options")}</h4>
         <ResetButton onReset={session.resetOptions} count={session.changedCount} />
       </div>
       <div className="[&>div]:!grid-cols-1">

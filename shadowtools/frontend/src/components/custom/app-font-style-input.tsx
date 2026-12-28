@@ -114,7 +114,7 @@ export function AppFontStyleInput({
         className="h-[var(--control-sm)] w-11 rounded-none border-0 bg-transparent px-1 text-center tabular-nums shadow-none focus-visible:-outline-offset-2"
         data-testid={id ? `${id}-size` : "font-size"}
       />
-      <span className="text-[11px] text-muted-foreground">pt</span>
+      <span className="text-xs text-muted-foreground">pt</span>
     </div>
   );
 

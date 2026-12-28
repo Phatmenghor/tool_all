@@ -2,11 +2,12 @@
 
 /* Draws a ScanReport (verdict, score, findings, tables, charts, commands, notes) and offers JSON / Markdown / CSV export. */
 import { localizeCategoryText } from "@/i18n/category-text";
-import { useMemo } from "react";
 import { AppBadge, AppButton, AppCard, AppCardContent, AppCardHeader, AppCardTitle } from "@/components/custom";
+import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
-import { isScanReport, reportToCsv, reportToMarkdown, type ScanReport, type Severity } from "@/tools/client/nginx/analyze/report-model";
+import { firstTableCsv, isScanReport, reportToCsv, reportToMarkdown, type ScanReport, type Severity } from "@/tools/client/nginx/analyze/report-model";
 import type { LayoutProps } from "../../../lib/types";
 import { ResultPane } from "../../../panels/result-pane";
 
@@ -26,13 +27,12 @@ const VERDICT: Record<ScanReport["verdict"]["level"], string> = {
 };
 
 /** Save text as a file in the browser. */
-function download(name: string, text: string, mime: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: mime }));
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.click();
-  URL.revokeObjectURL(url);
+function download(name: string, mime: string, text: () => string, errorMessage: string) {
+  try {
+    saveBlobAs(new Blob([text()], { type: mime }), name);
+  } catch {
+    showToast.error(errorMessage);
+  }
 }
 
 function Chart({ items, unit }: { items: { label: string; value: number }[]; unit?: string }) {
@@ -40,7 +40,7 @@ function Chart({ items, unit }: { items: { label: string; value: number }[]; uni
   return (
     <ul className="space-y-1">
       {items.map((i, k) => (
-        <li key={k} className="grid grid-cols-[minmax(5rem,10rem)_1fr_auto] items-center gap-2 text-xs">
+        <li key={k} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)_auto] items-center gap-2 text-xs">
           <span className="truncate" title={i.label}>
             {i.label}
           </span>
@@ -60,11 +60,11 @@ function Chart({ items, unit }: { items: { label: string; value: number }[]; uni
 /** The structured result of an analyzer or diagnostic tool. */
 export function ScanReportView({ report, slug }: { report: ScanReport; slug: string }) {
   const { t } = useOptionalI18n();
-  const md = useMemo(() => reportToMarkdown(report), [report]);
-  const csv = useMemo(() => reportToCsv(report), [report]);
+  const csv = report.findings.length ? reportToCsv : report.tables.length ? firstTableCsv : null;
+  const downloadError = t("workspace.downloadFailed");
   const summary = Object.entries(report.summary).filter(([, v]) => v !== null && v !== "");
   return (
-    <div className="space-y-4 text-sm" data-testid="scan-report">
+    <div className="min-w-0 space-y-4 text-sm [overflow-wrap:anywhere]" data-testid="scan-report">
       <div
         className={cn("flex flex-wrap items-center gap-3 rounded-xl border p-3", VERDICT[report.verdict.level])}
         data-testid="scan-verdict"
@@ -74,28 +74,34 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
             className="flex size-14 shrink-0 flex-col items-center justify-center rounded-full border bg-background"
             aria-label={t("studio.scan.score")}
           >
-            <span className="text-lg font-semibold leading-none">{report.grade}</span>
-            <span className="text-[10px] text-muted-foreground">{report.score}/100</span>
+            <span className="text-lg font-medium leading-none">{report.grade}</span>
+            <span className="text-xs tabular-nums text-muted-foreground">{report.score}/100</span>
           </div>
         ) : null}
         <div className="min-w-0 flex-1 basis-40">
           <p className="font-medium">{report.title}</p>
           <p className="text-muted-foreground">{report.verdict.text}</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div role="group" aria-label={t("workspace.download")} className="flex flex-wrap gap-2">
           <AppButton
             size="sm"
             variant="outline"
-            onClick={() => download(`${slug}.json`, JSON.stringify(report, null, 2), "application/json")}
+            onClick={() => download(`${slug}.json`, "application/json", () => JSON.stringify(report, null, 2), downloadError)}
           >
             {t("studio.scan.exportJson")}
           </AppButton>
-          <AppButton size="sm" variant="outline" onClick={() => download(`${slug}.md`, md, "text/markdown")}>
+          <AppButton
+            size="sm"
+            variant="outline"
+            onClick={() => download(`${slug}.md`, "text/markdown", () => reportToMarkdown(report), downloadError)}
+          >
             {t("studio.scan.exportMd")}
           </AppButton>
-          <AppButton size="sm" variant="outline" onClick={() => download(`${slug}.csv`, csv, "text/csv")}>
-            {t("studio.scan.exportCsv")}
-          </AppButton>
+          {csv ? (
+            <AppButton size="sm" variant="outline" onClick={() => download(`${slug}.csv`, "text/csv", () => csv(report), downloadError)}>
+              {t("studio.scan.exportCsv")}
+            </AppButton>
+          ) : null}
         </div>
       </div>
 
@@ -106,7 +112,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
               <dt className="truncate text-xs text-muted-foreground" title={k}>
                 {k}
               </dt>
-              <dd className="truncate font-medium tabular-nums" title={String(v)}>
+              <dd className="font-medium tabular-nums">
                 {String(v)}
               </dd>
             </div>
@@ -125,7 +131,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
                 <div className="flex flex-wrap items-center gap-2">
                   <AppBadge className={cn("border-transparent uppercase", TONE[f.severity])}>{t(`studio.scan.sev.${f.severity}`)}</AppBadge>
                   <span className="font-medium">{f.title}</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">{f.id}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{f.id}</span>
                 </div>
                 <p className="mt-1 text-muted-foreground">{f.detail}</p>
                 {f.evidence ? (
@@ -173,7 +179,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
                 {tb.rows.map((row, i) => (
                   <tr key={i} className="border-t">
                     {row.map((cell, j) => (
-                      <td key={j} className="max-w-[28rem] break-words px-2 py-1.5 align-top">
+                      <td key={j} className="max-w-[28rem] px-2 py-1.5 align-top">
                         {cell === null ? "" : String(cell)}
                       </td>
                     ))}
@@ -190,7 +196,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
           <h3 className="font-medium">{t("studio.scan.commands")}</h3>
           {report.commands.map((c, k) => (
             <div key={k} className="rounded-xl border p-2">
-              <p className="mb-1 flex items-center gap-2 text-xs">
+              <p className="mb-1 flex flex-wrap items-center gap-2 text-xs">
                 <AppBadge soft>{c.os}</AppBadge>
                 {c.label}
               </p>

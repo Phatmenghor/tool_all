@@ -141,7 +141,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                     {delta && (
                       <span
                         className={cn(
-                          "rounded-full px-1.5 py-0.5 text-[11px] font-medium",
+                          "rounded-full px-1.5 py-0.5 text-xs font-medium",
                           delta.kind === "smaller"
                             ? "bg-success/15 text-success"
                             : delta.kind === "larger"
@@ -205,7 +205,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
       {summary.length > 0 && (
         <dl className="flex flex-wrap gap-1.5" data-testid="media-result-summary">
           {summary.map(([k, v]) => (
-            <div key={k} className="rounded-full bg-secondary px-2.5 py-1 text-[11px]">
+            <div key={k} className="rounded-full bg-secondary px-2.5 py-1 text-xs">
               <dt className="mr-1 inline text-muted-foreground">{k}</dt>
               <dd className="inline font-medium text-foreground">{v}</dd>
             </div>

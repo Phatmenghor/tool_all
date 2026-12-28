@@ -48,9 +48,20 @@ export function DashboardScreen() {
   }, [d]);
 
   if (!d || !m) {
+    if (error && !isDashboardLoading) {
+      return (
+        <div className="flex flex-1 flex-col items-start gap-3 px-2">
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+          <AppButton type="button" variant="outline" size="sm" onClick={refresh} leftIcon={<RefreshCw aria-hidden="true" />}>
+            {t("site.retry")}
+          </AppButton>
+        </div>
+      );
+    }
     return (
       <div className="flex flex-1 flex-col gap-4 px-2">
-        {error && <p className="text-sm text-destructive">{error}</p>}
         <AppGridSkeleton count={6} itemClassName="h-24" />
         <AppGridSkeleton count={2} itemClassName="h-72" />
       </div>
@@ -63,7 +74,7 @@ export function DashboardScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2 pb-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium tracking-tight sm:text-2xl">{t("admin.dashboard.title")}</h1>
+          <h1 className="title-page">{t("admin.dashboard.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("admin.dashboard.subtitle")}</p>
         </div>
         <AppButton

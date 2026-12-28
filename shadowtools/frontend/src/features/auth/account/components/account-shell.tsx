@@ -75,7 +75,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
                   >
                     <span>{label}</span>
                     {count > 0 && (
-                      <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-medium tabular-nums leading-none text-primary">
+                      <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-xs font-medium tabular-nums leading-none text-primary">
                         {count}
                       </span>
                     )}

@@ -70,7 +70,8 @@ export function ScientificInput(props: LayoutProps) {
   const expr = fields.find((f) => f.name === "expression");
   const angle = fields.find((f) => f.name === "angle");
   // The default is calculated until something is typed, so the box shows it.
-  const value = String(session.values.expression ?? expr?.default ?? "");
+  const storedValue = String(session.values.expression ?? expr?.default ?? "");
+  const value = storedValue === " " ? "" : storedValue;
 
   const edit = (next: string, caret: number) => {
     // An empty box would fall back to the tool's sample calculation, so keep a blank instead.
@@ -110,14 +111,18 @@ export function ScientificInput(props: LayoutProps) {
           value={value}
           onChange={(e) => session.setValue("expression", e.target.value.trim() === "" ? " " : e.target.value)}
           placeholder={expr?.placeholder ?? "(12 + 8) * 3 / 4"}
+          aria-describedby="sci-hint"
+          aria-required={expr?.required}
           spellCheck={false}
           autoComplete="off"
           autoCapitalize="off"
           inputMode="text"
-          className="h-14 font-mono text-xl"
+          className="font-mono text-lg"
           data-testid="sci-expression"
         />
-        <p className="text-xs text-muted-foreground">{m("u.sciHint")}</p>
+        <p id="sci-hint" className="text-xs text-muted-foreground">
+          {m("u.sciHint")}
+        </p>
       </div>
       {angle && (
         <div className="max-w-xs space-y-1.5">
@@ -143,7 +148,7 @@ export function ScientificInput(props: LayoutProps) {
             aria-label={k.aria ? `${k.label} (${k.aria})` : undefined}
             data-testid={`key-${k.aria ?? k.label}`}
             className={cn(
-              "h-11 rounded-lg text-base",
+              "h-11 min-w-0 rounded-lg px-1 text-base",
               k.kind === "fn"
                 ? "border-primary/25 bg-primary/10 text-primary hover:bg-primary/20"
                 : k.kind === "op"
@@ -160,7 +165,7 @@ export function ScientificInput(props: LayoutProps) {
           onClick={backspace}
           aria-label={m("u.backspace")}
           data-testid="key-backspace"
-          className="col-span-2 h-11 rounded-lg bg-muted/50"
+          className="col-span-2 h-auto min-h-11 min-w-0 whitespace-normal rounded-lg bg-muted/50 px-1"
         >
           <Delete aria-hidden="true" />
           {m("u.backspace")}
@@ -170,7 +175,7 @@ export function ScientificInput(props: LayoutProps) {
           variant="outline"
           onClick={() => edit("", 0)}
           data-testid="key-clear"
-          className="col-span-3 h-11 rounded-lg border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
+          className="col-span-3 h-11 min-w-0 rounded-lg border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
         >
           {m("u.clearAll")}
         </AppButton>

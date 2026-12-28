@@ -149,7 +149,7 @@ export function ToolsExplorer({
       {/* header: title on the left, category combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-medium tracking-tight">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
+          <h1 className="title-page">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
           <p className="mt-1 text-muted-foreground" aria-live="polite">
             {loading && !data
               ? t("category.loading")

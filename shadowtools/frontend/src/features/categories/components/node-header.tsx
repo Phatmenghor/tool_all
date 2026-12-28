@@ -30,7 +30,7 @@ export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabe
           <CategoryIcon name={node.icon} className="h-7 w-7" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">{node.name}</h1>
+          <h1 className="title-page">{node.name}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground" data-testid="node-count">
             {node.implementedTools === 1 ? `1 ${toolsLabel.toLowerCase()}` : `${node.implementedTools} ${toolsLabel.toLowerCase()}`}
           </p>

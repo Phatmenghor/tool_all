@@ -190,7 +190,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       </div>
 
       {(sheet.truncatedRows || sheet.truncatedCols) && (
-        <p className="border-t border-warning/30 bg-warning/10 px-3 py-1 text-[11px] text-warning">
+        <p className="border-t border-warning/30 bg-warning/10 px-3 py-1 text-xs text-warning">
           {t("toolAssist.sheetTruncated", { rows: sheet.rows.length, cols: sheet.colWidths.length })}
         </p>
       )}
@@ -265,7 +265,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             className="flex shrink-0 items-start gap-1.5 text-left"
           >
             <span
-              className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-foreground" : "text-muted-foreground")}
+              className={cn("w-4 pt-0.5 text-right text-xs tabular-nums", i === index ? "font-semibold text-foreground" : "text-muted-foreground")}
             >
               {i + 1}
             </span>

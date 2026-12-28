@@ -106,7 +106,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
               {imageLoading && (
                 <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-card/80">
                   <div className="flex flex-col items-center gap-3">
-                    <div className="h-12 w-12 animate-spin rounded-full border-4 border-primary/30 border-t-primary"></div>
+                    <div className="h-12 w-12 animate-spin motion-reduce:animate-none rounded-full border-4 border-primary/30 border-t-primary"></div>
                     <p className="text-sm text-muted-foreground">{t("common.loadingImage")}</p>
                   </div>
                 </div>

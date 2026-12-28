@@ -54,11 +54,14 @@ function build(slug: string, tool: CronTool): ToolDoc {
       kh: `ប្រើ ${tool.nameKh} ពេល${tool.use[1]}`,
     },
     steps: [
-      { en: `Open ${name} and fill the fields (${opts}).`, kh: `បើក ${tool.nameKh} ហើយបំពេញវាល (${opts})។` },
+      {
+        en: "Load the basic or advanced example, or enter your own values.",
+        kh: "ផ្ទុកឧទាហរណ៍មូលដ្ឋាន ឬកម្រិតខ្ពស់ ឬបញ្ចូលតម្លៃផ្ទាល់ខ្លួន។",
+      },
       fx(tpl.run),
       {
-        en: `Copy or download the result of ${name} and check it with the verify command below.`,
-        kh: `ចម្លង ឬទាញយកលទ្ធផលរបស់ ${tool.nameKh} ហើយពិនិត្យដោយពាក្យបញ្ជាផ្ទៀងផ្ទាត់ខាងក្រោម។`,
+        en: "Review the result before copying or downloading it.",
+        kh: "ពិនិត្យលទ្ធផលមុននឹងចម្លង ឬទាញយក។",
       },
     ],
     fields: cronDocFields(tool.options),
@@ -71,7 +74,7 @@ function build(slug: string, tool: CronTool): ToolDoc {
     useCases: [p(tool.use)],
     bestPractices: [fx(tpl.bestPractice)],
     errors: [{ problem: fx(tpl.errorProblem), cause: fx(tpl.errorCause), fix: fx(tpl.errorFix) }],
-    security: [p(tool.limit), fx(tpl.security)],
+    security: [fx(tpl.security)],
     compatibility: tpl.compat.map(([n, s]) => ({ name: n, support: p(s) })),
     verify: [{ label: p(tpl.verifyLabel), command: tool.verify ?? tpl.verifyCommand, language: "bash" }],
     links: tool.refs.map((r) => ({ label: p(LINKS[r].label), url: LINKS[r].url })),
@@ -80,5 +83,5 @@ function build(slug: string, tool: CronTool): ToolDoc {
   };
 }
 
-/** Complete documentation for every implemented URL tool. */
+/** Complete documentation for every implemented Cron tool. */
 export const CRON_DOCS: ToolDoc[] = Object.entries(CRON_TOOLS).map(([slug, tool]) => build(slug, tool));

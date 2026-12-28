@@ -2,8 +2,9 @@
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import type { CodeLanguage } from "../../lib/types";
 import { registerToolScreen } from "../../registry";
-import { DESTRUCTIVE_SQL_SLUGS, STATIC_SCOPE_SQL_SLUGS, sqlInputNotice } from "./notices";
-import { SqlDiffOutput, SqlErDiagramOutput, SqlTableOutput } from "./results";
+import { SqlEditorLayout } from "./editor";
+import { DESTRUCTIVE_SQL_SLUGS, STATIC_SCOPE_SQL_SLUGS, sqlFormInput, sqlInputNotice } from "./notices";
+import { SqlDiffOutput, SqlErDiagramOutput, SqlReferenceOutput, SqlResultPane, SqlTableOutput } from "./results";
 
 const TABLE_OUTPUT_SLUGS = new Set([
   "sql-query-playground",
@@ -136,6 +137,15 @@ const OUTPUT_LANGS: Record<string, CodeLanguage> = {
   "sql-to-markdown": "markdown",
   "sql-to-html": "html",
   "sql-to-typescript": "typescript",
+  "sql-to-dbml": "text",
+  "sql-to-prisma-schema": "code",
+  "sql-to-java-entity": "code",
+  "sql-to-java-dto": "code",
+  "sql-to-python-model": "code",
+  "sql-to-c-sharp-model": "code",
+  "sql-to-kotlin-model": "code",
+  "sql-to-go-struct": "code",
+  "sql-to-php-model": "code",
   "sql-database-dictionary-generator": "markdown",
   "sql-schema-documentation-generator": "markdown",
   "database-docker-compose-generator": "yaml",
@@ -143,7 +153,7 @@ const OUTPUT_LANGS: Record<string, CodeLanguage> = {
 
 const INPUT_LANGS: Record<string, CodeLanguage> = {
   "dbml-to-sql": "text",
-  "prisma-schema-to-sql": "text",
+  "prisma-schema-to-sql": "code",
   "sql-execution-plan-analyzer": "text",
   "postgresql-explain-analyzer": "json",
   "mysql-explain-analyzer": "json",
@@ -167,16 +177,21 @@ for (const slug of CLIENT_CATEGORY_SLUGS["sql-tools"]) {
         ? SqlTableOutput
         : DIFF_OUTPUT_SLUGS.has(slug)
           ? SqlDiffOutput
-          : undefined;
+          : isRef
+            ? SqlReferenceOutput
+            : SqlResultPane;
   const hasNotice = slug === "mysql-playground" || DESTRUCTIVE_SQL_SLUGS.has(slug) || STATIC_SCOPE_SQL_SLUGS.has(slug);
   registerToolScreen(slug, {
     layout,
+    ...(layout === "editor-output" ? { Layout: SqlEditorLayout } : {}),
     inputLanguage: INPUT_LANGS[slug] ?? "sql",
     outputLanguage: OUTPUT_LANGS[slug] ?? "sql",
     live: false,
+    regenerate: false,
+    inlineOptions: ["dialect", "sourceDialect", "targetDialect", "sampleDatabase", "exerciseId", "finalAction", "ignoreRowOrder"],
     panels: {
-      ...(output ? { output } : {}),
-      ...(hasNotice ? { inputNotice: sqlInputNotice } : {}),
+      output,
+      ...(hasNotice ? (layout === "form-result" ? { input: sqlFormInput } : { inputNotice: sqlInputNotice }) : {}),
     },
   });
 }

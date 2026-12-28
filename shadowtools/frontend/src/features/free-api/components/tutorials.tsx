@@ -1,8 +1,8 @@
 "use client";
 
 /* Free API: the 19 beginner tutorials; each points at a real endpoint in the playground. */
-import Link from "next/link";
-import { AppCard } from "@/components/custom";
+import { ArrowRight } from "lucide-react";
+import { AppCard, AppLink } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { panel } from "./ui";
 
@@ -34,13 +34,26 @@ export default function Tutorials() {
   const { t } = useOptionalI18n();
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-medium">{t("freeApi.tutorials.title")}</h2>
-      <ol className="list-decimal space-y-1 pl-5">
+      <h2 className="title-section text-foreground">{t("freeApi.tutorials.title")}</h2>
+      <ol className="grid gap-2 sm:grid-cols-2">
         {TUTORIALS.map(([key, op], i) => (
-          <li key={i}>
-            <Link className="underline" href={`/free-api/playground?op=${op}`}>
+          <li
+            key={key}
+            className="flex min-h-[var(--control-md)] items-center gap-3 rounded-xl border border-border/70 bg-muted/20 px-3 py-2 transition-colors hover:border-strong hover:bg-muted/40 coarse:min-h-[var(--touch-target)]"
+          >
+            <span
+              className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums text-muted-foreground"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+            <AppLink
+              className="min-w-0 flex-1 justify-between text-sm text-foreground hover:text-primary hover:underline"
+              href={`/free-api/playground?op=${op}`}
+            >
               {t(`freeApi.tutorials.items.${key}`)}
-            </Link>
+            </AppLink>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
           </li>
         ))}
       </ol>

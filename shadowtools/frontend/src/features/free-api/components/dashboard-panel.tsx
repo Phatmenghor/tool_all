@@ -15,13 +15,13 @@ import {
   runApiKeyActionService,
 } from "../store/thunks/free-api-thunks";
 import { PlaygroundResult, freeApiOrigin, sendPlaygroundRequest } from "../services/free-api.service";
-import { downloadText, expiryNotice, panel, remaining } from "./ui";
+import { downloadText, expiryNotice, freeApiLabel, panel, remaining } from "./ui";
 
 const megabytes = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 
 /** Usage numbers, charts and sandbox tools for the selected key. */
 export default function DashboardPanel({ apiKey }: { apiKey: string }) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { keys, usage, statistics } = useAppSelector((s) => s.freeApi);
   const [keyId, setKeyId] = useState<number | null>(null);
@@ -126,7 +126,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
                 <h3>{t("freeApi.dashboard.daily")}</h3>
                 {statistics.daily.map((d) => (
                   <div key={d.date} className="flex items-center gap-2 text-xs">
-                    <span className="w-24">{d.date}</span>
+                    <span className="w-24 shrink-0 tabular-nums">{d.date}</span>
                     <AppProgress className="h-3 flex-1" value={(d.count / max) * 100} />
                     <span>{d.count}</span>
                   </div>
@@ -161,15 +161,16 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
           )}
           <AppCard className={panel}>
             <h3>{t("freeApi.dashboard.restoreTitle")}</h3>
+            {!apiKey && <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "sandboxKeyHint")}</p>}
             <div className="flex flex-wrap gap-2">
               <AppInput
-                className="w-auto"
+                className="w-full sm:w-auto"
                 aria-label={t("freeApi.dashboard.resource")}
                 value={resource}
                 onChange={(e) => setResource(e.target.value)}
               />
               <AppInput
-                className="w-auto"
+                className="w-full sm:w-auto"
                 aria-label={t("freeApi.dashboard.recordId")}
                 value={recordId}
                 onChange={(e) => setRecordId(e.target.value)}

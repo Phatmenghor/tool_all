@@ -1375,8 +1375,8 @@ export const guidesPart5: Record<string, SqlGuide> = {
       "ប្រើឧបករណ៍នេះពេលពិនិត្យតារាង psql វែងៗ ត្រួតពិនិត្យ JSON លទ្ធផលសំណួរ ឬរាប់ជួរដេកពីកំណត់ត្រា CLI។",
     ],
     step: [
-      "Paste raw JSON array, CSV, TSV, or ASCII pipe-table output into source and run to parse columns, rowCount, and structured rows.",
-      "បិទភ្ជាប់ទិន្នន័យ JSON array, CSV, TSV ឬតារាង pipe ចូលក្នុង source រួចដំណើរការដើម្បីមើលជួរឈរ rowCount និងជួរដេក។",
+      "Paste a JSON row array, CSV, TSV, or ASCII pipe table into Query results and run. Review the rows in the result table or open the report for the row count.",
+      "បិទភ្ជាប់បញ្ជីជួរដេក JSON, CSV, TSV ឬតារាង pipe ក្នុងវាលលទ្ធផលសំណួរ រួចដំណើរការ។ មើលជួរដេកក្នុងតារាងលទ្ធផល ឬបើករបាយការណ៍ដើម្បីមើលចំនួនជួរដេក។",
     ],
     useCase: [
       "Convert a 30-column psql diagnostic output pasted from an incident Slack thread into clean JSON records for quick field inspection.",
@@ -1396,8 +1396,8 @@ export const guidesPart5: Record<string, SqlGuide> = {
       "ឧបករណ៍បង្ហាញកំហុស INVALID_RESULT_SET លើលទ្ធផលដែលចម្លងពីស្ថានីយ",
     ],
     errorCause: [
-      "The pasted text starts with a stray SQL prompt or error banner, or JSON input is an object rather than a non-empty array of row objects.",
-      "អត្ថបទដែលបិទភ្ជាប់ចាប់ផ្ដើមដោយសញ្ញា prompt ឬសារកំហុស ឬ JSON មិនមែនជា array នៃ object ជួរដេកទេ។",
+      "The pasted JSON is malformed, starts with an object, or includes array entries that are not row objects.",
+      "JSON ដែលបានបិទភ្ជាប់មានទម្រង់ខុស ចាប់ផ្ដើមដោយ object ឬមានធាតុក្នុងបញ្ជីដែលមិនមែនជា object ជួរដេក។",
     ],
     errorFix: [
       "Trim leading shell prompts or status lines so the first line is the table header, or wrap JSON records in a top-level [...] array.",

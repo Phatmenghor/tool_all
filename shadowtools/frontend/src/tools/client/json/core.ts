@@ -4,7 +4,7 @@ import { ClientToolError, FileOut, TextOut, type ReportData } from "../shared/re
 import { Opts } from "../shared/opts";
 import { runtimeT } from "@/i18n/runtime";
 
-const MAX_JSON_CHARS = 5_000_000;
+export const MAX_JSON_CHARS = 5_000_000;
 const MAX_DEPTH = 200;
 export type J = null | boolean | number | string | J[] | { [k: string]: J };
 export type JObj = { [k: string]: J };
@@ -230,6 +230,14 @@ export function stringify(v: unknown, indent: number | string = 2, sort = false)
 }
 /** JSON.stringify that keeps "__proto__" as a plain key. */
 export const dump = stringify;
+
+export function tableCell(row: JObj, column: string): string {
+  return tableCellText(Object.hasOwn(row, column) ? row[column] : undefined);
+}
+
+export function tableCellText(value: J | undefined): string {
+  return value === undefined || value === null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
+}
 
 export const bytes = (s: string) => new TextEncoder().encode(s).length;
 export const sizeText = (n: number) =>

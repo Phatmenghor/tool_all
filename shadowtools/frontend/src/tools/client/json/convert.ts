@@ -3,7 +3,7 @@ import JSON5 from "json5";
 import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { Opts } from "../shared/opts";
 import { FileOut, TextOut } from "../shared/report";
-import { E, J, JObj, bytes, dump, file, indentOf, isObj, out, parseJson, plain, readJson, readText, sizeText, walk } from "./core";
+import { E, J, JObj, MAX_JSON_CHARS, bytes, dump, file, indentOf, isObj, out, parseJson, plain, readJson, readText, sizeText, walk } from "./core";
 import {
   b64bytes,
   b64encode,
@@ -41,7 +41,7 @@ const MAX_FILE = 25 * 1024 * 1024;
 /** Text from the box, or from the first uploaded file when the box is empty. */
 async function textOrFile(o: Opts, files: File[] | undefined, label: string): Promise<string> {
   const f = files?.[0];
-  const t = o.str("input", "", false, null, 5_000_000) ?? "";
+  const t = o.str("input", "", false, null, MAX_JSON_CHARS) ?? "";
   if (t.trim()) return t;
   if (!f) throw E("MISSING_OPTION", `Enter ${label} or add a file first.`);
   if (f.size > MAX_FILE) throw E("TOO_LARGE", "This file is larger than 25 MB, which is more than the browser can handle comfortably.");
@@ -53,7 +53,7 @@ async function bytesOrFile(o: Opts, files: File[] | undefined, label: string): P
     if (f.size > MAX_FILE) throw E("TOO_LARGE", "This file is larger than 25 MB, which is more than the browser can handle comfortably.");
     return new Uint8Array(await f.arrayBuffer());
   }
-  const t = o.str("input", "", false, null, 5_000_000) ?? "";
+  const t = o.str("input", "", false, null, MAX_JSON_CHARS) ?? "";
   if (!t.trim()) throw E("MISSING_OPTION", `Enter ${label} as Base64 or hex, or add a file first.`);
   return binaryInput(t);
 }

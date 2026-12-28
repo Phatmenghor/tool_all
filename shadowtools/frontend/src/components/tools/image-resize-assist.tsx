@@ -176,7 +176,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-[11px] tabular-nums text-muted-foreground" data-testid="resize-dims">
+          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="resize-dims">
             {nat ? `${nat.w} × ${nat.h} → ${targetW} × ${targetH} px (${scalePct}%)` : `${targetW} × ${targetH} px (${scalePct}%)`}
           </span>
         </div>
@@ -286,7 +286,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
         </div>
       </div>
 
-      <p className="text-center text-[11px] text-muted-foreground">{t("toolAssist.resizeHint")}</p>
+      <p className="text-center text-xs text-muted-foreground">{t("toolAssist.resizeHint")}</p>
     </div>
   );
 }

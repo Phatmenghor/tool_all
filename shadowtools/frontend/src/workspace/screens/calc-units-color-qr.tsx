@@ -4,7 +4,7 @@ import type { LayoutProps, ToolScreen } from "../lib/types";
 import { registerCategoryScreen, registerToolScreen } from "../registry";
 import { ColorTextInput } from "./calc-units-color-qr/color";
 import { FamilyInput } from "./calc-units-color-qr/family-input";
-import { LogoPicker, QrPreviewOutput, ScanResultsOutput } from "./calc-units-color-qr/qr";
+import { LogoPicker, QrPreviewOutput, ScanInput, ScanResultsOutput, WifiQrInput } from "./calc-units-color-qr/qr";
 import { ReportOutput } from "./calc-units-color-qr/report-view";
 import { ScientificInput } from "./calc-units-color-qr/scientific";
 import { UNIT_SLUGS, UnitInput } from "./calc-units-color-qr/units";
@@ -60,7 +60,7 @@ for (const slug of UNIT_SLUGS) {
 }
 
 /* ---- date and time ---- */
-registerToolScreen("timezone-converter", { formFields: ["dateTime", "fromZone", "toZones"] });
+registerToolScreen("timezone-converter", { formFields: ["dateTime", "fromZone", "toZones", "ambiguous"] });
 
 /* ---- colour ---- */
 const colorWithForm = (p: LayoutProps) => (
@@ -106,8 +106,15 @@ registerToolScreen("styled-qr-code-generator", {
   },
 });
 registerToolScreen("wifi-qr-generator", {
-  formFields: ["ssid", "security", "password", "hidden", "dark", "light"],
-  basicOptions: ["scale", "border", "errorCorrection", "format"],
+  formFields: ["ssid", "security", "password", "hidden"],
+  basicOptions: ["format", "scale", "errorCorrection", "border"],
+  panels: {
+    input: (p) => (
+      <FamilyInput {...p}>
+        <WifiQrInput {...p} />
+      </FamilyInput>
+    ),
+  },
 });
 registerToolScreen("vcard-qr-generator", {
   formFields: [
@@ -119,12 +126,6 @@ registerToolScreen("vcard-qr-generator", {
     "mobile",
     "email",
     "website",
-    "street",
-    "city",
-    "region",
-    "postalCode",
-    "country",
-    "note",
   ],
   basicOptions: ["scale", "border", "errorCorrection", "format"],
 });
@@ -138,7 +139,7 @@ const scanner: ToolScreen = {
   layout: "file-batch",
   live: true,
   formFields: undefined,
-  panels: { input: undefined, output: (p) => <ScanResultsOutput {...p} /> },
+  panels: { input: (p) => <ScanInput {...p} />, output: (p) => <ScanResultsOutput {...p} /> },
 };
 registerToolScreen("qr-code-scanner", scanner);
 registerToolScreen("barcode-scanner", scanner);

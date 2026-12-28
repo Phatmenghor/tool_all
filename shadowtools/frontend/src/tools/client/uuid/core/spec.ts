@@ -52,9 +52,9 @@ export const defineTool = (t: IdTool): IdTool => t;
 /** Turns a spec into the ReportEngine the workspace runs. */
 export function toEngine(t: IdTool): ReportEngine {
   return ({ options, text }) => {
-    const raw = text ?? "";
+    const raw = text || (typeof options.input === "string" ? options.input : "");
     if (raw.length > LIMITS.maxChars) fail("inputTooLarge", { limit: LIMITS.maxChars });
-    return t.run(new Opts(options), raw || (typeof options.input === "string" ? options.input : ""));
+    return t.run(new Opts(options), raw);
   };
 }
 

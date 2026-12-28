@@ -74,18 +74,20 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
           />
           <AppIconButton
             bare
-            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center text-muted-foreground hover:text-foreground"
+            disabled={disabled || unlocking}
+            aria-pressed={show}
+            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
             label={show ? t("pdfMeta.hidePassword") : t("pdfMeta.showPassword")}
             onClick={() => setShow((s) => !s)}
           >
-            {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            {show ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
           </AppIconButton>
         </div>
         <AppButton
           type="submit"
           size="sm"
-          className="h-[var(--control-md)] gap-1.5 px-4"
-          leftIcon={<LockOpen className="h-3.5 w-3.5" />}
+          className="h-[var(--control-md)] w-full shrink-0 gap-1.5 px-4 sm:w-auto"
+          leftIcon={<LockOpen className="h-3.5 w-3.5" aria-hidden="true" />}
           loading={!!unlocking}
           disabled={disabled || !value}
         >

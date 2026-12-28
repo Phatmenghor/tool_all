@@ -53,7 +53,7 @@ export function ToolUsageDashboard() {
     <section aria-labelledby="usage-heading" className="flex flex-col gap-4" data-testid="tool-usage-dashboard">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 id="usage-heading" title={t("admin.usage.stats.title")} className="truncate text-lg font-medium tracking-tight sm:text-xl">
+          <h2 id="usage-heading" title={t("admin.usage.stats.title")} className="title-section truncate">
             {t("admin.usage.stats.title")}
           </h2>
           <p className="text-sm text-muted-foreground">{t("admin.usage.stats.subtitle")}</p>

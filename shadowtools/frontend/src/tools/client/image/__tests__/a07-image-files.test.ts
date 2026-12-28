@@ -3,6 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { expect, it } from "vitest";
 import { loadCategoryTool } from "@/tools/client";
+import { applyExifOrientation } from "../editor";
 
 const red = { r: 220, g: 30, b: 25 };
 
@@ -44,6 +45,26 @@ it.each([
   const image = sharp(await result(slug, [await tile("png")], options));
   expect(await image.metadata()).toMatchObject({width, height});
   expect(Array.from((await image.removeAlpha().raw().toBuffer()).subarray(0, 3))).toEqual([220, 30, 25]);
+});
+
+it("crops upright coordinates in a JPEG tagged to rotate 90 degrees", async () => {
+  const w = 32, h = 16;
+  const pixels = Buffer.alloc(w * h * 3);
+  for (let i = 0; i < w * h; i++) {
+    pixels.set(i % w < w / 2 ? [220, 30, 25] : [5, 55, 255], i * 3);
+  }
+  const bytes = await sharp(pixels, { raw: { width: w, height: h, channels: 3 } })
+    .withMetadata({ orientation: 6 }).jpeg({ quality: 100 }).toBuffer();
+  const out = await result("crop-image", [new File([Uint8Array.from(bytes)], "rotated.jpg")], {
+    unit: "pixels", x: 0, y: 20, width: 12, height: 8,
+  });
+  expect((await sharp(bytes).metadata()).orientation).toBe(6);
+  const expected = sharp(bytes).autoOrient().extract({ left: 0, top: 20, width: 12, height: 8 });
+  const actual = sharp(out);
+  expect(await actual.metadata()).toMatchObject({ width: 12, height: 8 });
+  const actualRgb = await actual.raw().toBuffer();
+  const expectedRgb = await expected.raw().toBuffer();
+  expect(actualRgb.every((channel, index) => Math.abs(channel - expectedRgb[index]) <= 4)).toBe(true);
 });
 
 it("svg-to-png renders the painted rectangle", async () => {
@@ -94,4 +115,16 @@ it("watermark-image adds visible white lettering to a red tile", async () => {
   }
   expect(whitePixels).toBeGreaterThan(0);
   expect(redPixels).toBeGreaterThan(0);
+});
+
+// Stored 3x2 picture "123 / 456" and how the EXIF specification says each orientation is displayed.
+it.each([
+  [1, "123/456"], [2, "321/654"], [3, "654/321"], [4, "456/123"],
+  [5, "14/25/36"], [6, "41/52/63"], [7, "63/52/41"], [8, "36/25/14"],
+])("shows EXIF orientation %i upright", (orientation, expected) => {
+  const rgba = new Uint8Array([1, 2, 3, 4, 5, 6].flatMap((n) => [n, 0, 0, 255]));
+  const out = applyExifOrientation({ width: 3, height: 2, rgba }, orientation);
+  const rows = Array.from({ length: out.height }, (_, y) =>
+    Array.from({ length: out.width }, (_, x) => out.rgba[(y * out.width + x) * 4]).join(""));
+  expect(rows.join("/")).toBe(expected);
 });

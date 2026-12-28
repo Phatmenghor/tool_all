@@ -47,7 +47,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
           aria-hidden="true"
         >
           <kind.Icon className="h-8 w-8" strokeWidth={1.6} />
-          {ext && <span className="text-[10px] font-medium leading-none tracking-wide">{ext}</span>}
+          {ext && <span className="text-xs font-medium leading-none tracking-wide">{ext}</span>}
         </div>
       </div>
 

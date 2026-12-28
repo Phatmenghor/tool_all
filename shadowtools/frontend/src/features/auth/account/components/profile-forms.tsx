@@ -34,7 +34,7 @@ function Card({ title, hint, action, children }: { title: string; hint?: string;
     <section className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-border/60 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-medium">{title}</h2>
+          <h2 className="title-section">{title}</h2>
           {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
         </div>
         {action}

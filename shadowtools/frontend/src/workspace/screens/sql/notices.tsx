@@ -2,6 +2,7 @@
 
 /* Contextual safety and scope banners displayed beside SQL tool inputs. */
 import { AppAlert } from "@/components/custom";
+import { OptionsForm } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { LayoutProps } from "../../lib/types";
 
@@ -37,30 +38,49 @@ export const STATIC_SCOPE_SQL_SLUGS = new Set([
 
 /** Renders an input banner when a SQL tool is in MySQL compatibility mode, destructive, or static-analysis scope. */
 export function sqlInputNotice({ detail }: LayoutProps) {
-  return <SqlInputNoticeBanner slug={detail.tool.slug} />;
+  return (
+    <div className="shrink-0 border-b border-border/60 px-3 py-2">
+      <SqlInputNoticeBanner slug={detail.tool.slug} />
+    </div>
+  );
+}
+
+export function sqlFormInput({ detail, runner, session, shape }: LayoutProps) {
+  return (
+    <>
+      <SqlInputNoticeBanner slug={detail.tool.slug} />
+      <OptionsForm
+        fields={shape.formFields}
+        values={session.values}
+        onChange={session.setValues}
+        disabled={runner.running && !shape.live}
+        hideFieldExamples
+      />
+    </>
+  );
 }
 
 function SqlInputNoticeBanner({ slug }: { slug: string }) {
   const { t } = useOptionalI18n();
   if (slug === "mysql-playground") {
     return (
-      <div className="shrink-0 border-b border-border/60 px-3 py-2">
-        <AppAlert look="soft">{t("sqlTools.notices.mysqlSubset")}</AppAlert>
-      </div>
+      <AppAlert role="note" look="soft">
+        {t("sqlTools.notices.mysqlSubset")}
+      </AppAlert>
     );
   }
   if (DESTRUCTIVE_SQL_SLUGS.has(slug)) {
     return (
-      <div className="shrink-0 border-b border-border/60 px-3 py-2">
-        <AppAlert look="soft">{t("sqlTools.notices.destructive")}</AppAlert>
-      </div>
+      <AppAlert role="note" look="soft">
+        {t("sqlTools.notices.destructive")}
+      </AppAlert>
     );
   }
   if (STATIC_SCOPE_SQL_SLUGS.has(slug)) {
     return (
-      <div className="shrink-0 border-b border-border/60 px-3 py-2">
-        <AppAlert look="compact">{t("sqlTools.notices.staticScope")}</AppAlert>
-      </div>
+      <AppAlert role="note" look="compact">
+        {t("sqlTools.notices.staticScope")}
+      </AppAlert>
     );
   }
   return null;

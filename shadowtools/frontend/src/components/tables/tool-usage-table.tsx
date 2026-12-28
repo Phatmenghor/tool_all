@@ -9,7 +9,7 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 
 export function TestBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-warning">
+    <span className="inline-flex shrink-0 items-center rounded-full bg-warning/15 px-2 py-0.5 text-xs font-medium uppercase tracking-wide text-warning">
       {label}
     </span>
   );

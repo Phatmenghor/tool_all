@@ -28,13 +28,42 @@ for (const slug of ["sql-query-playground", "sqlite-playground"]) {
   });
 }
 
+kat(category, "sqlite-playground", "SQLite CLI and a final SELECT with no matching rows", async () => {
+  const finalQuery = "SELECT 2 AS empty_result WHERE 0;";
+  expect(sqlite(finalQuery)).toBe("");
+  const output = await sql("sqlite-playground", `SELECT 1 AS earlier_result; ${finalQuery}`, { sampleDatabase: "empty" });
+  expect(output).toMatchObject({ columns: ["empty_result"], rows: [], rowCount: 0, truncated: false });
+});
+
+kat(category, "sqlite-playground", "Hand-counted capped result and following statement", async () => {
+  const source = "SELECT 1 AS id UNION ALL SELECT 2; CREATE TABLE sample(id INTEGER);";
+  expect(await sql("sqlite-playground", source, { sampleDatabase: "empty", maxRows: 1 })).toMatchObject({
+    columns: ["id"], rows: [{ id: 1 }], rowCount: 1, truncated: true, statementsExecuted: 2,
+  });
+});
+
 kat(category, "sql-query-result-viewer", "Hand-decoded psql pipe table with footer", async () => {
   const source = "id | label\n----+------\n  7 | café\n 10 | 漢字\n(2 rows)";
   expect(await sql("sql-query-result-viewer", source)).toEqual({
     columns: ["id", "label"], rowCount: 2, rows: [{ id: "7", label: "café" }, { id: "10", label: "漢字" }],
   });
+  expect(await sql("sql-query-result-viewer", " id\n----\n  7\n(1 row)")).toEqual({
+    columns: ["id"], rowCount: 1, rows: [{ id: "7" }],
+  });
 });
 
+kat(category, "sql-query-result-viewer", "Hand-decoded CSV with quoted commas, escaped quotes and embedded line breaks", async () => {
+  const source = 'id,label\n7,"Oak, Inc."\n10,"First line\n""second line"""';
+  expect(await sql("sql-query-result-viewer", source)).toEqual({
+    columns: ["id", "label"],
+    rowCount: 2,
+    rows: [{ id: "7", label: "Oak, Inc." }, { id: "10", label: 'First line\n"second line"' }],
+  });
+  expect(await sql("sql-query-result-viewer", "[]")).toEqual({ columns: [], rows: [], rowCount: 0 });
+  for (const input of ["[", "[null]", '{"id":1}', '[{"id":1},2]']) {
+    await expect(sql("sql-query-result-viewer", input)).rejects.toMatchObject({ code: "INVALID_RESULT_SET" });
+  }
+});
 kat(category, "sql-query-result-comparison", "Hand-counted row multiplicity and order", async () => {
   const source = '[{"id":2},{"id":2},{"id":8}]';
   const other = '[{"id":8},{"id":2},{"id":9}]';

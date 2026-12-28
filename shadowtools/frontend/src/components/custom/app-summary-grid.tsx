@@ -101,7 +101,7 @@ export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-re
                     >
                       <span className="select-all">{c.label}</span>
                       {c.count !== undefined && (
-                        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[11px] font-medium text-primary">
+                        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-xs font-medium text-primary">
                           {c.count}
                         </span>
                       )}

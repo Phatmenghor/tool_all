@@ -153,15 +153,10 @@ export async function readBlob(
     return fail("EMPTY_INPUT", ["Choose a file or paste hex / Base64 / a data URI.", "សូមជ្រើសឯកសារ ឬបិទភ្ជាប់ hex / Base64 / data URI។"]);
   if (raw.length > MAX_TEXT_CHARS) fail("INPUT_TOO_LARGE", ERR.tooLarge, { limit: `${MAX_TEXT_CHARS.toLocaleString("en-US")} characters` });
   const choice = opts.choice(fmtName, ["auto", "hex", "base64", "data-uri"] as const, "auto");
-  const stripped = raw.replace(/\s+/g, "");
-  const fmt =
-    choice !== "auto"
-      ? choice
-      : /^data:/i.test(raw)
-        ? "data-uri"
-        : /^(0x)?[0-9a-fA-F]+$/.test(stripped.replace(/0x|\\x/gi, "")) && stripped.length % 2 === 0 && /[a-fA-F]/.test(stripped)
-          ? "hex"
-          : "base64";
+  const digits = raw.replace(/0x|\\x|[\s,:;]/gi, "");
+  // Explicit prefixes and byte separators also disambiguate digit-only hex from Base64.
+  const looksHex = digits.length % 2 === 0 && /^[0-9a-f]+$/i.test(digits) && (/[a-f]/i.test(digits) || /0x|\\x|[,:;]/i.test(raw));
+  const fmt = choice !== "auto" ? choice : /^data:/i.test(raw) ? "data-uri" : looksHex ? "hex" : "base64";
   if (fmt === "hex") return { bytes: hexDecode(raw), name: "", declaredMime: "", source: "hex" };
   if (fmt === "data-uri") {
     const u = parseDataUri(raw);

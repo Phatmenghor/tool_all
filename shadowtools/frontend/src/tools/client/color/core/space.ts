@@ -505,7 +505,9 @@ export function formatColor(c: Col, id: FormatId, opt: Partial<FormatOptions> = 
     }
     case "css":
     default: {
-      return meta(formatCss(c), { css: formatCss(c) }, true);
+      // Channels from 8-bit pixels are long fractions (160/255): five decimals, like the other color() formats.
+      const short = Object.fromEntries(Object.entries(c).map(([k, v]) => [k, typeof v === "number" ? round(v, 5) : v])) as unknown as Col;
+      return meta(formatCss(short), { css: formatCss(short) }, true);
     }
   }
 }

@@ -437,7 +437,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           </div>
           {pr.running && (
             <span
-              className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-popover/90 px-2.5 py-1 text-[11px] text-foreground backdrop-blur"
+              className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-popover/90 px-2.5 py-1 text-xs text-foreground backdrop-blur"
               data-testid="preview-busy"
             >
               <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -542,9 +542,9 @@ export function ImageStudioLayout(props: LayoutProps) {
           {t("imageStudio.downloadAll", { count: files.length })}
         </AppButton>
       )}
-      {multi && runner.stale && out && <p className="text-[11px] text-warning">{t("imageStudio.outOfDate")}</p>}
+      {multi && runner.stale && out && <p className="text-xs text-warning">{t("imageStudio.outOfDate")}</p>}
       {multi && runner.error && (
-        <p role="alert" className="text-[11px] text-error">
+        <p role="alert" className="text-xs text-error">
           {runner.error}
         </p>
       )}
@@ -565,7 +565,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         <RotateCcw className="h-3 w-3" aria-hidden="true" />
         {t("studio.reset")}
         {session.changedCount > 0 && (
-          <span className="rounded-full bg-primary px-1.5 text-[10px] font-medium text-primary-foreground">{session.changedCount}</span>
+          <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">{session.changedCount}</span>
         )}
       </AppButton>
     </div>
@@ -677,7 +677,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             data-testid={`rail-${s.id}`}
             onClick={() => setSectionId(s.id)}
             className={cn(
-              "flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[9px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+              "flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-xs leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
               on ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
@@ -748,7 +748,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             {t("studio.options")}
             {session.changedCount > 0 && (
-              <span className="rounded-full bg-primary px-1.5 text-[10px] font-medium text-primary-foreground">
+              <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
                 {session.changedCount}
               </span>
             )}
@@ -926,7 +926,7 @@ function Readout({
           {pct !== null && (
             <span
               className={cn(
-                "ml-1.5 rounded px-1 py-0.5 text-[10px] font-medium",
+                "ml-1.5 rounded px-1 py-0.5 text-xs font-medium",
                 delta! < -0.005
                   ? "bg-success/15 text-success"
                   : delta! > 0.005
@@ -945,17 +945,17 @@ function Readout({
         </span>
       </div>
       {summary && (
-        <p className="mt-1 text-[11px] leading-snug text-muted-foreground" data-testid="readout-summary">
+        <p className="mt-1 text-xs leading-snug text-muted-foreground" data-testid="readout-summary">
           {summary}
         </p>
       )}
       {name && (
-        <p className="mt-0.5 truncate text-[11px] text-muted-foreground" title={name}>
+        <p className="mt-0.5 truncate text-xs text-muted-foreground" title={name}>
           {name}
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-1 text-[11px] text-error" data-testid="readout-error">
+        <p role="alert" className="mt-1 text-xs text-error" data-testid="readout-error">
           {error}
         </p>
       )}
@@ -1021,7 +1021,7 @@ function EmptyStage({
             {maxFiles > 1 && <> · {t("imageStudio.upTo", { max: maxFiles })}</>}
             {min > 1 && <> · {t("imageStudio.atLeast", { min })}</>}
           </span>
-          <span className="text-[11px] text-muted-foreground">{t("imageStudio.pasteHint")}</span>
+          <span className="text-xs text-muted-foreground">{t("imageStudio.pasteHint")}</span>
         </AppButton>
       )}
       {problem && (

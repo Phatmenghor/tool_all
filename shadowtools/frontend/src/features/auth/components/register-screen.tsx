@@ -53,7 +53,7 @@ export function RegisterScreen() {
       footer={
         <p className="text-muted-foreground">
           {t("auth.register.haveAccount")}{" "}
-          <AppLink href={ROUTES.AUTH.LOGIN} variant="primary">
+          <AppLink href={ROUTES.AUTH.LOGIN} variant="primary" className="underline">
             {t("auth.common.signIn")}
           </AppLink>
         </p>
@@ -99,7 +99,7 @@ export function RegisterScreen() {
           onTogglePassword={() => setShowPassword((v) => !v)}
           required
         />
-        <AppButton type="submit" className="w-full" loading={submitting}>
+        <AppButton type="submit" className="w-full" size="lg" loading={submitting}>
           {t("auth.common.createAccount")}
         </AppButton>
       </form>

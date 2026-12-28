@@ -136,7 +136,87 @@
    "mime": "text/plain",
    "meta": {
     "totalWords": 19,
-    "uniqueWords": 13
+    "uniqueWords": 13,
+    "words": [
+     {
+      "rank": 1,
+      "word": "the",
+      "count": 5,
+      "percent": 26.32
+     },
+     {
+      "rank": 2,
+      "word": "dog",
+      "count": 2,
+      "percent": 10.53
+     },
+     {
+      "rank": 3,
+      "word": "fox",
+      "count": 2,
+      "percent": 10.53
+     },
+     {
+      "rank": 4,
+      "word": "and",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 5,
+      "word": "away",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 6,
+      "word": "barks",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 7,
+      "word": "brown",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 8,
+      "word": "end",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 9,
+      "word": "jumps",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 10,
+      "word": "lazy",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 11,
+      "word": "over",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 12,
+      "word": "quick",
+      "count": 1,
+      "percent": 5.26
+     },
+     {
+      "rank": 13,
+      "word": "runs",
+      "count": 1,
+      "percent": 5.26
+     }
+    ]
    }
   },
   {
@@ -429,7 +509,39 @@
    "mime": "text/plain",
    "meta": {
     "totalWords": 15,
-    "uniqueWords": 7
+    "uniqueWords": 7,
+    "words": [
+     {
+      "rank": 1,
+      "word": "hat",
+      "count": 2,
+      "percent": 22.22
+     },
+     {
+      "rank": 2,
+      "word": "ស្រី",
+      "count": 2,
+      "percent": 22.22
+     },
+     {
+      "rank": 3,
+      "word": "cat",
+      "count": 1,
+      "percent": 11.11
+     },
+     {
+      "rank": 4,
+      "word": "cat's",
+      "count": 1,
+      "percent": 11.11
+     },
+     {
+      "rank": 5,
+      "word": "dog's",
+      "count": 1,
+      "percent": 11.11
+     }
+    ]
    }
   },
   {
@@ -472,7 +584,8 @@
    "mime": "text/plain",
    "meta": {
     "totalWords": 0,
-    "uniqueWords": 0
+    "uniqueWords": 0,
+    "words": []
    }
   }
  ]

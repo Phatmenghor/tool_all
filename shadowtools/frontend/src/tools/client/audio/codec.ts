@@ -1,7 +1,7 @@
 /* Reading sound files into numbers and writing numbers back to MP3, WAV, FLAC, OGG, OPUS, M4A, AAC or M4R,
  * using the browser's own audio decoders and encoders through the media library. */
 import { ClientToolError } from "../shared/report";
-import { ensureAudioEncoder } from "../video/common";
+import { ensureAudioEncoder, fmtTime } from "../video/common";
 import { resamplePcm, seconds, type Pcm } from "./dsp";
 import { runtimeT } from "@/i18n/runtime";
 
@@ -135,10 +135,6 @@ export async function encodePcm(pcm: Pcm, ext: AudioExt, kbps: number, onProgres
 }
 
 export const outName = (base: string, suffix: string, ext: AudioExt) => `${stem(base)}${suffix}.${ext}`;
-export const lengthLabel = (p: Pcm) => {
-  const s = seconds(p);
-  const m = Math.floor(s / 60);
-  return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`;
-};
+export const lengthLabel = (p: Pcm) => fmtTime(seconds(p));
 export const sizeLabel = (bytes: number) =>
   bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;

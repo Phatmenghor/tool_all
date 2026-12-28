@@ -4,9 +4,9 @@
  * and drag it to a custom position. Nothing here knows which tool it serves: the caller supplies the overlay as layout ops. */
 import { AppImage } from "@/components/custom/app-image";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
-import { ChevronLeft, ChevronRight, Grid3X3, Loader2, RotateCcw, RotateCw } from "lucide-react";
+import { AlertTriangle, ChevronLeft, ChevronRight, Grid3X3, Loader2, RotateCcw, RotateCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { AppButton, AppInput, AppSegmentBar } from "@/components/custom";
+import { AppAlert, AppButton, AppIconButton, AppInput, AppSegmentBar } from "@/components/custom";
 import { usePdfPagePreview } from "@/components/tools/pdf/use-pdf-page-preview";
 import { OverlaySvg, measureText } from "@/components/tools/pdf/overlay-svg";
 import type { OverlayOp } from "@/tools/pdf/watermark-styles";
@@ -15,6 +15,7 @@ import { usePdfUi } from "@/components/tools/pdf/pdf-ui-i18n";
 
 interface Props {
   pdf: File | null;
+  password?: string;
   pageCount: number;
   page: number;
   onPageChange: (n: number) => void;
@@ -25,6 +26,8 @@ interface Props {
   onOffsetChange: (o: { x: number; y: number }) => void;
   /** True when this page is outside the "Pages" setting, so it will stay untouched. */
   skipped?: boolean;
+  /** Optional message shown in the skipped banner (e.g. when a page filter matches nothing). */
+  skippedText?: string;
   bold?: boolean;
   disabled?: boolean;
   /** Extra controls on the toolbar (e.g. "Only this page"). */
@@ -76,6 +79,7 @@ function boxOf(ops: OverlayOp[], pageW: number, pageH: number, bold: boolean) {
 
 export function LivePagePreview({
   pdf,
+  password,
   pageCount,
   page,
   onPageChange,
@@ -83,6 +87,7 @@ export function LivePagePreview({
   offset,
   onOffsetChange,
   skipped,
+  skippedText,
   bold = true,
   disabled,
   toolbar,
@@ -96,7 +101,7 @@ export function LivePagePreview({
 }: Props) {
   const tr = usePdfUi();
   const pageNo = Math.min(Math.max(1, page), Math.max(1, pageCount));
-  const { page: preview, error } = usePdfPagePreview(pdf, pageNo);
+  const { page: preview, error } = usePdfPagePreview(pdf, pageNo, password);
   const [shown, setShown] = useState<NonNullable<typeof preview> | null>(null);
   const [input, setInput] = useState(String(pageNo));
   const boxRef = useRef<HTMLDivElement>(null);
@@ -190,17 +195,15 @@ export function LivePagePreview({
     <div className="space-y-3 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="live-preview">
       <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
         <div className="inline-flex items-center gap-1" role="group" aria-label={tr("Page")}>
-          <AppButton
-            type="button"
-            size="sm"
+          <AppIconButton
             variant="ghost"
             disabled={pageNo <= 1}
-            aria-label={tr("Previous page")}
-            title={tr("Previous page")}
+            label={tr("Previous page")}
+            className="h-[var(--control-sm)] w-[var(--control-sm)]"
             onClick={() => onPageChange(pageNo - 1)}
           >
-            <ChevronLeft className="h-4 w-4" />
-          </AppButton>
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </AppIconButton>
           <AppInput
             type="number"
             inputMode="numeric"
@@ -215,22 +218,20 @@ export function LivePagePreview({
             onKeyDown={(e) => {
               if (e.key === "Enter") (e.target as HTMLInputElement).blur();
             }}
-            className="h-[var(--control-sm)] w-12 rounded-lg px-1.5 text-center text-xs"
+            className="h-[var(--control-sm)] w-12 rounded-lg px-1.5 text-center text-xs tabular-nums"
           />
-          <span className="text-muted-foreground">/ {pageCount}</span>
-          <AppButton
-            type="button"
-            size="sm"
+          <span className="tabular-nums text-muted-foreground">/ {pageCount}</span>
+          <AppIconButton
             variant="ghost"
             disabled={pageNo >= pageCount}
-            aria-label={tr("Next page")}
-            title={tr("Next page")}
+            label={tr("Next page")}
+            className="h-[var(--control-sm)] w-[var(--control-sm)]"
             onClick={() => onPageChange(pageNo + 1)}
           >
-            <ChevronRight className="h-4 w-4" />
-          </AppButton>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </AppIconButton>
         </div>
-        <span className="h-5 w-px bg-border" aria-hidden="true" />
+        <span className="hidden h-5 w-px bg-border sm:inline-block" aria-hidden="true" />
         {toolbar}
         <span className="ml-auto inline-flex flex-wrap items-center gap-1.5">
           <AppButton
@@ -282,7 +283,10 @@ export function LivePagePreview({
       )}
 
       {error ? (
-        <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
+        <AppAlert look="soft" role="alert">
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{tr("This page could not be shown.")}</span>
+        </AppAlert>
       ) : !view ? (
         <AppSkeleton
           className="mx-auto w-full max-w-lg rounded-xl border border-border/70 bg-muted/40 p-2"
@@ -310,7 +314,7 @@ export function LivePagePreview({
               src={view.url}
               alt={tr("Page {{n}}", { n: pageNo })}
               className={cn(
-                "pointer-events-none absolute inset-0 h-full w-full transition duration-200",
+                "pointer-events-none absolute inset-0 h-full w-full transition duration-200 motion-reduce:transition-none",
                 loading && "opacity-40 blur-[1px]",
               )}
               draggable={false}
@@ -346,7 +350,7 @@ export function LivePagePreview({
                       data-testid="live-rotate-handle"
                       title={tr("Drag to rotate")}
                       onPointerDown={begin("rotate")}
-                      className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-white bg-primary shadow"
+                      className="absolute -top-5 left-1/2 h-3.5 w-3.5 -translate-x-1/2 cursor-grab touch-none rounded-full border-2 border-background bg-primary shadow"
                     />
                   )}
                   {size && (
@@ -354,26 +358,29 @@ export function LivePagePreview({
                       data-testid="live-resize-handle"
                       title={tr("Drag to resize")}
                       onPointerDown={begin("size")}
-                      className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
+                      className="absolute -bottom-2 -right-2 h-3.5 w-3.5 cursor-nwse-resize touch-none rounded-full border-2 border-background bg-primary shadow"
                     />
                   )}
                 </div>
               ) : null)}
             {loading && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white/40" role="status">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
-                <span className="text-xs font-medium text-neutral-700">{tr("Loading page {{n}}…", { n: pageNo })}</span>
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/70 backdrop-blur-[1px]" role="status">
+                <Loader2 className="h-6 w-6 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
+                <span className="text-xs font-medium text-foreground">{tr("Loading page {{n}}…", { n: pageNo })}</span>
               </div>
             )}
             {skipped && !loading && (
-              <span className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-2 py-1.5 text-center text-xs text-muted-foreground shadow">
-                {tr("Page {{n}} is outside “Pages”, so it stays unchanged.", { n: pageNo })}
+              <span
+                className="absolute inset-x-3 bottom-3 rounded-md border border-border/60 bg-background/95 px-2.5 py-1.5 text-center text-xs text-muted-foreground shadow"
+                data-testid="live-skipped-banner"
+              >
+                {skippedText ?? tr("Page {{n}} is outside “Pages”, so it stays unchanged.", { n: pageNo })}
               </span>
             )}
           </div>
         </div>
       )}
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         {hint ?? tr("Drag on the page to move it. Fine-tune size and angle in the options below.")}
       </p>
     </div>

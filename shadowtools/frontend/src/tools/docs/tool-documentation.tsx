@@ -24,7 +24,7 @@ type Pick = (t: DocText) => string;
 function Heading({ id, children }: { id: string; children: string }) {
   const { t } = useOptionalI18n();
   return (
-    <h2 id={id} className="group flex scroll-mt-24 items-center gap-2 text-xl font-bold tracking-tight">
+    <h2 id={id} className="title-section group flex scroll-mt-24 items-center gap-2">
       {children}
       <a
         href={`#${id}`}
@@ -170,7 +170,7 @@ export function ToolDocumentation({ doc, source = "registry" }: ToolDocumentatio
                     f.allowed?.length ? (
                       <span className="flex flex-wrap gap-1">
                         {f.allowed.map((a) => (
-                          <AppBadge key={a} variant="outline" className="font-mono text-[11px]">
+                          <AppBadge key={a} variant="outline" className="font-mono text-xs">
                             {a}
                           </AppBadge>
                         ))}

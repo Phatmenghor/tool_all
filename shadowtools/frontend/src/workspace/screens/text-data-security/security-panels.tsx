@@ -593,7 +593,7 @@ export function TotpOutput(props: LayoutProps) {
                 <QrSvg text={uri} label={tds("scanToAdd")} />
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("scanToAdd")}</h4>
-                  <p className="font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]" data-testid="totp-uri">
+                  <p className="font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]" data-testid="totp-uri">
                     {uri.split(/(?=[?&])/).map((segment, i) => (
                       <span key={i}>
                         <wbr />
@@ -691,7 +691,7 @@ export function EntropyOutput(props: LayoutProps) {
                 [tds("combinations"), engineText(t, str(r, "possibleCombinations"))],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg border border-border/60 px-2 py-2">
-                  <dt className="text-[11px] text-muted-foreground">{k}</dt>
+                  <dt className="text-xs text-muted-foreground">{k}</dt>
                   <dd className="break-all text-sm font-medium tabular-nums">{v}</dd>
                 </div>
               ))}

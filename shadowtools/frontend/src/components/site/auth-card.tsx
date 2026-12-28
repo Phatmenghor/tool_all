@@ -32,7 +32,7 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
             <Zap className="size-5" aria-hidden="true" />
             ShadowTools
           </Link>
-          <h1 title={title} className="truncate text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+          <h1 className="title-page break-words text-foreground">
             {title}
           </h1>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}

@@ -151,7 +151,7 @@ export function AppDatePicker({
 
         {view === "days" && (
           <div className="coarse:overflow-x-auto">
-            <div className="grid grid-cols-7 text-center text-[11px] font-medium text-muted-foreground coarse:min-w-[calc(7*var(--touch-target))]">
+            <div className="grid grid-cols-7 text-center text-xs font-medium text-muted-foreground coarse:min-w-[calc(7*var(--touch-target))]">
               {WEEKDAYS.map((d) => (
                 <span key={d} className="py-1">
                   {d}

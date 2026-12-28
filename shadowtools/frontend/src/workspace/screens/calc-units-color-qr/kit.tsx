@@ -138,7 +138,7 @@ export function StatGrid({ items, testId = "result-stats", cols = 2 }: { items: 
           key={it.label}
           className={cn("min-w-0 rounded-xl border border-border/70 bg-card px-3 py-2.5", it.wide && "min-[420px]:col-span-2")}
         >
-          <dt className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{it.label}</dt>
+          <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{it.label}</dt>
           <dd className="mt-0.5 flex items-center justify-between gap-1 break-words text-base font-medium tabular-nums text-foreground">
             <span className="min-w-0 break-words">{it.value}</span>
             {it.copy !== undefined && <CopyButton text={it.copy} id={`stat-${it.label}`} className="h-6 w-6" />}

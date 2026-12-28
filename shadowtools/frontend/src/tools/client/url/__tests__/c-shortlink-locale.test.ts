@@ -53,6 +53,19 @@ describe("samples of the manage tools", () => {
 });
 
 describe("error language", () => {
+  it("explains a missing expiry and deletion confirmation in the page language before sending a request", async () => {
+    for (const [lang, expiry, confirmation] of [
+      ["en", "enter a date and time", "confirm permanent deletion"],
+      ["km", "បញ្ចូលកាលបរិច្ឆេទ និងម៉ោង", "បញ្ជាក់ការលុបជាអចិន្ត្រៃយ៍"],
+    ]) {
+      setLang(lang);
+      await expect(run("expiring-short-url-generator", {}, "https://example.com")).rejects.toThrow(expiry);
+      await expect(run("short-url-management", { manageToken: "real", delete: true }, "abc123")).rejects.toThrow(confirmation);
+    }
+    expect(api.post).not.toHaveBeenCalled();
+    expect(api.delete).not.toHaveBeenCalled();
+  });
+
   for (const [code, status, english] of [
     ["LINK_NOT_FOUND", 404, "No short link with this code"],
     ["RATE_LIMITED", 429, "Too many requests"],

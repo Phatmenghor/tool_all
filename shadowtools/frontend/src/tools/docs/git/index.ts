@@ -54,7 +54,12 @@ function build(slug: string, tool: GitTool): ToolDoc {
       kh: `ប្រើ ${tool.nameKh} ពេល${tool.use[1]}`,
     },
     steps: [
-      { en: `Open ${name} and fill the fields (${opts}).`, kh: `បើក ${tool.nameKh} ហើយបំពេញវាល (${opts})។` },
+      tool.options.length > 0
+        ? {
+            en: "Fill in the input fields, or load an example to see the expected format.",
+            kh: "បំពេញវាលទិន្នន័យចូល ឬប្រើឧទាហរណ៍ដើម្បីមើលទម្រង់ដែលត្រូវការ។",
+          }
+        : { en: `Open ${name} to use its built-in settings.`, kh: `បើក ${tool.nameKh} ដើម្បីប្រើការកំណត់ស្រាប់។` },
       fx(tpl.run),
       {
         en: `Copy or download the result of ${name} and check it with the verify command below.`,
@@ -71,7 +76,7 @@ function build(slug: string, tool: GitTool): ToolDoc {
     useCases: [p(tool.use)],
     bestPractices: [fx(tpl.bestPractice)],
     errors: [{ problem: fx(tpl.errorProblem), cause: fx(tpl.errorCause), fix: fx(tpl.errorFix) }],
-    security: [p(tool.limit), fx(tpl.security)],
+    security: [fx(tpl.security)],
     compatibility: tpl.compat.map(([n, s]) => ({ name: n, support: p(s) })),
     verify: [{ label: p(tpl.verifyLabel), command: tool.verify ?? tpl.verifyCommand, language: "bash" }],
     links: tool.refs.map((r) => ({ label: p(LINKS[r].label), url: LINKS[r].url })),

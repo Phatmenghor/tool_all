@@ -92,7 +92,7 @@ export const dockerignoreTools: Record<string, DockerTool> = {
     refs: REFS,
     run: (o) => {
       const keep = o.bool("keepDockerfile", false);
-      const base = COMMON.filter((p) => keep || !/^(?:Dockerfile|docker-compose|compose|\.dockerignore)/.test(p));
+      const base = COMMON.filter((p) => !keep || !/^(?:Dockerfile|docker-compose|compose|\.dockerignore)/.test(p));
       const extra = (o.str("extra", "") ?? "")
         .split("\n")
         .map((l) => l.trim())

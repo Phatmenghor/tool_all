@@ -47,7 +47,7 @@ export function EmptyState({ variant = "default", icon, title, description, acti
         {icon ?? <DefaultIcon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />}
       </span>
       <div className="min-w-0 max-w-full space-y-1">
-        <p title={title} className="truncate text-sm font-medium text-foreground">
+        <p className="break-words text-sm font-medium text-foreground">
           {title}
         </p>
         {description && <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">{description}</p>}

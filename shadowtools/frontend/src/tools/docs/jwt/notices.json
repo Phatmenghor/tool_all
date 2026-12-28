@@ -5,7 +5,7 @@
   ],
   "jwt-decoder": [
     "Decode only. It cannot tell a genuine token from a forged one.",
-    "ឌិកូដតែប៉ុណ្ណោះ។ វាមិនអាចបែងចែក token ពិតពី tokenក្លែងក្លាយបានទេ។"
+    "ឌិកូដតែប៉ុណ្ណោះ។ វាមិនអាចបែងចែក token ពិតពី token ក្លែងក្លាយបានទេ។"
   ],
   "jwt-generator": [
     "Generated tokens are only as trustworthy as the key you sign with. Random jti values make the output differ on every run.",

@@ -5,12 +5,12 @@
 import { reportLineText } from "@/components/tools/report-text";
 import { FileUp } from "lucide-react";
 import { AppButton, AppFileInput } from "@/components/custom";
-import { useMemo, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
-import { MAX_TEXT } from "../hooks/use-tool-runner";
-import { tryParseJson, type TableData } from "../lib/json-views";
+import { MAX_JSON_CHARS, parseJson, tableCell, type J } from "@/tools/client/json/core";
+import type { jsonTablePage } from "@/tools/client/json/table";
 import type { LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
 import { ResultPane, type ExtraView } from "../panels/result-pane";
@@ -82,127 +82,75 @@ export function ReportLines({ text }: { text: string }) {
   );
 }
 
-const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+function ResultTable({ table }: { table: ReturnType<typeof jsonTablePage> }) {
+  const { t, locale } = useOptionalI18n();
+  const { columns, rows, total, from, to, page, pages } = table;
+  if (!rows.length || !columns.length)
+    return <Note>{locale === "kh" ? "គ្មានជួរដេកត្រូវបង្ហាញទេ។" : "No rows to display."}</Note>;
 
-function flat(v: Record<string, unknown>, prefix = "", out: Record<string, unknown> = {}): Record<string, unknown> {
-  for (const [k, x] of Object.entries(v)) {
-    if (isObj(x) && Object.keys(x).length) flat(x, `${prefix}${k}.`, out);
-    else out[`${prefix}${k}`] = x;
-  }
-  return out;
-}
-const cell = (v: unknown): string => (v === undefined || v === null ? "" : typeof v === "object" ? JSON.stringify(v) : String(v));
-
-/** The table of a JSON list the way the tool's own options describe it: nested keys as dotted columns, then search, sort and page. */
-function buildTable(value: unknown, o: { search?: unknown; sortBy?: unknown; order?: unknown; pageSize?: unknown; page?: unknown }) {
-  const items: unknown[] = Array.isArray(value)
-    ? value
-    : isObj(value)
-      ? Object.entries(value).map(([key, v]) => ({ key, value: v }))
-      : [value];
-  const columns: string[] = [];
-  const rows = items.map((it) => {
-    const f = isObj(it) ? flat(it) : { value: it };
-    for (const k of Object.keys(f)) if (!columns.includes(k)) columns.push(k);
-    return f;
-  });
-  const q = String(o.search ?? "").toLowerCase();
-  let list = rows.filter((r) => !q || Object.values(r).some((v) => cell(v).toLowerCase().includes(q)));
-  const by = String(o.sortBy ?? "").trim();
-  if (by && columns.includes(by)) {
-    const dir = o.order === "desc" ? -1 : 1;
-    list = [...list].sort((a, b) => {
-      const x = a[by] ?? null;
-      const y = b[by] ?? null;
-      return (typeof x === "number" && typeof y === "number" ? x - y : cell(x).localeCompare(cell(y))) * dir;
-    });
-  }
-  const size = Math.min(1000, Math.max(1, Math.floor(Number(o.pageSize)) || 20));
-  const pages = Math.max(1, Math.ceil(list.length / size));
-  const page = Math.min(pages, Math.max(1, Math.floor(Number(o.page)) || 1));
-  const slice = list.slice((page - 1) * size, page * size);
-  const data: TableData = { columns, rows: slice.map((r) => Object.fromEntries(columns.map((c) => [c, cell(r[c])]))), truncated: false };
-  return { data, total: list.length, from: list.length ? (page - 1) * size + 1 : 0, to: (page - 1) * size + slice.length, page, pages };
-}
-
-function InputTable({ text, values }: { text: string; values: Record<string, unknown> }) {
-  const { t } = useOptionalI18n();
-  const parsed = useMemo(() => tryParseJson(text), [text]);
-  const built = useMemo(() => (parsed.ok ? buildTable(parsed.value, values) : null), [parsed, values]);
-  if (!built || built.data.columns.length === 0) return <Note>{t("studio.json.needList")}</Note>;
+  const data = {
+    columns,
+    rows: rows.map((row) => Object.fromEntries(columns.map((column) => [column, tableCell(row, column)]))),
+    truncated: false,
+  };
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="min-h-0 flex-1">
-        <TableView data={built.data} />
+    <div className="flex h-full min-h-0 min-w-0 flex-col">
+      <div className="min-h-0 min-w-0 flex-1">
+        <TableView key={JSON.stringify(columns)} data={data} />
       </div>
       <p className="shrink-0 border-t border-border/60 px-3 py-1 text-xs tabular-nums text-muted-foreground" data-testid="table-rows">
-        {t("studio.json.rows", { from: built.from, to: built.to, total: built.total, page: built.page, pages: built.pages })}
+        {t("studio.json.rows", { from, to, total, page, pages })}
       </p>
     </div>
   );
 }
 
+function InputTree({ text, depth }: { text: string; depth: number }) {
+  const { t } = useOptionalI18n();
+  let value: J;
+  try {
+    value = parseJson(text).value;
+  } catch {
+    return <Note>{t("studio.json.needObject")}</Note>;
+  }
+  return <TreeView value={value} openDepth={depth} />;
+}
+
 function useExtraViews(p: LayoutProps, kind: ExtraKind, label: string): ExtraView[] {
   const { t } = useOptionalI18n();
-  const text = firstInput(p);
   const out = p.runner.output;
-  // The tool's own "open levels" option, when it has one, sets how much of the tree starts open.
-  const asked = Number(p.session.values.depth);
-  const depth = Number.isFinite(asked) && asked > 0 ? asked : 2;
-  const values = p.session.values;
-  return useMemo(() => {
-    if (kind === "tree") {
-      return [
-        {
-          id: "input-tree",
-          label,
-          first: true,
-          render: () => {
-            const parsed = tryParseJson(text);
-            return parsed.ok && typeof parsed.value === "object" && parsed.value !== null ? (
-              <TreeView value={parsed.value} openDepth={depth} />
-            ) : (
-              <Note>{t("studio.json.needObject")}</Note>
-            );
-          },
-        },
-      ];
-    }
-    if (kind === "table") {
-      return [
-        {
-          id: "input-table",
-          label,
-          first: true,
-          render: () => <InputTable text={text} values={values} />,
-        },
-      ];
-    }
-    if (kind === "report") {
-      return [{ id: "report-lines", label, first: true, render: () => <ReportLines text={out?.text ?? ""} /> }];
-    }
-    return [
-      {
-        id: "file-view",
-        label,
-        first: true,
-        render: () =>
-          out?.file && out.file.content instanceof Blob ? (
-            <FilePreview blob={out.file.content} name={out.file.name} mime={out.file.mime} />
-          ) : (
-            <Note>{t("studio.empty.manual")}</Note>
-          ),
-      },
-    ];
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [kind, label, text, out, depth, values]);
+  const common = { label, first: true };
+  if (kind === "tree") {
+    const depth = Number(p.session.values.depth || 6);
+    return [{ ...common, id: "input-tree", render: () => <InputTree text={firstInput(p)} depth={depth} /> }];
+  }
+  if (kind === "table") {
+    const table = out?.meta?.table as ReturnType<typeof jsonTablePage> | undefined;
+    return table ? [{ ...common, id: "input-table", render: () => <ResultTable table={table} /> }] : [];
+  }
+  if (kind === "report") {
+    return [{ ...common, id: "report-lines", render: () => <ReportLines text={out?.text ?? ""} /> }];
+  }
+  const file = out?.file;
+  return [
+    {
+      ...common,
+      id: "file-view",
+      render: () =>
+        file?.content instanceof Blob ? (
+          <FilePreview blob={file.content} name={file.name} mime={file.mime} />
+        ) : (
+          <Note>{t("studio.empty.manual")}</Note>
+        ),
+    },
+  ];
 }
 
 function ExtraOutput(p: LayoutProps & { kind: ExtraKind; labelKey: string }) {
   const { t } = useOptionalI18n();
   const { kind, labelKey, ...rest } = p;
   const views = useExtraViews(rest, kind, t(labelKey));
-  return <ResultPane {...rest} extraViews={views} defaultView={views[0].id} />;
+  return <ResultPane {...rest} extraViews={views} defaultView={views[0]?.id} />;
 }
 
 /** An output panel with one extra first tab. */
@@ -223,23 +171,34 @@ export function BinaryTextInput(p: LayoutProps) {
   const { t, locale } = useOptionalI18n();
   const spec = p.shape.inputs[0];
   const fileRef = useRef<HTMLInputElement>(null);
+  const upload = useRef(0);
+  const value = spec ? p.session.inputText(spec.id) : "";
+  const resetCount = p.session.resetCount;
+  useEffect(() => () => { upload.current += 1; }, [value, resetCount]);
   if (!spec) return null;
   const kh = locale === "kh";
   const field = spec.kind === "field" ? spec.field : null;
-  const label = (field && (kh && field.labelKh?.trim() ? field.labelKh : field.label)) || t("studio.input");
+  const format = p.detail.tool.slug === "bson-to-json" ? "BSON" : "MessagePack";
+  const label = kh ? `${format} ជា Base64 ឬ hex` : `${format} as Base64 or hex`;
+  const prefix = "data:application/octet-stream;base64,";
+  const maxBytes = Math.floor((MAX_JSON_CHARS - prefix.length) / 4) * 3;
+  const size = new Intl.NumberFormat(kh ? "km" : "en").format(maxBytes);
+  const hint = kh ? `ឯកសារអតិបរមា ${size} បៃ។` : `Maximum file size ${size} bytes.`;
   const placeholder = field ? (kh && field.placeholderKh?.trim() ? field.placeholderKh : field.placeholder) : undefined;
   const accept = (p.detail.definition.files?.accept ?? []).join(",");
 
   const open = async (f: File | undefined) => {
     if (!f) return;
-    if (f.size > 5 * 1024 * 1024) {
-      toast.error(t("studio.fileTooBig", { mb: 5 }));
+    const request = ++upload.current;
+    if (f.size > maxBytes) {
+      toast.error(hint);
       return;
     }
     try {
-      p.session.setInputText(spec.id, toBase64(new Uint8Array(await f.arrayBuffer())));
+      const bytes = new Uint8Array(await f.arrayBuffer());
+      if (request === upload.current) p.session.setInputText(spec.id, prefix + toBase64(bytes));
     } catch {
-      toast.error(t("studio.fileUnreadable"));
+      if (request === upload.current) toast.error(t("studio.fileUnreadable"));
     }
   };
 
@@ -249,16 +208,19 @@ export function BinaryTextInput(p: LayoutProps) {
         <InputEditor
           id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
           label={label}
-          value={p.session.inputText(spec.id)}
-          onChange={(v) => p.session.setInputText(spec.id, v)}
+          value={value}
+          onChange={(v) => {
+            upload.current += 1;
+            p.session.setInputText(spec.id, v);
+          }}
           language="text"
           hideUpload
           placeholder={placeholder}
           onSample={p.onSample ?? undefined}
-          maxChars={MAX_TEXT}
+          maxChars={MAX_JSON_CHARS}
         />
       </div>
-      <div className="flex shrink-0 items-center gap-2 border-t border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-border/60 px-3 py-1.5 text-xs text-muted-foreground">
         <AppFileInput
           ref={fileRef}
           className="hidden"
@@ -270,7 +232,7 @@ export function BinaryTextInput(p: LayoutProps) {
           <FileUp aria-hidden="true" />
           {t("studio.json.openBinary")}
         </AppButton>
-        <span>{t("studio.json.openBinaryHint")}</span>
+        <span>{hint}</span>
       </div>
     </div>
   );

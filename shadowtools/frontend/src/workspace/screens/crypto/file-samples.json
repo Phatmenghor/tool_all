@@ -1,195 +1,446 @@
 {
-  "file-md5-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-sha-1-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-sha-256-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-sha-512-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-blake3-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-checksum-generator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-checksum-validator": {
-    "options": {
-      "expected": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c"
-    },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-integrity-checker": {
-    "options": {
-      "expected": "b877f461a6dba64d18c774d5afe9d6708994c507284e275ea11ed266957bbf1e5f4162dcb12bfd9e35e92fc04eb54471"
-    },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "file-hash-comparison": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    },
-    "additionalFiles": [
-      {
-        "name": "copy.txt",
+  "file-md5-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
         "type": "text/plain",
         "base64": "SGVsbG8sIGNyeXB0byEK"
       }
-    ]
-  },
-  "multiple-file-hash-calculator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "checksum-manifest-generator": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
-    }
-  },
-  "checksum-manifest-validator": {
-    "options": {
-      "manifest": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c *example.txt"
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "file-signature-generator": {
-    "options": {
-      "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
-      "algorithm": "ed25519",
-      "saltLength": 32
+  ],
+  "file-sha-1-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "file-signature-validator": {
-    "options": {
-      "saltLength": 32,
-      "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
-      "signature": "SJ2tuIq6BeoDcypfPXekd2FpYstE3C0USM8n3qCnPSaGim1J71TziS6XDPLr7nSPZkgQ6SKkm/0vAAbEWXS3Dg==",
-      "algorithm": "ed25519"
+  ],
+  "file-sha-256-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "file-encryption-decryption": {
-    "options": {
-      "password": "correct horse battery staple"
+  ],
+  "file-sha-512-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "image-encryption-decryption": {
-    "options": {
-      "password": "correct horse battery staple"
+  ],
+  "file-blake3-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "pdf-encryption-decryption": {
-    "options": {
-      "password": "correct horse battery staple"
+  ],
+  "file-checksum-generator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "outputEncoding": "HEX"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     }
-  },
-  "password-based-file-encryption-decryption": {
-    "options": {
-      "password": "correct horse battery staple"
+  ],
+  "file-checksum-validator": [
+    {
+      "options": {
+        "expected": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "expected": "1a66bede339669f0cf9cfb2066bc63aec00d0079c0741c5c15d7ac4c2649bf28"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
     }
-  },
-  "pgp-file-encryption-decryption": {
-    "options": {
-      "operation": "encrypt",
-      "messagePassword": "correct horse battery staple"
+  ],
+  "file-integrity-checker": [
+    {
+      "options": {
+        "expected": "b877f461a6dba64d18c774d5afe9d6708994c507284e275ea11ed266957bbf1e5f4162dcb12bfd9e35e92fc04eb54471"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
     },
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+    {
+      "options": {
+        "expected": "1a66bede339669f0cf9cfb2066bc63aec00d0079c0741c5c15d7ac4c2649bf28"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
     }
-  },
-  "encrypted-file-format-inspector": {
-    "options": {},
-    "file": {
-      "name": "example.txt",
-      "type": "text/plain",
-      "base64": "SGVsbG8sIGNyeXB0byEK"
+  ],
+  "file-hash-comparison": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      },
+      "additionalFiles": [
+        {
+          "name": "copy.txt",
+          "type": "text/plain",
+          "base64": "SGVsbG8sIGNyeXB0byEK"
+        }
+      ]
+    },
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      },
+      "additionalFiles": [
+        {
+          "name": "second.txt",
+          "type": "text/plain",
+          "base64": "QSBzZWNvbmQgZmlsZS4K"
+        }
+      ]
     }
-  }
+  ],
+  "multiple-file-hash-calculator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "algorithms": "sha256, sha512"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    }
+  ],
+  "checksum-manifest-generator": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "binaryMode": false
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    }
+  ],
+  "checksum-manifest-validator": [
+    {
+      "options": {
+        "manifest": "6a9cdeff1d50b4e5819ebf430491f20eb8d7c9d0ab42804de1990073c6799a2c *example.txt"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "manifest": "1a66bede339669f0cf9cfb2066bc63aec00d0079c0741c5c15d7ac4c2649bf28  second.txt"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
+    }
+  ],
+  "file-signature-generator": [
+    {
+      "options": {
+        "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+        "algorithm": "ed25519",
+        "saltLength": 32
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "privateKey": "-----BEGIN PRIVATE KEY-----\nMC4CAQAwBQYDK2VwBCIEIAa/Vq9O4YQexgt7HIV6geVIYDE+v860QDf+t4mCBFCf\n-----END PRIVATE KEY-----\n",
+        "algorithm": "ed25519",
+        "saltLength": 32,
+        "signatureEncoding": "hex"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    }
+  ],
+  "file-signature-validator": [
+    {
+      "options": {
+        "saltLength": 32,
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+        "signature": "SJ2tuIq6BeoDcypfPXekd2FpYstE3C0USM8n3qCnPSaGim1J71TziS6XDPLr7nSPZkgQ6SKkm/0vAAbEWXS3Dg==",
+        "algorithm": "ed25519"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "saltLength": 32,
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQhZcsmOTBnP6hmJHYRjHMDSKYR/8e4szsPIFskvfIbE=\n-----END PUBLIC KEY-----\n",
+        "signature": "489dadb88aba05ea03732a5f3d77a477616962cb44dc2d1448cf27dea0a73d26868a6d49ef54f3892e970cf2ebee748f664810e922a49bfd2f0006c45974b70e",
+        "algorithm": "ed25519",
+        "signatureEncoding": "hex"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    }
+  ],
+  "file-encryption-decryption": [
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
+    }
+  ],
+  "image-encryption-decryption": [
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example-1.png",
+        "type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"
+      }
+    },
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example-2.png",
+        "type": "image/png",
+        "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGNgYPgPAAEDAQAIicLsAAAAAElFTkSuQmCC"
+      }
+    }
+  ],
+  "pdf-encryption-decryption": [
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example-1.pdf",
+        "type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA3MiA3Ml0gPj4KZW5kb2JqCnhyZWYKMCA0CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA0IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgoxODQKJSVFT0YK"
+      }
+    },
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example-2.pdf",
+        "type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxNDQgNzJdID4+CmVuZG9iagp4cmVmCjAgNAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNCAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKMTg1CiUlRU9GCg=="
+      }
+    }
+  ],
+  "password-based-file-encryption-decryption": [
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "password": "correct horse battery staple"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
+    }
+  ],
+  "pgp-file-encryption-decryption": [
+    {
+      "options": {
+        "operation": "encrypt",
+        "messagePassword": "correct horse battery staple"
+      },
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {
+        "operation": "encrypt",
+        "messagePassword": "correct horse battery staple"
+      },
+      "file": {
+        "name": "second.txt",
+        "type": "text/plain",
+        "base64": "QSBzZWNvbmQgZmlsZS4K"
+      }
+    }
+  ],
+  "encrypted-file-format-inspector": [
+    {
+      "options": {},
+      "file": {
+        "name": "example.txt",
+        "type": "text/plain",
+        "base64": "SGVsbG8sIGNyeXB0byEK"
+      }
+    },
+    {
+      "options": {},
+      "file": {
+        "name": "example-1.pdf",
+        "type": "application/pdf",
+        "base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA3MiA3Ml0gPj4KZW5kb2JqCnhyZWYKMCA0CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA0IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgoxODQKJSVFT0YK"
+      }
+    }
+  ]
 }

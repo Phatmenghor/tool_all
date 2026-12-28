@@ -59,3 +59,6 @@ movie/docs/evidence/target/
 target-cli/
 docs/report/control/
 docs/report/status/
+docs/parallel/heartbeats/
+docs/parallel/supervisor.json
+docs/parallel/supervisor-history.log

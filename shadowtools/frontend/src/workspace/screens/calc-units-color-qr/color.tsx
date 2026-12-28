@@ -92,7 +92,7 @@ function Swatch({ hex, title, sub, big, id }: { hex: string; title?: string; sub
       )}
       style={{ backgroundColor: hex, color: fg }}
     >
-      {title && <span className="truncate text-[11px] font-medium uppercase tracking-wide opacity-80">{title}</span>}
+      {title && <span className="truncate text-xs font-medium uppercase tracking-wide opacity-80">{title}</span>}
       <span className="font-mono text-sm font-semibold">{copied === id ? m("u.copied") : hex}</span>
       {sub && <span className="truncate text-xs opacity-80">{sub}</span>}
     </AppButton>
@@ -107,7 +107,7 @@ function badge(c: ReportCtx, ratio: number) {
   return (
     <span
       className={cn(
-        "rounded-full px-2 py-0.5 text-[11px] font-medium",
+        "rounded-full px-2 py-0.5 text-xs font-medium",
         good ? "bg-success-50 text-success" : ratio >= 3 ? "bg-warning-50 text-warning" : "bg-error-50 text-error",
       )}
     >
@@ -410,7 +410,7 @@ export function contrastReport(c: ReportCtx): ReactNode {
             <AppTableHead>
               <AppTableRow>
                 <AppTableHeaderCell
-                  className="px-2 py-2 text-left text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
+                  className="px-2 py-2 text-left text-xs font-medium uppercase tracking-wide text-muted-foreground"
                   scope="col"
                 >
                   <span className="sr-only">
@@ -460,7 +460,7 @@ export function contrastReport(c: ReportCtx): ReactNode {
                           style={{ backgroundColor: safeHex(b), color: safeHex(t) }}
                         >
                           <span className="text-lg font-semibold leading-none">Aa</span>
-                          <span className="text-[11px] font-medium tabular-nums">{ratioText(c, ratio)}</span>
+                          <span className="text-xs font-medium tabular-nums">{ratioText(c, ratio)}</span>
                         </div>
                         <div className="mt-1">{badge(c, ratio)}</div>
                       </AppTableCell>

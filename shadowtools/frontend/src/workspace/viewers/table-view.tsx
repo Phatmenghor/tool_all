@@ -3,12 +3,14 @@
 /* A table for results that are a list of records. Sticky header, sortable columns, first 500 rows. */
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useMemo, useState } from "react";
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import type { TableData } from "../lib/json-views";
 import { AppButton, AppTable, AppTableBody, AppTableCell, AppTableHead, AppTableHeaderCell, AppTableRow } from "@/components/custom";
 
 /** Sortable table view of tabular results. */
 export function TableView({ data, className }: { data: TableData; className?: string }) {
+  const { t } = useOptionalI18n();
   const [sort, setSort] = useState<{ col: string; dir: 1 | -1 } | null>(null);
   const rows = useMemo(() => {
     if (!sort) return data.rows;
@@ -69,7 +71,11 @@ export function TableView({ data, className }: { data: TableData; className?: st
           ))}
         </AppTableBody>
       </AppTable>
-      {data.truncated && <p className="p-3 text-xs text-muted-foreground">500+</p>}
+      {data.truncated && (
+        <p className="p-3 text-xs text-muted-foreground">
+          {t("toolAssist.showingFirstRows", { max: data.rows.length, total: `${data.rows.length}+` })}
+        </p>
+      )}
     </div>
   );
 }

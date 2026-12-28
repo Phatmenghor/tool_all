@@ -104,7 +104,7 @@ export function OptionsPopover({ fields, summary, basicNames, values, onChange, 
         <span
           aria-label={t("studio.optionsCount", { count: changedCount })}
           data-testid="options-badge"
-          className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold leading-none text-primary-foreground"
+          className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium leading-none text-primary-foreground"
         >
           {changedCount}
         </span>

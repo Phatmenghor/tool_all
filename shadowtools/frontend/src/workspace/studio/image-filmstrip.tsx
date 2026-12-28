@@ -73,7 +73,7 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
             type="button"
             onClick={onAdd}
             data-testid="filmstrip-add"
-            className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input text-[11px] text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input text-xs text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <ImagePlus className="h-5 w-5" aria-hidden="true" />
             {t("imageStudio.add")}
@@ -127,10 +127,10 @@ function Thumb({
         {image ? (
           <AppImage local src={image.url} alt="" draggable={false} className="h-full w-full object-cover" />
         ) : (
-          <span className="px-1 text-center text-[10px] leading-tight text-muted-foreground">{file.name.split(".").pop()?.toUpperCase()}</span>
+          <span className="px-1 text-center text-xs leading-tight text-muted-foreground">{file.name.split(".").pop()?.toUpperCase()}</span>
         )}
       </AppButton>
-      <span className="pointer-events-none absolute left-1 top-1 rounded bg-popover/90 px-1 text-[10px] font-medium text-foreground">
+      <span className="pointer-events-none absolute left-1 top-1 rounded bg-popover/90 px-1 text-xs font-medium text-foreground">
         {index + 1}
       </span>
       <AppButton
@@ -168,7 +168,7 @@ function Thumb({
       )}
       <p
         className={cn(
-          "mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums",
+          "mt-0.5 w-[76px] truncate text-center text-xs tabular-nums",
           failed ? "text-error" : item?.sizeBytes !== undefined ? (stale ? "text-muted-foreground" : "text-success") : "text-muted-foreground",
         )}
         data-testid={`filmstrip-size-${index}`}

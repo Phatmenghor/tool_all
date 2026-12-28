@@ -200,7 +200,7 @@ export function MediaStudio(props: LayoutProps) {
         <p className="truncate text-sm font-medium text-foreground" title={file.name}>
           {file.name}
         </p>
-        <p className="flex flex-wrap gap-x-2 text-[11px] tabular-nums text-muted-foreground" data-testid="media-info">
+        <p className="flex flex-wrap gap-x-2 text-xs tabular-nums text-muted-foreground" data-testid="media-info">
           <span>{formatBytes(file.size)}</span>
           {original && info.duration ? <span>{clockLabel(info.duration)}</span> : null}
           {original && info.width && info.height ? (
@@ -282,7 +282,7 @@ export function MediaStudio(props: LayoutProps) {
   const rail =
     files.length > 1 || cfg.merge ? (
       <div className="space-y-1.5" data-testid="media-rail">
-        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("fileOrder")}</p>}
+        {cfg.merge && <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{t("fileOrder")}</p>}
         <ul className={cn(cfg.merge ? "space-y-1" : "flex flex-wrap gap-1.5")}>
           {files.map((f, i) => {
             const on = i === idx;
@@ -356,7 +356,7 @@ export function MediaStudio(props: LayoutProps) {
           })}
         </ul>
         {cfg.merge && files.length > 0 && (
-          <p className="text-[11px] tabular-nums text-muted-foreground">
+          <p className="text-xs tabular-nums text-muted-foreground">
             {t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}
           </p>
         )}
@@ -460,7 +460,7 @@ export function MediaStudio(props: LayoutProps) {
         >
           {tt("studio.options")}
           {session.changedCount > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-medium text-primary-foreground">
               {session.changedCount}
             </span>
           )}

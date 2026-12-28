@@ -64,7 +64,6 @@ export function buildToolCopy(slug: string, tool: ColorTool): ToolCopy {
   const nameKh = khmerNameOf(name);
   const groupSlug = GROUP_OF[slug] ?? "color-pickers-and-generators";
   const group = GROUP_META[groupSlug];
-  const optNames = tool.options.map((o) => o.name).join(", ") || "default parameters";
   const isFile = Boolean(tool.files);
 
   const statusEn =
@@ -92,17 +91,14 @@ export function buildToolCopy(slug: string, tool: ColorTool): ToolCopy {
   return {
     name,
     nameKh,
-    overview: [
-      `${name} (${group.name}) processes ${optNames} directly in the browser.${statusEn}${localEn}`,
-      `${nameKh} (${group.nameKh}) ដំណើរការវាល (${optNames}) ដោយផ្ទាល់ក្នុងកម្មវិធីរុករក។${statusKh}${localKh}`,
-    ],
+    overview: [`${name} is part of ${group.name}.${statusEn}${localEn}`, `${nameKh} ស្ថិតក្នុងក្រុម${group.nameKh}។${statusKh}${localKh}`],
     purpose: [
-      `Use ${name} to compute reliable ${group.name.toLowerCase()} output from ${optNames} without external services.`,
-      `ប្រើ ${nameKh} ដើម្បីគណនាលទ្ធផល ${group.nameKh} ពី (${optNames}) យ៉ាងរហ័ស និងត្រឹមត្រូវ។`,
+      `Use ${name} to compute reliable ${group.name.toLowerCase()} output in the browser.`,
+      `ប្រើ ${nameKh} ដើម្បីគណនាលទ្ធផល ${group.nameKh} យ៉ាងរហ័ស និងត្រឹមត្រូវ។`,
     ],
     whenToUse: [
-      `Choose ${name} when your workflow needs ${name.toLowerCase()} with configurable ${optNames} and verifiable browser-side results.`,
-      `ជ្រើសរើស ${nameKh} នៅពេលការងាររបស់អ្នកត្រូវការ ${name} ជាមួយការកំណត់ (${optNames}) ក្នុងកម្មវិធីរុករក។`,
+      `Choose ${name} when your workflow needs ${name.toLowerCase()} with results you can inspect in the browser.`,
+      `ជ្រើសរើស ${nameKh} នៅពេលការងាររបស់អ្នកត្រូវការ ${name} ក្នុងកម្មវិធីរុករក។`,
     ],
     useCases: [
       `Design systems, frontend stylesheets, accessibility audits and QA checks requiring ${name} (${slug}).`,

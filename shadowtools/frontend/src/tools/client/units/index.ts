@@ -2,7 +2,8 @@
  * 50-digit decimal maths with exact definitions (unit-data.json is exported from unit_data.py by scripts/export_py_data.py),
  * one table-driven `linear` converter for 22 tools and dedicated engines for temperature, CSS, DPI, sound, cooking, sizes, paper and SI prefixes. */
 import DecimalBase from "decimal.js";
-import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, type ReportData, type ReportEngine } from "../shared/report";
+import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, type ReportData } from "../shared/report";
+import type { ClientToolInput } from "@/tools/types";
 import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import RAW from "./unit-data.json";
 import { runtimeT } from "@/i18n/runtime";
@@ -254,7 +255,7 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
 
 /** Wrap a converter as a no-file engine. */
 const engine =
-  (fn: (o: Options) => ReportData): ReportEngine =>
+  (fn: (o: Options) => ReportData): ((input: ClientToolInput) => ReportData) =>
   ({ options, files }) => {
     noFiles(files);
     return fn(options);
@@ -421,7 +422,7 @@ const storageExtra: Extra = (_v, f, t, base, _o, sig) => ({
   toStandard: tx(standard(t)),
   bits: fmt(base.mul(8), sig),
 });
-export const UNIT_ENGINES: Record<string, ReportEngine> = pickSlugs(
+export const UNIT_ENGINES = pickSlugs(
   {
     "length-distance-converter": lin("length-distance-converter"),
     "weight-mass-converter": lin("weight-mass-converter", {

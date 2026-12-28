@@ -2,8 +2,9 @@
 
 /* Split PDF planner: pick how to cut with icon cards, fill the ONE input that mode needs, and see the files it will make. */
 import { useState } from "react";
-import { Files, FileText, Ruler, Scissors, SplitSquareHorizontal } from "lucide-react";
-import { AppInput, AppToggleButton } from "@/components/custom";
+import { AlertTriangle, Files, FileText, Ruler, Scissors, SplitSquareHorizontal } from "lucide-react";
+import { AppAlert, AppInput, AppToggleButton } from "@/components/custom";
+import { balancedPartRanges } from "@/tools/pdf/organize-engines";
 import { parsePageSelection } from "@/tools/pdf/pdf-shared";
 import { cn } from "@/lib/utils";
 import { PdfFileSwitcher } from "./pdf-file-switcher";
@@ -40,15 +41,18 @@ const posInt = (v: unknown, d: number) => {
 
 /** Page groups a mode makes, or null when it can't be known without building the files (size mode). */
 export function planSplit(values: Record<string, unknown>, total: number): string[] | null {
+  if (total <= 0) return [];
   const mode = String(values.mode ?? "every-page");
   const range = (a: number, b: number) => (a === b ? `${a}` : `${a}-${b}`);
   if (mode === "every-page") return Array.from({ length: total }, (_, i) => `${i + 1}`);
-  if (mode === "every-n" || mode === "parts") {
-    const step =
-      mode === "every-n" ? Math.min(total, posInt(values.every, 2)) : Math.ceil(total / Math.min(total, posInt(values.parts, 2)));
+  if (mode === "every-n") {
+    const step = Math.min(total, posInt(values.every, 2));
     const out: string[] = [];
     for (let s = 1; s <= total; s += step) out.push(range(s, Math.min(total, s + step - 1)));
     return out;
+  }
+  if (mode === "parts") {
+    return balancedPartRanges(total, posInt(values.parts, 2)).map(([a, b]) => range(a + 1, b + 1));
   }
   if (mode === "ranges") {
     const groups = String(values.ranges ?? "")
@@ -57,8 +61,11 @@ export function planSplit(values: Record<string, unknown>, total: number): strin
       .filter(Boolean);
     return groups
       .map((g) => {
-        const n = parsePageSelection(g, total).length;
-        return n ? g : "";
+        try {
+          return parsePageSelection(g, total).length ? g : "";
+        } catch {
+          return "";
+        }
       })
       .filter(Boolean);
   }
@@ -73,8 +80,17 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
   const mode = String(values.mode ?? "every-page");
   const total = activeItem?.pageCount ?? pageCount ?? 0;
   const plan = total ? planSplit(values, total) : null;
+  const rawRanges = String(values.ranges ?? "").trim();
+  const rawRangeGroups =
+    mode === "ranges"
+      ? rawRanges
+          .split(";")
+          .map((g) => g.trim())
+          .filter(Boolean)
+      : [];
+  const hasInvalidRanges = mode === "ranges" && total > 0 && rawRangeGroups.length > 0 && (plan?.length ?? 0) < rawRangeGroups.length;
   const num = (key: string, label: string, min: number, max: number, def: number, suffix: string, step = 1) => (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <span className="text-sm text-muted-foreground">{label}</span>
       <AppInput
         type="number"
@@ -82,11 +98,12 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
         max={max}
         step={step}
         value={String(values[key] ?? def)}
+        placeholder={String(def)}
         disabled={disabled}
         aria-label={label}
         data-testid={`split-${key}`}
         onChange={(e) => setValues({ [key]: e.target.value === "" ? "" : Number(e.target.value) })}
-        className="h-[var(--control-md)] w-24 rounded-lg text-center"
+        className="h-[var(--control-md)] w-24 rounded-lg text-center tabular-nums"
       />
       <span className="text-sm text-muted-foreground">{suffix}</span>
     </div>
@@ -94,7 +111,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
 
   return (
     <div className="space-y-4" data-testid="split-planner">
-      <div role="radiogroup" aria-label={tr("Split mode")} className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+      <div role="radiogroup" aria-label={tr("Split mode")} className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {MODES.map(({ id, label, hint, Icon }) => {
           const on = mode === id;
           return (
@@ -106,13 +123,13 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               data-testid={`split-mode-${id}`}
               onClick={() => setValues({ mode: id })}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-xl border p-3 text-center transition",
+                "flex min-w-0 flex-col items-center gap-1 rounded-xl border p-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
                 on ? "border-primary bg-primary/10 ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50 hover:bg-muted/40",
               )}
             >
-              <Icon className={cn("h-5 w-5", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
-              <span className={cn("text-sm font-medium", on && "text-primary")}>{tr(label)}</span>
-              <span className="text-[11px] text-muted-foreground">{tr(hint)}</span>
+              <Icon className={cn("h-5 w-5 shrink-0", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
+              <span className={cn("break-words text-sm font-medium", on && "text-primary")}>{tr(label)}</span>
+              <span className="break-words text-xs text-muted-foreground">{tr(hint)}</span>
             </AppToggleButton>
           );
         })}
@@ -133,7 +150,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               onChange={(e) => setValues({ ranges: e.target.value })}
               className="rounded-lg"
             />
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {tr("Each group between “;” becomes its own file. Use commas inside a group (1-2, 5) to join pages.")}
             </p>
           </div>
@@ -159,20 +176,33 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
             {plan === null ? (
               <span>{tr("Splits into files of up to {{mb}} MB, keeping whole pages together.", { mb: String(values.maxMb ?? 2) })}</span>
             ) : plan.length === 0 ? (
-              <span className="text-muted-foreground">{tr("Type the pages for each file to see the result.")}</span>
+              rawRangeGroups.length > 0 ? (
+                <AppAlert look="compact" role="alert" data-testid="split-range-warning">
+                  <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: rawRanges, total })}</span>
+                </AppAlert>
+              ) : (
+                <span className="text-muted-foreground">{tr("Type the pages for each file to see the result.")}</span>
+              )
             ) : (
               <>
                 <p>
-                  <b>
+                  <span className="font-medium tabular-nums">
                     {tr(plan.length === 1 ? "{{count}} file from {{total}} pages" : "{{count}} files from {{total}} pages", {
                       count: plan.length,
                       total,
                     })}
-                  </b>
+                  </span>
                   {fileCount > 1
                     ? tr(" · Previewing {{name}}; {{count}} PDFs total", { name: activeItem?.name ?? "PDF", count: fileCount })
                     : ""}
                 </p>
+                {hasInvalidRanges && (
+                  <AppAlert look="compact" role="status" className="text-warning [&>svg]:text-warning" data-testid="split-range-warning">
+                    <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{tr("Some ranges do not match this {{total}}-page PDF. Fix them before splitting.", { total })}</span>
+                  </AppAlert>
+                )}
                 <div className="flex flex-wrap gap-1.5">
                   {plan.slice(0, 24).map((g, i) => (
                     <span key={i} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs tabular-nums">

@@ -3,7 +3,7 @@
 /* Input pane for Nginx log analyzers: local file picker (up to 200 MB, .log / .txt / .gz, read in browser only) plus pasted log editor. */
 import { useRef } from "react";
 import { FileUp, X } from "lucide-react";
-import { AppButton, AppFileInput } from "@/components/custom";
+import { AppButton, AppFileInput, AppIconButton } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { formatBytes, MAX_LOG_BYTES, MAX_LOG_MB } from "@/tools/client/nginx/logs/engine";
 import { MAX_TEXT } from "../../../hooks/use-tool-runner";
@@ -15,11 +15,13 @@ export function LogInput(props: LayoutProps) {
   const { shape, session, runner, onSample } = props;
   const { t } = useOptionalI18n();
   const fileRef = useRef<HTMLInputElement>(null);
+  const openRef = useRef<HTMLButtonElement>(null);
 
   const file = session.files[0] ?? null;
   const tooBig = Boolean(file && file.size > MAX_LOG_BYTES);
   const spec = shape.inputs[0];
   const inputId = spec?.id ?? "text";
+  const defaultSample = spec?.kind === "field" ? spec.field.default : undefined;
   const disabled = runner.running && !shape.live;
 
   const onFiles = (files: File[]) => {
@@ -32,6 +34,7 @@ export function LogInput(props: LayoutProps) {
       <div className="shrink-0 space-y-2 border-b border-border/60 bg-muted/20 px-3 py-2.5" data-testid="nginx-log-file-bar">
         <div className="flex flex-wrap items-center gap-2">
           <AppButton
+            ref={openRef}
             type="button"
             size="sm"
             variant="outline"
@@ -44,23 +47,21 @@ export function LogInput(props: LayoutProps) {
           </AppButton>
 
           {file ? (
-            <div className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg border bg-background px-2.5 py-1 text-xs">
-              <span className="truncate font-mono" title={file.name}>
+            <div className="flex min-w-0 flex-1 basis-40 items-center justify-between gap-2 rounded-lg border bg-background px-2.5 py-1 text-xs">
+              <span className="min-w-0 truncate font-mono" title={file.name}>
                 {file.name} <span className="text-muted-foreground">({formatBytes(file.size)})</span>
               </span>
-              <AppButton
-                type="button"
-                size="sm"
-                variant="ghost"
+              <AppIconButton
+                label={t("studio.scan.removeLog")}
                 disabled={disabled}
-                onClick={() => session.setFiles([])}
-                aria-label={t("studio.scan.removeLog")}
-                title={t("studio.scan.removeLog")}
+                onClick={() => {
+                  session.setFiles([]);
+                  openRef.current?.focus();
+                }}
                 data-testid="nginx-log-remove-file"
               >
-                <X className="size-3.5" aria-hidden="true" />
-                {t("studio.scan.removeLog")}
-              </AppButton>
+                <X className="size-4" aria-hidden="true" />
+              </AppIconButton>
             </div>
           ) : (
             <p className="text-xs text-muted-foreground">{t("studio.scan.logHint", { mb: MAX_LOG_MB })}</p>
@@ -72,6 +73,7 @@ export function LogInput(props: LayoutProps) {
             {t("studio.scan.logTooBig", { mb: MAX_LOG_MB })}
           </p>
         )}
+        {file && <p className="text-xs text-muted-foreground">{t("studio.scan.pasteIgnored")}</p>}
 
         <AppFileInput
           ref={fileRef}
@@ -84,13 +86,14 @@ export function LogInput(props: LayoutProps) {
       <div className="min-h-[7rem] flex-1">
         <InputEditor
           id={inputId.replace(/[^a-z0-9-]/gi, "-")}
-          label={file ? t("studio.scan.pasteIgnored") : t("studio.scan.logText")}
+          label={t("studio.scan.logText")}
           value={session.inputText(inputId)}
           onChange={(v) => session.setInputText(inputId, v)}
           language="text"
           onSample={onSample ?? undefined}
+          sample={typeof defaultSample === "string" ? defaultSample : undefined}
           maxChars={MAX_TEXT}
-          disabled={disabled}
+          disabled={disabled || Boolean(file)}
           hideUpload
         />
       </div>

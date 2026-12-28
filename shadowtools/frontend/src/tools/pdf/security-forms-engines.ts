@@ -44,8 +44,14 @@ export async function unlockProtectedPdf(file: File, password: string): Promise<
   for (const p of copied) clean.addPage(p);
   const title = src.getTitle();
   const author = src.getAuthor();
+  const subject = src.getSubject();
+  const keywords = src.getKeywords();
+  const creator = src.getCreator();
   if (title) clean.setTitle(title);
   if (author) clean.setAuthor(author);
+  if (subject) clean.setSubject(subject);
+  if (keywords) clean.setKeywords(keywords.split(/[\s,;]+/).filter(Boolean));
+  if (creator) clean.setCreator(creator);
   const saved = await clean.save();
   return { filename: `${stemOf(file.name)}_unlocked.pdf`, blob: pdfBlob(saved), pageCount: clean.getPageCount() };
 }

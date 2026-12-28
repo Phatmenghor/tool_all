@@ -108,14 +108,14 @@ export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemo
               <ImageThumb file={it.file} />
             )}
           </AppButton>
-          <span className="absolute left-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground/80 px-1 text-[11px] font-semibold tabular-nums text-background">
+          <span className="absolute left-2 top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-foreground/80 px-1 text-xs font-semibold tabular-nums text-background">
             {idx + 1}
           </span>
           <GripVertical className="absolute right-2 top-2 h-4 w-4 text-muted-foreground opacity-70" aria-hidden="true" />
           <p className="mt-1.5 truncate text-xs font-medium" title={it.file.name}>
             {it.file.name}
           </p>
-          <p className="truncate text-[11px] tabular-nums text-muted-foreground">
+          <p className="truncate text-xs tabular-nums text-muted-foreground">
             {formatBytes(it.file.size)}
             {it.pageCount !== undefined ? ` · ${t("pdfws.pagesCount", { count: it.pageCount })}` : ""}
           </p>

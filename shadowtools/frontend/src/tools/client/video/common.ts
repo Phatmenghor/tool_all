@@ -51,8 +51,10 @@ export function parseTime(raw: unknown, label: string, fallback: number | null):
 }
 
 export const fmtTime = (s: number) => {
-  const m = Math.floor(s / 60);
-  return `${m}:${(s - m * 60).toFixed(1).padStart(4, "0")}`;
+  const tenths = Math.round(s * 10);
+  const minutes = Math.floor(tenths / 600);
+  const seconds = (tenths % 600) / 10;
+  return `${minutes}:${seconds.toFixed(1).padStart(4, "0")}`;
 };
 
 export const num = (v: unknown, def: number) => {

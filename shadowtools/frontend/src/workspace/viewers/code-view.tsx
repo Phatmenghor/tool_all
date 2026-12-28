@@ -124,7 +124,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
                     aria-hidden="true"
                     style={{ minWidth: `${gutter + 2}ch` }}
                     className={cn(
-                      "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground/70",
+                      "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground",
                       bad && "bg-destructive/20 font-semibold text-destructive",
                     )}
                   >

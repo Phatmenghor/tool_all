@@ -13,3 +13,12 @@ a05-api-url	999413e77691	2026-12-28 09:31	vitest api+url+docs: 2035 pass, 0 fail
 frontend	7bda9ac1c222	2026-12-28 19:37	tsc+lint clean, vitest 17704 pass 9 skip (2026-12-28 MacBook)
 backend	7bda9ac1c222	2026-12-28 19:37	548/0/0 on H2 and PostgreSQL 16
 sweep	74978dcd52c2	2026-12-28 19:39	2891/6018 approved; execution FAIL 137, translation FAIL 401, validation FAIL 2
+w01-git	aa90f81b8104	2026-12-28 20:41	58 tests passed across the Git screen, contract, documentation and known-answer statistics suites.
+w04-cron	e59b1084efcc	2026-12-28 20:45	160 tests passed across the Cron workspace, contract, documentation and known-answer suites.
+w06-url	cb503ae44526	2026-12-28 20:50	887 passed, 2 opt-in source dumps skipped, targeted ESLint and git diff --check passed.
+w07-color	cb503ae44526	2026-12-28 20:51	487 targeted tests passed across 13 files, including 778 documented Color examples.
+w09-crypto	b6ab68d48b7d	2026-12-28 20:56	60 targeted Vitest tests passed; targeted ESLint and git diff --check passed. Browser and backend remain pending.
+w10-encoding	2f8be679a793	2026-12-28 20:58	835 targeted Vitest tests across 15 files, targeted ESLint, and git diff --check passed.
+w12-sql	caebcbc333f2	2026-12-28 21:04	50 tests across five targeted Vitest files passed under the shared lock; git diff --check clean.
+w13-json	8f705adfe256	2026-12-28 21:05	367 engine tests and 335 workspace tests passed. Three Java checks and two W14 layout checks excluded from final runs.
+w15-nginx	9b06fa8287ad	2026-12-28 21:09	534 targeted tests across 22 files; final focused rerun passed 76 tests in four files.

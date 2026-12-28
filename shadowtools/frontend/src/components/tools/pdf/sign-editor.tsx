@@ -3,13 +3,14 @@
 /* sign-pdf editor: the real PDF page with any number of signatures on it. Draw on the page, type a name or upload an image,
  * then drag each signature where it belongs. Switch pages and PDFs freely: every PDF keeps its own signatures. */
 import { AppImage } from "@/components/custom/app-image";
-import { Loader2, Trash2, X } from "lucide-react";
+import { AlertTriangle, ChevronLeft, ChevronRight, Loader2, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import {
   AppSkeleton,
   AppAlert,
   AppButton,
   AppFileInput,
+  AppIconButton,
   AppInput,
   AppSegmentBar,
   AppSelect,
@@ -35,6 +36,7 @@ interface SignEditorFile {
   name: string;
   file: File;
   pageCount: number;
+  password?: string;
 }
 
 interface Props {
@@ -70,7 +72,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
   const cur = files[Math.min(fileIdx, files.length - 1)];
   const pageCount = cur?.pageCount ?? 1;
   const pageNo = Math.min(page, pageCount);
-  const { page: preview, error: pageError } = usePdfPagePreview(cur?.file ?? null, pageNo);
+  const { page: preview, error: pageError } = usePdfPagePreview(cur?.file ?? null, pageNo, cur?.password);
   const [shown, setShown] = useState<{ key: string; page: NonNullable<typeof preview> } | null>(null);
   const [pageInput, setPageInput] = useState("1");
   useEffect(() => {
@@ -114,7 +116,12 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
   };
 
   const remove = (id: string) => {
-    setList(list.filter((s) => s.id !== id));
+    const target = list.find((s) => s.id === id);
+    const next = list.filter((s) => s.id !== id);
+    if (target && !next.some((s) => s.url === target.url)) {
+      URL.revokeObjectURL(target.url);
+    }
+    setList(next);
     setSelected(null);
   };
   const fit = (s: SignStamp): SignStamp => {
@@ -233,34 +240,35 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
 
   return (
     <div className="space-y-3" data-testid="sign-editor">
-      <div className="flex flex-wrap items-center gap-2 text-xs">
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 bg-muted/30 p-1.5 text-xs">
         {files.length > 1 && (
-          <AppSelect
-            size="sm"
-            aria-label={tr("Swap PDF")}
-            value={String(Math.min(fileIdx, files.length - 1))}
-            onValueChange={(v) => {
-              setFileIdx(Number(v));
-              setPage(1);
-              setSelected(null);
-            }}
-            options={files.map((f, i) => ({
-              value: String(i),
-              label: `${f.name}${(stamps[f.id]?.length ?? 0) > 0 ? ` (${stamps[f.id].length})` : ""}`,
-            }))}
-          />
+          <div className="min-w-0 max-w-full sm:max-w-[200px]">
+            <AppSelect
+              size="sm"
+              aria-label={tr("Swap PDF")}
+              value={String(Math.min(fileIdx, files.length - 1))}
+              onValueChange={(v) => {
+                setFileIdx(Number(v));
+                setPage(1);
+                setSelected(null);
+              }}
+              options={files.map((f, i) => ({
+                value: String(i),
+                label: `${f.name}${(stamps[f.id]?.length ?? 0) > 0 ? ` (${stamps[f.id].length})` : ""}`,
+              }))}
+            />
+          </div>
         )}
         <div className="inline-flex items-center gap-1" role="group" aria-label={tr("Page")}>
-          <AppButton
-            type="button"
-            size="sm"
+          <AppIconButton
             variant="outline"
             disabled={pageNo <= 1}
-            aria-label={tr("Previous page")}
+            label={tr("Previous page")}
+            className="h-[var(--control-sm)] w-[var(--control-sm)]"
             onClick={() => setPage(pageNo - 1)}
           >
-            ‹
-          </AppButton>
+            <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          </AppIconButton>
           <label className="inline-flex items-center gap-1 tabular-nums" data-testid="sign-page-label">
             <span className="sr-only">{tr("Go to page")}</span>
             <AppInput
@@ -280,26 +288,26 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
               onKeyDown={(e) => {
                 if (e.key === "Enter") (e.target as HTMLInputElement).blur();
               }}
-              className="h-8 w-16 rounded-lg px-2 text-center text-xs"
+              className="h-[var(--control-sm)] w-14 rounded-lg px-2 text-center text-xs tabular-nums"
             />
-            <span className="text-muted-foreground">/ {pageCount}</span>
+            <span className="tabular-nums text-muted-foreground">/ {pageCount}</span>
           </label>
-          <AppButton
-            type="button"
-            size="sm"
+          <AppIconButton
             variant="outline"
             disabled={pageNo >= pageCount}
-            aria-label={tr("Next page")}
+            label={tr("Next page")}
+            className="h-[var(--control-sm)] w-[var(--control-sm)]"
             onClick={() => setPage(pageNo + 1)}
           >
-            ›
-          </AppButton>
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </AppIconButton>
         </div>
         <AppButton
           type="button"
           size="sm"
           variant={panel === "draw" ? "default" : "outline"}
           disabled={disabled}
+          aria-pressed={panel === "draw"}
           data-testid="sign-draw"
           onClick={() => setPanel(panel === "draw" ? null : "draw")}
         >
@@ -310,6 +318,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
           size="sm"
           variant={panel === "type" ? "default" : "outline"}
           disabled={disabled}
+          aria-pressed={panel === "type"}
           onClick={() => setPanel(panel === "type" ? null : "type")}
         >
           {tr("Type")}
@@ -325,24 +334,22 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
             if (f) void addStamp(f);
           }}
         />
-        {selected && list.some((s) => s.id === selected) && (
-          <>
-            <AppButton
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled={disabled}
-              onClick={() => {
-                const s = list.find((x) => x.id === selected)!;
-                const extra = Array.from({ length: pageCount }, (_, i) => i + 1)
-                  .filter((p) => p !== s.page && !list.some((o) => o.page === p && o.file === s.file))
-                  .map((p) => ({ ...s, id: uid(), page: p }));
-                setList([...list, ...extra]);
-              }}
-            >
-              {tr("Copy to all pages")}
-            </AppButton>
-          </>
+        {pageCount > 1 && selected && list.some((s) => s.id === selected) && (
+          <AppButton
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={disabled}
+            onClick={() => {
+              const s = list.find((x) => x.id === selected)!;
+              const extra = Array.from({ length: pageCount }, (_, i) => i + 1)
+                .filter((p) => p !== s.page && !list.some((o) => o.page === p && o.file === s.file))
+                .map((p) => ({ ...s, id: uid(), page: p }));
+              setList([...list, ...extra]);
+            }}
+          >
+            {tr("Copy to all pages")}
+          </AppButton>
         )}
       </div>
 
@@ -411,8 +418,14 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
             aria-label={tr("Typed signature")}
             value={typed}
             onChange={(e) => setTyped(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !disabled) {
+                e.preventDefault();
+                void commit();
+              }
+            }}
             placeholder={tr("Your name")}
-            className="h-9 min-w-40 flex-1"
+            className="h-[var(--control-md)] min-w-0 flex-1 basis-40"
             style={{ color, font: SIGN_FONTS[fontIdx].css.replace("{size}", "18") }}
           />
           {swatches}
@@ -440,7 +453,10 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       {pageCount > 1 && story}
 
       {pageError ? (
-        <p className="text-xs text-destructive">{tr("This page could not be shown.")}</p>
+        <AppAlert look="soft" role="alert">
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{tr("This page could not be shown.")}</span>
+        </AppAlert>
       ) : !view ? (
         <AppSkeleton
           className="mx-auto w-full max-w-md overflow-hidden rounded-lg border border-border bg-muted/40"
@@ -473,7 +489,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
               src={view.url}
               alt={tr("Page {{n}}", { n: pageNo })}
               className={cn(
-                "pointer-events-none absolute inset-0 h-full w-full transition duration-200",
+                "pointer-events-none absolute inset-0 h-full w-full transition duration-200 motion-reduce:transition-none",
                 loading && "scale-[0.995] opacity-40 blur-[1px]",
               )}
               draggable={false}
@@ -484,21 +500,23 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 data-testid="sign-trash"
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border border-white/70 shadow-lg backdrop-blur transition-all duration-150",
-                  overTrash ? "h-14 w-14 bg-destructive text-destructive-foreground" : "h-11 w-11 bg-black/60 text-white",
+                  "pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border shadow-lg backdrop-blur transition-all duration-150 motion-reduce:transition-none",
+                  overTrash
+                    ? "h-14 w-14 border-destructive bg-destructive text-destructive-foreground"
+                    : "h-11 w-11 border-border bg-card/95 text-foreground",
                 )}
               >
-                <Trash2 className={cn("transition-all", overTrash ? "h-6 w-6" : "h-5 w-5")} />
+                <Trash2 className={cn("transition-all motion-reduce:transition-none", overTrash ? "h-6 w-6" : "h-5 w-5")} />
               </div>
             )}
             {loading && (
               <div
-                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-white/40"
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/70 backdrop-blur-[1px]"
                 data-testid="sign-loading"
                 role="status"
               >
-                <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
-                <span className="text-xs font-medium text-neutral-700">{tr("Loading page {{n}}…", { n: pageNo })}</span>
+                <Loader2 className="h-6 w-6 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
+                <span className="text-xs font-medium text-foreground">{tr("Loading page {{n}}…", { n: pageNo })}</span>
               </div>
             )}
             {!loading &&
@@ -508,10 +526,12 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                   role="slider"
                   tabIndex={0}
                   aria-label={tr("Signature: drag to move")}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
                   aria-valuenow={Math.round(s.x)}
                   aria-valuetext={`${Math.round(s.x)}% from left, ${Math.round(s.y)}% from top`}
                   className={cn(
-                    "absolute cursor-move touch-none transition-opacity",
+                    "absolute cursor-move touch-none transition-opacity motion-reduce:transition-none",
                     dragId === s.id && overTrash && "opacity-40",
                     selected === s.id ? "ring-2 ring-primary" : "ring-1 ring-primary/40 hover:ring-primary/70",
                   )}
@@ -539,11 +559,9 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 >
                   <AppImage local src={s.url} alt="" className="pointer-events-none h-full w-full" draggable={false} />
                   {selected === s.id && !disabled && (
-                    <AppButton
-                      type="button"
-                      size="icon"
+                    <AppIconButton
                       variant="destructive"
-                      aria-label={tr("Remove signature")}
+                      label={tr("Remove signature")}
                       title={tr("Remove")}
                       data-testid="sign-stamp-remove"
                       onPointerDown={(e) => e.stopPropagation()}
@@ -551,10 +569,10 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                         e.stopPropagation();
                         remove(s.id);
                       }}
-                      className="absolute -right-3 -top-3 h-6 w-6 rounded-full border-2 border-white p-0 hover:scale-110"
+                      className="absolute -right-3 -top-3 h-6 w-6 rounded-full border-2 border-background p-0 transition-transform hover:scale-110 motion-reduce:transition-none"
                     >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
-                    </AppButton>
+                    </AppIconButton>
                   )}
                   {selected === s.id && !disabled && (
                     <>
@@ -563,21 +581,21 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                         title={tr("Width")}
                         data-testid="sign-handle-w"
                         onPointerDown={down(s, "w")}
-                        className="absolute -right-1.5 top-1/2 h-6 w-3 -translate-y-1/2 cursor-ew-resize touch-none rounded-full border-2 border-white bg-primary shadow"
+                        className="absolute -right-1.5 top-1/2 h-6 w-3 -translate-y-1/2 cursor-ew-resize touch-none rounded-full border-2 border-background bg-primary shadow"
                       />
                       <span
                         aria-hidden="true"
                         title={tr("Height")}
                         data-testid="sign-handle-h"
                         onPointerDown={down(s, "h")}
-                        className="absolute -bottom-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize touch-none rounded-full border-2 border-white bg-primary shadow"
+                        className="absolute -bottom-1.5 left-1/2 h-3 w-6 -translate-x-1/2 cursor-ns-resize touch-none rounded-full border-2 border-background bg-primary shadow"
                       />
                       <span
                         aria-hidden="true"
                         title={tr("Zoom")}
                         data-testid="sign-handle-zoom"
                         onPointerDown={down(s, "resize")}
-                        className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize touch-none rounded-full border-2 border-white bg-primary shadow"
+                        className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize touch-none rounded-full border-2 border-background bg-primary shadow"
                       />
                     </>
                   )}
@@ -587,7 +605,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
         </div>
       )}
 
-      <p className="text-center text-[11px] text-muted-foreground">
+      <p className="text-center text-xs text-muted-foreground">
         {list.length === 0
           ? tr("Draw, type or upload a signature, then drag it into place.")
           : tr(

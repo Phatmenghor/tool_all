@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadCategoryEngines } from "@/tools/client";
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
-import { extOf } from "../codec";
+import { extOf, lengthLabel } from "../codec";
 
 describe("audio tools registry", () => {
   it("has a browser engine for every audio tool, and nothing else", async () => {
@@ -21,6 +21,10 @@ describe("audio tools registry", () => {
     const engines = await loadCategoryEngines("audio-tools");
     const f = new File([new Uint8Array(8)], "a.mp3");
     await expect(engines["audio-format-converter"]({ text: "", options: {}, files: [f] })).rejects.toThrow(/cannot process audio/);
+  });
+
+  it("carries a rounded audio duration into the next minute", () => {
+    expect(lengthLabel({ rate: 100, ch: [new Float32Array(5998)] })).toBe("1:00.0");
   });
 
   it("recognises formats by file name", () => {

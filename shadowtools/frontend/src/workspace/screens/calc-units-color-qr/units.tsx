@@ -2,20 +2,28 @@
 
 /* Unit converters: a value with a From and a To unit and a swap button, a big answer, and a live table of the value in every unit. */
 import { ArrowLeftRight, Search } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
-import { AppButton, AppInput, AppSelect, AppLabel as Label } from "@/components/custom";
-import { OptionsForm } from "@/components/tools/options-form";
+import { useId, useState, type ReactNode } from "react";
+import { AppButton, AppIconButton, AppInput, AppSelect, AppLabel as Label } from "@/components/custom";
+import { OptionsForm, withDefaults, type OptionValues } from "@/components/tools/options-form";
+import { engineText } from "@/components/tools/report-text";
+import { UNIT_ENGINES } from "@/tools/client/units";
 import type { OptionField } from "@/features/categories";
 import type { LayoutProps } from "../../lib/types";
 import { compact, type ReportCtx } from "./ctx";
 import { CopyButton, DataTable, HeroCard, Note, StatGrid, formatValue, type Rec } from "./kit";
 import { useMsg } from "./messages";
 
+// The engine can return up to 30 significant digits. Keep those exact strings for display.
+function formatConversion(value: unknown, intl: string) {
+  const raw = String(value ?? "");
+  return raw.replace(/[^0-9]/g, "").replace(/^0+/, "").length > 15 ? raw : formatValue(raw, "num", intl);
+}
+
 const rows = (v: unknown): Rec[] => (Array.isArray(v) ? (v as Rec[]).filter((r) => r && typeof r === "object") : []);
 
 /** Input pane: the value, the two units side by side with a swap button, then whatever else this converter needs (CSS sizes). */
 export function UnitInput(props: LayoutProps) {
-  const { detail, shape, session, runner } = props;
+  const { detail, shape, session } = props;
   const { m, locale } = useMsg();
   const kh = locale === "kh";
   const fields = detail.definition.options ?? [];
@@ -30,10 +38,18 @@ export function UnitInput(props: LayoutProps) {
 
   const fromV = String(session.values.from_unit ?? from?.default ?? "");
   const toV = String(session.values.to_unit ?? to?.default ?? "");
-  const converted = typeof runner.output?.json?.converted === "string" ? (runner.output.json.converted as string) : null;
-
+  const helpId = useId();
+  const help = (kh && value?.helpKh?.trim()) || value?.help;
   const swap = () => {
-    session.setValues({ ...session.values, from_unit: toV, to_unit: fromV, ...(converted ? { value: converted } : {}) });
+    const next: OptionValues = { ...session.values, from_unit: toV, to_unit: fromV };
+    try {
+      const options = { ...withDefaults(fields, session.values), all_units: false };
+      const result = UNIT_ENGINES[detail.tool.slug]({ text: "", options });
+      if (typeof result.converted === "string") next.value = result.converted;
+    } catch {
+      // Keep incomplete or invalid input available for correction after changing units.
+    }
+    session.setValues(next);
   };
 
   return (
@@ -41,10 +57,12 @@ export function UnitInput(props: LayoutProps) {
       {value && (
         <div className="space-y-1.5">
           <Label htmlFor="unit-value" className="block text-xs font-medium text-foreground/80">
-            {label(value)} <span className="text-destructive">*</span>
+            {label(value)} {value.required && <span className="text-destructive">*</span>}
           </Label>
           <AppInput
             id="unit-value"
+            aria-required={value.required}
+            aria-describedby={help ? helpId : undefined}
             inputMode="decimal"
             autoComplete="off"
             spellCheck={false}
@@ -54,7 +72,11 @@ export function UnitInput(props: LayoutProps) {
             className="h-12 text-lg font-medium tabular-nums"
             data-testid="unit-value"
           />
-          {value.help && <p className="text-xs text-muted-foreground">{(kh && value.helpKh?.trim()) || value.help}</p>}
+          {help && (
+            <p id={helpId} className="text-xs text-muted-foreground">
+              {help}
+            </p>
+          )}
         </div>
       )}
       <div className="grid grid-cols-1 items-end gap-3 min-[460px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
@@ -71,17 +93,16 @@ export function UnitInput(props: LayoutProps) {
             data-testid="unit-from"
           />
         </div>
-        <AppButton
+        <AppIconButton
           bare
-          type="button"
           onClick={swap}
-          aria-label={m("u.swapUnits")}
-          title={m("u.swapUnits")}
+          label={m("u.swapUnits")}
+          disabled={!fromV || !toV || fromV === toV}
           data-testid="unit-swap"
           className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground outline-none transition-colors hover:border-primary/50 hover:text-primary focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none max-[459px]:rotate-90"
         >
           <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
-        </AppButton>
+        </AppIconButton>
         <div className="space-y-1.5">
           <Label htmlFor="unit-to" className="block text-xs font-medium text-foreground/80">
             {label(to)}
@@ -106,18 +127,31 @@ export function UnitInput(props: LayoutProps) {
   );
 }
 
-/** Table of the value in every unit: filter it, click a row to convert to that unit. */
+/** Table of the value in every unit, with filterable destination buttons. */
 function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
-  const { m } = useMsg();
+  const { m, locale } = useMsg();
   const [q, setQ] = useState("");
   const all = rows(c.d.allUnits);
   const toField = (p.detail.definition.options ?? []).find((f) => f.name === "to_unit");
-  const optByLabel = useMemo(() => new Map((toField?.options ?? []).map((o) => [o.label, o.value])), [toField]);
+  const choices = toField?.options ?? [];
+  const fromField = (p.detail.definition.options ?? []).find((f) => f.name === "from_unit");
   const toValue = String(p.session.values.to_unit ?? toField?.default ?? "");
-  const fromValue = String(p.session.values.from_unit ?? "");
-  const valueOf = (r: Rec) => optByLabel.get(`${String(r.unit)} (${String(r.symbol)})`);
+  const fromValue = String(p.session.values.from_unit ?? fromField?.default ?? "");
+  const choiceOf = (r: Rec) => {
+    const label = `${String(r.unit)} (${String(r.symbol)})`;
+    return choices.find((o) => o.label === label || o.labelKh === label);
+  };
   const needle = q.trim().toLowerCase();
-  const shown = needle ? all.filter((r) => `${String(r.unit)} ${String(r.symbol)}`.toLowerCase().includes(needle)) : all;
+  const shown = needle
+    ? all.filter((r) => {
+        const choice = choiceOf(r);
+        return [r.unit, r.symbol, choice?.label, choice?.labelKh].some((value) =>
+          String(value ?? "")
+            .toLowerCase()
+            .includes(needle),
+        );
+      })
+    : all;
   return (
     <section className="space-y-2" data-testid="all-units">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -136,36 +170,59 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
           </label>
         )}
       </div>
-      <p className="text-xs text-muted-foreground">{m("u.clickRowHint")}</p>
-      <DataTable
-        testId="all-units-table"
-        rows={shown}
-        max={60}
-        onRowClick={(r) => {
-          const v = valueOf(r);
-          if (v) p.session.setValue("to_unit", v);
-        }}
-        rowClass={(r) => {
-          const v = valueOf(r);
-          return v && v === toValue ? "bg-primary/10 font-medium" : v && v === fromValue ? "bg-info/10" : undefined;
-        }}
-        columns={[
-          { key: "unit", label: m("k.unit") },
-          { key: "symbol", label: m("k.symbol") },
-          {
-            key: "value",
-            label: m("k.value"),
-            align: "right",
-            mono: true,
-            render: (r) => (
-              <span className="inline-flex items-center gap-1">
-                {formatValue(r.value, "num", c.intl)}
-                <CopyButton text={String(r.value)} id={`unit-${String(r.symbol)}`} className="h-6 w-6" />
-              </span>
-            ),
-          },
-        ]}
-      />
+      <p className="text-xs text-muted-foreground">
+        {locale === "kh" ? "ជ្រើសឈ្មោះឯកតាដើម្បីបម្លែងទៅឯកតានោះ។" : "Select a unit name to convert to that unit."}
+      </p>
+      {shown.length === 0 ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          {locale === "kh" ? "រកមិនឃើញឯកតាដែលត្រូវនឹងការស្វែងរកទេ។" : "No units match your search."}
+        </p>
+      ) : (
+        <DataTable
+          testId="all-units-table"
+          caption={m("h.allUnits", { count: shown.length })}
+          rows={shown}
+          max={60}
+          rowClass={(r) => {
+            const v = choiceOf(r)?.value;
+            return v && v === toValue ? "bg-primary/10 font-medium" : v && v === fromValue ? "bg-info/10" : undefined;
+          }}
+          columns={[
+            {
+              key: "unit",
+              label: m("k.unit"),
+              render: (r) => {
+                const choice = choiceOf(r);
+                if (!choice) return String(r.unit);
+                return (
+                  <AppButton
+                    variant="ghost"
+                    size="sm"
+                    aria-pressed={choice.value === toValue}
+                    onClick={() => p.session.setValue("to_unit", choice.value)}
+                    className="-mx-2 h-auto min-h-[var(--control-sm)] whitespace-normal px-2 text-left"
+                  >
+                    {String(r.unit)}
+                  </AppButton>
+                );
+              },
+            },
+            { key: "symbol", label: m("k.symbol") },
+            {
+              key: "value",
+              label: m("k.value"),
+              align: "right",
+              mono: true,
+              render: (r) => (
+                <span className="inline-flex items-center gap-1">
+                  {formatConversion(r.value, c.intl)}
+                  <CopyButton text={String(r.value)} id={`unit-${String(r.symbol)}`} className="h-6 w-6" />
+                </span>
+              ),
+            },
+          ]}
+        />
+      )}
     </section>
   );
 }
@@ -196,10 +253,10 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
   return (
     <>
       <HeroCard
-        label={c.m("h.unitResult", { quantity: String(c.d.quantity ?? "") })}
+        label={c.m("h.unitResult", { quantity: engineText(c.t, String(c.d.quantity ?? "")) })}
         value={
           <>
-            {formatValue(converted, "num", c.intl)} <span className="text-2xl font-medium text-primary sm:text-3xl">{unitText}</span>
+            {formatConversion(converted, c.intl)} <span className="text-2xl font-medium text-primary sm:text-3xl">{unitText}</span>
           </>
         }
         sub={<span data-testid="unit-summary">{String(c.d.summary ?? "")}</span>}
@@ -248,7 +305,7 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
           ]}
         />
       )}
-      {typeof c.d.note === "string" && <Note>{String(c.d.note)}</Note>}
+      {typeof c.d.note === "string" && <Note>{engineText(c.t, String(c.d.note))}</Note>}
     </>
   );
 }

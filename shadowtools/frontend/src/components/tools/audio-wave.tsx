@@ -388,7 +388,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
         {wave.status === "none" && <div className="absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-muted-foreground/30" />}
         {ready && (
           <>
-            <Bars peaks={wave.peaks} width={width} className="text-muted-foreground/40" />
+            <Bars peaks={wave.peaks} width={width} className="text-muted-foreground" />
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pct(sel ? to : now)}% 0 ${pct(sel ? from : 0)}%)` }}>
               <Bars peaks={wave.peaks} width={width} className="text-primary" />
             </div>
@@ -449,9 +449,9 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
         )}
       </div>
 
-      {wave.status === "none" && <p className="mt-2 text-[11px] text-muted-foreground">{t(`toolAssist.wave.${wave.reason}`)}</p>}
+      {wave.status === "none" && <p className="mt-2 text-xs text-muted-foreground">{t(`toolAssist.wave.${wave.reason}`)}</p>}
       {!compact && ready && (
-        <p className="mt-2 text-[11px] text-muted-foreground">{sel ? t("toolAssist.waveHintSel") : t("toolAssist.waveHint")}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{sel ? t("toolAssist.waveHintSel") : t("toolAssist.waveHint")}</p>
       )}
     </div>
   );
@@ -528,7 +528,7 @@ export function AudioWaveAssist({ slug, files, values, onChange, disabled }: Pro
         resumeAt={places.current.get(file) ?? 0}
         onLeave={(t) => places.current.set(file, t)}
       />
-      {files.length > 1 && SELECT[slug] && <p className="text-[11px] text-muted-foreground">{t("toolUi.eachFilePart")}</p>}
+      {files.length > 1 && SELECT[slug] && <p className="text-xs text-muted-foreground">{t("toolUi.eachFilePart")}</p>}
     </div>
   );
 }

@@ -1368,7 +1368,7 @@ defineTool({
   name: "Management Command Generator",
   group: G,
   outputLanguage: "text",
-  basic: ["manager", "tasks"],
+  basic: ["manager", "name", "service", "reload"],
   options: [
     sel("manager", "Run nginx with", "systemd", [
       ["systemd", "systemd (most Linux)"],

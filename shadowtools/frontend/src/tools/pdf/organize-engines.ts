@@ -37,14 +37,17 @@ export async function splitPdf(
   const base = stemOf(file.name);
   const out: GeneratedPdfOutput[] = [];
 
-  if (options.mode === "ranges" && options.ranges?.trim()) {
-    const groups = options.ranges
+  if (options.mode === "ranges") {
+    const raw = options.ranges?.trim() ?? "";
+    const groups = raw
       .split(";")
       .map((g) => g.trim())
       .filter(Boolean);
-    const chunks = groups.length > 0 ? groups : [options.ranges.trim()];
-    for (let i = 0; i < chunks.length; i++) {
-      const indices = parsePageSelection(chunks[i], total);
+    if (groups.length === 0) {
+      throw new Error(runtimeT("engineErrors.pdf.pickAtLeastOnePage"));
+    }
+    for (let i = 0; i < groups.length; i++) {
+      const indices = parsePageSelection(groups[i], total);
       const next = await PDFDocument.create();
       const copied = await next.copyPages(src, indices);
       for (const p of copied) next.addPage(p);
@@ -95,12 +98,40 @@ export async function splitPdfByPageCount(file: File, pagesPerFile: number, pass
   return out;
 }
 
+/** 0-based inclusive [start, end] page ranges that split `total` pages into `parts` balanced files (sizes differ by at most 1). */
+export function balancedPartRanges(total: number, parts: number): [number, number][] {
+  if (total <= 0) return [];
+  const n = Math.max(1, Math.min(total, Math.floor(parts) || 2));
+  const base = Math.floor(total / n);
+  const rem = total % n;
+  const out: [number, number][] = [];
+  let start = 0;
+  for (let i = 0; i < n; i++) {
+    const size = base + (i < rem ? 1 : 0);
+    out.push([start, start + size - 1]);
+    start += size;
+  }
+  return out;
+}
+
 /** Split into N files of (nearly) equal page count. */
 export async function splitPdfIntoParts(file: File, parts: number, password?: string): Promise<GeneratedPdfOutput[]> {
   const src = await loadPdfLibDocument(file, password);
   const total = src.getPageCount();
-  const n = Math.max(1, Math.min(total, Math.floor(parts) || 2));
-  return splitPdfByPageCount(file, Math.ceil(total / n), password);
+  const ranges = balancedPartRanges(total, parts);
+  const base = stemOf(file.name);
+  const out: GeneratedPdfOutput[] = [];
+  for (let i = 0; i < ranges.length; i++) {
+    const [start, end] = ranges[i];
+    const indices = Array.from({ length: end - start + 1 }, (_, k) => start + k);
+    const saved = await saveIndices(src, indices);
+    out.push({
+      filename: `${base}_part-${i + 1}.pdf`,
+      blob: pdfBlob(saved),
+      pageCount: indices.length,
+    });
+  }
+  return out;
 }
 
 export async function splitPdfByFileSize(file: File, maxMb: number, password?: string): Promise<GeneratedPdfOutput[]> {

@@ -344,7 +344,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           blob: res.blob,
           mimeLabel: "Excel",
           sizeBytes: res.blob.size,
-          summary: `${res.sheets} sheet(s)`,
+          summary: `${res.sheets} ${res.sheets === 1 ? "sheet" : "sheets"}`,
         } as BatchResultItem;
       }),
   },
@@ -382,7 +382,7 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
           blob: res.blob,
           mimeLabel: "PowerPoint",
           sizeBytes: res.blob.size,
-          summary: `${res.slides} slide(s)`,
+          summary: `${res.slides} ${res.slides === 1 ? "slide" : "slides"}`,
         } as BatchResultItem;
       }),
   },
@@ -494,17 +494,19 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
       { key: "combine", label: "Combine all images into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
+      const combine = bool(values.combine, true);
       const outs = await imagesToPdf(
         items.map((x) => x.file),
         {
           pageSize: str(values.pageSize, "A4") as PaperSizePreset,
           orientation: str(values.orientation, "auto"),
           margin: num(values.margin, 16),
-          combine: bool(values.combine, true),
+          combine,
         },
         onProgress,
       );
-      return outs.map((o, idx) => pdfOut(`j2p-${idx}`, items[idx]?.file.name ?? "images", o));
+      const combinedSource = items.map((x) => x.file.name).join(" + ");
+      return outs.map((o, idx) => pdfOut(`j2p-${idx}`, combine ? combinedSource : (items[idx]?.file.name ?? "images"), o));
     },
   },
 
@@ -529,17 +531,19 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
       { key: "combine", label: "Combine all images into one PDF", type: "checkbox", default: true },
     ],
     runBatch: async ({ items, values, onProgress }) => {
+      const combine = bool(values.combine, true);
       const outs = await imagesToPdf(
         items.map((x) => x.file),
         {
           pageSize: str(values.pageSize, "A4") as PaperSizePreset,
           orientation: str(values.orientation, "auto"),
           margin: num(values.margin, 16),
-          combine: bool(values.combine, true),
+          combine,
         },
         onProgress,
       );
-      return outs.map((o, idx) => pdfOut(`p2p-${idx}`, items[idx]?.file.name ?? "images", o));
+      const combinedSource = items.map((x) => x.file.name).join(" + ");
+      return outs.map((o, idx) => pdfOut(`p2p-${idx}`, combine ? combinedSource : (items[idx]?.file.name ?? "images"), o));
     },
   },
 
@@ -711,7 +715,9 @@ export const MIGRATED_PDF_TOOLS: Record<string, MigratedPdfToolConfig> = {
         default: "n-of-total",
         options: PAGE_NUMBER_FORMATS,
       },
+      { key: "startNumber", label: "Start number", type: "number", default: 1, min: 1, max: 9999 },
       { key: "fontSize", label: "Font size (pt)", type: "number", default: 11, min: 6, max: 36 },
+      { key: "margin", label: "Margin (pt)", type: "number", default: 24, min: 8, max: 120 },
       { key: "colorHex", label: "Color", type: "color", default: "#2e2e38" },
       { key: "pages", label: "Pages (blank = all)", type: "text", default: "", placeholder: "e.g. 2-last" },
     ],

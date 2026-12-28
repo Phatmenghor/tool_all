@@ -323,7 +323,7 @@ export function PagesPicker({
                   {part?.first && (
                     <span
                       className={cn(
-                        "absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-semibold shadow",
+                        "absolute left-1 top-1 rounded px-1.5 py-0.5 text-xs font-semibold shadow",
                         PART_COLORS[part.part % PART_COLORS.length],
                       )}
                     >
@@ -333,7 +333,7 @@ export function PagesPicker({
                 </PageThumb>
                 <span
                   className={cn(
-                    "mt-1 flex items-center justify-center gap-1 text-[11px] tabular-nums",
+                    "mt-1 flex items-center justify-center gap-1 text-xs tabular-nums",
                     part ? "font-semibold" : "text-muted-foreground",
                   )}
                 >

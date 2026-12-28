@@ -1,9 +1,9 @@
-/* Registers workspace screens, syntax languages and honesty notices for all 280 UUID & ID Generator tools. */
+/* Registers workspace screens, syntax languages, inline controls, form groupings and honesty notices for all 280 UUID & ID tools. */
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { GROUP_OF } from "@/tools/client/uuid/groups";
 import type { CodeLanguage } from "../../lib/types";
 import { registerToolScreen } from "../../registry";
-import { uuidInputNotice } from "./notices";
+import { UuidEditorLayout, UuidFormLayout, UuidResultPane } from "./panels";
 
 /** Tools that accept pasted text in the main editor (matches `input: true` on each IdTool spec). */
 export const UUID_EDITOR_SLUGS = new Set<string>([
@@ -120,15 +120,124 @@ export const UUID_EDITOR_SLUGS = new Set<string>([
   "id-list-to-text",
 ]);
 
-const NOTICE_GROUPS = new Set([
-  "uuid-generators",
-  "distributed-id-generators",
-  "random-id-generators",
-  "sequential-and-business-id-generators",
-  "barcode-and-standard-identifiers",
-]);
+/** Primary controls surfaced inline above editor inputs instead of tucked inside the Options popover. */
+const INLINE_OPTIONS: Record<string, string[]> = {
+  "uuid-validator": ["strict"],
+  "uuid-namespace-inspector": ["namespace"],
+  "uuid-duplicate-remover": ["canonical"],
+  "uuid-sorter": ["order", "descending"],
+  "uuid-to-uppercase": ["preserveFormat"],
+  "uuid-to-lowercase": ["preserveFormat"],
+  "urn-to-uuid": ["requireUrn"],
+  "uuid-to-guid": ["format"],
+  "uuid-to-binary": ["grouping"],
+  "uuid-to-hexadecimal": ["style"],
+  "uuid-to-base64": ["byteOrder", "padding"],
+  "base64-to-uuid": ["byteOrder"],
+  "uuid-to-base64url": ["byteOrder", "padding"],
+  "base64url-to-uuid": ["byteOrder"],
+  "uuid-to-base58": ["alphabet"],
+  "base58-to-uuid": ["alphabet"],
+  "uuid-to-base62": ["alphabet"],
+  "base62-to-uuid": ["alphabet"],
+  "uuid-to-integer": ["endian", "signed"],
+  "integer-to-uuid": ["endian", "signed"],
+  "uuid-to-byte-array": ["style", "byteOrder"],
+  "byte-array-to-uuid": ["byteOrder"],
+  "uuid-to-sql-binary": ["dialect", "swapTime"],
+  "sql-binary-to-uuid": ["byteOrder"],
+  "uuid-v1-to-uuid-v6-converter": ["direction"],
+  "uuid-byte-order-converter": ["fromOrder", "toOrder"],
+  "hashids-encoder-decoder": ["mode", "salt"],
+  "sqids-encoder-decoder": ["mode", "minLength"],
+  "nano-id-validator": ["expectedLength"],
+  "cuid2-validator": ["expectedLength"],
+  "snowflake-id-decoder": ["layout"],
+  "snowflake-timestamp-extractor": ["layout"],
+  "snowflake-worker-id-extractor": ["layout"],
+  "snowflake-sequence-extractor": ["layout"],
+  "sonyflake-id-decoder": ["epoch"],
+  "typeid-validator": ["prefix"],
+  "tsid-decoder": ["nodeBits"],
+  "database-id-indexing-analyzer": ["mode"],
+  "redis-stream-id-generator": ["mode", "count", "format"],
+  "ean-8-generator-validator": ["mode", "count"],
+  "ean-13-generator-validator": ["mode", "count"],
+  "upc-a-generator-validator": ["mode", "count"],
+  "gtin-generator-validator": ["mode", "count", "length"],
+  "upc-e-generator-validator": ["mode", "count", "numberSystem"],
+  "isbn-10-generator-validator": ["mode", "count"],
+  "isbn-13-generator-validator": ["mode", "count"],
+  "issn-generator-validator": ["mode", "count"],
+  "sscc-generator-validator": ["mode", "count"],
+  "isbn-10-to-isbn-13-converter": ["direction"],
+  "gs1-check-digit-calculator": ["mode"],
+  "luhn-check-digit-calculator": ["output"],
+  "verhoeff-check-digit-calculator": ["output"],
+  "damm-check-digit-calculator": ["output"],
+  "modulo-10-check-digit-calculator": ["mode", "weights", "direction"],
+  "modulo-11-check-digit-calculator": ["mode", "weights", "tenAs"],
+  "custom-check-digit-generator": ["mode", "modulus", "weights"],
+  "bulk-id-validator": ["kind"],
+  "bulk-id-converter": ["operation", "kind", "onInvalid"],
+  "bulk-id-formatter": ["wrap", "quote", "separator"],
+  "bulk-id-comparison": ["view"],
+  "id-list-sorter": ["order", "reverse"],
+  "id-list-randomizer": ["take"],
+  "id-list-merger": ["mode", "delimiter"],
+  "id-list-splitter": ["by"],
+  "id-list-filter": ["by", "value", "kind", "invert"],
+  "id-prefix-remover": ["dropUnmatched"],
+  "id-suffix-remover": ["dropUnmatched"],
+  "id-pattern-extractor": ["mode", "kind", "pattern"],
+  "id-collision-analyzer": ["kind", "bits"],
+  "id-entropy-calculator": ["alphabetSize", "length"],
+  "id-list-to-json": ["style", "key"],
+  "id-list-to-csv": ["delimiter", "includeHeader", "header"],
+  "id-list-to-excel": ["sheetName", "includeHeader", "header"],
+  "id-list-to-sql-insert": ["dialect", "tableName", "columnName"],
+  "id-list-to-text": ["separator", "numbered"],
+};
+
+/** Keeps core select controls inside the form on larger (>6 option) form-result tools instead of hiding them in the Options popover. */
+const FORM_FIELDS: Record<string, string[] | "all"> = {
+  "uuid-v8-generator": ["mode", "data", "count", "timestamp"],
+  "namespace-uuid-generator": ["mode", "name", "namespace", "version"],
+  "sequential-uuid-generator": ["style", "count", "timestamp"],
+  "time-based-uuid-generator": ["version", "count", "node", "timestamp"],
+  "name-based-uuid-generator": ["version", "namespace", "name"],
+  "uuid-list-generator": ["version", "count", "style"],
+  "snowflake-id-generator": ["count", "layout", "datacenterId", "workerId", "timestamp"],
+  "random-id-generator": ["count", "length", "charset", "prefix", "suffix"],
+  "ambiguous-character-free-id-generator": ["count", "length", "case", "exclude"],
+  "custom-sequence-generator": ["count", "template", "reset", "periods", "startAt", "step"],
+  "database-sequence-generator": ["dialect", "name", "startAt", "step"],
+  "postgresql-sequence-generator": ["name", "dataType", "startAt", "step", "ownedBy"],
+  "postgresql-identity-column-generator": ["tableName", "columnName", "dataType", "generation", "startAt", "step"],
+  "mysql-auto-increment-generator": ["dialect", "tableName", "columnName", "type", "unsigned", "startAt"],
+  "oracle-sequence-generator": ["name", "tableName", "columnName", "style", "startAt", "step"],
+  "integer-id-to-uuid-migration-generator": ["dialect", "tableName", "columnName", "newColumn", "stage", "children"],
+  "spring-data-jpa-uuid-configuration-generator": ["database", "idStrategy", "entityName", "tableName", "packageName", "configFormat"],
+  "java-uuid-code-generator": "all",
+  "javascript-uuid-code-generator": "all",
+  "typescript-uuid-code-generator": "all",
+  "python-uuid-code-generator": "all",
+  "csharp-uuid-code-generator": "all",
+  "kotlin-uuid-code-generator": "all",
+  "go-uuid-code-generator": "all",
+  "rust-uuid-code-generator": "all",
+  "php-uuid-code-generator": "all",
+  "ruby-uuid-code-generator": "all",
+  "swift-uuid-code-generator": "all",
+  "dart-uuid-code-generator": "all",
+};
 
 const OUTPUT_LANGS: Record<string, CodeLanguage> = {
+  "uuid-duplicate-remover": "text",
+  "uuid-sorter": "text",
+  "mongodb-objectid-generator": "text",
+  "redis-id-generator": "text",
+  "redis-stream-id-generator": "text",
   "uuid-to-sql-binary": "sql",
   "id-list-to-sql-insert": "sql",
   "id-list-to-json": "json",
@@ -149,11 +258,18 @@ function outputLangOf(slug: string, group: string): CodeLanguage {
 
 for (const slug of CLIENT_CATEGORY_SLUGS["uuid-id-generators"]) {
   const group = GROUP_OF[slug] ?? "";
+  const editor = UUID_EDITOR_SLUGS.has(slug);
+  const inlineOptions = editor ? INLINE_OPTIONS[slug] : undefined;
+  const formFields = !editor ? FORM_FIELDS[slug] : undefined;
   registerToolScreen(slug, {
-    layout: UUID_EDITOR_SLUGS.has(slug) ? "editor-output" : "form-result",
+    layout: editor ? "editor-output" : "form-result",
+    Layout: editor ? UuidEditorLayout : UuidFormLayout,
+    panels: { output: UuidResultPane },
+    ...(inlineOptions ? { inlineOptions } : {}),
+    ...(formFields ? { formFields } : {}),
     inputLanguage: "text",
     outputLanguage: outputLangOf(slug, group),
     live: false,
-    ...(NOTICE_GROUPS.has(group) ? { panels: { inputNotice: uuidInputNotice } } : {}),
+    regenerate: false,
   });
 }

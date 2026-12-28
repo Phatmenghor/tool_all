@@ -1,10 +1,13 @@
 "use client";
 
 /* Panels for the CSV tools: pick or paste a file, see its first rows (click a column name to fill a setting), and read the result as a table. */
-import { Clipboard, Download, Sparkles } from "lucide-react";
+import { AlertTriangle, Clipboard, Download, Loader2, Sparkles, Wand2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  AppAlert,
+  AppAlertTitle,
   AppButton,
+  AppTabs,
   AppTextarea,
   AppToggleButton,
   AppTable,
@@ -15,7 +18,7 @@ import {
   AppTableRow,
 } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { OptionsForm } from "@/components/tools/options-form";
+import { OptionsForm, defaultsFor } from "@/components/tools/options-form";
 import { detectDelimiter, parseCsvPreview } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { OptionField } from "@/features/categories";
@@ -26,6 +29,7 @@ import type { LayoutProps } from "../../lib/types";
 import { MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import { BatchResults } from "../../panels/batch-results";
 import { PaneButton, PaneFrame } from "../../panels/pane-frame";
+import { ArchiveTree } from "../../viewers/archive-tree";
 import { CodeView } from "../../viewers/code-view";
 import { TableView } from "../../viewers/table-view";
 import type { TableData } from "../../lib/json-views";
@@ -103,11 +107,21 @@ function useCsvFile() {
   return (text: string, name = "pasted.csv") => new File([text], name, { type: "text/csv" });
 }
 
-const letter = (i: number) => String.fromCharCode(65 + (i % 26));
+/** Spreadsheet column letter for a 0-based index (0 -> A, 25 -> Z, 26 -> AA). */
+export function colLetter(i: number): string {
+  let n = i + 1;
+  let out = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    out = String.fromCharCode(65 + r) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
 
 /** Input pane for CSV tools: file, paste box and column picker. */
 export function CsvInput(props: LayoutProps) {
-  const { detail, shape, session, runner } = props;
+  const { detail, shape, session, runner, previewMode } = props;
   const slug = detail.tool.slug;
   const tds = useTds();
   const { t } = useOptionalI18n();
@@ -118,6 +132,14 @@ export function CsvInput(props: LayoutProps) {
   const [autoRun, setAutoRun] = useState(false);
   const { setFiles, setValues, values } = session;
   const fields = detail.definition.options ?? [];
+
+  // Reset pasted draft when Clear is pressed.
+  useEffect(() => {
+    if (!session.resetCount) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset when Clear is pressed
+    setPasted("");
+    setShowPaste(false);
+  }, [session.resetCount]);
 
   // A CSV handed over by another tool: read it before the session consumes the hand-off.
   const peeked = useRef(false);
@@ -151,7 +173,7 @@ export function CsvInput(props: LayoutProps) {
   const trySample = () => {
     if (!sample) return;
     setFiles([makeFile(sample.csv, "sample.csv")]);
-    setValues({ ...values, ...(sample.options ?? {}) });
+    setValues({ ...defaultsFor(fields), ...(sample.options ?? {}) });
     setAutoRun(true);
   };
 
@@ -167,6 +189,7 @@ export function CsvInput(props: LayoutProps) {
         onChange={(f) => setFiles(f)}
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
+        testPicker={previewMode ? { categorySlug: detail.tool.categorySlug, toolSlug: slug, toolName: detail.tool.name } : undefined}
       />
       <div className="flex flex-wrap items-center gap-2">
         {sample && (
@@ -228,7 +251,14 @@ export function CsvInput(props: LayoutProps) {
         </div>
       )}
       {session.files[0] && (
-        <CsvPreview file={session.files[0]} fields={fields} values={values} onChange={setValues} disabled={runner.running} />
+        <CsvPreview
+          slug={slug}
+          file={session.files[0]}
+          fields={fields}
+          values={values}
+          onChange={setValues}
+          disabled={runner.running}
+        />
       )}
     </div>
   );
@@ -236,12 +266,14 @@ export function CsvInput(props: LayoutProps) {
 
 /** The first rows of the picked file. Column names are buttons that fill the tool's column settings. */
 function CsvPreview({
+  slug,
   file,
   fields,
   values,
   onChange,
   disabled,
 }: {
+  slug: string;
   file: File;
   fields: OptionField[];
   values: Record<string, string | number | boolean | undefined>;
@@ -250,8 +282,11 @@ function CsvPreview({
 }) {
   const tds = useTds();
   const names = fields.map((f) => f.name);
-  const targets = ["column", "column2", "columns"].filter((n) => names.includes(n));
+  const targets = ["column", "column2", "columns"].filter(
+    (n) => names.includes(n) && !(slug === "split-csv-file" && n === "column" && String(values.mode ?? "rows") !== "column"),
+  );
   const [target, setTarget] = useState(targets[0] ?? "");
+  const activeTarget = targets.includes(target) ? target : (targets[0] ?? "");
   const [rows, setRows] = useState<string[][] | null>(null);
   const hasHeader = values.header !== false;
   const delimOpt = String(values.delimiter ?? "auto");
@@ -275,7 +310,7 @@ function CsvPreview({
   if (!rows) return null;
   if (rows.length === 0) return <p className="text-xs text-muted-foreground">{tds("fileEmpty")}</p>;
   const cols = Math.max(...rows.map((r) => r.length));
-  const nameOf = (i: number) => (hasHeader && rows[0][i] ? rows[0][i] : letter(i));
+  const nameOf = (i: number) => (hasHeader && rows[0][i] ? rows[0][i] : colLetter(i));
   const body = (hasHeader ? rows.slice(1) : rows).slice(0, PREVIEW_ROWS - 1);
   const labelFor = (n: string) => tds(n === "column2" ? "fieldColumn2" : n === "columns" ? "fieldColumns" : "fieldColumn");
   const current = (n: string) =>
@@ -285,12 +320,12 @@ function CsvPreview({
       .filter(Boolean);
   const picked = (name: string) => targets.some((n) => current(n).includes(name));
   const pick = (i: number) => {
-    if (!target) return;
+    if (!activeTarget) return;
     const name = nameOf(i);
-    if (target === "columns") {
+    if (activeTarget === "columns") {
       const now = current("columns");
       onChange({ ...values, columns: (now.includes(name) ? now.filter((x) => x !== name) : [...now, name]).join(", ") });
-    } else onChange({ ...values, [target]: name });
+    } else onChange({ ...values, [activeTarget]: name });
   };
 
   return (
@@ -310,12 +345,12 @@ function CsvPreview({
                 key={n}
                 type="button"
                 disabled={disabled}
-                active={target === n}
+                active={activeTarget === n}
                 onClick={() => setTarget(n)}
                 data-testid={`csv-target-${n}`}
                 className={cn(
                   "h-[var(--control-sm)] rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-                  target === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted",
+                  activeTarget === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted",
                 )}
               >
                 {labelFor(n)}
@@ -334,6 +369,7 @@ function CsvPreview({
                     bare
                     type="button"
                     disabled={disabled || targets.length === 0}
+                    aria-pressed={targets.length > 0 ? picked(nameOf(i)) : undefined}
                     onClick={() => pick(i)}
                     data-testid={`csv-col-${i}`}
                     className={cn(
@@ -367,22 +403,38 @@ function CsvPreview({
 const CSV_CHIPS: ChipSpec[] = [
   { key: "rows", label: "statRows" },
   { key: "columns", label: "statColumns" },
-  { key: "rowsRemoved", label: "statRowsRemoved" },
+  { key: "rowsBefore", label: "statRowsBefore" },
+  {
+    key: "rowsRemoved",
+    label: "statRowsRemoved",
+    derive: (meta) => {
+      if (typeof meta.rowsRemoved === "number") return meta.rowsRemoved;
+      if (typeof meta.rowsBefore === "number" && typeof meta.rowsKept === "number") {
+        return Math.max(0, meta.rowsBefore - meta.rowsKept);
+      }
+      return null;
+    },
+  },
   { key: "columnsRemoved", label: "statColumnsRemoved" },
   { key: "cellsChanged", label: "statCellsChanged" },
   { key: "rowsPadded", label: "statRowsPadded" },
 ];
 
+const SPLIT_CHIPS: ChipSpec[] = [
+  { key: "files", label: "statFiles" },
+  { key: "rows", label: "statRows" },
+];
+
 /** Result rows as a table; headerless results get A, B, C column names. */
-function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_ROWS): TableData | null {
+function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_ROWS, preferredDelimiter?: string): TableData | null {
   const clean = text.replace(/^\ufeff/, "");
-  const rows = parseCsvPreview(clean, detectDelimiter(clean), maxRows + 2);
+  const rows = parseCsvPreview(clean, preferredDelimiter ?? detectDelimiter(clean), maxRows + 2);
   if (rows.length === 0) return null;
   const width = Math.max(...rows.map((r) => r.length));
-  const raw = hasHeader ? rows[0] : Array.from({ length: width }, (_, i) => letter(i));
+  const raw = hasHeader ? rows[0] : Array.from({ length: width }, (_, i) => colLetter(i));
   const seen = new Map<string, number>();
   const columns = Array.from({ length: width }, (_, i) => {
-    const base = raw[i] || letter(i);
+    const base = raw[i] || colLetter(i);
     const n = (seen.get(base) ?? 0) + 1;
     seen.set(base, n);
     return n === 1 ? base : `${base} (${n})`;
@@ -395,12 +447,13 @@ function csvToTable(text: string, hasHeader: boolean, maxRows = RESULT_ROWS): Ta
   };
 }
 
-/** Output pane for CSV tools: table or text view. */
+/** Output pane for CSV tools: table or text view, plus ZIP contents tree for split outputs. */
 export function CsvOutput(props: LayoutProps) {
   const { detail, engine, runner, session } = props;
   const tds = useTds();
   const { t, locale } = useOptionalI18n();
   const [view, setView] = useState<"table" | "text">("table");
+  const [zipTab, setZipTab] = useState<"contents" | "result">("contents");
   const out = runner.output;
   const slug = detail.tool.slug;
   const label = outputLabelOf(engine, locale, t);
@@ -408,7 +461,18 @@ export function CsvOutput(props: LayoutProps) {
   const isCsv = out?.file?.mime === "text/csv" && text !== undefined;
   const isSql = out !== null && text !== undefined && !isCsv && /\.sql$/i.test(out.file?.name ?? "");
   const hasHeader = session.values.header !== false;
-  const table = useMemo(() => (isCsv && text ? csvToTable(text, hasHeader) : null), [isCsv, text, hasHeader]);
+  const outDelimOpt = String(session.values.outDelimiter ?? "same");
+  const inDelimOpt = String(session.values.delimiter ?? "auto");
+  const preferredDelimiter = DELIMS[outDelimOpt] ?? (outDelimOpt === "same" ? DELIMS[inDelimOpt] : undefined);
+  const table = useMemo(
+    () => (isCsv && text ? csvToTable(text, hasHeader, RESULT_ROWS, preferredDelimiter) : null),
+    [isCsv, text, hasHeader, preferredDelimiter],
+  );
+  const zipFile = useMemo(() => {
+    if (!out?.file || isCsv || isSql || !/\.zip$/i.test(out.file.name)) return null;
+    const blob = out.file.content instanceof Blob ? out.file.content : new Blob([out.file.content], { type: out.file.mime });
+    return { blob, name: out.file.name };
+  }, [out, isCsv, isSql]);
 
   const download = () => {
     if (!out?.file) return;
@@ -420,26 +484,74 @@ export function CsvOutput(props: LayoutProps) {
     }
   };
 
-  if (!out || runner.error) {
+  if (runner.error) {
     return (
       <PaneFrame label={label} testId="result-pane">
-        <div
-          className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-sm text-muted-foreground"
-          data-testid={runner.error ? "result-error" : "result-empty"}
-          role={runner.error ? "alert" : undefined}
-        >
-          {runner.error ? (
-            <p className="font-medium text-destructive">{runner.error}</p>
-          ) : (
-            <p className="max-w-xs">{runner.running ? t("workspace.processing") : t("studio.empty.manual")}</p>
-          )}
+        <div className="max-h-full overflow-auto p-3">
+          <AppAlert variant="destructive" role="alert" data-testid="result-error">
+            <AlertTriangle className="h-4 w-4" aria-hidden="true" />
+            <AppAlertTitle className="[overflow-wrap:anywhere]">{runner.error}</AppAlertTitle>
+          </AppAlert>
         </div>
       </PaneFrame>
     );
   }
 
+  if (!out) {
+    return (
+      <PaneFrame label={label} testId="result-pane">
+        <div
+          className="flex h-full flex-col items-center justify-center gap-2 p-6 text-center text-muted-foreground"
+          data-testid="result-empty"
+        >
+          {runner.running ? (
+            <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+          ) : (
+            <Wand2 className="h-6 w-6 opacity-50" aria-hidden="true" />
+          )}
+          <p className="max-w-xs text-sm">{runner.running ? t("workspace.processing") : t("studio.empty.manual")}</p>
+        </div>
+      </PaneFrame>
+    );
+  }
+
+  if (zipFile) {
+    return (
+      <div className="flex h-full min-h-0 flex-col bg-background" data-testid="result-pane">
+        <AppTabs
+          look="tint"
+          value={zipTab}
+          onValueChange={setZipTab}
+          items={[
+            { value: "contents", label: t("filews.contents"), "data-testid": "output-tab-contents" },
+            { value: "result", label: t("studio.output"), "data-testid": "output-tab-result" },
+          ]}
+        />
+        <StatChips chips={SPLIT_CHIPS} meta={out.json} />
+        {runner.stale ? (
+          <p
+            role="status"
+            data-testid="stale-result-banner"
+            className="shrink-0 border-b border-warning/40 bg-warning/10 px-3 py-1 text-xs font-medium text-warning"
+          >
+            {t("workspace.settingsChanged")}
+          </p>
+        ) : null}
+        <div className="min-h-0 flex-1">
+          {zipTab === "contents" ? (
+            <ArchiveTree blob={zipFile.blob} name={zipFile.name} />
+          ) : (
+            <PaneFrame label={label} hideHeader>
+              <BatchResults output={out} fallbackName={slug} onDownloadAll={out.file ? download : undefined} />
+            </PaneFrame>
+          )}
+        </div>
+      </div>
+    );
+  }
+
   if (!isCsv && !isSql) {
-    // Several files (a split) or any other file: the shared list with preview and Download all.
+    // Several files or any other binary file: the shared list with preview and Download all.
     return (
       <PaneFrame label={label} testId="result-pane">
         <BatchResults output={out} fallbackName={slug} onDownloadAll={out.file ? download : undefined} />
@@ -464,7 +576,7 @@ export function CsvOutput(props: LayoutProps) {
                 aria-pressed={view === "table"}
                 onClick={() => setView("table")}
                 data-testid="csv-view-table"
-                className="h-7 px-2 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-primary/10 aria-pressed:text-primary"
               >
                 {tds("viewTable")}
               </AppButton>
@@ -475,7 +587,7 @@ export function CsvOutput(props: LayoutProps) {
                 aria-pressed={view === "text"}
                 onClick={() => setView("text")}
                 data-testid="csv-view-text"
-                className="h-7 px-2 aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-primary/10 aria-pressed:text-primary"
               >
                 {tds("viewCsv")}
               </AppButton>

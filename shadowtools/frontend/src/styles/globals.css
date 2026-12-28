@@ -37,72 +37,73 @@
   --brand-primary: hsl(var(--primary));
   --brand-hover: hsl(var(--primary-hover));
   --brand-accent: hsl(var(--ring));
-  --background: 240 24% 95.9%;
-  --foreground: 240 3% 11.4%;
+  --background: 210 40% 98%;
+  --foreground: 220 43% 11%;
   --card: 0 0% 100%;
   --popover: 0 0% 100%;
-  --primary: 240 3% 11.4%;
+  --primary: 220 43% 11%;
   --primary-foreground: 0 0% 100%;
-  --primary-hover: 240 2% 17.6%;
-  --primary-active: 240 2% 23.1%;
-  --secondary: 240 11% 90.8%;
-  --secondary-foreground: 240 3% 11.4%;
-  --secondary-hover: 240 7% 86.1%;
-  --muted: 240 14% 93.1%;
-  --muted-foreground: 240 1% 39.4%;
-  --muted-hover: 240 11% 90.8%;
-  --accent: 240 11% 90.8%;
-  --accent-foreground: 240 3% 11.4%;
-  --accent-hover: 240 7% 86.1%;
-  --destructive: 3 74% 44.1%;
+  --primary-hover: 217 33% 18%;
+  --primary-active: 215 25% 27%;
+  --secondary: 210 40% 96.1%;
+  --secondary-foreground: 220 43% 11%;
+  --secondary-hover: 214 32% 91.4%;
+  --muted: 210 40% 96.1%;
+  --muted-foreground: 215 19% 35%;
+  --muted-hover: 214 32% 91.4%;
+  --accent: 210 40% 96.1%;
+  --accent-foreground: 220 43% 11%;
+  --accent-hover: 214 32% 91.4%;
+  --destructive: 0 72% 50.6%;
   --destructive-foreground: 0 0% 100%;
-  --destructive-hover: 3 76% 37.6%;
-  --border: 240 11% 90.8%;
-  --border-strong: 240 5% 79%;
-  --border-subtle: 240 11% 90.8%;
-  --input: 240 2% 56.7%;
-  --field: 240 24% 95.9%;
-  --ring: 211 100% 50%;
-  --icon: 240 1% 39.4%;
-  --faint-foreground: 240 2% 56.7%;
+  --destructive-hover: 0 74% 42%;
+  --border: 214 32% 91.4%;
+  --border-strong: 213 27% 84%;
+  --border-subtle: 214 32% 91.4%;
+  --input: 215 16% 55%;
+  --field: 0 0% 100%;
+  --ring: 223 71% 49%;
+  --link: 223 71% 49%;
+  --icon: 215 19% 35%;
+  --faint-foreground: 215 16% 47%;
   --sidebar-background: 0 0% 100%;
-  --sidebar-border: 240 11% 90.8%;
-  --disabled: 240 14% 93.1%;
-  --disabled-foreground: 240 2% 56.7%;
+  --sidebar-border: 214 32% 91.4%;
+  --disabled: 210 40% 96.1%;
+  --disabled-foreground: 215 16% 57%;
   --overlay: 0 0% 0%;
-  --selection: 211 100% 84.9%;
-  --info: 211 100% 50%;
-  --info-text: 211 100% 40%;
-  --info-foreground: 0 0% 0%;
+  --selection: 221 100% 88%;
+  --info: 221 83% 53.3%;
+  --info-text: 221 83% 49%;
+  --info-foreground: 0 0% 100%;
   --info-50: 211 100% 95.1%;
   --info-100: 211 100% 91%;
-  --info-500: 211 100% 50%;
-  --info-600: 211 100% 40%;
-  --info-hover: 211 100% 45.1%;
-  --success: 135 59% 49.2%;
-  --success-text: 135 62% 29.6%;
-  --success-foreground: 0 0% 0%;
+  --info-500: 221 83% 53.3%;
+  --info-600: 221 76% 46%;
+  --info-hover: 221 76% 46%;
+  --success: 142 72% 29.2%;
+  --success-text: 142 72% 26%;
+  --success-foreground: 0 0% 100%;
   --success-50: 133 54% 94.9%;
   --success-100: 136 57% 90.8%;
-  --success-500: 135 59% 49.2%;
-  --success-600: 135 62% 29.6%;
-  --success-hover: 135 58% 44.3%;
-  --warning: 35 100% 50%;
-  --warning-text: 35 100% 29.2%;
-  --warning-foreground: 0 0% 0%;
+  --success-500: 142 72% 29.2%;
+  --success-600: 142 72% 24%;
+  --success-hover: 142 72% 24%;
+  --warning: 26 90% 37.1%;
+  --warning-text: 26 90% 31%;
+  --warning-foreground: 0 0% 100%;
   --warning-50: 34 100% 95.1%;
   --warning-100: 35 100% 91%;
-  --warning-500: 35 100% 50%;
-  --warning-600: 35 100% 29.2%;
-  --warning-hover: 35 100% 45.1%;
-  --error: 3 100% 59.4%;
-  --error-text: 3 74% 44.1%;
-  --error-foreground: 0 0% 0%;
+  --warning-500: 26 90% 37.1%;
+  --warning-600: 26 90% 31%;
+  --warning-hover: 26 90% 31%;
+  --error: 0 72% 50.6%;
+  --error-text: 0 74% 46%;
+  --error-foreground: 0 0% 100%;
   --error-50: 3 100% 95.9%;
   --error-100: 3 100% 92.7%;
-  --error-500: 3 100% 59.4%;
-  --error-600: 3 74% 44.1%;
-  --error-hover: 3 79% 53.5%;
+  --error-500: 0 72% 50.6%;
+  --error-600: 0 74% 42%;
+  --error-hover: 0 74% 42%;
   --processing: 280 68% 59.6%;
   --processing-text: 280 43% 46.9%;
   --processing-foreground: 0 0% 0%;
@@ -173,6 +174,7 @@
 }
 
 .dark {
+  --link: var(--primary);
   --bg-page: hsl(var(--background));
   --bg-surface: hsl(var(--card));
   --bg-surface-hover: hsl(var(--secondary-hover));
@@ -293,6 +295,34 @@
   --shadow-md: 0 4px 16px rgb(0 0 0 / 0.5);
   --shadow-lg: 0 10px 30px rgb(0 0 0 / 0.6);
   --shadow-xl: 0 20px 48px rgb(0 0 0 / 0.65);
+}
+
+/* One type scale for page and section titles (brief: 26-28px and 18-20px, weight 600). */
+@layer components {
+  .title-page {
+    font-size: 1.625rem;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .title-section {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  @media (min-width: 640px) {
+    .title-page {
+      font-size: 1.75rem;
+    }
+    .title-section {
+      font-size: 1.25rem;
+    }
+  }
+  .title-page:lang(km),
+  .title-section:lang(km) {
+    line-height: 1.6;
+    letter-spacing: normal;
+  }
 }
 
 @layer base {
@@ -674,7 +704,7 @@
   margin: 0.2em 0;
 }
 .rt-content a {
-  color: hsl(var(--primary));
+  color: hsl(var(--link));
   text-decoration: underline;
 }
 .rt-content blockquote {

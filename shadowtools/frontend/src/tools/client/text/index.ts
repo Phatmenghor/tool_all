@@ -287,6 +287,13 @@ function pyRjust(s: string, n: number) {
   return " ".repeat(Math.max(0, n - cpLen(s))) + s;
 }
 
+export interface WordFrequencyRow {
+  rank: number;
+  word: string;
+  count: number;
+  percent: number;
+}
+
 function wordFrequencyCounter(o: Opts): TextOut {
   const s = textIn(o);
   const top = o.int("top", 50, 1, 1000) || 50;
@@ -307,15 +314,13 @@ function wordFrequencyCounter(o: Opts): TextOut {
     .slice(0, top);
   const used = [...counted.values()].reduce((a, b) => a + b, 0) || 1;
   const meta = { totalWords: total, uniqueWords: unique };
-  if (!rows.length) return R("No words found.", "result.txt", meta);
+  if (!rows.length) return R("No words found.", "result.txt", fmt === "table" ? { ...meta, words: [] } : meta);
   const pct = (c: number) => `${pyFixed((c * 100) / used, 2)}%`;
+  const wordsForReport = (): WordFrequencyRow[] =>
+    rows.map(([word, count], i) => ({ rank: i + 1, word, count, percent: pyRound((count * 100) / used, 2) }));
   if (fmt === "json") {
-    const data = {
-      totalWords: total,
-      uniqueWords: unique,
-      words: rows.map(([w, c], i) => ({ rank: i + 1, word: w, count: c, percent: pf(pyRound((c * 100) / used, 2)) })),
-    };
-    return R(dumpJson(data, 2), "result.json", meta);
+    const words = wordsForReport().map((row) => ({ ...row, percent: pf(row.percent) }));
+    return R(dumpJson({ ...meta, words }, 2), "result.json", meta);
   }
   if (fmt === "csv") {
     const lines = ["rank,word,count,percent", ...rows.map(([w, c], i) => `${i + 1},"${w.replace(/"/g, '""')}",${c},${pct(c)}`)];
@@ -331,7 +336,7 @@ function wordFrequencyCounter(o: Opts): TextOut {
   rows.forEach(([w, c], i) =>
     lines.push(`${pyRjust(String(i + 1), 4)}  ${pyLjust(w, ww)}  ${pyRjust(String(c), 6)}  ${pyRjust(pct(c), 7)}`),
   );
-  return R(lines.join("\n"), "result.txt", meta);
+  return R(lines.join("\n"), "result.txt", { ...meta, words: wordsForReport() });
 }
 
 const tool =

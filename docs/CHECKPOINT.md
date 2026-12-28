@@ -1,8 +1,8 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-28 19:57 by claude
-- **Last completed:** redesign checked in browser (light/dark, EN/KH, phone/desktop, admin); hero image and breadcrumb fixed (2026-12-28 19:54)
-- **Next pending:** New computer: copy .env, start the stack (bash scripts/deploy/up.sh tools), set TOOLS_PLAYWRIGHT_CORE, copy docs/report/control/queue-after-rebuild.txt is local-only, then node scripts/report/supervisor.mjs; remaining: A07 117 rows, 5 BLOCKED, sql-test-case-generator FAIL, visual FAILs, A16 other variants, A19 A24 A26, then full regression
-- **Running now:** 4 agents: Khmer headings (scratchpad kh-head-a*.json) + engine errors/execution fails; then merge into option-terms.kh.json, rerun sweep (SWEEP=1, 4 shards), commit sweep test + reports
+Updated: 2026-12-28 22:28 by claude
+- **Last completed:** UI/UX pass W01-W31 (code), light palette, title scale, task queue + fallback supervisor + dashboard; tsc/lint/17862 vitest, backend 549 H2+PG, page audit (no overflow/contrast) (2026-12-28 22:28)
+- **Next pending:** Browser verification of tools (A15-A24): rm docs/report/control/sweep.pause, node scripts/report/supervisor.mjs, review screenshots, fix 69 open visual FAILs in docs/report/visual/claude-v2.csv
+- **Running now:** UI/UX pass: scripts/agent-worker.sh (2x codex, 1x antigravity) working docs/TASKS.tsv W01-W20; baseline audit in backups/ui-audit/baseline; light tokens + title styles applied, uncommitted. When W tasks done: review diff, tsc, lint, vitest, rebuild, node scripts/audit-pages.mjs after --touch=yes, compare dark screenshots, commit
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 
 ## Resume in 3 steps

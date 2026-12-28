@@ -1,16 +1,16 @@
 /* Layouts, profile notices and syntax modes for the shared YAML workspace. */
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
-import { YAML_PROFILE_DOCS } from "@/tools/docs/yaml/profiles";
 import type { CodeLanguage } from "../../lib/types";
 import { registerToolScreen } from "../../registry";
 import { excelYamlInput } from "./excel-input";
-import { yamlProfileNotice } from "./profile-notice";
+import { YamlEditorLayout, YamlFileLayout, YamlFormLayout } from "./panels";
 import { YamlResult } from "./results";
 
 const formatLanguages: Record<string, CodeLanguage> = {
   json: "json",
   xml: "html",
   csv: "csv",
+  toml: "code",
   sql: "sql",
   typescript: "typescript",
   markdown: "markdown",
@@ -23,9 +23,34 @@ const formatLanguages: Record<string, CodeLanguage> = {
   php: "code",
 };
 
-const textInputs = new Set(["yaml-escape", "yaml-sample-data-generator"]);
+const textInputs = new Set(["yaml-escape", "spring-boot-properties-converter"]);
 const textOutputs = new Set(["yaml-diff-checker", "yaml-unescape"]);
 const references = new Set(["yaml-1-1-and-1-2-comparison"]);
+const primaryOptions = [
+  "path",
+  "equals",
+  "descending",
+  "anchor",
+  "operation",
+  "strategy",
+  "key",
+  "style",
+  "keep",
+  "target",
+  "delimiter",
+  "search",
+  "replacement",
+  "environment",
+  "table",
+  "rootName",
+  "sheet",
+  "header",
+];
+const extraInlineOptions: Record<string, string[]> = {
+  "yaml-indentation-fixer": ["indent"],
+  "docker-compose-analyzer": ["interpolate"],
+};
+const schemaEditors = new Set(["yaml-schema-validator", "helm-values-validator"]);
 const formGenerators = new Set([
   "docker-compose-generator",
   "kubernetes-deployment-generator",
@@ -64,26 +89,41 @@ const formGenerators = new Set([
   "haproxy-data-plane-api-config-generator",
 ]);
 
-for (const slug of [...CLIENT_CATEGORY_SLUGS["yaml-tools"], "yaml-to-json", "json-to-yaml", "yaml-to-xml", "xml-to-yaml"]) {
+// Linked JSON/YAML and XML/YAML converters keep their registrations in json-developer.ts and xml/index.ts.
+for (const slug of CLIENT_CATEGORY_SLUGS["yaml-tools"]) {
   const conversion = /^(yaml-to-(.+)|(.+)-to-yaml)$/.exec(slug);
   const reference = slug.endsWith("-reference") || references.has(slug);
   const formGenerator = formGenerators.has(slug);
-  const inputLanguage = conversion ? (formatLanguages[conversion[3] ?? "yaml"] ?? "text") : textInputs.has(slug) ? "text" : "yaml";
+  const fileInput = slug === "excel-to-yaml";
+  const form = reference || formGenerator;
+  const inputLanguage = conversion
+    ? (formatLanguages[conversion[3] ?? "yaml"] ?? "text")
+    : slug === "yaml-sample-data-generator"
+      ? "json"
+      : textInputs.has(slug)
+        ? "text"
+        : "yaml";
   const outputLanguage = conversion
     ? (formatLanguages[conversion[2] ?? "yaml"] ?? "text")
-    : textOutputs.has(slug) || reference
-      ? "text"
-      : "yaml";
+    : slug === "yaml-schema-generator" || reference
+      ? "json"
+      : textOutputs.has(slug)
+        ? "text"
+        : "yaml";
+  const inlineOptions = extraInlineOptions[slug] ? [...primaryOptions, ...extraInlineOptions[slug]] : primaryOptions;
   registerToolScreen(slug, {
-    layout: slug === "excel-to-yaml" ? "file-batch" : reference || formGenerator ? "form-result" : "editor-output",
+    layout: fileInput ? "file-batch" : form ? "form-result" : "editor-output",
+    Layout: fileInput ? YamlFileLayout : form ? YamlFormLayout : YamlEditorLayout,
     ...(formGenerator ? { formFields: "all" as const } : {}),
+    ...(!form ? { inlineOptions } : {}),
+    ...(schemaEditors.has(slug) ? { fieldLanguages: { schema: "json" } as const } : {}),
     inputLanguage,
     outputLanguage,
     live: false,
+    regenerate: false,
     panels: {
-      ...(slug === "excel-to-yaml" ? { input: excelYamlInput } : {}),
+      ...(fileInput ? { input: excelYamlInput } : {}),
       output: YamlResult,
-      ...(YAML_PROFILE_DOCS[slug] ? { inputNotice: yamlProfileNotice } : {}),
     },
   });
 }

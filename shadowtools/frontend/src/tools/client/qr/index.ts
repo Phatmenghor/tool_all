@@ -664,7 +664,7 @@ export const QR_ENGINES = xkitEngine(category, {
     const ssid = cleanLine(p.ssid, "the network name", 64, true);
     if (enc.encode(ssid).length > 32) throw xErr("INVALID_OPTION", runtimeT("engineErrors.qr.aWiFiNetworkName"));
     const sec = String(p.security ?? "WPA");
-    const pw = cleanLine(p.password, "the password", 100);
+    const pw = sec === "nopass" ? "" : cleanLine(p.password, "the password", 100);
     if (sec === "WPA" && (pw.length < 8 || pw.length > 63)) {
       throw xErr("INVALID_PASSWORD", runtimeT("engineErrors.qr.aWpaWpa2Wpa3Password"));
     }

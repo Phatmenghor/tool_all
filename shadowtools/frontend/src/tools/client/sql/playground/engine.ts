@@ -49,18 +49,22 @@ async function runSqliteQuery(job: QueryJob, onStarted: () => void): Promise<Que
     onStarted();
     const out: QueryData = { columns: [], rows: [], truncated: false };
     for (const statement of job.statements) {
-      const res = db.exec(statement);
-      if (res.length > 0) {
-        const last = res[res.length - 1];
-        out.columns = last.columns;
-        out.truncated = last.values.length > job.maxRows;
-        out.rows = last.values.slice(0, job.maxRows).map((vals) => {
-          const rec: Record<string, unknown> = {};
-          last.columns.forEach((c, idx) => {
-            rec[c] = vals[idx] ?? null;
-          });
-          return rec;
-        });
+      for (const query of db.iterateStatements(statement)) {
+        let hasRow = query.step();
+        const columns = query.getColumnNames();
+        if (columns.length === 0) continue;
+        out.columns = columns;
+        out.rows = [];
+        out.truncated = false;
+        while (hasRow) {
+          if (out.rows.length < job.maxRows) {
+            const values = query.get();
+            out.rows.push(Object.fromEntries(columns.map((column, index) => [column, values[index] ?? null])));
+          } else {
+            out.truncated = true;
+          }
+          hasRow = query.step();
+        }
       }
     }
     return out;

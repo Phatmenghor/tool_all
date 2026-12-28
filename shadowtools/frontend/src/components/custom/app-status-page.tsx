@@ -252,7 +252,7 @@ export function AppStatusPage({
         </p>
 
         {/* Title & balanced description */}
-        <h1 className="mt-2.5 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">{title ?? copy.title}</h1>
+        <h1 className="title-page mt-2.5 text-foreground">{title ?? copy.title}</h1>
         <p className="mx-auto mt-2.5 max-w-md text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
           {description ?? copy.description}
         </p>

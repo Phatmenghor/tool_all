@@ -6163,6 +6163,14 @@
     "environment_names": "ឈ្មោះអថេរបរិស្ថាន",
     "labels_changed": "ស្លាកបានផ្លាស់ប្ដូរ",
     "total_received": "ទិន្នន័យទទួលសរុប",
-    "total_sent": "ទិន្នន័យផ្ញើសរុប"
+    "total_sent": "ទិន្នន័យផ្ញើសរុប",
+    "sampled_pixels": "ភីកសែលដែលបានយកគំរូ",
+    "unique_buckets": "ចំនួនក្រុមពណ៌ខុសគ្នា",
+    "distribution_percent": "ភាគរយនៃការបែងចែក",
+    "dimensions": "ទំហំរូបភាព",
+    "color_space_in_canvas": "លំហពណ៌ក្នុង Canvas",
+    "css": "CSS",
+    "iv": "IV",
+    "ok": "OK"
   }
 }

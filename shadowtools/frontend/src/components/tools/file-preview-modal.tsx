@@ -522,7 +522,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {loadError && <p className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{loadError}</p>}
 
       {!loading && !loadError && loaded && "note" in loaded && loaded.note && (
-        <p className="mb-2 text-[11px] text-muted-foreground" data-testid="preview-note">
+        <p className="mb-2 text-xs text-muted-foreground" data-testid="preview-note">
           {loaded.note}
         </p>
       )}
@@ -559,7 +559,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
       {!loading && !loadError && loaded?.kind === "frames" && (
         <div className="space-y-4" data-testid="preview-frames">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {t(loaded.urls.length === 1 ? "filePreview.pageCountOne" : "filePreview.pageCount", { n: loaded.urls.length })}
           </p>
           {loaded.urls.map((url, i) => (
@@ -572,7 +572,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
                   className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm"
                 />
               </div>
-              <figcaption className="text-center text-[11px] tabular-nums text-muted-foreground">
+              <figcaption className="text-center text-xs tabular-nums text-muted-foreground">
                 {t("filePreview.pageOf", { n: i + 1, total: loaded.urls.length })} · {loaded.sizes[i].width} × {loaded.sizes[i].height} px
               </figcaption>
             </figure>
@@ -581,7 +581,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       )}
 
       {!loading && !loadError && counts && (
-        <p className="mb-2 text-[11px] tabular-nums text-muted-foreground" data-testid="preview-counts">
+        <p className="mb-2 text-xs tabular-nums text-muted-foreground" data-testid="preview-counts">
           {t("filePreview.counts", {
             lines: counts.lines.toLocaleString(),
             words: counts.words.toLocaleString(),
@@ -728,7 +728,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
       {!loading && !loadError && loaded?.kind === "slides" && (
         <div className="space-y-4" data-testid="preview-slides">
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {t(loaded.slides.length === 1 ? "filePreview.slideCountOne" : "filePreview.slideCount", { n: loaded.slides.length })}
           </p>
           {loaded.slides.length === 0 && (
@@ -742,7 +742,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
               className="shadow-2xs space-y-3 rounded-xl border border-border/60 bg-background p-4 sm:p-5"
               aria-label={t("filePreview.slideN", { n: i + 1 })}
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                 {t("filePreview.slideN", { n: i + 1 })}
               </p>
               {slide.lines.length === 0 && slide.imageUrls.length === 0 && (

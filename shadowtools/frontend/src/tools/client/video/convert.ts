@@ -273,6 +273,7 @@ export const videoToAudio: ReportEngine = async ({ options: o, files, onProgress
   if (from >= info.duration)
     throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theStartTimeIsAfterThe", { fmtTime: fmtTime(info.duration) }));
   if (until !== null && until <= from) throw videoError("INVALID_RANGE", runtimeT("engineErrors.video.theEndTimeMustBeAfter"));
+  const end = Math.min(until ?? info.duration, info.duration);
   const lossless = to === "wav" || to === "flac";
   const blob = await convert(
     mb,
@@ -280,7 +281,7 @@ export const videoToAudio: ReportEngine = async ({ options: o, files, onProgress
     to === "m4a" ? ("m4a" as never) : to,
     {
       video: { discard: true },
-      ...(from > 0 || until !== null ? { trim: { start: from, ...(until !== null ? { end: Math.min(until, info.duration) } : {}) } } : {}),
+      ...(from > 0 || until !== null ? { trim: { start: from, ...(until !== null ? { end } : {}) } } : {}),
       audio: {
         codec: AUDIO_CODEC[to],
         ...(lossless ? {} : { bitrate: num(o.bitrate, 192) * 1000 }),
@@ -294,7 +295,7 @@ export const videoToAudio: ReportEngine = async ({ options: o, files, onProgress
   return outFile(blob, `${stem(file.name)}.${to}`, {
     format: to.toUpperCase(),
     size: sizeLabel(blob.size),
-    length: fmtTime(info.duration),
+    length: fmtTime(end - from),
   });
 };
 

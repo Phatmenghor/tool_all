@@ -92,8 +92,8 @@ function example(slug: string, fixture: YamlSample, index: number): DocExample[]
   const settings = JSON.stringify(fixture.options ?? {}, null, 2);
   const description = fixture.workbook
     ? both(
-        "Create a workbook with these worksheet names and cells, or click Try sample in the workspace to load it directly.",
-        "បង្កើតសៀវភៅបញ្ជីដោយប្រើឈ្មោះសន្លឹក និងតម្លៃក្រឡាទាំងនេះ ឬចុចសាកល្បងគំរូក្នុងផ្ទៃការងារដើម្បីផ្ទុកផ្ទាល់។",
+        "Select the matching example in the workspace to load this workbook and its worksheet settings.",
+        "ជ្រើសឧទាហរណ៍ដែលត្រូវគ្នាក្នុងផ្ទៃការងារ ដើម្បីផ្ទុកសៀវភៅបញ្ជីនេះ និងការកំណត់សន្លឹកការងារ។",
       )
     : !source
       ? both("Use these settings and leave other fields at their defaults.", "ប្រើការកំណត់ទាំងនេះ ហើយទុកវាលផ្សេងទៀតតាមលំនាំដើម។")

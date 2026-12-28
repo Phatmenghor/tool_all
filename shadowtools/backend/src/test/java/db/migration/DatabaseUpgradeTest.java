@@ -95,6 +95,23 @@ class DatabaseUpgradeTest {
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 
+    @Test
+    void colorToolTitlesBecomeNaturalKhmerAndKeepAdminEdits() {
+        var dataSource = database("v89-color-titles");
+        Flyway.configure().dataSource(dataSource).target("88").load().migrate();
+        var jdbc = new JdbcTemplate(dataSource);
+        String name = "select x.name from tool_translations x join tool_definitions t on t.id = x.tool_id "
+                + "where x.locale = 'kh' and t.slug = ?";
+        jdbc.update("update tool_translations set name = 'edited by admin' where locale = 'kh' and tool_id in "
+                + "(select id from tool_definitions where slug = 'hex-color-picker')");
+
+        Flyway.configure().dataSource(dataSource).load().migrate();
+
+        assertThat(jdbc.queryForObject(name, String.class, "color-picker")).isEqualTo("កម្មវិធីជ្រើសរើសពណ៌");
+        assertThat(jdbc.queryForObject(name, String.class, "hex-to-rgb")).isEqualTo("បម្លែង HEX ទៅ RGB");
+        assertThat(jdbc.queryForObject(name, String.class, "hex-color-picker")).isEqualTo("edited by admin");
+    }
+
     /** The URL may point at a real PostgreSQL through TEST_UPGRADE_DB_URL, with one schema per test. */
     private static DriverManagerDataSource database(String name) {
         String postgres = System.getenv("TEST_UPGRADE_DB_URL");

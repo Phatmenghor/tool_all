@@ -198,7 +198,7 @@ const errors: Record<string, DocText> = {
     ]),
   ),
   sourceTooLong: both("'source' is too long.", "'source' វែងពេក។"),
-  legacyXml: both("Invalid XML near line {{line}}: {{message}}", "Invalid XML near line {{line}}: {{message}}"),
+  legacyXml: both("Invalid XML near line {{line}}: {{message}}", "XML មិនត្រឹមត្រូវនៅជិតបន្ទាត់ {{line}}៖ {{message}}"),
   legacyJson: both("Invalid JSON at line {{line}}, column {{col}}: {{message}}", "JSON មិនត្រឹមត្រូវនៅបន្ទាត់ {{line}} ជួរឈរ {{col}}៖ {{message}}"),
   noResults,
 };

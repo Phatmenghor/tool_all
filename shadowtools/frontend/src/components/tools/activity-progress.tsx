@@ -77,7 +77,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
         <div className="flex shrink-0 items-center gap-2.5">
           {elapsed >= 1 && (
             <span
-              className="inline-flex items-center gap-1 text-[11px] tabular-nums text-muted-foreground"
+              className="inline-flex items-center gap-1 text-xs tabular-nums text-muted-foreground"
               aria-label={t("toolAssist.elapsed", { time: secs(elapsed, t) })}
             >
               <Clock className="h-3 w-3" aria-hidden="true" /> {secs(elapsed, t)}
@@ -88,7 +88,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
       </div>
       <AppProgress value={pct} aria-label={label} className="h-2" />
       {(transfer || detail) && (
-        <p className="min-w-0 truncate text-[11px] tabular-nums text-muted-foreground sm:text-xs" data-testid="activity-progress-detail">
+        <p className="min-w-0 truncate text-xs tabular-nums text-muted-foreground sm:text-xs" data-testid="activity-progress-detail">
           {transfer && detail ? `${transfer} · ${detail}` : (transfer ?? detail)}
         </p>
       )}

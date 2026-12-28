@@ -3,7 +3,7 @@
 /* Free API "My API Keys": create, rename, extend, regenerate, enable, disable, reset, revoke, delete. The full secret shows once. */
 import { copyText } from "@/components/shared/common/copy-text";
 import { useEffect, useState } from "react";
-import { AppAlert, AppButton, AppCard, AppInput, AppSelect } from "@/components/custom";
+import { AppAlert, AppBadge, AppButton, AppCard, AppInput, AppSelect } from "@/components/custom";
 import { ConfirmModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
@@ -17,7 +17,7 @@ import {
   renameApiKeyService,
   runApiKeyActionService,
 } from "../store/thunks/free-api-thunks";
-import { expiryNotice, panel, remaining } from "./ui";
+import { expiryNotice, freeApiLabel, keyStatusBadgeColors, keyStatusLabel, panel, remaining } from "./ui";
 
 /** Actions shown per key; confirmation is required for the destructive ones. */
 const DESTRUCTIVE = new Set(["regenerate", "reset", "revoke", "delete"]);
@@ -29,7 +29,7 @@ interface Props {
 
 /** Key list with the create form, the one-time secret and per-key actions. */
 export default function KeysPanel({ onUseKey }: Props) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { keys, newSecret } = useAppSelector((s) => s.freeApi);
   const [name, setName] = useState("");
@@ -92,7 +92,7 @@ export default function KeysPanel({ onUseKey }: Props) {
 
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-medium">{t("freeApi.keys.title")}</h2>
+      <h2 className="title-section">{t("freeApi.keys.title")}</h2>
       <p role="status">{message}</p>
       <p>
         {t("freeApi.keys.summary", {
@@ -150,11 +150,22 @@ export default function KeysPanel({ onUseKey }: Props) {
           </div>
         </AppAlert>
       )}
+      {keys.length === 0 && (
+        <div className="space-y-1 rounded-xl border border-dashed border-border px-3 py-6 text-center">
+          <p className="text-sm font-medium">{freeApiLabel(locale, "noKeysYet")}</p>
+          <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "noKeysHint")}</p>
+        </div>
+      )}
       {keys.map((k) => (
         <AppCard className={panel} key={k.id}>
-          <h3>
-            {k.name} · {k.maskedKey} · {k.status}
-          </h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="min-w-0 break-all text-sm font-medium">
+              {k.name} · {k.maskedKey}
+            </h3>
+            <AppBadge variant="outline" className={keyStatusBadgeColors[k.status]}>
+              {keyStatusLabel(locale, k.status)}
+            </AppBadge>
+          </div>
           {k.expiryWarning && (
             <p role="alert" className="font-medium text-warning">
               {expiryNotice(k.expiryWarning, t)}

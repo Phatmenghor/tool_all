@@ -37,7 +37,7 @@ export function ToolWorkspace({ detail: rawDetail, previewMode = false, content 
     return (
       <AppCard className="border-dashed p-8 text-center" role="status">
         <Sparkles className="mx-auto mb-3 h-8 w-8 text-primary" aria-hidden="true" />
-        <h2 title={title} className="truncate text-lg font-semibold">
+        <h2 title={title} className="title-section truncate">
           {title}
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">

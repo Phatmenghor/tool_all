@@ -151,7 +151,7 @@ export function AppCodeEditor({
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3 py-1.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-foreground">
+          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-xs font-medium uppercase tracking-wide text-foreground">
             <Code2 className="h-3 w-3 text-primary" aria-hidden="true" />
             {language}
           </span>
@@ -159,7 +159,7 @@ export function AppCodeEditor({
             <span
               data-testid="code-editor-status"
               className={cn(
-                "inline-flex items-center gap-1.5 text-[11px] font-medium",
+                "inline-flex items-center gap-1.5 text-xs font-medium",
                 jsonState.valid ? "text-success" : "text-destructive",
               )}
             >
@@ -167,7 +167,7 @@ export function AppCodeEditor({
               {jsonState.valid ? "Valid JSON" : "Invalid JSON"}
             </span>
           )}
-          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-[10px] font-medium text-warning">Modified</span>}
+          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">Modified</span>}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -182,7 +182,7 @@ export function AppCodeEditor({
                 title="Format"
                 onClick={handleFormat}
                 leftIcon={<Sparkles className="h-3 w-3" />}
-                className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+                className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
               >
                 <span className="sr-only sm:not-sr-only">Format</span>
               </AppButton>
@@ -195,7 +195,7 @@ export function AppCodeEditor({
                 title="Minify"
                 onClick={handleMinify}
                 leftIcon={<Minimize2 className="h-3 w-3" />}
-                className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+                className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
               >
                 <span className="sr-only sm:not-sr-only">Minify</span>
               </AppButton>
@@ -210,7 +210,7 @@ export function AppCodeEditor({
               title="Reset"
               onClick={() => onChange(originalValue)}
               leftIcon={<RotateCcw className="h-3 w-3" />}
-              className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+              className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
             >
               <span className="sr-only sm:not-sr-only">Reset</span>
             </AppButton>
@@ -224,7 +224,7 @@ export function AppCodeEditor({
               title="Clear"
               onClick={onClear}
               leftIcon={<RotateCcw className="h-3 w-3" />}
-              className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+              className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
             >
               <span className="sr-only sm:not-sr-only">Clear</span>
             </AppButton>
@@ -238,7 +238,7 @@ export function AppCodeEditor({
             title={copied ? "Copied" : "Copy"}
             onClick={() => void handleCopy()}
             leftIcon={copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
-            className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+            className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
           >
             <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
           </AppButton>
@@ -251,7 +251,7 @@ export function AppCodeEditor({
             disabled={!value}
             iconOnlyMobile
             data-testid="code-editor-download"
-            className="h-7 px-1.5 text-[11px] sm:px-2"
+            className="h-7 px-1.5 text-xs sm:px-2"
           />
           <AppButton
             type="button"
@@ -262,7 +262,7 @@ export function AppCodeEditor({
             aria-pressed={fullscreen}
             onClick={() => setFullscreen((f) => !f)}
             leftIcon={fullscreen ? <X className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
-            className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
+            className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
           >
             <span className="sr-only sm:not-sr-only">{fullscreen ? "Exit" : "Fullscreen"}</span>
           </AppButton>
@@ -277,7 +277,7 @@ export function AppCodeEditor({
         <div
           ref={gutterRef}
           aria-hidden="true"
-          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-[11px] tabular-nums leading-6 text-muted-foreground"
+          className="w-10 shrink-0 select-none overflow-hidden border-r border-border/50 bg-muted/25 py-3 pr-2 text-right font-mono text-xs tabular-nums leading-6 text-muted-foreground"
         >
           {lines.map((n) => (
             <div key={n}>{n}</div>
@@ -329,14 +329,14 @@ export function AppCodeEditor({
         <div
           role="alert"
           data-testid="code-editor-error"
-          className="border-t border-destructive/40 bg-destructive/10 px-3 py-1.5 font-mono text-[11px] text-destructive"
+          className="border-t border-destructive/40 bg-destructive/10 px-3 py-1.5 font-mono text-xs text-destructive"
         >
           {jsonState.error}
         </div>
       )}
 
       {/* Status Footer */}
-      <div className="flex items-center justify-between border-t border-border/50 bg-muted/20 px-3 py-1 font-mono text-[10px] text-muted-foreground">
+      <div className="flex items-center justify-between border-t border-border/50 bg-muted/20 px-3 py-1 font-mono text-xs text-muted-foreground">
         <span>
           {lines.length} {lines.length === 1 ? "line" : "lines"} · {value.length} chars
         </span>

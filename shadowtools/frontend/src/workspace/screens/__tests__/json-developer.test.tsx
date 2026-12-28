@@ -166,10 +166,52 @@ describe("tool screens in the workspace", () => {
   });
 
   it("json-table-viewer shows the input list as a table", async () => {
-    host("json-table-viewer");
+    const workspaceStore = host("json-table-viewer");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
     fireEvent.click(await screen.findByTestId("input-try-sample"));
     await waitFor(() => expect(screen.getByTestId("table-view")).toBeInTheDocument(), { timeout: 5000 });
     expect(screen.getByTestId("table-view")).toHaveTextContent("Phnom Penh");
+  });
+
+  it("shows a scalar JSON value in the tree", async () => {
+    const workspaceStore = host("json-tree-viewer");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
+    fireEvent.change(await screen.findByTestId("code-editor-input"), { target: { value: "false" } });
+    expect(await screen.findByTestId("tree-view")).toHaveTextContent(/^false$/);
+  });
+
+  it("shows the same nested-array search results in the table and raw export", async () => {
+    const workspaceStore = host("json-table-viewer");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
+    fireEvent.change(await screen.findByRole("textbox", { name: /search/i }), { target: { value: "[1,2]" } });
+    fireEvent.change(await screen.findByTestId("code-editor-input"), {
+      target: { value: '[{"name":"match","values":[1,2]},{"name":"skip","values":[3]}]' },
+    });
+    const table = await screen.findByTestId("table-view");
+    expect(table).toHaveTextContent("match");
+    expect(table).toHaveTextContent("[1,2]");
+    expect(table).not.toHaveTextContent("skip");
+    expect(screen.getByTestId("table-rows")).toHaveTextContent("Rows 1-1 of 1");
+
+    fireEvent.click(screen.getByTestId("view-tab-result"));
+    const raw = await screen.findByTestId("result-code");
+    expect(raw).toHaveTextContent("match");
+    expect(raw).toHaveTextContent("[1,2]");
+    expect(raw).not.toHaveTextContent("skip");
+  });
+
+  it("decodes an uploaded BSON file and accepts explicitly prefixed MessagePack hex", async () => {
+    const workspaceStore = host("bson-to-json");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
+    const bson = new Uint8Array([12, 0, 0, 0, 16, 120, 0, 42, 0, 0, 0, 0]);
+    const file = new File([bson], "answer.bson");
+    Object.defineProperty(file, "arrayBuffer", { value: async () => bson.buffer });
+    fireEvent.change(await screen.findByTestId("binary-file-input"), { target: { files: [file] } });
+    expect(await screen.findByTestId("result-code")).toHaveTextContent(/"x":\s*42/);
+
+    const engine = (await loadClientTool("messagepack-to-json"))!;
+    const hex = await engine.run({ text: "", options: { input: "0x 92 01 02" } });
+    expect(JSON.parse(hex.text!)).toEqual([1, 2]);
   });
 
   it("xml-to-json takes pasted XML (the optional file does not hide the editor)", async () => {
@@ -180,7 +222,8 @@ describe("tool screens in the workspace", () => {
   });
 
   it("bson-to-json keeps a text box and an Open file button", async () => {
-    host("bson-to-json");
+    const workspaceStore = host("bson-to-json");
+    await waitFor(() => expect(workspaceStore.getState().workspace.hydrated).toBe(true));
     fireEvent.click(await screen.findByTestId("input-try-sample"));
     expect(screen.getByTestId("binary-file-open")).toBeInTheDocument();
     await waitFor(() => expect(screen.getByTestId("result-code")).toHaveTextContent("Sok"), { timeout: 5000 });

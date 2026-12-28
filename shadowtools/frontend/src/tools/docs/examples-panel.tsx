@@ -17,13 +17,13 @@ export function ExamplesPanel({ doc }: { doc: ToolDoc }) {
     <div className="space-y-8" data-testid="tool-examples">
       {basic.length > 0 && (
         <section className="space-y-3" aria-label={t("toolDocs.basicExamples")}>
-          <h2 className="text-xl font-bold tracking-tight">{t("toolDocs.basicExamples")}</h2>
+          <h2 className="title-section">{t("toolDocs.basicExamples")}</h2>
           <DocExamples examples={basic} pick={pick} idPrefix="ex-basic" />
         </section>
       )}
       {advanced.length > 0 && (
         <section className="space-y-3" aria-label={t("toolDocs.advancedExamples")}>
-          <h2 className="text-xl font-bold tracking-tight">{t("toolDocs.advancedExamples")}</h2>
+          <h2 className="title-section">{t("toolDocs.advancedExamples")}</h2>
           <DocExamples examples={advanced} pick={pick} idPrefix="ex-advanced" />
         </section>
       )}

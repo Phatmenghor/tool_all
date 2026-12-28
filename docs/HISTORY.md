@@ -60,3 +60,24 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-28 19:37 [claude] verified backend: 548/0/0 on H2 and PostgreSQL 16
 - 2026-12-28 19:39 [claude] verified sweep: 2891/6018 approved; execution FAIL 137, translation FAIL 401, validation FAIL 2
 - 2026-12-28 19:54 [claude] redesign checked in browser (light/dark, EN/KH, phone/desktop, admin); hero image and breadcrumb fixed
+- 2026-12-28 20:17 [claude] sweep 5754/6018; Khmer headings/errors; architecture report; pushed
+- 2026-12-28 20:41 [codex] W01 Git UI/UX implementation complete. All 58 targeted Vitest checks passed. Browser verification pending.
+- 2026-12-28 20:41 [codex] verified w01-git: 58 tests passed across the Git screen, contract, documentation and known-answer statistics suites.
+- 2026-12-28 20:45 [codex] W04 Cron UI/UX implementation complete. All 160 targeted Vitest checks passed. Browser verification pending.
+- 2026-12-28 20:45 [codex] verified w04-cron: 160 tests passed across the Cron workspace, contract, documentation and known-answer suites.
+- 2026-12-28 20:50 [codex] W06 URL UI/UX implementation complete. Browser verification pending.
+- 2026-12-28 20:50 [codex] verified w06-url: 887 passed, 2 opt-in source dumps skipped, targeted ESLint and git diff --check passed.
+- 2026-12-28 20:51 [codex] W07 Color UI/UX implementation complete. 487 targeted Vitest checks passed. Browser verification pending.
+- 2026-12-28 20:51 [codex] verified w07-color: 487 targeted tests passed across 13 files, including 778 documented Color examples.
+- 2026-12-28 20:56 [codex] W09 crypto UI/UX implementation complete. Browser verification pending.
+- 2026-12-28 20:56 [codex] verified w09-crypto: 60 targeted Vitest tests passed; targeted ESLint and git diff --check passed. Browser and backend remain pending.
+- 2026-12-28 20:58 [codex] W10 Encoding UI/UX implementation complete. 835 targeted tests passed. Browser verification pending.
+- 2026-12-28 20:58 [codex] verified w10-encoding: 835 targeted Vitest tests across 15 files, targeted ESLint, and git diff --check passed.
+- 2026-12-28 21:04 [codex] W12 SQL UI/UX implementation and targeted tests complete. Browser verification pending.
+- 2026-12-28 21:04 [codex] verified w12-sql: 50 tests across five targeted Vitest files passed under the shared lock; git diff --check clean.
+- 2026-12-28 21:05 [codex] W13 JSON UI/UX changes complete. 702 targeted tests passed. Browser verification pending.
+- 2026-12-28 21:05 [codex] verified w13-json: 367 engine tests and 335 workspace tests passed. Three Java checks and two W14 layout checks excluded from final runs.
+- 2026-12-28 21:09 [codex] W15 Nginx UI/UX implementation complete. Locked nginx suite passed 534 tests; browser verification pending.
+- 2026-12-28 21:09 [codex] verified w15-nginx: 534 targeted tests across 22 files; final focused rerun passed 76 tests in four files.
+- 2026-12-28 21:36 [claude] W21, W22 finished by claude worker F (targeted tests 161 pass; browser/tsc unverified)
+- 2026-12-28 22:28 [claude] UI/UX pass W01-W31 (code), light palette, title scale, task queue + fallback supervisor + dashboard; tsc/lint/17862 vitest, backend 549 H2+PG, page audit (no overflow/contrast)

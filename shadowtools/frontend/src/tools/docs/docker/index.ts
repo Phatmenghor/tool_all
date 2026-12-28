@@ -80,5 +80,5 @@ function build(slug: string, tool: DockerTool): ToolDoc {
   };
 }
 
-/** Complete documentation for every implemented URL tool. */
+/** Complete documentation for every implemented Docker tool. */
 export const DOCKER_DOCS: ToolDoc[] = Object.entries(DOCKER_TOOLS).map(([slug, tool]) => build(slug, tool));

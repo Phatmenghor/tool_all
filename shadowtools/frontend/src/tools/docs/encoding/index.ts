@@ -47,8 +47,8 @@ function docFields(tool: EncTool): DocField[] {
     fields.push({
       name: "file",
       description: p(
-        `${tool.files.label} (up to 16 MiB; processed in your browser).`,
-        `${tool.files.label} (រហូតដល់ 16 MiB ដំណើរការក្នុងកម្មវិធីរុករក)។`,
+        "Choose a file up to 16 MiB. The browser processes it locally.",
+        "ជ្រើសឯកសារទំហំរហូតដល់ 16 MiB។ កម្មវិធីរុករកដំណើរការឯកសារនៅលើឧបករណ៍របស់អ្នក។",
       ),
       allowed: tool.files.accept,
     });
@@ -72,12 +72,23 @@ function buildDoc(m: EncodingMeta, tool: EncTool): ToolDoc {
   const out = captured[m.slug] ?? ["", ""];
   const related = t.related === m.slug ? "encoding-and-decoding-reference" : t.related;
   const lang = (s: EncSample) => ((s.options && Object.keys(s.options).length > 0) || s.file ? ("json" as const) : ("text" as const));
+  const step = tool.files
+    ? tool.files.min === 0
+      ? p(
+          "Choose a file or paste hex, Base64 or a data URI. Select a format if the pasted data is ambiguous, then press Run.",
+          "ជ្រើសឯកសារ ឬបិទភ្ជាប់ hex, Base64 ឬ data URI។ បើទម្រង់ទិន្នន័យមិនច្បាស់ សូមជ្រើសទម្រង់ រួចចុចដំណើរការ។",
+        )
+      : p(
+          "Choose a file or load an example from the Files pane. Set any conversion options, then press Run.",
+          "ជ្រើសឯកសារ ឬផ្ទុកឧទាហរណ៍ពីផ្ទាំងឯកសារ។ កំណត់ជម្រើសបម្លែង រួចចុចដំណើរការ។",
+        )
+    : t.step;
   return {
     slug: m.slug,
     overview: p(tool.desc[0], tool.desc[1]),
     purpose: t.purpose,
     whenToUse: p(tool.use[0], tool.use[1]),
-    steps: [t.step],
+    steps: [step],
     fields: docFields(tool),
     examples: {
       basic: [{ title: p("Basic example", "ឧទាហរណ៍មូលដ្ឋាន"), code: exampleCode(basic), language: lang(basic), output: out[0] }],

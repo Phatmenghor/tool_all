@@ -7,13 +7,37 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { FileBatchLayout, MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import { FormResultLayout } from "../../layouts/form-result";
+import { exampleOptions } from "../../lib/example-values";
+import { mergeDefaults } from "../../lib/options";
 import type { LayoutProps } from "../../lib/types";
 import { registerToolScreen } from "../../registry";
 import fileSamples from "./file-samples.json";
 
 type SampleFile = { name: string; base64: string; type?: string };
-type FileSample = { file?: SampleFile; additionalFiles?: SampleFile[]; options?: OptionValues };
-const samples: Record<string, FileSample> = fileSamples;
+type FileSample = { file: SampleFile; additionalFiles?: SampleFile[]; options?: OptionValues };
+const samples: Record<string, FileSample[]> = fileSamples;
+const primaryLabels: Record<string, readonly [string, string]> = {
+  operation: ["Operation", "ប្រតិបត្តិការ"],
+  mode: ["Mode", "របៀបដំណើរការ"],
+  algorithm: ["Algorithm", "ក្បួនដោះស្រាយ"],
+  algorithms: ["Algorithms", "ក្បួនដោះស្រាយ"],
+  inputEncoding: ["Input encoding", "ទម្រង់កូដទិន្នន័យបញ្ចូល"],
+  keyEncoding: ["Key encoding", "ទម្រង់កូដសោ"],
+  outputEncoding: ["Output encoding", "ទម្រង់កូដលទ្ធផល"],
+  ciphertextEncoding: ["Ciphertext encoding", "ទម្រង់កូដទិន្នន័យដែលបានអ៊ិនគ្រីប"],
+  signatureEncoding: ["Signature encoding", "ទម្រង់កូដហត្ថលេខា"],
+  expected: ["Expected value", "តម្លៃដែលរំពឹងទុក"],
+  manifest: ["Checksum manifest", "បញ្ជីតម្លៃផ្ទៀងផ្ទាត់ឯកសារ"],
+};
+const exactFileCounts: Record<string, number> = {
+  "file-checksum-validator": 1,
+  "file-integrity-checker": 1,
+  "file-hash-comparison": 2,
+};
+const fileExampleLabels = [
+  { en: "Basic example", kh: "ឧទាហរណ៍មូលដ្ឋាន" },
+  { en: "Advanced example", kh: "ឧទាហរណ៍កម្រិតខ្ពស់" },
+] as const;
 const compatibilityOnly = new Set([
   "md2-hash-generator",
   "md4-hash-generator",
@@ -47,26 +71,38 @@ const compatibilityOnly = new Set([
   "pkcs12-to-jks-converter",
 ]);
 
-function FileInput({ detail, shape, session, runner }: LayoutProps) {
-  const { t } = useOptionalI18n();
+function FileInput({ detail, shape, session, runner, previewMode }: LayoutProps) {
+  const { locale } = useOptionalI18n();
   const rules = shape.files!;
-  const sample = samples[detail.tool.slug];
-  function loadSample() {
-    if (!sample.file) return;
-    session.setValues({ ...session.values, ...sample.options });
-    session.setFiles(
-      [sample.file, ...(sample.additionalFiles ?? [])].map(
-        ({ name, base64, type }) => new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], name, { type }),
-      ),
+  const fixtures = samples[detail.tool.slug];
+  function loadSample(sample: FileSample) {
+    const files = [sample.file, ...(sample.additionalFiles ?? [])].map(
+      ({ name, base64, type }) => new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], name, { type }),
     );
+    session.setValues(mergeDefaults(detail.definition.options, { ...detail.presetOptions, ...sample.options }));
+    session.setFiles(files);
   }
   return (
     <>
-      {sample?.file && (
-        <AppButton onClick={loadSample} disabled={runner.running} data-testid="workspace-try-example">
-          {t("studio.trySample")}
-        </AppButton>
-      )}
+      <div className="flex flex-wrap gap-2" data-testid="examples-row">
+        {fileExampleLabels.map((label, index) => {
+          const fixture = fixtures?.[index];
+          if (!fixture) return null;
+          return (
+            <AppButton
+              key={label.en}
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => loadSample(fixture)}
+              disabled={runner.running}
+              data-testid={index === 0 ? "workspace-try-example" : undefined}
+            >
+              {locale === "kh" ? label.kh : label.en}
+            </AppButton>
+          );
+        })}
+      </div>
       <FileDropzone
         label={rules.label}
         accept={rules.accept}
@@ -75,27 +111,70 @@ function FileInput({ detail, shape, session, runner }: LayoutProps) {
         onChange={session.setFiles}
         disabled={runner.running}
         maxFileMb={MAX_LOCAL_FILE_MB}
+        testPicker={
+          previewMode ? { categorySlug: detail.tool.categorySlug, toolSlug: detail.tool.slug, toolName: detail.tool.name } : undefined
+        }
       />
-      <OptionsForm
-        fields={shape.inlineFields}
-        values={session.values}
-        onChange={session.setValues}
-        disabled={runner.running}
-        hideFieldExamples
-      />
+      {shape.inlineFields.length > 0 && (
+        <div className="[container-type:inline-size]">
+          <OptionsForm
+            fields={shape.inlineFields}
+            values={session.values}
+            onChange={session.setValues}
+            disabled={runner.running}
+            hideFieldExamples
+          />
+        </div>
+      )}
     </>
   );
 }
 
-function CompatibilityLayout(props: LayoutProps) {
+function CryptoLayout(props: LayoutProps) {
   const { t } = useOptionalI18n();
-  const Layout = props.shape.files ? FileBatchLayout : FormResultLayout;
+  const { detail, shape, session, examples, applyExample } = props;
+  const fields = detail.definition.options ?? [];
+  const visible = new Set((shape.files ? shape.inlineFields : shape.formFields).map((field) => field.name));
+  for (const field of fields) {
+    if (field.required || Object.hasOwn(primaryLabels, field.name) || (shape.files && field.type === "textarea")) visible.add(field.name);
+  }
+  const visibleFields = fields
+    .filter((field) => visible.has(field.name))
+    .map((field) => {
+      const labels = primaryLabels[field.name];
+      return labels ? { ...field, label: labels[0], labelKh: labels[1] } : field;
+    });
+  const max = exactFileCounts[detail.tool.slug];
+  const nextShape = {
+    ...shape,
+    ...(shape.files ? { inlineFields: visibleFields } : { formFields: visibleFields }),
+    files: shape.files && max ? { ...shape.files, max: Math.min(shape.files.max, max) } : shape.files,
+    optionFields: shape.optionFields.filter((field) => !visible.has(field.name)),
+  };
+  const content = shape.files ? (
+    <FileBatchLayout {...props} shape={nextShape} />
+  ) : (
+    <FormResultLayout
+      {...props}
+      shape={nextShape}
+      onSample={props.runner.running ? null : props.onSample}
+      applyExample={(index) => {
+        const example = examples[index];
+        if (!example || props.runner.running) return;
+        applyExample(index);
+        // The host also stores example text separately. Crypto engines prefer it over the editable form value.
+        const values = exampleOptions(fields, detail.presetOptions, example);
+        if (example.text && visibleFields.some((field) => values[field.name] === example.text)) {
+          session.setText("");
+        }
+      }}
+    />
+  );
+  if (!compatibilityOnly.has(detail.tool.slug)) return content;
   return (
-    <div className="flex h-full min-h-0 flex-col">
+    <div className="flex h-full min-h-0 min-w-0 flex-col">
       <AppAlert look="soft">{t("cryptoTools.legacy")}</AppAlert>
-      <div className="min-h-0 flex-1">
-        <Layout {...props} />
-      </div>
+      <div className="min-h-0 min-w-0 flex-1">{content}</div>
     </div>
   );
 }
@@ -106,6 +185,6 @@ for (const slug of CLIENT_CATEGORY_SLUGS["crypto-tools"]) {
     layout: fileTool ? "file-batch" : "form-result",
     live: false,
     ...(fileTool ? { panels: { input: (props) => <FileInput {...props} /> } } : {}),
-    ...(compatibilityOnly.has(slug) ? { Layout: (props) => <CompatibilityLayout {...props} /> } : {}),
+    Layout: CryptoLayout,
   });
 }

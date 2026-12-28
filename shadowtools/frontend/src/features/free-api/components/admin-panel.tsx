@@ -7,11 +7,11 @@ import { AppButton, AppCard, AppCheckboxField, AppInput } from "@/components/cus
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
-import { panel } from "./ui";
+import { freeApiLabel, panel } from "./ui";
 
 /** Editable platform limits with a save button. */
 export default function AdminPanel() {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [policy, setPolicy] = useState<FreeApiPolicy>({});
   const [message, setMessage] = useState("");
@@ -20,10 +20,12 @@ export default function AdminPanel() {
     dispatch(fetchFreeApiPolicyService())
       .unwrap()
       .then(setPolicy)
-      .catch((e: string) => setMessage(String(e)));
-  }, [dispatch]);
+      .catch((e: string) => setMessage(`${freeApiLabel(locale, "policyLoadError")} ${e}`));
+  }, [dispatch, locale]);
 
   async function save() {
+    if (Object.values(policy).some((v) => typeof v !== "boolean" && !(Number(v) >= 1)))
+      return setMessage(freeApiLabel(locale, "invalidPolicyNumber"));
     try {
       setPolicy(await dispatch(saveFreeApiPolicyService(policy)).unwrap());
       setMessage(t("freeApi.common.saved"));
@@ -34,7 +36,7 @@ export default function AdminPanel() {
 
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-medium">{t("freeApi.admin.title")}</h2>
+      <h2 className="title-section">{t("freeApi.admin.title")}</h2>
       <p role="status">{message}</p>
       <AppButton variant="outline" size="sm" asChild>
         <Link href="/admin/tools/free-api/edit">{t("freeApi.admin.listing")}</Link>

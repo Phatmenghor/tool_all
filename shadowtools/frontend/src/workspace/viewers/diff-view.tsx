@@ -25,13 +25,13 @@ export function DiffView({ lines, className }: { lines: DiffLine[]; className?: 
             >
               <span
                 aria-hidden="true"
-                className="sticky left-0 w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground/70"
+                className="sticky left-0 w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground"
               >
                 {l.type === "add" ? "" : a}
               </span>
               <span
                 aria-hidden="true"
-                className="w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground/70"
+                className="w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground"
               >
                 {l.type === "del" ? "" : b}
               </span>

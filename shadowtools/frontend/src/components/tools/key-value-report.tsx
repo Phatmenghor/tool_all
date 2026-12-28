@@ -166,8 +166,10 @@ function DataTable({
   );
 }
 
-/** Keys, certificates and encoded blobs are unreadable squeezed into the value column: they get a full-width block with copy. */
-const isBlockText = (v: string, friendly: boolean) => v.includes("\n") || (v.length > 90 && (friendly || !v.includes(" ")));
+/** Keys, certificates, connection URIs and encoded blobs are unreadable squeezed into the value column (they break mid-word):
+ * they get a full-width block with copy. */
+const isBlockText = (v: string, friendly: boolean) =>
+  v.includes("\n") || (v.length > 90 && (friendly || !v.includes(" "))) || (v.length > 40 && !/\s/.test(v));
 
 /** Report fields whose columns come from the visitor's own file or query. */
 const USER_DATA = /(rows|preview|records|data|sample)$/i;

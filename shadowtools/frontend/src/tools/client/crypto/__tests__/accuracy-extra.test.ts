@@ -29,7 +29,8 @@ describe("hybrid envelopes: node-generated keys, round trip and tamper rejection
       const dec = await run(slug, { ...o, operation: "decrypt", input: ciphertext, privateKey: priv });
       expect(JSON.stringify(dec)).toContain("attack at dawn — សួស្តី");
       const i = Math.floor(ciphertext.length * 0.75);
-      const bad = ciphertext.slice(0, i) + (ciphertext[i] === "A" ? "B" : "A") + ciphertext.slice(i + 1);
+      // Case-insensitive: in a hex ciphertext, turning "a" into "A" would not change the value at all.
+      const bad = ciphertext.slice(0, i) + (ciphertext[i].toUpperCase() === "A" ? "B" : "A") + ciphertext.slice(i + 1);
       // ElGamal has no authentication: tampering cannot be detected there, only that the plaintext is not returned
       const out = await run(slug, { ...o, operation: "decrypt", input: bad, privateKey: priv }).catch(() => null);
       expect(JSON.stringify(out)).not.toContain("attack at dawn — សួស្តី");

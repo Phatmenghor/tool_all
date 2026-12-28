@@ -284,7 +284,14 @@ export function VerificationScreen() {
     return (
       <div className="space-y-6">
         <AiCards />
-        <p className="text-sm text-muted-foreground">{t("verification.unavailable")}</p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p role="alert" className="text-sm text-muted-foreground">
+            {t("verification.unavailable")}
+          </p>
+          <AppButton variant="outline" size="sm" leftIcon={<RefreshCw className="h-4 w-4" />} onClick={load}>
+            {t("site.retry")}
+          </AppButton>
+        </div>
       </div>
     );
 
@@ -415,7 +422,7 @@ export function VerificationScreen() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-medium">{t("verification.title")}</h1>
+          <h1 className="title-page">{t("verification.title")}</h1>
           <p className="text-xs text-muted-foreground">
             {t("verification.updated")} {data ? `${when(data.generated)} · ${data.commit}` : t("verification.loading")}
             {paused ? ` · ${t("verification.paused")}` : ""}

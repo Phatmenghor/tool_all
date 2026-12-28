@@ -52,13 +52,13 @@ export const defineTool = (t: GitTool): GitTool => t;
 /** Turns a spec into the ReportEngine the workspace runs. */
 export function toEngine(t: GitTool): ReportEngine {
   return ({ options, text, signal, onProgress }) => {
-    const raw = text ?? "";
+    const raw = text || (typeof options.input === "string" ? options.input : "");
     if (raw.length > LIMITS.maxChars) fail("inputTooLarge", { limit: LIMITS.maxChars });
     // Long runs may read the abort signal and the progress callback from the options (o.raw._signal, o.raw._progress).
     const ctx: Record<string, unknown> = { ...options, _signal: signal };
     if (onProgress)
       ctx._progress = (done: number, total: number, detail: string) => onProgress(total > 0 ? Math.round((done / total) * 100) : 0, detail);
-    return t.run(new Opts(ctx), raw || (typeof options.input === "string" ? options.input : ""));
+    return t.run(new Opts(ctx), raw);
   };
 }
 

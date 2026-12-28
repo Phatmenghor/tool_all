@@ -295,7 +295,7 @@ export function AdminTestFilesModal({
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full border text-[10px] transition-colors",
+                            "absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full border text-xs transition-colors",
                             isSelected
                               ? "border-primary bg-primary text-primary-foreground"
                               : "border-border bg-background/90 text-transparent group-hover:border-primary/60",
@@ -311,7 +311,7 @@ export function AdminTestFilesModal({
                         <p className="truncate text-xs font-medium text-foreground" title={item.name}>
                           {item.name}
                         </p>
-                        <p className="text-[11px] tabular-nums text-muted-foreground">{formatSize(item.size)}</p>
+                        <p className="text-xs tabular-nums text-muted-foreground">{formatSize(item.size)}</p>
                       </div>
                       <AppButton
                         type="button"

@@ -15,6 +15,11 @@ export const COMMON_FIELDS: Record<string, Pair> = {
   sort: ["Sort order of the result.", "លំដាប់តម្រៀបនៃលទ្ធផល។"],
 };
 
+export const BULK_LIFETIME_HELP: Pair = [
+  "Leave blank or enter 0 for links that never expire. Otherwise enter 1 to 525,600 minutes.",
+  "ទុកទទេ ឬបញ្ចូល ០ សម្រាប់តំណគ្មានថ្ងៃផុតកំណត់។ ឬបញ្ចូលពី ១ ដល់ ៥២៥ ៦០០ នាទី។",
+];
+
 export function describeOption(o: UrlOption): Pair | undefined {
   return o.desc ?? COMMON_FIELDS[o.name];
 }

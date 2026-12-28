@@ -5,6 +5,7 @@ import { copyText } from "@/components/shared/common/copy-text";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
+  AppBadge,
   AppButton,
   AppCard,
   AppInput,
@@ -21,12 +22,13 @@ import {
 import { ConfirmModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { getErrorMessage } from "@/lib/errors";
+import { cn } from "@/lib/utils";
 import { getToken } from "@/utils/local-storage/token";
 import { useAppDispatch } from "@/redux/store";
 import { Operation } from "../store/models/free-api-models";
 import { addHistory } from "../store/slice/free-api-slice";
 import { PlaygroundResult, freeApiOrigin, platformOrigin, sendPlaygroundRequest } from "../services/free-api.service";
-import { downloadText, formatJson, methodColors, panel, sampleFrom } from "./ui";
+import { downloadText, formatJson, freeApiLabel, httpStatusColor, methodBadgeColors, panel, sampleFrom } from "./ui";
 import DocsSnippets from "./docs-snippets";
 
 interface Props {
@@ -41,7 +43,7 @@ const VIEWS = ["json", "raw", "headers", "table"] as const;
 
 /** Request form plus response viewer (or code samples in docs mode). */
 export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [id, setId] = useState("1");
   const [params, setParams] = useState<Record<string, string>>({});
@@ -64,8 +66,11 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
   );
 
   /** Our own validation errors keep their text; anything else goes through the shared friendly message. */
-  const describe = (e: unknown) =>
-    e instanceof Error && e.name === "Error" ? e.message : getErrorMessage(e, t("freeApi.common.unavailable"));
+  const describe = (e: unknown) => {
+    if (e instanceof SyntaxError) return freeApiLabel(locale, "invalidJson");
+    if (e instanceof Error && e.name === "CanceledError") return freeApiLabel(locale, "requestCancelled");
+    return e instanceof Error && e.name === "Error" ? e.message : getErrorMessage(e, t("freeApi.common.unavailable"));
+  };
 
   /** API key management lives on the platform and needs the signed-in account, not an API key. */
   const accountOnly = op.path.startsWith("/api/v1/api-keys");
@@ -180,14 +185,18 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
 
   const mediaIsVideo = /(stream|video|trailer)$/.test(path);
   return (
-    <div className="space-y-4">
-      <h2 className="break-all font-mono">
-        <b className={methodColors[op.method]}>{op.method}</b> {url}
+    <div className="min-w-0 space-y-4">
+      <h2 className="flex flex-wrap items-center gap-2 font-mono text-sm">
+        <AppBadge variant="outline" className={cn("font-mono", methodBadgeColors[op.method])}>
+          {op.method}
+        </AppBadge>
+        <span className="min-w-0 break-all">{url}</span>
       </h2>
       <AppButton variant="outline" size="sm" onClick={() => void copyText(url, { announce: true })}>
         {t("freeApi.playground.copyUrl")}
       </AppButton>
-      <p>{op.description}</p>
+      <p className="text-sm text-muted-foreground">{op.description}</p>
+      {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "accountAuthNote")}</p>}
       <div className="grid gap-4 xl:grid-cols-2">
         <AppCard className={panel}>
           {!docs && !accountOnly && (
@@ -217,7 +226,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
               <AppInput value={id} onChange={(e) => setId(e.target.value)} />
             </label>
           )}
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {op.query.map((k) => (
               <label key={k} className="space-y-1 text-xs">
                 {k}
@@ -254,6 +263,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
           {op.upload && (
             <AppInput
               type="file"
+              aria-label={freeApiLabel(locale, "uploadImagesLabel")}
               accept="image/png,image/jpeg"
               multiple={path.endsWith("multiple")}
               onChange={(e) => setFiles(e.target.files)}
@@ -284,7 +294,9 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
           <DocsSnippets op={op} url={url} json={sendsJson} />
         ) : (
           <AppCard className={`${panel} resize overflow-auto`}>
-            <p role="status">{message || t("freeApi.playground.ready")}</p>
+            <p role="status" className={cn("break-words text-sm tabular-nums", result && httpStatusColor(result.status))}>
+              {message || t("freeApi.playground.ready")}
+            </p>
             {result?.mediaUrl && mediaIsVideo && <video src={result.mediaUrl} controls />}
             {/* a blob: URL cannot go through next/image */}
             {result?.mediaUrl && !mediaIsVideo && <AppImage local src={result.mediaUrl} alt={t("freeApi.playground.responseAlt")} />}

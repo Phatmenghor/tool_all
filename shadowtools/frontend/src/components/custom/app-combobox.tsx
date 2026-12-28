@@ -142,7 +142,7 @@ export function AppCombobox({
           )}
         >
           <span className="flex min-w-0 flex-1 items-center gap-2">
-            {leadingIcon && <span className="shrink-0 text-muted-foreground/80">{leadingIcon}</span>}
+            {leadingIcon && <span className="shrink-0 text-muted-foreground">{leadingIcon}</span>}
             {selected ? (
               <span className="flex min-w-0 flex-1 items-baseline gap-2">
                 <span className="truncate font-medium">{selected.label}</span>
@@ -247,7 +247,7 @@ export function AppCombobox({
                     {o.icon}
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-medium text-foreground">{o.label}</div>
-                      {o.description && <div className="truncate text-[11px] font-normal text-muted-foreground">{o.description}</div>}
+                      {o.description && <div className="truncate text-xs font-normal text-muted-foreground">{o.description}</div>}
                     </div>
                   </div>
                   <div className="flex shrink-0 items-center gap-2">

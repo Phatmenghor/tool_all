@@ -394,7 +394,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               <AppBadge
                 variant="secondary"
                 data-testid="diff-badge-identical"
-                className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-success"
+                className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
               >
                 {t("toolUi.identical")}
               </AppBadge>
@@ -403,14 +403,14 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-added"
-                  className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-success"
+                  className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
                 >
                   +{parsedDiff.added} {t("devSummary.added")}
                 </AppBadge>
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-removed"
-                  className="rounded-md bg-error/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-error"
+                  className="rounded-md bg-error/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-error"
                 >
                   -{parsedDiff.removed} {t("devSummary.removed")}
                 </AppBadge>
@@ -421,7 +421,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               variant="secondary"
               data-testid="regex-match-badge"
               className={cn(
-                "rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal",
+                "rounded-md px-2 py-0.5 font-mono text-xs font-semibold leading-normal",
                 Number(summaryObj.matchCount ?? 0) > 0
                   ? "bg-success/10 text-success"
                   : "bg-muted text-muted-foreground",
@@ -433,7 +433,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
             statusPill && (
               <AppBadge
                 variant="outline"
-                className="max-w-full break-words rounded-md border-border/60 bg-background/70 px-2 py-0.5 font-mono text-[11px] font-normal leading-normal text-muted-foreground"
+                className="max-w-full break-words rounded-md border-border/60 bg-background/70 px-2 py-0.5 font-mono text-xs font-normal leading-normal text-muted-foreground"
               >
                 {statusPill}
               </AppBadge>

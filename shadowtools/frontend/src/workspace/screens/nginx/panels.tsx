@@ -5,6 +5,7 @@ import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
 import { useMemo } from "react";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
+import { FormResultLayout } from "../../layouts/form-result";
 import type { LayoutProps } from "../../lib/types";
 import { ResultPane, type ExtraView } from "../../panels/result-pane";
 
@@ -44,7 +45,7 @@ export function NotesView({ meta }: { meta: Record<string, unknown> | undefined 
   const notes = list<NginxNote>(meta?.notes);
   const issues = list<NginxIssue>(meta?.issues);
   return (
-    <div className="h-full space-y-4 overflow-auto p-4 text-sm" data-testid="nginx-notes">
+    <div className="h-full space-y-4 overflow-auto p-4 text-sm [overflow-wrap:anywhere]" data-testid="nginx-notes">
       <section aria-label={t("studio.nginx.issues")}>
         <h3 className="mb-2 flex items-center gap-2 font-medium">
           {issues.length === 0 ? <CheckCircle2 aria-hidden="true" className="size-4 text-success" /> : null}
@@ -57,8 +58,9 @@ export function NotesView({ meta }: { meta: Record<string, unknown> | undefined 
             {issues.map((i, k) => (
               <li key={k} className="flex gap-2">
                 <Tone severity={i.severity} />
-                <div>
+                <div className="min-w-0">
                   <p>
+                    <span className="sr-only">{t(`studio.scan.sev.${i.severity}`)} </span>
                     <span className="font-mono text-xs text-muted-foreground">{i.code}</span> {i.message}
                     {i.line ? <span className="text-muted-foreground"> ({t("studio.nginx.line", { line: i.line })})</span> : null}
                   </p>
@@ -82,7 +84,7 @@ export function NotesView({ meta }: { meta: Record<string, unknown> | undefined 
             {notes.map((n, k) => (
               <li key={k} className="flex gap-2">
                 <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-                <p>
+                <p className="min-w-0">
                   <span className="font-mono text-xs">{n.directive}</span> {n.message}
                 </p>
               </li>
@@ -109,3 +111,29 @@ function NginxOutput(p: LayoutProps) {
 }
 
 export const nginxOutput = (p: LayoutProps) => <NginxOutput {...p} />;
+
+function NginxComposeLayout(props: LayoutProps) {
+  const { locale } = useOptionalI18n();
+  if (props.examples.length > 0) return <FormResultLayout {...props} />;
+  const example = {
+    label: locale === "kh" ? "កម្មវិធីគំរូជាមួយ HTTPS" : "Example app with HTTPS",
+    text: "",
+    options: {
+      domain: "app.example.com",
+      appName: "webapp",
+      appImage: "nginx:1.28-alpine",
+      appPort: 80,
+      tls: true,
+      certbot: false,
+    },
+  };
+  return (
+    <FormResultLayout
+      {...props}
+      examples={[example]}
+      applyExample={() => props.session.setValues({ ...props.session.values, ...example.options })}
+    />
+  );
+}
+
+export const nginxComposeLayout = (p: LayoutProps) => <NginxComposeLayout {...p} />;

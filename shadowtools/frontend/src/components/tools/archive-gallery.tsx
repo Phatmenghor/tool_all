@@ -198,7 +198,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                 <span className="min-w-0 truncate" title={folder}>
                   {folder || "/"}
                 </span>
-                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
+                <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                   {list.length}
                 </span>
               </div>
@@ -234,7 +234,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                       <p className="truncate text-xs font-medium" title={i.path}>
                         {i.name}
                       </p>
-                      <p className="text-[11px] text-muted-foreground">{formatBytes(i.sizeBytes)}</p>
+                      <p className="text-xs text-muted-foreground">{formatBytes(i.sizeBytes)}</p>
                     </div>
                     <AppButton
                       type="button"
@@ -279,7 +279,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                   <p className="truncate text-sm font-medium" title={i.path}>
                     {i.name}
                   </p>
-                  <p className="truncate text-[11px] text-muted-foreground">
+                  <p className="truncate text-xs text-muted-foreground">
                     {formatBytes(i.sizeBytes)}
                     {i.path !== i.name ? ` · ${i.path.slice(0, i.path.lastIndexOf("/"))}` : ""}
                   </p>

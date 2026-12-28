@@ -6163,6 +6163,14 @@
     "environment_names": "Environment Names",
     "labels_changed": "Labels Changed",
     "total_received": "Total Received",
-    "total_sent": "Total Sent"
+    "total_sent": "Total Sent",
+    "sampled_pixels": "Sampled Pixels",
+    "unique_buckets": "Unique Buckets",
+    "distribution_percent": "Distribution Percent",
+    "dimensions": "Dimensions",
+    "color_space_in_canvas": "Color Space In Canvas",
+    "css": "CSS",
+    "iv": "IV",
+    "ok": "OK"
   }
 }
