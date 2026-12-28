@@ -65,3 +65,15 @@ describe("report headings in Khmer", () => {
     expect(reportLineText(kh, '1: {"a": }')).toBe('1: {"a": }');
   });
 });
+
+describe("connection string safety notice", () => {
+  it("is Khmer and keeps the placeholder the visitor has to replace", () => {
+    const shown = engineText(
+      kh,
+      "Passwords use <PASSWORD> placeholder. Connection strings are never stored in browser history or share links.",
+    );
+    expect(shown).toMatch(KHMER);
+    expect(shown).toContain("<PASSWORD>");
+    expect(shown).not.toContain("never stored");
+  });
+});

@@ -8,6 +8,7 @@ import type { ToolDetail } from "@/features/categories";
 import { runtimeT } from "@/i18n/runtime";
 import { createSmoothProgress } from "@/lib/progress";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
+import { changedFields } from "../lib/options";
 import type { RunState, ToolSession, ToolShape } from "../lib/types";
 
 /** Longest text a browser-only tool accepts in its main box (it never leaves the device; this only protects the tab). */
@@ -103,6 +104,8 @@ export function useToolRunner(
         if (my !== seq.current) return;
         setOutput(null);
         setDoneSec(null);
+        // A live form tool runs on opening: "fill in a name" on a form nobody has touched is not an error to show.
+        if (live && engine.hideTextInput && session.files.length === 0 && changedFields(fields, session.values).length === 0) return;
         setError(err instanceof Error ? err.message : runtimeT("engineErrors.common.processingFailed"));
       } finally {
         if (my === seq.current) {

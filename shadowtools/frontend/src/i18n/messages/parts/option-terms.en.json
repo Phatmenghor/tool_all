@@ -2718,6 +2718,7 @@
     "report_key_pair": "{{type}} key pair created",
     "report_aes_encrypted": "Text encrypted with AES-256-GCM",
     "report_aes_decrypted": "Text decrypted and verified",
+    "report_connection_secrets": "Passwords use <PASSWORD> placeholder. Connection strings are never stored in browser history or share links.",
     "report_iterations": "{{kdf}}, {{n}} iterations",
     "report_attack_throttled": "Online, throttled (100 per hour)",
     "report_attack_online": "Online, no limit (1,000 per second)",

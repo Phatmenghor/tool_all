@@ -49,6 +49,10 @@ const SENTENCES: [RegExp, string, string[]][] = [
   [/^(ssh-[a-z0-9]+) key pair created$/, "report_key_pair", ["type"]],
   exact("Text encrypted with AES-256-GCM", "report_aes_encrypted"),
   exact("Text decrypted and verified", "report_aes_decrypted"),
+  exact(
+    "Passwords use <PASSWORD> placeholder. Connection strings are never stored in browser history or share links.",
+    "report_connection_secrets",
+  ),
   [/^(.+), ([\d,]+) iterations$/, "report_iterations", ["kdf", "n"]],
   exact("Online, throttled (100 per hour)", "report_attack_throttled"),
   exact("Online, no limit (1,000 per second)", "report_attack_online"),
