@@ -307,7 +307,15 @@ export const dataGenTools: Record<string, SqlTool> = {
       } else if (dialect === "sqlserver") {
         sql = `WITH series AS (\n  SELECT CAST(${qStart} AS DATETIME2) AS dt\n  UNION ALL\n  SELECT DATEADD(${step}, 1, dt) FROM series WHERE dt < CAST(${qEnd} AS DATETIME2)\n)\nSELECT dt AS calendar_date FROM series OPTION (MAXRECURSION 0);`;
       } else if (dialect === "sqlite") {
-        sql = `WITH RECURSIVE series(dt) AS (\n  SELECT ${qStart}\n  UNION ALL\n  SELECT datetime(dt, '+1 ${step}') FROM series WHERE dt < ${qEnd}\n)\nSELECT dt AS calendar_date FROM series;`;
+        const next = `datetime(dt, '+1 ${step}')`;
+        sql = [
+          "WITH RECURSIVE series(dt) AS (",
+          `  SELECT ${qStart} WHERE julianday(${qStart}) <= julianday(${qEnd})`,
+          "  UNION ALL",
+          `  SELECT ${next} FROM series WHERE julianday(${next}) <= julianday(${qEnd})`,
+          ")",
+          "SELECT dt AS calendar_date FROM series;",
+        ].join("\n");
       } else {
         sql = `WITH RECURSIVE series (dt) AS (\n  SELECT DATE ${qStart}\n  UNION ALL\n  SELECT dt + INTERVAL '1' ${step.toUpperCase()} FROM series WHERE dt < DATE ${qEnd}\n)\nSELECT dt FROM series;`;
       }

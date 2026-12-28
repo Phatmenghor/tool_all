@@ -110,12 +110,12 @@ export function smartFileOrText(
 }
 
 // ----------------------------------------------------------------------------- path hygiene
-export function cleanSegment(seg: string): string {
+export function cleanSegment(seg: string, preserveUnicode = false): string {
   const cleaned = seg
-    .replace(/[^\x20-\x7e]/g, "_")
+    .replace(preserveUnicode ? /\p{C}/gu : /[^\x20-\x7e]/g, "_")
     .trim()
     .replace(/^[. ]+|[. ]+$/g, "");
-  return cleaned.slice(0, 80) || "item";
+  return [...cleaned].slice(0, 80).join("") || "item";
 }
 
 function isJunkPath(path: string): boolean {
@@ -125,7 +125,7 @@ function isJunkPath(path: string): boolean {
   return leaf.startsWith("._") || leaf.toLowerCase() === ".ds_store" || leaf.toLowerCase() === "thumbs.db";
 }
 
-function cleanMemberPath(raw: string): string {
+function cleanMemberPath(raw: string, preserveUnicode = false): string {
   const s = raw.replace(/\\/g, "/").replace(/\x00/g, "");
   if (s.startsWith("/") || /^[A-Za-z]:/.test(s)) {
     throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsAnUnsafe"));
@@ -137,7 +137,7 @@ function cleanMemberPath(raw: string): string {
   if (!parts.length) {
     throw xErr("UNSAFE_ARCHIVE", runtimeT("engineErrors.archive.theArchiveContainsAnEmpty"));
   }
-  return parts.map(cleanSegment).join("/");
+  return parts.map((part) => cleanSegment(part, preserveUnicode)).join("/");
 }
 
 export function uniqueMemberName(path: string, used: Set<string>): string {
@@ -164,10 +164,10 @@ export function membersSummary(members: ArchiveMember[]): Record<string, unknown
   return { files: files.length, folders: members.length - files.length, bytes, preview };
 }
 
-export function findArchiveMember(members: ArchiveMember[], entry: string): ArchiveMember {
+export function findArchiveMember(members: ArchiveMember[], entry: string, preserveUnicode = false): ArchiveMember {
   let wanted = "";
   try {
-    wanted = cleanMemberPath(entry).toLowerCase();
+    wanted = cleanMemberPath(entry, preserveUnicode).toLowerCase();
   } catch {
     throw xErr("ENTRY_NOT_FOUND", runtimeT("engineErrors.archive.thatEntryNameIsNot"));
   }
@@ -320,7 +320,7 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
   const used = new Set<string>();
   let budget = MAX_UNCOMPRESSED;
   for (const e of entries) {
-    const clean = cleanMemberPath(e.filename);
+    const clean = cleanMemberPath(e.filename, true);
     if (e.isDir) {
       if (!used.has(clean.toLowerCase()) && !(skipJunk && isJunkPath(clean))) {
         used.add(clean.toLowerCase());

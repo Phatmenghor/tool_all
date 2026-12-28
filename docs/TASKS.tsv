@@ -1,11 +1,11 @@
 id	status	owner	updated	title	note
 A01	done	claude	2026-12-27 22:53	Review Codex wave-3 tests (K1-K5): run them under the heavy lock, fix failures, confirm each PASS row is really asserted	vitest 13531 pass, 0 fail, 3 skip (399 files); tsc clean; K1 61 FAIL->PASS, K2 158 PASS->NOT TESTED; docs/parallel/reports/A01.md; not committed
 A02	pending	-	-	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	-
-A03	pending	-	-	Correctness: git-tools and docker-tools still NOT TESTED	about 1179 slugs
+A03	active	claude	2026-12-28 08:51	Correctness: git-tools and docker-tools still NOT TESTED	about 1179 slugs
 A04	active	antigravity	2026-12-28 00:20	Correctness: cron, color, jwt still NOT TESTED	cron batch of 80 done by antigravity, verified by claude; color and jwt remain
-A05	pending	-	-	Correctness: api and url tools	about 800 slugs
-A06	pending	-	-	Correctness: data-generators and uuid remainder	about 380 slugs
-A07	pending	-	-	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	about 700 slugs
+A05	active	antigravity	2026-12-28 07:32	Correctness: api and url tools	about 800 slugs
+A06	active	claude	2026-12-28 07:32	Correctness: data-generators and uuid remainder	about 380 slugs
+A07	pending	codex	2026-12-28 08:56	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	161 independently verified, 498 NOT TESTED, 5 BLOCKED in docs/parallel/reports/codex-tools.csv. All 15 A07 Vitest files pass. Resume SQL validators and generators. Uncommitted.
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
 A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
 A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	H2 548/0/0 and throwaway PostgreSQL 16 548/0/0; the two tests use TEST_DB_URL when set; not committed

@@ -45,7 +45,7 @@ function archiveName(raw: unknown, def: string, suffixes: string[]): string {
   return asciiName(s, def, 80);
 }
 
-function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): ArchiveMember[] {
+function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>, preserveUnicode = false): ArchiveMember[] {
   const members: ArchiveMember[] = [];
   const used = new Set<string>();
   let total = 0;
@@ -54,7 +54,7 @@ function membersFromUploads(files: Array<{ name: string; bytes: Uint8Array }>): 
     if (total > MAX_UNCOMPRESSED) {
       throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theFilesAddUpTo", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }));
     }
-    const base = cleanSegment((f.name || "file").replace(/\\/g, "/").split("/").pop() || "file");
+    const base = cleanSegment((f.name || "file").replace(/\\/g, "/").split("/").pop() || "file", preserveUnicode);
     members.push({ name: uniqueMemberName(base, used), data: f.bytes });
   }
   return members;
@@ -65,10 +65,11 @@ async function extractHelper(
   p: Record<string, unknown>,
   sourceName: string,
   level: number,
+  preserveUnicode = false,
 ): Promise<FileOut | TextOut> {
   const entry = String(p.entry ?? "").trim();
   if (entry) {
-    const m = findArchiveMember(members, entry);
+    const m = findArchiveMember(members, entry, preserveUnicode);
     const fname = asciiName(m.name.split("/").pop() || "file", "file");
     const data = m.data ?? new Uint8Array(0);
     return smartFileOrText(data, fname, safeMime(fname), { files: 1, bytes: data.length });
@@ -84,7 +85,7 @@ async function extractHelper(
 export const ARCHIVE_ENGINES = xkitEngine(category, {
   "create-zip-archive": async (p, files) => {
     const up = await needInputs(files, 1, 50, ANY, "Files to zip");
-    const members = membersFromUploads(up);
+    const members = membersFromUploads(up, true);
     const lvl = Number(p.level ?? 6);
     const out = await buildZipBytes(members, lvl);
     const name = archiveName(p.archiveName, "archive", [".zip"]);
@@ -99,7 +100,7 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   "extract-zip-archive": async (p, files) => {
     const up = await needInputs(files, 1, 1, [".zip"], "ZIP file");
     const members = await readZipMembers(up[0].bytes, p.skipJunk !== false);
-    return extractHelper(members, p, up[0].name, Number(p.level ?? 6));
+    return extractHelper(members, p, up[0].name, Number(p.level ?? 6), true);
   },
 
   "zip-inspector": async (p, files) => {

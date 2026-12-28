@@ -274,7 +274,11 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
     const ext = delim === "\t" ? ".tsv" : ".csv";
     const outputs: Array<{ title: string; text: string; rows: number }> = [];
     for (const ws of chosen) {
-      const rws = sheetRows(ws).map((r) => r.map(cellText));
+      const rows = sheetRows(ws);
+      const columns = rows.reduce((max, row) => Math.max(max, row.length), 0);
+      if (rows.length * columns > MAX_CELLS)
+        throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan2", { MAX_CELLS: MAX_CELLS.toLocaleString("en-US") }));
+      const rws = rows.map((row) => Array.from({ length: columns }, (_, index) => cellText(row[index])));
       const text = quoteAll
         ? rws.map((r) => r.map((c) => `"${(protect ? protectCell(c) : c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n")
         : toCsvText(rws, delim, protect, crlf);

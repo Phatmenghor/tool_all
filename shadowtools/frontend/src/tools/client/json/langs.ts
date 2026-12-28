@@ -849,16 +849,17 @@ export const luaLit = (v: J, ind: string) =>
     sep: " = ",
     str: q,
   });
+const perlQuote = (s: string) => `'${s.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`;
 export const perlLit = (v: J, ind: string) =>
   literal(v, 0, ind, {
     open: (a) => (a ? "[" : "{"),
     close: (a) => (a ? "]" : "}"),
-    key: (k) => q(k),
+    key: perlQuote,
     nul: "undef",
     t: "1",
     fl: "0",
     sep: " => ",
-    str: (s) => `'${s.replace(/\\/g, "\\\\").replace(/'/g, "\\'")}'`,
+    str: perlQuote,
   });
 export const rLit = (v: J, ind: string): string => {
   if (v === null) return "NULL";
