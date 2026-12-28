@@ -687,6 +687,8 @@ export interface OAuth1In {
 }
 /** RFC 5849 section 3.4.1: signature base string and the OAuth parameters used. */
 export function oauth1Base(i: OAuth1In): { base: string; normalizedUrl: string; oauth: [string, string][]; paramString: string } {
+  if (!URL.canParse(i.url))
+    fail("BAD_URL", ["Enter a full URL such as https://api.example.com/path.", "សូមបញ្ចូល URL ពេញ ដូចជា https://api.example.com/path។"]);
   const u = new URL(i.url);
   if (u.protocol !== "http:" && u.protocol !== "https:")
     fail("BAD_URL", ["Only http and https URLs can be signed.", "អាចចុះហត្ថលេខាបានតែ URL http និង https ប៉ុណ្ណោះ។"]);

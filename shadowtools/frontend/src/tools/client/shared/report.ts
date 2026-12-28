@@ -10,7 +10,7 @@ export class ClientToolError extends Error {
   readonly code: string;
 
   constructor(code: string, message: string) {
-    super(message);
+    super(localizeEngineMessage(message));
     this.name = "ClientToolError";
     this.code = code;
   }

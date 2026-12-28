@@ -4,6 +4,7 @@ import type { ClientTool } from "@/tools/types";
 import { toOutput, type ReportEngine } from "./shared/report";
 import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "./slugs";
 import { runtimeT } from "@/i18n/runtime";
+import { localizeEngineMessage } from "@/i18n/engine-message";
 
 const CATEGORY_ENGINES: Record<ClientCategory, () => Promise<Record<string, ReportEngine>>> = {
   "calculator-tools": () => import("./calculator").then((m) => m.CALCULATOR_ENGINES),
@@ -45,7 +46,13 @@ export function buildReportTool(slug: string, engine: ReportEngine): ClientTool 
     outputLabel: "Result",
     downloadFilename: `${slug}.json`,
     async run(input) {
-      return toOutput(slug, await engine(input));
+      try {
+        return toOutput(slug, await engine(input));
+      } catch (e) {
+        // Engines that throw their own error types still answer in the page language.
+        if (e instanceof Error) e.message = localizeEngineMessage(e.message);
+        throw e;
+      }
     },
   };
 }

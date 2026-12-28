@@ -59,3 +59,4 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-28 19:37 [claude] verified frontend: tsc+lint clean, vitest 17704 pass 9 skip (2026-12-28 MacBook)
 - 2026-12-28 19:37 [claude] verified backend: 548/0/0 on H2 and PostgreSQL 16
 - 2026-12-28 19:39 [claude] verified sweep: 2891/6018 approved; execution FAIL 137, translation FAIL 401, validation FAIL 2
+- 2026-12-28 19:54 [claude] redesign checked in browser (light/dark, EN/KH, phone/desktop, admin); hero image and breadcrumb fixed

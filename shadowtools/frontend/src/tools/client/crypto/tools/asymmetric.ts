@@ -223,6 +223,12 @@ async function readFile(files: File[]): Promise<Bytes> {
 
 const ecdhCurves: CurveId[] = ["p256", "p384", "p521", "secp256k1", "x25519", "x448"];
 const DH_BITS = ["2048", "3072", "1536"] as const;
+/** A hex number typed by the user; anything else is a tool error, not a BigInt crash. */
+function hexNumber(value: string, what: string): bigint {
+  const hex = value.trim();
+  if (!/^[0-9a-f]+$/i.test(hex)) fail("badFormat", { what, reason: "expected hexadecimal digits" });
+  return BigInt(`0x${hex}`);
+}
 
 const sg = {
   rsa: sigTools("rsa-pkcs1", false),
@@ -338,7 +344,7 @@ export const ASYM_TOOLS: Record<string, CTool> = {
       if (o.choice("operation", ["encrypt", "decrypt"], "encrypt") === "encrypt") {
         const given = o.str("publicKey", "") ?? "";
         const kp = given ? null : elgamalKeyPair(bits);
-        const y = given ? BigInt("0x" + given.trim()) : kp!.y;
+        const y = given ? hexNumber(given, "public key") : kp!.y;
         const c = elgamalEncrypt(bits, y, utf8(readInput(o, ctx)));
         return {
           educational: "Textbook ElGamal is malleable and not CCA-secure. Learning only.",
@@ -351,7 +357,12 @@ export const ASYM_TOOLS: Record<string, CTool> = {
       }
       const [c1, c2] = readInput(o, ctx).trim().split(":");
       if (!c1 || !c2) fail("badFormat", { what: "ciphertext", reason: "expected c1:c2 in hex" });
-      const m = elgamalDecrypt(bits, BigInt("0x" + (o.str("privateKey", "", true) ?? "")), BigInt("0x" + c1), BigInt("0x" + c2));
+      const m = elgamalDecrypt(
+        bits,
+        hexNumber(o.str("privateKey", "", true) ?? "", "private key"),
+        hexNumber(c1, "ciphertext"),
+        hexNumber(c2, "ciphertext"),
+      );
       return { plaintext: strictUtf8(m) ?? undefined, plaintextHex: toHex(m) };
     },
     { strength: "educational" },
@@ -360,7 +371,7 @@ export const ASYM_TOOLS: Record<string, CTool> = {
     [sel("groupBits", DH_BITS), { name: "privateValue", type: "password" }, { name: "peerPublicValue", type: "text" }],
     (o) => {
       const bits = Number(o.choice("groupBits", DH_BITS, "2048")) as 2048;
-      const mine = o.str("privateValue", "") ? { x: BigInt("0x" + o.str("privateValue", "")), y: 0n } : ffKeyPair(bits);
+      const mine = o.str("privateValue", "") ? { x: hexNumber(o.str("privateValue", "") ?? "", "private value"), y: 0n } : ffKeyPair(bits);
       const p = modpPrime(bits);
       const y = modPow(2n, mine.x, p);
       const out: Record<string, unknown> = {
@@ -371,7 +382,7 @@ export const ASYM_TOOLS: Record<string, CTool> = {
       };
       const peer = o.str("peerPublicValue", "") ?? "";
       if (peer) {
-        const s = dhShared(bits, mine.x, BigInt("0x" + peer.trim()));
+        const s = dhShared(bits, mine.x, hexNumber(peer, "peer public value"));
         const bytes = fromHex(s.toString(16).padStart(bits / 4, "0"));
         out.sharedSecretHex = toHex(bytes);
         out.derivedKeyHkdfSha256 = toHex(hkdf(sha256, bytes, undefined, utf8("dh-key-exchange"), 32));

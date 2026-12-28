@@ -7,12 +7,16 @@
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, it, vi } from "vitest";
-import { serializeOptions, validateOptions, withDefaults } from "@/components/tools/options-form";
+import { isFieldHidden, serializeOptions, validateOptions, withDefaults } from "@/components/tools/options-form";
 import { plainHeading } from "@/components/tools/report-text";
 import { lookupCategoryText } from "@/i18n/category-text";
 import { translator } from "@/i18n";
 import { loadClientTool } from "@/tools/registry";
 import type { ClientTool, ClientToolOutput } from "@/tools/types";
+import { exampleOptions } from "@/workspace/lib/example-values";
+import { loadFamilySamples } from "@/workspace/lib/family-samples";
+import { mergeDefaults } from "@/workspace/lib/options";
+import { SAMPLES } from "@/workspace/screens/calc-units-color-qr/family-input";
 
 const root = join(__dirname, "../../../../..", "backups/sweep");
 const shard = Number(process.env.SWEEP_SHARD ?? 0);
@@ -32,12 +36,13 @@ type Option = {
   default?: unknown;
   example?: unknown;
 };
+type Example = { text?: string; options?: Record<string, unknown> };
 type Def = {
   slug: string;
   engineCode: string;
   strategy: string;
   preset?: Record<string, unknown> | null;
-  definition: { files?: unknown; options?: Option[] };
+  definition: { files?: unknown; options?: Option[]; workspace?: { examples?: Example[] | null } | null };
 };
 type Field = Parameters<typeof validateOptions>[0][number];
 type Verdict = "PASS" | "FAIL" | "NOT TESTED";
@@ -155,13 +160,14 @@ const limit = <T>(work: Promise<T>) =>
   Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("SWEEP_TIMEOUT")), 8000))]);
 const produced = (r: ClientToolOutput) => !!(r.text || r.html || r.file || r.items?.length || (r.json && Object.keys(r.json).length));
 
-async function attempt(tool: ClientTool, fields: Field[], values: ReturnType<typeof withDefaults>) {
+/** `main` is what the sample button put in the main text box; a form field named input or source replaces it. */
+async function attempt(tool: ClientTool, fields: Field[], values: ReturnType<typeof withDefaults>, main = "") {
   const kh = document.documentElement.lang === "km";
   const refused = validateOptions(fields, values, { t: translator(kh ? "kh" : "en"), kh });
   if (refused) return { ok: false as const, crashed: false, message: `FORM: ${refused}`.slice(0, 160), error: new Error(refused) };
   try {
     const options = serializeOptions(fields, values);
-    const text = String(options.input ?? options.source ?? "");
+    const text = String(options.input ?? options.source ?? main);
     const result = await limit(Promise.resolve(tool.run({ text, options })));
     return { ok: true as const, result };
   } catch (e) {
@@ -202,16 +208,28 @@ async function check({ slug, engineCode, preset, definition }: Def) {
   if (!tool) return { ...row, notes: ["no client engine: not covered by this sweep"] };
   if (definition.files) return { ...row, notes: ["needs files: not covered by this sweep"] };
   const fields = options as unknown as Field[];
-  // What the visitor sees: defaults and presets filled in, then each empty box given its sample.
-  const sample = withDefaults(fields, (preset ?? {}) as Record<string, string>);
-  for (const o of options)
-    if ((sample[o.name] === undefined || sample[o.name] === "") && o.example !== undefined) sample[o.name] = o.example as string;
-  const noSample = options.filter((o) => o.required && (sample[o.name] === undefined || sample[o.name] === "")).map((o) => o.name);
+  // What the Sample button fills: the stored examples, else the engine's, else the family fixtures (workspace/host.tsx).
+  const stored = (definition.workspace?.examples ?? []).filter((e) => e && (e.text || e.options));
+  const own = (tool.examples ?? []) as Example[];
+  const example: Example | undefined = stored[0] ?? own[0] ?? (await loadFamilySamples(slug, false))[0];
+  const main = example?.text ?? "";
+  let sample: ReturnType<typeof withDefaults>;
+  if (example) {
+    const filled = exampleOptions(fields, preset, { text: main, options: example.options });
+    sample = withDefaults(fields, mergeDefaults(fields, filled));
+  } else {
+    sample = withDefaults(fields, { ...(preset ?? {}), ...SAMPLES[slug] } as Record<string, string>);
+    for (const o of options)
+      if ((sample[o.name] === undefined || sample[o.name] === "") && o.example !== undefined) sample[o.name] = o.example as string;
+  }
+  const noSample = options
+    .filter((o) => o.required && (sample[o.name] === undefined || sample[o.name] === "") && !(main && /^(input|source)$/.test(o.name)))
+    .map((o) => o.name);
   locale("en");
-  const first = await attempt(tool, fields, sample);
+  const first = await attempt(tool, fields, sample, main);
   if (!first.ok && noSample.length) row.notes.push(`no sample for ${noSample.join(", ")}: execution not covered`);
   else if (!first.ok) {
-    if (/SWEEP_OFFLINE|SWEEP_TIMEOUT|NETWORK|FETCH|canvas|getContext|createImageBitmap/i.test(first.message))
+    if (/SWEEP_OFFLINE|SWEEP_TIMEOUT|NETWORK|FETCH|canvas|getContext|createImageBitmap|concatUint8?N?Array|concatUintNArray/i.test(first.message))
       return { ...row, notes: [`sample needs a browser or network: ${first.message}`] };
     return { ...row, execution: "FAIL" as const, notes: [`sample: ${first.message}`] };
   }
@@ -225,15 +243,15 @@ async function check({ slug, engineCode, preset, definition }: Def) {
   const required = options.filter((o) => o.required && o.type !== "select" && o.type !== "boolean" && !(preset && o.name in preset));
   for (const o of required) {
     const values = { ...sample, [o.name]: "" };
-    const r = await attempt(tool, fields, values);
+    const r = await attempt(tool, fields, values, /^(input|source)$/.test(o.name) ? "" : main);
     if (r.ok) faults.push(`empty ${o.name} still gives a result`);
     else if (r.crashed) faults.push(`empty ${o.name} crashes: ${r.message}`);
     else errors.push(values);
   }
   const typed = options.filter((o) => ["text", "textarea", "number"].includes(o.type ?? "text"));
-  for (const o of typed.slice(0, 6)) {
+  for (const o of typed.filter((o) => !isFieldHidden(o as unknown as Field, fields, sample)).slice(0, 6)) {
     const values: typeof sample = { ...sample, [o.name]: o.type === "number" ? "zz!!" : "\u0000<%{[zz!!" };
-    const r = await attempt(tool, fields, values);
+    const r = await attempt(tool, fields, values, main);
     if (!r.ok && r.crashed) faults.push(`junk in ${o.name} crashes: ${r.message}`);
     else if (!r.ok) errors.push(values);
     else if (o.type === "number") faults.push(`${o.name} accepts text as a number`);
@@ -243,10 +261,10 @@ async function check({ slug, engineCode, preset, definition }: Def) {
 
   locale("km");
   for (const values of errors.slice(0, 4)) {
-    const r = await attempt(tool, fields, values);
+    const r = await attempt(tool, fields, values, main);
     if (!r.ok && !KHMER.test(r.error.message)) missing.push(`error "${r.error.message.slice(0, 80)}"`);
   }
-  const second = await attempt(tool, fields, sample);
+  const second = await attempt(tool, fields, sample, main);
   if (second.ok && second.result.json) {
     for (const [key, value] of Object.entries(second.result.json)) {
       const columns = Array.isArray(value) && value[0] && typeof value[0] === "object" ? Object.keys(value[0] as object) : [];
@@ -257,7 +275,7 @@ async function check({ slug, engineCode, preset, definition }: Def) {
   }
   locale("en");
   row.translation = missing.length ? "FAIL" : second.ok ? "PASS" : "NOT TESTED";
-  row.notes.push(...[...new Set(missing)].slice(0, 6).map((m) => `no Khmer: ${m}`));
+  row.notes.push(...[...new Set(missing)].slice(0, process.env.SWEEP_ALL ? 999 : 6).map((m) => `no Khmer: ${m}`));
   return row;
 }
 

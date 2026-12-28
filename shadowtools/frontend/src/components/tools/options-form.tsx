@@ -93,7 +93,11 @@ export function isFieldHidden(f: OptionField, fields: OptionField[], values: Opt
   if (f.name === "radius" && fields.some((x) => x.name === "shape")) {
     return String(effectiveValue(fields, values, "shape") ?? "") === "circle";
   }
-  if ((f.name === "namespace" || f.name === "name") && fields.some((x) => x.name === "version")) {
+  // only where the version choices are written "v1", "v3"…; the name-based UUID tools use "3" / "5" and always need the name
+  if (
+    (f.name === "namespace" || f.name === "name") &&
+    fields.some((x) => x.name === "version" && x.options?.some((o) => o.value.startsWith("v")))
+  ) {
     const ver = String(effectiveValue(fields, values, "version") ?? "");
     return ver !== "v3" && ver !== "v5";
   }
@@ -177,6 +181,8 @@ function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): 
     const num = typeof raw === "boolean" ? Number.NaN : Number(raw);
     const notNum = msg(i18n, "mustBeNumber", `${label} must be a number`, { label });
     let numSchema = z.number({ message: notNum }).finite(notNum);
+    // The value the box starts with is always accepted: some defaults sit outside the range and mean "none" (0 minutes).
+    if (f.default !== undefined && f.default !== "" && num === Number(f.default)) return { schema: numSchema, resolved: num };
     if (f.min !== undefined)
       numSchema = numSchema.min(f.min, msg(i18n, "mustBeMin", `${label} must be at least ${f.min}`, { label, min: f.min }));
     if (f.max !== undefined)
