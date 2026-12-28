@@ -70,7 +70,7 @@ F005	done	claude	2026-12-28 23:25	Correctness batch (docs/parallel/BRIEF_VERIFY.
 F006	done	claude	2026-12-28 23:33	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	PASS 50 / FAIL 0 / NOT TESTED 0
 F007	done	claude	2026-12-28 23:37	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	47 PASS / 0 FAIL / 3 NOT TESTED
 F008	active	claude	2026-12-28 23:33	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
-F009	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F009	active	codex	2026-12-28 23:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
 F010	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
 V001	done	claude	2026-12-28 23:03	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	visual rows: see docs/report/visual/claude-V001.csv; PASS/FAIL per counts in V001.md; docrender spacing fix
 V002	done	claude	2026-12-28 23:04	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	69 PASS / 59 FAIL rows (28 tools), claude-V002.csv; regression-generator input language fix
@@ -175,5 +175,5 @@ V100	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 V101	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 V102	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
 F000	done	claude	2026-12-28 23:03	Correctness batch: make the 3 short-url tool samples work against a test fixture in the LOCAL dev database only (alias aB3xY9, manage token token-from-creation; script it under scripts/, never touch production)	PASS 3 / FAIL 0 / NOT TESTED 0 (browser not rebuilt)
-W38	blocked	codex	2026-12-28 23:38	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	Implemented; 15 tests, scoped lint and CSS assertions passed. Coordinator browser review pending per BRIEF_UI_PASS.md.
+W38	blocked	codex	2026-12-28 23:38	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	see docs/parallel/reports/W38.md
 W39	active	codex	2026-12-28 23:35	UI/UX pass: dashboard section 15 of docs/MASTER_REQUIREMENTS.md: English/Khmer/desktop/tablet/mobile verified counts, swap and CPU, latest commit, search and filter of failing tools with details and screenshot path (scripts/dashboard.mjs)	-
