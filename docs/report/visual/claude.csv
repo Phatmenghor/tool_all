@@ -1,0 +1,17 @@
+slug,viewport,locale,theme,verdict,screenshot,note,commit,date
+short-url-management,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/short-url-management-result.jpg,sample ends in LINK_NOT_FOUND: no such short link exists,1a47800b,2026-12-28
+short-url-click-analytics,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/short-url-click-analytics-result.jpg,sample ends in LINK_NOT_FOUND: no such short link exists,1a47800b,2026-12-28
+short-url-expiration-checker,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/short-url-expiration-checker-result.jpg,sample ends in LINK_NOT_FOUND: no such short link exists,1a47800b,2026-12-28
+json-formatter,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/json-formatter-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+bmi-calculator,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/bmi-calculator-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+uuid-v4-generator,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/uuid-v4-generator-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+git-init-command-generator,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/git-init-command-generator-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+base64-encoder,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/base64-encoder-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+csv-to-json,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/csv-to-json-result.jpg,"layout only, contact-sheet thumbnail: no overlap or clipping",1a47800b,2026-12-28
+grpc-client,desktop,en,light,PASS,backups/ui-evidence/previews/desktop-en-light/grpc-client-result.jpg,warning block compacted; inputs visible (full screenshot checked),1a47800b,2026-12-28
+grpc-request-tester,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/grpc-request-tester-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28
+grpc-unary-request-tester,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/grpc-unary-request-tester-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28
+grpc-server-streaming-tester,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/grpc-server-streaming-tester-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28
+rest-api-idempotency-tester,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/rest-api-idempotency-tester-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28
+graphql-playground,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/graphql-playground-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28
+graphql-request-tester,desktop,en,light,FAIL,backups/ui-evidence/previews/desktop-en-light/graphql-request-tester-result.jpg,large warning block pushes the inputs down,1a47800b,2026-12-28

@@ -20,12 +20,13 @@ function ApiNoticeBanner({ slug }: { slug: string }) {
   if (row[2] === 1) keys.push("sensitive");
   if (keys.length === 0) return null;
   return (
-    <div className="shrink-0 space-y-2 border-b border-border/60 px-3 py-2">
-      {keys.map((k) => (
-        <AppAlert key={k} look={k === "sensitive" ? "compact" : "soft"}>
-          {t(`apiTools.notices.${k}`)}
-        </AppAlert>
-      ))}
+    // One compact banner: two tall boxes pushed the inputs out of view.
+    <div className="shrink-0 border-b border-border/60 px-3 py-2">
+      <AppAlert look="compact" className="block space-y-1 font-normal leading-snug text-amber-700 dark:text-amber-400">
+        {keys.map((k) => (
+          <p key={k}>{t(`apiTools.notices.${k}`)}</p>
+        ))}
+      </AppAlert>
     </div>
   );
 }
