@@ -39,16 +39,18 @@ const BACKEND = txt("backend", "Backend URL (empty = serve static files)", "http
 
 /** Content of the main location: a proxy when a backend is set, otherwise static files. */
 function mainLocation(c: ToolCtx, s: Block, path = "/"): void {
+  s.sub("location", [path], "l", (l) => serveContent(c, l));
+}
+
+function serveContent(c: ToolCtx, l: Block): void {
   const backend = (c.o.str("backend", "") ?? "").trim();
-  s.sub("location", [path], "l", (l) => {
-    if (backend) {
-      if (!/^https?:\/\/[^\s;{}]+$/.test(backend)) fail("The backend must be a URL such as http://127.0.0.1:3000.");
-      proxyBody(l, { pass: backend });
-    } else {
-      l.d("root", "/var/www/html");
-      l.d("try_files", "$uri", "$uri/", "=404");
-    }
-  });
+  if (backend) {
+    if (!/^https?:\/\/[^\s;{}]+$/.test(backend)) fail("The backend must be a URL such as http://127.0.0.1:3000.");
+    proxyBody(l, { pass: backend });
+  } else {
+    l.d("root", "/var/www/html");
+    l.d("try_files", "$uri", "$uri/", "=404");
+  }
 }
 
 const IP_RE = /^(?:\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?|[0-9a-fA-F:]+(?:\/\d{1,3})?|all|unix:)$/;
@@ -855,7 +857,7 @@ genTool({
             if (allow.length) {
               l.d("deny", "all");
               if (code !== "403") l.d("error_page", 403, "=", code, "@blocked");
-              l.d("return", code === "403" ? 403 : 404);
+              serveContent(c, l);
             } else l.d("return", Number(code));
           });
         }
@@ -1044,8 +1046,8 @@ genTool({
           h.sub("map", ["$http_user_agent", "$bad_ua"], "free", (m) => {
             m.entry("default", 0);
             if (c.o.bool("blockEmpty", true)) m.entry('""', 1);
-            if (bad.length) m.entry(`"~*(${bad.join("|")})"`, 1);
             if (allow.length) m.entry(`"~*(${allow.join("|")})"`, 0);
+            if (bad.length) m.entry(`"~*(${bad.join("|")})"`, 1);
           });
         if (c.o.bool("logBlocked", true)) h.d("log_format", "blocked", "'$time_iso8601 $remote_addr \"$http_user_agent\" $request'");
       },

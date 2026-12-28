@@ -36,6 +36,11 @@ class VerificationFilesTest {
         assertEquals(2, files.queue(List.of("a-tool", "b-tool")));
         assertEquals(2, files.queue(List.of("a-tool")));
         assertThrows(IllegalArgumentException.class, () -> files.queue(List.of("../x")));
+        assertNull(files.ai());
+        files.refreshAi();
+        assertEquals(true, Files.exists(dir.resolve("control/ai.refresh")));
+        Files.writeString(dir.resolve("control/ai.json"), "{}");
+        assertNotNull(files.ai());
         files.pause(true);
         assertEquals(true, Files.exists(dir.resolve("control/sweep.pause")));
         files.pause(false);

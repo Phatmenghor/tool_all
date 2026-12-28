@@ -64,16 +64,16 @@
     "oklch(0.8978 0.0657 76.622)\noklch(0.9302 0.0469 99.774)\noklch(0.9293 0.0773 159.589)\noklch(0.8837 0.0851 21.296)\noklch(0.904 0.0891 97.632)\noklch(0.9196 0.0655 235.678)\noklch(0.8587 0.0683 23.638)\noklch(0.8887 0.0505 213.147)\noklch(0.9389 0.0635 281.265)\noklch(0.8575 0.0834 258.12)\noklch(0.9257 0.07 211.791)\noklch(0.92…"
   ],
   "neon-color-generator": [
-    "#c2b3ff\n#decb00\n#9dceff\n#ffc086\n#54d7ff",
-    "oklch(0.8543 0.4 76.622)\noklch(0.8188 0.4 184.789)\noklch(0.7993 0.4 320.794)\noklch(0.9033 0.4 159.589)\noklch(0.7883 0.4 268.553)\noklch(0.9064 0.4 134.643)\noklch(0.8641 0.4 97.632)\noklch(0.8717 0.4 353.747)\noklch(0.8514 0.4 278.429)\noklch(0.7935 0.4 23.638)\noklch(0.8629 0.4 203.974)\noklch(0.8095 0.4 154.847)"
+    "#b8a5ff\n#cfbd00\n#82bfff\n#ffa44d\n#00ccff",
+    "oklch(0.8025 0.4 76.622)\noklch(0.7822 0.4 184.789)\noklch(0.771 0.4 320.794)\noklch(0.8305 0.4 159.589)\noklch(0.7647 0.4 268.553)\noklch(0.8322 0.4 134.643)\noklch(0.808 0.4 97.632)\noklch(0.8124 0.4 353.747)\noklch(0.8008 0.4 278.429)\noklch(0.7677 0.4 23.638)\noklch(0.8074 0.4 203.974)\noklch(0.7768 0.4 154.847)"
   ],
   "dark-color-generator": [
     "#100a22\n#1c2a03\n#3a1200\n#122300\n#0e0c00",
     "oklch(0.2262 0.0713 76.622)\noklch(0.2982 0.0338 99.774)\noklch(0.2962 0.0946 159.589)\noklch(0.1948 0.1103 21.296)\noklch(0.2401 0.1183 97.632)\noklch(0.2747 0.071 235.678)\noklch(0.1394 0.0767 23.638)\noklch(0.206 0.041 213.147)\noklch(0.3176 0.0671 281.265)\noklch(0.1366 0.1068 258.12)\noklch(0.2882 0.08 211.791)\noklch(0.2964…"
   ],
   "light-color-generator": [
-    "#dedcee\n#e7f1db\n#ffe3cf\n#ddefc7\n#dfdfb4",
-    "oklch(0.9278 0.0357 76.622)\noklch(0.9602 0.0169 99.774)\noklch(0.9593 0.0473 159.589)\noklch(0.9137 0.0551 21.296)\noklch(0.934 0.0591 97.632)\noklch(0.9496 0.0355 235.678)\noklch(0.8887 0.0383 23.638)\noklch(0.9187 0.0205 213.147)\noklch(0.9689 0.0335 281.265)\noklch(0.8875 0.0534 258.12)\noklch(0.9557 0.04 211.791)\noklch(0.95…"
+    "#e3e1f3\n#e9f3dc\n#ffe6d1\n#e0f2ca\n#e5e5b9",
+    "oklch(0.9372 0.0357 76.622)\noklch(0.9624 0.0169 99.774)\noklch(0.9617 0.0473 159.589)\noklch(0.9262 0.0551 21.296)\noklch(0.942 0.0591 97.632)\noklch(0.9541 0.0355 235.678)\noklch(0.9068 0.0383 23.638)\noklch(0.9301 0.0205 213.147)\noklch(0.9692 0.0335 281.265)\noklch(0.9058 0.0534 258.12)\noklch(0.9589 0.04 211.791)\noklch(0.96…"
   ],
   "warm-color-generator": [
     "#cc7a57\n#cc935c\n#be9500\n#e95134\n#ffae99",
@@ -93,7 +93,7 @@
   ],
   "bulk-color-generator": [
     "#ffe0b9\n#ffddc8\n#c0dcff\n#ead5ff\n#ffd5bf\n#f4caf1\n#bfe1b0\n#ffd5ab\n#e5cf8e\n#b8e7ff",
-    "rgb(0, 214, 255)\nrgb(255, 139, 200)\nrgb(255, 168, 242)\nrgb(255, 209, 223)\nrgb(0, 220, 188)\nrgb(255, 182, 0)\nrgb(123, 196, 255)\nrgb(172, 226, 0)\nrgb(28, 239, 255)\nrgb(164, 236, 0)\nrgb(255, 205, 0)\nrgb(255, 137, 178)\nrgb(255, 178, 229)\nrgb(255, 142, 159)\nrgb(149, 180, 255)\nrgb(35, 255, 74)\nrgb(255, 165, 105)\nrgb(211, 191…"
+    "rgb(0, 204, 255)\nrgb(255, 122, 193)\nrgb(255, 134, 236)\nrgb(255, 168, 195)\nrgb(0, 211, 180)\nrgb(246, 170, 0)\nrgb(102, 186, 255)\nrgb(159, 209, 0)\nrgb(0, 220, 253)\nrgb(149, 216, 0)\nrgb(248, 184, 0)\nrgb(255, 123, 171)\nrgb(255, 144, 217)\nrgb(255, 127, 149)\nrgb(139, 172, 255)\nrgb(0, 242, 0)\nrgb(255, 146, 70)\nrgb(202, 182, 0)…"
   ],
   "seed-based-color-generator": [
     "{\"seed\":\"Sokha Chan\",\"algorithm\":\"mulberry32 seeded from the UTF-16 text of the seed\",\"note\":\"The same seed, style and count always give the same colours.\",\"swatches\":[{\"hex\":\"#100a51ff\"},{\"hex\":\"#5e267fff\"},{\"hex\":\"#955f5bff\"},{\"hex\":\"#65cfcdff\"}],\"colors\":[\"#100a51\",\"#5e267f\",\"#955f5b\",\"#65cfcd\"]}",
@@ -340,16 +340,16 @@
     "{\"style\":\"vintage\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#c99c8fff\"},{\"hex\":\"#dca88dff\"},{\"hex\":\"#e0b28eff\"},{\"hex\":\"#b2997aff\"},{\"hex\":\"#d3c19eff\"},{\"hex\":\"#b0a889ff\"},{\"hex\":\"#bcbd9eff\"},{\"hex\":\"#73804eff\"}],\"colors\":[{\"name\":\"Muted Light Orange\",\"value\":\"oklch(0.7305 0.0582 36.48)\",\"he…"
   ],
   "neon-color-palette-generator": [
-    "{\"style\":\"neon\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#c2b3ffff\"},{\"hex\":\"#decb00ff\"},{\"hex\":\"#9dceffff\"},{\"hex\":\"#ffc086ff\"},{\"hex\":\"#54d7ffff\"}],\"colors\":[{\"name\":\"Vivid Light Purple\",\"value\":\"#c2b3ff\",\"hex\":\"#c2b3ff\"},{\"name\":\"Vivid Light Green\",\"value\":\"#decb00\",\"hex\":\"#decb00\"},{\"na…",
-    "{\"style\":\"neon\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#ffc0abff\"},{\"hex\":\"#ffbb91ff\"},{\"hex\":\"#ffce9bff\"},{\"hex\":\"#ffd288ff\"},{\"hex\":\"#ffd868ff\"},{\"hex\":\"#ffdb00ff\"},{\"hex\":\"#ddd800ff\"},{\"hex\":\"#b8de00ff\"}],\"colors\":[{\"name\":\"Vivid Light Orange\",\"value\":\"oklch(0.8736 0.4 36.48)\",\"hex\":\"#f…"
+    "{\"style\":\"neon\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#b8a5ffff\"},{\"hex\":\"#cfbd00ff\"},{\"hex\":\"#82bfffff\"},{\"hex\":\"#ffa44dff\"},{\"hex\":\"#00ccffff\"}],\"colors\":[{\"name\":\"Vivid Light Purple\",\"value\":\"#b8a5ff\",\"hex\":\"#b8a5ff\"},{\"name\":\"Vivid Light Green\",\"value\":\"#cfbd00\",\"hex\":\"#cfbd00\"},{\"na…",
+    "{\"style\":\"neon\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#ffa285ff\"},{\"hex\":\"#ffa065ff\"},{\"hex\":\"#ffad58ff\"},{\"hex\":\"#ffb108ff\"},{\"hex\":\"#ffbb00ff\"},{\"hex\":\"#ebc400ff\"},{\"hex\":\"#cbc600ff\"},{\"hex\":\"#abce00ff\"}],\"colors\":[{\"name\":\"Vivid Light Orange\",\"value\":\"oklch(0.8135 0.4 36.48)\",\"hex\":\"#f…"
   ],
   "dark-color-palette-generator": [
     "{\"style\":\"dark\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#100a22ff\"},{\"hex\":\"#1c2a03ff\"},{\"hex\":\"#3a1200ff\"},{\"hex\":\"#122300ff\"},{\"hex\":\"#0e0c00ff\"}],\"colors\":[{\"name\":\"Muted Deep Purple\",\"value\":\"#100a22\",\"hex\":\"#100a22\"},{\"name\":\"Deep Green\",\"value\":\"#1c2a03\",\"hex\":\"#1c2a03\"},{\"name\":\"Dee…",
     "{\"style\":\"dark\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#401104ff\"},{\"hex\":\"#4f1200ff\"},{\"hex\":\"#4e1f00ff\"},{\"hex\":\"#2e1600ff\"},{\"hex\":\"#412f05ff\"},{\"hex\":\"#2a2202ff\"},{\"hex\":\"#2f2f13ff\"},{\"hex\":\"#070b00ff\"}],\"colors\":[{\"name\":\"Deep Orange\",\"value\":\"oklch(0.2537 0.0764 36.48)\",\"hex\":\"#40110…"
   ],
   "light-color-palette-generator": [
-    "{\"style\":\"light\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#dedceeff\"},{\"hex\":\"#e7f1dbff\"},{\"hex\":\"#ffe3cfff\"},{\"hex\":\"#ddefc7ff\"},{\"hex\":\"#dfdfb4ff\"}],\"colors\":[{\"name\":\"Muted Pale Purple\",\"value\":\"#dedcee\",\"hex\":\"#dedcee\"},{\"name\":\"Muted Pale Green\",\"value\":\"#e7f1db\",\"hex\":\"#e7f1db\"},{\"nam…",
-    "{\"style\":\"light\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#ffe3daff\"},{\"hex\":\"#ffe7d4ff\"},{\"hex\":\"#ffebd1ff\"},{\"hex\":\"#f5e5d1ff\"},{\"hex\":\"#fff4deff\"},{\"hex\":\"#f0ecd9ff\"},{\"hex\":\"#f3f3e2ff\"},{\"hex\":\"#d5e0baff\"}],\"colors\":[{\"name\":\"Muted Pale Orange\",\"value\":\"oklch(0.9402 0.0382 36.48)\",\"hex\":…"
+    "{\"style\":\"light\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#e3e1f3ff\"},{\"hex\":\"#e9f3dcff\"},{\"hex\":\"#ffe6d1ff\"},{\"hex\":\"#e0f2caff\"},{\"hex\":\"#e5e5b9ff\"}],\"colors\":[{\"name\":\"Muted Pale Purple\",\"value\":\"#e3e1f3\",\"hex\":\"#e3e1f3\"},{\"name\":\"Muted Pale Green\",\"value\":\"#e9f3dc\",\"hex\":\"#e9f3dc\"},{\"nam…",
+    "{\"style\":\"light\",\"seeded\":true,\"anchoredToBaseHue\":true,\"count\":8,\"swatches\":[{\"hex\":\"#ffe5dcff\"},{\"hex\":\"#ffe8d6ff\"},{\"hex\":\"#ffecd2ff\"},{\"hex\":\"#f8e8d4ff\"},{\"hex\":\"#fff4deff\"},{\"hex\":\"#f2eedbff\"},{\"hex\":\"#f3f4e3ff\"},{\"hex\":\"#dbe6c0ff\"}],\"colors\":[{\"name\":\"Muted Pale Orange\",\"value\":\"oklch(0.9468 0.0382 36.48)\",\"hex\":…"
   ],
   "neutral-color-palette-generator": [
     "{\"style\":\"neutral\",\"seeded\":true,\"anchoredToBaseHue\":false,\"count\":5,\"swatches\":[{\"hex\":\"#404044ff\"},{\"hex\":\"#a0a39cff\"},{\"hex\":\"#948a83ff\"},{\"hex\":\"#7a8172ff\"},{\"hex\":\"#323224ff\"}],\"colors\":[{\"name\":\"Dark Grey\",\"value\":\"#404044\",\"hex\":\"#404044\"},{\"name\":\"Grey\",\"value\":\"#a0a39c\",\"hex\":\"#a0a39c\"},{\"name\":\"Grey\",\"value\":…",
@@ -460,8 +460,8 @@
     "{\"css\":\"radial-gradient(ellipse in oklab, #b0e6ff 0%, #f6ddff 33.33%, #90eded 66.67%, #caecce 100%)\",\"declaration\":\"background: radial-gradient(ellipse in oklab, #b0e6ff 0%, #f6ddff 33.33%, #90eded 66.67%, #caecce 100%);\",\"previewCss\":\"radial-gradient(ellipse in oklab, #b0e6ff 0%, #f6ddff 33.33%, #90eded 66.67%, #caecc…"
   ],
   "neon-gradient-generator": [
-    "{\"css\":\"linear-gradient(135deg, #c2b3ff 0%, #decb00 50%, #9dceff 100%)\",\"declaration\":\"background: linear-gradient(135deg, #c2b3ff 0%, #decb00 50%, #9dceff 100%);\",\"previewCss\":\"linear-gradient(135deg, #c2b3ff 0%, #decb00 50%, #9dceff 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#c2b3ff\",\"position\":0},{\"hex\":\"#decb00…",
-    "{\"css\":\"radial-gradient(ellipse in oklab, #92daff 0%, #e3d4ff 33.33%, #ffc1ff 66.67%, #00eaeb 100%)\",\"declaration\":\"background: radial-gradient(ellipse in oklab, #92daff 0%, #e3d4ff 33.33%, #ffc1ff 66.67%, #00eaeb 100%);\",\"previewCss\":\"radial-gradient(ellipse in oklab, #92daff 0%, #e3d4ff 33.33%, #ffc1ff 66.67%, #00eae…"
+    "{\"css\":\"linear-gradient(135deg, #b8a5ff 0%, #cfbd00 50%, #82bfff 100%)\",\"declaration\":\"background: linear-gradient(135deg, #b8a5ff 0%, #cfbd00 50%, #82bfff 100%);\",\"previewCss\":\"linear-gradient(135deg, #b8a5ff 0%, #cfbd00 50%, #82bfff 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#b8a5ff\",\"position\":0},{\"hex\":\"#cfbd00…",
+    "{\"css\":\"radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dadb 100%)\",\"declaration\":\"background: radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dadb 100%);\",\"previewCss\":\"radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dad…"
   ],
   "transparent-gradient-generator": [
     "{\"css\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%)\",\"declaration\":\"background: linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%);\",\"previewCss\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#1e90ff\",\"position\":0},{\"hex\":\"#1e90ff00\",\"position\":100}],\"swatches\":[{\"hex\":\"#…",

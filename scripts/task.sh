@@ -7,6 +7,7 @@ set -euo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 F=docs/TASKS.tsv
 LOCK=/private/tmp/shadowtools-tasks.lock
+mkdir -p "$(dirname "$LOCK")"
 cmd=${1:-list}
 if [ "$cmd" = list ]; then column -t -s $'\t' "$F"; exit 0; fi
 for _ in $(seq 60); do mkdir "$LOCK" 2>/dev/null && break; sleep 1; done

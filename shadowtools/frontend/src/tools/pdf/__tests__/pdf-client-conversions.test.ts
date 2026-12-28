@@ -191,6 +191,39 @@ describe.each([
   });
 });
 
+it("jpg-to-pdf preserves JPEG dimensions, margins and centre colour", async () => {
+  const canvas = createCanvas(84, 48);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "rgb(0,255,0)";
+  ctx.fillRect(0, 0, 84, 48);
+  const file = new File([new Uint8Array(await canvas.encode("jpeg", 90))], "green.jpg", { type: "image/jpeg" });
+  const [item] = await run("jpg-to-pdf", [{ file }], { pageSize: "fit", margin: 6 });
+  const result = pdf(item);
+  const doc = await PDFDocument.load(await result.blob.arrayBuffer());
+  expect(doc.getPages().map(page => page.getSize())).toEqual([{ width: 96, height: 60 }]);
+  await forEachPageRaster(new File([result.blob], "result.pdf"), { dpi: 72, canvas: skiaCanvas }, async (page) => {
+    const i = 4 * (page.width * 30 + 48);
+    expect(page.data[i + 1]).toBeGreaterThan(230);
+    expect(page.data[i]).toBeLessThan(25);
+    expect(page.data[i + 2]).toBeLessThan(25);
+  });
+});
+
+it("sign-pdf places the stamp on the specified page and within the specified rectangle", async () => {
+  const doc = await PDFDocument.create();
+  doc.addPage([200, 200]);
+  doc.addPage([200, 200]);
+  const file = new File([await doc.save()], "blank.pdf");
+  const stamp = await pngFile("stamp.png", 50, 25, "#ff0000");
+  const [result] = await run("sign-pdf", [{ file }], { signStamps: [[{ page: 2, x: 25, y: 50, w: 50, file: stamp }]] });
+  const patches: number[][] = [];
+  await forEachPageRaster(new File([pdf(result).blob], "signed.pdf"), { dpi: 72, canvas: skiaCanvas }, async (page) => {
+    // Red stamp from (50,100) to (150,150) in top-left pixel coordinates.
+    patches.push([49, 51, 149, 151].map(x => page.data[(page.width * 125 + x) * 4 + 1]));
+  });
+  expect(patches).toEqual([[255, 255, 255, 255], [255, 0, 0, 255]]);
+});
+
 describe("png-to-pdf", () => {
   it("combines PNG images into one PDF, one page each, in upload order", async () => {
     const files = [await pngFile("one.png", 300, 150, "#ff0000"), await pngFile("two.png", 120, 240, "#0000ff")];

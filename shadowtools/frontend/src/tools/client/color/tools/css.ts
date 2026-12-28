@@ -4,6 +4,7 @@ import { BLACK, WHITE, parsePaletteText, swatches } from "../core/kit";
 import { contrastRatio, deltaE, fromOklch, oklchOf, type MixSpace } from "../core/metrics";
 import { bootstrapScale, colorScale, materialScale, mix } from "../core/palette";
 import {
+  FORMAT_IDS,
   alphaOf,
   bad,
   clamp,
@@ -213,7 +214,7 @@ const cssGen = makeTool(
     const c = readColor(o);
     const fmt = o.choice(
       "format",
-      ["hex", "rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "display-p3"],
+      FORMAT_IDS.filter((f) => f !== "name"),
       "oklch",
     ) as FormatId;
     const f = formatColor(c, fmt, formatOptions(o));
@@ -276,7 +277,11 @@ const cssFormatter = makeTool(
   (o) => {
     const items = parsePaletteText(o.str("colors", "", true) ?? "");
     if (!items.length) throw bad("TOO_FEW_COLORS", "Enter at least one colour.");
-    const fmt = o.choice("format", ["hex", "rgb", "hsl", "hwb", "lab", "lch", "oklab", "oklch", "display-p3"], "rgb") as FormatId;
+    const fmt = o.choice(
+      "format",
+      FORMAT_IDS.filter((f) => f !== "name"),
+      "rgb",
+    ) as FormatId;
     const fo = formatOptions(o);
     const lines = items.map((it) => formatColor(it.color, fmt, fo).text);
     return textOut(lines.join("\n") + "\n", "formatted-colors.css", "text/css", { count: lines.length, format: fmt });
@@ -295,7 +300,11 @@ const cssVars = (customProps: boolean): ColorTool =>
       if (!items.length) throw bad("TOO_FEW_COLORS", "Enter at least one colour.");
       const prefix = safeIdent(o.str("prefix", "color") ?? "color", "color");
       const selText = (o.str("selector", ":root") ?? ":root").replace(/[{}<>]/g, "").trim() || ":root";
-      const fmt = o.choice("format", ["hex", "rgb", "hsl", "oklch"], "hex") as FormatId;
+      const fmt = o.choice(
+        "format",
+        FORMAT_IDS.filter((f) => f !== "name"),
+        "hex",
+      ) as FormatId;
       const lines = items.map((it, i) => `  ${safeCssProp(`${prefix}-${it.name ?? i + 1}`)}: ${formatColor(it.color, fmt).text};`);
       const css = `${selText} {\n${lines.join("\n")}\n}\n`;
       return textOut(css, customProps ? "custom-properties.css" : "color-variables.css", "text/css", { count: items.length });

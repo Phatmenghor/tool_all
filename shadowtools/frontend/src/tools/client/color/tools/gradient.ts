@@ -151,9 +151,10 @@ const multi = makeTool(
   [listOpt("colors", 6), sel("type", ["linear", "radial", "conic"], "linear"), ANGLE, boolOpt("loop", false), ...COMMON],
   (o) => {
     const cols = (o.str("colors", "", true) ?? "")
-      .split(/[\n;]+/)
-      .map((l) => parseColor(l.trim(), "color"))
-      .filter(Boolean);
+      .split(/[\n\r;]+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => parseColor(l, "color"));
     if (cols.length < 2) throw bad("TOO_FEW_COLORS", "Enter at least two colours.");
     if (o.bool("loop", false)) cols.push(cols[0]);
     const g = makeGradient({
@@ -170,7 +171,11 @@ const multi = makeTool(
 const mesh = makeTool(
   [listOpt("colors", 5), colorOpt("base", "#111827", false), numOpt("spread", 55, 20, 100), seedOpt, ...COMMON.slice(1)],
   (o) => {
-    const cols = (o.str("colors", "", true) ?? "").split(/[\n;]+/).map((l) => parseColor(l.trim(), "color"));
+    const cols = (o.str("colors", "", true) ?? "")
+      .split(/[\n\r;]+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => parseColor(l, "color"));
     if (cols.length < 2 || cols.length > 12) throw bad("TOO_FEW_COLORS", "Enter between 2 and 12 colours.");
     const src = randomSource(o.str("seed", null) ?? "mesh");
     const spread = o.num("spread", 55, 20, 100);

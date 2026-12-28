@@ -858,7 +858,8 @@ genTool({
     const tag = (c.o.str("tag", "1.28") ?? "1.28").trim();
     if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/.test(tag)) fail("The image tag may contain letters, digits, _ . - only.");
     const unpriv = image === "unprivileged";
-    const base = unpriv ? `nginxinc/nginx-unprivileged:${tag}` : image === "nginx-alpine" ? `nginx:${tag}-alpine` : `nginx:${tag}`;
+    const alpineTag = /(?:^|-)alpine(?:\d[\d.]*)?$/.test(tag) ? tag : `${tag}-alpine`;
+    const base = unpriv ? `nginxinc/nginx-unprivileged:${tag}` : `nginx:${image === "nginx-alpine" ? alpineTag : tag}`;
     const port = unpriv ? 8080 : intOpt(c, "port", 80, 1, 65535);
     const kind = c.o.str("appType", "spa") ?? "spa";
     const build = c.o.str("build", "npm") ?? "npm";

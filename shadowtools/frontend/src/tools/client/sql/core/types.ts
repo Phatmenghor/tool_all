@@ -98,6 +98,7 @@ export interface SqlColumnDef {
   precision?: number;
   scale?: number;
   nullable: boolean;
+  explicitNotNull?: boolean;
   defaultValue?: string;
   primaryKey: boolean;
   unique: boolean;

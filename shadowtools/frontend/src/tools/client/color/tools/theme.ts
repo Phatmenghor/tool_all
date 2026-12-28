@@ -4,7 +4,7 @@ import { OKABE_ITO, PAUL_TOL_MUTED } from "../data/palettes";
 import { BLACK, WHITE, parsePaletteText, swatches } from "../core/kit";
 import { contrastRatio, deltaE, fromOklch, oklchOf, rotateHue, wcagLevels } from "../core/metrics";
 import { colorScale } from "../core/palette";
-import { bad, clamp, formatColor, hexOf, parseColor, round, type Col, type FormatId } from "../core/space";
+import { FORMAT_IDS, bad, clamp, formatColor, hexOf, parseColor, round, type Col, type FormatId } from "../core/space";
 import { colorOpt, countOpt, formatOpt, listOpt, makeTool, numOpt, readColor, sel, textOpt, textOut, type ColorTool } from "../core/spec";
 
 interface ThemeTokens {
@@ -123,7 +123,11 @@ const themeConverter = makeTool(
   (o) => {
     const items = parsePaletteText(o.str("theme", "", true) ?? "");
     if (!items.length) throw bad("TOO_FEW_COLORS", "Enter at least one theme token.");
-    const fmt = o.choice("format", ["hex", "rgb", "hsl", "oklch", "lab", "display-p3"], "oklch") as FormatId;
+    const fmt = o.choice(
+      "format",
+      FORMAT_IDS.filter((f) => f !== "name"),
+      "oklch",
+    ) as FormatId;
     const out = Object.fromEntries(items.map((it, i) => [it.name ?? `token-${i + 1}`, formatColor(it.color, fmt).text]));
     return {
       format: fmt,

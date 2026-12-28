@@ -209,7 +209,7 @@ const replaceColor = makeTool(
     const to = toBytes(readColor(o, "toColor", "toColor"));
     const tol = o.num("tolerance", 40, 0, 255);
     let replaced = 0;
-    return mapPixelsToPng(
+    const out = mapPixelsToPng(
       img,
       "color-replaced.png",
       (r, g, b, a) => {
@@ -219,8 +219,10 @@ const replaceColor = makeTool(
         }
         return [r, g, b, a];
       },
-      { source, from: hexOf(readColor(o, "fromColor")), to: hexOf(readColor(o, "toColor")), replacedPixels: replaced },
+      { source, from: hexOf(readColor(o, "fromColor")), to: hexOf(readColor(o, "toColor")), replacedPixels: 0 },
     );
+    if (out.summary) out.summary.replacedPixels = replaced;
+    return out;
   },
   [
     { fromColor: "#ef4444", toColor: "#8b5cf6", tolerance: 40, sampleImage: "blocks" },

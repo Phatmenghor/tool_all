@@ -23,9 +23,11 @@ import {
   type VerificationStatus,
   type VerifiedTool,
 } from "../verification";
+import { AiCards } from "./ai-cards";
 import { Shot } from "./shot";
 
 const ALL = "all";
+const done = (x: VerifiedTool) => x.stage === "VERIFIED" || x.stage === "APPROVED" || (x.found > 0 && x.open === 0);
 const when = (iso: string) =>
   iso
     ? new Date(iso).toLocaleString(undefined, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
@@ -50,6 +52,7 @@ export function VerificationScreen() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(ALL);
   const [stage, setStage] = useState(ALL);
+  const [who, setWho] = useState(ALL);
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<VerifiedTool>();
@@ -127,12 +130,19 @@ export function VerificationScreen() {
       (x) =>
         (category === ALL || x.category === category) &&
         (stage === ALL || x.stage === stage) &&
+        (who === ALL ||
+          (who === "completed"
+            ? done(x)
+            : who === "browser"
+              ? active.has(x.slug) || (!x.ai?.length && x.automated !== "PENDING")
+              : (x.ai?.includes(who) ?? false) || fixing.get(x.slug)?.toLowerCase() === who.toLowerCase())) &&
         (!q || x.name.toLowerCase().includes(q) || x.slug.includes(q)),
     );
-    // Tools a worker or a fix is on right now come first, then the ones with open failures.
-    const rank = (x: VerifiedTool) => (active.has(x.slug) ? 0 : fixing.has(x.slug) ? 1 : x.open ? 2 : 3);
-    return found.sort((a, b) => rank(a) - rank(b));
-  }, [tools, search, category, stage, active, fixing]);
+    // Being worked on now, then recently finished, then failed, queued for retest and waiting.
+    const rank = (x: VerifiedTool) =>
+      active.has(x.slug) || fixing.has(x.slug) ? 0 : done(x) ? 1 : x.stage === "FAILED" ? 2 : x.stage === "RETESTING" ? 3 : 4;
+    return found.sort((a, b) => rank(a) - rank(b) || b.lastTested.localeCompare(a.lastTested));
+  }, [tools, search, category, stage, who, active, fixing]);
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const current = Math.min(page, pages);
   const shown = rows.slice((current - 1) * pageSize, current * pageSize);
@@ -157,7 +167,13 @@ export function VerificationScreen() {
       URL.revokeObjectURL(url);
     });
 
-  if (failed && !data) return <p className="p-6 text-sm text-muted-foreground">{t("verification.unavailable")}</p>;
+  if (failed && !data)
+    return (
+      <div className="space-y-6">
+        <AiCards />
+        <p className="text-sm text-muted-foreground">{t("verification.unavailable")}</p>
+      </div>
+    );
 
   const text = (key: string, label: string, width: string, value: (x: VerifiedTool) => string): TableColumn<VerifiedTool> => ({
     key,
@@ -176,10 +192,11 @@ export function VerificationScreen() {
   });
   const columns: TableColumn<VerifiedTool>[] = [
     text("name", "tool", "18rem", (x) => x.name),
+    text("worker", "assigned", "10rem", (x) => active.get(x.slug)?.id ?? fixing.get(x.slug) ?? (x.ai?.join(", ") || "-")),
+    text("lastAction", "lastAction", "12rem", (x) => x.lastAction || "-"),
     text("category", "category", "11rem", (x) => x.category),
     badge("stage", "status", (x) => x.stage),
     text("activity", "activity", "14rem", (x) => t(`verification.act.${activity(x)}`)),
-    text("worker", "assigned", "8rem", (x) => active.get(x.slug)?.id ?? fixing.get(x.slug) ?? (x.worker || "-")),
     badge("automated", "browser", (x) => x.automated),
     badge("output", "output", (x) => x.checks["Engine correctness"] ?? "NOT TESTED"),
     badge("visual", "visualReview", (x) => x.visual),
@@ -263,6 +280,8 @@ export function VerificationScreen() {
         </div>
       </div>
 
+      <AiCards />
+
       <p className="text-sm tabular-nums" data-testid="live-totals">
         <AppBadge soft data-testid="live-state">
           {live?.state ?? t("verification.stopped")}
@@ -297,6 +316,20 @@ export function VerificationScreen() {
           value={stage}
           onValueChange={pick(setStage)}
           options={[{ value: ALL, label: t("verification.allStatuses") }, ...STAGES.map((value) => ({ value, label: value }))]}
+        />
+        <AppSelect
+          className="w-48"
+          aria-label={t("verification.assigned")}
+          value={who}
+          onValueChange={pick(setWho)}
+          options={[
+            { value: ALL, label: t("verification.allWorkers") },
+            { value: "Claude", label: "Claude" },
+            { value: "Codex", label: "Codex CLI" },
+            { value: "Gemini", label: "Gemini / Antigravity" },
+            { value: "browser", label: t("verification.browserWorkers") },
+            { value: "completed", label: t("verification.completedWork") },
+          ]}
         />
       </div>
 

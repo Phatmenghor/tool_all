@@ -41,6 +41,8 @@ services:
       MEDIA_KEY: ${SHADOWTOOLS_MEDIA_KEY:?set SHADOWTOOLS_MEDIA_KEY in .env}
       MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8390}
       SPRING_PROFILES_ACTIVE: prod
+      # Heap cap: without it the JVM may take 75% of the whole Docker VM.
+      JAVA_TOOL_OPTIONS: ${BACKEND_JAVA_OPTS:--Xmx640m}
       REDIS_HOST: redis
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       DB_HOST: postgres

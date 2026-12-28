@@ -137,7 +137,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     const mode = String(p.mode ?? "sheets");
     const header = Boolean(p.header ?? true);
     const addSource = Boolean(p.addSource);
-    if (mode === "append") {
+    if (mode === "stack") {
       const outRows: unknown[][] = [];
       let head: unknown[] | null = null;
       for (const { name, book } of books) {

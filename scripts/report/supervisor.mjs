@@ -5,7 +5,7 @@
  * MIN_WORKERS / MAX_WORKERS / WORKERS tune concurrency; it then follows the CPU load. */
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { cpus, loadavg } from "node:os";
+import { cpus, freemem, loadavg } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -95,7 +95,10 @@ let build = "";
 let commit = "";
 let siteUp = false;
 function probe() {
-  execFile("curl", ["-sf", "-m", "20", "-o", "/dev/null", "http://localhost:3000/"], (error) => (siteUp = !error));
+  fetch("http://localhost:3000/", { signal: AbortSignal.timeout(20_000) }).then(
+    (response) => (siteUp = response.ok),
+    () => (siteUp = false),
+  );
   execFile("docker", ["inspect", "--format", "{{.Image}}", "tool_all-frontend-1"], (error, out) => !error && (build = out.trim().slice(7, 19)));
   try {
     commit = execFileSync("git", ["-C", root, "rev-parse", "--short", "HEAD"]).toString().trim();
@@ -129,6 +132,8 @@ const paused = () => existsSync(join(control, "sweep.pause"));
 function dispatch() {
   takeQueue();
   if (paused() || !siteUp) return;
+  // One worker always runs; more only while there is memory to spare.
+  if (running.size && freemem() < 1.5e9) return;
   for (let n = 1; running.size < target && n <= MAX; n++) {
     const id = `browser-${n}`;
     if (running.has(id)) continue;
@@ -139,7 +144,19 @@ function dispatch() {
   }
 }
 
+let aiRead = 0;
+/** AI limits once a minute, or at once when the dashboard asks. Testing never waits for them. */
+function readAi() {
+  const asked = join(control, "ai.refresh");
+  if (!existsSync(asked) && Date.now() - aiRead < 60_000) return;
+  rmSync(asked, { force: true });
+  aiRead = Date.now();
+  // A separate process, so a change to the collector applies without restarting the workers.
+  execFile("node", ["scripts/report/ai-status.mjs"], { cwd: root }, (error) => error && console.error(`ai status: ${error.message}`));
+}
+
 function publish() {
+  readAi();
   refresh();
   const totals = { checks: tools.length * VARIANTS.length, done: 0, PASS: 0, FAIL: 0, "NOT TESTED": 0, BLOCKED: 0 };
   const recent = [];
@@ -190,7 +207,11 @@ function publish() {
     failures: recent.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100),
   };
   writeFileSync(join(control, "live.tmp"), JSON.stringify(data));
-  renameSync(join(control, "live.tmp"), join(control, "live.json"));
+  try {
+    renameSync(join(control, "live.tmp"), join(control, "live.json"));
+  } catch {
+    /* Windows refuses while the dashboard is reading the file: the next write, in 2 s, gets through */
+  }
 }
 
 let building = false;
@@ -206,8 +227,9 @@ function report() {
 function scale() {
   const load = loadavg()[0] / cpus().length;
   const before = target;
-  if (load > 1.75) target = Math.max(MIN, target - 1);
-  else if (load < 1) target = Math.min(MAX, target + 1);
+  // Windows reports no load average, so free memory is the other limit.
+  if (load > 1.75 || freemem() < 1e9) target = Math.max(MIN, target - 1);
+  else if (load < 1 && freemem() > 3e9) target = Math.min(MAX, target + 1);
   if (before !== target) event("workers-scaled", { note: `${before} to ${target} (load ${loadavg()[0].toFixed(1)} on ${cpus().length} cores)` });
 }
 

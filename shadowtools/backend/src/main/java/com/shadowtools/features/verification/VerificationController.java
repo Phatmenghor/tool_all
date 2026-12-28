@@ -44,6 +44,18 @@ public class VerificationController {
         return file(files.live(), MediaType.APPLICATION_JSON, null);
     }
 
+    /** Account and limits of each AI, as written on the host by scripts/report/ai-status.mjs. */
+    @GetMapping("/api/v1/admin/verification/ai")
+    public ResponseEntity<Resource> ai() {
+        return file(files.ai(), MediaType.APPLICATION_JSON, null);
+    }
+
+    @PostMapping("/api/v1/admin/verification/ai/refresh")
+    public ResponseEntity<ApiResponse<Boolean>> refreshAi() {
+        files.refreshAi();
+        return ResponseEntity.ok(ApiResponse.success("Refresh requested", true));
+    }
+
     @GetMapping("/api/v1/admin/verification/screenshot")
     public ResponseEntity<Resource> screenshot(@RequestParam String path) {
         return file(files.screenshot(path), MediaType.IMAGE_JPEG, null);

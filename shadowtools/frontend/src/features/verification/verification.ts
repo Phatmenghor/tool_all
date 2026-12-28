@@ -22,6 +22,8 @@ export type VerifiedTool = {
   open: number;
   performance: string;
   worker: string;
+  ai?: string[];
+  lastAction?: string;
   lastTested: string;
   variants: Record<string, VariantResult>;
 };
@@ -72,4 +74,24 @@ export const queueRetest = async (slugs: string[]): Promise<number> =>
   (await axiosClientWithAuth.post(`${API}/queue`, { slugs })).data.data;
 export const setPaused = async (paused: boolean): Promise<void> => {
   await axiosClientWithAuth.post(`${API}/pause`, { paused });
+};
+
+export type AiProvider = {
+  id: string;
+  name: string;
+  account: string | null;
+  connection: string;
+  quota: string;
+  usedPercent: number | null;
+  windows: { label: string; usedPercent: number; resetsAt: string | null }[];
+  readAt: string | null;
+  tasks: string[];
+  completed?: number;
+  remaining?: number;
+};
+export type AiStatus = { at: string; providers: AiProvider[] };
+
+export const fetchAi = async (): Promise<AiStatus> => (await axiosClientWithAuth.get(`${API}/ai`)).data;
+export const refreshAi = async (): Promise<void> => {
+  await axiosClientWithAuth.post(`${API}/ai/refresh`);
 };

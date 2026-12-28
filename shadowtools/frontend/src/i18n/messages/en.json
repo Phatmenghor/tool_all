@@ -4828,6 +4828,30 @@
     "queued": "queued",
     "pause": "Pause testing",
     "resume": "Resume testing",
+    "ai": {
+      "account": "Account",
+      "used": "Usage",
+      "left": "left",
+      "tasks": "Claimed tasks",
+      "readAt": "Read",
+      "notAvailable": "Not available",
+      "refresh": "Refresh usage",
+      "refreshAsked": "Usage refresh requested",
+      "switch": "Switch account",
+      "switchCli": "Run these in a terminal on the computer that hosts the workers, then finish signing in with the provider.",
+      "switchApp": "Open the Antigravity app, sign out from its account menu and sign in with the other account.",
+      "state": {
+        "available": "Available",
+        "limitReached": "Limit reached",
+        "unknown": "Quota unknown",
+        "connected": "Connected",
+        "notConnected": "Not connected",
+        "cliUnavailable": "CLI unavailable"
+      },
+      "connection": "Connection",
+      "completed": "Tools completed",
+      "remaining": "Tools remaining"
+    },
     "queueShown": "Retest filtered",
     "retest": "Queue retest",
     "export": "Export Excel",
@@ -4880,6 +4904,10 @@
     "retesting": "Retesting",
     "approved": "Approved",
     "refresh": "Refresh",
-    "noResults": "No tools match these filters."
+    "noResults": "No tools match these filters.",
+    "lastAction": "Last action",
+    "allWorkers": "All workers",
+    "browserWorkers": "Browser workers",
+    "completedWork": "Completed work"
   }
 }

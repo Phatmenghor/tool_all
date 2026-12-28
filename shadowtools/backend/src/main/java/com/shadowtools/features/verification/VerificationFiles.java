@@ -38,6 +38,10 @@ public class VerificationFiles {
         return existing("control/live.json");
     }
 
+    Path ai() {
+        return existing("control/ai.json");
+    }
+
     Path report() {
         return existing("report/ShadowTools_Full_Project_Verification_Report.xlsx");
     }
@@ -70,6 +74,16 @@ public class VerificationFiles {
         try {
             if (paused && !Files.exists(file)) Files.createFile(file);
             else if (!paused) Files.deleteIfExists(file);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    /** Asks the collector on the host to read the AI limits again now. */
+    synchronized void refreshAi() {
+        try {
+            Path file = control().resolve("ai.refresh");
+            if (!Files.exists(file)) Files.createFile(file);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

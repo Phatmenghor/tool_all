@@ -179,6 +179,7 @@ function parseColumnDefinition(tokens: readonly SqlToken[]): SqlColumnDef | null
 
   const { canonical, length, precision, scale } = canonicalizeSqlType(rawType);
   let nullable = true;
+  let explicitNotNull = false;
   let primaryKey = false;
   let unique = false;
   let autoIncrement = canonical === "serial" || canonical === "bigserial";
@@ -191,6 +192,7 @@ function parseColumnDefinition(tokens: readonly SqlToken[]): SqlColumnDef | null
     const u = tokens[i].upper;
     if (u === "NOT" && tokens[i + 1]?.upper === "NULL") {
       nullable = false;
+      explicitNotNull = true;
       i += 2;
       continue;
     }
@@ -291,6 +293,7 @@ function parseColumnDefinition(tokens: readonly SqlToken[]): SqlColumnDef | null
     precision,
     scale,
     nullable,
+    ...(explicitNotNull ? { explicitNotNull } : {}),
     defaultValue,
     primaryKey,
     unique,

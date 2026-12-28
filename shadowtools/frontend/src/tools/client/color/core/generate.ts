@@ -17,11 +17,11 @@ export function generateColor(style: Style, r: Rand, hue?: number): Col {
     case "pastel":
       return fromOklch(between(r, 0.85, 0.94), between(r, 0.04, 0.09), h);
     case "neon":
-      return fromOklch(between(r, 0.78, 0.92), 0.4, h);
+      return fromOklch(between(r, 0.76, 0.84), 0.4, h);
     case "dark":
       return fromOklch(between(r, 0.12, 0.32), between(r, 0.02, 0.12), h);
     case "light":
-      return fromOklch(between(r, 0.88, 0.97), between(r, 0.01, 0.06), h);
+      return fromOklch(between(r, 0.9, 0.97), between(r, 0.01, 0.06), h);
     case "warm":
       return fromOklch(between(r, 0.6, 0.85), between(r, 0.08, 0.2), hue ?? between(r, 15, 95));
     case "cool":

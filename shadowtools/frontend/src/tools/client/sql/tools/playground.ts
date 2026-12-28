@@ -332,24 +332,42 @@ export const playgroundTools: Record<string, SqlTool> = {
       const dialect = getDialect(opts);
       const schema = parseSchemaDdl(source, dialect);
       if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
-      const lines = [`-- Automated SQL test cases (${dialect})`, "BEGIN;"];
+      const lines = [
+        `-- Read-only constraint checks (${dialect}). Each violations count should be zero.`,
+        "-- Data checks inspect existing rows. SQLite also checks the declared constraints on empty tables.",
+        dialect === "sqlserver" ? "BEGIN TRANSACTION;" : dialect === "oracle" ? "SET TRANSACTION READ ONLY;"
+          : dialect === "sqlite" || dialect === "postgresql" ? "BEGIN;" : "START TRANSACTION;",
+      ];
       for (const tbl of schema.tables) {
-        const qT = quoteQualified(tbl.name, dialect);
-        // SQLite turns NULL in a lone INTEGER PRIMARY KEY into the next rowid, so NOT NULL cannot be tested on it.
-        const rowid = (c: (typeof tbl.columns)[number]) =>
-          dialect === "sqlite" && tbl.primaryKey.length === 1 && tbl.primaryKey[0] === c.name && /^integer$/i.test(c.rawType.trim());
-        lines.push(
-          `-- Test 1: ${tbl.name} accepts a valid row`,
-          `-- Test 2: Verify NOT NULL constraints on ${
-            tbl.columns
-              .filter((c) => !c.nullable && !rowid(c))
-              .map((c) => c.name)
-              .join(", ") || "(none)"
-          }`,
-          `SELECT COUNT(*) AS initial_count FROM ${qT};`,
-        );
-        if (tbl.primaryKey.length > 0) {
-          lines.push(`-- Test 3: Verify primary key uniqueness on (${tbl.primaryKey.join(", ")})`);
+        const qT = [tbl.schema, tbl.name].filter((part): part is string => part !== undefined)
+          .map((part) => quoteIdent(part, dialect)).join(".");
+        lines.push(`SELECT COUNT(*) AS initial_count FROM ${qT};`);
+        const literal = (value: string) => quoteLiteral(value, dialect);
+        const check = (label: string, from: string) =>
+          lines.push(`SELECT ${literal(label)} AS test_case, COUNT(*) AS violations FROM ${from};`);
+        const args = tbl.schema ? `${literal(tbl.name)}, ${literal(tbl.schema)}` : literal(tbl.name);
+        const info = `pragma_table_info(${args})`;
+        for (const col of tbl.columns) {
+          // A SQLite PRIMARY KEY can be nullable. Only an explicit declaration implies a NOT NULL check here.
+          if (col.nullable || (dialect === "sqlite" && col.primaryKey && !col.explicitNotNull)) continue;
+          const label = `${qT}.${col.name} NOT NULL`;
+          check(label, `${qT} WHERE ${quoteIdent(col.name, dialect)} IS NULL`);
+          if (dialect === "sqlite") {
+            lines.push(`SELECT ${literal(label + " declaration")} AS test_case, 1 - COUNT(*) AS violations`,
+              `FROM ${info} WHERE name = ${literal(col.name)} COLLATE NOCASE AND "notnull" = 1;`);
+          }
+        }
+        if (tbl.primaryKey.length) {
+          const keys = tbl.primaryKey.map((key) => quoteIdent(key, dialect));
+          const nonNull = keys.map((key) => `${key} IS NOT NULL`).join(" AND ");
+          check(`${qT} primary key uniqueness`,
+            `(SELECT ${keys.join(", ")} FROM ${qT} WHERE ${nonNull} GROUP BY ${keys.join(", ")} HAVING COUNT(*) > 1) duplicates`);
+          if (dialect === "sqlite") {
+            const positions = tbl.primaryKey.map((key, i) => `(pk = ${i + 1} AND name = ${literal(key)} COLLATE NOCASE)`);
+            lines.push(`SELECT ${literal(qT + " primary key declaration")} AS test_case,`,
+              `  CASE WHEN COUNT(*) = ${keys.length} AND COUNT(CASE WHEN ${positions.join(" OR ")} THEN 1 END) = ${keys.length}`,
+              `  THEN 0 ELSE 1 END AS violations FROM ${info} WHERE pk > 0;`);
+          }
         }
       }
       lines.push("ROLLBACK;");

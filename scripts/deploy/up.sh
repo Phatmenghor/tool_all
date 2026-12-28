@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 app() { docker compose --env-file .env "$@"; }
 services() { bash scripts/services/all.sh start; }
+# Network that inspects HTTPS: trust the root saved by scripts/export-extra-ca.ps1 inside image builds (as setup.sh does).
+[ -z "${EXTRA_CA_FILE:-}" ] && [ -s "$HOME/.tool_all_extra_ca.pem" ] && export EXTRA_CA_FILE="$HOME/.tool_all_extra_ca.pem"
 case "${1:-}" in
   services) services ;;
   tools) services; app up -d --build --wait backend frontend ;;

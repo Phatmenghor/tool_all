@@ -2,9 +2,9 @@ FROM node:24-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 # extra_ca: optional root certificate for networks that inspect HTTPS (empty file = none)
-RUN --mount=type=secret,id=extra_ca \
+RUN --mount=type=cache,target=/root/.npm --mount=type=secret,id=extra_ca \
     if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
-    npm ci --no-audit --no-fund
+    npm ci --no-audit --no-fund --prefer-offline
 
 FROM node:24-alpine AS build
 WORKDIR /app

@@ -25,7 +25,7 @@ for (const row of rows.values()) {
 const out = join(root, "backups/ui-evidence/sheets", variant);
 mkdirSync(out, { recursive: true });
 const narrow = variant.startsWith("phone");
-const browser = await chromium.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+const browser = await chromium.launch({ executablePath: process.env.TOOLS_CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 const index = ["sheet\tposition\tslug\twhy\tsignature"];
 const list = [...picked];

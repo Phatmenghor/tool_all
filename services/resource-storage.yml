@@ -10,6 +10,7 @@ services:
     # Every setting comes from .env; the names on the left are what the Spring profile YAML reads.
     environment:
       SPRING_PROFILES_ACTIVE: ${STORAGE_PROFILE:-prod}
+      JAVA_TOOL_OPTIONS: ${STORAGE_JAVA_OPTS:--Xmx256m}
       DB_URL: ${STORAGE_DB_URL:-jdbc:postgresql://postgres:5432/movie}
       DB_USERNAME: ${DB_USERNAME:-postgres}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}

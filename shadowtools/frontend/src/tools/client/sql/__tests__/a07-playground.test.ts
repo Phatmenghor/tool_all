@@ -1,12 +1,18 @@
 import { execFileSync } from "node:child_process";
+import { resolve } from "node:path";
 import { expect } from "vitest";
 import { kat, run } from "../../dev/__tests__/w4-harness";
 
 const category = "sql-tools";
 const sql = (slug: string, source = "", options: Record<string, unknown> = {}) =>
   run(category, slug, { source, dialect: "sqlite", ...options });
+// Windows has no sqlite3 program: the same SQL runs through Python's SQLite there.
+const [program, args] =
+  process.platform === "win32"
+    ? ["python", ["-I", resolve(__dirname, "sqlite-cli.py")]]
+    : ["sqlite3", ["-batch", "-bail", "-json", ":memory:"]];
 const sqlite = (input: string) =>
-  execFileSync("sqlite3", ["-batch", "-bail", "-json", ":memory:"], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
+  execFileSync(program as string, args as string[], { input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"] });
 const rows = (input: string) => JSON.parse(sqlite(input));
 
 for (const slug of ["sql-query-playground", "sqlite-playground"]) {
@@ -42,13 +48,31 @@ kat(category, "sql-query-result-comparison", "Hand-counted row multiplicity and 
   expect(await sql("sql-query-result-comparison", source, { other: reordered, ignoreRowOrder: false })).toMatchObject({ equal: false });
 });
 
-kat(category, "sql-test-case-generator", "SQLite execution and hand-counted baseline rows", async () => {
-  const ddl = "CREATE TABLE sample(id INTEGER PRIMARY KEY, label TEXT NOT NULL);";
-  expect(rows(`${ddl} INSERT INTO sample VALUES(NULL,'rowid assigned'); SELECT id FROM sample;`)).toEqual([{ id: 1 }]);
+kat(category, "sql-test-case-generator", "SQLite enforcement and hand-counted violations after schema drift", async () => {
+  const initSqlJs = (await import("sql.js")).default;
+  const db = new (await initSqlJs()).Database();
+  const ddl = 'CREATE TABLE main."order details"(id INTEGER PRIMARY KEY, label TEXT NOT NULL);';
   const output = await sql("sql-test-case-generator", ddl);
-  expect(rows(`${ddl} INSERT INTO sample VALUES(2,'sample'),(4,'fixture');\n${output}`)).toEqual([{ initial_count: 2 }]);
-  expect(output).toContain("Verify NOT NULL constraints on label");
-  expect(output).toContain("Verify primary key uniqueness on (id)");
+  const counts = () => db.exec(output).map(({ values }) => values[0].at(-1));
+  try {
+    db.run(ddl);
+    expect(counts()).toEqual([0, 0, 0, 0, 0]);
+    db.run(`INSERT INTO "order details" VALUES(NULL, 'first')`);
+    expect(() => db.run(`INSERT INTO "order details" VALUES(1,'duplicate')`)).toThrow(/UNIQUE/);
+    expect(() => db.run(`INSERT INTO "order details" VALUES(2,NULL)`)).toThrow(/NOT NULL/);
+    expect(counts()).toEqual([1, 0, 0, 0, 0]);
+
+    db.run('DROP TABLE "order details"; CREATE TABLE "order details"(id INTEGER, label TEXT);');
+    expect(counts()).toEqual([0, 0, 1, 0, 1]);
+    db.run(`INSERT INTO "order details" VALUES(2,NULL),(2,'duplicate')`);
+    expect(counts()).toEqual([2, 1, 1, 1, 1]);
+
+    const composite = await sql("sql-test-case-generator", "CREATE TABLE pairs(a TEXT,b INTEGER,PRIMARY KEY(a,b));");
+    db.run("CREATE TABLE pairs(a TEXT,b INTEGER,PRIMARY KEY(b,a)); INSERT INTO pairs VALUES(NULL,1),(NULL,1);");
+    expect(db.exec(composite).map(({ values }) => values[0].at(-1))).toEqual([2, 0, 1]);
+  } finally {
+    db.close();
+  }
 });
 
 kat(category, "sql-database-seed-generator", "SQLite foreign-key enforcement and idempotent fixture", async () => {

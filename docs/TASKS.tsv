@@ -2,10 +2,10 @@ id	status	owner	updated	title	note
 A01	done	claude	2026-12-27 22:53	Review Codex wave-3 tests (K1-K5): run them under the heavy lock, fix failures, confirm each PASS row is really asserted	vitest 13531 pass, 0 fail, 3 skip (399 files); tsc clean; K1 61 FAIL->PASS, K2 158 PASS->NOT TESTED; docs/parallel/reports/A01.md; not committed
 A02	pending	-	-	Fix the 61 FAIL tools in docs/parallel/reports/K1-tools.csv (git, docker)	-
 A03	done	claude	2026-12-28 09:53	Correctness: git-tools and docker-tools still NOT TESTED	1179/1179 git+docker slugs PASS (claude-a03-tools.csv); git+docker tests 3013 pass, 1 skip; tsc clean; captures regenerated; not committed
-A04	active	antigravity	2026-12-28 00:20	Correctness: cron, color, jwt still NOT TESTED	cron batch of 80 done by antigravity, verified by claude; color and jwt remain
+A04	done	antigravity	2026-12-28 11:01	Correctness: cron, color, jwt still NOT TESTED	antigravity wrote color and jwt tests (450), claude ran them: all pass after 4 engine fixes and 6 corrected assertions
 A05	done	claude	2026-12-28 09:31	Correctness: api and url tools	api/url: 798 rows PASS in antigravity-tools.csv; 8 engine bugs fixed; api+url+docs vitest 2035 pass, 2 skip; tsc clean for api/url; not committed
-A06	active	claude	2026-12-28 07:32	Correctness: data-generators and uuid remainder	about 380 slugs
-A07	pending	codex	2026-12-28 09:37	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	541 PASS, 117 NOT TESTED, 5 BLOCKED, 1 FAIL (sql-test-case-generator emits no executable constraint cases). Codex out of credits.
+A06	pending	claude	2026-12-28 10:06	Correctness: data-generators and uuid remainder	released 2026-12-28: owner was on the previous computer; progress in docs/parallel/reports/claude-a06-tools.csv
+A07	active	claude	2026-12-28 11:22	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	antigravity hit its 5-hour limit and stalled, nothing written; moved to claude
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
 A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
 A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	H2 548/0/0 and throwaway PostgreSQL 16 548/0/0; the two tests use TEST_DB_URL when set; not committed
@@ -24,4 +24,4 @@ A22	pending	-	-	Light and dark theme review and contrast fixes across tools, acc
 A23	pending	claude	2026-12-28 09:55	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
 A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-
 A25	pending	-	-	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	-
-A26	pending	-	-	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	-
+A26	active	claude	2026-12-28 11:18	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	-

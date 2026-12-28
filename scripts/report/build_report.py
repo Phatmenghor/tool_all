@@ -76,9 +76,14 @@ runs = rows_csv("testruns.csv")
 public = [t for t in inventory if t["public"]]
 # Known-answer tests of the engines (not the UI), one row per tool, written by the accuracy workers.
 accuracy = {}
+# Which AI tested each tool: from the report file names, so it stays after the task is released.
+tested_by = {}
 for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv")):
+    ai = "Codex" if part.name.startswith(("codex", "K")) else "Gemini" if part.name.startswith("antigravity") else "Claude"
     with part.open(newline="") as handle:
-        accuracy.update({r["slug"]: r for r in csv.DictReader(handle)})
+        for r in csv.DictReader(handle):
+            accuracy[r["slug"]] = r
+            tested_by.setdefault(r["slug"], {})[ai] = r["verdict"]
 
 
 def smoke(slug):
@@ -200,7 +205,18 @@ for t, r in zip(inventory, tool_rows):
     fixers = {f["owner"] for f in (json.loads((REPORT / "fixes.json").read_text()) if (REPORT / "fixes.json").exists() else []) if slug in f["slugs"]}
     if stage == "VERIFIED" and any(v.get("reviewer") and v["reviewer"] not in fixers for v in by_tool.get(slug, [])):
         stage = "APPROVED"
+    tests = tested_by.get(slug, {})
+    reviews = by_tool.get(slug, [])
+    reviewers = [(v.get("reviewer") or v.get("worker") or "Claude").title() for v in reviews]
+    if reviews:
+        last = f"{reviewers[-1]}: visual {reviews[-1]['verdict']}"
+    elif tests:
+        who = "Gemini" if "Gemini" in tests else next(iter(tests))
+        last = f"{who}: output {tests[who]}"
+    else:
+        last = f"Browser: {automated}" if latest else ""
     dash.append({
+        "ai": sorted(set(tests) | set(reviewers)), "lastAction": last,
         "slug": slug, "name": t["name"], "category": t["category"], "subcategory": t["subcategory"], "public": bool(t["public"]),
         "found": len({i.split(":")[0] for i in r[col("Original issues")].split("; ") if i}),
         "open": len(failed),
