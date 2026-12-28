@@ -1,0 +1,4 @@
+slug,category,verdict,oracle,note
+short-url-management,url,PASS,fixture values (5 clicks = 2+3; 90-day expiry) asserted in c-shortlink-locale.test.ts; live manage API on local backend returned the same by curl,browser NOT TESTED: frontend image not rebuilt
+short-url-click-analytics,url,PASS,fixture values (5 clicks = 2+3; 90-day expiry) asserted in c-shortlink-locale.test.ts; live manage API on local backend returned the same by curl,browser NOT TESTED: frontend image not rebuilt
+short-url-expiration-checker,url,PASS,fixture values (5 clicks = 2+3; 90-day expiry) asserted in c-shortlink-locale.test.ts; live manage API on local backend returned the same by curl,browser NOT TESTED: frontend image not rebuilt

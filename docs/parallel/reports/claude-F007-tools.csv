@@ -1,0 +1,51 @@
+slug,category,verdict,oracle,note
+kubernetes-cronjob-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-resource-limit-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-restart-policy-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-retry-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-secret-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-starting-deadline-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-suspend-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-troubleshooting-tool,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-validator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-volume-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+kubernetes-cronjob-yaml-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+laravel-task-scheduler-generator,cron-tools,NOT TESTED,,PHP is not installed; generated code not run
+linux-cron-command-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+linux-crond-service-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+mariadb-event-scheduler-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+mysql-event-scheduler-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+mysql-event-scheduler-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+nestjs-schedule-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+nodejs-node-cron-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+nodejs-node-schedule-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+oracle-dbms-scheduler-job-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+oracle-dbms-scheduler-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+php-cron-script-generator,cron-tools,NOT TESTED,,PHP is not installed; generated code not run
+postgresql-pg-cron-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+postgresql-pg-cron-job-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+postgresql-pg-cron-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+postgresql-pgagent-job-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+postgresql-scheduled-analyze-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),SQL checked with stand-in psql/pg_dump, not on a database; fixed: printed crontab logged into /usr/local/sbin
+postgresql-scheduled-backup-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),SQL checked with stand-in psql/pg_dump, not on a database
+postgresql-scheduled-maintenance-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),SQL checked with stand-in psql/pg_dump, not on a database; fixed: printed crontab logged into /usr/local/sbin
+postgresql-scheduled-replication-check-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),SQL checked with stand-in psql/pg_dump, not on a database; fixed: printed crontab logged into /usr/local/sbin
+postgresql-scheduled-vacuum-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),SQL checked with stand-in psql/pg_dump, not on a database; fixed: printed crontab logged into /usr/local/sbin
+python-apscheduler-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+python-celery-beat-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+python-schedule-library-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+quartz-cluster-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+quartz-cron-reference,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+quartz-crontrigger-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),schedule expression and builder names checked; code not compiled
+quartz-jdbc-job-store-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+quartz-job-generator,cron-tools,NOT TESTED,,Java template with no computed value; not compiled
+quartz-misfire-policy-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),schedule expression and builder names checked; code not compiled
+quartz-scheduler-configuration-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+quartz-simpletrigger-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),schedule expression and builder names checked; code not compiled
+quartz-trigger-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),schedule expression and builder names checked; code not compiled
+rrule-to-cron-converter,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+ruby-whenever-scheduler-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+rust-cron-scheduler-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),schedule expression and builder names checked; code not compiled
+scheduled-api-request-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+scheduled-application-restart-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),
+scheduled-bash-script-generator,cron-tools,PASS,parsed YAML / documented syntax / code executed with stand-in libraries (f007-known-answers.test.ts),

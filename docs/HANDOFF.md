@@ -1,27 +1,33 @@
-# Handoff (generated 2026-12-28T16:22Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-28T16:38Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
 
 ## Progress
-- Fully completed: 889 of 6018 (14.8%)
-- Correctness passed: 5698. Screenshots captured: 6018. Visually reviewed: 1507, with a failure: 563. Browser run failing: 44.
-- Queue: 50 done, 3 active, 99 pending, 0 blocked or failed.
+- Fully completed: 918 of 6018 (15.3%)
+- Correctness passed: 5895. Screenshots captured: 6018. Visually reviewed: 1507, with a failure: 563. Browser run failing: 44.
+- Queue: 54 done, 4 active, 93 pending, 1 blocked or failed.
 
 ## Git
-- Branch development, cae2ec02 Fix remaining visual-fail sources (untouched form error, Khmer notices and title V90); steadier host test; new review tasks
-- Uncommitted files: 123 (keep them; they may belong to a running worker)
+- Branch development, d2bfa263 Decisions: where Java tests may run
+- Uncommitted files: 154 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
-- W32 codex since 2026-12-28 23:21
-- F004 claude since 2026-12-28 23:12
-- F005 claude since 2026-12-28 23:14
+- W32 codex since 2026-12-28 23:35
+- W33 codex since 2026-12-28 23:35
+- F008 claude since 2026-12-28 23:33
+- W39 codex since 2026-12-28 23:35
 
 ## Blocked
-- none
+- W38: Implemented; 15 tests, scoped lint and CSS assertions passed. Coordinator browser review pending per BRIEF_UI_PASS.md.
 
 ## Workers
 - Supervisor: node scripts/agent-supervisor.mjs (stop: touch docs/parallel/STOP). Screenshots: node scripts/report/supervisor.mjs. Dashboard: node scripts/dashboard.mjs (http://127.0.0.1:3999).
 
 ## Next actions
-1. Let active workers finish (queue docs/TASKS.tsv: W38-W39, F and V batches). 2. When the fix agent is done: tsc, eslint, vitest, commit, push. 3. Rebuild (bash scripts/deploy/up.sh tools) and recapture slugs listed in docs/parallel/reports/visual-fix-2.md. 4. Keep claiming batches until none is pending.
+1. Check what is still running: `pgrep -fl "agent-supervisor|agent-worker|codex exec"`. Codex workers run outside any Claude session; do not start duplicates.
+2. Claude tasks still marked active (F007, F008 and any other `claude` owner) belonged to the previous account's in-app agents: if no agent of yours holds them, `bash scripts/task.sh release <id> "account switch"`.
+3. Verify the uncommitted source fixes (docs/parallel/reports/visual-fix-2.md, W34-W39): tsc, eslint, vitest (and backend tests for migrations V91/V92), then commit and push to development. Stop or wait for Codex workers editing the same files first.
+4. Rebuild (`bash scripts/deploy/up.sh tools`), then recapture the slugs listed in visual-fix-2.md, W34, W35. The screenshot sweep is PAUSED: remove docs/report/control/sweep.pause to resume.
+5. Still open: Khmer prose from report engines (most V001-V011 fails), nginx report in Khmer, offline banner in some captures, visual review of the remaining batches (queue V*), then final Excel report and push.
+6. Keep claiming with `bash scripts/task.sh next claude V` / `F` until no task is pending.
