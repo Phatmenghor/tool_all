@@ -77,7 +77,8 @@ export const flagOptions = (...names: string[]): DockerOption[] =>
 
 const SAFE_CMD = /^[A-Za-z0-9 _./:=@,+-]*$/;
 const safePath = (v: string, what: string): string =>
-  /^[A-Za-z0-9_][A-Za-z0-9_./-]{0,200}$/.test(v) && !v.includes("..") ? v : invalid(`${what}: ${v.slice(0, 40)}`);
+  // a leading "./" is the usual way to write a relative context, so it is accepted
+  /^(\.\/)?[A-Za-z0-9_][A-Za-z0-9_./-]{0,200}$/.test(v) && !v.includes("..") ? v : invalid(`${what}: ${v.slice(0, 40)}`);
 export function readPipe(o: Opts, flags: Partial<Pipe>): Pipe {
   const img = image(o.str("image", "ghcr.io/acme/app")!);
   if (/:[^/]+$/.test(img) || img.includes("@")) invalid("image: give the name without a tag or digest");
@@ -153,7 +154,9 @@ const dockerLoginSh = (host: string, user: string, tokenVar: string) =>
 function github(p: Pipe): string {
   const steps: Record<string, unknown>[] = [{ uses: "actions/checkout@v4" }];
   if (p.test) steps.push({ name: "Test", run: p.test });
-  if (p.platforms.includes(",")) steps.push({ uses: "docker/setup-qemu-action@v3" });
+  // anything but the runner's own amd64 has to be named, and needs QEMU emulation
+  const cross = p.platforms !== "linux/amd64";
+  if (cross) steps.push({ uses: "docker/setup-qemu-action@v3" });
   steps.push({ uses: "docker/setup-buildx-action@v3" });
   const L = LOGIN[p.registry];
   if (p.push)
@@ -183,7 +186,7 @@ function github(p: Pipe): string {
     tags: "${{ steps.meta.outputs.tags }}",
     labels: "${{ steps.meta.outputs.labels }}",
   };
-  if (p.platforms.includes(",")) w.platforms = p.platforms;
+  if (cross) w.platforms = p.platforms;
   if (p.cache === "gha") Object.assign(w, { "cache-from": "type=gha", "cache-to": "type=gha,mode=max" });
   if (p.cache === "registry")
     Object.assign(w, { "cache-from": `type=registry,ref=${cacheRef(p)}`, "cache-to": `type=registry,ref=${cacheRef(p)},mode=max` });
@@ -380,18 +383,32 @@ function azure(p: Pipe): string {
   const tag = p.rollback ? "${{ parameters.tag }}" : "$(Build.SourceVersion)";
   const steps: unknown[] = [];
   if (p.test) steps.push({ script: p.test, displayName: "Test" });
-  steps.push({
-    task: "Docker@2",
-    displayName: p.push ? "Build and push" : "Build",
-    inputs: {
-      command: p.push ? "buildAndPush" : "build",
-      repository: p.image.split("/").slice(1).join("/") || p.image,
-      dockerfile: p.dockerfile,
-      buildContext: p.context,
-      containerRegistry: "registryServiceConnection",
-      tags: tag,
-    },
-  });
+  if (p.platforms === "linux/amd64")
+    steps.push({
+      task: "Docker@2",
+      displayName: p.push ? "Build and push" : "Build",
+      inputs: {
+        command: p.push ? "buildAndPush" : "build",
+        repository: p.image.split("/").slice(1).join("/") || p.image,
+        dockerfile: p.dockerfile,
+        buildContext: p.context,
+        containerRegistry: "registryServiceConnection",
+        tags: tag,
+      },
+    });
+  else {
+    // Docker@2 cannot select a target platform, so it only signs in and buildx does the build
+    if (p.push)
+      steps.push({ task: "Docker@2", displayName: "Log in", inputs: { command: "login", containerRegistry: "registryServiceConnection" } });
+    steps.push({
+      script: [
+        "# Other architectures need QEMU binfmt handlers registered on the agent host beforehand (see tonistiigi/binfmt)",
+        "docker buildx create --use --name ci",
+        buildxArgs(p, [`${p.image}:${tag}`], cacheRef(p)),
+      ].join("\n"),
+      displayName: p.push ? "Build and push" : "Build",
+    });
+  }
   if (p.scan)
     steps.push({
       script: `docker run --rm aquasec/trivy:0.57.1 image --severity ${p.severity} --exit-code 1 --ignore-unfixed ${p.image}:${tag}`,

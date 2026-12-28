@@ -105,7 +105,7 @@ const setup = gen(
       `4. Create an empty repository on ${h} (no README there), then connect it:`,
       "",
       "```bash",
-      "git remote add origin git@<host>:<owner>/" + n + ".git",
+      `git remote add origin git@${{ github: "github.com", gitlab: "gitlab.com", bitbucket: "bitbucket.org", gitea: "<host>" }[h]}:<owner>/${n}.git`,
       `git push -u origin ${br}`,
       "```",
       "",

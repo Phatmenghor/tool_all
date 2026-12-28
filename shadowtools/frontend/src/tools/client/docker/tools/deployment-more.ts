@@ -170,6 +170,53 @@ function cronExpr(v: string): string {
   if (f.length !== 5 || !f.every((x) => CRON_FIELD.test(x))) invalid(`cron: ${s.slice(0, 40)}`);
   return s;
 }
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+/** systemd OnCalendar (systemd.time(7)) for a cron expression, or null when it has no exact one-line equivalent. */
+function onCalendar(cron: string): string | null {
+  if (cron === "@hourly") return "*-*-* *:00:00";
+  if (cron === "@daily") return "*-*-* 00:00:00";
+  if (cron === "@weekly") return "Sun *-*-* 00:00:00"; // cron weekly is Sunday; systemd "weekly" is Monday
+  if (cron === "@monthly") return "*-*-01 00:00:00";
+  if (cron.startsWith("@")) return null;
+  const [mi, h, dom, mon, dow] = cron.split(" ");
+  // cron runs on day-of-month OR day-of-week when both are set; systemd would require both
+  if (dom !== "*" && dow !== "*") return null;
+  const pad = (v: string) => v.padStart(2, "0");
+  const field = (f: string, first: number): string =>
+    f
+      .split(",")
+      .map((part) => {
+        const [range, step] = part.split("/");
+        const [a, b] = range.split("-");
+        const from = a === "*" ? (step ? pad(String(first)) : "*") : pad(a);
+        return `${from}${b ? `..${pad(b)}` : ""}${step ? `/${step}` : ""}`;
+      })
+      .join(",");
+  let days = "";
+  if (dow !== "*") {
+    if (!/^[0-7](-[0-7])?(,[0-7](-[0-7])?)*$/.test(dow)) return null;
+    days = `${dow
+      .split(",")
+      .map((p) =>
+        p
+          .split("-")
+          .map((d) => DOW[Number(d)])
+          .join(".."),
+      )
+      .join(",")} `;
+  }
+  return `${days}*-${field(mon, 1)}-${field(dom, 1)} ${field(h, 0)}:${field(mi, 0)}:00`;
+}
+
+/** schtasks arguments for a plain "every day" or "one weekday" time, otherwise null. */
+function schtasksWhen(cron: string): string | null {
+  const m = /^(\d{1,2}) (\d{1,2}) \* \* (\*|[0-7])$/.exec(cron);
+  if (!m) return null;
+  const at = `/ST ${m[2].padStart(2, "0")}:${m[1].padStart(2, "0")}`;
+  return m[3] === "*" ? `/SC DAILY ${at}` : `/SC WEEKLY /D ${DOW[Number(m[3])].toUpperCase()} ${at}`;
+}
+
 const DOCKER_CMD = /^docker [A-Za-z0-9 _./:=@,-]+$/;
 
 const SCHED: Record<string, { slug: string; kh: string; en: string; verb: string; cmd: (c: string) => string }> = {
@@ -253,7 +300,8 @@ function scheduled(key: keyof typeof SCHED): DockerTool {
       const log = o.str("logFile", "/var/log/docker-schedule.log")!;
       if (!/^\/[A-Za-z0-9_./-]{1,200}$/.test(log) || log.includes("..")) invalid("logFile");
       const unit = `docker-${key === "custom" ? ident(c, "container") : `${key}-${c}`}`;
-      const cal = sched.startsWith("@") ? sched.slice(1) : sched;
+      const cal = onCalendar(sched);
+      const win = schtasksWhen(sched);
       const text = `# 1) crontab (crontab -e). flock stops two runs overlapping.
 ${sched} flock -n /tmp/${unit}.lock /usr/bin/${cmd} >> ${log} 2>&1
 
@@ -264,16 +312,15 @@ Description=${cmd}
 Type=oneshot
 ExecStart=/usr/bin/${cmd}
 
-# /etc/systemd/system/${unit}.timer   (OnCalendar uses systemd syntax: translate the cron expression, "${cal}" is a starting point; check with systemd-analyze calendar)
-[Timer]
-OnCalendar=*-*-* 03:00:00
-Persistent=true
-[Install]
-WantedBy=timers.target
-# systemctl enable --now ${unit}.timer
+# /etc/systemd/system/${unit}.timer   (check with: systemd-analyze calendar)
+${
+  cal
+    ? `[Timer]\nOnCalendar=${cal}\nPersistent=true\n[Install]\nWantedBy=timers.target\n# systemctl enable --now ${unit}.timer`
+    : `# No one-line OnCalendar equivalent of "${sched}": use the crontab line above.`
+}
 
-# 3) Windows Task Scheduler (daily example; adjust /sc and /st)
-schtasks /Create /TN "${unit}" /SC DAILY /ST 03:00 /TR "docker ${cmd.slice(7)}"
+# 3) Windows Task Scheduler
+${win ? `schtasks /Create /TN "${unit}" ${win} /TR "docker ${cmd.slice(7)}"` : `# "${sched}" has no simple schtasks form: create the trigger in Task Scheduler.`}
 `;
       return out(text, `${unit}.txt`, {}, MD);
     },

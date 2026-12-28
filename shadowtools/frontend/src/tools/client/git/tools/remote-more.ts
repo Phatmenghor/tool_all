@@ -200,7 +200,7 @@ const parseRefs = (t: string): Map<string, string> => {
       m.set(x[2].replace(/^refs\/(heads|remotes|tags)\//, ""), x[1]);
       continue;
     }
-    x = /^[* ]\s*(?:remotes\/)?(\S+)(?:\s+->\s+\S+)?(?:\s+([0-9a-f]{7,40}))?/.exec(l);
+    x = /^\*?\s*(?:remotes\/)?(\S+)(?:\s+->\s+\S+)?(?:\s+([0-9a-f]{7,40}))?/.exec(l);
     if (x && !/^\(HEAD/.test(x[1])) m.set(x[1], x[2] ?? "");
   }
   return m;

@@ -34,3 +34,25 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-27 21:12 [claude] wave 2 integrated: full tests, rebuild, browser checks; committing and pushing to development
 - 2026-12-27 22:53 [claude] A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed
 - 2026-12-28 01:38 [claude] verified backend-full-h2-pg16: 548/0/0 on H2 and on throwaway PostgreSQL 16 (A10/A11/A13)
+- 2026-12-28 08:56 [codex] verified a07-known-answers: 15 A07 Vitest files, 161 assertions passed under codex lock, 0 failed. codex-tools.csv tracks remainder.
+- 2026-12-28 09:00 [codex] A07 SQL validators and data generators: 11 independent checks passed; fixed MySQL/MariaDB VARCHAR column status.
+- 2026-12-28 09:02 [codex] A07 SQL comparison and design batch: 13 independent checks passed; fixed terminal-semicolon AST comparison.
+- 2026-12-28 09:03 [codex] A07 SQL conversions: 16 independent output checks passed across dialects, spreadsheet, and model generators.
+- 2026-12-28 09:04 [codex] A07 SQL performance and operations: 17 independent output checks passed.
+- 2026-12-28 09:05 [codex] A07 SQL playground batch: 12 independent checks passed; SQL test-case generator failure recorded.
+- 2026-12-28 09:06 [codex] A07 YAML and XML inspection and sanitization: 10 independent checks passed.
+- 2026-12-28 09:08 [codex] A07 JSON, XML and YAML model conversions: 33 independent checks passed.
+- 2026-12-28 09:10 [codex] verified a07-continuation-passed: 112 targeted independent output checks passed in recorded batches (see codex-tools.csv); sql-test-case-generator failed separately.
+- 2026-12-28 09:11 [codex] A07 encoding references and AES-GCM compatibility: 26 independent checks passed.
+- 2026-12-28 09:14 [codex] A07 SQL admin and access control: 38 independent checks passed; fixed source line numbering and PostgreSQL query-time reference.
+- 2026-12-28 09:16 [codex] A07 SQL DDL and query generators: 19 independent checks passed; fixed SQLite merge-upsert syntax and zero upper bounds in BETWEEN.
+- 2026-12-28 09:18 [codex] A07 SQL interoperability, configuration, and playground outputs: 27 independent checks passed.
+- 2026-12-28 09:20 [codex] A07 SQL references: 28 independent checks passed; corrected the 2NF candidate-key definition.
+- 2026-12-28 09:22 [codex] A07 XML protocols and references plus YAML reference and spreadsheet conversion: 31 independent checks passed.
+- 2026-12-28 09:24 [codex] A07 YAML platform generators and validators: 31 independent checks passed.
+- 2026-12-28 09:26 [codex] A07 crypto references and comparisons: 31 independent checks passed; fixed truncation of the bilingual HKDF Expand formula.
+- 2026-12-28 09:28 [codex] A07 Nginx proxy, redirects, configuration, and HTTP protocol directives: 23 independent checks passed.
+- 2026-12-28 09:29 [codex] A07 Nginx deployment, cache, workers and matching diagnostics: 14 independent checks passed.
+- 2026-12-28 09:31 [claude] verified a05-api-url: vitest api+url+docs: 2035 pass, 0 fail, 2 skip
+- 2026-12-28 09:31 [claude] A05 api/url triage: 798 tools PASS, 8 engine fixes, not committed
+- 2026-12-28 09:41 [claude] A16 visual review of desktop-en-light + 2 phone variants; shared UI fixes uncommitted, retest list docs/report/control/queue-after-rebuild.txt needs a frontend rebuild first

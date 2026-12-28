@@ -515,11 +515,12 @@ export interface BranchLine {
 }
 
 /** `git branch -vv` (and `-avv`). */
+// the leading marker column is optional: callers trim their lines, which removes the two-space indent
 export function parseBranchVv(lines: readonly string[]): BranchLine[] {
   const out: BranchLine[] = [];
   for (const l of lines) {
     const m = new RegExp(
-      `^([*+ ]) (\\(HEAD detached [^)]*\\)|\\S+)\\s+(${HASH})\\s*(?:\\(([^)]*)\\)\\s+)?(?:\\[([^\\]]*)\\]\\s*)?(.*)$`,
+      `^\\s*([*+])?\\s*(\\(HEAD detached [^)]*\\)|\\S+)\\s+(${HASH})\\s*(?:\\(([^)]*)\\)\\s+)?(?:\\[([^\\]]*)\\]\\s*)?(.*)$`,
     ).exec(l);
     if (!m) continue;
     const info = m[5] ?? "";

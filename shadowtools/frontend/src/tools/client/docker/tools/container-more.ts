@@ -367,7 +367,8 @@ export const containerMore: Record<string, DockerTool> = Object.fromEntries([
         mg = o.int("marginPercent", 20, 0, 300);
       const stacks = Math.ceil((th * st) / 1024);
       const base = heap + meta + stacks + nat;
-      const total = Math.ceil(base * (1 + mg / 100));
+      // integer arithmetic: 1400 * 1.1 is 1540.0000000000002 in floating point and would round up to 1541
+      const total = Math.ceil((base * (100 + mg)) / 100);
       const rounded = Math.ceil(total / 64) * 64;
       return {
         parts: { heapMb: heap, metaspaceMb: meta, threadStacksMb: stacks, nativeMb: nat },

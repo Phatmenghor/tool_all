@@ -9,6 +9,9 @@ const noCreds = (what: string, v: string): void => {
     fail("bParse", { what, detail: "do not put a user name, password or token in the URL; git asks for them or uses a credential helper" });
 };
 
+/** http.<url>.* needs a URL with a scheme: git silently ignores `http.git.corp.example.proxy`. */
+const hostUrl = (host: string): string => (host && !host.includes("://") ? `https://${host}` : host);
+
 export const configNet: Record<string, GitTool> = {
   "git-proxy-configuration-generator": mk({
     kind: "gen",
@@ -41,7 +44,7 @@ export const configNet: Record<string, GitTool> = {
       if (!/^(https?|socks5h?|socks4a?):\/\/[^\s/@]+(:\d+)?\/?$/i.test(p))
         fail("bParse", { what: "proxy", detail: "expected scheme://host:port without credentials" });
       noCreds("proxy", p);
-      const host = val(o, "host");
+      const host = hostUrl(val(o, "host"));
       noCreds("host", host);
       const key = host ? `http.${host}.proxy` : "http.proxy";
       const np = val(o, "noProxy");
@@ -103,7 +106,7 @@ export const configNet: Record<string, GitTool> = {
     ],
     s: [{}, { host: "https://git.corp.example", backend: "schannel", lastResort: true, scope: "local" }],
     run: (o) => {
-      const host = val(o, "host");
+      const host = hostUrl(val(o, "host"));
       noCreds("host", host);
       const be = S(o, "backend", "default");
       const e: Pair[] = [

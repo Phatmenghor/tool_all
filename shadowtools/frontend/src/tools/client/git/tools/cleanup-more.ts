@@ -113,9 +113,9 @@ const stale = mk({
     const lines = needLines(text);
     type B = { name: string; age?: number; gone: boolean };
     const bs: B[] = [];
-    if (lines.some((l) => /^\*?\s+\S+\s+[0-9a-f]{7,40}\s/.test(l)))
+    if (lines.some((l) => /^\*?\s*\S+\s+[0-9a-f]{7,40}\s/.test(l)))
       for (const b of parseBranchVv(lines)) {
-        if (!b.current) bs.push({ name: b.name, gone: /gone/i.test(lines.find((l) => l.includes(b.name)) ?? "") });
+        if (!b.current) bs.push({ name: b.name, gone: b.gone });
       }
     else
       for (const l of lines) {

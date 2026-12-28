@@ -94,7 +94,8 @@ const RULES: SecretRule[] = [
     title: "Hard-coded password",
     group: "password",
     severity: "medium",
-    re: /\b(?:pass(?:word|wd)?|pwd)\b["']?\s*[:=]\s*["']([^"'\s$<{][^"'\s]{5,})["']/gi,
+    // "_" is a word character, so db_password needs its own lookbehind
+    re: /(?:\b|(?<=[_-]))(?:pass(?:word|wd)?|pwd)\b["']?\s*[:=]\s*["']([^"'\s$<{][^"'\s]{5,})["']/gi,
     entropy: 2.2,
   },
   {

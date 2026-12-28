@@ -375,12 +375,13 @@ const prune = tool({
         lost: "local copies of old LFS objects that are not needed by recent commits (the default keeps the current checkout, unpushed commits and recent refs)",
         recover: `re-download with git lfs fetch ${remote} when the remote still has them; objects that exist only locally (never pushed) are gone for good`,
         preview: [
-          `git lfs prune --dry-run --verbose${v}`,
+          `git ${v && remote !== "origin" ? `-c lfs.pruneremotetocheck=${remote} ` : ""}lfs prune --dry-run --verbose${v}`,
           `git lfs push --dry-run --all ${remote}   # anything listed here is not on the remote yet`,
           "du -sh .git/lfs",
         ],
         backup: [`git lfs push --all ${remote}   # make sure the remote has every object first`],
-        command: [`git lfs prune${v}`],
+        // --verify-remote checks "origin" unless lfs.pruneremotetocheck names another remote.
+        command: [...(v && remote !== "origin" ? [`git config lfs.pruneremotetocheck ${remote}`] : []), `git lfs prune${v}`],
         confirm: o.bool("confirm", false),
       }),
       "lfs-prune.sh",

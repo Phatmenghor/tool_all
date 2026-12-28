@@ -566,7 +566,10 @@ export const cleanupMoreTools: Record<string, DockerTool> = {
     rel: ["docker-upgrade-checklist-generator", "docker-compose-validator", "docker-health-check-generator"],
     refs: ["install", "compose-spec"],
     run: (_o, text) => {
-      const ev = /(?:Server:[\s\S]*?Engine:[\s\S]*?Version:\s*|engine\s+v?|^\s*Version:\s*)(\d+)\.(\d+)(?:\.(\d+))?/im.exec(text);
+      // the server is the engine: in full 'docker version' output the client version comes first and must not win
+      const ev =
+        /Server:[\s\S]*?Engine:[\s\S]*?Version:\s*v?(\d+)\.(\d+)(?:\.(\d+))?/i.exec(text) ??
+        /(?:engine\s+v?|^\s*Version:\s*)(\d+)\.(\d+)(?:\.(\d+))?/im.exec(text);
       const cv =
         /compose\s+(?:version\s+)?v?(\d+)\.(\d+)(?:\.(\d+))?/i.exec(text) ??
         /Docker Compose version v?(\d+)\.(\d+)(?:\.(\d+))?/i.exec(text);

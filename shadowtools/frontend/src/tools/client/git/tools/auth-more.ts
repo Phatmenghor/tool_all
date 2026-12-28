@@ -43,7 +43,7 @@ const HOSTS: Record<
     urlFmt: (o, r) => `git@ssh.dev.azure.com:v3/${o}/${r}`,
     keyPage: "Azure DevOps: User settings > SSH public keys > New Key",
     ok: "remote: Shell access is not supported.",
-    note: "Check the supported key types in the Azure DevOps documentation; use a 3072+ bit RSA key if ed25519 is refused. URL format: v3/<organization>/<project>/<repository>.",
+    note: "Azure DevOps supports RSA keys only (ed25519 is refused). URL format: v3/<organization>/<project>/<repository>.",
   },
 };
 
@@ -78,7 +78,9 @@ function providerSetup(kind: keyof typeof HOSTS, kh: string, ovEn: string, ovKh:
         .replace(/\.git$/, "");
       if (!/^[A-Za-z0-9._/-]+$/.test(org) || !/^[A-Za-z0-9._-]+$/.test(repo))
         fail("bParse", { what: "org/repo", detail: "letters, digits, dot, dash and underscore only" });
-      const key = `~/.ssh/id_ed25519_${kind}`;
+      // Azure DevOps accepts RSA keys only (learn.microsoft.com, "Use SSH key authentication"); the other hosts take ed25519.
+      const rsa = kind === "azure";
+      const key = `~/.ssh/id_${rsa ? "rsa" : "ed25519"}_${kind}`;
       const parts = kind === "azure" ? org.split("/") : [org];
       const url =
         kind === "azure"
@@ -89,7 +91,7 @@ function providerSetup(kind: keyof typeof HOSTS, kh: string, ovEn: string, ovKh:
       return out(
         [
           note(o, `1. Create a key for ${h.host} (on your machine)`),
-          `ssh-keygen -t ed25519 -a 100 -C "${S(o, "email", "you@example.com").replace(/["\r\n]/g, "")}" -f ${key}`,
+          `ssh-keygen -t ${rsa ? "rsa -b 4096" : "ed25519"} -a 100 -C "${S(o, "email", "you@example.com").replace(/["\r\n]/g, "")}" -f ${key}`,
           "",
           note(o, "2. Load it into the agent"),
           'eval "$(ssh-agent -s)"',
@@ -518,7 +520,7 @@ export const authMore: Record<string, GitTool> = {
   "git-azure-devops-ssh-setup-generator": providerSetup(
     "azure",
     "កម្មវិធីបង្កើតការរៀបចំ SSH សម្រាប់ Azure DevOps",
-    "SSH setup for Azure DevOps: key, agent, adding the key, config and the v3 clone URL format with the supported key type note.",
+    "SSH setup for Azure DevOps: key, agent, adding the key, config and the v3 clone URL format. Azure DevOps accepts RSA keys only.",
     "ការរៀបចំ SSH សម្រាប់ Azure DevOps៖ គន្លឹះ agent បន្ថែមគន្លឹះ config និងទម្រង់ URL clone v3 ជាមួយចំណាំប្រភេទគន្លឹះដែលគាំទ្រ។",
   ),
 

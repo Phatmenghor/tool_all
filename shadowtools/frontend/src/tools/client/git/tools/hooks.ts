@@ -479,10 +479,9 @@ const generic = tool({
     const o2 = name === "pre-commit" ? o : new Opts(defaults);
     const b = d.make(o2);
     const i = hookInfo(name);
-    return out(
-      `# ${name} (${i?.side}): runs ${i?.when}. ${i?.note}\n${hookScript({ hook: name, shell: b.shell, purpose: b.purpose, body: b.body })}`,
-      name,
-    );
+    // The shebang has to stay on the first line of the saved file.
+    const [shebang, ...rest] = hookScript({ hook: name, shell: b.shell, purpose: b.purpose, body: b.body }).split("\n");
+    return out([shebang, `# ${name} (${i?.side}): runs ${i?.when}. ${i?.note}`, ...rest].join("\n"), name);
   },
 });
 

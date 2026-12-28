@@ -43,10 +43,11 @@ export function parseGraphLog(text: string, max = 5000): GraphParse {
     if (nodes.length >= max) fail("bTooBig", { max, what: "commits" });
     if (line.includes("|") && /^\s*[0-9A-Za-z]{2,40}(\s+[0-9A-Za-z]{2,40})*\s*\|/.test(line.replace(GRAPH_PREFIX, ""))) {
       const body = line.replace(GRAPH_PREFIX, "");
-      if (/ \| /.test(body)) {
-        const [head, refs = "", ...rest] = body.split(" | ");
+      // format 2 has a space before the first bar; refs may be empty ("a2 a1 | | subject")
+      if (/^[^|]*\s\|/.test(body)) {
+        const [head, refs = "", ...rest] = body.split("|");
         const ids = head.trim().split(/\s+/);
-        nodes.push({ id: ids[0], parents: ids.slice(1), refs: splitRefs(refs), subject: rest.join(" | ").trim() });
+        nodes.push({ id: ids[0], parents: ids.slice(1), refs: splitRefs(refs.trim()), subject: rest.join("|").trim() });
       } else {
         const [id, parents = "", refs = "", ...rest] = body.split("|");
         nodes.push({
@@ -183,17 +184,17 @@ export function asciiGraph(nodes: readonly GNode[], withMessage = true): string[
       } else cols[col] = n.id;
     }
     const merging = cols.map((c, i) => (c === n.id && i !== col ? i : -1)).filter((i) => i >= 0);
-    const width = Math.max(cols.length, col + 1);
-    const marks = Array.from({ length: width }, (_, i) => (i === col ? "*" : cols[i] ? "|" : " "));
-    out.push(`${row(marks).padEnd(0)}${withMessage ? ` ${short(n.id)}${decor(n)} ${n.subject}` : ""}`.replace(/^(\S[^ ]*)/, "$1"));
-    // lanes that converge on this commit
+    // lanes that converge on this commit close in a row above it
     if (merging.length) {
-      const m = Array.from({ length: width }, (_, i) =>
-        i === col ? "|" : merging.includes(i) ? "/" : i > merging[0] && cols[i] ? "/" : cols[i] ? "|" : " ",
+      const m = Array.from({ length: cols.length }, (_, i) =>
+        i === col ? "|" : merging.includes(i) || (i > merging[0] && cols[i]) ? "/" : cols[i] ? "|" : " ",
       );
       out.push(row(m));
       for (const i of [...merging].reverse()) cols.splice(i, 1);
     }
+    const width = Math.max(cols.length, col + 1);
+    const marks = Array.from({ length: width }, (_, i) => (i === col ? "*" : cols[i] ? "|" : " "));
+    out.push(`${row(marks)}${withMessage ? ` ${short(n.id)}${decor(n)} ${n.subject}` : ""}`);
     const col2 = cols.indexOf(n.id) >= 0 ? cols.indexOf(n.id) : col;
     const [first, ...rest] = n.parents;
     cols[col2] = first ?? null;

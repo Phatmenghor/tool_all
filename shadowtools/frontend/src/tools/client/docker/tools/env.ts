@@ -402,7 +402,8 @@ export const envTools: Record<string, DockerTool> = {
         if (all || isSecretEntry(b.e.key, b.e.value)) v = m(b.e.value);
         return { comments: b.comments, e: { key: b.e.key, value: v } };
       });
-      return out(render(bl, new Opts({})) + "\n", "env.masked.txt");
+      // values are already masked above; render must not mask them a second time (it would drop keepLast)
+      return out(render(bl, new Opts({ maskSecrets: false })) + "\n", "env.masked.txt");
     },
   }),
 

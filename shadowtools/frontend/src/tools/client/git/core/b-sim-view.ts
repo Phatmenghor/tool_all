@@ -80,7 +80,11 @@ export function runScenario(scenario: string, script: string): Run {
   const setup = sim.runScript(PRESETS[scenario as Scenario]);
   const bad = setup.find((r) => !r.ok);
   if (bad) fail("engine", { detail: `scenario ${scenario}: ${bad.line}: ${bad.output.join(" ")}` });
-  if (scenario === "remote") sim.active = "local";
+  if (scenario === "remote") {
+    sim.active = "local";
+    // like a hosted server: a bare repository accepts pushes to its default branch
+    sim.repos.get("origin")!.bare = true;
+  }
   const before = snapshot(sim.repo);
   const user = sim.runScript(script);
   return { sim, setup, user, before };

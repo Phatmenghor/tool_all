@@ -102,7 +102,7 @@ const prFlow = (host: "github" | "gitlab"): GitTool =>
         "git commit",
         "",
         `# 3. publish and open the ${gh ? "pull request" : "merge request"}`,
-        gh ? `git push -u ${remote} ${br}` : `git push -u -o merge_request.create -o merge_request.target=${main} ${remote} ${br}`,
+        `git push -u ${remote} ${br}`,
         gh
           ? `gh pr create --base ${main} --head ${br} --fill${draft ? " --draft" : ""}`
           : `glab mr create --target-branch ${main} --fill${draft ? " --draft" : ""}`,

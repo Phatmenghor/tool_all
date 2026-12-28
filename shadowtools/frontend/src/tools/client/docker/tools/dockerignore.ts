@@ -6,6 +6,7 @@ import { bo, limit, mk, se, ta, type DockerTool } from "../core/kit";
 import { out } from "../core/spec";
 
 const REFS = ["dockerfile-reference", "dockerfile-best-practices", "build-cache"];
+// Docker matches patterns from the context root (unlike .gitignore): "**/" is needed to reach nested folders.
 const COMMON = [
   ".git",
   ".gitignore",
@@ -19,19 +20,19 @@ const COMMON = [
   "docker-compose*.yaml",
   "compose*.yaml",
   ".dockerignore",
-  ".env",
-  ".env.*",
-  "!.env.example",
-  "*.log",
-  "*.swp",
-  ".DS_Store",
-  "Thumbs.db",
+  "**/.env",
+  "**/.env.*",
+  "!**/.env.example",
+  "**/*.log",
+  "**/*.swp",
+  "**/.DS_Store",
+  "**/Thumbs.db",
 ];
 export const IGNORE_PRESETS: Record<string, string[]> = {
-  node: ["node_modules", "npm-debug.log*", "yarn-error.log", ".next", "dist", "build", "coverage", ".nyc_output", ".turbo", ".cache"],
+  node: ["**/node_modules", "npm-debug.log*", "yarn-error.log", ".next", "dist", "build", "coverage", ".nyc_output", ".turbo", ".cache"],
   python: [
-    "__pycache__",
-    "*.py[cod]",
+    "**/__pycache__",
+    "**/*.py[cod]",
     ".venv",
     "venv",
     ".pytest_cache",
@@ -44,10 +45,10 @@ export const IGNORE_PRESETS: Record<string, string[]> = {
     ".coverage",
     "htmlcov",
   ],
-  java: ["target", "build", ".gradle", "*.class", "*.iml", "out", ".mvn/wrapper/maven-wrapper.jar"],
+  java: ["target", "build", ".gradle", "**/*.class", "**/*.iml", "out", ".mvn/wrapper/maven-wrapper.jar"],
   go: ["vendor", "bin", "*.test", "*.out", "coverage.txt"],
   rust: ["target", "**/*.rs.bk"],
-  php: ["vendor", "node_modules", "storage/logs", "storage/framework/cache", ".phpunit.result.cache"],
+  php: ["vendor", "**/node_modules", "storage/logs", "storage/framework/cache", ".phpunit.result.cache"],
   dotnet: ["bin", "obj", ".vs", "*.user", "TestResults"],
   ruby: [".bundle", "vendor/bundle", "log", "tmp", "coverage"],
   none: [],

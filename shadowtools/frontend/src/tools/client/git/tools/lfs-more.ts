@@ -93,7 +93,7 @@ const storage = tool({
     const v = o.num("versions", 6, 1, 10000);
     const y = o.int("years", 3, 1, 50);
     const quota = o.num("quotaGb", 10, 0, 1_000_000);
-    const perYear = files * mb * v;
+    const perYear = files * mb * (v - 1);
     const rows = Array.from({ length: y }, (_, i) => `year ${i + 1}: ${humanBytes(files * mb * (1 + (v - 1) * (i + 1)) * MB)}`);
     const end = files * mb * (1 + (v - 1) * y) * MB;
     return out(

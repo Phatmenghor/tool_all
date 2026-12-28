@@ -1,0 +1,1180 @@
+slug,category,verdict,oracle,note
+argo-cd-gitops-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+authors-file-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+aws-ecr-login-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+azure-acr-login-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+azure-devops-branch-policy-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+azure-devops-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+azure-devops-pull-request-template-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+azure-devops-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bitbucket-branch-restriction-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bitbucket-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bitbucket-pipeline-validator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bitbucket-pull-request-template-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bitbucket-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+bug-report-template-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+changelog-md-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+code-of-conduct-md-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+codeowners-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+codeowners-pattern-tester,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+codeowners-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+commitlint-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+contributing-md-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+contribution-guide-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+conventional-changelog-generator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+conventional-commit-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+conventional-commit-parser,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+conventional-commit-validator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+development-uat-and-production-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-almalinux-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-alpine-image-compatibility-checker,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-anonymous-volume-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-ansible-playbook-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-apparmor-profile-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-azure-devops-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-backup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-backup-verification-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-base-image-comparison,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-bind-mount-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-bitbucket-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-blue-green-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-bridge-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-build-benchmark-script-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-build-cache-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-build-cache-ci-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-build-cache-configuration-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-build-optimization-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-build-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-build-time-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-builder-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-buildkit-configuration-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-buildx-cache-cleanup-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-buildx-configuration-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-buildx-installation-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-cadvisor-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-canary-deployment-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-capability-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-capability-drop-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-centos-stream-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-ci-cd-configuration-validator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-ci-cd-pipeline-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-ci-cd-rollback-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-circleci-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-cis-benchmark-checklist,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-cleanup-impact-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-cleanup-preview-tool,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-cleanup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-command-builder,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-ansible-task,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-bash,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-ci-cd-pipeline,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-powershell,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-systemd-service,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-command-to-windows-cmd,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-circular-dependency-detector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-comparison,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-config-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-dependency-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-dependency-visualizer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-deployment-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-development-configuration-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-editor,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-environment-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-environment-variable-extractor,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-environment-variable-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-formatter,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-health-check-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-installation-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-compose-json-to-yaml,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-legacy-configuration-migrator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-linter,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-merger,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-network-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-optimizer,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-override-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-performance-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-compose-port-conflict-detector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-port-mapping-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-production-configuration-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-profile-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-resource-limit-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-restart-policy-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-secrets-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-security-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-security-checker,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-compose-service-extractor,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-service-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-splitter,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-testing-configuration-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-to-docker-run,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-to-docker-swarm-stack,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-to-helm-chart,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-to-kubernetes-manifest,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-to-podman-compose,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-to-shell-script,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-compose-volume-generator,docker-tools,PASS,docker compose config + Compose spec,a03-compose.test.ts
+docker-compose-yaml-to-json,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-configs-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-container-backup-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-connectivity-diagnostic-generator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-connectivity-test-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-cpu-limit-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-density-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-container-dependency-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-container-environment-variable-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-exit-code-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-exit-code-lookup,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-graceful-shutdown-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-health-check-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-health-check-error-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-inspect-json-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-inspect-json-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-memory-limit-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-memory-reservation-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-migration-script-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-container-mount-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-name-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-network-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-oom-error-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-pid-limit-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-port-mapping-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-resource-limit-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-restart-loop-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-restart-policy-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-restore-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-security-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-shutdown-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-startup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-container-startup-time-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-container-status-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-container-ulimit-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-context-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-corporate-ca-certificate-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-cpu-resource-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-cpu-usage-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-cron-job-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-daemon-configuration-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-daemon-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-daemon-json-editor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-daemon-json-validator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-dangerous-capability-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-dangling-image-detector,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-debian-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-default-resource-limit-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-deployment-approval-workflow-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-deployment-checklist-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-deployment-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-deployment-rollback-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-deployment-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-deployment-verification-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-development-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-disk-i-o-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-disk-space-recovery-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-disk-usage-calculator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-distroless-image-configuration-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-dns-configuration-builder,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-dns-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-engine-installation-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-env-file-comparison,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-editor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-formatter,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-merger,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-to-json,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-to-yaml,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-env-file-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-environment-variable-comparison,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-environment-variable-extractor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-environment-variable-formatter,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-environment-variable-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-environment-variable-masking-tool,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-environment-variable-parser,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-environment-variable-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-error-log-extractor,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-events-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-events-parser,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-exposed-port-security-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-external-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-extra-hosts-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-fedora-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-firewall-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-firewall-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-fluentd-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-gelf-logging-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-github-actions-workflow-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-gitlab-ci-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-grafana-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-hardcoded-secret-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-health-check-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-health-check-status-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-health-check-validator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-health-monitoring-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-host-namespace-configuration-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-host-network-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-hub-image-reference-inspector,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-image-architecture-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-backup-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-base-image-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-cleanup-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-comparison,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-dependency-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-digest-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-history-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-layer-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-layer-optimization-advisor,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-layer-size-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-manifest-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-manifest-validator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-manifest-viewer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-metadata-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-multi-architecture-build-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-name-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-optimization-advisor,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-platform-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-pull-command-builder,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-push-command-builder,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-reference-parser,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-restore-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-security-report-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-security-scan-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-image-signature-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-image-signature-verification-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-image-signing-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-image-size-calculator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-size-optimization-advisor,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-image-tag-comparison,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-tag-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-image-tag-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-image-tagging-strategy-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-installation-verification-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-internal-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-ipvlan-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-jenkins-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-journald-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-json-log-viewer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-log-cleanup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-log-frequency-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-log-retention-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-log-rotation-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-log-size-calculator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-log-timestamp-converter,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-logging-driver-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-login-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-logs-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-logs-comparison,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-logs-filter,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-logs-formatter,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-logs-parser,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-logs-search-tool,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-logs-viewer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-loki-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-macos-setup-guide-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-macvlan-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-maintenance-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-memory-resource-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-memory-usage-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-monitoring-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-monitoring-report-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-monitoring-stack-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-mount-configuration-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-mount-path-converter,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-multi-architecture-ci-build-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-multi-stage-build-optimizer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-named-volume-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-alias-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-bandwidth-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-network-cidr-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-configuration-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-network-connect-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-create-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-disconnect-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-gateway-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-inspect-json-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-network-ip-conflict-detector,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-ip-range-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-subnet-calculator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-network-topology-visualizer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-network-troubleshooting-tool,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-network-usage-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-no-new-privileges-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-offline-image-transfer-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-offline-installation-guide-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-offline-package-download-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-overlay-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-performance-report-generator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-persistent-storage-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-port-conflict-detector,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-port-exposure-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-port-mapping-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-port-mapping-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-privileged-container-detector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-production-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-prometheus-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-proxy-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-proxy-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-push-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-read-only-filesystem-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-read-only-mount-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-rebuild-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-api-request-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-authentication-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-authentication-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-registry-backup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-garbage-collection-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-image-retention-policy-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-image-tag-viewer,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-login-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-manifest-inspector,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-registry-migration-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-mirror-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-registry-mirror-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-restore-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-security-configuration-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-registry-storage-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-registry-tls-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-resource-capacity-planner,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-resource-limit-advisor,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-resource-usage-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-restart-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-restore-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-rhel-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-rocky-linux-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-rollback-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-rolling-deployment-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-root-user-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-rootless-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-rootless-security-checker,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-run-to-docker-compose,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-run-to-kubernetes-manifest,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-run-to-podman-run,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-run-to-shell-script,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-sbom-generator-command-builder,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-sbom-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-sbom-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-scheduled-backup-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-scheduled-cleanup-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-scheduled-restart-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-scheduled-start-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-scheduled-stop-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-scout-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-scout-report-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-seccomp-profile-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-seccomp-profile-validator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-secrets-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-security-configuration-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-security-hardening-checklist-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-selinux-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-selinux-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-semantic-version-tag-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-sensitive-environment-variable-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-service-auto-restart-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-service-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-shutdown-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-socket-exposure-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-startup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-static-ip-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-stats-analyzer,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-stats-output-parser,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-storage-capacity-calculator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-storage-capacity-planner,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-storage-configuration-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-storage-driver-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-storage-usage-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-swarm-configs-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-configuration-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-swarm-health-check-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-high-availability-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-initialization-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-join-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-node-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-node-inspect-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-swarm-overlay-network-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-placement-constraint-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-resource-limit-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-rolling-update-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-secrets-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-service-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-service-rollback-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-service-scale-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-service-update-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-stack-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-stack-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-swarm-stack-validator,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-swarm-topology-visualizer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-swarm-troubleshooting-tool,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-syslog-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-system-diagnostic-script-generator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-system-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-systemd-service-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-terraform-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-test-pipeline-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-testing-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-tls-certificate-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-tls-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-tmpfs-mount-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-troubleshooting-report-generator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-uat-deployment-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+docker-ubuntu-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-uninstallation-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-unsafe-mount-detector,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-unused-container-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-unused-image-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-unused-network-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-unused-volume-analyzer,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-upgrade-checklist-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-upgrade-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-user-namespace-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-user-permission-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-version-compatibility-checker,docker-tools,PASS,hand computation,a03-calc.test.ts
+docker-volume-backup-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-cleanup-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-copy-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-create-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-inspect-json-viewer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-volume-migration-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-mount-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-ownership-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-permission-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+docker-volume-prune-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-restore-script-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-volume-retention-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands.test.ts
+docker-vulnerability-scan-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+docker-windows-setup-guide-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-wsl2-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+docker-zero-downtime-deployment-planner,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+dockerfile-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-base-image-extractor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-build-argument-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-cmd-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-comparison,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-copy-instruction-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-dependency-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-editor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-entrypoint-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-environment-variable-extractor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-formatter,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-health-check-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-instruction-inspector,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-label-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-layer-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-linter,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-multi-stage-build-converter,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-multi-stage-build-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-non-root-user-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-optimizer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-port-extractor,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-run-instruction-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-security-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+dockerfile-security-checker,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerfile-validator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerignore-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerignore-optimizer,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerignore-pattern-tester,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+dockerignore-validator,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+environment-based-branch-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+feature-branch-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+feature-request-template-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+flux-gitops-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+forgejo-actions-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+forgejo-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+forking-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+gerrit-git-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+git-access-token-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-alias-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-alias-manager,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-almalinux-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-annotated-tag-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-api-key-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-attributes-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-attributes-pattern-tester,git-tools,PASS,real git in a temp repo,a03-ignore-real.test.ts
+git-attributes-validator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-authentication-security-checklist,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-authentication-troubleshooting-tool,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-author-statistics-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-autocrlf-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-automated-release-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-azure-devops-ssh-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-bare-repository-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-bisect-result-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-bisect-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-bitbucket-ssh-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-blame-output-viewer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-blame-statistics-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-branch-activity-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-branch-based-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-branch-cleanup-planner,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-comparison,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-creation-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-deletion-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-dependency-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-difference-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-divergence-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-graph-visualizer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-history-visualizer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-name-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-name-validator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-naming-convention-generator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-branch-naming-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-branch-naming-validation-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-branch-protection-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-protection-security-analyzer,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-branch-recovery-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-rename-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-branch-switch-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-synchronization-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branch-tracking-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-branching-strategy-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-branching-strategy-visualizer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-bugfix-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-build-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-changelog-generator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-check-ignore-command-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-cherry-pick-conflict-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-cherry-pick-range-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-cherry-pick-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-ci-cd-checklist-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-ci-cd-workflow-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-clean-dry-run-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-cleanup-impact-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-code-churn-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-code-review-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-code-review-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-command-builder,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-command-impact-preview-tool,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-command-playground,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-command-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-commit-activity-heatmap,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-amendment-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-breaking-change-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-co-author-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-comparison,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-contribution-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-convention-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-commit-count-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-commit-dag-visualizer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-description-generator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-footer-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-frequency-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-frequency-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-commit-graph-maintenance-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-commit-hash-shortener,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-hash-validator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-history-viewer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-history-visualizer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-message-formatter,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-message-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-message-parser,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-message-template-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-message-validator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-metadata-inspector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-msg-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-commit-quality-checker,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-range-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-reorder-planner,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-scope-generator,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-secret-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-commit-sign-off-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-signature-verification-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-commit-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-commit-split-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-squash-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-statistics-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-subject-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commit-timeline-generator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-commit-trailer-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-commit-tree-visualizer,git-tools,PASS,real git in a temp repo,a03-graph-real.test.ts
+git-commit-type-selector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-commitlint-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-conditional-include-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-config-comparison,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-config-editor,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-config-formatter,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-config-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-config-merger,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-config-parser,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-config-validator,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-configuration-security-checker,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-conflict-resolution-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-contribution-heatmap-generator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-contributor-statistics-generator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-corporate-ca-certificate-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-corporate-certificate-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-corporate-network-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-corporate-proxy-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-credential-cleanup-guide,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-credential-helper-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-credential-helper-inspector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-credential-manager-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-credential-rotation-checklist-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-cross-platform-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-debian-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-default-branch-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-default-editor-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-deleted-branch-recovery-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-deploy-key-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-deployment-approval-workflow-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-deployment-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-deployment-rollback-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-destructive-command-warning-tool,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-detached-head-recovery-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-development-activity-report-generator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-development-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-development-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-diagnostic-script-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-diff-added-line-counter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-analyzer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-binary-file-inspector,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-changed-line-counter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-comparison,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-deleted-line-counter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-file-extractor,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-formatter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-parser,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-rename-detector,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-secret-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-diff-side-by-side-viewer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-statistics-analyzer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-summary-generator,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-syntax-highlighter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-tool-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-diff-unified-viewer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-viewer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-whitespace-analyzer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-diff-word-comparison,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-docker-build-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-docker-compose-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-duplicate-tag-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-environment-based-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-exclude-file-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-fast-forward-merge-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-feature-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-fedora-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-file-change-frequency-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-file-mode-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-file-ownership-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-filter-repo-command-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-first-time-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-flow-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-force-push-protection-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-fork-synchronization-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-formatting-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-garbage-collection-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-github-ssh-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-gitlab-ssh-setup-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-global-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-gpg-signing-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-gradle-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-hard-reset-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-hardcoded-credential-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-head-reference-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-history-cleanup-planner,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-history-rewrite-planner,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-history-secret-removal-planner,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-history-secret-scan-command-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-hook-installation-script-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-hook-permission-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-hook-script-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-hook-troubleshooting-tool,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-hook-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-hotfix-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-hotfix-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-https-authentication-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ignored-file-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-ignored-file-inspector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-installation-command-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-installation-verification-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-intellij-idea-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-interactive-rebase-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-interactive-rebase-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-jenkins-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-large-file-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-large-file-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-large-file-validation-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-lead-time-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-lfs-bandwidth-calculator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-configuration-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-fetch-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-file-list-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-file-size-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-installation-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-migration-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-migration-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-pointer-file-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-pointer-file-viewer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-prune-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-pull-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-push-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-storage-usage-calculator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-track-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lfs-tracking-pattern-tester,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-troubleshooting-tool,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-lfs-untrack-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-lightweight-tag-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-line-ending-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-line-ending-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-lines-added-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-lines-deleted-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-linting-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-local-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-log-filter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-formatter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-parser,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-search-tool,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-statistics-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-to-csv-converter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-to-excel-converter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-to-json-converter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-log-viewer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-lost-commit-recovery-guide,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-lost-stash-recovery-guide,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-macos-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-maintenance-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-maven-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-merge-abort-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-merge-base-calculator,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-checklist-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-merge-command-builder,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-merge-compatibility-checker,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-comparison,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-detector,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-marker-cleaner,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-parser,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-resolver,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-statistics,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-conflict-viewer,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-history-analyzer,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-preview-tool,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-merge-recovery-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-merge-request-metrics-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-merge-request-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-merge-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-merge-strategy-comparison,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-merge-strategy-selector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-merge-strategy-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-merge-tool-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-merged-branch-detector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-mixed-reset-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-monorepo-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-multi-pack-index-maintenance-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-multi-repository-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-multiple-account-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-nextjs-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-no-fast-forward-merge-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-nodejs-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-object-model-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-object-storage-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-offline-installation-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-old-tag-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-packfile-inspector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-partial-clone-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-partial-stash-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-password-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-patch-applicability-checker,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-apply-command-generator,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-comparison,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-formatter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-generator,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-merger,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-parser,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-reverse-generator,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-secret-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-patch-sensitive-data-detector,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-splitter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-to-unified-diff-converter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-validator,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-patch-viewer,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+git-performance-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-personal-access-token-setup-guide,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-platform-comparison-tool,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+git-platform-migration-planner,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+git-post-checkout-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-post-commit-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-post-merge-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-post-receive-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-post-rewrite-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-pre-commit-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-pre-push-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-pre-rebase-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-pre-receive-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-prepare-commit-msg-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-private-key-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-production-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-project-setup-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-protected-tag-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-proxy-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-prune-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-pull-rebase-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-pull-request-metrics-calculator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-pull-request-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-push-and-pull-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-push-dry-run-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-push-force-with-lease-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-python-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-rebase-abort-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-autosquash-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-command-builder,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-conflict-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-rebase-continue-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-drop-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-edit-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-fixup-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-onto-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-recovery-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-reword-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-rebase-skip-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-squash-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-rebase-todo-editor,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-rebase-todo-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-recovery-command-builder,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-recovery-impact-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-reference-graph-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-reflog-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-reflog-viewer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-refspec-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-refspec-parser,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-refspec-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-release-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-release-checklist-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-release-frequency-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-release-management-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-release-notes-generator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-release-rollback-planner,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-release-version-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-release-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-remote-add-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-branch-cleanup-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-branch-comparison,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-remote-connectivity-test-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-fetch-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-migration-script-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-prune-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-push-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-reference-cleanup-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-remote-remove-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-rename-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-set-url-command-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-synchronization-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-synchronization-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-remote-tracking-branch-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-url-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-remote-url-parser,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-remote-url-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-repack-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-repository-access-review-checklist,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-repository-archive-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-backup-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-backup-verification-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-repository-cleanup-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-repository-clone-script-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-comparison,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-contribution-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-repository-documentation-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-repository-file-inventory,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-growth-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-repository-health-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-history-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-history-timeline,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-repository-initialization-script-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-inspector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-integrity-check-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-maintenance-script-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-repository-migration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-migration-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-repository-mirror-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-object-inspector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-onboarding-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-repository-performance-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-repository-restore-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-repository-security-analyzer,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-repository-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-repository-size-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-size-optimization-advisor,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-statistics-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-repository-statistics-report-generator,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-repository-structure-analyzer,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-reset-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-reset-vs-revert-comparison,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-restore-deleted-file-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-restore-file-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-restore-previous-file-version-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-revert-commit-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-revert-commit-range-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-revert-merge-commit-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-revert-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-rhel-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-rocky-linux-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-rollback-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-safe-directory-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-scheduled-maintenance-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-secret-detection-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-secret-masking-tool,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-security-checklist-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-security-scan-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-sensitive-environment-file-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-sensitive-file-detector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-sensitive-file-removal-planner,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-shallow-clone-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-shortlog-analyzer,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-signed-commit-policy-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-signed-tag-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-soft-reset-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-sonarqube-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-sparse-checkout-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-spring-boot-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-squash-merge-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-agent-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-command-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-ssh-commit-signing-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-ssh-config-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-ssh-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-connection-test-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-host-alias-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-key-fingerprint-calculator,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-ssh-key-generation-command-builder,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssh-known-hosts-inspector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-ssh-multiple-account-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-ssl-ca-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-staging-area-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-stale-branch-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-stale-branch-detector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-stash-apply-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-branch-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-clear-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-command-builder,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-stash-comparison,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-stash-conflict-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-stash-drop-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-include-ignored-files-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-include-untracked-files-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-list-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-output-parser,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-stash-pop-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-push-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-recovery-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-save-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-show-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-stash-simulator,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-statistics-exporter,git-tools,PASS,hand computation,a03-calc-stats.test.ts
+git-stop-tracking-file-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-submodule-add-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-dependency-visualizer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-submodule-init-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-remove-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-status-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-submodule-sync-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-update-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-submodule-vs-subtree-comparison,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-subtree-add-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-subtree-migration-planner,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-subtree-pull-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-subtree-push-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-subtree-split-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-system-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-tag-based-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-tag-comparison,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-tag-delete-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-tag-generator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-tag-history-viewer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-tag-metadata-inspector,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-tag-name-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-tag-push-command-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+git-tag-signature-verification-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-tag-version-analyzer,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+git-team-development-guide-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-team-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-test-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-three-way-merge-tool,git-tools,PASS,real git in a temp repo,a03-merge-real.test.ts
+git-tracked-file-inspector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-troubleshooting-report-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-uat-deployment-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+git-ubuntu-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-undo-cherry-pick-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-undo-last-commit-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-undo-local-changes-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-undo-merge-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-undo-rebase-guide-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-undo-reset-recovery-guide,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-unit-test-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-unmerged-branch-detector,git-tools,PASS,hand-worked answer for a constructed input,a03-analyzers.test.ts
+git-unreachable-object-recovery-guide,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-unstage-file-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-untracked-file-cleanup-planner,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-untracked-file-inspector,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+git-unused-worktree-cleanup-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-update-hook-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-upgrade-command-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-upstream-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-user-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-version-compatibility-checker,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-vs-code-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-windows-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-workflow-best-practices-checker,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-workflow-comparison,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-workflow-diagram-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+git-workflow-interactive-learning-tool,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-working-directory-visualizer,git-tools,PASS,documented command/file syntax,a03-sim.test.ts
+git-worktree-add-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-configuration-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+git-worktree-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+git-worktree-list-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-lock-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-move-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-prune-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-remove-command-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-worktree-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+git-wsl-installation-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+gitea-actions-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitea-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-artifact-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-cache-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-deployment-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-environment-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-matrix-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-reusable-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-secret-reference-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-actions-workflow-analyzer,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-api-request-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-badge-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-branch-protection-rule-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-cli-command-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-codeql-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-container-registry-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+github-dependabot-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-flow-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+github-issue-template-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-pages-deployment-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-pull-request-template-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-readme-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-release-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+github-release-workflow-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-repository-migration-planner,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-repository-ruleset-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+github-repository-url-parser,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitignore-comparison,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-duplicate-remover,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-editor,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-file-matching-simulator,git-tools,PASS,real git in a temp repo,a03-ignore-real.test.ts
+gitignore-formatter,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-global-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+gitignore-merger,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-negation-pattern-tester,git-tools,PASS,real git in a temp repo,a03-ignore-real.test.ts
+gitignore-parser,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-pattern-explainer,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-pattern-tester,git-tools,PASS,real git in a temp repo,a03-ignore-real.test.ts
+gitignore-validator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitignore-wildcard-pattern-tester,git-tools,PASS,real git in a temp repo,a03-ignore-real.test.ts
+gitlab-api-request-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-backup-command-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-artifact-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-cache-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-child-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-environment-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-include-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-job-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-manual-approval-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-multi-project-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-pipeline-analyzer,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-rules-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-scheduled-pipeline-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-stage-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-variable-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-workflow-rules-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-ci-cd-yaml-formatter,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-cli-command-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-codeowners-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-container-registry-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+gitlab-docker-runner-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-flow-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+gitlab-merge-request-approval-rule-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-merge-request-template-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-pipeline-troubleshooting-tool,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-protected-branch-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-protected-tag-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-release-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+gitlab-repository-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-repository-migration-planner,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-repository-url-parser,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-restore-command-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-runner-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-runner-registration-command-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-shell-runner-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitlab-webhook-configuration-generator,git-tools,PASS,documented command/file syntax,a03-platforms.test.ts
+gitleaks-configuration-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+gitleaks-report-analyzer,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+gitmodules-file-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+gitmodules-file-validator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+gitops-repository-structure-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+gitops-workflow-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+google-artifact-registry-login-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+grype-report-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+grype-scan-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+harbor-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+harbor-project-configuration-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+husky-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+issue-template-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+jenkinsfile-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+jenkinsfile-validator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+json-to-docker-env-file,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+lefthook-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+license-file-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+lint-staged-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+maintainers-file-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+merge-request-approval-configuration-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+merge-request-checklist-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+merge-request-description-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+merge-request-summary-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+merge-request-template-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+merge-request-title-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pre-commit-framework-configuration-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+private-docker-registry-setup-generator,docker-tools,PASS,documented command/file syntax,a03-commands3.test.ts
+pull-request-approval-rule-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-breaking-change-detector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-changed-files-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-checklist-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-description-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-diff-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-merge-strategy-selector,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-review-checklist-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-review-comment-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-risk-assessment-tool,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-size-analyzer,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-summary-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-template-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+pull-request-title-generator,git-tools,PASS,hand computation,a03-collab-calc.test.ts
+readme-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+readme-markdown-preview,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+readme-template-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+release-branch-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+security-md-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+semantic-version-comparator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+semantic-version-generator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+semantic-version-increment-calculator,git-tools,PASS,documented command/file syntax,a03-commands.test.ts
+semantic-version-range-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+semantic-version-sorter,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+semantic-version-validator,git-tools,PASS,documented command/file syntax,a03-misc.test.ts
+support-md-generator,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+trivy-report-analyzer,docker-tools,PASS,documented command/file syntax,a03-analyzers.test.ts
+trivy-scan-command-generator,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
+trufflehog-report-analyzer,git-tools,PASS,documented command/file syntax,a03-docs-security.test.ts
+trufflehog-scan-command-generator,git-tools,PASS,documented command/file syntax,a03-cicd.test.ts
+trunk-based-development-workflow-generator,git-tools,PASS,documented command/file syntax,a03-commands4.test.ts
+unified-diff-to-git-patch-converter,git-tools,PASS,real git in a temp repo,a03-diff-real.test.ts
+yaml-to-docker-env-file,docker-tools,PASS,documented command/file syntax,a03-commands2.test.ts
