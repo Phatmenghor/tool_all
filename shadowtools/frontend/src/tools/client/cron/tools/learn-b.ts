@@ -299,8 +299,8 @@ export const REFS_B: Record<string, RefDef> = {
     en: "GitHub Actions Schedule Reference",
     kh: "ឯកសារយោងកាលវិភាគ GitHub Actions",
     ov: [
-      "The schedule event runs a workflow on a cron expression. It is evaluated in UTC and has important limits.",
-      "ព្រឹត្តិការណ៍ schedule ដំណើរការ workflow តាមកន្សោម cron។ វាត្រូវបានវាយតម្លៃជា UTC ហើយមានដែនកំណត់សំខាន់ៗ។",
+      "The schedule event runs a workflow on a cron expression. It is evaluated in UTC by default and has important limits.",
+      "ព្រឹត្តិការណ៍ schedule ដំណើរការ workflow តាមកន្សោម cron។ វាត្រូវបានវាយតម្លៃជា UTC តាមលំនាំដើម ហើយមានដែនកំណត់សំខាន់ៗ។",
     ],
     use: ["Read it before moving a cron job to a workflow.", "អានមុនផ្លាស់ការងារ cron ទៅ workflow។"],
     limit: LIM_VENDOR,
@@ -318,8 +318,8 @@ export const REFS_B: Record<string, RefDef> = {
       sec(
         "Time zone and delays",
         "ល្វែងម៉ោង និងការពន្យារ",
-        "Times are UTC. During periods of high load, especially at the start of the hour, a run can be delayed and occasionally dropped. Pick an odd minute such as 17 instead of 0.",
-        "ម៉ោងជា UTC។ ក្នុងអំឡុងបន្ទុកខ្ពស់ ជាពិសេសនៅដើមម៉ោង ការដំណើរការអាចត្រូវបានពន្យារ ហើយពេលខ្លះត្រូវបានលុប។ ជ្រើសនាទីសេសដូចជា 17 ជំនួស 0។",
+        "Times are UTC unless the schedule entry sets timezone: with an IANA name such as Asia/Phnom_Penh. During periods of high load, especially at the start of the hour, a run can be delayed and occasionally dropped. Pick an odd minute such as 17 instead of 0.",
+        "ម៉ោងជា UTC លុះត្រាតែធាតុ schedule កំណត់ timezone: ជាឈ្មោះ IANA ដូចជា Asia/Phnom_Penh។ ក្នុងអំឡុងបន្ទុកខ្ពស់ ជាពិសេសនៅដើមម៉ោង ការដំណើរការអាចត្រូវបានពន្យារ ហើយពេលខ្លះត្រូវបានលុប។ ជ្រើសនាទីសេសដូចជា 17 ជំនួស 0។",
       ),
       sec(
         "Where it runs",
@@ -363,8 +363,8 @@ export const REFS_B: Record<string, RefDef> = {
       sec(
         "Limits",
         "ដែនកំណត់",
-        "A scheduler worker checks for due schedules on its own cron (by default hourly at minute 19 on self-managed instances), so the real start can be later than the pattern; administrators also set the shortest allowed interval. If the owner leaves the project, the schedule needs a new owner.",
-        "កម្មករកាលវិភាគត្រួតពិនិត្យកាលវិភាគដល់ពេលតាម cron ផ្ទាល់ខ្លួន (លំនាំដើមរាល់ម៉ោងនៅនាទី 19 លើ instance គ្រប់គ្រងខ្លួនឯង) ដូច្នេះការចាប់ផ្តើមពិតអាចយឺតជាងគំរូ៖ អ្នកគ្រប់គ្រងក៏កំណត់ចន្លោះខ្លីបំផុតដែលអនុញ្ញាតដែរ។ បើម្ចាស់ចាកចេញពីគម្រោង កាលវិភាគត្រូវការម្ចាស់ថ្មី។",
+        "A scheduler worker checks for due schedules on its own cron (by default every 10 minutes, at minute 3, 13, 23 and so on), so the real start can be later than the pattern; administrators also set the shortest allowed interval. If the owner leaves the project, the schedule needs a new owner.",
+        "កម្មករកាលវិភាគត្រួតពិនិត្យកាលវិភាគដល់ពេលតាម cron ផ្ទាល់ខ្លួន (លំនាំដើមរាល់ 10 នាទី នៅនាទី 3, 13, 23 ។ល។) ដូច្នេះការចាប់ផ្តើមពិតអាចយឺតជាងគំរូ៖ អ្នកគ្រប់គ្រងក៏កំណត់ចន្លោះខ្លីបំផុតដែលអនុញ្ញាតដែរ។ បើម្ចាស់ចាកចេញពីគម្រោង កាលវិភាគត្រូវការម្ចាស់ថ្មី។",
       ),
       sec(
         "Detecting a scheduled run",
@@ -543,8 +543,8 @@ export const REFS_B: Record<string, RefDef> = {
       sec(
         "Authentication",
         "ការផ្ទៀងផ្ទាត់",
-        "For HTTP targets on Google Cloud use an OIDC token with a service account; for other HTTP targets an OAuth token. Never put a secret in the URL.",
-        "សម្រាប់ HTTP target លើ Google Cloud ប្រើ OIDC token ជាមួយ service account៖ សម្រាប់ HTTP target ផ្សេងប្រើ OAuth token។ កុំដាក់អាថ៌កំបាំងក្នុង URL ជាដាច់ខាត។",
+        "For Google APIs (*.googleapis.com) use an OAuth token with a service account; for other targets such as Cloud Run, Cloud Functions or your own endpoint use an OIDC token. Never put a secret in the URL.",
+        "សម្រាប់ Google API (*.googleapis.com) ប្រើ OAuth token ជាមួយ service account៖ សម្រាប់ target ផ្សេងដូចជា Cloud Run, Cloud Functions ឬ endpoint ផ្ទាល់ខ្លួន ប្រើ OIDC token។ កុំដាក់អាថ៌កំបាំងក្នុង URL ជាដាច់ខាត។",
       ),
     ],
     ex: {

@@ -41,16 +41,17 @@ function extreme(slug: string, kh: string, kind: "min" | "avg" | "max", rel: str
     run: (o, text) => {
       const l = loadCron(o, text);
       const rs = nextRuns(l.c, l.from, 1000, { zone: l.zone });
+      const expression = `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`;
       if (rs.length < 2)
         return out(
-          `Expression: ${l.expr}\n${say(["Fewer than two runs: no interval.", "ការដំណើរការតិចជាងពីរ គ្មានចន្លោះ។"], l.lang)}`,
+          `${expression}\n${say(["Fewer than two runs: no interval.", "ការដំណើរការតិចជាងពីរ គ្មានចន្លោះ។"], l.lang)}`,
           `${kind}-interval.txt`,
         );
       const st = intervalStats(rs);
       const v = { min: st.min, avg: st.avg, max: st.max }[kind];
       return out(
         [
-          `Expression: ${l.expr}`,
+          expression,
           `${say([`${en[0].toUpperCase()}${en.slice(1)} interval`, `ចន្លោះ${khw}`], l.lang)}: ${duration(v, l.lang)}  (${Math.round(v / 1000)} s)`,
           `(${rs.length} ${say(["runs measured", "ការដំណើរការបានវាស់"], l.lang)})`,
         ].join("\n"),
@@ -89,9 +90,9 @@ export const calculatorMoreTools: Record<string, CronTool> = {
       const n = countRuns(l.c, l.from, to, { zone: l.zone });
       return out(
         [
-          `Expression: ${l.expr}`,
-          `From: ${fmtInstant(l.from, l.zone)}`,
-          `To:   ${fmtInstant(to, l.zone)}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+          `${say(["From", "ចាប់ពី"], l.lang)}: ${fmtInstant(l.from, l.zone)}`,
+          `${say(["To", "ដល់"], l.lang)}:   ${fmtInstant(to, l.zone)}`,
           "",
           `${say(["Runs in this window", "ការដំណើរការក្នុងចន្លោះនេះ"], l.lang)}: ${n}`,
         ].join("\n"),
@@ -242,11 +243,11 @@ export const calculatorMoreTools: Record<string, CronTool> = {
       const { runs, truncated } = runsBetween(l.c, l.from, to, 1000, { zone: l.zone });
       return out(
         [
-          `Expression: ${l.expr}`,
-          `Window: ${fmtInstant(l.from, l.zone).split("  ")[0]} -> ${fmtInstant(to, l.zone).split("  ")[0]} (${duration(to - l.from, l.lang)})`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+          `${say(["Window", "ចន្លោះពេល"], l.lang)}: ${fmtInstant(l.from, l.zone).split("  ")[0]} -> ${fmtInstant(to, l.zone).split("  ")[0]} (${duration(to - l.from, l.lang)})`,
           `${say(["Runs in the window", "ការដំណើរការក្នុងបង្អួច"], l.lang)}: ${runs.length}${truncated ? "+" : ""}`,
           runs.length
-            ? `First: ${fmtRun(runs[0], l.lang, false)}\nLast:  ${fmtRun(runs[runs.length - 1], l.lang, false)}`
+            ? `${say(["First", "ដំបូង"], l.lang)}: ${fmtRun(runs[0], l.lang, false)}\n${say(["Last", "ចុងក្រោយ"], l.lang)}:  ${fmtRun(runs[runs.length - 1], l.lang, false)}`
             : say(["No run in this window.", "គ្មានការដំណើរការក្នុងបង្អួចនេះ។"], l.lang),
         ].join("\n"),
         "window.txt",

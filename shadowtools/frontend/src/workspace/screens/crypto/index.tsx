@@ -4,6 +4,7 @@ import { AppAlert, AppButton } from "@/components/custom";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { OptionsForm, type OptionValues } from "@/components/tools/options-form";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import type { OptionField } from "@/features/categories";
 import { CLIENT_CATEGORY_SLUGS } from "@/tools/client/slugs";
 import { FileBatchLayout, MAX_LOCAL_FILE_MB } from "../../layouts/file-batch";
 import { FormResultLayout } from "../../layouts/form-result";
@@ -28,6 +29,21 @@ const primaryLabels: Record<string, readonly [string, string]> = {
   signatureEncoding: ["Signature encoding", "ទម្រង់កូដហត្ថលេខា"],
   expected: ["Expected value", "តម្លៃដែលរំពឹងទុក"],
   manifest: ["Checksum manifest", "បញ្ជីតម្លៃផ្ទៀងផ្ទាត់ឯកសារ"],
+};
+const fieldLabels: Record<string, readonly [string, string]> = {
+  certificates: ["Certificates (PEM)", "វិញ្ញាបនបត្រ (PEM)"],
+  groupBits: ["Group size (bits)", "ទំហំក្រុម (ប៊ីត)"],
+  jksPassword: ["JKS password", "ពាក្យសម្ងាត់ JKS"],
+  p12Password: ["PKCS#12 password", "ពាក្យសម្ងាត់ PKCS#12"],
+  peerPublicKey: ["Peer public key", "សោសាធារណៈរបស់ភាគីម្ខាងទៀត"],
+  peerPublicValue: ["Peer public value", "តម្លៃសាធារណៈរបស់ភាគីម្ខាងទៀត"],
+  privateKey: ["Private key", "សោឯកជន"],
+  privateValue: ["Private value", "តម្លៃឯកជន"],
+  publicKeys: ["Public keys", "សោសាធារណៈ"],
+};
+const encodedInputLabels: Record<string, readonly [string, string]> = {
+  "jks-to-pkcs12-converter": ["JKS keystore (Base64 or hex)", "ឃ្លាំងសោ JKS (Base64 ឬ hex)"],
+  "pkcs12-to-pem-converter": ["PKCS#12 keystore (Base64 or hex)", "ឃ្លាំងសោ PKCS#12 (Base64 ឬ hex)"],
 };
 const exactFileCounts: Record<string, number> = {
   "file-checksum-validator": 1,
@@ -138,18 +154,18 @@ function CryptoLayout(props: LayoutProps) {
   for (const field of fields) {
     if (field.required || Object.hasOwn(primaryLabels, field.name) || (shape.files && field.type === "textarea")) visible.add(field.name);
   }
-  const visibleFields = fields
-    .filter((field) => visible.has(field.name))
-    .map((field) => {
-      const labels = primaryLabels[field.name];
-      return labels ? { ...field, label: labels[0], labelKh: labels[1] } : field;
-    });
+  const labelField = (field: OptionField) => {
+    const inputLabel = field.name === "input" ? encodedInputLabels[detail.tool.slug] : undefined;
+    const labels = inputLabel ?? primaryLabels[field.name] ?? fieldLabels[field.name];
+    return labels ? { ...field, label: labels[0], labelKh: labels[1] } : field;
+  };
+  const visibleFields = fields.filter((field) => visible.has(field.name)).map(labelField);
   const max = exactFileCounts[detail.tool.slug];
   const nextShape = {
     ...shape,
     ...(shape.files ? { inlineFields: visibleFields } : { formFields: visibleFields }),
     files: shape.files && max ? { ...shape.files, max: Math.min(shape.files.max, max) } : shape.files,
-    optionFields: shape.optionFields.filter((field) => !visible.has(field.name)),
+    optionFields: shape.optionFields.filter((field) => !visible.has(field.name)).map(labelField),
   };
   const content = shape.files ? (
     <FileBatchLayout {...props} shape={nextShape} />

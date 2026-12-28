@@ -43,7 +43,7 @@ const VIEWS = ["json", "raw", "headers", "table"] as const;
 
 /** Request form plus response viewer (or code samples in docs mode). */
 export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [id, setId] = useState("1");
   const [params, setParams] = useState<Record<string, string>>({});
@@ -67,8 +67,8 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
 
   /** Our own validation errors keep their text; anything else goes through the shared friendly message. */
   const describe = (e: unknown) => {
-    if (e instanceof SyntaxError) return freeApiLabel(locale, "invalidJson");
-    if (e instanceof Error && e.name === "CanceledError") return freeApiLabel(locale, "requestCancelled");
+    if (e instanceof SyntaxError) return freeApiLabel(t, "invalidJson");
+    if (e instanceof Error && e.name === "CanceledError") return freeApiLabel(t, "requestCancelled");
     return e instanceof Error && e.name === "Error" ? e.message : getErrorMessage(e, t("freeApi.common.unavailable"));
   };
 
@@ -196,7 +196,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
         {t("freeApi.playground.copyUrl")}
       </AppButton>
       <p className="text-sm text-muted-foreground">{op.description}</p>
-      {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "accountAuthNote")}</p>}
+      {accountOnly && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "accountAuthNote")}</p>}
       <div className="grid gap-4 xl:grid-cols-2">
         <AppCard className={panel}>
           {!docs && !accountOnly && (
@@ -263,7 +263,7 @@ export default function PlaygroundPanel({ op, docs, apiKey, onApiKey }: Props) {
           {op.upload && (
             <AppInput
               type="file"
-              aria-label={freeApiLabel(locale, "uploadImagesLabel")}
+              aria-label={freeApiLabel(t, "uploadImagesLabel")}
               accept="image/png,image/jpeg"
               multiple={path.endsWith("multiple")}
               onChange={(e) => setFiles(e.target.files)}

@@ -3,6 +3,16 @@
 import { ClientToolError, TextOut, optBool, type Options, type ReportData } from "./report";
 import { pyDumps } from "./py";
 import { runtimeT } from "@/i18n/runtime";
+import { fieldText } from "./field-text";
+import { humanize } from "../api/core/fields";
+
+/** How an option is named in a message: "maxAge" -> "Max age", in the page language when the word is known. */
+const optionName = (name: string) => {
+  const english = humanize(name.replace(/_/g, " "));
+  const shown = fieldText(english);
+  // the lookup key ignores case; an English page keeps the sentence-case name
+  return shown.toLowerCase() === english.toLowerCase() ? english : shown;
+};
 
 export const MAX_INPUT_CHARS = 1_000_000;
 export const MAX_SMALL_CHARS = 20_000;
@@ -21,13 +31,13 @@ export class Opts {
   ): string | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
-      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name }));
+      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name: optionName(name) }));
       return def;
     }
     const s = typeof v === "boolean" ? (v ? "True" : "False") : String(v);
-    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.isTooLong", { name }));
+    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.isTooLong", { name: optionName(name) }));
     if (choices && !choices.includes(s))
-      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeOneOf", { name, choices: choices.join(", ") }));
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeOneOf", { name: optionName(name), choices: choices.join(", ") }));
     return s;
   }
 
@@ -37,7 +47,7 @@ export class Opts {
   num(name: string, def: number | null = null, lo: number | null = null, hi: number | null = null, required = false): number | null {
     const v = this.raw[name];
     if (v === undefined || v === null || v === "") {
-      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name }));
+      if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.isRequired", { name: optionName(name) }));
       return def;
     }
     let n: number;
@@ -45,11 +55,11 @@ export class Opts {
     else if (typeof v === "boolean") n = v ? 1 : 0;
     else {
       const s = String(v).trim();
-      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber", { name }));
+      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber", { name: optionName(name) }));
       n = /nan/i.test(s) ? NaN : /inf/i.test(s) ? (s.startsWith("-") ? -Infinity : Infinity) : Number(s.replace(/_/g, ""));
     }
     if ((lo !== null && n < lo) || (hi !== null && n > hi))
-      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeBetweenAnd", { name, lo, hi }));
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeBetweenAnd", { name: optionName(name), lo, hi }));
     return n;
   }
 

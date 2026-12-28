@@ -12,6 +12,11 @@ export const LINE_HEIGHT = 20;
 const OVERSCAN = 20;
 /** Past this many characters per document the tint is skipped; the text itself is always shown in full. */
 export const HIGHLIGHT_LIMIT = 400_000;
+/** Text laid out in columns (a "----  ----" rule, or a header row of four spaced names) is unreadable when wrapped: it scrolls. */
+export function isColumnLayout(lines: readonly string[]): boolean {
+  return /^\S+(?: {2,}\S[^ ]*(?: [^ ]+)*){3,}$/.test(lines[0] ?? "") || lines.some((l) => /^-+(?: {2,}-+){2,}\s*$/.test(l));
+}
+
 /** Long lines wrap up to this size; bigger documents keep one row per line (and scroll sideways) so they can be virtualised. */
 export const WRAP_LINES = 500;
 export const WRAP_CHARS = 100_000;
@@ -54,7 +59,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
   const [plain, setPlain] = useState(false);
   const lines = useMemo(() => text.split("\n"), [text]);
   const tint = text.length <= HIGHLIGHT_LIMIT && language !== "text";
-  const wrap = lines.length <= WRAP_LINES && text.length <= WRAP_CHARS;
+  const wrap = lines.length <= WRAP_LINES && text.length <= WRAP_CHARS && !(language === "text" && isColumnLayout(lines));
   const ref = useRef<HTMLDivElement>(null);
   const [scrollTop, setScrollTop] = useState(0);
   const [height, setHeight] = useState(400);

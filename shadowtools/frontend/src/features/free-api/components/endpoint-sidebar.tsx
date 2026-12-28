@@ -23,7 +23,7 @@ interface Props {
 
 /** Endpoint list with a search box. */
 export default function EndpointSidebar({ selected, search, onSearch, onSelect }: Props) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const query = search.trim().toLowerCase();
   const visible = contract.filter((o) => `${o.method} ${o.path}`.toLowerCase().includes(query));
   const groups = Object.groupBy(visible, groupOf);
@@ -40,13 +40,13 @@ export default function EndpointSidebar({ selected, search, onSearch, onSelect }
           onClear={() => onSearch("")}
         />
         <p className="text-xs tabular-nums text-muted-foreground">
-          {visible.length} / {contract.length} {freeApiLabel(locale, "endpointsCount")}
+          {visible.length} / {contract.length} {freeApiLabel(t, "endpointsCount")}
         </p>
       </div>
       <div className="min-h-0 flex-1 space-y-2 overflow-auto pr-0.5">
         {visible.length === 0 ? (
           <div className="space-y-2 rounded-xl border border-dashed border-border px-3 py-6 text-center">
-            <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "noEndpoints")}</p>
+            <p className="text-xs text-muted-foreground">{freeApiLabel(t, "noEndpoints")}</p>
             <AppButton variant="outline" size="sm" onClick={() => onSearch("")}>
               {t("category.clearSearch")}
             </AppButton>

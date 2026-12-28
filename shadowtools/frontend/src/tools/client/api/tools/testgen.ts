@@ -842,7 +842,7 @@ const regGen = defineTool({
     " តម្លៃដែលប្តូររាល់ពេលដំណើរការ (id ពេលវេលា) គួរកត់ត្រាជាមួយ strictness=structure។",
   ]),
   related: ["api-contract-test-generator", "api-response-assertion-tester"],
-  ui: { inputLanguage: "json", outputLanguage: "json" },
+  ui: { inputLanguage: "text", outputLanguage: "json" },
   sensitive: true,
   run: fromText((text, o) => {
     const base = baselinesFrom(text, o);

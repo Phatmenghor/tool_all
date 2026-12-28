@@ -464,8 +464,8 @@
     "{\"css\":\"radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dadb 100%)\",\"declaration\":\"background: radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dadb 100%);\",\"previewCss\":\"radial-gradient(ellipse in oklab, #67caff 0%, #cfb6ff 33.33%, #ff93ff 66.67%, #00dad…"
   ],
   "transparent-gradient-generator": [
-    "{\"css\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%)\",\"declaration\":\"background: linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%);\",\"previewCss\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#1e90ff\",\"position\":0},{\"hex\":\"#1e90ff00\",\"position\":100}],\"swatches\":[{\"hex\":\"#…",
-    "{\"css\":\"linear-gradient(180deg, #ff7f50 0%, #ff7f50 50%, #ff7f50 100%)\",\"declaration\":\"background: linear-gradient(180deg, #ff7f50 0%, #ff7f50 50%, #ff7f50 100%);\",\"previewCss\":\"linear-gradient(180deg, #ff7f50 0%, #ff7f50 50%, #ff7f50 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#ff7f5000\",\"position\":0},{\"hex\":\"#ff7f…"
+    "{\"css\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff00 100%)\",\"declaration\":\"background: linear-gradient(90deg, #1e90ff 0%, #1e90ff00 100%);\",\"previewCss\":\"linear-gradient(90deg, #1e90ff 0%, #1e90ff00 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#1e90ff\",\"position\":0},{\"hex\":\"#1e90ff00\",\"position\":100}],\"swatches\":[{\"h…",
+    "{\"css\":\"linear-gradient(180deg, #ff7f5000 0%, #ff7f50 50%, #ff7f5000 100%)\",\"declaration\":\"background: linear-gradient(180deg, #ff7f5000 0%, #ff7f50 50%, #ff7f5000 100%);\",\"previewCss\":\"linear-gradient(180deg, #ff7f5000 0%, #ff7f50 50%, #ff7f5000 100%)\",\"interpolation\":\"srgb\",\"stops\":[{\"hex\":\"#ff7f5000\",\"position\":0},{…"
   ],
   "animated-gradient-generator": [
     ".animated-gradient {\n  background: linear-gradient(135deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);\n  background-size: 400% 400%;\n  animation: animated-gradient-shift 8s ease infinite normal;\n}\n\n@keyframes animated-gradient-shift {\n  0% { background-position: 0% 50%; }\n  50% { background-position: 100% 50%; }\n  100% { back…",
@@ -1408,7 +1408,7 @@
     "{\"format\":\"json\",\"count\":2,\"colors\":[{\"name\":\"primary\",\"hex\":\"#2563eb\"},{\"name\":\"danger\",\"hex\":\"#ef4444\"}],\"swatches\":[{\"hex\":\"#2563ebff\",\"label\":\"primary\"},{\"hex\":\"#ef4444ff\",\"label\":\"danger\"}]}"
   ],
   "csv-color-palette-importer": [
-    "{\"format\":\"csv\",\"count\":2,\"colors\":[{\"name\":\"#2563eb\",\"hex\":\"#0000ff\"},{\"name\":\"#10b981\",\"hex\":\"#008000\"}],\"swatches\":[{\"hex\":\"#0000ffff\",\"label\":\"#2563eb\"},{\"hex\":\"#008000ff\",\"label\":\"#10b981\"}]}",
+    "{\"format\":\"csv\",\"count\":2,\"colors\":[{\"name\":\"Blue\",\"hex\":\"#2563eb\"},{\"name\":\"Green\",\"hex\":\"#10b981\"}],\"swatches\":[{\"hex\":\"#2563ebff\",\"label\":\"Blue\"},{\"hex\":\"#10b981ff\",\"label\":\"Green\"}]}",
     "{\"format\":\"csv\",\"count\":2,\"colors\":[{\"name\":\"Primary\",\"hex\":\"#0f172a\"},{\"name\":\"Accent\",\"hex\":\"#38bdf8\"}],\"swatches\":[{\"hex\":\"#0f172aff\",\"label\":\"Primary\"},{\"hex\":\"#38bdf8ff\",\"label\":\"Accent\"}]}"
   ],
   "css-color-palette-importer": [

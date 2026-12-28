@@ -686,11 +686,14 @@ kat(category, "transparent-gradient-generator", "Same-RGB zero-alpha stop to avo
     { hex: "#1e90ff00", position: 100 },
   ]);
 
-  const both = await runReport<{ stops: { hex: string; position: number }[] }>("transparent-gradient-generator", {
+  const both = await runReport<{ css: string; previewCss: string; stops: { hex: string; position: number }[] }>("transparent-gradient-generator", {
     color: "#ff0000",
     fade: "both",
     angle: 90,
   });
+  const expectedFade = "linear-gradient(90deg, #ff000000 0%, #ff0000 50%, #ff000000 100%)";
+  expect(both.css).toBe(expectedFade);
+  expect(both.previewCss).toBe(expectedFade);
   expect(both.stops).toEqual([
     { hex: "#ff000000", position: 0 },
     { hex: "#ff0000", position: 50 },

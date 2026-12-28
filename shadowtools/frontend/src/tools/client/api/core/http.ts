@@ -257,7 +257,7 @@ export function canonicalHeaderName(name: string): string {
 }
 
 export const SECRET_HEADER_RE =
-  /^(authorization|proxy-authorization|cookie|set-cookie|x-api-key|api-key|x-auth-token|x-csrf-token|x-xsrf-token|x-amz-security-token|x-access-token)$/i;
+  /^(authorization|proxy-authorization|cookie|set-cookie|x-api-key|api-key|x-auth-token|x-csrf-token|x-xsrf-token|x-amz-security-token|x-access-token|x-gitlab-token)$/i;
 
 /** Hides secrets of one header value but keeps the scheme / cookie names visible. */
 export function redactHeaderValue(name: string, value: string): string {

@@ -348,14 +348,20 @@ const windowsTask = tool({
     const runAs = q(o.str("runAs", "SYSTEM") ?? "SYSTEM", "runAs");
     if (!prog) invalid("program is empty");
     const sw: string[] = [`/SC ${type}`];
-    if (["MINUTE", "HOURLY", "DAILY", "WEEKLY", "MONTHLY"].includes(type) && every > 1) sw.push(`/MO ${every}`);
+    const lastDay = type === "MONTHLY" && days === "LASTDAY";
+    const maxInterval: Record<string, number> = { MINUTE: 365, HOURLY: 23, DAILY: 365, WEEKLY: 52, MONTHLY: 12 };
+    if (!lastDay && maxInterval[type] !== undefined) {
+      if (every > maxInterval[type]) invalid(`Interval for ${type} must be at most ${maxInterval[type]}`);
+      if (every > 1) sw.push(`/MO ${every}`);
+    }
+    if (lastDay && every !== 1) invalid("LASTDAY requires an interval of 1 month");
     if (type === "MONTHLY" || type === "WEEKLY") {
       if (type === "WEEKLY" && !/^(MON|TUE|WED|THU|FRI|SAT|SUN)(,(MON|TUE|WED|THU|FRI|SAT|SUN))*$/.test(days))
         invalid("days must be day names such as MON,WED");
       if (type === "MONTHLY" && !/^([1-9]|[12]\d|3[01]|LASTDAY)$/.test(days)) invalid("days must be 1-31 or LASTDAY for a monthly task");
-      sw.push(type === "MONTHLY" && days === "LASTDAY" ? "/MO LASTDAY" : `/D ${days}`);
+      sw.push(lastDay ? "/MO LASTDAY /M *" : `/D ${days}`);
     }
-    if (["DAILY", "WEEKLY", "MONTHLY", "ONCE"].includes(type)) sw.push(`/ST ${st}`);
+    if (["MINUTE", "HOURLY", "DAILY", "WEEKLY", "MONTHLY", "ONCE"].includes(type)) sw.push(`/ST ${st}`);
     const cmd = `schtasks /Create /TN "${name}" ${sw.join(" ")} /TR "${prog}" /RU ${runAs.includes(" ") ? `"${runAs}"` : runAs} /F`;
     const trigger: Record<string, string> = {
       MINUTE: `New-ScheduledTaskTrigger -Once -At ${psq(st)} -RepetitionInterval (New-TimeSpan -Minutes ${every})`,
@@ -367,7 +373,6 @@ const windowsTask = tool({
           (d) => ({ MON: "Monday", TUE: "Tuesday", WED: "Wednesday", THU: "Thursday", FRI: "Friday", SAT: "Saturday", SUN: "Sunday" })[d],
         )
         .join(",")} -At ${psq(st)}`,
-      MONTHLY: "# New-ScheduledTaskTrigger has no monthly option: use the schtasks command above or an XML task.",
       ONCE: `New-ScheduledTaskTrigger -Once -At ${psq(st)}`,
       ONSTART: "New-ScheduledTaskTrigger -AtStartup",
       ONLOGON: "New-ScheduledTaskTrigger -AtLogOn",
@@ -387,7 +392,12 @@ const windowsTask = tool({
         fence(cmd, "bat"),
         "",
         h2("PowerShell", "PowerShell"),
-        fence(ps.join("\n"), "powershell"),
+        type === "MONTHLY"
+          ? pick([
+              "For monthly schedules, use schtasks above or a Task Scheduler XML definition.",
+              "សម្រាប់កាលវិភាគប្រចាំខែ ប្រើ schtasks ខាងលើ ឬឯកសារ XML របស់ Task Scheduler។",
+            ])
+          : fence(ps.join("\n"), "powershell"),
         "",
         h2("Check and remove", "ពិនិត្យ និងលុប"),
         fence(`schtasks /Query /TN "${name}" /V /FO LIST\nschtasks /Run /TN "${name}"\nschtasks /Delete /TN "${name}" /F`, "bat"),

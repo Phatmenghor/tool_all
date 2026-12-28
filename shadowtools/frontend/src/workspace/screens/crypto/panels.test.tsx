@@ -64,6 +64,20 @@ function propsFor(slug: string): LayoutProps {
 }
 
 describe("Crypto workspace", () => {
+  it("names both keystore passwords and identifies the input encodings", () => {
+    const props = propsFor("jks-to-pkcs12-converter");
+    const Layout = props.screen!.Layout!;
+    render(<Layout {...props} />);
+
+    expect(rendered.form.mock.lastCall?.[0].formFields).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ name: "input", label: "JKS keystore (Base64 or hex)", labelKh: "ឃ្លាំងសោ JKS (Base64 ឬ hex)" }),
+        expect.objectContaining({ name: "jksPassword", label: "JKS password", labelKh: "ពាក្យសម្ងាត់ JKS" }),
+        expect.objectContaining({ name: "p12Password", label: "PKCS#12 password", labelKh: "ពាក្យសម្ងាត់ PKCS#12" }),
+      ]),
+    );
+  });
+
   it("registers the crypto catalog with file examples only for file tools", () => {
     for (const slug of CLIENT_CATEGORY_SLUGS["crypto-tools"]) {
       const props = propsFor(slug);

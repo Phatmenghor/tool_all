@@ -84,3 +84,23 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-28 23:08 [claude] Worker D: W34-W37 done (not committed); open: 12 phone-kh FAIL rows in docs/parallel/reports/W34.md, raw option names in tools/client/shared/opts.ts; recapture identicon and temperature-converter
 - 2026-12-28 23:22 [claude] Cross-session memory: docs/HANDOFF.md (auto every 5 min), MASTER_REQUIREMENTS.md, DECISIONS.md; W38/W39 queued
 - 2026-12-28 23:38 [codex] verified w38-targeted: 15 targeted Vitest tests, scoped ESLint, palette/category/layout CSS assertions and byte-identical dark token block passed
+- 2026-12-28 23:40 [codex] verified w33-panels: 19 targeted JWT and crypto workspace tests passed
+- 2026-12-28 23:40 [codex] W33 screenshot review and family UI fixes; see docs/parallel/reports/W33.md and docs/report/visual/codex-W33.csv
+- 2026-12-28 23:40 [codex] W39 dashboard implementation and targeted handler checks passed; coordinator browser and live swap verification pending (docs/parallel/reports/W39.md)
+- 2026-12-28 23:41 [claude] verified f008-known-answers: 50 passed; cron docs.test 7 passed
+- 2026-12-28 23:42 [codex] verified w32-color: 489 targeted colour tests passed in 13 files; browser retakes pending
+- 2026-12-28 23:42 [codex] W32 reviewed 758 retaken screenshots and fixed colour workspace defects; see W32.md and codex-W32.csv
+- 2026-12-28 23:45 [codex] verified v012-color: 71 passed across four targeted color Vitest files under the shared lock
+- 2026-12-28 23:45 [codex] V012 color screenshot review complete; 150 FAIL pairs across 50 tools; CSS dimensions and CSV palette import fixes passed targeted tests
+- 2026-12-28 23:45 [codex] verified f009-known-answers: 50 known-answer checks and 893 existing targeted tests passed
+- 2026-12-28 23:45 [codex] F009 correctness: 50 of 50 passed; systemd, Vercel and Windows retests recorded
+- 2026-12-28 23:46 [codex] verified f010-targeted: 16 source and client assertions passed; 7 browser assertions skipped; 6 of 18 slugs have known-answer PASS
+- 2026-12-28 23:46 [claude] V013 reviewed 300 screenshots for 50 color tools; 2 PASS and 148 FAIL pairs; see docs/parallel/reports/V013.md
+- 2026-12-28 23:46 [claude] verified v013-color-panels: 7 targeted Vitest tests passed under shared lock
+- 2026-12-28 23:48 [claude] V014 screenshot review: 300 images, 149 failing pairs, 1 passing pair; Khmer report updates passed 8 color workspace tests
+- 2026-12-28 23:48 [claude] verified v014-color: 8 of 8 color workspace tests passed; verified 150 evidence rows against capture records
+- 2026-12-28 23:49 [codex] V015 visual review: 50 tools, 300 screenshots, 13 PASS and 137 FAIL pairs; see docs/parallel/reports/V015.md
+- 2026-12-28 23:49 [codex] verified v015-color: 494 targeted color engine, docs and workspace tests passed; 150 screenshot pairs recorded
+- 2026-12-28 23:50 [claude] verified v016-cron: 343 targeted Cron tests passed, including seven V016 localization regressions
+- 2026-12-28 23:50 [claude] V016 reviewed 300 screenshots for 50 Cron tools; 69 PASS and 81 FAIL pairs; see docs/parallel/reports/V016.md
+- 2026-12-28 23:54 [claude] F008 50 PASS; frontend tsc/eslint/vitest green; cron examples recaptured

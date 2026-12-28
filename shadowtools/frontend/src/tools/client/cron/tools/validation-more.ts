@@ -94,7 +94,7 @@ export const validationMoreTools: Record<string, CronTool> = {
     run: (o, text) => {
       const l = loadCron(o, text);
       const found = lint(l.c, l.zone, l.from).filter((i) => ["invalidDate", "shortMonth", "leapDay", "leapOnly"].includes(i.code));
-      const res = [`Expression: ${l.expr}`, ""];
+      const res = [`${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`, ""];
       res.push(
         found.length
           ? found.map((i) => issueText(i, l.lang)).join("\n")
@@ -131,7 +131,7 @@ export const validationMoreTools: Record<string, CronTool> = {
       const never = first.length === 0;
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           "",
           never
             ? say(["IMPOSSIBLE: no run time exists in the next 100 years.", "មិនអាចដំណើរការ៖ គ្មានម៉ោងដំណើរការក្នុង 100 ឆ្នាំខាងមុខទេ។"], l.lang)

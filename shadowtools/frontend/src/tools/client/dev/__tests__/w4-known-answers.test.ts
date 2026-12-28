@@ -73,6 +73,10 @@ describe("data formats", () => {
       { a: "l1\nl2", b: "-3.5", a_2: "" },
     ]);
     expect(JSON.parse(await D("csv-to-json", { input: "n;f\n5;x|y\n", inferTypes: true }))).toEqual([{ n: 5, f: "x|y" }]);
+    // An open quote never closed is an error; a quote in the middle of a plain value is ordinary text.
+    await expect(D("csv-to-json", { input: 'a,b\n"x' })).rejects.toThrow(/never closed/);
+    await expect(D("csv-to-json", { input: 'a,b\n1,"x\ny,z\n' })).rejects.toThrow(/never closed/);
+    expect(JSON.parse(await D("csv-to-json", { input: 'a,b\n5" pipe,"z"\n' }))).toEqual([{ a: '5" pipe', b: "z" }]);
   });
   kat(C, "sql-formatter", "executed in sqlite3: same result set before and after", async () => {
     const setup = "CREATE TABLE t(a,b); INSERT INTO t VALUES (1,'x  y'),(2,'sel ect, from'),(3,NULL);\n";

@@ -297,6 +297,18 @@ export const RULES: SecRule[] = [
   ),
 ];
 
+// not a pattern of the command: in a system crontab the user column itself says the job runs as root
+const ROOT_ENTRY = R(
+  "root-entry",
+  "privilege",
+  "low",
+  /(?!)/,
+  "Runs as root in a system crontab.",
+  "ដំណើរការជា root ក្នុង crontab ប្រព័ន្ធ។",
+  "Check whether a dedicated unprivileged user could run this job.",
+  "ពិនិត្យថាអ្នកប្រើពិសេសដែលគ្មានសិទ្ធិខ្ពស់អាចដំណើរការការងារនេះបានឬទេ។",
+);
+
 export const sevRank: Record<Sev, number> = { high: 0, medium: 1, low: 2 };
 
 /** Replaces the value of everything that looks like a secret, so no output ever repeats it. */
@@ -347,6 +359,8 @@ export function scan(text: string, cats: readonly Cat[], system: boolean): Scan 
     else continue;
     if (!unit.trim() || unit.length > 4000) continue;
     scanned += 1;
+    if (system && e.kind === "job" && e.user === "root" && cats.includes("privilege"))
+      hits.push({ line: e.line, rule: ROOT_ENTRY, evidence: maskLine(e.raw.trim()), user: e.user });
     for (const r of RULES) {
       if (!cats.includes(r.cat)) continue;
       if (r.re.test(unit)) hits.push({ line: e.line, rule: r, evidence: maskLine(e.raw.trim()), user: e.user });

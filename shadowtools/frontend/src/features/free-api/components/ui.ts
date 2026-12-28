@@ -1,5 +1,7 @@
-/* Free API: shared card style, bilingual UI strings, formatters and sample helpers used by every panel. */
-import type { Locale } from "@/i18n";
+/* Free API: shared card style, label readers, formatters and sample helpers used by every panel. */
+import en from "@/i18n/messages/en.json";
+
+type FreeApiLabelKey = keyof typeof en.freeApi.ui;
 
 /** Spacing and radius added to AppCard for every Free API panel. */
 export const panel = "min-w-0 space-y-4 rounded-2xl p-5";
@@ -31,50 +33,14 @@ export const keyStatusBadgeColors: Record<string, string> = {
   REVOKED: "border-error/25 bg-error-50 text-error",
 };
 
-/** Bilingual labels for Free API strings pending central i18n consolidation. */
-const FREE_API_LABELS = {
-  quickstartTitle: { en: "Quick start", kh: "ចាប់ផ្តើមរហ័ស" },
-  noEndpoints: { en: "No matching endpoints", kh: "គ្មាន API ដែលត្រូវគ្នា" },
-  endpointsCount: { en: "endpoints", kh: "API" },
-  invalidJson: { en: "Request JSON is invalid. Check syntax and try again.", kh: "JSON នៃសំណើមិនត្រឹមត្រូវទេ។ សូមពិនិត្យទម្រង់ រួចព្យាយាមម្តងទៀត។" },
-  requestCancelled: { en: "Request cancelled", kh: "បានបោះបង់សំណើ" },
-  statusCodesTitle: { en: "Response status codes", kh: "កូដស្ថានភាពចម្លើយ" },
-  noKeysYet: { en: "No API keys yet", kh: "មិនទាន់មានសោ API នៅឡើយទេ" },
-  noKeysHint: {
-    en: "Create a key above to save your own sandbox data and track usage.",
-    kh: "បង្កើតសោខាងលើដើម្បីរក្សាទុកទិន្នន័យផ្ទាល់ខ្លួន និងតាមដានការប្រើប្រាស់។",
-  },
-  sandboxKeyHint: {
-    en: "Tip: enter your API key in the Playground first to restore or export sandbox records.",
-    kh: "គន្លឹះ៖ បញ្ចូលសោ API នៅក្នុងកន្លែងសាកល្បងជាមុនសិន ដើម្បីស្តារ ឬនាំចេញទិន្នន័យ។",
-  },
-  uploadImagesLabel: { en: "Image upload", kh: "ផ្ទុកឡើងរូបភាព" },
-  accountAuthNote: {
-    en: "Uses your signed-in website account session.",
-    kh: "ប្រើសម័យគណនីដែលអ្នកបានចូលលើគេហទំព័រ។",
-  },
-  policyLoadError: { en: "Could not load Free API settings.", kh: "មិនអាចផ្ទុកការកំណត់ Free API បានទេ។" },
-  invalidPolicyNumber: { en: "Every numeric limit must be at least 1.", kh: "កម្រិតលេខនីមួយៗត្រូវតែយ៉ាងតិច 1។" },
-  keyStatus: {
-    ACTIVE: { en: "Active", kh: "សកម្ម" },
-    EXPIRING_SOON: { en: "Expiring soon", kh: "ជិតផុតកំណត់" },
-    DISABLED: { en: "Disabled", kh: "បានបិទ" },
-    EXPIRED: { en: "Expired", kh: "ផុតកំណត់" },
-    REVOKED: { en: "Revoked", kh: "បានដកហូត" },
-  },
-} as const;
-
-export type FreeApiLabelKey = Exclude<keyof typeof FREE_API_LABELS, "keyStatus">;
-
-/** Reads a bilingual Free API UI label for the active locale. */
-export function freeApiLabel(locale: Locale, key: FreeApiLabelKey): string {
-  return FREE_API_LABELS[key][locale];
+/** Reads a Free API UI label (`freeApi.ui.*`) with the visitor's translator. */
+export function freeApiLabel(t: Translate, key: FreeApiLabelKey): string {
+  return t(`freeApi.ui.${key}`);
 }
 
-/** Localized label for an API key status enum value. */
-export function keyStatusLabel(locale: Locale, status: string): string {
-  const entry = FREE_API_LABELS.keyStatus[status as keyof typeof FREE_API_LABELS.keyStatus];
-  return entry ? entry[locale] : status;
+/** Localized label for an API key status enum value; an unknown status is shown as it is. */
+export function keyStatusLabel(t: Translate, status: string): string {
+  return Object.hasOwn(en.freeApi.keyStatus, status) ? t(`freeApi.keyStatus.${status}`) : status;
 }
 
 /** Semantic text colour class for an HTTP status code. */

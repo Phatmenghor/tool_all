@@ -47,7 +47,7 @@ export const FIELD_DESCRIPTIONS: Record<string, Pair> = {
 
 /** Words written as acronyms or product names. Only case changes, so the Khmer lookup key of a label stays the same. */
 const CASED: Record<string, string> = Object.fromEntries(
-  "API CA CIDRs CORS CSV DNS ETag gRPC HMAC HTML HTTP HTTPS ID JSON JWKS JWT KB MB p95 PII PKCE QoS RPS SHA256 TLS TOC TTL URI URL VUs WS WSDL XML XPath"
+  "API CA CIDRs CORS CPU CSV DB DNS ETag gRPC HMAC HTML HTTP HTTPS ID IP JSON JWKS JWT KB MB p95 PII PKCE QoS RPS SHA256 TLS TOC TTL URI URL VUs WS WSDL XML XPath"
     .split(" ")
     .map((w) => [w.toLowerCase(), w]),
 );

@@ -109,3 +109,28 @@ export function CategoryIcon({ name, className }: { name?: string | null; classN
   const Icon = (name && BY_KEY[norm(name)]) || Wrench;
   return <Icon className={className} strokeWidth={1.85} aria-hidden="true" />;
 }
+
+/** A decorative icon tile whose light color follows the top-level category in its path. */
+export function CategoryIconBadge({
+  name,
+  path,
+  className,
+  iconClassName = "size-5",
+  compact = false,
+}: {
+  name?: string | null;
+  path: string;
+  className: string;
+  iconClassName?: string;
+  compact?: boolean;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className={compact ? className : `${className} light:size-11`}
+      data-category-tone={path.split("/", 1)[0]}
+    >
+      <CategoryIcon name={name} className={compact ? iconClassName : `${iconClassName} light:size-6`} />
+    </span>
+  );
+}

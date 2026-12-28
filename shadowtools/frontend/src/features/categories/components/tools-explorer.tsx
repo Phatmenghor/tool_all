@@ -10,7 +10,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useI18n } from "@/context/i18n-provider";
@@ -176,9 +176,13 @@ export function ToolsExplorer({
                   label: c.name,
                   hint: numbers.format(c.implementedTools),
                   icon: (
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                      <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
-                    </span>
+                    <CategoryIconBadge
+                      name={c.icon}
+                      path={c.path || c.slug}
+                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary"
+                      iconClassName="h-3.5 w-3.5"
+                      compact
+                    />
                   ),
                 }))}
                 onSearchChange={searchCategories}

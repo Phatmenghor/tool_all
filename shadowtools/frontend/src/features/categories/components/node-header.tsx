@@ -1,6 +1,6 @@
 /* Header of a category / subcategory / group page: breadcrumbs, icon tile, title, counts and description. */
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
 import type { CategoryCrumb, CategorySummary } from "@/features/categories";
 
@@ -26,9 +26,12 @@ export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabe
     <header className="space-y-4">
       <Breadcrumbs items={trail} label={breadcrumbLabel} />
       <div className="flex items-start gap-4">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
-          <CategoryIcon name={node.icon} className="h-7 w-7" />
-        </span>
+        <CategoryIconBadge
+          name={node.icon}
+          path={node.path || node.slug}
+          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground"
+          iconClassName="h-7 w-7"
+        />
         <div className="min-w-0">
           <h1 className="title-page">{node.name}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground" data-testid="node-count">

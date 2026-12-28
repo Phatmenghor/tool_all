@@ -619,7 +619,9 @@
     "fontClassic": "បុរាណ",
     "fontScript": "អក្សរសរសេរ",
     "fontClean": "ស្អាត",
-    "fontBold": "ដិត"
+    "fontBold": "ដិត",
+    "rangesNoMatch": "គ្មានទំព័រណាមួយត្រូវនឹង “{{spec}}” ក្នុងឯកសារ PDF {{total}} ទំព័រនេះទេ។",
+    "rangesFixBeforeSplit": "ជួរទំព័រខ្លះមិនត្រូវនឹងឯកសារ PDF {{total}} ទំព័រនេះទេ។ សូមកែវាមុននឹងបំបែក។"
   },
   "table": {
     "rowsPerPage": "ជួរក្នុងមួយទំព័រ",
@@ -1916,6 +1918,7 @@
       "fromPattern": "វាយតម្លៃពីគំរូខាងក្រោម (មិនបានវាយពាក្យសម្ងាត់)។",
       "passwordBox": "ពាក្យសម្ងាត់ដែលត្រូវវាយតម្លៃ",
       "patternBox": "ឬពិពណ៌នាពាក្យសម្ងាត់",
+      "patternOff": "លុបប្រអប់ពាក្យសម្ងាត់ ដើម្បីពិពណ៌នាពាក្យសម្ងាត់ជំនួសវិញ។",
       "encryptedText": "អត្ថបទដែលបានអ៊ិនគ្រីប",
       "decryptedText": "អត្ថបទដែលបានឌិគ្រីប",
       "resultNeedsRun": "ចុច «ដំណើរការ» ដើម្បីមើលលទ្ធផល។",
@@ -2177,6 +2180,28 @@
     "admin": {
       "title": "ការគ្រប់គ្រង Free API",
       "listing": "ភាពមើលឃើញ និងលំដាប់នៃបញ្ជី"
+    },
+    "ui": {
+      "quickstartTitle": "ចាប់ផ្តើមរហ័ស",
+      "noEndpoints": "គ្មាន API ដែលត្រូវគ្នា",
+      "endpointsCount": "API",
+      "invalidJson": "JSON នៃសំណើមិនត្រឹមត្រូវទេ។ សូមពិនិត្យទម្រង់ រួចព្យាយាមម្តងទៀត។",
+      "requestCancelled": "បានបោះបង់សំណើ",
+      "statusCodesTitle": "កូដស្ថានភាពចម្លើយ",
+      "noKeysYet": "មិនទាន់មានសោ API នៅឡើយទេ",
+      "noKeysHint": "បង្កើតសោខាងលើដើម្បីរក្សាទុកទិន្នន័យផ្ទាល់ខ្លួន និងតាមដានការប្រើប្រាស់។",
+      "sandboxKeyHint": "គន្លឹះ៖ បញ្ចូលសោ API នៅក្នុងកន្លែងសាកល្បងជាមុនសិន ដើម្បីស្តារ ឬនាំចេញទិន្នន័យ។",
+      "uploadImagesLabel": "ផ្ទុកឡើងរូបភាព",
+      "accountAuthNote": "ប្រើសម័យគណនីដែលអ្នកបានចូលលើគេហទំព័រ។",
+      "policyLoadError": "មិនអាចផ្ទុកការកំណត់ Free API បានទេ។",
+      "invalidPolicyNumber": "កម្រិតលេខនីមួយៗត្រូវតែយ៉ាងតិច 1។"
+    },
+    "keyStatus": {
+      "ACTIVE": "សកម្ម",
+      "EXPIRING_SOON": "ជិតផុតកំណត់",
+      "DISABLED": "បានបិទ",
+      "EXPIRED": "ផុតកំណត់",
+      "REVOKED": "បានដកហូត"
     }
   },
   "filters": {
@@ -2771,6 +2796,7 @@
       "mixedListsAndObjectsCannotBe": "មិនអាចបំប្លែងបញ្ជី និងវត្ថុលាយគ្នាទៅជាតារាង CSV តែមួយបានទេ។",
       "tooManyDifferentColumns": "ជួរឈរខុសគ្នាច្រើនពេក។",
       "theCsvHasNoRows": "CSV គ្មានជួរដេកទេ។",
+      "theCsvHasAnUnclosedQuote": "CSV មានតម្លៃក្នុងសញ្ញាសម្រង់ដែលមិនបានបិទ។ សូមបន្ថែមសញ្ញា \" ដែលខ្វះ។",
       "theDataIsNestedTooDeeply": "ទិន្នន័យស្រទាប់ជ្រៅពេក។",
       "doctypeAndEntityDeclarationsAreNot": "មិនអនុញ្ញាតឱ្យមានការប្រកាស DOCTYPE និង ENTITY ទេ (វាអាចត្រូវបានប្រើក្នុងការវាយប្រហារ XXE)។ សូមលុបវាចេញ ហើយសាកល្បងម្តងទៀត។",
       "theXmlIsNestedTooDeeply": "XML ស្រទាប់ជ្រៅពេក។",

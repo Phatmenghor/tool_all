@@ -1,4 +1,6 @@
 /** Translation part files: add `<area>.en.json` and `<area>.kh.json` next to this file and list them below. */
+import reportWordsEn from "./report-words.en.json";
+import reportWordsKh from "./report-words.kh.json";
 import engineMessagesEn from "./engine-messages.en.json";
 import engineMessagesKh from "./engine-messages.kh.json";
 import adminCategoriesEn from "./admin-categories.en.json";
@@ -64,7 +66,7 @@ import docsKh from "./docs.kh.json";
 import optionTermsEn from "./option-terms.en.json";
 import optionTermsKh from "./option-terms.kh.json";
 
-export const partsEn: Record<string, unknown>[] = [
+export const partsEn: Record<string, unknown>[] = [reportWordsEn, 
   engineMessagesEn,
   categoriesEn,
   docsEn,
@@ -98,7 +100,7 @@ export const partsEn: Record<string, unknown>[] = [
   gitToolsDEn,
   optionTermsEn,
 ];
-export const partsKh: Record<string, unknown>[] = [
+export const partsKh: Record<string, unknown>[] = [reportWordsKh, 
   engineMessagesKh,
   categoriesKh,
   docsKh,

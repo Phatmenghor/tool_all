@@ -29,7 +29,7 @@ interface Props {
 
 /** Key list with the create form, the one-time secret and per-key actions. */
 export default function KeysPanel({ onUseKey }: Props) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { keys, newSecret } = useAppSelector((s) => s.freeApi);
   const [name, setName] = useState("");
@@ -152,8 +152,8 @@ export default function KeysPanel({ onUseKey }: Props) {
       )}
       {keys.length === 0 && (
         <div className="space-y-1 rounded-xl border border-dashed border-border px-3 py-6 text-center">
-          <p className="text-sm font-medium">{freeApiLabel(locale, "noKeysYet")}</p>
-          <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "noKeysHint")}</p>
+          <p className="text-sm font-medium">{freeApiLabel(t, "noKeysYet")}</p>
+          <p className="text-xs text-muted-foreground">{freeApiLabel(t, "noKeysHint")}</p>
         </div>
       )}
       {keys.map((k) => (
@@ -163,7 +163,7 @@ export default function KeysPanel({ onUseKey }: Props) {
               {k.name} · {k.maskedKey}
             </h3>
             <AppBadge variant="outline" className={keyStatusBadgeColors[k.status]}>
-              {keyStatusLabel(locale, k.status)}
+              {keyStatusLabel(t, k.status)}
             </AppBadge>
           </div>
           {k.expiryWarning && (

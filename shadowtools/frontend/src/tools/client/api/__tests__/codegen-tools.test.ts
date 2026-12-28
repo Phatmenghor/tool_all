@@ -6,7 +6,7 @@ import path from "node:path";
 import ts from "typescript";
 import { TextOut } from "../../shared/report";
 import { CODEGEN_TOOLS } from "../tools/codegen-tools";
-import {
+import { bundle,
   camel,
   checkBaseUrl,
   checkPackage,
@@ -34,8 +34,9 @@ async function gen(slug: string, input: string, options: Record<string, unknown>
 }
 function split(text: string): Map<string, string> {
   const files = new Map<string, string>();
-  const parts = text.split(/^\/\/ File: (.+)\n/m);
-  for (let i = 1; i < parts.length; i += 2) files.set(parts[i], parts[i + 1]);
+  // a shebang, <?php or XML declaration stays above the header and belongs to the file under it
+  const parts = text.split(/^(?:(#![^\n]*|<\?php|<\?xml[^\n]*\?>)\n)?(?:\/\/|#|<!--) File: (\S+?)(?: -->)?\n/m);
+  for (let i = 1; i < parts.length; i += 3) files.set(parts[i + 1], (parts[i] ? `${parts[i]}\n` : "") + parts[i + 2]);
   return files;
 }
 const has = (cmd: string, args: string[] = ["--version"]): boolean => {
@@ -118,10 +119,26 @@ describe("api-code-generators: contract", () => {
       expect(t.kind, slug).toBe("generator");
       for (const s of t.samples) {
         const { text } = await runSample(t, s);
-        expect(text, slug).toMatch(/^\/\/ File: [A-Za-z0-9_./-]+\n/);
+        expect(split(text).size, slug).toBeGreaterThan(0);
+        expect(text, slug).toMatch(/^(?:(?:#![^\n]*|<\?php|<\?xml[^\n]*\?>)\n)?(?:\/\/|#|<!--) File: [A-Za-z0-9_./-]+/);
         expect(text, slug).not.toMatch(/Bearer [A-Za-z0-9]{12,}/);
       }
     }
+  });
+});
+
+describe("file headers never break the generated file", () => {
+  const file = (path: string, content: string) => bundle([{ path, content }]);
+  it("uses the comment syntax of the language", () => {
+    expect(file("a.py", "x = 1")).toBe("# File: a.py\nx = 1\n");
+    expect(file("a.ps1", "$a = 1")).toBe("# File: a.ps1\n$a = 1\n");
+    expect(file("pom.xml", "<project/>")).toBe("<!-- File: pom.xml -->\n<project/>\n");
+    expect(file("a.ts", "let a;")).toBe("// File: a.ts\nlet a;\n");
+  });
+  it("keeps a shebang, <?php and the XML declaration first", () => {
+    expect(file("run.sh", "#!/usr/bin/env bash\nset -e")).toBe("#!/usr/bin/env bash\n# File: run.sh\nset -e\n");
+    expect(file("Client.php", "<?php\necho 1;")).toBe("<?php\n// File: Client.php\necho 1;\n");
+    expect(file("pom.xml", '<?xml version="1.0"?>\n<project/>')).toBe('<?xml version="1.0"?>\n<!-- File: pom.xml -->\n<project/>\n');
   });
 });
 

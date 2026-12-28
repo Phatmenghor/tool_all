@@ -645,6 +645,11 @@ export function EntropyInput(props: LayoutProps) {
         data-testid="entropy-pattern"
       >
         <legend className="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("patternBox")}</legend>
+        {typed && (
+          <p className="text-xs text-muted-foreground" data-testid="entropy-pattern-off">
+            {tds("patternOff")}
+          </p>
+        )}
         <OptionsForm fields={pattern} values={session.values} onChange={session.setValues} hideFieldExamples />
       </fieldset>
       <Note testId="local-only-note">{tds("localOnly")}</Note>

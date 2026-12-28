@@ -9,10 +9,15 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 ai=${1:?codex, antigravity or claude}
 while [ ! -e docs/parallel/STOP ]; do
   bash scripts/task.sh reap >/dev/null
-  id=$(bash scripts/task.sh next "$ai" W) || { echo "queue empty"; exit 3; }
+  # code tasks first; then Antigravity reviews screenshots first and the others check correctness first
+  order="W F V"; [ "$ai" = antigravity ] && order="W V F"
+  id=""
+  for prefix in $order; do id=$(bash scripts/task.sh next "$ai" "$prefix") && break; id=""; done
+  [ -n "$id" ] || { echo "queue empty"; exit 3; }
+  brief=BRIEF_UI_PASS; case "$id" in [FV]*) brief=BRIEF_VERIFY ;; esac
   report=docs/parallel/reports/$id.md
   previous=$([ -f "$report" ] && echo "A previous worker left $report and partly changed files: continue from there.")
-  prompt="Read docs/parallel/BRIEF_UI_PASS.md and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' docs/TASKS.tsv). $previous"
+  prompt="Read docs/parallel/$brief.md and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' docs/TASKS.tsv). $previous"
   [ "$ai" = antigravity ] && prompt="$prompt Do NOT run any terminal command (none can be approved here): use only your file read, search and edit tools, and write tests not run in the report."
   echo "$(date '+%F %T') $ai starts $id"
   case "$ai" in

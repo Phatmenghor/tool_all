@@ -107,7 +107,7 @@ export const videoCompressor: ReportEngine = async ({ options: o, files, onProgr
   const aspect = info.width / info.height;
   const height =
     wanted > 0 ? heightOf(wanted, info.height) : (LADDER.find((h) => h <= info.height && videoBps / (h * aspect * h * fps) >= 0.06) ?? 240);
-  const finalHeight = height && height < info.height ? height : undefined;
+  let finalHeight = height && height < info.height ? height : undefined;
   let blob: Blob | null = null;
   // fit the target, and never come out bigger than the video that went in
   const limit = Math.min(targetMb * 1024 * 1024, file.size);
@@ -121,6 +121,8 @@ export const videoCompressor: ReportEngine = async ({ options: o, files, onProgr
     );
     if (blob.size <= limit) break;
     videoBps *= ((limit * 0.94) / blob.size) * 0.92; // overshot: lower the bitrate and encode again
+    // far over means the encoder cannot go that low at this picture size, so shrink the picture unless the user chose it
+    if (wanted <= 0 && blob.size > limit * 1.25) finalHeight = LADDER.find((h) => h < (finalHeight ?? info.height)) ?? finalHeight;
   }
   const done = blob as Blob;
   return outFile(done, `${stem(file.name)}-${targetMb}mb.mp4`, {

@@ -57,8 +57,8 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl light:border-border light:bg-header">
+      <div className="mx-auto flex h-[var(--header-height)] w-full light:h-[calc(var(--header-height)-1px)] max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <AppSheet open={open} onOpenChange={setOpen}>
           <AppSheetTrigger asChild>
             <AppButton variant="ghost" size="icon" className="md:hidden" aria-label={t("nav.openMenu")}>
@@ -77,7 +77,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                   href={n.href}
                   onClick={() => setOpen(false)}
                   aria-current={pathname === n.href ? "page" : undefined}
-                  className="flex h-[var(--control-md)] items-center justify-between rounded-xl px-3 text-sm font-medium hover:bg-accent aria-[current=page]:bg-accent coarse:min-h-[var(--touch-target)]"
+                  className="flex h-[var(--control-md)] items-center justify-between rounded-xl px-3 text-sm font-medium hover:bg-accent aria-[current=page]:bg-accent light:aria-[current=page]:bg-selected coarse:min-h-[var(--touch-target)]"
                 >
                   <span className="inline-flex items-center gap-2">
                     {n.isFav && <Heart className="h-4 w-4" aria-hidden="true" />}
@@ -120,7 +120,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                 key={n.href}
                 href={n.href}
                 aria-current={pathname === n.href ? "page" : undefined}
-                className="inline-flex h-[var(--control-md)] items-center gap-1.5 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground coarse:min-h-[var(--touch-target)]"
+                className="inline-flex h-[var(--control-md)] items-center gap-1.5 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent light:aria-[current=page]:bg-selected aria-[current=page]:text-foreground coarse:min-h-[var(--touch-target)]"
               >
                 {n.isFav && <Heart className="h-3.5 w-3.5" aria-hidden="true" />}
                 <span>{n.label}</span>
@@ -162,7 +162,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           {isAuthenticated ? (
             <PublicProfile labels={labels} />
           ) : (
-            <AppButton asChild className="whitespace-nowrap rounded-full px-2.5 text-xs sm:px-5 sm:text-sm">
+            <AppButton asChild className="whitespace-nowrap rounded-full light:rounded-lg px-2.5 text-xs sm:px-5 sm:text-sm">
               <AppLink href={ROUTES.AUTH.LOGIN}>{labels.signIn}</AppLink>
             </AppButton>
           )}

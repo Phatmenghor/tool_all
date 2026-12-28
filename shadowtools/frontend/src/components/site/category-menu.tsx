@@ -7,7 +7,7 @@ import { AppLink } from "@/components/custom/app-link";
 import { AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/components/custom/app-popover";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { AppToggleButton } from "@/components/custom/app-toggle-button";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useCategoryTree } from "@/features/categories/hooks/use-category-tree";
@@ -28,7 +28,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
           aria-haspopup="true"
           aria-current={isCurrent ? "location" : undefined}
           aria-expanded={open}
-          className="inline-flex h-[var(--control-md)] items-center gap-1 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground aria-[current=location]:bg-accent aria-[current=location]:text-foreground coarse:min-h-[var(--touch-target)]"
+          className="inline-flex h-[var(--control-md)] items-center gap-1 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground aria-[current=location]:bg-accent light:aria-[current=location]:bg-selected aria-[current=location]:text-foreground coarse:min-h-[var(--touch-target)]"
         >
           {label}
           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -53,11 +53,15 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                     onClick={() => setOpen(false)}
                     onMouseEnter={() => setPicked(c.slug)}
                     onFocus={() => setPicked(c.slug)}
-                    className={`flex h-[var(--control-md)] items-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-accent coarse:min-h-[var(--touch-target)] ${current?.slug === c.slug ? "bg-accent" : ""}`}
+                    className={`flex h-[var(--control-md)] items-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-accent coarse:min-h-[var(--touch-target)] ${current?.slug === c.slug ? "bg-accent light:bg-selected" : ""}`}
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary">
-                      <CategoryIcon name={c.icon} className="h-3.5 w-3.5" />
-                    </span>
+                    <CategoryIconBadge
+                      name={c.icon}
+                      path={c.path || c.slug}
+                      className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"
+                      iconClassName="h-3.5 w-3.5"
+                      compact
+                    />
                     <span className="truncate">{c.name}</span>
                   </AppLink>
                 </li>
@@ -68,7 +72,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                 <AppLink
                   href={ROUTES.PUBLIC.CATEGORY(current.path)}
                   onClick={() => setOpen(false)}
-                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-medium text-primary hover:underline coarse:min-h-[var(--touch-target)]"
+                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-medium text-primary light:text-link hover:underline coarse:min-h-[var(--touch-target)]"
                 >
                   {t("category.allIn", { name: current.name })}
                 </AppLink>
@@ -94,7 +98,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
           <AppLink
             href={ROUTES.PUBLIC.CATEGORIES}
             onClick={() => setOpen(false)}
-            className="inline-flex h-[var(--control-md)] items-center text-sm font-medium text-primary hover:underline coarse:min-h-[var(--touch-target)]"
+            className="inline-flex h-[var(--control-md)] items-center text-sm font-medium text-primary light:text-link hover:underline coarse:min-h-[var(--touch-target)]"
           >
             {t("common.viewAll")}
           </AppLink>

@@ -26,10 +26,13 @@ export function causesSection(found: Found[]): string {
       i + 1,
       pick(f.rule.cause),
       `${f.count}`,
-      `line ${f.firstLine}: \`${f.evidence.replace(/`/g, "'").replace(/\|/g, "\\|")}\``,
+      `${isKh() ? "បន្ទាត់" : "line"} ${f.firstLine}: \`${f.evidence.replace(/`/g, "'").replace(/\|/g, "\\|")}\``,
       pick(f.rule.check),
     ]);
-  return table(["#", "possible cause", "lines", "first evidence", "what to check"], rows, 40);
+  const headings = isKh()
+    ? ["#", "មូលហេតុដែលអាចមាន", "ចំនួនបន្ទាត់", "ភស្តុតាងដំបូង", "អ្វីដែលត្រូវពិនិត្យ"]
+    : ["#", "possible cause", "lines", "first evidence", "what to check"];
+  return table(headings, rows, 40);
 }
 
 const FOOT = bilingual(

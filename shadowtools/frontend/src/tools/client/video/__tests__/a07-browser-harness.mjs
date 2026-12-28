@@ -8,10 +8,12 @@ export const mediaBrowserEnabled = process.env.TOOLS_MEDIA_BROWSER_TESTS === "1"
 export async function openMediaBrowser(category) {
   const { chromium } = createRequire(import.meta.url)(process.env.TOOLS_PLAYWRIGHT_CORE || "playwright-core");
   const { createServer } = await import("vite");
-  const root = fileURLToPath(new URL("../../../../../", import.meta.url));
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../../..");
   const server = await createServer({
     root, configFile: false, logLevel: "error", appType: "custom",
     resolve: { alias: { "@": path.join(root, "src") } },
+    // pre-bundle up front: a dependency found on first use reloads the page in the middle of a test
+    optimizeDeps: { include: ["mediabunny", "@mediabunny/mp3-encoder", "@mediabunny/flac-encoder", "gifenc", "fflate"] },
     server: { host: "127.0.0.1", port: 0, hmr: false },
   });
   let browser;
@@ -32,7 +34,7 @@ export async function openMediaBrowser(category) {
       async run(slug, options, files) {
         const inputs = files.map(({ name, type, bytes }) => ({ name, type, base64: Buffer.from(bytes).toString("base64") }));
         const output = await page.evaluate(async ({ category, slug, options, inputs }) => {
-          const engine = await import(/* @vite-ignore */ `/src/tools/client/${category}/index.ts`);
+          const engine = await new Function("p", "return import(p)")(`/src/tools/client/${category}/index.ts`); // hidden from the test transform
           const files = inputs.map(({ name, type, base64 }) => new File(
             [Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))], name, { type },
           ));

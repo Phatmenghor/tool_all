@@ -34,7 +34,8 @@ const cases: [string, RegExp, Sample?][] = [
   ["cron-schedule-to-icalendar", /DTSTART:20260115T041700Z/im, {"schedule":"17 4 * * *","scheduleZone":"UTC","from":"2026-01-15T00:00:00Z"}],
   ["cron-error-analyzer", /not found on cron's short PATH[^\n]*\| 2 \| line 2:[^`\n]*`[^`\n]*exit status 127/m],
   ["cron-syntax-error-analyzer", /line 2:[^\n]*bad minute/im],
-  ["cron-job-not-running-analyzer", /blocked by \/etc\/cron\.allow or \/etc\/cron\.deny[^\n]*\| 1 \| line 2: `You \(alice\) are not allowed/m],
+  // two lines of the sample report the same refusal: the daemon's "(alice) NOT ALLOWED" and crontab's own message
+  ["cron-job-not-running-analyzer", /blocked by \/etc\/cron\.allow or \/etc\/cron\.deny[^\n]*\| 2 \| line 1: `[^`]*\(alice\) NOT ALLOWED/m],
   ["cron-service-not-running-analyzer", /line 3:[^\n]*failed/im],
   ["cron-permission-error-analyzer", /line 1:[^\n]*Permission denied/im],
   ["cron-environment-variable-error-analyzer", /line 1:[^\n]*unbound variable/im],

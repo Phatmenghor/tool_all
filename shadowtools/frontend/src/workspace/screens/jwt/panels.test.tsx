@@ -338,6 +338,7 @@ describe("JwtFormLayout, notices and dynamic result highlighting", () => {
     const { rerender } = render(<JwtFormLayout {...makeProps("jwks-key-finder", { use: "", kty: "" })} />);
     expect(screen.getByTestId("jwt-notice")).toHaveAttribute("role", "note");
     expect(screen.getByTestId("jwt-notice")).toHaveAttribute("data-tone", "warning");
+    expect(screen.getByTestId("jwt-notice")).toHaveTextContent("Decoded contents are untrusted.");
 
     const useNode = screen.getByTestId("mock-options-form").querySelector('[data-field="use"]');
     expect(useNode).toHaveAttribute("data-value", EMPTY_SELECT_SENTINEL);
@@ -348,6 +349,14 @@ describe("JwtFormLayout, notices and dynamic result highlighting", () => {
 
     rerender(<JwtFormLayout {...makeProps("jwt-reference")} />);
     expect(screen.getByTestId("jwt-notice")).toHaveAttribute("data-tone", "info");
+
+    rerender(<JwtFormLayout {...makeProps("ecc-key-pair-generator")} />);
+    expect(screen.getByTestId("jwt-notice")).toHaveTextContent("Each run draws fresh random material.");
+    expect(screen.getByTestId("jwt-notice")).not.toHaveTextContent("Decoded contents are untrusted.");
+
+    rerender(<JwtFormLayout {...makeProps("jwe-compact-serialization-converter")} />);
+    expect(screen.getByTestId("jwt-notice")).toHaveTextContent("Compact cannot carry");
+    expect(screen.getByTestId("jwt-notice")).not.toHaveTextContent("Decoded contents are untrusted.");
   });
 
   it("resolves dynamic result highlighting from emitted file metadata and content", () => {

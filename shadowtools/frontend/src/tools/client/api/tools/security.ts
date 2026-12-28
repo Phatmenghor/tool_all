@@ -1,6 +1,6 @@
 /* API Tools: security (part 1: headers, OpenAPI auth checks, CORS, rate limits, configuration analysis). Part 2 lives in security-2.ts. */
 import { parse as parseYaml } from "yaml";
-import { fail, fromBoth, fromForm, out, type ApiToolMap } from "../core/spec";
+import { fail, fromBoth, fromForm, out, pick, type ApiToolMap } from "../core/spec";
 import { A, B, N, NET_OPTS, S, T, bullets, humanDuration, isoOf, prng, report, runNetwork, type Section } from "../core/authlib";
 import {
   analyzeCors,
@@ -688,9 +688,11 @@ function corsTool(preflight: boolean) {
       const parts: Section[] = [
         [
           "Does it need a preflight?",
-          needsPreflight
-            ? "Yes: the browser sends OPTIONS first (non-simple method or header)."
-            : "No: a simple request, only the actual response is checked.",
+          pick(
+            needsPreflight
+              ? ["Yes: the browser sends OPTIONS first (non-simple method or header).", "ត្រូវការ៖ កម្មវិធីរុករកផ្ញើ OPTIONS មុន (method ឬ header មិនមែនសាមញ្ញ)។"]
+              : ["No: a simple request, only the actual response is checked.", "មិនត្រូវការ៖ ជាសំណើសាមញ្ញ ពិនិត្យតែការឆ្លើយតបពិតប៉ុណ្ណោះ។"],
+          ),
         ],
         ["curl (preflight, from a terminal)", preflightCurl(url, origin, method, reqHeaders)],
       ];
@@ -704,14 +706,19 @@ function corsTool(preflight: boolean) {
         });
         parts.push([
           "Verdict for the pasted headers",
-          a.verdict === "allowed" ? `ALLOWED: the browser would accept this answer for ${origin}.` : `BLOCKED:\n${bullets(a.reasons)}`,
+          a.verdict === "allowed"
+            ? pick([`ALLOWED: the browser would accept this answer for ${origin}.`, `អនុញ្ញាត៖ កម្មវិធីរុករកនឹងទទួលការឆ្លើយតបនេះសម្រាប់ ${origin}។`])
+            : `${pick(["BLOCKED", "ត្រូវបានរារាំង"])}:\n${bullets(a.reasons)}`,
         ]);
         if (a.findings.length)
           parts.push([
             "Observations",
             a.findings.map((x) => `[${x.severity.toUpperCase()}] ${x.id}: ${x.title}${x.fix ? ` Fix: ${x.fix}` : ""}`).join("\n"),
           ]);
-      } else parts.push(["Pasted headers", "None pasted: paste the output of the curl command above to analyse the exact headers."]);
+      } else parts.push(["Pasted headers", pick([
+        "None pasted: paste the output of the curl command above to analyse the exact headers.",
+        "មិនទាន់បានបិទភ្ជាប់ទេ៖ បិទភ្ជាប់លទ្ធផលនៃពាក្យបញ្ជា curl ខាងលើ ដើម្បីវិភាគ header ពិត។",
+      ])]);
       const headers = reqHeaders.filter((h) => h.toLowerCase() !== "content-type").map((h) => ({ name: h, value: "test" }));
       if (reqHeaders.some((h) => h.toLowerCase() === "content-type")) headers.push({ name: "Content-Type", value: "application/json" });
       const spec: RequestSpec = {

@@ -1,5 +1,6 @@
 /* Shared plumbing of the schema, performance and gateway tool families: short option builders that always carry a bilingual
  * description, small JSON helpers that are safe against prototype pollution and deep nesting, and text table helpers. */
+import { reportTable } from "@/i18n/report-words";
 import { parse as parseYaml } from "yaml";
 import { ERR, LIMITS, fail, type ApiOption, type Pair } from "./spec";
 
@@ -141,7 +142,8 @@ export function table(head: string[], rows: (string | number | boolean | null | 
     String(c ?? "")
       .replace(/\|/g, "\\|")
       .replace(/\r?\n/g, " ");
-  return [`| ${head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join(
+  const words = reportTable(head, rows);
+  return [`| ${words.head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, ...words.rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join(
     "\n",
   );
 }

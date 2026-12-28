@@ -46,7 +46,7 @@ function asTable(v: unknown): { columns: string[]; rows: Cell[][] } | null {
 
 /** Calculator Tools: readable names for result keys ("startBalance" -> "Start balance", "roiPercent" -> "ROI percent", "kwhPerDay" -> "kWh per day"). */
 const ACRONYMS =
-  /\b(gpa|bmi|bmr|roi|pmi|hoa|vat|gcd|lcm|iqr|emi|apy|co2|tdee|utc|dst|iso|us|ict|unix|dpi|ppi|css|iec|guid|uuid|ip|mac|pin|api|rgb|rgba|hsl|hsv|hsb|hwb|hex|hex8|cmyk|lab|lch|oklab|oklch|wcag|aa|aaa|png|json|id|ttf|otf|woff|cff|css|html|url|uri|wght|wdth|slnt|opsz|ital|gif|svg|pdf|csv|seo|utm|rsa|aes|gcm|sha|pem|der|csr|ssh|totp|ltv|cac|mrr|arr|nnn|arv|mao|dti|noi|mp3|mp4|wav|flac|ogg|fps|rpm|ph|awg|dbm|mw|met|vo2|bpm|raci|okr|pert|abc|eoq|sku|ats|cv|kpi|gpx|kml|geojson|utm)\b/gi;
+  /\b(gpa|bmi|bmr|roi|pmi|hoa|vat|gcd|lcm|iqr|emi|apy|co2|tdee|utc|dst|iso|us|ict|unix|dpi|ppi|css|iec|guid|uuid|ip|mac|pin|api|rgb|rgba|hsl|hsv|hsb|hwb|hex|hex8|cmyk|lab|lch|oklab|oklch|wcag|aa|aaa|png|json|id|ttf|otf|woff|cff|css|html|url|uri|wght|wdth|slnt|opsz|ital|gif|svg|pdf|csv|seo|utm|rsa|aes|gcm|sha|pem|der|csr|ssh|totp|ltv|cac|mrr|arr|nnn|arv|mao|dti|noi|mp3|mp4|wav|flac|ogg|fps|rpm|ph|awg|dbm|mw|met|vo2|bpm|raci|okr|pert|abc|eoq|sku|ats|cv|kpi|gpx|kml|geojson|utm|yiq|hsp)\b/gi;
 function friendlyKey(k: string): string {
   const spaced = k
     .replace(/([A-Z])/g, " $1")
@@ -130,7 +130,8 @@ function DataTable({
   const { t, locale } = useOptionalI18n();
   const shown = table.rows.slice(0, MAX_TABLE_ROWS);
   const heading = (c: string) => {
-    const english = friendly ? friendlyKey(c) : c;
+    // report fields are camelCase names ("perceivedBrightnessYiq"); the visitor's own columns are shown as written
+    const english = friendly || (translate && /[a-z][A-Z]/.test(c)) ? friendlyKey(c) : c;
     if (locale !== "kh" || !translate) return english;
     const meant = contextHeading(t, c, table.columns);
     if (meant) return meant;

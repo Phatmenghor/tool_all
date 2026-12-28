@@ -29,7 +29,7 @@ interface Props {
 
 /** The Free API screen for the given route tab. */
 export default function FreeApiScreen({ tab }: Props) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const history = useAppSelector((s) => s.freeApi.history);
@@ -124,7 +124,7 @@ export default function FreeApiScreen({ tab }: Props) {
           </div>
           <AppCard className={panel}>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-medium text-muted-foreground">{freeApiLabel(locale, "quickstartTitle")}</span>
+              <span className="text-xs font-medium text-muted-foreground">{freeApiLabel(t, "quickstartTitle")}</span>
               <AppButton
                 variant="outline"
                 size="sm"

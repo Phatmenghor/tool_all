@@ -22,3 +22,14 @@ w10-encoding	2f8be679a793	2026-12-28 20:58	835 targeted Vitest tests across 15 f
 w12-sql	caebcbc333f2	2026-12-28 21:04	50 tests across five targeted Vitest files passed under the shared lock; git diff --check clean.
 w13-json	8f705adfe256	2026-12-28 21:05	367 engine tests and 335 workspace tests passed. Three Java checks and two W14 layout checks excluded from final runs.
 w15-nginx	9b06fa8287ad	2026-12-28 21:09	534 targeted tests across 22 files; final focused rerun passed 76 tests in four files.
+w38-targeted	0f0bcb4955bd	2026-12-28 23:38	15 targeted Vitest tests, scoped ESLint, palette/category/layout CSS assertions and byte-identical dark token block passed
+w33-panels	876be79dae5f	2026-12-28 23:40	19 targeted JWT and crypto workspace tests passed
+f008-known-answers	ef378f0bec5a	2026-12-28 23:41	50 passed; cron docs.test 7 passed
+w32-color	ef378f0bec5a	2026-12-28 23:42	489 targeted colour tests passed in 13 files; browser retakes pending
+v012-color	8168319fa07b	2026-12-28 23:45	71 passed across four targeted color Vitest files under the shared lock
+f009-known-answers	8168319fa07b	2026-12-28 23:45	50 known-answer checks and 893 existing targeted tests passed
+f010-targeted	f0f4ffd62d04	2026-12-28 23:46	16 source and client assertions passed; 7 browser assertions skipped; 6 of 18 slugs have known-answer PASS
+v013-color-panels	f0f4ffd62d04	2026-12-28 23:46	7 targeted Vitest tests passed under shared lock
+v014-color	a0af696a665a	2026-12-28 23:48	8 of 8 color workspace tests passed; verified 150 evidence rows against capture records
+v015-color	7e2ad7de0edc	2026-12-28 23:49	494 targeted color engine, docs and workspace tests passed; 150 screenshot pairs recorded
+v016-cron	43c6d6b153bb	2026-12-28 23:50	343 targeted Cron tests passed, including seven V016 localization regressions

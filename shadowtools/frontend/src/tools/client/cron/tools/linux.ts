@@ -100,6 +100,9 @@ function svc(d: Distro, action: string): string[] {
     enable: `sudo update-rc.d ${unit} defaults`,
     disable: `sudo update-rc.d ${unit} disable`,
   };
+  // Arch has no SysV init; RHEL manages boot links with chkconfig, not update-rc.d.
+  if (d === "arch") return [sysd[action]];
+  if (d === "rhel") Object.assign(sysv, { enable: `sudo chkconfig ${unit} on`, disable: `sudo chkconfig ${unit} off` });
   return [sysd[action], `# without systemd (older SysV init): ${sysv[action]}`];
 }
 
@@ -513,7 +516,7 @@ const manual = mk({
     const u = uOf(o);
     const p = line(o, "path", "/usr/bin:/bin");
     const home = u ? `$(getent passwd ${shw(u)} | cut -d: -f6)` : "$HOME";
-    const run = `env -i HOME="${home}" LOGNAME=${shw(u || "$USER")} SHELL=/bin/sh PATH=${shq(p)} /bin/sh -c ${shq(cmd)}`;
+    const run = `env -i HOME="${home}" LOGNAME=${u ? shw(u) : '"$(id -un)"'} SHELL=/bin/sh PATH=${shq(p)} /bin/sh -c ${shq(cmd)}`;
     return out(
       `# In a crontab the command line is the same, except that a literal % must be written as \\% there.
 ${u ? `sudo -u ${shw(u)} ` : ""}${run} < /dev/null; echo "exit status: $?"

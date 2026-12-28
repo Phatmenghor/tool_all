@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-28 23:38 by claude
-- **Last completed:** Cross-session memory: docs/HANDOFF.md (auto every 5 min), MASTER_REQUIREMENTS.md, DECISIONS.md; W38/W39 queued (2026-12-28 23:22)
-- **Next pending:** Account switch: follow 'Next actions' in docs/HANDOFF.md
+Updated: 2026-12-28 23:54 by claude
+- **Last completed:** F008 50 PASS; frontend tsc/eslint/vitest green; cron examples recaptured (2026-12-28 23:54)
+- **Next pending:** Rebuild frontend via scripts/deploy/up.sh tools, recapture visual-fix-2/W34/W35 slugs, remove docs/report/control/sweep.pause, claim V tasks; Java tests NOT TESTED on this PC
 - **Running now:** UI/UX pass: scripts/agent-worker.sh (2x codex, 1x antigravity) working docs/TASKS.tsv W01-W20; baseline audit in backups/ui-audit/baseline; light tokens + title styles applied, uncommitted. When W tasks done: review diff, tsc, lint, vitest, rebuild, node scripts/audit-pages.mjs after --touch=yes, compare dark screenshots, commit
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 

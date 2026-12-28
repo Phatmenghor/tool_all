@@ -761,9 +761,26 @@ export function buildCtx(text: string, opts: Opts, defaults: { pkg: string; clas
   return { model: { ...model, baseUrl: finalBase }, baseUrl: finalBase, resource, plural, pkg, auth, apiKeyHeader, className, opts };
 }
 
-/** `// File: path` separated bundle. */
+/** The "File: path" line written as a comment of the file's own language (JSON has none, so it keeps "//"). */
+function fileHeader(path: string): string {
+  if (/\.(py|rb|sh|ps1|ya?ml|toml|properties|env|txt)$/i.test(path)) return `# File: ${path}`;
+  if (/\.(xml|csproj|html|md)$/i.test(path)) return `<!-- File: ${path} -->`;
+  return `// File: ${path}`;
+}
+
+/** A shebang, `<?php` or XML declaration must stay the first line of its file, so the header goes under it. */
+const FIRST_LINE = /^(#![^\n]*|<\?php[ \t]*|<\?xml[^\n]*\?>)(?:\n|$)/;
+
+/** Several generated files in one text, each introduced by its "File: path" comment. */
 export function bundle(files: readonly GenFile[]): string {
-  return files.map((f) => `// File: ${f.path}\n${f.content.replace(/\s+$/, "")}\n`).join("\n");
+  return files
+    .map((f) => {
+      const content = f.content.replace(/\s+$/, "");
+      const first = FIRST_LINE.exec(content);
+      const head = first ? `${first[1]}\n` : "";
+      return `${head}${fileHeader(f.path)}\n${content.slice(first?.[0].length ?? 0)}\n`;
+    })
+    .join("\n");
 }
 export const filePath = (...segments: string[]): string => segments.join("/");
 

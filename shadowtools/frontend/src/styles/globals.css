@@ -32,102 +32,102 @@
   --border-subtle-hex: hsl(var(--border));
   --border-hover: hsl(var(--border-strong));
   --text-primary: hsl(var(--foreground));
-  --text-secondary: hsl(var(--muted-foreground));
+  --text-secondary: hsl(var(--secondary-foreground));
   --text-muted: hsl(var(--muted-foreground));
   --brand-primary: hsl(var(--primary));
   --brand-hover: hsl(var(--primary-hover));
-  --brand-accent: hsl(var(--ring));
-  --background: 210 40% 98%;
-  --foreground: 220 43% 11%;
+  --brand-accent: hsl(var(--link));
+  --background: 210 40% 98.0392%;
+  --foreground: 220 42.8571% 10.9804%;
   --card: 0 0% 100%;
   --popover: 0 0% 100%;
-  --primary: 220 43% 11%;
+  --primary: 240 5.8824% 10%;
   --primary-foreground: 0 0% 100%;
-  --primary-hover: 217 33% 18%;
-  --primary-active: 215 25% 27%;
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 220 43% 11%;
-  --secondary-hover: 214 32% 91.4%;
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215 19% 35%;
-  --muted-hover: 214 32% 91.4%;
-  --accent: 210 40% 96.1%;
+  --primary-hover: 240 3.7037% 15.8824%;
+  --primary-active: 240 5.2632% 26.0784%;
+  --secondary: 210 40% 96.0784%;
+  --secondary-foreground: 215.2941 19.3182% 34.5098%;
+  --secondary-hover: 210 40% 96.0784%;
+  --muted: 210 40% 96.0784%;
+  --muted-foreground: 215.3846 16.318% 46.8627%;
+  --muted-hover: 210 40% 96.0784%;
+  --accent: 210 40% 96.0784%;
   --accent-foreground: 220 43% 11%;
-  --accent-hover: 214 32% 91.4%;
-  --destructive: 0 72% 50.6%;
+  --accent-hover: 210 40% 96.0784%;
+  --destructive: 0 72.2222% 50.5882%;
   --destructive-foreground: 0 0% 100%;
   --destructive-hover: 0 74% 42%;
-  --border: 214 32% 91.4%;
+  --border: 214.2857 31.8182% 91.3725%;
   --border-strong: 213 27% 84%;
-  --border-subtle: 214 32% 91.4%;
+  --border-subtle: 214.2857 31.8182% 91.3725%;
   --input: 215 16% 55%;
   --field: 0 0% 100%;
-  --ring: 223 71% 49%;
-  --link: 223 71% 49%;
-  --icon: 215 19% 35%;
-  --faint-foreground: 215 16% 47%;
+  --ring: 221.2121 83.1933% 53.3333%;
+  --link: 222.809 71.2% 49.0196%;
+  --icon: 215.2941 19.3182% 34.5098%;
+  --faint-foreground: 215.3846 16.318% 46.8627%;
   --sidebar-background: 0 0% 100%;
-  --sidebar-border: 214 32% 91.4%;
+  --sidebar-border: 214.2857 31.8182% 91.3725%;
   --disabled: 210 40% 96.1%;
   --disabled-foreground: 215 16% 57%;
   --overlay: 0 0% 0%;
-  --selection: 221 100% 88%;
-  --info: 221 83% 53.3%;
+  --selection: 213.75 100% 96.8627%;
+  --info: 221.2121 83.1933% 53.3333%;
   --info-text: 221 83% 49%;
   --info-foreground: 0 0% 100%;
   --info-50: 211 100% 95.1%;
   --info-100: 211 100% 91%;
-  --info-500: 221 83% 53.3%;
+  --info-500: 221.2121 83.1933% 53.3333%;
   --info-600: 221 76% 46%;
   --info-hover: 221 76% 46%;
-  --success: 142 72% 29.2%;
+  --success: 142.4299 71.8121% 29.2157%;
   --success-text: 142 72% 26%;
   --success-foreground: 0 0% 100%;
   --success-50: 133 54% 94.9%;
   --success-100: 136 57% 90.8%;
-  --success-500: 142 72% 29.2%;
+  --success-500: 142.4299 71.8121% 29.2157%;
   --success-600: 142 72% 24%;
   --success-hover: 142 72% 24%;
-  --warning: 26 90% 37.1%;
+  --warning: 25.9649 90.4762% 37.0588%;
   --warning-text: 26 90% 31%;
   --warning-foreground: 0 0% 100%;
   --warning-50: 34 100% 95.1%;
   --warning-100: 35 100% 91%;
-  --warning-500: 26 90% 37.1%;
+  --warning-500: 25.9649 90.4762% 37.0588%;
   --warning-600: 26 90% 31%;
   --warning-hover: 26 90% 31%;
-  --error: 0 72% 50.6%;
+  --error: 0 72.2222% 50.5882%;
   --error-text: 0 74% 46%;
   --error-foreground: 0 0% 100%;
   --error-50: 3 100% 95.9%;
   --error-100: 3 100% 92.7%;
-  --error-500: 0 72% 50.6%;
+  --error-500: 0 72.2222% 50.5882%;
   --error-600: 0 74% 42%;
   --error-hover: 0 74% 42%;
-  --processing: 280 68% 59.6%;
-  --processing-text: 280 43% 46.9%;
-  --processing-foreground: 0 0% 0%;
-  --processing-50: 279 70% 96.1%;
-  --processing-100: 281 68% 92.7%;
-  --processing-500: 280 68% 59.6%;
-  --processing-600: 280 43% 46.9%;
-  --processing-hover: 280 53% 53.7%;
-  --network: 199 78% 54.9%;
-  --network-text: 196 86% 31%;
-  --network-foreground: 0 0% 0%;
-  --network-50: 197 75% 95.3%;
-  --network-100: 199 76% 91.8%;
-  --network-500: 199 78% 54.9%;
-  --network-600: 196 86% 31%;
-  --network-hover: 199 64% 49.4%;
-  --pending: 48 100% 50%;
-  --pending-text: 47 100% 23.9%;
-  --pending-foreground: 0 0% 0%;
-  --pending-50: 48 100% 95.1%;
-  --pending-100: 48 100% 91%;
-  --pending-500: 48 100% 50%;
-  --pending-600: 47 100% 23.9%;
-  --pending-hover: 48 100% 45.1%;
+  --processing: 262.1229 83.2558% 57.8431%;
+  --processing-text: 263.3898 69.9605% 50.3922%;
+  --processing-foreground: 0 0% 100%;
+  --processing-50: 250 100% 97.6471%;
+  --processing-100: 251.4286 91.3043% 95.4902%;
+  --processing-500: 262.1229 83.2558% 57.8431%;
+  --processing-600: 263.3898 69.9605% 50.3922%;
+  --processing-hover: 263.3898 69.9605% 50.3922%;
+  --network: 192.9231 82.2785% 30.9804%;
+  --network-text: 194.375 69.5652% 27.0588%;
+  --network-foreground: 0 0% 100%;
+  --network-50: 183.1579 100% 96.2745%;
+  --network-100: 185.1064 95.9184% 90.3922%;
+  --network-500: 192.9231 82.2785% 30.9804%;
+  --network-600: 194.375 69.5652% 27.0588%;
+  --network-hover: 194.375 69.5652% 27.0588%;
+  --pending: 215.3846 16.318% 46.8627%;
+  --pending-text: 215.2941 19.3182% 34.5098%;
+  --pending-foreground: 0 0% 100%;
+  --pending-50: 210 40% 98.0392%;
+  --pending-100: 210 40% 96.0784%;
+  --pending-500: 215.3846 16.318% 46.8627%;
+  --pending-600: 215.2941 19.3182% 34.5098%;
+  --pending-hover: 215.2941 19.3182% 34.5098%;
   --offline: 240 2% 56.7%;
   --offline-text: 240 1% 39.4%;
   --offline-foreground: 0 0% 0%;
@@ -171,6 +171,52 @@
   --header-height: 56px;
   --tool-header-height: 48px;
   --line-ui: 1.5;
+}
+
+/* Light-only layout and category colors. Keep the shared header height for dark mode. */
+:root:not(.dark) {
+  --header: 0 0% 100%;
+  --header-height: 64px;
+}
+
+:root:not(.dark) [data-category-tone="developer-tools"] {
+  --category-icon: #2563EB;
+  --category-icon-surface: #EFF6FF;
+}
+
+:root:not(.dark) [data-category-tone="documents"] {
+  --category-icon: #DC2626;
+  --category-icon-surface: #FEF2F2;
+}
+
+:root:not(.dark) [data-category-tone="images-design"] {
+  --category-icon: #7C3AED;
+  --category-icon-surface: #F5F3FF;
+}
+
+:root:not(.dark) [data-category-tone="audio-video"] {
+  --category-icon: #DB2777;
+  --category-icon-surface: #FDF2F8;
+}
+
+:root:not(.dark) [data-category-tone="calculators-converters"] {
+  --category-icon: #D97706;
+  --category-icon-surface: #FFF7ED;
+}
+
+:root:not(.dark) [data-category-tone="files-data"] {
+  --category-icon: #0D9488;
+  --category-icon-surface: #F0FDFA;
+}
+
+:root:not(.dark) [data-category-tone="developer-tools"],
+:root:not(.dark) [data-category-tone="documents"],
+:root:not(.dark) [data-category-tone="images-design"],
+:root:not(.dark) [data-category-tone="audio-video"],
+:root:not(.dark) [data-category-tone="calculators-converters"],
+:root:not(.dark) [data-category-tone="files-data"] {
+  color: var(--category-icon);
+  background-color: var(--category-icon-surface);
 }
 
 .dark {
@@ -440,6 +486,10 @@
 @layer components {
   .ui-field {
     @apply rounded-xl border border-input bg-card transition-colors placeholder:text-muted-foreground;
+  }
+
+  :where(:root:not(.dark)) .ui-field {
+    border-radius: var(--radius);
   }
 }
 

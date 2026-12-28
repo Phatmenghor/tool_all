@@ -142,8 +142,8 @@ export const REFS_A: Record<string, RefDef> = {
       sec(
         "Day of month and day of week together",
         "ថ្ងៃនៃខែ និងថ្ងៃនៃសប្តាហ៍ជាមួយគ្នា",
-        "In Vixie cron, when both day fields are restricted (neither starts with *), the job runs when either one matches. 0 0 13 * 5 runs on every 13th and on every Friday, not only on Friday the 13th. Quartz and Spring do the opposite and require ? in one of them.",
-        "ក្នុង Vixie cron ពេលវាលថ្ងៃទាំងពីរត្រូវបានកំណត់ (មិនមានវាលណាចាប់ផ្តើមដោយ *) ការងារដំណើរការពេលវាលមួយក្នុងចំណោមពីរត្រូវគ្នា។ 0 0 13 * 5 ដំណើរការរៀងរាល់ថ្ងៃទី 13 និងរៀងរាល់ថ្ងៃសុក្រ មិនមែនតែថ្ងៃសុក្រទី 13 ទេ។ Quartz និង Spring ធ្វើផ្ទុយ ហើយតម្រូវឲ្យមាន ? ក្នុងវាលមួយ។",
+        "In Vixie cron, when both day fields are restricted (neither starts with *), the job runs when either one matches. 0 0 13 * 5 runs on every 13th and on every Friday, not only on Friday the 13th. Quartz does not combine them and requires ? in one of the two. Spring requires both to match, so 0 0 0 13 * FRI (seconds first) is only Friday the 13th.",
+        "ក្នុង Vixie cron ពេលវាលថ្ងៃទាំងពីរត្រូវបានកំណត់ (មិនមានវាលណាចាប់ផ្តើមដោយ *) ការងារដំណើរការពេលវាលមួយក្នុងចំណោមពីរត្រូវគ្នា។ 0 0 13 * 5 ដំណើរការរៀងរាល់ថ្ងៃទី 13 និងរៀងរាល់ថ្ងៃសុក្រ មិនមែនតែថ្ងៃសុក្រទី 13 ទេ។ Quartz មិនបញ្ចូលវាលទាំងពីរទេ ហើយតម្រូវឲ្យមាន ? ក្នុងវាលមួយ។ Spring តម្រូវឲ្យវាលទាំងពីរត្រូវគ្នា ដូច្នេះ 0 0 0 13 * FRI (វិនាទីមុនគេ) គឺតែថ្ងៃសុក្រទី 13។",
       ),
       sec(
         "Dialects by field count",
@@ -526,8 +526,8 @@ export const REFS_A: Record<string, RefDef> = {
       sec(
         "Which zone applies",
         "ល្វែងម៉ោងណាដែលអនុវត្ត",
-        "Vixie cron uses the daemon's local time (TZ or /etc/localtime); cronie also honours CRON_TZ in the crontab. Kubernetes CronJob has spec.timeZone (stable since 1.27) and otherwise uses the kube-controller-manager's zone. GitHub Actions schedule is UTC only. Spring @Scheduled has zone=. Quartz CronTrigger has inTimeZone. EventBridge rules use UTC; EventBridge Scheduler has a time zone setting.",
-        "Vixie cron ប្រើម៉ោងមូលដ្ឋានរបស់ daemon (TZ ឬ /etc/localtime) ហើយ cronie គោរព CRON_TZ ក្នុង crontab ដែរ។ Kubernetes CronJob មាន spec.timeZone (ស្ថិរភាពចាប់ពី 1.27) បើមិនដូច្នោះប្រើល្វែងម៉ោងរបស់ kube-controller-manager។ កាលវិភាគ GitHub Actions ជា UTC តែប៉ុណ្ណោះ។ Spring @Scheduled មាន zone= ។ Quartz CronTrigger មាន inTimeZone។ EventBridge rules ប្រើ UTC ហើយ EventBridge Scheduler មានការកំណត់ល្វែងម៉ោង។",
+        "Vixie cron uses the daemon's local time (TZ or /etc/localtime); cronie also honours CRON_TZ in the crontab. Kubernetes CronJob has spec.timeZone (stable since 1.27) and otherwise uses the kube-controller-manager's zone. GitHub Actions schedule uses UTC unless the entry sets timezone. Spring @Scheduled has zone=. Quartz CronTrigger has inTimeZone. EventBridge rules use UTC; EventBridge Scheduler has a time zone setting.",
+        "Vixie cron ប្រើម៉ោងមូលដ្ឋានរបស់ daemon (TZ ឬ /etc/localtime) ហើយ cronie គោរព CRON_TZ ក្នុង crontab ដែរ។ Kubernetes CronJob មាន spec.timeZone (ស្ថិរភាពចាប់ពី 1.27) បើមិនដូច្នោះប្រើល្វែងម៉ោងរបស់ kube-controller-manager។ កាលវិភាគ GitHub Actions ប្រើ UTC លុះត្រាតែធាតុនោះកំណត់ timezone។ Spring @Scheduled មាន zone= ។ Quartz CronTrigger មាន inTimeZone។ EventBridge rules ប្រើ UTC ហើយ EventBridge Scheduler មានការកំណត់ល្វែងម៉ោង។",
       ),
       sec(
         "Server zone is the usual surprise",
@@ -586,8 +586,8 @@ export const REFS_A: Record<string, RefDef> = {
       sec(
         "Other schedulers",
         "Scheduler ផ្សេងទៀត",
-        "Kubernetes CronJob with timeZone and Quartz CronTrigger follow their own rules for gaps and folds (Quartz typically fires a gap time at the next valid instant); GitHub Actions is UTC so it is unaffected. Behaviour differs by version: read the documentation before relying on it.",
-        "Kubernetes CronJob ជាមួយ timeZone និង Quartz CronTrigger តាមច្បាប់ផ្ទាល់ខ្លួនសម្រាប់គម្លាត និងការធ្វើម្តងទៀត (Quartz ជាធម្មតាបាញ់ម៉ោងក្នុងគម្លាតនៅពេលត្រឹមត្រូវបន្ទាប់) GitHub Actions ជា UTC ដូច្នេះមិនរងផលប៉ះពាល់ទេ។ ឥរិយាបថខុសតាមកំណែ៖ សូមអានឯកសារមុនពឹងផ្អែក។",
+        "Kubernetes CronJob with timeZone and Quartz CronTrigger follow their own rules for gaps and folds (Quartz typically fires a gap time at the next valid instant); GitHub Actions is unaffected while it uses the default UTC. Behaviour differs by version: read the documentation before relying on it.",
+        "Kubernetes CronJob ជាមួយ timeZone និង Quartz CronTrigger តាមច្បាប់ផ្ទាល់ខ្លួនសម្រាប់គម្លាត និងការធ្វើម្តងទៀត (Quartz ជាធម្មតាបាញ់ម៉ោងក្នុងគម្លាតនៅពេលត្រឹមត្រូវបន្ទាប់) GitHub Actions មិនរងផលប៉ះពាល់ទេ ពេលវាប្រើ UTC លំនាំដើម។ ឥរិយាបថខុសតាមកំណែ៖ សូមអានឯកសារមុនពឹងផ្អែក។",
       ),
       sec(
         "Practical rule",

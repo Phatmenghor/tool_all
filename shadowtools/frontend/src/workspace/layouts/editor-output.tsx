@@ -21,6 +21,12 @@ export function secondBoxLanguage(primary: CodeLanguage, text: string): CodeLang
   return primary === "json" && !/^\s*([[{"]|$)/.test(text) ? "text" : primary;
 }
 
+/** A JSON box that also accepts a route list ("GET /users"), a commented file or a .proto schema: those are not checked as JSON. */
+export function firstBoxLanguage(language: CodeLanguage, text: string): CodeLanguage {
+  const other = /^\s*((GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS)\s+[/h]|#|\/\/|syntax\s*=)/i;
+  return language === "json" && other.test(text) ? "text" : language;
+}
+
 /** Layout with a text editor on the left and the result on the right. */
 export function EditorOutputLayout(props: LayoutProps) {
   const { detail, engine, shape, session, runner, screen, onSample } = props;
@@ -44,7 +50,8 @@ export function EditorOutputLayout(props: LayoutProps) {
   const languageOf = (spec: (typeof shape.inputs)[number], i: number) => {
     const own = spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined;
     if (own) return own;
-    return i > 0 ? secondBoxLanguage(shape.inputLanguage, session.inputText(spec.id)) : shape.inputLanguage;
+    const text = session.inputText(spec.id);
+    return i > 0 ? secondBoxLanguage(shape.inputLanguage, text) : firstBoxLanguage(shape.inputLanguage, text);
   };
 
   const CustomInput = screen?.panels?.input;
@@ -83,7 +90,8 @@ export function EditorOutputLayout(props: LayoutProps) {
           {CustomInput
             ? CustomInput(props)
             : shape.inputs.map((spec, i) => (
-                <div key={spec.id} className="min-h-[7rem] flex-1">
+                // With several boxes a short one must still hold its placeholder above the Upload button.
+                <div key={spec.id} className={shape.inputs.length > 1 ? "min-h-[11rem] flex-1" : "min-h-[7rem] flex-1"}>
                   <InputEditor
                     id={spec.id.replace(/[^a-z0-9-]/gi, "-")}
                     label={inputLabel(i)}

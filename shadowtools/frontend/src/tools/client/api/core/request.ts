@@ -669,7 +669,7 @@ export interface CurlWriteOptions {
 }
 
 const SECRET_HEADER =
-  /^(authorization|proxy-authorization|x-api-key|api-key|x-auth-token|x-access-token|cookie|set-cookie|x-csrf-token|x-amz-security-token)$/i;
+  /^(authorization|proxy-authorization|x-api-key|api-key|x-auth-token|x-access-token|cookie|set-cookie|x-gitlab-token|x-csrf-token|x-amz-security-token)$/i;
 export const isSecretHeader = (name: string): boolean => SECRET_HEADER.test(name);
 
 /** Writes a RequestSpec as a copyable cURL command (every argument shell-quoted). */

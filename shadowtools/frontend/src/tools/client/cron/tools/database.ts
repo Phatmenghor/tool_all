@@ -27,7 +27,7 @@ const pgL = (extra = "") =>
 /** The Vixie crontab line (with % escaped) that calls a script; shown after the script. */
 function crontabFor(o: Opts, script: string): string {
   const sc = vixieSchedule(line(o, "schedule", "0 2 * * *", true));
-  return `# crontab -e (as the database OS user):\n${sc.text} ${cronEscape(script)} >> ${cronEscape(script)}.log 2>&1\n`;
+  return `# crontab -e (as the database OS user):\n${sc.text} ${cronEscape(script)} >> ${cronEscape(`/var/log/${script.slice(script.lastIndexOf("/") + 1).replace(/\.sh$/, "")}.log`)} 2>&1\n`;
 }
 
 const pgCronJob = mk({
@@ -243,8 +243,9 @@ find "$DIR" -maxdepth 1 -type f -name ${shq(`${dbn}-*.dump*`)} -mtime +${days} -
 ${conf ? "" : "# "}find "$DIR" -maxdepth 1 -type f -name ${shq(`${dbn}-*.dump*`)} -mtime +${days} -delete
 ${conf ? "" : "# (retention delete is commented out: enable it with the confirm option after you read the list above)\n"}
 ${crontabFor(o, path)
+  .trimEnd()
   .split("\n")
-  .map((l) => `# ${l}`)
+  .map((l) => (l.startsWith("#") ? l : `# ${l}`))
   .join("\n")}
 `,
       "pg-backup.sh",
@@ -277,8 +278,9 @@ function pgMaint(
         `${dbScriptHead(slug, what[0], "postgresql", o)}
 ${body(o)}
 ${crontabFor(o, path)
+  .trimEnd()
   .split("\n")
-  .map((l) => `# ${l}`)
+  .map((l) => (l.startsWith("#") ? l : `# ${l}`))
   .join("\n")}
 `,
         `${slug}.sh`,

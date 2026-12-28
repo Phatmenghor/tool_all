@@ -57,7 +57,7 @@ function countTool(
       const r = Math.round(avg * 1000) / 1000;
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           explainText(l.c, l.lang),
           "",
           `${say([`Runs in the next ${unit === "month" ? "30 days" : unit === "year" ? "365 days" : unit}`, `ការដំណើរការក្នុង${th}ខាងមុខ`], l.lang)} (${fmtInstant(l.from, l.zone).split("  ")[0]}): ${exact}`,
@@ -243,9 +243,9 @@ export const calculatorTools: Record<string, CronTool> = {
       for (const r of rs) days.set(r.local.slice(0, 10), (days.get(r.local.slice(0, 10)) ?? 0) + 1);
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           `${fmtInstant(l.from, l.zone).split("  ")[0]} -> ${fmtInstant(to, l.zone).split("  ")[0]}`,
-          `${days.size} ${say(["days with runs", "ថ្ងៃមានការដំណើរការ"], l.lang)}, ${rs.length}${rs.length >= 1000 ? "+" : ""} runs`,
+          `${days.size} ${say(["days with runs", "ថ្ងៃមានការដំណើរការ"], l.lang)}, ${rs.length}${rs.length >= 1000 ? "+" : ""} ${say(["runs", "ដង"], l.lang)}`,
           "",
           ...[...days].slice(0, 400).map(([d, n]) => `${d}  x ${n}`),
         ].join("\n"),
@@ -280,7 +280,7 @@ export const calculatorTools: Record<string, CronTool> = {
       const times = day.map((r) => r.local.slice(11));
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           `${say(["Times on the first matching day", "ម៉ោងក្នុងថ្ងៃដំបូងដែលត្រូវ"], l.lang)} (${day[0]?.local.slice(0, 10) ?? "-"}): ${times.length}`,
           times.length
             ? `${say(["First", "ដំបូង"], l.lang)}: ${times[0]}   ${say(["Last", "ចុងក្រោយ"], l.lang)}: ${times[times.length - 1]}`
@@ -317,15 +317,15 @@ export const calculatorTools: Record<string, CronTool> = {
     run: (o, text) => {
       const l = loadCron(o, text);
       const rs = nextRuns(l.c, l.from, o.int("count", 200, 2, 1000), { zone: l.zone });
-      if (rs.length < 2) return out("Fewer than two runs.", "interval.txt");
+      if (rs.length < 2) return out(say(["Fewer than two runs.", "មានការដំណើរការតិចជាងពីរដង។"], l.lang), "interval.txt");
       const st = intervalStats(rs);
       return out(
         [
-          `Expression: ${l.expr}`,
-          `Runs measured: ${rs.length}`,
-          `Shortest: ${duration(st.min, l.lang)}`,
-          `Longest: ${duration(st.max, l.lang)}`,
-          `Average: ${duration(st.avg, l.lang)}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+          `${say(["Runs measured", "ចំនួនការដំណើរការដែលបានវាស់"], l.lang)}: ${rs.length}`,
+          `${say(["Shortest", "ខ្លីបំផុត"], l.lang)}: ${duration(st.min, l.lang)}`,
+          `${say(["Longest", "វែងបំផុត"], l.lang)}: ${duration(st.max, l.lang)}`,
+          `${say(["Average", "មធ្យម"], l.lang)}: ${duration(st.avg, l.lang)}`,
           "",
           ...st.distinct.map((d) => `  ${duration(d.gap, l.lang)} x ${d.times}`),
         ].join("\n"),
@@ -363,14 +363,14 @@ export const calculatorTools: Record<string, CronTool> = {
       const st = rs.length > 1 ? intervalStats(rs) : null;
       return out(
         [
-          `Expression: ${l.expr}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
           "",
-          `Per minute: ${r(f.perDay / 1440)}`,
-          `Per hour:   ${r(f.perDay / 24)}`,
-          `Per day:    ${r(f.perDay)}`,
-          `Per week:   ${r(f.perWeek)}`,
-          `Per month:  ${r(f.perMonth)}`,
-          `Per year:   ${f.perYear} (exact, next 365 days)`,
+          `${say(["Per minute", "ក្នុងមួយនាទី"], l.lang)}: ${r(f.perDay / 1440)}`,
+          `${say(["Per hour", "ក្នុងមួយម៉ោង"], l.lang)}:   ${r(f.perDay / 24)}`,
+          `${say(["Per day", "ក្នុងមួយថ្ងៃ"], l.lang)}:    ${r(f.perDay)}`,
+          `${say(["Per week", "ក្នុងមួយសប្តាហ៍"], l.lang)}:   ${r(f.perWeek)}`,
+          `${say(["Per month", "ក្នុងមួយខែ"], l.lang)}:  ${r(f.perMonth)}`,
+          `${say(["Per year", "ក្នុងមួយឆ្នាំ"], l.lang)}:   ${f.perYear} (${say(["exact, next 365 days", "ចំនួនពិតក្នុង 365 ថ្ងៃបន្ទាប់"], l.lang)})`,
           st
             ? `\n${say(["One run every", "មួយដងរាល់"], l.lang)} ${duration(st.avg, l.lang)} (${say(["average", "មធ្យម"], l.lang)})${st.min === st.max ? "" : `, ${say(["uneven", "មិនស្មើ"], l.lang)}`}`
             : "",

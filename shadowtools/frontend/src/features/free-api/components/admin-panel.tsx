@@ -11,7 +11,7 @@ import { freeApiLabel, panel } from "./ui";
 
 /** Editable platform limits with a save button. */
 export default function AdminPanel() {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [policy, setPolicy] = useState<FreeApiPolicy>({});
   const [message, setMessage] = useState("");
@@ -20,12 +20,12 @@ export default function AdminPanel() {
     dispatch(fetchFreeApiPolicyService())
       .unwrap()
       .then(setPolicy)
-      .catch((e: string) => setMessage(`${freeApiLabel(locale, "policyLoadError")} ${e}`));
-  }, [dispatch, locale]);
+      .catch((e: string) => setMessage(`${freeApiLabel(t, "policyLoadError")} ${e}`));
+  }, [dispatch, t]);
 
   async function save() {
     if (Object.values(policy).some((v) => typeof v !== "boolean" && !(Number(v) >= 1)))
-      return setMessage(freeApiLabel(locale, "invalidPolicyNumber"));
+      return setMessage(freeApiLabel(t, "invalidPolicyNumber"));
     try {
       setPolicy(await dispatch(saveFreeApiPolicyService(policy)).unwrap());
       setMessage(t("freeApi.common.saved"));

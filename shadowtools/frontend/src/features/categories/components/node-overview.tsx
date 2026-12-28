@@ -3,7 +3,7 @@
 /* Overview blocks of a node page: subcategory/group cards, popular and featured rows, related nodes. */
 import { ArrowRight } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ToolCard } from "@/components/site/tool-card";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -17,12 +17,14 @@ function ChildCard({ node }: { node: CategorySummary }) {
     <AppLink
       href={ROUTES.PUBLIC.CATEGORY(node.path)}
       data-testid={`child-${node.slug}`}
-      className="group flex h-full min-w-0 flex-col items-start gap-2 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/40"
+      className="group flex h-full min-w-0 flex-col items-start gap-2 rounded-2xl border border-border bg-card p-3 light:p-4 transition-colors hover:border-primary/40"
     >
       <span className="flex w-full min-w-0 items-center gap-2">
-        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-          <CategoryIcon name={node.icon} className="size-5" />
-        </span>
+        <CategoryIconBadge
+          name={node.icon}
+          path={node.path || node.slug}
+          className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"
+        />
         <span className="min-w-0 flex-1">
           <span className="block truncate font-medium" title={node.name}>
             {node.name}

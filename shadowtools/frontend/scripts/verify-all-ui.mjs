@@ -350,6 +350,9 @@ try {
         await snap("initial");
         step = "sample";
         perf.loadMs = Date.now() - started;
+        // The Sample button is in the server HTML before React can hear it: a click before hydration is lost and Run
+        // then uses an empty form (a live request for the network testers).
+        await page.waitForLoadState("networkidle", { timeout: 10_000 }).catch(() => {});
         const sample = shell
           .locator('[data-testid="input-try-sample"], [data-testid="workspace-try-example"], [data-testid="examples-row"] button')
           .first();

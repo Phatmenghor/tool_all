@@ -1,25 +1,22 @@
-# Handoff (generated 2026-12-28T16:39Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-28T16:54Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
 
 ## Progress
-- Fully completed: 918 of 6018 (15.3%)
-- Correctness passed: 5895. Screenshots captured: 6018. Visually reviewed: 1507, with a failure: 563. Browser run failing: 44.
-- Queue: 54 done, 5 active, 92 pending, 1 blocked or failed.
+- Fully completed: 953 of 6018 (15.8%)
+- Correctness passed: 6001. Screenshots captured: 6018. Visually reviewed: 1857, with a failure: 887. Browser run failing: 44.
+- Queue: 64 done, 0 active, 86 pending, 2 blocked or failed.
 
 ## Git
-- Branch development, 55de7d02 Handoff for account switch: queue, review evidence and worker reports (source fixes still uncommitted, unverified)
-- Uncommitted files: 103 (keep them; they may belong to a running worker)
+- Branch development, 6b479037 Handoff: correctness batches F001-F007 evidence and open failures
+- Uncommitted files: 150 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
-- W32 codex since 2026-12-28 23:35
-- W33 codex since 2026-12-28 23:35
-- F008 claude since 2026-12-28 23:33
-- F009 codex since 2026-12-28 23:38
-- W39 codex since 2026-12-28 23:35
+- none
 
 ## Blocked
+- F010: see docs/parallel/reports/F010.md
 - W38: see docs/parallel/reports/W38.md
 
 ## Workers

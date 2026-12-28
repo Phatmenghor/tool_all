@@ -154,10 +154,17 @@ const escAdoc = (s: string): string =>
   oneLine(s)
     .replace(/([\\*_`#+[\]<>{}|^~])/g, "\\$1")
     .replace(/^([=.*-])/, "\\$1");
+/** The escapers trim, so the spaces next to inline code have to be put back ("in the `X` header"). */
+const keepEdges = (s: string, esc: (t: string) => string): string => {
+  const body = esc(s);
+  if (!body) return /\s/.test(s) ? " " : "";
+  return `${/^\s/.test(s) ? " " : ""}${body}${/\s$/.test(s) ? " " : ""}`;
+};
 const adocInline = (c: Cell): string =>
   parts(c)
-    .map((p) => (typeof p === "string" ? escAdoc(p) : p.code ? `\`+${p.code.replace(/\+/g, "\\+").replace(/\r?\n/g, " ")}+\`` : ""))
-    .join("");
+    .map((p) => (typeof p === "string" ? keepEdges(p, escAdoc) : p.code ? `\`+${p.code.replace(/\+/g, "\\+").replace(/\r?\n/g, " ")}+\`` : ""))
+    .join("")
+    .trim();
 export function toAsciiDoc(blocks: Block[]): string {
   const out: string[] = [];
   for (const b of blocks) {
@@ -182,8 +189,9 @@ const escRst = (s: string): string =>
     .replace(/^(\s*)([-+*:.#=])/, "$1\\$2");
 const rstInline = (c: Cell): string =>
   parts(c)
-    .map((p) => (typeof p === "string" ? escRst(p) : p.code ? `\`\`${p.code.replace(/\r?\n/g, " ")}\`\`` : ""))
-    .join("");
+    .map((p) => (typeof p === "string" ? keepEdges(p, escRst) : p.code ? `\`\`${p.code.replace(/\r?\n/g, " ")}\`\`` : ""))
+    .join("")
+    .trim();
 const ind = (t: string, n = 3): string =>
   t
     .split("\n")

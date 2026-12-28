@@ -420,7 +420,7 @@ const toCsv = expTool(
   (rows, w, name, expr) =>
     [
       "index,local,utc,offset,name,expression,zone",
-      ...rows.map((r) => [r.i, csvq(r.local), csvq(r.utc), csvq(r.offset), csvq(name), csvq(expr), csvq(w.zone.id)].join(",")),
+      ...rows.map((r) => [r.i, csvq(r.local), csvq(r.utc), `"${r.offset}"`, csvq(name), csvq(expr), csvq(w.zone.id)].join(",")),
     ].join("\r\n") + "\r\n",
 );
 const toJson = expTool(

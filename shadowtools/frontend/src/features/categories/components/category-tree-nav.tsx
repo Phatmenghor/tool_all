@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { AppLink } from "@/components/custom/app-link";
 import { AppSearchInput } from "@/components/custom/app-search-input";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { filterTree } from "@/lib/category-path";
@@ -31,16 +31,20 @@ function Row({ node, depth, active, onNavigate }: { node: CategoryNode; depth: n
       aria-current={active ? "page" : undefined}
       data-testid={`tree-link-${node.slug}`}
       className={cn(
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-accent",
+        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-accent light:coarse:min-h-[var(--touch-target)]",
         depth === 0 && "font-medium",
-        active ? "bg-primary/10 font-medium text-primary" : "text-foreground/80",
+        active ? "bg-primary/10 light:bg-selected font-medium text-primary" : "text-foreground/80",
       )}
     >
       <span className="flex min-w-0 items-center gap-2">
         {depth === 0 && (
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-muted text-foreground">
-            <CategoryIcon name={node.icon} className="h-3.5 w-3.5" />
-          </span>
+          <CategoryIconBadge
+            name={node.icon}
+            path={node.path || node.slug}
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-muted text-foreground"
+            iconClassName="h-3.5 w-3.5"
+            compact
+          />
         )}
         <span className="truncate">{node.name}</span>
       </span>

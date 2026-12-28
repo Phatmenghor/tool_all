@@ -59,6 +59,8 @@ export function encodeCsv(items: PaletteItem[]): string {
 export function decodeCsv(text: string): PaletteItem[] {
   const lines = text.split(/\r?\n/).filter((l) => l.trim());
   const out: PaletteItem[] = [];
+  let colorColumn = -1;
+  let nameColumn = -1;
   for (let idx = 0; idx < lines.length; idx++) {
     const cols: string[] = [];
     let cur = "";
@@ -79,7 +81,19 @@ export function decodeCsv(text: string): PaletteItem[] {
       } else cur += ch;
     }
     cols.push(cur.trim());
-    if (idx === 0 && cols.some((c) => /^hex$|^color$/i.test(c))) continue;
+    if (idx === 0) {
+      colorColumn = cols.findIndex((column) => /^(hex|color)$/i.test(column));
+      if (colorColumn >= 0) {
+        nameColumn = cols.findIndex((column) => /^name$/i.test(column));
+        continue;
+      }
+    }
+    if (colorColumn >= 0) {
+      const color = tryParse(cols[colorColumn] ?? "");
+      const name = cols[nameColumn]?.replace(/^'/, "") || undefined;
+      if (color) out.push({ color, name, source: hexOf(color) });
+      continue;
+    }
     let found: Col | undefined;
     let name: string | undefined;
     for (const c of cols) {

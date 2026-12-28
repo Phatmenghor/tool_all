@@ -141,7 +141,8 @@ export function splitTop(s: string): string[] {
 
 const n = (v: number) => String(round(v, 2));
 export function stopCss(s: { color: Col; pos: number | null; pos2?: number | null }, fmt: FormatId, precision = 2, modern = false): string {
-  const col = formatColor(s.color, fmt, { precision, modern }).text;
+  const stopFormat = fmt === "hex" && alphaOf(s.color) < 1 ? "hex8" : fmt;
+  const col = formatColor(s.color, stopFormat, { precision, modern }).text;
   return [col, s.pos === null ? "" : `${n(s.pos)}%`, s.pos2 === null || s.pos2 === undefined ? "" : `${n(s.pos2)}%`]
     .filter(Boolean)
     .join(" ");

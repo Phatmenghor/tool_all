@@ -209,6 +209,9 @@ function csvToJson(o: Opts): TextOut {
   const text = textIn(o, "input", true, undefined, "some CSV");
   const choiceD = o.choice("delimiter", ["auto", ...Object.keys(DELIMS)], "auto");
   const delim = choiceD === "auto" ? sniffDelimiter(linesOf(text).slice(0, 10).join("\n")) : DELIMS[choiceD];
+  // The reader takes an open quote as running to the end. A marker row after the text stays on its own only if every quote was closed.
+  const probe = csvRead(`${text}\n\u0001`, delim);
+  if (probe[probe.length - 1].join("") !== "\u0001") throw E("INVALID_CSV", runtimeT("engineErrors.dev.theCsvHasAnUnclosedQuote"));
   let rows = csvRead(text, delim).filter((r) => r.length && r.some((c) => c.trim()));
   if (!rows.length) throw E("INVALID_CSV", runtimeT("engineErrors.dev.theCsvHasNoRows"));
   const conv = o.bool("inferTypes", false) ? infer : (c: string): PyVal => c;

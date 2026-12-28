@@ -43,11 +43,13 @@ const dims = (run: Run, w = 640, h = 360): [number, number] => {
 };
 const fileOut = (bytes: Uint8Array, mime: string, name: string, meta: Record<string, unknown> = {}) =>
   new FileOut(blobOf(bytes, mime), name, { bytes: bytes.length, ...meta });
+/** An empty seed is left out of the result, so the screen shows no blank "Seed" row. */
+const seedMeta = (run: Run) => (run.seed ? { seed: run.seed } : {});
 const escapeXml = (s: string) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const IMG_FMT = ["png", "jpeg", "gif", "webp", "svg"] as const;
 
 async function rasterFile(r: Raster, fmt: string, base: string, svg: string, run: Run): Promise<FileOut> {
-  const meta = { width: r.w, height: r.h, seed: run.seed };
+  const meta = { width: r.w, height: r.h, ...seedMeta(run) };
   if (fmt === "svg") return fileOut(new TextEncoder().encode(svg), "image/svg+xml", `${base}.svg`, meta);
   if (fmt === "jpeg") return fileOut(await jpegBytes(r), "image/jpeg", `${base}.jpg`, meta);
   if (fmt === "gif") return fileOut(await gifBytes([r]), "image/gif", `${base}.gif`, meta);
@@ -174,9 +176,9 @@ const SKIN: Rgb[] = [
 ];
 
 async function multi(run: Run, files: [string, Uint8Array, string][], zipName: string): Promise<FileOut> {
-  if (files.length === 1) return fileOut(files[0][1], files[0][2], files[0][0], { seed: run.seed });
+  if (files.length === 1) return fileOut(files[0][1], files[0][2], files[0][0], seedMeta(run));
   return fileOut(await zipBytes(Object.fromEntries(files.map(([nm, b]) => [nm, b]))), "application/zip", zipName, {
-    seed: run.seed,
+    ...seedMeta(run),
     files: files.length,
   });
 }

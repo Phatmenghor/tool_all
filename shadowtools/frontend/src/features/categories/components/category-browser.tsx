@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import { AppLink } from "@/components/custom/app-link";
 import { AppSearchInput } from "@/components/custom/app-search-input";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { CategoryIcon } from "@/components/site/category-icon";
+import { CategoryIconBadge } from "@/components/site/category-icon";
 import { EmptyState } from "@/components/site/empty-state";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
@@ -57,9 +57,11 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
           <section key={c.id} aria-labelledby={`cat-${c.slug}`} data-testid={`category-${c.slug}`} className="space-y-3">
             <div className="flex items-center justify-between gap-3">
               <div className="flex min-w-0 items-start gap-2">
-                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                  <CategoryIcon name={c.icon} className="size-5" />
-                </span>
+                <CategoryIconBadge
+                  name={c.icon}
+                  path={c.path || c.slug}
+                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"
+                />
                 <div className="min-w-0">
                   <h2 id={`cat-${c.slug}`} className="title-section break-words">
                     {c.name}
@@ -73,7 +75,7 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
               </div>
               <AppLink
                 href={ROUTES.PUBLIC.CATEGORY(c.path)}
-                className="flex min-h-11 shrink-0 items-center text-sm font-medium text-primary hover:underline"
+                className="flex min-h-11 shrink-0 items-center text-sm font-medium text-primary light:text-link hover:underline"
               >
                 {t("common.viewAll")}
               </AppLink>

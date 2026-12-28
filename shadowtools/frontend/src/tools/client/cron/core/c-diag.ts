@@ -88,7 +88,7 @@ export const RULES: DiagRule[] = [
   D(
     "not-allowed",
     ["notrun", "perm", "user", "general"],
-    /not allowed to use this program|cron\.deny|cron\.allow|you \(\S+\) are not allowed/i,
+    /not allowed to use this program|cron\.deny|cron\.allow|you \(\S+\) are not allowed|\(\S+\) (NOT ALLOWED|AUTH \(crontab command not allowed\))/i,
     "The user is blocked by /etc/cron.allow or /etc/cron.deny.",
     "អ្នកប្រើត្រូវបានរារាំងដោយ /etc/cron.allow ឬ /etc/cron.deny។",
     "Look at both files (if cron.allow exists only listed users may use cron) and add or remove the user.",
@@ -143,7 +143,7 @@ export const RULES: DiagRule[] = [
   D(
     "svc-lock",
     ["service", "lock"],
-    /can't lock .*crond?\.pid|already running|cron: can't open or create \/var\/run\/crond\.pid|pidfile/i,
+    /can't lock .*crond?\.pid|already running|cron: can't open or create \/var\/run\/crond\.pid|otherpid may be/i,
     "Another cron daemon or a stale PID file blocks the service.",
     "daemon cron ផ្សេង ឬឯកសារ PID ចាស់រារាំងសេវា។",
     "pgrep -a cron; stop the duplicate; remove a stale /var/run/crond.pid only if no process owns it.",
@@ -575,7 +575,7 @@ export const RULES: DiagRule[] = [
   D(
     "quartz-misfire",
     ["quartz", "notrun", "general"],
-    /[Mm]isfire|Handling .* trigger misfire|misfireInstruction|misfireThreshold/,
+    /[Mm]isfire|missed their scheduled fire-time|Handling .* trigger misfire|misfireInstruction|misfireThreshold/,
     "Quartz recorded a misfire: a trigger could not fire on time (threads busy, scheduler down).",
     "Quartz កត់ត្រា misfire៖ trigger មិនអាចបាញ់ទាន់ពេល (thread រវល់ កម្មវិធីកំណត់ពេលដាច់)។",
     "Check thread pool size, the misfire instruction of the trigger and org.quartz.jobStore.misfireThreshold.",
@@ -602,7 +602,7 @@ export const RULES: DiagRule[] = [
   D(
     "quartz-class",
     ["quartz", "spring", "general"],
-    /ClassNotFoundException|NoClassDefFoundError|JobExecutionException|SchedulerException|NoSuchBeanDefinition|org\.quartz\./,
+    /ClassNotFoundException|NoClassDefFoundError|JobExecutionException|SchedulerException|NoSuchBeanDefinition/,
     "The job class failed to load or the job threw an exception.",
     "class ការងារផ្ទុកមិនបាន ឬការងារបោះ exception។",
     "Read the cause of the JobExecutionException; check the class name stored in the job store matches the deployed code.",

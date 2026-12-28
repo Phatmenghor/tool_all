@@ -179,7 +179,7 @@ const editor = mk({
     const key = line(o, "key", "OnCalendar", true);
     if (!/^[A-Za-z][A-Za-z0-9]*$/.test(key)) fail("bBadName", { name: "key" });
     const value = line(o, "value", "");
-    if (action !== "remove" && key === "OnCalendar") {
+    if (action !== "remove" && key === "OnCalendar" && value !== "") {
       const r = checkOnCalendar(value);
       if (!r.ok) fail("bBadCalendar", { detail: r.error });
     }
@@ -215,15 +215,20 @@ interface Issue {
   severity: "error" | "warning" | "info";
   message: string;
 }
-function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calendars: string[] } {
+function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calendars: string[]; expressions: string[]; persistent: boolean } {
   const u = parseUnit(text);
   const issues: Issue[] = u.problems.map((m) => ({ severity: "error", message: m }));
   const add = (severity: Issue["severity"], message: string) => issues.push({ severity, message });
   if (!u.sections.includes("Timer")) add("error", "There is no [Timer] section.");
   const tkeys = u.entries.filter((e) => e.section === "Timer");
-  const triggers = tkeys.filter((e) => TRIGGER_KEYS.includes(e.key)).map((e) => `${e.key}=${e.value}`);
-  if (triggers.length === 0 && u.sections.includes("Timer")) add("error", `No trigger: add one of ${TRIGGER_KEYS.slice(0, 6).join(", ")}.`);
+  const activeTriggers: typeof tkeys = [];
+  const eventKeys = ["OnClockChange", "OnTimezoneChange"];
+  const isTrue = (value: string) => /^(true|yes|on|1)$/i.test(value);
   for (const e of tkeys) {
+    if (TRIGGER_KEYS.includes(e.key) && !eventKeys.includes(e.key)) {
+      if (e.value === "") activeTriggers.length = 0;
+      else activeTriggers.push(e);
+    }
     if (!TIMER_KEYS.includes(e.key)) add("warning", `line ${e.line}: unknown [Timer] key ${e.key}= (typo?).`);
     if (
       ["OnActiveSec", "OnBootSec", "OnStartupSec", "OnUnitActiveSec", "OnUnitInactiveSec", "AccuracySec", "RandomizedDelaySec"].includes(
@@ -233,16 +238,26 @@ function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calend
       parseTimespan(e.value) === null
     )
       add("error", `line ${e.line}: ${e.key}=${e.value} is not a valid time span (examples: 30s, 5min, 2h, 1d 12h).`);
-    if (e.key === "Persistent" && !/^(true|false|yes|no|on|off|1|0)$/i.test(e.value))
-      add("error", `line ${e.line}: Persistent must be a boolean.`);
+    if (e.key === "OnCalendar" && e.value !== "") {
+      const r = checkOnCalendar(e.value);
+      if (!r.ok) add("error", `line ${e.line}: OnCalendar=${e.value}: ${r.error}.`);
+    }
+    if (["Persistent", ...eventKeys].includes(e.key) && !/^(true|false|yes|no|on|off|1|0)$/i.test(e.value))
+      add("error", `line ${e.line}: ${e.key} must be a boolean.`);
   }
-  const calendars: string[] = [];
-  for (const e of tkeys.filter((x) => x.key === "OnCalendar")) {
-    const r = checkOnCalendar(e.value);
-    if (!r.ok) add("error", `line ${e.line}: OnCalendar=${e.value}: ${r.error}.`);
-    else calendars.push(r.normalized);
+  const triggers = activeTriggers.map((e) => `${e.key}=${e.value}`);
+  for (const key of eventKeys) {
+    const value = get(u, "Timer", key).at(-1) ?? "";
+    if (isTrue(value)) triggers.push(`${key}=${value}`);
   }
-  if (get(u, "Timer", "Persistent").some((v) => /^(true|yes|on|1)$/i.test(v)) && calendars.length === 0)
+  if (triggers.length === 0 && u.sections.includes("Timer")) add("error", `No trigger: add one of ${TRIGGER_KEYS.slice(0, 6).join(", ")}.`);
+  const expressions = activeTriggers.filter((e) => e.key === "OnCalendar").map((e) => e.value);
+  const calendars = expressions.flatMap((expr) => {
+    const r = checkOnCalendar(expr);
+    return r.ok ? [r.normalized] : [];
+  });
+  const persistent = isTrue(get(u, "Timer", "Persistent").at(-1) ?? "");
+  if (persistent && calendars.length === 0)
     add("warning", "Persistent= only has an effect together with OnCalendar=.");
   if (!u.sections.includes("Install"))
     add("warning", "No [Install] section: `systemctl enable` has no effect; add WantedBy=timers.target.");
@@ -254,7 +269,7 @@ function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calend
     if (!UNIT_KEYS.includes(e.key)) add("info", `line ${e.line}: [Unit] key ${e.key}= is not in the common list (check the spelling).`);
   if (get(u, "Timer", "RandomizedDelaySec").length && get(u, "Timer", "AccuracySec").length === 0)
     add("info", "RandomizedDelaySec adds to the default AccuracySec of 1 minute; set AccuracySec=1s for precise starts.");
-  return { issues, triggers, calendars };
+  return { issues, triggers, calendars, expressions, persistent };
 }
 const TIMER_SAMPLE =
   "[Unit]\nDescription=Nightly backup\n\n[Timer]\nOnCalendar=*-*-* 02:00:00\nPersistent=true\nRandomizedDelaySec=10min\n\n[Install]\nWantedBy=timers.target\n";
@@ -303,18 +318,16 @@ const analyzer = mk({
     const r = checkTimer(t);
     const zone = line(o, "timezone", "UTC");
     if (!validZone(zone)) fail("bBadZone", { value: zone.slice(0, 40) });
-    const u = parseUnit(t);
-    const persistent = get(u, "Timer", "Persistent").some((v) => /^(true|yes|on|1)$/i.test(v));
-    const nextRuns = get(u, "Timer", "OnCalendar").flatMap((c) => {
+    const nextRuns = r.expressions.flatMap((c) => {
       const k = checkOnCalendar(c);
       return k.ok ? nextElapses(k.spec, now(), o.int("count", 3, 1, 50), zone).map((x) => fmtIso(x, zone)) : [];
     });
     return {
       triggers: r.triggers,
       realtime: r.calendars,
-      monotonic: r.triggers.filter((x) => !x.startsWith("OnCalendar")),
-      persistent,
-      missedRunBehaviour: persistent
+      monotonic: r.triggers.filter((x) => MONO.includes(x.split("=")[0])),
+      persistent: r.persistent,
+      missedRunBehaviour: r.persistent && r.calendars.length > 0
         ? "A run missed while the machine was off happens once at the next start."
         : "A missed run is skipped.",
       nextRuns: nextRuns.sort(),
@@ -975,7 +988,7 @@ const RULES: Rule[] = [
     id: "timeout",
     re: /(timed out|Timed out|Failed with result 'timeout'|start operation timed out)/,
     cause: "The job ran longer than TimeoutStartSec and was killed.",
-    fix: "Raise TimeoutStartSec or make the job faster; oneshot services default to 90s only when TimeoutStartSec is not set to infinity.",
+    fix: "Raise TimeoutStartSec or make the job faster; oneshot services have no startup timeout by default.",
   },
   {
     id: "start-limit",

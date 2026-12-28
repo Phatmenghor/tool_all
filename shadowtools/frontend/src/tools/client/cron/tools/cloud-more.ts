@@ -310,7 +310,8 @@ ${JSON.stringify({ crons: [{ path, schedule: s.expr }] }, null, 2)}
 
 // app/${path.replace(/^\//, "")}/route.ts (Next.js App Router)
 export async function GET(request: Request) {
-  if (request.headers.get("authorization") !== \`Bearer \${process.env.CRON_SECRET}\`) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret || request.headers.get("authorization") !== \`Bearer \${secret}\`) {
     return new Response("Unauthorized", { status: 401 });
   }
   // TODO: the work of the job
@@ -322,6 +323,29 @@ export async function GET(request: Request) {
     );
   },
 });
+
+/** Cloudflare counts weekdays 1 = Sunday, unlike cron's 0 = Sunday, so numbers are written as names it cannot misread. */
+function cloudflareDays(expr: string): string {
+  const names = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const f = expr.trim().split(/\s+/);
+  if (f.length !== 5) return expr;
+  f[4] = f[4]
+    .split(",")
+    .map((token) => {
+      const m = /^(\d)(?:-(\d))?(\/\d+)?(L|#\d)?$/i.exec(token);
+      if (!m) return token;
+      const [, from, to, step = "", tail = ""] = m;
+      // a range that ends on 7 (Sunday again) would run backwards as names, so it is listed day by day
+      if (to === "7") {
+        const days: string[] = [];
+        for (let d = Number(from); d <= 7; d += Number(step.slice(1) || 1)) days.push(names[d % 7]);
+        return days.join(",");
+      }
+      return names[Number(from) % 7] + (to === undefined ? "" : `-${names[Number(to)]}`) + step + tail;
+    })
+    .join(",");
+  return f.join(" ");
+}
 
 const cloudflare = mk({
   kh: "កម្មវិធីបង្កើត Cloudflare Cron Trigger",
@@ -351,7 +375,7 @@ main = "src/index.ts"
 compatibility_date = "2025-01-01"
 
 [triggers]
-crons = [${JSON.stringify(s.expr)}]
+crons = [${JSON.stringify(cloudflareDays(s.expr))}]
 
 // src/index.ts
 export default {

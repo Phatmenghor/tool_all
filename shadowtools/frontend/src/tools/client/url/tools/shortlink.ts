@@ -37,13 +37,14 @@ const run = async <T>(f: () => Promise<T>): Promise<T> => {
   }
 };
 
-/** The manage token written in the samples: it belongs to no link, so no request is sent for it. */
+/** The manage token written in the samples. It matches only the local test fixture (scripts/db/shortlink-fixture.sh);
+ *  everywhere else the request is refused and the sample shows the steps instead. A sample never deletes. */
 const SAMPLE_TOKEN = "token-from-creation";
 const sampleHelp = (shows: Pair) =>
   out(
     pick([
       [
-        "This is an example. No request was sent and there is no result to show, because the sample link and token are not real.",
+        "This is an example. There is no result to show, because the sample link and token are not real.",
         "",
         "To use this tool with your own link:",
         "1. Create a short link with the URL Shortener.",
@@ -53,7 +54,7 @@ const sampleHelp = (shows: Pair) =>
         `You will then see: ${shows[0]}.`,
       ].join("\n"),
       [
-        "នេះជាឧទាហរណ៍។ គ្មានសំណើត្រូវបានផ្ញើ ហើយគ្មានលទ្ធផលត្រូវបង្ហាញទេ ព្រោះតំណ និង token គំរូមិនមែនជារបស់ពិត។",
+        "នេះជាឧទាហរណ៍។ គ្មានលទ្ធផលត្រូវបង្ហាញទេ ព្រោះតំណ និង token គំរូមិនមែនជារបស់ពិត។",
         "",
         "ដើម្បីប្រើឧបករណ៍នេះជាមួយតំណរបស់អ្នក៖",
         "១. បង្កើតតំណខ្លីដោយកម្មវិធីបង្រួម URL។",
@@ -65,6 +66,16 @@ const sampleHelp = (shows: Pair) =>
     ]),
     "short-link-example.txt",
   );
+
+/** Manage data of a link; null when the sample token was used and no link answers to it. */
+const lookup = async (code: string, token: string) => {
+  if (token !== SAMPLE_TOKEN) return run(() => manageGet(code, token));
+  try {
+    return await manageGet(code, token);
+  } catch {
+    return null;
+  }
+};
 
 const shown = (l: CreatedLink) => ({
   url: l.url,
@@ -368,18 +379,20 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
       if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
-      if (token === SAMPLE_TOKEN)
-        return sampleHelp([
+      const help = () =>
+        sampleHelp([
           "the destination, creation time, expiry, password flag and click counts, and you can delete the link",
           "គោលដៅ ពេលបង្កើត ការផុតកំណត់ ទង់ពាក្យសម្ងាត់ ចំនួនចុច ហើយអ្នកអាចលុបតំណ",
         ]);
       if (o.bool("delete", false)) {
+        if (token === SAMPLE_TOKEN) return help();
         if (!o.bool("confirmDelete", false))
           invalid(pick(["confirm permanent deletion before deleting the link", "ដើម្បីលុបតំណ សូមបើក «បញ្ជាក់ការលុបជាអចិន្ត្រៃយ៍»"]));
         const r = await run(() => manageDelete(code as string, token));
         return { code: r.code, deleted: r.deleted, note: pick(["The link has been permanently deleted.", "តំណត្រូវបានលុបជាអចិន្ត្រៃយ៍។"]) };
       }
-      const m = await run(() => manageGet(code as string, token));
+      const m = await lookup(code as string, token);
+      if (!m) return help();
       return {
         code: m.code,
         shortUrl: m.shortUrl,
@@ -415,12 +428,12 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
       if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
-      if (token === SAMPLE_TOKEN)
+      const m = await lookup(code as string, token);
+      if (!m)
         return sampleHelp([
           "total clicks, clicks of the last 30 days, the busiest day and clicks per day",
           "ចុចសរុប ចុចក្នុង ៣០ ថ្ងៃចុងក្រោយ ថ្ងៃដែលចុចច្រើនបំផុត និងចុចតាមថ្ងៃ",
         ]);
-      const m = await run(() => manageGet(code as string, token));
       const best = m.daily.reduce((a, b) => (b.count > a.count ? b : a), { day: "", count: 0 });
       return {
         code: m.code,
@@ -457,12 +470,12 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid(pick(["enter a short link or its code", "បញ្ចូលតំណខ្លី ឬកូដរបស់វា"]));
       if (!token) invalid(pick(["enter the manage token", "បញ្ចូលថូខឹនសម្រាប់គ្រប់គ្រងតំណ"]));
-      if (token === SAMPLE_TOKEN)
+      const m = await lookup(code as string, token);
+      if (!m)
         return sampleHelp([
           "the expiry date, whether the link has expired and how much time is left",
           "កាលបរិច្ឆេទផុតកំណត់ ថាតើតំណផុតកំណត់ហើយឬនៅ និងពេលនៅសល់",
         ]);
-      const m = await run(() => manageGet(code as string, token));
       const left = m.expiresAt ? Date.parse(m.expiresAt) - Date.now() : null;
       return {
         code: m.code,

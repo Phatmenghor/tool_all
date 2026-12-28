@@ -26,9 +26,9 @@ const R: Record<string, Ref> = {
       ],
       [
         "Why use it",
-        "It lets you test, demo and train without exposing customers, and it can be shared freely.",
+        "It can support tests, demos and training. Assess disclosure risk before sharing data derived from real records.",
         "ហេតុអ្វីត្រូវប្រើ",
-        "វាអនុញ្ញាតឱ្យសាកល្បង បង្ហាញ និងបង្ហាត់ដោយមិនបង្ហាញអតិថិជន ហើយអាចចែករំលែកដោយសេរី។",
+        "វាអាចប្រើសម្រាប់ការសាកល្បង ការបង្ហាញ និងការបណ្ដុះបណ្ដាល។ វាយតម្លៃហានិភ័យនៃការលេចធ្លាយ មុនចែករំលែកទិន្នន័យដែលបានមកពីកំណត់ត្រាពិត។",
       ],
       [
         "Kinds",
@@ -586,15 +586,15 @@ const R: Record<string, Ref> = {
     entries: [
       [
         "Invented is not automatically safe",
-        "Data generated from a model of real records can leak them. Rule-based invented data does not.",
+        "A model trained on real records can leak information about those records. Assess disclosure risk before release.",
         "ប្រឌិតមិនមែនសុវត្ថិភាពដោយស្វ័យប្រវត្តិ",
-        "ទិន្នន័យដែលបង្កើតពីម៉ូដែលនៃកំណត់ត្រាពិតអាចលេចធ្លាយវា។ ទិន្នន័យប្រឌិតតាមច្បាប់មិនលេចធ្លាយទេ។",
+        "ម៉ូដែលដែលបានបណ្ដុះបណ្ដាលលើកំណត់ត្រាពិតអាចធ្វើឱ្យព័ត៌មានអំពីកំណត់ត្រាទាំងនោះលេចធ្លាយ។ វាយតម្លៃហានិភ័យនៃការលេចធ្លាយមុនចេញផ្សាយ។",
       ],
       [
         "Reserved values",
-        "This site uses example domains, reserved IP ranges, test card numbers and SYN- codes so nothing real can match.",
+        "Use reserved domains and IP ranges, published test card numbers and explicit test identifiers to reduce accidental contact with real systems.",
         "តម្លៃបម្រុង",
-        "គេហទំព័រនេះប្រើដូមេនឧទាហរណ៍ ជួរ IP បម្រុង លេខកាតសាកល្បង និងកូដ SYN- ដើម្បីកុំឱ្យមានអ្វីពិតត្រូវគ្នា។",
+        "ប្រើដូមេន និងជួរ IP បម្រុង លេខកាតសាកល្បងដែលបានផ្សព្វផ្សាយ និងលេខសម្គាល់សម្រាប់តេស្ត ដើម្បីកាត់បន្ថយការទាក់ទងប្រព័ន្ធពិតដោយចៃដន្យ។",
       ],
       [
         "Coincidence",

@@ -50,6 +50,16 @@ describe("Palette import/export round-trips", () => {
     expect(back.map((i) => hexOf(i.color))).toEqual(SAMPLE.map((i) => hexOf(i.color)));
   });
 
+  it("reads the declared CSV color column even when palette names are CSS colors", () => {
+    const colors = (csv: string) => decodeCsv(csv).map((item) => [item.name, hexOf(item.color)]);
+    expect(colors("name,hex\nBlue,#2563eb\nGreen,#10b981\nRed,invalid")).toEqual([
+      ["Blue", "#2563eb"],
+      ["Green", "#10b981"],
+    ]);
+    expect(colors('Color,Name\n#b78,"rose, light"')).toEqual([["rose, light", "#bb7788"]]);
+    expect(colors("Primary,#0f172a")).toEqual([["Primary", "#0f172a"]]);
+  });
+
   it("round-trips CSS custom properties", () => {
     const css = encodeCss(SAMPLE, "brand");
     const back = parsePaletteText(css);

@@ -188,11 +188,20 @@ export function assemble(g: Gen, o: Opts, ctx: ShCtx, platform: "bash" | "powers
         parts.push(h2(`Script: ${ctx.scriptPath}`, `ស្គ្រីប៖ ${ctx.scriptPath}`), fence(lines.join("\n"), g.sh ? "sh" : "bash"), "");
       }
     }
+    // A tool can be configuration only (logrotate): then there is no script to save or run.
+    const configFile = !g.script && !g.bash(o, ctx).length ? g.config?.file.replace("<jobName>", ctx.job) : undefined;
     parts.push(
       h2("Install", "ដំឡើង"),
       [
-        `1. ${t("Save the script as", "រក្សាទុកស្គ្រីបជា")} ${ctx.scriptPath}; chmod 0750 ${ctx.scriptPath}`,
-        `2. ${t("Run it once by hand as the cron user and read the output", "ដំណើរការវាម្តងដោយដៃជាអ្នកប្រើ cron ហើយអានលទ្ធផល")}: ${ctx.scriptPath}`,
+        ...(configFile
+          ? [
+              `1. ${t("Save the configuration as", "រក្សាទុកការកំណត់ជា")} ${configFile}; chmod 0644 ${configFile}`,
+              `2. ${t("Run the crontab command once by hand as root and read the output", "ដំណើរការពាក្យបញ្ជា crontab ម្តងដោយដៃជា root ហើយអានលទ្ធផល")}`,
+            ]
+          : [
+              `1. ${t("Save the script as", "រក្សាទុកស្គ្រីបជា")} ${ctx.scriptPath}; chmod 0750 ${ctx.scriptPath}`,
+              `2. ${t("Run it once by hand as the cron user and read the output", "ដំណើរការវាម្តងដោយដៃជាអ្នកប្រើ cron ហើយអានលទ្ធផល")}: ${ctx.scriptPath}`,
+            ]),
         `3. crontab -e ${t("and paste the crontab entry (cron expects a newline at the end of the file)", "ហើយបិទភ្ជាប់បន្ទាត់ crontab (cron ត្រូវការបន្ទាត់ថ្មីនៅចុងឯកសារ)")}`,
         `4. ${t("Check the log after the first scheduled run", "ពិនិត្យកំណត់ហេតុក្រោយការដំណើរការតាមកាលវិភាគដំបូង")}: tail -n 20 ${ctx.logFile}`,
       ].join("\n"),

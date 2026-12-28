@@ -619,7 +619,9 @@
     "fontClassic": "Classic",
     "fontScript": "Script",
     "fontClean": "Clean",
-    "fontBold": "Bold"
+    "fontBold": "Bold",
+    "rangesNoMatch": "No pages match “{{spec}}” in this {{total}}-page PDF.",
+    "rangesFixBeforeSplit": "Some ranges do not match this {{total}}-page PDF. Fix them before splitting."
   },
   "table": {
     "rowsPerPage": "Rows per page",
@@ -1916,6 +1918,7 @@
       "fromPattern": "Rated from the pattern below (no password typed).",
       "passwordBox": "Password to rate",
       "patternBox": "Or describe a password",
+      "patternOff": "Clear the password box to describe a password instead.",
       "encryptedText": "Encrypted text",
       "decryptedText": "Decrypted text",
       "resultNeedsRun": "Press Run to see the result.",
@@ -2177,6 +2180,28 @@
     "admin": {
       "title": "Free API Management",
       "listing": "Listing visibility and ordering"
+    },
+    "ui": {
+      "quickstartTitle": "Quick start",
+      "noEndpoints": "No matching endpoints",
+      "endpointsCount": "endpoints",
+      "invalidJson": "Request JSON is invalid. Check syntax and try again.",
+      "requestCancelled": "Request cancelled",
+      "statusCodesTitle": "Response status codes",
+      "noKeysYet": "No API keys yet",
+      "noKeysHint": "Create a key above to save your own sandbox data and track usage.",
+      "sandboxKeyHint": "Tip: enter your API key in the Playground first to restore or export sandbox records.",
+      "uploadImagesLabel": "Image upload",
+      "accountAuthNote": "Uses your signed-in website account session.",
+      "policyLoadError": "Could not load Free API settings.",
+      "invalidPolicyNumber": "Every numeric limit must be at least 1."
+    },
+    "keyStatus": {
+      "ACTIVE": "Active",
+      "EXPIRING_SOON": "Expiring soon",
+      "DISABLED": "Disabled",
+      "EXPIRED": "Expired",
+      "REVOKED": "Revoked"
     }
   },
   "filters": {
@@ -2771,6 +2796,7 @@
       "mixedListsAndObjectsCannotBe": "Mixed lists and objects cannot be turned into one CSV table.",
       "tooManyDifferentColumns": "Too many different columns.",
       "theCsvHasNoRows": "The CSV has no rows.",
+      "theCsvHasAnUnclosedQuote": "The CSV has a quoted value that is never closed. Add the missing \" mark.",
       "theDataIsNestedTooDeeply": "The data is nested too deeply.",
       "doctypeAndEntityDeclarationsAreNot": "DOCTYPE and ENTITY declarations are not allowed (they can be used for XXE attacks). Remove them and try again.",
       "theXmlIsNestedTooDeeply": "The XML is nested too deeply.",

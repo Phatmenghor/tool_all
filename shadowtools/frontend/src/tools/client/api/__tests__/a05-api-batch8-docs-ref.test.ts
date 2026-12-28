@@ -307,6 +307,12 @@ describe("A05 api-tools known-answer tests (batch 8: documentation & references)
   kat(CAT, "api-documentation-exporter", "Exports AsciiDoc, reStructuredText & valid structured JSON block model", async () => {
     const adoc = await runText("api-documentation-exporter", { format: "asciidoc", examples: false }, PET_V1);
     expect(adoc).toContain("= Pet Store API");
+    // AsciiDoc and reStructuredText need the spaces around inline code to render it as code.
+    expect(adoc).toContain("Default: `+bearerAuth+`");
+    expect(adoc).toContain("in the `+Authorization+` header");
+    const rst = await runText("api-documentation-exporter", { format: "rst", examples: false }, PET_V1);
+    expect(rst).toContain("Default: ``bearerAuth``");
+    expect(rst).toContain("in the ``Authorization`` header");
 
     const jsonRaw = await runText("api-documentation-exporter", { format: "json", examples: false }, PET_V1);
     const doc = JSON.parse(jsonRaw);

@@ -272,7 +272,7 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
             wide: true,
             copy: String(c.d.formula ?? ""),
           },
-          { label: c.m("k.factor"), value: <span className="text-sm font-medium">{String(c.d.factor ?? "")}</span>, wide: true },
+          { label: c.m("k.factor"), value: <span className="text-sm font-medium">{engineText(c.t, String(c.d.factor ?? ""))}</span>, wide: true },
           c.d.inBaseUnit
             ? { label: c.m("k.inBaseUnit"), value: <span className="text-sm font-medium">{String(c.d.inBaseUnit)}</span> }
             : null,

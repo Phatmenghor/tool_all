@@ -21,7 +21,7 @@ const megabytes = (bytes: number) => `${(bytes / 1048576).toFixed(1)} MB`;
 
 /** Usage numbers, charts and sandbox tools for the selected key. */
 export default function DashboardPanel({ apiKey }: { apiKey: string }) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const { keys, usage, statistics } = useAppSelector((s) => s.freeApi);
   const [keyId, setKeyId] = useState<number | null>(null);
@@ -161,7 +161,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
           )}
           <AppCard className={panel}>
             <h3>{t("freeApi.dashboard.restoreTitle")}</h3>
-            {!apiKey && <p className="text-xs text-muted-foreground">{freeApiLabel(locale, "sandboxKeyHint")}</p>}
+            {!apiKey && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "sandboxKeyHint")}</p>}
             <div className="flex flex-wrap gap-2">
               <AppInput
                 className="w-full sm:w-auto"

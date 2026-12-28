@@ -1,4 +1,5 @@
 /* API Tools reference data model and the one factory that turns sections of entries into a searchable bilingual Markdown reference. */
+import { reportWord } from "@/i18n/report-words";
 import { Opts } from "../../shared/opts";
 import { defineTool, isKhmer, out, selectOpt, textOpt, numOpt, type ApiTool, type Pair } from "../core/spec";
 
@@ -84,7 +85,7 @@ export function renderRef(
     for (const x of found) {
       if (shown >= opts.limit) break;
       shown++;
-      lines.push(`### ${x.term}`, "", opts.kh ? x.kh || x.en : x.en, "");
+      lines.push(`### ${opts.kh ? reportWord(x.term) : x.term}`, "", opts.kh ? x.kh || x.en : x.en, "");
       if (x.example) lines.push(x.example.includes("`") ? `Example: ${x.example}` : `Example: \`${x.example}\``, "");
       if (x.link) lines.push(`Link: ${x.link}`, "");
     }

@@ -52,7 +52,7 @@ const STATUS_ROWS = [
 
 /** Request samples and status code table for one endpoint. */
 export default function DocsSnippets({ op, url, json }: Props) {
-  const { t, locale } = useOptionalI18n();
+  const { t } = useOptionalI18n();
   const [language, setLanguage] = useState<SnippetLanguage>("cURL");
   // the typed record id is kept; query values are not, and an unusable id (shown as 0) becomes 1
   const sampleUrl = url.split("?")[0].replace(/\/0(?=\/|$)/, "/1");
@@ -82,7 +82,7 @@ export default function DocsSnippets({ op, url, json }: Props) {
         {snippet}
       </pre>
       <div className="space-y-2">
-        <h3 className="text-xs font-medium text-muted-foreground">{freeApiLabel(locale, "statusCodesTitle")}</h3>
+        <h3 className="text-xs font-medium text-muted-foreground">{freeApiLabel(t, "statusCodesTitle")}</h3>
         <ul className="space-y-1.5 text-sm">
           {STATUS_ROWS.map(([code, key]) => (
             <li key={code} className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">

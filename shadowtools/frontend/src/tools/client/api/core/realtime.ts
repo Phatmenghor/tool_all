@@ -145,7 +145,7 @@ export function parseHeaderLines(text: string): HeaderLine[] {
   }
   return out;
 }
-const SECRET_HEADER = /^(authorization|proxy-authorization|cookie|x-api-key|api-key|x-auth-token|x-access-token)$/i;
+const SECRET_HEADER = /^(authorization|proxy-authorization|cookie|x-api-key|api-key|x-auth-token|x-access-token|x-gitlab-token)$/i;
 export const maskHeader = (h: HeaderLine, redact: boolean): string =>
   `${h.name}: ${redact && SECRET_HEADER.test(h.name) ? "<REDACTED>" : h.value}`;
 

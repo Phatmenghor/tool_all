@@ -1,4 +1,5 @@
 /* Fills missing Khmer copy of a tool's option fields from the categoryText translations. */
+import { humanize } from "@/tools/client/api/core/fields";
 import type { OptionField, ToolDefinitionJson, ToolDetail } from "@/features/categories";
 import { lookupCategoryText } from "@/i18n/category-text";
 
@@ -17,16 +18,38 @@ function pick(t: Translate, existing: string | null | undefined, en: string | un
 /** Some catalogue rows hold a sample document where the field name belongs: show a plain "Input" instead. */
 const fieldName = (label: string) => (label.length > 20 && /^\s*[{[]/.test(label) ? "Input" : label);
 
+/** A catalogue label that is only the option name in title case, with a unit or acronym written wrongly ("Ttl Sec", "Url"). */
+const BADLY_CASED = /\b(Api|Cidrs|Cors|Cpu|Csv|Db|Dns|Html|Http|Id|Ip|Json|Jwt|Kb|Mb|Ms|Rps|Sec|Tls|Ttl|Uri|Url|Ws|Xml)\b/;
+
+/** "Ttl Sec" -> "TTL (sec)". A label somebody wrote by hand is returned as it is. */
+function properLabel(name: string, label: string, type: string): string {
+  const raw = name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").toLowerCase();
+  // "opacityPercent" shown as a label is the field name itself. A checkbox named "fromJson" is a method name: kept.
+  if (label === name && type !== "boolean" && /[a-z][A-Z]/.test(name)) return humanize(name);
+  return label.toLowerCase() === raw && BADLY_CASED.test(label) ? humanize(name) : label;
+}
+
+/** Choices whose word means something else in another tool: "volume" of requests is not sound volume. */
+function choiceKh(t: Translate, f: OptionField, value: string): string | undefined {
+  if (value !== "volume") return undefined;
+  const has = (other: string) => f.options?.some((o) => o.value === other);
+  if (has("concurrency")) return lookupCategoryText(t, "Request volume");
+  return has("filesystem") || has("postgres") ? lookupCategoryText(t, "Docker volume") : undefined;
+}
+
 /** One option field with its Khmer label, help, placeholder, example and choices filled in. */
 function localizeField(t: Translate, f: OptionField): OptionField {
+  const label = properLabel(f.name, fieldName(f.label), f.type);
+  // A "Khmer" label that only repeats the English one follows the corrected English.
+  const labelKh = f.labelKh === f.label ? label : f.labelKh;
   return {
     ...f,
-    label: fieldName(f.label),
-    labelKh: pick(t, f.labelKh, fieldName(f.label)),
+    label,
+    labelKh: pick(t, labelKh, label),
     helpKh: pick(t, f.helpKh, f.help),
     placeholderKh: pick(t, f.placeholderKh, f.placeholder),
     exampleKh: pick(t, f.exampleKh, f.example),
-    options: f.options?.map((o) => ({ ...o, labelKh: pick(t, o.labelKh, o.label) })),
+    options: f.options?.map((o) => ({ ...o, labelKh: choiceKh(t, f, o.value) ?? pick(t, o.labelKh, o.label) })),
   };
 }
 

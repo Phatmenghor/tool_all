@@ -677,7 +677,9 @@ const missed = tool({
       .map((e) => e.t as number)
       .sort((a, b) => a - b);
     if (obs.length === 0) invalid("no job start found in the log (check the command filter)");
-    const from = obs[0] - 1000;
+    // a first start that is a little late still belongs to the slot just before it
+    const slot = runsBefore(cron, obs[0] + 1000, 1, zone)[0];
+    const from = slot && obs[0] - slot.utc <= tol ? slot.utc - 1000 : obs[0] - 1000;
     const to = obs[obs.length - 1] + 1000;
     const expected: number[] = [];
     let cursor = from;

@@ -216,6 +216,9 @@ const config: Config = {
         },
 
         // Standard shadcn colors
+        header: "hsl(var(--header) / <alpha-value>)",
+        link: "hsl(var(--link) / <alpha-value>)",
+        selected: "hsl(var(--selection) / <alpha-value>)",
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",
         card: {
@@ -329,7 +332,10 @@ const config: Config = {
   },
   plugins: [
     require("tailwindcss-animate"), // eslint-disable-line @typescript-eslint/no-require-imports
-    ({ addVariant }: { addVariant: (name: string, rule: string) => void }) => addVariant("coarse", "@media (pointer: coarse)"),
+    ({ addVariant }: { addVariant: (name: string, rule: string) => void }) => {
+      addVariant("coarse", "@media (pointer: coarse)");
+      addVariant("light", ":where(:root:not(.dark)) &");
+    },
   ],
 };
 

@@ -1,6 +1,7 @@
 /* Shared building blocks of the API authentication and security tools: byte/hash/HMAC helpers (synchronous, @noble/hashes), random
  * token generation (crypto.getRandomValues, rejection sampling), form encoding, JWT decoding, OAuth token requests, redaction and
  * the common network runner. Nothing here stores anything or talks to a ShadowTools server. */
+import { reportTitle } from "@/i18n/report-words";
 import { hmac } from "@noble/hashes/hmac.js";
 import { md5, sha1 } from "@noble/hashes/legacy.js";
 import { sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
@@ -123,7 +124,7 @@ export type Section = [title: string, body: string];
 export function report(parts: readonly (Section | null | undefined | false)[], notice = true): string {
   const text = parts
     .filter((p): p is Section => !!p && p[1] !== "")
-    .map(([t, b]) => `## ${t}\n${b}`)
+    .map(([t, b]) => `## ${reportTitle(t)}\n${b}`)
     .join("\n\n");
   return notice ? `${text}\n\n${pick(NOTICE)}\n` : `${text}\n`;
 }
@@ -460,7 +461,10 @@ export async function runNetwork(steps: NetStep[], o: Opts): Promise<{ text: str
       ]);
     }
   }
-  if (dry) parts.push(["Dry run", "Nothing was sent. Turn off dryRun to send the request from your browser (the target must allow CORS)."]);
+  if (dry) parts.push(["Dry run", pick([
+      "Nothing was sent. Turn off dryRun to send the request from your browser (the target must allow CORS).",
+      "គ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ dryRun ដើម្បីផ្ញើសំណើពីកម្មវិធីរុករករបស់អ្នក (គោលដៅត្រូវអនុញ្ញាត CORS)។",
+    ])]);
   return { text: report(parts), outcomes };
 }
 

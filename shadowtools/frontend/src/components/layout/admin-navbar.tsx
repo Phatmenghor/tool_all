@@ -22,7 +22,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
   const breadcrumbs = getAdminBreadcrumbs(pathname).map((c) => ({ ...c, label: t(ADMIN_LABEL_KEYS[c.label] ?? c.label) }));
 
   return (
-    <header className="sticky top-0 z-20 flex h-[var(--header-height)] items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:gap-3 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-[var(--header-height)] items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 light:bg-header light:supports-[backdrop-filter]:bg-header sm:gap-3 sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
         <AppButton
           variant="ghost"
