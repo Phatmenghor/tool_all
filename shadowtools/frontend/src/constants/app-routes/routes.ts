@@ -108,6 +108,7 @@ export const ADMIN_LABEL_KEYS: Record<string, string> = {
   Settings: "adminNav.settings",
   Feedback: "adminNav.feedback",
   "Tool usage logs": "adminNav.toolUsageLogs",
+  Verification: "adminNav.verification",
   "My profile": "adminNav.myProfile",
   Edit: "adminNav.edit",
 };

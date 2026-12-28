@@ -7,7 +7,7 @@
  * - fades in once loaded and shows a soft skeleton while loading */
 "use client";
 
-import { useEffect, useState, type ImgHTMLAttributes } from "react";
+import { useEffect, useRef, useState, type ImgHTMLAttributes } from "react";
 import { mediaSrcSet, mediaUrl, type ImageSize } from "@/lib/media";
 import { cn } from "@/lib/utils";
 
@@ -48,11 +48,14 @@ export function AppImage({
 }: AppImageProps) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     setFailed(false);
-    setLoaded(false);
+    // An image can finish loading before React hydrates, and then onLoad never fires here.
+    const node = imgRef.current;
+    setLoaded(!!node?.complete && node.naturalWidth > 0);
   }, [src]);
 
   const useFallback = !src || failed;
@@ -63,6 +66,7 @@ export function AppImage({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       {...rest}
+      ref={imgRef}
       src={resolved}
       srcSet={srcSet}
       alt={alt}
