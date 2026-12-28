@@ -56,9 +56,124 @@ W28	done	claude	2026-12-28 21:26	UI/UX pass: old task A09, open UI items in docs
 W29	done	claude	2026-12-28 21:25	UI/UX pass: dev sec specs, per-screen UX review not done in W20 (wording, grouping, samples, error states)	code review + empty/bad-input probe, no code change; 57 tests pass; small items in W29.md; not browser-verified
 W30	done	claude	2026-12-28 21:27	UI/UX pass: visual findings in docs/parallel/reports/visual-v2.md: connection URI breaking mid-word (src/components/tools/key-value-report.tsx), unrounded average-colour floats and English report labels (src/tools/client/color)	labels added by coordinator; URI wrap and float rounding fixed by worker E
 W31	done	claude	2026-12-28 21:24	UI/UX pass: natural Khmer titles for colour tools (seeded in V68__color_tools.sql): add a NEW Flyway migration in shadowtools/backend, never edit an applied one; see docs/parallel/reports/visual-v2.md	V89 migration renames 389 kh colour titles; 5 backend tests pass on H2; not deployed or browser-checked
-W32	pending	-	-	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: colour tools (src/tools/client/color, src/workspace/screens/color)	-
-W33	pending	-	-	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: jwt and crypto tools (src/tools/client/jwt, src/tools/client/crypto, src/workspace/screens/jwt, src/workspace/screens/crypto)	-
-W34	pending	-	-	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: api, url, nginx, cron, docker and git tools (their src/tools/client and src/workspace/screens folders)	-
-W35	pending	-	-	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: every other slug in the queue (their src/tools/client and src/workspace/screens folders)	-
-W36	pending	-	-	UI/UX pass: move FREE_API_LABELS (src/features/free-api/components/ui.ts) and EXTRA_KH (src/components/tools/pdf/pdf-ui-i18n.ts) into src/i18n/messages (src/features/free-api, src/components/tools/pdf, src/i18n/messages)	-
-W37	pending	-	-	UI/UX pass: open items in docs/parallel/reports/W29.md: csv-to-json accepts an unterminated quote, missing-option errors show the raw option name, password pattern box has no explanation (src/tools/client/csv, src/tools/client/sec, src/workspace/screens/text-data-security)	-
+W32	active	codex	2026-12-28 23:21	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: colour tools (src/tools/client/color, src/workspace/screens/color)	codex stopped (exit 1) before finishing; released for another agent
+W33	pending	codex	2026-12-28 23:20	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: jwt and crypto tools (src/tools/client/jwt, src/tools/client/crypto, src/workspace/screens/jwt, src/workspace/screens/crypto)	codex stopped (exit 1) before finishing; released for another agent
+W34	done	claude	2026-12-28 23:08	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: api, url, nginx, cron, docker and git tools (their src/tools/client and src/workspace/screens folders)	61 slugs reviewed: 110 PASS, 12 FAIL open (nginx report English, docker volume term, upload button overlap)
+W35	done	claude	2026-12-28 23:07	UI/UX pass: visual review of retaken screenshots in backups/ui-evidence (slugs in docs/report/control/queue.txt, only rows newer than 2026-12-28 22:45 in docs/report/results/ui-*.jsonl); record only images you looked at in docs/report/visual/<your ai>-<task id>.csv with the header of claude.csv; fix real defects in your own family files: every other slug in the queue (their src/tools/client and src/workspace/screens folders)	16 slugs reviewed: 30 PASS, 2 FAIL fixed in source, need recapture
+W36	done	claude	2026-12-28 23:05	UI/UX pass: move FREE_API_LABELS (src/features/free-api/components/ui.ts) and EXTRA_KH (src/components/tools/pdf/pdf-ui-i18n.ts) into src/i18n/messages (src/features/free-api, src/components/tools/pdf, src/i18n/messages)	labels moved into en/kh messages; 67 tests pass; browser not verified
+W37	done	claude	2026-12-28 23:02	UI/UX pass: open items in docs/parallel/reports/W29.md: csv-to-json accepts an unterminated quote, missing-option errors show the raw option name, password pattern box has no explanation (src/tools/client/csv, src/tools/client/sec, src/workspace/screens/text-data-security)	CSV quote error and password pattern note fixed; raw option name in shared/opts.ts left for coordinator; 118 tests pass
+F001	done	claude	2026-12-28 23:10	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	49 PASS / 0 FAIL / 1 NOT TESTED
+F002	done	claude	2026-12-28 23:12	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	PASS 50 / FAIL 0 / NOT TESTED 0
+F003	done	claude	2026-12-28 23:14	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	49 PASS / 0 FAIL / 1 NOT TESTED
+F004	active	claude	2026-12-28 23:12	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F005	active	claude	2026-12-28 23:14	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F006	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F007	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F008	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F009	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F010	pending	-	-	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+V001	done	claude	2026-12-28 23:03	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	visual rows: see docs/report/visual/claude-V001.csv; PASS/FAIL per counts in V001.md; docrender spacing fix
+V002	done	claude	2026-12-28 23:04	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	69 PASS / 59 FAIL rows (28 tools), claude-V002.csv; regression-generator input language fix
+V003	done	claude	2026-12-28 23:07	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	60 PASS / 71 FAIL rows (31 tools), claude-V003.csv
+V004	done	claude	2026-12-28 23:09	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	116 rows: 78 PASS, 38 FAIL
+V005	done	claude	2026-12-28 23:10	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	141 rows: 50 PASS, 91 FAIL
+V006	done	claude	2026-12-28 23:11	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	126 rows: 77 PASS, 49 FAIL
+V007	done	claude	2026-12-28 23:14	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	63 PASS, 68 FAIL (33 tools with a FAIL)
+V008	done	claude	2026-12-28 23:14	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	58 PASS / 74 FAIL rows (32 of 50 tools with a FAIL)
+V009	done	claude	2026-12-28 23:15	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	67 PASS / 53 FAIL rows (20 of 50 tools with a FAIL)
+V010	done	claude	2026-12-28 23:16	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	21 PASS / 121 FAIL rows (42 of 50 tools with a FAIL)
+V011	done	claude	2026-12-28 23:17	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	1 PASS / 149 FAIL rows (50 of 50 tools with a FAIL)
+V012	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V013	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V014	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V015	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V016	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V017	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V018	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V019	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V020	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V021	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V022	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V023	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V024	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V025	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V026	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V027	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V028	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V029	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V030	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V031	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V032	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V033	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V034	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V035	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V036	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V037	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V038	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V039	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V040	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V041	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V042	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V043	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V044	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V045	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V046	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V047	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V048	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V049	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V050	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V051	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V052	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V053	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V054	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V055	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V056	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V057	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V058	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V059	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V060	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V061	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V062	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V063	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V064	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V065	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V066	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V067	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V068	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V069	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V070	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V071	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V072	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V073	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V074	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V075	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V076	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V077	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V078	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V079	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V080	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V081	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V082	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V083	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V084	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V085	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V086	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V087	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V088	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V089	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V090	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V091	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V092	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V093	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V094	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V095	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V096	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V097	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V098	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V099	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V100	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V101	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V102	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+F000	done	claude	2026-12-28 23:03	Correctness batch: make the 3 short-url tool samples work against a test fixture in the LOCAL dev database only (alias aB3xY9, manage token token-from-creation; script it under scripts/, never touch production)	PASS 3 / FAIL 0 / NOT TESTED 0 (browser not rebuilt)
+W38	pending	-	-	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	-
+W39	pending	-	-	UI/UX pass: dashboard section 15 of docs/MASTER_REQUIREMENTS.md: English/Khmer/desktop/tablet/mobile verified counts, swap and CPU, latest commit, search and filter of failing tools with details and screenshot path (scripts/dashboard.mjs)	-

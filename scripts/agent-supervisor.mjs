@@ -9,8 +9,10 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = (f) => root + f;
-const BASE = { codex: 4, antigravity: 2, claude: 1 };
-const MAX_CLAUDE = 7;
+// Claude about 75%, Codex 25% (user, 2026-12-28): 3+1, or 6+2 while the machine has room. Antigravity is disabled.
+const BASE = { codex: 1, claude: 3 };
+const ROOMY = { codex: 2, claude: 6 };
+const MAX_CLAUDE = 6;
 const MINUTE = 60_000;
 // Matched against the last lines of a failed run only.
 const CAUSES = [
@@ -20,10 +22,11 @@ const CAUSES = [
   ["rate limit", /rate.?limit|too many requests|\b429\b|overloaded/i, 5],
   ["context full", /context (length|window)|prompt is too long|maximum context/i, 0],
 ];
-const providers = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, { until: 0, reason: "", crashes: 0, capacity: null, probe: false }]));
+const providers = Object.fromEntries(["codex", "claude"].map((ai) => [ai, { until: 0, reason: "", crashes: 0, capacity: null, probe: false }]));
 const children = new Map(); // pid -> {ai, log}
 let runs = 0;
 let capacityAt = 0;
+let handoffAt = 0;
 
 const sh = (cmd, args) => {
   try {
@@ -33,7 +36,7 @@ const sh = (cmd, args) => {
   }
 };
 const note = (text) => appendFileSync(file("docs/parallel/supervisor-history.log"), `${new Date().toISOString().slice(0, 19)} ${text}\n`);
-const pending = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => /^W\d+\tpending\t/.test(l)).length;
+const pending = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => /^[WFV]\d+\tpending\t/.test(l)).length;
 // Includes workers started by hand or by an earlier supervisor, so a restart never doubles them.
 const running = (ai) => sh("pgrep", ["-f", `agent-worker.sh ${ai}$`]).split("\n").filter(Boolean).length;
 
@@ -46,7 +49,6 @@ function readCapacity() {
     return found.length ? Math.min(...found) : null;
   };
   providers.codex.capacity = lowest(block("Codex (OpenAI)", "Gemini (Antigravity)"), "(?:5-hour|Weekly) limit");
-  providers.antigravity.capacity = lowest(block("Gemini (Antigravity)"), "Gemini (?:weekly|5-hour)");
 }
 
 function unavailable(ai) {
@@ -81,17 +83,22 @@ let previous = "";
 function tick() {
   if (existsSync(file("docs/parallel/STOP"))) process.exit(0);
   sh("bash", ["scripts/task.sh", "reap"]);
+  if (Date.now() - handoffAt > 5 * MINUTE) {
+    handoffAt = Date.now();
+    sh("node", ["scripts/handoff.mjs"]);
+  }
   if (Date.now() - capacityAt > 5 * MINUTE) {
     capacityAt = Date.now();
     readCapacity();
   }
   const reasons = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, unavailable(ai)]));
-  const lost = ["codex", "antigravity"].reduce((n, ai) => n + (reasons[ai] ? BASE[ai] : 0), 0);
-  const target = { codex: reasons.codex ? 0 : BASE.codex, antigravity: reasons.antigravity ? 0 : BASE.antigravity, claude: reasons.claude ? 0 : Math.min(MAX_CLAUDE, BASE.claude + lost) };
   const free = Number(/free percentage:\s*(\d+)/.exec(sh("memory_pressure", ["-Q"]))?.[1] ?? 100);
   const load = loadavg()[0];
+  const mix = load < cpus().length && free > 40 ? ROOMY : BASE;
+  const lost = reasons.codex ? mix.codex : 0;
+  const target = { codex: reasons.codex ? 0 : mix.codex, claude: reasons.claude ? 0 : Math.min(MAX_CLAUDE, mix.claude + lost) };
   const swap = Number(/used = (\d+)/.exec(sh("sysctl", ["-n", "vm.swapusage"]))?.[1] ?? 0);
-  const busy = free < 15 || load > cpus().length * 1.5 || (swap > 8192 && free < 30); // macOS keeps swap long after the pressure is gone; no new processes until it calms down
+  const busy = free < 15 || load > cpus().length * 2 || (swap > 8192 && free < 30); // macOS keeps swap long after the pressure is gone; no new processes until it calms down
   const active = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, running(ai)]));
   for (const [ai, p] of Object.entries(providers)) if (p.probe) target[ai] = Math.min(target[ai], 1);
   const queue = pending();

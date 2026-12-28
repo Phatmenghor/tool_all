@@ -38,3 +38,6 @@ case "$cmd" in
   *) sed -n 2,9p "$0"; exit 1;;
 esac
 echo "checkpoint saved ($cmd)"
+
+# refresh the handoff for the next session or account
+command -v node >/dev/null && node "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)/scripts/handoff.mjs" >/dev/null 2>&1 || true

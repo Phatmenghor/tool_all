@@ -2,11 +2,14 @@
 
 Start every session (Claude Desktop, Claude Code CLI, Codex CLI, Antigravity) with:
 
+0. `docs/HANDOFF.md` (current state, next actions; generated), then `docs/MASTER_REQUIREMENTS.md` and `docs/DECISIONS.md`.
+   A new session or account continues from these without asking the user to repeat anything; `docs/HISTORY.md` only when needed.
 1. `bash scripts/resume.sh`: jobs, locks, containers, images, migrations, checks already passed, accounts.
 2. `docs/CHECKPOINT.md`: last completed task and next pending task (short).
 3. `docs/PROJECT_MEMORY.md`: rules, map of the repo, status.
 
-After every finished task run `bash scripts/checkpoint.sh done|next|running|verified ...` so a swapped account or a
+Never write passwords, keys, tokens, cookies or customer data into any of these files. `bash scripts/checkpoint.sh` also
+refreshes the handoff. After every finished task run `bash scripts/checkpoint.sh done|next|running|verified ...` so a swapped account or a
 restarted session continues in under a minute without repeating finished work. Commit and push rules are in the protocol below.
 
 ## This work PC (GIT-MENGHOR): no Java on the host

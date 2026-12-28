@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-28 22:28 by claude
-- **Last completed:** UI/UX pass W01-W31 (code), light palette, title scale, task queue + fallback supervisor + dashboard; tsc/lint/17862 vitest, backend 549 H2+PG, page audit (no overflow/contrast) (2026-12-28 22:28)
-- **Next pending:** Browser verification of tools (A15-A24): rm docs/report/control/sweep.pause, node scripts/report/supervisor.mjs, review screenshots, fix 69 open visual FAILs in docs/report/visual/claude-v2.csv
+Updated: 2026-12-28 23:22 by claude
+- **Last completed:** Cross-session memory: docs/HANDOFF.md (auto every 5 min), MASTER_REQUIREMENTS.md, DECISIONS.md; W38/W39 queued (2026-12-28 23:22)
+- **Next pending:** Verification queues: docs/TASKS.tsv F*/V* batches (BRIEF_VERIFY.md), Claude in-app agents + supervisor (codex only, out of credits; antigravity disabled). After batches: run tsc/lint/vitest, commit, rebuild, recapture fixed slugs (docs/parallel/reports/visual-fix-2.md, W34, W35)
 - **Running now:** UI/UX pass: scripts/agent-worker.sh (2x codex, 1x antigravity) working docs/TASKS.tsv W01-W20; baseline audit in backups/ui-audit/baseline; light tokens + title styles applied, uncommitted. When W tasks done: review diff, tsc, lint, vitest, rebuild, node scripts/audit-pages.mjs after --touch=yes, compare dark screenshots, commit
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 
