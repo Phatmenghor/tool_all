@@ -10,3 +10,6 @@ backend-full-h2-pg16	500507caeabe	2026-12-28 01:38	548/0/0 on H2 and on throwawa
 a07-known-answers	fb541d102bfe	2026-12-28 08:56	15 A07 Vitest files, 161 assertions passed under codex lock, 0 failed. codex-tools.csv tracks remainder.
 a07-continuation-passed	88bbce92a48d	2026-12-28 09:10	112 targeted independent output checks passed in recorded batches (see codex-tools.csv); sql-test-case-generator failed separately.
 a05-api-url	999413e77691	2026-12-28 09:31	vitest api+url+docs: 2035 pass, 0 fail, 2 skip
+frontend	7bda9ac1c222	2026-12-28 19:37	tsc+lint clean, vitest 17704 pass 9 skip (2026-12-28 MacBook)
+backend	7bda9ac1c222	2026-12-28 19:37	548/0/0 on H2 and PostgreSQL 16
+sweep	74978dcd52c2	2026-12-28 19:39	2891/6018 approved; execution FAIL 137, translation FAIL 401, validation FAIL 2

@@ -56,3 +56,6 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-28 09:31 [claude] verified a05-api-url: vitest api+url+docs: 2035 pass, 0 fail, 2 skip
 - 2026-12-28 09:31 [claude] A05 api/url triage: 798 tools PASS, 8 engine fixes, not committed
 - 2026-12-28 09:41 [claude] A16 visual review of desktop-en-light + 2 phone variants; shared UI fixes uncommitted, retest list docs/report/control/queue-after-rebuild.txt needs a frontend rebuild first
+- 2026-12-28 19:37 [claude] verified frontend: tsc+lint clean, vitest 17704 pass 9 skip (2026-12-28 MacBook)
+- 2026-12-28 19:37 [claude] verified backend: 548/0/0 on H2 and PostgreSQL 16
+- 2026-12-28 19:39 [claude] verified sweep: 2891/6018 approved; execution FAIL 137, translation FAIL 401, validation FAIL 2

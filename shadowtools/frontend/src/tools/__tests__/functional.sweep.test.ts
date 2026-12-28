@@ -97,9 +97,9 @@ const NAMES = new Set(
     "verdana jsonpath jmespath scram-sha-256 crc32 crc32-bzip2 m4r mp3 android iphone crc32c gson moshi " +
     "jackson kotlinx.serialization system.text.json newtonsoft.json " +
     "urn:ietf:params:oauth:grant-type:device_code dataclasses typeddict rsa-3072 t-sql pl/sql bigquery amazon " +
-    "redshift spark toascii tounicode rfc1924 xor pchar time_series tenant_id cdata img python-psycopg php-pdo " +
+    "redshift spark rfc1924 xor pchar time_series tenant_id cdata img python-psycopg php-pdo " +
     "csharp-npgsql go-sql dot.case path/case train-case ssh-to-pem pem-to-ssh pinterest tiktok lf crc64-xz " +
-    "crc64-ecma-182 ibm uts46 hikaricp sqlalchemy oaep pkcs1 userinfo effectiveport href html4 html5 dataclass " +
+    "crc64-ecma-182 ibm uts46 hikaricp sqlalchemy oaep pkcs1 userinfo href html4 html5 dataclass " +
     "icao text/plain application/json text/html image/png image/jpeg image/svg+xml application/pdf " +
     "filter[type]=cafe filter.type=cafe tags=a&tags=b rsa-oaep-aes-256-gcm x25519-hkdf-aes-256-gcm argon2i " +
     "argon2d pbkdf2-sha256 pbkdf2-sha512 crc8 crc8-maxim crc16-arc crc16-ccitt-false crc16-xmodem crc16-modbus " +
@@ -117,14 +117,14 @@ const NAMES = new Set(
     "json-patch merge-patch graphql utf-16 accept-language accept-charset accept-encoding odata dotnet9 " +
     "kotlin-uuid jvm-uuid mtls problem+json jsonapi spring-actuator docker-compose aws-alb sid tns tcps quic " +
     "http3 incr lua-padded aws-cn innodb ejson jwt-bearer oauth2-client-credentials oauth2-authorization-code " +
-    "oauth2-password oauth2-implicit openid-connect mutual-tls setbaseimage setuser setworkdir addexpose " +
-    "setcmd setentrypoint sethealthcheck removeinstruction rsql siren openid utf8-hex utf16-hex binary32 " +
-    "binary64 urn tel ipv4 ipv6 gpx chartjs utf-8-bom tgz textdirective linktag httpheader ios botstart " +
-    "streetview outlook office365 yahoo ics byname byvalue htmlform facebook linkedin youtube reddit whatsapp " +
-    "telegram snapchat amazon-tag findreplace setpath replacesegment noopener nofollow ugc htaccess " +
+    "oauth2-password oauth2-implicit openid-connect mutual-tls " +
+    "rsql siren openid utf8-hex utf16-hex binary32 " +
+    "binary64 urn tel ipv4 ipv6 gpx chartjs utf-8-bom tgz ios " +
+    "outlook office365 yahoo ics facebook linkedin youtube reddit whatsapp " +
+    "telegram snapchat amazon-tag noopener nofollow ugc htaccess " +
     "aws-api-gateway ftps oracle-sid h2-mem h2-file h2-tcp hsqldb-mem libpq ado mongodb+srv rediss amqp amqps " +
-    "mqtt mqtts ldap ldaps vercel http-ruby apk dnf setimage removeenv addport removeport addvolume addprofile " +
-    "setrestart setcommand renameservice removeservice env_file buildx zstd windows/amd64 darwin/arm64 vepa " +
+    "mqtt mqtts ldap ldaps vercel http-ruby apk dnf " +
+    "env_file buildx zstd windows/amd64 darwin/arm64 vepa " +
     "passthru udp nfs cifs tmpfs rshared rslave rprivate gitbash mssql rabbitmq grafana minio influxdb gelf " +
     "fluentd awslogs splunk etwlogs gcplogs logentries wincred syft trivy docker-scout vuln,secret " +
     "vuln,secret,misconfig cyclonedx quickview cves sbom local0 local1 local2 local3 local4 local5 local6 " +
