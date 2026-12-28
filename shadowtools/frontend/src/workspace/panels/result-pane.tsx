@@ -78,6 +78,8 @@ export function ResultPane({
   const [preview, setPreview] = useState<FilePreviewTarget | null>(null);
 
   const text = output?.text;
+  // An image result with a report (size, source…) still has to show the picture, not only the numbers.
+  const image = useMemo(() => (output?.file?.mime.startsWith("image/") && !output.text ? toBlob(output) : null), [output]);
   const hasText = text !== undefined && text !== "";
   const parsed = useMemo(() => (hasText ? tryParseJson(text!) : { ok: false as const }), [hasText, text]);
   const table = useMemo(() => (parsed.ok ? toTable(parsed.value) : null), [parsed]);
@@ -248,6 +250,9 @@ export function ResultPane({
   } else if (report && showReport && view === "report") {
     body = (
       <div className="h-full overflow-auto p-3 sm:p-4" data-testid="result-report">
+        {image && output.file && (
+          <FilePreview blob={image} name={output.file.name} mime={output.file.mime} className="mb-3 h-72 shrink-0 rounded-lg" />
+        )}
         {renderReport ? (
           renderReport(report)
         ) : (

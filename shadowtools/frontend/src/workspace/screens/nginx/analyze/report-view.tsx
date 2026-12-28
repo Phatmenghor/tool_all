@@ -78,11 +78,11 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
             <span className="text-[10px] text-muted-foreground">{report.score}/100</span>
           </div>
         ) : null}
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-40">
           <p className="font-semibold">{report.title}</p>
           <p className="text-muted-foreground">{report.verdict.text}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <AppButton
             size="sm"
             variant="outline"

@@ -21,6 +21,13 @@ interface ToolHeaderProps {
   action?: ReactNode;
 }
 
+/** Seeded descriptions were cut at exactly 240 characters, often mid-word: end those on a whole word. */
+function tidyDescription(description: string) {
+  const text = description.replaceAll("`", "");
+  if (description.length !== 240 || /[.!?។)]$/.test(text)) return text;
+  return `${text.slice(0, text.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "")}…`;
+}
+
 export function ToolHeader({ title, description, visual, slug, backHref, backLabel, backInMobileTrail, badge, action }: ToolHeaderProps) {
   return (
     <header
@@ -45,7 +52,7 @@ export function ToolHeader({ title, description, visual, slug, backHref, backLab
       <div>{action}</div>
       {badge && <div className="col-span-full empty:hidden">{badge}</div>}
       {description && (
-        <p className="col-span-full hidden break-words text-sm text-muted-foreground sm:block">{description.replaceAll("`", "")}</p>
+        <p className="col-span-full hidden break-words text-sm text-muted-foreground sm:block">{tidyDescription(description)}</p>
       )}
     </header>
   );

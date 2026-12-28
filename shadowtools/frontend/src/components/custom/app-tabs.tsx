@@ -42,8 +42,8 @@ export interface AppTabsProps<T extends string = string> {
 const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: string }> = {
   pill: { list: "flex flex-wrap items-center gap-1.5", tab: "focus-visible:ring-2 focus-visible:ring-ring", on: "", off: "" },
   underline: {
-    list: "flex shrink-0 items-center gap-0.5 border-b border-border/60 bg-muted/10 px-2",
-    tab: "border-b-2 px-3 text-xs font-medium transition-colors focus-visible:bg-muted motion-reduce:transition-none",
+    list: "flex shrink-0 items-center gap-0.5 overflow-x-auto border-b border-border/60 bg-muted/10 px-2",
+    tab: "shrink-0 whitespace-nowrap border-b-2 px-3 text-xs font-medium transition-colors focus-visible:bg-muted motion-reduce:transition-none",
     on: "border-primary text-primary",
     off: "border-transparent text-muted-foreground hover:text-foreground",
   },

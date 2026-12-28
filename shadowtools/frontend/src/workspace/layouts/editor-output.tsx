@@ -7,7 +7,7 @@ import { ToolAssist, hasToolAssist } from "@/components/tools/tool-assist";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { localizeCategoryText } from "@/i18n/category-text";
 import { outputLabelOf } from "../lib/labels";
-import type { LayoutProps } from "../lib/types";
+import type { CodeLanguage, LayoutProps } from "../lib/types";
 import { InputEditor } from "../panels/input-editor";
 import { ResultPane } from "../panels/result-pane";
 import { RunBar } from "../panels/run-bar";
@@ -15,6 +15,11 @@ import { StatusContent } from "../panels/status-content";
 import { ToolbarControls } from "../panels/toolbar";
 import { WorkspaceShell, type MobilePane } from "../shell/workspace-shell";
 import { MAX_TEXT } from "../hooks/use-tool-runner";
+
+/** A second box beside a JSON input often takes something else (a schema, XML, a raw request): check it as JSON only when it looks like JSON. */
+export function secondBoxLanguage(primary: CodeLanguage, text: string): CodeLanguage {
+  return primary === "json" && !/^\s*([[{"]|$)/.test(text) ? "text" : primary;
+}
 
 /** Layout with a text editor on the left and the result on the right. */
 export function EditorOutputLayout(props: LayoutProps) {
@@ -30,9 +35,16 @@ export function EditorOutputLayout(props: LayoutProps) {
   const inputLabel = (i: number) => {
     const spec = shape.inputs[i];
     if (!spec) return t("studio.input");
-    if (spec.kind === "field") return (kh && spec.field.labelKh?.trim() ? spec.field.labelKh : localizeCategoryText(t, spec.field.label)) || t("studio.input");
+    if (spec.kind === "field")
+      return (kh && spec.field.labelKh?.trim() ? spec.field.labelKh : localizeCategoryText(t, spec.field.label)) || t("studio.input");
     const label = dbLabel ?? engine.inputLabel;
     return label && label.length <= 36 ? localizeCategoryText(t, label) : t("studio.input");
+  };
+
+  const languageOf = (spec: (typeof shape.inputs)[number], i: number) => {
+    const own = spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined;
+    if (own) return own;
+    return i > 0 ? secondBoxLanguage(shape.inputLanguage, session.inputText(spec.id)) : shape.inputLanguage;
   };
 
   const CustomInput = screen?.panels?.input;
@@ -77,7 +89,7 @@ export function EditorOutputLayout(props: LayoutProps) {
                     label={inputLabel(i)}
                     value={session.inputText(spec.id)}
                     onChange={(v) => session.setInputText(spec.id, v)}
-                    language={(spec.kind === "field" ? screen?.fieldLanguages?.[spec.field.name] : undefined) ?? shape.inputLanguage}
+                    language={languageOf(spec, i)}
                     placeholder={
                       spec.kind === "field"
                         ? kh && spec.field.placeholderKh?.trim()

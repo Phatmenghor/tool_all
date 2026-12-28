@@ -14,11 +14,15 @@ function pick(t: Translate, existing: string | null | undefined, en: string | un
   return lookupCategoryText(t, en) ?? lookupCategoryText(t, kh) ?? (kh ? existing! : undefined);
 }
 
+/** Some catalogue rows hold a sample document where the field name belongs: show a plain "Input" instead. */
+const fieldName = (label: string) => (label.length > 20 && /^\s*[{[]/.test(label) ? "Input" : label);
+
 /** One option field with its Khmer label, help, placeholder, example and choices filled in. */
 function localizeField(t: Translate, f: OptionField): OptionField {
   return {
     ...f,
-    labelKh: pick(t, f.labelKh, f.label),
+    label: fieldName(f.label),
+    labelKh: pick(t, f.labelKh, fieldName(f.label)),
     helpKh: pick(t, f.helpKh, f.help),
     placeholderKh: pick(t, f.placeholderKh, f.placeholder),
     exampleKh: pick(t, f.exampleKh, f.example),

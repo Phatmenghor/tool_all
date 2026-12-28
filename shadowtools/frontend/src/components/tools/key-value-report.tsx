@@ -153,6 +153,9 @@ function DataTable({
   );
 }
 
+/** Keys, certificates and encoded blobs are unreadable squeezed into the value column: they get a full-width block with copy. */
+const isBlockText = (v: string, friendly: boolean) => v.includes("\n") || (v.length > 90 && (friendly || !v.includes(" ")));
+
 /** Result report: headline answer, key/value rows and tables. */
 export function KeyValueReport({
   data,
@@ -204,7 +207,7 @@ export function KeyValueReport({
           )}
         </p>
       )}
-      <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+      <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {rows.map(([k, v]) =>
           asTable(v) ? (
             <div key={k} className="border-b py-1.5 sm:col-span-2">
@@ -222,7 +225,7 @@ export function KeyValueReport({
                 </pre>
               </dd>
             </div>
-          ) : friendly && typeof v === "string" && (v.includes("\n") || v.length > 90) ? (
+          ) : typeof v === "string" && isBlockText(v, friendly) ? (
             <div key={k} className="border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
               <dd>

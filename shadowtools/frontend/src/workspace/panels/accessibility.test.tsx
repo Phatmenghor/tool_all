@@ -221,3 +221,11 @@ it("keeps the focused submit control mounted as Run changes to Cancel and back",
   expect(screen.getByTestId("workspace-run")).toBe(submit);
   expect(submit).toHaveFocus();
 });
+
+it("shows the picture of an image result above its report", async () => {
+  vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:x", revokeObjectURL: () => {} }));
+  const file = { name: "inverted.png", mime: "image/png", content: new Blob(["x"], { type: "image/png" }) };
+  render(<ResultPane {...props} runner={{ ...props.runner, output: { file, json: { width: 64 } } }} />);
+  expect(await screen.findByRole("img", { name: "inverted.png" })).toBeInTheDocument();
+  expect(screen.getByTestId("result-report")).toBeInTheDocument();
+});

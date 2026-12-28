@@ -276,8 +276,10 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
   const errorMap = validateOptionsMap(fields, values, { t, kh });
   const visibleFields = fields.filter((f) => !isFieldHidden(f, fields, values));
   const pairedTextareaNames = new Set<string>();
+  const pairStarts = new Set<string>();
   for (let i = 0; i < visibleFields.length - 1; i++) {
     if (visibleFields[i].type === "textarea" && visibleFields[i + 1].type === "textarea") {
+      pairStarts.add(visibleFields[i].name);
       pairedTextareaNames.add(visibleFields[i].name);
       pairedTextareaNames.add(visibleFields[i + 1].name);
       i++;
@@ -307,6 +309,11 @@ export function OptionsForm({ fields, values, onChange, disabled, hideFieldExamp
   let pending: string | undefined;
   for (const field of visibleFields) {
     if (toggleSet.has(field.name) && field.name !== firstToggle) continue;
+    // Two text boxes sit side by side; a small control before them must not take one as its row partner.
+    if (pairStarts.has(field.name) && pending) {
+      fullWidth.add(pending);
+      pending = undefined;
+    }
     const wide =
       field.name === firstToggle || longFields.has(field.name) || (field.type === "textarea" && !pairedTextareaNames.has(field.name));
     if (wide) {
