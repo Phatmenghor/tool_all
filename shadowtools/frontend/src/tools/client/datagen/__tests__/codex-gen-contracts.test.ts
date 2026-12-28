@@ -81,7 +81,7 @@ async function checkReference(slug: string, fact: RegExp) {
     const page: { title: string; items: { heading: string; text: string }[] } = JSON.parse(await render("json"));
     expect(page.items.map(item => item.text).join("\n")).toMatch(language === "en" ? fact : /[\u1780-\u17ff]/);
     const sections = page.items.map(item => "## " + item.heading + "\n\n" + item.text);
-    expect(await render("markdown")).toBe(["# " + page.title, ...sections].join("\n\n"));
+    expect(await render("markdown")).toBe(["# " + page.title, ...sections].join("\n\n") + "\n"); // files end with a newline (core/spec text())
   }
 }
 

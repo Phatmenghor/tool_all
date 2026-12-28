@@ -155,7 +155,7 @@ const limit = <T>(work: Promise<T>) =>
   Promise.race([work, new Promise<never>((_, reject) => setTimeout(() => reject(new Error("SWEEP_TIMEOUT")), 8000))]);
 const produced = (r: ClientToolOutput) => !!(r.text || r.html || r.file || r.items?.length || (r.json && Object.keys(r.json).length));
 
-async function attempt(tool: ClientTool, fields: Field[], values: Record<string, string | number | boolean>) {
+async function attempt(tool: ClientTool, fields: Field[], values: ReturnType<typeof withDefaults>) {
   const kh = document.documentElement.lang === "km";
   const refused = validateOptions(fields, values, { t: translator(kh ? "kh" : "en"), kh });
   if (refused) return { ok: false as const, crashed: false, message: `FORM: ${refused}`.slice(0, 160), error: new Error(refused) };

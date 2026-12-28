@@ -32,11 +32,11 @@ export async function openMediaBrowser(category) {
       async run(slug, options, files) {
         const inputs = files.map(({ name, type, bytes }) => ({ name, type, base64: Buffer.from(bytes).toString("base64") }));
         const output = await page.evaluate(async ({ category, slug, options, inputs }) => {
-          const module = await import(/* @vite-ignore */ `/src/tools/client/${category}/index.ts`);
+          const engine = await import(/* @vite-ignore */ `/src/tools/client/${category}/index.ts`);
           const files = inputs.map(({ name, type, base64 }) => new File(
             [Uint8Array.from(atob(base64), (character) => character.charCodeAt(0))], name, { type },
           ));
-          const result = await module[`${category.toUpperCase()}_ENGINES`][slug]({ files, options, text: "" });
+          const result = await engine[`${category.toUpperCase()}_ENGINES`][slug]({ files, options, text: "" });
           if (!(result.blob instanceof Blob)) throw new Error(`${slug} returned no file`);
           return new Promise((resolve, reject) => {
             const reader = new FileReader();

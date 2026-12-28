@@ -20,7 +20,7 @@ export function categoryTextKey(english: string): string {
 const isAllCaps = (english: string) => /[A-Z]{2}/.test(english) && !/[a-z]/.test(english);
 
 /** Literal values that share a key with a translated label ("max-age" and "Max Age"); the user must see them as written. */
-const LITERALS = new Set([".env", "__Host-", "max-age", "non-ascii", "url-safe", "env_file", "read-only", "no-edit"]);
+const LITERALS = new Set(["json", ".env", "__Host-", "max-age", "non-ascii", "url-safe", "env_file", "read-only", "no-edit"]);
 
 /** The translation of an English category string, or undefined when none exists. */
 export function lookupCategoryText(t: (key: string) => string, english: string | undefined | null): string | undefined {
