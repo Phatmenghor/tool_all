@@ -68,7 +68,7 @@ export function ActivityProgress({ label, detail, percent, totalBytes, className
       <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
         <span className="inline-flex min-w-0 items-center gap-2 font-medium text-foreground">
           {done ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-success" aria-hidden="true" />
           ) : (
             <Loader2 className="h-4 w-4 shrink-0 animate-spin text-primary" aria-hidden="true" />
           )}

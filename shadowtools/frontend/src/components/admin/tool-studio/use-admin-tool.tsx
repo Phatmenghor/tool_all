@@ -9,9 +9,9 @@ import { fetchToolPreview } from "@/features/categories/tooladmin/services/tool-
 export type LoadState = { kind: "loading" } | { kind: "ok"; data: AdminToolPreview } | { kind: "notFound" } | { kind: "error" };
 
 /** Text-colour-only status styling (no coloured pill backgrounds), high contrast in light (-700) and dark (-400). */
-const GOOD = "text-emerald-700 dark:text-emerald-400";
-const WARN = "text-amber-700 dark:text-amber-400";
-const BAD = "text-red-700 dark:text-red-400";
+const GOOD = "text-success";
+const WARN = "text-warning";
+const BAD = "text-error";
 const statusTone = (s: string) => (["IMPLEMENTED", "TESTED", "READY"].includes(s) ? GOOD : s === "BLOCKED" ? BAD : WARN);
 
 export function useAdminTool(slug: string) {

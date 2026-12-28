@@ -77,10 +77,7 @@ export function AppDiffViewer({
     return (
       <div
         data-testid="diff-identical-banner"
-        className={cn(
-          "rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300",
-          className,
-        )}
+        className={cn("rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success", className)}
       >
         {identicalMessage}
       </div>
@@ -97,7 +94,7 @@ export function AppDiffViewer({
     >
       {diff.rows.map((row, idx) =>
         row.kind === "hunk" ? (
-          <div key={`h-${idx}`} className="bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-700 dark:text-sky-300">
+          <div key={`h-${idx}`} className="bg-info/10 px-3 py-1.5 text-xs font-medium text-info">
             {row.text}
           </div>
         ) : (
@@ -105,8 +102,8 @@ export function AppDiffViewer({
             key={`r-${idx}`}
             className={cn(
               "grid grid-cols-[2.25rem_2.25rem_1.25rem_minmax(0,1fr)] items-start leading-relaxed",
-              row.kind === "add" && "bg-emerald-500/12 text-emerald-900 dark:text-emerald-200",
-              row.kind === "remove" && "bg-rose-500/12 text-rose-900 dark:text-rose-200",
+              row.kind === "add" && "bg-success/12 text-success",
+              row.kind === "remove" && "bg-error/12 text-error",
               row.kind === "context" && "text-foreground/80",
             )}
           >
@@ -118,9 +115,9 @@ export function AppDiffViewer({
             </span>
             <span
               className={cn(
-                "select-none py-0.5 text-center font-semibold",
-                row.kind === "add" && "text-emerald-600 dark:text-emerald-400",
-                row.kind === "remove" && "text-rose-600 dark:text-rose-400",
+                "select-none py-0.5 text-center font-medium",
+                row.kind === "add" && "text-success",
+                row.kind === "remove" && "text-error",
                 row.kind === "context" && "text-muted-foreground/60",
               )}
             >

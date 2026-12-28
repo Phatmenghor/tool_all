@@ -16,3 +16,6 @@ Updated: 2026-12-28 09:55 by claude
 - A `verified` entry is valid only while the code is unchanged; resume.sh marks it stale otherwise. Never skip a stale check.
 - Never clear a lock or kill a process unless resume.sh (or you) confirmed no job is running. Stop only what you started.
 - Do not commit or push unless the user asks (`bash git-push.sh` is the user's command).
+
+## Next (2026-12-28)
+Continue on the MacBook from docs/HANDOVER_2026-12-28.md.

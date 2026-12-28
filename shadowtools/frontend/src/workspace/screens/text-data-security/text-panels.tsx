@@ -149,7 +149,7 @@ export function WordFrequencyOutput(props: LayoutProps) {
                   <span className="block h-full rounded-full bg-primary/70" style={{ width: `${Math.max(2, (w.count / max) * 100)}%` }} />
                 </span>
                 <span className="text-right text-xs tabular-nums text-muted-foreground">
-                  <span className="font-semibold text-foreground">{fmt(w.count)}</span> ·{" "}
+                  <span className="font-medium text-foreground">{fmt(w.count)}</span> ·{" "}
                   {w.percent.toLocaleString(numberLocale(locale), { maximumFractionDigits: 2 })}%
                 </span>
               </li>

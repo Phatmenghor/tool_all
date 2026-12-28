@@ -6,6 +6,22 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 /** "startBalance" -> "Start Balance": the English heading of a report key outside the calculator-style families. */
 export const plainHeading = (key: string) => key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
 
+/** Words that mean something else next to certain keys: a loan's principal is money, not a sign-in identity; a date tool's amount is time. */
+const IN_CONTEXT: [key: string, siblings: string[], term: string][] = [
+  ["principal", ["interest", "balance", "annualRate", "totalInterest", "loanAmount"], "report_loan_principal"],
+  ["amount", ["isoWeek", "dayOfYear"], "report_time_amount"],
+];
+
+/** The heading of `key` when its neighbours decide the meaning, or undefined to use the shared term list. */
+export function contextHeading(t: T, key: string, siblings: string[]): string | undefined {
+  const name = key.charAt(0).toLowerCase() + key.slice(1);
+  const found = IN_CONTEXT.find(([k, near]) => k === name && near.some((n) => siblings.includes(n)));
+  if (!found) return undefined;
+  const full = `categoryText.${found[2]}`;
+  const out = t(full);
+  return out === full ? undefined : out;
+}
+
 /** Heading of a report key or table column in the visitor's language. */
 export const reportHeading = (t: T, key: string) => localizeCategoryText(t, plainHeading(key));
 
@@ -86,10 +102,7 @@ const SENTENCES: [RegExp, string, string[]][] = [
   [/^lose about ([\d.]+) (kg|lb)$/, "report_lose_weight", ["n", "u"]],
   exact("you are already in the healthy range", "report_bmi_already_healthy"),
   exact("above", "report_above"),
-  exact(
-    "BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice.",
-    "report_bmi_note",
-  ),
+  exact("BMI is a screening number only. It does not measure body fat, muscle or health. Ask a doctor for advice.", "report_bmi_note"),
   exact("Volume", "report_quantity_volume"),
   exact("Temperature scales have different zero points, so one factor is not enough.", "report_temp_factor"),
   [/^(K = [^,]+), then (.+)$/, "report_formula_then", ["a", "b"]],
@@ -120,10 +133,7 @@ const SENTENCES: [RegExp, string, string[]][] = [
     "XML has no arrays or numbers, so one repeated element becomes an array only when it appears more than once.",
     "report_xml_json_warn",
   ),
-  exact(
-    "Properties files have no nulls, arrays or numbers: null becomes an empty value and everything is text.",
-    "report_json_props_warn",
-  ),
+  exact("Properties files have no nulls, arrays or numbers: null becomes an empty value and everything is text.", "report_json_props_warn"),
   exact("Environment files have no types, so numbers and booleans become text.", "report_json_env_warn"),
   exact(
     "Cells that start with = + - or @ get a leading apostrophe so a spreadsheet will not run them as formulas.",

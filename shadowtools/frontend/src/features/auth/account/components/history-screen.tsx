@@ -19,7 +19,7 @@ export function HistoryScreen() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">{t("studio.history")}</h1>
+        <h1 className="text-2xl font-medium tracking-tight">{t("studio.history")}</h1>
         {history.length > 0 && (
           <AppButton type="button" variant="outline" size="sm" onClick={() => dispatch(workspaceActions.clearHistory(undefined))}>
             {t("studio.clearHistory")}

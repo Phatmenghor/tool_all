@@ -34,7 +34,7 @@ export default function AdminPanel() {
 
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-semibold">{t("freeApi.admin.title")}</h2>
+      <h2 className="text-xl font-medium">{t("freeApi.admin.title")}</h2>
       <p role="status">{message}</p>
       <AppButton variant="outline" size="sm" asChild>
         <Link href="/admin/tools/free-api/edit">{t("freeApi.admin.listing")}</Link>

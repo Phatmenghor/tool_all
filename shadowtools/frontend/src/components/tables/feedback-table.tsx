@@ -27,7 +27,7 @@ export const feedbackTableColumns = (h: {
           title={f.isRead ? h.t("admin.feedback.readState") : h.t("admin.feedback.unreadState")}
           aria-label={f.isRead ? h.t("admin.feedback.readState") : h.t("admin.feedback.unreadState")}
         />
-        <span className={cn("text-sm", !f.isRead && "font-semibold")}>{f.toolName}</span>
+        <span className={cn("text-sm", !f.isRead && "font-medium")}>{f.toolName}</span>
       </div>
     ),
   },

@@ -75,9 +75,7 @@ export function EntityFormModal({
         leading={icon ?? <AppModalIcon tone={isCreate ? "primary" : "edit"}>{isCreate ? <Plus /> : <Pencil />}</AppModalIcon>}
         badge={
           badge ?? (
-            <span
-              className={`shrink-0 text-xs font-semibold uppercase tracking-wide ${isCreate ? "text-primary" : "text-amber-700 dark:text-amber-400"}`}
-            >
+            <span className={`shrink-0 text-xs font-medium uppercase tracking-wide ${isCreate ? "text-primary" : "text-warning"}`}>
               {isCreate ? t("common.badgeNew") : t("common.badgeEditing")}
             </span>
           )

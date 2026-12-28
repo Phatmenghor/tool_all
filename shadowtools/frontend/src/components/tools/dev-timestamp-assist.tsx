@@ -394,7 +394,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               <AppBadge
                 variant="secondary"
                 data-testid="diff-badge-identical"
-                className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
+                className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-success"
               >
                 {t("toolUi.identical")}
               </AppBadge>
@@ -403,14 +403,14 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-added"
-                  className="rounded-md bg-emerald-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-emerald-700 dark:text-emerald-300"
+                  className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-success"
                 >
                   +{parsedDiff.added} {t("devSummary.added")}
                 </AppBadge>
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-removed"
-                  className="rounded-md bg-rose-500/15 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-rose-700 dark:text-rose-300"
+                  className="rounded-md bg-error/10 px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal text-error"
                 >
                   -{parsedDiff.removed} {t("devSummary.removed")}
                 </AppBadge>
@@ -423,7 +423,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               className={cn(
                 "rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold leading-normal",
                 Number(summaryObj.matchCount ?? 0) > 0
-                  ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                  ? "bg-success/10 text-success"
                   : "bg-muted text-muted-foreground",
               )}
             >

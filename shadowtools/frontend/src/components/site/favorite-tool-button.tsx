@@ -96,9 +96,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
         title={saved ? t("nav.savedToFavorites") : t("nav.saveToFavorites")}
         className={cn(
           "relative z-10 flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          saved
-            ? "bg-rose-500/15 text-rose-500 hover:bg-rose-500/25"
-            : "bg-muted/80 text-muted-foreground hover:bg-rose-500/15 hover:text-rose-500",
+          saved ? "bg-error/15 text-error hover:bg-error/25" : "bg-muted/80 text-muted-foreground hover:bg-error/15 hover:text-error",
           className,
         )}
       >
@@ -120,7 +118,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
         compact
           ? "h-[var(--control-md)] w-[var(--control-md)] gap-0 rounded-full px-0 sm:h-[var(--control-sm)] sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3"
           : "gap-2",
-        saved && "text-rose-600 dark:text-rose-400",
+        saved && "text-error",
         className,
       )}
     >

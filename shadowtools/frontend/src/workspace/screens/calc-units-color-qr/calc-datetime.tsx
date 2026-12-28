@@ -46,7 +46,7 @@ const loan: Render = (c) => {
         fmtValue={moneyFmt(c)}
         parts={[
           { label: c.m("k.loanAmount"), value: principal, className: "bg-primary" },
-          { label: c.m("k.totalInterest"), value: interest, className: "bg-amber-500" },
+          { label: c.m("k.totalInterest"), value: interest, className: "bg-chart-2" },
         ]}
       />
       <StatGrid
@@ -77,10 +77,10 @@ const mortgage: Render = (c) => {
   c.used.add("schedule");
   const parts = [
     { label: c.m("k.principalAndInterest"), value: num(c.d.principalAndInterest), className: "bg-primary" },
-    { label: c.m("k.propertyTaxMonthly"), value: num(c.d.propertyTaxMonthly), className: "bg-amber-500" },
-    { label: c.m("k.insuranceMonthly"), value: num(c.d.insuranceMonthly), className: "bg-emerald-500" },
-    { label: c.m("k.hoaMonthly"), value: num(c.d.hoaMonthly), className: "bg-sky-500" },
-    { label: c.m("k.pmiMonthly"), value: num(c.d.pmiMonthly), className: "bg-rose-500" },
+    { label: c.m("k.propertyTaxMonthly"), value: num(c.d.propertyTaxMonthly), className: "bg-chart-2" },
+    { label: c.m("k.insuranceMonthly"), value: num(c.d.insuranceMonthly), className: "bg-chart-4" },
+    { label: c.m("k.hoaMonthly"), value: num(c.d.hoaMonthly), className: "bg-chart-1" },
+    { label: c.m("k.pmiMonthly"), value: num(c.d.pmiMonthly), className: "bg-chart-3" },
   ];
   return (
     <>
@@ -143,8 +143,8 @@ const compound: Render = (c) => {
         fmtValue={moneyFmt(c)}
         parts={[
           { label: c.m("k.startingAmount"), value: start, className: "bg-primary" },
-          { label: c.m("k.totalContributions"), value: contrib, className: "bg-sky-500" },
-          { label: c.m("k.totalInterest"), value: interest, className: "bg-emerald-500" },
+          { label: c.m("k.totalContributions"), value: contrib, className: "bg-chart-1" },
+          { label: c.m("k.totalInterest"), value: interest, className: "bg-chart-4" },
         ]}
       />
       <StatGrid
@@ -278,12 +278,12 @@ const age: Render = (c) => {
 };
 
 const BMI_TONE: Record<number, string> = {
-  0: "bg-sky-500",
-  1: "bg-emerald-500",
-  2: "bg-amber-400",
-  3: "bg-orange-500",
-  4: "bg-red-500",
-  5: "bg-red-700",
+  0: "bg-info",
+  1: "bg-success",
+  2: "bg-pending",
+  3: "bg-warning",
+  4: "bg-error",
+  5: "bg-destructive",
 };
 
 const bmi: Render = (c) => {
@@ -323,7 +323,7 @@ const bmi: Render = (c) => {
               ))}
             </div>
             <span
-              className="absolute -top-1 h-5 w-1 -translate-x-1/2 rounded bg-foreground shadow"
+              className="absolute -top-1 h-5 w-1 -translate-x-1/2 rounded bg-foreground"
               style={{ left: `${pos}%` }}
               aria-hidden="true"
             />
@@ -350,7 +350,7 @@ const bmi: Render = (c) => {
           testId="bmi-ranges"
           title={c.m("h.bmiCategories")}
           rows={ranges}
-          rowClass={(_, i) => (i === idx ? "bg-primary/10 font-semibold" : undefined)}
+          rowClass={(_, i) => (i === idx ? "bg-primary/10 font-medium" : undefined)}
           columns={[
             { key: "category", label: c.m("k.category"), render: (r) => c.m.val(String(r.category)) },
             { key: "bmiFrom", label: c.m("k.bmiFrom"), align: "right" },
@@ -444,7 +444,7 @@ const timezone: Render = (c) => {
               key: "localTime",
               label: c.m("k.localTime"),
               mono: true,
-              render: (r) => <span className="font-semibold">{String(r.localTime)}</span>,
+              render: (r) => <span className="font-medium">{String(r.localTime)}</span>,
             },
             { key: "offset", label: c.m("k.offset"), mono: true },
             { key: "abbreviation", label: c.m("k.abbreviation") },
@@ -455,7 +455,7 @@ const timezone: Render = (c) => {
                 <span
                   className={cn(
                     "rounded-full px-2 py-0.5 text-xs",
-                    r.dayShift === "same day" ? "bg-muted text-muted-foreground" : "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+                    r.dayShift === "same day" ? "bg-muted text-muted-foreground" : "bg-warning/15 text-warning",
                   )}
                 >
                   {DAY_SHIFT(c, r.dayShift)}
@@ -500,7 +500,7 @@ const worldClock: Render = (c) => {
             key: z,
             label: z,
             mono: true,
-            render: (r: Rec) => <span className={i === 0 ? "font-semibold" : undefined}>{String(r[z] ?? "")}</span>,
+            render: (r: Rec) => <span className={i === 0 ? "font-medium" : undefined}>{String(r[z] ?? "")}</span>,
           }))}
         />
       )}
@@ -589,7 +589,7 @@ const countdown: Render = (c) => {
         <div className="mt-3 grid grid-cols-4 gap-2" data-testid="countdown-tiles">
           {tiles.map(([k, unit]) => (
             <div key={k} className="rounded-xl border border-border/70 bg-card px-1 py-2 text-center">
-              <div className="text-2xl font-bold tabular-nums sm:text-3xl">{formatValue(c.d[k], "num", c.intl)}</div>
+              <div className="text-2xl font-semibold tabular-nums sm:text-3xl">{formatValue(c.d[k], "num", c.intl)}</div>
               <div className="text-[11px] uppercase tracking-wide text-muted-foreground">{c.m(unit + "s")}</div>
             </div>
           ))}

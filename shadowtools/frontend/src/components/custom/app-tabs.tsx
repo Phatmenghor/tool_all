@@ -55,7 +55,7 @@ const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: s
   },
   tint: {
     list: "flex shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1",
-    tab: "rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wide transition-colors disabled:opacity-40 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    tab: "rounded-md px-2.5 py-1 text-xs font-medium transition-colors disabled:opacity-40 motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     on: "bg-primary/10 text-primary",
     off: "text-muted-foreground hover:text-foreground",
   },
@@ -66,10 +66,10 @@ const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: s
     off: "text-muted-foreground hover:text-foreground",
   },
   sheet: {
-    list: "flex items-end gap-0.5 overflow-x-auto border-t border-[#d4d4d4] bg-[#f3f3f3] px-2 pt-1",
+    list: "flex items-end gap-0.5 overflow-x-auto border-t border-border bg-muted px-2 pt-1",
     tab: "shrink-0 rounded-t-md px-3 py-1 text-xs focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-    on: "border-b-2 border-[#107c41] bg-white font-semibold text-[#107c41] shadow-sm",
-    off: "text-[#444] hover:bg-[#e6e6e6]",
+    on: "border-b-2 border-success bg-card font-medium text-success shadow-sm",
+    off: "text-muted-foreground hover:bg-accent hover:text-foreground",
   },
   plain: {
     list: "flex gap-1",

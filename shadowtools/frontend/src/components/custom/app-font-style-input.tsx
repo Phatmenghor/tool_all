@@ -62,7 +62,7 @@ export function AppFontStyleInput({
       aria-label={`${label} bold`}
       title={isBold ? "Bold (click for regular)" : "Regular (click for bold)"}
       className={cn(
-        "shadow-2xs flex shrink-0 items-center justify-center rounded-lg border",
+        "flex shrink-0 items-center justify-center rounded-lg border",
         height,
         showHex ? "w-[var(--control-md)]" : "w-[var(--control-sm)]",
         "transition disabled:cursor-not-allowed disabled:opacity-50",

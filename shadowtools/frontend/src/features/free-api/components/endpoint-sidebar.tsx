@@ -36,7 +36,7 @@ export default function EndpointSidebar({ selected, search, onSearch, onSelect }
       />
       {Object.entries(groups).map(([name, ops]) => (
         <details key={name} open={!!search || ops?.includes(selected)}>
-          <summary className="cursor-pointer text-sm font-semibold">{name}</summary>
+          <summary className="cursor-pointer text-sm font-medium">{name}</summary>
           {ops?.map((o) => (
             <AppButton
               key={o.id}

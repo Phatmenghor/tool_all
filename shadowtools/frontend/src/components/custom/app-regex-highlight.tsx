@@ -49,8 +49,8 @@ export function AppRegexHighlight({
         data-testid="regex-highlight-mark"
         title={`#${hitCount + 1} [${m.index}–${m.end}]`}
         className={cn(
-          "rounded px-0.5 font-semibold text-foreground",
-          alt ? "bg-sky-400/25 ring-1 ring-sky-500/45" : "bg-amber-400/30 ring-1 ring-amber-500/45",
+          "rounded px-0.5 font-medium text-foreground",
+          alt ? "bg-info/25 ring-1 ring-info/45" : "bg-warning/30 ring-1 ring-warning/45",
         )}
       >
         {piece}
@@ -68,7 +68,7 @@ export function AppRegexHighlight({
     <div data-testid={testId} className={cn("overflow-hidden rounded-xl border border-border/60 bg-background/80", className)}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 bg-muted/25 px-3.5 py-2 text-xs">
         <span className="font-medium text-muted-foreground">{label}</span>
-        <span className="font-mono text-[11px] font-semibold text-foreground">
+        <span className="font-mono text-[11px] font-medium text-foreground">
           {hitCount === 0 ? "No matches" : `${hitCount} ${hitCount === 1 ? "match" : "matches"} highlighted`}
         </span>
       </div>

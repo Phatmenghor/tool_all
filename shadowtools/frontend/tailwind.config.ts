@@ -143,6 +143,14 @@ const config: Config = {
         },
 
         // Enhanced semantic colors
+        info: {
+          50: "hsl(var(--info-50) / <alpha-value>)",
+          100: "hsl(var(--info-100) / <alpha-value>)",
+          500: "hsl(var(--info-500) / <alpha-value>)",
+          600: "hsl(var(--info-600) / <alpha-value>)",
+          DEFAULT: "hsl(var(--info) / <alpha-value>)",
+          foreground: "hsl(var(--info-foreground) / <alpha-value>)",
+        },
         success: {
           50: "hsl(var(--success-50) / <alpha-value>)",
           100: "hsl(var(--success-100) / <alpha-value>)",
@@ -167,13 +175,37 @@ const config: Config = {
           DEFAULT: "hsl(var(--error) / <alpha-value>)",
           foreground: "hsl(var(--error-foreground) / <alpha-value>)",
         },
-        info: {
-          50: "hsl(var(--info-50) / <alpha-value>)",
-          100: "hsl(var(--info-100) / <alpha-value>)",
-          500: "hsl(var(--info-500) / <alpha-value>)",
-          600: "hsl(var(--info-600) / <alpha-value>)",
-          DEFAULT: "hsl(var(--info) / <alpha-value>)",
-          foreground: "hsl(var(--info-foreground) / <alpha-value>)",
+        processing: {
+          50: "hsl(var(--processing-50) / <alpha-value>)",
+          100: "hsl(var(--processing-100) / <alpha-value>)",
+          500: "hsl(var(--processing-500) / <alpha-value>)",
+          600: "hsl(var(--processing-600) / <alpha-value>)",
+          DEFAULT: "hsl(var(--processing) / <alpha-value>)",
+          foreground: "hsl(var(--processing-foreground) / <alpha-value>)",
+        },
+        network: {
+          50: "hsl(var(--network-50) / <alpha-value>)",
+          100: "hsl(var(--network-100) / <alpha-value>)",
+          500: "hsl(var(--network-500) / <alpha-value>)",
+          600: "hsl(var(--network-600) / <alpha-value>)",
+          DEFAULT: "hsl(var(--network) / <alpha-value>)",
+          foreground: "hsl(var(--network-foreground) / <alpha-value>)",
+        },
+        pending: {
+          50: "hsl(var(--pending-50) / <alpha-value>)",
+          100: "hsl(var(--pending-100) / <alpha-value>)",
+          500: "hsl(var(--pending-500) / <alpha-value>)",
+          600: "hsl(var(--pending-600) / <alpha-value>)",
+          DEFAULT: "hsl(var(--pending) / <alpha-value>)",
+          foreground: "hsl(var(--pending-foreground) / <alpha-value>)",
+        },
+        offline: {
+          50: "hsl(var(--offline-50) / <alpha-value>)",
+          100: "hsl(var(--offline-100) / <alpha-value>)",
+          500: "hsl(var(--offline-500) / <alpha-value>)",
+          600: "hsl(var(--offline-600) / <alpha-value>)",
+          DEFAULT: "hsl(var(--offline) / <alpha-value>)",
+          foreground: "hsl(var(--offline-foreground) / <alpha-value>)",
         },
 
         // Surface colors for layering
@@ -231,16 +263,27 @@ const config: Config = {
           ring: "hsl(var(--sidebar-ring) / <alpha-value>)",
         },
       },
+      // Status words use the readable shade; fills and dots keep the official colour.
+      textColor: {
+        info: { DEFAULT: "hsl(var(--info-text) / <alpha-value>)", foreground: "hsl(var(--info-foreground) / <alpha-value>)" },
+        success: { DEFAULT: "hsl(var(--success-text) / <alpha-value>)", foreground: "hsl(var(--success-foreground) / <alpha-value>)" },
+        warning: { DEFAULT: "hsl(var(--warning-text) / <alpha-value>)", foreground: "hsl(var(--warning-foreground) / <alpha-value>)" },
+        error: { DEFAULT: "hsl(var(--error-text) / <alpha-value>)", foreground: "hsl(var(--error-foreground) / <alpha-value>)" },
+        processing: { DEFAULT: "hsl(var(--processing-text) / <alpha-value>)", foreground: "hsl(var(--processing-foreground) / <alpha-value>)" },
+        network: { DEFAULT: "hsl(var(--network-text) / <alpha-value>)", foreground: "hsl(var(--network-foreground) / <alpha-value>)" },
+        pending: { DEFAULT: "hsl(var(--pending-text) / <alpha-value>)", foreground: "hsl(var(--pending-foreground) / <alpha-value>)" },
+        offline: { DEFAULT: "hsl(var(--offline-text) / <alpha-value>)", foreground: "hsl(var(--offline-foreground) / <alpha-value>)" },
+      },
       borderRadius: {
         sm: "calc(var(--radius) - 0.25rem)",
         md: "calc(var(--radius) - 0.125rem)",
         lg: "var(--radius)",
-        xl: "calc(var(--radius) + 0.125rem)",
+        xl: "var(--overlay-radius)",
         "2xl": "var(--card-radius)",
-        "3xl": "calc(var(--card-radius) + 0.375rem)",
+        "3xl": "var(--modal-radius)",
       },
       fontFamily: {
-        sans: ["var(--font-jakarta)", "var(--font-khmer)", "system-ui", "sans-serif"],
+        sans: ["-apple-system", "BlinkMacSystemFont", "Segoe UI Variable Text", "Segoe UI", "Roboto", "var(--font-khmer)", "system-ui", "sans-serif"],
         mono: ["ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {

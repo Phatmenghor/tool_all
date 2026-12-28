@@ -89,7 +89,7 @@ export function FeedbackHistory({ feedbackId, refreshKey }: { feedbackId: string
     <section data-testid="feedback-history" className="space-y-2">
       <h3
         title={t("admin.feedback.historyTitle")}
-        className="truncate px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+        className="truncate px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground"
       >
         {t("admin.feedback.historyTitle")}
       </h3>

@@ -1,3 +1,4 @@
+import { localizeEngineMessage } from "@/i18n/engine-message";
 /* Shared output + error helpers for every table-driven CLIENT_SIDE engine.
  * Engines mirror the Python worker contract: a flat JSON report (summary values first, then breakdown tables),
  * returned as `json` for the in-page KeyValueReport and as a downloadable `<slug>.json` file. */

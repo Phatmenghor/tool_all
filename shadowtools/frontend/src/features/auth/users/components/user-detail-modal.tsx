@@ -10,12 +10,6 @@ import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { getRoleColor, getStatusColor } from "@/utils/styles/enum-style";
 import type { AdminUserResponseModel } from "../store/models/response/users-response";
 
-function coverFallback(seed: string) {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return { background: `linear-gradient(120deg, hsl(${h} 80% 55%), hsl(${(h + 60) % 360} 80% 50%) 55%, hsl(${(h + 130) % 360} 75% 45%))` };
-}
-
 const fmtDate = (v?: string | null) =>
   v ? new Date(v + "T00:00:00").toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" }) : null;
 
@@ -77,14 +71,14 @@ export function UserDetailModal({
       isOpen
       onClose={onClose}
       title={t("admin.users.detailsTitle")}
-      badge={<span className={`text-xs font-semibold uppercase tracking-wide ${getStatusColor(user.status)}`}>{user.status}</span>}
+      badge={<span className={`text-xs font-medium uppercase tracking-wide ${getStatusColor(user.status)}`}>{user.status}</span>}
       size="2xl"
       flush
       onEdit={() => onEdit(user)}
       editLabel={t("admin.users.edit")}
     >
       {/* hero: cover + avatar + headline */}
-      <div className="relative h-32 w-full bg-muted sm:h-40" style={user.coverUrl ? undefined : coverFallback(user.fullName)}>
+      <div className="relative h-32 w-full bg-secondary sm:h-40">
         {user.coverUrl && (
           <AppImage src={user.coverUrl} alt={t("admin.users.coverAlt")} responsive sizes="900px" className="h-full w-full" />
         )}
@@ -97,7 +91,7 @@ export function UserDetailModal({
           className="-mt-12 h-24 w-24 ring-4 ring-background sm:h-28 sm:w-28 [&_span]:text-3xl"
         />
         <div className="min-w-0 pb-1">
-          <p className="truncate text-2xl font-bold">{user.fullName}</p>
+          <p className="truncate text-2xl font-medium">{user.fullName}</p>
           <p className={`truncate text-sm ${getRoleColor(user.adminAccess)}`}>{user.roleName ?? user.role}</p>
         </div>
       </div>

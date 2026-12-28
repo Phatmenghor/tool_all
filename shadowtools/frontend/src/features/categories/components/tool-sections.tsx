@@ -64,7 +64,7 @@ export function ToolSections({ sections, hideEmpty }: { sections: readonly ToolS
       {shown.map((s) => (
         <section key={s.key} id={anchor(s.key)} aria-labelledby={`${anchor(s.key)}-title`} className="scroll-mt-32 space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <h2 id={`${anchor(s.key)}-title`} className="flex items-center gap-2 text-xl font-bold tracking-tight">
+            <h2 id={`${anchor(s.key)}-title`} className="flex items-center gap-2 text-xl font-medium tracking-tight">
               {s.name}
               <AppBadge soft className="tabular-nums">
                 {s.tools.length === s.total ? s.total : t("category.countOf", { shown: s.tools.length, total: s.total })}

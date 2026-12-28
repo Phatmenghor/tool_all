@@ -34,7 +34,7 @@ export default function Tutorials() {
   const { t } = useOptionalI18n();
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-semibold">{t("freeApi.tutorials.title")}</h2>
+      <h2 className="text-xl font-medium">{t("freeApi.tutorials.title")}</h2>
       <ol className="list-decimal space-y-1 pl-5">
         {TUTORIALS.map(([key, op], i) => (
           <li key={i}>

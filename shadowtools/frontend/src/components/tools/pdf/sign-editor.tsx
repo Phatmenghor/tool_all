@@ -485,7 +485,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border border-white/70 shadow-lg backdrop-blur transition-all duration-150",
-                  overTrash ? "h-14 w-14 bg-destructive text-white" : "h-11 w-11 bg-black/60 text-white",
+                  overTrash ? "h-14 w-14 bg-destructive text-destructive-foreground" : "h-11 w-11 bg-black/60 text-white",
                 )}
               >
                 <Trash2 className={cn("transition-all", overTrash ? "h-6 w-6" : "h-5 w-5")} />

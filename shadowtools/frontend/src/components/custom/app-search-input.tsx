@@ -17,7 +17,7 @@ export const AppSearchInput = React.forwardRef<HTMLInputElement, AppSearchInputP
     <AppInput
       ref={ref}
       type="search"
-      className={cn("border-slate-500 dark:border-slate-400", className)}
+      className={cn("border-input", className)}
       value={value}
       leftIcon={<Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
       rightElement={

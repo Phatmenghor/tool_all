@@ -5,11 +5,11 @@ export const panel = "min-w-0 space-y-4 rounded-2xl p-5";
 
 /** Method colours: GET green, POST blue, PUT orange, PATCH purple, DELETE red. */
 export const methodColors: Record<string, string> = {
-  GET: "text-emerald-700 dark:text-emerald-300",
-  POST: "text-blue-700 dark:text-blue-300",
-  PUT: "text-orange-700 dark:text-orange-300",
-  PATCH: "text-purple-700 dark:text-purple-300",
-  DELETE: "text-red-700 dark:text-red-300",
+  GET: "text-success",
+  POST: "text-info",
+  PUT: "text-warning",
+  PATCH: "text-processing",
+  DELETE: "text-error",
 };
 
 /** The first endpoint opened in the playground. */

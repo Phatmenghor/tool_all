@@ -40,9 +40,9 @@ export function lineTone(line: string, invalid: boolean): "add" | "del" | "chg" 
 }
 
 const TONE: Record<ReturnType<typeof lineTone>, string> = {
-  add: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+  add: "bg-success/10 text-success",
   del: "bg-destructive/10 text-destructive",
-  chg: "bg-amber-500/10 text-amber-800 dark:text-amber-300",
+  chg: "bg-warning/10 text-warning",
   bad: "bg-destructive/10 text-destructive",
   plain: "",
 };
@@ -68,9 +68,9 @@ export function ReportLines({ text }: { text: string }) {
                 TONE[lineTone(l, invalid)],
                 status &&
                   (valid
-                    ? "bg-emerald-500/10 font-semibold text-emerald-800 dark:text-emerald-300"
-                    : "bg-destructive/10 font-semibold text-destructive"),
-                i === 0 && !status && lineTone(l, invalid) === "plain" && "font-semibold",
+                    ? "bg-success/10 font-medium text-success"
+                    : "bg-destructive/10 font-medium text-destructive"),
+                i === 0 && !status && lineTone(l, invalid) === "plain" && "font-medium",
               )}
             >
               {(valid || invalid ? reportLineText(t, l) : l) || " "}

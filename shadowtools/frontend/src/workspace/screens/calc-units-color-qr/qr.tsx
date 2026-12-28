@@ -157,14 +157,14 @@ export function QrPreviewOutput(props: LayoutProps) {
   } else {
     body = (
       <div className={cn("h-full space-y-3 overflow-auto p-3 sm:p-4", runner.running && "opacity-70")} data-testid="qr-result">
-        <div className="flex items-center justify-center rounded-2xl border border-border/70 bg-[repeating-conic-gradient(#e4e4e7_0%_25%,#ffffff_0%_50%)] bg-[length:16px_16px] p-4 dark:bg-[repeating-conic-gradient(#3f3f46_0%_25%,#27272a_0%_50%)]">
+        <div className="flex items-center justify-center rounded-2xl border border-border/70 bg-[repeating-conic-gradient(hsl(var(--secondary))_0%_25%,hsl(var(--card))_0%_50%)] bg-[length:16px_16px] p-4">
           {url ? (
             <AppImage
               local
               src={url}
               alt={m("u.qrAlt", { name: detail.tool.name })}
               data-testid="qr-image"
-              className="max-h-[22rem] w-auto max-w-full rounded-lg bg-white shadow-sm [image-rendering:pixelated]"
+              className="max-h-[22rem] w-auto max-w-full rounded-lg bg-white [image-rendering:pixelated]"
             />
           ) : (
             <ImageIcon className="h-10 w-10 text-muted-foreground" aria-hidden="true" />
@@ -213,13 +213,13 @@ export function QrPreviewOutput(props: LayoutProps) {
           </p>
         )}
         {info?.scans === true && (
-          <p className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400" data-testid="scans-back">
+          <p className="flex items-center gap-1.5 text-xs font-medium text-success" data-testid="scans-back">
             <Check className="h-3.5 w-3.5" aria-hidden="true" />
             {m("u.scansBack")}
           </p>
         )}
         {info?.scans === false && (
-          <p className="text-xs font-medium text-amber-700 dark:text-amber-400" role="status">
+          <p className="text-xs font-medium text-warning" role="status">
             {m("u.scansBackNo")}
           </p>
         )}
@@ -321,17 +321,17 @@ export function ScanResultsOutput(props: LayoutProps) {
         <section
           className={cn(
             "rounded-2xl border p-4",
-            scan.total > 0 ? "border-emerald-500/40 bg-emerald-500/5" : "border-amber-500/40 bg-amber-500/5",
+            scan.total > 0 ? "border-success/40 bg-success/10" : "border-warning/40 bg-warning/10",
           )}
           data-testid="scan-summary"
         >
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{m("h.scanFound")}</p>
-          <p className="text-3xl font-bold tabular-nums">{scan.total}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("h.scanFound")}</p>
+          <p className="text-3xl font-semibold tabular-nums">{scan.total}</p>
         </section>
         {scan.note && <Note>{scan.note}</Note>}
         {scan.files.map((f, fi) => (
           <section key={fi} className="space-y-2">
-            <h4 className="flex flex-wrap items-center gap-x-2 text-xs font-semibold text-muted-foreground">
+            <h4 className="flex flex-wrap items-center gap-x-2 text-xs font-medium text-muted-foreground">
               <span className="break-all">{String(f.file ?? "")}</span>
               {f.width && f.height ? (
                 <span className="font-normal tabular-nums">
@@ -342,7 +342,7 @@ export function ScanResultsOutput(props: LayoutProps) {
             {(f.codes ?? []).map((code, ci) => (
               <article key={ci} className="space-y-1.5 rounded-xl border border-border/70 bg-card p-3" data-testid="scan-code">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary">
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary">
                     {String(code.type ?? "")}
                   </span>
                   {code.contentType && (

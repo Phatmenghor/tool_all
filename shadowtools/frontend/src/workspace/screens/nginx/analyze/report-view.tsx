@@ -13,14 +13,14 @@ import { ResultPane } from "../../../panels/result-pane";
 const TONE: Record<Severity, string> = {
   critical: "bg-destructive text-destructive-foreground",
   high: "bg-destructive/15 text-destructive",
-  medium: "bg-amber-500/15 text-amber-700 dark:text-amber-400",
-  low: "bg-sky-500/15 text-sky-700 dark:text-sky-400",
+  medium: "bg-warning/15 text-warning",
+  low: "bg-info/15 text-info",
   info: "bg-muted text-muted-foreground",
-  pass: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
+  pass: "bg-success/15 text-success",
 };
 const VERDICT: Record<ScanReport["verdict"]["level"], string> = {
-  good: "border-emerald-500/40 bg-emerald-500/10",
-  warn: "border-amber-500/40 bg-amber-500/10",
+  good: "border-success/40 bg-success/10",
+  warn: "border-warning/40 bg-warning/10",
   bad: "border-destructive/40 bg-destructive/10",
   info: "border-border bg-muted/40",
 };
@@ -74,12 +74,12 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
             className="flex size-14 shrink-0 flex-col items-center justify-center rounded-full border bg-background"
             aria-label={t("studio.scan.score")}
           >
-            <span className="text-lg font-bold leading-none">{report.grade}</span>
+            <span className="text-lg font-semibold leading-none">{report.grade}</span>
             <span className="text-[10px] text-muted-foreground">{report.score}/100</span>
           </div>
         ) : null}
         <div className="min-w-0 flex-1 basis-40">
-          <p className="font-semibold">{report.title}</p>
+          <p className="font-medium">{report.title}</p>
           <p className="text-muted-foreground">{report.verdict.text}</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -116,7 +116,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
 
       {report.findings.length > 0 && (
         <section aria-label={t("studio.scan.findings")} className="space-y-2" data-testid="scan-findings">
-          <h3 className="font-semibold">
+          <h3 className="font-medium">
             {t("studio.scan.findings")} ({report.findings.length})
           </h3>
           <ul className="space-y-2">
@@ -157,7 +157,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
 
       {report.tables.map((tb, k) => (
         <section key={k} className="space-y-1" data-testid="scan-table">
-          <h3 className="font-semibold">{localizeCategoryText(t, tb.title)}</h3>
+          <h3 className="font-medium">{localizeCategoryText(t, tb.title)}</h3>
           <div className="overflow-x-auto rounded-xl border">
             <table className="w-full text-left text-xs">
               <thead className="bg-muted/60">
@@ -187,7 +187,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
 
       {report.commands.length > 0 && (
         <section className="space-y-2" data-testid="scan-commands">
-          <h3 className="font-semibold">{t("studio.scan.commands")}</h3>
+          <h3 className="font-medium">{t("studio.scan.commands")}</h3>
           {report.commands.map((c, k) => (
             <div key={k} className="rounded-xl border p-2">
               <p className="mb-1 flex items-center gap-2 text-xs">

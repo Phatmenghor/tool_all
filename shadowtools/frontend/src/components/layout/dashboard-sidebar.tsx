@@ -65,24 +65,24 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
 
   return (
     <>
-      {isMobile && isOpen && <div className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm" onClick={onToggle} />}
+      {isMobile && isOpen && <div className="fixed inset-0 z-40 bg-[hsl(var(--overlay)/0.4)] backdrop-blur-sm" onClick={onToggle} />}
 
       <aside
         aria-label={t("adminNav.sidebar")}
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))] transition-all duration-300 ease-out",
+          "fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[hsl(var(--sidebar-border))] bg-[hsl(var(--sidebar-background))] text-[hsl(var(--sidebar-foreground))] transition-all duration-200 ease-out",
           isCollapsed ? "w-16" : "w-60",
           isMobile && !isOpen && "hidden",
         )}
       >
-        <div className="flex h-14 items-center justify-between border-b border-border/60 px-3.5">
+        <div className="flex h-[var(--header-height)] items-center justify-between border-b border-border/60 px-3.5">
           {!isCollapsed && (
             <AppLink href={ROUTES.DASHBOARD.INDEX} className="flex items-center gap-2.5 transition hover:opacity-90">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-blue-600 text-primary-foreground shadow-sm">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
                 <Zap className="h-4 w-4 fill-current" />
               </div>
               <div className="flex flex-col">
-                <span className="text-sm font-bold leading-tight tracking-tight text-foreground">ShadowTools</span>
+                <span className="text-sm font-medium leading-tight tracking-tight text-foreground">ShadowTools</span>
                 <span className="text-[11px] font-medium text-muted-foreground">{t("adminNav.console")}</span>
               </div>
             </AppLink>
@@ -119,9 +119,9 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                           variant="ghost"
                           asChild
                           className={cn(
-                            "mx-auto flex w-[var(--control-md)] items-center justify-center rounded-xl p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                            "mx-auto flex w-[var(--control-md)] items-center justify-center rounded-lg p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
                             isActive(sub.href) &&
-                              "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))]",
+                              "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))]",
                           )}
                         >
                           <AppLink href={sub.href || "#"} title={t(sub.titleKey)} className="flex items-center justify-center">
@@ -141,8 +141,8 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                       aria-expanded={sectionOpen}
                       onClick={() => toggleSection(route.title)}
                       className={cn(
-                        "w-full justify-between rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                        groupActive && "text-primary",
+                        "w-full justify-between rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                        groupActive && "text-foreground",
                       )}
                     >
                       <span className="flex items-center gap-2.5">
@@ -151,7 +151,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                       </span>
                       <ChevronDown
                         className={cn(
-                          "pointer-events-none h-3.5 w-3.5 shrink-0 transition-transform duration-300 ease-out",
+                          "pointer-events-none h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out",
                           sectionOpen ? "rotate-0" : "-rotate-90",
                         )}
                       />
@@ -160,7 +160,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                     <div
                       inert={!sectionOpen}
                       className={cn(
-                        "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+                        "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
                         sectionOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                       )}
                     >
@@ -172,9 +172,9 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                               variant="ghost"
                               asChild
                               className={cn(
-                                "w-full justify-start rounded-xl px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                                "w-full justify-start rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
                                 isActive(sub.href) &&
-                                  "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
+                                  "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
                               )}
                             >
                               <AppLink href={sub.href || "#"} onClick={() => isMobile && onToggle()} className="flex items-center gap-2.5">
@@ -196,10 +196,10 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                   variant="ghost"
                   asChild
                   className={cn(
-                    "w-full rounded-xl transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                    "w-full rounded-lg transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
                     isCollapsed ? "mx-auto w-[var(--control-md)] justify-center p-0" : "justify-start px-3",
                     isActive(route.href) &&
-                      "bg-[hsl(var(--sidebar-accent))] font-semibold text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
+                      "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
                   )}
                 >
                   <AppLink
@@ -217,7 +217,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
                     {!isCollapsed && <span className="truncate text-sm">{t(route.titleKey)}</span>}
                     {!isCollapsed && badgeValue(route.badge) > 0 && (
                       <span
-                        className="ml-auto rounded-full bg-primary px-1.5 py-px text-[11px] font-semibold tabular-nums text-primary-foreground"
+                        className="ml-auto rounded-full bg-primary px-1.5 py-px text-[11px] font-medium tabular-nums text-primary-foreground"
                         aria-label={t("admin.feedback.unread", { count: badgeValue(route.badge) })}
                       >
                         {badgeValue(route.badge) > 99 ? "99+" : badgeValue(route.badge)}

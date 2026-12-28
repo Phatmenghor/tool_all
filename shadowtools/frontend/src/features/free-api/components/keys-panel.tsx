@@ -92,7 +92,7 @@ export default function KeysPanel({ onUseKey }: Props) {
 
   return (
     <AppCard className={panel}>
-      <h2 className="text-xl font-semibold">{t("freeApi.keys.title")}</h2>
+      <h2 className="text-xl font-medium">{t("freeApi.keys.title")}</h2>
       <p role="status">{message}</p>
       <p>
         {t("freeApi.keys.summary", {
@@ -156,7 +156,7 @@ export default function KeysPanel({ onUseKey }: Props) {
             {k.name} · {k.maskedKey} · {k.status}
           </h3>
           {k.expiryWarning && (
-            <p role="alert" className="font-semibold text-orange-600">
+            <p role="alert" className="font-medium text-warning">
               {expiryNotice(k.expiryWarning, t)}
             </p>
           )}

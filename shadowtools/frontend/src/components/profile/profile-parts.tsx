@@ -28,7 +28,7 @@ export function ProfileAvatar({
   return (
     <AppAvatar className={cn("h-9 w-9 ring-2 ring-primary/20", className)}>
       {src ? <AppAvatarImage src={mediaUrl(src, size)} alt={name ?? ""} /> : null}
-      <AppAvatarFallback className="bg-primary/10 text-sm font-bold text-primary">{getInitials(name)}</AppAvatarFallback>
+      <AppAvatarFallback className="bg-primary/10 text-sm font-medium text-primary">{getInitials(name)}</AppAvatarFallback>
     </AppAvatar>
   );
 }
@@ -54,7 +54,7 @@ export function ProfileCard({
       <AppDropdownMenuItem onSelect={onAction} className="gap-3 rounded-xl p-2">
         <ProfileAvatar name={name} src={src} className="h-12 w-12 ring-0" />
         <div className="min-w-0">
-          <p className="truncate text-[15px] font-semibold text-foreground">{name}</p>
+          <p className="truncate text-[15px] font-medium text-foreground">{name}</p>
           {roleName && <p className="text-xs font-medium text-primary">{roleName}</p>}
           {email && <p className="truncate text-xs text-muted-foreground">{email}</p>}
         </div>
@@ -62,7 +62,7 @@ export function ProfileCard({
       <div className="mx-2 my-1 h-px bg-border" />
       <AppDropdownMenuItem
         onSelect={onAction}
-        className="justify-center rounded-xl py-2 text-sm font-semibold text-primary focus:text-primary"
+        className="justify-center rounded-xl py-2 text-sm font-medium text-primary focus:text-primary"
       >
         {actionLabel}
       </AppDropdownMenuItem>
@@ -123,7 +123,7 @@ export function ThemeSegment() {
             e.stopPropagation();
             setTheme(value);
           }}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-semibold transition"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-medium transition"
           activeClassName="bg-card text-foreground shadow-sm"
           inactiveClassName="text-muted-foreground hover:text-foreground"
         >

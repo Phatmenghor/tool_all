@@ -81,7 +81,7 @@ tested_by = {}
 # By name, case kept, so the newer lower-case reports win on Windows as they do on macOS.
 for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
     ai = "Codex" if part.name.startswith(("codex", "K")) else "Gemini" if part.name.startswith("antigravity") else "Claude"
-    with part.open(newline="") as handle:
+    with part.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
         for r in csv.DictReader(handle):
             accuracy[r["slug"]] = r
             tested_by.setdefault(r["slug"], {})[ai] = r["verdict"]
@@ -156,7 +156,7 @@ HEADER = ["Tool ID", "Tool name", "Category", "Subcategory", "Group", "Tool URL"
           "Desktop UI", "Tablet UI", "Mobile UI", "English", "Khmer", "Light mode", "Dark mode", "Visual review",
           "Input validation", "Copy and download", "Accessibility", "Performance", "Console errors", "Bugs",
           "Bug fix status", "Retest", "Original issues", "Screenshot evidence", "Layout group", "Group representative verdict", "Test log", "Worker", "Commit tested", "Last verified",
-          "Overall", "Remaining actions and notes"]
+          "Overall", "Remaining actions and notes", "Functional approval"]
 CHECKS = HEADER[9:23]
 # Every failure ever recorded stays visible, also after it was fixed and retested.
 first_failures = collections.defaultdict(list)
@@ -208,6 +208,31 @@ for t in inventory:
 
 col = lambda name: HEADER.index(name)
 
+# Functional approval (user instruction, 2026-12-28): correct output, a sample that runs, checked input and Khmer text,
+# recorded apart from visual review. Sweep evidence: docs/report/functional/*.jsonl.
+functional = {}
+for path in sorted((REPORT / "functional").glob("*.jsonl")):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        functional[row["slug"]] = row
+
+
+def functional_verdict(slug, row):
+    f = functional.get(slug, {})
+    ran = f.get("execution") == "PASS" or (f.get("execution") != "FAIL" and row[col("Real browser execution")] == "PASS")
+    parts = [row[col("Engine correctness")], f.get("validation", NT), f.get("translation", NT)]
+    # A reviewer who saw a problem on screen outranks the sweep: bad input handling, or English on a Khmer page.
+    seen_failing = row[col("Input validation")] == "FAIL" or any(
+        v["verdict"] == "FAIL" and v.get("locale") == "kh" and ("Khmer" in v.get("note", "") or "English" in v.get("note", ""))
+        for v in by_tool.get(slug, []))
+    if "FAIL" in parts or f.get("execution") == "FAIL" or row[col("Real browser execution")] == "FAIL" or seen_failing:
+        return "FAIL"
+    return "APPROVED" if ran and all(p == "PASS" for p in parts) else NT
+
+
+for t, r in zip(inventory, tool_rows):
+    r.append(functional_verdict(t["slug"], r))
+
 # The admin dashboard reads this file: same rows as the workbook, so the two cannot disagree.
 CONTROL = REPORT / "control"
 queued = set((CONTROL / "queue.txt").read_text().split()) if (CONTROL / "queue.txt").exists() else set()
@@ -227,6 +252,11 @@ for t, r in zip(inventory, tool_rows):
     reviews_by = [v.get("reviewer") for v in by_tool.get(slug, [])] + [accepted.get((slug, n), {}).get("worker") for n in REVIEWED]
     if stage == "VERIFIED" and any(who and who not in fixers for who in reviews_by):
         stage = "APPROVED"
+    approval = r[col("Functional approval")]
+    if approval == "APPROVED":
+        stage = "APPROVED"
+    elif approval == "FAIL":
+        stage = "FAILED"
     tests = tested_by.get(slug, {})
     reviews = by_tool.get(slug, [])
     reviewers = [(v.get("reviewer") or v.get("worker") or "Claude").title() for v in reviews]
@@ -242,7 +272,7 @@ for t, r in zip(inventory, tool_rows):
         "slug": slug, "name": t["name"], "category": t["category"], "subcategory": t["subcategory"], "public": bool(t["public"]),
         "found": len({i.split(":")[0] for i in r[col("Original issues")].split("; ") if i}),
         "open": len(failed),
-        "stage": stage, "automated": automated, "visual": r[col("Visual review")],
+        "stage": stage, "functional": approval, "automated": automated, "visual": r[col("Visual review")],
         "percent": round(100 * sum(c in ("PASS", "NOT APPLICABLE") for c in checks) / len(checks)),
         "checks": dict(zip(CHECKS, checks)), "issues": r[col("Original issues")], "performance": r[col("Performance")],
         "worker": r[col("Worker")], "lastTested": r[col("Last verified")],
@@ -303,7 +333,7 @@ from_csv("Retest Results", bugs, ["Bug ID", "Feature", "Retest", "Review", "Stat
 workers = collections.Counter()
 # By name, case kept, so the newer lower-case reports win on Windows as they do on macOS.
 for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
-    with part.open(newline="") as handle:
+    with part.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
         for r in csv.DictReader(handle):
             workers[(part.name.split("-")[0], r["verdict"])] += 1
 tasks = list(csv.DictReader((ROOT / "docs/TASKS.tsv").open(), delimiter="\t"))

@@ -77,22 +77,22 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
 
   return (
     <section
-      className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900 p-3 text-zinc-100"
+      className="space-y-3 rounded-xl border border-border bg-card p-3 text-foreground"
       data-testid="media-result"
       aria-label={t("result")}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 text-sm font-medium">
-          <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden />
+          <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
           {t("result")}
-          {doneSec && <span className="text-xs font-normal text-zinc-400">{t("doneIn", { sec: doneSec })}</span>}
+          {doneSec && <span className="text-xs font-normal text-muted-foreground">{t("doneIn", { sec: doneSec })}</span>}
         </p>
         {ok.length > 1 && output.file && (
           <AppButton
             type="button"
             size="sm"
             onClick={downloadAll}
-            className="bg-violet-500 text-white hover:bg-violet-400"
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
             data-testid="download-all"
           >
             <Archive aria-hidden />
@@ -100,7 +100,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
           </AppButton>
         )}
       </div>
-      <ul className="divide-y divide-zinc-800" data-testid="media-result-rows">
+      <ul className="divide-y divide-border" data-testid="media-result-rows">
         {rows.map((r, i) => {
           const failed = r.item.status === "error" || !r.blob;
           const after = r.blob?.size ?? 0;
@@ -110,43 +110,43 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
               key={`${r.name}-${i}`}
               className={cn(
                 "flex flex-wrap items-center gap-x-3 gap-y-1.5 py-2",
-                i === selected && viewing && rows.length > 1 && "rounded-lg bg-violet-500/10 px-2",
+                i === selected && viewing && rows.length > 1 && "rounded-lg bg-accent px-2",
               )}
               data-testid={`media-result-row-${i}`}
             >
               {failed ? (
-                <TriangleAlert className="h-4 w-4 shrink-0 text-amber-400" aria-hidden />
+                <TriangleAlert className="h-4 w-4 shrink-0 text-warning" aria-hidden />
               ) : (
-                <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" aria-hidden />
+                <span className="h-2 w-2 shrink-0 rounded-full bg-success" aria-hidden />
               )}
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium" title={r.name}>
                   {r.name}
                 </p>
                 {failed ? (
-                  <p className="break-words text-xs text-amber-300">
+                  <p className="break-words text-xs text-warning">
                     {t("failedFile")}: {r.item.error}
                   </p>
                 ) : (
-                  <p className="flex flex-wrap items-center gap-x-2 text-xs tabular-nums text-zinc-400" data-testid="before-after">
+                  <p className="flex flex-wrap items-center gap-x-2 text-xs tabular-nums text-muted-foreground" data-testid="before-after">
                     {r.beforeBytes > 0 && (
                       <span>
-                        {t("before")} <span className="text-zinc-200">{formatBytes(r.beforeBytes)}</span>
+                        {t("before")} <span className="text-foreground">{formatBytes(r.beforeBytes)}</span>
                       </span>
                     )}
                     {r.beforeBytes > 0 && <span aria-hidden>→</span>}
                     <span>
-                      {t("after")} <span className="font-medium text-zinc-100">{formatBytes(after)}</span>
+                      {t("after")} <span className="font-medium text-foreground">{formatBytes(after)}</span>
                     </span>
                     {delta && (
                       <span
                         className={cn(
                           "rounded-full px-1.5 py-0.5 text-[11px] font-medium",
                           delta.kind === "smaller"
-                            ? "bg-emerald-500/15 text-emerald-300"
+                            ? "bg-success/15 text-success"
                             : delta.kind === "larger"
-                              ? "bg-amber-500/15 text-amber-300"
-                              : "bg-zinc-700/60 text-zinc-300",
+                              ? "bg-warning/15 text-warning"
+                              : "bg-secondary text-muted-foreground",
                         )}
                       >
                         {delta.kind === "smaller"
@@ -158,7 +158,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                     )}
                     {i === selected && viewing && outDuration ? (
                       <span>
-                        {t("outputLength")} <span className="text-zinc-200">{outDuration.toFixed(1)} s</span>
+                        {t("outputLength")} <span className="text-foreground">{outDuration.toFixed(1)} s</span>
                       </span>
                     ) : null}
                   </p>
@@ -173,7 +173,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                       size="sm"
                       onClick={() => onSelect(i)}
                       aria-pressed={i === selected && viewing}
-                      className="border-zinc-700 text-zinc-200 hover:bg-zinc-800 aria-pressed:border-violet-400 aria-pressed:text-violet-200"
+                      className="border-border text-foreground hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-foreground"
                       data-testid={`media-result-view-${i}`}
                     >
                       <Eye aria-hidden />
@@ -190,7 +190,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                         /* empty file */
                       }
                     }}
-                    className="bg-violet-500 text-white hover:bg-violet-400"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90"
                     data-testid={`media-result-download-${i}`}
                   >
                     <Download aria-hidden />
@@ -205,9 +205,9 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
       {summary.length > 0 && (
         <dl className="flex flex-wrap gap-1.5" data-testid="media-result-summary">
           {summary.map(([k, v]) => (
-            <div key={k} className="rounded-full bg-zinc-800 px-2.5 py-1 text-[11px]">
-              <dt className="mr-1 inline text-zinc-400">{k}</dt>
-              <dd className="inline font-medium text-zinc-100">{v}</dd>
+            <div key={k} className="rounded-full bg-secondary px-2.5 py-1 text-[11px]">
+              <dt className="mr-1 inline text-muted-foreground">{k}</dt>
+              <dd className="inline font-medium text-foreground">{v}</dd>
             </div>
           ))}
         </dl>

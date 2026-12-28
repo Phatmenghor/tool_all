@@ -25,7 +25,7 @@ export function StarRating({ value, size = "sm" }: { value?: number | null; size
   return (
     <span className="inline-flex items-center gap-0.5" role="img" aria-label={t("admin.feedback.starsOf", { value })}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn(cls, n <= value ? "fill-amber-400 text-amber-400" : "text-muted-foreground/30")} aria-hidden="true" />
+        <Star key={n} className={cn(cls, n <= value ? "fill-warning text-warning" : "text-muted-foreground/30")} aria-hidden="true" />
       ))}
     </span>
   );

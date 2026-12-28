@@ -26,13 +26,13 @@ export function AuthCard({ title, description, children, footer }: AuthCardProps
           <Link
             href="/"
             title={t("nav.home")}
-            className="mx-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 font-semibold text-primary transition hover:bg-primary/10"
+            className="mx-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 font-medium text-primary transition hover:bg-primary/10"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             <Zap className="size-5" aria-hidden="true" />
             ShadowTools
           </Link>
-          <h1 title={title} className="truncate text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+          <h1 title={title} className="truncate text-xl font-medium tracking-tight text-foreground sm:text-2xl">
             {title}
           </h1>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}

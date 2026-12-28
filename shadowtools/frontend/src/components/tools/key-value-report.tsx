@@ -14,7 +14,7 @@ import { Check, Copy } from "lucide-react";
 import { AppButton, AppDownloadMenu, AppSimpleTable } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { localizeCategoryText } from "@/i18n/category-text";
-import { engineText, plainHeading } from "./report-text";
+import { contextHeading, engineText, plainHeading } from "./report-text";
 
 type Cell = string | number | boolean | null;
 const isCell = (v: unknown): v is Cell => v === null || ["string", "number", "boolean"].includes(typeof v);
@@ -132,6 +132,8 @@ function DataTable({
   const heading = (c: string) => {
     const english = friendly ? friendlyKey(c) : c;
     if (locale !== "kh" || !translate) return english;
+    const meant = contextHeading(t, c, table.columns);
+    if (meant) return meant;
     const out = localizeCategoryText(t, friendly ? english : plainHeading(c));
     return out === plainHeading(c) ? english : out;
   };
@@ -204,7 +206,8 @@ export function KeyValueReport({
   // Report keys come from the engines in English; the shared term list supplies the Khmer heading when it has one.
   const nice = (k: string) => {
     const english = friendly ? friendlyKey(k) : plainHeading(k);
-    return locale === "kh" ? localizeCategoryText(t, english) : english;
+    if (locale !== "kh") return english;
+    return contextHeading(t, k, Object.keys(data)) ?? localizeCategoryText(t, english);
   };
   const show = (v: unknown) =>
     friendly && typeof v === "boolean" ? (v ? t("common.yes") : t("common.no")) : typeof v === "string" ? engineText(t, v) : String(v);
@@ -212,7 +215,7 @@ export function KeyValueReport({
     <div className="space-y-4">
       {headline && (
         <p
-          className="break-words rounded-xl border bg-background px-4 py-3 text-2xl font-bold tracking-tight"
+          className="break-words rounded-xl border bg-background px-4 py-3 text-2xl font-medium tabular-nums tracking-tight"
           aria-label={t("toolUi.answer")}
         >
           {swatches && HEX_LIST.test(headline) ? (

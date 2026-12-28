@@ -217,7 +217,7 @@ export function AppCombobox({
               className={cn(
                 "flex w-full items-center gap-3 text-left transition-colors hover:bg-accent",
                 isField ? "rounded-xl px-2.5 py-2 text-xs" : "rounded-2xl px-3 py-2.5 text-sm",
-                !value && "bg-primary/10 font-semibold text-primary",
+                !value && "bg-primary/10 font-medium text-primary",
               )}
             >
               <span className="flex-1 truncate">{clearLabel}</span>
@@ -240,7 +240,7 @@ export function AppCombobox({
                   className={cn(
                     "flex w-full items-center justify-between gap-2 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
                     isField ? "rounded-xl px-2.5 py-2 text-xs" : "rounded-2xl px-3 py-2.5 text-sm",
-                    active && "bg-primary/10 font-semibold text-primary",
+                    active && "bg-primary/10 font-medium text-primary",
                   )}
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">

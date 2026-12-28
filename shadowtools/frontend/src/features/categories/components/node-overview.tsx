@@ -24,7 +24,7 @@ function ChildCard({ node }: { node: CategorySummary }) {
           <CategoryIcon name={node.icon} className="size-5" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold" title={node.name}>
+          <span className="block truncate font-medium" title={node.name}>
             {node.name}
           </span>
           <span className="block text-xs text-muted-foreground">
@@ -54,7 +54,7 @@ export function ToolRow({ title, tools, testId }: { title: string; tools: readon
   if (tools.length === 0) return null;
   return (
     <section aria-label={title} data-testid={testId} className="space-y-3">
-      <h2 className="text-lg font-bold tracking-tight">{title}</h2>
+      <h2 className="text-lg font-medium tracking-tight">{title}</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {tools.slice(0, 8).map((t) => (
           <ToolCard key={t.id} tool={t} />

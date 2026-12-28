@@ -101,7 +101,7 @@ export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-re
                     >
                       <span className="select-all">{c.label}</span>
                       {c.count !== undefined && (
-                        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-primary">
+                        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[11px] font-medium text-primary">
                           {c.count}
                         </span>
                       )}
@@ -135,7 +135,7 @@ export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-re
             ) : (
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <dt className="text-xs font-medium text-muted-foreground">{row.label}</dt>
-                <dd className="select-all whitespace-pre-wrap break-words font-mono text-sm font-semibold text-foreground sm:text-right">
+                <dd className="select-all whitespace-pre-wrap break-words font-mono text-sm font-medium text-foreground sm:text-right">
                   {row.value}
                 </dd>
               </div>

@@ -169,7 +169,7 @@ export function GuideTab({
   const cardTitle = `${t("admin.toolStudio.sections.heading")} (${filtered.length}${isFiltered ? ` / ${list.length}` : ""})`;
 
   return (
-    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="guide-tab">
+    <AppCard className="rounded-2xl border-border/80" data-testid="guide-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 space-y-1">
           <AppCardTitle className="text-base">{cardTitle}</AppCardTitle>
@@ -247,15 +247,13 @@ export function GuideTab({
               return (
                 <div key={s.id ?? s.sectionKey} className="flex flex-wrap items-start gap-3 p-4">
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                       <span className="font-mono text-xs text-muted-foreground">#{s.sortOrder}</span>
                       <span>{s.titleEn}</span>
                       <span className="text-xs font-normal text-muted-foreground">
                         {t(`admin.toolStudio.sections.types.${s.sectionType}`)}
                       </span>
-                      <span
-                        className={`text-xs font-medium ${s.visible ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}
-                      >
+                      <span className={`text-xs font-medium ${s.visible ? "text-success" : "text-warning"}`}>
                         {s.visible ? t("admin.toolStudio.visible") : t("admin.toolStudio.hidden")}
                       </span>
                     </p>

@@ -16,6 +16,7 @@ import { I18nPreviewScope, useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import type { Locale } from "@/i18n";
 import { toolVisual } from "@/lib/tool-visual";
+import { ToolIconBadge } from "@/components/site/tool-icon-badge";
 
 /** The tool preview screen (rendered by its route). */
 export function ToolPreviewScreen() {
@@ -114,16 +115,10 @@ export function ToolPreviewScreen() {
       <I18nPreviewScope locale={lang}>
         <div className="space-y-5 sm:space-y-6" data-testid="preview-body">
           {/* customer-identical header */}
-          <AppCard className="shadow-2xs flex items-center gap-3 rounded-2xl px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
-            <span
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white"
-              style={{ background: visual.gradient, boxShadow: visual.glow }}
-              aria-hidden="true"
-            >
-              <visual.Icon className="h-5 w-5" strokeWidth={1.9} />
-            </span>
+          <AppCard className="flex items-center gap-3 rounded-2xl px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
+            <ToolIconBadge icon={visual.Icon} family={tool.slug} />
             <div className="min-w-0 flex-1">
-              <h2 className="text-base font-bold leading-snug tracking-tight text-foreground sm:text-xl">{displayName}</h2>
+              <h2 className="text-base font-medium leading-snug tracking-tight text-foreground sm:text-xl">{displayName}</h2>
               {displayShortDesc && (
                 <p className="line-clamp-2 text-xs leading-relaxed text-muted-foreground sm:line-clamp-1 sm:text-sm">{displayShortDesc}</p>
               )}

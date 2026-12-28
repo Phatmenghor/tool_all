@@ -22,7 +22,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
   const breadcrumbs = getAdminBreadcrumbs(pathname).map((c) => ({ ...c, label: t(ADMIN_LABEL_KEYS[c.label] ?? c.label) }));
 
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:gap-3 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-[var(--header-height)] items-center gap-2.5 border-b border-border bg-card/95 px-3 backdrop-blur-xl supports-[backdrop-filter]:bg-card/85 sm:gap-3 sm:px-6">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
         <AppButton
           variant="ghost"
@@ -35,7 +35,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
         </AppButton>
 
         {breadcrumbs.length > 0 && (
-          <span className="truncate text-sm font-semibold text-foreground sm:hidden">{breadcrumbs[breadcrumbs.length - 1]?.label}</span>
+          <span className="truncate text-sm font-medium text-foreground sm:hidden">{breadcrumbs[breadcrumbs.length - 1]?.label}</span>
         )}
 
         <nav aria-label={t("adminNav.breadcrumb")} className="hidden min-w-0 items-center gap-1.5 text-sm sm:flex">
@@ -52,7 +52,7 @@ export function AdminNavbar({ onMenuClick }: AdminNavbarProps) {
                     {crumb.label}
                   </AppLinkButton>
                 ) : (
-                  <span className="truncate font-semibold text-foreground">{crumb.label}</span>
+                  <span className="truncate font-medium text-foreground">{crumb.label}</span>
                 )}
               </div>
             );

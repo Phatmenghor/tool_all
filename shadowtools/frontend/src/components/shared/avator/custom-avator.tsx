@@ -88,7 +88,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
             } ${className}`}
           >
             <AppAvatarImage src={imageUrl || ""} alt={name || t("common.user")} />
-            <AppAvatarFallback className="bg-primary/10 font-semibold text-primary dark:bg-primary/20">{fallbackText}</AppAvatarFallback>
+            <AppAvatarFallback className="bg-primary/10 font-medium text-primary dark:bg-primary/20">{fallbackText}</AppAvatarFallback>
           </AppAvatar>
         </div>
       </AppDialogTrigger>
@@ -121,7 +121,7 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
                 onLoad={() => setImageLoading(false)}
                 onError={() => setImageLoading(false)}
               />
-              <p className="text-center text-lg font-semibold text-foreground">{name || t("common.user")}</p>
+              <p className="text-center text-lg font-medium text-foreground">{name || t("common.user")}</p>
             </div>
           </div>
         </AppDialogContent>

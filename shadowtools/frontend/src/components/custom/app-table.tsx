@@ -93,7 +93,7 @@ export function AppSimpleTable<T>({
         <AppTableHead className={cn(stickyHeader && "sticky top-0", headClassName)}>
           <AppTableRow>
             {columns.map((c) => (
-              <AppTableHeaderCell key={c.key} scope="col" className={cn(pad, "font-semibold", c.headerClassName)}>
+              <AppTableHeaderCell key={c.key} scope="col" className={cn(pad, "font-medium", c.headerClassName)}>
                 {c.header}
               </AppTableHeaderCell>
             ))}

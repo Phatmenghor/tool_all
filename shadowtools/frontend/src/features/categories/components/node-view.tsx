@@ -125,7 +125,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
       <div className="space-y-8">
         {data.children.length > 0 ? (
           <section aria-label={t("category.subcategories")} className="space-y-3">
-            <h2 className="text-lg font-bold tracking-tight">{t("category.subcategories")}</h2>
+            <h2 className="text-lg font-medium tracking-tight">{t("category.subcategories")}</h2>
             <ChildGrid nodes={data.children} />
           </section>
         ) : (
@@ -251,7 +251,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
 
         {initial.relatedNodes.length > 0 && overview && (
           <section aria-label={t("category.related")} className="space-y-3 border-t border-border/60 pt-6" data-testid="related-nodes">
-            <h2 className="text-lg font-bold tracking-tight">{t("category.related")}</h2>
+            <h2 className="text-lg font-medium tracking-tight">{t("category.related")}</h2>
             <ChildGrid nodes={initial.relatedNodes} />
           </section>
         )}

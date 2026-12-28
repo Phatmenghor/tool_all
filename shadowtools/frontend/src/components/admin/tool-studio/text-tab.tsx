@@ -107,7 +107,7 @@ export function TextTab({ toolId, translations, onChanged, general, tree = [], l
   };
 
   return (
-    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="text-tab">
+    <AppCard className="rounded-2xl border-border/80" data-testid="text-tab">
       <AppCardContent className="space-y-6 py-5">
         <FormSection title={t("admin.toolStudio.text.headerTitle")}>
           <Pair

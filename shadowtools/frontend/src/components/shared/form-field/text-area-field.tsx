@@ -24,7 +24,7 @@ export function TextareaField<T extends FieldValues = FieldValues>({
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-error">*</span>}
       </AppLabel>
       <Controller
         control={control}
@@ -37,11 +37,11 @@ export function TextareaField<T extends FieldValues = FieldValues>({
             placeholder={resolvedPlaceholder}
             disabled={disabled}
             rows={rows}
-            className={`resize-none transition-colors ${error ? "border-red-500 focus:border-red-500" : ""}`}
+            className={`resize-none transition-colors ${error ? "border-error focus:border-error" : ""}`}
           />
         )}
       />
-      {error && <p className="text-sm text-red-600">{t(error.message ?? "")}</p>}
+      {error && <p className="text-sm text-error">{t(error.message ?? "")}</p>}
     </div>
   );
 }

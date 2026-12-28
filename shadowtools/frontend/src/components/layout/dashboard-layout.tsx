@@ -46,7 +46,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <div
         ref={contentRef}
         className={cn(
-          "dashboard-content flex min-w-0 flex-1 flex-col transition-all duration-300",
+          "dashboard-content flex min-w-0 flex-1 flex-col transition-all duration-200 motion-reduce:transition-none",
           isMobile ? "w-full" : collapsed ? "ml-16" : "ml-60",
         )}
       >
@@ -60,7 +60,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           size="icon"
           variant="secondary"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-30 h-[var(--control-md)] w-[var(--control-md)] rounded-full border border-border/70 shadow-lg"
+          className="fixed bottom-6 right-6 z-30 h-[var(--control-md)] w-[var(--control-md)] rounded-full border border-border shadow-md"
           aria-label={t("adminNav.scrollTop")}
         >
           <ChevronUp className="h-4 w-4" />

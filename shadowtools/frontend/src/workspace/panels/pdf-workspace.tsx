@@ -213,7 +213,7 @@ export function PdfWorkspace(props: LayoutProps) {
                     </div>
                     {item.status === "error" && <p className="text-xs font-medium text-destructive">{item.error}</p>}
                     {item.unlocked && item.status === "ready" && (
-                      <p className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                      <p className="inline-flex items-center gap-1 text-xs font-medium text-success">
                         <LockOpen className="h-3.5 w-3.5" aria-hidden="true" /> {t("pdfMeta.unlockedOk")}
                       </p>
                     )}
@@ -531,7 +531,7 @@ export function PdfWorkspace(props: LayoutProps) {
           {t("studio.status.error")}
         </span>
       ) : b.results.length > 0 ? (
-        <span className="text-emerald-700 dark:text-emerald-400" data-testid="status-done">
+        <span className="text-success" data-testid="status-done">
           {t("studio.status.done")}
         </span>
       ) : (

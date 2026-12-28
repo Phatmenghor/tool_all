@@ -112,9 +112,9 @@ export function PopularTools({
               <ToolCard tool={known.get(p.slug) ?? found[p.slug] ?? synth(p)} />
             </div>
             <p className="px-2 text-xs text-muted-foreground">
-              <span className="font-semibold text-foreground">#{p.rank}</span> · {t("home.views", { count: p.views.toLocaleString() })}
+              <span className="font-medium text-foreground">#{p.rank}</span> · {t("home.views", { count: p.views.toLocaleString() })}
               {trending && growth(p.growthPercent) ? (
-                <span className="ml-1.5 font-semibold text-emerald-700 dark:text-emerald-400">{growth(p.growthPercent)}</span>
+                <span className="ml-1.5 font-medium text-success">{growth(p.growthPercent)}</span>
               ) : null}
             </p>
           </li>

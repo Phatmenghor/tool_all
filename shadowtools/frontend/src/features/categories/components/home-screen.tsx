@@ -35,7 +35,7 @@ export async function HomeScreen() {
         >
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="space-y-5 lg:col-span-7">
-              <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.35] tracking-[-0.02em] text-[var(--text-primary)]">
+              <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-medium leading-[1.35] tracking-[-0.02em] text-[var(--text-primary)]">
                 {t("hero.titlePrefix")} <span className="text-[var(--brand-accent)]">{t("hero.titleHighlight")}</span>
               </h1>
               <p className="max-w-[62ch] text-[1.0625rem] font-normal leading-[1.7] text-[var(--text-secondary)]">{t("hero.subtitle")}</p>
@@ -124,7 +124,7 @@ export async function HomeScreen() {
           aria-label={t("home.whyTitle")}
         >
           <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-            <h2 className="text-[1.25rem] font-bold leading-[1.45] tracking-tight text-[var(--text-primary)]">{t("home.whyTitle")}</h2>
+            <h2 className="text-[1.25rem] font-medium leading-[1.45] tracking-tight text-[var(--text-primary)]">{t("home.whyTitle")}</h2>
             <AppButton asChild variant="outline" className="rounded-full">
               <AppLink href={ROUTES.PUBLIC.TOOLS}>{t("hero.browse")}</AppLink>
             </AppButton>
@@ -137,7 +137,7 @@ export async function HomeScreen() {
             ].map(({ icon, title, text }) => (
               <div key={title} className="space-y-1.5 rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-page)] p-4">
                 <AppIcon icon={icon} size="md" className="text-[var(--brand-primary)]" />
-                <h3 className="text-sm font-semibold text-[var(--text-primary)]">{title}</h3>
+                <h3 className="text-sm font-medium text-[var(--text-primary)]">{title}</h3>
                 <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{text}</p>
               </div>
             ))}

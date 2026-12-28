@@ -42,7 +42,7 @@ export function AdminProfile() {
         </AppDropdownMenuTrigger>
         <AppDropdownMenuContent align="end" sideOffset={8} className="w-60 rounded-2xl p-1.5">
           <div className="px-2.5 py-2">
-            <p className="truncate text-sm font-semibold">{name}</p>
+            <p className="truncate text-sm font-medium">{name}</p>
             <p className="truncate text-xs text-muted-foreground">{currentUser?.email}</p>
           </div>
           <AppDropdownMenuSeparator />

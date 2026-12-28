@@ -44,7 +44,14 @@ export interface PagesPickerProps {
 }
 
 const PAGE_STEP = 90;
-const PART_COLORS = ["bg-sky-500", "bg-violet-500", "bg-amber-500", "bg-emerald-500", "bg-rose-500", "bg-cyan-500"];
+const PART_COLORS = [
+  "bg-info text-info-foreground",
+  "bg-processing text-processing-foreground",
+  "bg-warning text-warning-foreground",
+  "bg-success text-success-foreground",
+  "bg-error text-error-foreground",
+  "bg-network text-network-foreground",
+];
 
 function safeParse(spec: string, total: number): number[] {
   try {
@@ -188,13 +195,13 @@ export function PagesPicker({
                 {tool(t("pdfws.none"), <Ban className="h-4 w-4" />, () => setSel([]), "pages-none")}
                 {tool(
                   t("pdfws.odd"),
-                  <span className="text-xs font-bold">1·3</span>,
+                  <span className="text-xs font-semibold">1·3</span>,
                   () => setSel(all.filter((n) => n % 2 === 1)),
                   "pages-odd",
                 )}
                 {tool(
                   t("pdfws.even"),
-                  <span className="text-xs font-bold">2·4</span>,
+                  <span className="text-xs font-semibold">2·4</span>,
                   () => setSel(all.filter((n) => n % 2 === 0)),
                   "pages-even",
                 )}
@@ -316,7 +323,7 @@ export function PagesPicker({
                   {part?.first && (
                     <span
                       className={cn(
-                        "absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-semibold text-white shadow",
+                        "absolute left-1 top-1 rounded px-1.5 py-0.5 text-[10px] font-semibold shadow",
                         PART_COLORS[part.part % PART_COLORS.length],
                       )}
                     >

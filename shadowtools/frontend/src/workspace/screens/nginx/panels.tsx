@@ -33,7 +33,7 @@ function Tone({ severity }: { severity: NginxIssue["severity"] }) {
       aria-hidden="true"
       className={cn(
         "mt-0.5 size-4 shrink-0",
-        severity === "error" ? "text-destructive" : severity === "warning" ? "text-amber-600" : "text-muted-foreground",
+        severity === "error" ? "text-destructive" : severity === "warning" ? "text-warning" : "text-muted-foreground",
       )}
     />
   );
@@ -46,8 +46,8 @@ export function NotesView({ meta }: { meta: Record<string, unknown> | undefined 
   return (
     <div className="h-full space-y-4 overflow-auto p-4 text-sm" data-testid="nginx-notes">
       <section aria-label={t("studio.nginx.issues")}>
-        <h3 className="mb-2 flex items-center gap-2 font-semibold">
-          {issues.length === 0 ? <CheckCircle2 aria-hidden="true" className="size-4 text-emerald-600" /> : null}
+        <h3 className="mb-2 flex items-center gap-2 font-medium">
+          {issues.length === 0 ? <CheckCircle2 aria-hidden="true" className="size-4 text-success" /> : null}
           {t("studio.nginx.issues")}
         </h3>
         {issues.length === 0 ? (
@@ -74,7 +74,7 @@ export function NotesView({ meta }: { meta: Record<string, unknown> | undefined 
         )}
       </section>
       <section aria-label={t("studio.nginx.notes")}>
-        <h3 className="mb-2 font-semibold">{t("studio.nginx.notes")}</h3>
+        <h3 className="mb-2 font-medium">{t("studio.nginx.notes")}</h3>
         {notes.length === 0 ? (
           <p className="text-muted-foreground">{t("studio.nginx.noNotes")}</p>
         ) : (

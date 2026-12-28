@@ -151,7 +151,7 @@ export function AppCodeEditor({
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3 py-1.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-foreground">
+          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-foreground">
             <Code2 className="h-3 w-3 text-primary" aria-hidden="true" />
             {language}
           </span>
@@ -163,7 +163,7 @@ export function AppCodeEditor({
                 jsonState.valid ? "text-success" : "text-destructive",
               )}
             >
-              <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-emerald-500" : "bg-destructive")} aria-hidden="true" />
+              <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-success" : "bg-destructive")} aria-hidden="true" />
               {jsonState.valid ? "Valid JSON" : "Invalid JSON"}
             </span>
           )}
@@ -237,7 +237,7 @@ export function AppCodeEditor({
             data-testid="code-editor-copy"
             title={copied ? "Copied" : "Copy"}
             onClick={() => void handleCopy()}
-            leftIcon={copied ? <Check className="h-3 w-3 text-emerald-500" /> : <Copy className="h-3 w-3" />}
+            leftIcon={copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
             className="h-7 gap-0 px-1.5 text-[11px] sm:gap-1 sm:px-2"
           >
             <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>

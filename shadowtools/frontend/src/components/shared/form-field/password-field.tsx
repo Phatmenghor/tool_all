@@ -28,7 +28,7 @@ export function PasswordField<T extends FieldValues = FieldValues>({
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-error">*</span>}
       </AppLabel>
       <div className="relative">
         <Controller

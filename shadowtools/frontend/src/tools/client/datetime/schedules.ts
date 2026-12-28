@@ -1,5 +1,6 @@
 /* Date & Time Tools - date math, working days and schedules (7), ported from time_schedules.py. */
 import { ClientToolError, choice, optBool, optStr, type Options, type ReportData } from "../shared/report";
+import { runtimeT } from "@/i18n/runtime";
 import { addDays, dayOfYear, diffDays, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { pyRound, totalSeconds } from "../shared/py";
 import { UTC, addSeconds, localize, naiveOf, nowUtc, offStr, stamp, stampNaive, toZone, tzIn, wall, ymdOf, type Aware } from "../shared/tz";
@@ -17,7 +18,7 @@ export function addSubtractTimeCalculator(o: Options): ReportData {
   const keys = ["years", "months", "weeks", "days", "hours", "minutes", "seconds"] as const;
   const v = Object.fromEntries(keys.map((k) => [k, intOpt(o, k, k, 0, 0, 1_000_000) || 0])) as Record<(typeof keys)[number], number>;
   if (!keys.some((k) => v[k])) {
-    throw E("MISSING_OPTION", "Please enter an amount to add or subtract (years, months, weeks, days, hours, minutes or seconds).");
+    throw E("MISSING_OPTION", runtimeT("engineErrors.datetime.enterAnAmountToAdd"));
   }
   const d = addMonths(ymdOf(start), sign * (v.years * 12 + v.months));
   let r: Aware;
@@ -27,7 +28,7 @@ export function addSubtractTimeCalculator(o: Options): ReportData {
     r = toZone({ ...toZone(a, UTC), epoch: a.epoch + sign * (v.hours * 3600 + v.minutes * 60 + v.seconds) }, ztz);
   } catch (e) {
     if (e instanceof ClientToolError && e.code === "INVALID_DATE")
-      throw E("INVALID_DATE", "The result is outside the supported years (1 to 9999).");
+      throw E("INVALID_DATE", runtimeT("engineErrors.datetime.resultOutsideSupportedYears"));
     throw e;
   }
   const rw = wall(r);
@@ -62,7 +63,7 @@ export function workingDaysCalculator(o: Options): ReportData {
       walked += 1;
       const next = keyOf(cur) + step;
       if (walked > MAX_SPAN_DAYS * 2 || next < 1 || next > 3652059)
-        throw E("INVALID_RANGE", "That many working days goes too far; please use a smaller number.");
+        throw E("INVALID_RANGE", runtimeT("engineErrors.datetime.tooManyWorkingDays"));
       cur = addDays(cur, step);
       if (!isOff(cur)) left -= 1;
     }
@@ -77,9 +78,9 @@ export function workingDaysCalculator(o: Options): ReportData {
     };
   }
   const end = parseDate(optStr(o, "endDate", "") ?? "", "the end date");
-  if (diffDays(end, start) < 0) throw E("INVALID_RANGE", "The end date must be on or after the start date.");
+  if (diffDays(end, start) < 0) throw E("INVALID_RANGE", runtimeT("engineErrors.datetime.endBeforeStart"));
   const span = diffDays(end, start) + 1;
-  if (span > MAX_SPAN_DAYS) throw E("INVALID_RANGE", "Please use a range of 100 years or less.");
+  if (span > MAX_SPAN_DAYS) throw E("INVALID_RANGE", runtimeT("engineErrors.datetime.rangeAtMost100Years"));
   const inclusive = optBool(o, "includeEnd", true);
   const days = Array.from({ length: inclusive ? span : span - 1 }, (_, i) => addDays(start, i));
   const weekendN = days.filter((d) => wk.includes(weekday(d))).length;

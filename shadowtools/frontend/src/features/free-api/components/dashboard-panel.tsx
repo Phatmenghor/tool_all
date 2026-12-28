@@ -155,7 +155,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
             </div>
           )}
           {warning && (
-            <p role="alert" className="font-semibold text-orange-600">
+            <p role="alert" className="font-medium text-warning">
               {expiryNotice(warning, t)}
             </p>
           )}

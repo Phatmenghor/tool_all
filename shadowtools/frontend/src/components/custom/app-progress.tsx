@@ -20,7 +20,7 @@ export const AppProgress = React.forwardRef<React.ElementRef<typeof Progress>, A
           aria-label={props["aria-label"]}
           className={cn("h-2 w-full overflow-hidden rounded-full bg-muted", className)}
         >
-          <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-primary/40 via-primary to-primary/40 motion-safe:[animation:preview-indeterminate_1.25s_ease-in-out_infinite]" />
+          <div className="h-full w-1/3 rounded-full bg-primary motion-safe:[animation:preview-indeterminate_1.25s_ease-in-out_infinite]" />
         </div>
       );
     }

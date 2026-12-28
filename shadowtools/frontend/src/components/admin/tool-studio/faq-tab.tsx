@@ -163,7 +163,7 @@ export function FaqTab({
   const cardTitle = `${t("admin.toolStudio.faqs.heading")} (${filtered.length}${isFiltered ? ` / ${list.length}` : ""})`;
 
   return (
-    <AppCard className="shadow-2xs rounded-2xl border-border/80" data-testid="faq-tab">
+    <AppCard className="rounded-2xl border-border/80" data-testid="faq-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 space-y-1">
           <AppCardTitle className="text-base">{cardTitle}</AppCardTitle>
@@ -241,12 +241,10 @@ export function FaqTab({
               return (
                 <div key={f.id ?? idx} className="flex flex-wrap items-start gap-3 p-4">
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
+                    <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                       <span className="font-mono text-xs text-muted-foreground">#{f.sortOrder}</span>
                       <span>{f.questionEn}</span>
-                      <span
-                        className={`text-xs font-medium ${f.active ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-400"}`}
-                      >
+                      <span className={`text-xs font-medium ${f.active ? "text-success" : "text-warning"}`}>
                         {f.active ? t("admin.toolStudio.active") : t("admin.toolStudio.inactive")}
                       </span>
                     </p>

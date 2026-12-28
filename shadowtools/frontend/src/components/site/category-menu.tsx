@@ -68,7 +68,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                 <AppLink
                   href={ROUTES.PUBLIC.CATEGORY(current.path)}
                   onClick={() => setOpen(false)}
-                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-semibold text-primary hover:underline coarse:min-h-[var(--touch-target)]"
+                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-medium text-primary hover:underline coarse:min-h-[var(--touch-target)]"
                 >
                   {t("category.allIn", { name: current.name })}
                 </AppLink>

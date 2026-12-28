@@ -118,7 +118,7 @@ export function FeedbackScreen() {
           {t("admin.feedback.unread", { count: stats?.unread ?? 0 })}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+          <Star className="h-4 w-4 fill-warning text-warning" aria-hidden="true" />
           {stats?.avgRating != null
             ? t("admin.feedback.average", { avg: stats.avgRating.toFixed(1), count: stats.ratingCount })
             : t("admin.feedback.noRatings")}

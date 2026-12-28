@@ -55,7 +55,10 @@ Each worker appends to its own file only, after every batch. Rebuild the workboo
 - Approved without asking again: fixes, features, UI changes, shared components, translations, performance, security,
   compatible dependency updates, dev configuration, removing confirmed dead code, commit and push to `development`.
 - Still ask first: production deployment, destructive database work, anything irreversible or paid, business decisions.
-- APPROVED = VERIFIED (every check PASS with evidence) and reviewed by someone other than the author of the last fix
+- APPROVED (user instruction, 2026-12-28) = functional approval: correct output against an independent answer, the sample
+  runs, blank required fields and junk input are handled, field labels, help, report headings and errors have Khmer, and
+  no recorded failure in those. Evidence: docs/report/functional/*.jsonl (scripts/report/fetch-definitions.sh, then
+  SWEEP=1 npx vitest run functional.sweep). Visual review is recorded separately and is never marked passed unless done.
   (`reviewer` column in docs/report/visual/<worker>.csv). A new failure revokes both.
 
 ## Batches: every agent does the whole workflow

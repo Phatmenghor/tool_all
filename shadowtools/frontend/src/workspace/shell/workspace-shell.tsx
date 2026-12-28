@@ -3,7 +3,7 @@
 /* The frame every tool shares: a slim top bar, two resizable panes (tabs on a phone), a status bar and a Focus mode that fills the screen. */
 import { ArrowLeft, Columns2, Maximize2, Rows2, ShieldCheck } from "lucide-react";
 import { useCallback, useId, useRef, type ReactNode } from "react";
-import { AppButton, AppDialog, AppDialogContent, AppDialogTitle, AppTabs } from "@/components/custom";
+import { AppDialog, AppDialogContent, AppDialogTitle, AppIconButton, AppTabs } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 import { ToolTitle } from "@/components/site/tool-title";
@@ -85,33 +85,24 @@ export function WorkspaceShell({
     >
       <header
         className={cn(
-          "flex shrink-0 items-center gap-2 border-b border-border/70 bg-muted/30 px-2 py-1.5 sm:px-3",
-          focus && "flex-wrap py-1",
+          "flex min-h-[var(--tool-header-height)] shrink-0 items-center gap-2 border-b border-border bg-card px-2 py-1 sm:px-3",
+          focus && "flex-wrap",
         )}
       >
         {focus ? (
-          <AppButton
-            ref={exit}
-            type="button"
-            variant="ghost"
-            size="sm"
-            title={t("studio.exitFocus")}
-            leftIcon={<ArrowLeft className="h-4 w-4" />}
-            onClick={exitFocus}
-            data-testid="focus-exit"
-          >
-            <span className="sr-only sm:not-sr-only">{t("studio.exitFocus")}</span>
-          </AppButton>
+          <AppIconButton ref={exit} label={t("studio.exitFocus")} onClick={exitFocus} data-testid="focus-exit">
+            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+          </AppIconButton>
         ) : null}
         {/* The page header above already shows the name and the way back; Focus mode covers it, so repeat the name there. */}
-        {focus && <ToolTitle title={title} as="h2" className="flex-1 text-sm font-semibold" />}
+        {focus && <ToolTitle title={title} as="h2" className="min-w-0 flex-1 text-sm font-medium" />}
         {!focus && (
           <span
             className={cn(
               "hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium sm:inline-flex",
               place === "device"
-                ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                : "bg-amber-500/10 text-amber-700 dark:text-amber-400",
+                ? "bg-success/10 text-success"
+                : "bg-warning/10 text-warning",
             )}
             data-testid="on-device-pill"
             data-place={place}
@@ -123,33 +114,27 @@ export function WorkspaceShell({
         <div className={cn("ml-auto flex min-w-0 flex-wrap items-center justify-end gap-1", focus && "basis-full lg:basis-auto")}>
           {toolbar}
           {!mobile && !single && (
-            <AppButton
-              type="button"
-              variant="ghost"
-              size="sm"
+            <AppIconButton
+              label={t("studio.flip")}
+              className="h-[var(--control-sm)] w-[var(--control-sm)]"
               onClick={() => setLayout({ stacked: !layout.stacked })}
               aria-pressed={layout.stacked}
-              title={t("studio.flip")}
               data-testid="flip-button"
-              leftIcon={layout.stacked ? <Columns2 className="h-4 w-4" /> : <Rows2 className="h-4 w-4" />}
             >
-              <span className="sr-only">{t("studio.flip")}</span>
-            </AppButton>
+              {layout.stacked ? <Columns2 aria-hidden="true" /> : <Rows2 aria-hidden="true" />}
+            </AppIconButton>
           )}
           {!previewMode && !focus && (
-            <AppButton
+            <AppIconButton
               ref={opener}
-              type="button"
-              variant="ghost"
-              size="sm"
+              label={t("studio.focus")}
+              className="h-[var(--control-sm)] w-[var(--control-sm)]"
               onClick={() => setLayout({ focus: true })}
               aria-haspopup="dialog"
-              title={t("studio.focus")}
               data-testid="focus-button"
-              leftIcon={<Maximize2 className="h-4 w-4" />}
             >
-              <span className="sr-only">{t("studio.focus")}</span>
-            </AppButton>
+              <Maximize2 aria-hidden="true" />
+            </AppIconButton>
           )}
         </div>
       </header>
@@ -196,7 +181,7 @@ export function WorkspaceShell({
       )}
 
       <footer
-        className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border/70 bg-muted/30 px-3 py-1 text-xs text-muted-foreground"
+        className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border bg-card px-3 py-1 text-xs text-muted-foreground"
         data-testid="status-bar"
       >
         {status}

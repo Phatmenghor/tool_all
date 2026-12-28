@@ -169,9 +169,9 @@ export function TimelineTrim({
 
   return (
     <div className={cn("select-none", className)} data-testid="timeline">
-      <div className="relative h-5 overflow-hidden text-[10px] tabular-nums text-zinc-400" aria-hidden>
+      <div className="relative h-5 overflow-hidden text-[10px] tabular-nums text-muted-foreground" aria-hidden>
         {ticks.map((x) => (
-          <span key={x} className="absolute top-0 h-full border-l border-zinc-700 pl-1 leading-5" style={{ left: `${pct(x)}%` }}>
+          <span key={x} className="absolute top-0 h-full border-l border-border pl-1 leading-5" style={{ left: `${pct(x)}%` }}>
             {clockLabel(x)}
           </span>
         ))}
@@ -184,7 +184,7 @@ export function TimelineTrim({
         onPointerUp={finish}
         onPointerCancel={finish}
         className={cn(
-          "relative w-full touch-none overflow-hidden rounded-lg bg-zinc-900 ring-1 ring-zinc-800",
+          "relative w-full touch-none overflow-hidden rounded-lg bg-card ring-1 ring-border",
           laneH,
           !disabled && "cursor-pointer",
         )}
@@ -198,7 +198,7 @@ export function TimelineTrim({
           </div>
         )}
         {wave.status === "loading" && (
-          <div className="pointer-events-none absolute inset-0 grid place-items-center text-xs text-zinc-400">
+          <div className="pointer-events-none absolute inset-0 grid place-items-center text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5">
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden />
               {t("readingSound")}
@@ -207,35 +207,35 @@ export function TimelineTrim({
         )}
         {ready && (
           <div className={cn("pointer-events-none absolute inset-x-0 bottom-0", showThumbs ? "h-[42%]" : "h-full")}>
-            <Bars peaks={wave.peaks} width={width} gain={gain} className="text-zinc-500" />
+            <Bars peaks={wave.peaks} width={width} gain={gain} className="text-muted-foreground" />
             <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pct(range ? to : now)}% 0 ${pct(range ? from : 0)}%)` }}>
-              <Bars peaks={wave.peaks} width={width} gain={gain} className="text-violet-400" />
+              <Bars peaks={wave.peaks} width={width} gain={gain} className="text-primary" />
             </div>
           </div>
         )}
         {!ready && wave.status !== "loading" && !showThumbs && (
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-zinc-700" />
+          <div className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 bg-border" />
         )}
 
         {range && dur > 0 && (
           <>
-            <div className="pointer-events-none absolute inset-y-0 left-0 bg-black/60" style={{ width: `${pct(from)}%` }} />
-            <div className="pointer-events-none absolute inset-y-0 right-0 bg-black/60" style={{ width: `${100 - pct(to)}%` }} />
+            <div className="pointer-events-none absolute inset-y-0 left-0 bg-background/70" style={{ width: `${pct(from)}%` }} />
+            <div className="pointer-events-none absolute inset-y-0 right-0 bg-background/70" style={{ width: `${100 - pct(to)}%` }} />
             <div
-              className="pointer-events-none absolute inset-y-0 border-y-2 border-violet-400"
+              className="pointer-events-none absolute inset-y-0 border-y-2 border-primary"
               style={{ left: `${pct(from)}%`, width: `${Math.max(0.4, pct(to) - pct(from))}%` }}
               data-testid="timeline-region"
             />
             {fade && fade.inSec > 0 && (
               <div
-                className="pointer-events-none absolute inset-y-0 bg-black/50"
+                className="pointer-events-none absolute inset-y-0 bg-background/70"
                 style={{ left: `${pct(from)}%`, width: `${pct(from + fade.inSec) - pct(from)}%`, clipPath: "polygon(0 0, 100% 0, 0 100%)" }}
                 data-testid="fade-in-shape"
               />
             )}
             {fade && fade.outSec > 0 && (
               <div
-                className="pointer-events-none absolute inset-y-0 bg-black/50"
+                className="pointer-events-none absolute inset-y-0 bg-background/70"
                 style={{
                   left: `${pct(to - fade.outSec)}%`,
                   width: `${pct(to) - pct(to - fade.outSec)}%`,
@@ -252,13 +252,13 @@ export function TimelineTrim({
               onPointerUp={finish}
               onPointerCancel={finish}
               className={cn(
-                "absolute top-0 z-10 flex h-3.5 items-center justify-center rounded-b-md bg-violet-500/90",
+                "absolute top-0 z-10 flex h-3.5 items-center justify-center rounded-b-md bg-primary",
                 !disabled && (active === "move" ? "cursor-grabbing" : "cursor-grab"),
               )}
               style={{ left: `calc(${pct(from)}% + 10px)`, width: `max(8px, calc(${pct(to) - pct(from)}% - 20px))` }}
               data-testid="timeline-move"
             >
-              <span className="h-0.5 w-6 rounded bg-white/70" />
+              <span className="h-0.5 w-6 rounded bg-primary-foreground/70" />
             </div>
             {(["start", "end"] as const).map((mode) => (
               <div
@@ -285,12 +285,12 @@ export function TimelineTrim({
               >
                 <span
                   className={cn(
-                    "flex h-full w-3 items-center justify-center bg-violet-400 transition group-focus-visible:ring-2 group-focus-visible:ring-white",
+                    "flex h-full w-3 items-center justify-center bg-primary transition group-focus-visible:ring-2 group-focus-visible:ring-ring",
                     mode === "start" ? "rounded-l-md" : "rounded-r-md",
-                    active === mode && "bg-violet-300",
+                    active === mode && "bg-primary/80",
                   )}
                 >
-                  <span className="h-5 w-0.5 rounded bg-zinc-900/70" />
+                  <span className="h-5 w-0.5 rounded bg-primary-foreground/70" />
                 </span>
               </div>
             ))}
@@ -320,11 +320,11 @@ export function TimelineTrim({
         )}
         {dur > 0 && (
           <div
-            className="pointer-events-none absolute inset-y-0 z-30 w-0.5 bg-white shadow-[0_0_4px_rgba(0,0,0,0.8)]"
+            className="pointer-events-none absolute inset-y-0 z-30 w-0.5 bg-foreground ring-1 ring-background"
             style={{ left: `${pct(now)}%` }}
             data-testid="timeline-playhead"
           >
-            <span className="absolute -top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-white" />
+            <span className="absolute -top-0.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 rounded-[2px] bg-foreground" />
           </div>
         )}
       </div>
@@ -361,7 +361,7 @@ function FadeKnob({
       style={{ left: `${x}%` }}
       data-testid={testId}
     >
-      <span className="h-3 w-3 rounded-full border-2 border-white bg-fuchsia-500 shadow" />
+      <span className="h-3 w-3 rounded-full border-2 border-background bg-info" />
     </div>
   );
 }

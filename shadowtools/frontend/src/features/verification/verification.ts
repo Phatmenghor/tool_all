@@ -27,9 +27,32 @@ export type VerifiedTool = {
   lastTested: string;
   variants: Record<string, VariantResult>;
 };
-export type VerificationStatus = { generated: string; commit: string; paused: boolean; queued: number; tools: VerifiedTool[] };
+export type VerificationStatus = {
+  generated: string;
+  commit: string;
+  paused: boolean;
+  queued: number;
+  /** Tools in the report, tools matching the query, and the one page of them that was asked for. */
+  all: number;
+  total: number;
+  counts: Record<string, number>;
+  categories: string[];
+  tools: VerifiedTool[];
+  slugs?: string[];
+};
+export type StatusQuery = {
+  page?: number;
+  size?: number;
+  category?: string;
+  stage?: string;
+  who?: string;
+  search?: string;
+  slugs?: string;
+  slugsOnly?: boolean;
+};
 
-export const fetchStatus = async (): Promise<VerificationStatus> => (await axiosClientWithAuth.get(`${API}/status`)).data;
+export const fetchStatus = async (params: StatusQuery): Promise<VerificationStatus> =>
+  (await axiosClientWithAuth.get(`${API}/status`, { params })).data;
 export type Worker = {
   id: string;
   state: string;
@@ -61,6 +84,7 @@ export type Live = {
   totals: Record<string, number>;
   workers: Worker[];
   agents?: Agent[];
+  statusAt?: string;
   retestQueued: number;
   fixes: Fix[];
   tasks: { id: string; owner: string; updated: string; title: string }[];

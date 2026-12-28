@@ -85,7 +85,7 @@ export function AppMarginInput({
       <div className="grid grid-cols-[auto_1fr_auto] grid-rows-[auto_auto_auto] items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle-hex)] bg-muted/20 p-3 sm:max-w-sm">
         {box("top", "col-start-2 row-start-1")}
         {box("left", "col-start-1 row-start-2")}
-        <div className="shadow-2xs col-start-2 row-start-2 flex min-h-16 items-center justify-center rounded-md border border-border bg-background">
+        <div className="col-start-2 row-start-2 flex min-h-16 items-center justify-center rounded-md border border-border bg-background">
           <button
             type="button"
             onClick={() => {

@@ -146,7 +146,7 @@ export async function ToolPageView({ category, toolSlug }: { category?: string; 
 
       {related.length > 0 && (
         <section aria-labelledby="related" className="space-y-4">
-          <h2 id="related" className="text-2xl font-semibold">
+          <h2 id="related" className="text-2xl font-medium">
             {t("tool.related")}
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -47,7 +47,7 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
   return (
     <ul
       ref={list}
-      className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-white/[0.07] bg-[#11141a] px-2 py-2"
+      className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-border bg-card px-2 py-2"
       role="list"
       aria-label={t("imageStudio.filmstrip")}
       data-testid="image-filmstrip"
@@ -73,7 +73,7 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
             type="button"
             onClick={onAdd}
             data-testid="filmstrip-add"
-            className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/20 text-[11px] text-zinc-400 hover:border-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="flex h-[76px] w-[76px] shrink-0 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-input text-[11px] text-muted-foreground hover:border-primary hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <ImagePlus className="h-5 w-5" aria-hidden="true" />
             {t("imageStudio.add")}
@@ -119,18 +119,18 @@ function Thumb({
         aria-pressed={active}
         title={failed ? `${file.name}: ${item?.error}` : file.name}
         className={cn(
-          "flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-lg border bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:12px_12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-          active ? "border-primary ring-1 ring-primary" : "border-white/10 hover:border-white/30",
-          failed && "border-red-500/70",
+          "flex h-[76px] w-[76px] items-center justify-center overflow-hidden rounded-lg border bg-[repeating-conic-gradient(hsl(var(--secondary))_0%_25%,hsl(var(--card))_0%_50%)] bg-[length:12px_12px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
+          active ? "border-primary ring-1 ring-primary" : "border-border hover:border-input",
+          failed && "border-error/70",
         )}
       >
         {image ? (
           <AppImage local src={image.url} alt="" draggable={false} className="h-full w-full object-cover" />
         ) : (
-          <span className="px-1 text-center text-[10px] leading-tight text-zinc-400">{file.name.split(".").pop()?.toUpperCase()}</span>
+          <span className="px-1 text-center text-[10px] leading-tight text-muted-foreground">{file.name.split(".").pop()?.toUpperCase()}</span>
         )}
       </AppButton>
-      <span className="pointer-events-none absolute left-1 top-1 rounded bg-black/70 px-1 text-[10px] font-medium text-white">
+      <span className="pointer-events-none absolute left-1 top-1 rounded bg-popover/90 px-1 text-[10px] font-medium text-foreground">
         {index + 1}
       </span>
       <AppButton
@@ -139,7 +139,7 @@ function Thumb({
         onClick={onRemove}
         aria-label={`${t("imageStudio.remove")}: ${file.name}`}
         data-testid={`filmstrip-remove-${index}`}
-        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/75 text-white opacity-100 hover:bg-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
+        className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-popover/90 text-foreground opacity-100 hover:bg-destructive hover:text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
       >
         <X className="h-3 w-3" aria-hidden="true" />
       </AppButton>
@@ -151,7 +151,7 @@ function Thumb({
             disabled={index === 0}
             onClick={() => onMove(index, index - 1)}
             aria-label={`${t("imageStudio.moveLeft")}: ${file.name}`}
-            className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+            className="flex h-5 w-5 items-center justify-center rounded bg-popover/90 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronLeft className="h-3 w-3" aria-hidden="true" />
           </AppButton>
@@ -160,7 +160,7 @@ function Thumb({
             label={`${t("imageStudio.moveRight")}: ${file.name}`}
             disabled={index === total - 1}
             onClick={() => onMove(index, index + 1)}
-            className="flex h-5 w-5 items-center justify-center rounded bg-black/75 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+            className="flex h-5 w-5 items-center justify-center rounded bg-popover/90 text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
           >
             <ChevronRight className="h-3 w-3" aria-hidden="true" />
           </AppIconButton>
@@ -169,7 +169,7 @@ function Thumb({
       <p
         className={cn(
           "mt-0.5 w-[76px] truncate text-center text-[10px] tabular-nums",
-          failed ? "text-red-400" : item?.sizeBytes !== undefined ? (stale ? "text-zinc-400" : "text-emerald-400") : "text-zinc-400",
+          failed ? "text-error" : item?.sizeBytes !== undefined ? (stale ? "text-muted-foreground" : "text-success") : "text-muted-foreground",
         )}
         data-testid={`filmstrip-size-${index}`}
       >

@@ -20,7 +20,7 @@ const SPEED_CHIPS_VIDEO = [0.25, 0.5, 1, 1.5, 2, 4];
 function Section({ title, children, testId }: { title: string; children: React.ReactNode; testId?: string }) {
   return (
     <section className="space-y-2.5 rounded-xl border border-border/70 bg-muted/20 p-3" data-testid={testId}>
-      <h4 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{title}</h4>
+      <h4 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{title}</h4>
       {children}
     </section>
   );
@@ -62,7 +62,7 @@ function Slider({
         value={value}
         disabled={disabled}
         onValueChange={onChange}
-        inputClassName="h-1.5 accent-violet-500"
+        inputClassName="h-1.5 accent-primary"
         data-testid={testId}
       />
     </label>
@@ -109,7 +109,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-xs tabular-nums transition",
                   speed === c
-                    ? "border-violet-500 bg-violet-500/15 font-semibold text-foreground"
+                    ? "border-primary bg-accent font-medium text-foreground"
                     : "border-border/70 text-muted-foreground hover:text-foreground",
                 )}
                 data-testid={`speed-chip-${c}`}
@@ -254,7 +254,7 @@ export function OptionsPanel({
   return (
     <div className="space-y-2" data-testid="options-panel">
       <div className="flex items-center justify-between">
-        <h4 className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{t("studio.options")}</h4>
+        <h4 className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("studio.options")}</h4>
         <ResetButton onReset={session.resetOptions} count={session.changedCount} />
       </div>
       <div className="[&>div]:!grid-cols-1">

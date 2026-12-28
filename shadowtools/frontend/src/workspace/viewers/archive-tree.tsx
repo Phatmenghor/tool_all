@@ -260,7 +260,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
                 ) : (
                   <ChevronRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 )}
-                <FolderOpen className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+                <FolderOpen className="h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
                 <span className="truncate font-medium">{node.name}</span>
               </AppButton>
             ) : (
@@ -274,7 +274,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
               >
                 <FileIcon className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <span className="truncate">{node.name}</span>
-                {e?.problem && <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-label={e.problem} />}
+                {e?.problem && <TriangleAlert className="h-3.5 w-3.5 shrink-0 text-warning" aria-label={e.problem} />}
               </AppButton>
             )}
             {e && (
@@ -351,7 +351,7 @@ export function ArchiveTree({ blob, name, extract = true }: ArchiveTreeProps) {
       </div>
       {problems.length > 0 && (
         <p
-          className="flex shrink-0 items-start gap-2 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-800 dark:text-amber-300"
+          className="flex shrink-0 items-start gap-2 border-b border-warning/30 bg-warning/10 px-3 py-1.5 text-xs text-warning"
           role="status"
         >
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />

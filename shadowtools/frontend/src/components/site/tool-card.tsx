@@ -11,10 +11,10 @@ import { ToolSummary } from "@/features/categories";
 export function ToolCard({ tool, showCategory = false }: { tool: ToolSummary; showCategory?: boolean }) {
   const { Icon } = toolVisual(tool.slug);
   return (
-    <div className="group relative flex h-full min-w-0 flex-col gap-2 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-primary/40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
+    <div className="group relative flex h-full min-w-0 flex-col gap-2 rounded-2xl border border-border bg-card p-4 transition-colors duration-200 hover:bg-muted/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
       <div className="flex min-w-0 items-center gap-2">
         <ToolIconBadge icon={Icon} family={tool.slug} />
-        <ToolTitle title={tool.name} as="h3" className="flex-1 text-sm font-semibold leading-snug">
+        <ToolTitle title={tool.name} as="h3" className="flex-1 text-sm font-medium leading-snug">
           <Link href={ROUTES.PUBLIC.TOOL(tool.slug)} className="outline-none after:absolute after:inset-0 after:content-['']">
             {tool.name}
           </Link>

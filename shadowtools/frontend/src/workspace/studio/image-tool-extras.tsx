@@ -35,7 +35,7 @@ export function CropExtras({
   return (
     <div className="space-y-3" data-testid="crop-extras">
       <div>
-        <p className="mb-1.5 text-xs font-medium text-zinc-300">{t("imageStudio.aspect")}</p>
+        <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("imageStudio.aspect")}</p>
         <div role="radiogroup" aria-label={t("imageStudio.aspect")} className="flex flex-wrap gap-1.5">
           {CROP_ASPECTS.map((a) => (
             <Chip
@@ -50,7 +50,7 @@ export function CropExtras({
           ))}
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2 rounded-md bg-white/[0.05] px-2.5 py-2 text-xs text-zinc-300">
+      <div className="flex items-center justify-between gap-2 rounded-md bg-muted px-2.5 py-2 text-xs text-muted-foreground">
         <span className="tabular-nums" data-testid="crop-readout">
           {cropRect ? t("imageStudio.cropSize", { w: Math.round(cropRect.w), h: Math.round(cropRect.h) }) : "—"}
         </span>
@@ -59,7 +59,7 @@ export function CropExtras({
           size="sm"
           variant="ghost"
           onClick={onResetCrop}
-          className="h-7 text-zinc-300 hover:bg-white/10 hover:text-white"
+          className="h-7 text-muted-foreground hover:bg-accent hover:text-foreground"
           data-testid="crop-reset"
         >
           {t("imageStudio.resetCrop")}
@@ -87,7 +87,7 @@ export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasPro
   return (
     <div className="space-y-3" data-testid="resize-extras">
       <div>
-        <p className="mb-1.5 text-xs font-medium text-zinc-300">{t("imageStudio.byPercent")}</p>
+        <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("imageStudio.byPercent")}</p>
         <div className="flex flex-wrap gap-1.5">
           {RESIZE_PERCENT_PRESETS.map((p) => (
             <Chip key={p} active={mode === "percent" && pct === p} onClick={() => setValues({ ...values, mode: "percent", percent: p })}>
@@ -97,7 +97,7 @@ export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasPro
         </div>
       </div>
       <div>
-        <p className="mb-1.5 text-xs font-medium text-zinc-300">{t("imageStudio.byWidth")}</p>
+        <p className="mb-1.5 text-xs font-medium text-muted-foreground">{t("imageStudio.byWidth")}</p>
         <div className="flex flex-wrap gap-1.5">
           {RESIZE_WIDTH_PRESETS.map((w) => (
             <Chip
@@ -111,7 +111,7 @@ export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasPro
         </div>
       </div>
       {target && (
-        <p className="rounded-md bg-white/[0.05] px-2.5 py-2 text-xs tabular-nums text-zinc-200" data-testid="resize-target">
+        <p className="rounded-md bg-muted px-2.5 py-2 text-xs tabular-nums text-foreground" data-testid="resize-target">
           {target}
         </p>
       )}
@@ -149,16 +149,16 @@ export function StripExtras({ file }: Pick<ExtrasProps, "file">) {
   if (!file) return null;
   const meta = found?.file === file ? found.meta : null;
   return (
-    <div className="rounded-md bg-white/[0.05] px-2.5 py-2 text-xs text-zinc-300" data-testid="strip-extras">
-      <p className="mb-1 font-medium text-zinc-200">{t("imageStudio.metaFound")}</p>
+    <div className="rounded-md bg-muted px-2.5 py-2 text-xs text-muted-foreground" data-testid="strip-extras">
+      <p className="mb-1 font-medium text-foreground">{t("imageStudio.metaFound")}</p>
       {meta && (meta.exif > 0 || meta.gps) ? (
         <ul className="space-y-0.5">
           {meta.exif > 0 && <li>{t("imageStudio.metaExif", { count: meta.exif })}</li>}
           {meta.camera && <li>{meta.camera}</li>}
-          {meta.gps && <li className="text-amber-400">{t("imageStudio.metaGps")}</li>}
+          {meta.gps && <li className="text-warning">{t("imageStudio.metaGps")}</li>}
         </ul>
       ) : (
-        <p className="text-zinc-400">{t("imageStudio.metaNone")}</p>
+        <p className="text-muted-foreground">{t("imageStudio.metaNone")}</p>
       )}
     </div>
   );

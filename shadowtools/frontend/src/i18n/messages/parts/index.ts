@@ -1,4 +1,6 @@
 /** Translation part files: add `<area>.en.json` and `<area>.kh.json` next to this file and list them below. */
+import engineMessagesEn from "./engine-messages.en.json";
+import engineMessagesKh from "./engine-messages.kh.json";
 import adminCategoriesEn from "./admin-categories.en.json";
 import adminCategoriesKh from "./admin-categories.kh.json";
 import categoriesEn from "./categories.en.json";
@@ -63,6 +65,7 @@ import optionTermsEn from "./option-terms.en.json";
 import optionTermsKh from "./option-terms.kh.json";
 
 export const partsEn: Record<string, unknown>[] = [
+  engineMessagesEn,
   categoriesEn,
   docsEn,
   adminCategoriesEn,
@@ -96,6 +99,7 @@ export const partsEn: Record<string, unknown>[] = [
   optionTermsEn,
 ];
 export const partsKh: Record<string, unknown>[] = [
+  engineMessagesKh,
   categoriesKh,
   docsKh,
   adminCategoriesKh,

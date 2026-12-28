@@ -60,7 +60,7 @@ export function StatChips({
     <ul className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-muted/10 px-3 py-2" data-testid={testId}>
       {items.map((i) => (
         <li key={i.key} className="flex items-baseline gap-1.5 text-xs text-muted-foreground" data-testid={`stat-${i.key}`}>
-          <span className="text-base font-semibold tabular-nums text-foreground">{i.value.toLocaleString(numberLocale(locale))}</span>
+          <span className="text-base font-medium tabular-nums text-foreground">{i.value.toLocaleString(numberLocale(locale))}</span>
           {i.label}
         </li>
       ))}
@@ -112,8 +112,8 @@ export function ChoiceToggle({
               onClick={() => onChange(o.value)}
               data-testid={`choice-${field.name}-${o.value}`}
               className={cn(
-                "h-8 rounded-md px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 motion-reduce:transition-none",
-                on ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                "h-[var(--control-sm)] rounded-md px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 motion-reduce:transition-none",
+                on ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
               )}
             >
               {(kh && o.labelKh?.trim() ? o.labelKh : o.label) || o.value}
@@ -212,11 +212,11 @@ export function strengthOf(bits: number): Strength {
 const STRENGTH_LEVEL: Record<Strength, number> = { none: 0, veryWeak: 1, weak: 2, fair: 3, strong: 4, veryStrong: 5 };
 const STRENGTH_COLOR: Record<Strength, string> = {
   none: "bg-muted",
-  veryWeak: "bg-red-500",
-  weak: "bg-orange-500",
-  fair: "bg-amber-500",
-  strong: "bg-lime-600",
-  veryStrong: "bg-emerald-600",
+  veryWeak: "bg-error",
+  weak: "bg-warning",
+  fair: "bg-pending",
+  strong: "bg-success/70",
+  veryStrong: "bg-success",
 };
 const STRENGTH_KEY: Record<Strength, TdsKey> = {
   none: "strengthNone",

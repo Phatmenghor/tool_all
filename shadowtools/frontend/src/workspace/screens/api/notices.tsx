@@ -22,7 +22,7 @@ function ApiNoticeBanner({ slug }: { slug: string }) {
   return (
     // One line until opened: the full text took a third of a phone screen and pushed the inputs out of view.
     <div className="shrink-0 border-b border-border/60 px-3 py-2">
-      <AppAlert look="compact" className="block space-y-1 font-normal leading-snug text-amber-700 dark:text-amber-400">
+      <AppAlert look="compact" className="block space-y-1 font-normal leading-snug text-warning">
         <details className="group">
           <summary className="cursor-pointer truncate group-open:whitespace-normal">{t(`apiTools.notices.${keys[0]}`)}</summary>
           {keys.slice(1).map((k) => (

@@ -4,6 +4,7 @@
 import DecimalBase from "decimal.js";
 import { ClientToolError, type Options } from "./report";
 import { runtimeT } from "@/i18n/runtime";
+import { fieldText } from "./field-text";
 
 /** 40-digit context; arithmetic rounds half-even (Python's default), explicit quantising rounds half-up. */
 export const D = DecimalBase.clone({ precision: 40, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
@@ -65,7 +66,7 @@ export interface DecOpts {
 
 /** `cc.dec`: read one number as a Decimal with range checks; returns null when empty and optional. */
 export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
-  const label = opts.label ?? name;
+  const label = fieldText(opts.label ?? name);
   const raw = o[name];
   if (raw === undefined || raw === null || (typeof raw === "string" && raw.trim() === "")) {
     if (opts.required && (opts.def === undefined || opts.def === null)) {
@@ -116,7 +117,7 @@ export function dec(o: Options, name: string, opts: DecOpts = {}): Dec | null {
 
 /** `cc.need`: a value that must be present. */
 export function need(d: Dec | null, label: string): Dec {
-  if (d === null) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label }));
+  if (d === null) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label: fieldText(label) }));
   return d;
 }
 
@@ -166,7 +167,8 @@ export function plain(d: Dec | number, places = 10): string {
 
 /** `cc.div`: division that names the field when it would divide by zero. */
 export function div(a: Dec, b: Dec, what = "the value"): Dec {
-  if (b.isZero()) throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.shared.thisWouldDivideByZero", { what }));
+  if (b.isZero())
+    throw new ClientToolError("DIVISION_BY_ZERO", runtimeT("engineErrors.shared.thisWouldDivideByZero", { what: fieldText(what) }));
   return a.div(b);
 }
 

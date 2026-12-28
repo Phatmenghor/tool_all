@@ -28,14 +28,26 @@ import java.util.List;
 public class VerificationController {
 
     private final VerificationFiles files;
+    private final VerificationPage pages;
 
     public record QueueRequest(@NotNull @Size(min = 1, max = 7000) List<String> slugs) {}
 
     public record PauseRequest(boolean paused) {}
 
     @GetMapping("/api/v1/admin/verification/status")
-    public ResponseEntity<Resource> status() {
-        return file(files.status(), MediaType.APPLICATION_JSON, null);
+    public ResponseEntity<com.fasterxml.jackson.databind.JsonNode> status(
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "25") int size,
+            @RequestParam(required = false) String category,
+            @RequestParam(required = false) String stage,
+            @RequestParam(required = false) String who,
+            @RequestParam(required = false) String search,
+            @RequestParam(required = false) String slugs,
+            @RequestParam(defaultValue = "false") boolean slugsOnly) {
+        var path = files.status();
+        if (path == null) return ResponseEntity.notFound().build();
+        var query = new VerificationPage.Query(page, size, category, stage, who, search, slugs, slugsOnly);
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(pages.read(path, query));
     }
 
     /** What the browser workers are doing right now, as written by their supervisor. */

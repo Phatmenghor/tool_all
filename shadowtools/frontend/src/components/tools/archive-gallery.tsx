@@ -269,7 +269,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
                 <span
                   className={cn(
                     "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
-                    /\.pdf$/i.test(i.name) ? "bg-red-500/10 text-red-600 dark:text-red-400" : "bg-primary/10 text-primary",
+                    /\.pdf$/i.test(i.name) ? "bg-error/10 text-error" : "bg-primary/10 text-primary",
                   )}
                   aria-hidden="true"
                 >

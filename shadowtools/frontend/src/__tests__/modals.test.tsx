@@ -41,7 +41,7 @@ describe("RecordDetailModal", () => {
     expect(document.querySelectorAll("[data-wide]").length).toBeGreaterThan(0);
     expect(screen.getByTestId("code-block").className).not.toContain("bg-background/70");
     // Text-only condition color (no background pill)
-    const headerBadge = screen.getByTestId("app-modal-header").querySelector("span.text-emerald-700");
+    const headerBadge = screen.getByTestId("app-modal-header").querySelector("span.text-success");
     expect(headerBadge).toHaveTextContent("ACTIVE");
     expect(headerBadge?.className).not.toContain("bg-");
   });

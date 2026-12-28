@@ -283,7 +283,7 @@ export function ImageStudioLayout(props: LayoutProps) {
     const imgCls = cn("absolute inset-0 h-full w-full object-contain", pix && "[image-rendering:pixelated]");
     if (sheet && base?.frames) {
       return (
-        <div className="absolute inset-0 bg-[#171a20]" style={{ padding: sheet.pad }}>
+        <div className="absolute inset-0 bg-background" style={{ padding: sheet.pad }}>
           <div className="flex h-full items-end gap-[28px]" data-testid="ico-sheet">
             {base.frames.map((f) => (
               <figure key={f.size} className="flex flex-col items-center gap-1" style={{ width: f.size }}>
@@ -294,9 +294,9 @@ export function ImageStudioLayout(props: LayoutProps) {
                   width={f.size}
                   height={f.size}
                   draggable={false}
-                  className="bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] bg-[length:8px_8px] [image-rendering:pixelated]"
+                  className="bg-[repeating-conic-gradient(hsl(var(--secondary))_0%_25%,hsl(var(--card))_0%_50%)] bg-[length:8px_8px] [image-rendering:pixelated]"
                 />
-                <figcaption className="whitespace-nowrap text-[13px] text-zinc-300">
+                <figcaption className="whitespace-nowrap text-[13px] text-muted-foreground">
                   {f.size}×{f.size}
                 </figcaption>
               </figure>
@@ -307,7 +307,7 @@ export function ImageStudioLayout(props: LayoutProps) {
     }
     return (
       <div
-        className="absolute inset-0 bg-[repeating-conic-gradient(#2a2d34_0%_25%,#1d2026_0%_50%)] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_12px_40px_rgba(0,0,0,0.5)]"
+        className="absolute inset-0 bg-[repeating-conic-gradient(hsl(var(--secondary))_0%_25%,hsl(var(--card))_0%_50%)] ring-1 ring-border"
         style={checker}
       >
         {mode === "compare" && orig.image && resImg ? (
@@ -359,7 +359,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         ];
 
   const stage = (
-    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-[#0b0d11]">
+    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col bg-background">
       {empty ? (
         <EmptyStage
           rules={rules}
@@ -388,7 +388,7 @@ export function ImageStudioLayout(props: LayoutProps) {
               {renderStage}
             </StageViewport>
           ) : (
-            <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-zinc-400" aria-live="polite">
+            <div className="flex min-h-0 flex-1 items-center justify-center text-sm text-muted-foreground" aria-live="polite">
               {pr.error ? null : <Loader2 className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
               {pr.error ?? t("imageStudio.preparing")}
             </div>
@@ -396,34 +396,21 @@ export function ImageStudioLayout(props: LayoutProps) {
           {/* overlays */}
           <div className="pointer-events-none absolute inset-x-0 top-2 flex flex-col items-center gap-2 px-2">
             {!collage && (
-              <div
-                role="group"
+              <AppTabs
+                look="segmented"
                 aria-label={t("imageStudio.view")}
-                className="pointer-events-auto flex rounded-lg border border-white/10 bg-black/60 p-0.5 backdrop-blur"
+                className="pointer-events-auto border border-border"
                 data-testid="view-modes"
-              >
-                {modeButtons.map((m) => (
-                  <AppToggleButton
-                    key={m.id}
-                    type="button"
-                    disabled={m.disabled}
-                    active={mode === m.id}
-                    data-testid={`view-${m.id}`}
-                    onClick={() => setViewMode(m.id)}
-                    className={cn(
-                      "min-h-8 rounded-md px-3 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40",
-                      mode === m.id ? "bg-white text-zinc-900" : "text-zinc-200 hover:bg-white/10",
-                    )}
-                  >
-                    {m.label}
-                  </AppToggleButton>
-                ))}
-              </div>
+                tabClassName="h-[var(--control-sm)] disabled:opacity-40"
+                value={mode}
+                onValueChange={setViewMode}
+                items={modeButtons.map((m) => ({ value: m.id, label: m.label, disabled: m.disabled, "data-testid": `view-${m.id}` }))}
+              />
             )}
             {pr.error && dims && (
               <p
                 role="alert"
-                className="pointer-events-auto flex max-w-full items-start gap-2 rounded-lg border border-red-500/40 bg-red-950/80 px-3 py-2 text-xs text-red-100 backdrop-blur"
+                className="pointer-events-auto flex max-w-full items-start gap-2 rounded-lg border border-error/40 bg-popover/90 px-3 py-2 text-xs text-error backdrop-blur"
                 data-testid="preview-error"
               >
                 <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -432,7 +419,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             )}
             {isZip && !pr.error && (
               <p
-                className="pointer-events-auto rounded-lg border border-white/10 bg-black/65 px-3 py-1.5 text-xs text-zinc-200 backdrop-blur"
+                className="pointer-events-auto rounded-lg border border-border bg-popover/90 px-3 py-1.5 text-xs text-foreground backdrop-blur"
                 data-testid="zip-note"
               >
                 {t("imageStudio.framesZip")}
@@ -441,7 +428,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             {problem && (
               <p
                 role="alert"
-                className="pointer-events-auto rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-1.5 text-xs text-amber-100 backdrop-blur"
+                className="pointer-events-auto rounded-lg border border-warning/40 bg-popover/90 px-3 py-1.5 text-xs text-warning backdrop-blur"
                 data-testid="file-problem"
               >
                 {problem}
@@ -450,7 +437,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           </div>
           {pr.running && (
             <span
-              className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] text-zinc-200 backdrop-blur"
+              className="pointer-events-none absolute left-2 top-2 inline-flex items-center gap-1.5 rounded-full bg-popover/90 px-2.5 py-1 text-[11px] text-foreground backdrop-blur"
               data-testid="preview-busy"
             >
               <Loader2 className="h-3 w-3 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -460,7 +447,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           {dims && (
             <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center">
               <div
-                className="pointer-events-auto flex items-center rounded-lg border border-white/10 bg-black/60 p-0.5 text-zinc-100 backdrop-blur"
+                className="pointer-events-auto flex items-center rounded-lg border border-border bg-popover/90 p-0.5 text-foreground backdrop-blur"
                 role="group"
                 aria-label={t("imageStudio.zoom")}
                 data-testid="zoom-controls"
@@ -543,7 +530,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         <AppButton
           type="button"
           variant="outline"
-          className="w-full border-white/15 bg-transparent text-zinc-100 hover:bg-white/10 hover:text-white"
+          className="w-full border-border bg-transparent text-foreground hover:bg-accent hover:text-foreground"
           size="lg"
           loading={runner.running}
           loadingText={t("workspace.processing")}
@@ -555,9 +542,9 @@ export function ImageStudioLayout(props: LayoutProps) {
           {t("imageStudio.downloadAll", { count: files.length })}
         </AppButton>
       )}
-      {multi && runner.stale && out && <p className="text-[11px] text-amber-400">{t("imageStudio.outOfDate")}</p>}
+      {multi && runner.stale && out && <p className="text-[11px] text-warning">{t("imageStudio.outOfDate")}</p>}
       {multi && runner.error && (
-        <p role="alert" className="text-[11px] text-red-400">
+        <p role="alert" className="text-[11px] text-error">
           {runner.error}
         </p>
       )}
@@ -566,19 +553,19 @@ export function ImageStudioLayout(props: LayoutProps) {
 
   const header = (
     <div className="flex items-center justify-between gap-2">
-      <h3 className="min-w-0 truncate text-sm font-semibold text-zinc-100">{section ? sectionLabel(section.id) : ""}</h3>
+      <h3 className="min-w-0 truncate text-sm font-medium text-foreground">{section ? sectionLabel(section.id) : ""}</h3>
       <AppButton
         bare
         type="button"
         onClick={session.resetOptions}
         disabled={session.changedCount === 0}
         data-testid="studio-reset"
-        className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs text-zinc-300 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
+        className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
       >
         <RotateCcw className="h-3 w-3" aria-hidden="true" />
         {t("studio.reset")}
         {session.changedCount > 0 && (
-          <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">{session.changedCount}</span>
+          <span className="rounded-full bg-primary px-1.5 text-[10px] font-medium text-primary-foreground">{session.changedCount}</span>
         )}
       </AppButton>
     </div>
@@ -590,9 +577,9 @@ export function ImageStudioLayout(props: LayoutProps) {
       aria-label={t("imageStudio.panels")}
       data-testid="section-tabs"
       className="flex-wrap"
-      tabClassName="min-h-9 rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-      activeClassName="bg-primary/20 text-white"
-      inactiveClassName="text-zinc-400 hover:bg-white/10"
+      tabClassName="min-h-[var(--control-sm)] rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+      activeClassName="bg-accent text-foreground"
+      inactiveClassName="text-muted-foreground hover:bg-accent"
       value={section?.id ?? ""}
       onValueChange={setSectionId}
       items={sections.map((s) => {
@@ -646,7 +633,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         ) : pr.error ? (
           <span className="text-destructive">{t("studio.status.error")}</span>
         ) : pr.result ? (
-          <span className="text-emerald-700 dark:text-emerald-400">{t("studio.status.done")}</span>
+          <span className="text-success">{t("studio.status.done")}</span>
         ) : (
           <span>{t("studio.status.ready")}</span>
         )}
@@ -675,7 +662,7 @@ export function ImageStudioLayout(props: LayoutProps) {
   const rail = (
     <nav
       aria-label={t("imageStudio.tools")}
-      className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-white/[0.07] bg-[#0f1217] py-2"
+      className="flex w-14 shrink-0 flex-col items-center gap-1 border-r border-border bg-card py-2"
       data-testid="tool-rail"
     >
       {sections.map((s) => {
@@ -691,7 +678,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             onClick={() => setSectionId(s.id)}
             className={cn(
               "flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-[9px] leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              on ? "bg-primary/25 text-white" : "text-zinc-400 hover:bg-white/10 hover:text-white",
+              on ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -708,7 +695,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             aria-label={t("imageStudio.addImages")}
             data-testid="rail-add"
             onClick={() => picker.current?.click()}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+            className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
             <ImagePlus className="h-[18px] w-[18px]" aria-hidden="true" />
           </AppButton>
@@ -723,7 +710,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             setProblem(null);
             setSel(0);
           }}
-          className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-400 hover:bg-red-500/20 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-muted-foreground hover:bg-error/10 hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-30"
         >
           <Trash2 className="h-[18px] w-[18px]" aria-hidden="true" />
         </AppIconButton>
@@ -734,10 +721,10 @@ export function ImageStudioLayout(props: LayoutProps) {
   const body = mobile ? (
     <div className="flex h-full min-h-0 flex-col">
       {stage}
-      <div className="shrink-0 border-t border-white/[0.07] bg-[#11141a]">
+      <div className="shrink-0 border-t border-border bg-card">
         {!empty && <div className="px-3 py-1.5">{readout}</div>}
         {optionsOpen && !empty && (
-          <div className="max-h-[36dvh] space-y-3 overflow-y-auto border-t border-white/[0.07] px-3 py-3" data-testid="options-sheet">
+          <div className="max-h-[36dvh] space-y-3 overflow-y-auto border-t border-border px-3 py-3" data-testid="options-sheet">
             {sectionTabs}
             {header}
             {controls}
@@ -746,7 +733,7 @@ export function ImageStudioLayout(props: LayoutProps) {
       </div>
       {!optionsOpen && filmstrip}
       {!empty && (
-        <div className="flex shrink-0 items-center gap-2 border-t border-white/[0.07] bg-[#0f1217] px-3 py-2">
+        <div className="flex shrink-0 items-center gap-2 border-t border-border bg-card px-3 py-2">
           <AppButton
             bare
             type="button"
@@ -755,13 +742,13 @@ export function ImageStudioLayout(props: LayoutProps) {
             data-testid="mobile-options"
             className={cn(
               "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              optionsOpen ? "border-primary bg-primary/20 text-white" : "border-white/15 text-zinc-100",
+              optionsOpen ? "border-primary bg-accent text-foreground" : "border-border text-foreground",
             )}
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             {t("studio.options")}
             {session.changedCount > 0 && (
-              <span className="rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">
+              <span className="rounded-full bg-primary px-1.5 text-[10px] font-medium text-primary-foreground">
                 {session.changedCount}
               </span>
             )}
@@ -772,7 +759,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             aria-label={t("imageStudio.addImages")}
             onClick={() => picker.current?.click()}
             disabled={files.length >= maxFiles}
-            className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
+            className="inline-flex min-h-11 w-11 items-center justify-center rounded-lg border border-border text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
           >
             <ImagePlus className="h-4 w-4" aria-hidden="true" />
           </AppButton>
@@ -797,19 +784,19 @@ export function ImageStudioLayout(props: LayoutProps) {
         {filmstrip}
       </div>
       <aside
-        className="flex w-[17.5rem] shrink-0 flex-col border-l border-white/[0.07] bg-[#13161c] lg:w-80"
+        className="flex w-[17.5rem] shrink-0 flex-col border-l border-border bg-card lg:w-80"
         aria-label={t("studio.options")}
         data-testid="studio-inspector"
       >
-        <div className="space-y-3 border-b border-white/[0.07] px-3 py-3">
+        <div className="space-y-3 border-b border-border px-3 py-3">
           {header}
           {sectionTabs}
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-          {empty ? <p className="text-xs leading-relaxed text-zinc-400">{t("imageStudio.emptyHint")}</p> : controls}
+          {empty ? <p className="text-xs leading-relaxed text-muted-foreground">{t("imageStudio.emptyHint")}</p> : controls}
         </div>
         {!empty && (
-          <div className="space-y-3 border-t border-white/[0.07] bg-[#0f1217] px-3 py-3">
+          <div className="space-y-3 border-t border-border bg-card px-3 py-3">
             {readout}
             {downloads}
           </div>
@@ -820,7 +807,7 @@ export function ImageStudioLayout(props: LayoutProps) {
 
   const studio = (
     <div
-      className={cn("relative h-full min-h-0 bg-[#0e1014] text-zinc-100 [color-scheme:dark]", dragOver && "ring-2 ring-inset ring-primary")}
+      className={cn("relative h-full min-h-0 bg-background text-foreground", dragOver && "ring-2 ring-inset ring-primary")}
       data-testid="image-studio"
       data-kind={cfg.kind}
       lang={locale === "kh" ? "km" : undefined}
@@ -884,8 +871,8 @@ function ZoomBtn({
       data-testid={testId}
       onClick={onClick}
       className={cn(
-        "flex h-9 w-9 items-center justify-center rounded-md hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-8 md:w-8",
-        active && "bg-white/15",
+        "flex h-[var(--control-md)] w-[var(--control-md)] items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-[var(--control-sm)] md:w-[var(--control-sm)]",
+        active && "bg-accent",
       )}
     >
       {children}
@@ -924,27 +911,27 @@ function Readout({
   const pct = delta === null ? null : Math.round(Math.abs(delta) * 100);
   return (
     <div className="text-xs" data-testid="studio-readout" aria-live="polite">
-      <div className="flex items-baseline justify-between gap-2 text-zinc-400">
+      <div className="flex items-baseline justify-between gap-2 text-muted-foreground">
         <span>{collage ? t("imageStudio.nImages", { count }) : t("imageStudio.original")}</span>
-        <span className="tabular-nums text-zinc-200" data-testid="readout-original">
+        <span className="tabular-nums text-foreground" data-testid="readout-original">
           {formatBytes(origBytes)}
           {origDims ? ` · ${origDims.w}×${origDims.h}` : ""}
         </span>
       </div>
-      <div className="mt-0.5 flex items-baseline justify-between gap-2 text-zinc-400">
+      <div className="mt-0.5 flex items-baseline justify-between gap-2 text-muted-foreground">
         <span>{t("imageStudio.result")}</span>
-        <span className={cn("tabular-nums", running ? "text-zinc-400" : "text-zinc-100")} data-testid="readout-result">
+        <span className={cn("tabular-nums", running ? "text-muted-foreground" : "text-foreground")} data-testid="readout-result">
           {resBytes !== null ? formatBytes(resBytes) : "—"}
           {resDims && !ico ? ` · ${resDims.w}×${resDims.h}` : ""}
           {pct !== null && (
             <span
               className={cn(
-                "ml-1.5 rounded px-1 py-0.5 text-[10px] font-semibold",
+                "ml-1.5 rounded px-1 py-0.5 text-[10px] font-medium",
                 delta! < -0.005
-                  ? "bg-emerald-500/20 text-emerald-300"
+                  ? "bg-success/15 text-success"
                   : delta! > 0.005
-                    ? "bg-amber-500/20 text-amber-300"
-                    : "bg-white/10 text-zinc-300",
+                    ? "bg-warning/15 text-warning"
+                    : "bg-muted text-muted-foreground",
               )}
               data-testid="readout-delta"
             >
@@ -958,17 +945,17 @@ function Readout({
         </span>
       </div>
       {summary && (
-        <p className="mt-1 text-[11px] leading-snug text-zinc-400" data-testid="readout-summary">
+        <p className="mt-1 text-[11px] leading-snug text-muted-foreground" data-testid="readout-summary">
           {summary}
         </p>
       )}
       {name && (
-        <p className="mt-0.5 truncate text-[11px] text-zinc-400" title={name}>
+        <p className="mt-0.5 truncate text-[11px] text-muted-foreground" title={name}>
           {name}
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-1 text-[11px] text-red-400" data-testid="readout-error">
+        <p role="alert" className="mt-1 text-[11px] text-error" data-testid="readout-error">
           {error}
         </p>
       )}
@@ -1021,26 +1008,26 @@ function EmptyStage({
           type="button"
           onClick={onBrowse}
           data-testid="studio-dropzone"
-          className="group flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-white/20 bg-white/[0.03] px-6 py-10 text-center transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none"
+          className="group flex w-full max-w-md flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-input bg-muted px-6 py-10 text-center transition-colors hover:border-primary hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none"
         >
           <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/20 text-primary">
             <Upload className="h-6 w-6" aria-hidden="true" />
           </span>
-          <span className="text-base font-semibold text-zinc-100">
+          <span className="text-base font-medium text-foreground">
             {maxFiles > 1 ? t("imageStudio.dropMany") : t("imageStudio.dropOne")}
           </span>
-          <span className="text-xs leading-relaxed text-zinc-400">
+          <span className="text-xs leading-relaxed text-muted-foreground">
             {t("imageStudio.formats", { accept: rules.accept.map((a) => a.replace(".", "").toUpperCase()).join(", ") })}
             {maxFiles > 1 && <> · {t("imageStudio.upTo", { max: maxFiles })}</>}
             {min > 1 && <> · {t("imageStudio.atLeast", { min })}</>}
           </span>
-          <span className="text-[11px] text-zinc-400">{t("imageStudio.pasteHint")}</span>
+          <span className="text-[11px] text-muted-foreground">{t("imageStudio.pasteHint")}</span>
         </AppButton>
       )}
       {problem && (
         <p
           role="alert"
-          className="absolute inset-x-4 top-4 rounded-lg border border-amber-500/40 bg-amber-950/80 px-3 py-2 text-xs text-amber-100"
+          className="absolute inset-x-4 top-4 rounded-lg border border-warning/40 bg-popover/90 px-3 py-2 text-xs text-warning"
         >
           {problem}
         </p>

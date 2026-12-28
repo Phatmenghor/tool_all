@@ -65,17 +65,13 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
   const shown = hover || rating;
 
   return (
-    <section
-      id="feedback"
-      aria-labelledby="feedback-title"
-      className="shadow-2xs scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6"
-    >
+    <section id="feedback" aria-labelledby="feedback-title" className="scroll-mt-24 rounded-2xl border border-border bg-card p-4 sm:p-6">
       <div className="mb-4 flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
           <MessageSquareHeart className="h-5 w-5" />
         </span>
         <div className="min-w-0">
-          <h2 id="feedback-title" className="text-lg font-semibold sm:text-xl">
+          <h2 id="feedback-title" className="text-lg font-medium sm:text-xl">
             {t("feedback.title")}
           </h2>
           <p className="text-sm text-muted-foreground">{t("feedback.subtitle", { tool: toolName })}</p>
@@ -87,7 +83,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
           role="status"
           className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-muted/30 px-4 py-8 text-center"
         >
-          <CheckCircle2 className="h-10 w-10 text-green-600" aria-hidden="true" />
+          <CheckCircle2 className="h-10 w-10 text-success" aria-hidden="true" />
           <p className="font-medium">{t("feedback.thanks")}</p>
           <p className="max-w-md text-sm text-muted-foreground">{t("feedback.thanksHint")}</p>
           <AppButton type="button" variant="outline" size="sm" onClick={reset}>
@@ -117,7 +113,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
                   className="rounded p-0.5 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   <Star
-                    className={cn("h-7 w-7", n <= shown ? "fill-amber-400 text-amber-400" : "text-muted-foreground/40")}
+                    className={cn("h-7 w-7", n <= shown ? "fill-warning text-warning" : "text-muted-foreground/40")}
                     aria-hidden="true"
                   />
                 </AppToggleButton>

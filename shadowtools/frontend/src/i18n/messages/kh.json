@@ -3231,7 +3231,13 @@
       "pleaseEnterAsYyyyMm2": "សូមបញ្ចូល {{label}} ជា YYYY-MM-DD HH:MM។",
       "pleaseAddATimeTo": "សូមបន្ថែមម៉ោងទៅ {{label}} ឧទាហរណ៍ 2026-12-31 09:30។",
       "thatDateIsOutsideThe": "កាលបរិច្ឆេទនោះនៅក្រៅឆ្នាំដែលគាំទ្រ (1 ដល់ 9999)។",
-      "pleaseEnterAtMostDates": "សូមបញ្ចូលកាលបរិច្ឆេទ {{label}} យ៉ាងច្រើន {{hi}}។"
+      "pleaseEnterAtMostDates": "សូមបញ្ចូលកាលបរិច្ឆេទ {{label}} យ៉ាងច្រើន {{hi}}។",
+      "enterAnAmountToAdd": "សូមបញ្ចូលចំនួនពេលវេលាដែលត្រូវបូក ឬដក (ឆ្នាំ ខែ សប្តាហ៍ ថ្ងៃ ម៉ោង នាទី ឬវិនាទី)។",
+      "resultOutsideSupportedYears": "លទ្ធផលនៅក្រៅឆ្នាំដែលគាំទ្រ (1 ដល់ 9999)។",
+      "tooManyWorkingDays": "ចំនួនថ្ងៃធ្វើការនោះទៅឆ្ងាយពេក។ សូមប្រើចំនួនតូចជាងនេះ។",
+      "endBeforeStart": "កាលបរិច្ឆេទបញ្ចប់ត្រូវតែជាថ្ងៃចាប់ផ្តើម ឬក្រោយនោះ។",
+      "rangeAtMost100Years": "សូមប្រើចន្លោះពេល 100 ឆ្នាំ ឬតិចជាងនេះ។",
+      "workDayMustEndAfterStart": "ថ្ងៃធ្វើការត្រូវតែបញ្ចប់ក្រោយពេលចាប់ផ្តើម (ប្រើនាឡិកា 24 ម៉ោងក្នុងថ្ងៃតែមួយ)។"
     },
     "shared": {
       "theFileIsNotA": "ឯកសារមិនមែនជារូបភាព PNG, JPG, WebP ឬ GIF ត្រឹមត្រូវទេ។",

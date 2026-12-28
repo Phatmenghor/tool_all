@@ -16,13 +16,13 @@ export function CategoryCard({ category, showChildren = true }: { category: Cate
   return (
     <Link
       href={ROUTES.PUBLIC.CATEGORY(category.path || category.slug)}
-      className="group relative flex h-full items-start gap-3 overflow-hidden rounded-2xl bg-card p-3 ring-1 ring-border/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.99]"
+      className="group relative flex h-full items-start gap-3 overflow-hidden rounded-2xl border border-border bg-card p-4 transition-colors duration-200 hover:bg-muted/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring active:bg-muted"
     >
-      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+      <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
         <CategoryIcon name={category.icon} className="size-5" />
       </span>
       <div className="relative min-w-0 flex-1">
-        <h3 title={category.name} className="truncate text-lg font-bold leading-snug tracking-tight">
+        <h3 title={category.name} className="truncate text-base font-medium leading-snug tracking-tight">
           {category.name}
         </h3>
         <p className="mt-0.5 inline-flex items-center rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
@@ -32,7 +32,7 @@ export function CategoryCard({ category, showChildren = true }: { category: Cate
           <p className="mt-1.5 line-clamp-2 text-xs text-muted-foreground">{category.children.map((c) => c.name).join(" · ")}</p>
         )}
       </div>
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:bg-primary group-hover:text-primary-foreground">
+      <span className="relative flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
         <ArrowRight className="h-4 w-4" strokeWidth={2} />
       </span>
     </Link>

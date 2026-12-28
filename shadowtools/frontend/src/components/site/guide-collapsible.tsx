@@ -36,7 +36,7 @@ export function GuideCollapsible({
           onClick={() => setOpen((o) => !o)}
           className={cn(
             "group -mx-1.5 flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring coarse:min-h-[var(--touch-target)]",
-            variant === "section" ? "text-sm font-semibold text-foreground" : "text-sm font-medium text-foreground",
+            variant === "section" ? "text-sm font-medium text-foreground" : "text-sm font-medium text-foreground",
           )}
         >
           <span className="flex min-w-0 items-center gap-2.5">
@@ -45,7 +45,7 @@ export function GuideCollapsible({
           </span>
           <ChevronDown
             className={cn(
-              "pointer-events-none h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-out group-hover:text-primary motion-reduce:transition-none",
+              "pointer-events-none h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 ease-out group-hover:text-primary motion-reduce:transition-none",
               open && "rotate-180 text-primary",
             )}
             aria-hidden="true"
@@ -58,7 +58,7 @@ export function GuideCollapsible({
         aria-labelledby={`${id}-trigger`}
         inert={!open}
         className={cn(
-          "grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none",
+          "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
           open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
         )}
       >

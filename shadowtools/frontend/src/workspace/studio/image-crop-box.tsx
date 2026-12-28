@@ -71,21 +71,21 @@ export function ImageCropBox({ rect, image, aspect, scale, onChange, label }: Pr
           top: pct(rect.y, image.h),
           width: pct(rect.w, image.w),
           height: pct(rect.h, image.h),
-          boxShadow: "0 0 0 100000px rgba(0,0,0,0.58)",
-          outline: `${Math.max(1, 1.5 * inv)}px solid #fff`,
+          boxShadow: "0 0 0 100000px hsl(var(--overlay) / 0.58)",
+          outline: `${Math.max(1, 1.5 * inv)}px solid hsl(var(--ring))`,
         }}
       >
         {[33.333, 66.667].map((p) => (
           <span
             key={`v${p}`}
-            className="pointer-events-none absolute top-0 h-full bg-white/35"
+            className="pointer-events-none absolute top-0 h-full bg-ring/50"
             style={{ left: `${p}%`, width: Math.max(1, inv) }}
           />
         ))}
         {[33.333, 66.667].map((p) => (
           <span
             key={`h${p}`}
-            className="pointer-events-none absolute left-0 w-full bg-white/35"
+            className="pointer-events-none absolute left-0 w-full bg-ring/50"
             style={{ top: `${p}%`, height: Math.max(1, inv) }}
           />
         ))}
@@ -97,7 +97,7 @@ export function ImageCropBox({ rect, image, aspect, scale, onChange, label }: Pr
             onPointerMove={move}
             onPointerUp={end}
             onPointerCancel={end}
-            className="absolute touch-none rounded-[2px] border border-black/50 bg-white"
+            className="absolute touch-none rounded-[2px] border border-ring bg-card"
             style={{ ...h.style, width: hs, height: hs, marginLeft: -hs / 2, marginTop: -hs / 2, cursor: h.cursor }}
           />
         ))}

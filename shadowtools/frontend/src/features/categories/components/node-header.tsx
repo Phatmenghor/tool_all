@@ -2,7 +2,6 @@
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { categoryGlow, categoryGradient } from "@/lib/category-tone";
 import type { CategoryCrumb, CategorySummary } from "@/features/categories";
 
 export interface NodeHeaderProps {
@@ -12,12 +11,12 @@ export interface NodeHeaderProps {
   categoriesLabel: string;
   toolsLabel: string;
   breadcrumbLabel: string;
-  /** Gradient seed: the top-level category slug, so a whole branch shares one colour. */
+  /** Top-level category slug of this branch. */
   tone: string;
 }
 
 /** Trail "Home > Categories > ... > node" plus the title block. */
-export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabel, breadcrumbLabel, tone }: NodeHeaderProps) {
+export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabel, breadcrumbLabel }: NodeHeaderProps) {
   const trail = [
     { name: homeLabel, href: "/" },
     { name: categoriesLabel, href: ROUTES.PUBLIC.CATEGORIES },
@@ -27,14 +26,11 @@ export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabe
     <header className="space-y-4">
       <Breadcrumbs items={trail} label={breadcrumbLabel} />
       <div className="flex items-start gap-4">
-        <span
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white"
-          style={{ background: categoryGradient(tone), boxShadow: categoryGlow(tone) }}
-        >
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground">
           <CategoryIcon name={node.icon} className="h-7 w-7" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{node.name}</h1>
+          <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">{node.name}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground" data-testid="node-count">
             {node.implementedTools === 1 ? `1 ${toolsLabel.toLowerCase()}` : `${node.implementedTools} ${toolsLabel.toLowerCase()}`}
           </p>

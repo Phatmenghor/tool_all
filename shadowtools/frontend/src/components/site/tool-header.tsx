@@ -32,7 +32,7 @@ export function ToolHeader({ title, description, visual, slug, backHref, backLab
   return (
     <header
       className={cn(
-        "grid min-w-0 grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 sm:gap-x-3",
+        "grid min-h-12 min-w-0 grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 sm:gap-x-3",
         backInMobileTrail && "max-sm:grid-cols-[auto_minmax(0,1fr)_auto]",
       )}
     >
@@ -48,7 +48,7 @@ export function ToolHeader({ title, description, visual, slug, backHref, backLab
         <ArrowLeft className="h-5 w-5" aria-hidden="true" />
       </AppLink>
       <ToolIconBadge icon={visual.Icon} family={slug} />
-      <ToolTitle title={title} as="h1" className="text-lg font-bold leading-snug tracking-tight sm:text-2xl" />
+      <ToolTitle title={title} as="h1" className="text-lg font-medium leading-snug tracking-tight sm:text-xl" />
       <div>{action}</div>
       {badge && <div className="col-span-full empty:hidden">{badge}</div>}
       {description && (

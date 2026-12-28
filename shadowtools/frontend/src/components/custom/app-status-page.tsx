@@ -77,50 +77,50 @@ const VARIANT_CONFIG: Record<StatusPageVariant, VariantConfig> = {
     code: "404",
     icon: SearchX,
     badgeIcon: Compass,
-    toneBg: "from-primary/15 via-primary/10 to-primary/5 ring-primary/25 text-primary",
+    toneBg: "bg-primary/10 text-primary",
     toneText: "text-primary",
   },
   error: {
     code: "500",
     icon: ServerCrash,
     badgeIcon: AlertCircle,
-    toneBg: "from-destructive/15 via-destructive/10 to-destructive/5 ring-destructive/25 text-destructive",
+    toneBg: "bg-destructive/10 text-destructive",
     toneText: "text-destructive",
   },
   maintenance: {
     code: "503",
     icon: Wrench,
     badgeIcon: Clock,
-    toneBg: "from-amber-500/20 via-amber-500/10 to-amber-500/5 ring-amber-500/30 text-amber-700 dark:text-amber-400",
-    toneText: "text-amber-700 dark:text-amber-400",
+    toneBg: "bg-warning/10 text-warning",
+    toneText: "text-warning",
   },
   forbidden: {
     code: "403",
     icon: ShieldAlert,
     badgeIcon: Lock,
-    toneBg: "from-amber-500/20 via-amber-500/10 to-amber-500/5 ring-amber-500/30 text-amber-700 dark:text-amber-400",
-    toneText: "text-amber-700 dark:text-amber-400",
+    toneBg: "bg-warning/10 text-warning",
+    toneText: "text-warning",
   },
   unauthorized: {
     code: "401",
     icon: LockKeyhole,
     badgeIcon: KeyRound,
-    toneBg: "from-blue-500/15 via-blue-500/10 to-blue-500/5 ring-blue-500/25 text-blue-700 dark:text-blue-400",
-    toneText: "text-blue-700 dark:text-blue-400",
+    toneBg: "bg-info/10 text-info",
+    toneText: "text-info",
   },
   offline: {
     code: "OFFLINE",
     icon: WifiOff,
     badgeIcon: CloudOff,
-    toneBg: "from-muted via-muted/80 to-muted/40 ring-border text-muted-foreground",
+    toneBg: "bg-muted text-muted-foreground",
     toneText: "text-muted-foreground",
   },
   rateLimited: {
     code: "429",
     icon: Timer,
     badgeIcon: Gauge,
-    toneBg: "from-violet-500/15 via-violet-500/10 to-violet-500/5 ring-violet-500/25 text-violet-700 dark:text-violet-400",
-    toneText: "text-violet-700 dark:text-violet-400",
+    toneBg: "bg-pending/10 text-pending",
+    toneText: "text-pending",
   },
 };
 
@@ -235,7 +235,7 @@ export function AppStatusPage({
       <div className="w-full max-w-xl rounded-3xl border border-border/80 bg-card p-6 text-center shadow-sm sm:p-10">
         {/* Layered custom icon emblem */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
-          <div className={cn("flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br ring-1 ring-inset", cfg.toneBg)}>
+          <div className={cn("flex h-20 w-20 items-center justify-center rounded-2xl", cfg.toneBg)}>
             {icon ?? <MainIcon className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />}
           </div>
           <span
@@ -247,12 +247,12 @@ export function AppStatusPage({
         </div>
 
         {/* Status eyebrow (text-only condition color) */}
-        <p data-testid="status-code" className={cn("text-xs font-bold uppercase tracking-widest", cfg.toneText)}>
+        <p data-testid="status-code" className={cn("text-xs font-medium uppercase tracking-widest", cfg.toneText)}>
           {resolvedCode} · {copy.codeLabel}
         </p>
 
         {/* Title & balanced description */}
-        <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title ?? copy.title}</h1>
+        <h1 className="mt-2.5 text-2xl font-medium tracking-tight text-foreground sm:text-3xl">{title ?? copy.title}</h1>
         <p className="mx-auto mt-2.5 max-w-md text-balance text-sm leading-relaxed text-muted-foreground sm:text-base">
           {description ?? copy.description}
         </p>
@@ -262,11 +262,11 @@ export function AppStatusPage({
           <dl className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-3 rounded-2xl bg-muted/40 p-4 text-left ring-1 ring-border/50 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium text-muted-foreground">{t("errors.maintenanceStatus")}</dt>
-              <dd className="mt-0.5 text-sm font-semibold text-amber-700 dark:text-amber-400">{t("errors.maintenanceStatusValue")}</dd>
+              <dd className="mt-0.5 text-sm font-medium text-warning">{t("errors.maintenanceStatusValue")}</dd>
             </div>
             <div>
               <dt className="text-xs font-medium text-muted-foreground">{t("errors.maintenanceEta")}</dt>
-              <dd className="mt-0.5 text-sm font-semibold text-foreground">{t("errors.maintenanceEtaValue")}</dd>
+              <dd className="mt-0.5 text-sm font-medium text-foreground">{t("errors.maintenanceEtaValue")}</dd>
             </div>
           </dl>
         )}

@@ -34,14 +34,14 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
       data-testid="pdf-password-card"
       className={cn(
         "mt-1.5 rounded-xl border p-3 sm:p-3.5",
-        bad ? "border-destructive/40 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5",
+        bad ? "border-destructive/40 bg-destructive/5" : "border-warning/30 bg-warning/5",
       )}
     >
       <div className="flex items-start gap-2.5">
         <span
           className={cn(
             "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-            bad ? "bg-destructive/10 text-destructive" : "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+            bad ? "bg-destructive/10 text-destructive" : "bg-warning/10 text-warning",
           )}
           aria-hidden="true"
         >

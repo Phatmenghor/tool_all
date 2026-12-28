@@ -90,7 +90,7 @@ export function PreviewModal({
   return (
     <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
       <AppDialogPortal>
-        <AppDialogOverlay className="bg-black/50 backdrop-blur-[2px]" />
+        <AppDialogOverlay className="bg-[hsl(var(--overlay)/0.5)] backdrop-blur-[2px]" />
         <DialogPrimitive.Content
           style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: dragging ? "none" : undefined } : undefined}
           className={cn(

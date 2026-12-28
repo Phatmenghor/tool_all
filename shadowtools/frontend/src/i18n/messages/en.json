@@ -3231,7 +3231,13 @@
       "pleaseEnterAsYyyyMm2": "Please enter {{label}} as YYYY-MM-DD HH:MM.",
       "pleaseAddATimeTo": "Please add a time to {{label}}, for example 2026-12-31 09:30.",
       "thatDateIsOutsideThe": "That date is outside the supported years (1 to 9999).",
-      "pleaseEnterAtMostDates": "Please enter at most {{hi}} {{label}} dates."
+      "pleaseEnterAtMostDates": "Please enter at most {{hi}} {{label}} dates.",
+      "enterAnAmountToAdd": "Please enter an amount to add or subtract (years, months, weeks, days, hours, minutes or seconds).",
+      "resultOutsideSupportedYears": "The result is outside the supported years (1 to 9999).",
+      "tooManyWorkingDays": "That many working days goes too far; please use a smaller number.",
+      "endBeforeStart": "The end date must be on or after the start date.",
+      "rangeAtMost100Years": "Please use a range of 100 years or less.",
+      "workDayMustEndAfterStart": "The work day must end after it starts (use the same-day 24-hour clock)."
     },
     "shared": {
       "theFileIsNotA": "The file is not a valid PNG, JPG, WebP or GIF image.",

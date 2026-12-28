@@ -197,10 +197,10 @@ export function MediaStudio(props: LayoutProps) {
   const header = file ? (
     <div className="flex flex-wrap items-center gap-2" data-testid="media-header">
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold text-zinc-100" title={file.name}>
+        <p className="truncate text-sm font-medium text-foreground" title={file.name}>
           {file.name}
         </p>
-        <p className="flex flex-wrap gap-x-2 text-[11px] tabular-nums text-zinc-400" data-testid="media-info">
+        <p className="flex flex-wrap gap-x-2 text-[11px] tabular-nums text-muted-foreground" data-testid="media-info">
           <span>{formatBytes(file.size)}</span>
           {original && info.duration ? <span>{clockLabel(info.duration)}</span> : null}
           {original && info.width && info.height ? (
@@ -257,7 +257,7 @@ export function MediaStudio(props: LayoutProps) {
           size="sm"
           disabled={runner.running}
           onClick={() => picker.current?.click()}
-          className="border-zinc-700 text-zinc-200 hover:bg-zinc-800"
+          className="border-border text-foreground hover:bg-accent"
           data-testid="media-add"
         >
           {rules.max > 1 ? <Plus aria-hidden /> : <RefreshCw aria-hidden />}
@@ -270,7 +270,7 @@ export function MediaStudio(props: LayoutProps) {
         size="sm"
         disabled={runner.running}
         onClick={session.resetAll}
-        className="text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100"
+        className="text-muted-foreground hover:bg-accent hover:text-foreground"
         data-testid="workspace-clear"
       >
         <X aria-hidden />
@@ -282,7 +282,7 @@ export function MediaStudio(props: LayoutProps) {
   const rail =
     files.length > 1 || cfg.merge ? (
       <div className="space-y-1.5" data-testid="media-rail">
-        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-zinc-400">{t("fileOrder")}</p>}
+        {cfg.merge && <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">{t("fileOrder")}</p>}
         <ul className={cn(cfg.merge ? "space-y-1" : "flex flex-wrap gap-1.5")}>
           {files.map((f, i) => {
             const on = i === idx;
@@ -292,24 +292,24 @@ export function MediaStudio(props: LayoutProps) {
                 key={`${f.name}-${f.size}-${i}`}
                 className={cn(
                   "flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs",
-                  on ? "border-violet-400 bg-violet-500/15" : "border-zinc-800 bg-zinc-900",
+                  on ? "border-primary bg-accent" : "border-border bg-card",
                   cfg.merge ? "w-full" : "max-w-[16rem]",
                 )}
                 data-testid={`media-file-${i}`}
               >
-                {cfg.merge && <span className="w-4 text-center tabular-nums text-zinc-400">{i + 1}</span>}
+                {cfg.merge && <span className="w-4 text-center tabular-nums text-muted-foreground">{i + 1}</span>}
                 <AppButton
                   bare
                   type="button"
                   onClick={() => selectFile(i)}
-                  className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                  className="flex min-w-0 flex-1 items-center gap-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   aria-current={on}
                 >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden />
-                  <span className="min-w-0 flex-1 truncate text-zinc-100" title={f.name}>
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden />
+                  <span className="min-w-0 flex-1 truncate text-foreground" title={f.name}>
                     {f.name}
                   </span>
-                  <span className="shrink-0 tabular-nums text-zinc-400">{formatBytes(f.size)}</span>
+                  <span className="shrink-0 tabular-nums text-muted-foreground">{formatBytes(f.size)}</span>
                 </AppButton>
                 {cfg.merge && (
                   <>
@@ -320,7 +320,7 @@ export function MediaStudio(props: LayoutProps) {
                       title={t("moveEarlier")}
                       disabled={i === 0 || runner.running}
                       onClick={() => moveFile(i, -1)}
-                      className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                       data-testid={`media-up-${i}`}
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden />
@@ -332,7 +332,7 @@ export function MediaStudio(props: LayoutProps) {
                       title={t("moveLater")}
                       disabled={i === files.length - 1 || runner.running}
                       onClick={() => moveFile(i, 1)}
-                      className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                       data-testid={`media-down-${i}`}
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden />
@@ -346,7 +346,7 @@ export function MediaStudio(props: LayoutProps) {
                   title={t("remove")}
                   disabled={runner.running}
                   onClick={() => removeFile(i)}
-                  className="grid h-6 w-6 place-items-center rounded text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100 disabled:opacity-30"
+                  className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                   data-testid={`media-remove-${i}`}
                 >
                   <X className="h-3.5 w-3.5" aria-hidden />
@@ -356,7 +356,7 @@ export function MediaStudio(props: LayoutProps) {
           })}
         </ul>
         {cfg.merge && files.length > 0 && (
-          <p className="text-[11px] tabular-nums text-zinc-400">
+          <p className="text-[11px] tabular-nums text-muted-foreground">
             {t("clips", { count: files.length })} · {formatBytes(sumSizes(files))}
           </p>
         )}
@@ -364,7 +364,7 @@ export function MediaStudio(props: LayoutProps) {
     ) : null;
 
   const empty = (
-    <div className="m-auto w-full max-w-xl rounded-2xl bg-background p-4 text-foreground shadow-lg" data-testid="media-empty">
+    <div className="m-auto w-full max-w-xl rounded-2xl bg-card p-4 text-card-foreground" data-testid="media-empty">
       <FileDropzone
         label={rules.label || tt("workspace.selectLocalFile", { accept: rules.accept.join(", ") })}
         accept={rules.accept}
@@ -389,7 +389,7 @@ export function MediaStudio(props: LayoutProps) {
 
   const stage = (
     <div
-      className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto bg-zinc-950 p-3 text-zinc-100 sm:p-4"
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col gap-3 overflow-y-auto bg-background p-3 text-foreground sm:p-4"
       data-testid="media-studio"
       data-slug={tool.slug}
     >
@@ -399,7 +399,7 @@ export function MediaStudio(props: LayoutProps) {
         <>
           {header}
           {problem && (
-            <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs text-amber-300" role="alert">
+            <p className="rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning" role="alert">
               {problem}
             </p>
           )}
@@ -460,7 +460,7 @@ export function MediaStudio(props: LayoutProps) {
         >
           {tt("studio.options")}
           {session.changedCount > 0 && (
-            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground">
+            <span className="ml-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
               {session.changedCount}
             </span>
           )}

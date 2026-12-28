@@ -139,7 +139,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
           {t("filews.after")}: <b className="font-semibold text-foreground">{formatBytes(outB)}</b>
         </span>
         {delta !== null && (
-          <span className={cn(delta <= 0 ? "text-emerald-700 dark:text-emerald-400" : "")}>
+          <span className={cn(delta <= 0 ? "text-success" : "")}>
             ({delta > 0 ? "+" : ""}
             {delta}%)
           </span>

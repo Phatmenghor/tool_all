@@ -138,10 +138,7 @@ function SoundMeter({ analyser, playing }: { analyser: AnalyserNode | null; play
       else data.fill(0);
       const n = 40;
       const bw = w / n;
-      const grad = ctx.createLinearGradient(0, h, 0, 0);
-      grad.addColorStop(0, "#7c3aed");
-      grad.addColorStop(1, "#e879f9");
-      ctx.fillStyle = grad;
+      ctx.fillStyle = getComputedStyle(c).color; // text-primary, follows the theme
       for (let i = 0; i < n; i++) {
         const v = data[Math.floor((i / n) * data.length * 0.75)] / 255;
         const bh = Math.max(3, v * h);
@@ -152,7 +149,7 @@ function SoundMeter({ analyser, playing }: { analyser: AnalyserNode | null; play
     draw();
     return () => cancelAnimationFrame(raf);
   }, [analyser, playing]);
-  return <canvas ref={canvas} width={480} height={120} className="h-24 w-full max-w-md" aria-hidden data-testid="sound-meter" />;
+  return <canvas ref={canvas} width={480} height={120} className="h-24 w-full max-w-md text-primary" aria-hidden data-testid="sound-meter" />;
 }
 
 /** Player stage with the waveform or video frame. */
@@ -351,7 +348,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
 
   return (
     <div
-      className="flex min-h-0 flex-1 flex-col gap-2 text-zinc-100"
+      className="flex min-h-0 flex-1 flex-col gap-2 text-foreground"
       tabIndex={0}
       onKeyDown={onKey}
       data-testid="media-stage"
@@ -359,20 +356,20 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
     >
       <div
         ref={stageBox}
-        className="relative flex min-h-[180px] flex-1 items-center justify-center overflow-hidden rounded-xl bg-black"
+        className="relative flex min-h-[180px] flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted"
         data-testid="stage-view"
       >
         {isImage ? (
           <AppImage local src={source.url} alt={source.name} className="max-h-full max-w-full object-contain" data-testid="stage-image" />
         ) : isVideo ? (
-          <div className={cn("relative overflow-hidden", fx.crop && "ring-1 ring-violet-400/70")} style={frame}>
+          <div className={cn("relative overflow-hidden", fx.crop && "ring-1 ring-ring")} style={frame}>
             <video
               key="video"
               ref={mediaRef as React.RefObject<HTMLVideoElement>}
               {...commonMedia}
               playsInline
               onClick={toggle}
-              className={cn("cursor-pointer bg-black", videoClass)}
+              className={cn("cursor-pointer bg-muted", videoClass)}
               style={videoStyle}
               data-testid="stage-video"
             />
@@ -386,42 +383,42 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               className="hidden"
               data-testid="stage-audio"
             />
-            <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-500 shadow-lg">
-              <Music2 className="h-7 w-7 text-white" aria-hidden />
+            <div className="grid h-14 w-14 place-items-center rounded-2xl bg-secondary">
+              <Music2 className="h-6 w-6 text-muted-foreground" aria-hidden />
             </div>
             <SoundMeter analyser={analyser} playing={playing} />
-            <p className="max-w-full truncate text-sm font-medium text-zinc-200" title={source.name}>
+            <p className="max-w-full truncate text-sm font-medium text-foreground" title={source.name}>
               {source.name}
             </p>
           </div>
         )}
         {broken && (
-          <p className="absolute inset-x-3 bottom-3 rounded-lg bg-black/70 px-3 py-2 text-center text-xs text-amber-300" role="status">
+          <p className="absolute inset-x-3 bottom-3 rounded-lg bg-popover/90 px-3 py-2 text-center text-xs text-warning" role="status">
             {t("previewFailed")}
           </p>
         )}
-        {!isImage && !dur && !broken && <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-zinc-400" aria-hidden />}
+        {!isImage && !dur && !broken && <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
       </div>
 
       {!isImage && (
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-zinc-900 px-2.5 py-1.5" data-testid="transport">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-card px-2.5 py-1.5" data-testid="transport">
           <AppIconButton
             bare
             label={playing ? t("pause") : activeRange ? t("playSelection") : t("play")}
             onClick={toggle}
             disabled={disabled || !dur}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-violet-500 text-white shadow transition hover:bg-violet-400 disabled:opacity-40"
+            className="grid h-[var(--control-md)] w-[var(--control-md)] shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition hover:bg-primary/90 disabled:opacity-40"
             data-testid="stage-play"
           >
             {playing ? <Pause className="h-4 w-4" aria-hidden /> : <Play className="h-4 w-4 translate-x-px" aria-hidden />}
           </AppIconButton>
-          <p className="min-w-0 whitespace-nowrap text-xs tabular-nums text-zinc-300" data-testid="stage-time">
-            {clockLabel(shown)} <span className="text-zinc-400">/ {dur ? clockLabel(dur) : "–"}</span>
+          <p className="min-w-0 whitespace-nowrap text-xs tabular-nums text-muted-foreground" data-testid="stage-time">
+            {clockLabel(shown)} <span className="text-muted-foreground">/ {dur ? clockLabel(dur) : "–"}</span>
           </p>
           {activeRange && (
-            <p className="ml-1 hidden truncate text-xs tabular-nums text-zinc-400 sm:block" data-testid="stage-range">
-              {t("keep")} <span className="font-medium text-zinc-100">{clockLabel(activeRange.start)}</span> –{" "}
-              <span className="font-medium text-zinc-100">{clockLabel(activeRange.end)}</span> ·{" "}
+            <p className="ml-1 hidden truncate text-xs tabular-nums text-muted-foreground sm:block" data-testid="stage-range">
+              {t("keep")} <span className="font-medium text-foreground">{clockLabel(activeRange.start)}</span> –{" "}
+              <span className="font-medium text-foreground">{clockLabel(activeRange.end)}</span> ·{" "}
               {clockLabel(activeRange.end - activeRange.start)}
             </p>
           )}
@@ -434,7 +431,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               title={t("loop")}
               className={cn(
                 "grid h-8 w-8 place-items-center rounded-lg transition",
-                loop ? "bg-violet-500/25 text-violet-300" : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-100",
+                loop ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
               data-testid="stage-loop"
             >
@@ -446,7 +443,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               active={userMuted}
               aria-label={userMuted ? t("unmute") : t("mute")}
               title={userMuted ? t("unmute") : t("mute")}
-              className="grid h-8 w-8 place-items-center rounded-lg text-zinc-400 transition hover:bg-zinc-800 hover:text-zinc-100"
+              className="grid h-8 w-8 place-items-center rounded-lg text-muted-foreground transition hover:bg-accent hover:text-foreground"
               data-testid="stage-mute"
             >
               {mutedNow ? <VolumeX className="h-4 w-4" aria-hidden /> : <Volume2 className="h-4 w-4" aria-hidden />}
@@ -462,7 +459,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               }}
               aria-label={t("volume")}
               className="hidden sm:inline-flex"
-              inputClassName="h-1 w-20 accent-violet-400"
+              inputClassName="h-1 w-20 accent-primary"
             />
           </div>
           <AppInput
@@ -475,7 +472,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             disabled={disabled || !dur || broken}
             aria-label={playback.seek}
             aria-valuetext={dur ? playback.position(clockLabel(shown), clockLabel(dur)) : undefined}
-            className="ui-hit-target h-5 w-full cursor-pointer border-0 bg-transparent p-0 accent-violet-400 disabled:cursor-not-allowed"
+            className="ui-hit-target h-5 w-full cursor-pointer border-0 bg-transparent p-0 accent-primary disabled:cursor-not-allowed"
           />
         </div>
       )}
@@ -497,10 +494,10 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
         />
       )}
       {!isImage && wave.status === "none" && (
-        <p className="text-[11px] text-zinc-400">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>
+        <p className="text-[11px] text-muted-foreground">{wave.reason === "too-big" ? t("waveTooBig") : t("waveFailed")}</p>
       )}
       {!isImage && dur > 0 && (
-        <p className="text-[11px] text-zinc-400">
+        <p className="text-[11px] text-muted-foreground">
           {trimmable ? (isVideo ? t("trimHintVideo") : t("trimHintAudio")) : isVideo ? t("seekHintVideo") : t("seekHintAudio")}
         </p>
       )}

@@ -9,15 +9,15 @@ export interface Token {
 
 /** Colour classes (light and dark) for each token kind. */
 export const TOKEN_CLASS: Record<TokenKind, string> = {
-  key: "text-sky-700 dark:text-sky-300",
-  string: "text-emerald-700 dark:text-emerald-300",
-  number: "text-amber-700 dark:text-amber-300",
-  keyword: "text-violet-700 dark:text-violet-300",
+  key: "text-info",
+  string: "text-success",
+  number: "text-warning",
+  keyword: "text-processing",
   comment: "italic text-muted-foreground",
   punct: "text-muted-foreground",
-  tag: "text-rose-700 dark:text-rose-300",
-  attr: "text-amber-700 dark:text-amber-300",
-  heading: "font-semibold text-sky-700 dark:text-sky-300",
+  tag: "text-error",
+  attr: "text-warning",
+  heading: "font-semibold text-info",
   plain: "",
 };
 

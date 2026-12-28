@@ -7,7 +7,6 @@ import { AppSearchInput } from "@/components/custom/app-search-input";
 import { CategoryIcon } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { categoryGradient } from "@/lib/category-tone";
 import { filterTree } from "@/lib/category-path";
 import { cn } from "@/lib/utils";
 import type { CategoryNode } from "@/features/categories";
@@ -33,16 +32,13 @@ function Row({ node, depth, active, onNavigate }: { node: CategoryNode; depth: n
       data-testid={`tree-link-${node.slug}`}
       className={cn(
         "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-accent",
-        depth === 0 && "font-semibold",
-        active ? "bg-primary/10 font-semibold text-primary" : "text-foreground/80",
+        depth === 0 && "font-medium",
+        active ? "bg-primary/10 font-medium text-primary" : "text-foreground/80",
       )}
     >
       <span className="flex min-w-0 items-center gap-2">
         {depth === 0 && (
-          <span
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white"
-            style={{ background: categoryGradient(node.slug) }}
-          >
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-muted text-foreground">
             <CategoryIcon name={node.icon} className="h-3.5 w-3.5" />
           </span>
         )}

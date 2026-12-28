@@ -54,7 +54,7 @@ function useClearDemoPassword(props: LayoutProps) {
 function Note({ children, testId }: { children: React.ReactNode; testId?: string }) {
   return (
     <p className="flex items-start gap-2 rounded-lg bg-muted/40 px-3 py-2 text-xs text-muted-foreground" data-testid={testId}>
-      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />
       <span>{children}</span>
     </p>
   );
@@ -103,7 +103,7 @@ function SecretFrame({
             <p
               role="status"
               data-testid="stale-result-banner"
-              className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+              className="shrink-0 border-b border-warning/40 bg-warning/10 px-3 py-1 text-xs font-medium text-warning"
             >
               {t("workspace.settingsChanged")}
             </p>
@@ -228,7 +228,7 @@ export function AesOutput(props: LayoutProps) {
         const body = enc || str(r, "decryptedText");
         return (
           <div className="space-y-3 p-3" data-testid="aes-result">
-            <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-sm font-medium text-success">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               {engineText(t, str(r, "answer"))}
             </p>
@@ -242,7 +242,7 @@ export function AesOutput(props: LayoutProps) {
               </div>
             </dl>
             <div>
-              <h4 className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h4 className="mb-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 {tds(enc ? "encryptedText" : "decryptedText")}
               </h4>
               <pre
@@ -358,7 +358,7 @@ export function SshOutput(props: LayoutProps) {
         const bitsValue = numOf(r, "bits");
         return (
           <div className="space-y-4 p-3" data-testid="ssh-result">
-            <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
+            <p className="flex items-center gap-2 text-sm font-medium text-success">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
               {engineText(t, str(r, "answer"))}
             </p>
@@ -376,7 +376,7 @@ export function SshOutput(props: LayoutProps) {
             </dl>
             <section aria-label={tds("publicKey")} data-testid="ssh-public">
               <div className="mb-1 flex items-center justify-between gap-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("publicKey")}</h4>
+                <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("publicKey")}</h4>
                 <div className="flex gap-0.5">
                   <CopyButton text={pub} testId="ssh-copy-public" />
                   <PaneButton icon={<Download />} testId="ssh-download-public" onClick={() => downloadText(`${pub}\n`, `${base}.pub`)}>
@@ -390,7 +390,7 @@ export function SshOutput(props: LayoutProps) {
             </section>
             <section aria-label={tds("privateKey")} data-testid="ssh-private">
               <div className="mb-1 flex items-center justify-between gap-2">
-                <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("privateKey")}</h4>
+                <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("privateKey")}</h4>
                 <div className="flex gap-0.5">
                   <PaneButton
                     icon={reveal ? <EyeOff /> : <Eye />}
@@ -418,7 +418,7 @@ export function SshOutput(props: LayoutProps) {
               </pre>
             </section>
             <p
-              className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-900 dark:text-amber-200"
+              className="flex items-start gap-2 rounded-lg border border-warning/40 bg-warning/10 px-3 py-2 text-xs text-warning"
               data-testid="ssh-warning"
             >
               <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -557,9 +557,9 @@ export function TotpOutput(props: LayoutProps) {
         return (
           <div className="space-y-4 p-3" data-testid="totp-result">
             <div className="rounded-xl border border-border/70 bg-muted/20 p-4 text-center">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("currentCode")}</p>
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("currentCode")}</p>
               <p
-                className="my-1 font-mono text-4xl font-semibold tabular-nums tracking-widest sm:text-5xl"
+                className="my-1 font-mono text-4xl font-medium tabular-nums tracking-widest sm:text-5xl"
                 data-testid="totp-code"
                 aria-live="off"
               >
@@ -569,7 +569,7 @@ export function TotpOutput(props: LayoutProps) {
                 <>
                   <AppProgress
                     className="mx-auto mt-2 h-1.5 w-full max-w-xs bg-muted"
-                    indicatorClassName={remaining <= 5 ? "bg-red-500" : "bg-primary"}
+                    indicatorClassName={remaining <= 5 ? "bg-error" : "bg-primary"}
                     value={pct}
                     aria-label={tds("expiresIn", { seconds: fmt(remaining) })}
                   />
@@ -592,7 +592,7 @@ export function TotpOutput(props: LayoutProps) {
               <section className="flex flex-wrap items-center gap-4 rounded-xl border border-border/70 p-3" aria-label={tds("setupLink")}>
                 <QrSvg text={uri} label={tds("scanToAdd")} />
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("scanToAdd")}</h4>
+                  <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("scanToAdd")}</h4>
                   <p className="font-mono text-[11px] text-muted-foreground [overflow-wrap:anywhere]" data-testid="totp-uri">
                     {uri.split(/(?=[?&])/).map((segment, i) => (
                       <span key={i}>
@@ -644,7 +644,7 @@ export function EntropyInput(props: LayoutProps) {
         disabled={typed || runner.running}
         data-testid="entropy-pattern"
       >
-        <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("patternBox")}</legend>
+        <legend className="px-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("patternBox")}</legend>
         <OptionsForm fields={pattern} values={session.values} onChange={session.setValues} hideFieldExamples />
       </fieldset>
       <Note testId="local-only-note">{tds("localOnly")}</Note>
@@ -674,7 +674,7 @@ export function EntropyOutput(props: LayoutProps) {
           <div className="space-y-4 p-3" data-testid="entropy-result">
             <div className="rounded-xl border border-border/70 bg-muted/20 p-4">
               <p className="flex items-baseline gap-2">
-                <span className="text-4xl font-semibold tabular-nums" data-testid="entropy-bits">
+                <span className="text-4xl font-medium tabular-nums" data-testid="entropy-bits">
                   {bits.toLocaleString(numberLocale(locale), { maximumFractionDigits: 1 })}
                 </span>
                 <span className="text-sm text-muted-foreground">{tds("bitsOfEntropy")}</span>
@@ -692,12 +692,12 @@ export function EntropyOutput(props: LayoutProps) {
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg border border-border/60 px-2 py-2">
                   <dt className="text-[11px] text-muted-foreground">{k}</dt>
-                  <dd className="break-all text-sm font-semibold tabular-nums">{v}</dd>
+                  <dd className="break-all text-sm font-medium tabular-nums">{v}</dd>
                 </div>
               ))}
             </dl>
             <section>
-              <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">{tds("crackHeading")}</h4>
+              <h4 className="mb-1.5 text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("crackHeading")}</h4>
               <div className="overflow-x-auto rounded-lg border border-border/60">
                 <AppTable className="w-full min-w-[28rem] text-left text-xs" data-testid="crack-table">
                   <AppTableHead className="bg-muted/50 text-muted-foreground">

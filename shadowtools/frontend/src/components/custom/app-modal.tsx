@@ -47,11 +47,11 @@ export function AppModal({ open, onClose, size = "lg", className, children }: Ap
 export type AppModalTone = "primary" | "edit" | "detail" | "danger" | "warning" | "info";
 const TONES: Record<AppModalTone, string> = {
   primary: "bg-primary/10 text-primary",
-  edit: "bg-amber-500/10 text-warning",
+  edit: "bg-warning/10 text-warning",
   detail: "bg-muted text-foreground",
   danger: "bg-destructive/10 text-destructive",
-  warning: "bg-amber-500/10 text-warning",
-  info: "bg-blue-500/10 text-info",
+  warning: "bg-warning/10 text-warning",
+  info: "bg-info/10 text-info",
 };
 
 /** Round icon badge used as the header `leading` element. */
@@ -96,7 +96,7 @@ export function AppModalHeader({ title, description, leading, badge, className }
       {leading}
       <div className="min-w-0 flex-1">
         <div className="flex min-h-[var(--control-md)] min-w-0 items-center gap-2 coarse:min-h-[var(--touch-target)]">
-          <DialogTitle title={title} className="min-w-0 truncate text-lg font-semibold [line-height:var(--line-ui)]">
+          <DialogTitle title={title} className="min-w-0 truncate text-lg font-medium [line-height:var(--line-ui)]">
             {title}
           </DialogTitle>
           {badge}

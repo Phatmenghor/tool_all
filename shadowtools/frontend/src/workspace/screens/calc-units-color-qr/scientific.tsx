@@ -69,7 +69,8 @@ export function ScientificInput(props: LayoutProps) {
   const fields = detail.definition.options ?? [];
   const expr = fields.find((f) => f.name === "expression");
   const angle = fields.find((f) => f.name === "angle");
-  const value = String(session.values.expression ?? "");
+  // The default is calculated until something is typed, so the box shows it.
+  const value = String(session.values.expression ?? expr?.default ?? "");
 
   const edit = (next: string, caret: number) => {
     // An empty box would fall back to the tool's sample calculation, so keep a blank instead.

@@ -46,9 +46,9 @@ export function PaneFrame({
       {!hideHeader && (
         <div
           ref={header}
-          className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-border bg-muted/20 px-2 py-1 [container-type:inline-size] sm:px-3"
+          className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-2 py-1 [container-type:inline-size] sm:px-3"
         >
-          <h3 className="min-w-0 break-words text-xs font-semibold text-foreground">{localizeCategoryText(t, label)}</h3>
+          <h3 className="min-w-0 break-words text-xs font-medium text-foreground">{localizeCategoryText(t, label)}</h3>
           {(actions || secondaryActions) && (
             <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-0.5">
               {actions}
@@ -95,7 +95,7 @@ export const PaneButton = forwardRef<
       title={typeof children === "string" ? children : undefined}
       {...rest}
       className={cn(
-        "inline-flex min-h-[var(--control-sm)] shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/40 disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
+        "inline-flex min-h-[var(--control-sm)] shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
         className,
       )}
     >

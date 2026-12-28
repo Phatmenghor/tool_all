@@ -104,7 +104,7 @@ export function AppDownloadMenu({
             busyFormat ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : savedFormat ? (
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <Check className="h-3.5 w-3.5 text-success" />
             ) : (
               <Download className="h-3.5 w-3.5" />
             )
@@ -140,7 +140,7 @@ export function AppDownloadMenu({
                 <span>{isOrig ? meta.label : t((meta as { labelKey: string }).labelKey)}</span>
               </span>
               {meta.ext && (
-                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">{meta.ext}</span>
+                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">{meta.ext}</span>
               )}
             </DropdownMenuItem>
           );

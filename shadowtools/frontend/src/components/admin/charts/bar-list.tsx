@@ -32,7 +32,7 @@ export function BarList({ items, emptyText, max: forcedMax }: { items: BarListIt
           </div>
           <div className="h-2 w-full rounded-full bg-muted">
             <div
-              className="h-2 rounded-full transition-[width] duration-500"
+              className="h-2 rounded-full transition-[width] duration-200"
               style={{ width: `${i.value > 0 ? Math.max(2, (i.value / max) * 100) : 0}%`, background: i.color ?? "var(--viz-1)" }}
             />
           </div>

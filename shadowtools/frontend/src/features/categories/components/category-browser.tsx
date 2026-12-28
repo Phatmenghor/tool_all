@@ -30,7 +30,7 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
       />
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t("nav.categories")}</h1>
+          <h1 className="text-3xl font-medium tracking-tight">{t("nav.categories")}</h1>
           <p className="mt-1 text-muted-foreground">
             {t("category.indexSummary", {
               categories: numbers.format(tree.length),
@@ -61,7 +61,7 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
                   <CategoryIcon name={c.icon} className="size-5" />
                 </span>
                 <div className="min-w-0">
-                  <h2 id={`cat-${c.slug}`} className="break-words text-lg font-bold tracking-tight">
+                  <h2 id={`cat-${c.slug}`} className="break-words text-lg font-medium tracking-tight">
                     {c.name}
                   </h2>
                   <p className="text-sm text-muted-foreground">

@@ -2,6 +2,7 @@
  * No JS Date objects, so there are no time-zone or DST surprises. */
 import { ClientToolError, optStr, type Options } from "./report";
 import { runtimeT } from "@/i18n/runtime";
+import { fieldText } from "./field-text";
 
 export interface Ymd {
   y: number;
@@ -72,10 +73,10 @@ export function today(): Ymd {
 export function dateIn(o: Options, name: string, label: string, required = true): Ymd | null {
   const raw = (optStr(o, name, "") ?? "").trim();
   if (!raw) {
-    if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label }));
+    if (required) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.shared.pleaseEnter", { label: fieldText(label) }));
     return null;
   }
   const d = parseIsoDate(raw);
-  if (!d) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.shared.pleaseEnterAsYyyyMm", { label }));
+  if (!d) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.shared.pleaseEnterAsYyyyMm", { label: fieldText(label) }));
   return d;
 }

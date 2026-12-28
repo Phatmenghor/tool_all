@@ -43,7 +43,7 @@ export const eff = (f: OptionField, values: OptionValues) => {
 const EMPTY = "__empty__";
 
 const fieldBox =
-  "w-full rounded-md border border-white/10 bg-white/[0.06] px-2 py-1.5 text-sm text-zinc-100 outline-none placeholder:text-zinc-400 focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
+  "w-full rounded-md border border-border bg-muted px-2 py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
 
 /** Option controls for the image studio side panel. */
 export function StudioControls({ fields, names, values, onChange, disabled, variants }: ControlsProps) {
@@ -91,7 +91,7 @@ function FieldControl({
 
   const head = (right?: React.ReactNode) => (
     <div className="mb-1.5 flex items-center justify-between gap-2">
-      <label htmlFor={id} className="min-w-0 flex-1 text-xs font-medium leading-snug text-zinc-300">
+      <label htmlFor={id} className="min-w-0 flex-1 text-xs font-medium leading-snug text-muted-foreground">
         {L.label(f)}
       </label>
       {right}
@@ -101,7 +101,7 @@ function FieldControl({
           variant="ghost"
           size="icon"
           onClick={() => onChange(f.name, undefined)}
-          className="h-6 w-6 shrink-0 rounded text-zinc-400 hover:bg-white/10 hover:text-zinc-100"
+          className="h-6 w-6 shrink-0 rounded text-muted-foreground hover:bg-accent hover:text-foreground"
           title={t("imageStudio.resetField")}
           aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}
         >
@@ -117,7 +117,7 @@ function FieldControl({
     const on = Boolean(value);
     body = (
       <div className="flex items-center justify-between gap-3">
-        <label htmlFor={id} className="min-w-0 flex-1 text-xs font-medium leading-snug text-zinc-300">
+        <label htmlFor={id} className="min-w-0 flex-1 text-xs font-medium leading-snug text-muted-foreground">
           {L.label(f)}
         </label>
         <AppSwitch
@@ -126,7 +126,7 @@ function FieldControl({
           disabled={disabled}
           data-testid={`opt-${f.name}`}
           onCheckedChange={(next) => onChange(f.name, next)}
-          className={on ? undefined : "bg-white/15"}
+          className={on ? undefined : "bg-accent"}
         />
       </div>
     );
@@ -248,7 +248,7 @@ function FieldControl({
   return (
     <div data-field={f.name}>
       {body}
-      {help && <p className="mt-1 text-[11px] leading-snug text-zinc-400">{help}</p>}
+      {help && <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{help}</p>}
     </div>
   );
 }
@@ -283,7 +283,7 @@ export function Chip({
       onClick={onClick}
       className={cn(
         "min-h-8 rounded-md border px-2.5 py-1 text-xs font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50 motion-reduce:transition-none",
-        active ? "border-primary bg-primary/20 text-white" : "border-white/10 bg-white/[0.05] text-zinc-300 hover:bg-white/10",
+        active ? "border-primary bg-accent text-foreground" : "border-border bg-muted text-muted-foreground hover:bg-accent",
         className,
       )}
     >

@@ -63,7 +63,7 @@ export function DashboardScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2 pb-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{t("admin.dashboard.title")}</h1>
+          <h1 className="text-xl font-medium tracking-tight sm:text-2xl">{t("admin.dashboard.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("admin.dashboard.subtitle")}</p>
         </div>
         <AppButton
@@ -218,7 +218,7 @@ export function DashboardScreen() {
               {fb.recent.map((f) => (
                 <li key={f.id} className="py-2.5 first:pt-0 last:pb-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className={cn("truncate text-sm", !f.isRead && "font-semibold")}>{f.toolName}</span>
+                    <span className={cn("truncate text-sm", !f.isRead && "font-medium")}>{f.toolName}</span>
                     <FeedbackStatusBadge status={f.status} />
                   </div>
                   <p className="mt-0.5 line-clamp-2 text-sm text-muted-foreground">{f.message}</p>

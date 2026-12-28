@@ -51,7 +51,7 @@ export function UnitInput(props: LayoutProps) {
             value={String(session.values.value ?? "")}
             onChange={(e) => session.setValue("value", e.target.value)}
             placeholder={value.example ?? value.placeholder ?? "1"}
-            className="h-12 text-lg font-semibold tabular-nums"
+            className="h-12 text-lg font-medium tabular-nums"
             data-testid="unit-value"
           />
           {value.help && <p className="text-xs text-muted-foreground">{(kh && value.helpKh?.trim()) || value.help}</p>}
@@ -98,7 +98,7 @@ export function UnitInput(props: LayoutProps) {
       </div>
       {extra.length > 0 && (
         <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{m("u.cssContext")}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("u.cssContext")}</p>
           <OptionsForm fields={extra} values={session.values} onChange={session.setValues} hideFieldExamples />
         </div>
       )}
@@ -121,7 +121,7 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
   return (
     <section className="space-y-2" data-testid="all-units">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{m("h.allUnits", { count: all.length })}</h4>
+        <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("h.allUnits", { count: all.length })}</h4>
         {all.length > 8 && (
           <label className="block w-full min-[420px]:w-52">
             <span className="sr-only">{m("u.filterUnits")}</span>
@@ -147,7 +147,7 @@ function AllUnits({ c, p }: { c: ReportCtx; p: LayoutProps }) {
         }}
         rowClass={(r) => {
           const v = valueOf(r);
-          return v && v === toValue ? "bg-primary/10 font-semibold" : v && v === fromValue ? "bg-sky-500/10" : undefined;
+          return v && v === toValue ? "bg-primary/10 font-medium" : v && v === fromValue ? "bg-info/10" : undefined;
         }}
         columns={[
           { key: "unit", label: m("k.unit") },
@@ -199,7 +199,7 @@ export function unitReport(c: ReportCtx, p: LayoutProps): ReactNode {
         label={c.m("h.unitResult", { quantity: String(c.d.quantity ?? "") })}
         value={
           <>
-            {formatValue(converted, "num", c.intl)} <span className="text-2xl font-semibold text-primary sm:text-3xl">{unitText}</span>
+            {formatValue(converted, "num", c.intl)} <span className="text-2xl font-medium text-primary sm:text-3xl">{unitText}</span>
           </>
         }
         sub={<span data-testid="unit-summary">{String(c.d.summary ?? "")}</span>}

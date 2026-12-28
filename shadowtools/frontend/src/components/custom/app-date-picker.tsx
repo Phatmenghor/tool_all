@@ -130,7 +130,7 @@ export function AppDatePicker({
           </button>
           <button
             type="button"
-            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-semibold hover:bg-muted coarse:min-h-[var(--touch-target)]"
+            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-medium hover:bg-muted coarse:min-h-[var(--touch-target)]"
             onClick={() => setView(view === "days" ? "months" : view === "months" ? "years" : "days")}
           >
             {view === "days" && `${MONTHS[cursor.m]} ${cursor.y}`}
@@ -173,8 +173,8 @@ export function AppDatePicker({
                     aria-pressed={isSel}
                     className={cn(
                       "mx-auto flex h-[var(--control-sm)] w-[var(--control-sm)] items-center justify-center rounded-full text-sm transition coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
-                      isSel ? "bg-primary font-semibold text-primary-foreground shadow" : "hover:bg-muted",
-                      !isSel && key === todayKey && "font-semibold text-primary ring-1 ring-primary",
+                      isSel ? "bg-primary font-medium text-primary-foreground shadow" : "hover:bg-muted",
+                      !isSel && key === todayKey && "font-medium text-primary ring-1 ring-primary",
                       off && "cursor-not-allowed opacity-30 hover:bg-transparent",
                     )}
                   >
@@ -198,7 +198,7 @@ export function AppDatePicker({
                 }}
                 className={cn(
                   "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
-                  cursor.m === i && "bg-primary/10 font-semibold text-primary",
+                  cursor.m === i && "bg-primary/10 font-medium text-primary",
                 )}
               >
                 {m.slice(0, 3)}
@@ -219,7 +219,7 @@ export function AppDatePicker({
                 }}
                 className={cn(
                   "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
-                  cursor.y === y && "bg-primary/10 font-semibold text-primary",
+                  cursor.y === y && "bg-primary/10 font-medium text-primary",
                 )}
               >
                 {y}
@@ -232,7 +232,7 @@ export function AppDatePicker({
         <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
           <button
             type="button"
-            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-semibold text-primary hover:bg-primary/10 coarse:min-h-[var(--touch-target)]"
+            className="h-[var(--control-sm)] rounded-full px-3 text-sm font-medium text-primary hover:bg-primary/10 coarse:min-h-[var(--touch-target)]"
             onClick={() => !isDisabledDay(todayKey) && pick(todayKey)}
           >
             Today

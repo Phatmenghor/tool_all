@@ -46,11 +46,11 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
     return (
       <div className="space-y-6">
         <header className="space-y-1">
-          <h1 className="text-3xl font-bold tracking-tight">{t("favorites.title")}</h1>
+          <h1 className="text-3xl font-medium tracking-tight">{t("favorites.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("favorites.subtitle")}</p>
         </header>
         <EmptyState
-          icon={<Heart className="h-7 w-7 text-rose-500" aria-hidden="true" />}
+          icon={<Heart className="h-7 w-7 text-error" aria-hidden="true" />}
           title={t("favorites.signInTitle")}
           description={t("favorites.signInDescription")}
           action={
@@ -73,9 +73,9 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{t("favorites.title")}</h1>
+            <h1 className="text-2xl font-medium tracking-tight sm:text-3xl">{t("favorites.title")}</h1>
             {favoritesLoaded && (
-              <span className="bg-primary/12 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
+              <span className="bg-primary/12 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums text-primary">
                 {favorites.length}
               </span>
             )}
@@ -94,7 +94,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
         <AppGridSkeleton count={3} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" />
       ) : favorites.length === 0 ? (
         <EmptyState
-          icon={<Heart className="h-7 w-7 text-rose-500" aria-hidden="true" />}
+          icon={<Heart className="h-7 w-7 text-error" aria-hidden="true" />}
           title={t("favorites.emptyTitle")}
           description={t("favorites.emptyDescription")}
           action={

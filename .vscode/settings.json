@@ -1,5 +1,6 @@
 {
-  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.autobuild.enabled": false,
+  "java.configuration.updateBuildConfiguration": "disabled",
   "java.compile.nullAnalysis.mode": "disabled",
   "java.jdt.ls.lombokSupport.enabled": true,
   "java.errors.incompleteClasspath.severity": "ignore",

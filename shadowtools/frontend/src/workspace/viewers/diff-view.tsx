@@ -19,7 +19,7 @@ export function DiffView({ lines, className }: { lines: DiffLine[]; className?: 
               key={i}
               className={cn(
                 "flex whitespace-pre leading-5",
-                l.type === "add" && "bg-emerald-500/10",
+                l.type === "add" && "bg-success/10",
                 l.type === "del" && "bg-destructive/10",
               )}
             >
@@ -39,7 +39,7 @@ export function DiffView({ lines, className }: { lines: DiffLine[]; className?: 
                 aria-hidden="true"
                 className={cn(
                   "w-5 shrink-0 select-none text-center",
-                  l.type === "add" && "text-emerald-600 dark:text-emerald-400",
+                  l.type === "add" && "text-success",
                   l.type === "del" && "text-destructive",
                 )}
               >

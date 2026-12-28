@@ -11,11 +11,11 @@ export interface AuthInfo {
 }
 
 const TONE = {
-  google: "text-blue-700 dark:text-blue-400",
+  google: "text-info",
   email: "text-muted-foreground",
-  both: "text-violet-700 dark:text-violet-400",
-  ok: "text-emerald-700 dark:text-emerald-400",
-  warn: "text-amber-700 dark:text-amber-400",
+  both: "text-processing",
+  ok: "text-success",
+  warn: "text-warning",
   muted: "text-muted-foreground",
 };
 

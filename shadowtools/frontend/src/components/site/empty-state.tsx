@@ -26,7 +26,7 @@ const VARIANT_STYLES: Record<EmptyStateVariant, { icon: typeof Inbox; wrap: stri
   default: { icon: Inbox, wrap: "bg-muted text-muted-foreground" },
   search: { icon: SearchX, wrap: "bg-primary/10 text-primary" },
   error: { icon: AlertTriangle, wrap: "bg-destructive/10 text-destructive" },
-  offline: { icon: WifiOff, wrap: "bg-amber-500/15 text-amber-700 dark:text-amber-400" },
+  offline: { icon: WifiOff, wrap: "bg-offline/15 text-offline" },
 };
 
 /** Reusable empty / fallback card for lists, search results, errors, offline states, history, and favorites. */
@@ -39,7 +39,7 @@ export function EmptyState({ variant = "default", icon, title, description, acti
       data-testid="empty-state"
       data-variant={variant}
       className={cn(
-        "flex flex-col items-center justify-center gap-3.5 rounded-2xl border border-dashed border-border/80 bg-card px-6 py-12 text-center",
+        "flex flex-col items-center justify-center gap-3.5 rounded-2xl border border-border bg-card px-6 py-12 text-center",
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function EmptyState({ variant = "default", icon, title, description, acti
         {icon ?? <DefaultIcon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />}
       </span>
       <div className="min-w-0 max-w-full space-y-1">
-        <p title={title} className="truncate text-sm font-semibold text-foreground">
+        <p title={title} className="truncate text-sm font-medium text-foreground">
           {title}
         </p>
         {description && <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">{description}</p>}

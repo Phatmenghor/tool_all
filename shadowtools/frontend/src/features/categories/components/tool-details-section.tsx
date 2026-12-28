@@ -116,7 +116,7 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
         <div className="space-y-5 p-5 sm:p-6">
           {howToHtml && (
             <section aria-labelledby="guide-howto" className="space-y-3">
-              <h2 id="guide-howto" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              <h2 id="guide-howto" className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" />{" "}
                 {pick(isKh, howTo?.titleKh, howTo?.titleEn) || t("guide.howToTitle")}
               </h2>
@@ -169,7 +169,7 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
 
           {faqs.length > 0 && (
             <section aria-labelledby="guide-faq" className="py-3">
-              <h2 id="guide-faq" className="mb-1 flex items-center gap-2 text-sm font-semibold text-foreground">
+              <h2 id="guide-faq" className="mb-1 flex items-center gap-2 text-sm font-medium text-foreground">
                 <CircleHelp className="h-4 w-4 text-primary" aria-hidden="true" /> {t("guide.faqTitle")}
               </h2>
               <div className="divide-y divide-border/60">
@@ -189,7 +189,7 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
 
       {privacyHtml && (
         <div className="flex items-start gap-2 border-t border-border bg-muted/30 px-5 py-3 text-xs leading-relaxed text-muted-foreground sm:px-6 sm:text-sm">
-          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" />
+          <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
           <div className="rt-content min-w-0" dangerouslySetInnerHTML={{ __html: privacyHtml }} />
         </div>
       )}

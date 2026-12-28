@@ -151,7 +151,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
 
   return (
     <div>
-      <AppCard className="shadow-2xs rounded-2xl border-border/80">
+      <AppCard className="rounded-2xl border-border/80">
         <AppCardContent className="space-y-3 py-4">
           {/* Title (left) + primary action (right): the New button never shares a row with search or filters */}
           {showTopRow && (
@@ -172,7 +172,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                   />
                 )}
                 {title && (
-                  <h1 title={title} className="truncate text-lg font-bold tracking-tight text-foreground">
+                  <h1 title={title} className="truncate text-lg font-medium tracking-tight text-foreground">
                     {title}
                   </h1>
                 )}
@@ -245,7 +245,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
                     {activeFilterCount > 0 && (
                       <span
                         data-testid="filters-badge"
-                        className="rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground"
+                        className="rounded-full bg-primary px-1.5 text-xs font-medium leading-5 text-primary-foreground"
                       >
                         {activeFilterCount}
                       </span>

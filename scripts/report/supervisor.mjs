@@ -172,6 +172,15 @@ function agentsAtWork() {
   });
 }
 
+/* When the report was last written: the dashboard downloads it (megabytes) only when this changes. */
+function statusAt() {
+  try {
+    return statSync(join(root, "docs/report/status/status.json")).mtime.toISOString();
+  } catch {
+    return "";
+  }
+}
+
 function publish() {
   readAi();
   refresh();
@@ -220,7 +229,7 @@ function publish() {
   const state = paused() ? "paused" : !siteUp ? "waiting for the site" : running.size ? "running" : "finished";
   const data = {
     at: new Date().toISOString(), state, build, commit, target, max: MAX, load: Number(loadavg()[0].toFixed(1)), cpus: cpus().length,
-    totals, workers, agents: agentsAtWork(), retestQueued: retests.length, fixes, tasks, events: events.reverse(),
+    totals, workers, agents: agentsAtWork(), statusAt: statusAt(), retestQueued: retests.length, fixes, tasks, events: events.reverse(),
     failures: recent.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100),
   };
   writeFileSync(join(control, "live.tmp"), JSON.stringify(data));

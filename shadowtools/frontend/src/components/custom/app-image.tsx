@@ -78,7 +78,7 @@ export function AppImage({
         onError?.(e);
       }}
       className={cn(
-        !local && "transition-opacity duration-300",
+        !local && "transition-opacity duration-200",
         (objectFit ?? (local ? "none" : "cover")) === "cover" && "object-cover",
         objectFit === "contain" && "object-contain",
         !local && (loaded || useFallback ? "opacity-100" : "opacity-0"),

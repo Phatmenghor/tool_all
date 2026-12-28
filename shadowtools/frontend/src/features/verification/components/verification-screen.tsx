@@ -1,7 +1,22 @@
 "use client";
 /* Admin view of tool verification: totals, per-category progress, every tool, and one tool's real screenshots. */
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, ExternalLink, Eye, Pause, Play, RefreshCw, RotateCcw } from "lucide-react";
+import {
+  Activity,
+  AlertTriangle,
+  CheckCircle2,
+  CircleSlash,
+  Clock,
+  Download,
+  ExternalLink,
+  Eye,
+  Pause,
+  Play,
+  RefreshCw,
+  RotateCcw,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import { AppBadge } from "@/components/custom/app-badge";
 import { AppButton } from "@/components/custom/app-button";
 import { AppDialog, AppDialogContent, AppDialogHeader, AppDialogTitle } from "@/components/custom/app-dialog";
@@ -56,23 +71,43 @@ type Running = {
   tool?: VerifiedTool;
   name: string;
 };
-const done = (x: VerifiedTool) => x.stage === "VERIFIED" || x.stage === "APPROVED" || (x.found > 0 && x.open === 0);
 const when = (iso: string) =>
   iso
     ? new Date(iso).toLocaleString(undefined, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
     : "-";
-const TONE: Record<string, string> = {
-  PASS: "bg-green-500/15 text-green-800 dark:text-green-300",
-  APPROVED: "bg-green-500/15 text-green-800 dark:text-green-300",
-  VERIFIED: "bg-green-500/15 text-green-800 dark:text-green-300",
-  FAIL: "bg-destructive/15 text-destructive",
-  FAILED: "bg-destructive/15 text-destructive",
+// Green done, red failed, orange needs attention, blue active, purple AI working, yellow queued, gray idle.
+const TONES = {
+  success: { icon: CheckCircle2, className: "bg-success/15 text-success" },
+  error: { icon: XCircle, className: "bg-error/15 text-error" },
+  warning: { icon: AlertTriangle, className: "bg-warning/15 text-warning" },
+  info: { icon: Activity, className: "bg-info/15 text-info" },
+  processing: { icon: Sparkles, className: "bg-processing/15 text-processing" },
+  pending: { icon: Clock, className: "bg-pending/15 text-pending" },
+  offline: { icon: CircleSlash, className: "bg-offline/15 text-offline" },
 };
-const Status = ({ value }: { value: string }) => (
-  <AppBadge soft className={`whitespace-nowrap ${TONE[value] ?? ""}`}>
-    {value}
-  </AppBadge>
-);
+const TONE_OF: Record<string, keyof typeof TONES> = {
+  PASS: "success",
+  APPROVED: "success",
+  VERIFIED: "success",
+  FAIL: "error",
+  FAILED: "error",
+  BLOCKED: "warning",
+  "VISUAL REVIEW": "warning",
+  TESTING: "info",
+  "IN PROGRESS": "info",
+  FIXING: "processing",
+  PENDING: "pending",
+  RETESTING: "pending",
+};
+const Status = ({ value }: { value: string }) => {
+  const { icon: Icon, className } = TONES[TONE_OF[value] ?? "offline"];
+  return (
+    <AppBadge soft className={`gap-1 whitespace-nowrap ${className}`}>
+      <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
+      {value}
+    </AppBadge>
+  );
+};
 
 export function VerificationScreen() {
   const { t } = useOptionalI18n();
@@ -126,53 +161,49 @@ export function VerificationScreen() {
     return tool.checks["Engine correctness"] === "PASS" ? "waitReview" : "waitOutput";
   };
 
+  const working = stage === WORKING;
+  const [query, setQuery] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setQuery(search.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [search]);
+  const filters = useMemo(
+    () => ({
+      category: category === ALL ? undefined : category,
+      // Under the running rows the working view lists the finished tools.
+      stage: stage === ALL ? undefined : stage === WORKING ? COMPLETED : stage,
+      who: who === ALL ? undefined : who,
+      search: query || undefined,
+    }),
+    [category, stage, who, query],
+  );
+  const busy = [...new Set([...(live?.agents ?? []).map((a) => a.slug), ...active.keys()].filter(Boolean))].sort().join(",");
+  const [named, setNamed] = useState<VerifiedTool[]>([]);
+  useEffect(() => {
+    if (!busy) return;
+    fetchStatus({ slugs: busy })
+      .then((d) => setNamed(d.tools))
+      .catch(() => {});
+  }, [busy, live?.statusAt]);
   const load = useCallback(() => {
-    fetchStatus()
+    fetchStatus({ ...filters, page, size: pageSize })
       .then((d) => {
         setData(d);
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, []);
+  }, [filters, page, pageSize]);
   useEffect(() => {
+    // Again when the report changes, with a slow fallback for when nothing says so.
     load();
-    const timer = setInterval(load, 30_000);
+    const timer = setInterval(load, 300_000);
     return () => clearInterval(timer);
-  }, [load]);
+  }, [load, live?.statusAt]);
 
   const tools = useMemo(() => data?.tools ?? [], [data]);
-  const categories = useMemo(() => {
-    const map = new Map<string, { total: number; verified: number; failed: number; tested: number }>();
-    for (const tool of tools) {
-      const row = map.get(tool.category) ?? { total: 0, verified: 0, failed: 0, tested: 0 };
-      row.total += 1;
-      if (tool.stage === "VERIFIED") row.verified += 1;
-      if (tool.stage === "FAILED") row.failed += 1;
-      if (tool.automated !== "PENDING") row.tested += 1;
-      map.set(tool.category, row);
-    }
-    return [...map].sort(([a], [b]) => a.localeCompare(b));
-  }, [tools]);
-  const rows = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    const found = tools.filter(
-      (x) =>
-        (category === ALL || x.category === category) &&
-        (stage === ALL || stage === WORKING || (stage === COMPLETED ? done(x) : x.stage === stage)) &&
-        (who === ALL ||
-          (who === "browser"
-            ? active.has(x.slug) || (!x.ai?.length && x.automated !== "PENDING")
-            : (x.ai?.includes(who) ?? false) || fixing.get(x.slug)?.toLowerCase() === who.toLowerCase())) &&
-        (!q || x.name.toLowerCase().includes(q) || x.slug.includes(q)),
-    );
-    // Being worked on now, then recently finished, then failed, queued for retest and waiting.
-    const rank = (x: VerifiedTool) =>
-      active.has(x.slug) || fixing.has(x.slug) ? 0 : done(x) ? 1 : x.stage === "FAILED" ? 2 : x.stage === "RETESTING" ? 3 : 4;
-    return found.sort((a, b) => rank(a) - rank(b) || b.lastTested.localeCompare(a.lastTested));
-  }, [tools, search, category, stage, who, active, fixing]);
   // Only what is being worked on this moment: AI agents that reported recently, and browser workers mid-check.
   const running = useMemo(() => {
-    const bySlug = new Map(tools.map((x) => [x.slug, x]));
+    const bySlug = new Map([...tools, ...named].map((x) => [x.slug, x]));
     const entries: Running[] = [
       ...(live?.agents ?? []).map((a) => ({
         key: a.agent,
@@ -201,9 +232,8 @@ export function VerificationScreen() {
     ];
     // Under what is running: the tools that are finished. Everything else is one filter away.
     const busy = new Set(entries.map((x) => x.tool?.slug));
-    const finished = tools
-      .filter((x) => (x.stage === "APPROVED" || x.stage === "VERIFIED") && !busy.has(x.slug))
-      .sort((a, b) => b.lastTested.localeCompare(a.lastTested))
+    const finished = (working ? tools : [])
+      .filter((x) => !busy.has(x.slug))
       .map((x) => ({
         key: x.slug,
         ai: x.ai?.join(", ") || "-",
@@ -215,23 +245,21 @@ export function VerificationScreen() {
         tool: x,
         name: x.name,
       }));
-    entries.push(...finished);
     const q = search.trim().toLowerCase();
     const ai = { Claude: "Claude", Codex: "Codex", Gemini: "Gemini" }[who];
-    return entries.filter(
+    const shownNow = entries.filter(
       (x) =>
         (category === ALL || x.tool?.category === category) &&
         (who === ALL || (who === "browser" ? x.agent.startsWith("browser-") : !!ai && x.ai.includes(ai))) &&
         (!q || x.name.toLowerCase().includes(q) || x.agent.includes(q)),
     );
-  }, [live, tools, search, category, who, t]);
-  const working = stage === WORKING;
-  const total = working ? running.length : rows.length;
+    // What runs now leads the first page; finished tools follow, page by page.
+    return [...(page === 1 ? shownNow : []), ...finished];
+  }, [live, tools, named, working, page, search, category, who, t]);
+  const total = data?.total ?? 0;
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const current = Math.min(page, pages);
-  const shown = rows.slice((current - 1) * pageSize, current * pageSize);
-  const shownRunning = running.slice((current - 1) * pageSize, current * pageSize);
-  const count = (s: string) => tools.filter((x) => x.stage === s).length;
+  const count = (s: string) => data?.counts[s] ?? 0;
 
   const act = async (work: () => Promise<unknown>) => {
     try {
@@ -387,7 +415,7 @@ export function VerificationScreen() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold">{t("verification.title")}</h1>
+          <h1 className="text-xl font-medium">{t("verification.title")}</h1>
           <p className="text-xs text-muted-foreground">
             {t("verification.updated")} {data ? `${when(data.generated)} · ${data.commit}` : t("verification.loading")}
             {paused ? ` · ${t("verification.paused")}` : ""}
@@ -410,10 +438,10 @@ export function VerificationScreen() {
             variant="outline"
             size="sm"
             leftIcon={<RotateCcw className="h-4 w-4" />}
-            disabled={working || rows.length === 0 || rows.length === tools.length}
-            onClick={() => void act(() => queueRetest(rows.map((x) => x.slug)))}
+            disabled={working || total === 0 || total === data?.all}
+            onClick={() => void act(() => fetchStatus({ ...filters, slugsOnly: true }).then((d) => queueRetest(d.slugs ?? [])))}
           >
-            {t("verification.queueShown")} ({rows.length})
+            {t("verification.queueShown")} ({total})
           </AppButton>
           <AppButton size="sm" leftIcon={<Download className="h-4 w-4" />} onClick={() => void exportReport()}>
             {t("verification.export")}
@@ -427,7 +455,7 @@ export function VerificationScreen() {
         <AppBadge soft data-testid="live-state">
           {live?.state ?? t("verification.stopped")}
         </AppBadge>{" "}
-        {t("verification.workers")}: {active.size} · {t("verification.total")} {tools.length} · {t("verification.pending")}{" "}
+        {t("verification.workers")}: {active.size} · {t("verification.total")} {data?.all ?? 0} · {t("verification.pending")}{" "}
         {count("PENDING") + count("VISUAL REVIEW")} · {t("verification.testing")}{" "}
         {[...active.keys()].filter((slug) => !fixing.has(slug)).length} · {t("verification.fixing")} {fixing.size} ·{" "}
         {t("verification.retesting")} {count("RETESTING")} · {t("verification.failed")} {count("FAILED")} · {t("verification.verified")}{" "}
@@ -449,7 +477,10 @@ export function VerificationScreen() {
           aria-label={t("verification.category")}
           value={category}
           onValueChange={pick(setCategory)}
-          options={[{ value: ALL, label: t("verification.allCategories") }, ...categories.map(([name]) => ({ value: name, label: name }))]}
+          options={[
+            { value: ALL, label: t("verification.allCategories") },
+            ...(data?.categories ?? []).map((name) => ({ value: name, label: name })),
+          ]}
         />
         <AppSelect
           className="w-48"
@@ -480,7 +511,7 @@ export function VerificationScreen() {
 
       {working ? (
         <DataTableWithPagination<Running>
-          data={data ? shownRunning : null}
+          data={data ? running : null}
           loading={!data}
           emptyMessage={t("verification.nothingRunning")}
           columns={runningColumns}
@@ -499,13 +530,13 @@ export function VerificationScreen() {
         />
       ) : (
         <DataTableWithPagination<VerifiedTool>
-          data={data ? shown : null}
+          data={data ? tools : null}
           loading={!data}
           emptyMessage={t("verification.noResults")}
           columns={columns}
           viewable={false}
           getRowKey={(x) => x.slug}
-          totalElements={rows.length}
+          totalElements={total}
           currentPage={current}
           totalPages={pages}
           pageSize={pageSize}

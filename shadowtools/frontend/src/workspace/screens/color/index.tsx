@@ -20,17 +20,17 @@ function ColorInputNotice({ detail }: LayoutProps) {
   return (
     <div className="space-y-1.5 text-xs">
       {status === "approximate" ? (
-        <div className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-900 dark:text-amber-200">
+        <div className="rounded-md border border-warning/40 bg-warning/10 px-3 py-2 text-warning">
           {t("colorTools.notices.approximate", { note: spec.statusNote ?? "" })}
         </div>
       ) : null}
       {status === "experimental" ? (
-        <div className="rounded-md border border-blue-500/40 bg-blue-500/10 px-3 py-2 text-blue-900 dark:text-blue-200">
+        <div className="rounded-md border border-info/40 bg-info/10 px-3 py-2 text-info">
           {t("colorTools.notices.experimental", { note: spec.statusNote ?? "" })}
         </div>
       ) : null}
       {hasFiles ? (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-emerald-900 dark:text-emerald-200">
+        <div className="rounded-md border border-success/40 bg-success/10 px-3 py-2 text-success">
           {t("colorTools.notices.privacy")}
         </div>
       ) : null}

@@ -18,6 +18,7 @@ import {
   type Aware,
   type Naive,
 } from "../shared/tz";
+import { runtimeT } from "@/i18n/runtime";
 import { intOpt, parseDate, parseDt, parseTime, uiLabel, zonesIn, type Time } from "./common";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
@@ -69,7 +70,7 @@ export function worldClockMeetingPlanner(o: Options): ReportData {
   const we = parseTime(optStr(o, "workEnd", "17:00") || "17:00", "the work end");
   const length = intOpt(o, "durationMinutes", "the meeting length", 60, 15, 480) as number;
   const hmv = (t: Time) => t[0] * 60 + t[1];
-  if (hmv(ws) >= hmv(we)) throw E("INVALID_RANGE", "The work day must end after it starts (use the same-day 24-hour clock).");
+  if (hmv(ws) >= hmv(we)) throw E("INVALID_RANGE", runtimeT("engineErrors.datetime.workDayMustEndAfterStart"));
   const [firstName, firstTz] = zs[0];
   const slots: ReportData[] = [];
   let best = 0;

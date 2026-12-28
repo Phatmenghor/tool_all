@@ -296,7 +296,7 @@ function CsvPreview({
   return (
     <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3" data-testid="csv-preview">
       <div className="flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-semibold uppercase tracking-wide text-muted-foreground">{tds("previewTitle")}</span>
+        <span className="font-medium uppercase tracking-wide text-muted-foreground">{tds("previewTitle")}</span>
         <span className="text-muted-foreground">{tds("previewNote", { count: body.length })}</span>
       </div>
       {targets.length > 0 && (
@@ -314,7 +314,7 @@ function CsvPreview({
                 onClick={() => setTarget(n)}
                 data-testid={`csv-target-${n}`}
                 className={cn(
-                  "h-7 rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+                  "h-[var(--control-sm)] rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
                   target === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted",
                 )}
               >
@@ -337,7 +337,7 @@ function CsvPreview({
                     onClick={() => pick(i)}
                     data-testid={`csv-col-${i}`}
                     className={cn(
-                      "rounded-md px-2 py-1 font-semibold outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
+                      "rounded-md px-2 py-1 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
                       picked(nameOf(i)) ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-primary/15 disabled:hover:bg-muted",
                     )}
                   >
@@ -499,7 +499,7 @@ export function CsvOutput(props: LayoutProps) {
           <p
             role="status"
             data-testid="stale-result-banner"
-            className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+            className="shrink-0 border-b border-warning/40 bg-warning/10 px-3 py-1 text-xs font-medium text-warning"
           >
             {t("workspace.settingsChanged")}
           </p>

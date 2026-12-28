@@ -321,7 +321,7 @@ export function ResultPane({
           <p
             role="status"
             data-testid="stale-result-banner"
-            className="shrink-0 border-b border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800 dark:text-amber-300"
+            className="shrink-0 border-b border-warning/30 bg-warning/10 px-3 py-1 text-xs font-medium text-warning"
           >
             {t("workspace.settingsChanged")}
           </p>

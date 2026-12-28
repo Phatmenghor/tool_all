@@ -14,7 +14,7 @@ export function ToolIconBadge({ icon: Icon, family, className }: { icon: LucideI
             ? FileSearch
             : Icon;
   return (
-    <span aria-hidden="true" className={cn("grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary", className)}>
+    <span aria-hidden="true" className={cn("grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground", className)}>
       <Glyph className="size-5" strokeWidth={1.9} />
     </span>
   );

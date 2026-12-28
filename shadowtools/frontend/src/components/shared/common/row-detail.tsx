@@ -50,28 +50,28 @@ function labelOf(key: string, t: Translate, labels?: Record<string, string>): st
 }
 
 const TEXT_TONE: Record<string, string> = {
-  ACTIVE: "text-emerald-700 dark:text-emerald-400",
-  READY: "text-emerald-700 dark:text-emerald-400",
-  IMPLEMENTED: "text-emerald-700 dark:text-emerald-400",
-  TESTED: "text-emerald-700 dark:text-emerald-400",
-  CREATE: "text-emerald-700 dark:text-emerald-400",
-  LOGIN: "text-blue-700 dark:text-blue-400",
-  UPDATE: "text-amber-700 dark:text-amber-400",
-  PLANNED: "text-amber-700 dark:text-amber-400",
-  DRAFT: "text-amber-700 dark:text-amber-400",
+  ACTIVE: "text-success",
+  READY: "text-success",
+  IMPLEMENTED: "text-success",
+  TESTED: "text-success",
+  CREATE: "text-success",
+  LOGIN: "text-info",
+  UPDATE: "text-warning",
+  PLANNED: "text-warning",
+  DRAFT: "text-warning",
   DELETE: "text-destructive",
   FAILED: "text-destructive",
   BLOCKED: "text-destructive",
-  PENDING: "text-amber-700 dark:text-amber-400",
-  APPROVED: "text-blue-700 dark:text-blue-400",
+  PENDING: "text-warning",
+  APPROVED: "text-info",
   REJECTED: "text-destructive",
-  DONE: "text-emerald-700 dark:text-emerald-400",
+  DONE: "text-success",
   INACTIVE: "text-muted-foreground",
   DISABLED: "text-muted-foreground",
 };
 
 function ConditionText({ children, tone }: { children: ReactNode; tone?: string }) {
-  return <span className={`font-semibold ${tone ?? "text-foreground"}`}>{children}</span>;
+  return <span className={`font-medium ${tone ?? "text-foreground"}`}>{children}</span>;
 }
 
 function CodeBlock({ text }: { text: string }) {
@@ -102,11 +102,7 @@ function formatValue(key: string, value: unknown, t: Translate = defaultT): { no
   if (value === null || value === undefined || value === "") return { node: <span className="text-muted-foreground">—</span>, wide: false };
   if (typeof value === "boolean") {
     return {
-      node: (
-        <ConditionText tone={value ? "text-emerald-700 dark:text-emerald-400" : "text-muted-foreground"}>
-          {value ? t("table.yes") : t("table.no")}
-        </ConditionText>
-      ),
+      node: <ConditionText tone={value ? "text-success" : "text-muted-foreground"}>{value ? t("table.yes") : t("table.no")}</ConditionText>,
       wide: false,
     };
   }
@@ -195,7 +191,7 @@ export function RecordDetailModal({
       onEdit={onEdit}
       badge={
         status ? (
-          <span className={`text-xs font-semibold uppercase tracking-wide ${TEXT_TONE[status.toUpperCase()] ?? "text-foreground"}`}>
+          <span className={`text-xs font-medium uppercase tracking-wide ${TEXT_TONE[status.toUpperCase()] ?? "text-foreground"}`}>
             {status}
           </span>
         ) : undefined

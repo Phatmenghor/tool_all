@@ -1,7 +1,7 @@
 "use client";
 /* The three AI accounts that work on the tools: what each one really reports, and nothing more. */
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw, UserRoundCog } from "lucide-react";
+import { AlertTriangle, CheckCircle2, CircleHelp, CircleSlash, RefreshCw, UserRoundCog } from "lucide-react";
 import { AppBadge } from "@/components/custom/app-badge";
 import { AppCard, AppCardContent } from "@/components/custom/app-card";
 import { AppDialog, AppDialogContent, AppDialogHeader, AppDialogTitle } from "@/components/custom/app-dialog";
@@ -17,6 +17,13 @@ const PROVIDERS = [
   { id: "codex", name: "Codex CLI", switchSteps: ["codex logout", "codex login"] },
   { id: "antigravity", name: "Gemini / Antigravity", switchSteps: [] },
 ];
+const STATE: Record<string, { icon: typeof CheckCircle2; className: string }> = {
+  available: { icon: CheckCircle2, className: "bg-success/15 text-success" },
+  limitReached: { icon: AlertTriangle, className: "bg-warning/15 text-warning" },
+  notConnected: { icon: CircleSlash, className: "bg-offline/15 text-offline" },
+  cliUnavailable: { icon: CircleSlash, className: "bg-offline/15 text-offline" },
+  unknown: { icon: CircleHelp, className: "bg-offline/15 text-offline" },
+};
 const time = (iso: string | null) =>
   iso
     ? new Date(iso).toLocaleString(undefined, { month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
@@ -64,11 +71,12 @@ export function AiCards() {
           const na = t("verification.ai.notAvailable");
           // A program that cannot be reached is never shown as out of quota.
           const state = !data ? "unknown" : data.connection !== "connected" ? data.connection : data.quota;
+          const StateIcon = (STATE[state] ?? STATE.unknown).icon;
           return (
             <AppCard key={provider.id} className="min-w-0">
               <AppCardContent className="space-y-2 p-3 text-xs">
                 <div className="flex items-center gap-2">
-                  <h2 className="min-w-0 flex-1 truncate text-sm font-semibold">{provider.name}</h2>
+                  <h2 className="min-w-0 flex-1 truncate text-sm font-medium">{provider.name}</h2>
                   <AppTooltip content={t("verification.ai.refresh")}>
                     <AppIconButton label={t("verification.ai.refresh")} title="" onClick={() => void refresh()}>
                       <RefreshCw className="h-4 w-4" />
@@ -80,7 +88,8 @@ export function AiCards() {
                     </AppIconButton>
                   </AppTooltip>
                 </div>
-                <AppBadge soft className="whitespace-nowrap">
+                <AppBadge soft className={`gap-1 whitespace-nowrap ${STATE[state]?.className ?? STATE.unknown.className}`}>
+                  <StateIcon className="h-3 w-3 shrink-0" aria-hidden="true" />
                   {t(`verification.ai.state.${state}`)}
                 </AppBadge>
                 <AppProgress value={used ?? 0} aria-label={`${provider.name} ${t("verification.ai.used")}`} />

@@ -47,7 +47,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
           aria-hidden="true"
         >
           <kind.Icon className="h-8 w-8" strokeWidth={1.6} />
-          {ext && <span className="text-[10px] font-bold leading-none tracking-wide">{ext}</span>}
+          {ext && <span className="text-[10px] font-medium leading-none tracking-wide">{ext}</span>}
         </div>
       </div>
 
@@ -76,7 +76,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
               className={cn("flex items-center gap-2", s.status === "done" ? "text-muted-foreground" : "font-medium text-foreground")}
             >
               {s.status === "done" ? (
-                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+                <span className="flex h-4 w-4 items-center justify-center rounded-full bg-success/10 text-success">
                   <Check className="h-2.5 w-2.5" strokeWidth={3} />
                 </span>
               ) : (

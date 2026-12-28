@@ -55,7 +55,7 @@ export function BatchResults({
     <div className="flex h-full min-h-0 flex-col" data-testid="client-batch-results">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border/60 px-3 py-2">
         <p className="flex items-center gap-2 text-sm font-medium">
-          <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <CheckCircle2 className="h-4 w-4 text-success" aria-hidden="true" />
           {t(items.length === 1 ? "workspace.readyResultsOne" : "workspace.readyResults", { count: items.length })}
         </p>
         {ok.length > 1 && onDownloadAll && (
@@ -89,7 +89,7 @@ export function BatchResults({
                 idx === selected && !failed && items.length > 1 && "bg-primary/5",
               )}
             >
-              <span className={cn("h-2 w-2 shrink-0 rounded-full", failed ? "bg-destructive" : "bg-emerald-500")} aria-hidden="true" />
+              <span className={cn("h-2 w-2 shrink-0 rounded-full", failed ? "bg-destructive" : "bg-success")} aria-hidden="true" />
               <AppButton
                 bare
                 type="button"

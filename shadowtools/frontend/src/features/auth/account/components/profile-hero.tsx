@@ -15,13 +15,6 @@ import { useProfileImages } from "@/features/auth/account/hooks/use-profile-imag
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { cn } from "@/lib/utils";
 
-/** Deterministic gradient from the name, shown until a cover photo is uploaded. */
-function coverFallback(seed: string) {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return { background: `linear-gradient(120deg, hsl(${h} 80% 55%), hsl(${(h + 60) % 360} 80% 50%) 55%, hsl(${(h + 130) % 360} 75% 45%))` };
-}
-
 /** Cover photo, avatar and name header of a profile. */
 export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bottom" | "all"; className?: string }) {
   const { t } = useOptionalI18n();
@@ -38,8 +31,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
     <div className={className}>
       {/* cover photo */}
       <div
-        className={cn("relative h-40 w-full overflow-hidden bg-muted sm:h-72", rounded === "all" ? "rounded-3xl" : "sm:rounded-b-3xl")}
-        style={currentUser.coverUrl ? undefined : coverFallback(name || "user")}
+        className={cn("relative h-40 w-full overflow-hidden bg-secondary sm:h-72", rounded === "all" ? "rounded-3xl" : "sm:rounded-b-3xl")}
       >
         <AppImage
           src={currentUser.coverUrl}
@@ -52,7 +44,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           bare
           onClick={() => coverInput.current?.click()}
           disabled={busy === "coverUrl"}
-          className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-semibold shadow-lg ring-1 ring-border hover:bg-muted"
+          className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-border hover:bg-muted"
         >
           {busy === "coverUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
           <span className="hidden sm:inline">
@@ -83,7 +75,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           <AppFileInput ref={avatarInput} accept="image/*" hidden onFiles={([f]) => change("avatarUrl", f)} />
         </div>
         <div className="min-w-0 pb-2">
-          <h1 className="truncate text-3xl font-bold tracking-tight">{name}</h1>
+          <h1 className="truncate text-3xl font-medium tracking-tight">{name}</h1>
           <p className="truncate text-sm text-muted-foreground">
             {handle}
             {currentUser.roleName && ` · ${currentUser.roleName}`}

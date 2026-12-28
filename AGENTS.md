@@ -9,6 +9,13 @@ Start every session (Claude Desktop, Claude Code CLI, Codex CLI, Antigravity) wi
 After every finished task run `bash scripts/checkpoint.sh done|next|running|verified ...` so a swapped account or a
 restarted session continues in under a minute without repeating finished work. Commit and push rules are in the protocol below.
 
+## This work PC (GIT-MENGHOR): no Java on the host
+
+Antivirus reported compiled backend test classes to the bank's security team (incidents on 2026-12-24 and INC-306747 on
+2026-12-28). On this PC no AI runs or triggers `java`, `javac`, `mvn` or `scripts/test-backend.sh`, and nobody touches
+`shadowtools/backend/target`, adds antivirus exclusions or rewrites tests to avoid detection. Frontend (TypeScript)
+checks are fine. Backend tests run elsewhere, or are reported as NOT TESTED.
+
 ## Shared multi-AI protocol (Claude Code, Codex CLI, Antigravity)
 
 All three have the same duties and may do any part of the project. These three files (CLAUDE.md, AGENTS.md, GEMINI.md)

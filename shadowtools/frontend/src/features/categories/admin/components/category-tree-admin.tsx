@@ -66,7 +66,7 @@ function Row({ node, index, count, ...a }: RowProps) {
         )}
         <CategoryIcon name={node.icon} className="h-4 w-4 text-primary" />
         <span className="min-w-0 flex-1 basis-40">
-          <span className="block truncate text-sm font-semibold">{node.name}</span>
+          <span className="block truncate text-sm font-medium">{node.name}</span>
           <span className="block truncate text-xs text-muted-foreground">/{node.path}</span>
         </span>
         <AppBadge variant="outline" className="text-[11px]">
@@ -87,7 +87,7 @@ function Row({ node, index, count, ...a }: RowProps) {
           onClick={() => a.onFeatured(node)}
           className="h-8 w-8"
         >
-          <Star className={cn("h-4 w-4", node.featured && "fill-amber-400 text-amber-500")} />
+          <Star className={cn("h-4 w-4", node.featured && "fill-warning text-warning")} />
         </AppIconButton>
         <div className="flex items-center gap-1">
           <ActionButton

@@ -75,7 +75,7 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
           {t("studio.status.error")}
         </span>
       ) : json === null ? (
-        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400" data-testid="status-valid">
+        <span className="inline-flex items-center gap-1.5 text-success" data-testid="status-valid">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           {t("studio.status.validJson")}
         </span>
@@ -85,7 +85,7 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
           {t("studio.status.invalidJson")}
         </span>
       ) : out ? (
-        <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400" data-testid="status-done">
+        <span className="inline-flex items-center gap-1.5 text-success" data-testid="status-done">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           {t("studio.status.done")}
         </span>

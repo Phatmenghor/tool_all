@@ -23,7 +23,7 @@ function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
       <span
         data-testid="runtime-frontend"
         title={strategy ?? "CLIENT_SIDE"}
-        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-blue-500/10 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:text-blue-300"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-info/10 px-2.5 py-0.5 text-xs font-medium text-info"
       >
         <Monitor className="h-3.5 w-3.5" aria-hidden="true" />
         {t("admin.tools.runtimeFrontend")}
@@ -35,7 +35,7 @@ function ToolRuntimePill({ strategy }: { strategy?: string | null }) {
       <span
         data-testid="runtime-spring"
         title={strategy ?? key}
-        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-success/10 px-2.5 py-0.5 text-xs font-medium text-success"
       >
         <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
         {t("admin.tools.runtimeSpring")}

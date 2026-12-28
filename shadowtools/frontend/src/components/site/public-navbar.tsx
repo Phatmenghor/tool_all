@@ -58,7 +58,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[var(--header-height)] w-full max-w-6xl items-center gap-1.5 px-3 sm:gap-3 sm:px-6 lg:px-8">
         <AppSheet open={open} onOpenChange={setOpen}>
           <AppSheetTrigger asChild>
             <AppButton variant="ghost" size="icon" className="md:hidden" aria-label={t("nav.openMenu")}>
@@ -84,7 +84,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                     {n.label}
                   </span>
                   {n.badge > 0 && (
-                    <AppBadge soft className="px-2 font-semibold tabular-nums">
+                    <AppBadge soft className="px-2 font-medium tabular-nums">
                       {n.badge}
                     </AppBadge>
                   )}
@@ -103,7 +103,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
 
         <AppLink
           href="/"
-          className="flex h-[var(--control-md)] min-w-0 items-center gap-1.5 font-bold tracking-tight coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
+          className="flex h-[var(--control-md)] min-w-0 items-center gap-1.5 font-medium tracking-tight coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <Zap className="h-4 w-4 fill-current" aria-hidden="true" />
@@ -125,7 +125,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
                 {n.isFav && <Heart className="h-3.5 w-3.5" aria-hidden="true" />}
                 <span>{n.label}</span>
                 {n.badge > 0 && (
-                  <AppBadge soft className="px-1.5 text-[11px] font-semibold tabular-nums leading-none">
+                  <AppBadge soft className="px-1.5 text-[11px] font-medium tabular-nums leading-none">
                     {n.badge}
                   </AppBadge>
                 )}
@@ -149,7 +149,7 @@ export function PublicNavbar({ labels, locale }: { labels: HeaderLabels; locale:
           >
             <Heart className="h-4 w-4" aria-hidden="true" />
             {isAuthenticated && favCount > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-semibold leading-none text-white">
+              <span className="absolute -right-0.5 -top-0.5 inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-error px-1 text-[10px] font-medium tabular-nums leading-none text-error-foreground">
                 {favCount > 99 ? "99+" : favCount}
               </span>
             )}

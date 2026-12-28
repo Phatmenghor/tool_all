@@ -35,7 +35,7 @@ function textOn(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#111827" : "#ffffff";
 }
 
-const CHECKER: CSSProperties = { backgroundImage: "repeating-conic-gradient(#d4d4d8 0% 25%, #ffffff 0% 50%)", backgroundSize: "14px 14px" };
+const CHECKER: CSSProperties = { backgroundImage: "repeating-conic-gradient(hsl(var(--secondary)) 0% 25%, hsl(var(--card)) 0% 50%)", backgroundSize: "14px 14px" };
 
 /** A colour field: the system picker plus a text box that takes any CSS colour (hex, rgb(), hsl(), a name). */
 export function ColorTextInput(props: LayoutProps) {
@@ -87,13 +87,13 @@ function Swatch({ hex, title, sub, big, id }: { hex: string; title?: string; sub
       data-testid="swatch"
       data-hex={hex}
       className={cn(
-        "group flex min-w-0 flex-col justify-end rounded-xl border border-black/10 p-3 text-left outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none dark:border-white/15",
+        "group flex min-w-0 flex-col justify-end rounded-xl border border-border p-3 text-left outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none",
         big ? "min-h-28" : "min-h-24",
       )}
       style={{ backgroundColor: hex, color: fg }}
     >
       {title && <span className="truncate text-[11px] font-medium uppercase tracking-wide opacity-80">{title}</span>}
-      <span className="font-mono text-sm font-bold">{copied === id ? m("u.copied") : hex}</span>
+      <span className="font-mono text-sm font-semibold">{copied === id ? m("u.copied") : hex}</span>
       {sub && <span className="truncate text-xs opacity-80">{sub}</span>}
     </AppButton>
   );
@@ -107,8 +107,8 @@ function badge(c: ReportCtx, ratio: number) {
   return (
     <span
       className={cn(
-        "rounded-full px-2 py-0.5 text-[11px] font-semibold",
-        good ? "bg-emerald-100 text-emerald-900" : ratio >= 3 ? "bg-amber-100 text-amber-900" : "bg-red-100 text-red-900",
+        "rounded-full px-2 py-0.5 text-[11px] font-medium",
+        good ? "bg-success-50 text-success" : ratio >= 3 ? "bg-warning-50 text-warning" : "bg-error-50 text-error",
       )}
     >
       {level}
@@ -156,8 +156,8 @@ export function pickerReport(c: ReportCtx): ReactNode {
       <section data-testid="color-hero" className="overflow-hidden rounded-2xl border border-border/70">
         <div className="relative" style={CHECKER}>
           <div className="flex min-h-36 flex-col justify-end p-4 sm:p-5" style={{ backgroundColor: hex8, color: best }}>
-            <span className="text-xs font-semibold uppercase tracking-wide opacity-80">{String(c.d.cssName ?? "")}</span>
-            <span className="font-mono text-3xl font-bold tracking-tight sm:text-4xl" data-testid="hero-value">
+            <span className="text-xs font-medium uppercase tracking-wide opacity-80">{String(c.d.cssName ?? "")}</span>
+            <span className="font-mono text-3xl font-semibold tracking-tight sm:text-4xl" data-testid="hero-value">
               {hex}
             </span>
             <span className="mt-1 text-sm opacity-90">{c.m("h.sampleText")}</span>
@@ -176,13 +176,13 @@ export function pickerReport(c: ReportCtx): ReactNode {
             className="flex items-center justify-between gap-2 rounded-xl border border-border/70 px-3 py-2.5"
             style={{ backgroundColor: hex }}
           >
-            <span className="text-xl font-bold" style={{ color: fg }}>
+            <span className="text-xl font-semibold" style={{ color: fg }}>
               Aa
             </span>
             <span className="flex flex-col items-end gap-0.5 text-xs" style={{ color: fg }}>
               <span>{c.m("h.textOn", { color: name })}</span>
               <span className="flex items-center gap-1.5">
-                <span className="font-semibold tabular-nums">{ratioText(c, ratio)}</span>
+                <span className="font-medium tabular-nums">{ratioText(c, ratio)}</span>
                 {badge(c, ratio)}
               </span>
             </span>
@@ -196,7 +196,7 @@ export function pickerReport(c: ReportCtx): ReactNode {
       >
         {formats.map(([name, value]) => (
           <div key={name} className="flex items-center gap-3 px-3 py-2">
-            <span className="w-14 shrink-0 text-xs font-semibold text-muted-foreground">{name}</span>
+            <span className="w-14 shrink-0 text-xs font-medium text-muted-foreground">{name}</span>
             <code className="min-w-0 flex-1 break-all font-mono text-sm">{value}</code>
             <CopyButton text={value} id={`fmt-${name}`} />
           </div>
@@ -250,7 +250,7 @@ export function harmonyReport(c: ReportCtx): ReactNode {
             render: (r) => (
               <span className="inline-flex items-center gap-2">
                 <span
-                  className="inline-block h-4 w-4 rounded border border-black/10"
+                  className="inline-block h-4 w-4 rounded border border-border"
                   style={{ backgroundColor: safeHex(r.hex) }}
                   aria-hidden="true"
                 />
@@ -280,7 +280,7 @@ export function tintsReport(c: ReportCtx): ReactNode {
         testId="scale-hero"
       >
         <div
-          className="mt-3 flex h-12 overflow-hidden rounded-xl border border-black/10"
+          className="mt-3 flex h-12 overflow-hidden rounded-xl border border-border"
           data-testid="scale-strip"
           role="img"
           aria-label={String(c.d.answer ?? "")}
@@ -365,7 +365,7 @@ export function gradientReport(c: ReportCtx): ReactNode {
               render: (r) => (
                 <span className="inline-flex items-center gap-2">
                   <span
-                    className="inline-block h-4 w-4 rounded border border-black/10"
+                    className="inline-block h-4 w-4 rounded border border-border"
                     style={{ backgroundColor: safeHex(r.hex) }}
                     aria-hidden="true"
                   />
@@ -403,14 +403,14 @@ export function contrastReport(c: ReportCtx): ReactNode {
         <StatGrid items={[{ label: c.m("k.bestPair"), value: <span className="text-sm">{String(c.d.bestPair)}</span>, wide: true }]} />
       ) : null}
       <section className="space-y-1.5" data-testid="contrast-matrix">
-        <h4 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{c.m("h.matrix")}</h4>
+        <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{c.m("h.matrix")}</h4>
         <p className="text-xs text-muted-foreground">{c.m("h.matrixHint")}</p>
         <div className="overflow-x-auto rounded-xl border border-border/70 bg-card">
           <AppTable className="w-full min-w-max border-collapse text-sm">
             <AppTableHead>
               <AppTableRow>
                 <AppTableHeaderCell
-                  className="px-2 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-muted-foreground"
+                  className="px-2 py-2 text-left text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
                   scope="col"
                 >
                   <span className="sr-only">
@@ -421,7 +421,7 @@ export function contrastReport(c: ReportCtx): ReactNode {
                   <AppTableHeaderCell key={col} scope="col" className="px-2 py-2 text-center">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs">
                       <span
-                        className="inline-block h-3.5 w-3.5 rounded border border-black/10"
+                        className="inline-block h-3.5 w-3.5 rounded border border-border"
                         style={{ backgroundColor: safeHex(col) }}
                         aria-hidden="true"
                       />
@@ -437,7 +437,7 @@ export function contrastReport(c: ReportCtx): ReactNode {
                   <AppTableHeaderCell scope="row" className="px-2 py-2 text-left">
                     <span className="inline-flex items-center gap-1.5 font-mono text-xs">
                       <span
-                        className="inline-block h-3.5 w-3.5 rounded border border-black/10"
+                        className="inline-block h-3.5 w-3.5 rounded border border-border"
                         style={{ backgroundColor: safeHex(t) }}
                         aria-hidden="true"
                       />
@@ -456,11 +456,11 @@ export function contrastReport(c: ReportCtx): ReactNode {
                     return (
                       <AppTableCell key={b} className="p-1.5 text-center" data-testid="contrast-cell">
                         <div
-                          className="flex min-w-24 flex-col items-center gap-1 rounded-lg border border-black/10 px-2 py-2"
+                          className="flex min-w-24 flex-col items-center gap-1 rounded-lg border border-border px-2 py-2"
                           style={{ backgroundColor: safeHex(b), color: safeHex(t) }}
                         >
-                          <span className="text-lg font-bold leading-none">Aa</span>
-                          <span className="text-[11px] font-semibold tabular-nums">{ratioText(c, ratio)}</span>
+                          <span className="text-lg font-semibold leading-none">Aa</span>
+                          <span className="text-[11px] font-medium tabular-nums">{ratioText(c, ratio)}</span>
                         </div>
                         <div className="mt-1">{badge(c, ratio)}</div>
                       </AppTableCell>

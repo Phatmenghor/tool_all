@@ -17,7 +17,7 @@ export function RunBar({ shape, session, runner, extra }: Pick<LayoutProps, "sha
   const showRun = !shape.live || shape.regenerate;
   const hasInput = Boolean(session.text) || session.files.length > 0 || shape.inputs.some((i) => session.inputText(i.id));
   return (
-    <div className="shrink-0 space-y-2 border-t border-border/60 bg-muted/20 px-3 py-2" data-testid="run-bar">
+    <div className="shrink-0 space-y-2 border-t border-border bg-card px-3 py-2" data-testid="run-bar">
       {runner.running && !shape.live && (
         <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />
       )}

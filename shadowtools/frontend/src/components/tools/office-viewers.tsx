@@ -99,21 +99,21 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
 
   return (
     <div
-      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#d4d4d4] bg-white text-[#1f1f1f]"
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-border bg-card text-card-foreground"
       data-testid="preview-sheets"
     >
       {/* name box + value bar, as above Excel's grid */}
-      <div className="flex items-center gap-2 border-b border-[#d4d4d4] bg-[#f8f8f8] px-2 py-1.5 text-xs">
+      <div className="flex items-center gap-2 border-b border-border bg-card px-2 py-1.5 text-xs">
         <span
-          className="w-14 shrink-0 rounded border border-[#d4d4d4] bg-white px-1.5 py-0.5 text-center font-medium tabular-nums"
+          className="w-14 shrink-0 rounded border border-border bg-background px-1.5 py-0.5 text-center font-medium tabular-nums"
           data-testid="name-box"
         >
           {columnLetter(sel.c)}
           {sel.r + 1}
         </span>
-        <span className="italic text-[#7a7a7a]">fx</span>
+        <span className="italic text-muted-foreground">fx</span>
         <span
-          className="min-w-0 flex-1 truncate rounded border border-[#d4d4d4] bg-white px-2 py-0.5"
+          className="min-w-0 flex-1 truncate rounded border border-border bg-background px-2 py-0.5"
           title={selected}
           data-testid="value-bar"
         >
@@ -121,7 +121,8 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
         </span>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto">
+      {/* The grid is the document itself: workbook fills and font colours assume white paper in both themes. */}
+      <div className="min-h-0 flex-1 overflow-auto bg-white text-[#1f1f1f]">
         <AppTable
           className="border-separate border-spacing-0 text-[13px] leading-5"
           style={{ tableLayout: "fixed", width: 44 + widths.reduce((a, b) => a + b, 0) }}
@@ -189,7 +190,7 @@ export function SpreadsheetViewer({ sheets }: { sheets: SheetPreview[] }) {
       </div>
 
       {(sheet.truncatedRows || sheet.truncatedCols) && (
-        <p className="border-t border-[#d4d4d4] bg-[#fffbe6] px-3 py-1 text-[11px] text-[#6b5900]">
+        <p className="border-t border-warning/30 bg-warning/10 px-3 py-1 text-[11px] text-warning">
           {t("toolAssist.sheetTruncated", { rows: sheet.rows.length, cols: sheet.colWidths.length })}
         </p>
       )}
@@ -245,12 +246,12 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
           go(index - 1);
         }
       }}
-      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e9e9e9] outline-none focus-visible:ring-2 focus-visible:ring-primary sm:flex-row"
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-border bg-muted outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row"
       data-testid="preview-deck"
       aria-label={`${title}: slide ${index + 1} of ${slides.length}`}
     >
       {/* thumbnail rail (left on desktop, bottom strip on phones) */}
-      <div className="order-2 flex shrink-0 gap-2 overflow-auto border-t border-[#cfcfcf] bg-[#f3f3f3] p-2 sm:order-1 sm:w-44 sm:flex-col sm:border-r sm:border-t-0">
+      <div className="order-2 flex shrink-0 gap-2 overflow-auto border-t border-border bg-card p-2 sm:order-1 sm:w-44 sm:flex-col sm:border-r sm:border-t-0">
         {slides.map((s, i) => (
           <AppButton
             bare
@@ -264,7 +265,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             className="flex shrink-0 items-start gap-1.5 text-left"
           >
             <span
-              className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-[#c43e1c]" : "text-[#666]")}
+              className={cn("w-4 pt-0.5 text-right text-[11px] tabular-nums", i === index ? "font-semibold text-foreground" : "text-muted-foreground")}
             >
               {i + 1}
             </span>
@@ -274,7 +275,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               alt=""
               className={cn(
                 "w-24 rounded-sm border bg-white sm:w-32",
-                i === index ? "border-2 border-[#c43e1c]" : "border-[#cfcfcf] hover:border-[#999]",
+                i === index ? "border-2 border-primary" : "border-border hover:border-input",
               )}
             />
           </AppButton>
@@ -292,7 +293,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
             style={{ aspectRatio: `${slide.width} / ${slide.height}` }}
           />
         </div>
-        <div className="flex items-center justify-between gap-2 border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs text-[#444]">
+        <div className="flex items-center justify-between gap-2 border-t border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
           <span className="tabular-nums" data-testid="slide-counter">
             {t("toolAssist.slideOf", { n: index + 1, total: slides.length })}
           </span>
@@ -301,7 +302,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               type="button"
               size="icon"
               variant="ghost"
-              className="h-[var(--control-sm)] w-[var(--control-sm)] text-[#444]"
+              className="h-[var(--control-sm)] w-[var(--control-sm)]"
               onClick={() => go(index - 1)}
               disabled={index === 0}
               aria-label={t("toolUi.prevSlide")}
@@ -312,7 +313,7 @@ export function SlideViewer({ slides, title }: { slides: PageImage[]; title: str
               type="button"
               size="icon"
               variant="ghost"
-              className="h-[var(--control-sm)] w-[var(--control-sm)] text-[#444]"
+              className="h-[var(--control-sm)] w-[var(--control-sm)]"
               onClick={() => go(index + 1)}
               disabled={index === slides.length - 1}
               aria-label={t("toolUi.nextSlide")}
@@ -347,7 +348,7 @@ export function PageViewer({ pages, title }: { pages: PageImage[]; title: string
 
   return (
     <div
-      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-[#cfcfcf] bg-[#e6e6e6]"
+      className="flex h-full min-h-[60dvh] flex-col overflow-hidden rounded-xl border border-border bg-muted"
       data-testid="preview-pages"
     >
       <div ref={scrollRef} onScroll={onScroll} className="relative min-h-0 flex-1 overflow-auto px-3 py-5 sm:px-8">
@@ -366,7 +367,7 @@ export function PageViewer({ pages, title }: { pages: PageImage[]; title: string
           ))}
         </div>
       </div>
-      <div className="border-t border-[#cfcfcf] bg-[#f3f3f3] px-3 py-1.5 text-xs tabular-nums text-[#444]" data-testid="page-counter">
+      <div className="border-t border-border bg-card px-3 py-1.5 text-xs tabular-nums text-muted-foreground" data-testid="page-counter">
         {t("filePreview.pageOf", { n: current, total: pages.length })}
       </div>
     </div>

@@ -145,8 +145,11 @@ export interface ValidationI18n {
 
 function msg(i18n: ValidationI18n | undefined, key: string, en: string, vars: Record<string, string | number>): string {
   // Outside a language provider `t` echoes the key; the English sentence is better than that.
-  const text = i18n?.t(`tool.${key}`, vars);
-  return text && text !== `tool.${key}` ? text : en;
+  for (const full of [`tool.${key}`, `workspace.${key}`]) {
+    const text = i18n?.t(full, vars);
+    if (text && text !== full) return text;
+  }
+  return en;
 }
 
 function buildFieldSchema(f: OptionField, raw: unknown, i18n?: ValidationI18n): { schema: z.ZodTypeAny; resolved: unknown } {
@@ -216,7 +219,11 @@ export function validateOptionsMap(fields: OptionField[], values: OptionValues, 
 
   for (const f of fields) {
     if (isFieldHidden(f, fields, values)) continue;
-    const raw = values[f.name] === "" || values[f.name] === undefined ? f.default : values[f.name];
+    const own = values[f.name];
+    // Boxes start filled with their default, so an empty one was cleared by the visitor: answering with the hidden
+    // default would look like a result for nothing.
+    const cleared = f.required && f.type !== "select" && typeof own === "string" && own.trim() === "";
+    const raw = cleared ? "" : own === "" || own === undefined ? f.default : own;
     const { schema, resolved } = buildFieldSchema(f, raw, i18n);
     shape[f.name] = schema;
     input[f.name] = resolved;

@@ -74,7 +74,7 @@ export function ResetPasswordModal({ user, onClose }: { user: AdminUserResponseM
             <p className="text-sm text-muted-foreground">{t("admin.users.resetShare")}</p>
             <DetailSection title={t("admin.users.newPassword")}>
               <div className="flex items-center justify-between gap-3 py-3">
-                <code className="text-lg font-semibold tracking-wider">{newPassword}</code>
+                <code className="text-lg font-medium tracking-wider">{newPassword}</code>
                 <AppButton type="button" variant="outline" size="sm" onClick={copy} leftIcon={copied ? <Check /> : <Copy />}>
                   {copied ? t("admin.users.copied") : t("admin.users.copy")}
                 </AppButton>

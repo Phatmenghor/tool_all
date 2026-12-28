@@ -67,7 +67,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-semibold transition-colors",
+                      "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-medium transition-colors",
                       active
                         ? "text-primary after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-primary"
                         : "text-muted-foreground hover:bg-muted",
@@ -75,7 +75,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
                   >
                     <span>{label}</span>
                     {count > 0 && (
-                      <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-semibold tabular-nums leading-none text-primary">
+                      <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[11px] font-medium tabular-nums leading-none text-primary">
                         {count}
                       </span>
                     )}

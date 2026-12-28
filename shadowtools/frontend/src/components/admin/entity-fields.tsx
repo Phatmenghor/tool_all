@@ -253,7 +253,7 @@ export function FormSection({
     <section className={`space-y-5 ${className ?? ""}`} aria-label={title}>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-3">
         <div className="min-w-0 space-y-0.5">
-          <h3 title={title} className="truncate text-[15px] font-semibold tracking-tight text-foreground">
+          <h3 title={title} className="truncate text-[15px] font-medium tracking-tight text-foreground">
             {title}
           </h3>
           {description && <p className="text-xs text-muted-foreground">{description}</p>}

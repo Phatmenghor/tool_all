@@ -6,8 +6,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import {
-  AppButton,
   AppCheckboxField,
+  AppIconButton,
   AppDropdownMenu as DropdownMenu,
   AppDropdownMenuContent as DropdownMenuContent,
   AppDropdownMenuItem as DropdownMenuItem,
@@ -72,17 +72,14 @@ export function ToolbarControls({ detail, shape, session, runner, previewMode }:
         />
       )}
       {!previewMode && !sensitive && (
-        <AppButton
-          type="button"
-          variant="ghost"
-          size="sm"
+        <AppIconButton
+          label={shared ? t("studio.shareCopiedShort") : t("studio.share")}
+          className="h-[var(--control-sm)] w-[var(--control-sm)]"
           onClick={() => void share()}
-          title={t("studio.share")}
           data-testid="share-button"
-          leftIcon={shared ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
         >
-          <span className="sr-only">{shared ? t("studio.shareCopiedShort") : t("studio.share")}</span>
-        </AppButton>
+          {shared ? <Check aria-hidden="true" /> : <Link2 aria-hidden="true" />}
+        </AppIconButton>
       )}
       {!previewMode && !sensitive && (
         <HistoryMenu
@@ -105,16 +102,13 @@ function HistoryMenu({ slug, onRestore, canRestore }: { slug: string; onRestore:
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <AppButton
-          type="button"
-          variant="ghost"
-          size="sm"
-          title={t("studio.history")}
+        <AppIconButton
+          label={t("studio.history")}
+          className="h-[var(--control-sm)] w-[var(--control-sm)]"
           data-testid="history-button"
-          leftIcon={<History className="h-4 w-4" />}
         >
-          <span className="sr-only">{t("studio.history")}</span>
-        </AppButton>
+          <History aria-hidden="true" />
+        </AppIconButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-80 w-72 overflow-y-auto">
         <DropdownMenuLabel className="text-xs text-muted-foreground">{t("studio.history")}</DropdownMenuLabel>
