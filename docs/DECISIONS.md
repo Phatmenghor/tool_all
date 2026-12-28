@@ -9,4 +9,4 @@
   requirements docs/MASTER_REQUIREMENTS.md; current state docs/HANDOFF.md (generated, never edit by hand).
 
 - docs/HISTORY.md is the session history; progress is in the generated HANDOFF.md (no separate SESSION_HISTORY or PROGRESS files).
-- Java: forbidden only on the Windows PC GIT-MENGHOR. On the MacBook run backend tests normally (scripts/test-backend.sh); last run 549/549 on H2 (2026-12-28).
+- Java: forbidden ONLY on the Windows PC named GIT-MENGHOR. On the MacBook (Shadows-MacBook-Pro) Java, Maven and backend tests (scripts/test-backend.sh, through the shared lock) are authorized and routine; do not ask again (user, 2026-12-29). Last run 549/549 on H2 (2026-12-28).

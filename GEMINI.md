@@ -12,12 +12,16 @@ Never write passwords, keys, tokens, cookies or customer data into any of these 
 refreshes the handoff. After every finished task run `bash scripts/checkpoint.sh done|next|running|verified ...` so a swapped account or a
 restarted session continues in under a minute without repeating finished work. Commit and push rules are in the protocol below.
 
-## This work PC (GIT-MENGHOR): no Java on the host
+## Java policy: forbidden ONLY on the Windows PC GIT-MENGHOR
 
-Antivirus reported compiled backend test classes to the bank's security team (incidents on 2026-12-24 and INC-306747 on
-2026-12-28). On this PC no AI runs or triggers `java`, `javac`, `mvn` or `scripts/test-backend.sh`, and nobody touches
-`shadowtools/backend/target`, adds antivirus exclusions or rewrites tests to avoid detection. Frontend (TypeScript)
-checks are fine. Backend tests run elsewhere, or are reported as NOT TESTED.
+Antivirus reported compiled backend test classes to the bank's security team on the Windows work PC named GIT-MENGHOR
+(incidents on 2026-12-24 and INC-306747 on 2026-12-28). ONLY on that computer no AI runs or triggers `java`, `javac`,
+`mvn` or `scripts/test-backend.sh`, and nobody touches `shadowtools/backend/target`, adds antivirus exclusions or
+rewrites tests to avoid detection; there backend tests are reported as NOT TESTED.
+On the user's MacBook (hostname Shadows-MacBook-Pro, ComputerName "Shadow's MacBook Pro") Java, Maven and backend
+tests are authorized and routine (user, 2026-12-29): run `bash scripts/test-backend.sh` (through the shared lock, one
+heavy job at a time) and do not ask again. Check with `hostname` if unsure; any other machine: ask. Frontend
+(TypeScript) checks are fine everywhere.
 
 ## Shared multi-AI protocol (Claude Code, Codex CLI, Antigravity)
 
