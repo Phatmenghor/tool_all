@@ -46,6 +46,7 @@ export type Worker = {
   since?: string;
   at?: string;
 };
+export type Agent = { agent: string; ai: string; slug: string; step: string; note?: string; task?: string; at: string };
 export type LiveEvent = { at: string; type: string; worker?: string; slug?: string; category?: string; variant?: string; note?: string };
 export type Fix = { id: string; owner: string; status: string; signature: string; slugs: string[]; updated: string };
 export type Live = {
@@ -59,6 +60,7 @@ export type Live = {
   cpus: number;
   totals: Record<string, number>;
   workers: Worker[];
+  agents?: Agent[];
   retestQueued: number;
   fixes: Fix[];
   tasks: { id: string; owner: string; updated: string; title: string }[];

@@ -1,0 +1,124 @@
+slug,category,verdict,oracle,note
+json-schema-generator,json-tools,PASS,asserted by A05 (see antigravity-tools.csv),a05-api-batch3-perf-schema.test.ts; active route is api-tools; not rerun by A07
+json-schema-validator,json-tools,PASS,asserted by A05 (see antigravity-tools.csv),a05-api-batch3-perf-schema.test.ts; active route is api-tools; not rerun by A07
+json-schema-editor,json-tools,PASS,asserted by A05 (see antigravity-tools.csv),a05-api-batch3-perf-schema.test.ts; active route is api-tools; not rerun by A07
+json-schema-viewer,json-tools,PASS,asserted by A05 (see antigravity-tools.csv),a05-api-batch3-perf-schema.test.ts; active route is api-tools; not rerun by A07
+audio-format-converter,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-trimmer-cutter,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-merger-joiner,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-compressor-size-reducer,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-volume-normalizer-booster,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-speed-pitch-changer,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-ringtone-maker,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+audio-noise-reduction-highpass-filter,audio-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-format-converter,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-compressor-target-size,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-trimmer-cutter,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-merger-concatenator,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-resizer-aspect-ratio-cropper,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-to-audio-extractor,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-mute-remove-audio,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-to-gif-converter,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-speed-changer,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+video-rotate-flip-editor,video-tools,NOT TESTED,,needs a real browser and ffmpeg for decoding; not run
+nginx-config-analyzer,nginx-tools,PASS,Directory listing finding toggles with autoindex,a07-security-cases.test.ts passed 2026-12-28
+nginx-security-headers-scanner,nginx-tools,PASS,Hand-parsed response headers,a07-security-cases.test.ts passed 2026-12-28; pasted-output mode only
+nginx-security-headers-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-security-config-analyzer,nginx-tools,PASS,Directory listing finding toggles with autoindex,a07-security-cases.test.ts passed 2026-12-28
+nginx-ssl-tls-config-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-ssl-certificate-checker,nginx-tools,PASS,Historical notAfter date is expired,a07-security-cases.test.ts passed 2026-12-28; pasted-output mode only
+nginx-ssl-certificate-expiry-checker,nginx-tools,PASS,Historical notAfter date is expired,a07-security-cases.test.ts passed 2026-12-28; pasted-output mode only
+nginx-cors-config-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-content-security-policy-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-content-security-policy-validator,nginx-tools,PASS,Two manually split CSP directives,a07-security-cases.test.ts passed 2026-12-28; pasted-output mode only
+nginx-hsts-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-rate-limit-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-connection-limit-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-api-endpoint-blocker,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-http-method-blocker,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-user-agent-blocker,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-basic-authentication-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-cookie-security-checker,nginx-tools,PASS,Cookie flags and two-day lifetime,a07-security-cases.test.ts passed 2026-12-28; pasted-output mode only
+nginx-path-traversal-protection-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-hotlink-protection-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-security-hardening-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-mutual-tls-config-generator,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts passed 2026-12-28
+nginx-performance-config-analyzer,nginx-tools,PASS,Explicit gzip and sendfile state in two configurations,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-log-format-generator,nginx-tools,PASS,log_format name is reused by access_log and carries request time,a07-checkers.test.ts passed 2026-12-28
+nginx-json-log-format-generator,nginx-tools,PASS,The quoted format is JSON once variables are filled in,a07-checkers.test.ts passed 2026-12-28
+nginx-leef-log-format-generator,nginx-tools,PASS,LEEF 2.0 header has five fields then the delimiter,a07-checkers.test.ts passed 2026-12-28
+nginx-syslog-config-generator,nginx-tools,PASS,"UDP destination with facility, tag and severity parameters",a07-checkers.test.ts passed 2026-12-28
+nginx-log-rotation-generator,nginx-tools,PASS,Weekly rotation keeping 9 files with USR1 reopen,a07-checkers.test.ts passed 2026-12-28
+nginx-suspicious-request-analyzer,nginx-tools,PASS,One SQL injection and one dotenv probe among three requests,a07-checkers.test.ts passed 2026-12-28
+nginx-website-availability-checker,nginx-tools,PASS,503 is down and 2.5 s exceeds the 1.5 s limit,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-http-header-checker,nginx-tools,PASS,Three pasted headers with one duplicate,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-http-response-checker,nginx-tools,PASS,404 HTML without charset,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-http-redirect-checker,nginx-tools,PASS,Two hops ending in 200,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-http-protocol-checker,nginx-tools,PASS,HTTP/2 response advertising h3,a07-checkers.test.ts passed 2026-12-28; fixed: TLSv1 (TLS 1.0) was not flagged as old; pasted-output mode only
+nginx-dns-lookup,nginx-tools,PASS,Two dig answer lines,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-ssl-chain-checker,nginx-tools,PASS,s_client chain listing with only the leaf,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-tls-protocol-checker,nginx-tools,PASS,TLS 1.0 with a CBC cipher against TLS 1.3 with GCM,a07-checkers.test.ts passed 2026-12-28; fixed: openssl TLSv1 (TLS 1.0) was reported as a modern protocol
+nginx-version-checker,nginx-tools,PASS,1.18 is an end-of-life line; a bare nginx header hides the version,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-mime-type-checker,nginx-tools,PASS,"Octet-stream without nosniff, then plain HTML","a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-compression-checker,nginx-tools,PASS,Same HTML headers with and without Content-Encoding,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-cache-header-checker,nginx-tools,PASS,"One-hour max-age with an ETag, and a no-store conflict","a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-cors-header-tester,nginx-tools,PASS,Wildcard origin with credentials is invalid per the Fetch standard,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-localhost-header-analyzer,nginx-tools,PASS,X-Powered-By leak is reported,"a07-checkers.test.ts passed 2026-12-28; pasted-output mode only, live public scan not run"
+nginx-error-troubleshooter,nginx-tools,PASS,Two refused upstream connections and one unknown directive,a07-checkers.test.ts passed 2026-12-28
+nginx-docker-nginx-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-docker-compose-nginx-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-kubernetes-nginx-ingress-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-nodejs-nginx-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-postgresql-tcp-proxy-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-multi-application-config-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-installation-command-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-management-command-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+nginx-cron-schedule-generator,nginx-tools,PASS,Hand-derived deployment configuration and command operands,a07-deployment-outputs.test.ts passed 2026-12-28
+sql-test-case-generator,sql-tools,PASS,SQLite enforcement and hand-counted violations after schema drift,a07-playground.test.ts passed 2026-12-28; was FAIL; now emits executable constraint checks
+word-to-txt,document-office-tools,PASS,preserves the paragraph,a07-office-files.test.ts passed 2026-12-28
+word-to-html,document-office-tools,PASS,preserves the paragraph,a07-office-files.test.ts passed 2026-12-28
+word-to-markdown,document-office-tools,PASS,preserves the paragraph,a07-office-files.test.ts passed 2026-12-28
+merge-word-documents,document-office-tools,PASS,keeps paragraph order,a07-office-files.test.ts passed 2026-12-28
+merge-excel-workbooks,document-office-tools,PASS,appends both values under one header,a07-office-files.test.ts passed 2026-12-28; engine only; the reported workbook merge UI was not opened
+split-excel-sheets,document-office-tools,PASS,keeps each value in its own CSV,a07-office-files.test.ts passed 2026-12-28
+powerpoint-to-images,document-office-tools,NOT TESTED,,page rendering (html2canvas) needs a real browser
+remove-office-metadata,document-office-tools,PASS,removes the author and preserves the document,a07-office-files.test.ts passed 2026-12-28
+pdf-to-word,pdf-tools,PASS,writes the page lines in order,a07-converters.test.ts passed 2026-12-28
+pdf-to-excel,pdf-tools,PASS,puts the page text into worksheet cells,a07-converters.test.ts passed 2026-12-28
+pdf-to-powerpoint,pdf-tools,PASS,"makes one slide per rendered page, sized like the page",a07-converters.test.ts passed 2026-12-28; page rendering injected; packaging and slide size asserted
+pdf-to-jpg,pdf-tools,PASS,"renders every page at the chosen DPI into real images and a matching ZIP; honours the page selection and higher DPI; uses the quality option (lower quality gives a smaller file); processes several PDFs in one batch, one ZIP each; rejects a file that is not a PDF",pdf-client-conversions.test.ts passed 2026-12-28
+pdf-to-png,pdf-tools,PASS,"renders every page at the chosen DPI into real images and a matching ZIP; honours the page selection and higher DPI; processes several PDFs in one batch, one ZIP each; rejects a file that is not a PDF",pdf-client-conversions.test.ts passed 2026-12-28
+word-to-pdf,pdf-tools,NOT TESTED,,page rendering (html2canvas) needs a real browser
+excel-to-pdf,pdf-tools,PASS,prints every cell of both sheets,a07-converters.test.ts passed 2026-12-28
+powerpoint-to-pdf,pdf-tools,NOT TESTED,,page rendering (html2canvas) needs a real browser
+jpg-to-pdf,pdf-tools,PASS,"preserves JPEG dimensions, margins and centre colour",pdf-client-conversions.test.ts passed 2026-12-28
+png-to-pdf,pdf-tools,PASS,"combines PNG images into one PDF, one page each, in upload order; creates one PDF per image on a standard page size when not combining; rejects a file that is not a decodable image",pdf-client-conversions.test.ts passed 2026-12-28
+merge-pdf,pdf-tools,PASS,retains input order,a07-page-files.test.ts passed 2026-12-28
+split-pdf,pdf-tools,PASS,preserves range boundaries and member order,a07-page-files.test.ts passed 2026-12-28
+delete-pdf-pages,pdf-tools,PASS,retains both neighbours,a07-page-files.test.ts passed 2026-12-28
+extract-pdf-pages,pdf-tools,PASS,selects the two requested pages,a07-page-files.test.ts passed 2026-12-28
+rearrange-pdf-pages,pdf-tools,PASS,moves the last page to the front,a07-page-files.test.ts passed 2026-12-28
+rotate-pdf,pdf-tools,PASS,adds to the selected page's existing rotation,a07-page-files.test.ts passed 2026-12-28
+add-page-numbers,pdf-tools,PASS,prints the running number on each selected page,a07-converters.test.ts passed 2026-12-28
+watermark-pdf,pdf-tools,PASS,stamps the text only on the selected page,a07-converters.test.ts passed 2026-12-28
+protect-pdf,pdf-tools,PASS,requires the supplied password and preserves the pages,a07-page-files.test.ts passed 2026-12-28
+unlock-pdf,pdf-tools,PASS,exports pages readable without a password after authorized opening,a07-page-files.test.ts passed 2026-12-28
+compress-pdf,pdf-tools,PASS,keeps every page and its text without growing,a07-converters.test.ts passed 2026-12-28
+sign-pdf,pdf-tools,PASS,places the stamp on the specified page and within the specified rectangle,pdf-client-conversions.test.ts passed 2026-12-28
+password-entropy-crack-time-calculator,security-privacy-tools,PASS,"Hand-computed 26^6 keyspace, half-space times and code-point length",a07-crack-time.test.ts passed 2026-12-28; fixed: password length counted UTF-16 units instead of characters
+jpg-to-png,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+png-to-jpg,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+webp-to-png,image-tools,NOT TESTED,,WebP pixels are wrong in the Node canvas stand-in; needs a real browser
+png-to-webp,image-tools,NOT TESTED,,WebP pixels are wrong in the Node canvas stand-in; needs a real browser
+webp-to-jpg,image-tools,NOT TESTED,,WebP pixels are wrong in the Node canvas stand-in; needs a real browser
+jpg-to-webp,image-tools,NOT TESTED,,WebP pixels are wrong in the Node canvas stand-in; needs a real browser
+heic-to-jpg,image-tools,PASS,preserves the reference photograph dimensions measured by ffprobe,a07-image-files.test.ts passed 2026-12-28
+svg-to-png,image-tools,PASS,renders the painted rectangle,a07-image-files.test.ts passed 2026-12-28
+ico-converter,image-tools,PASS,writes both selected icon directory entries,a07-image-files.test.ts passed 2026-12-28
+compress-image,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+resize-image,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+crop-image,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+image-editor,image-tools,PASS,output decoded and compared with the generated fixture,a07-image-files.test.ts passed 2026-12-28
+watermark-image,image-tools,PASS,adds visible white lettering to a red tile,a07-image-files.test.ts passed 2026-12-28
+image-collage-maker,image-tools,PASS,draws the two tiles in input order,a07-image-files.test.ts passed 2026-12-28
+strip-image-metadata,image-tools,PASS,removes the artist tag while preserving decoded JPEG pixels,a07-image-files.test.ts passed 2026-12-28

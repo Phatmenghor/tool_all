@@ -20,7 +20,15 @@ import {
   type G,
 } from "../core/gql";
 import { GRAPHQL_TOOLS_2 } from "./graphql-2";
-import { parseHttpUrl, toCurl, type HeaderPair, type RequestSpec, emptyRequest } from "../core/request";
+import {
+  parseHttpUrl,
+  toCurl,
+  type HeaderPair,
+  type RequestSpec,
+  emptyRequest,
+  isPlaceholderTarget,
+  PLACEHOLDER_NOTE,
+} from "../core/request";
 import { CORS_NOTE, isFailure, previewOf, sendRequest } from "../core/send";
 import {
   LIMITS,
@@ -140,9 +148,10 @@ async function netRun(
   const curl = redact ? prev.curl : toCurl(spec, { multiline: true });
   const local = extra.localCheck ? extra.localCheck(g, doc) : [];
   const head = `# Request\nPOST ${spec.url}\nBody: ${mode === "introspect" ? "introspection query" : `${query.length} chars of GraphQL${vars ? `, ${Object.keys(vars).length} variables` : ""}${opName ? `, operationName ${opName}` : ""}`}\n${local.length ? `Local validation: ${local.join("; ")}\n` : "Local validation: ok\n"}Target: ${prev.target.host} (${prev.target.kind})${prev.notes.length ? "\n" + prev.notes.join("\n") : ""}\n\n# cURL${redact ? " (secrets redacted)" : ""}\n${curl}\n`;
-  if (o.bool("dryRun", true))
+  const placeholder = isPlaceholderTarget(spec.url);
+  if (o.bool("dryRun", true) || placeholder)
     return out(
-      `${head}\nDry run: nothing was sent.\nNote: browsers can only read the answer when the server allows CORS for this site.\n`,
+      `${head}\nDry run: nothing was sent.${placeholder ? `\n${PLACEHOLDER_NOTE}` : ""}\nNote: browsers can only read the answer when the server allows CORS for this site.\n`,
       "graphql-request.txt",
       "text/plain",
       { dryRun: true },
@@ -390,8 +399,9 @@ const subscriptionTester = defineTool({
     ];
     const websocat = `websocat -n1 --protocol ${proto} ${JSON.stringify(u.toString())}`;
     const head = `# Message sequence (${proto})\n${seq.join("\n")}\n\n# Equivalent command\n${websocat}\n# then send the messages above, one per line\n\nTarget: ${u.host}\nNote: browsers cannot set headers on WebSocket requests; send credentials in connection_init (connectionParams) or a short-lived ticket in the URL.\n`;
-    if (o.bool("dryRun", true))
-      return out(`${head}\nDry run: nothing was opened.\n`, "graphql-subscription.txt", "text/plain", { dryRun: true });
+    const placeholder = isPlaceholderTarget(url);
+    if (o.bool("dryRun", true) || placeholder)
+      return out(`${head}\nDry run: nothing was opened.\n${placeholder ? `${PLACEHOLDER_NOTE}\n` : ""}`, "graphql-subscription.txt", "text/plain", { dryRun: true });
     const WS = (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
     if (!WS) return fail("UNSUPPORTED", ["WebSocket is not supported in this browser.", "កម្មវិធីរុករកនេះមិនគាំទ្រ WebSocket ទេ។"]);
     const log: string[] = [];

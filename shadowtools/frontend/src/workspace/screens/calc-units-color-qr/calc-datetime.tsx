@@ -1,6 +1,7 @@
 "use client";
 
 /* Result cards for the calculators and the date/time tools: one big answer, the key numbers as tiles, then any table. */
+import { engineText } from "@/components/tools/report-text";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { LayoutProps } from "../../lib/types";
@@ -369,7 +370,7 @@ const bmi: Render = (c) => {
 };
 
 const percentage: Render = (c) => {
-  const dir = c.d.direction ? c.m.val(String(c.d.direction)) : null;
+  const dir = c.d.direction ? engineText(c.t, c.m.val(String(c.d.direction))) : null;
   c.used.add("question");
   return (
     <>
@@ -377,7 +378,7 @@ const percentage: Render = (c) => {
         label={c.m("h.answer")}
         value={c.v("answer", "num")}
         copyText={c.raw("answer")}
-        sub={String(c.d.question ?? "")}
+        sub={engineText(c.t, String(c.d.question ?? ""))}
         tone={c.d.direction === "decrease" ? "warn" : "primary"}
       />
       <StatGrid
@@ -464,7 +465,7 @@ const timezone: Render = (c) => {
           ]}
         />
       )}
-      {typeof c.d.note === "string" && <Note>{c.raw("note")}</Note>}
+      {typeof c.d.note === "string" && <Note>{engineText(c.t, c.raw("note"))}</Note>}
       {["happensTwice", "answer"].forEach((k) => c.used.add(k))}
     </>
   );

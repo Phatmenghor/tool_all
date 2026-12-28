@@ -1486,7 +1486,7 @@ export const SEC_ENGINES = xkitEngine(category, {
     let pool = 0;
     let L = 0;
     if (pw) {
-      L = pw.length;
+      L = [...pw].length; // characters, not UTF-16 units
       const hasLower = /[a-z]/.test(pw);
       const hasUpper = /[A-Z]/.test(pw);
       const hasDigit = /[0-9]/.test(pw);

@@ -13,6 +13,8 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { AppButton, AppDownloadMenu, AppSimpleTable } from "@/components/custom";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { localizeCategoryText } from "@/i18n/category-text";
+import { engineText, plainHeading } from "./report-text";
 
 type Cell = string | number | boolean | null;
 const isCell = (v: unknown): v is Cell => v === null || ["string", "number", "boolean"].includes(typeof v);
@@ -117,13 +119,22 @@ function DataTable({
   table,
   label,
   friendly = false,
+  translate = false,
 }: {
   table: { columns: string[]; rows: Cell[][] };
   label: string;
   friendly?: boolean;
+  /** Column names are report fields (not the visitor's own data), so they are translated. */
+  translate?: boolean;
 }) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const shown = table.rows.slice(0, MAX_TABLE_ROWS);
+  const heading = (c: string) => {
+    const english = friendly ? friendlyKey(c) : c;
+    if (locale !== "kh" || !translate) return english;
+    const out = localizeCategoryText(t, friendly ? english : plainHeading(c));
+    return out === plainHeading(c) ? english : out;
+  };
   return (
     <AppSimpleTable
       className="rounded-lg border"
@@ -136,7 +147,7 @@ function DataTable({
       rows={shown}
       columns={table.columns.map((c, k) => ({
         key: c,
-        header: friendly ? friendlyKey(c) : c,
+        header: heading(c),
         headerClassName: "px-3 py-1.5",
         className: "max-w-[28rem] truncate px-3 py-1",
         title: (r: Cell[]) => (r[k] === null ? "" : String(r[k])),
@@ -156,6 +167,9 @@ function DataTable({
 /** Keys, certificates and encoded blobs are unreadable squeezed into the value column: they get a full-width block with copy. */
 const isBlockText = (v: string, friendly: boolean) => v.includes("\n") || (v.length > 90 && (friendly || !v.includes(" ")));
 
+/** Report fields whose columns come from the visitor's own file or query. */
+const USER_DATA = /(rows|preview|records|data|sample)$/i;
+
 /** Result report: headline answer, key/value rows and tables. */
 export function KeyValueReport({
   data,
@@ -166,7 +180,7 @@ export function KeyValueReport({
   friendly?: boolean;
   swatches?: boolean;
 }) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   if ("result" in data && typeof data.result === "string") {
     const meta = Object.entries(data).filter(([k, v]) => k !== "result" && k !== "structured" && v !== null && v !== undefined);
     return (
@@ -175,7 +189,7 @@ export function KeyValueReport({
           <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground">
             {meta.map(([k, v]) => (
               <div key={k}>
-                <dt className="inline font-medium">{k}: </dt>
+                <dt className="inline font-medium">{locale === "kh" ? localizeCategoryText(t, plainHeading(k)) : k}: </dt>
                 <dd className="inline">{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd>
               </div>
             ))}
@@ -187,8 +201,13 @@ export function KeyValueReport({
   }
   const headline = friendly && typeof data.answer === "string" && data.answer ? data.answer : null;
   const rows = Object.entries(data).filter(([k, v]) => v !== null && v !== undefined && !(headline && k === "answer"));
-  const nice = (k: string) => (friendly ? friendlyKey(k) : k.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()));
-  const show = (v: unknown) => (friendly && typeof v === "boolean" ? (v ? t("common.yes") : t("common.no")) : String(v));
+  // Report keys come from the engines in English; the shared term list supplies the Khmer heading when it has one.
+  const nice = (k: string) => {
+    const english = friendly ? friendlyKey(k) : plainHeading(k);
+    return locale === "kh" ? localizeCategoryText(t, english) : english;
+  };
+  const show = (v: unknown) =>
+    friendly && typeof v === "boolean" ? (v ? t("common.yes") : t("common.no")) : typeof v === "string" ? engineText(t, v) : String(v);
   return (
     <div className="space-y-4">
       {headline && (
@@ -203,7 +222,7 @@ export function KeyValueReport({
               ))}
             </span>
           ) : (
-            headline
+            engineText(t, headline)
           )}
         </p>
       )}
@@ -213,7 +232,7 @@ export function KeyValueReport({
             <div key={k} className="border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
               <dd>
-                <DataTable table={asTable(v)!} label={nice(k)} friendly={friendly} />
+                <DataTable table={asTable(v)!} label={nice(k)} friendly={friendly} translate={Array.isArray(v) && !USER_DATA.test(k)} />
               </dd>
             </div>
           ) : typeof v === "object" && Object.keys(v as object).length > 0 ? (

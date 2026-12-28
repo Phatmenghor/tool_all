@@ -1,0 +1,6 @@
+slug,category,verdict,oracle,note
+short-url-management,url,PASS,"vitest c-shortlink-locale: both samples make no API call, EN/KH text","sample explains offline instead of LINK_NOT_FOUND; LINK_NOT_FOUND and RATE_LIMITED follow page language (short-url-management asserted); real UI not checked"
+short-url-click-analytics,url,PASS,"vitest c-shortlink-locale: both samples make no API call, EN/KH text","sample explains offline instead of LINK_NOT_FOUND; LINK_NOT_FOUND and RATE_LIMITED follow page language (short-url-management asserted); real UI not checked"
+short-url-expiration-checker,url,PASS,"vitest c-shortlink-locale: both samples make no API call, EN/KH text","sample explains offline instead of LINK_NOT_FOUND; LINK_NOT_FOUND and RATE_LIMITED follow page language (short-url-management asserted); real UI not checked"
+url-redirect-checker,url,PASS,"vitest c-shortlink-locale: mocked 429 RATE_LIMITED, code and Khmer text asserted","RATE_LIMITED localized and no longer shown as invalid input; live request and real UI not checked"
+url-response-size-checker,url,PASS,"vitest c-shortlink-locale: mocked 429 RATE_LIMITED, code and Khmer text asserted","RATE_LIMITED localized and no longer shown as invalid input; live request and real UI not checked"

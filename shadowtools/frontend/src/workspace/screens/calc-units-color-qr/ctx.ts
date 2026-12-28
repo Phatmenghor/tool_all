@@ -8,6 +8,8 @@ export interface ReportCtx {
   slug: string;
   d: Rec;
   m: Msg;
+  /** The app translator, for engine sentences. */
+  t: (key: string, vars?: Record<string, string | number>) => string;
   locale: string;
   intl: string;
   values: OptionValues;
@@ -26,12 +28,21 @@ export interface ReportCtx {
 const UNIT = /(\d+)\s+(years?|months?|weeks?|days?|hours?|minutes?|seconds?)/g;
 
 /** Builds the context passed to the report renderers. */
-export function makeCtx(slug: string, d: Rec, m: Msg, locale: string, intl: string, values: OptionValues): ReportCtx {
+export function makeCtx(
+  slug: string,
+  d: Rec,
+  m: Msg,
+  t: ReportCtx["t"],
+  locale: string,
+  intl: string,
+  values: OptionValues,
+): ReportCtx {
   const used = new Set<string>();
   const ctx: ReportCtx = {
     slug,
     d,
     m,
+    t,
     locale,
     intl,
     values,

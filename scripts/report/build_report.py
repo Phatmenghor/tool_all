@@ -78,7 +78,8 @@ public = [t for t in inventory if t["public"]]
 accuracy = {}
 # Which AI tested each tool: from the report file names, so it stays after the task is released.
 tested_by = {}
-for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv")):
+# By name, case kept, so the newer lower-case reports win on Windows as they do on macOS.
+for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
     ai = "Codex" if part.name.startswith(("codex", "K")) else "Gemini" if part.name.startswith("antigravity") else "Claude"
     with part.open(newline="") as handle:
         for r in csv.DictReader(handle):
@@ -101,8 +102,19 @@ PENDING = "PENDING"
 COMMIT = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 visual = [r for f in sorted((REPORT / "visual").glob("*.csv")) for r in csv.DictReader(f.open(newline=""))]
 by_tool = collections.defaultdict(list)
+# The latest review of each screen stands: a FAIL that was fixed and reviewed again no longer blocks (the rows stay in the sheet).
+newest = {}
 for r in visual:
+    newest[(r["slug"], r.get("viewport", ""), r.get("locale", ""), r.get("theme", ""))] = r
+for r in sorted(newest.values(), key=lambda r: r.get("date", "")):
     by_tool[r["slug"]].append(r)
+# Screen checks no automated run can decide, recorded per tool with what was done and seen (docs/report/acceptance/*.csv).
+REVIEWED = ("On-screen output correctness", "Input validation", "Accessibility")
+accepted = {}
+for f in sorted((REPORT / "acceptance").glob("*.csv")):
+    for r in csv.DictReader(f.open(newline="", encoding="utf-8")):
+        if r["check"] in REVIEWED and r["verdict"] in ("PASS", "FAIL", "NOT APPLICABLE") and r.get("evidence", "").strip():
+            accepted[(r["slug"], r["check"])] = r
 
 
 def worst(states, empty=NT):
@@ -169,6 +181,11 @@ for t in inventory:
     checks = [engine, browser, NT, seen(slug, "viewport", "desktop"), seen(slug, "viewport", "tablet"), seen(slug, "viewport", "mobile"),
               seen(slug, "locale", "en"), seen(slug, "locale", "kh"), seen(slug, "theme", "light"), seen(slug, "theme", "dark"),
               worst([r["verdict"] for r in by_tool.get(slug, [])]), validation, copy_download, access]
+    for name in REVIEWED:
+        row = accepted.get((slug, name))
+        at = HEADER.index(name) - 9
+        if row and checks[at] != "FAIL":
+            checks[at] = row["verdict"]
     bug = [b for b in bugs if slug in b.get("Description", "") or slug in b.get("Feature", "")]
     original = "; ".join(sorted(set(first_failures.get(slug, []))))[:500]
     overall = "FAIL" if "FAIL" in checks else "BLOCKED" if "BLOCKED" in checks else (
@@ -203,7 +220,8 @@ for t, r in zip(inventory, tool_rows):
              "VISUAL REVIEW" if automated == "PASS" and r[col("Engine correctness")] == "PASS" else "PENDING")
     checks = [r[col(n)] for n in CHECKS]
     fixers = {f["owner"] for f in (json.loads((REPORT / "fixes.json").read_text()) if (REPORT / "fixes.json").exists() else []) if slug in f["slugs"]}
-    if stage == "VERIFIED" and any(v.get("reviewer") and v["reviewer"] not in fixers for v in by_tool.get(slug, [])):
+    reviews_by = [v.get("reviewer") for v in by_tool.get(slug, [])] + [accepted.get((slug, n), {}).get("worker") for n in REVIEWED]
+    if stage == "VERIFIED" and any(who and who not in fixers for who in reviews_by):
         stage = "APPROVED"
     tests = tested_by.get(slug, {})
     reviews = by_tool.get(slug, [])
@@ -279,7 +297,8 @@ from_csv("Bugs and Issues", bugs, ["Bug ID", "Feature", "Severity", "Description
          {"Description": 70, "Root cause": 40, "Fix": 50})
 from_csv("Retest Results", bugs, ["Bug ID", "Feature", "Retest", "Review", "Status"], {"Retest": 70})
 workers = collections.Counter()
-for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv")):
+# By name, case kept, so the newer lower-case reports win on Windows as they do on macOS.
+for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
     with part.open(newline="") as handle:
         for r in csv.DictReader(handle):
             workers[(part.name.split("-")[0], r["verdict"])] += 1

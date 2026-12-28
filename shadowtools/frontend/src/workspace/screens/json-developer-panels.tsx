@@ -2,6 +2,7 @@
 
 /* Result views and one input panel for the JSON and developer families: a tree or table of the input JSON, a coloured change/validation report,
  * a picture or PDF preview, and a text box that can also open a binary file as Base64. */
+import { reportLineText } from "@/components/tools/report-text";
 import { FileUp } from "lucide-react";
 import { AppButton, AppFileInput } from "@/components/custom";
 import { useMemo, useRef, type ReactNode } from "react";
@@ -48,6 +49,7 @@ const TONE: Record<ReturnType<typeof lineTone>, string> = {
 
 /** Report text with the first line marked valid or invalid. */
 export function ReportLines({ text }: { text: string }) {
+  const { t } = useOptionalI18n();
   const lines = text.replace(/\n+$/, "").split("\n");
   const head = lines[0] ?? "";
   const valid = /^valid\b/i.test(head);
@@ -71,7 +73,7 @@ export function ReportLines({ text }: { text: string }) {
                 i === 0 && !status && lineTone(l, invalid) === "plain" && "font-semibold",
               )}
             >
-              {l || " "}
+              {(valid || invalid ? reportLineText(t, l) : l) || " "}
             </div>
           );
         })}

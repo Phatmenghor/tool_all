@@ -1,7 +1,7 @@
 /* Network tools that check several URLs, one request after another (at most 25 per run), and the response time tool that repeats one request. */
 import type { Opts } from "../../shared/opts";
 import { inputD, invalid, lines, opt, selD, tool } from "../core/c-kit";
-import { MAX_BULK, NOT_SEEN, bulk, ctxOf, failText, fetchHttp, probeOpt, targetUrl, browserProbe } from "../core/c-net";
+import { MAX_BULK, NOT_SEEN, bulk, ctxOf, failScan, failText, fetchHttp, probeOpt, targetUrl, browserProbe } from "../core/c-net";
 import { chainOf, meaning, statusClass, timing } from "../core/c-net-analyze";
 import { joinLimit } from "../core/c-net-tool";
 import type { Pair, Sample, UrlTool } from "../core/spec";
@@ -189,7 +189,7 @@ export const bulkNetworkTools: Record<string, UrlTool> = {
       for (let i = 0; i < runs; i++) {
         if (ctxOf(o).signal?.aborted) break;
         last = await fetchHttp(u.href, { method: o.str("method", "GET") as "GET" | "HEAD", follow: true });
-        if (!last.ok) return invalid(failText(last));
+        if (!last.ok) return failScan(last);
         totals.push(Math.round(last.res.totalMs));
         ctxOf(o).progress?.(i + 1, runs, u.href);
       }

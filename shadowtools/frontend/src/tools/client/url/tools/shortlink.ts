@@ -1,5 +1,6 @@
 /* URL Tools: short link tools. They call the public short link API of ShadowTools; tools that handle a manage token or a password are sensitive (never kept in history). */
-import { inputD, invalid, lines, opt, tool } from "../core/c-kit";
+import { ClientToolError } from "../../shared/report";
+import { inputD, invalid, lines, opt, pick, tool } from "../core/c-kit";
 import {
   ShortLinkError,
   checkAlias,
@@ -10,7 +11,7 @@ import {
   type CreateBody,
   type CreatedLink,
 } from "../core/c-shortlink-api";
-import type { Pair, Sample, UrlTool } from "../core/spec";
+import { out, type Pair, type Sample, type UrlTool } from "../core/spec";
 
 const URL_HELP: Pair = [
   "The address to shorten (http or https, no user name or password).",
@@ -30,10 +31,39 @@ const run = async <T>(f: () => Promise<T>): Promise<T> => {
   try {
     return await f();
   } catch (e) {
-    if (e instanceof ShortLinkError) return invalid(e.message);
+    if (e instanceof ShortLinkError) throw new ClientToolError(e.errorCode, e.message);
     throw e;
   }
 };
+
+/** The manage token written in the samples: it belongs to no link, so no request is sent for it. */
+const SAMPLE_TOKEN = "token-from-creation";
+const sampleHelp = (shows: Pair) =>
+  out(
+    pick([
+      [
+        "This is an example. No request was sent and there is no result to show, because the sample link and token are not real.",
+        "",
+        "To use this tool with your own link:",
+        "1. Create a short link with the URL Shortener.",
+        "2. Copy its manage token at once: it is shown only once.",
+        "3. Paste the short link and the manage token here, then run.",
+        "",
+        `You will then see: ${shows[0]}.`,
+      ].join("\n"),
+      [
+        "នេះជាឧទាហរណ៍។ គ្មានសំណើត្រូវបានផ្ញើ ហើយគ្មានលទ្ធផលត្រូវបង្ហាញទេ ព្រោះតំណ និង token គំរូមិនមែនជារបស់ពិត។",
+        "",
+        "ដើម្បីប្រើឧបករណ៍នេះជាមួយតំណរបស់អ្នក៖",
+        "១. បង្កើតតំណខ្លីដោយកម្មវិធីបង្រួម URL។",
+        "២. ចម្លង manage token របស់វាភ្លាមៗ៖ វាត្រូវបានបង្ហាញតែម្តង។",
+        "៣. បិទភ្ជាប់តំណខ្លី និង manage token នៅទីនេះ រួចចុចដំណើរការ។",
+        "",
+        `បន្ទាប់មកអ្នកនឹងឃើញ៖ ${shows[1]}។`,
+      ].join("\n"),
+    ]),
+    "short-link-example.txt",
+  );
 
 const shown = (l: CreatedLink) => ({
   url: l.url,
@@ -328,6 +358,11 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid("enter a short link or its code");
       if (!token) invalid("enter the manage token");
+      if (token === SAMPLE_TOKEN)
+        return sampleHelp([
+          "the destination, creation time, expiry, password flag and click counts, and you can delete the link",
+          "គោលដៅ ពេលបង្កើត ការផុតកំណត់ ទង់ពាក្យសម្ងាត់ ចំនួនចុច ហើយអ្នកអាចលុបតំណ",
+        ]);
       if (o.bool("delete", false)) {
         if (!o.bool("confirmDelete", false)) invalid("to delete the link, turn on 'I confirm the delete'");
         const r = await run(() => manageDelete(code as string, token));
@@ -369,6 +404,8 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid("enter a short link or its code");
       if (!token) invalid("enter the manage token");
+      if (token === SAMPLE_TOKEN)
+        return sampleHelp(["total clicks, clicks of the last 30 days, the busiest day and clicks per day", "ចុចសរុប ចុចក្នុង ៣០ ថ្ងៃចុងក្រោយ ថ្ងៃដែលចុចច្រើនបំផុត និងចុចតាមថ្ងៃ"]);
       const m = await run(() => manageGet(code as string, token));
       const best = m.daily.reduce((a, b) => (b.count > a.count ? b : a), { day: "", count: 0 });
       return {
@@ -406,6 +443,8 @@ export const shortlinkTools: Record<string, UrlTool> = {
       const token = o.str("manageToken", "") ?? "";
       if (!code) invalid("enter a short link or its code");
       if (!token) invalid("enter the manage token");
+      if (token === SAMPLE_TOKEN)
+        return sampleHelp(["the expiry date, whether the link has expired and how much time is left", "កាលបរិច្ឆេទផុតកំណត់ ថាតើតំណផុតកំណត់ហើយឬនៅ និងពេលនៅសល់"]);
       const m = await run(() => manageGet(code as string, token));
       const left = m.expiresAt ? Date.parse(m.expiresAt) - Date.now() : null;
       return {

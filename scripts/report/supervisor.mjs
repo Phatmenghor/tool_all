@@ -4,7 +4,7 @@
  * Pause: docs/report/control/sweep.pause (dashboard button). Stop: kill the pid in control/supervisor.pid.
  * MIN_WORKERS / MAX_WORKERS / WORKERS tune concurrency; it then follows the CPU load. */
 import { execFile, execFileSync, spawn } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { cpus, freemem, loadavg } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -155,6 +155,23 @@ function readAi() {
   execFile("node", ["scripts/report/ai-status.mjs"], { cwd: root }, (error) => error && console.error(`ai status: ${error.message}`));
 }
 
+/* AI agents at work (scripts/report/activity.mjs). One silent for 15 minutes is not shown as working.
+   An entry may name a log file instead of reporting: its last write is then the sign of life. */
+function agentsAtWork() {
+  const folder = join(control, "agents");
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder).flatMap((name) => {
+    try {
+      const entry = JSON.parse(readFileSync(join(folder, name), "utf8"));
+      let seen = Math.max(Date.parse(entry.at) || 0, statSync(join(folder, name)).mtimeMs);
+      if (entry.heartbeat) seen = Math.max(seen, statSync(join(root, entry.heartbeat)).mtimeMs);
+      return Date.now() - seen < 15 * 60_000 ? [{ ...entry, at: new Date(seen).toISOString() }] : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
 function publish() {
   readAi();
   refresh();
@@ -203,7 +220,7 @@ function publish() {
   const state = paused() ? "paused" : !siteUp ? "waiting for the site" : running.size ? "running" : "finished";
   const data = {
     at: new Date().toISOString(), state, build, commit, target, max: MAX, load: Number(loadavg()[0].toFixed(1)), cpus: cpus().length,
-    totals, workers, retestQueued: retests.length, fixes, tasks, events: events.reverse(),
+    totals, workers, agents: agentsAtWork(), retestQueued: retests.length, fixes, tasks, events: events.reverse(),
     failures: recent.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 100),
   };
   writeFileSync(join(control, "live.tmp"), JSON.stringify(data));

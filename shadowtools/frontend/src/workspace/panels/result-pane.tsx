@@ -27,6 +27,10 @@ import { SendMenu } from "./send-menu";
 
 type View = string;
 
+/** Cron visual tools return a small HTML report (table, SVG chart). It is drawn in a script-less sandbox; the source stays under Raw. */
+const PREVIEW_STYLE =
+  "<style>body{font:14px system-ui,sans-serif;margin:12px}table{border-collapse:collapse}th,td{border:1px solid;padding:4px 8px;text-align:left}figure{margin:0;overflow-x:auto}svg{max-width:100%;height:auto}</style>";
+
 /** A family-supplied view of the same result (for example a tree of the input JSON). Shown as one more tab. */
 export interface ExtraView {
   id: string;
@@ -94,11 +98,13 @@ export function ResultPane({
   const resultLabel = label ?? outputLabelOf(engine, locale, t);
   const report = output?.json ?? null;
   const showReport = Boolean(report);
+  const htmlPage = tool.categorySlug === "cron-tools" && output?.file?.mime === "text/html" && hasText;
   const hasTree = parsed.ok && typeof parsed.value === "object" && parsed.value !== null;
   const views = useMemo(() => {
     const v: { id: View; label: string }[] = [];
     if (showReport) v.push({ id: "report", label: resultLabel });
-    if (!showReport || hasText) v.push({ id: "result", label: showReport ? t("studio.view.raw") : resultLabel });
+    if (htmlPage) v.push({ id: "preview", label: t("filews.preview") });
+    if (!showReport || hasText) v.push({ id: "result", label: showReport || htmlPage ? t("studio.view.raw") : resultLabel });
     if (hasTree) v.push({ id: "tree", label: t("studio.view.tree") });
     if (table) v.push({ id: "table", label: t("studio.view.table") });
     if (diff) v.push({ id: "diff", label: t("studio.view.diff") });
@@ -108,7 +114,7 @@ export function ResultPane({
       else v.push({ id: x.id, label: x.label });
     }
     return v;
-  }, [resultLabel, showReport, hasText, hasTree, table, diff, t, extraViews]);
+  }, [resultLabel, showReport, htmlPage, hasText, hasTree, table, diff, t, extraViews]);
 
   // The visitor's pick wins while that view exists for this result; otherwise the first view (the report, when there is one).
   const preferred = defaultView && views.some((v) => v.id === defaultView) ? defaultView : views[0].id;
@@ -259,6 +265,16 @@ export function ResultPane({
           <KeyValueReport data={report} friendly={reportStyle.friendly} swatches={reportStyle.swatches} />
         )}
       </div>
+    );
+  } else if (htmlPage && view === "preview") {
+    body = (
+      <iframe
+        title={t("filews.preview")}
+        sandbox=""
+        srcDoc={PREVIEW_STYLE + text}
+        className="h-full min-h-72 w-full border-0 bg-white"
+        data-testid="html-preview"
+      />
     );
   } else if (fileOnly && output.file) {
     const blob = toBlob(output)!;

@@ -1,6 +1,7 @@
 "use client";
 
 /* Draws the structured result of a tool in this family: the tool's own cards, then any value they did not show. */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { toIntlLocale } from "@/i18n";
 import { ResultPane } from "../../panels/result-pane";
 import type { LayoutProps } from "../../lib/types";
@@ -25,9 +26,10 @@ const RENDERERS: Record<string, Render> = {
 
 function ReportBody({ props, data }: { props: LayoutProps; data: Rec }) {
   const { m, locale } = useMsg();
+  const { t } = useOptionalI18n();
   const slug = props.detail.tool.slug;
   const render = RENDERERS[slug];
-  const ctx = makeCtx(slug, data, m, locale, toIntlLocale(locale), props.session.values);
+  const ctx = makeCtx(slug, data, m, t, locale, toIntlLocale(locale), props.session.values);
   const body = render(ctx, props);
   return (
     <div className="space-y-3" data-testid="family-report">

@@ -4908,6 +4908,27 @@
     "lastAction": "Last action",
     "allWorkers": "All workers",
     "browserWorkers": "Browser workers",
-    "completedWork": "Completed work"
+    "completedWork": "Completed work",
+    "workingNow": "Working now and completed",
+    "nothingRunning": "Nothing is being tested and no tool is completed yet.",
+    "aiName": "AI",
+    "agent": "Agent",
+    "subcategory": "Subcategory",
+    "step": {
+      "review": "Reviewing",
+      "test": "Testing",
+      "verify": "Verifying output",
+      "fix": "Fixing",
+      "improve": "Improving",
+      "reuse": "Reusing components",
+      "preview": "Previewing",
+      "themes": "Checking themes",
+      "languages": "Checking languages",
+      "responsive": "Checking layouts",
+      "retest": "Retesting",
+      "record": "Recording evidence",
+      "approve": "Approving",
+      "blocked": "Blocked"
+    }
   }
 }

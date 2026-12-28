@@ -169,7 +169,7 @@ defineScanTool({
           title: "No negotiated protocol in the pasted text",
           detail: "Paste the full openssl s_client output (it ends with Protocol and Cipher lines).",
         });
-      else if (/TLSv1\.[01]$|SSLv/.test(f.protocol))
+      else if (/TLSv1(\.[01])?$|SSLv/.test(f.protocol))
         add(r, {
           id: "OLD_PROTOCOL",
           severity: "high",

@@ -5,7 +5,7 @@ A03	done	claude	2026-12-28 09:53	Correctness: git-tools and docker-tools still N
 A04	done	antigravity	2026-12-28 11:01	Correctness: cron, color, jwt still NOT TESTED	antigravity wrote color and jwt tests (450), claude ran them: all pass after 4 engine fixes and 6 corrected assertions
 A05	done	claude	2026-12-28 09:31	Correctness: api and url tools	api/url: 798 rows PASS in antigravity-tools.csv; 8 engine bugs fixed; api+url+docs vitest 2035 pass, 2 skip; tsc clean for api/url; not committed
 A06	pending	claude	2026-12-28 10:06	Correctness: data-generators and uuid remainder	released 2026-12-28: owner was on the previous computer; progress in docs/parallel/reports/claude-a06-tools.csv
-A07	active	claude	2026-12-28 11:22	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	antigravity hit its 5-hour limit and stalled, nothing written; moved to claude
+A07	done	claude	2026-12-28 11:52	Correctness: sql, yaml, json, xml, nginx, crypto, encoding, media, qr, sec, no-engine tools	98 PASS, 25 need a real browser (audio, video, image convert, office)
 A08	done	claude	2026-12-27 22:37	Merge docs/parallel/reports/T1-khmer.json into option-terms.kh.json, check in browser	1894 labels merged; browser check in A14
 A09	pending	-	-	UI items left in docs/parallel/reports/U1.md and A1.md; check U1 fixes in the browser	-
 A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDeleteApiTest and AdminSeedApiTest (hardcoded H2 URL)	H2 548/0/0 and throwaway PostgreSQL 16 548/0/0; the two tests use TEST_DB_URL when set; not committed

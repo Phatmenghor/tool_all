@@ -539,7 +539,7 @@ defineScanTool({
         detail: "No h3 token in Alt-Svc. HTTP/3 itself is not probed (it needs UDP/QUIC).",
         fix: "nginx 1.25+ with http_v3_module: listen 443 quic reuseport; add_header Alt-Svc 'h3=\":443\"; ma=86400'; and open UDP 443.",
       });
-    if (ev.tlsProtocol && /TLSv1\.[01]$|SSLv/.test(ev.tlsProtocol))
+    if (ev.tlsProtocol && /TLSv1(\.[01])?$|SSLv/.test(ev.tlsProtocol))
       add(r, {
         id: "OLD_TLS",
         severity: "high",

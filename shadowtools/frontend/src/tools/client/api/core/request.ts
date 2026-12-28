@@ -891,6 +891,16 @@ export function specFromJson(text: string): RequestSpec {
   return spec;
 }
 
+/** The addresses the request forms are prefilled with: nothing real answers there, so Run only previews the request, with no network. */
+const PLACEHOLDER_TARGETS = new Set([
+  "https://api.example.com/graphql",
+  "wss://api.example.com/graphql",
+  "https://api.example.com/v1/payments",
+  "https://api.example.com/v1/orders",
+]);
+export const isPlaceholderTarget = (url: string): boolean => PLACEHOLDER_TARGETS.has(url);
+export const PLACEHOLDER_NOTE = "This is the example address: enter your own endpoint to send the request.";
+
 /** Validates and returns a URL; only http(s) are accepted for sending. */
 export function parseHttpUrl(url: string): URL {
   let u: URL;

@@ -2,7 +2,7 @@
 import type { DnsScanResult, DnsType, TlsScanResult } from "@/features/scanner";
 import type { Opts } from "../../shared/opts";
 import { inputD, invalid, opt, tool } from "../core/c-kit";
-import { NOT_SEEN, domainOf, failText, fetchDns, fetchRdap, fetchTls, hostOf, isIp, targetUrl, type RdapResult } from "../core/c-net";
+import { NOT_SEEN, domainOf, failScan, failText, fetchDns, fetchRdap, fetchTls, hostOf, isIp, targetUrl, type RdapResult } from "../core/c-net";
 import type { Pair, Sample, UrlTool } from "../core/spec";
 
 const SCAN_LIMIT: Pair = [
@@ -171,7 +171,7 @@ const rdapTool = (
     run: async (_o, text) => {
       const domain = domainOf(text);
       const f = await fetchRdap(domain);
-      if (!f.ok) return invalid(failText(f));
+      if (!f.ok) return failScan(f);
       return { ...common(f.res), ...analyze(f.res), hint: f.res.outcome === "NOT_FOUND" ? HINT[0] : null };
     },
   });
@@ -344,7 +344,7 @@ export const dnsRdapTools: Record<string, UrlTool> = {
       if (!types.length || types.length > 9 || types.some((x) => !DNS_TYPES.includes(x as DnsType)))
         invalid(`record types must be from: ${DNS_TYPES.join(", ")}`);
       const f = await fetchDns(name, types as DnsType[]);
-      if (!f.ok) return invalid(failText(f));
+      if (!f.ok) return failScan(f);
       return {
         name: f.res.name,
         results: dnsRows(f.res),
@@ -383,7 +383,7 @@ export const dnsRdapTools: Record<string, UrlTool> = {
     async (_o, text) => {
       const name = hostOf(text);
       const f = await fetchDns(name, ["A", "AAAA"]);
-      if (!f.ok) return invalid(failText(f));
+      if (!f.ok) return failScan(f);
       const get = (t: string) => f.res.results.find((x) => x.type === t)?.records.map((x) => x.data) ?? [];
       const v4 = get("A");
       const v6 = get("AAAA");
@@ -414,7 +414,7 @@ export const dnsRdapTools: Record<string, UrlTool> = {
       const ip = text.trim().replace(/^\[|\]$/g, "");
       if (!isIp(ip) || ip.length > 45 || /[^0-9a-fA-F:.]/.test(ip)) invalid("enter an IPv4 or IPv6 address");
       const f = await fetchDns(ptrName(ip), ["PTR"]);
-      if (!f.ok) return invalid(failText(f));
+      if (!f.ok) return failScan(f);
       const rec = f.res.results[0];
       return {
         address: ip,
@@ -460,7 +460,7 @@ export const dnsRdapTools: Record<string, UrlTool> = {
       if (!f.ok)
         return f.blocked
           ? { target: `${u.hostname}:${port}`, error: failText(f), hint: "This address is not public: the server will not connect to it." }
-          : invalid(failText(f));
+          : failScan(f);
       return tlsReport(f.res);
     },
   }),

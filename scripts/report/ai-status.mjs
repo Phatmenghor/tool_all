@@ -173,7 +173,7 @@ function toolCounts(id) {
   const folder = join(root, "docs/parallel/reports");
   const mine = id === "codex" ? /^(codex|K\d)/ : id === "antigravity" ? /^antigravity/ : /^(claude|W\d)/;
   const verdicts = new Map();
-  for (const file of readdirSync(folder).filter((f) => f.endsWith("-tools.csv") && mine.test(f))) {
+  for (const file of readdirSync(folder).filter((f) => f.endsWith("-tools.csv") && mine.test(f)).sort()) {
     for (const line of readFileSync(join(folder, file), "utf8").split("\n").slice(1)) {
       const [slug, , verdict] = line.split(",");
       if (verdict) verdicts.set(slug, verdict);

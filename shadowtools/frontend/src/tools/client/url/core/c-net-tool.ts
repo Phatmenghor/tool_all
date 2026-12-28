@@ -1,8 +1,8 @@
 /* Factory of the single-target HTTP tools: parse the target, call the scanner, hand the response to an analyzer, say what was not seen. */
 import type { HttpScanResult } from "@/features/scanner";
 import type { Opts } from "../../shared/opts";
-import { inputD, invalid, tool, type Def } from "./c-kit";
-import { NOT_SEEN, failText, fetchHttp, methodOpt, probeOpt, refusedReport, targetUrl } from "./c-net";
+import { inputD, tool, type Def } from "./c-kit";
+import { NOT_SEEN, failScan, fetchHttp, methodOpt, probeOpt, refusedReport, targetUrl } from "./c-net";
 import { statusClass } from "./c-net-analyze";
 import type { Pair, Sample, UrlTool } from "./spec";
 
@@ -59,7 +59,7 @@ export const netTool = (d: NetDef): UrlTool =>
       });
       if (!f.ok) {
         if (f.blocked) return await refusedReport(requested, f, o);
-        return invalid(failText(f));
+        return failScan(f);
       }
       const r = f.res;
       return {

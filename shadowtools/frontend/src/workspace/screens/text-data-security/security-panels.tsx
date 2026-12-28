@@ -2,6 +2,7 @@
 
 /* Panels for the security tools. Secrets live only in this component tree's state: nothing here writes to storage, the address bar or history,
  * and results never offer "Send to" (the workspace also keeps the whole security category out of share links, remembered options and history). */
+import { engineText } from "@/components/tools/report-text";
 import { AlertTriangle, Download, Eye, EyeOff, KeyRound, ShieldCheck, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import qrcode from "qrcode-generator";
@@ -229,7 +230,7 @@ export function AesOutput(props: LayoutProps) {
           <div className="space-y-3 p-3" data-testid="aes-result">
             <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {str(r, "answer")}
+              {engineText(t, str(r, "answer"))}
             </p>
             <dl className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
               <div>
@@ -237,7 +238,7 @@ export function AesOutput(props: LayoutProps) {
                 <dd>{str(r, "algorithm")}</dd>
               </div>
               <div>
-                <dd>{str(r, "keyDerivation")}</dd>
+                <dd>{engineText(t, str(r, "keyDerivation"))}</dd>
               </div>
             </dl>
             <div>
@@ -345,6 +346,7 @@ export function SshInput(props: LayoutProps) {
 /** Output pane for the SSH key generator. */
 export function SshOutput(props: LayoutProps) {
   const tds = useTds();
+  const { t } = useOptionalI18n();
   const [reveal, setReveal] = useState(false);
   return (
     <SecretFrame props={props}>
@@ -358,7 +360,7 @@ export function SshOutput(props: LayoutProps) {
           <div className="space-y-4 p-3" data-testid="ssh-result">
             <p className="flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {str(r, "answer")}
+              {engineText(t, str(r, "answer"))}
             </p>
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
               <dt className="text-muted-foreground">{tds("keyType")}</dt>
@@ -659,7 +661,7 @@ interface CrackRow {
 /** Output pane for the password strength tool. */
 export function EntropyOutput(props: LayoutProps) {
   const tds = useTds();
-  const { locale } = useOptionalI18n();
+  const { locale, t } = useOptionalI18n();
   const typed = String(props.session.values.password ?? "").length > 0;
   return (
     <SecretFrame props={props}>
@@ -686,7 +688,7 @@ export function EntropyOutput(props: LayoutProps) {
               {[
                 [tds("length"), fmt(numOf(r, "length"))],
                 [tds("characterPool"), fmt(numOf(r, "characterPool"))],
-                [tds("combinations"), str(r, "possibleCombinations")],
+                [tds("combinations"), engineText(t, str(r, "possibleCombinations"))],
               ].map(([k, v]) => (
                 <div key={k} className="rounded-lg border border-border/60 px-2 py-2">
                   <dt className="text-[11px] text-muted-foreground">{k}</dt>
@@ -714,10 +716,10 @@ export function EntropyOutput(props: LayoutProps) {
                   <AppTableBody>
                     {rows.map((row) => (
                       <AppTableRow key={row.attack} className="border-t border-border/40 odd:bg-muted/20">
-                        <AppTableCell className="px-3 py-2">{row.attack}</AppTableCell>
+                        <AppTableCell className="px-3 py-2">{engineText(t, row.attack)}</AppTableCell>
                         <AppTableCell className="px-3 py-2 text-right tabular-nums">{row["guesses per second"]}</AppTableCell>
                         <AppTableCell className="px-3 py-2 text-right font-medium tabular-nums">
-                          {row["average time to guess"]}
+                          {engineText(t, row["average time to guess"])}
                         </AppTableCell>
                       </AppTableRow>
                     ))}

@@ -1,6 +1,8 @@
 /* Client of the public short link API (/api/v1/public/short-links). The manage token travels only in the X-Manage-Token header. */
 import { axiosClient } from "@/utils/axios";
 import { getErrorMessage } from "@/lib/errors";
+import { pick } from "./c-kit";
+import type { Pair } from "./spec";
 
 const API = "/api/v1/public/short-links";
 
@@ -49,19 +51,32 @@ export class ShortLinkError extends Error {
   }
 }
 
-const CODE_TEXT: Record<string, string> = {
-  INVALID_TARGET: "The address is not allowed for a short link.",
-  INVALID_ALIAS: "The alias must use a-z, 0-9, _ and - and be 3 to 32 characters long.",
-  ALIAS_RESERVED: "That alias is reserved.",
-  ALIAS_TAKEN: "That alias is already used.",
-  RATE_LIMITED: "Too many requests. Wait a while and try again (30 new links per hour per client).",
-  DAILY_CAP_REACHED: "The daily limit for new short links was reached. Try again tomorrow.",
-  LINK_NOT_FOUND: "No short link with this code. The sample is not a real link: create one with the URL Shortener, then paste its link and manage token here.",
-  LINK_EXPIRED: "This short link has expired.",
-  MANAGE_TOKEN_INVALID: "The manage token is wrong or missing.",
-  PASSWORD_REQUIRED: "This short link needs a password.",
-  PASSWORD_INVALID: "Wrong password.",
-  VALIDATION_ERROR: "Some input is not valid.",
+/** Error texts in the page language (English, Khmer). */
+const CODE_TEXT: Record<string, Pair> = {
+  INVALID_TARGET: ["The address is not allowed for a short link.", "អាសយដ្ឋាននេះមិនត្រូវបានអនុញ្ញាតសម្រាប់តំណខ្លីទេ។"],
+  INVALID_ALIAS: [
+    "The alias must use a-z, 0-9, _ and - and be 3 to 32 characters long.",
+    "alias ត្រូវប្រើ a-z, 0-9, _ និង - ហើយមានប្រវែង ៣ ដល់ ៣២ តួ។",
+  ],
+  ALIAS_RESERVED: ["That alias is reserved.", "alias នោះត្រូវបានរក្សាទុក។"],
+  ALIAS_TAKEN: ["That alias is already used.", "alias នោះត្រូវបានប្រើរួចហើយ។"],
+  RATE_LIMITED: [
+    "Too many requests. Wait a while and try again (30 new links per hour per client).",
+    "សំណើច្រើនពេក។ សូមរង់ចាំបន្តិច រួចព្យាយាមម្ដងទៀត (តំណថ្មី ៣០ ក្នុងមួយម៉ោងក្នុង client)។",
+  ],
+  DAILY_CAP_REACHED: [
+    "The daily limit for new short links was reached. Try again tomorrow.",
+    "ដល់ដែនកំណត់តំណខ្លីថ្មីប្រចាំថ្ងៃហើយ។ សូមព្យាយាមម្ដងទៀតនៅថ្ងៃស្អែក។",
+  ],
+  LINK_NOT_FOUND: [
+    "No short link with this code. Create one with the URL Shortener, then paste its link and manage token here.",
+    "គ្មានតំណខ្លីដែលមានកូដនេះទេ។ បង្កើតតំណដោយកម្មវិធីបង្រួម URL រួចបិទភ្ជាប់តំណ និង manage token របស់វានៅទីនេះ។",
+  ],
+  LINK_EXPIRED: ["This short link has expired.", "តំណខ្លីនេះផុតកំណត់ហើយ។"],
+  MANAGE_TOKEN_INVALID: ["The manage token is wrong or missing.", "manage token ខុស ឬបាត់។"],
+  PASSWORD_REQUIRED: ["This short link needs a password.", "តំណខ្លីនេះត្រូវការពាក្យសម្ងាត់។"],
+  PASSWORD_INVALID: ["Wrong password.", "ពាក្យសម្ងាត់ខុស។"],
+  VALIDATION_ERROR: ["Some input is not valid.", "ទិន្នន័យបញ្ចូលខ្លះមិនត្រឹមត្រូវ។"],
 };
 
 function wrap(e: unknown): never {
@@ -72,7 +87,7 @@ function wrap(e: unknown): never {
   throw new ShortLinkError(
     code,
     res?.status ?? null,
-    `${code}${reason ? ` (${reason})` : ""}: ${CODE_TEXT[code] ?? getErrorMessage(e)}`,
+    `${code}${reason ? ` (${reason})` : ""}: ${CODE_TEXT[code] ? pick(CODE_TEXT[code]) : getErrorMessage(e)}`,
     reason,
   );
 }

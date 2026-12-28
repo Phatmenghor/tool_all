@@ -13,7 +13,9 @@ import {
 } from "@/features/scanner";
 import { axiosClient } from "@/utils/axios";
 import type { Opts } from "../../shared/opts";
-import { invalid, opt, selD } from "./c-kit";
+import { ClientToolError } from "../../shared/report";
+import { invalid, opt, pick, selD } from "./c-kit";
+import type { Pair } from "./spec";
 
 /** What every HTTP based result must say it could not see. */
 export const NOT_SEEN = [
@@ -149,9 +151,21 @@ export async function fetchRdap(domain: string): Promise<{ ok: true; res: RdapRe
 }
 
 /** A readable description of a failed request, with the reason text of the API when it has one. */
+const BUSY_TEXT: Record<string, Pair> = {
+  RATE_LIMITED: ["Too many requests. Wait a while and try again.", "សំណើច្រើនពេក។ សូមរង់ចាំបន្តិច រួចព្យាយាមម្ដងទៀត។"],
+  SCAN_BUSY: ["The server is busy with other checks. Try again shortly.", "ម៉ាស៊ីនបម្រើកំពុងរវល់ជាមួយការពិនិត្យផ្សេង។ សូមព្យាយាមម្ដងទៀតបន្តិចក្រោយ។"],
+};
 export const failText = (f: Failed): string => {
+  const busy = BUSY_TEXT[f.failure.code];
+  if (busy) return `${f.failure.code}: ${pick(busy)}`;
   const why = reasonText(f.failure.reason);
   return `${f.failure.code}${f.failure.reason ? ` (${f.failure.reason})` : ""}: ${why ?? f.failure.message}`;
+};
+
+/** Ends the run with the failure. A rate limit or a busy server is not the user's input, so it keeps its own code. */
+export const failScan = (f: Failed): never => {
+  if (BUSY_TEXT[f.failure.code]) throw new ClientToolError(f.failure.code, failText(f));
+  return invalid(failText(f));
 };
 
 // ------------------------------------------------------------------------------------------------- local probe

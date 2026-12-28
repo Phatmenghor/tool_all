@@ -27,6 +27,35 @@ import { AiCards } from "./ai-cards";
 import { Shot } from "./shot";
 
 const ALL = "all";
+const WORKING = "working";
+const COMPLETED = "completed";
+/** The steps an agent reports, in order (scripts/report/activity.mjs): its progress on the current tool. */
+const STEPS = [
+  "review",
+  "test",
+  "verify",
+  "fix",
+  "improve",
+  "reuse",
+  "preview",
+  "themes",
+  "languages",
+  "responsive",
+  "retest",
+  "record",
+  "approve",
+];
+type Running = {
+  key: string;
+  ai: string;
+  agent: string;
+  activity: string;
+  status: string;
+  progress: string;
+  at: string;
+  tool?: VerifiedTool;
+  name: string;
+};
 const done = (x: VerifiedTool) => x.stage === "VERIFIED" || x.stage === "APPROVED" || (x.found > 0 && x.open === 0);
 const when = (iso: string) =>
   iso
@@ -51,7 +80,7 @@ export function VerificationScreen() {
   const [failed, setFailed] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(ALL);
-  const [stage, setStage] = useState(ALL);
+  const [stage, setStage] = useState(WORKING);
   const [who, setWho] = useState(ALL);
   const [pageSize, setPageSize] = useState(25);
   const [page, setPage] = useState(1);
@@ -129,13 +158,11 @@ export function VerificationScreen() {
     const found = tools.filter(
       (x) =>
         (category === ALL || x.category === category) &&
-        (stage === ALL || x.stage === stage) &&
+        (stage === ALL || stage === WORKING || (stage === COMPLETED ? done(x) : x.stage === stage)) &&
         (who === ALL ||
-          (who === "completed"
-            ? done(x)
-            : who === "browser"
-              ? active.has(x.slug) || (!x.ai?.length && x.automated !== "PENDING")
-              : (x.ai?.includes(who) ?? false) || fixing.get(x.slug)?.toLowerCase() === who.toLowerCase())) &&
+          (who === "browser"
+            ? active.has(x.slug) || (!x.ai?.length && x.automated !== "PENDING")
+            : (x.ai?.includes(who) ?? false) || fixing.get(x.slug)?.toLowerCase() === who.toLowerCase())) &&
         (!q || x.name.toLowerCase().includes(q) || x.slug.includes(q)),
     );
     // Being worked on now, then recently finished, then failed, queued for retest and waiting.
@@ -143,9 +170,67 @@ export function VerificationScreen() {
       active.has(x.slug) || fixing.has(x.slug) ? 0 : done(x) ? 1 : x.stage === "FAILED" ? 2 : x.stage === "RETESTING" ? 3 : 4;
     return found.sort((a, b) => rank(a) - rank(b) || b.lastTested.localeCompare(a.lastTested));
   }, [tools, search, category, stage, who, active, fixing]);
-  const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+  // Only what is being worked on this moment: AI agents that reported recently, and browser workers mid-check.
+  const running = useMemo(() => {
+    const bySlug = new Map(tools.map((x) => [x.slug, x]));
+    const entries: Running[] = [
+      ...(live?.agents ?? []).map((a) => ({
+        key: a.agent,
+        ai: a.ai,
+        agent: a.agent,
+        activity: [t(`verification.step.${a.step}`), a.note].filter(Boolean).join(": "),
+        status: a.step === "blocked" ? "BLOCKED" : a.step === "fix" ? "FIXING" : a.step === "retest" ? "RETESTING" : "TESTING",
+        progress: STEPS.includes(a.step) ? `${STEPS.indexOf(a.step) + 1}/${STEPS.length}` : "-",
+        at: a.at,
+        tool: bySlug.get(a.slug),
+        name: bySlug.get(a.slug)?.name ?? (a.slug || a.task || "-"),
+      })),
+      ...(live?.workers ?? [])
+        .filter((w) => w.state === "active" && w.slug)
+        .map((w) => ({
+          key: w.id,
+          ai: t("verification.browserWorkers"),
+          agent: w.id,
+          activity: [w.step, w.variant].filter(Boolean).join(" · "),
+          status: "TESTING",
+          progress: w.total ? `${w.done ?? 0}/${w.total}` : "-",
+          at: w.at ?? "",
+          tool: bySlug.get(w.slug!),
+          name: bySlug.get(w.slug!)?.name ?? w.slug!,
+        })),
+    ];
+    // Under what is running: the tools that are finished. Everything else is one filter away.
+    const busy = new Set(entries.map((x) => x.tool?.slug));
+    const finished = tools
+      .filter((x) => (x.stage === "APPROVED" || x.stage === "VERIFIED") && !busy.has(x.slug))
+      .sort((a, b) => b.lastTested.localeCompare(a.lastTested))
+      .map((x) => ({
+        key: x.slug,
+        ai: x.ai?.join(", ") || "-",
+        agent: "-",
+        activity: x.lastAction || "-",
+        status: x.stage,
+        progress: "100%",
+        at: x.lastTested,
+        tool: x,
+        name: x.name,
+      }));
+    entries.push(...finished);
+    const q = search.trim().toLowerCase();
+    const ai = { Claude: "Claude", Codex: "Codex", Gemini: "Gemini" }[who];
+    return entries.filter(
+      (x) =>
+        (category === ALL || x.tool?.category === category) &&
+        (who === ALL || (who === "browser" ? x.agent.startsWith("browser-") : !!ai && x.ai.includes(ai))) &&
+        (!q || x.name.toLowerCase().includes(q) || x.agent.includes(q)),
+    );
+  }, [live, tools, search, category, who, t]);
+  const working = stage === WORKING;
+  const total = working ? running.length : rows.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
   const current = Math.min(page, pages);
   const shown = rows.slice((current - 1) * pageSize, current * pageSize);
+  const shownRunning = running.slice((current - 1) * pageSize, current * pageSize);
   const count = (s: string) => tools.filter((x) => x.stage === s).length;
 
   const act = async (work: () => Promise<unknown>) => {
@@ -237,6 +322,62 @@ export function VerificationScreen() {
       ),
     },
   ];
+  const cell = (key: string, label: string, width: string, value: (x: Running) => string): TableColumn<Running> => ({
+    key,
+    label: t(`verification.${label}`),
+    maxWidth: width,
+    render: (x) => (
+      <AppTooltip content={value(x)}>
+        <span className="block truncate">{value(x)}</span>
+      </AppTooltip>
+    ),
+  });
+  const runningColumns: TableColumn<Running>[] = [
+    cell("ai", "aiName", "8rem", (x) => x.ai),
+    cell("agent", "agent", "9rem", (x) => x.agent),
+    cell("category", "category", "10rem", (x) => x.tool?.category ?? "-"),
+    cell("subcategory", "subcategory", "10rem", (x) => x.tool?.subcategory ?? "-"),
+    cell("name", "tool", "16rem", (x) => x.name),
+    cell("activity", "activity", "16rem", (x) => x.activity),
+    { key: "status", label: t("verification.status"), render: (x) => <Status value={x.status} /> },
+    cell("progress", "progress", "5rem", (x) => x.progress),
+    cell("updated", "lastUpdated", "8rem", (x) => when(x.at)),
+    {
+      key: "actions",
+      label: t("verification.view"),
+      isPinnedRight: true,
+      truncate: false,
+      render: (x) => {
+        const tool = x.tool;
+        if (!tool) return null;
+        return (
+          <div className="flex items-center gap-1">
+            <AppTooltip content={t("verification.view")}>
+              <AppIconButton
+                label={t("verification.view")}
+                title=""
+                onClick={() => {
+                  setOpen(tool);
+                  setVariant(Object.keys(tool.variants)[0] ?? "");
+                }}
+              >
+                <Eye className="h-4 w-4" />
+              </AppIconButton>
+            </AppTooltip>
+            <AppTooltip content={t("verification.openTool")}>
+              <AppIconButton
+                label={t("verification.openTool")}
+                title=""
+                onClick={() => window.open(`/${tool.slug}`, "_blank", "noreferrer")}
+              >
+                <ExternalLink className="h-4 w-4" />
+              </AppIconButton>
+            </AppTooltip>
+          </div>
+        );
+      },
+    },
+  ];
   const pick = (set: (v: string) => void) => (value: string) => {
     set(value);
     setPage(1);
@@ -269,7 +410,7 @@ export function VerificationScreen() {
             variant="outline"
             size="sm"
             leftIcon={<RotateCcw className="h-4 w-4" />}
-            disabled={rows.length === 0 || rows.length === tools.length}
+            disabled={working || rows.length === 0 || rows.length === tools.length}
             onClick={() => void act(() => queueRetest(rows.map((x) => x.slug)))}
           >
             {t("verification.queueShown")} ({rows.length})
@@ -315,7 +456,12 @@ export function VerificationScreen() {
           aria-label={t("verification.status")}
           value={stage}
           onValueChange={pick(setStage)}
-          options={[{ value: ALL, label: t("verification.allStatuses") }, ...STAGES.map((value) => ({ value, label: value }))]}
+          options={[
+            { value: WORKING, label: t("verification.workingNow") },
+            { value: ALL, label: t("verification.allStatuses") },
+            { value: COMPLETED, label: t("verification.completedWork") },
+            ...STAGES.map((value) => ({ value, label: value })),
+          ]}
         />
         <AppSelect
           className="w-48"
@@ -328,29 +474,49 @@ export function VerificationScreen() {
             { value: "Codex", label: "Codex CLI" },
             { value: "Gemini", label: "Gemini / Antigravity" },
             { value: "browser", label: t("verification.browserWorkers") },
-            { value: "completed", label: t("verification.completedWork") },
           ]}
         />
       </div>
 
-      <DataTableWithPagination<VerifiedTool>
-        data={data ? shown : null}
-        loading={!data}
-        emptyMessage={t("verification.noResults")}
-        columns={columns}
-        viewable={false}
-        getRowKey={(x) => x.slug}
-        totalElements={rows.length}
-        currentPage={current}
-        totalPages={pages}
-        pageSize={pageSize}
-        pageSizeOptions={[10, 25, 50, 100]}
-        onPageSizeChange={(size) => {
-          setPageSize(size);
-          setPage(1);
-        }}
-        onPageChange={setPage}
-      />
+      {working ? (
+        <DataTableWithPagination<Running>
+          data={data ? shownRunning : null}
+          loading={!data}
+          emptyMessage={t("verification.nothingRunning")}
+          columns={runningColumns}
+          viewable={false}
+          getRowKey={(x) => x.key}
+          totalElements={total}
+          currentPage={current}
+          totalPages={pages}
+          pageSize={pageSize}
+          pageSizeOptions={[10, 25, 50, 100]}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+        />
+      ) : (
+        <DataTableWithPagination<VerifiedTool>
+          data={data ? shown : null}
+          loading={!data}
+          emptyMessage={t("verification.noResults")}
+          columns={columns}
+          viewable={false}
+          getRowKey={(x) => x.slug}
+          totalElements={rows.length}
+          currentPage={current}
+          totalPages={pages}
+          pageSize={pageSize}
+          pageSizeOptions={[10, 25, 50, 100]}
+          onPageSizeChange={(size) => {
+            setPageSize(size);
+            setPage(1);
+          }}
+          onPageChange={setPage}
+        />
+      )}
 
       <AppDialog open={!!open} onOpenChange={(v) => !v && setOpen(undefined)}>
         <AppDialogContent className="max-h-[90vh] w-[95vw] max-w-4xl overflow-y-auto">
