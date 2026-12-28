@@ -47,6 +47,8 @@ export interface ToolSession {
   files: File[];
   setFiles: (f: File[]) => void;
   resetAll: () => void;
+  /** How often Clear was pressed: the result of a manual run goes away with it, even when only fields were filled. */
+  resetCount?: number;
   resetOptions: () => void;
   changedCount: number;
   /** Text of one input by id ("text" or "field:<name>"). */

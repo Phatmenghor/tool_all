@@ -110,7 +110,9 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     dispatch(workspaceActions.clearOptions(slug));
   }, [dispatch, fields, presetOptions, slug]);
 
+  const [resetCount, setResetCount] = useState(0);
   const resetAll = useCallback(() => {
+    setResetCount((n) => n + 1);
     setText("");
     setFiles([]);
     setValues(mergeDefaults(fields, presetOptions));
@@ -158,6 +160,7 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     files,
     setFiles,
     resetAll,
+    resetCount,
     resetOptions,
     changedCount,
     buildShare,

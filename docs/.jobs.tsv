@@ -38,3 +38,4 @@ rebuild-fix2	28861	2026-12-28 00:18	/private/tmp/claude-501/jobs/rebuild-fix2.lo
 rebuild-ui	47739	2026-12-28 00:30	/private/tmp/claude-501/jobs/rebuild-ui.log	/private/tmp/claude-501/jobs/rebuild-ui.exit	frontend only: verification table	docker compose up -d --build --no-deps --wait frontend
 rebuild-sec	38559	2026-12-28 01:39	/private/tmp/claude-501/jobs/rebuild-sec.log	/private/tmp/claude-501/jobs/rebuild-sec.exit	backend security, slow list, contrast fix	bash scripts/deploy/up.sh tools
 rebuild-kh	56333	2026-12-28 01:52	/private/tmp/claude-501/jobs/rebuild-kh.log	/private/tmp/claude-501/jobs/rebuild-kh.exit	Khmer report headers	docker compose up -d --build --no-deps --wait frontend
+rebuild-clear	4993	2026-12-28 07:28	/private/tmp/claude-501/jobs/rebuild-clear.log	/private/tmp/claude-501/jobs/rebuild-clear.exit	Clear removes old results	docker compose up -d --build --no-deps --wait frontend

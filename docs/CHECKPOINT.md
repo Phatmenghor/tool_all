@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-28 01:44 by claude
+Updated: 2026-12-28 01:58 by claude
 - **Last completed:** A01: wave-3 tests green (13531 pass, 3 skip, tsc clean), K1/K2 CSVs corrected, not committed (2026-12-27 22:53)
-- **Next pending:** supervisor running; node scripts/fix.mjs list; bash scripts/task.sh list (A03 A05 A06 A07 correctness, A16 visual review, A19 admin pages, A24 sample files, A26 offline samples)
+- **Next pending:** supervisor running. Open: short-url sample tools LINK_NOT_FOUND (need a seeded short link), 26 BLOCKED by rate limit (requeue), then bash scripts/task.sh list: A03 A05 A06 A07 correctness, A16 visual review, A19 admin pages, A24 sample files, A26 offline samples
 - **Running now:** full browser sweep: nohup bash scripts/report/sweep.sh, log /private/tmp/claude-501/jobs/sweep.log; pause with touch docs/report/sweep.pause
 - **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
 

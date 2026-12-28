@@ -181,6 +181,20 @@ export function useToolRunner(
     }
   }, [liveOn, textEmpty]);
 
+  // Form tools keep their input in fields, so textEmpty never changes for them: Clear itself must drop the result.
+  useEffect(() => {
+    if (liveOn || !session.resetCount) return;
+    seq.current++;
+    aborter.current?.abort();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reacting to the Clear button
+    setOutput(null);
+    setError(null);
+    setStale(false);
+    setDoneSec(null);
+    setRunning(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new Clear, not a change of live mode
+  }, [session.resetCount]);
+
   return {
     output,
     error,
