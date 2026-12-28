@@ -102,6 +102,10 @@ PENDING = "PENDING"
 COMMIT = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
 visual = [r for f in sorted((REPORT / "visual").glob("*.csv")) for r in csv.DictReader(f.open(newline=""))]
 by_tool = collections.defaultdict(list)
+# Screens are captured as "phone"; the report's column is "Mobile".
+for r in visual:
+    if r.get("viewport") == "phone":
+        r["viewport"] = "mobile"
 # The latest review of each screen stands: a FAIL that was fixed and reviewed again no longer blocks (the rows stay in the sheet).
 newest = {}
 for r in visual:
@@ -347,5 +351,15 @@ pie.set_categories(Reference(summary, min_col=1, min_row=5, max_row=9))
 summary.add_chart(pie, "D2")
 
 out = REPORT / "ShadowTools_Full_Project_Verification_Report.xlsx"
-wb.save(out)
+# Written beside the report and moved over it, retrying: Windows refuses while the app or Excel has it open.
+import os, time
+wb.save(f"{out}.tmp")
+for attempt in range(10):
+    try:
+        os.replace(f"{out}.tmp", out)
+        break
+    except OSError:
+        if attempt == 9:
+            raise
+        time.sleep(3)
 print(out, f"tools={len(tool_rows)}", {v: len(ui[v]) for v in VARIANTS})

@@ -92,6 +92,7 @@ ${tail(o, "db-cleanup")}`,
   },
 });
 
+const defaultReportQuery = "SELECT date_trunc('day', created_at) AS day, count(*) AS n FROM public.events GROUP BY 1 ORDER BY 1";
 const report = mk({
   kh: "កម្មវិធីបង្កើតរបាយការណ៍មូលដ្ឋានទិន្នន័យតាមកាលវិភាគ",
   subj: [
@@ -106,7 +107,7 @@ const report = mk({
     ...COMMON,
     tx(
       "query",
-      "SELECT date_trunc('day', created_at) AS day, count(*) AS n FROM public.events GROUP BY 1 ORDER BY 1",
+      defaultReportQuery,
       "ONE SELECT statement.",
       "សេចក្តីប្រកាស SELECT មួយ។",
     ),
@@ -122,7 +123,7 @@ const report = mk({
   refs: ["man-crontab-5"],
   run: (o) => {
     const e = eng(o);
-    const sqlq = sqlStatement(o, "query", "SELECT 1");
+    const sqlq = sqlStatement(o, "query", e === "postgresql" ? defaultReportQuery : "SELECT 1");
     if (!/^\s*(select|with)\b/i.test(sqlq)) fail("bBadName", { name: "query (must start with SELECT or WITH)" });
     const dir = dirOf(o, "/srv/reports");
     const ext = e === "postgresql" ? "csv" : "tsv";

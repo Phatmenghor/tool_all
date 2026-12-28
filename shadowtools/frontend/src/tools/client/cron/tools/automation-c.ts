@@ -528,11 +528,14 @@ const nginx = (action: NginxAction, kh: string, ovEn: string, ovKh: string): Cro
         );
         return l;
       }
+      if (dangerous && !c.confirm) {
+        return [...l, `# ${cmd}   # tick the confirmation to ${action}`, `log "nginx ${action} skipped (confirmation not ticked)"`];
+      }
       l.push(
         action === "start" ? 'systemctl is-active --quiet "$UNIT" && { log "already running"; exit 0; }' : "",
-        c.confirm || !dangerous ? cmd : `# ${cmd}   # tick the confirmation to ${action}`,
+        cmd,
         wait ? `sleep ${wait}` : "",
-        c.confirm || !dangerous ? 'systemctl is-active --quiet "$UNIT" || { log "nginx is NOT active after the change"; exit 1; }' : "",
+        'systemctl is-active --quiet "$UNIT" || { log "nginx is NOT active after the change"; exit 1; }',
         `log "nginx ${action} finished"`,
       );
       return l.filter((x) => x !== "");

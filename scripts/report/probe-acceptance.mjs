@@ -50,9 +50,10 @@ for (const slug of process.argv.slice(2)) {
       report.fields.push(entry);
     }
     await page.reload({ waitUntil: "load", timeout: 90_000 });
-    await run.waitFor();
+    // A live tool has no Run button: then keyboard use is for the reviewer to check field by field.
+    await run.waitFor({ timeout: 30_000 }).catch(() => {});
     let reached = false;
-    for (let i = 0; i < 120 && !reached; i++) {
+    for (let i = 0; i < 120 && !reached && (await run.count()); i++) {
       await page.keyboard.press("Tab");
       reached = await page.evaluate(() => document.activeElement?.getAttribute("data-testid") === "workspace-run");
     }

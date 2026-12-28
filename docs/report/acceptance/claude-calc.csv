@@ -1,0 +1,31 @@
+slug,check,verdict,evidence,worker,date
+scientific-calculator,On-screen output correctness,PASS,"own calc: sqrt(144)+2^10+fact(5)=1156, sin30+cos60=1 (deg), sample 268; shown on screen exactly",claude-calc,2026-12-28
+scientific-calculator,Input validation,FAIL,clearing the box (or spaces only) shows 15 for the hidden sample (12 + 8) * 3 / 4 with no placeholder default label or message; 1/0 and '2+' are refused with clear messages,claude-calc,2026-12-28
+scientific-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+percentage-calculator,On-screen output correctness,PASS,"own calc: 35% of 480=168, -10% of 50=-5, 15% of 200=30; shown exactly",claude-calc,2026-12-28
+percentage-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; negative input computed correctly; divide by zero refused with a message,claude-calc,2026-12-28
+percentage-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+loan-emi-calculator,On-screen output correctness,PASS,"own amortisation: 25000 at 7.2% 3y = 774.22/month, interest 2871.74, total 27871.74; sample 100000 8.5% 5y = 2051.65/23099.28; matched",claude-calc,2026-12-28
+loan-emi-calculator,Input validation,PASS,"empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; -5, rate 200 and term 0 refused with a message, Run disabled or error state",claude-calc,2026-12-28
+loan-emi-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+mortgage-calculator,On-screen output correctness,PASS,"own amortisation: 350000, 10% down, 5.5% 20y = 2166.85/month, interest 205041.76; sample = 2022.62/408140.64; matched",claude-calc,2026-12-28
+mortgage-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; -1 price and 150% down payment refused with a message,claude-calc,2026-12-28
+mortgage-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+compound-interest-calculator,On-screen output correctness,PASS,"own loop: 5000+100/month 4% 2y = 7910.00, interest 510.00, APY 4.0742; sample 7% 10y = 54713.58; matched",claude-calc,2026-12-28
+compound-interest-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; negative amount and 500 years refused with a message,claude-calc,2026-12-28
+compound-interest-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+discount-calculator,On-screen output correctness,PASS,"own calc: 89.99 less 30% less 10% = 56.69, save 33.30, 37%, tax 4.54, final 61.23; sample 150.00; matched",claude-calc,2026-12-28
+discount-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; 130% discount and negative price refused with a message,claude-calc,2026-12-28
+discount-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+sales-tax-vat-calculator,On-screen output correctness,PASS,"own calc: 249.50 at 7.5% = tax 18.71, gross 268.21; sample 100+10% = 110.00; matched",claude-calc,2026-12-28
+sales-tax-vat-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; negative amount and 500% rate refused with a message,claude-calc,2026-12-28
+sales-tax-vat-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+tip-bill-split-calculator,On-screen output correctness,PASS,"own calc: 86.40, 18%, 3 people = tip 15.55, total 101.95, each 33.98; sample each 34.50; matched",claude-calc,2026-12-28
+tip-bill-split-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; 0 people and 2.5 people refused with a message,claude-calc,2026-12-28
+tip-bill-split-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+age-calculator,On-screen output correctness,PASS,"own date maths: 2000-02-29 to 2026-03-01 = 26y0m0d, 9497 days, born Tuesday; 1995-08-20 to 2026-12-31 = 31y4m11d, 11456 days, next 2027-08-20 Friday; matched",claude-calc,2026-12-28
+age-calculator,Input validation,FAIL,"clearing Date of birth (required) still shows the age for 1995-08-20 with only a YYYY-MM-DD placeholder and no message; invalid date 2001-02-30, text and birth after target date are refused with messages",claude-calc,2026-12-28
+age-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28
+bmi-calculator,On-screen output correctness,PASS,"own calc: 82kg 175cm = 26.8 Overweight, lose 5.5 kg; sample 70kg = 22.9, range 56.7-76.5 kg; matched",claude-calc,2026-12-28
+bmi-calculator,Input validation,PASS,empty number boxes show 'Default: N' and the result uses that default; non-numeric text cannot be typed; -5 weight and 900 cm height refused,claude-calc,2026-12-28
+bmi-calculator,Accessibility,PASS,keyboard only: Tab reached Run and Enter completed it; no unnamed controls; no page errors (probe-acceptance),claude-calc,2026-12-28

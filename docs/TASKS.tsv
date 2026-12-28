@@ -24,4 +24,4 @@ A22	pending	-	-	Light and dark theme review and contrast fixes across tools, acc
 A23	pending	claude	2026-12-28 09:55	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
 A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-
 A25	pending	-	-	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	-
-A26	active	claude	2026-12-28 11:18	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	-
+A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest

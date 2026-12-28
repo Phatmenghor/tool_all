@@ -6,6 +6,7 @@ import { ClientToolError, noFiles, optBool, optStr, pickSlugs, type Options, typ
 import { CLIENT_CATEGORY_SLUGS } from "../slugs";
 import RAW from "./unit-data.json";
 import { runtimeT } from "@/i18n/runtime";
+import { localizeCategoryText } from "@/i18n/category-text";
 
 const X = DecimalBase.clone({ precision: 50, rounding: DecimalBase.ROUND_HALF_EVEN, toExpNeg: -9e15, toExpPos: 9e15 });
 type Dec = InstanceType<typeof X>;
@@ -37,28 +38,40 @@ const NUM_RE = /^[+-]?(?:\d[\d,_ ]*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/;
 
 const err = (code: string, message: string) => new ClientToolError(code, message);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** A unit, quantity or note name in the page language (the dropdowns use the same entries); English when there is none. */
+const tx = (english: string) => {
+  const out = localizeCategoryText(runtimeT, english);
+  // The English entries are keyed without case ("metre (m)" would come back as "Metre (m)"), so keep our own wording.
+  return /[\u1780-\u17ff]/.test(out) ? out : english;
+};
+const NOUNS: Record<string, string> = { "the value": "Value", "the temperature": "Temperature" };
+/** The field name at the start of an error message, translated where the page language has a word for it. */
+const named = (label: string) => {
+  const noun = NOUNS[label];
+  return noun && tx(noun) !== noun ? tx(noun) : cap(label);
+};
 
 // ------------------------------------------------------------------------------------------------- numbers
 function parseNum(raw: unknown, label = "the value", lim: { lo?: number; hi?: number; integer?: boolean } = {}): Dec {
-  if (typeof raw === "boolean") throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeANumberNotTrue", { cap: cap(label) }));
+  if (typeof raw === "boolean") throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeANumberNotTrue", { cap: named(label) }));
   let d: Dec;
   if (typeof raw === "number") {
-    if (!Number.isFinite(raw)) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumber", { cap: cap(label) }));
+    if (!Number.isFinite(raw)) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumber", { cap: named(label) }));
     d = new X(String(raw));
   } else {
     const s = String(raw).trim();
     if (s.length > MAX_TOKEN || !NUM_RE.test(s)) {
-      throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAPlainNumberSuch", { cap: cap(label) }));
+      throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAPlainNumberSuch", { cap: named(label) }));
     }
     d = new X(s.replace(/[,_ ]/g, ""));
   }
-  if (!d.isFinite()) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumberNot", { cap: cap(label) }));
-  if (d.abs().gt(MAX_ABS)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.isTooLargeTheLimitIs", { cap: cap(label) }));
-  if (lim.integer && !d.isInteger()) throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAWholeNumber", { cap: cap(label) }));
+  if (!d.isFinite()) throw err("INVALID_NUMBER", runtimeT("engineErrors.units.mustBeAFiniteNumberNot", { cap: named(label) }));
+  if (d.abs().gt(MAX_ABS)) throw err("INVALID_RANGE", runtimeT("engineErrors.units.isTooLargeTheLimitIs", { cap: named(label) }));
+  if (lim.integer && !d.isInteger()) throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAWholeNumber", { cap: named(label) }));
   if (lim.lo !== undefined && d.lt(lim.lo))
-    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtLeast", { cap: cap(label), lim: lim.lo }));
+    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtLeast", { cap: named(label), lim: lim.lo }));
   if (lim.hi !== undefined && d.gt(lim.hi))
-    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtMost", { cap: cap(label), lim: lim.hi }));
+    throw err("INVALID_RANGE", runtimeT("engineErrors.units.mustBeAtMost", { cap: named(label), lim: lim.hi }));
   return d;
 }
 
@@ -129,6 +142,13 @@ interface Unit {
   inv: boolean;
 }
 const unitName = (u: Unit) => (u.symbol ? `${u.label} (${u.symbol})` : u.label);
+/** The name without its symbol, for the "Unit" column of the all-units table. */
+const unitLabel = (u: Unit) => {
+  const full = tx(unitName(u));
+  return full === unitName(u) ? u.label : full.replace(` (${u.symbol})`, "");
+};
+// "Volume" is translated elsewhere as loudness, which is the wrong word for capacity.
+const quantityName = (qty: string) => (qty === "Volume" ? qty : tx(qty));
 
 const UNITS = new Map<string, Unit[]>();
 function units(slug: string): Unit[] {
@@ -185,7 +205,7 @@ function checkSign(slug: string, v: Dec) {
 const table = (slug: string, base: Dec, qty: string, sig: number) =>
   units(slug)
     .filter((u) => u.qty === qty)
-    .map((u) => ({ unit: u.label, symbol: u.symbol || "-", value: fmt(fromBase(base, u), sig) }));
+    .map((u) => ({ unit: unitLabel(u), symbol: u.symbol || "-", value: fmt(fromBase(base, u), sig) }));
 
 type Extra = (v: Dec, f: Unit, t: Unit, base: Dec, out: Dec, sig: number) => ReportData;
 
@@ -210,10 +230,10 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
   const data: ReportData = {
     answer: `${fmt(out, sig)} ${t.symbol}`.trim(),
     summary: `${fmt(v, sig)} ${f.symbol} = ${fmt(out, sig)} ${t.symbol}`.trim(),
-    quantity: f.qty,
+    quantity: quantityName(f.qty),
     value: fmt(v, sig),
-    from: unitName(f),
-    to: unitName(t),
+    from: tx(unitName(f)),
+    to: tx(unitName(t)),
     converted: fmt(out, sig),
     factor: !inv
       ? `1 ${f.symbol} = ${fmt(ratio, 15)} ${t.symbol}`
@@ -223,10 +243,10 @@ function linear(slug: string, o: Options, extra?: Extra, notes: Record<string, s
       : t.inv
         ? `${t.symbol} = ${fmt(ev(t.factor), 15)} ÷ (${f.symbol} converted to ${spec.base})`
         : `${t.symbol} = ${fmt(ev(f.factor), 15)} ÷ ${f.symbol}`,
-    baseUnit: spec.base,
-    inBaseUnit: `${fmt(base, sig)} ${spec.base}`,
+    baseUnit: tx(spec.base),
+    inBaseUnit: `${fmt(base, sig)} ${tx(spec.base)}`,
   };
-  if (notes[f.qty]) data.note = notes[f.qty];
+  if (notes[f.qty]) data.note = tx(notes[f.qty]);
   if (extra) Object.assign(data, extra(v, f, t, base, out, sig));
   if (optBool(o, "all_units", true)) data.allUnits = table(slug, base, f.qty, sig);
   return data;
@@ -299,21 +319,21 @@ const temperatureConverter = engine((o) => {
   const data: ReportData = {
     answer: `${fmt(out, sig)} ${t.symbol}`,
     summary: `${fmt(v, sig)} ${f.symbol} = ${fmt(out, sig)} ${t.symbol}`,
-    quantity: "Temperature",
+    quantity: tx("Temperature"),
     value: fmt(v, sig),
-    from: unitName(f),
-    to: unitName(t),
+    from: tx(unitName(f)),
+    to: tx(unitName(t)),
     converted: fmt(out, sig),
-    factor: "Temperature scales have different zero points, so one factor is not enough.",
+    factor: tx("Temperature scales have different zero points, so one factor is not enough."),
     formula: PAIR_TEXT[`${f.key}>${t.key}`] ?? `${TO_K_TEXT[f.key]}, then ${FROM_K_TEXT[t.key]}`,
-    baseUnit: "kelvin (K)",
+    baseUnit: tx("kelvin (K)"),
     inBaseUnit: `${fmt(k, sig)} K`,
   };
   if (optBool(o, "all_units", true)) {
-    data.allUnits = units(slug).map((u) => ({ unit: u.label, symbol: u.symbol, value: fmt(FROM_K[u.key](k), sig) }));
+    data.allUnits = units(slug).map((u) => ({ unit: unitLabel(u), symbol: u.symbol, value: fmt(FROM_K[u.key](k), sig) }));
     data.landmarks = LANDMARKS.map(([point, c]) => {
       const cd = new X(c);
-      return { point, celsius: fmt(cd), fahrenheit: fmt(FROM_K.F(TO_K.C(cd))), kelvin: fmt(TO_K.C(cd)) };
+      return { point: tx(point), celsius: fmt(cd), fahrenheit: fmt(FROM_K.F(TO_K.C(cd))), kelvin: fmt(TO_K.C(cd)) };
     });
   }
   return data;
@@ -366,20 +386,22 @@ const cssTypographyUnitConverter = engine((o) => {
   const data: ReportData = {
     answer: `${fmt(out, sig)} ${t.symbol}`,
     summary: `${fmt(v, sig)} ${f.symbol} = ${fmt(out, sig)} ${t.symbol}`,
-    quantity: "CSS length",
+    quantity: tx("CSS length"),
     value: fmt(v, sig),
-    from: unitName(f),
-    to: unitName(t),
+    from: tx(unitName(f)),
+    to: tx(unitName(t)),
     converted: fmt(out, sig),
     factor: `1 ${f.symbol} = ${fmt(ratio, 15)} ${t.symbol}`,
     formula: `${fmt(v, sig)} ${f.symbol} × ${fmt(ratio, 15)} = ${fmt(out, sig)} ${t.symbol}`,
-    baseUnit: "pixel (px)",
+    baseUnit: tx("pixel (px)"),
     inBaseUnit: `${fmt(px, sig)} px`,
     context: `rem = ${fmt(root)} px, em and % = ${fmt(parent)} px, viewport = ${fmt(vw)} × ${fmt(vh)} px`,
-    note: "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.",
+    note: tx(
+      "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.",
+    ),
   };
   if (optBool(o, "all_units", true))
-    data.allUnits = units(slug).map((u) => ({ unit: u.label, symbol: u.symbol, value: fmt(px.div(per[u.key]), sig) }));
+    data.allUnits = units(slug).map((u) => ({ unit: unitLabel(u), symbol: u.symbol, value: fmt(px.div(per[u.key]), sig) }));
   return data;
 });
 
@@ -395,8 +417,8 @@ const cssTypographyUnitConverter = engine((o) => {
 
 // ------------------------------------------------------------------------------------------------- registry
 const storageExtra: Extra = (_v, f, t, base, _o, sig) => ({
-  fromStandard: standard(f),
-  toStandard: standard(t),
+  fromStandard: tx(standard(f)),
+  toStandard: tx(standard(t)),
   bits: fmt(base.mul(8), sig),
 });
 export const UNIT_ENGINES: Record<string, ReportEngine> = pickSlugs(

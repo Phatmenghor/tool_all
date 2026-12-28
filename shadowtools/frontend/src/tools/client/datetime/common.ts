@@ -5,10 +5,36 @@ import { WEEKDAYS as WD, addDays, daysInMonth, isValidYmd, toOrdinal, weekday, t
 import { naiveOf, tzIn, type Naive, type Zone } from "../shared/tz";
 import { splitLines } from "../shared/py";
 import { runtimeT } from "@/i18n/runtime";
+import { lookupCategoryText } from "@/i18n/category-text";
 
 const MAX_HOLIDAYS = 200;
 const MAX_ZONES = 24;
 export const WEEKDAYS = [...WD];
+
+/** The field label on screen for each name the engines put into an error message. */
+const FIELD_LABELS: Record<string, string> = {
+  "the date": "Date",
+  "the meeting date": "Meeting date",
+  "the work start": "Work day starts",
+  "the work end": "Work day ends",
+  "the meeting length": "Meeting length (minutes)",
+  "time zones": "Time zone",
+  "time zones to convert to": "Convert to",
+  "time zone you are converting from": "From time zone",
+  "the date and time": "Date and time",
+  "the start date": "Start date",
+  "the end date": "End date",
+  "the target date and time": "Target date and time",
+  "the current date and time": "Count from (optional)",
+  holiday: "Holidays (one date per line)",
+};
+
+/** The translated field label in a translated page; in English the engine's own wording is kept. */
+export function uiLabel(label: string): string {
+  const field = FIELD_LABELS[label];
+  const out = field && lookupCategoryText(runtimeT, field);
+  return out && out !== field ? out : label;
+}
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const pad = (n: number, w = 2) => String(n).padStart(w, "0");
@@ -19,12 +45,14 @@ export function zonesIn(raw: string, label: string, lo = 1, hi = MAX_ZONES): [st
     .split(/[\n;,]+/)
     .map((p) => p.trim())
     .filter(Boolean);
+  label = uiLabel(label);
   if (parts.length < lo) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.datetime.pleaseEnterAtLeast", { lo, label }));
   if (parts.length > hi) throw new ClientToolError("INVALID_RANGE", runtimeT("engineErrors.datetime.pleaseEnterAtMost", { hi, label }));
   return parts.map((p) => tzIn(p));
 }
 
 export function parseDate(s: string, label = "the date"): Ymd {
+  label = uiLabel(label);
   const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec((s ?? "").trim());
   if (!m) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.pleaseEnterAsYyyyMm", { label }));
   const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
@@ -38,6 +66,7 @@ export function parseDate(s: string, label = "the date"): Ymd {
 export type Time = [number, number, number];
 
 export function parseTime(s: string, label = "the time"): Time {
+  label = uiLabel(label);
   const m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?$/.exec((s ?? "").trim());
   if (!m) throw new ClientToolError("INVALID_TIME", runtimeT("engineErrors.datetime.pleaseEnterAsHhMm", { label }));
   const [h, mi, se] = [Number(m[1]), Number(m[2]), Number(m[3] ?? 0)];
@@ -48,6 +77,7 @@ export function parseTime(s: string, label = "the time"): Time {
 
 /** 'YYYY-MM-DD', 'YYYY-MM-DD HH:MM[:SS]' or with a T. A date alone uses `defaultTime`. */
 export function parseDt(s: string, label = "the date and time", defaultTime: Time | null = [0, 0, 0]): Naive {
+  label = uiLabel(label);
   const t = (s ?? "").trim().replace(/T/g, " ").replace(/\s+/g, " ");
   if (!t) throw new ClientToolError("MISSING_OPTION", runtimeT("engineErrors.datetime.pleaseEnterForExample2026", { label }));
   if (t.length > 40) throw new ClientToolError("INVALID_DATE", runtimeT("engineErrors.datetime.isTooLong", { label: cap(label) }));
@@ -70,7 +100,7 @@ export function intOpt(
   hi: number,
   required = false,
 ): number | null {
-  const d = dec(o, name, { label, def, required, integer: true, lo, hi });
+  const d = dec(o, name, { label: uiLabel(label), def, required, integer: true, lo, hi });
   return d === null ? null : d.toNumber();
 }
 
@@ -92,7 +122,7 @@ export function dateLines(raw: string, label = "holiday", hi = MAX_HOLIDAYS): Ym
   lines.forEach((ln, i) => {
     const tok = ln.split(/[\s,;]+/)[0];
     try {
-      const d = parseDate(tok, `${label} on line ${i + 1}`);
+      const d = parseDate(tok, label);
       out.set(toOrdinal(d), d);
     } catch (e) {
       if (e instanceof ClientToolError)

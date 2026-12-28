@@ -18,7 +18,7 @@ import {
   type Aware,
   type Naive,
 } from "../shared/tz";
-import { intOpt, parseDate, parseDt, parseTime, zonesIn, type Time } from "./common";
+import { intOpt, parseDate, parseDt, parseTime, uiLabel, zonesIn, type Time } from "./common";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -30,7 +30,7 @@ function nowNaiveMinute(): Naive {
 }
 
 export function timezoneConverter(o: Options): ReportData {
-  const [zname, ztz] = tzIn(optStr(o, "fromZone", "") ?? "", "time zone you are converting from");
+  const [zname, ztz] = tzIn(optStr(o, "fromZone", "") ?? "", uiLabel("time zone you are converting from"));
   const targets = zonesIn(optStr(o, "toZones", "") ?? "", "time zones to convert to");
   const raw = (optStr(o, "dateTime", "") ?? "").trim();
   const naive = raw ? parseDt(raw, "the date and time", [12, 0, 0]) : nowNaiveMinute();

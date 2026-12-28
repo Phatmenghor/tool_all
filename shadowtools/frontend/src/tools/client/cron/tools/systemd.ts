@@ -771,14 +771,16 @@ const dependency = mk({
   refs: ["systemd-service", "systemd-timer"],
   run: (o) => {
     const name = ident(o, "name", "backup");
-    const toks = (k: string, d: string) => line(o, k, d).split(/\s+/).filter(Boolean);
-    const names = [...toks("after", ""), ...toks("wants", "")];
+    const units = (key: string) => line(o, key, o.raw[key] == null ? "network-online.target" : "").split(/\s+/).filter(Boolean);
+    const after = units("after");
+    const wants = units("wants");
+    const names = [...after, ...wants];
     for (const n of names) if (!/^[A-Za-z0-9:_.\\@-]+$/.test(n)) fail("bBadName", { name: n.slice(0, 40) });
     let svc = serviceText({
       description: `${name} job`,
       exec: exec(o),
-      after: toks("after", ""),
-      wants: toks("wants", ""),
+      after,
+      wants,
       onFailure: line(o, "onFailure", ""),
       identifier: name,
     });

@@ -103,13 +103,13 @@ export function HeroCard({
           ? "border-destructive/40 bg-destructive/5"
           : "border-primary/30 bg-primary/5";
   return (
-    <section aria-label={label} data-testid={testId ?? "result-hero"} className={cn("rounded-2xl border p-4 sm:p-5", ring)}>
+    <section aria-label={label} data-testid={testId ?? "result-hero"} className={cn("min-w-0 rounded-2xl border p-4 sm:p-5", ring)}>
       <div className="flex items-start justify-between gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</p>
         {copyText !== undefined && <CopyButton text={copyText} id="hero" className="-mr-1 -mt-1" />}
       </div>
       <p
-        className="mt-1 break-words text-3xl font-bold tabular-nums leading-tight tracking-tight text-foreground sm:text-4xl"
+        className="mt-1 min-w-0 text-3xl font-bold tabular-nums leading-tight tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-4xl"
         data-testid="hero-value"
       >
         {value}

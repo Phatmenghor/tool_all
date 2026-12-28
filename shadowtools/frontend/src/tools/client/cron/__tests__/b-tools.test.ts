@@ -78,7 +78,7 @@ describe("samples", () => {
           for (const d of parseAllDocuments(a.text)) expect(d.errors.map((e) => e.message)).toEqual([]);
         }
         if (fn.endsWith(".py") && !a.text.startsWith("{")) {
-          const r = sh("python3", ["-I", "-c", "import ast,sys; ast.parse(sys.stdin.read())"], a.text);
+          const r = sh(process.platform === "win32" ? "python" : "python3", ["-I", "-c", "import ast,sys; ast.parse(sys.stdin.read())"], a.text);
           expect(r.status, `${slug}: ${r.stderr}`).toBe(0);
         }
         if (fn.endsWith("schedule.rb")) expect(sh("ruby", ["-c"], a.text).status).toBe(0);

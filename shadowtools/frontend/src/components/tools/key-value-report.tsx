@@ -252,9 +252,9 @@ export function KeyValueReport({
               </dd>
             </div>
           ) : (
-            <div key={k} className="flex justify-between gap-4 border-b py-1.5">
+            <div key={k} className="flex min-w-0 justify-between gap-4 border-b py-1.5">
               <dt className="text-muted-foreground">{nice(k)}</dt>
-              <dd className="max-w-[60%] break-words text-right font-medium">
+              <dd className="min-w-0 max-w-[60%] text-right font-medium [overflow-wrap:anywhere]">
                 {typeof v === "object" ? (
                   "-"
                 ) : swatches && typeof v === "string" && HEX_COLOR.test(v) ? (
