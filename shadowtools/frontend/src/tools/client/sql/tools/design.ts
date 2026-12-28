@@ -235,7 +235,8 @@ export const designTools: Record<string, SqlTool> = {
       try {
         const aAst = await astifySql(source, dialect);
         const bAst = await astifySql(other, dialect);
-        equal = JSON.stringify(aAst) === JSON.stringify(bAst);
+        // A trailing semicolon can make the parser wrap a single statement in an array.
+        equal = JSON.stringify(Array.isArray(aAst) ? aAst : [aAst]) === JSON.stringify(Array.isArray(bAst) ? bAst : [bAst]);
         method = "ast";
       } catch {
         const norm = (s: string) =>

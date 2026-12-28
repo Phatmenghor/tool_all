@@ -271,7 +271,7 @@ ${authFields(ctx, ts)
 }  constructor(${ctorOpts}) {
     this.baseUrl = (options.baseUrl ?? ${L(ctx.baseUrl)}).replace(/\\/+$/, "");
     this.timeoutMs = options.timeoutMs ?? 30000;
-    this.fetchImpl = options.fetch ?? fetch;
+    this.fetchImpl = options.fetch ?? ((...args) => fetch(...args));
 ${authInit(ctx, ts)
   .map((l) => "    " + l)
   .join("\n")}

@@ -182,103 +182,103 @@ video-mute-remove-audio,video-tools,NOT TESTED,,No verified media or document fi
 video-to-gif-converter,video-tools,NOT TESTED,,No verified media or document fixture run in this batch
 video-speed-changer,video-tools,NOT TESTED,,No verified media or document fixture run in this batch
 video-rotate-flip-editor,video-tools,NOT TESTED,,No verified media or document fixture run in this batch
-encoding-and-decoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-base-encoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-base64-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-base64url-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-ascii-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-unicode-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-utf-8-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-utf-16-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-utf-32-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-binary-number-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-hexadecimal-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-octal-number-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-number-base-conversion-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-url-encoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-html-entity-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xml-entity-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-character-encoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-mime-encoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-data-uri-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-jwt-encoding-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-compression-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-endianness-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-byte-order-mark-reference,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-encoding-vs-encryption-vs-hashing,encoding-tools,NOT TESTED,,No independent output assertion run in this batch
-encoding-security-best-practices,encoding-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-symmetric-encryption-algorithm-comparison,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-asymmetric-encryption-algorithm-comparison,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-password-hashing-algorithm-comparison,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-encryption-mode-comparison,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-cryptographic-algorithm-compatibility-checker,crypto-tools,NOT TESTED,,No independent output assertion run in this batch
-post-quantum-algorithm-comparison,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-encryption-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-hashing-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-symmetric-encryption-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-asymmetric-encryption-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-aes-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-rsa-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-ecc-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-chacha20-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sha-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-hmac-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-bcrypt-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-scrypt-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-argon2-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-pbkdf2-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-hkdf-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-digital-signature-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-key-exchange-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-encryption-modes-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-cryptographic-padding-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-salt-pepper-iv-and-nonce-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-password-hashing-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-ssl-tls-cryptography-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-certificate-and-pki-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-otp-authentication-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-post-quantum-cryptography-reference,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-cryptography-best-practices,crypto-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-json-to-go,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-kotlin,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-csharp,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-cpp,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-php,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-rust,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-scala,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-objective-c,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-groovy,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-lua,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-r,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-elixir,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-haskell,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-visual-basic,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-yup,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-joi,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-mongoose-schema,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-prisma-schema,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-spring-boot-dto,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-jpa-entity,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-java-lombok,json-tools,NOT TESTED,,No independent output assertion run in this batch
-json-to-python-pydantic,json-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-config-validator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-config-comparison,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+encoding-and-decoding-reference,encoding-tools,PASS,Native HTML decoding confirms that listed entity forms are equivalent,Independent fixture asserted in locked Vitest run
+base-encoding-reference,encoding-tools,PASS,Node Buffer computes Base16 and Base64 examples,Independent fixture asserted in locked Vitest run
+base64-reference,encoding-tools,PASS,RFC 4648 vectors and Node Buffer input bytes,Independent fixture asserted in locked Vitest run
+base64url-reference,encoding-tools,PASS,RFC 4648 vectors and Node Buffer input bytes,Independent fixture asserted in locked Vitest run
+ascii-reference,encoding-tools,PASS,RFC 20 printable ASCII range and code units,Independent fixture asserted in locked Vitest run
+unicode-reference,encoding-tools,PASS,Native NFD normalisation for the canonically equivalent accented letter,Independent fixture asserted in locked Vitest run
+utf-8-reference,encoding-tools,PASS,Node Buffer encoding of an accented and a supplementary character,Independent fixture asserted in locked Vitest run
+utf-16-reference,encoding-tools,PASS,Node Buffer UTF-16 little-endian and byte-swapped big-endian,Independent fixture asserted in locked Vitest run
+utf-32-reference,encoding-tools,PASS,Unicode scalar U+1F600 and hand-written UTF-32 bytes,Independent fixture asserted in locked Vitest run
+binary-number-reference,encoding-tools,PASS,Hand-computed representation of decimal 165,Independent fixture asserted in locked Vitest run
+hexadecimal-reference,encoding-tools,PASS,Hand-computed representation of decimal 165,Independent fixture asserted in locked Vitest run
+octal-number-reference,encoding-tools,PASS,Hand-computed representation of decimal 165,Independent fixture asserted in locked Vitest run
+number-base-conversion-reference,encoding-tools,PASS,Hand-conversion of decimal 1000 to five radices,Independent fixture asserted in locked Vitest run
+url-encoding-reference,encoding-tools,PASS,Native encodeURIComponent encodes U+0020,Independent fixture asserted in locked Vitest run
+html-entity-reference,encoding-tools,PASS,Native DOM decoding of the five predefined entities,Independent fixture asserted in locked Vitest run
+xml-entity-reference,encoding-tools,PASS,Native DOM decoding of the five predefined entities,Independent fixture asserted in locked Vitest run
+character-encoding-reference,encoding-tools,PASS,Node Buffer encodes Latin-1 é as E9,Independent fixture asserted in locked Vitest run
+mime-encoding-reference,encoding-tools,PASS,RFC 2047 Base64 encoded-word checked by Node Buffer,Independent fixture asserted in locked Vitest run
+data-uri-reference,encoding-tools,PASS,RFC 2397 media type and Node Buffer payload,Independent fixture asserted in locked Vitest run
+jwt-encoding-reference,encoding-tools,PASS,Node HMAC verification of the published synthetic JWS example,Independent fixture asserted in locked Vitest run
+compression-reference,encoding-tools,PASS,Node zlib emits RFC 1952 GZIP header bytes,Independent fixture asserted in locked Vitest run
+endianness-reference,encoding-tools,PASS,Hand-reversed 32-bit integer bytes,Independent fixture asserted in locked Vitest run
+byte-order-mark-reference,encoding-tools,PASS,Unicode byte order marks for U+FEFF,Independent fixture asserted in locked Vitest run
+encoding-vs-encryption-vs-hashing,encoding-tools,PASS,Node SHA-256 output length and published SHA-256 empty digest,Independent fixture asserted in locked Vitest run
+encoding-security-best-practices,encoding-tools,PASS,RFC 3629 UTF-8 validity checked independently by Node,Independent fixture asserted in locked Vitest run
+symmetric-encryption-algorithm-comparison,crypto-tools,PASS,FIPS 197 AES key widths and Node ChaCha20-Poly1305 input sizes,Independent fixture asserted in locked Vitest run
+asymmetric-encryption-algorithm-comparison,crypto-tools,PASS,RFC 8017 and RFC 7748 algorithm purpose classification,Independent fixture asserted in locked Vitest run
+password-hashing-algorithm-comparison,crypto-tools,PASS,"OWASP published Argon2id, scrypt and PBKDF2 example settings",Independent fixture asserted in locked Vitest run
+encryption-mode-comparison,crypto-tools,PASS,NIST specified GCM authentication and CBC versus CTR properties,Independent fixture asserted in locked Vitest run
+cryptographic-algorithm-compatibility-checker,crypto-tools,PASS,Node Crypto and Web Crypto supported AES-GCM known answer,Independent fixture asserted in locked Vitest run
+post-quantum-algorithm-comparison,crypto-tools,PASS,FIPS 203 and FIPS 204 serialized key and ciphertext or signature sizes,Independent fixture asserted in locked Vitest run
+encryption-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+hashing-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+symmetric-encryption-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+asymmetric-encryption-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+aes-reference,crypto-tools,PASS,FIPS 197 key size and Node AES block size,Independent fixture asserted in locked Vitest run
+rsa-reference,crypto-tools,PASS,RFC 8017 OAEP message length from modulus and digest size,Independent fixture asserted in locked Vitest run
+ecc-reference,crypto-tools,PASS,OpenSSL curve identifier and the P-256 interoperability entry,Independent fixture asserted in locked Vitest run
+chacha20-reference,crypto-tools,PASS,RFC 8439 AEAD tag length and Node cipher sizes,Independent fixture asserted in locked Vitest run
+sha-reference,crypto-tools,PASS,"SHA-224, SHA-256 and SHA-512 output sizes from Node Crypto",Independent fixture asserted in locked Vitest run
+hmac-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+bcrypt-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+scrypt-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+argon2-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+pbkdf2-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+hkdf-reference,crypto-tools,PASS,RFC 5869 Expand formula and maximum output confirmed by Node Crypto,Fixed delimiter truncation in the bilingual Expand formula; RFC 5869 and Node Crypto fixture passed
+digital-signature-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+key-exchange-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+encryption-modes-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+cryptographic-padding-reference,crypto-tools,PASS,RFC 5652 padding length for a three-byte input,Independent fixture asserted in locked Vitest run
+salt-pepper-iv-and-nonce-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+password-hashing-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+ssl-tls-cryptography-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+certificate-and-pki-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+otp-authentication-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+post-quantum-cryptography-reference,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+cryptography-best-practices,crypto-tools,PASS,Published algorithm formats or documented interoperability parameters,Independent fixture asserted in locked Vitest run
+json-to-go,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-kotlin,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-csharp,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-cpp,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-php,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-rust,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-scala,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-objective-c,json-tools,PASS,Clang type checks with hand-written Foundation property types,Independent fixture asserted in locked Vitest run
+json-to-groovy,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-lua,json-tools,PASS,Hand-written Lua literal with booleans and lists,Independent fixture asserted in locked Vitest run
+json-to-r,json-tools,PASS,Hand-written R named list with booleans and null,Independent fixture asserted in locked Vitest run
+json-to-elixir,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-haskell,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-visual-basic,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-yup,json-tools,PASS,Hand-written schema fields and required types,Independent fixture asserted in locked Vitest run
+json-to-joi,json-tools,PASS,Hand-written schema fields and required types,Independent fixture asserted in locked Vitest run
+json-to-mongoose-schema,json-tools,PASS,Hand-written schema fields and required types,Independent fixture asserted in locked Vitest run
+json-to-prisma-schema,json-tools,PASS,Hand-written schema fields and required types,Independent fixture asserted in locked Vitest run
+json-to-spring-boot-dto,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-jpa-entity,json-tools,PASS,Hand-written JPA column annotations and primary key,Independent fixture asserted in locked Vitest run
+json-to-java-lombok,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+json-to-python-pydantic,json-tools,PASS,Hand-written fields for a three-property JSON fixture,Independent fixture asserted in locked Vitest run
+nginx-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-config-validator,nginx-tools,PASS,Nginx block grammar and missing semicolon before closing brace,Independent fixture asserted in locked Vitest run
+nginx-config-comparison,nginx-tools,PASS,Hand-diffed directive operands and added root,Independent fixture asserted in locked Vitest run
 nginx-config-analyzer,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-virtual-host-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-environment-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-directive-reference,nginx-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-nginx-reverse-proxy-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-load-balancer-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-api-gateway-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-tcp-proxy-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-udp-proxy-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-grpc-proxy-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-url-rewrite-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-url-redirect-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-http-to-https-redirect-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-upstream-failover-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-maintenance-mode-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+nginx-virtual-host-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-environment-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-directive-reference,nginx-tools,PASS,Official proxy_pass contexts and HTTP proxy module,Independent fixture asserted in locked Vitest run
+nginx-reverse-proxy-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-load-balancer-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-api-gateway-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-tcp-proxy-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-udp-proxy-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-grpc-proxy-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-url-rewrite-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-url-redirect-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-http-to-https-redirect-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-upstream-failover-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-maintenance-mode-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
 nginx-security-headers-scanner,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-security-headers-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-security-config-analyzer,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
@@ -300,17 +300,17 @@ nginx-path-traversal-protection-generator,nginx-tools,NOT TESTED,,No independent
 nginx-hotlink-protection-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-security-hardening-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-mutual-tls-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-proxy-cache-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-browser-cache-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-static-file-cache-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-brotli-compression-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-proxy-buffer-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-timeout-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-keepalive-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-worker-process-calculator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-file-upload-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-http-2-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-http-3-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+nginx-proxy-cache-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-browser-cache-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-static-file-cache-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-brotli-compression-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-proxy-buffer-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-timeout-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-keepalive-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-worker-process-calculator,nginx-tools,PASS,Hand-computed socket counts and power-of-two capacity per worker,Independent fixture asserted in locked Vitest run
+nginx-file-upload-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-http-2-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
+nginx-http-3-config-generator,nginx-tools,PASS,Hand-written Nginx directives for explicit fixture settings,Independent fixture asserted in locked Vitest run
 nginx-performance-config-analyzer,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-log-format-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-json-log-format-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
@@ -327,9 +327,9 @@ nginx-dns-lookup,nginx-tools,NOT TESTED,,No independent output assertion run in 
 nginx-ssl-chain-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-tls-protocol-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-version-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-location-matching-tester,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-rewrite-rule-tester,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-regex-tester,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+nginx-location-matching-tester,nginx-tools,PASS,"Nginx exact, high-priority prefix and regex location precedence",Independent fixture asserted in locked Vitest run
+nginx-rewrite-rule-tester,nginx-tools,PASS,Hand-substituted captures and original query string on rewrite,Independent fixture asserted in locked Vitest run
+nginx-regex-tester,nginx-tools,PASS,Hand-derived numbered and named matches for a case-insensitive pattern,Independent fixture asserted in locked Vitest run
 nginx-mime-type-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-compression-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-cache-header-checker,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
@@ -339,283 +339,283 @@ nginx-error-troubleshooter,nginx-tools,NOT TESTED,,No independent output asserti
 nginx-docker-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-docker-compose-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-kubernetes-nginx-ingress-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-react-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-angular-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-vuejs-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-spring-boot-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+nginx-react-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-angular-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-vuejs-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-spring-boot-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
 nginx-nodejs-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-python-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-nginx-wordpress-nginx-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
+nginx-python-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
+nginx-wordpress-nginx-generator,nginx-tools,PASS,Hand-written Nginx configuration directives and fixture operands,Independent fixture asserted in locked Vitest run
 nginx-postgresql-tcp-proxy-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-multi-application-config-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-installation-command-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-management-command-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
 nginx-cron-schedule-generator,nginx-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-data-type-validator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-constraint-validator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-schema-validator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-complexity-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-compatibility-checker,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-merge-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-dynamic-search-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-create-database-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-drop-database-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-create-schema-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-drop-schema-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-materialized-view-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-primary-key-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-foreign-key-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-unique-constraint-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-check-constraint-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-default-constraint-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sequence-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-stored-procedure-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-function-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-trigger-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-temporary-table-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-table-partition-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-migration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-excel,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-excel-to-sql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-java-entity,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-java-dto,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-typescript,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-python-model,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-c-sharp-model,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-kotlin-model,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-go-struct,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-php-model,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-dbml,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-dbml-to-sql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-to-prisma-schema,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-prisma-schema-to-sql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-dialect-converter,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-to-mysql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-to-postgresql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-oracle-to-postgresql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-to-oracle,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-server-to-postgresql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-to-sql-server,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-oracle-to-mysql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-to-oracle,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-server-to-mysql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-to-sql-server,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sqlite-to-postgresql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sqlite-to-mysql,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-data-type-converter,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-function-converter,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-dialect-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-random-data-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-uuid-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-data-masking-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-data-anonymization-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-data-cleanup-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-data-migration-script-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-diff-checker,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-semantic-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-schema-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-table-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-column-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-index-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-constraint-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-migration-diff-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-schema-merge,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-er-diagram-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-database-relationship-viewer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-database-dictionary-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-schema-documentation-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-normalization-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-naming-convention-checker,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-optimization-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-index-recommendation-tool,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-execution-plan-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-explain-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-explain-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-oracle-execution-plan-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-server-execution-plan-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-slow-query-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-join-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-subquery-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-anti-pattern-detector,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-n-plus-1-query-pattern-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-pagination-optimization-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-index-usage-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-table-size-calculator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-storage-estimator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-partition-recommendation-tool,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-connection-pool-calculator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-lock-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-deadlock-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-injection-risk-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-parameterized-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-sensitive-data-detector,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-sensitive-data-masking,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-security-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-destructive-statement-detector,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-create-user-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-alter-user-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-drop-user-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-create-role-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-drop-role-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-grant-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-revoke-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-read-only-access-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-row-level-security-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-audit-configuration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-password-policy-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-database-permission-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-database-security-checklist,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-backup-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-restore-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-export-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-import-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-connection-string-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-ssl-connection-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-health-check-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-session-monitoring-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-connection-monitoring-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-lock-monitoring-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-replication-monitoring-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-table-size-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-index-size-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-storage-usage-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-maintenance-query-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-vacuum-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-analyze-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-reindex-command-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-connection-pool-configuration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-pgbouncer-configuration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-replication-configuration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-hba-configuration-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-configuration-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-configuration-analyzer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-database-docker-compose-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-playground,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-postgresql-playground,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-mysql-playground,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sqlite-playground,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-result-viewer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-result-comparison,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-test-case-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-database-seed-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-migration-validator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-rollback-script-generator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-transaction-simulator,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-join-visualizer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-window-function-visualizer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-query-execution-visualizer,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-practice-exercises,sql-tools,NOT TESTED,,No independent output assertion run in this batch
-sql-syntax-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-data-types-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-operators-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-aggregate-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-string-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-date-and-time-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-mathematical-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-window-functions-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-join-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-constraints-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-index-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-transaction-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-isolation-levels-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-locking-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-normalization-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-stored-procedure-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-trigger-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-cte-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-query-optimization-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-postgresql-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-mysql-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-oracle-database-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-server-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sqlite-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-mariadb-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-sql-security-best-practices,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-database-administration-reference,sql-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xml-to-excel,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-excel-to-xml,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-to-typescript,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-to-c-sharp,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-to-kotlin,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-to-go,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-to-php,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xquery-tester,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xslt-validator,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-wsdl-generator,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-security-analyzer,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-sanitizer,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-soap-xml-formatter,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-wsdl-viewer,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-wsdl-validator,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-wsdl-to-soap-request,xml-tools,NOT TESTED,,No independent output assertion run in this batch
-xml-syntax-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xml-namespace-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xpath-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xquery-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xslt-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xsd-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-dtd-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-soap-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-wsdl-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-xml-encoding-reference,xml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-excel-to-yaml,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-to-typescript,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-to-c-sharp,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-to-kotlin,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-to-go,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-to-php,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-security-analyzer,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-sensitive-data-detector,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-sensitive-data-masking,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-secret-scanner,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-unsafe-tag-detector,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-alias-expansion-analyzer,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-sanitizer,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-configuration-security-checker,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-helm-values-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-helm-values-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-kustomize-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-github-actions-workflow-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-github-actions-workflow-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-gitlab-ci-cd-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-gitlab-ci-cd-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-azure-pipelines-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-azure-pipelines-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-bitbucket-pipelines-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-circleci-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-ansible-playbook-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-ansible-playbook-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-ansible-inventory-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-argo-cd-application-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-tekton-pipeline-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-prometheus-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-alertmanager-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-spring-boot-yaml-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-spring-boot-yaml-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-spring-boot-properties-converter,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-spring-boot-profile-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-openapi-yaml-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-openapi-yaml-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-swagger-yaml-viewer,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-asyncapi-yaml-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-asyncapi-yaml-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-traefik-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-haproxy-data-plane-api-config-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-cloudformation-template-generator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-cloudformation-template-validator,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-yaml-syntax-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-data-types-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-anchors-and-aliases-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-tags-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-multiline-strings-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-schema-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-yaml-1-1-and-1-2-comparison,yaml-tools,NOT TESTED,,No independent output assertion run in this batch
-docker-compose-yaml-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-kubernetes-yaml-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-ci-cd-yaml-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-spring-boot-yaml-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
-openapi-yaml-reference,yaml-tools,NOT TESTED,,Reference content and worked examples have no independent assertion in this batch
+sql-data-type-validator,sql-tools,PASS,MySQL 8.4 VARCHAR syntax,Fixed per-column validity for VARCHAR without length; independent fixture passed
+sql-constraint-validator,sql-tools,PASS,SQLite DDL and hand-counted constraints,Independent fixture asserted in locked Vitest run
+sql-schema-validator,sql-tools,PASS,SQLite DDL with a duplicate column,Independent fixture asserted in locked Vitest run
+sql-query-complexity-analyzer,sql-tools,PASS,Hand-counted operations and weighted score,Independent fixture asserted in locked Vitest run
+sql-compatibility-checker,sql-tools,PASS,SQLite parser rejects PostgreSQL cast syntax,Independent fixture asserted in locked Vitest run
+merge-query-generator,sql-tools,PASS,SQLite upsert updates matched rows and inserts new rows,Fixed ambiguous SQLite INSERT SELECT ON CONFLICT syntax; independent fixture passed
+dynamic-search-query-generator,sql-tools,PASS,PostgreSQL evaluates optional bound filters against fixture rows,Independent fixture asserted in locked Vitest run
+create-database-generator,sql-tools,PASS,PostgreSQL CREATE DATABASE encoding and identifier syntax,Independent fixture asserted in locked Vitest run
+drop-database-generator,sql-tools,PASS,PostgreSQL DROP DATABASE IF EXISTS grammar and quoted identifier,Independent fixture asserted in locked Vitest run
+create-schema-generator,sql-tools,PASS,PostgreSQL catalog confirms the schema and custom owner,Independent fixture asserted in locked Vitest run
+drop-schema-generator,sql-tools,PASS,PostgreSQL catalog confirms CASCADE on an isolated schema,Independent fixture asserted in locked Vitest run
+materialized-view-generator,sql-tools,PASS,PostgreSQL materialized rows remain at the computed snapshot,Independent fixture asserted in locked Vitest run
+primary-key-generator,sql-tools,PASS,PostgreSQL enforces the generated two-column primary key,Independent fixture asserted in locked Vitest run
+foreign-key-generator,sql-tools,PASS,PostgreSQL rejects orphan rows and cascades parent deletions,Independent fixture asserted in locked Vitest run
+unique-constraint-generator,sql-tools,PASS,PostgreSQL enforces uniqueness over the selected column pair,Independent fixture asserted in locked Vitest run
+check-constraint-generator,sql-tools,PASS,PostgreSQL enforces inclusive bounds with an upper bound of zero,Fixed BETWEEN upper bound of zero falling back to 100; PostgreSQL fixture passed
+default-constraint-generator,sql-tools,PASS,PostgreSQL applies a quoted text default to an omitted column,Independent fixture asserted in locked Vitest run
+sequence-generator,sql-tools,PASS,PostgreSQL sequence values and hand-calculated increments,Independent fixture asserted in locked Vitest run
+stored-procedure-generator,sql-tools,PASS,PostgreSQL archives only rows older than the bound cutoff,Independent fixture asserted in locked Vitest run
+database-function-generator,sql-tools,PASS,PostgreSQL numeric function and hand-rounded multiplication,Independent fixture asserted in locked Vitest run
+trigger-generator,sql-tools,PASS,PostgreSQL trigger changes the updated row timestamp,Independent fixture asserted in locked Vitest run
+temporary-table-generator,sql-tools,PASS,PostgreSQL temporary schema and ON COMMIT DELETE ROWS,Independent fixture asserted in locked Vitest run
+table-partition-generator,sql-tools,PASS,PostgreSQL routes January data into the generated partition only,Independent fixture asserted in locked Vitest run
+database-migration-generator,sql-tools,PASS,SQLite executes the upgrade and leaves existing rows intact,Independent fixture asserted in locked Vitest run
+sql-to-excel,sql-tools,PASS,Hand-mapped typed cells decoded from OOXML,Independent fixture asserted in locked Vitest run
+excel-to-sql,sql-tools,PASS,SQLite decodes generated SQL into independent spreadsheet rows,Independent fixture asserted in locked Vitest run
+sql-to-java-entity,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-java-dto,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-typescript,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-python-model,sql-tools,PASS,Python dataclass runtime defaults and field types,Independent fixture asserted in locked Vitest run
+sql-to-c-sharp-model,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-kotlin-model,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-go-struct,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-php-model,sql-tools,PASS,Hand-written model declarations for the SQL types and nullability,Independent fixture asserted in locked Vitest run
+sql-to-dbml,sql-tools,PASS,Hand-written DBML table and foreign key,Independent fixture asserted in locked Vitest run
+dbml-to-sql,sql-tools,PASS,"SQLite enforces DBML primary key, foreign key and default",Independent fixture asserted in locked Vitest run
+sql-to-prisma-schema,sql-tools,PASS,Hand-mapped Prisma field types and model attributes,Independent fixture asserted in locked Vitest run
+prisma-schema-to-sql,sql-tools,PASS,"SQLite mapped column names, generated id and unique constraint",Independent fixture asserted in locked Vitest run
+sql-dialect-converter,sql-tools,PASS,SQLite execution after converting a PostgreSQL cast,Independent fixture asserted in locked Vitest run
+postgresql-to-mysql,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+mysql-to-postgresql,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+oracle-to-postgresql,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+postgresql-to-oracle,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+sql-server-to-postgresql,sql-tools,PASS,Documented identifier quoting and preserved string literal,Independent fixture asserted in locked Vitest run
+postgresql-to-sql-server,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+oracle-to-mysql,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+mysql-to-oracle,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+sql-server-to-mysql,sql-tools,PASS,Documented identifier quoting and preserved string literal,Independent fixture asserted in locked Vitest run
+mysql-to-sql-server,sql-tools,PASS,Documented identifier delimiters and preserved text literal,Independent fixture asserted in locked Vitest run
+sqlite-to-postgresql,sql-tools,PASS,Documented identifier quoting and preserved string literal,Independent fixture asserted in locked Vitest run
+sqlite-to-mysql,sql-tools,PASS,Documented identifier quoting and preserved string literal,Independent fixture asserted in locked Vitest run
+database-data-type-converter,sql-tools,PASS,Hand-mapped Oracle VARCHAR2 and SQL Server binary storage,Independent fixture asserted in locked Vitest run
+database-function-converter,sql-tools,PASS,SQLite evaluates documented null-coalescing equivalents,Independent fixture asserted in locked Vitest run
+database-dialect-comparison,sql-tools,PASS,"Documented PostgreSQL and MySQL quoting, RETURNING and row security",Independent fixture asserted in locked Vitest run
+sql-random-data-generator,sql-tools,PASS,SQLite execution with a single-value random range,Independent fixture asserted in locked Vitest run
+sql-uuid-generator,sql-tools,PASS,SQLite execution and RFC 9562 UUIDv4 layout,Independent fixture asserted in locked Vitest run
+sql-data-masking-generator,sql-tools,PASS,SQLite execution and hand-transformed rows,Independent fixture asserted in locked Vitest run
+sql-data-anonymization-generator,sql-tools,PASS,SQLite execution and hand-transformed rows,Independent fixture asserted in locked Vitest run
+sql-data-cleanup-generator,sql-tools,PASS,SQLite execution and hand-transformed rows,Independent fixture asserted in locked Vitest run
+sql-data-migration-script-generator,sql-tools,PASS,SQLite execution with an existing destination row and rerun,Independent fixture asserted in locked Vitest run
+sql-diff-checker,sql-tools,PASS,Hand-written unified line diff,Independent fixture asserted in locked Vitest run
+sql-semantic-comparison,sql-tools,PASS,SQLite output for equivalent formatting and a different expression,Fixed equivalent ASTs with and without a terminal semicolon; SQLite fixture passed
+sql-schema-comparison,sql-tools,PASS,Hand-diffed DDL definitions,Independent fixture asserted in locked Vitest run
+sql-table-comparison,sql-tools,PASS,Hand-diffed DDL definitions,Independent fixture asserted in locked Vitest run
+sql-column-comparison,sql-tools,PASS,Hand-diffed DDL definitions,Independent fixture asserted in locked Vitest run
+sql-index-comparison,sql-tools,PASS,Hand-diffed DDL definitions,Independent fixture asserted in locked Vitest run
+sql-constraint-comparison,sql-tools,PASS,Hand-diffed DDL definitions,Independent fixture asserted in locked Vitest run
+sql-migration-diff-generator,sql-tools,PASS,SQLite schema after applying the migration,Independent fixture asserted in locked Vitest run
+sql-schema-merge,sql-tools,PASS,SQLite insert and read across merged definitions,Independent fixture asserted in locked Vitest run
+sql-er-diagram-generator,sql-tools,PASS,Hand-traced foreign key and parsed SVG,Independent fixture asserted in locked Vitest run
+sql-database-relationship-viewer,sql-tools,PASS,Hand-traced foreign key and isolated table,Independent fixture asserted in locked Vitest run
+sql-database-dictionary-generator,sql-tools,PASS,Hand-mapped DDL to Markdown dictionary,Independent fixture asserted in locked Vitest run
+sql-schema-documentation-generator,sql-tools,PASS,Hand-counted schema objects and documented foreign key,Independent fixture asserted in locked Vitest run
+database-normalization-analyzer,sql-tools,PASS,Hand-derived partial dependency of a non-key field,Independent fixture asserted in locked Vitest run
+database-naming-convention-checker,sql-tools,PASS,Hand-labeled mixed case and missing prefixes,Independent fixture asserted in locked Vitest run
+sql-query-optimization-analyzer,sql-tools,PASS,Hand-identified wildcard projection and leading-wildcard predicate,Independent fixture asserted in locked Vitest run
+sql-index-recommendation-tool,sql-tools,PASS,SQLite query planner uses the generated covering index,Independent fixture asserted in locked Vitest run
+sql-execution-plan-analyzer,sql-tools,PASS,Hand-decoded PostgreSQL plan tree and 20x estimate error,Independent fixture asserted in locked Vitest run
+postgresql-explain-analyzer,sql-tools,PASS,Hand-decoded PostgreSQL text plan and numeric values,Independent fixture asserted in locked Vitest run
+mysql-explain-analyzer,sql-tools,PASS,Hand-decoded MySQL JSON plan and full-scan warning,Independent fixture asserted in locked Vitest run
+oracle-execution-plan-analyzer,sql-tools,PASS,Hand-decoded Oracle DBMS_XPLAN rows and costs,Independent fixture asserted in locked Vitest run
+sql-server-execution-plan-analyzer,sql-tools,PASS,Hand-decoded Showplan XML operator and estimates,Independent fixture asserted in locked Vitest run
+sql-slow-query-analyzer,sql-tools,PASS,Hand-identified wildcard projection and leading-wildcard predicate,Independent fixture asserted in locked Vitest run
+sql-join-analyzer,sql-tools,PASS,Hand-labeled joins and line positions,Independent fixture asserted in locked Vitest run
+sql-subquery-analyzer,sql-tools,PASS,Hand-labeled derived table and EXISTS subqueries,Independent fixture asserted in locked Vitest run
+sql-query-anti-pattern-detector,sql-tools,PASS,Hand-identified wildcard projection and leading-wildcard predicate,Independent fixture asserted in locked Vitest run
+sql-n-plus-1-query-pattern-analyzer,sql-tools,PASS,Hand-grouped query log with varying values,Independent fixture asserted in locked Vitest run
+sql-pagination-optimization-generator,sql-tools,PASS,SQLite execution and hand-picked rows after a tied cursor,Independent fixture asserted in locked Vitest run
+sql-index-usage-analyzer,sql-tools,PASS,Hand-compared index prefixes and primary key,Independent fixture asserted in locked Vitest run
+sql-table-size-calculator,sql-tools,PASS,Hand-computed alignment and binary unit conversion,Independent fixture asserted in locked Vitest run
+sql-storage-estimator,sql-tools,PASS,Hand-computed compound growth and backup capacity,Independent fixture asserted in locked Vitest run
+sql-partition-recommendation-tool,sql-tools,PASS,Hand-applied size and row threshold with no retention,Independent fixture asserted in locked Vitest run
+sql-connection-pool-calculator,sql-tools,PASS,Hand-computed allocation with an uneven division,Independent fixture asserted in locked Vitest run
+sql-lock-analyzer,sql-tools,PASS,Hand-labeled granted and waiting PostgreSQL locks,Independent fixture asserted in locked Vitest run
+sql-deadlock-analyzer,sql-tools,PASS,Hand-traced two-process wait cycle,Independent fixture asserted in locked Vitest run
+sql-injection-risk-analyzer,sql-tools,PASS,Hand-classified dynamic string construction and bound parameter,Independent fixture asserted in locked Vitest run
+sql-parameterized-query-generator,sql-tools,PASS,PostgreSQL binding and hand-extracted literal values,Independent fixture asserted in locked Vitest run
+sql-sensitive-data-detector,sql-tools,PASS,Hand-labeled synthetic address and source offset,Independent fixture asserted in locked Vitest run
+sql-sensitive-data-masking,sql-tools,PASS,Hand-redacted INSERT written to an in-memory PostgreSQL table,Independent fixture asserted in locked Vitest run
+sql-query-security-analyzer,sql-tools,PASS,Hand-labeled privilege scope and write without WHERE,Independent fixture asserted in locked Vitest run
+sql-destructive-statement-detector,sql-tools,PASS,"Hand-labeled statement indexes, line numbers and write scope",Independent fixture asserted in locked Vitest run
+sql-create-user-generator,sql-tools,PASS,PostgreSQL role catalog and expected minimal privileges,Independent fixture asserted in locked Vitest run
+sql-alter-user-generator,sql-tools,PASS,PostgreSQL role catalog after locking and unlocking login,Independent fixture asserted in locked Vitest run
+sql-drop-user-generator,sql-tools,PASS,PostgreSQL catalog after dropping a disposable login twice,Independent fixture asserted in locked Vitest run
+sql-create-role-generator,sql-tools,PASS,PostgreSQL catalog for a non-login role,Independent fixture asserted in locked Vitest run
+sql-drop-role-generator,sql-tools,PASS,PostgreSQL role catalog after removing a disposable role,Independent fixture asserted in locked Vitest run
+sql-grant-generator,sql-tools,PASS,PostgreSQL ACL after granting SELECT and UPDATE only,Independent fixture asserted in locked Vitest run
+sql-revoke-generator,sql-tools,PASS,PostgreSQL ACL preserves SELECT after revoking UPDATE,Independent fixture asserted in locked Vitest run
+sql-read-only-access-generator,sql-tools,PASS,PostgreSQL ACL for existing and future tables,Independent fixture asserted in locked Vitest run
+sql-row-level-security-generator,sql-tools,PASS,PostgreSQL tenant policy filters rows and rejects a mismatched write,Independent fixture asserted in locked Vitest run
+sql-audit-configuration-generator,sql-tools,PASS,pgAudit parameter names and configured audit classes,Independent fixture asserted in locked Vitest run
+sql-password-policy-generator,sql-tools,PASS,MySQL 8.4 password component and documented system variables,Independent fixture asserted in locked Vitest run
+sql-database-permission-analyzer,sql-tools,PASS,Hand-labeled grants and original source line numbers,Fixed source line numbering after filtering non-grant lines; independent fixture passed
+sql-database-security-checklist,sql-tools,PASS,PostgreSQL current password-authentication recommendation,Independent fixture asserted in locked Vitest run
+database-backup-command-generator,sql-tools,PASS,SQLite file backup with independent row readback,Independent fixture asserted in locked Vitest run
+database-restore-command-generator,sql-tools,PASS,SQLite file restore across two disposable databases,Independent fixture asserted in locked Vitest run
+database-export-command-generator,sql-tools,PASS,Python CSV parsing of hand-mapped SQLite export rows,Independent fixture asserted in locked Vitest run
+database-import-command-generator,sql-tools,PASS,SQLite CSV import with typed columns and a comma in a quoted field,Independent fixture asserted in locked Vitest run
+database-connection-string-generator,sql-tools,PASS,WHATWG URL parse and PostgreSQL connection options,Independent fixture asserted in locked Vitest run
+database-ssl-connection-generator,sql-tools,PASS,WHATWG URL parse of CA file and verify-full options,Independent fixture asserted in locked Vitest run
+database-health-check-query-generator,sql-tools,PASS,SQLite CLI reports a success scalar and its own version,Independent fixture asserted in locked Vitest run
+database-session-monitoring-query-generator,sql-tools,PASS,PostgreSQL observes the active fixture session with zero threshold,Fixed elapsed time to use statement time instead of transaction start; PostgreSQL fixture passed
+database-connection-monitoring-query-generator,sql-tools,PASS,PostgreSQL aggregate for its sole active connection,Independent fixture asserted in locked Vitest run
+database-lock-monitoring-query-generator,sql-tools,PASS,PostgreSQL result columns and empty isolated server state,Independent fixture asserted in locked Vitest run
+database-replication-monitoring-query-generator,sql-tools,PASS,PostgreSQL result columns and empty isolated server state,Independent fixture asserted in locked Vitest run
+database-table-size-query-generator,sql-tools,PASS,SQLite two single-page objects and requested limit,Independent fixture asserted in locked Vitest run
+database-index-size-query-generator,sql-tools,PASS,SQLite index page count on a known 1024-byte page size,Independent fixture asserted in locked Vitest run
+database-storage-usage-query-generator,sql-tools,PASS,SQLite file uses a schema page and one table page,Independent fixture asserted in locked Vitest run
+database-maintenance-query-generator,sql-tools,PASS,SQLite integrity check and generated index statistics,Independent fixture asserted in locked Vitest run
+database-vacuum-command-generator,sql-tools,PASS,SQLite VACUUM returns unused pages,Independent fixture asserted in locked Vitest run
+database-analyze-command-generator,sql-tools,PASS,SQLite index statistics for two rows with distinct keys,Independent fixture asserted in locked Vitest run
+database-reindex-command-generator,sql-tools,PASS,SQLite collation index rebuild and independent lookup,Independent fixture asserted in locked Vitest run
+database-connection-pool-configuration-generator,sql-tools,PASS,js-yaml decoding of hand-mapped Spring pool settings,Independent fixture asserted in locked Vitest run
+pgbouncer-configuration-generator,sql-tools,PASS,Python INI parsing against documented PgBouncer parameters,Independent fixture asserted in locked Vitest run
+postgresql-replication-configuration-generator,sql-tools,PASS,Documented replication settings with hand-mapped role and slot,Independent fixture asserted in locked Vitest run
+postgresql-hba-configuration-generator,sql-tools,PASS,Documented HBA record fields and TLS authentication,Independent fixture asserted in locked Vitest run
+postgresql-configuration-analyzer,sql-tools,PASS,Hand-classified PostgreSQL configuration with disabled TLS and fsync,Independent fixture asserted in locked Vitest run
+mysql-configuration-analyzer,sql-tools,PASS,Hand-classified MySQL settings for all IPv4 addresses and non-durable commits,Independent fixture asserted in locked Vitest run
+database-docker-compose-generator,sql-tools,PASS,js-yaml decoding of expected local port mapping and persistent volume,Independent fixture asserted in locked Vitest run
+sql-query-playground,sql-tools,PASS,SQLite CLI and hand-computed result with SQL NULL,Independent fixture asserted in locked Vitest run
+postgresql-playground,sql-tools,PASS,Hand-calculated PostgreSQL array and numeric results,Independent fixture asserted in locked Vitest run
+mysql-playground,sql-tools,PASS,Hand-computed SQL subset and SQLite command-line result,Independent fixture asserted in locked Vitest run
+sqlite-playground,sql-tools,PASS,SQLite CLI and hand-computed result with SQL NULL,Independent fixture asserted in locked Vitest run
+sql-query-result-viewer,sql-tools,PASS,Hand-decoded psql pipe table with footer,Independent fixture asserted in locked Vitest run
+sql-query-result-comparison,sql-tools,PASS,Hand-counted row multiplicity and order,Independent fixture asserted in locked Vitest run
+sql-test-case-generator,sql-tools,FAIL,SQLite execution and hand-counted baseline rows,"FAIL: emits a baseline SELECT and comments, with no executable constraint cases; lists SQLite rowid-alias id as a NOT NULL input constraint"
+sql-database-seed-generator,sql-tools,PASS,SQLite foreign-key enforcement and idempotent fixture,Independent fixture asserted in locked Vitest run
+sql-migration-validator,sql-tools,PASS,SQLite DDL and a rejected duplicate column migration,Independent fixture asserted in locked Vitest run
+sql-rollback-script-generator,sql-tools,PASS,SQLite schema inventory after applying the rollback,Independent fixture asserted in locked Vitest run
+sql-transaction-simulator,sql-tools,PASS,"Hand-calculated before, inside and after transaction snapshots",Independent fixture asserted in locked Vitest run
+sql-join-visualizer,sql-tools,PASS,Hand-joined sample customers with an unmatched customer,Independent fixture asserted in locked Vitest run
+sql-window-function-visualizer,sql-tools,PASS,Hand-ranked orders within each customer,Independent fixture asserted in locked Vitest run
+sql-query-execution-visualizer,sql-tools,PASS,"Hand-traced grouping, HAVING and LIMIT",Independent fixture asserted in locked Vitest run
+sql-practice-exercises,sql-tools,PASS,Hand-identified customer with zero orders,Independent fixture asserted in locked Vitest run
+sql-syntax-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-data-types-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-operators-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-functions-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-aggregate-functions-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-string-functions-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-date-and-time-functions-reference,sql-tools,PASS,PostgreSQL extracts the year of an independent fixture date,Independent fixture asserted in locked Vitest run
+sql-mathematical-functions-reference,sql-tools,PASS,PostgreSQL evaluates independently computed power and square root,Independent fixture asserted in locked Vitest run
+sql-window-functions-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-join-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-constraints-reference,sql-tools,PASS,SQLite enforces the CHECK example on the stated boundary,Independent fixture asserted in locked Vitest run
+sql-index-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-transaction-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-isolation-levels-reference,sql-tools,PASS,PostgreSQL reports SERIALIZABLE isolation after the reference statement,Independent fixture asserted in locked Vitest run
+sql-locking-reference,sql-tools,PASS,PostgreSQL converts a three-second lock timeout to milliseconds,Independent fixture asserted in locked Vitest run
+sql-normalization-reference,sql-tools,PASS,Hand-derived dependency violation and decomposition target,Corrected 2NF definition to consider every candidate key; hand-derived example passed
+sql-stored-procedure-reference,sql-tools,PASS,PostgreSQL calls the fixture procedure with the independently expected argument,Independent fixture asserted in locked Vitest run
+sql-trigger-reference,sql-tools,PASS,PostgreSQL creates the example trigger and runs it after an update,Independent fixture asserted in locked Vitest run
+sql-cte-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+sql-query-optimization-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+postgresql-reference,sql-tools,PASS,PostgreSQL updates a conflicting key to the example price,Independent fixture asserted in locked Vitest run
+mysql-reference,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+oracle-database-reference,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+sql-server-reference,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+sqlite-reference,sql-tools,PASS,SQLite executes the reference example against hand-computed fixture rows,Independent fixture asserted in locked Vitest run
+mariadb-reference,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+sql-security-best-practices,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+database-administration-reference,sql-tools,PASS,Documented syntax and hand-mapped example arguments,Independent fixture asserted in locked Vitest run
+xml-to-excel,xml-tools,PASS,Hand-mapped worksheet cells decoded from OOXML,Independent fixture asserted in locked Vitest run
+excel-to-xml,xml-tools,PASS,DOM readback of hand-mapped Excel cells,Independent fixture asserted in locked Vitest run
+xml-to-typescript,xml-tools,PASS,Hand-written fields for XML text and repeated elements,Independent fixture asserted in locked Vitest run
+xml-to-c-sharp,xml-tools,PASS,Hand-written fields for XML text and repeated elements,Independent fixture asserted in locked Vitest run
+xml-to-kotlin,xml-tools,PASS,Hand-written fields for XML text and repeated elements,Independent fixture asserted in locked Vitest run
+xml-to-go,xml-tools,PASS,Hand-written fields for XML text and repeated elements,Independent fixture asserted in locked Vitest run
+xml-to-php,xml-tools,PASS,Hand-written fields for XML text and repeated elements,Independent fixture asserted in locked Vitest run
+xquery-tester,xml-tools,PASS,Hand-filtered and lexically ordered attribute values,Independent fixture asserted in locked Vitest run
+xslt-validator,xml-tools,PASS,System xsltproc executes the XSLT 1.0 fixture and rejects an invalid select,Independent fixture asserted in locked Vitest run
+wsdl-generator,xml-tools,PASS,"DOM traversal of WSDL binding, request QName and escaped endpoint",Independent fixture asserted in locked Vitest run
+xml-security-analyzer,xml-tools,PASS,Hand-identified internal declaration and inert markup indicators,Independent fixture asserted in locked Vitest run
+xml-sanitizer,xml-tools,PASS,DOM parsing of hand-sanitized namespaced XML,Independent fixture asserted in locked Vitest run
+soap-xml-formatter,xml-tools,PASS,DOM readback of SOAP 1.2 envelope and escaped payload,Independent fixture asserted in locked Vitest run
+wsdl-viewer,xml-tools,PASS,Hand-listed WSDL 1.1 components and operation,Independent fixture asserted in locked Vitest run
+wsdl-validator,xml-tools,PASS,Hand-counted WSDL components and duplicate-name rejection,Independent fixture asserted in locked Vitest run
+wsdl-to-soap-request,xml-tools,PASS,DOM readback of WSDL input QName and SOAP envelope version,Independent fixture asserted in locked Vitest run
+xml-syntax-reference,xml-tools,PASS,XML 1.0 predefined entity output decoded by DOM,Independent fixture asserted in locked Vitest run
+xml-namespace-reference,xml-tools,PASS,XML namespace declaration URI reported by the DOM,Independent fixture asserted in locked Vitest run
+xpath-reference,xml-tools,PASS,Native DOM XPath evaluates the published count example,Independent fixture asserted in locked Vitest run
+xquery-reference,xml-tools,PASS,XQuery sequence semantics from a hand-checked quantified expression,Clarified the existential and universal conditions; independent example assertion passed
+xslt-reference,xml-tools,PASS,DOM checks the XSLT 1.0 stylesheet namespace and version,Independent fixture asserted in locked Vitest run
+xsd-reference,xml-tools,PASS,System xmllint checks the minimum inclusive boundary from the example,Independent fixture asserted in locked Vitest run
+dtd-reference,xml-tools,PASS,System xmllint enforces the reference EMPTY declaration,Independent fixture asserted in locked Vitest run
+soap-reference,xml-tools,PASS,W3C SOAP 1.2 envelope namespace,Independent fixture asserted in locked Vitest run
+wsdl-reference,xml-tools,PASS,WSDL 1.1 portType and WSDL 2.0 interface terminology,Independent fixture asserted in locked Vitest run
+xml-encoding-reference,xml-tools,PASS,UTF-8 byte order mark encoded by the native Buffer implementation,Independent fixture asserted in locked Vitest run
+excel-to-yaml,yaml-tools,PASS,js-yaml decodes typed cells from a selected independent workbook sheet,Independent fixture asserted in locked Vitest run
+yaml-to-typescript,yaml-tools,PASS,"Hand-written fields for YAML integer, string and boolean",Independent fixture asserted in locked Vitest run
+yaml-to-c-sharp,yaml-tools,PASS,"Hand-written fields for YAML integer, string and boolean",Independent fixture asserted in locked Vitest run
+yaml-to-kotlin,yaml-tools,PASS,"Hand-written fields for YAML integer, string and boolean",Independent fixture asserted in locked Vitest run
+yaml-to-go,yaml-tools,PASS,"Hand-written fields for YAML integer, string and boolean",Independent fixture asserted in locked Vitest run
+yaml-to-php,yaml-tools,PASS,"Hand-written fields for YAML integer, string and boolean",Independent fixture asserted in locked Vitest run
+yaml-security-analyzer,yaml-tools,PASS,Hand-labeled dummy credential and configuration findings,Independent fixture asserted in locked Vitest run
+yaml-sensitive-data-detector,yaml-tools,PASS,Hand-labeled password value and source offset,Independent fixture asserted in locked Vitest run
+yaml-sensitive-data-masking,yaml-tools,PASS,js-yaml decoding against hand-redacted anchor and alias values,Independent fixture asserted in locked Vitest run
+yaml-secret-scanner,yaml-tools,PASS,Hand-labeled dummy credential and test connection URI,Independent fixture asserted in locked Vitest run
+yaml-unsafe-tag-detector,yaml-tools,PASS,Hand-classified inert custom and YAML core tags,Independent fixture asserted in locked Vitest run
+yaml-alias-expansion-analyzer,yaml-tools,PASS,Hand-counted alias expansion of a two-element sequence,Independent fixture asserted in locked Vitest run
+yaml-sanitizer,yaml-tools,PASS,js-yaml decoding of a hand-sanitized document,Independent fixture asserted in locked Vitest run
+yaml-configuration-security-checker,yaml-tools,PASS,Hand-labeled insecure settings and safe controls,Independent fixture asserted in locked Vitest run
+helm-values-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+helm-values-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+kustomize-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+github-actions-workflow-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+github-actions-workflow-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+gitlab-ci-cd-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+gitlab-ci-cd-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+azure-pipelines-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+azure-pipelines-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+bitbucket-pipelines-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+circleci-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+ansible-playbook-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+ansible-playbook-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+ansible-inventory-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+argo-cd-application-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+tekton-pipeline-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+prometheus-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+alertmanager-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+spring-boot-yaml-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+spring-boot-yaml-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+spring-boot-properties-converter,yaml-tools,PASS,Hand-flattened Spring properties keys and values,Independent fixture asserted in locked Vitest run
+spring-boot-profile-generator,yaml-tools,PASS,js-yaml stream decoding of base and profile override,Independent fixture asserted in locked Vitest run
+openapi-yaml-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+openapi-yaml-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+swagger-yaml-viewer,yaml-tools,PASS,Hand-extracted OpenAPI operation and filtered result,Independent fixture asserted in locked Vitest run
+asyncapi-yaml-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+asyncapi-yaml-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+traefik-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+haproxy-data-plane-api-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,Independent fixture asserted in locked Vitest run
+cloudformation-template-generator,yaml-tools,PASS,js-yaml decoding of a hand-wrapped SQS resource template,Independent fixture asserted in locked Vitest run
+cloudformation-template-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,Independent fixture asserted in locked Vitest run
+yaml-syntax-reference,yaml-tools,PASS,js-yaml decodes two separate YAML documents from the reference example,Independent fixture asserted in locked Vitest run
+yaml-data-types-reference,yaml-tools,PASS,js-yaml reads an octal scalar as hand-calculated decimal 493,Independent fixture asserted in locked Vitest run
+yaml-anchors-and-aliases-reference,yaml-tools,PASS,js-yaml resolves the example alias to the same anchored object,Independent fixture asserted in locked Vitest run
+yaml-tags-reference,yaml-tools,PASS,js-yaml event parser identifies the local tag and scalar value,Independent fixture asserted in locked Vitest run
+yaml-multiline-strings-reference,yaml-tools,PASS,js-yaml applies YAML folded block and clip rules,Independent fixture asserted in locked Vitest run
+yaml-schema-reference,yaml-tools,PASS,js-yaml core and failsafe scalar resolution,Independent fixture asserted in locked Vitest run
+yaml-1-1-and-1-2-comparison,yaml-tools,PASS,YAML 1.1 and 1.2 agree on quoted strings,Independent fixture asserted in locked Vitest run
+docker-compose-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,Independent fixture asserted in locked Vitest run
+kubernetes-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,Independent fixture asserted in locked Vitest run
+ci-cd-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,Independent fixture asserted in locked Vitest run
+spring-boot-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,Independent fixture asserted in locked Vitest run
+openapi-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,Independent fixture asserted in locked Vitest run
 word-to-txt,document-office-tools,NOT TESTED,,No verified media or document fixture run in this batch
 word-to-html,document-office-tools,NOT TESTED,,No verified media or document fixture run in this batch
 word-to-markdown,document-office-tools,NOT TESTED,,No verified media or document fixture run in this batch

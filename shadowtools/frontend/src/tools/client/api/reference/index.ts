@@ -36,7 +36,7 @@ const DEFS: Record<string, Def> = {
       "ចាប់ផ្ដើមនៅទីនេះដើម្បីរចនា ឬពិនិត្យ REST API សូមបើកឯកសារយោង CRUD, pagination, versioning និង error សម្រាប់ប្រធានបទនីមួយៗលម្អិត។",
     ],
     sections: restSections,
-    sample: { query: "idempotent" },
+    sample: { query: "resource" },
     related: ["rest-api-crud-reference", "http-methods-reference", "api-development-best-practices"],
   },
   "http-methods-reference": {

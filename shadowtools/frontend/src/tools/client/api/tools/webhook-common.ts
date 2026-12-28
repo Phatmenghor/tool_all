@@ -98,7 +98,8 @@ export function genericFrom(o: Opts): GenericScheme {
     header,
     alg: o.choice("sigAlg", HMAC_ALGS, "sha256"),
     encoding: o.choice("sigEncoding", ["hex", "base64", "base64url"] as const, "hex"),
-    prefix: o.str("sigPrefix", GENERIC_DEFAULT.prefix) ?? "",
+    // An emptied field means "no prefix"; only a missing option takes the default.
+    prefix: o.raw.sigPrefix === "" ? "" : (o.str("sigPrefix", GENERIC_DEFAULT.prefix) ?? ""),
     withTimestamp: o.bool("signTimestamp", false),
     timestampHeader: tsHeader,
   };

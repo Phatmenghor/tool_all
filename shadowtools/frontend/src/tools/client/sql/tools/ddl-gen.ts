@@ -532,7 +532,9 @@ export const ddlGenTools: Record<string, SqlTool> = {
           .join(", ")})`;
       } else if (operator === "BETWEEN") {
         const [a, b] = splitList(value, ["0", "100"]);
-        expr = `${qC} BETWEEN ${Number(a) || 0} AND ${Number(b) || 100}`;
+        const lower = Number(a);
+        const upper = Number(b);
+        expr = `${qC} BETWEEN ${Number.isFinite(lower) ? lower : 0} AND ${Number.isFinite(upper) ? upper : 100}`;
       } else {
         expr = `${qC} ${operator} ${/^-?\d+(\.\d+)?$/.test(value) ? value : quoteLiteral(value, dialect)}`;
       }

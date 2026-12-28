@@ -240,7 +240,7 @@ export const adminTools: Record<string, SqlTool> = {
       const dialect = getDialect(opts);
       const minSeconds = opts.int("minRunningSeconds", 5, 0, 86400);
       const queries: Record<string, string> = {
-        postgresql: `SELECT pid, usename, application_name, state, now() - query_start AS duration, wait_event_type, wait_event, LEFT(query, 200) AS query\nFROM pg_stat_activity\nWHERE state <> 'idle' AND now() - query_start >= INTERVAL '${minSeconds} seconds'\nORDER BY duration DESC;`,
+        postgresql: `SELECT pid, usename, application_name, state, statement_timestamp() - query_start AS duration, wait_event_type, wait_event, LEFT(query, 200) AS query\nFROM pg_stat_activity\nWHERE state <> 'idle' AND statement_timestamp() - query_start >= INTERVAL '${minSeconds} seconds'\nORDER BY duration DESC;`,
         mysql: `SELECT id, user, host, db, command, time AS duration_sec, state, LEFT(info, 200) AS query\nFROM information_schema.processlist\nWHERE command <> 'Sleep' AND time >= ${minSeconds}\nORDER BY time DESC;`,
         mariadb: `SELECT id, user, host, db, command, time AS duration_sec, state, LEFT(info, 200) AS query\nFROM information_schema.processlist\nWHERE command <> 'Sleep' AND time >= ${minSeconds}\nORDER BY time DESC;`,
         oracle: `SELECT sid, serial#, username, status, last_call_et AS duration_sec, event\nFROM v$session\nWHERE type = 'USER' AND status = 'ACTIVE' AND last_call_et >= ${minSeconds}\nORDER BY last_call_et DESC;`,

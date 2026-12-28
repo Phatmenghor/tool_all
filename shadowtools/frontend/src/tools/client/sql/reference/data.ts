@@ -463,8 +463,8 @@ export const SQL_REFERENCE_ENTRIES: Record<string, readonly SqlRefEntry[]> = {
     ],
     [
       "2NF (Second Normal Form)",
-      "In 1NF and no non-key attribute depends on only part of a composite primary key.",
-      "ស្ថិតក្នុង 1NF និងគ្មានវាលណាមួយអាស្រ័យតែលើផ្នែកខ្លះនៃ composite PK។",
+      "In 1NF, with no partial dependency of a non-prime attribute on any candidate key. A non-prime attribute belongs to no candidate key.",
+      "ស្ថិតក្នុង 1NF ហើយគ្មានគុណលក្ខណៈដែលមិនមែនជាផ្នែកនៃសោបេក្ខភាពណាមួយ អាស្រ័យលើផ្នែកខ្លះនៃសោបេក្ខភាពណាមួយឡើយ។",
       "Move product_name out of order_items(order_id, product_id) into products(id).",
       "Relational design standard.",
     ],

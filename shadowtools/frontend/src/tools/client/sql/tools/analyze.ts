@@ -519,9 +519,16 @@ export const analysisTools: Record<string, SqlTool> = {
             .trim()
             .toUpperCase();
           const baseWord = base.split(/\s+/)[0];
-          const valid = allowed.has(base) || allowed.has(baseWord);
-          columnsChecked.push({ table: tbl.name, column: col.name, rawType: col.rawType, canonicalType: col.canonicalType, valid });
-          if (!valid) {
+          const supported = allowed.has(base) || allowed.has(baseWord);
+          const missingVarcharLength = (dialect === "mysql" || dialect === "mariadb") && base === "VARCHAR" && !col.length;
+          columnsChecked.push({
+            table: tbl.name,
+            column: col.name,
+            rawType: col.rawType,
+            canonicalType: col.canonicalType,
+            valid: supported && !missingVarcharLength,
+          });
+          if (!supported) {
             findings.push({
               severity: "error",
               code: "UNSUPPORTED_TYPE",
@@ -529,7 +536,7 @@ export const analysisTools: Record<string, SqlTool> = {
               suggestion: `Canonical type "${col.canonicalType}" can be mapped via Database Data Type Converter.`,
             });
           }
-          if ((dialect === "mysql" || dialect === "mariadb") && base === "VARCHAR" && !col.length) {
+          if (missingVarcharLength) {
             findings.push({
               severity: "error",
               code: "MISSING_VARCHAR_LENGTH",

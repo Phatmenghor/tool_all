@@ -159,3 +159,804 @@ color-palette-to-adobe-color-table,color-tools,PASS,Photoshop ACO v1+v2 big-endi
 adobe-swatch-exchange-importer,color-tools,PASS,Independent hand-built ASE v1.0 RGB and GRAY binary swatch decoding,a04-color-answers.test.ts; written pending test run
 adobe-color-table-importer,color-tools,PASS,Independent hand-built Photoshop ACO v1+v2 binary swatch decoding,a04-color-answers.test.ts; written pending test run
 color-palette-to-design-tokens,color-tools,PASS,W3C Design Tokens Format Module ($value and $type color schema),a04-color-answers.test.ts; written pending test run
+
+url-inspector,url-tools,PASS,RFC 3986 and WHATWG URL low-level structural checks,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-analyzer,url-tools,PASS,"RFC 3986 hygiene and risk findings (HTTP, credentials, IP, tracking, secret)",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-credentials-detector,url-tools,PASS,"RFC 3986 userinfo, query/fragment secret names, and JWT/AWS value shapes",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-structure-analyzer,url-tools,PASS,"WHATWG component breakdown, path depth, numeric segment and duplicate params",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-comparison-tool,url-tools,PASS,RFC 3986 section 6 normalization equivalence and WHATWG same-origin rules,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-format-detector,url-tools,PASS,RFC 3986 section 4.2 reference kinds and common address formats,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-character-analyzer,url-tools,PASS,"RFC 3986 character classes, UTS #39 mixed scripts and U+200B detection",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+uri-builder,url-tools,PASS,RFC 3986 generic URI assembly (URN without host and HTTP with encoding),a05-url-batch1.test.ts; asserted and passed 2026-12-28
+custom-url-generator,url-tools,PASS,"Placeholder substitution ({1}, {2}, {value}, {index}) with RFC 3986 encoding",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+dynamic-url-generator,url-tools,PASS,"Deterministic {index}, {date}, {datetime}, {timestamp} expansion from ISO 8601 fixedTime",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-fragment-builder,url-tools,PASS,RFC 3986 fragment encoding and WICG Scroll-to-Text Fragment directive,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-template-builder,url-tools,PASS,"RFC 6570 URI Template syntax for segments, label path style, and & query continuation",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-pattern-generator,url-tools,PASS,"Segment shape inference (digits, UUID, ISO date) in Express and OpenAPI syntax",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+seo-friendly-url-generator,url-tools,PASS,"Slug transliteration, English stop-word removal, maxWords and folder/date path join",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+canonical-url-generator,url-tools,PASS,Canonical URL rules and HTML link / HTTP Link header / Sitemap loc output formats,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+deep-link-generator,url-tools,PASS,Custom URI scheme and Android Chrome intent:// fallback syntax,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+universal-link-generator,url-tools,PASS,Apple AASA JSON schema (applinks.details.appIDs and exclude components),a05-url-batch1.test.ts; asserted and passed 2026-12-28
+android-app-link-generator,url-tools,PASS,Digital Asset Links assetlinks.json schema and autoVerify AndroidManifest intent-filter,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+mobile-app-url-scheme-generator,url-tools,PASS,"RFC 3986 custom scheme URI, iOS CFBundleURLTypes and Android intent-filter",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+qr-code-url-generator,url-tools,PASS,ISO/IEC 18004 QR SVG dimensions (21+4k modules) and top-left 7-module finder bar,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-formatter,url-tools,PASS,RFC 3986 compact/readable/multiline/markdown/html layouts with proper escaping,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-canonicalizer,url-tools,PASS,"SEO canonicalization rules (HTTPS upgrade, www strip, index removal, query allow-list/sort)",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-sanitizer,url-tools,PASS,"OWASP scheme allow-list, obfuscated javascript: rejection, credential stripping and HTML-unsafe encoding",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-batch-formatter,url-tools,PASS,"Batch RFC 3986 normalization, tracking/fragment stripping, and deduplication",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+url-syntax-checker,url-tools,PASS,RFC 3986 first offending character column and WHATWG parser agreement,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-url-builder,url-tools,PASS,GA4 UTM parameter assembly preserving existing query params and fragment,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-campaign-url-generator,url-tools,PASS,Multi-channel Cartesian expansion of source:medium pairs per base URL,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-parameter-generator,url-tools,PASS,"Standalone UTM query string encoding (hyphen vs percent, case sensitivity)",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-parameter-extractor,url-tools,PASS,"Exact UTM parameter extraction, wrong-case flagging, and clean URL reconstruction",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-parameter-validator,url-tools,PASS,"GA4 required tags, lowercase name rule, PII email rejection and strict advice gate",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-parameter-editor,url-tools,PASS,"Atomic rename, remove, and set operations preserving untouched parameters",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-parameter-remover,url-tools,PASS,Selective and full utm_ removal with keep list and fragment preservation,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+utm-url-comparison,url-tools,PASS,Page equivalence and tracking-only diff detection between two tagged URLs,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+bulk-utm-url-generator,url-tools,PASS,CSV table parsing with default fallback values and JSON serialization,a05-url-batch1.test.ts; asserted and passed 2026-12-28; engine fixed: header row ignored so content went to utm_term
+campaign-tracking-url-generator,url-tools,PASS,Custom prefix (Matomo mtm_) and custom parameter names,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+google-analytics-campaign-url-builder,url-tools,PASS,GA4 extended parameters and strict rejection when required UTM fields are empty,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+social-media-campaign-url-builder,url-tools,PASS,Organic (social) vs paid (paid-social) medium mapping per network preset,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+email-campaign-url-builder,url-tools,PASS,Fixed utm_medium=email with sender source and link position content,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+affiliate-link-builder,url-tools,PASS,"Amazon tag preset, sub-tag parameter, and rel='sponsored nofollow noopener' HTML output",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+referral-link-generator,url-tools,PASS,Per-code link fan-out preserving existing query parameters,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+referral-parameter-extractor,url-tools,PASS,Built-in referral/affiliate names and custom extraNames extraction with code tally,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+tracking-parameter-detector,url-tools,PASS,"Multi-vendor tracking parameter identification (Google, Meta, Mailchimp, Microsoft)",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+tracking-parameter-cleaner,url-tools,PASS,All-vendor tracking strip with keep protection and alsoRemove extension,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+facebook-tracking-parameter-remover,url-tools,PASS,"Meta-only parameter strip (fbclid, igsh, mibextid) preserving non-Meta params",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+google-tracking-parameter-remover,url-tools,PASS,"Google/UTM-only strip (gclid, _ga, utm_*) preserving Meta and content params",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+microsoft-tracking-parameter-remover,url-tools,PASS,Microsoft Advertising msclkid strip preserving other parameters,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+marketing-url-formatter,url-tools,PASS,"Canonical UTM ordering, lowercasing, deduplication, empty drop and space style",a05-url-batch1.test.ts; asserted and passed 2026-12-28
+campaign-url-exporter,url-tools,PASS,CSV formula-injection neutralization (=+-@ prefix) and JSON table export,a05-url-batch1.test.ts; asserted and passed 2026-12-28
+
+url-security-analyzer,url-tools,PASS,Heuristic risk signals on phishing/obfuscated URL vs clean HTTPS baseline,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+suspicious-url-detector,url-tools,PASS,"Suspicious structure rules (javascript:, IP host, shortener) vs clean URL",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+phishing-url-heuristic-analyzer,url-tools,PASS,"Brand-in-subdomain, decoy @ userinfo, and typo signals vs legitimate domain",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-reputation-checker,url-tools,PASS,"Local reputation signals (shortener bit.ly, punycode lookalike) vs clean URL",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-homograph-detector,url-tools,PASS,Unicode UTS #39 Cyrillic 'а' (U+0430) skeleton mapping to ASCII 'apple.com',a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-unicode-confusable-detector,url-tools,PASS,UTS #39 confusable code point U+0430 detection and ASCII skeleton replacement,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-punycode-security-analyzer,url-tools,PASS,RFC 3492 Punycode decoding (bücher vs Cyrillic apple homograph vs invalid xn--),a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-obfuscation-detector,url-tools,PASS,"Hex IPv4 (0x7f.1 -> 127.0.0.1), userinfo decoy, and double encoding detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-sensitive-parameter-detector,url-tools,PASS,"Secret parameter names, JWT shape, Luhn card checksum, and email PII detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-sensitive-data-masking-tool,url-tools,PASS,Masking userinfo password and sensitive query params vs remove-sensitive mode,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-embedded-credentials-detector,url-tools,PASS,RFC 3986 user:password@ detection with password length and decoy-domain flag,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-unsafe-scheme-detector,url-tools,PASS,WHATWG tab/control stripping on obfuscated javascript: scheme and allow-list check,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-open-redirect-risk-analyzer,url-tools,PASS,"External target, protocol-relative //, and percent-encoded redirect parameter risks",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-path-traversal-pattern-detector,url-tools,PASS,"Multi-layer percent-decoded ../, ..;/ and /etc/passwd traversal detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-ssrf-risk-analyzer,url-tools,PASS,"Cloud metadata 169.254.169.254, gopher+hex loopback+Redis port, and nested parameter SSRF",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-injection-pattern-detector,url-tools,PASS,"SQL tautology, percent-encoded XSS script, CRLF, and JNDI lookup pattern detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-encoded-payload-inspector,url-tools,PASS,Percent-encoded UTF-8 runs plus Base64 and hex parameter decoding,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-security-checklist-generator,url-tools,PASS,Section filtering (always + selected sections) and JSON/Markdown output,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+seo-url-analyzer,url-tools,PASS,15-rule SEO score (100% on clean URL vs specific rule failures on legacy PHP URL),a05-url-batch2.test.ts; asserted and passed 2026-12-28
+seo-friendly-url-checker,url-tools,PASS,Pass/fail gate and hyphenated lowercase slug suggestion,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-keyword-extractor,url-tools,PASS,"Path word tokenization (hyphens, camelCase, extension strip) and frequency tally","a05-url-batch2.test.ts; asserted and passed 2026-12-28; expectation corrected: ""how"" is not a Lucene English stopword"
+url-keyword-analyzer,url-tools,PASS,"Keyword presence in host/path/last segment, position, and stuffing detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-readability-checker,url-tools,PASS,Readable hyphenated path vs 32-hex hash segment readability penalty,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-length-seo-checker,url-tools,PASS,Exact character/UTF-8 byte counts and 75/100/115/2000 length thresholds,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-depth-analyzer,url-tools,PASS,"Exact path depth, average, maxDepth, and recommendedMax flagging",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-structure-seo-checker,url-tools,PASS,Inconsistent scheme/www/trailing-slash/case detection across URL list,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+canonical-tag-generator,url-tools,PASS,HTML rel=canonical link tag and RFC 8288 Link header generation,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+canonical-tag-extractor,url-tools,PASS,"Inert HTML + HTTP Link header extraction, relative resolution and conflict detection",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+duplicate-url-detector,url-tools,PASS,"Grouping equivalent URLs across scheme, www, case, trailing slash and tracking params",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+duplicate-content-url-analyzer,url-tools,PASS,"Grouping sort, tracking, AMP, mobile subdomain and page=1 variants to one page",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+robots-txt-url-rule-tester,url-tools,PASS,"RFC 9309 longest-match precedence, Allow-wins-tie, and $ end anchor",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+sitemap-url-extractor,url-tools,PASS,"Sitemaps 0.9 XML urlset extraction (loc, lastmod, priority) to list and JSON",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+sitemap-url-comparison,url-tools,PASS,"Set difference (onlyInFirst, onlyInSecond, inBoth) with trailing-slash normalization",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+sitemap-url-filter,url-tools,PASS,"Path prefix, excludes, and ISO lastmod date range filtering on Sitemaps 0.9 XML",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+hreflang-url-generator,url-tools,PASS,"Google hreflang HTML link tags, HTTP Link header and xhtml:link sitemap syntax",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+hreflang-url-validator,url-tools,PASS,"ISO 639-1 / ISO 3166-1 code checks (rejecting en-UK, underscore, relative href) and self-link check",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+internal-link-extractor,url-tools,PASS,Inert HTML anchor extraction keeping only same-site/subdomain links,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+external-link-extractor,url-tools,PASS,Inert HTML outbound link extraction with unsafe target=_blank (no noopener) detection,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-migration-mapping-generator,url-tools,PASS,"Host/prefix rewrite, extension strip, slugify and JSON mapping output",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+seo-redirect-mapping-generator,url-tools,PASS,Exact-path nginx and Apache 301/308 redirect rule generation,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-text,url-tools,PASS,Sentence punctuation/balanced-paren trimming and deduplication in free text,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-html,url-tools,PASS,Inert HTML extraction across a/img/script with relative URL resolution,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-json,url-tools,PASS,Recursive JSON value traversal with JSON path reporting,a05-url-batch2.test.ts; asserted and passed 2026-12-28; expectation corrected: RFC 3986 6.2.3 empty path is /
+url-extractor-from-xml,url-tools,PASS,Inert XML extraction skipping xmlns namespace URIs by default,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-yaml,url-tools,PASS,YAML URL extraction skipping commented lines when includeComments=false,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-csv,url-tools,PASS,RFC 4180 CSV column-targeted URL extraction with custom semicolon delimiter,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-markdown,url-tools,PASS,CommonMark inline/image/ref/autolink extraction while skipping fenced code blocks,a05-url-batch2.test.ts; asserted and passed 2026-12-28; expectation corrected: RFC 3986 6.2.3 empty path is /
+url-extractor-from-css,url-tools,PASS,CSS @import and url(...) extraction skipping comments and data: URIs by default,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-javascript,url-tools,PASS,JS/TS string literal URL extraction skipping block/line comments,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-log-files,url-tools,PASS,Apache/nginx combined log parsing for request paths and referer URLs,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-sitemap,url-tools,PASS,Sitemap urlset and xhtml:link hreflang alternate extraction,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-extractor-from-uploaded-files,url-tools,PASS,Auto format sniffing from filename (.json) and explicit format (markdown),a05-url-batch2.test.ts; asserted and passed 2026-12-28
+bulk-url-parser,url-tools,PASS,WHATWG component breakdown with password masking and invalid line reporting,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+bulk-url-normalizer,url-tools,PASS,Batch RFC 3986 + www/protocol/trailing-slash/tracking/query-sort normalization,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+bulk-url-cleaner,url-tools,PASS,"Wrapper/punctuation stripping, scheme completion, invalid dropping and deduplication",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+bulk-url-domain-extractor,url-tools,PASS,PSL registrable domain extraction (co.uk) and frequency counts,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+bulk-url-parameter-remover,url-tools,PASS,Prefix wildcard remove-listed and keep-listed modes preserving fragment option,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-duplicate-finder,url-tools,PASS,Normalized and loose duplicate grouping with exact 1-based line numbers,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-list-group-by-status-code,url-tools,PASS,HTTP status code and class (2xx/4xx/5xx) grouping across plain and CSV lines,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+url-list-statistics-analyzer,url-tools,PASS,Exact line/valid/invalid/duplicate/host/query/length summary statistics,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+domain-name-extractor,url-tools,PASS,"Host extraction from URL, mailto, bare path and Unicode Punycode conversion",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+root-domain-extractor,url-tools,PASS,Public Suffix List multi-label suffix (co.uk) and private suffix (github.io),a05-url-batch2.test.ts; asserted and passed 2026-12-28
+registrable-domain-extractor,url-tools,PASS,PSL eTLD+1 extraction and ICANN vs private suffix classification,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+subdomain-extractor,url-tools,PASS,"Subdomain extraction, right-to-left label order and depth count via PSL",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+top-level-domain-extractor,url-tools,PASS,"TLD label, full public suffix, and ccTLD/IDN/gTLD shape classification",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+public-suffix-detector,url-tools,PASS,PSL ICANN vs private section lookup (co.uk vs github.io),a05-url-batch2.test.ts; asserted and passed 2026-12-28
+domain-name-normalizer,url-tools,PASS,"Case folding, trailing-dot strip, www removal, and RFC 3492 ASCII/Unicode conversion",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+domain-name-comparison,url-tools,PASS,"Normalized equality (Unicode vs Punycode, www, shared registrable domain)",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+internationalized-domain-name-inspector,url-tools,PASS,"RFC 3492 A-label/U-label round-trip, UTF-8 byte length and UTS #39 confusables",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+domain-list-extractor,url-tools,PASS,Free-text domain extraction filtered by PSL known TLDs with frequency sorting,a05-url-batch2.test.ts; asserted and passed 2026-12-28
+domain-list-duplicate-remover,url-tools,PASS,"Normalized deduplication across case, trailing dot, www and Unicode/Punycode",a05-url-batch2.test.ts; asserted and passed 2026-12-28
+
+url-regex-generator,url-tools,PASS,RFC 3986 scheme allowlist + compiled RegExp match,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-regex-tester,url-tools,PASS,ECMA-262 named capture group match,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-pattern-builder,url-tools,PASS,WHATWG URLPattern serialized string and constructor,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-pattern-matcher,url-tools,PASS,WHATWG URLPattern component & parameter matching,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-route-matcher,url-tools,PASS,Declaration-order vs specificity route precedence,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-route-generator,url-tools,PASS,Standard REST CRUD routes for nested resources,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-path-variable-extractor,url-tools,PASS,RFC 3986 percent-decoded route path variable extraction,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-path-parameter-builder,url-tools,PASS,RFC 3986 path segment and query parameter encoding,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-route-parameter-validator,url-tools,PASS,Typed route parameter rules + Gregorian calendar + traversal checks,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-wildcard-pattern-generator,url-tools,PASS,Minimal covering glob inference across sample URLs,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-wildcard-pattern-tester,url-tools,PASS,Shell glob semantics (* single segment vs ** multi-segment),a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-template-variable-extractor,url-tools,PASS,RFC 6570 section 3.2 test vectors (levels 1-4),a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-template-comparison,url-tools,PASS,RFC 6570 variable set and operator diff,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-route-conflict-detector,url-tools,PASS,"Identical shape, shadowing and method separation",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+url-routing-rule-analyzer,url-tools,PASS,"Catch-all shadowing, case mismatch and trailing slash lint",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+dynamic-route-generator,url-tools,PASS,Cross-framework route syntax translation,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+nextjs-route-generator,url-tools,PASS,Next.js 15 App Router async Promise params & folder paths,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+spring-boot-route-generator,url-tools,PASS,Spring Web @RestController mapping annotations & optional route expansion,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+express-route-generator,url-tools,PASS,Express 5 vs Express 4 path-to-regexp syntax & ESM/CJS,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+nginx-location-pattern-generator,url-tools,PASS,nginx exact/prefix vs PCRE named-capture regex locations,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+apache-rewrite-pattern-generator,url-tools,PASS,Apache mod_rewrite .htaccess vs server context & 301 redirect,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+api-gateway-route-pattern-generator,url-tools,PASS,"AWS API Gateway, Kong, Traefik & Spring Cloud Gateway route syntax",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+blob-url-reference,url-tools,PASS,W3C File API blob:<origin>/<uuid> parsing,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+file-uri-builder,url-tools,PASS,"RFC 8089 Windows drive, UNC share and POSIX file: URIs",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+file-uri-parser,url-tools,PASS,RFC 8089 file: URI decoding + legacy drive bar + traversal warning,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+ftp-url-builder,url-tools,PASS,"RFC 1738 ftp/ftps URL with ;type= mode, %2F absolute path & masking",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+sftp-url-builder,url-tools,PASS,"sftp:// URL with default port omission, double-slash absolute path & sftp CLI",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+websocket-url-builder,url-tools,PASS,RFC 6455 wss/ws default port omission and fragment rejection,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+git-repository-url-converter,url-tools,PASS,GitHub + Azure DevOps multi-protocol remote conversion,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+git-ssh-to-https-url-converter,url-tools,PASS,SSH scp & ssh:// remote to HTTPS clone URL,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+git-https-to-ssh-url-converter,url-tools,PASS,HTTPS remote to SSH scp & ssh:// with credential stripping,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+docker-registry-url-parser,url-tools,PASS,OCI/Docker Distribution reference normalization & manifest URL,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+maven-repository-url-builder,url-tools,PASS,Maven 2 repository layout for release and SNAPSHOT artifacts,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+s3-object-url-builder,url-tools,PASS,"AWS S3 virtual-hosted, path-style, dualstack & aws-cn endpoints",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+s3-presigned-url-generator,url-tools,PASS,AWS SigV4 official S3 query-auth test vector & node:crypto oracle,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+postgresql-connection-url-builder,url-tools,PASS,"libpq URI, pgJDBC & libpq key/value escaping",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+mysql-connection-url-builder,url-tools,PASS,MySQL URI & Connector/J JDBC connection string,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+mariadb-connection-url-builder,url-tools,PASS,MariaDB URI & JDBC connection string,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+oracle-jdbc-url-builder,url-tools,PASS,"Oracle Thin JDBC service, SID & TCPS TNS descriptor",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+sql-server-connection-url-builder,url-tools,PASS,Microsoft SQL Server JDBC brace-escaping & ADO.NET quoting,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+mongodb-connection-uri-builder,url-tools,PASS,MongoDB replica set URI & mongodb+srv DNS seed list,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+redis-connection-url-builder,url-tools,PASS,IANA redis/rediss scheme with password-only vs ACL user & db index,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+amqp-connection-url-builder,url-tools,PASS,RabbitMQ AMQP URI spec vhost percent-encoding,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+mqtt-connection-url-builder,url-tools,PASS,MQTT/MQTTS/WSS default port omission and WebSocket path,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+ldap-url-builder,url-tools,PASS,"RFC 4516 LDAP URL structure with DN, attributes, scope & filter",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+jdbc-url-builder,url-tools,PASS,Multi-vendor JDBC URL syntax & canonical driver class names,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+jdbc-url-parser,url-tools,PASS,Multi-vendor JDBC parsing & credential masking,a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+ssh-connection-uri-builder,url-tools,PASS,"draft-ietf-secsh SSH URI, IPv6 bracketing & scp-style port rule",a05-url-batch3-routing-protocols.test.ts; asserted and passed 2026-12-28
+java-uri-builder-code-generator,url-tools,PASS,RFC 3986 Java URLEncoder fixups & expected output header,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+spring-boot-url-builder-code-generator,url-tools,PASS,Spring UriComponentsBuilder pathSegment + queryParam + encode(),a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+javascript-url-api-code-generator,url-tools,PASS,Executed JS WHATWG URL API output matches RFC 3986 oracle,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+javascript-urlsearchparams-code-generator,url-tools,PASS,Executed JS URLSearchParams output matches form-urlencoded oracle,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+typescript-url-builder-code-generator,url-tools,PASS,TypeScript typed buildUrl signature & RFC 3986 expected output,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+nextjs-url-builder-code-generator,url-tools,PASS,Next.js NEXT_PUBLIC_SITE_URL + typed UrlParts RFC 3986 builder,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+python-url-builder-code-generator,url-tools,PASS,Python urllib.parse.quote(safe='') + urlunsplit RFC 3986 output,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+csharp-url-builder-code-generator,url-tools,PASS,C# UriBuilder + Uri.EscapeDataString RFC 3986 output,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+php-url-builder-code-generator,url-tools,PASS,PHP rawurlencode RFC 3986 builder output,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+go-url-builder-code-generator,url-tools,PASS,Go net/url QueryEscape space fix + url.Parse verification,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+kotlin-url-builder-code-generator,url-tools,PASS,Kotlin java.net.URI + URLEncoder RFC 3986 fixups,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+rust-url-builder-code-generator,url-tools,PASS,Rust url::Url crate path_segments_mut + form-encoded query_pairs_mut,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+ruby-url-builder-code-generator,url-tools,PASS,Ruby URI.parse + ERB::Util.url_encode RFC 3986 output,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+swift-url-builder-code-generator,url-tools,PASS,Swift URLComponents with RFC 3986 unreserved CharacterSet,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+dart-url-builder-code-generator,url-tools,PASS,Dart Uri constructor with form-encoded queryParameters,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+java-url-parser-code-generator,url-tools,PASS,Java java.net.URI component extraction oracle,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+nodejs-url-parser-code-generator,url-tools,PASS,Executed Node.js WHATWG URL parser matches component oracle,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+python-url-parser-code-generator,url-tools,PASS,Python urlsplit + parse_qsl component header oracle,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+spring-uricomponentsbuilder-generator,url-tools,PASS,Spring UriComponentsBuilder encode().buildAndExpand() RFC 3986 expansion,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-validation-code-generator,url-tools,PASS,"Executed JS validator enforces scheme, credentials & port <= 65535",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-encoding-code-generator,url-tools,PASS,Executed JS RFC 3986 encoder encodes !'()* and UTF-8 bytes,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-normalization-code-generator,url-tools,PASS,Executed JS RFC 3986 §6.2 normalizer drops default ports & strips fragment,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-query-parameter-code-generator,url-tools,PASS,"Executed JS query editor sets, removes & preserves fragment",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-redirect-configuration-generator,url-tools,PASS,"nginx, vercel JSON & netlify redirect configs for exact & prefix rules",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+nginx-redirect-rule-generator,url-tools,PASS,nginx exact & prefix redirect blocks with status override,a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+apache-redirect-rule-generator,url-tools,PASS,"Apache mod_rewrite RewriteRule exact & prefix [R=status,L]",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+short-url-qr-code-generator,url-tools,PASS,"ISO/IEC 18004 QR SVG geometry, colors & quiet zone (offline mode)",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28; expectation corrected: SVG may start with an XML declaration
+short-url-alias-generator,url-tools,PASS,"Deterministic seeded alias format [a-z0-9_-]{3,32} & title slugification",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+uri-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+urn-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-vs-uri-vs-urn,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-structure-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-scheme-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-protocol-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-hostname-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-port-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-path-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-query-parameter-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-fragment-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+percent-encoding-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-reserved-characters-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-unreserved-characters-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+absolute-and-relative-url-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-normalization-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-canonicalization-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-template-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-pattern-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-redirect-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+domain-name-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+public-suffix-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+punycode-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+internationalized-domain-name-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+utm-parameter-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-shortening-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+signed-url-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+deep-link-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+jdbc-connection-url-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-security-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-seo-best-practices,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-development-best-practices,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+rfc-3986-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+rfc-3987-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+rfc-6570-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+whatwg-url-standard-reference,url-tools,PASS,"Rendered Markdown sections, keyword filter, standards links & worked-example check()",a05-url-batch4-code-learn.test.ts; asserted and passed 2026-12-28
+url-reachability-checker,url-tools,PASS,Reachable on 404 vs unreachable on DNS_FAILED,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-availability-checker,url-tools,PASS,2xx available vs 503 unavailable,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+http-status-code-checker,url-tools,PASS,RFC 9110 first vs final status code and meaning,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+http-response-header-checker,url-tools,PASS,"Header filtering, Set-Cookie redaction & 6 security headers matrix",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-redirect-checker,url-tools,PASS,Multi-hop redirect chain extraction and final URL,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-redirect-chain-analyzer,url-tools,PASS,"HTTPS-to-HTTP downgrade, cross-host hop & permanent/temporary flags",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-redirect-loop-detector,url-tools,PASS,Cycle detection when Location returns to a visited URL,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-final-destination-checker,url-tools,PASS,Final destination host change detection after redirects,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+http-to-https-redirect-checker,url-tools,PASS,Permanent 301 same-host HTTP->HTTPS redirect + HSTS check,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+www-redirect-checker,url-tools,PASS,Bare domain redirecting to www canonical host,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+non-www-redirect-checker,url-tools,PASS,www host redirecting to bare canonical domain,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+permanent-redirect-checker,url-tools,PASS,RFC 9110 permanent status codes (301/308 only),a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+temporary-redirect-checker,url-tools,PASS,RFC 9110 temporary status codes (302/303/307 only),a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-response-size-checker,url-tools,PASS,"Content-Length, Content-Encoding gzip compression & chunked Transfer-Encoding",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-content-type-checker,url-tools,PASS,MIME vs body mismatch detection (application/json serving HTML),a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-cors-header-checker,url-tools,PASS,Fetch CORS invalid wildcard+credentials & missing Vary: Origin,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-mixed-content-checker,url-tools,PASS,W3C Mixed Content active (<script>) vs passive (<img>) classification,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+canonical-url-checker,url-tools,PASS,HTML rel=canonical + RFC 8288 Link header disagreement detection,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-expander,url-tools,PASS,Short link redirect expansion to final destination,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-destination-inspector,url-tools,PASS,Expanded destination tracking params & punycode/http risk signs,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-redirect-analyzer,url-tools,PASS,Short link step timing & permanent vs temporary status classification,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-response-time-checker,url-tools,PASS,"Exact fastest, median & slowest across 3 sequential runs",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+broken-link-checker,url-tools,PASS,200 ok vs 404 broken + HEAD->GET retry on 405,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+broken-internal-link-checker,url-tools,PASS,"Resolves relative paths against site, ignores www, skips external",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+broken-external-link-checker,url-tools,PASS,Skips same-site links and checks only external hosts,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+bulk-url-availability-checker,url-tools,PASS,Counts available (<400) vs unavailable (>=400) URLs,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+bulk-url-redirect-checker,url-tools,PASS,Batch redirect count & final URL tracking,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+bulk-url-status-code-checker,url-tools,PASS,Groups final HTTP status codes by RFC 9110 status class,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-dns-lookup,url-tools,PASS,Structured A/MX/TXT DNS lookup records from scanner,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-ip-lookup,url-tools,PASS,Extracts IPv4 (A) and IPv6 (AAAA) addresses & totals,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+reverse-dns-lookup,url-tools,PASS,PTR record lookup for IPv4 address,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-tls-configuration-checker,url-tools,PASS,"TLS weak protocol, expiring cert, incomplete chain & missing HSTS audit",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-rdap-lookup,url-tools,PASS,RFC 7480 RDAP registration fields & DNSSEC flag,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-whois-lookup,url-tools,PASS,Modern RDAP-backed WHOIS report & protocol disclosure,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-registration-information-checker,url-tools,PASS,EPP status explanations & clientHold non-resolving detection,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-expiration-checker,url-tools,PASS,Expiry band classification (expired vs under 30 days vs ok),a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+domain-availability-checker,url-tools,PASS,RDAP REGISTERED vs NOT_FOUND availability mapping,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+url-shortener,url-tools,PASS,Creates short link via POST /api/v1/public/short-links,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+custom-short-url-generator,url-tools,PASS,Expands {rand} placeholder and submits custom alias,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+temporary-short-url-generator,url-tools,PASS,Forwards expiresInMinutes to short-link creation API,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+expiring-short-url-generator,url-tools,PASS,Converts +30d relative date to exact minutes (30 * 1440 = 43200),a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+password-protected-short-url-generator,url-tools,PASS,Sends password payload and flags passwordProtected,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+bulk-url-shortener,url-tools,PASS,Sends batch urls array and optional expiresInMinutes,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-alias-validator,url-tools,PASS,Local wellFormed check + server RESERVED/available meaning,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-management,url-tools,PASS,"Extracts code from /s/<code> URL, passes X-Manage-Token header & handles delete",a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-click-analytics,url-tools,PASS,Computes busiestDay maximum and formats daily click series,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+short-url-expiration-checker,url-tools,PASS,Computes exact days/hours/minutes timeLeft and neverExpires flag,a05-url-batch5-net-shortlink.test.ts; asserted and passed 2026-12-28
+put-request-tester,api-tools,PASS,Sends PUT with JSON body & If-Match header and reports ETag,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+patch-request-tester,api-tools,PASS,Sends PATCH JSON Patch array and warns when Content-Type is not json-patch+json,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+delete-request-tester,api-tools,PASS,Sends DELETE and identifies RFC 9110 204 No Content success,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+head-request-tester,api-tools,PASS,Sends HEAD without body and reports Content-Length/ETag metadata,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+http-conditional-request-builder,api-tools,PASS,RFC 9110 §13.2.2 conditional evaluation (304 on GET If-None-Match & 412 on PUT If-Match),a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+http-range-request-builder,api-tools,PASS,"RFC 9110 §14 byte ranges (206 Partial Content, 416 Range Not Satisfiable & Content-Range validation)",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+http-version-inspector,api-tools,PASS,Detects negotiated HTTP/2 status line and advertised HTTP/3 via RFC 7838 Alt-Svc,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-command-generator,api-tools,PASS,"Builds canonical multi-line cURL with query encoding, JSON Content-Type & secret redaction",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: curl(1) needs no -X POST with a data body
+curl-command-parser,api-tools,PASS,"Parses clustered flags, query params, JSON body & redacts secret query/headers",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: header value may be redacted whole
+curl-command-formatter,api-tools,PASS,"Reformats cURL with sorted headers, short flags & optional redaction",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-command-validator,api-tools,PASS,"Detects unknown flag, unquoted &, GET with body, -k & plaintext secrets",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-request-tester,api-tools,PASS,"Parses cURL command, executes mocked fetch & prints formatted response",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-java,api-tools,PASS,"Java 11 HttpClient POST with URL, redacted Bearer & JSON body","a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: Java HttpRequest.Builder uses .POST(publisher); structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-spring-restclient,api-tools,PASS,Spring RestClient URI.create & HttpMethod.POST,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-spring-webclient,api-tools,PASS,Spring WebClient reactive chain with block(),"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-spring-resttemplate,api-tools,PASS,Spring RestTemplate.exchange with HttpEntity,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-javascript-fetch,api-tools,PASS,"JavaScript fetch() with method, headers & JSON body",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-axios,api-tools,PASS,"Axios axios.request config with method, url, headers & data",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: axios method name is case-insensitive
+curl-to-typescript,api-tools,PASS,TypeScript typed fetch with inferred Payload interface,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-nodejs,api-tools,PASS,Node.js node:https request with Content-Length,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-python-requests,api-tools,PASS,Python requests POST with UTF-8 body & headers dict,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-python-httpx,api-tools,PASS,Python httpx call with content= & headers,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-php,api-tools,PASS,PHP curl_setopt_array with CURLOPT_CUSTOMREQUEST & headers,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-csharp,api-tools,PASS,C# HttpClient HttpRequestMessage with StringContent,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-go,api-tools,PASS,Go net/http NewRequest with strings.NewReader,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-kotlin,api-tools,PASS,Kotlin OkHttp Request.Builder & toRequestBody,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-ruby,api-tools,PASS,Ruby Net::HTTP::Post with add_field,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-rust,api-tools,PASS,Rust reqwest blocking client with POST & body,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-swift,api-tools,PASS,Swift URLRequest with httpMethod = POST & URLSession,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-dart,api-tools,PASS,Dart http.Request POST with Uri.parse,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-powershell,api-tools,PASS,PowerShell Invoke-RestMethod with Method Post & Headers,"a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+curl-to-httpie,api-tools,PASS,HTTPie http POST with --raw body & header items,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-wget,api-tools,PASS,Wget --method=POST --header & --body-data,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-postman,api-tools,PASS,"Valid Postman Collection v2.1 JSON with split URL, raw body & redacted bearer",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+curl-to-openapi,api-tools,PASS,"Valid OpenAPI 3.0.3 JSON with server, path, query param, inferred JSON schema & bearerAuth",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28
+http-request-to-curl,api-tools,PASS,"Converts raw HTTP/1.1 request to cURL, dropping Content-Length & redacting Authorization",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: curl(1) needs no -X POST with a data body
+postman-request-to-curl,api-tools,PASS,Extracts indexed request from nested Postman v2.1 collection into cURL,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: curl(1) needs no -X POST with a data body
+fetch-request-to-curl,api-tools,PASS,Statically parses JS fetch() with template literals & JSON.stringify into cURL,a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: curl(1) needs no -X POST with a data body
+axios-request-to-curl,api-tools,PASS,"Statically parses axios config with baseURL, params, auth & JSON data into cURL",a05-api-batch1-req-http-curl.test.ts; asserted and passed 2026-12-28; expectation corrected: curl(1) needs no -X POST with a data body
+basic-authentication-generator,api-tools,PASS,RFC 7617 §2 Aladdin:open sesame Base64 test vector,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+basic-authentication-decoder,api-tools,PASS,RFC 7617 Base64 decode splitting on first colon,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+bearer-token-generator,api-tools,PASS,Entropy calculation & independent node:crypto SHA-256 storage hash,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+bearer-token-header-builder,api-tools,PASS,"RFC 6750 Bearer header formatting, cURL & plain-HTTP warning",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-key-header-builder,api-tools,PASS,Header vs query placement with query leak warning & redaction,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-key-authentication-tester,api-tools,PASS,"Enforces key via mocked fetch (200 with key, 401 without key -> PASS)",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28; engine fixed: test fetch hook was ignored
+jwt-authentication-tester,api-tools,PASS,RFC 7519 HS256 vector verified with node:crypto + alg:none/expired rejection,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth1-request-signer,api-tools,PASS,RFC 5849 §1.2 official HMAC-SHA1 signature vector & node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth2-request-builder,api-tools,PASS,RFC 6749 client_credentials Basic auth & authorization_code form body,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth-access-token-request-builder,api-tools,PASS,RFC 6749 §4.1.3 authorization_code + PKCE code_verifier exchange,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth-refresh-token-request-builder,api-tools,PASS,RFC 6749 §6 refresh_token grant with narrowed scope,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth-client-credentials-request-builder,api-tools,PASS,RFC 6749 §4.4 client_credentials grant with post auth,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth-pkce-generator,api-tools,PASS,RFC 7636 Appendix B official PKCE S256 test vector & verification,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+oauth-scope-builder,api-tools,PASS,"RFC 6749 deduplication, preset merge, sorting & broad-scope warning",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+openid-connect-request-builder,api-tools,PASS,"OIDC Core 1.0 discovery URL, auto-prepended openid scope & nonce",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+hmac-api-request-signer,api-tools,PASS,Custom template HMAC-SHA256 matches independent node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+aws-signature-version-4-request-signer,api-tools,PASS,AWS SigV4 Test Suite get-vanilla official vector & node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+http-message-signature-generator,api-tools,PASS,RFC 9421 §B.2.5 HMAC-SHA256 signature base & node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+digest-authentication-request-builder,api-tools,PASS,RFC 2617 §3.5 official MD5 Digest vector & node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+mutual-tls-configuration-generator,api-tools,PASS,Generates Spring Boot client-auth: need & env-var keystore passwords,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-authentication-flow-simulator,api-tools,PASS,Deterministic PKCE simulation accepts valid verifier and rejects tampered wrong-verifier,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-authorization-configuration-generator,api-tools,PASS,Spring Security filter chain denyAll default + SCOPE_/ROLE_ mapping,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-token-expiration-checker,api-tools,PASS,Exact epoch/iat+expires_in/skew window expiry arithmetic,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-security-header-checker,api-tools,PASS,"Flags short HSTS, unsafe CSP, banner leak, missing cookie flags & wildcard CORS+creds",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-authentication-configuration-checker,api-tools,PASS,"OpenAPI audit catches query apiKey, implicit OAuth, HTTP server & open write",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-authorization-configuration-checker,api-tools,PASS,"OpenAPI authz catches undeclared/unused scopes, write-with-read & open admin path",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28; expectation corrected: OpenAPI requires all listed scopes; added a read-only POST case
+api-cors-configuration-generator,api-tools,PASS,Generates Nginx origin allow-list map + Vary: Origin & rejects * with credentials,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-cors-tester,api-tools,PASS,Evaluates pasted CORS headers against requested origin (ALLOWED vs BLOCKED),a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-cors-preflight-tester,api-tools,PASS,Blocks preflight when DELETE method or Authorization header is missing from Allow-*,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-rate-limit-configuration-generator,api-tools,PASS,Generates Nginx 10r/s burst=5 429 config keyed on X-API-Key,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-rate-limit-header-inspector,api-tools,PASS,Parses X-RateLimit-* & Retry-After with exact epoch reset delta,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-rate-limit-calculator,api-tools,PASS,"Exact sustained rate, spacing, token bucket refill & 2x fixed-window worst case",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-rate-limit-simulator,api-tools,PASS,Fixed-window boundary burst allows 6 in 1000ms vs sliding-window-log strictly <= 3,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-security-configuration-analyzer,api-tools,PASS,"Detects exposed actuators, disabled CSRF, debug=true, weak JWT secret & old TLS",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-sensitive-header-detector,api-tools,PASS,"Flags Authorization, Cookie & X-Api-Key and masks values in safe copy",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-sensitive-response-detector,api-tools,PASS,Luhn-valid card detection vs invalid Luhn + AWS key & sensitive JSON fields,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-secret-masking-tool,api-tools,PASS,Placeholder redaction removes Stripe & AWS secrets while keeping non-secret text,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-tls-certificate-inspector,api-tools,PASS,"X.509 PEM parsing: CN, SAN wildcard match & exact days remaining",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-https-configuration-checker,api-tools,PASS,"Detects HTTP 200 serving without redirect, short HSTS, insecure cookie & active mixed content",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-request-signing-tester,api-tools,PASS,Verifies exact HMAC match & diagnoses wrong-encoding (base64 vs hex) mismatch,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-signature-verification-tester,api-tools,PASS,Verifies GitHub X-Hub-Signature-256 & Stripe-Signature tolerance with node:crypto oracle,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-timestamp-validation-tester,api-tools,PASS,Accepts in-window epoch s/ms/HTTP-date and rejects stale & future-skewed timestamps,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-replay-protection-configuration-generator,api-tools,PASS,Computes nonce TTL = windowSec + skewSec (130s) in Spring Redis filter,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-input-validation-tester,api-tools,PASS,"Integer rules {minimum:0, maximum:100} reject SQLi/XSS/overflow and allow only in-range ints",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-error-information-disclosure-checker,api-tools,PASS,"Detects Java stack trace, server banner & diagnostic JSON keys vs clean error",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-security-checklist-generator,api-tools,PASS,"Tailors checklist sections to enabled GraphQL, payments & webhooks flags",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+owasp-api-security-checklist,api-tools,PASS,OWASP API Security Top 10 (2023) complete 10 risks & single-risk API7 SSRF filter,a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-gateway-security-configuration-generator,api-tools,PASS,"Generates Spring Cloud Gateway config with RemoteAddr CIDR, RequestSize bytes & JWT issuer",a05-api-batch2-auth-security.test.ts; asserted and passed 2026-12-28
+api-response-time-calculator,api-tools,PASS,Hand math: phase sum 10+20+30+100+40=200ms and shares 5/10/15/50/20% + linear percentiles,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-latency-analyzer,api-tools,PASS,"Hand math: N=10 samples nearest-rank p50=50ms, p90=90ms, p99=500ms, SLO 9/10=90%, Tukey outlier 500ms",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-throughput-calculator,api-tools,PASS,"Hand math: 12000 req/60s = 200 rps, 190 ok rps, 0.8 Mbit/s up, 4 Mbit/s down",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-requests-per-second-calculator,api-tools,PASS,Hand math: 8.64M/day = 100 avg / 500 peak RPS; Little's Law 40/0.2s = 200 RPS,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-concurrent-request-calculator,api-tools,PASS,"Little's Law: L=500*0.2=100, +25%=125, ceil(125/50)=3 instances, 83.3% util",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-error-rate-calculator,api-tools,PASS,Hand math: 950x200 + 30x404 + 10x500 + 10 timeouts = 1000 total; 2% server errors > 1% budget,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-success-rate-calculator,api-tools,PASS,"Wilson 95% CI for 990/1000 ([98.17%, 99.46%]) beats 95% target; 2 nines; budget 50",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-availability-calculator,api-tools,PASS,"Series 0.99^2=98.01%, Parallel 1-0.01^2=99.99%, Measured (100h-1h)/100h=99%",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-sla-calculator,api-tools,PASS,Hand math: 99.9% over 30d = 43m 12s budget; 60m outage breaches by 16m 48s,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28; expectation corrected: same duration shown as 43.2 min / 16.8 min
+api-timeout-calculator,api-tools,PASS,Hand math: 400ms+50%=600ms; sequential (100+200)*1.5=450ms; 2 attempts + 50ms backoff = 950ms,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-exponential-backoff-calculator,api-tools,PASS,"AWS backoff: min(500, 100*2^(n-1)) = 100,200,400,500 (sum 1200ms); seeded full jitter determinism",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-connection-pool-calculator,api-tools,PASS,"Little's Law ceil(500*0.02)=10, HikariCP 4*2+0=8, total 40 <= 90% of 100 -> OK (40%)",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-rate-limit-capacity-calculator,api-tools,PASS,"Token bucket: 120/60s = 2 req/s, capacity 140, offered 4 req/s -> 50% 429, burst drains in 10s",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-bandwidth-calculator,api-tools,PASS,"Hand math: 100 rps, 1000B in -> 0.8 Mbit/s & 259.2 GB/30d; 5250B out -> 4.2 Mbit/s & 1360.8 GB/30d",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-response-size-analyzer,api-tools,PASS,"Exact UTF-8, minified, Base64 4*ceil(n/3) sizes and top-level field attribution",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28; expectation corrected: 4% whitespace is below the 5% advice threshold
+api-compression-ratio-calculator,api-tools,PASS,Hand math: 100000/25000 = 4:1 & 75% saved; repetitive JSON compresses > 70% with gzip,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-performance-comparison,api-tools,PASS,Hand math: baseline 100ms vs candidate 200ms -> +100% REGRESSION; reverse -> -50% IMPROVEMENT,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-performance-report-generator,api-tools,PASS,Per-endpoint PASS/FAIL against p95 & 5xx objectives + XSS escaping in HTML title,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-retry-configuration-generator,api-tools,PASS,Resilience4j YAML parses cleanly with exact backoff fields; Polly subtracts 1 for retries,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-circuit-breaker-configuration-generator,api-tools,PASS,Resilience4j YAML & Istio DestinationRule parse cleanly with exact thresholds,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-health-check-tester,api-tools,PASS,Spring Boot Actuator DOWN parsing + warns when unhealthy body is served with HTTP 200,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-health-check-configuration-generator,api-tools,PASS,AWS ALB CloudFormation YAML & Docker HEALTHCHECK match exact intervals/thresholds,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-readiness-probe-generator,api-tools,PASS,Kubernetes Deployment YAML contains readinessProbe + startupProbe with successThreshold=1,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-liveness-probe-generator,api-tools,PASS,Kubernetes gRPC livenessProbe parses cleanly and rejects successThreshold != 1,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-synthetic-monitoring-configuration-generator,api-tools,PASS,Blackbox YAML & Postman v2.1 JSON embed exact status codes and latency assertion,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-load-test-script-generator,api-tools,PASS,"Artillery YAML has exact target, load-profile phase durations 20/60/20s, authEnv & p95 threshold",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+k6-test-script-generator,api-tools,PASS,"k6 constant-arrival-rate script emits exact rate, duration, thresholds and __ENV secret",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+jmeter-test-plan-generator,api-tools,PASS,"JMeter .jmx XML escapes special chars and sets exact threads, timer delay, and OR status assertion",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+locust-test-script-generator,api-tools,PASS,"Locust Python script sets host, between(1, 2), os.environ auth, and status check",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-performance-test-case-generator,api-tools,PASS,"JSON test matrix derives Stress 3x (600), Spike 5x (1000), Soak 0.7x (140) from expectedRps=200",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-editor,api-tools,PASS,Applies property/required/rename operations and produces valid compiled JSON Schema,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-viewer,api-tools,PASS,"Resolves local $ref and lists nested paths, types, and required flags",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-generator,api-tools,PASS,"Infers intersection required fields, email format, integer type, and additionalProperties=false",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28; expectation corrected: required is a set
+json-schema-validator,api-tools,PASS,JSON Schema 2020-12: accepts valid data and flags minimum + email format violations,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-formatter,api-tools,PASS,"Canonical key order places $schema before title, type, properties, required",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-comparison,api-tools,PASS,Detects breaking request changes when adding required field and tightening minimum,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+json-schema-reference-resolver,api-tools,PASS,"Resolves local/bundled $ref, preserves cyclic $ref, flags unresolved $ref",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-request-schema-validator,api-tools,PASS,"Validates POST /pets request body against OpenAPI 3.0 schema (nullable tag allowed, empty name rejected)",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-response-schema-validator,api-tools,PASS,Validates POST /pets 201 response body against OpenAPI 3.0 allOf schema,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-contract-comparison,api-tools,PASS,"Detects removed operation /legacy, path param type change, and newly required query param",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-contract-breaking-change-detector,api-tools,PASS,Breaking OpenAPI diff -> FAIL/major; additive response property -> PASS/minor,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-required-field-checker,api-tools,PASS,Flags missing phone and null items[1].qty when nullIsMissing=true (2 problems),a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-data-type-validator,api-tools,PASS,Accepts nullable integer? on null qty and flags string address.zip against integer rule,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-field-format-validator,api-tools,PASS,"ISO 13616 IBAN mod-97, Luhn card checksum, RFC 3339 date, IPv4 range",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-payload-size-calculator,api-tools,PASS,"Exact byte counts for UTF-8 multibyte 'é': chars=9, UTF-8=10, UTF-16=18, Base64=16",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-payload-comparison,api-tools,PASS,"Ignores updatedAt, array order, and 0.05 numeric tolerance -> 0 diffs; strict catches /price",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-payload-masking-tool,api-tools,PASS,Full-masks default secret name + custom field while keeping non-secret fields; remove deletes them,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-sensitive-data-detector,api-tools,PASS,"Detects AWS key, JWT, Luhn card, and German IBAN without echoing full raw secrets",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-response-data-extractor,api-tools,PASS,"Extracts dotted path, array wildcard, and JSONPath filter into exact JSON map",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+jsonpath-api-response-extractor,api-tools,PASS,"RFC 9535 filter $.store.book[?(@.cat == 'fiction' && @.price < 9)].title -> ['A', 'C']",a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+xpath-api-response-extractor,api-tools,PASS,XPath 1.0 number(//s:Body/m:total) with namespace map evaluates to 42.1,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+api-response-transformation-tool,api-tools,PASS,Pipeline jmespath/pick/rename and flatten/sort-keys produce exact reshaped JSON,a05-api-batch3-perf-schema.test.ts; asserted and passed 2026-12-28
+rest-api-endpoint-generator,api-tools,PASS,Pluralizes TodoItem -> /todo-items/{todoItemId} with 201 for POST and 200 for PATCH,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-crud-endpoint-generator,api-tools,PASS,"Generates 5 CRUD routes (GET/POST collection, GET/PATCH/DELETE item) when includePut=false",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-resource-designer,api-tools,PASS,"Models has-many, has-one singular sub-resource, and maxDepth=1 flattening to query filter",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-route-builder,api-tools,PASS,Inserts missing id params into chain and emits Express colon syntax,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-naming-validator,api-tools,PASS,"Rejects verbs, trailing slash, uppercase, file extensions; accepts clean plural kebab-case",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-versioning-generator,api-tools,PASS,"Emits URL /v3, media-type vnd.<vendor>.v3+json, and Vary header",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-request-body-generator,api-tools,PASS,Uses RFC 7396 application/merge-patch+json for PATCH and omits read-only id field,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-response-body-generator,api-tools,PASS,201 item emits Location header & ETag; collection emits X-Total-Count and exact item count,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-error-response-generator,api-tools,PASS,RFC 9457 problem+json for 422 includes field error pointers; 429 adds Retry-After,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-pagination-generator,api-tools,PASS,"Hand math: total=95, limit=20, page=2 -> offset=20, lastPage=5, RFC 8288 first/prev/next/last Links",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-filtering-generator,api-tools,PASS,Generates RSQL filter expressions and parameterized SQL whitelist ($1),a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28; expectation corrected: =ge= is percent-encoded
+rest-api-sorting-generator,api-tools,PASS,OData $orderby + safe ORDER BY with default DESC and deterministic id ASC tie-breaker,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-search-endpoint-generator,api-tools,PASS,Escapes SQL LIKE wildcards (50%_off -> 50\%\_off) and emits parameterized ILIKE,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-bulk-operation-generator,api-tools,PASS,Partial mode returns 207 Multi-Status with per-item statuses; atomic mode rejects whole batch with 422,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-response-wrapper-generator,api-tools,PASS,Wraps array into JSON:API 1.1 resource objects with application/vnd.api+json Content-Type,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-status-code-selector,api-tools,PASS,Maps validation failure to 422 and missing credentials to 401,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-problem-details-generator,api-tools,PASS,RFC 9457 example out-of-credit emits application/problem+json with balance & accounts extensions,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-idempotency-key-generator,api-tools,PASS,Generates Crockford Base32 ULIDs with prefix and exact node:crypto SHA-256 request fingerprint,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-idempotency-tester,api-tools,PASS,Detects PASS when server replays identical 201 body and FAIL when retry returns different body,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-hateoas-link-generator,api-tools,PASS,Emits HAL _links and Siren actions/entities with exact Allow header,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-contract-generator,api-tools,PASS,"Generates OpenAPI 3.1 JSON with CRUD paths, bearer security, and Problem schema",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-contract-validator,api-tools,PASS,"Passes clean OpenAPI 3.1 spec and flags duplicate operationId, undeclared path param, broken $ref",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-design-analyzer,api-tools,PASS,"Counts 4 operations on 1 resource (/users), notes missing update, and scores clean spec 100/100",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+rest-api-best-practices-checker,api-tools,PASS,"Evaluates all 17 REST checks on OpenAPI spec: passes auth/https/problem+json, flags missing Idempotency-Key",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-playground,api-tools,PASS,Validates query against schema locally and builds POST JSON request & cURL in dryRun,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-request-tester,api-tools,PASS,Sends mocked GraphQL request and reports FAIL when failOnErrors=true and errors[] is present,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-query-builder,api-tools,PASS,Builds schema-valid query for users with nested posts.title and sample variables,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-mutation-builder,api-tools,PASS,Builds schema-valid createPost mutation with NewPost! variable and sample JSON,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28; expectation corrected: operation name is free
+graphql-subscription-tester,api-tools,PASS,Builds graphql-transport-ws subscribe/next/complete and legacy graphql-ws start/data/stop sequences,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-query-formatter,api-tools,PASS,Canonical graphql-js print with custom 4-space indentation,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-query-minifier,api-tools,PASS,Removes comments/whitespace while preserving AST equivalence and string literals,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-query-validator,api-tools,PASS,Accepts valid query against SDL and rejects unknown field + invalid enum value,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-variable-generator,api-tools,PASS,Generates type-correct variables JSON honoring defaults and InputObject fields,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-variable-validator,api-tools,PASS,"Accepts valid NewPost variables and catches missing non-null, wrong scalar, bad enum, extra var",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-fragment-generator,api-tools,PASS,Generates union fragment with __typename and inline fragments for User and Post,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-directive-inspector,api-tools,PASS,"Reports unknown directive, wrong location, and non-repeatable directive used twice",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-introspection-query-generator,api-tools,PASS,Generates standard graphql-js IntrospectionQuery with oneOf/isDeprecated options and cURL,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-introspection-viewer,api-tools,PASS,Converts introspection JSON via buildClientSchema + printSchema to valid sorted SDL,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-schema-editor,api-tools,PASS,Renames type User -> Account and field Post.title -> headline everywhere and validates schema,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-schema-viewer,api-tools,PASS,"Lists types, union members, deprecated fields, and detects unreachable orphan types",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-schema-generator,api-tools,PASS,"Generates valid SDL with Query, Mutation, Create/Update inputs, and Relay connections",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-schema-validator,api-tools,PASS,Passes valid SDL and catches syntax/type/interface errors + strict lint rules,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-schema-comparison,api-tools,PASS,Compares SDL v1 vs v2 and reports exact differences and breaking change count,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-breaking-change-detector,api-tools,PASS,"Uses graphql-js findBreakingChanges: detects removed enum EDITOR, required input field draft, removed search -> FAIL/major",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-response-viewer,api-tools,PASS,Summarizes partial data + errors and flags requested field 'email' missing from data,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-mock-response-generator,api-tools,PASS,"Generates deterministic type-correct mock data honoring aliases, fragments, and listSize",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-query-complexity-analyzer,api-tools,PASS,"Hand math: users(first:5) with posts(first:10): 1+5*1 = 6 at scalarCost=0, 1+5*(1+1+10*2) = 111 at scalarCost=1","a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28; expectation corrected: hand sum is 6 (scalarCost 0) and 111 (scalarCost 1), not 56"
+graphql-query-depth-analyzer,api-tools,PASS,"Hand math: { a { b { c { d } } } } has depth 4 (OK for maxDepth 5, REJECT for maxDepth 3)",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-to-curl-converter,api-tools,PASS,Emits POST JSON cURL and GET query-param cURL with redacted Authorization header,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-to-typescript-converter,api-tools,PASS,"Maps GraphQL SDL to TypeScript interfaces, string-union enums, and custom scalar mappings",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+graphql-documentation-generator,api-tools,PASS,"Generates Markdown reference with title, roots, type sections, and escaped pipes",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-envelope-generator,api-tools,PASS,Wraps body in SOAP 1.1 (schemas.xmlsoap.org) vs 1.2 (2003/05/soap-envelope) namespace,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-header-generator,api-tools,PASS,Generates SOAP 1.2 custom header with mustUnderstand=1 and role (not 1.1 actor),a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-body-generator,api-tools,PASS,Converts JSON with @sku attribute and XML-escaped text (a < b & c) into namespaced SOAP body,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-fault-generator,api-tools,PASS,"Maps SOAP 1.1 Client -> SOAP 1.2 Sender with Subcode, Reason xml:lang, and Detail",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-request-validator,api-tools,PASS,Validates well-formed SOAP 1.1 request and rejects Header placed after Body,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-response-validator,api-tools,PASS,Accepts valid SOAP 1.1 response and rejects SOAP 1.2 Fault missing required Reason,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-request-formatter,api-tools,PASS,Minifies XML with indent=0 and sorts attributes alphabetically (a before b),a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-action-header-generator,api-tools,PASS,Produces quoted SOAPAction header for SOAP 1.1 and action param inside Content-Type for SOAP 1.2,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-1-1-request-builder,api-tools,PASS,Builds SOAP 1.1 envelope + text/xml + SOAPAction header,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-1-2-request-builder,api-tools,PASS,Builds SOAP 1.2 envelope + application/soap+xml with action parameter and no SOAPAction header,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-request-builder,api-tools,PASS,Wraps body fragment into SOAP 1.1 envelope with raw HTTP and cURL,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-api-client,api-tools,PASS,Sends mocked SOAP 1.1 POST and formats returned XML response,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-request-tester,api-tools,PASS,"Evaluates expectStatus=200, expectFault=none, and contains='SHIPPED' -> PASS",a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+soap-response-viewer,api-tools,PASS,Detects Content-Type mismatch (text/xml vs SOAP 1.2) and extracts body entry & fault info,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+wsdl-editor,api-tools,PASS,Updates soap:address endpoint URL and removes CancelOrder operation cleanly,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28; expectation corrected: the XSD element with the same name stays
+wsdl-operation-extractor,api-tools,PASS,Extracts both GetOrder and CancelOrder operations with exact soapAction & endpoint,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+wsdl-to-soap-request-generator,api-tools,PASS,Builds SOAP 1.1 request envelope with orderId element from WSDL schema,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+wsdl-to-java-client-generator,api-tools,PASS,Emits Jakarta @WebService interface with wsimport command and typed int orderId param,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+wsdl-to-csharp-client-generator,api-tools,PASS,Emits System.ServiceModel [ServiceContract] with BasicHttpBinding and dotnet-svcutil command,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+xml-rpc-request-builder,api-tools,PASS,Serializes XML-RPC methodCall with <methodName> and typed <int>41</int>,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+xml-rpc-request-tester,api-tools,PASS,Decodes pasted XML-RPC methodResponse struct {total: 3} offline in dryRun,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+json-rpc-request-builder,api-tools,PASS,Builds JSON-RPC 2.0 single call with exact jsonrpc='2.0' and notification without id in batch,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+json-rpc-request-tester,api-tools,PASS,Validates JSON-RPC 2.0 response id matching and flags unknown id in batch,a05-api-batch4-rest-graphql-soap.test.ts; asserted and passed 2026-12-28
+openapi-editor,api-tools,PASS,Applies set/delete/append/merge JSON pointer & dotted edits accurately,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-viewer,api-tools,PASS,"Extracts exact endpoint, schema & security scheme counts from OpenAPI 3.0",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-generator,api-tools,PASS,Generates valid OpenAPI 3.1 skeleton with CRUD paths & bearer security,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-validator,api-tools,PASS,Passes valid OpenAPI 3.0 spec and flags duplicate operationId as INVALID,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-formatter,api-tools,PASS,Canonical top-level key ordering & alphabetical sorting of paths/schemas/properties,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-linter,api-tools,PASS,Detects unused schema & HTTP server while respecting disabled rule list,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-schema-inspector,api-tools,PASS,Identifies unused schema in summary and lists field types/required in detail view,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-endpoint-extractor,api-tools,PASS,Extracts filtered JSON endpoints and neutralizes CSV formula injection (=SUM),a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-request-example-generator,api-tools,PASS,"Builds request JSON body, Bearer placeholder & cURL for POST /pets",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-response-example-generator,api-tools,PASS,Keeps readOnly id and drops writeOnly secretNote in response example,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-mock-data-generator,api-tools,PASS,Seed-deterministic record count & schema conformance for Pet,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-documentation-generator,api-tools,PASS,Generates Markdown with cURL and escapes HTML injection in HTML mode,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-specification-comparison,api-tools,PASS,Reports added/removed endpoints & JSON pointer diff between two versions,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-breaking-change-detector,api-tools,PASS,Flags removed endpoint as BREAKING and identical spec as compatible,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-specification-merger,api-tools,PASS,Merges two specs & renames colliding schema with prefix rewriting $refs,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-specification-splitter,api-tools,PASS,"Splits single spec into root, paths/ & components/ bundle with relative $refs",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-reference-resolver,api-tools,PASS,Inlines local $ref and drops components when dropComponents=true,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-reference-bundler,api-tools,PASS,Resolves relative file $ref in bundle and leaves external HTTPS $ref unfetched,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-security-scheme-generator,api-tools,PASS,Generates OAS 3.0 OAuth2 authorizationCode scheme with parsed scopes & global security,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-client-sdk-generator,api-tools,PASS,Generates typed TypeScript fetch SDK class with encoded path params,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-server-stub-generator,api-tools,PASS,Generates Express router & Spring Boot controller stub routes,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-test-case-generator,api-tools,PASS,"Generates happy-path, negative & auth test cases from OpenAPI contract",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28; expectation corrected: type names / file name case / dotenv quoting
+openapi-json-to-yaml,api-tools,PASS,Converts JSON spec to YAML quoting numeric HTTP status keys & preserving data,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-yaml-to-json,api-tools,PASS,Converts YAML spec with anchors/aliases into exact JSON object,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+swagger-2-0-to-openapi-3-x,api-tools,PASS,Converts Swagger 2.0 host/basePath/definitions/body param to OAS 3.0.3,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-version-converter,api-tools,PASS,"Converts OAS 3.0 nullable:true to OAS 3.1 type array [string, null]",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+swagger-ui-preview,api-tools,PASS,Renders static CSP-protected Swagger-style HTML escaping XSS in title,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+redoc-documentation-preview,api-tools,PASS,Renders static CSP-protected Redoc-style HTML escaping XSS without scripts,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-to-postman-collection,api-tools,PASS,Exports OpenAPI 3.0 to valid Postman v2.1 JSON with {{baseUrl}} & empty secret vars,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-to-openapi,api-tools,PASS,"Reconstructs OpenAPI 3.0 paths, inferred JSON schema & bearer scheme without leaking secret",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-to-json-schema,api-tools,PASS,Exports Draft 2020-12 JSON Schema converting OAS 3.0 nullable to type array,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+json-schema-to-openapi-schema,api-tools,PASS,"Converts Draft 2020-12 $defs, type:[string,null] & const to OAS 3.0 nullable/enum",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-to-markdown-documentation,api-tools,PASS,Renders Markdown reference with TOC and escapes pipe characters in tables,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+openapi-to-html-documentation,api-tools,PASS,Renders standalone escaped HTML reference with CSP & cURL snippets,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-viewer,api-tools,PASS,"Renders folder/request tree, masks secret variables & flags unexecuted scripts",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-editor,api-tools,PASS,"Executes rename, set-variable, add-header, strip-scripts & strip-auth ops",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-validator,api-tools,PASS,"Passes valid collection and flags invalid JSON body, empty URL & literal Bearer token",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-generator,api-tools,PASS,"Generates Postman v2.1 collection with {{baseUrl}}, folders, {{token}} var & assertions",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-formatter,api-tools,PASS,"Minifies JSON (indent=0), preserves canonical top-level key order & strips _postman_id",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-comparison,api-tools,PASS,"Detects removed request, changed URL & equivalence on identical collections",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-merger,api-tools,PASS,Merges two collections into folders with second variable winning,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-collection-splitter,api-tools,PASS,Splits collection by top-level folder into multi-file Postman bundle,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28; expectation corrected: type names / file name case / dotenv quoting
+postman-environment-generator,api-tools,PASS,Marks secret-like keys as secret with <set-me> placeholder in Postman environment,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-environment-viewer,api-tools,PASS,Masks secret environment values by default and reveals when showSecrets=true,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+postman-environment-validator,api-tools,PASS,"Passes valid env and flags empty name, duplicate key & plain-text secret",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+insomnia-collection-viewer,api-tools,PASS,Parses Insomnia v4 export folder/request tree and masks Authorization header,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+insomnia-collection-converter,api-tools,PASS,Converts Insomnia v4 JSON to Postman v2.1 with secret redaction,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+bruno-collection-viewer,api-tools,PASS,"Parses Bruno .bru request, bearer auth & assertion block",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+bruno-collection-converter,api-tools,PASS,Converts Bruno .bru request & res.status eq 200 assertion to Postman v2.1,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+thunder-client-collection-converter,api-tools,PASS,Converts Thunder Client JSON collection & res-code test to Postman v2.1,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+http-file-editor,api-tools,PASS,Applies replace-url & add-header ops to .http file cleanly,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+http-file-request-runner,api-tools,PASS,Chains {{login.response.body.token}} across requests via mocked fetch & supports dryRun,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+http-file-to-postman-converter,api-tools,PASS,"Converts .http file variables, Folder / Name titles & @assert to Postman v2.1",a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28; engine fixed: # @name dropped the folder from the ### title
+postman-to-http-file-converter,api-tools,PASS,Converts Postman v2.1 collection to .http file redacting literal secrets,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+api-collection-importer,api-tools,PASS,Auto-detects Thunder Client collection & emits converted Postman JSON or import report,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+api-collection-exporter,api-tools,PASS,Exports Postman collection to HAR 1.2 JSON with secrets redacted,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+api-environment-importer,api-tools,PASS,Auto-detects .env file and converts to Postman environment marking API_KEY secret,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+api-environment-exporter,api-tools,PASS,Exports Postman environment to .env masking or omitting secret values,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28; expectation corrected: type names / file name case / dotenv quoting
+api-collection-test-runner,api-tools,PASS,Evaluates declarative assertions against mocked fetch without running Postman JS scripts,a05-api-batch5-openapi-collections.test.ts; asserted and passed 2026-12-28
+webhook-request-builder,api-tools,PASS,Computes GitHub X-Hub-Signature-256 matching node:crypto HMAC-SHA256 oracle,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-sender,api-tools,PASS,"Sends Stripe-Signature t=,v1= verified by node:crypto to mocked fetch",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-receiver,api-tools,PASS,Detects GitHub provider & verifies valid vs invalid HMAC signature locally,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-tester,api-tools,PASS,Sends Slack url_verification & checks challenge echo against mocked fetch,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-listener,api-tools,PASS,Detects duplicate delivery ids and bad signatures across --- separated captures,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-request-inspector,api-tools,PASS,Redacts secret URL query param & Authorization header and flags plain HTTP,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-payload-viewer,api-tools,PASS,Flattens nested JSON & Slack/GitHub form-encoded payload= field,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-payload-formatter,api-tools,PASS,Key-sorts and minifies JSON payload accurately,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-payload-validator,api-tools,PASS,Validates Stripe event schema & flags Discord empty content / missing requiredPaths,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-payload-generator,api-tools,PASS,Seed-deterministic Stripe invoice.paid event JSON generation,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-event-simulator,api-tools,PASS,Generates N sequential deliveries with exact timestamp spacing intervalSec,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-signature-generator,api-tools,PASS,"GitHub official Hello, World! test vector & node:crypto HMAC-SHA256 oracle",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-signature-validator,api-tools,PASS,Verifies official Slack v0= HMAC-SHA256 vector & rejects stale timestamp,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-hmac-validator,api-tools,PASS,Matches exact HMAC-SHA256 and diagnoses trailing-newline mismatch,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-retry-simulator,api-tools,PASS,Exact exponential backoff schedule 30s -> 60s -> 120s (total 210s on attempt 3),a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; engine fixed: retry number and delivery count were one short
+webhook-replay-tool,api-tools,PASS,Re-signs captured Stripe webhook with new timestamp verified by node:crypto,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-delivery-history,api-tools,PASS,"Computes exact unique/retried counts, 67% success rate & p50=180ms p95=1200ms",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-response-generator,api-tools,PASS,Echoes Slack url_verification challenge with exact Content-Length & 200 OK,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+webhook-endpoint-generator,api-tools,PASS,Generates Express GitHub receiver reading process.env secret with timingSafeEqual,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+github-webhook-tester,api-tools,PASS,Sends X-GitHub-Event & X-Hub-Signature-256 matching node:crypto oracle,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+gitlab-webhook-tester,api-tools,PASS,Sends X-Gitlab-Event & plaintext X-Gitlab-Token header to mocked fetch,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+stripe-webhook-tester,api-tools,PASS,Sends Stripe-Signature v1 matching node:crypto & passes 2xx acknowledgement check,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+discord-webhook-tester,api-tools,PASS,Posts embed JSON & accepts Discord 204 No Content as PASS,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+slack-webhook-tester,api-tools,PASS,Computes Slack X-Slack-Signature v0= matching node:crypto HMAC-SHA256 oracle,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+generic-webhook-tester,api-tools,PASS,Signs custom X-Signature header with base64 HMAC-SHA256 matching node:crypto,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; engine fixed: an emptied signature prefix fell back to sha256=
+websocket-client,api-tools,PASS,Builds dryRun WebSocket plan redacting query token & Authorization header,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-connection-tester,api-tools,PASS,Generates handshake dryRun plan for ws://localhost endpoint with subprotocol,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-message-sender,api-tools,PASS,Schedules exact repeat*messages count (2*3 = 6 messages) in dryRun plan,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-message-viewer,api-tools,PASS,"Classifies sent/received JSON-RPC 2.0, hex binary & byte totals",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-message-formatter,api-tools,PASS,Minifies & key-sorts JSON messages and converts UTF-8 to exact hex bytes,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-connection-monitor,api-tools,PASS,Plans connection monitor session with initial subscribe message & token redaction,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-ping-pong-tester,api-tools,PASS,Plans application-level ping schedule and notes browser protocol-ping limitation,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-reconnection-tester,api-tools,PASS,Computes exact deterministic exponential backoff schedule (no jitter: 500+1000+2000+4000=7500ms),a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+websocket-authentication-tester,api-tools,PASS,Generates all 3 browser WebSocket auth schemes with token redaction,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+socketio-client,api-tools,PASS,"Encodes Engine.IO v4 / Socket.IO v5 CONNECT (40/admin) & EVENT (42/admin,1[...]) packets",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+socketio-event-tester,api-tools,PASS,Encodes and decodes Socket.IO v5 frames with namespace & ack id round-trip,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+server-sent-events-client,api-tools,PASS,Builds SSE dryRun plan listing named events & redacting query token,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+server-sent-events-tester,api-tools,PASS,"Validates SSE HTTP 200, text/event-stream, Cache-Control & parses streamed event via mocked fetch",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+server-sent-events-stream-viewer,api-tools,PASS,"WHATWG SSE parsing: strips UTF-8 BOM, handles CRLF, retry, multi-line data & comments",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+stomp-client,api-tools,PASS,Builds STOMP 1.2 CONNECT/SUBSCRIBE/SEND/DISCONNECT frames with redacted passcode,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+stomp-message-tester,api-tools,PASS,"STOMP 1.2 header escaping (colon -> \c, backslash -> \\), exact content-length & parse round-trip",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mqtt-client,api-tools,PASS,Builds MQTT 3.1.1 CONNECT/SUBSCRIBE/PUBLISH/DISCONNECT binary hex & redacts password,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mqtt-publish-tester,api-tools,PASS,MQTT 3.1.1 PUBLISH QoS 0 exact wire hex vector (30 07 00 03 61 2f 62 68 69 for topic a/b payload hi),a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: letter case only
+mqtt-subscription-tester,api-tools,PASS,MQTT 3.1.1 wildcard +/#/$SYS matching rules & invalid filter detection,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+real-time-api-message-inspector,api-tools,PASS,"Identifies STOMP, MQTT hex, JSON-RPC 2.0, GraphQL-WS & Socket.IO frames",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-client,api-tools,PASS,Encodes protobuf request frame & decodes gRPC-Web response + OK trailer via mocked fetch,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-request-builder,api-tools,PASS,Builds exact 5-byte gRPC-Web frame hex (00 00 00 00 07 0a 05 53 6f 6b 68 61) & grpcurl,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: 2500000u equals 2500 ms (gRPC grpc-timeout)
+grpc-request-tester,api-tools,PASS,Asserts expected grpc-status OK & JSON subset against mocked gRPC-Web response,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-response-viewer,api-tools,PASS,Decodes hex gRPC-Web data + trailer frames & percent-decodes grpc-message,"a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: trailer length is 0x2b (16+27 bytes), test vector had 0x2e"
+grpc-metadata-generator,api-tools,PASS,"Validates metadata, formats grpc-timeout & redacts bearerToken across Go/Java/Node/Python",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: 2500000u equals 2500 ms (gRPC grpc-timeout)
+grpc-metadata-inspector,api-tools,PASS,"Decodes grpc-status 14, percent-encoded grpc-message, grpc-timeout 5S & -bin bytes",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-server-reflection-viewer,api-tools,PASS,Reconstructs .proto & grpcurl commands from FileDescriptorSet JSON,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-unary-request-tester,api-tools,PASS,Executes 2 sequential unary calls via mocked fetch & reports byte-identical answers,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-server-streaming-tester,api-tools,PASS,Counts 2 streamed gRPC-Web response frames against minMessages=2 via mocked fetch,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-client-streaming-tester,api-tools,PASS,"Simulates client-streaming frames, half-close & detects Unavailable error in pasted log",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: letter case only
+grpc-bidirectional-streaming-tester,api-tools,PASS,Simulates bidi stream stdin grpcurl & analyzes sent/received counts from log,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-editor,api-tools,PASS,addField skips used field 1 & reserved field 2 and assigns field number 3,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-viewer,api-tools,PASS,"Counts exact messages, enums, services, fields & RPCs in .proto file",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-formatter,api-tools,PASS,Sorts imports alphabetically & canonically formats compact .proto,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-validator,api-tools,PASS,"Passes valid proto3 and rejects reserved 19500, field 0, duplicate number & non-zero enum",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-schema-generator,api-tools,PASS,Generates valid proto3 message from JSON sample with nested message & repeated field,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-to-json,api-tools,PASS,"Official Google Protobuf Encoding Guide vector 08 96 01 + testing -> {id:150, name:'testing'}",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+json-to-protocol-buffers,api-tools,PASS,"Encodes {id:150, name:'testing'} to exact official wire bytes 08 96 01 12 07 74 65 73 74 69 6e 67",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; expectation corrected: letter case only
+protocol-buffers-schema-comparison,api-tools,PASS,Detects breaking field type change & safe field addition,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+protocol-buffers-breaking-change-detector,api-tools,PASS,Fails on field type change and passes on additive field change,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpcurl-command-generator,api-tools,PASS,Builds shell-quoted grpcurl command with redacted authorization header & -plaintext warning on :443,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpcurl-command-parser,api-tools,PASS,"Parses flags, redacts Bearer header & warns about -insecure",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+grpc-status-code-reference,api-tools,PASS,Canonical 17 gRPC status codes & HTTP 503 -> UNAVAILABLE (14) mapping,"a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+mock-rest-api-generator,api-tools,PASS,Generates seed-deterministic mock definition JSON for OpenAPI routes,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-endpoint-builder,api-tools,PASS,Substitutes {{request.params.id}} -> 42 in in-memory route simulation,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-response-generator,api-tools,PASS,Generates HAL envelope with schema-valid records & _embedded/_links,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-server,api-tools,PASS,Generates Node server & simulates matching 200 and missing 404 routes in memory,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-json-api-generator,api-tools,PASS,"Produces JSON:API 1.1 collection with jsonapi.version=1.1, data[], links & meta.total",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-xml-api-generator,api-tools,PASS,Generates escaped XML API response with namespace & attribute style,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-graphql-api-generator,api-tools,PASS,Shapes seeded GraphQL JSON response exactly to selection set & alias,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-soap-api-generator,api-tools,PASS,"Generates SOAP 1.2 request, response & Receiver Fault envelopes",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-webhook-generator,api-tools,PASS,Computes X-Hub-Signature-256 matching independent node:crypto HMAC-SHA256 oracle,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-authentication-api,api-tools,PASS,Simulates refresh token reuse attack -> 401 refresh_token_reused,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-crud-api-generator,api-tools,PASS,"Stateful in-memory CRUD: POST creates id=4, PATCH updates it, DELETE -> 204, GET -> 404",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-paginated-api-generator,api-tools,PASS,"Exact page=2&size=10 of 23 items -> 10 items, totalPages=3, X-Total-Count=23 & RFC 8288 prev/next Links",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-error-response-generator,api-tools,PASS,"Generates RFC 9457 application/problem+json with 401 WWW-Authenticate, 422 field errors & 429 Retry-After",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-delay-simulator,api-tools,PASS,Fixed latency 125ms yields exact min=mean=p50=p95=p99=max=125,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-timeout-simulator,api-tools,PASS,"Fixed 400ms latency vs 300ms timeout + 2 fixed 100ms retries -> 0% success, 15 attempts, 1100 ms total",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-rate-limit-simulator,api-tools,PASS,Fixed-window limit=5/1s under 10-request burst allows 5 and rejects 5 (50%) with 429,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-status-code-simulator,api-tools,PASS,fail-every 4 with 503 over 12 requests produces exact 9x 200 (75%) and 3x 503 (25%),a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-response-header-generator,api-tools,PASS,Generates CORS+security headers with Vary: Origin & rejects wildcard origin with credentials,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+mock-api-dynamic-response-builder,api-tools,PASS,"Interpolates path params, upper query filter, body field, header & default fallback","a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28; engine fixed: default \""x\"" kept the quotes"
+json-schema-mock-data-generator,api-tools,PASS,"Generates 3 Ajv-valid records matching JSON Schema constraints (enum, min/max, uuid)",a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+openapi-mock-server-generator,api-tools,PASS,Generates WireMock mappings JSON for every OpenAPI path with configured delay,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+api-sample-request-generator,api-tools,PASS,Generates JSON sample requests with server baseUrl & schema-derived POST body,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+api-sample-response-generator,api-tools,PASS,Validates every generated OpenAPI sample response against its response schema,a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+api-test-dataset-generator,api-tools,PASS,Protects CSV formula injection (=SUM) and batches 5 SQL INSERT rows by batch=2 (3 statements),a05-api-batch6-webhook-rt-grpc-mock.test.ts; asserted and passed 2026-12-28
+api-gateway-route-generator,api-tools,PASS,"Generates Kong 3.0 declarative route with host, path, methods, strip_path & https-only",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-configuration-generator,api-tools,PASS,Generates Spring Cloud Gateway multi-route config with StripPrefix depth & timeouts,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+nginx-api-gateway-configuration-generator,api-tools,PASS,"Generates Nginx gateway with limit_req 429, client_max_body_size & JSON error locations",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+kong-api-gateway-configuration-generator,api-tools,PASS,"Generates Kong 3.0 DB-less YAML with weighted upstream targets, healthcheck & rate-limiting",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-cloud-gateway-configuration-generator,api-tools,PASS,Generates Resilience4j CircuitBreaker & safe GET-only Retry filters,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+apache-apisix-configuration-generator,api-tools,PASS,"Generates APISIX standalone config with least_conn nodes, limit-count 429 & prometheus",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+traefik-api-route-generator,api-tools,PASS,Generates Traefik v3 Host && PathPrefix router with StripPrefix & rateLimit middlewares,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+envoy-api-route-generator,api-tools,PASS,"Generates Envoy v3 listener, HttpConnectionManager, half-timeout per_try_timeout & STRICT_DNS cluster",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-reverse-proxy-configuration-generator,api-tools,PASS,Generates Nginx WebSocket upgrade map & SSE proxy_buffering off,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-request-header-transformation-generator,api-tools,PASS,Generates Envoy request_headers_to_add & request_headers_to_remove,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-response-header-transformation-generator,api-tools,PASS,Generates Nginx add_header nosniff & proxy_hide_header Server/X-Powered-By,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-path-rewrite-generator,api-tools,PASS,Generates APISIX regex_uri mapping /api/v1/orders/* -> /orders/$1,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-routing-rule-generator,api-tools,PASS,Generates Envoy canary header match & complementary weights 15/85 summing to 100,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-load-balancing-configuration-generator,api-tools,PASS,Generates Envoy LEAST_REQUEST weighted cluster with outlier_detection ejection,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-cache-configuration-generator,api-tools,PASS,Generates Nginx proxy_cache with Authorization/Cookie bypass & stale-on-error,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-rate-limit-generator,api-tools,PASS,Generates Nginx header-keyed limit_req_zone with exact per-minute rate & 429 status,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-authentication-generator,api-tools,PASS,Generates Envoy jwt_authn with HTTPS JWKS & rejects non-HTTPS issuer URL,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-timeout-generator,api-tools,PASS,Generates coordinated Kong connect/read/write timeout values in milliseconds,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-retry-generator,api-tools,PASS,Generates Spring Cloud Gateway Retry filter with exact statuses & idempotent methods,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-cors-generator,api-tools,PASS,Generates explicit-origin Kong CORS config & rejects wildcard * origin,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-logging-configuration-generator,api-tools,PASS,Generates Traefik JSON accessLog keeping correlation header & dropping sensitive headers,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-gateway-health-check-generator,api-tools,PASS,Generates Envoy active health_checks with expected_statuses ranges & outlier_detection,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+java-api-client-generator,api-tools,PASS,Generates idiomatic java-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-boot-rest-api-generator,api-tools,PASS,Generates idiomatic spring-boot-rest-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-boot-crud-api-generator,api-tools,PASS,Generates idiomatic spring-boot-crud-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-boot-controller-generator,api-tools,PASS,Generates idiomatic spring-boot-controller-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-boot-dto-generator,api-tools,PASS,Generates idiomatic spring-boot-dto-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; expectation corrected: DTOs have no routes / Go main must be package main / splatted parameter syntax; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+spring-restclient-generator,api-tools,PASS,Generates idiomatic spring-restclient-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+spring-webclient-generator,api-tools,PASS,Generates idiomatic spring-webclient-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+spring-resttemplate-generator,api-tools,PASS,Generates idiomatic spring-resttemplate-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+spring-openfeign-client-generator,api-tools,PASS,Generates idiomatic spring-openfeign-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+javascript-fetch-api-generator,api-tools,PASS,Generates idiomatic javascript-fetch-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; engine fixed: generated client threw Illegal invocation in browsers; expectation follows
+axios-api-client-generator,api-tools,PASS,Generates idiomatic axios-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+typescript-api-client-generator,api-tools,PASS,Generates idiomatic typescript-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+nodejs-api-client-generator,api-tools,PASS,Generates idiomatic nodejs-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+express-api-generator,api-tools,PASS,Generates idiomatic express-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+nestjs-api-generator,api-tools,PASS,Generates idiomatic nestjs-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+nextjs-api-route-generator,api-tools,PASS,Generates idiomatic nextjs-api-route-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+nextjs-api-client-generator,api-tools,PASS,Generates idiomatic nextjs-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+python-requests-api-generator,api-tools,PASS,Generates idiomatic python-requests-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+python-httpx-api-generator,api-tools,PASS,Generates idiomatic python-httpx-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+fastapi-endpoint-generator,api-tools,PASS,Generates idiomatic fastapi-endpoint-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+flask-api-generator,api-tools,PASS,Generates idiomatic flask-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+django-rest-api-generator,api-tools,PASS,Generates idiomatic django-rest-api-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+csharp-api-client-generator,api-tools,PASS,Generates idiomatic csharp-api-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+asp-net-core-api-generator,api-tools,PASS,Generates idiomatic asp-net-core-api-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+php-api-client-generator,api-tools,PASS,Generates idiomatic php-api-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+laravel-api-generator,api-tools,PASS,Generates idiomatic laravel-api-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+go-api-client-generator,api-tools,PASS,Generates idiomatic go-api-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+go-rest-api-generator,api-tools,PASS,Generates idiomatic go-rest-api-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; expectation corrected: DTOs have no routes / Go main must be package main / splatted parameter syntax; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+kotlin-api-client-generator,api-tools,PASS,Generates idiomatic kotlin-api-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+rust-api-client-generator,api-tools,PASS,Generates idiomatic rust-api-client-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+ruby-api-client-generator,api-tools,PASS,Generates idiomatic ruby-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+swift-api-client-generator,api-tools,PASS,Generates idiomatic swift-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+dart-api-client-generator,api-tools,PASS,Generates idiomatic dart-api-client-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+flutter-api-service-generator,api-tools,PASS,Generates idiomatic flutter-api-service-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+powershell-api-request-generator,api-tools,PASS,Generates idiomatic powershell-api-request-generator code from OpenAPI with env-var auth & sanitized paths,"a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; expectation corrected: DTOs have no routes / Go main must be package main / splatted parameter syntax; structural assertions only, Java/Go/Rust/Kotlin/C#/PHP/PowerShell output not compiled (only java-api-client-generator is)"
+shell-api-request-generator,api-tools,PASS,Generates idiomatic shell-api-request-generator code from OpenAPI with env-var auth & sanitized paths,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-case-generator,api-tools,PASS,"Derives positive, negative & auth test cases in valid suite JSON from OpenAPI",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-scenario-generator,api-tools,PASS,Generates valid Gherkin Feature/Background/Scenario steps for CRUD lifecycle,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-assertion-builder,api-tools,PASS,Emits portable assertion lines AND matching Pytest assertions from form rules,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-response-assertion-tester,api-tools,PASS,Evaluates passing & failing status/header/json/regex assertions with exact counts (4/5),a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-status-code-assertion-tester,api-tools,PASS,"Matches 200 against 2xx (PASS) and flags 429 against 200,201 (FAIL) with rate-limit cause",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-header-assertion-tester,api-tools,PASS,"Verifies exists, absent (!Server), equals & contains case-insensitively (3/4)",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-schema-assertion-tester,api-tools,PASS,Validates JSON body against Draft 2020-12 JSON Schema (PASS vs FAIL violation pointer),a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-authentication-test-generator,api-tools,PASS,Generates missing/invalid/malformed auth rejection tests expecting 401/403,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-crud-test-generator,api-tools,PASS,Chains POST capture $.id -> GET -> DELETE -> GET 404 lifecycle,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28; expectation corrected: RFC 9110 404 or 410 after delete
+api-pagination-test-generator,api-tools,PASS,Generates offset pagination boundary & invalid parameter tests for GET /orders,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-negative-test-generator,api-tools,PASS,"Generates malformed JSON, missing required field & wrong type tests expecting 4xx",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-boundary-test-generator,api-tools,PASS,Derives exact minLength/maxLength & minimum/maximum boundary cases from OpenAPI schema,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-integration-test-generator,api-tools,PASS,Builds ordered end-to-end workflow chaining captured IDs across steps,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-regression-test-generator,api-tools,PASS,"Pins recorded status, exact scalar values & inferred schema in values mode",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-contract-test-generator,api-tools,PASS,Generates contract tests with inlined response JSON Schema per OpenAPI operation,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-smoke-test-generator,api-tools,PASS,Includes only read-only GET/HEAD checks with maxMs budget and excludes POST/DELETE,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-collection-generator,api-tools,PASS,Builds Postman v2.1 test collection with pm.test scripts & empty API_TOKEN variable,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-data-generator,api-tools,PASS,Generates valid object + null/wrong-type/missing-required invalid mutations from schemaRef,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-test-report-generator,api-tools,PASS,Parses JUnit XML into exact totals/passRate & escapes XSS in HTML report title,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+junit-api-test-generator,api-tools,PASS,Generates JUnit 5 HttpClient test class with custom className & env-var auth,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+rest-assured-test-generator,api-tools,PASS,Generates REST Assured given/when/then tests with custom className,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-mockmvc-test-generator,api-tools,PASS,Generates @SpringBootTest + @AutoConfigureMockMvc controller test class,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+spring-webtestclient-test-generator,api-tools,PASS,Generates @SpringBootTest(RANDOM_PORT) WebTestClient test class,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+postman-test-script-generator,api-tools,PASS,Generates pm.test & pm.expect assertions for Postman Tests tab,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+newman-test-command-generator,api-tools,PASS,"Generates shell-quoted newman run CLI, env-var indirection & GitHub Actions job",a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+playwright-api-test-generator,api-tools,PASS,Generates @playwright/test serial API spec with request fixture & env-var auth,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+cypress-api-test-generator,api-tools,PASS,Generates Cypress cy.request spec with failOnStatusCode: false & Cypress.env,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+jest-api-test-generator,api-tools,PASS,Generates Jest Node 18 fetch test suite with process.env.API_TOKEN,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+pytest-api-test-generator,api-tools,PASS,Generates Pytest requests test functions with os.environ auth,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+supertest-api-test-generator,api-tools,PASS,Generates Supertest request(BASE_URL) test suite,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+pact-contract-test-generator,api-tools,PASS,Generates valid Pact v3 JSON with consumer/provider names & interactions per operation,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+wiremock-configuration-generator,api-tools,PASS,Generates valid WireMock mappings JSON with fixedDelayMilliseconds & urlPathPattern,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+mockserver-configuration-generator,api-tools,PASS,Generates valid MockServer expectations JSON array with path regex & delay,a05-api-batch7-gw-codegen-testgen.test.ts; asserted and passed 2026-12-28
+api-documentation-generator,api-tools,PASS,"Builds full Markdown docs with overview, auth, endpoints & errors toggle",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+rest-api-documentation-generator,api-tools,PASS,"Computes exact CRUD coverage matrix for pets (List/Create/Read/Delete=yes, Update=-)",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; expectation corrected: markdown escape / doctype is case-insensitive
+api-endpoint-documentation-generator,api-tools,PASS,"Filters output to POST /pets only, excluding GET /health",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-request-documentation-generator,api-tools,PASS,Documents request parameters & cURL/Python snippets without response chapters,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-response-documentation-generator,api-tools,PASS,Documents response status codes & fields for GET /pets,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-authentication-documentation-generator,api-tools,PASS,Documents bearer scheme with placeholder token & security-by-endpoint matrix,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-error-code-documentation-generator,api-tools,PASS,Merges OpenAPI 4xx statuses with custom application error codes,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-changelog-generator,api-tools,PASS,"Detects added /owners, removed /health & breaking new required query param between v1 and v2",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-release-notes-generator,api-tools,PASS,Highlights breaking changes & new endpoints between v1 and v2,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-migration-guide-generator,api-tools,PASS,Produces migration checklist & breaking change actions from v1 to v2,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-integration-guide-generator,api-tools,PASS,"Generates partner integration guide with auth, resources & example call",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-quick-start-guide-generator,api-tools,PASS,Generates quick start guide with base URL & curl/fetch first requests,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-usage-example-generator,api-tools,PASS,"Generates cURL, fetch, Python & Node.js usage snippets for POST /pets",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-parameter-table-generator,api-tools,PASS,Exports CSV parameter table neutralizing spreadsheet formula (=SUM) & JSON array,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-header-table-generator,api-tools,PASS,Collects Authorization & Content-Type request headers into JSON table,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-response-status-table-generator,api-tools,PASS,"Lists all documented HTTP statuses (200, 201, 204, 401, 404, 422) in JSON table",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-documentation-to-markdown,api-tools,PASS,Generates GFM Markdown with TOC & escapes raw HTML in descriptions,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-documentation-to-html,api-tools,PASS,Generates standalone CSP-protected HTML escaping XSS without scripts,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; expectation corrected: markdown escape / doctype is case-insensitive
+api-documentation-to-pdf,api-tools,PASS,Produces real binary PDF FileOut starting with %PDF- magic header & rejects non-Latin when onNonLatin=fail,a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+api-documentation-exporter,api-tools,PASS,"Exports AsciiDoc, reStructuredText & valid structured JSON block model",a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28
+rest-api-reference,api-tools,PASS,"Searchable bilingual offline reference verifies resource match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; engine fixed: the built-in sample search found nothing; checks search behaviour and one cited fact, not every entry"
+http-methods-reference,api-tools,PASS,"Searchable bilingual offline reference verifies PUT match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-status-codes-reference,api-tools,PASS,"Searchable bilingual offline reference verifies 429 match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-headers-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Authorization match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-content-types-reference,api-tools,PASS,"Searchable bilingual offline reference verifies problem+json match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-authentication-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Bearer match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-caching-reference,api-tools,PASS,"Searchable bilingual offline reference verifies ETag match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; expectation corrected: ETag is RFC 9110; checks search behaviour and one cited fact, not every entry"
+http-cookies-reference,api-tools,PASS,"Searchable bilingual offline reference verifies HttpOnly match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-1-1-reference,api-tools,PASS,"Searchable bilingual offline reference verifies chunked match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-2-reference,api-tools,PASS,"Searchable bilingual offline reference verifies HPACK match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+http-3-reference,api-tools,PASS,"Searchable bilingual offline reference verifies QUIC match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+curl-command-reference,api-tools,PASS,"Searchable bilingual offline reference verifies retry match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+openapi-reference,api-tools,PASS,"Searchable bilingual offline reference verifies nullable match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+swagger-reference,api-tools,PASS,"Searchable bilingual offline reference verifies definitions match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+json-schema-reference,api-tools,PASS,"Searchable bilingual offline reference verifies additionalProperties match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+rest-api-crud-reference,api-tools,PASS,"Searchable bilingual offline reference verifies PATCH match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-pagination-reference,api-tools,PASS,"Searchable bilingual offline reference verifies cursor match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-filtering-and-sorting-reference,api-tools,PASS,"Searchable bilingual offline reference verifies sort match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-versioning-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Sunset match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-error-handling-reference,api-tools,PASS,"Searchable bilingual offline reference verifies instance match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-authentication-reference,api-tools,PASS,"Searchable bilingual offline reference verifies mTLS match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-authorization-reference,api-tools,PASS,"Searchable bilingual offline reference verifies RBAC match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-idempotency-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Idempotency-Key match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-rate-limiting-reference,api-tools,PASS,"Searchable bilingual offline reference verifies 429 match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-gateway-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Envoy match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-security-reference,api-tools,PASS,"Searchable bilingual offline reference verifies SSRF match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-cors-reference,api-tools,PASS,"Searchable bilingual offline reference verifies preflight match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-testing-reference,api-tools,PASS,"Searchable bilingual offline reference verifies contract match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-performance-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Little match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-monitoring-reference,api-tools,PASS,"Searchable bilingual offline reference verifies RED match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-contract-testing-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Pact match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+graphql-reference,api-tools,PASS,"Searchable bilingual offline reference verifies introspection match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+webhook-reference,api-tools,PASS,"Searchable bilingual offline reference verifies HMAC match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+websocket-reference,api-tools,PASS,"Searchable bilingual offline reference verifies 1008 match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+server-sent-events-reference,api-tools,PASS,"Searchable bilingual offline reference verifies Last-Event-ID match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+grpc-reference,api-tools,PASS,"Searchable bilingual offline reference verifies UNAVAILABLE match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+protocol-buffers-reference,api-tools,PASS,"Searchable bilingual offline reference verifies reserved match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+mqtt-reference,api-tools,PASS,"Searchable bilingual offline reference verifies QoS match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+rest-vs-graphql,api-tools,PASS,"Searchable bilingual offline reference verifies cache match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+rest-vs-soap,api-tools,PASS,"Searchable bilingual offline reference verifies WS-Security match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+rest-vs-grpc,api-tools,PASS,"Searchable bilingual offline reference verifies streaming match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+websocket-vs-server-sent-events,api-tools,PASS,"Searchable bilingual offline reference verifies reconnection match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+owasp-api-security-reference,api-tools,PASS,"Searchable bilingual offline reference verifies API1 match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"
+api-development-best-practices,api-tools,PASS,"Searchable bilingual offline reference verifies idempotency match, zero-match & Khmer locale","a05-api-batch8-docs-ref.test.ts; asserted and passed 2026-12-28; checks search behaviour and one cited fact, not every entry"

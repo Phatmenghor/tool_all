@@ -732,7 +732,7 @@
     "{\n  \"samePage\": true,\n  \"sameFragment\": true,\n  \"onlyTrackingDiffers\": true,\n  \"addedInSecond\": [\n    \"utm_source\"\n  ],\n  \"removedInSecond\": [],\n  \"changed\": [],\n  \"identical\": false\n}"
   ],
   "bulk-utm-url-generator": [
-    "https://example.com/a?utm_source=newsletter&utm_medium=email&utm_campaign=spring&utm_term=hero\nhttps://example.com/b?utm_source=facebook&utm_medium=social&utm_campaign=spring",
+    "https://example.com/a?utm_source=newsletter&utm_medium=email&utm_campaign=spring&utm_content=hero\nhttps://example.com/b?utm_source=facebook&utm_medium=social&utm_campaign=spring",
     "[\n  {\n    \"url\": \"https://example.com/x?utm_source=https%3A%2F%2Fx.test&utm_medium=referral&utm_campaign=q3\",\n    \"source\": \"https://x.test\",\n    \"medium\": \"referral\",\n    \"campaign\": \"q3\",\n    \"term\": \"\",\n    \"content\": \"\",\n    \"id\": \"\"\n  },\n  {\n    \"url\": \"https://example.com/y?utm_source=site&utm_medium=referral&utm_campaign=q3\",\n    \"source\": \"site\",\n    \"medium\": \"referral\",\n    \"campaign\": \"q3\",\n    \"term\": \"\",\n    \"content\": \"\",\n    \"id\": \"\"\n  }\n]"
   ],
   "campaign-tracking-url-generator": [

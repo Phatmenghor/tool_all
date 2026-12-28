@@ -915,7 +915,7 @@ export const WEBHOOK_INSPECTOR_TOOLS: ApiToolMap = {
       rows.push(
         "",
         delivered
-          ? `Delivered after ${hms(t)} on retry ${rows.length - 3 < 0 ? 0 : rows.length - 3}; the receiver saw the same event ${rows.length - 2} time(s): it must be idempotent.`
+          ? `Delivered after ${hms(t)} on retry ${rows.length - 2}; the receiver saw the same event ${rows.length - 1} time(s): it must be idempotent.`
           : `Not delivered within ${limit} retries (${hms(t)}): the event is dropped or the sender disables the endpoint. Recover by redelivery or a replay from your own logs.`,
       );
       return out(

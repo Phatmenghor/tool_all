@@ -242,7 +242,9 @@ export const queryGenTools: Record<string, SqlTool> = {
           dialect === "sqlite"
             ? `ON CONFLICT (${qK}) DO UPDATE SET ${updateColumns.map((c) => `${quoteIdent(c, dialect)} = excluded.${quoteIdent(c, dialect)}`).join(", ")}`
             : `ON DUPLICATE KEY UPDATE ${updateColumns.map((c) => `${quoteIdent(c, dialect)} = VALUES(${quoteIdent(c, dialect)})`).join(", ")}`;
-        const sql = `-- Note: ${DIALECT_SPECS[dialect].label} does not implement SQL MERGE; emitting equivalent INSERT ... SELECT upsert.\nINSERT INTO ${qT} (${qCols.join(", ")})\nSELECT ${qCols.join(", ")} FROM ${qS}\n${suffix};`;
+        // SQLite needs a WHERE clause to disambiguate UPSERT from a JOIN ... ON clause.
+        const filter = dialect === "sqlite" ? "\nWHERE true" : "";
+        const sql = `-- Note: ${DIALECT_SPECS[dialect].label} does not implement SQL MERGE; emitting equivalent INSERT ... SELECT upsert.\nINSERT INTO ${qT} (${qCols.join(", ")})\nSELECT ${qCols.join(", ")} FROM ${qS}${filter}\n${suffix};`;
         return sqlText(sql, "merge.sql", { dialect, emulated: true });
       }
 

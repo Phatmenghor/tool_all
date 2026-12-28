@@ -139,8 +139,8 @@ export const xquery: Entry[] = [
   ],
   [
     "Quantified expression",
-    "some and every test a condition over the bindings in one or more sequences.",
-    "some និង every ពិនិត្យលក្ខខណ្ឌលើតម្លៃដែលបានភ្ជាប់ក្នុងលំដាប់មួយ ឬច្រើន។",
+    "some is true when at least one binding satisfies the condition. every is true when all bindings satisfy it.",
+    "some ពិតនៅពេលយ៉ាងហោចណាស់ការភ្ជាប់មួយបំពេញលក្ខខណ្ឌ។ every ពិតនៅពេលការភ្ជាប់ទាំងអស់បំពេញលក្ខខណ្ឌ។",
     "every $n in (1, 2, 3) satisfies $n gt 0",
   ],
   [

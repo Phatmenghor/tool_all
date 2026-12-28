@@ -1654,15 +1654,19 @@ export function parseHttpFile(text: string): Collection {
     } else if (raw) it.body = { mode: guessBodyMode(raw, ct), text: raw };
     const title = b.title && !/^[=#\-\s]*$/.test(b.title) ? b.title : "";
     const full = name || title || `${it.method} ${url.replace(/^https?:\/\/[^/]+/, "").slice(0, 60) || "/"}`;
-    const parts = (name ? name : title || full)
-      .split(/\s\/\s/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    it.name = parts.length ? parts[parts.length - 1] : full;
+    // Folders come from the `### Folder / Request` title; `# @name`, when present, names the request (used for chaining).
+    const split = (s: string) =>
+      s
+        .split(/\s\/\s/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+    const named = split(name);
+    const titled = split(title || name || full);
+    it.name = named[named.length - 1] ?? titled[titled.length - 1] ?? full;
     it.id = name ? name : "";
     count++;
     if (count > MAX_NODES) fail("TOO_MANY", ["The collection has more than {max} items.", "បណ្តុំមានធាតុលើស {max}។"], { max: MAX_NODES });
-    place(it, parts.slice(0, -1));
+    place(it, titled.slice(0, -1));
   }
   if (count === 0) bad("no request found in the .http file");
   return c;

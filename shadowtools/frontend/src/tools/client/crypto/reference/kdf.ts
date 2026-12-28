@@ -83,7 +83,7 @@ Prefer|Argon2id when you control the platform; PBKDF2 when FIPS compliance is re
       "ជំហាន",
       `
 Extract|PRK = HMAC(salt, IKM); salt may be empty but a random salt helps.|PRK = HMAC(salt, IKM)។
-Expand|OKM = T(1) || T(2) ...; T(i) = HMAC(PRK, T(i-1) || info || i).|OKM = T(1) || T(2) ...
+Expand|Take the first L bytes of concat(T(1), T(2), ...) as OKM. T(0) is empty; T(i) = HMAC(PRK, concat(T(i-1), info, one-byte i)).|យក L បៃដំបូងនៃ concat(T(1), T(2), ...) ជា OKM។ T(0) ទទេ ហើយ T(i) = HMAC(PRK, concat(T(i-1), info, i មួយបៃ))។
 info|Context label (for example "app v1 encryption key") giving domain separation.|ស្លាកបរិបទ។
 Maximum length|255 * hash length (8160 bytes for SHA-256).|255 * ប្រវែង hash។
 Use cases|Derive separate encryption and MAC keys from a DH shared secret (TLS 1.3, Signal).|កូនសោដាច់ដោយឡែកពី shared secret។

@@ -638,17 +638,19 @@ export const securityTools: Record<string, SqlTool> = {
   ),
 
   "sql-database-permission-analyzer": fromSqlText((source) => {
-    const lines = source.split(/\r?\n/).filter((l) => /\bGRANT\b/i.test(l));
+    const lines = source.split(/\r?\n/).map((grant, idx) => ({ grant, line: idx + 1 }))
+      .filter(({ grant }) => /\bGRANT\b/i.test(grant));
     const risks: { line: number; severity: "high" | "medium"; grant: string; reason: string }[] = [];
-    lines.forEach((line, idx) => {
-      if (/\bALL\s*(?:PRIVILEGES)?\b/i.test(line))
-        risks.push({ line: idx + 1, severity: "high", grant: line.trim(), reason: "Over-broad ALL PRIVILEGES grant." });
-      if (/\bTO\s+PUBLIC\b/i.test(line))
-        risks.push({ line: idx + 1, severity: "high", grant: line.trim(), reason: "Grant to PUBLIC applies to every database user." });
-      if (/\bWITH\s+GRANT\s+OPTION\b/i.test(line))
-        risks.push({ line: idx + 1, severity: "medium", grant: line.trim(), reason: "Allows grantee to re-delegate privileges." });
-      if (/\bON\s+\*\.\*\b/i.test(line))
-        risks.push({ line: idx + 1, severity: "high", grant: line.trim(), reason: "Global *.* scope grants access across all schemas." });
+    lines.forEach(({ grant: sourceLine, line }) => {
+      const grant = sourceLine.trim();
+      if (/\bALL\s*(?:PRIVILEGES)?\b/i.test(grant))
+        risks.push({ line, severity: "high", grant, reason: "Over-broad ALL PRIVILEGES grant." });
+      if (/\bTO\s+PUBLIC\b/i.test(grant))
+        risks.push({ line, severity: "high", grant, reason: "Grant to PUBLIC applies to every database user." });
+      if (/\bWITH\s+GRANT\s+OPTION\b/i.test(grant))
+        risks.push({ line, severity: "medium", grant, reason: "Allows grantee to re-delegate privileges." });
+      if (/\bON\s+\*\.\*\b/i.test(grant))
+        risks.push({ line, severity: "high", grant, reason: "Global *.* scope grants access across all schemas." });
     });
     return {
       grantStatementsAnalyzed: lines.length,

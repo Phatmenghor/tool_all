@@ -220,8 +220,8 @@ export const utmMoreTools: Record<string, UrlTool> = {
     ],
     use: ["Use it to turn a campaign spreadsheet into hundreds of tagged links.", "ប្រើដើម្បីបម្លែងសៀវភៅបញ្ជីយុទ្ធនាការទៅជាតំណមានស្លាករាប់រយ។"],
     lim: [
-      "Columns are read by position and the first row is treated as a header when it contains 'url'. Quoted CSV fields are supported, a cell with a line break is not. Up to 100,000 rows.",
-      "ជួរឈរអានតាមទីតាំង ហើយជួរទីមួយចាត់ជាក្បាលពេលវាមាន 'url'។ ក្រឡា CSV ដែលមានសញ្ញាសម្រង់ត្រូវបានគាំទ្រ ក្រឡាដែលមានបន្ទាត់ថ្មីមិនគាំទ្រទេ។ រហូតដល់ ១០០,០០០ ជួរ។",
+      "A first row starting with 'url' is a header and names the columns; without one they are read by position. Quoted CSV fields are supported, a cell with a line break is not. Up to 100,000 rows.",
+      "ជួរទីមួយដែលផ្តើមដោយ 'url' ជាក្បាល ហើយកំណត់ឈ្មោះជួរឈរ បើគ្មានទេ ជួរឈរអានតាមទីតាំង។ ក្រឡា CSV ដែលមានសញ្ញាសម្រង់ត្រូវបានគាំទ្រ ក្រឡាដែលមានបន្ទាត់ថ្មីមិនគាំទ្រទេ។ រហូតដល់ ១០០,០០០ ជួរ។",
     ],
     opts: [
       field("source", "Default utm_source for empty cells.", "utm_source លំនាំដើមសម្រាប់ក្រឡាទទេ។"),
@@ -271,13 +271,18 @@ export const utmMoreTools: Record<string, UrlTool> = {
         }
         return cells;
       });
-      if (rows[0]?.[0]?.toLowerCase() === "url") rows.shift();
+      const keys = ["source", "medium", "campaign", "term", "content", "id"];
+      // A header row names the columns (utm_ prefix optional); without one they are read by position.
+      let columns = keys.map((_, i) => i + 1);
+      if (rows[0]?.[0]?.toLowerCase() === "url") {
+        const header = rows.shift()!.map((h) => h.toLowerCase().replace(/^utm_/, ""));
+        if (header.some((h) => keys.includes(h))) columns = keys.map((k) => header.indexOf(k));
+      }
       if (!rows.length) fail("bEmptyInput");
       const def = utmValues(o, ["source", "medium", "campaign"]);
-      const keys = ["source", "medium", "campaign", "term", "content", "id"];
       const result = rows.map((c): Record<string, string> => {
         const vals: Record<string, string> = {};
-        keys.forEach((k, i) => (vals[k] = c[i + 1] || def[k] || ""));
+        keys.forEach((k, i) => (vals[k] = c[columns[i]] || def[k] || ""));
         const r = applyUtm(requireBase(c[0] ?? ""), vals, o);
         return { url: r.url, ...vals };
       });

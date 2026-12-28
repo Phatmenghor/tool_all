@@ -335,11 +335,14 @@ export const playgroundTools: Record<string, SqlTool> = {
       const lines = [`-- Automated SQL test cases (${dialect})`, "BEGIN;"];
       for (const tbl of schema.tables) {
         const qT = quoteQualified(tbl.name, dialect);
+        // SQLite turns NULL in a lone INTEGER PRIMARY KEY into the next rowid, so NOT NULL cannot be tested on it.
+        const rowid = (c: (typeof tbl.columns)[number]) =>
+          dialect === "sqlite" && tbl.primaryKey.length === 1 && tbl.primaryKey[0] === c.name && /^integer$/i.test(c.rawType.trim());
         lines.push(
           `-- Test 1: ${tbl.name} accepts a valid row`,
           `-- Test 2: Verify NOT NULL constraints on ${
             tbl.columns
-              .filter((c) => !c.nullable)
+              .filter((c) => !c.nullable && !rowid(c))
               .map((c) => c.name)
               .join(", ") || "(none)"
           }`,

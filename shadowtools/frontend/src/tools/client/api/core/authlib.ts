@@ -6,6 +6,7 @@ import { md5, sha1 } from "@noble/hashes/legacy.js";
 import { sha256, sha384, sha512 } from "@noble/hashes/sha2.js";
 import { Opts } from "../../shared/opts";
 import { effectiveHeaders, isSecretHeader, parseHttpUrl, toCurl, toRawHttp, type RequestSpec } from "./request";
+import { netHooks } from "./net-tool";
 import { CORS_NOTE, isFailure, previewOf, sendRequest } from "./send";
 import { ERR, fail, pick, textOpt, boolOpt, numOpt, selectOpt, areaOpt, type ApiOption, type Pair } from "./spec";
 
@@ -441,7 +442,11 @@ export async function runNetwork(steps: NetStep[], o: Opts): Promise<{ text: str
       `${view.curl}\n\nTarget: ${pv.target.host} (${pv.target.kind})${pv.notes.length ? "\n" + bullets(pv.notes) : ""}`,
     ]);
     if (dry) continue;
-    const r = await sendRequest(s.spec, { timeoutMs: o.int("timeoutMs", 10000, 500, 30000), maxBodyBytes: 200_000 });
+    const r = await sendRequest(s.spec, {
+      timeoutMs: o.int("timeoutMs", 10000, 500, 30000),
+      maxBodyBytes: 200_000,
+      ...(netHooks.fetchImpl ? { fetchImpl: netHooks.fetchImpl } : {}),
+    });
     if (isFailure(r)) {
       outcomes.push({ label: s.label, failed: r.kind, headers: {}, bodyText: "", timeMs: r.timeMs });
       parts.push([`${s.label}: failed (${r.kind})`, `${r.message}\n\n${pick(CORS_NOTE)}`]);
