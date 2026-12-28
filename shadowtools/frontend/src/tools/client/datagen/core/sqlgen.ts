@@ -19,6 +19,8 @@ export function literal(d: Dialect, v: unknown): string {
   if (typeof v === "number") return Number.isFinite(v) ? String(v) : "NULL";
   if (typeof v === "boolean") return d === "postgresql" || d === "mysql" || d === "mariadb" ? (v ? "TRUE" : "FALSE") : v ? "1" : "0";
   const s = typeof v === "object" ? JSON.stringify(v) : String(v);
+  // MySQL and MariaDB DATETIME literals take no "T...Z" form: the UTC value is written as "date time".
+  if ((d === "mysql" || d === "mariadb") && ISO_TS.test(s)) return `'${s.slice(0, 10)} ${s.slice(11, 19)}'`;
   if (d === "oracle" && ISO_DATE.test(s)) return `DATE '${s}'`;
   if (d === "oracle" && ISO_TS.test(s)) return `TIMESTAMP '${s.slice(0, 10)} ${s.slice(11, 19)}'`;
   let q = `'${s.replaceAll("'", "''")}'`;

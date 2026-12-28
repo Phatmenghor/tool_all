@@ -96,9 +96,9 @@ const R: Record<string, Ref> = {
       ],
       [
         "Independent streams",
-        "Each row here has its own stream, so adding a field does not reshuffle the other rows.",
+        "Each row here has its own stream, so asking for more rows leaves the earlier ones unchanged, and a field added at the end leaves the other columns as they were.",
         "ស្ទ្រីមឯករាជ្យ",
-        "ជួរនីមួយៗមានស្ទ្រីមផ្ទាល់ខ្លួន ដូច្នេះការបន្ថែមវាលមិនប្តូរជួរផ្សេងទេ។",
+        "ជួរនីមួយៗមានស្ទ្រីមផ្ទាល់ខ្លួន ដូច្នេះការស្នើជួរបន្ថែមមិនប្តូរជួរមុនៗទេ ហើយវាលដែលបន្ថែមនៅខាងចុងមិនប្តូរជួរឈរផ្សេងទេ។",
       ],
       [
         "Limits",

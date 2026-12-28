@@ -224,7 +224,7 @@ function hibernate(o: Opts): string {
       `<?xml version="1.0" encoding="UTF-8"?>\n<persistence version="3.1" xmlns="https://jakarta.ee/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">\n  <persistence-unit name="app">\n    <class>${fqcn}</class>\n    <properties>\n      <property name="hibernate.hbm2ddl.auto" value="validate"/>\n    </properties>\n  </persistence-unit>\n</persistence>`,
     ]);
     notes.push(
-      style === "version-7"
+      style === "version-4" || style === "version-7"
         ? "Style.VERSION_7 and VERSION_4 need Hibernate 7 or newer; RANDOM and TIME exist since Hibernate 6.2."
         : "UuidGenerator.Style needs Hibernate 6.2 or newer; TIME is the time-based (version 1) style.",
     );

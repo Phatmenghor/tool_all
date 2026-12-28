@@ -172,6 +172,15 @@ function fileTool(c: {
 }
 const J = (v: unknown) => JSON.stringify(v);
 const rowsJson = (x: Ctx) => JSON.stringify(x.rows, null, 2);
+/** JSON as a Python literal: only the bare words outside strings are renamed. */
+const PY_WORDS: Record<string, string> = { true: "True", false: "False", null: "None" };
+const pyJson = (v: unknown) =>
+  JSON.stringify(v, null, 4).replace(/("(?:\\.|[^"\\])*")|\b(true|false|null)\b/g, (_m, str: string | undefined, word: string) => str ?? PY_WORDS[word]);
+/** One field of a JUnit @CsvSource line: single-quoted when a comma, quote or edge space would change it. */
+const csvCell = (v: unknown) => {
+  const s = String(v);
+  return /[,'"\r\n]|^\s|\s$|^$/.test(s) ? `'${s.replaceAll("'", "''")}'` : s;
+};
 const indent = (s: string, k: number) =>
   s
     .split("\n")
@@ -319,7 +328,7 @@ export const programmingTools: Record<string, Body> = {
         .map((f) => `  ${f.name}: ${tsType(first(x)[f.name])};`)
         .join(
           "\n",
-        )}\n}\n\nexport const ${camel(x.entity)}s: ${pascal(x.entity)}[] = ${rowsJson(x)};\n\n// app/api/${snake(x.entity)}s/route.ts\nimport { NextResponse } from "next/server";\n\nexport function GET() {\n  return NextResponse.json(${camel(x.entity)}s);\n}`,
+        )}\n}\n\nexport const ${camel(x.entity)}s: ${pascal(x.entity)}[] = ${rowsJson(x)};\n\n// app/api/${snake(x.entity)}s/route.ts\nimport { NextResponse } from "next/server";\nimport { ${camel(x.entity)}s } from "@/lib/mock-data";\n\nexport function GET() {\n  return NextResponse.json(${camel(x.entity)}s);\n}`,
   }),
   "node-js-mock-data-generator": fileTool({
     name: "node",
@@ -441,12 +450,7 @@ export const programmingTools: Record<string, Body> = {
     related: ["spring-boot-test-fixture-generator", "spring-data-jpa-test-data-generator", "pytest-fixture-generator"],
     render: (x) =>
       `import static org.junit.jupiter.api.Assertions.assertFalse;\n\nimport org.junit.jupiter.params.ParameterizedTest;\nimport org.junit.jupiter.params.provider.CsvSource;\n\nclass ${pascal(x.entity)}DataTest {\n    @ParameterizedTest\n    @CsvSource({\n${x.rows
-        .map(
-          (r) =>
-            `        "${Object.values(r)
-              .map((v) => String(v).replaceAll('"', '""').replaceAll("\\", "\\\\"))
-              .join(",")}"`,
-        )
+        .map((r) => `        ${JSON.stringify(Object.values(r).map(csvCell).join(","))}`)
         .join(",\n")}\n    })\n    void rowIsNotBlank(${Object.keys(first(x))
         .map((k) => `String ${camel(k)}`)
         .join(", ")}) {\n        assertFalse(${camel(Object.keys(first(x))[0])}.isBlank());\n    }\n}`,
@@ -457,7 +461,7 @@ export const programmingTools: Record<string, Body> = {
     what: ["pytest fixtures with data", "fixture pytest ជាមួយទិន្នន័យ"],
     related: ["python-faker-code-generator", "django-fixture-generator", "junit-test-data-generator"],
     render: (x) =>
-      `import pytest\n\n${x.entity.toUpperCase()}S = ${JSON.stringify(x.rows, null, 4).replaceAll("true", "True").replaceAll("false", "False").replaceAll("null", "None")}\n\n\n@pytest.fixture\ndef ${snake(x.entity)}s():\n    return [dict(r) for r in ${x.entity.toUpperCase()}S]\n\n\n@pytest.fixture(params=${x.entity.toUpperCase()}S, ids=lambda r: str(list(r.values())[0]))\ndef ${snake(x.entity)}(request):\n    return dict(request.param)\n\n\ndef test_${snake(x.entity)}_has_values(${snake(x.entity)}):\n    assert all(v is not None for v in ${snake(x.entity)}.values())`,
+      `import pytest\n\n${x.entity.toUpperCase()}S = ${pyJson(x.rows)}\n\n\n@pytest.fixture\ndef ${snake(x.entity)}s():\n    return [dict(r) for r in ${x.entity.toUpperCase()}S]\n\n\n@pytest.fixture(params=${x.entity.toUpperCase()}S, ids=lambda r: str(list(r.values())[0]))\ndef ${snake(x.entity)}(request):\n    return dict(request.param)\n\n\ndef test_${snake(x.entity)}_has_values(${snake(x.entity)}):\n    assert all(v is not None for v in ${snake(x.entity)}.values())`,
   }),
   "jest-mock-data-generator": fileTool({
     name: "jest",

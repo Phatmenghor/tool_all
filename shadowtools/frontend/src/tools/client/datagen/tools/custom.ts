@@ -601,7 +601,10 @@ export const customTools: Record<string, Body> = {
           ...r,
           country: c.name,
           countryCode: c.iso2,
-          phone: `+${c.call} ${x.int(10, 99)} ${x.int(100, 999)} ${x.int(100, 999)}`,
+          // Cambodia uses real operator prefixes (the "kh" phone field); other countries keep a generic shape.
+          phone: kh
+            ? String(makeRows({ ...run, count: 1, rng: x.fork("phone") }, "p:khPhone", "kh")[0].p)
+            : `+${c.call} ${x.int(10, 99)} ${x.int(100, 999)} ${x.int(100, 999)}`,
           city: kh ? x.pick(B.PROVINCES).split("|")[0] : x.pick(B.CITIES).split("|")[0],
           currency: c.currency,
           timezone: c.tz,

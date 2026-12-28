@@ -132,7 +132,8 @@ const DISTS: Record<string, Dist> = {
     params: [n("p", 0.3, 0.000001, 1)],
     draw: (x, o) => {
       const p = o.num("p", 0.3, 0.000001, 1);
-      return p >= 1 ? 1 : Math.ceil(Math.log(1 - x.next()) / Math.log(1 - p));
+      // A draw of exactly 0 would give 0 trials; the support starts at 1.
+      return p >= 1 ? 1 : Math.max(1, Math.ceil(Math.log(1 - x.next()) / Math.log(1 - p)));
     },
     related: ["binomial-distribution-generator", "exponential-distribution-generator", "poisson-distribution-generator"],
   },

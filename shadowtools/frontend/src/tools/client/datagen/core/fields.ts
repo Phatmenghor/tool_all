@@ -68,7 +68,14 @@ const nickname = (c: Ctx) => {
   return a[0].toUpperCase() + a.slice(1) + w[0].toUpperCase() + w.slice(1);
 };
 const dobMs = (c: Ctx) => c.anchor - c.r.int(18 * 365, 80 * 365) * DAY;
-const age = (c: Ctx) => (typeof c.row.dob === "string" ? Math.floor((c.anchor - Date.parse(c.row.dob)) / (365.25 * DAY)) : c.r.int(18, 80));
+/** Completed calendar years: a day count divided by 365.25 is one short on some birthdays. */
+export function ageOn(dob: string, at: number): number {
+  const b = new Date(dob);
+  const a = new Date(at);
+  const before = a.getUTCMonth() < b.getUTCMonth() || (a.getUTCMonth() === b.getUTCMonth() && a.getUTCDate() < b.getUTCDate());
+  return a.getUTCFullYear() - b.getUTCFullYear() - (before ? 1 : 0);
+}
+const age = (c: Ctx) => (typeof c.row.dob === "string" ? ageOn(c.row.dob, c.anchor) : c.r.int(18, 80));
 
 // ---- contact
 const KH_MOBILE = ["12", "15", "16", "17", "69", "70", "77", "78", "85", "86", "89", "92", "93", "95", "96", "98", "99"];

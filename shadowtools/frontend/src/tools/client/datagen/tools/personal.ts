@@ -2,7 +2,7 @@
 import { rowGenerator } from "../core/rows";
 import { parseFields, sel, startRun, emit, type DgOption } from "../core/spec";
 import { fieldList, list, records, type Body } from "./build";
-import { DAY, DEFAULT_ANCHOR, isoDate } from "../core/fields";
+import { DAY, isoDate } from "../core/fields";
 
 const genderOpt: DgOption = sel("gender", ["any", "male", "female"], "any");
 const forced = (o: { str(n: string, d?: string | null): string | null }) => {
@@ -22,6 +22,13 @@ const nameRecords = (fields: string, loc: "en" | "kh" | "zh" | "ja" | "ko", what
     name: "names",
     synthetic: true,
   });
+
+/** A birth date on which someone is exactly `age` years old at `at`: the age-th anniversary or up to a year earlier. */
+function birthDate(at: number, age: number, daysBefore: number): number {
+  const d = new Date(at);
+  d.setUTCFullYear(d.getUTCFullYear() - age);
+  return d.getTime() - daysBefore * DAY;
+}
 
 export const personalTools: Record<string, Body> = {
   "fake-person-generator": records({
@@ -171,11 +178,13 @@ export const personalTools: Record<string, Body> = {
             lastName: surname.lastName,
             gender,
             age,
-            dob: isoDate(DEFAULT_ANCHOR - age * 365 * DAY),
+            dob: isoDate(birthDate(run.anchor, age, r.int(0, 364))),
           };
         };
         rows.push(person("dad", "father", "male", 30, 60, 0), person("mom", "mother", "female", 28, 58, 1));
-        for (let k = 0; k < kids; k++) rows.push(person(`kid${k}`, k % 2 ? "daughter" : "son", k % 2 ? "female" : "male", 1, 25, 2 + k));
+        // No child may be born before the younger parent turned 18.
+        const oldest = Math.min(25, Math.min(...rows.slice(-2).map((p) => p.age)) - 18);
+        for (let k = 0; k < kids; k++) rows.push(person(`kid${k}`, k % 2 ? "daughter" : "son", k % 2 ? "female" : "male", 1, oldest, 2 + k));
       }
       return emit(rows, run, "families");
     },

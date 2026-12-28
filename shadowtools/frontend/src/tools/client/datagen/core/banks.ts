@@ -118,8 +118,11 @@ export interface Country {
   lng: number;
 }
 const C = (a: string): Country => {
-  const [iso2, iso3, name, kh, call, continent, region, currency, tz, lat, lng] = a.split("/");
-  return { iso2, iso3, name, kh, call, continent, region, currency, tz, lat: +lat, lng: +lng };
+  // The IANA zone contains slashes itself, so latitude and longitude are read from the end.
+  const parts = a.split("/");
+  const [iso2, iso3, name, kh, call, continent, region, currency] = parts;
+  const [lat, lng] = parts.slice(-2);
+  return { iso2, iso3, name, kh, call, continent, region, currency, tz: parts.slice(8, -2).join("/"), lat: +lat, lng: +lng };
 };
 export const COUNTRIES: Country[] = [
   "KH/KHM/Cambodia/កម្ពុជា/855/Asia/South-eastern Asia/KHR/Asia/Phnom_Penh/11.55/104.92",
@@ -202,6 +205,7 @@ export const HTTP_STATUS: [number, string][] = [
   [401, "Unauthorized"],
   [403, "Forbidden"],
   [404, "Not Found"],
+  [408, "Request Timeout"],
   [409, "Conflict"],
   [422, "Unprocessable Entity"],
   [429, "Too Many Requests"],

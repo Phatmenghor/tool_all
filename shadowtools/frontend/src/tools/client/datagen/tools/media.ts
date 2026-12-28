@@ -230,8 +230,7 @@ function identiconCells(seed: string): boolean[][] {
 
 // ---- documents
 const sampleLines = (run: Run, k: number) =>
-  makeRows(run, "t:sentence(8)")
-    .slice(0, k)
+  makeRows({ ...run, count: k }, "t:sentence(8)")
     .map((r) => String(r.t));
 const fileSizeOpt = n("sizeKb", 4, 0, 20480);
 
@@ -297,7 +296,8 @@ export const mediaTools: Record<string, Body> = {
       const files: [string, Uint8Array, string][] = list.slice(0, 200).map((nm, i) => {
         const bg = run.rng.fork(`i${i}`).pick(PALETTES),
           ini = initialsOf(nm).toUpperCase();
-        if (run.format === "png") {
+        // The raster font is Latin only: other scripts are written as SVG instead of a blank PNG.
+        if (run.format === "png" && /^[A-Z0-9]+$/.test(ini)) {
           const r = new Raster(size, size, bg);
           r.label(ini, textOn(bg), 40);
           return [`initials-${i + 1}.png`, pngBytes(r), "image/png"] as [string, Uint8Array, string];
@@ -791,6 +791,11 @@ export const mediaTools: Record<string, Body> = {
     post: (rows, run) =>
       rows.map((r, i) => ({
         ...r,
+        // Name, path and extension describe the same file.
+        name: String(r.name).replace(/[^.]+$/, String(r.extension)),
+        path: String(r.path).replace(/[^/]+$/, String(r.name).replace(/[^.]+$/, String(r.extension))),
+        // A file cannot have been changed before it was created.
+        modified: String(r.modified) < String(r.created) ? r.created : r.modified,
         mimeType:
           (
             {

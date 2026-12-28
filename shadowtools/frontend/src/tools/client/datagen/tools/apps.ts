@@ -435,7 +435,10 @@ export const appTools: Record<string, Body> = {
           { length: run.count },
           (_, i) =>
             `id: ${i + 1}\nevent: ${ev}\nretry: 3000\ndata: ${JSON.stringify({ value: rr(run, i, "sse").int(0, 100), at: isoDateTime(run.anchor + i * 1000) })}\n`,
-        ).join("\n"),
+        )
+          // A blank line dispatches each event, the last one included.
+          .map((e) => `${e}\n`)
+          .join(""),
         "events.txt",
         { seed: run.seed },
         "text/event-stream",
@@ -450,8 +453,8 @@ export const appTools: Record<string, Body> = {
     build: (run) =>
       json(
         rowsOf(run).map((r) => ({
-          method: run.o.str("method"),
-          grpcurl: `grpcurl -plaintext -d '${JSON.stringify(r).replaceAll("'", "'\\''")}' localhost:50051 ${run.o.str("method")}`,
+          method: run.o.str("method", "example.UserService/GetUser"),
+          grpcurl: `grpcurl -plaintext -d '${JSON.stringify(r).replaceAll("'", "'\\''")}' localhost:50051 ${run.o.str("method", "example.UserService/GetUser")}`,
           request: r,
           expectedStatus: "OK",
         })),

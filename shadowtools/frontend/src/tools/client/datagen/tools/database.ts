@@ -2,7 +2,7 @@
 import { FORMAT_EXT, serialize, type Format, type Row } from "../core/format";
 import { rowGenerator } from "../core/rows";
 import { parseRows } from "../core/tabular";
-import { DIALECTS, createTable, fieldForColumn, insertSql, ident, parseCreateTables, updateSql, type Dialect } from "../core/sqlgen";
+import { DIALECTS, createTable, columns, fieldForColumn, insertSql, ident, literal, parseCreateTables, updateSql, type Dialect } from "../core/sqlgen";
 import {
   fail,
   localeOpt,
@@ -138,7 +138,8 @@ export const databaseTools: Record<string, Body> = {
     build: (rows, run, d, table) =>
       [
         header("seed script", run, d),
-        d === "sqlserver" ? "BEGIN TRANSACTION;" : "BEGIN;",
+        // Oracle opens a transaction implicitly; "BEGIN" there starts a PL/SQL block, where CREATE TABLE is an error.
+        ...(d === "oracle" ? [] : [d === "sqlserver" ? "BEGIN TRANSACTION;" : "BEGIN;"]),
         createTable(d, table, rows, "id")
           .replace("CREATE TABLE", d === "oracle" ? "CREATE TABLE" : "CREATE TABLE IF NOT EXISTS")
           .replace(/IF NOT EXISTS (?=.*)/, d === "sqlserver" ? "" : "IF NOT EXISTS "),
@@ -535,7 +536,7 @@ export const databaseTools: Record<string, Body> = {
           .map(
             (r, i) =>
               `XADD ${s} ${run.anchor + i * 1000}-0 ${Object.entries(r)
-                .map(([k, v]) => `${k} "${String(v).replaceAll('"', '\\"')}"`)
+                .map(([k, v]) => `${k} "${String(v).replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`)
                 .join(" ")}`,
           )
           .join("\n"),
@@ -641,9 +642,20 @@ export const databaseTools: Record<string, Body> = {
       const mode = run.o.str("mode", "truncate-insert");
       const ins = insertSql(d, table, rows, 1);
       if (mode === "upsert") {
-        const suffix = d === "postgresql" || d === "sqlite" ? " ON CONFLICT (id) DO NOTHING" : d === "mysql" || d === "mariadb" ? "" : "";
-        const body =
-          d === "mysql" || d === "mariadb" ? ins.replaceAll("INSERT INTO", "INSERT IGNORE INTO") : ins.replace(/;$/gm, `${suffix};`);
+        const suffix = d === "postgresql" || d === "sqlite" ? " ON CONFLICT (id) DO NOTHING" : "";
+        // Oracle and SQL Server have no conflict clause: each row is inserted only while its id is absent.
+        const guarded = (d === "oracle" || d === "sqlserver") && "id" in (rows[0] ?? {});
+        const cols = columns(rows);
+        const body = guarded
+          ? rows
+              .map(
+                (r) =>
+                  `INSERT INTO ${ident(d, table)} (${cols.map((c) => ident(d, c)).join(", ")}) SELECT ${cols.map((c) => literal(d, r[c])).join(", ")}${d === "oracle" ? " FROM dual" : ""} WHERE NOT EXISTS (SELECT 1 FROM ${ident(d, table)} WHERE ${ident(d, "id")} = ${literal(d, r.id)});`,
+              )
+              .join("\n")
+          : d === "mysql" || d === "mariadb"
+            ? ins.replaceAll("INSERT INTO", "INSERT IGNORE INTO")
+            : ins.replace(/;$/gm, `${suffix};`);
         return [header("idempotent seed (existing ids are kept)", run, d), body].join("\n");
       }
       return [

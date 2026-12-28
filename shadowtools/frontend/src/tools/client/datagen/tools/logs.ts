@@ -37,6 +37,17 @@ const ERRS = [
   "Disk quota exceeded",
   "Invalid token",
 ];
+const SYSLOG_OK = [
+  "Accepted publickey for deploy from 192.0.2.10 port 51022 ssh2",
+  "Started Daily apt download activities.",
+  "(root) CMD (run-parts /etc/cron.hourly)",
+  "Reloading configuration",
+];
+const SYSLOG_ERRORS = [
+  "Out of memory: Killed process 4242 (java)",
+  "Failed password for invalid user admin from 192.0.2.10 port 51022 ssh2",
+  "Failed to start nginx.service - A high performance web server.",
+];
 const SERVICES = ["api", "auth", "billing", "orders", "search", "gateway"];
 const ts0 = (run: Run, i: number, step = 1500) => run.anchor - (run.count - i) * step - run.rng.fork(`t${i}`).int(0, 500);
 const hex = (x: Rng, k: number) => x.chars(k, "0123456789abcdef");
@@ -82,6 +93,9 @@ function ctx(run: Run, i: number): LogCtx {
     user: `user${x.int(1, 500)}`,
   };
 }
+
+/** A stack trace is always a failure, so its message is never a success line. */
+const failure = (c: LogCtx) => (c.level === "ERROR" ? c.msg : c.x.pick(ERRS));
 
 function logTool(c: {
   what: [string, string];
@@ -256,7 +270,7 @@ export const logTools: Record<string, Body> = {
         "java.io.IOException",
         "java.lang.IllegalStateException",
       ]);
-      return `${iso(c.t)} ERROR ${ex}: ${c.msg}\n\tat com.example.demo.service.OrderService.place(OrderService.java:${c.x.int(20, 300)})\n\tat com.example.demo.web.OrderController.create(OrderController.java:${c.x.int(20, 120)})\n\tat java.base/java.lang.Thread.run(Thread.java:1583)`;
+      return `${iso(c.t)} ERROR ${ex}: ${failure(c)}\n\tat com.example.demo.service.OrderService.place(OrderService.java:${c.x.int(20, 300)})\n\tat com.example.demo.web.OrderController.create(OrderController.java:${c.x.int(20, 120)})\n\tat java.base/java.lang.Thread.run(Thread.java:1583)`;
     },
   }),
   "python-error-log-generator": logTool({
@@ -264,7 +278,7 @@ export const logTools: Record<string, Body> = {
     related: ["java-exception-log-generator", "node-js-log-generator", "application-log-generator"],
     name: "python-error",
     fmt: (c) =>
-      `${iso(c.t)} ERROR Traceback (most recent call last):\n  File "/app/main.py", line ${c.x.int(5, 200)}, in handle\n    result = service.run(payload)\n  File "/app/service.py", line ${c.x.int(5, 200)}, in run\n    raise ${c.x.pick(["ValueError", "KeyError", "TimeoutError", "RuntimeError"])}("${c.msg}")`,
+      `${iso(c.t)} ERROR Traceback (most recent call last):\n  File "/app/main.py", line ${c.x.int(5, 200)}, in handle\n    result = service.run(payload)\n  File "/app/service.py", line ${c.x.int(5, 200)}, in run\n    raise ${c.x.pick(["ValueError", "KeyError", "TimeoutError", "RuntimeError"])}("${failure(c)}")`,
   }),
   "node-js-log-generator": logTool({
     what: ["Node.js log lines (pino style)", "បន្ទាត់កំណត់ហេតុ Node.js (បែប pino)"],
@@ -318,7 +332,7 @@ export const logTools: Record<string, Body> = {
     related: ["server-log-generator", "authentication-log-generator", "security-event-log-generator"],
     name: "syslog",
     fmt: (c) =>
-      `${sysTs(c.t)} web-01 ${c.x.pick(["sshd", "systemd", "cron", "kernel", "nginx"])}[${c.x.int(100, 9999)}]: ${c.x.pick(["Accepted publickey for deploy from 192.0.2.10 port 51022 ssh2", "Started Daily apt download activities.", "(root) CMD (run-parts /etc/cron.hourly)", "Out of memory: Killed process 4242 (java)", "Reloading configuration"])}`,
+      `${sysTs(c.t)} web-01 ${c.x.pick(["sshd", "systemd", "cron", "kernel", "nginx"])}[${c.x.int(100, 9999)}]: ${c.x.pick(c.level === "ERROR" ? SYSLOG_ERRORS : SYSLOG_OK)}`,
   }),
   "windows-event-log-test-data-generator": rec({
     fields:
@@ -420,12 +434,17 @@ export const logTools: Record<string, Body> = {
     related: ["leef-log-generator", "security-event-log-generator", "audit-log-generator"],
     name: "cef",
     fmt: (c) => {
-      const [sig, nm, sev] = c.x.pick([
-        ["100", "Login failed", 5],
-        ["200", "Port scan detected", 7],
-        ["300", "Malware blocked", 9],
-        ["400", "Policy change", 3],
-      ] as [string, string, number][]);
+      // errorPercent picks how many events are severe (7 and above).
+      const [sig, nm, sev] = c.x.pick(
+        (
+          [
+            ["100", "Login failed", 5],
+            ["200", "Port scan detected", 7],
+            ["300", "Malware blocked", 9],
+            ["400", "Policy change", 3],
+          ] as [string, string, number][]
+        ).filter(([, , s]) => s >= 7 === (c.level === "ERROR")),
+      );
       return `CEF:0|ExampleVendor|TestSIEM|1.0|${sig}|${nm}|${sev}|src=${c.ip} dst=10.0.${c.x.int(0, 255)}.${c.x.int(1, 254)} spt=${c.x.int(1024, 65535)} dpt=${c.x.pick([22, 80, 443, 3389])} suser=${c.user} rt=${c.t}`;
     },
   }),
@@ -434,7 +453,7 @@ export const logTools: Record<string, Body> = {
     related: ["cef-log-generator", "security-event-log-generator", "audit-log-generator"],
     name: "leef",
     fmt: (c) =>
-      `LEEF:2.0|ExampleVendor|TestSIEM|1.0|${c.x.pick(["login", "scan", "malware", "policy"])}|^|src=${c.ip}^dst=10.0.${c.x.int(0, 255)}.${c.x.int(1, 254)}^usrName=${c.user}^devTime=${iso(c.t)}^sev=${c.x.int(1, 10)}`,
+      `LEEF:2.0|ExampleVendor|TestSIEM|1.0|${c.x.pick(["login", "scan", "malware", "policy"])}|^|src=${c.ip}^dst=10.0.${c.x.int(0, 255)}.${c.x.int(1, 254)}^usrName=${c.user}^devTime=${iso(c.t)}^sev=${c.level === "ERROR" ? c.x.int(7, 10) : c.x.int(1, 6)}`,
   }),
   "http-request-log-generator": logTool({
     what: ["HTTP request log lines with timings", "បន្ទាត់កំណត់ហេតុសំណើ HTTP ជាមួយពេលវេលា"],
@@ -565,14 +584,19 @@ export const logTools: Record<string, Body> = {
         const x = run.rng.fork(`inc${i}`);
         const start = run.anchor - x.int(1, 30) * 86400000;
         const dur = x.int(5, 600);
+        const severity = x.pick(["SEV1", "SEV2", "SEV3", "SEV4"]);
+        const status = x.pick(["resolved", "resolved", "investigating", "monitoring"]);
+        const rootCause = x.pick(["bad deploy", "database saturation", "expired certificate", "third-party outage", "config error"]);
+        // An incident still under investigation has no end and no known cause yet.
+        const open = status === "investigating";
         return {
           ...r,
-          severity: x.pick(["SEV1", "SEV2", "SEV3", "SEV4"]),
-          status: x.pick(["resolved", "resolved", "investigating", "monitoring"]),
+          severity,
+          status,
           startedAt: iso(start),
-          resolvedAt: iso(start + dur * 60000),
-          durationMinutes: dur,
-          rootCause: x.pick(["bad deploy", "database saturation", "expired certificate", "third-party outage", "config error"]),
+          resolvedAt: open ? null : iso(start + dur * 60000),
+          durationMinutes: open ? null : dur,
+          rootCause: open ? null : rootCause,
         };
       }),
   }),
