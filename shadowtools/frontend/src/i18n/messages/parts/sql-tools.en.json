@@ -25,7 +25,7 @@
       "unmatchedParen": "Unmatched closing parenthesis at line {{line}}, column {{column}}.",
       "unclosedParen": "Unclosed parenthesis before line {{line}}, column {{column}}.",
       "unclosedCase": "Unclosed CASE expression (missing END) before line {{line}}, column {{column}}.",
-      "playgroundLoadTimeout": "The database engine did not load within {seconds} seconds. Check your connection and run it again.",
+      "playgroundLoadTimeout": "The database engine did not load within {{seconds}} seconds. Check your connection and run it again.",
       "playgroundTimeout": "The query was stopped after {{seconds}} seconds. Add a LIMIT or make the query smaller, then run it again.",
       "playgroundCancelled": "The run was cancelled.",
       "playgroundWorkerFailed": "The database engine stopped unexpectedly: {{detail}}",

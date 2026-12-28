@@ -2,10 +2,10 @@
   "urlTools": {
     "errors": {
       "bEmptyInput": "សូមបញ្ចូលយ៉ាងហោចណាស់មួយបន្ទាត់ដែលមិនទទេជាមុនសិន។",
-      "bTooManyLines": "មានលើសពី {max} បន្ទាត់។ សូមបំបែកបញ្ជីជាផ្នែកតូចៗ។",
+      "bTooManyLines": "មានលើសពី {{max}} បន្ទាត់។ សូមបំបែកបញ្ជីជាផ្នែកតូចៗ។",
       "bNeedWebUrl": "សូមបញ្ចូល URL គេហទំព័រដែលចាប់ផ្តើមដោយ http:// ឬ https://។",
       "bNeedValue": "សូមបញ្ចូលតម្លៃក្នុងវាលទាំងពីរជាមុនសិន។",
-      "bRequiredFields": "វាលចាំបាច់ទាំងនេះបាត់៖ {fields}។",
+      "bRequiredFields": "វាលចាំបាច់ទាំងនេះបាត់៖ {{fields}}។",
       "bRegexUnsafe": "លំនាំនេះត្រូវបានបដិសេធ ព្រោះវាអាចដំណើរការយូរខ្លាំង (quantifier ដាក់ក្នុងគ្នា backreference lookaround ឬលើស ២០០ តួអក្សរ)។",
       "bRegexInvalid": "regular expression មិនត្រឹមត្រូវ។",
       "bBadSitemap": "អត្ថបទមិនមែនជា sitemap ដែលអាចអានបានទេ (រំពឹងថាជា urlset sitemap index ឬ URL មួយក្នុងមួយបន្ទាត់)។",
@@ -22,11 +22,11 @@
       "bNeedCodes": "សូមបញ្ចូលយ៉ាងហោចណាស់មួយកូដជាមុនសិន។",
       "bNeedChannels": "សូមបញ្ចូលយ៉ាងហោចណាស់មួយឆានែលជាមុនសិន។",
       "bNeedAccessKey": "សូមបញ្ចូល access key ID ជាមុនសិន។",
-      "bBadTime": "ពេលវេលា \"{value}\" មិនត្រឹមត្រូវ៖ សូមប្រើកាលបរិច្ឆេទ ISO ដូចជា 2026-01-31T12:00:00Z ឬ Unix timestamp។",
-      "bBadPair": "បន្ទាត់ \"{line}\" ត្រូវតែមានទម្រង់ from => to។",
-      "bBadKeyValue": "បន្ទាត់ \"{line}\" ត្រូវតែមានទម្រង់ name=value។",
-      "bBadHreflangLine": "បន្ទាត់ \"{line}\" ត្រូវតែជាកូដភាសា និង URL ឧទាហរណ៍ en https://example.com/។",
-      "bBadChannel": "ឆានែល \"{line}\" មិនត្រឹមត្រូវ។",
+      "bBadTime": "ពេលវេលា \"{{value}}\" មិនត្រឹមត្រូវ៖ សូមប្រើកាលបរិច្ឆេទ ISO ដូចជា 2026-01-31T12:00:00Z ឬ Unix timestamp។",
+      "bBadPair": "បន្ទាត់ \"{{line}}\" ត្រូវតែមានទម្រង់ from => to។",
+      "bBadKeyValue": "បន្ទាត់ \"{{line}}\" ត្រូវតែមានទម្រង់ name=value។",
+      "bBadHreflangLine": "បន្ទាត់ \"{{line}}\" ត្រូវតែជាកូដភាសា និង URL ឧទាហរណ៍ en https://example.com/។",
+      "bBadChannel": "ឆានែល \"{{line}}\" មិនត្រឹមត្រូវ។",
       "bBadBase": "URL មូលដ្ឋានត្រូវតែពេញលេញ ហើយចាប់ផ្តើមដោយ http:// ឬ https://។"
     }
   }
