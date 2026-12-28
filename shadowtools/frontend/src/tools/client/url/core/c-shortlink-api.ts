@@ -56,7 +56,7 @@ const CODE_TEXT: Record<string, string> = {
   ALIAS_TAKEN: "That alias is already used.",
   RATE_LIMITED: "Too many requests. Wait a while and try again (30 new links per hour per client).",
   DAILY_CAP_REACHED: "The daily limit for new short links was reached. Try again tomorrow.",
-  LINK_NOT_FOUND: "No short link with this code.",
+  LINK_NOT_FOUND: "No short link with this code. The sample is not a real link: create one with the URL Shortener, then paste its link and manage token here.",
   LINK_EXPIRED: "This short link has expired.",
   MANAGE_TOKEN_INVALID: "The manage token is wrong or missing.",
   PASSWORD_REQUIRED: "This short link needs a password.",
