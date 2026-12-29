@@ -1,7 +1,8 @@
 /* Typed option specs, input readers and result helpers shared by every Color Tool. */
 import { Opts } from "../../shared/opts";
-import { ClientToolError, TextOut, type EngineResult, type ReportData, type ReportEngine } from "../../shared/report";
+import { ClientToolError, FileOut, TextOut, type EngineResult, type ReportData, type ReportEngine } from "../../shared/report";
 import { runtimeT } from "@/i18n/runtime";
+import { localizeReport } from "./kh";
 import { FORMAT_IDS, NAMED_HEX, bad, parseColor, tryParse, type Col, type FormatId, type FormatOptions, type GamutPolicy } from "./space";
 
 export type ColorOption = {
@@ -91,6 +92,13 @@ export function formatOptions(o: Opts): Partial<FormatOptions> {
 
 // ----------------------------------------------------------------------------------------------------------------- tool constructors
 
+/** Khmer report keys and text when the page shows Khmer (see kh.ts); file and text results keep their bytes. */
+function localizeResult(r: EngineResult): EngineResult {
+  if (r instanceof TextOut) return r;
+  if (r instanceof FileOut) return r.summary ? new FileOut(r.blob, r.filename, localizeReport(r.summary), r.batchItems) : r;
+  return localizeReport(r);
+}
+
 export const makeTool = (
   options: readonly ColorOption[],
   run: (o: Opts, input: { files: File[]; text: string }) => EngineResult | Promise<EngineResult>,
@@ -100,7 +108,10 @@ export const makeTool = (
   options,
   examples,
   ...extra,
-  run: ({ options: raw, files, text }) => run(new Opts(raw), { files: files ?? [], text }),
+  run: ({ options: raw, files, text }) => {
+    const r = run(new Opts(raw), { files: files ?? [], text });
+    return r instanceof Promise ? r.then(localizeResult) : localizeResult(r);
+  },
 });
 
 /** Reads one colour option (an empty value falls back to `def`). */

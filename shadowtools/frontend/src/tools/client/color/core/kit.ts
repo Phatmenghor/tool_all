@@ -19,6 +19,7 @@ import {
   type FormatOptions,
 } from "./space";
 import { inGamut } from "culori/fn";
+import { khActive, khColorName } from "./kh";
 
 export const WHITE: Col = { mode: "rgb", r: 1, g: 1, b: 1 };
 export const BLACK: Col = { mode: "rgb", r: 0, g: 0, b: 0 };
@@ -157,6 +158,11 @@ const HUE_NAMES: [number, string][] = [
 
 /** A descriptive English name such as "Vivid Dark Blue", built from OKLCH lightness, chroma and hue (not a trademarked colour name). */
 export function describeColor(c: Col): string {
+  const en = describeColorEn(c);
+  return khActive() ? (khColorName(en) ?? en) : en;
+}
+
+function describeColorEn(c: Col): string {
   const o = convert("oklch", c);
   const l = channel(o, "l");
   const ch = channel(o, "c");
