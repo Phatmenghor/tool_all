@@ -88,4 +88,43 @@ describe("Khmer colour reports", () => {
     const allowed = /:(hex|hex8|rgb|rgba|hsl|hsla|hsv|hwb|cmyk|lab|lch|oklab|oklch|xyz|css|sass|a|b|c|h|l|r|g|s|x|y|x1|x2|y1|y2|[0-9]+|A[0-9]+|display-p3|displayP3|srgb|prophoto|rec2020|adobeRgb|a98Rgb|prophotoRgb|linearLight|yuv|ycbcr|hsi|tokens|bytes|red|green|blue|white-black)$/;
     expect(english.filter((x) => !allowed.test(x))).toEqual([]);
   });
+
+  it("translates the per-row terms and details of every reference tool", async () => {
+    const slugs = Object.keys(COLOR_TOOLS).filter((s) => s.endsWith("-reference"));
+    expect(slugs.length).toBeGreaterThanOrEqual(25);
+    const rowTexts: string[] = [];
+    const collect = (v: unknown, key = "") => {
+      if (Array.isArray(v)) v.forEach((x) => collect(x, key));
+      else if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) collect(x, k);
+      else if (typeof v === "string" && (key === KEY_KH.term || key === KEY_KH.detail)) rowTexts.push(v);
+    };
+    let withRows = 0;
+    for (const slug of slugs) {
+      setLang("en");
+      const en = await run(slug);
+      setLang("km");
+      const kh = await run(slug);
+      rowTexts.length = 0;
+      collect(kh);
+      if (!rowTexts.length) continue;
+      withRows++;
+      const PROPER = new Set(["sRGB", "Display P3", "CIE XYZ / Lab / LCH", "OKLab / OKLCH", "Delta E", "color()", "color-mix()"]);
+      for (const t of rowTexts.filter((x) => !PROPER.has(x))) expect(t, `${slug}: ${t}`).toMatch(KHMER);
+      expect(JSON.stringify(en), slug).not.toMatch(KHMER);
+    }
+    expect(withRows).toBeGreaterThanOrEqual(25);
+  });
+
+  it("gives every descriptive RAL and palette name a Khmer name", async () => {
+    const { RAL_CLASSIC, OKABE_ITO, PAUL_TOL_MUTED } = (await import("../data/palettes")) as unknown as {
+      RAL_CLASSIC: { name: string }[];
+      OKABE_ITO: { name: string }[];
+      PAUL_TOL_MUTED: { name: string }[];
+    };
+    for (const n of [...RAL_CLASSIC, ...OKABE_ITO, ...PAUL_TOL_MUTED].map((x) => x.name)) {
+      const kh = khText(n);
+      // Names that are a plain colour word are translated by the shared colour-name table; all others by the palette table.
+      expect(kh, n).toMatch(KHMER);
+    }
+  });
 });

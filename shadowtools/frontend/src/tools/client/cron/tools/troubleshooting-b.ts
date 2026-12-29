@@ -401,7 +401,7 @@ const dupAnalyzer = tool({
       for (let i = 1; i < v.length; i += 1) {
         const d = v[i].t - v[i - 1].t;
         if (d > w) continue;
-        rows.push([k.slice(0, 60), isoZ(v[i - 1].t), isoZ(v[i].t), `${d / 1000} s`, `${v[i - 1].user || "-"} / ${v[i].user || "-"}`]);
+        rows.push([k.slice(0, 60), isoZ(v[i - 1].t), isoZ(v[i].t), `${d / 1000} ${isKh() ? "វិនាទី" : "s"}`, `${v[i - 1].user || "-"} / ${v[i].user || "-"}`]);
         reasons.add(v[i].user !== v[i - 1].user ? "users" : d === 0 ? "same-second" : "close");
       }
     }

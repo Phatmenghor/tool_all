@@ -291,14 +291,14 @@ export const validationMoreTools: Record<string, CronTool> = {
       const runs = nextRuns(l.c, l.from, 200, { zone: l.zone });
       const minGap = runs.length > 1 ? intervalStats(runs).min / 60_000 : Infinity;
       const res = [
-        `Expression: ${l.expr}`,
-        `~${Math.round(f.perDay * 100) / 100} runs/day, shortest gap ${Number.isFinite(minGap) ? duration(minGap * 60_000, l.lang) : "-"}`,
+        `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+        `~${Math.round(f.perDay * 100) / 100} ${say(["runs/day", "ដំណើរការ/ថ្ងៃ"], l.lang)}, ${say(["shortest gap", "ចន្លោះខ្លីបំផុត"], l.lang)} ${Number.isFinite(minGap) ? duration(minGap * 60_000, l.lang) : "-"}`,
         "",
       ];
       let flagged = 0;
       if (f.perDay > max) {
         flagged += 1;
-        res.push(`EXCESSIVE: more than ${max} runs per day.`);
+        res.push(say([`EXCESSIVE: more than ${max} runs per day.`, `ហួសហេតុ៖ ច្រើនជាង ${max} ដងក្នុងមួយថ្ងៃ។`], l.lang));
       }
       if (minGap < 1) {
         flagged += 1;
@@ -308,7 +308,7 @@ export const validationMoreTools: Record<string, CronTool> = {
         const m = DIALECTS[id].minIntervalMinutes;
         if (m && minGap < m) {
           flagged += 1;
-          res.push(`${DIALECT_NAMES[id][0]}: ${say(["documented shortest interval", "ចន្លោះខ្លីបំផុតដែលបានបញ្ជាក់"], l.lang)} ${m} min.`);
+          res.push(`${DIALECT_NAMES[id][0]}: ${say(["documented shortest interval", "ចន្លោះខ្លីបំផុតដែលបានបញ្ជាក់"], l.lang)} ${m} ${say(["min", "នាទី"], l.lang)}.`);
         }
       }
       if (!flagged) res.push(say(["OK: the frequency is below the thresholds.", "OK៖ ប្រេកង់ទាបជាងកម្រិត។"], l.lang));
@@ -437,9 +437,9 @@ export const validationMoreTools: Record<string, CronTool> = {
       const days = new Set<string>();
       for (const r of nextRuns(l.c, l.from, 400, { zone: l.zone })) days.add(r.local.slice(0, 10));
       const res = [
-        `Expression: ${l.expr}  (${d.label})`,
-        `day of month: ${f.dom.text}`,
-        `day of week: ${f.dow.text}`,
+        `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}  (${d.label})`,
+        `${say(["day of month", "ថ្ងៃនៃខែ"], l.lang)}: ${f.dom.text}`,
+        `${say(["day of week", "ថ្ងៃនៃសប្តាហ៍"], l.lang)}: ${f.dow.text}`,
         "",
         `${say(["Rule used", "ច្បាប់ដែលប្រើ"], l.lang)}: ${effective === "OR" ? say(["a day matches when EITHER field matches (Vixie OR rule)", "ថ្ងៃត្រូវពេលវាលណាមួយត្រូវ (ច្បាប់ OR របស់ Vixie)"], l.lang) : say(["a day must match BOTH fields", "ថ្ងៃត្រូវតែត្រូវវាលទាំងពីរ"], l.lang)}`,
         "",

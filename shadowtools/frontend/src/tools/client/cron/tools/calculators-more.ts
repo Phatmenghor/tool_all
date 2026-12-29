@@ -505,8 +505,8 @@ export const calculatorMoreTools: Record<string, CronTool> = {
       const conc = rs.length > 1 && Number.isFinite(worst) ? Math.ceil(rt / Math.max(1, worst)) : 1;
       return out(
         [
-          `Expression: ${l.expr}`,
-          `Run time: ${duration(rt, l.lang)}   Shortest gap: ${Number.isFinite(worst) ? duration(worst, l.lang) : "-"}`,
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}`,
+          `${say(["Run time", "រយៈពេលដំណើរការ"], l.lang)}: ${duration(rt, l.lang)}   ${say(["Shortest gap", "ចន្លោះខ្លីបំផុត"], l.lang)}: ${Number.isFinite(worst) ? duration(worst, l.lang) : "-"}`,
           "",
           `${say(["Runs that start before the previous one ends", "ការដំណើរការដែលចាប់ផ្តើមមុនការមុនបញ្ចប់"], l.lang)}: ${over} / ${Math.max(0, rs.length - 1)}`,
           `${say(["Longest overlapping chain", "ខ្សែសង្វាក់ត្រួតគ្នាវែងបំផុត"], l.lang)}: ${best}`,

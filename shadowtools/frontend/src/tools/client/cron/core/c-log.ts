@@ -297,7 +297,7 @@ export function statsOf(values: readonly number[]): Stats {
 export function fmtSeconds(sec: number): string {
   if (!Number.isFinite(sec)) return "-";
   const kh = isKh();
-  const U = { ms: "ms", s: kh ? "វិនាទី" : "s", min: kh ? "នាទី" : "min", h: kh ? "ម៉ោង" : "h", d: kh ? "ថ្ងៃ" : "d" };
+  const U = { ms: kh ? "មីលីវិនាទី" : "ms", s: kh ? "វិនាទី" : "s", min: kh ? "នាទី" : "min", h: kh ? "ម៉ោង" : "h", d: kh ? "ថ្ងៃ" : "d" };
   if (sec < 1) return `${Math.round(sec * 1000)} ${U.ms}`;
   if (sec < 60) return `${Math.round(sec * 10) / 10} ${U.s}`;
   const m = Math.floor(sec / 60);

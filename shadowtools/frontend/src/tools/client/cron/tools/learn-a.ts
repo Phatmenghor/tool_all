@@ -5,6 +5,8 @@ const VER_MAN: [string, string] = [
   "man-pages crontab(5) and cron(8) (Vixie cron lineage: ISC cron 4.1, Debian cron 3.0pl1, cronie 1.7), December 2026",
   "ទំព័រ man crontab(5) និង cron(8) (ពូជ Vixie cron៖ ISC cron 4.1, Debian cron 3.0pl1, cronie 1.7) ខែធ្នូ ២០២៦",
 ];
+const Y: [string, string] = ["yes", "បាទ/ចាស"];
+const N: [string, string] = ["no", "ទេ"];
 const LIM_MAN: [string, string] = [
   "Covers the Vixie-family cron found on Linux and BSD. Quartz, Spring, cloud and CI schedulers differ and have their own pages. Details vary slightly between cron, cronie and BSD cron: check man crontab on your system.",
   "គ្របដណ្តប់ cron ក្នុងគ្រួសារ Vixie នៅលើ Linux និង BSD។ Quartz, Spring, cloud និង CI scheduler ខុសគ្នា ហើយមានទំព័រផ្ទាល់ខ្លួន។ ព័ត៌មានលម្អិតខុសគ្នាបន្តិចរវាង cron, cronie និង BSD cron៖ សូមពិនិត្យ man crontab នៅលើប្រព័ន្ធរបស់អ្នក។",
@@ -158,7 +160,7 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Dialects at a glance", "Dialect ក្នុងមួយភ្លែត"],
-      head: ["System", ["Fields", "វាល"], ["Order", "លំដាប់"], ["Notes", "កំណត់ចំណាំ"]],
+      head: [["System", "ប្រព័ន្ធ"], ["Fields", "វាល"], ["Order", "លំដាប់វាល"], ["Notes", "កំណត់ចំណាំ"]],
       rows: [
         ["Vixie cron", "5", "m h dom mon dow", ["OR rule for the two day fields", "ច្បាប់ OR សម្រាប់វាលថ្ងៃទាំងពីរ"]],
         ["Quartz", "6-7", "s m h dom mon dow [year]", ["? L W # supported, dow 1-7 = SUN-SAT", "គាំទ្រ ? L W # dow 1-7 = SUN-SAT"]],
@@ -214,11 +216,11 @@ export const REFS_A: Record<string, RefDef> = {
         ["Names", "ឈ្មោះ"],
       ],
       rows: [
-        ["minute", "0-59", "-"],
-        ["hour", "0-23", "-"],
-        ["day of month", "1-31", "-"],
-        ["month", "1-12", "JAN-DEC"],
-        ["day of week", "0-7", "SUN-SAT"],
+        [["minute", "នាទី"], "0-59", "-"],
+        [["hour", "ម៉ោង"], "0-23", "-"],
+        [["day of month", "ថ្ងៃនៃខែ"], "1-31", "-"],
+        [["month", "ខែ"], "1-12", "JAN-DEC"],
+        [["day of week", "ថ្ងៃនៃសប្តាហ៍"], "0-7", "SUN-SAT"],
       ],
     },
     refs: ["man-crontab-5", "quartz-crontrigger", "eventbridge-cron"],
@@ -274,12 +276,12 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Support matrix", "តារាងការគាំទ្រ"],
-      head: ["Char", "Vixie cron", "Quartz", "Spring", "EventBridge", "Jenkins"],
+      head: [["Char", "តួអក្សរ"], "Vixie cron", "Quartz", "Spring", "EventBridge", "Jenkins"],
       rows: [
-        ["* , - /", "yes", "yes", "yes", "yes", "yes"],
-        ["?", "no", "yes", "yes", "yes", "no"],
-        ["L W #", "no", "yes", "yes (5.3+)", "yes", "no"],
-        ["H", "no", "no", "no", "no", "yes"],
+        ["* , - /", Y, Y, Y, Y, Y],
+        ["?", N, Y, Y, Y, N],
+        ["L W #", N, Y, ["yes (5.3+)", "បាទ/ចាស (5.3+)"], Y, N],
+        ["H", N, N, N, N, Y],
       ],
     },
     refs: ["man-crontab-5", "quartz-crontrigger", "spring-cronexpression", "eventbridge-cron", "jenkins-cron"],
@@ -452,7 +454,7 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Macro table", "តារាង macro"],
-      head: ["Macro", ["Equivalent", "សមមូល"]],
+      head: [["Macro", "Macro"], ["Equivalent", "សមមូល"]],
       rows: [
         ["@yearly / @annually", "0 0 1 1 *"],
         ["@monthly", "0 0 1 * *"],
@@ -657,7 +659,7 @@ export const REFS_A: Record<string, RefDef> = {
         ["*/15 * * * *", "96", "672", "2,880"],
         ["0 * * * *", "24", "168", "720"],
         ["0 0 * * *", "1", "7", "30"],
-        ["0 0 * * 1", "-", "1", "4 or 5"],
+        ["0 0 * * 1", "-", "1", ["4 or 5", "4 ឬ 5"]],
       ],
     },
     refs: ["man-crontab-5", "github-actions-schedule", "eventbridge-schedule", "systemd-timer"],

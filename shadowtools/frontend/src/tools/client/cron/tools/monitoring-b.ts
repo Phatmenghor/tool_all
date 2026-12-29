@@ -78,7 +78,7 @@ const delay = tool({
       }
       const d = (e.t - prev.utc) / 1000;
       delays.push(d);
-      rows.push([isoZ(e.t), isoZ(prev.utc), `${d} s`]);
+      rows.push([isoZ(e.t), isoZ(prev.utc), `${d} ${isKh() ? "វិនាទី" : "s"}`]);
     }
     const st = statsOf(delays);
     return out(
@@ -777,7 +777,7 @@ const duplicates = tool({
             k.slice(0, 70),
             isoZ(v[i - 1].t),
             isoZ(v[i].t),
-            `${(v[i].t - v[i - 1].t) / 1000} s`,
+            `${(v[i].t - v[i - 1].t) / 1000} ${isKh() ? "វិនាទី" : "s"}`,
             `${v[i - 1].user || "-"} / ${v[i].user || "-"}`,
             `${v[i - 1].line}, ${v[i].line}`,
           ]);
@@ -841,7 +841,7 @@ const overlapping = tool({
         const prevEnd = v[i - 1].end!.t as number;
         const st = v[i].start.t as number;
         if (st < prevEnd)
-          rows.push([k.replace("\t", " ").slice(0, 60), isoZ(v[i - 1].start.t), isoZ(prevEnd), isoZ(st), `${(prevEnd - st) / 1000} s`]);
+          rows.push([k.replace("\t", " ").slice(0, 60), isoZ(v[i - 1].start.t), isoZ(prevEnd), isoZ(st), `${(prevEnd - st) / 1000} ${isKh() ? "វិនាទី" : "s"}`]);
       }
     }
     return out(

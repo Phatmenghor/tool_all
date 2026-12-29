@@ -292,6 +292,22 @@ export const DIALECTS: Record<DialectId, Dialect> = {
   }),
 };
 
+/** Khmer form of the dialect label (field counts and qualifiers); names of products stay as they are. */
+const khLabel = (en: string): string =>
+  en
+    .replace("Six-field cron with seconds (Node, Go, Unix-style libraries)", "cron 6 វាលមានវិនាទី (Node, Go, បណ្ណាល័យបែប Unix)")
+    .replace("6 or 7 fields", "6 ឬ 7 វាល")
+    .replace(/(\d) fields with H/, "$1 វាលមាន H")
+    .replace(/(\d) fields with year/, "$1 វាលមានឆ្នាំ")
+    .replace(/(\d) fields/, "$1 វាល");
+for (const d of Object.values(DIALECTS)) {
+  const en = d.label;
+  Object.defineProperty(d, "label", {
+    enumerable: true,
+    get: () => (typeof document !== "undefined" && document.documentElement.lang === "km" ? khLabel(en) : en),
+  });
+}
+
 export const DIALECT_IDS = Object.keys(DIALECTS) as DialectId[];
 
 /** Display names for a dialect (English, Khmer). */

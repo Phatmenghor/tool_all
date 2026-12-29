@@ -3,6 +3,7 @@
  * names and explanatory sentences. Colour values, numbers, units, CSS keywords and format names are never translated.
  * Unknown text is left as it is, so nothing is ever lost. */
 import type { ReportData } from "../../shared/report";
+import { PALETTE_NAMES_KH, ROWS_KH } from "./kh-rows";
 
 /** True when the page shows Khmer (same test as runtimeT). */
 export const khActive = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
@@ -699,7 +700,7 @@ const DYNAMIC: [RegExp, (m: RegExpExecArray) => string][] = [
 
 /** Khmer for one string value, or the same string when there is nothing to say differently. */
 export function khText(s: string): string {
-  return PLAIN[s] ?? khColorName(s) ?? DYNAMIC.reduce<string | null>((acc, [re, f]) => acc ?? (re.test(s) ? f(re.exec(s)!) : null), null) ?? s;
+  return PLAIN[s] ?? ROWS_KH[s] ?? PALETTE_NAMES_KH[s] ?? khColorName(s) ?? DYNAMIC.reduce<string | null>((acc, [re, f]) => acc ?? (re.test(s) ? f(re.exec(s)!) : null), null) ?? s;
 }
 
 function walk(v: unknown, top: boolean): unknown {
