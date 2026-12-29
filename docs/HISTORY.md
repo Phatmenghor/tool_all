@@ -107,3 +107,81 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-29 00:05 [claude] Lock priority for backend/build; Java policy; V017-V026 partial reviews; follow-up tasks VI01 VT01 VK01 added
 - 2026-12-29 00:13 [claude] verified backend-h2: mvn clean test via test-backend.sh: 549 run, 0 fail, 0 err, 0 skip; Flyway validated 92 migrations incl V91 V92 (2026-12-29)
 - 2026-12-29 00:13 [claude] verified postgres-migrations: all 89 migration files V1-V92 applied in order on a scratch PostgreSQL DB (single-transaction each), no error; scratch DB dropped; app-level tests on PostgreSQL not run
+- 2026-12-29 04:58 [codex] verified v027-datagen: 14 tests passed across data-coherence and option-docs; screenshot retests pending
+- 2026-12-29 05:03 [codex] verified v029-datagen: 45 datagen coherence, option docs and known-answer tests passed, including EF seed date qualification
+- 2026-12-29 05:03 [codex] verified v030-datagen: 404 tests passed across data-coherence, A06 record and A06 log suites; UI retests pending
+- 2026-12-29 05:07 [codex] V032 reviewed 500 archived captures for 50 tools and corrected Product Catalog category pairing; batch blocked on current UI evidence
+- 2026-12-29 05:07 [codex] verified v032-datagen: 407 targeted coherence, records, option documentation and logs tests passed; browser retests pending
+- 2026-12-29 05:08 [codex] verified v031-datagen: 408 targeted tests passed, including calendar installment dates and Kubernetes log severity. Current-build browser retests pending.
+- 2026-12-29 05:12 [codex] V033 reviewed 516 archived screenshots across 50 tools, fixed Product Data category pairing and refreshed its examples; 484 targeted tests passed. Visual follow-up is blocked.
+- 2026-12-29 05:12 [claude] V034 reviewed 512 archived screenshots and corrected Random Location and School Data; batch blocked on current-build evidence
+- 2026-12-29 05:12 [claude] verified v034-datagen: 375 targeted tests passed across V034 location coherence, data generator records and option documentation
+- 2026-12-29 05:16 [claude] V035 archive review covered 500 screenshots across 50 tools. Corrected shipping address region and postal consistency. Visual closeout remains blocked.
+- 2026-12-29 05:16 [claude] verified v035-datagen: 418 tests passed across data coherence, location, record and generator contract suites.
+- 2026-12-29 05:17 [codex] verified v036-targeted: 323 targeted tests passed across 6 files, including the University Data city-country regression
+- 2026-12-29 05:17 [codex] V036 reviewed 500 archived captures across 50 tools and verified the University Data regression
+- 2026-12-29 05:20 [claude] verified v037-docker-registry: 117 targeted tests passed, including Khmer guidance for all three Azure ACR login modes
+- 2026-12-29 05:20 [claude] V037 archived visual review covered 500 images across 50 tools and verified the Azure ACR localization regression
+- 2026-12-29 05:22 [codex] verified v038-docker: 134 targeted tests passed across four files, including Khmer result regressions and English documentation snapshots
+- 2026-12-29 05:22 [codex] V038 reviewed 500 archived screenshots across 50 Docker tools and verified three Khmer source fixes
+- 2026-12-29 05:24 [codex] V039 reviewed 500 archived screenshots across 50 Docker tools and verified the Khmer exit-code localization with 139 targeted tests
+- 2026-12-29 05:24 [codex] verified v039-docker-exit-code: 139 tests passed across Docker troubleshooting, analyzer known answers and docs snapshots
+- 2026-12-29 05:26 [codex] V040 reviewed 500 screenshots across 50 Docker tools and passed 94 targeted tests for five Khmer localization fixes
+- 2026-12-29 07:29 [codex] verified v041-docker-troubleshooting: 72 targeted Vitest tests passed across troubleshooting and docs
+- 2026-12-29 07:29 [codex] V041 reviewed 500 archived screenshots across 50 Docker tools and verified two Khmer heading fixes with targeted tests
+- 2026-12-29 07:34 [claude] V042 reviewed 500 archived screenshots across 50 Docker tools and localized the macOS setup guide
+- 2026-12-29 07:34 [claude] verified v042-docker-install: 12 targeted Docker installation and docs tests passed, including both Khmer macOS installer samples
+- 2026-12-29 07:34 [codex] V043 reviewed 300 screenshots across 50 Docker tools and localized three Khmer analyzer report headings
+- 2026-12-29 07:34 [codex] verified v043-docker-troubleshooting: 75 tests passed in Docker troubleshooting and docs suites
+- 2026-12-29 07:37 [codex] verified v044-docker-localization: 285 tests passed across Docker troubleshooting, generated-output and docs suites
+- 2026-12-29 07:37 [codex] V044 reviewed 300 archived screenshots for 50 Docker tools and localized the SELinux analyzer heading and Swarm configuration findings
+- 2026-12-29 07:37 [codex] verified v045-docker-report-locale: 77 targeted Docker troubleshooting, report localization and docs tests passed
+- 2026-12-29 07:37 [codex] V045 reviewed 300 screenshots across 50 Docker tools and localized Troubleshooting Report Generator sections
+- 2026-12-29 07:41 [claude] verified v046-dockerfile-label: 143 targeted Dockerfile, command, docs and Docker workspace tests passed
+- 2026-12-29 07:41 [claude] V046 archived review recorded 297 screenshots for 50 tools and updated the Dockerfile LABEL basic example
+- 2026-12-29 07:41 [claude] verified v047-harbor-locale: 76 targeted registry, stack and Harbor localization tests passed
+- 2026-12-29 07:41 [claude] V047 reviewed 300 screenshots for 50 Docker tools and localized generated Harbor guidance
+- 2026-12-29 07:45 [codex] verified v048-compose-locale: 67 targeted Docker stack tests passed, including five Khmer guidance regressions
+- 2026-12-29 07:45 [codex] verified v048-audio-to-base64: 1 targeted engine test passed against Node Buffer
+- 2026-12-29 07:45 [codex] V048 reviewed 297 screenshots for 50 Docker and encoding tools and localized generated Compose guidance
+- 2026-12-29 07:46 [claude] V049 reviewed 300 archived screenshots for 50 encoding tools and localized encoding detector confidence guidance
+- 2026-12-29 07:46 [claude] verified v049-encoding-detector: 44 targeted Unicode and encoding documentation Vitest tests passed
+- 2026-12-29 07:49 [codex] verified v050-encoding-round-trip: 63 analysis and encoding documentation tests passed, including Khmer Z85 skip guidance and Node Buffer assertion
+- 2026-12-29 07:49 [codex] V050 reviewed 273 archived screenshots for 50 encoding tools and localized round-trip guidance; visual approval blocked
+- 2026-12-29 07:49 [claude] V051 reviewed 288 archived screenshots across 50 tools and localized Mojibake Detector verdict and repair guidance
+- 2026-12-29 07:49 [claude] verified v051-mojibake-locale: 41 targeted Unicode Vitest tests passed, including Khmer diagnosis and repair guidance
+- 2026-12-29 07:53 [codex] V052 reviewed 294 archived screenshots and localized Unicode Character Finder and Inspector report notes
+- 2026-12-29 07:53 [codex] verified v052-encoding: 46 targeted Unicode and encoding documentation tests passed
+- 2026-12-29 07:54 [codex] verified v053-unicode-detector-locale: 44 targeted Unicode Vitest tests passed, including Khmer replacement detector guidance and bidirectional warning
+- 2026-12-29 07:54 [codex] V053 reviewed 294 archived screenshots across 50 tools and localized two Unicode detector messages. Batch remains blocked for current-build verification.
+- 2026-12-29 07:56 [codex] verified v054-checksum: 19 checksum tests passed, including English/Khmer CRC-32 result note
+- 2026-12-29 07:56 [codex] verified v054-dsa: Targeted signature validator test passed for matching signature and modified input
+- 2026-12-29 07:56 [codex] V054 reviewed 300 archived screenshots across 50 tools and localized the checksum report note
+- 2026-12-29 08:02 [codex] V056 reviewed 300 archived screenshots across 50 tools, localized OTP result prose, and corrected future-dated PGP sample fixtures
+- 2026-12-29 08:02 [codex] verified v056-otp: 9 targeted tests passed, including QR decoding against an independent URI and localized warning coverage
+- 2026-12-29 08:02 [codex] verified v056-pgp: Both detached-signature fixtures verify with the clock set to 2026-12-29
+- 2026-12-29 08:05 [claude] V057 reviewed 299 archived images for 50 tools, saved 150 visual verdicts, and localized token result prose
+- 2026-12-29 08:05 [claude] verified v057-token: Four targeted tests passed for Khmer token prose, signature verification and expiration
+- 2026-12-29 08:06 [claude] verified v055-signature-verdict-locale: Targeted Vitest passed with English and Khmer valid and invalid signature verdicts
+- 2026-12-29 08:06 [claude] V055 reviewed 300 archived screenshots across 50 tools and fixed signature verdict localization. The batch remains blocked for current-build verification.
+- 2026-12-29 09:08 [claude] 9b83c365 pushed: codex WIP verified (tsc, eslint, vitest 18396) and committed; rebuild healthy
+- 2026-12-29 09:15 [claude] fea582e2 8bb40e0e + cron commit pushed (cRef, cColor, cCron2 fixes)
+- 2026-12-29 09:34 [claude] verified backend-postgres16: 549 backend tests passed on PostgreSQL 16.16 (isolated db, 93 flyway rows incl V91 V92, 0 fail 0 error 0 skipped); db dropped
+- 2026-12-29 09:38 [claude] pushed docker/encoding Khmer, F012; PG 549 tests pass; correctness queue rescoped to 147 non-PASS tools (F077-F079)
+- 2026-12-29 09:41 [codex] F073 engine correctness: 50 PASS / 0 FAIL / 0 NOT TESTED; 243 targeted Vitest tests passed
+- 2026-12-29 09:43 [codex] F076 correctness: 23 PASS / 0 FAIL / 27 NOT TESTED; evidence in docs/parallel/reports/F076.md
+- 2026-12-29 09:46 [claude] F079 non-browser checks finished, 34 PASS and 13 NOT TESTED. Batch blocked.
+- 2026-12-29 09:49 [claude] e.g. pushed correctness F032/F057/F068/F069/F073/F077/F078 + supervisor (3 codex profiles, scaling); T01-T23 khmer family tasks added
+- 2026-12-29 09:52 [claude] F074 codex1 50 correctness PASS, 64 tests, uncommitted
+- 2026-12-29 09:54 [claude] pushed T01/T02/T04/T05 khmer, codex F073-F076/F079; supervisor runs codex1/codex2; dashboard updated
+- 2026-12-29 09:57 [claude] pushed T03/T06/T07/T08/T09 khmer (dev, units, calculator, audio, video)
+- 2026-12-29 10:01 [claude] pushed F042 git correctness
+- 2026-12-29 10:07 [claude] pushed T10/T12/T13/T16/T18/T20 khmer
+- 2026-12-29 10:10 [claude] pushed T21/T22/T23 khmer
+- 2026-12-29 10:11 [claude] pushed T15 (partial) and T19 khmer
+- 2026-12-29 10:12 [claude] pushed T14 (partial) and T17 khmer
+- 2026-12-29 10:21 [claude] pushed T27 shared khmer gaps
+- 2026-12-29 10:30 [claude] verified full-tree-tsc-eslint-vitest: 19032 passed 0 failed
+- 2026-12-29 10:44 [codex2] F081 coverage audit verified all 6018 inventory rows, F080 ongoing
+- 2026-12-29 10:45 [claude] F080 re-check 50 engine PASS and 18 NOT TESTED
+- 2026-12-29 11:03 [claude] account handoff prepared; SESSION_HANDOFF.md written

@@ -35,3 +35,36 @@ v015-color	7e2ad7de0edc	2026-12-28 23:49	494 targeted color engine, docs and wor
 v016-cron	43c6d6b153bb	2026-12-28 23:50	343 targeted Cron tests passed, including seven V016 localization regressions
 backend-h2	6a2df0095cdf	2026-12-29 00:13	mvn clean test via test-backend.sh: 549 run, 0 fail, 0 err, 0 skip; Flyway validated 92 migrations incl V91 V92 (2026-12-29)
 postgres-migrations	6a2df0095cdf	2026-12-29 00:13	all 89 migration files V1-V92 applied in order on a scratch PostgreSQL DB (single-transaction each), no error; scratch DB dropped; app-level tests on PostgreSQL not run
+v027-datagen	b77e5e853e9b	2026-12-29 04:58	14 tests passed across data-coherence and option-docs; screenshot retests pending
+v029-datagen	de2e569c4ec9	2026-12-29 05:03	45 datagen coherence, option docs and known-answer tests passed, including EF seed date qualification
+v030-datagen	de2e569c4ec9	2026-12-29 05:03	404 tests passed across data-coherence, A06 record and A06 log suites; UI retests pending
+v032-datagen	68a17e368bdd	2026-12-29 05:07	407 targeted coherence, records, option documentation and logs tests passed; browser retests pending
+v031-datagen	68a17e368bdd	2026-12-29 05:08	408 targeted tests passed, including calendar installment dates and Kubernetes log severity. Current-build browser retests pending.
+v034-datagen	96abdaf1b2d6	2026-12-29 05:12	375 targeted tests passed across V034 location coherence, data generator records and option documentation
+v035-datagen	9f8fe7303bec	2026-12-29 05:16	418 tests passed across data coherence, location, record and generator contract suites.
+v036-targeted	9f8fe7303bec	2026-12-29 05:17	323 targeted tests passed across 6 files, including the University Data city-country regression
+v037-docker-registry	833f02ac08d6	2026-12-29 05:20	117 targeted tests passed, including Khmer guidance for all three Azure ACR login modes
+v038-docker	778ac25145dd	2026-12-29 05:22	134 targeted tests passed across four files, including Khmer result regressions and English documentation snapshots
+v039-docker-exit-code	c26dcb0616e6	2026-12-29 05:24	139 tests passed across Docker troubleshooting, analyzer known answers and docs snapshots
+v041-docker-troubleshooting	2538910682f9	2026-12-29 07:29	72 targeted Vitest tests passed across troubleshooting and docs
+v042-docker-install	f4fbde9db99d	2026-12-29 07:34	12 targeted Docker installation and docs tests passed, including both Khmer macOS installer samples
+v043-docker-troubleshooting	f4fbde9db99d	2026-12-29 07:34	75 tests passed in Docker troubleshooting and docs suites
+v044-docker-localization	74d685614bee	2026-12-29 07:37	285 tests passed across Docker troubleshooting, generated-output and docs suites
+v045-docker-report-locale	74d685614bee	2026-12-29 07:37	77 targeted Docker troubleshooting, report localization and docs tests passed
+v046-dockerfile-label	1ab687682ff6	2026-12-29 07:41	143 targeted Dockerfile, command, docs and Docker workspace tests passed
+v047-harbor-locale	1ab687682ff6	2026-12-29 07:41	76 targeted registry, stack and Harbor localization tests passed
+v048-compose-locale	b0d0fce86850	2026-12-29 07:45	67 targeted Docker stack tests passed, including five Khmer guidance regressions
+v048-audio-to-base64	b0d0fce86850	2026-12-29 07:45	1 targeted engine test passed against Node Buffer
+v049-encoding-detector	b0d0fce86850	2026-12-29 07:46	44 targeted Unicode and encoding documentation Vitest tests passed
+v050-encoding-round-trip	a0a16a39b485	2026-12-29 07:49	63 analysis and encoding documentation tests passed, including Khmer Z85 skip guidance and Node Buffer assertion
+v051-mojibake-locale	3a8b76e96df7	2026-12-29 07:49	41 targeted Unicode Vitest tests passed, including Khmer diagnosis and repair guidance
+v052-encoding	88b783306494	2026-12-29 07:53	46 targeted Unicode and encoding documentation tests passed
+v053-unicode-detector-locale	2ce77181d05c	2026-12-29 07:54	44 targeted Unicode Vitest tests passed, including Khmer replacement detector guidance and bidirectional warning
+v054-checksum	7ba35cf0b391	2026-12-29 07:56	19 checksum tests passed, including English/Khmer CRC-32 result note
+v054-dsa	7ba35cf0b391	2026-12-29 07:56	Targeted signature validator test passed for matching signature and modified input
+v056-otp	6290092cd086	2026-12-29 08:02	9 targeted tests passed, including QR decoding against an independent URI and localized warning coverage
+v056-pgp	6290092cd086	2026-12-29 08:02	Both detached-signature fixtures verify with the clock set to 2026-12-29
+v057-token	b54360a42581	2026-12-29 08:05	Four targeted tests passed for Khmer token prose, signature verification and expiration
+v055-signature-verdict-locale	a73133beaaa3	2026-12-29 08:06	Targeted Vitest passed with English and Khmer valid and invalid signature verdicts
+backend-postgres16	f9704c47eb12	2026-12-29 09:34	549 backend tests passed on PostgreSQL 16.16 (isolated db, 93 flyway rows incl V91 V92, 0 fail 0 error 0 skipped); db dropped
+full-tree-tsc-eslint-vitest	90dc4a5ebbfe	2026-12-29 10:30	19032 passed 0 failed

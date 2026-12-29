@@ -1,9 +1,9 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-29 00:05 by claude
-- **Last completed:** Lock priority for backend/build; Java policy; V017-V026 partial reviews; follow-up tasks VI01 VT01 VK01 added (2026-12-29 00:05)
-- **Next pending:** Backend tests queued with priority (H2 then Postgres, V91/V92); then production build, up.sh tools rebuild, recapture, remove sweep.pause; keep dispatching 10-25 tool review workers
-- **Running now:** UI/UX pass: scripts/agent-worker.sh (2x codex, 1x antigravity) working docs/TASKS.tsv W01-W20; baseline audit in backups/ui-audit/baseline; light tokens + title styles applied, uncommitted. When W tasks done: review diff, tsc, lint, vitest, rebuild, node scripts/audit-pages.mjs after --touch=yes, compare dark screenshots, commit
-- **Blockers:** Codex workspace out of credits (all K workers stopped 2026-12-27 21:44). Antigravity headless cannot run commands, so it can only write files unattended.
+Updated: 2026-12-29 11:03 by claude
+- **Last completed:** account handoff prepared; SESSION_HANDOFF.md written (2026-12-29 11:03)
+- **Next pending:** collect running worker reports, review uncommitted WIP, full chain, rebuild, final Excel (docs/parallel/SESSION_HANDOFF.md)
+- **Running now:** R01a/b/c, R03, R04, R05 (claude in-app); F082 codex1, F083 codex2 (supervisor); see docs/parallel/SESSION_HANDOFF.md
+- **Blockers:** Codex 3 credits depleted until about 05:29Z; headless claude not signed in; free-api service 8082 down; browser checks DEFERRED TO OWNER
 
 ## Resume in 3 steps
 1. `bash scripts/resume.sh`: shows jobs, locks, containers, images, migrations, checks already passed, AI accounts.
