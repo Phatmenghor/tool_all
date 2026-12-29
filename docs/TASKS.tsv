@@ -219,6 +219,6 @@ T21	done	claude	2026-12-29 10:08	Khmer completion for family 'office' (docs/para
 T22	done	claude	2026-12-29 10:08	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	archive Khmer: kh.ts localizer, 5 tests, 23 pass
 T23	done	claude	2026-12-29 10:08	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	qr Khmer: kh.ts qrNote helper, notes localized, 3 tests, 15 pass
 T24	done	claude	2026-12-29 10:21	Khmer tail for git family (T15 partial)	kh-lines: git cmd description pattern + ~140 prose lines; ~4000 mostly code/git-output lines remain
-T25	active	claude	2026-12-29 10:14	Khmer tail for api family (T14 partial)	about 170 English lines remain (table headers, WebSocket/MQTT/cookie notes, GraphQL/Protobuf rule lines); extend EXACT/HEAD/PATTERNS/MSG in api/core/kh.ts; see docs/parallel/reports/T14.md
-T26	active	claude	2026-12-29 10:14	Khmer tail for nginx family (T11 partial)	about 150 finding detail/fix strings plus validator ISSUE_CATALOG prose; extend EXACT/EXACT2/RULES in nginx/kh.ts; see docs/parallel/reports/T11.md
+T25	done	claude	2026-12-29 10:25	Khmer tail for api family (T14 partial)	api kh tail: ~180 lines/patterns, t25 test
+T26	done	claude	2026-12-29 10:25	Khmer tail for nginx family (T11 partial)	nginx kh tail + validator catalogue, t26 test
 T27	done	claude	2026-12-29 10:20	Shared Khmer gaps	shared Khmer gaps fixed; keys en+km, test t27-shared-khmer, i18n:check+tsc ok
