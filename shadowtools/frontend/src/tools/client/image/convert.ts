@@ -11,6 +11,7 @@ import {
   stemName,
   type ImgHandler,
 } from "./common";
+import { imgWords } from "./kh";
 
 function convertRaster(files: File[], allowed: string[], label: string, targetFmt: string, p: Record<string, unknown>, multiFrame = false) {
   const q = Number(p.quality ?? 85);
@@ -34,7 +35,7 @@ function convertRaster(files: File[], allowed: string[], label: string, targetFm
         return { name: `${stem}-frame-${String(i + 1).padStart(3, "0")}.${enc.ext}`, bytes: enc.bytes, mime: enc.mime };
       }),
     );
-    return { files: frameFiles, folder: stem, rowZipName: `${stem}-frames.zip`, summary: `${frameFiles.length} frames` };
+    return { files: frameFiles, folder: stem, rowZipName: `${stem}-frames.zip`, summary: imgWords.frames(frameFiles.length) };
   });
 }
 

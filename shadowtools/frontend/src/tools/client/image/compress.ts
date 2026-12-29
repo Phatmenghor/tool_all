@@ -3,6 +3,7 @@ import { resizeBilinear } from "../shared/img-canvas";
 import { exifOrientation } from "../shared/exif";
 import { applyExifOrientation } from "./editor";
 import { WEB_IMAGE_EXT, decodeImageEx, encodeImageEx, runImageBatch, stemName, type ImgHandler } from "./common";
+import { imgWords } from "./kh";
 
 function downscaleMaxWidth(img: { width: number; height: number; rgba: Uint8Array }, maxWidth: number) {
   if (maxWidth > 0 && img.width > maxWidth) {
@@ -38,12 +39,12 @@ export const COMPRESS_HANDLERS: Record<string, ImgHandler> = {
 
       let summary: string;
       if (keptOriginal) {
-        summary = "Already optimal · kept original";
+        summary = imgWords.keptOriginal();
       } else if (finalBytes.length < f.bytes.length) {
         const savedPct = Math.round(((f.bytes.length - finalBytes.length) / Math.max(1, f.bytes.length)) * 100);
-        summary = savedPct >= 1 ? `Saved ${savedPct}% (from ${fmtBytes(f.bytes.length)})` : `From ${fmtBytes(f.bytes.length)}`;
+        summary = savedPct >= 1 ? imgWords.saved(savedPct, fmtBytes(f.bytes.length)) : imgWords.from(fmtBytes(f.bytes.length));
       } else {
-        summary = `From ${fmtBytes(f.bytes.length)}`;
+        summary = imgWords.from(fmtBytes(f.bytes.length));
       }
 
       return {

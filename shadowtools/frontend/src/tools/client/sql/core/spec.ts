@@ -1,6 +1,7 @@
 /* Typed SQL option specs, destructive-action safety helpers, and reusable engine builders. */
 import { Opts } from "../../shared/opts";
 import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
+import { DESTRUCTIVE_KH, khActive } from "./kh";
 import { DIALECT_SPECS, normalizeDialect } from "./dialects";
 import { SQL_DIALECTS, type SqlDialect } from "./types";
 
@@ -74,6 +75,10 @@ export function fromSqlForm(
 
 /** Generates a standard SQL comment warning block and verify-first checklist for destructive statements. */
 export function destructiveHeader(action: string, target: string, previewSql?: string): string {
+  if (khActive()) {
+    const k = DESTRUCTIVE_KH;
+    return [k.warn(action, target), k.title, k.backup, k.tx, previewSql ? k.preview(previewSql) : k.confirm].join("\n") + "\n\n";
+  }
   const lines = [
     `-- WARNING: DESTRUCTIVE OPERATION (${action} on ${target}).`,
     "-- Verify-first checklist (NO auto-execution):",

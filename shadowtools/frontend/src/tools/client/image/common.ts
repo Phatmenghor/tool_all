@@ -15,6 +15,7 @@ import { FileOut, TextOut, type ReportData } from "../shared/report";
 import { extOf, needInputs, type UploadedFile } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { runtimeT } from "@/i18n/runtime";
+import { imgWords } from "./kh";
 
 export type ImgHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 
@@ -173,7 +174,7 @@ export async function runImageBatch(
           mime: "application/zip",
           sizeBytes: blob.size,
           blob,
-          summary: summary ?? `${produced.length} files`,
+          summary: summary ?? imgWords.files(produced.length),
         });
       }
       okCount++;
@@ -181,7 +182,7 @@ export async function runImageBatch(
       batchItems.push({
         input: f.name,
         status: "error",
-        error: err instanceof Error ? err.message : "Could not process the image.",
+        error: err instanceof Error ? err.message : imgWords.couldNotProcess(),
       });
     }
   }

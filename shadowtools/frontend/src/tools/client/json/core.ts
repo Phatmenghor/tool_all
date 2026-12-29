@@ -3,13 +3,14 @@
 import { ClientToolError, FileOut, TextOut, type ReportData } from "../shared/report";
 import { Opts } from "../shared/opts";
 import { runtimeT } from "@/i18n/runtime";
+import { jm, jr } from "./kh";
 
 export const MAX_JSON_CHARS = 5_000_000;
 const MAX_DEPTH = 200;
 export type J = null | boolean | number | string | J[] | { [k: string]: J };
 export type JObj = { [k: string]: J };
 
-export const E = (code: string, msg: string) => new ClientToolError(code, msg);
+export const E = (code: string, msg: string) => new ClientToolError(code, jm(msg));
 export const isObj = (v: unknown): v is JObj => typeof v === "object" && v !== null && !Array.isArray(v);
 export const typeOf = (v: unknown): "null" | "boolean" | "number" | "string" | "array" | "object" =>
   v === null ? "null" : Array.isArray(v) ? "array" : typeof v === "object" ? "object" : (typeof v as "boolean" | "number" | "string");
@@ -245,7 +246,7 @@ export const sizeText = (n: number) =>
 
 export function out(text: string, filename: string, meta: ReportData = {}, mime?: string, warnings: string[] = []): TextOut {
   const m: ReportData = { ...meta };
-  if (warnings.length) m.warnings = warnings.slice(0, 5).join(" ");
+  if (warnings.length) m.warnings = warnings.slice(0, 5).map(jm).join(" ");
   const ext = filename.split(".").pop() ?? "txt";
   const mimes: Record<string, string> = {
     json: "application/json",
@@ -260,7 +261,7 @@ export function out(text: string, filename: string, meta: ReportData = {}, mime?
     jsonl: "application/x-ndjson",
     svg: "image/svg+xml",
   };
-  return new TextOut(text, filename, mime ?? mimes[ext] ?? "text/plain", m);
+  return new TextOut(jr(text, filename), filename, mime ?? mimes[ext] ?? "text/plain", m);
 }
 export const file = (data: Uint8Array | ArrayBuffer, filename: string, mime: string, summary: ReportData = {}) =>
   new FileOut(new Blob([data as BlobPart], { type: mime }), filename, summary);

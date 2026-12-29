@@ -4,7 +4,8 @@ import { TextOut } from "../../shared/report";
 import { b64Any, b64uDecode, b64uEncode, b64uEncodeText, fromHex, MAX_TOKEN_CHARS, strictUtf8, toHex, utf8 } from "../core/bytes";
 import { nowSeconds, parseDuration, isoUtc } from "../core/claims";
 import { decodeReport, timeClaims } from "../core/decode";
-import { failErr, type Pair } from "../core/errors";
+import { failErr, pick, type Pair } from "../core/errors";
+import { khSentence } from "../core/kh-report";
 import { FX_HS_SECRET, FX_KEYS, FX_NOW, FX_TOKENS } from "../core/fixtures";
 import { isObject, parseCompact, parseJson, signCompact, unsecuredCompact, type JsonObject } from "../core/jwt";
 import { parseKeys, selectKey } from "../core/keys";
@@ -535,21 +536,27 @@ const viewer: JwtTool = {
     const now = nowOf(o);
     const r = decodeReport(tokenIn(o), now);
     const ind = o.int("indent", 2, 0, 8);
+    const L = (en: string, kh: string) => pick([en, kh]);
     const lines = [
-      "NOT VERIFIED: decoded only. The signature and claims were not checked.",
+      L("NOT VERIFIED: decoded only. The signature and claims were not checked.", "មិនបានផ្ទៀងផ្ទាត់៖ បានត្រឹមឌិកូដប៉ុណ្ណោះ។ ហត្ថលេខា និង claim មិនត្រូវបានត្រួតពិនិត្យទេ។"),
       "",
-      `Algorithm: ${r.signature.algorithm ?? "(none)"}`,
-      `Signature: ${r.signature.present ? r.signature.bytes + " bytes" : "empty"}`,
+      `${L("Algorithm", "ក្បួនដោះស្រាយ")}: ${r.signature.algorithm ?? L("(none)", "(គ្មាន)")}`,
+      `${L("Signature", "ហត្ថលេខា")}: ${r.signature.present ? r.signature.bytes + L(" bytes", " បៃ") : L("empty", "ទទេ")}`,
       "",
-      "HEADER",
+      L("HEADER", "HEADER"),
       JSON.stringify(r.header, null, ind),
       "",
-      "PAYLOAD",
+      L("PAYLOAD", "PAYLOAD"),
       JSON.stringify(r.payload, null, ind),
     ];
     const t = Object.entries(r.times);
-    if (t.length) lines.push("", "TIMES", ...t.map(([k, v]) => `  ${k}: ${v.utc ?? v.value} (${v.relative ?? "out of range"})`));
-    if (r.warnings.length) lines.push("", "WARNINGS", ...r.warnings.map((w) => `  - ${w}`));
+    if (t.length)
+      lines.push(
+        "",
+        L("TIMES", "ពេលវេលា"),
+        ...t.map(([k, v]) => `  ${k}: ${v.utc ?? v.value} (${khSentence(v.relative ?? L("out of range", "ក្រៅដែនកំណត់"))})`),
+      );
+    if (r.warnings.length) lines.push("", L("WARNINGS", "ការព្រមាន"), ...r.warnings.map((w) => `  - ${khSentence(w)}`));
     return textOut(lines.join("\n") + "\n", "jwt-view.txt", { verified: "no" });
   }),
   samples: [

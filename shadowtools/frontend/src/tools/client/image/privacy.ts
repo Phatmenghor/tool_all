@@ -15,6 +15,7 @@ import {
   type ImgHandler,
 } from "./common";
 import { runtimeT } from "@/i18n/runtime";
+import { imgWords } from "./kh";
 
 interface TextLayerOpts {
   opacity?: number;
@@ -572,14 +573,14 @@ export const PRIVACY_HANDLERS: Record<string, ImgHandler> = {
       }
 
       const removed: string[] = [];
-      if (exif.size > 0) removed.push(`${exif.size} EXIF tag${exif.size === 1 ? "" : "s"}`);
-      if (gps.size > 0) removed.push("GPS location");
+      if (exif.size > 0) removed.push(imgWords.exifTags(exif.size));
+      if (gps.size > 0) removed.push(imgWords.gps());
       if (meta.hasXmp) removed.push("XMP");
-      if (meta.hasIcc) removed.push("ICC profile");
+      if (meta.hasIcc) removed.push(imgWords.icc());
       if (meta.hasIptc) removed.push("IPTC");
-      if (meta.hasComments) removed.push("comments");
-      if (orient > 1) removed.push("auto-oriented");
-      const summary = removed.length > 0 ? `Removed ${removed.join(", ")}` : "No metadata found · saved clean";
+      if (meta.hasComments) removed.push(imgWords.comments());
+      if (orient > 1) removed.push(imgWords.autoOriented());
+      const summary = removed.length > 0 ? imgWords.removed(removed) : imgWords.noMetadata();
 
       return {
         files: [{ name: `${stemName(f.name)}-clean.${outExt}`, bytes: outBytes, mime: outMime }],

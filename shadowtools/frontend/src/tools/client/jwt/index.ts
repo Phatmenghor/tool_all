@@ -14,9 +14,10 @@ import { oauthTools } from "./tools/oauth";
 import { securityTools } from "./tools/security";
 import { testingTools } from "./tools/testing";
 import { validateTools } from "./tools/validate";
+import { khReport } from "./core/kh-report";
 import { referenceTools } from "./reference";
 
-export const JWT_TOOLS: Record<string, JwtTool> = {
+const RAW_TOOLS: Record<string, JwtTool> = {
   ...decodeTools,
   ...validateTools,
   ...algorithmTools,
@@ -32,6 +33,11 @@ export const JWT_TOOLS: Record<string, JwtTool> = {
   ...referenceTools,
   ...extraTools,
 };
+
+/** Every engine is wrapped once: in Khmer mode the fixed sentences of its JSON report are translated (core/kh-report.ts). */
+export const JWT_TOOLS: Record<string, JwtTool> = Object.fromEntries(
+  Object.entries(RAW_TOOLS).map(([slug, spec]) => [slug, { ...spec, run: async (ctx) => khReport(await spec.run(ctx)) } as JwtTool]),
+);
 
 export const JWT_ENGINES: Record<string, ReportEngine> = Object.fromEntries(
   Object.entries(JWT_TOOLS).map(([slug, spec]) => [slug, spec.run]),

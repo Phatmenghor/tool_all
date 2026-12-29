@@ -204,17 +204,17 @@ T06	done	claude	2026-12-29 09:55	Khmer completion for family 'units' (docs/paral
 T07	done	claude	2026-12-29 09:56	Khmer completion for family 'calculator' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/calculator	Khmer calculator: kh.ts helper, 10 tools, 4 tests, parity green
 T08	done	claude	2026-12-29 09:55	Khmer completion for family 'audio' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/audio	audio Khmer: kh.ts tx(), file-count, summary values, progress notes; 2 tests
 T09	done	claude	2026-12-29 09:56	Khmer completion for family 'video' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/video	video Khmer: kh.ts applied in outFile/videoError; 4 tests; batch.ts shared left
-T10	active	claude	2026-12-29 09:54	Khmer completion for family 'sql' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/sql	-
-T11	pending	-	2026-12-29 10:10	Khmer completion for family 'nginx' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/nginx	-
-T12	active	claude	2026-12-29 09:56	Khmer completion for family 'jwt' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/jwt	-
-T13	active	claude	2026-12-29 09:56	Khmer completion for family 'json' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/json	-
-T14	pending	-	2026-12-29 10:10	Khmer completion for family 'api' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/api	-
-T15	pending	-	2026-12-29 10:10	Khmer completion for family 'git' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/git	-
-T16	active	claude	2026-12-29 09:55	Khmer completion for family 'url' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/url	-
-T17	pending	-	2026-12-29 10:10	Khmer completion for family 'uuid' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/uuid	-
-T18	pending	-	2026-12-29 10:10	Khmer completion for family 'xml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/xml	-
-T19	pending	-	2026-12-29 10:10	Khmer completion for family 'yaml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/yaml	-
-T20	pending	-	2026-12-29 10:10	Khmer completion for family 'image' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/image	-
-T21	pending	-	2026-12-29 10:10	Khmer completion for family 'office' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/office	-
-T22	pending	-	2026-12-29 10:10	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	-
-T23	pending	-	2026-12-29 10:10	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	-
+T10	done	claude	2026-12-29 10:02	Khmer completion for family 'sql' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/sql	Khmer for SQL report prose via sql/core/kh.ts + destructive header; 341 tests pass
+T11	active	claude	2026-12-29 10:01	Khmer completion for family 'nginx' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/nginx	-
+T12	done	claude	2026-12-29 10:04	Khmer completion for family 'jwt' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/jwt	jwt: kh-report.ts sentence dictionary wired once in index.ts, token viewer Khmer, t12-khmer test, folder 1724 pass
+T13	done	claude	2026-12-29 10:03	Khmer completion for family 'json' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/json	json: kh.ts jm/jr in E() and out(), 34 tests, json folder 417 passed
+T14	active	claude	2026-12-29 10:02	Khmer completion for family 'api' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/api	-
+T15	active	claude	2026-12-29 10:02	Khmer completion for family 'git' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/git	-
+T16	done	claude	2026-12-29 10:03	Khmer completion for family 'url' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/url	url Khmer dictionary in core/kh-lines.ts applied in toEngine; 938 url tests pass
+T17	active	claude	2026-12-29 10:03	Khmer completion for family 'uuid' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/uuid	-
+T18	done	claude	2026-12-29 10:06	Khmer completion for family 'xml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/xml	xml Khmer: construct names, field labels, TOML msg via xml/core/kh.ts; tests pass
+T19	active	claude	2026-12-29 10:04	Khmer completion for family 'yaml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/yaml	-
+T20	done	claude	2026-12-29 10:05	Khmer completion for family 'image' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/image	image summaries localized via image/kh.ts; 43 pass
+T21	active	claude	2026-12-29 10:05	Khmer completion for family 'office' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/office	-
+T22	active	claude	2026-12-29 10:05	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	-
+T23	active	claude	2026-12-29 10:05	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	-

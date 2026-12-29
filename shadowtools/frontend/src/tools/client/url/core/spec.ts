@@ -2,6 +2,7 @@
 import { Opts } from "../../shared/opts";
 import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
 import { LIMITS, fail } from "./errors";
+import { localizeUrlResult } from "./kh-lines";
 
 export type Pair = readonly [en: string, kh: string];
 
@@ -58,7 +59,9 @@ export function toEngine(t: UrlTool): ReportEngine {
     const ctx: Record<string, unknown> = { ...options, _signal: signal };
     if (onProgress)
       ctx._progress = (done: number, total: number, detail: string) => onProgress(total > 0 ? Math.round((done / total) * 100) : 0, detail);
-    return t.run(new Opts(ctx), raw || (typeof options.input === "string" ? options.input : ""));
+    const result = t.run(new Opts(ctx), raw || (typeof options.input === "string" ? options.input : ""));
+    if (typeof document === "undefined" || document.documentElement.lang !== "km") return result;
+    return result instanceof Promise ? result.then(localizeUrlResult) : localizeUrlResult(result);
   };
 }
 
