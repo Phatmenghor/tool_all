@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-29 12:56 by claude
+Updated: 2026-12-29 14:06 by claude
 - **Last completed:** F083 regression sweep complete, 631 tests passed, see F083.md (2026-12-29 11:18)
-- **Next pending:** Engineering scope done; owner manual review in Admin > Tools. Browser-only checks deferred to owner (powerpoint-to-images, visual/responsive).
+- **Next pending:** Agreed non-browser engineering complete; owner manual review in Admin > Tools.
 - **Running now:** nothing running: all workers and the supervisor stopped for an account swap (dashboard still up)
 - **Blockers:** Codex 3 credits depleted until about 05:29Z; headless claude not signed in; free-api service 8082 down; browser checks DEFERRED TO OWNER
 
