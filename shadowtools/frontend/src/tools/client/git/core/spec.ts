@@ -2,6 +2,7 @@
 import { Opts } from "../../shared/opts";
 import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
 import { LIMITS, fail } from "./errors";
+import { khLines } from "./kh-lines";
 
 export type Pair = readonly [en: string, kh: string];
 
@@ -49,6 +50,11 @@ export interface GitTool {
 
 export const defineTool = (t: GitTool): GitTool => t;
 
+const isKhPage = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
+/** Khmer pages: translate the known explanatory lines of the generated text (see kh-lines.ts); English is never touched. */
+const localize = (r: EngineResult): EngineResult =>
+  isKhPage() && r instanceof TextOut ? new TextOut(khLines(r.text), r.filename, r.mime, r.meta, r.batchItems) : r;
+
 /** Turns a spec into the ReportEngine the workspace runs. */
 export function toEngine(t: GitTool): ReportEngine {
   return ({ options, text, signal, onProgress }) => {
@@ -58,7 +64,8 @@ export function toEngine(t: GitTool): ReportEngine {
     const ctx: Record<string, unknown> = { ...options, _signal: signal };
     if (onProgress)
       ctx._progress = (done: number, total: number, detail: string) => onProgress(total > 0 ? Math.round((done / total) * 100) : 0, detail);
-    return t.run(new Opts(ctx), raw);
+    const res = t.run(new Opts(ctx), raw);
+    return res instanceof Promise ? res.then(localize) : localize(res);
   };
 }
 

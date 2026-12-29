@@ -2,6 +2,7 @@
 import { isAlias, isMap, isNode, isScalar, visit, type Document, type Node } from "yaml";
 import { parseYaml, inspectAliases, requireSafeAliases, stringifyDocuments, yamlNodes } from "../core";
 import { stripComments } from "../core/ast";
+import { withKhmerMessages } from "../core/kh";
 import { fromText, versionOf, versionOption, yamlText, type YamlTool } from "./spec";
 
 const recovery = { name: "recoveryCopy", type: "boolean", default: false } as const;
@@ -198,3 +199,5 @@ export const securityTools: Record<string, YamlTool> = {
     [versionOption],
   ),
 };
+
+for (const tool of Object.values(securityTools)) tool.run = withKhmerMessages(tool.run);
