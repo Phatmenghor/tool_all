@@ -52,5 +52,13 @@ Concurrency, same rules for all three:
 (user instruction, 2026-12-27). Ask the user before downloading new dependency versions or any irreversible production action.
 Before stopping, run `bash scripts/checkpoint.sh next "<exact next action>"`.
 
+## Multi-agent execution is a persistent requirement (user, 2026-12-29)
+Keep many workers running for the whole project, including testing, rebuild, report and cleanup. Target up to 10:
+Claude 7, plus Codex profiles 1, 2 and 3 with one each (`CODEX_HOME=$HOME/.codex-account-N`, started by
+`scripts/agent-supervisor.mjs`; a profile with no capacity is paused until its reset, never circumvented). Scale by CPU,
+memory, swap and measured throughput, but never fall back to one agent because one stage finished: split the next stage
+(browser functional batches, audits, reports) into independent tasks and dispatch workers for them immediately. Heavy
+builds and full test runs stay serialized through `scripts/with-lock.sh`. No screenshots and no AI visual review.
+
 ## Priority (user, 2026-12-29): no screenshots
 No screenshot capture or AI visual review unless the user asks again; visual review is DEFERRED TO OWNER and never counted as passed. Fix defects, functional correctness, Khmer/English and builds first (docs/DECISIONS.md).

@@ -12,17 +12,17 @@ A10	done	claude	2026-12-28 01:38	PostgreSQL run: 7 errors in AdminCategoryDelete
 A11	done	claude	2026-12-28 01:38	Slow public tool list calls (up to 10 s on PostgreSQL): measure and optimise	cause: category status <> ? gave a 1-row generic plan on PG; now IN list. PG after analyze: categories/node median 26254 -> 200 ms; slowest public call in full PG suite 11131 -> 928 ms; needs backend rebuild; not committed
 A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
 A13	done	claude	2026-12-28 01:38	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	Redis down: per-instance limits (routes, short links, login lockout), fail-fast client; TRUSTED_PROXIES (default loopback) + TRUSTED_PROXY_HOPS for /s route; compose/.env.example still need both variables; needs rebuild; not committed
-A14	pending	-	-	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
+A14	active	claude	2026-12-29 10:41	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
 A15	deferred	owner	2026-12-28 09:55	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/A15.md go to fix workers
 A16	deferred	owner	2026-12-28 09:41	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/A16.md go to fix workers
-A17	pending	-	-	Screen-level correctness: typed input, Run, compare on-screen result with expected value	uses the known-answer cases
-A18	pending	-	-	Actions and states per tool: copy, download, reset, sample, invalid and empty input, keyboard	-
+A17	active	claude	2026-12-29 10:41	Screen-level correctness: typed input, Run, compare on-screen result with expected value	uses the known-answer cases
+A18	active	claude	2026-12-29 10:41	Actions and states per tool: copy, download, reset, sample, invalid and empty input, keyboard	-
 A19	pending	-	-	Admin, account and unpublished tool screens: inventory and test	-
 A20	pending	-	-	Fix every FAIL from the browser run, retest, keep both rows	after A15
 A21	pending	-	-	UI/UX improvement per layout group (shared components first) with before/after screenshots	after A16
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
-A23	pending	claude	2026-12-28 09:55	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
-A24	pending	claude	2026-12-29 09:24	File tools marked NOT TESTED: run them with real sample files	engine level: 75/99 PASS, 0 FAIL, 24 NOT TESTED (webp x4, pptx, audio 8, video 10, free-api need a real browser/service); UI upload path unexercised; see reports/A24.md
+A23	active	claude	2026-12-29 10:41	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
+A24	active	claude	2026-12-29 10:41	File tools marked NOT TESTED: run them with real sample files	engine level: 75/99 PASS, 0 FAIL, 24 NOT TESTED (webp x4, pptx, audio 8, video 10, free-api need a real browser/service); UI upload path unexercised; see reports/A24.md
 A25	done	-	2026-12-28 21:17	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	covered by W27 (components/shared, workspace/panels, shell)
 A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest
 W01	done	codex	2026-12-28 20:41	UI/UX pass: git	implemented by codex; see docs/parallel/reports/W01.md; browser verification pending
@@ -71,7 +71,7 @@ F006	done	claude	2026-12-28 23:33	Correctness batch (docs/parallel/BRIEF_VERIFY.
 F007	done	claude	2026-12-28 23:37	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	47 PASS / 0 FAIL / 3 NOT TESTED
 F008	done	claude	2026-12-28 23:41	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	50 PASS, see reports/F008.md
 F009	done	codex	2026-12-28 23:45	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	implemented by codex; see docs/parallel/reports/F009.md; browser verification pending
-F010	blocked	codex	2026-12-28 23:46	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	see docs/parallel/reports/F010.md
+F010	active	claude	2026-12-29 10:41	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	reassigned to a Claude worker; Claude shell can run a localhost listener and the headless browser
 V001	done	claude	2026-12-28 23:03	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	visual rows: see docs/report/visual/claude-V001.csv; PASS/FAIL per counts in V001.md; docrender spacing fix
 V002	done	claude	2026-12-28 23:04	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	69 PASS / 59 FAIL rows (28 tools), claude-V002.csv; regression-generator input language fix
 V003	done	claude	2026-12-28 23:07	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	60 PASS / 71 FAIL rows (31 tools), claude-V003.csv
@@ -175,7 +175,7 @@ V100	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERR
 V101	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V101.md go to fix workers
 V102	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V102.md go to fix workers
 F000	done	claude	2026-12-28 23:03	Correctness batch: make the 3 short-url tool samples work against a test fixture in the LOCAL dev database only (alias aB3xY9, manage token token-from-creation; script it under scripts/, never touch production)	PASS 3 / FAIL 0 / NOT TESTED 0 (browser not rebuilt)
-W38	blocked	codex	2026-12-28 23:38	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	see docs/parallel/reports/W38.md
+W38	active	claude	2026-12-29 10:41	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	reassigned to a Claude worker; Claude shell can run a localhost listener and the headless browser
 W39	done	codex	2026-12-28 23:40	UI/UX pass: dashboard section 15 of docs/MASTER_REQUIREMENTS.md: English/Khmer/desktop/tablet/mobile verified counts, swap and CPU, latest commit, search and filter of failing tools with details and screenshot path (scripts/dashboard.mjs)	implemented by codex; see docs/parallel/reports/W39.md; browser verification pending
 VI01	deferred	owner	-	Follow-up: open the INITIAL-state images (desktop-en-light, phone-kh-light) for every V batch that only had result images reviewed (V017-V019, V021, V022, V024, V026); use contact sheets first, individual images only for unclear cases; append rows, never mark the batch complete before this	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/VI01.md go to fix workers
 VT01	deferred	owner	-	Follow-up: review tablet captures (all variants, en/kh, light/dark) for every V batch; contact sheets first; 25 tools per assignment	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/VT01.md go to fix workers
@@ -194,7 +194,7 @@ F075	done	codex2	2026-12-29 09:54	Correctness batch (docs/parallel/BRIEF_VERIFY.
 F076	done	codex	2026-12-29 09:43	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	23 PASS / 0 FAIL / 27 NOT TESTED
 F077	done	claude	2026-12-29 09:43	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	40 PASS / 0 FAIL / 10 NOT TESTED
 F078	done	claude	2026-12-29 09:44	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	50 PASS / 0 FAIL / 0 NOT TESTED
-F079	blocked	codex1	2026-12-29 09:46	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	see docs/parallel/reports/F079.md
+F079	active	claude	2026-12-29 10:41	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	reassigned to a Claude worker; Claude shell can run a localhost listener and the headless browser
 T01	done	claude	2026-12-29 09:52	Khmer completion for family 'csv' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/csv	csv already Khmer-complete; added t01-khmer.test.ts, 22 tests pass
 T02	done	claude	2026-12-29 09:52	Khmer completion for family 'datetime' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/datetime	datetime km values: answers, weekdays, units, dayShift, notes; 7 tests pass
 T03	done	claude	2026-12-29 09:54	Khmer completion for family 'dev' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/dev	dev Khmer: kh.ts helper, cron/timestamp/base64/notes; 48 tests pass
@@ -222,3 +222,5 @@ T24	done	claude	2026-12-29 10:21	Khmer tail for git family (T15 partial)	kh-line
 T25	done	claude	2026-12-29 10:25	Khmer tail for api family (T14 partial)	api kh tail: ~180 lines/patterns, t25 test
 T26	done	claude	2026-12-29 10:25	Khmer tail for nginx family (T11 partial)	nginx kh tail + validator catalogue, t26 test
 T27	done	claude	2026-12-29 10:20	Shared Khmer gaps	shared Khmer gaps fixed; keys en+km, test t27-shared-khmer, i18n:check+tsc ok
+F080	active	codex1	2026-12-29 10:41	Correctness re-check of every tool whose latest verdict is not PASS (68 tools)	engine-level tests where possible; browser-only ones stay NOT TESTED honestly; see docs/parallel/BRIEF_VERIFY.md
+F081	active	codex2	2026-12-29 10:42	Evidence audit: reconcile every tool's latest verdict, oracle text and build; write docs/report/coverage.md	no browser; file-based; list tools with no PASS, PASS rows without an oracle, duplicates and stale evidence
