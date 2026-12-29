@@ -12,3 +12,17 @@
 - Java: forbidden ONLY on the Windows PC named GIT-MENGHOR. On the MacBook (Shadows-MacBook-Pro) Java, Maven and backend tests (scripts/test-backend.sh, through the shared lock) are authorized and routine; do not ask again (user, 2026-12-29). Last run 549/549 on H2 (2026-12-28).
 - Worker lifecycle (2026-12-29): a visual-review worker runs out of context after ~100 images, so one batch (or 25 tools) per fresh worker is the normal lifecycle. In-app Claude agents cannot restart themselves: the lead session dispatches a new worker after each hand-back (assignments of 10-25 tools; contact sheets first). Batches reviewed only partially (result images only) are never marked fully verified: follow-up tasks VI01 (initial images), VT01 (tablet), VK01 (desktop Khmer dark). scripts/with-lock.sh gives backend-test, build, rebuild and deploy labels priority over ordinary jobs.
 - File ownership while fixing (2026-12-29): cron engine correctness files and cron/core/c-*.ts belong to cCron, Khmer strings in cron tools and i18n messages to cI18n, workspace and shared components to cFix. A worker needing another's file messages the lead.
+
+## Evidence validity and blocked V tasks (2026-12-29)
+- A visual or correctness result is valid only for the build recorded with it. Reviews captured on build 4e81ca5e4ab7 or
+  earlier (all V012-V057 Codex reviews and every Claude review of 2026-12-29 before 09:01) are HISTORICAL: kept in
+  docs/report/visual and docs/parallel/reports, never counted as current approval. Current build after the 09:01 rebuild
+  is in docs/report/control/live.json ("build"). Tools whose shared files changed since their evidence build are
+  re-captured by the sweep (queue.txt) and re-reviewed; unaffected tools keep their evidence only if the capture build
+  still matches the tool's source files.
+- V tasks marked blocked by Codex are completed reviews that found FAIL rows (not provider failures). They stay blocked
+  until the failing rows are fixed and re-reviewed on a current build; fix work goes to owner-scoped Claude workers.
+- Supervisor: scripts/agent-supervisor.mjs is alive (state refreshed every 20 s). It can only start Codex workers
+  (headless `claude` is not signed in; that needs `claude auth login` by the user). Claude workers are in-app agents
+  dispatched by the lead session. Abandoned tasks are released by `task.sh reap` (tested 2026-12-29: dead worker pid with
+  an old heartbeat released V023). In-app agents write no heartbeat, so the lead releases their tasks by hand.
