@@ -192,7 +192,7 @@ PSS|Randomized signature padding.|padding ហត្ថលេខាចៃដន�
     sec(
       "oracle",
       "Padding oracles",
-      "padding oracle",
+      "ការលេចធ្លាយតាម padding (Padding oracle)",
       `
 Cause|Different errors or timing for bad padding versus bad MAC.|កំហុស ឬពេលវេលាខុសគ្នា។
 Defence|Authenticate the ciphertext first (AEAD or encrypt-then-MAC) and return one generic error.|ផ្ទៀងផ្ទាត់ ciphertext មុន។`,

@@ -287,12 +287,22 @@ export const INVENTORY_PRODUCTS = [
   { name: "Sunglasses|វ៉ែនតាការពារភ្នែក", category: inventoryCategories.clothing },
   { name: "Umbrella|ឆ័ត្រ", category: inventoryCategories.clothing },
   { name: "Power Bank|បារ៉ាស៊ីតសាកថ្ម", category: inventoryCategories.electronics },
-  { name: "Monitor", category: inventoryCategories.electronics },
-  { name: "Office Chair", category: inventoryCategories.office },
-  { name: "Wall Clock", category: inventoryCategories.home },
-  { name: "Tote Bag", category: inventoryCategories.clothing },
-  { name: "Face Mask", category: inventoryCategories.beauty },
+  { name: "Monitor|អេក្រង់ម៉ូនីទ័រ", category: inventoryCategories.electronics },
+  { name: "Office Chair|កៅអីការិយាល័យ", category: inventoryCategories.office },
+  { name: "Wall Clock|នាឡិកាព្យួរជញ្ជាំង", category: inventoryCategories.home },
+  { name: "Tote Bag|កាបូបកាន់", category: inventoryCategories.clothing },
+  { name: "Face Mask|ម៉ាស់មុខ", category: inventoryCategories.beauty },
 ];
+/* Per-category commerce facts: unit price range (USD) and brands that plausibly sell that kind of product. */
+export const INVENTORY_CATEGORY_FACTS: Record<string, { price: [number, number]; brands: string[] }> = {
+  [inventoryCategories.electronics]: { price: [8, 450], brands: ["Bluepeak", "Lumina", "Northwind", "Kestrel"] },
+  [inventoryCategories.home]: { price: [5, 180], brands: ["Maplewood", "Elmwood", "Juniper", "Aurora"] },
+  [inventoryCategories.clothing]: { price: [6, 90], brands: ["Ironbark", "Dunmore", "Fernleaf", "Cinder"] },
+  [inventoryCategories.sports]: { price: [12, 120], brands: ["Kestrel", "Ironbark", "Northwind"] },
+  [inventoryCategories.beauty]: { price: [3, 60], brands: ["Glowline", "Ostara", "Lumina"] },
+  [inventoryCategories.grocery]: { price: [2, 35], brands: ["Harvest&Co", "Fernleaf", "Ostara"] },
+  [inventoryCategories.office]: { price: [2, 300], brands: ["Elmwood", "Bluepeak", "Maplewood", "Cinder"] },
+};
 export const PRODUCTS = INVENTORY_PRODUCTS.map(({ name }) => name.split("|")[0]);
 export const PRODUCTS_KH = INVENTORY_PRODUCTS.filter(({ name }) => name.includes("|")).map(({ name }) => name.split("|")[1]);
 export const BRANDS = L(

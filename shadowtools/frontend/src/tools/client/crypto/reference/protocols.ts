@@ -16,7 +16,7 @@ TLS 1.0 / 1.1 / SSLv3|Deprecated (RFC 8996), disable.|បិទ។`,
     sec(
       "suites",
       "TLS 1.3 cipher suites",
-      "cipher suite TLS 1.3",
+      "ក្រុម cipher របស់ TLS 1.3",
       `
 TLS_AES_128_GCM_SHA256|Mandatory to implement.|ចាំបាច់។
 TLS_AES_256_GCM_SHA384|Higher margin.|សុវត្ថិភាពខ្ពស់ជាង។

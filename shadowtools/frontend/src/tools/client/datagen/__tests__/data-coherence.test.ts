@@ -50,6 +50,42 @@ describe("data generator coherence", () => {
     }
   });
 
+  it("inventory and product generators keep every product under its own category, with a plausible brand and price", async () => {
+    // Independent answers written by hand, not read from the generator tables.
+    const CATEGORY_EN: Record<string, string> = {
+      "Wireless Mouse": "Electronics", "Mechanical Keyboard": "Electronics", "USB-C Cable": "Electronics", "Bluetooth Speaker": "Electronics",
+      "Phone Case": "Electronics", "Power Bank": "Electronics", Monitor: "Electronics", "Laptop Stand": "Office", Notebook: "Office",
+      "Office Chair": "Office", "Desk Lamp": "Home & Kitchen", "Water Bottle": "Home & Kitchen", "Ceramic Mug": "Home & Kitchen",
+      "Rice Cooker": "Home & Kitchen", "Wall Clock": "Home & Kitchen", Backpack: "Clothing", "Cotton T-Shirt": "Clothing",
+      Sunglasses: "Clothing", Umbrella: "Clothing", "Tote Bag": "Clothing", "Running Shoes": "Sports", "Yoga Mat": "Sports",
+      "Coffee Beans": "Grocery", "Green Tea": "Grocery", "Face Mask": "Beauty",
+    };
+    const PRICE: Record<string, [number, number]> = {
+      Electronics: [8, 450], Office: [2, 300], "Home & Kitchen": [5, 180], Clothing: [6, 90], Sports: [12, 120], Grocery: [2, 35], Beauty: [3, 60],
+    };
+    const BRANDS: Record<string, string[]> = {
+      Electronics: ["Bluepeak", "Lumina", "Northwind", "Kestrel"], Office: ["Elmwood", "Bluepeak", "Maplewood", "Cinder"],
+      "Home & Kitchen": ["Maplewood", "Elmwood", "Juniper", "Aurora"], Clothing: ["Ironbark", "Dunmore", "Fernleaf", "Cinder"],
+      Sports: ["Kestrel", "Ironbark", "Northwind"], Grocery: ["Harvest&Co", "Fernleaf", "Ostara"], Beauty: ["Glowline", "Ostara", "Lumina"],
+    };
+    for (const [slug, nameKey] of [["inventory-data-generator", "product"], ["product-catalog-generator", "name"], ["product-data-generator", "name"]] as const) {
+      const seen = new Set<string>();
+      for (const seed of ["a", "b", "c"]) {
+        for (const r of await rows(slug, { count: 200, seed })) {
+          const cat = CATEGORY_EN[r[nameKey]];
+          expect(cat, `${slug} product ${r[nameKey]}`).toBeDefined();
+          expect(r.category, r[nameKey]).toBe(cat);
+          expect(BRANDS[cat], `${r[nameKey]} brand ${r.brand}`).toContain(r.brand);
+          const price = slug === "inventory-data-generator" ? r.unitCost : r.price;
+          expect(price, r[nameKey]).toBeGreaterThanOrEqual(PRICE[cat][0]);
+          expect(price, r[nameKey]).toBeLessThanOrEqual(PRICE[cat][1]);
+          seen.add(r[nameKey]);
+        }
+      }
+      expect(seen.size, slug).toBe(Object.keys(CATEGORY_EN).length);
+    }
+  });
+
   it("country-iso-code-generator: currency is the ISO 4217 code of the row's country", async () => {
     for (const seed of ["a", "b", "c", "d", "e"]) {
       for (const r of await rows("country-iso-code-generator", { count: 60, seed })) {

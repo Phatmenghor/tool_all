@@ -59,7 +59,7 @@ Length extension|MD5, SHA-1 and SHA-2 (except truncated variants) allow length e
     sec(
       "ciphers",
       "Ciphers",
-      "cipher",
+      "ស៊ីហ្វើរ (Cipher)",
       `
 AES|128-bit block, 128/192/256-bit keys; the standard (FIPS 197).|block 128 bit កូនសោ 128/192/256 bit។|AES-256-GCM
 ChaCha20-Poly1305|Stream cipher + MAC (RFC 8439); fast without AES hardware.|stream cipher + MAC លឿនពេលគ្មាន AES hardware។
@@ -162,7 +162,7 @@ Message limit|OAEP-SHA256 with 2048-bit key encrypts at most 190 bytes.|OAEP-SHA
     sec(
       "curves",
       "Curves",
-      "curve",
+      "ខ្សែកោង (Curves)",
       `
 P-256 (secp256r1)|NIST curve; ECDSA / ECDH; ubiquitous (TLS, WebCrypto).|curve NIST ប្រើទូលំទូលាយ។
 P-384 / P-521|Higher security levels (192 / 256-bit).|កម្រិតសុវត្ថិភាពខ្ពស់ជាង។
@@ -223,11 +223,11 @@ Keccak-256|Original Keccak padding (not NIST SHA-3), used by Ethereum.|ប្រ
       "Digest sizes",
       "ទំហំ digest",
       `
-SHA-1|20 bytes / 40 hex characters.|20 byte
-SHA-224|28 bytes / 56 hex characters.|28 byte
-SHA-256|32 bytes / 64 hex characters.|32 byte
-SHA-384|48 bytes / 96 hex characters.|48 byte
-SHA-512|64 bytes / 128 hex characters.|64 byte`,
+SHA-1|20 bytes / 40 hex characters.|20 បៃ / តួអក្សរ hex 40។
+SHA-224|28 bytes / 56 hex characters.|28 បៃ / តួអក្សរ hex 56។
+SHA-256|32 bytes / 64 hex characters.|32 បៃ / តួអក្សរ hex 64។
+SHA-384|48 bytes / 96 hex characters.|48 បៃ / តួអក្សរ hex 96។
+SHA-512|64 bytes / 128 hex characters.|64 បៃ / តួអក្សរ hex 128។`,
     ),
   ),
   "hmac-reference": topic(

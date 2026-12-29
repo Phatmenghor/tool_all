@@ -352,7 +352,7 @@ export const commerceTools: Record<string, Body> = {
       })),
   }),
   "inventory-data-generator": rec({
-    fields: "sku,product,category,brand,warehouse:city,onHand:stock,reorderLevel:int(5;50),unitCost:price(1;200),lastCounted:pastDate(90)",
+    fields: "sku,product,category,brand,warehouse:city,onHand:stock,reorderLevel:int(5;50),unitCost:price,lastCounted:pastDate(90)",
     what: ["inventory records", "កំណត់ត្រាសារពើភ័ណ្ឌ"],
     related: ["product-stock-generator", "product-data-generator", "supplier-data-generator"],
     name: "inventory",
