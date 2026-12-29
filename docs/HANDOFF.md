@@ -1,4 +1,4 @@
-# Handoff (generated 2026-12-29T05:51Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-29T05:56Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
@@ -6,19 +6,17 @@ Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/D
 ## Progress
 - Fully completed: 1371 of 6018 (22.8%)
 - Correctness passed: 6015. Screenshots captured: 6018. Visually reviewed: 3707, with a failure: 2314. Browser run failing: 45.
-- Queue: 169 done, 0 active, 2 pending, 3 blocked or failed, 92 deferred to the owner.
+- Queue: 173 done, 0 active, 0 pending, 0 blocked or failed, 93 deferred to the owner.
 
 ## Git
-- Branch development, 8858278d Stop all workers for account swap; release tasks
-- Uncommitted files: 268 (keep them; they may belong to a running worker)
+- Branch development, 45889d6b Test management in the admin Tools table, Khmer output translations and non-browser verification
+- Uncommitted files: 3 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
 - none
 
 ## Blocked
-- W40: see docs/parallel/reports/W40.md
-- W46: see docs/parallel/reports/W46.md
-- W50: see docs/parallel/reports/W50.md
+- none
 
 ## Execution rules (permanent)
 6-10 concurrent agents when resources allow; refill as workers finish; report idle capacity with its reason. Details: CLAUDE.md "Permanent execution rules"; Claude tasks to dispatch: docs/parallel/dispatch.json.
@@ -27,4 +25,4 @@ Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/D
 - Supervisor: node scripts/agent-supervisor.mjs (stop: touch docs/parallel/STOP). Screenshots: node scripts/report/supervisor.mjs. Dashboard: node scripts/dashboard.mjs (http://127.0.0.1:3999).
 
 ## Next actions
-1. Check live workers (docs/parallel/supervisor.json, task.sh list). 2. Collect TM1, C01, E01, S01, R01, R04, W42-W44 reports. 3. Integrate test management: full tsc/eslint/vitest, backend H2 and PostgreSQL, next build, rebuild, import evidence. 4. Commit and push verified files.
+Owner: review tools in Admin > Tools (manual status). Open: powerpoint-to-images browser check; native-speaker review of Khmer; 2,364 English-looking lines in Khmer mode are mostly code/data/aligned tables (docs/report/khmer-audit.md).
