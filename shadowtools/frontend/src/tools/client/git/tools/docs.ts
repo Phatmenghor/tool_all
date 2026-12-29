@@ -35,7 +35,7 @@ const readme = gen(
     const name = line(o.str("name", "") ?? "", "name", 80),
       tag = line(o.str("tagline", "") ?? "", "tagline", 200),
       repo = (o.str("repo", "") ?? "").trim();
-    if (repo && !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) invalid("repo must look like owner/name");
+    if (repo && (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.split("/").some((x) => /^\.+$/.test(x)))) invalid("repo must look like owner/name");
     const st = o.choice("stack", ["node", "python", "java", "go", "rust", "docker", "other"] as const, "node"),
       lic = o.str("license", "MIT") ?? "MIT";
     const C: Record<string, [string, string]> = {
@@ -303,9 +303,10 @@ const changelog = gen(
     const v = o.str("version", "") ?? "",
       d = o.str("date", "") ?? "";
     if (!/^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/.test(v)) invalid("version must look like 1.2.3");
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d))) invalid("date must be YYYY-MM-DD");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d)) || new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) !== d)
+      invalid("date must be a real calendar date in the form YYYY-MM-DD");
     const repo = (o.str("repo", "") ?? "").trim();
-    if (repo && !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) invalid("repo must look like owner/name");
+    if (repo && (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) || repo.split("/").some((x) => /^\.+$/.test(x)))) invalid("repo must look like owner/name");
     const cats = ["added", "changed", "deprecated", "removed", "fixed", "security"],
       by: Record<string, string[]> = {};
     for (const l of (o.str("changes", "") ?? "").split(/\r?\n/).filter((x) => x.trim())) {
@@ -479,11 +480,16 @@ const authors = gen(
       "# Generated from the list you gave; to list everyone who committed:",
       "#   git shortlog -sne HEAD",
       "",
-      ...ps.map((p) => {
-        const m = /^(.*?)\s*<([^<>\s]+@[^<>\s]+)>$/.exec(p);
-        const n = oneLine(m ? m[1] : p, "name", 100);
-        return o.bool("includeEmail", false) && m ? `${n} <${m[2]}>` : n;
-      }),
+      ...[
+        ...new Set(
+          ps.map((p) => {
+            const m = /^(.*?)\s*<([^<>\s]+@[^<>\s]+)>$/.exec(p);
+            const n = oneLine(m ? m[1] : p, "name", 100);
+            if (/[<>]/.test(n)) invalid(`"${n.slice(0, 40)}" has an e-mail that is not name <user@host>`);
+            return o.bool("includeEmail", false) && m ? `${n} <${m[2]}>` : n;
+          }),
+        ),
+      ],
       "",
     ].join("\n");
   },

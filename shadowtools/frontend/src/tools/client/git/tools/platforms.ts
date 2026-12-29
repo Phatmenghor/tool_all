@@ -56,7 +56,12 @@ const gen = (
     refs,
     run: (o) => out(run(o), file, {}, mime),
   });
-const ws = (o: Opts, n: string, d: string): string => ident(o.str(n, d) ?? "", n, 80);
+/** A workspace, owner or repository slug: one path segment, never "/" or "..", because it is placed into an API URL. */
+const ws = (o: Opts, n: string, d: string): string => {
+  const v = ident(o.str(n, d) ?? "", n, 80);
+  if (v.includes("/") || v.includes("..") || v.includes(":") || v.includes("@")) invalid(`${n} "${v.slice(0, 40)}" must be a single name without / .. : or @`);
+  return v;
+};
 const shOpt = (): GitOption =>
   se("shell", ["bash", "powershell"], "bash", "Shell: bash (curl) or PowerShell.", "សែល៖ bash (curl) ឬ PowerShell។");
 

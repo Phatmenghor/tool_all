@@ -57,7 +57,7 @@ export function readWf(o: Opts): WfOpts {
 
 interface Model {
   title: string;
-  summary: string;
+  summary: string | ((w: WfOpts) => string);
   branches: (w: WfOpts) => string[];
   rules: (w: WfOpts) => string[];
   steps: (w: WfOpts) => string[];
@@ -226,8 +226,8 @@ const MODELS: Record<ModelId, Model> = {
   },
   "feature-branch": {
     title: "Feature branch workflow",
-    summary: "Each feature or fix has its own branch from main and returns to main through a pull request.",
-    branches: (w) => [`${w.main}: stable code`, "feature/<name>: one per feature, from main, deleted after merge"],
+    summary: (w) => `Each feature or fix has its own branch from ${w.main} and returns to ${w.main} through a pull request.`,
+    branches: (w) => [`${w.main}: stable code`, `feature/<name>: one per feature, from ${w.main}, deleted after merge`],
     rules: (w) => [
       `Branch from an up-to-date ${w.main}.`,
       `Rebase or merge ${w.main} into the branch before the pull request when it has moved.`,
@@ -365,18 +365,18 @@ const MODELS: Record<ModelId, Model> = {
   },
   "dev-uat-prod": {
     title: "Development, UAT and production",
-    summary:
-      "Three long-lived stages: develop for integration, uat for acceptance testing by the business, and main for production, each gated by approval.",
+    summary: (w) =>
+      `Three long-lived stages: ${w.develop} for integration, uat for acceptance testing by the business, and ${w.main} for production, each gated by approval.`,
     branches: (w) => [
       `${w.develop}: integration and developer testing`,
-      "uat: user acceptance testing, promoted from develop",
+      `uat: user acceptance testing, promoted from ${w.develop}`,
       `${w.main}: production`,
-      "feature/<name> and bugfix/<name>: from develop",
+      `feature/<name> and bugfix/<name>: from ${w.develop}`,
     ],
     rules: (w) => [
       `Promotion order: ${w.develop}, then uat, then ${w.main}. Each promotion is a pull request with a named approver.`,
       "UAT sign-off is recorded in the pull request.",
-      "Hotfixes are branched from main, merged to main, then back-merged to uat and develop.",
+      `Hotfixes are branched from ${w.main}, merged to ${w.main}, then back-merged to uat and ${w.develop}.`,
     ],
     steps: (w) => [
       ...start(w, w.develop, "feature/invoice-export"),
@@ -412,7 +412,7 @@ export function renderModel(id: ModelId, w: WfOpts): string {
   const parts = [
     `${m.title}`,
     "=".repeat(Math.min(72, m.title.length)),
-    m.summary,
+    typeof m.summary === "function" ? m.summary(w) : m.summary,
     "",
     "Branches",
     ...m.branches(w).map((b) => `- ${b}`),

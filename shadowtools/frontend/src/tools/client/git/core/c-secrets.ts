@@ -152,6 +152,8 @@ export function scanLine(text: string, file: string, line: number, opts: ScanOpt
     while ((m = r.re.exec(text))) {
       const value = m[1] ?? m[0];
       if (m[0].length === 0) r.re.lastIndex += 1;
+      // a token whose body is one repeated character (ghp_xxxxxxxx..., sk-0000000...) is a documentation placeholder
+      if (/^(?:[A-Za-z]{1,6}[_.-])?(.)\1{11,}$/.test(value)) continue;
       if (PLACEHOLDER.test(value) || /^(?:AKIAIOSFODNN7EXAMPLE|wJalrXUtnFEMI\/K7MDENG\/bPxRfiCYEXAMPLEKEY)$/.test(value)) continue;
       if (r.entropy && entropy(value) < r.entropy) continue;
       const key = `${r.id}:${value}`;
