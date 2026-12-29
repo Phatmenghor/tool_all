@@ -103,7 +103,7 @@ export function StatusContent({ shape, session, runner }: LayoutProps) {
           {files.length} {t("studio.status.files")} · {formatBytes(files.reduce((n, f) => n + f.size, 0))}
         </span>
       )}
-      <span className="ml-auto flex items-center gap-3 tabular-nums">
+      <span className="ml-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-x-3 gap-y-1 tabular-nums">
         {outSize !== undefined && (
           <span data-testid="status-output-size">
             {t("studio.status.output")}: {formatBytes(outSize)}

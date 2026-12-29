@@ -13,6 +13,13 @@ import { useToolLayout } from "../state/hooks";
 import { dataPlace } from "../lib/server-backed";
 import { ResizablePanels } from "./resizable-panels";
 
+/** Height of the tool frame. On a phone the page header sits above it, so a shorter frame keeps its Run bar inside the first screen. */
+export function workspaceFrameSize(compact: boolean): string {
+  return compact
+    ? "h-[min(34rem,calc(100dvh-12rem))] min-h-[24rem] max-md:h-[min(30rem,calc(100dvh-17rem))] max-md:min-h-[19rem]"
+    : "h-[calc(100dvh-12rem)] min-h-[24rem]";
+}
+
 export type MobilePane = "input" | "output";
 
 interface Props {
@@ -68,7 +75,7 @@ export function WorkspaceShell({
     result: completedResult,
     onShowResult: () => onMobilePane("output"),
   });
-  const frameSize = compact ? "h-[min(34rem,calc(100dvh-12rem))] min-h-[24rem]" : "h-[calc(100dvh-12rem)] min-h-[24rem]";
+  const frameSize = workspaceFrameSize(Boolean(compact));
 
   const stacked = layout.stacked && !mobile;
 

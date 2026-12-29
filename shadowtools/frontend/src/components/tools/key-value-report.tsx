@@ -96,12 +96,12 @@ function CopyBlock({ text, label }: { text: string; label: string }) {
     setTimeout(() => setCopied(false), 1800);
   };
   return (
-    <div className="space-y-2">
+    <div className="min-w-0 space-y-2">
       <pre
         data-testid="copy-block"
         tabIndex={0}
         aria-label={label}
-        className="whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-mono text-xs leading-relaxed"
+        className="max-w-full whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 font-mono text-xs leading-relaxed [overflow-wrap:anywhere]"
       >
         {text}
       </pre>
@@ -194,14 +194,14 @@ export function KeyValueReport({
         {meta.length > 0 && (
           <dl className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-muted-foreground">
             {meta.map(([k, v]) => (
-              <div key={k}>
+              <div key={k} className="min-w-0 max-w-full [overflow-wrap:anywhere]">
                 <dt className="inline font-medium">{locale === "kh" ? localizeCategoryText(t, plainHeading(k)) : k}: </dt>
                 <dd className="inline">{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd>
               </div>
             ))}
           </dl>
         )}
-        <pre className="whitespace-pre-wrap rounded-xl border bg-background p-4 text-sm leading-relaxed">{data.result}</pre>
+        <pre className="max-w-full whitespace-pre-wrap break-words rounded-xl border bg-background p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">{data.result}</pre>
       </div>
     );
   }
@@ -233,26 +233,26 @@ export function KeyValueReport({
           )}
         </p>
       )}
-      <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+      <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {rows.map(([k, v]) =>
           asTable(v) ? (
-            <div key={k} className="border-b py-1.5 sm:col-span-2">
+            <div key={k} className="min-w-0 border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
-              <dd>
+              <dd className="min-w-0">
                 <DataTable table={asTable(v)!} label={nice(k)} friendly={friendly} translate={Array.isArray(v) && !USER_DATA.test(k)} />
               </dd>
             </div>
           ) : typeof v === "object" && Object.keys(v as object).length > 0 ? (
-            <div key={k} className="border-b py-1.5 sm:col-span-2">
+            <div key={k} className="min-w-0 border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
               <dd>
-                <pre className="whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 text-xs leading-relaxed">
+                <pre className="max-w-full whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 text-xs leading-relaxed [overflow-wrap:anywhere]">
                   {JSON.stringify(v, null, 2)}
                 </pre>
               </dd>
             </div>
           ) : typeof v === "string" && isBlockText(v, friendly) ? (
-            <div key={k} className="border-b py-1.5 sm:col-span-2">
+            <div key={k} className="min-w-0 border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
               <dd>
                 <CopyBlock text={v} label={nice(k)} />

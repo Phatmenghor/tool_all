@@ -22,6 +22,12 @@ const isAllCaps = (english: string) => /[A-Z]{2}/.test(english) && !/[a-z]/.test
 /** Literal values that share a key with a translated label ("max-age" and "Max Age"); the user must see them as written. */
 const LITERALS = new Set(["json", ".env", "__Host-", "max-age", "non-ascii", "url-safe", "env_file", "read-only", "no-edit"]);
 
+/** The key drops punctuation, so "Width" and "Width (%)" share one entry. A "(%)" the English never had must not appear (a pixel width read "Width (%)"). */
+export function keepUnitOnlyWhenAsked(english: string, translated: string): string {
+  if (english.includes("%")) return translated;
+  return translated.replace(/\s*\(%\)\s*$/, "");
+}
+
 /** The translation of an English category string, or undefined when none exists. */
 export function lookupCategoryText(t: (key: string) => string, english: string | undefined | null): string | undefined {
   if (!english || LITERALS.has(english)) return undefined;
@@ -30,7 +36,7 @@ export function lookupCategoryText(t: (key: string) => string, english: string |
   const keys = isAllCaps(english) ? [`categoryText.${slug}_caps`, `categoryText.${slug}`] : [`categoryText.${slug}`];
   for (const key of keys) {
     const out = t(key);
-    if (out !== key) return out;
+    if (out !== key) return keepUnitOnlyWhenAsked(english, out);
   }
   return undefined;
 }

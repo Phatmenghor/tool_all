@@ -6,6 +6,11 @@ import { AppButton, AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/c
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
+/** A title is clipped when it overflows sideways (one-line, wider screens) or is cut after its second line (phone). */
+export function isTitleClipped(text: { scrollWidth: number; scrollHeight: number; clientHeight: number }, container: { clientWidth: number }): boolean {
+  return text.scrollWidth > container.clientWidth || text.scrollHeight > text.clientHeight + 1;
+}
+
 /** Keep titles compact, with a keyboard and touch disclosure when the text clips. */
 export function ToolTitle({
   title,
@@ -30,7 +35,7 @@ export function ToolTitle({
     if (!container || !text) return;
     const update = () => {
       // Measure against the whole slot so the disclosure itself cannot keep it clipped.
-      setClipped(text.scrollWidth > container.clientWidth);
+      setClipped(isTitleClipped(text, container));
     };
     update();
     const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
@@ -41,7 +46,7 @@ export function ToolTitle({
 
   return (
     <div ref={row} className={cn("flex min-w-0 items-center gap-1", className)}>
-      <Heading ref={heading} title={title} className="min-w-0 flex-1 truncate">
+      <Heading ref={heading} title={title} className="line-clamp-2 min-w-0 flex-1 break-words sm:line-clamp-none sm:truncate">
         {children ?? title}
       </Heading>
       {(clipped || open) && (
