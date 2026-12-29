@@ -219,3 +219,4 @@ T21	done	claude	2026-12-29 10:08	Khmer completion for family 'office' (docs/para
 T22	done	claude	2026-12-29 10:08	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	archive Khmer: kh.ts localizer, 5 tests, 23 pass
 T23	done	claude	2026-12-29 10:08	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	qr Khmer: kh.ts qrNote helper, notes localized, 3 tests, 15 pass
 T24	pending	-	2026-12-29 10:11	Khmer tail for git family (T15 partial)	about 5900 distinct English prose lines remain in kh-lines.ts DICT; see docs/parallel/reports/T15.md; only git/core/kh-lines.ts
+T25	pending	-	2026-12-29 10:12	Khmer tail for api family (T14 partial)	about 170 English lines remain (table headers, WebSocket/MQTT/cookie notes, GraphQL/Protobuf rule lines); extend EXACT/HEAD/PATTERNS/MSG in api/core/kh.ts; see docs/parallel/reports/T14.md

@@ -2,6 +2,7 @@
 import { Opts } from "../../shared/opts";
 import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
 import { LIMITS, fail } from "./errors";
+import { localizeIdResult } from "./kh-words";
 
 export type Pair = readonly [en: string, kh: string];
 
@@ -54,7 +55,8 @@ export function toEngine(t: IdTool): ReportEngine {
   return ({ options, text }) => {
     const raw = text || (typeof options.input === "string" ? options.input : "");
     if (raw.length > LIMITS.maxChars) fail("inputTooLarge", { limit: LIMITS.maxChars });
-    return t.run(new Opts(options), raw);
+    const result = t.run(new Opts(options), raw);
+    return result instanceof Promise ? result.then(localizeIdResult) : localizeIdResult(result);
   };
 }
 
