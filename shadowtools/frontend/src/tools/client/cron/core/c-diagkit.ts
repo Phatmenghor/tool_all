@@ -35,7 +35,8 @@ export function causesSection(found: Found[]): string {
   return table(headings, rows, 40);
 }
 
-const FOOT = bilingual(
+const foot = (): string =>
+  bilingual(
   "These are possible causes found by matching text, ordered by how many lines matched. They are leads, not a diagnosis: confirm each on the host before changing anything.",
   "ទាំងនេះជាមូលហេតុដែលអាចមានរកឃើញដោយផ្គូផ្គងអត្ថបទ តម្រៀបតាមចំនួនបន្ទាត់ដែលត្រូវគ្នា។ ពួកវាជាចំណុចនាំមុខ មិនមែនការធ្វើរោគវិនិច្ឆ័យទេ៖ បញ្ជាក់នីមួយៗលើម៉ាស៊ីនមុនផ្លាស់ប្តូរអ្វី។",
 );
@@ -104,7 +105,7 @@ export function diagTool(slug: string, r: Row): CronTool {
           causesSection(found),
           ...(lint.length ? ["", h2("Crontab checks", "ការត្រួតពិនិត្យ crontab"), "", ...lint] : []),
           "",
-          FOOT,
+          foot(),
         ].join("\n"),
         "cron-troubleshooting.md",
         { matched: found.length },

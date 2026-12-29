@@ -64,7 +64,7 @@ const missingNewline = tool({
     const rows: [string, string, string][] = [
       [
         bilingual("Final newline", "បន្ទាត់ថ្មីចុងក្រោយ"),
-        f.endsWithNewline ? "ok" : bilingual("MISSING", "បាត់"),
+        f.endsWithNewline ? bilingual("ok", "ត្រឹមត្រូវ") : bilingual("MISSING", "បាត់"),
         f.endsWithNewline
           ? "-"
           : bilingual(
@@ -83,13 +83,13 @@ const missingNewline = tool({
           : "-",
       ],
       [
-        bilingual("Byte order mark", "Byte order mark"),
-        f.hasBom ? bilingual("found", "រកឃើញ") : "no",
+        bilingual("Byte order mark", "សញ្ញា byte order mark (BOM)"),
+        f.hasBom ? bilingual("found", "រកឃើញ") : bilingual("no", "ទេ"),
         f.hasBom ? bilingual("Save as UTF-8 without BOM.", "រក្សាទុកជា UTF-8 គ្មាន BOM។") : "-",
       ],
       [
         bilingual("Last non-blank line", "បន្ទាត់ចុងក្រោយមិនទទេ"),
-        lastLine ? `${lastLine.kind} (line ${lastLine.line})` : "-",
+        lastLine ? `${lastLine.kind} (${bilingual("line", "បន្ទាត់")} ${lastLine.line})` : "-",
         lastLine?.kind === "job" && !f.endsWithNewline
           ? bilingual("This job line is the one at risk.", "បន្ទាត់ការងារនេះគឺជាបន្ទាត់ដែលប្រថុយប្រថាន។")
           : "-",
@@ -232,8 +232,8 @@ const mismatch = tool({
     }
     if (obs.length === 0) invalid("no ISO 8601 time found: use lines like 2026-01-15T07:30:02Z");
     const zones = [
-      ["intended", sz],
-      ["host", hz],
+      [bilingual("intended", "ដែលចង់បាន"), sz],
+      [bilingual("host", "ម៉ាស៊ីន"), hz],
       ["UTC", UTC],
     ] as const;
     const rows = zones.map(([label, z]) => {
@@ -246,7 +246,7 @@ const mismatch = tool({
         if (d <= tol && d >= -tol) hit += 1;
         else offs.push(Math.round(d / 60000));
       }
-      return [`${label} (${z.id})`, `${hit} / ${obs.length}`, offs.length ? `${Math.min(...offs)} .. ${Math.max(...offs)} min` : "-"];
+      return [`${label} (${z.id})`, `${hit} / ${obs.length}`, offs.length ? `${Math.min(...offs)} .. ${Math.max(...offs)} ${bilingual("min", "នាទី")}` : "-"];
     });
     const best = rows.map((r, i) => ({ i, hit: Number(String(r[1]).split(" ")[0]) })).sort((a, b) => b.hit - a.hit)[0];
     return out(

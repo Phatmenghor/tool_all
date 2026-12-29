@@ -24,7 +24,23 @@ const KINDS = [
   "other",
 ] as const;
 
-const row = (e: Entry): string[] => [String(e.line), isoZ(e.t), e.user || e.host, e.kind, (e.cmd || e.msg || e.raw).slice(0, 160)];
+const KIND_KH: Record<string, string> = {
+  start: "ចាប់ផ្តើម",
+  end: "បញ្ចប់",
+  error: "កំហុស",
+  info: "ព័ត៌មាន",
+  mail: "សំបុត្រ",
+  reload: "ផ្ទុកឡើងវិញ",
+  "wrapper-start": "ស្គ្រីបរុំចាប់ផ្តើម",
+  "wrapper-end": "ស្គ្រីបរុំបញ្ចប់",
+  "wrapper-fail": "ស្គ្រីបរុំបរាជ័យ",
+  edit: "កែសម្រួល",
+  "anacron-start": "anacron ចាប់ផ្តើម",
+  "anacron-end": "anacron បញ្ចប់",
+  other: "ផ្សេងទៀត",
+};
+const kindLabel = (k: string): string => (isKh() ? (KIND_KH[k] ?? k) : k);
+const row = (e: Entry): string[] => [String(e.line), isoZ(e.t), e.user || e.host, kindLabel(e.kind), (e.cmd || e.msg || e.raw).slice(0, 160)];
 
 const viewer = tool({
   kh: "ឧបករណ៍មើលកំណត់ហេតុ Cron",
@@ -62,7 +78,7 @@ const viewer = tool({
         "",
         table(
           ["kind", "count"],
-          [...counts].sort((a, b) => b[1] - a[1]),
+          [...counts].sort((a, b) => b[1] - a[1]).map(([k, n]) => [kindLabel(k), n]),
         ),
         "",
         h2("Entries", "ធាតុ"),

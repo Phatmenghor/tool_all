@@ -345,7 +345,7 @@ const exitTool = tool({
         ];
       });
     return out(
-      [`# ${bilingual("Exit codes", "Exit code")}`, "", table(["code", "times", "possible meaning", "what to check"], rows)].join("\n"),
+      [`# ${bilingual("Exit codes", "កូដចេញ (exit code)")}`, "", table(["code", "times", "possible meaning", "what to check"], rows)].join("\n"),
       "exit-codes.md",
       { codes: rows.length },
       "text/markdown",

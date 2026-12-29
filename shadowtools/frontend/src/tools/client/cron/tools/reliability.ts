@@ -37,13 +37,23 @@ const CLEAN = [
 
 const sevLabel = (s: string): string => (isKh() ? ({ high: "ខ្ពស់", medium: "មធ្យម", low: "ទាប" }[s] ?? s) : s);
 
+const TITLE_KH: Record<string, string> = {
+  "Cron job security review": "ការត្រួតពិនិត្យសុវត្ថិភាពការងារ Cron",
+  "Privileged execution": "ការប្រតិបត្តិដែលមានសិទ្ធិខ្ពស់",
+  "Unsafe commands": "ពាក្យបញ្ជាមិនសុវត្ថិភាព",
+  "Hardcoded secrets": "អាថ៌កំបាំងដែលសរសេរក្នុងអត្ថបទ",
+  "Sensitive environment variables": "អថេរបរិស្ថានងាយរងគ្រោះ",
+  "Command injection risk": "ហានិភ័យ command injection",
+  "Relative paths": "ផ្លូវទាក់ទង",
+};
+
 function report(title: string, hits: Hit[], jobs: number, scanned: number, extra: string[] = []): string {
   const sorted = [...hits].sort((a, b) => sevRank[a.rule.sev] - sevRank[b.rule.sev] || a.line - b.line);
   const rows = sorted
     .slice(0, 300)
     .map((h) => [sevLabel(h.rule.sev), h.line, pick(h.rule.what), `\`${h.evidence.replace(/`/g, "'")}\``, pick(h.rule.fix)]);
   return [
-    `# ${title}`,
+    `# ${isKh() ? (TITLE_KH[title] ?? title) : title}`,
     "",
     `${bilingual("Lines examined", "បន្ទាត់ដែលបានពិនិត្យ")}: ${scanned}; ${bilingual("jobs", "ការងារ")}: ${jobs}; ${bilingual("possible issues", "បញ្ហាដែលអាចមាន")}: ${hits.length}`,
     "",
@@ -83,19 +93,10 @@ const analyzer = (
     related,
     refs: slugRefs,
     run: (o, text) => {
-      const r = scan(text, cats, o.bool("system", false));
+      // the unsafe-command detector also reports inline secrets (DB_PASSWORD=, --token=, -pPASS) as findings
+      const scanCats: Cat[] = cats.length === 1 && cats[0] === "unsafe" ? ["unsafe", "secret", "env"] : cats;
+      const r = scan(text, scanCats, o.bool("system", false));
       const extra: string[] = [];
-      if (cats.length === 1 && cats[0] === "unsafe") {
-        const other = scan(text, ["secret", "env"], o.bool("system", false)).hits.length;
-        if (other)
-          extra.push(
-            "",
-            bilingual(
-              `Note: ${other} other line(s) look like written-in secrets or sensitive variables (DB_PASSWORD=, --token=, -pPASS). This tool checks command shapes only; run the Cron hardcoded secret detector on the same text.`,
-              `ចំណាំ៖ មាន ${other} បន្ទាត់ផ្សេងទៀតដែលមើលទៅដូចអាថ៌កំបាំង ឬអថេរងាយរងគ្រោះដែលសរសេរក្នុងអត្ថបទ (DB_PASSWORD=, --token=, -pPASS)។ ឧបករណ៍នេះពិនិត្យតែរូបរាងពាក្យបញ្ជា សូមដំណើរការឧបករណ៍រកអាថ៌កំបាំងនៃ Cron លើអត្ថបទដូចគ្នា។`,
-            ),
-          );
-      }
       return out(report(title, r.hits, r.jobs, r.scanned, extra), "cron-security.md", { issues: r.hits.length }, "text/markdown");
     },
   });

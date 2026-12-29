@@ -188,6 +188,29 @@ kat(C, "cron-unsafe-command-detector", "curl|sh and rm -rf $VAR/* flagged, harml
   expect(r).toContain("| high | 3 |");
 });
 
+kat(C, "cron-unsafe-command-detector", "inline secrets are findings (high) and the values are never echoed", async () => {
+  const input = [
+    "DB_PASSWORD=Zq81xLmvPw",
+    "0 1 * * * /opt/ok.sh",
+    "0 2 * * * /opt/sync.sh --token=Tk93abQQrs",
+    "0 3 * * * mysqldump -u root -pM4rkerSecret shop > /b/s.sql",
+    "0 4 * * * /opt/run.sh --password=Pw55ZzyyXx",
+    "0 5 * * * sshpass -p Ssh77Wooq ssh host true",
+    "0 6 * * * curl -H 'x-api-key: AK1234567890abcd' https://x.example/y",
+  ].join("\n");
+  const r = await T("cron-unsafe-command-detector", { input });
+  // independent expectation: lines 1,3,4,5,6,7 carry a literal secret, line 2 (/opt/ok.sh) does not
+  expect(r).toContain("possible issues: ");
+  for (const ln of [1, 3, 4, 5, 6, 7]) expect(r).toMatch(new RegExp(`\\| high \\| ${ln} \\|`));
+  expect(r).not.toMatch(/\| (high|medium|low) \| 2 \|/);
+  for (const v of ["Zq81xLmvPw", "Tk93abQQrs", "M4rkerSecret", "Pw55ZzyyXx", "Ssh77Wooq", "AK1234567890abcd"]) expect(r).not.toContain(v);
+});
+
+kat(C, "cron-unsafe-command-detector", "a clean job has no secret findings", async () => {
+  const r = await T("cron-unsafe-command-detector", { input: "0 2 * * * /usr/local/bin/backup.sh >> /var/log/b.log 2>&1" });
+  expect(r).toContain("possible issues: 0");
+});
+
 kat(C, "cron-unsafe-path-detector", "'.' and /tmp are unsafe PATH entries, /usr/bin is not", async () => {
   const r = await T("cron-unsafe-path-detector", { input: "PATH=/usr/bin:/tmp:.\n0 1 * * * x" });
   expect(r).toContain("| 1 | `.` |");

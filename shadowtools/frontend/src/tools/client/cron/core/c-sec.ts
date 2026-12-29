@@ -209,11 +209,21 @@ export const RULES: SecRule[] = [
     "secret-mysql",
     "secret",
     "high",
-    /\b(mysql|mysqldump|mariadb)\b[^|;]*\s-p[^\s-][^\s]*/,
+    /\b(mysql|mysqldump|mysqladmin|mysqlcheck|mysqlimport|mariadb|mariadb-dump)\b[^|;]*\s-p[^\s-][^\s]*/,
     "A MySQL password follows -p on the command line.",
     "ពាក្យសម្ងាត់ MySQL តាម -p លើបន្ទាត់ពាក្យបញ្ជា។",
     "Use --defaults-extra-file with a 0600 file; command lines are visible in ps.",
     "ប្រើ --defaults-extra-file ជាមួយឯកសារ 0600៖ បន្ទាត់ពាក្យបញ្ជាអាចមើលឃើញក្នុង ps។",
+  ),
+  R(
+    "secret-sshpass",
+    "secret",
+    "high",
+    /\bsshpass\s+-p\s*['"]?[^\s'"]+/,
+    "sshpass passes a password on the command line.",
+    "sshpass បញ្ជូនពាក្យសម្ងាត់លើបន្ទាត់ពាក្យបញ្ជា។",
+    "Use an SSH key (ssh-agent or a 0600 key file) instead of a password.",
+    "ប្រើ SSH key (ssh-agent ឬឯកសារ key សិទ្ធិ 0600) ជំនួសពាក្យសម្ងាត់។",
   ),
   R(
     "env-export",
@@ -324,6 +334,7 @@ export function maskLine(s: string): string {
     .replace(/(authorization:\s*(?:bearer|basic)\s+)\S+/gi, "$1***")
     .replace(/(x-api-key:\s*)\S+/gi, "$1***")
     .replace(/(\s-p)[^\s-]\S*/g, "$1***")
+    .replace(/(sshpass\s+-p\s*['"]?)[^\s'"]+/g, "$1***")
     .replace(/-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*/g, "-----BEGIN PRIVATE KEY----- ***")
     .slice(0, 220);
 }

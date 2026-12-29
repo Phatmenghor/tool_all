@@ -431,11 +431,22 @@ const KH_HEAD: Record<string, string> = {
   "what to do": "អ្វីដែលត្រូវធ្វើ",
   "what was matched": "អ្វីដែលត្រូវគ្នា",
   "why it matters": "ហេតុអ្វីសំខាន់",
+  offset: "ភាពខុសគ្នាពី UTC",
+  "would run": "នឹងដំណើរការ",
+  "late by": "យឺតដោយ",
+  intended: "ដែលចង់បាន",
+  host: "ម៉ាស៊ីន",
+  local: "ម៉ោងក្នុងតំបន់",
+  Expression: "កន្សោម",
+  Dialect: "គ្រាមភាសា",
+  Field: "វាល",
+  Range: "ជួរ",
+  Names: "ឈ្មោះ",
 };
 export const khHeader = (h: string): string => {
   const hit = KH_HEAD[h];
   if (hit) return hit;
-  const m = /^local in (.+)$/.exec(h);
+  const m = /^local (?:in |\()([^)]+)\)?$/.exec(h);
   return m ? `ម៉ោងក្នុងតំបន់ ${m[1]}` : h;
 };
 

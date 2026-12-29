@@ -650,7 +650,7 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Runs per period", "ចំនួនដំណើរការក្នុងមួយរយៈ"],
-      head: ["Expression", ["Per day", "ក្នុងមួយថ្ងៃ"], ["Per week", "ក្នុងមួយសប្តាហ៍"], ["Per 30-day month", "ក្នុងមួយខែ 30 ថ្ងៃ"]],
+      head: [["Expression", "កន្សោម"], ["Per day", "ក្នុងមួយថ្ងៃ"], ["Per week", "ក្នុងមួយសប្តាហ៍"], ["Per 30-day month", "ក្នុងមួយខែ 30 ថ្ងៃ"]],
       rows: [
         ["* * * * *", "1,440", "10,080", "43,200"],
         ["*/5 * * * *", "288", "2,016", "8,640"],
