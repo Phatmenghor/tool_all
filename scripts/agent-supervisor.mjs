@@ -9,9 +9,9 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = (f) => root + f;
-// Claude about 75%, Codex 25% (user, 2026-12-28): 3+1, or 6+2 while the machine has room. Antigravity is disabled.
+// Claude about 75%, Codex 25% (user, 2026-12-28): 3+1, or 6+1 while the machine has room (user, 2026-12-29). Antigravity is disabled.
 const BASE = { codex: 1, claude: 3 };
-const ROOMY = { codex: 2, claude: 6 };
+const ROOMY = { codex: 1, claude: 6 }; // user 2026-12-29: 6 Claude + 1 Codex, Antigravity off
 const MAX_CLAUDE = 6;
 const MINUTE = 60_000;
 // Matched against the last lines of a failed run only.

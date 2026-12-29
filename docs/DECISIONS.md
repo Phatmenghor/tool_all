@@ -26,3 +26,17 @@
   (headless `claude` is not signed in; that needs `claude auth login` by the user). Claude workers are in-app agents
   dispatched by the lead session. Abandoned tasks are released by `task.sh reap` (tested 2026-12-29: dead worker pid with
   an old heartbeat released V023). In-app agents write no heartbeat, so the lead releases their tasks by hand.
+
+## Priority change: no screenshots, fix first (user, 2026-12-29)
+- STOP all screenshot capture and AI visual review (sweep supervisor stopped, `sweep.pause` set, no new queue). Do not
+  restart them unless the user asks again. All existing screenshots and evidence stay untouched.
+- Visual review is DEFERRED TO OWNER: the user reviews the site personally. Deferred reviews are never counted as passed
+  and are not part of the engineering completion percentage.
+- Engineering work now: fix every FAIL finding from the V reports (read the CSV/notes, fix by cause, no screenshots),
+  functional correctness with independent oracles (automated, headless tests; browser functional tests only without
+  saving screenshots), English and Khmer completion, UI/UX via code and automated layout checks, backend and PostgreSQL
+  application tests, builds. Target 6 Claude + 1 Codex (Codex currently out of credits).
+- Progress is reported as separate numbers: implementation, functional correctness, automated testing, translation,
+  known defects, owner visual review (DEFERRED).
+- End state: rebuild frontend and backend, check health, leave the latest app running for the owner, final Excel report,
+  list of limitations and manual review items.

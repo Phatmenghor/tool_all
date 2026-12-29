@@ -211,3 +211,24 @@ describe("data generator coherence", () => {
     for (const r of await rows("fake-profile-generator", { count: 30, seed: "pf" })) expect(r.bio.toLowerCase()).toContain(`is a ${r.occupation.toLowerCase()} based in ${r.city.toLowerCase()}`);
   });
 });
+
+describe("learning references follow the page language", () => {
+  it("auto language gives Khmer in km, English in en, and explicit choices still win", async () => {
+    const { DG_TOOLS, DG_ENGINES } = await import("..");
+    const slug = "synthetic-data-reference";
+    const run = async (lang: string, options: Record<string, unknown>) => {
+      document.documentElement.lang = lang;
+      const r: any = await DG_ENGINES[slug]({ text: "", options });
+      return String(r.text);
+    };
+    try {
+      expect(DG_TOOLS[slug].options.find((o) => o.name === "language")?.default).toBe("auto");
+      expect(await run("km", {})).toMatch(/[\u1780-\u17ff]/);
+      expect(await run("en", {})).toContain("# Synthetic data");
+      expect(await run("en", { language: "kh" })).toMatch(/[\u1780-\u17ff]/);
+      expect(await run("km", { language: "en" })).toContain("# Synthetic data");
+    } finally {
+      document.documentElement.lang = "en";
+    }
+  });
+});

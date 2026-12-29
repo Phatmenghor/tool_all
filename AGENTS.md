@@ -51,3 +51,6 @@ Concurrency, same rules for all three:
   tested tool as done. Commit and push verified changes to `development`
 (user instruction, 2026-12-27). Ask the user before downloading new dependency versions or any irreversible production action.
 Before stopping, run `bash scripts/checkpoint.sh next "<exact next action>"`.
+
+## Priority (user, 2026-12-29): no screenshots
+No screenshot capture or AI visual review unless the user asks again; visual review is DEFERRED TO OWNER and never counted as passed. Fix defects, functional correctness, Khmer/English and builds first (docs/DECISIONS.md).

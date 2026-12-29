@@ -274,7 +274,7 @@ export const OPTION_TEXT: Record<string, Entry> = {
   label: ["Label text", "អក្សរលើរូបភាព", "Text drawn on the image. Leave empty to show the size.", "អក្សរដែលគូរលើរូបភាព។ ទុកទទេដើម្បីបង្ហាញទំហំ។"],
   lambda: ["Lambda (λ)", "ឡាំដា (λ)", "Average number of events per interval.", "ចំនួនព្រឹត្តិការណ៍ជាមធ្យមក្នុងមួយចន្លោះពេល។"],
   languages: ["Languages", "ភាសា", "Comma-separated language codes, for example en,kh.", "កូដភាសាបំបែកដោយក្បៀស ឧទាហរណ៍ en,kh។"],
-  language: ["Text language", "ភាសាអត្ថបទ", "Language of the reference text: en or kh.", "ភាសានៃអត្ថបទយោង៖ en ឬ kh។"],
+  language: ["Text language", "ភាសាអត្ថបទ", "Language of the reference text: auto (follows the page language), en or kh.", "ភាសានៃអត្ថបទយោង៖ auto (តាមភាសាទំព័រ) en ឬ kh។"],
   left: ["Left-side records", "កំណត់ត្រាខាងឆ្វេង", "Number of records on the left side of the relationship.", "ចំនួនកំណត់ត្រាខាងឆ្វេងនៃទំនាក់ទំនង។"],
   length: ["Length", "ប្រវែង", "Number of characters or items in each value.", "ចំនួនតួអក្សរ ឬធាតុក្នុងតម្លៃនីមួយៗ។"],
   letterCase: ["Letter case", "អក្សរតូច/ធំ", "Lower case, upper case or mixed.", "អក្សរតូច អក្សរធំ ឬលាយគ្នា។"],

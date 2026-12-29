@@ -644,7 +644,7 @@ const R: Record<string, Ref> = {
   },
 };
 
-const opts: DgOption[] = [sel("language", ["en", "kh"], "en"), sel("format", ["markdown", "text", "json"], "markdown")];
+const opts: DgOption[] = [sel("language", ["auto", "en", "kh"], "auto"), sel("format", ["markdown", "text", "json"], "markdown")];
 
 export const learningTools: Record<string, Body> = Object.fromEntries(
   Object.entries(R).map(([slug, r]): [string, Body] => [
@@ -663,7 +663,8 @@ export const learningTools: Record<string, Body> = Object.fromEntries(
       ],
       what: [`a short reference on ${r.en.toLowerCase()}`, `ឯកសារយោងខ្លីអំពី ${r.kh}`],
       run: (o) => {
-        const kh = o.str("language", "en") === "kh";
+        const lang = o.str("language", "auto");
+        const kh = lang === "auto" ? typeof document !== "undefined" && document.documentElement.lang === "km" : lang === "kh";
         const run = startRun(o, { count: 1, format: "markdown" });
         const items = r.entries.map((e) => ({ heading: kh ? e[2] : e[0], text: kh ? e[3] : e[1] }));
         if (run.format === "json")

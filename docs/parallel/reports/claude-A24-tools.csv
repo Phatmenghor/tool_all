@@ -1,0 +1,100 @@
+slug,category,verdict,oracle,note
+api-cors-preflight-tester,api-tools,PASS,Blocks preflight when DELETE method or Authorization header is missing from Allow-*,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+api-cors-tester,api-tools,PASS,Evaluates pasted CORS headers against requested origin (ALLOWED vs BLOCKED),engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+audio-compressor-size-reducer,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-format-converter,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-merger-joiner,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-noise-reduction-highpass-filter,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-ringtone-maker,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-speed-pitch-changer,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-to-base64,audio-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+audio-trimmer-cutter,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+audio-volume-normalizer-booster,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+barcode-scanner,qr-barcode-tools,PASS,Known payload in the external Python image fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+bulk-url-shortener,url-tools,PASS,Sends batch urls array and optional expiresInMinutes,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+clean-csv-data,csv-tools,PASS,python csv + hand cleaning,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+compress-image,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+compression-format-detector,encoding-tools,PASS,RFC 1952 Gzip header,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+create-zip-archive,file-archive-tools,PASS,Python zipfile CRC check and exact UTF-8 member names,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+crop-image,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+csv-to-excel,csv-tools,PASS,Hand-parsed CSV and independent OOXML cell values,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+csv-to-sql-inserts,csv-tools,PASS,executed in sqlite3,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+deduplicate-csv-rows,csv-tools,PASS,hand dedup,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+dockerfile-label-generator,docker-tools,PASS,documented command/file syntax,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+encrypted-file-vault,security-privacy-tools,PASS,Node AES-GCM envelope with exact filename and binary bytes,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+excel-to-csv,csv-tools,PASS,ExcelJS fixture and hand-escaped CSV,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+excel-to-json,document-office-tools,PASS,Hand-mapped typed spreadsheet cells and cached formula result,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+excel-to-sql,document-office-tools,PASS,SQLite decodes generated SQL into independent spreadsheet rows,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+excel-to-xml,xml-tools,PASS,DOM readback of hand-mapped Excel cells,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+extract-zip-archive,file-archive-tools,PASS,Python zipfile fixture and selected content,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-character-encoding-converter,encoding-tools,PASS,Buffer utf16le,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-checksum-verifier,file-archive-tools,PASS,Node SHA-256 match and one changed byte,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-encoding-detector,encoding-tools,PASS,UTF-8 bytes for héllo,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-hash-generator,file-archive-tools,PASS,Node SHA-512 over binary fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-signature-detector,encoding-tools,PASS,RFC 1952 Gzip signature,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-to-base64,encoding-tools,PASS,Base64 of hello encoding,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-to-binary,encoding-tools,PASS,Number.toString(2),existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-to-data-uri,encoding-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+file-to-hexadecimal,encoding-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+filter-csv-rows,csv-tools,PASS,native Array.filter,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+font-to-base64,encoding-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+free-api,free-api,NOT TESTED,Axios adapter with hand-authored request and HTTP 422 body,F010 known-answer test (features/free-api); not rerun by A24; live service not contacted
+generic-webhook-tester,api-tools,PASS,Signs custom X-Signature header with base64 HMAC-SHA256 matching node:crypto,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+github-webhook-tester,api-tools,PASS,Sends X-GitHub-Event & X-Hub-Signature-256 matching node:crypto oracle,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+gitlab-webhook-tester,api-tools,PASS,Sends X-Gitlab-Event & plaintext X-Gitlab-Token header to mocked fetch,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+graphql-playground,api-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call",engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+graphql-request-tester,api-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call",engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+graphql-subscription-tester,api-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call",engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+gzip-to-base64,file-archive-tools,PASS,node:zlib decompresses output,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+heic-to-jpg,image-tools,PASS,decoded mean RGB and size compared with macOS sips + sharp (new a24-heic-pixels.test.ts),engine only; JPEG encode path covered by a07
+ico-converter,image-tools,PASS,writes both selected icon directory entries,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+image-collage-maker,image-tools,PASS,draws the two tiles in input order,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+image-editor,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+image-to-base64,image-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+image-to-data-uri,image-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+jpg-to-png,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+jpg-to-webp,image-tools,NOT TESTED,,WebP encode/decode pixels are wrong in the node canvas stand-in; needs a real browser (not launched by A24)
+json-rpc-request-tester,api-tools,PASS,Validates JSON-RPC 2.0 response id matching and flags unknown id in batch,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+merge-excel-workbooks,document-office-tools,PASS,appends both values under one header,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+merge-word-documents,document-office-tools,PASS,keeps paragraph order,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+mime-type-detector,encoding-tools,PASS,PNG and PDF signature bytes,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+pdf-to-base64,encoding-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+png-to-jpg,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+png-to-webp,image-tools,NOT TESTED,,WebP encode/decode pixels are wrong in the node canvas stand-in; needs a real browser (not launched by A24)
+powerpoint-to-images,document-office-tools,NOT TESTED,,slide rendering (html2canvas) needs a real browser; only input validation covered in node
+qr-code-scanner,qr-barcode-tools,PASS,Known payload in the external Python image fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+remove-office-metadata,document-office-tools,PASS,removes the author and preserves the document,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+resize-image,image-tools,PASS,output decoded and compared with the generated fixture,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+rest-api-idempotency-tester,api-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call",engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+sort-csv-rows,csv-tools,PASS,hand order,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+split-csv-file,csv-tools,PASS,rows re-join to the input,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+split-excel-sheets,document-office-tools,PASS,keeps each value in its own CSV,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+strip-image-metadata,image-tools,PASS,removes the artist tag while preserving decoded JPEG pixels,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+stripe-webhook-tester,api-tools,PASS,Sends Stripe-Signature v1 matching node:crypto & passes 2xx acknowledgement check,engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+styled-qr-code-generator,qr-barcode-tools,PASS,Independent jsQR decode of the hand-written payload,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+svg-to-base64,image-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+svg-to-png,image-tools,PASS,renders the painted rectangle,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+video-compressor-target-size,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-format-converter,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-merger-concatenator,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-mute-remove-audio,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-resizer-aspect-ratio-cropper,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-rotate-flip-editor,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-speed-changer,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-to-audio-extractor,audio-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-to-base64,video-tools,PASS,Buffer,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+video-to-gif-converter,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+video-trimmer-cutter,video-tools,NOT TESTED,,"WebAudio/WebCodecs/ffmpeg.wasm engine needs a real browser; a07/video-files tests skipped without TOOLS_MEDIA_BROWSER_TESTS=1 (F001 recorded a real-Chrome PASS earlier, not rerun by A24)"
+watermark-image,image-tools,PASS,adds visible white lettering to a red tile,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+webhook-sender,api-tools,PASS,"Sends Stripe-Signature t=,v1= verified by node:crypto to mocked fetch",engine test with mocked fetch/local stubs re-run and passed (no live network); engine only
+webp-to-jpg,image-tools,NOT TESTED,,WebP encode/decode pixels are wrong in the node canvas stand-in; needs a real browser (not launched by A24)
+webp-to-png,image-tools,NOT TESTED,,WebP encode/decode pixels are wrong in the node canvas stand-in; needs a real browser (not launched by A24)
+word-to-html,document-office-tools,PASS,preserves the paragraph,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+word-to-markdown,document-office-tools,PASS,preserves the paragraph,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+word-to-txt,document-office-tools,PASS,preserves the paragraph,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+xml-decryption,xml-tools,PASS,encrypt/decrypt round trip + xmllint,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+xml-digital-signature-generator,xml-tools,PASS,node:crypto verifies the RSA signature over xmllint canonical bytes,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+xml-digital-signature-validator,xml-tools,PASS,signature produced then tampered (node key),existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+xml-encryption,xml-tools,PASS,encrypt/decrypt round trip + xmllint,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+zip-inspector,file-archive-tools,PASS,Python zipfile fixture and CRC-32 check value for 123456789,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only
+zlib-to-base64,encoding-tools,PASS,node:zlib decompresses output,existing engine test file re-run by A24 2026-12-29 and passed with real generated fixtures; engine only

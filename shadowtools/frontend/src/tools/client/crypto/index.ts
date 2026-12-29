@@ -2,6 +2,7 @@
  * Slugs owned elsewhere are not built here: JWT / JWS / JWE / JWK / JWKS (JWT Tools), encoding-vs-encryption-vs-hashing (Encoding),
  * and the pre-existing password-generator (Developer engines), which this category links instead of duplicating. */
 import type { ReportEngine } from "../shared/report";
+import { khReport } from "./core/kh-prose";
 import type { CTool } from "./core/spec";
 import { ANALYSIS_TOOLS } from "./tools/analysis";
 import { ASYM_TOOLS } from "./tools/asymmetric";
@@ -61,7 +62,7 @@ for (const family of FAMILIES)
   for (const [slug, spec] of Object.entries(family)) {
     if ((LINKED_SLUGS as readonly string[]).includes(slug)) continue;
     if (ALL[slug]) throw new Error(`Duplicate crypto tool ${slug}`);
-    ALL[slug] = spec;
+    ALL[slug] = { ...spec, run: async (input) => khReport(await spec.run(input)) };
   }
 
 /** Built here (the JWT family imports the same key code) but routed by the jwt-tools slug list, so they get no crypto route. */
