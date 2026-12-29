@@ -42,7 +42,8 @@ export const PARTS: Record<string, Part> = {
         depends_on: c.has("app") ? { app: { condition: "service_started" } } : undefined,
       }),
     );
-    c.notes.push("create ./haproxy/haproxy.cfg (frontend, backend and a stats listener on 8404)");
+    c.notes.push(pick(["create ./haproxy/haproxy.cfg (frontend, backend and a stats listener on 8404)",
+"បង្កើត ./haproxy/haproxy.cfg (frontend, backend និង stats listener នៅច្រក 8404)"]));
   },
   kong: (c) => {
     c.add(
@@ -84,7 +85,8 @@ export const PARTS: Record<string, Part> = {
       healthcheck: c.hc("pg_isready -U kong -d kong"),
     });
     if (!c.volumes.includes("postgres-data")) c.volumes.push("postgres-data");
-    c.notes.push("the Kong admin API on 8001 has no authentication: keep it on loopback or a private network");
+    c.notes.push(pick(["the Kong admin API on 8001 has no authentication: keep it on loopback or a private network",
+"Kong admin API នៅច្រក 8001 មិនមានការផ្ទៀងផ្ទាត់ទេ៖ សូមទុកវានៅលើ loopback ឬបណ្តាញឯកជន"]));
   },
   wordpress: (c) => {
     c.add(
@@ -115,9 +117,8 @@ export const PARTS: Record<string, Part> = {
       }),
       ["ollama-models"],
     );
-    c.notes.push(
-      "CPU only by default. For NVIDIA GPUs add deploy.resources.reservations.devices (driver: nvidia, count: all) and install the NVIDIA Container Toolkit on the host; GPU passthrough does not work on Docker Desktop for Mac",
-    );
+    c.notes.push(pick(["CPU only by default. For NVIDIA GPUs add deploy.resources.reservations.devices (driver: nvidia, count: all) and install the NVIDIA Container Toolkit on the host; GPU passthrough does not work on Docker Desktop for Mac",
+"លំនាំដើមប្រើតែ CPU។ សម្រាប់ NVIDIA GPU សូមបន្ថែម deploy.resources.reservations.devices (driver: nvidia, count: all) ហើយតំឡើង NVIDIA Container Toolkit លើម៉ាស៊ីន។ GPU passthrough មិនដំណើរការលើ Docker Desktop សម្រាប់ Mac ទេ"]));
   },
   "open-webui": (c) => {
     c.add(
@@ -212,7 +213,7 @@ export const PARTS: Record<string, Part> = {
         healthcheck: c.hc("wget -q --spider http://127.0.0.1/ || exit 1"),
       }),
     );
-    c.notes.push("create ./nginx/default.conf with a server block that proxies to http://app:" + c.o.appPort);
+    c.notes.push(pick(["create ./nginx/default.conf with a server block that proxies to http://app:" + c.o.appPort, "បង្កើត ./nginx/default.conf ដែលមាន server block បញ្ជូនបន្តទៅ http://app:" + c.o.appPort]));
   },
   spring: (c) =>
     c.add(

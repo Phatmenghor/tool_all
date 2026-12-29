@@ -34,3 +34,26 @@ describe("Khmer Unicode detector guidance", () => {
     });
   });
 });
+
+describe("Khmer Zstandard frame summary", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it("labels the frame summary in Khmer and keeps English unchanged", async () => {
+    const { ENCODING_TOOLS } = await import("../index");
+    const tool = ENCODING_TOOLS["zstandard-compressor-decompressor"];
+    const outs: string[] = [];
+    for (const sample of tool.samples) {
+      const opts = { ...(sample.options ?? {}), input: sample.input ?? "" };
+      const r = (await tool.run({ text: sample.input ?? "", options: opts })) as { text?: string };
+      outs.push(r.text ?? "");
+    }
+    const { VEC } = await import("../tools/compress-vectors");
+    const inspect = { text: VEC.zstdCheck, options: { input: VEC.zstdCheck } };
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    const km = ((await tool.run(inspect)) as { text?: string }).text ?? "";
+    expect(km).toContain("ស៊ុម Zstandard");
+    expect(km).not.toContain("Zstandard frame(s)");
+    vi.stubGlobal("document", { documentElement: { lang: "en" } });
+    expect(((await tool.run(inspect)) as { text?: string }).text ?? "").toContain("Zstandard frame(s): ");
+    expect(outs.length).toBe(2);
+  });
+});

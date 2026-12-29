@@ -2,6 +2,7 @@
 import { Opts } from "../../shared/opts";
 import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
 import { LIMITS, fail } from "./errors";
+import { khComments, khDeep } from "./kh-lines";
 
 export type Pair = readonly [en: string, kh: string];
 
@@ -49,6 +50,13 @@ export interface DockerTool {
 
 export const defineTool = (t: DockerTool): DockerTool => t;
 
+const isKhPage = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
+/** Khmer pages: translate the known explanatory comment lines of generated text (see kh-lines.ts). */
+function localizeResult<T>(r: T): T {
+  if (r instanceof TextOut) return new TextOut(khComments(r.text), r.filename, r.mime, r.meta, r.batchItems) as unknown as T;
+  return khDeep(r);
+}
+
 /** Turns a spec into the ReportEngine the workspace runs. */
 export function toEngine(t: DockerTool): ReportEngine {
   return ({ options, text, signal, onProgress }) => {
@@ -58,7 +66,8 @@ export function toEngine(t: DockerTool): ReportEngine {
     const ctx: Record<string, unknown> = { ...options, _signal: signal };
     if (onProgress)
       ctx._progress = (done: number, total: number, detail: string) => onProgress(total > 0 ? Math.round((done / total) * 100) : 0, detail);
-    return t.run(new Opts(ctx), raw || (typeof options.input === "string" ? options.input : ""));
+    const result = t.run(new Opts(ctx), raw || (typeof options.input === "string" ? options.input : ""));
+    return isKhPage() ? (result instanceof Promise ? result.then(localizeResult) : localizeResult(result)) : result;
   };
 }
 

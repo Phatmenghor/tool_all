@@ -3,7 +3,7 @@ import { Opts } from "../../shared/opts";
 import { checkBytes, formatSize, LIMITS } from "../core/bytes";
 import { ALGO_LABELS, compressWith, decompressWith, support, type AlgoId, type CodecOptions } from "../core/compress/codecs";
 import { inspectZstd } from "../core/compress/zstd-info";
-import { fail, type Pair } from "../core/errors";
+import { fail, pick, type Pair } from "../core/errors";
 import { b64Decode, baseName, b64Encode, capOutput, safeFileName } from "../core/filebytes";
 import { formatBytes, parseBytes, type ByteFormat } from "../core/io";
 import { bool, binaryOut, fileTool, num, sel, str, textOut, textTool, type EncOption, type EncTool } from "../core/spec";
@@ -189,13 +189,14 @@ const zstdTool: EncTool = textTool(
     }
     const z = inspectZstd(data);
     const sup = support("zstd");
+    const na = pick(["unknown", "មិនស្គាល់"]);
     const summary = [
-      `Zstandard frame(s): ${z.frames}`,
-      `window size: ${z.windowSize === null ? "unknown" : formatSize(z.windowSize)}`,
-      `content size: ${z.contentSize === null ? "not recorded" : `${z.contentSize} bytes`}`,
-      `blocks: ${z.blocks} (raw ${z.rawBlocks}, RLE ${z.rleBlocks}, compressed ${z.compressedBlocks})`,
-      `content checksum: ${z.contentChecksum ? "yes" : "no"}`,
-      `dictionary id: ${z.dictionaryId}`,
+      `${pick(["Zstandard frame(s)", "ស៊ុម Zstandard"])}: ${z.frames}`,
+      `${pick(["window size", "ទំហំបង្អួច"])}: ${z.windowSize === null ? na : formatSize(z.windowSize)}`,
+      `${pick(["content size", "ទំហំមាតិកា"])}: ${z.contentSize === null ? pick(["not recorded", "មិនបានកត់ត្រា"]) : `${z.contentSize} ${pick(["bytes", "បៃ"])}`}`,
+      `${pick(["blocks", "ប្លុក"])}: ${z.blocks} (${pick(["raw", "ឆៅ"])} ${z.rawBlocks}, RLE ${z.rleBlocks}, ${pick(["compressed", "បង្ហាប់"])} ${z.compressedBlocks})`,
+      `${pick(["content checksum", "checksum មាតិកា"])}: ${z.contentChecksum ? pick(["yes", "មាន"]) : pick(["no", "គ្មាន"])}`,
+      `${pick(["dictionary id", "លេខសម្គាល់វចនានុក្រម"])}: ${z.dictionaryId}`,
     ].join("\n");
     return textOut(summary, "zstd-frame.txt", {
       ...z,

@@ -13,8 +13,8 @@ A11	done	claude	2026-12-28 01:38	Slow public tool list calls (up to 10 s on Post
 A12	done	claude	2026-12-27 22:36	Dependency security updates (Jackson first, then Tomcat, JDBC, jsoup, Netty)	upgraded; backend 530/0/0
 A13	done	claude	2026-12-28 01:38	Redis outage behaviour of rate limits; trusted proxy setting for X-Forwarded-For	Redis down: per-instance limits (routes, short links, login lockout), fail-fast client; TRUSTED_PROXIES (default loopback) + TRUSTED_PROXY_HOPS for /s route; compose/.env.example still need both variables; needs rebuild; not committed
 A14	pending	-	-	Final: all tests on H2 and PostgreSQL, build, 4-variant browser run with --layout, reports, commit, push	after A01-A11
-A15	pending	claude	2026-12-28 09:55	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	browser workers stopped for handover; rerun: node scripts/report/supervisor.mjs
-A16	pending	claude	2026-12-28 09:41	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	desktop-en-light (119 sheets), phone-en-dark, phone-kh-light reviewed: 1040 rows in docs/report/visual/claude.csv, 292 FAIL. Shared fixes uncommitted; rebuild frontend then copy docs/report/control/queue-after-rebuild.txt to queue.txt. desktop-kh-dark and tablet sheets not reviewed
+A15	deferred	owner	2026-12-28 09:55	Screenshots: capture initial and result state of every tool (desktop, tablet, mobile; en/kh; light/dark) with verify-all-ui.mjs --shots	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/A15.md go to fix workers
+A16	deferred	owner	2026-12-28 09:41	Visual review of screenshots in batches by category; record docs/report/visual/<worker>.csv; fix, rebuild, retest	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/A16.md go to fix workers
 A17	pending	-	-	Screen-level correctness: typed input, Run, compare on-screen result with expected value	uses the known-answer cases
 A18	pending	-	-	Actions and states per tool: copy, download, reset, sample, invalid and empty input, keyboard	-
 A19	pending	-	-	Admin, account and unpublished tool screens: inventory and test	-
@@ -22,7 +22,7 @@ A20	pending	-	-	Fix every FAIL from the browser run, retest, keep both rows	afte
 A21	pending	-	-	UI/UX improvement per layout group (shared components first) with before/after screenshots	after A16
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
 A23	pending	claude	2026-12-28 09:55	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
-A24	pending	-	-	File tools marked NOT TESTED: run them with real sample files	-
+A24	pending	claude	2026-12-29 09:24	File tools marked NOT TESTED: run them with real sample files	engine level: 75/99 PASS, 0 FAIL, 24 NOT TESTED (webp x4, pptx, audio 8, video 10, free-api need a real browser/service); UI upload path unexercised; see reports/A24.md
 A25	done	-	2026-12-28 21:17	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	covered by W27 (components/shared, workspace/panels, shell)
 A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest
 W01	done	codex	2026-12-28 20:41	UI/UX pass: git	implemented by codex; see docs/parallel/reports/W01.md; browser verification pending
@@ -94,89 +94,104 @@ V019	done	claude	2026-12-28 23:59	Visual review batch (docs/parallel/BRIEF_VERIF
 V020	done	claude	2026-12-29 00:09	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 rows (18 FAIL); result images only; monitoring-c heading fix + expected-outputs.json updated, cron vitest rerun pending on shared lock
 V021	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	50 tools reviewed, 10 FAIL (shared result pane raw HTML x2, phone-kh stat values missing x4, Khmer English table headers x4); report docs/parallel/reports/V021.md
 V022	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; 2 FAIL (docker-cron-troubleshooting-tool), shared tab-state notes
-V023	active	claude	2026-12-29 00:00	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V023	deferred	owner	2026-12-29 09:21	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V023.md go to fix workers
 V024	done	claude	2026-12-29 00:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; 2 tool FAIL (logrotate <jobName> literal, cache-refresh phone shows input tab) + shared markdown/toolbar issues; see reports/V024.md
-V025	active	claude	2026-12-29 00:00	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V025	deferred	owner	2026-12-29 09:04	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V025.md go to fix workers
 V026	done	claude	2026-12-29 00:05	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	cV9 reviewed slugs 26-50; toggle defects on phone for tsv/xml, address-generator data incoherent; see report
-V027	pending	claude	2026-12-29 00:07	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	slugs 1-25 reviewed; continue at slug 26, append to same CSV
+V027	deferred	owner	2026-12-29 04:59	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V027.md go to fix workers
 V028	done	claude	2026-12-29 00:06	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	100 result images reviewed; FAIL: 7 reference tools raw markdown, 4 phone toggle, country-iso currency; see report
-V029	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V030	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V031	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V032	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V033	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V034	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V035	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V036	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V037	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V038	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V039	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V040	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V041	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V042	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V043	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V044	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V045	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V046	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V047	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V048	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V049	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V050	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V051	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V052	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V053	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V054	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V055	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V056	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V057	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V058	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V059	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V060	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V061	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V062	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V063	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V064	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V065	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V066	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V067	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V068	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V069	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V070	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V071	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V072	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V073	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V074	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V075	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V076	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V077	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V078	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V079	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V080	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V081	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V082	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V083	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V084	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V085	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V086	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V087	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V088	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V089	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V090	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V091	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V092	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V093	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V094	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V095	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V096	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V097	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V098	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V099	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V100	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V101	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
-V102	pending	-	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	-
+V029	deferred	owner	2026-12-29 05:03	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V029.md go to fix workers
+V030	deferred	owner	2026-12-29 05:04	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V030.md go to fix workers
+V031	deferred	owner	2026-12-29 05:08	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V031.md go to fix workers
+V032	deferred	owner	2026-12-29 05:08	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V032.md go to fix workers
+V033	deferred	owner	2026-12-29 05:12	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V033.md go to fix workers
+V034	deferred	owner	2026-12-29 05:13	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V034.md go to fix workers
+V035	deferred	owner	2026-12-29 05:17	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V035.md go to fix workers
+V036	deferred	owner	2026-12-29 05:17	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V036.md go to fix workers
+V037	deferred	owner	2026-12-29 05:21	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V037.md go to fix workers
+V038	deferred	owner	2026-12-29 05:22	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V038.md go to fix workers
+V039	deferred	owner	2026-12-29 05:25	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V039.md go to fix workers
+V040	deferred	owner	2026-12-29 05:26	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V040.md go to fix workers
+V041	deferred	owner	2026-12-29 07:30	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V041.md go to fix workers
+V042	deferred	owner	2026-12-29 07:34	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V042.md go to fix workers
+V043	deferred	owner	2026-12-29 07:34	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V043.md go to fix workers
+V044	deferred	owner	2026-12-29 07:38	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V044.md go to fix workers
+V045	deferred	owner	2026-12-29 07:37	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V045.md go to fix workers
+V046	deferred	owner	2026-12-29 07:41	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V046.md go to fix workers
+V047	deferred	owner	2026-12-29 07:42	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V047.md go to fix workers
+V048	deferred	owner	2026-12-29 07:46	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V048.md go to fix workers
+V049	deferred	owner	2026-12-29 07:46	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V049.md go to fix workers
+V050	deferred	owner	2026-12-29 07:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V050.md go to fix workers
+V051	deferred	owner	2026-12-29 07:50	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V051.md go to fix workers
+V052	deferred	owner	2026-12-29 07:53	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V052.md go to fix workers
+V053	deferred	owner	2026-12-29 07:54	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V053.md go to fix workers
+V054	deferred	owner	2026-12-29 07:56	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V054.md go to fix workers
+V055	deferred	owner	2026-12-29 08:06	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V055.md go to fix workers
+V056	deferred	owner	2026-12-29 08:02	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V056.md go to fix workers
+V057	deferred	owner	2026-12-29 08:05	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V057.md go to fix workers
+V058	deferred	owner	2026-12-29 08:07	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V058.md go to fix workers
+V059	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V059.md go to fix workers
+V060	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V060.md go to fix workers
+V061	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V061.md go to fix workers
+V062	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V062.md go to fix workers
+V063	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V063.md go to fix workers
+V064	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V064.md go to fix workers
+V065	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V065.md go to fix workers
+V066	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V066.md go to fix workers
+V067	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V067.md go to fix workers
+V068	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V068.md go to fix workers
+V069	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V069.md go to fix workers
+V070	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V070.md go to fix workers
+V071	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V071.md go to fix workers
+V072	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V072.md go to fix workers
+V073	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V073.md go to fix workers
+V074	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V074.md go to fix workers
+V075	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V075.md go to fix workers
+V076	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V076.md go to fix workers
+V077	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V077.md go to fix workers
+V078	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V078.md go to fix workers
+V079	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V079.md go to fix workers
+V080	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V080.md go to fix workers
+V081	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V081.md go to fix workers
+V082	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V082.md go to fix workers
+V083	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V083.md go to fix workers
+V084	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V084.md go to fix workers
+V085	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V085.md go to fix workers
+V086	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V086.md go to fix workers
+V087	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V087.md go to fix workers
+V088	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V088.md go to fix workers
+V089	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V089.md go to fix workers
+V090	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V090.md go to fix workers
+V091	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V091.md go to fix workers
+V092	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V092.md go to fix workers
+V093	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V093.md go to fix workers
+V094	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V094.md go to fix workers
+V095	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V095.md go to fix workers
+V096	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V096.md go to fix workers
+V097	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V097.md go to fix workers
+V098	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V098.md go to fix workers
+V099	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V099.md go to fix workers
+V100	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V100.md go to fix workers
+V101	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V101.md go to fix workers
+V102	deferred	owner	-	Visual review batch (docs/parallel/BRIEF_VERIFY.md)	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/V102.md go to fix workers
 F000	done	claude	2026-12-28 23:03	Correctness batch: make the 3 short-url tool samples work against a test fixture in the LOCAL dev database only (alias aB3xY9, manage token token-from-creation; script it under scripts/, never touch production)	PASS 3 / FAIL 0 / NOT TESTED 0 (browser not rebuilt)
 W38	blocked	codex	2026-12-28 23:38	UI/UX pass: light theme exactly as sections 5 and 6 of docs/MASTER_REQUIREMENTS.md (palette, category colors with soft backgrounds as tokens, main header 64px, radii); .dark must not change (src/styles/globals.css, tailwind.config.ts, src/components/layout, src/components/site, category icon/card components)	see docs/parallel/reports/W38.md
 W39	done	codex	2026-12-28 23:40	UI/UX pass: dashboard section 15 of docs/MASTER_REQUIREMENTS.md: English/Khmer/desktop/tablet/mobile verified counts, swap and CPU, latest commit, search and filter of failing tools with details and screenshot path (scripts/dashboard.mjs)	implemented by codex; see docs/parallel/reports/W39.md; browser verification pending
-VI01	pending	-	-	Follow-up: open the INITIAL-state images (desktop-en-light, phone-kh-light) for every V batch that only had result images reviewed (V017-V019, V021, V022, V024, V026); use contact sheets first, individual images only for unclear cases; append rows, never mark the batch complete before this	-
-VT01	pending	-	-	Follow-up: review tablet captures (all variants, en/kh, light/dark) for every V batch; contact sheets first; 25 tools per assignment	-
-VK01	pending	-	-	Follow-up: review desktop-kh-dark captures for every V batch; contact sheets first; 25 tools per assignment	-
+VI01	deferred	owner	-	Follow-up: open the INITIAL-state images (desktop-en-light, phone-kh-light) for every V batch that only had result images reviewed (V017-V019, V021, V022, V024, V026); use contact sheets first, individual images only for unclear cases; append rows, never mark the batch complete before this	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/VI01.md go to fix workers
+VT01	deferred	owner	-	Follow-up: review tablet captures (all variants, en/kh, light/dark) for every V batch; contact sheets first; 25 tools per assignment	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/VT01.md go to fix workers
+VK01	deferred	owner	-	Follow-up: review desktop-kh-dark captures for every V batch; contact sheets first; 25 tools per assignment	DEFERRED TO OWNER (user 2026-12-29: no screenshot review); findings in docs/parallel/reports/VK01.md go to fix workers
+F012	done	claude	2026-12-29 09:36	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	50 PASS / 0 FAIL / 0 NOT TESTED
+F018	done	claude	2026-12-29 09:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	46 of 50 slugs already have earlier PASS rows; 4 NOT TESTED rolled into F077+; 3 structure tests added
+F032	active	claude	2026-12-29 09:34	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F042	active	claude	2026-12-29 09:26	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F057	active	claude	2026-12-29 09:26	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F067	done	claude	2026-12-29 09:33	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	47 PASS / 0 FAIL / 3 NOT TESTED
+F068	done	claude	2026-12-29 09:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	38 PASS / 0 FAIL / 12 NOT TESTED
+F069	done	claude	2026-12-29 09:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	43 PASS / 0 FAIL / 7 NOT TESTED
+F073	active	codex	2026-12-29 09:35	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F074	active	codex	2026-12-29 09:36	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F075	active	codex	2026-12-29 09:36	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F076	active	codex	2026-12-29 09:35	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F077	pending	-	2026-12-29 10:00	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	-
+F078	pending	-	2026-12-29 10:00	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	-
+F079	pending	-	2026-12-29 10:00	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	-

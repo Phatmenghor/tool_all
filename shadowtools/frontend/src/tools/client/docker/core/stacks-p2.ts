@@ -141,9 +141,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["kafka-data"],
     );
-    c.notes.push(
-      "KRaft mode, one combined broker and controller (development size): host clients connect to localhost:9094, containers to kafka:9092",
-    );
+    c.notes.push(pick(["KRaft mode, one combined broker and controller (development size): host clients connect to localhost:9094, containers to kafka:9092",
+"ម៉ូដ KRaft ដែល broker និង controller រួមគ្នាមួយ (ទំហំសម្រាប់អភិវឌ្ឍន៍)៖ កម្មវិធីភ្ញៀវលើម៉ាស៊ីនភ្ជាប់ទៅ localhost:9094 ហើយ container ភ្ជាប់ទៅ kafka:9092"]));
   },
   "kafka-ui": (c) => {
     c.add(
@@ -191,9 +190,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["elasticsearch-data"],
     );
-    c.notes.push(
-      "Elasticsearch needs vm.max_map_count=262144 on the Docker host (sysctl -w vm.max_map_count=262144; on Docker Desktop set it in the WSL or VM)",
-    );
+    c.notes.push(pick(["Elasticsearch needs vm.max_map_count=262144 on the Docker host (sysctl -w vm.max_map_count=262144; on Docker Desktop set it in the WSL or VM)",
+"Elasticsearch ត្រូវការ vm.max_map_count=262144 នៅលើម៉ាស៊ីនដែលដំណើរការ Docker (sysctl -w vm.max_map_count=262144; លើ Docker Desktop សូមកំណត់វាក្នុង WSL ឬ VM)"]));
   },
   kibana: (c) => {
     c.add(
@@ -209,9 +207,8 @@ export const PARTSPart1: Record<string, Part> = {
         depends_on: { elasticsearch: { condition: c.o.healthchecks ? "service_healthy" : "service_started" } },
       }),
     );
-    c.notes.push(
-      "set the kibana_system password once: docker compose exec elasticsearch bin/elasticsearch-reset-password -u kibana_system -i",
-    );
+    c.notes.push(pick(["set the kibana_system password once: docker compose exec elasticsearch bin/elasticsearch-reset-password -u kibana_system -i",
+"កំណត់ពាក្យសម្ងាត់ kibana_system ម្តង៖ docker compose exec elasticsearch bin/elasticsearch-reset-password -u kibana_system -i"]));
   },
   opensearch: (c) => {
     c.add(
@@ -255,9 +252,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["prometheus-data"],
     );
-    c.notes.push(
-      "create ./prometheus/prometheus.yml with at least: scrape_configs: [{job_name: prometheus, static_configs: [{targets: ['localhost:9090']}]}]",
-    );
+    c.notes.push(pick(["create ./prometheus/prometheus.yml with at least: scrape_configs: [{job_name: prometheus, static_configs: [{targets: ['localhost:9090']}]}]",
+"បង្កើត ./prometheus/prometheus.yml យ៉ាងហោចណាស់ដូចនេះ៖ scrape_configs: [{job_name: prometheus, static_configs: [{targets: ['localhost:9090']}]}]"]));
   },
   grafana: (c) => {
     const [pk, pv] = c.pw("grafana", "GF_SECURITY_ADMIN_PASSWORD", "GF_SECURITY_ADMIN_PASSWORD__FILE");
@@ -301,7 +297,8 @@ export const PARTSPart1: Record<string, Part> = {
         volumes: ["./otel/config.yaml:/etc/otelcol/config.yaml:ro"],
       }),
     );
-    c.notes.push("create ./otel/config.yaml (receivers: otlp, exporters of your choice)");
+    c.notes.push(pick(["create ./otel/config.yaml (receivers: otlp, exporters of your choice)",
+"បង្កើត ./otel/config.yaml (receivers: otlp, exporters តាមការជ្រើសរើសរបស់អ្នក)"]));
   },
   jenkins: (c) => {
     c.add(
@@ -314,9 +311,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["jenkins-home"],
     );
-    c.notes.push(
-      "Jenkins runs builds on agents: this stack does not mount the Docker socket; add a Docker agent or a socket proxy deliberately if builds need Docker",
-    );
+    c.notes.push(pick(["Jenkins runs builds on agents: this stack does not mount the Docker socket; add a Docker agent or a socket proxy deliberately if builds need Docker",
+"Jenkins ដំណើរការការបង្កើតលើ agent៖ stack នេះមិនភ្ជាប់ Docker socket ទេ។ ប្រសិនបើការបង្កើតត្រូវការ Docker សូមបន្ថែម Docker agent ឬ socket proxy ដោយចេតនា"]));
   },
   gitlab: (c) => {
     c.add(
@@ -332,9 +328,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["gitlab-config", "gitlab-logs", "gitlab-data"],
     );
-    c.notes.push(
-      "GitLab needs about 4 GB of RAM; the first start takes several minutes; the initial root password is in /etc/gitlab/initial_root_password inside the container for 24 hours",
-    );
+    c.notes.push(pick(["GitLab needs about 4 GB of RAM; the first start takes several minutes; the initial root password is in /etc/gitlab/initial_root_password inside the container for 24 hours",
+"GitLab ត្រូវការ RAM ប្រហែល 4 GB។ ការចាប់ផ្តើមលើកដំបូងចំណាយពេលច្រើននាទី។ ពាក្យសម្ងាត់ root ដំបូងស្ថិតនៅ /etc/gitlab/initial_root_password ក្នុង container រយៈពេល 24 ម៉ោង"]));
   },
   sonarqube: (c) => {
     c.add(
@@ -380,9 +375,8 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["nexus-data"],
     );
-    c.notes.push(
-      "the admin password is in /nexus-data/admin.password after the first start; port 5000 is for a Docker repository you create in the UI",
-    );
+    c.notes.push(pick(["the admin password is in /nexus-data/admin.password after the first start; port 5000 is for a Docker repository you create in the UI",
+"ពាក្យសម្ងាត់ admin ស្ថិតនៅ /nexus-data/admin.password បន្ទាប់ពីចាប់ផ្តើមលើកដំបូង។ ច្រក 5000 សម្រាប់ Docker repository ដែលអ្នកបង្កើតក្នុង UI"]));
   },
   minio: (c) => {
     const [uk, uv] = ["MINIO_ROOT_USER", c.v("MINIO_ROOT_USER", "minioadmin-change")];
@@ -425,9 +419,8 @@ export const PARTSPart1: Record<string, Part> = {
       healthcheck: c.hc("pg_isready -U keycloak -d keycloak"),
     });
     if (!c.volumes.includes("postgres-data")) c.volumes.push("postgres-data");
-    c.notes.push(
-      "start-dev is for development; production needs start with a hostname, TLS and an optimised build (see the Keycloak guide)",
-    );
+    c.notes.push(pick(["start-dev is for development; production needs start with a hostname, TLS and an optimised build (see the Keycloak guide)",
+"start-dev សម្រាប់ការអភិវឌ្ឍន៍។ ផលិតកម្មត្រូវប្រើ start ជាមួយ hostname, TLS និងការបង្កើតដែលបានបង្កើនប្រសិទ្ធភាព (មើលមគ្គុទ្ទេសក៍ Keycloak)"]));
   },
   vault: (c) => {
     c.add(

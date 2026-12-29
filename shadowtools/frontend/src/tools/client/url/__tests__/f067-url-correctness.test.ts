@@ -71,7 +71,7 @@ kat(C, "duplicate-content-url-analyzer", "hand grouping of page=1, m. and fbclid
   const r = await R("duplicate-content-url-analyzer", "https://example.com/p?page=1\nhttps://example.com/p\nhttps://m.example.com/p?fbclid=1\nhttps://example.com/other");
   expect(r.candidateGroups).toBe(1);
   expect(r.affectedUrls).toBe(3);
-  expect(r.groups[0].urls.map((u: any) => u.url)).toContain("https://example.com/other" === "" ? "" : "https://m.example.com/p?fbclid=1");
+  expect(r.groups[0].urls.map((u: any) => u.url)).toContain("https://m.example.com/p?fbclid=1");
 });
 
 const strip = (url: string, drop: (k: string) => boolean) => {
