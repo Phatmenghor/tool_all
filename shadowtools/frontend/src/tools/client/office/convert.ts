@@ -3,7 +3,6 @@ import * as iconv from "iconv-lite";
 import { strToU8 } from "fflate";
 import JSZip from "jszip";
 import { FileOut, TextOut } from "../shared/report";
-import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import {
   Budget,
@@ -11,6 +10,7 @@ import {
   ODF_MIMES,
   PPTX_MIME,
   XLSX_MIME,
+  needInputs,
   openOfficeZip,
   parseXmlDoc,
   readZipBytes,
@@ -22,6 +22,7 @@ import {
   type OfficeHandler,
   type Run,
 } from "./common";
+import { khOffice } from "./kh";
 import { runtimeT } from "@/i18n/runtime";
 
 const OUT_MIME: Record<string, string> = {
@@ -366,17 +367,17 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
         if (entry.dir) continue;
         const low = n.toLowerCase();
         if ((odf && low.startsWith("thumbnails/")) || (!odf && low.startsWith("docprops/thumbnail"))) {
-          addCleared("thumbnail");
+          addCleared(khOffice("thumbnail"));
           continue;
         }
         let blob = await entry.async("uint8array");
         if ((odf && low === "meta.xml") || (!odf && ["docprops/core.xml", "docprops/app.xml", "docprops/custom.xml"].includes(low))) {
           const text = new TextDecoder("utf-8", { fatal: false }).decode(blob);
           for (const [tag, label] of META_FIELDS) {
-            if (new RegExp(`<(?:\\w+:)?${tag}\\b[^>]*>[^<]+<`).test(text)) addCleared(label);
+            if (new RegExp(`<(?:\\w+:)?${tag}\\b[^>]*>[^<]+<`).test(text)) addCleared(khOffice(label));
           }
-          if (/<(?:\w+:)?(?:initial-creator|creation-date|created|modified|date)\b[^>]*>[^<]+</.test(text)) addCleared("dates");
-          if (low.includes("custom.xml") && text.toLowerCase().includes("<property")) addCleared("custom properties");
+          if (/<(?:\w+:)?(?:initial-creator|creation-date|created|modified|date)\b[^>]*>[^<]+</.test(text)) addCleared(khOffice("dates"));
+          if (low.includes("custom.xml") && text.toLowerCase().includes("<property")) addCleared(khOffice("custom properties"));
           const tm = text.match(/<(?:dc:)?title[^>]*>([^<]+)</);
           const titleXml = tm && keepTitle ? `<dc:title>${tm[1]}</dc:title>` : "";
           const outXml = odf
@@ -398,7 +399,7 @@ export const CONVERT_HANDLERS: Record<string, OfficeHandler> = {
           const next = odf
             ? txt.replace(/<dc:creator>[^<]*<\/dc:creator>/g, "<dc:creator>Author</dc:creator>")
             : txt.replace(/\b(w:author|w:initials)="[^"]*"/g, '$1="Author"').replace(/<author>[^<]*<\/author>/g, "<author>Author</author>");
-          if (next !== txt) addCleared("reviewer names");
+          if (next !== txt) addCleared(khOffice("reviewer names"));
           blob = strToU8(next);
         }
         dst.file(n, blob, { compression: n === "mimetype" ? "STORE" : "DEFLATE" });

@@ -21,6 +21,7 @@ import {
   readTarMembers,
   showName,
 } from "./common";
+import { archiveLabel } from "./kh";
 import { runtimeT } from "@/i18n/runtime";
 
 const ANY = "*" as const;
@@ -464,7 +465,7 @@ function unifiedDiff(a: string[], b: string[], fromFile: string, toFile: string,
 
 export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: File[]) => Promise<TextOut>> = {
   "file-hash-generator": async (p, files) => {
-    const up = await needInputs(files, 1, 10, ANY, "Files");
+    const up = await needInputs(files, 1, 10, ANY, archiveLabel("Files"));
     const algo = String(p.algorithm ?? "sha256");
     const upper = Boolean(p.uppercase);
     const fmt = (s: string) => (upper ? s.toUpperCase() : s);
@@ -487,7 +488,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "file-checksum-verifier": async (p, files) => {
-    const up = await needInputs(files, 1, 1, ANY, "File");
+    const up = await needInputs(files, 1, 1, ANY, archiveLabel("File"));
     const raw = String(p.expected ?? "").trim();
     if (!raw) throw xErr("MISSING_OPTION", runtimeT("engineErrors.archive.pasteTheExpectedChecksum"));
     const m = /\b[0-9a-fA-F]{8,128}\b/.exec(raw);
@@ -526,7 +527,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "file-type-detector": async (_p, files) => {
-    const up = await needInputs(files, 1, 10, ANY, "Files");
+    const up = await needInputs(files, 1, 10, ANY, archiveLabel("Files"));
     const results = up.map((f) => detectFileType(f.name, f.bytes));
     const report =
       results.length === 1
@@ -540,7 +541,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "file-size-analyzer": async (p, files) => {
-    const up = await needInputs(files, 1, 20, ANY, "Files");
+    const up = await needInputs(files, 1, 20, ANY, archiveLabel("Files"));
     const top = Math.max(1, Math.min(50, Math.floor(Number(p.top ?? 10))));
     let total = 0,
       totalGz = 0;
@@ -599,7 +600,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "compare-two-files": async (p, files) => {
-    const up = await needInputs(files, 2, 2, ANY, "The two files");
+    const up = await needInputs(files, 2, 2, ANY, archiveLabel("The two files"));
     const [fa, fb] = up;
     const ws = Boolean(p.ignoreWhitespace),
       ic = Boolean(p.ignoreCase);
@@ -693,7 +694,7 @@ export const ARCHIVE_INSPECT_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "hex-file-viewer": async (p, files) => {
-    const up = await needInputs(files, 1, 1, ANY, "File");
+    const up = await needInputs(files, 1, 1, ANY, archiveLabel("File"));
     const data = up[0].bytes;
     const start = Math.max(0, Math.min(Math.max(0, data.length - 1), Math.floor(Number(p.offset ?? 0))));
     const length = Math.max(1, Math.min(MAX_HEX_BYTES, Math.floor(Number(p.length ?? 4096))));

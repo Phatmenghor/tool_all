@@ -21,6 +21,7 @@ import {
 } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import { buildZipBytes, crc32, isZipBytes, uniqueMemberName, type ArchiveMember } from "./common";
+import { archiveLabel } from "./kh";
 import { runtimeT } from "@/i18n/runtime";
 
 const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -247,7 +248,7 @@ function readCsvInput(
 
 export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: File[]) => Promise<FileOut | TextOut>> = {
   "csv-to-excel": async (p, files) => {
-    const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
+    const up = await needInputs(files, 1, 1, CSV_EXT, archiveLabel("CSV file"));
     const { rows, delim, encoding } = readCsvInput(up[0].bytes, p);
     const header = p.header !== false;
     const finalRows: unknown[][] = p.numbers !== false ? rows.map((r, i) => (header && i === 0 ? r : r.map(coerceCell))) : rows;
@@ -264,7 +265,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "excel-to-csv": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".xlsx"], "Excel workbook");
+    const up = await needInputs(files, 1, 1, [".xlsx"], archiveLabel("Excel workbook"));
     const wb = await openWorkbook(up[0].bytes);
     const chosen = pickSheets(wb, p);
     const delim = OUT_DELIMS[String(p.delimiter ?? "comma")] ?? ",";
@@ -304,7 +305,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "excel-to-json": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".xlsx"], "Excel workbook");
+    const up = await needInputs(files, 1, 1, [".xlsx"], archiveLabel("Excel workbook"));
     const wb = await openWorkbook(up[0].bytes);
     const chosen = pickSheets(wb, p);
     const useHeader = p.header !== false;
@@ -337,7 +338,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "json-file-to-excel": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".json"], "JSON file");
+    const up = await needInputs(files, 1, 1, [".json"], archiveLabel("JSON file"));
     const [text] = decodeText(up[0].bytes, "auto");
     let doc: unknown;
     try {
@@ -370,7 +371,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "csv-delimiter-converter": async (p, files) => {
-    const up = await needInputs(files, 1, 1, CSV_EXT, "CSV file");
+    const up = await needInputs(files, 1, 1, CSV_EXT, archiveLabel("CSV file"));
     const { rows, delim, encoding } = readCsvInput(up[0].bytes, p);
     const target = OUT_DELIMS[String(p.to ?? "semicolon")] ?? ";";
     const crlf = p.lineEnding === "crlf";
@@ -389,7 +390,7 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
   },
 
   "merge-csv-files": async (p, files) => {
-    const up = await needInputs(files, 2, 20, CSV_EXT, "CSV files");
+    const up = await needInputs(files, 2, 20, CSV_EXT, archiveLabel("CSV files"));
     const mode = String(p.headers ?? "match");
     const delimPref = String(p.delimiter ?? "auto");
     const parsed: Array<[string, string[][]]> = [];

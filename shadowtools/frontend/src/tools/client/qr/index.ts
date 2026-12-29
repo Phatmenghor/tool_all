@@ -12,6 +12,7 @@ import { pyFixed } from "../shared/py";
 import { FileOut, TextOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
 import { runtimeT } from "@/i18n/runtime";
+import { qrNote } from "./kh";
 
 const enc = new TextEncoder();
 qrcode.stringToBytes = (s: string) => Array.from(enc.encode(s));
@@ -359,7 +360,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
       kind,
       text: body + check,
       bits: jsbBits("EAN13", full13),
-      note: `An ISBN-10 is printed as the EAN-13 barcode ${full13}.`,
+      note: qrNote.isbn10AsEan13(full13),
       checkDigit: check,
       computed,
     };
@@ -369,7 +370,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
     let note: string | null = null;
     if (s.length % 2 === 1) {
       s = "0" + s;
-      note = "ITF needs an even number of digits, so a leading 0 was added.";
+      note = qrNote.itfLeadingZero();
     }
     if (s.length > 80) throw xErr("INVALID_BARCODE", runtimeT("engineErrors.qr.anItfBarcodeCanHold"));
     return { kind, text: s, bits: jsbBits("ITF", s), note, checkDigit: null, computed: false };
@@ -384,7 +385,7 @@ function buildCode(kind: string, rawInput: string): BarcodeModel {
       kind,
       text: s,
       bits: jsbBits("CODE39", s),
-      note: s !== raw ? "Letters were turned into capitals." : null,
+      note: s !== raw ? qrNote.code39Capitals() : null,
       checkDigit: null,
       computed: false,
     };
@@ -938,7 +939,7 @@ export const QR_ENGINES = xkitEngine(category, {
       scansBack: verified,
       ...(!verified
         ? {
-            note: "This design could not be read back by our scanner. Try square dots, a smaller logo, a larger size or stronger error correction before printing.",
+            note: qrNote.styledNotReadable(),
           }
         : {}),
     });
@@ -1030,7 +1031,7 @@ export const QR_ENGINES = xkitEngine(category, {
       } catch (e) {
         throw xErr(
           String((e as { code?: string }).code ?? "INVALID_BARCODE"),
-          `Line ${i + 1} (${raw.slice(0, 30)}): ${(e as Error).message}`,
+          qrNote.lineError(i + 1, raw.slice(0, 30), (e as Error).message),
         );
       }
       let name = `${prefix}-${String(i + 1).padStart(3, "0")}-${asciiStem(code.text.slice(0, 30), "code")}.${fmt}`;
@@ -1069,7 +1070,7 @@ export const QR_ENGINES = xkitEngine(category, {
       images: files.length,
       files: report,
       ...(total === 0
-        ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." }
+        ? { note: qrNote.noCodeFound() }
         : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "qr-scan.json", "application/json", { codes: total, images: files.length });
@@ -1093,7 +1094,7 @@ export const QR_ENGINES = xkitEngine(category, {
       images: files.length,
       files: report,
       ...(total === 0
-        ? { note: "No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it." }
+        ? { note: qrNote.noCodeFound() }
         : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "barcode-scan.json", "application/json", { codes: total, images: files.length });
@@ -1145,10 +1146,10 @@ export const QR_ENGINES = xkitEngine(category, {
       pages: p.onlyPagesWithCodes !== false ? report.filter((r) => Number(r.count) > 0) : report,
       ...(totalPages > limit
         ? {
-            note: `Only the first ${limit} of ${totalPages} pages were scanned. Raise the page limit (up to ${MAX_SCAN_PAGES}) or split the PDF.`,
+            note: qrNote.pagesLimited(limit, totalPages, MAX_SCAN_PAGES),
           }
         : total === 0
-          ? { note: "No code was found on the scanned pages." }
+          ? { note: qrNote.noCodeOnPages() }
           : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "pdf-qr-scan.json", "application/json", {
@@ -1319,7 +1320,7 @@ export const QR_ENGINES = xkitEngine(category, {
       distinctCodes: items.length,
       ...(skippedCaps
         ? {
-            note: `${skippedCaps} caption(s) were left out because they use letters the printed font cannot show. The codes themselves are complete.`,
+            note: qrNote.captionsSkipped(skippedCaps),
           }
         : {}),
     });
@@ -1337,7 +1338,7 @@ export const QR_ENGINES = xkitEngine(category, {
       } catch (e) {
         throw xErr(
           String((e as { code?: string }).code ?? "INVALID_BARCODE"),
-          `Line ${i + 1} (${items[i].slice(0, 30)}): ${(e as Error).message}`,
+          qrNote.lineError(i + 1, items[i].slice(0, 30), (e as Error).message),
         );
       }
     }

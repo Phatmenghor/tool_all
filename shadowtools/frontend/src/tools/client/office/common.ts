@@ -3,9 +3,14 @@ import type { ToolParams } from "../shared/params";
 import { zipSync } from "fflate";
 import JSZip from "jszip";
 import { FileOut, TextOut, type ReportData } from "../shared/report";
-import { asciiName, asciiStem } from "../shared/tabular";
+import { asciiName, asciiStem, needInputs as needInputsRaw, type UploadedFile } from "../shared/tabular";
+import { khOffice } from "./kh";
 import { xErr } from "../shared/xkit";
 import { runtimeT } from "@/i18n/runtime";
+
+/** needInputs with the file-type label in the page language. */
+export const needInputs = (files: File[], nMin: number, nMax: number, accept: string[] | "*", label = "file"): Promise<UploadedFile[]> =>
+  needInputsRaw(files, nMin, nMax, accept, khOffice(label));
 
 export type OfficeHandler = (p: ToolParams, files: File[]) => FileOut | ReportData | TextOut | Promise<FileOut | ReportData | TextOut>;
 

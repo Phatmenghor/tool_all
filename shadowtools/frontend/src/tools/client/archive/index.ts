@@ -24,6 +24,7 @@ import {
   uniqueMemberName,
   type ArchiveMember,
 } from "./common";
+import { archiveLabel, localizeEngines } from "./kh";
 import { ARCHIVE_INSPECT_HANDLERS } from "./inspect";
 import { ARCHIVE_TABULAR_HANDLERS } from "./tabular";
 import { runtimeT } from "@/i18n/runtime";
@@ -82,9 +83,9 @@ async function extractHelper(
   return new FileOut(new Blob([out.slice().buffer], { type: ZIP_MIME }), `${asciiStem(sourceName, "archive")}-extracted.zip`, meta);
 }
 
-export const ARCHIVE_ENGINES = xkitEngine(category, {
+export const ARCHIVE_ENGINES = localizeEngines(xkitEngine(category, {
   "create-zip-archive": async (p, files) => {
-    const up = await needInputs(files, 1, 50, ANY, "Files to zip");
+    const up = await needInputs(files, 1, 50, ANY, archiveLabel("Files to zip"));
     const members = membersFromUploads(up, true);
     const lvl = Number(p.level ?? 6);
     const out = await buildZipBytes(members, lvl);
@@ -98,13 +99,13 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "extract-zip-archive": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".zip"], "ZIP file");
+    const up = await needInputs(files, 1, 1, [".zip"], archiveLabel("ZIP file"));
     const members = await readZipMembers(up[0].bytes, p.skipJunk !== false);
     return extractHelper(members, p, up[0].name, Number(p.level ?? 6), true);
   },
 
   "zip-inspector": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".zip"], "ZIP file");
+    const up = await needInputs(files, 1, 1, [".zip"], archiveLabel("ZIP file"));
     const show = Math.max(1, Math.min(MAX_ENTRIES, Math.floor(Number(p.showEntries ?? 200))));
     const { entries, comment } = inspectZipCentralDir(up[0].bytes);
     const rows: Array<Record<string, unknown>> = [];
@@ -171,7 +172,7 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "create-tar-gz-archive": async (p, files) => {
-    const up = await needInputs(files, 1, 50, ANY, "Files to archive");
+    const up = await needInputs(files, 1, 50, ANY, archiveLabel("Files to archive"));
     const members = membersFromUploads(up);
     const lvl = Number(p.level ?? 6);
     const out = buildTarGzBytes(members, lvl);
@@ -185,14 +186,14 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "extract-tar-gz-archive": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".gz", ".tgz", ".tar"], "TAR.GZ, TGZ or TAR file");
+    const up = await needInputs(files, 1, 1, [".gz", ".tgz", ".tar"], archiveLabel("TAR.GZ, TGZ or TAR file"));
     const members = readTarMembers(up[0].bytes, p.skipJunk !== false);
     const base = up[0].name.toLowerCase().endsWith(".tar.gz") ? up[0].name.slice(0, -7) : up[0].name;
     return extractHelper(members, p, base, Number(p.level ?? 6));
   },
 
   "gzip-compress-file": async (p, files) => {
-    const up = await needInputs(files, 1, 1, ANY, "File");
+    const up = await needInputs(files, 1, 1, ANY, archiveLabel("File"));
     const data = up[0].bytes;
     if (data.length > MAX_UNCOMPRESSED) {
       throw xErr("FILE_TOO_LARGE", runtimeT("engineErrors.archive.filesUpToMbCan", { MAX_UNCOMPRESSED: MAX_UNCOMPRESSED / 1048576 }));
@@ -209,7 +210,7 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "gzip-decompress-file": async (_p, files) => {
-    const up = await needInputs(files, 1, 1, [".gz", ".tgz"], "GZ file");
+    const up = await needInputs(files, 1, 1, [".gz", ".tgz"], archiveLabel("GZ file"));
     const out = inflateGzipBytes(up[0].bytes);
     const name = up[0].name,
       low = name.toLowerCase();
@@ -222,7 +223,7 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "zip-to-tar-gz": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".zip"], "ZIP file");
+    const up = await needInputs(files, 1, 1, [".zip"], archiveLabel("ZIP file"));
     const members = await readZipMembers(up[0].bytes, p.skipJunk !== false);
     if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", runtimeT("engineErrors.archive.thisZipHasNoFiles"));
     const out = buildTarGzBytes(members, Number(p.level ?? 6));
@@ -233,7 +234,7 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
   },
 
   "tar-gz-to-zip": async (p, files) => {
-    const up = await needInputs(files, 1, 1, [".gz", ".tgz", ".tar"], "TAR.GZ, TGZ or TAR file");
+    const up = await needInputs(files, 1, 1, [".gz", ".tgz", ".tar"], archiveLabel("TAR.GZ, TGZ or TAR file"));
     const members = readTarMembers(up[0].bytes, p.skipJunk !== false);
     if (!members.some((m) => m.data !== null)) throw xErr("ARCHIVE_EMPTY", runtimeT("engineErrors.archive.thisArchiveHasNoFiles"));
     const out = await buildZipBytes(members, Number(p.level ?? 6));
@@ -246,4 +247,4 @@ export const ARCHIVE_ENGINES = xkitEngine(category, {
 
   ...ARCHIVE_TABULAR_HANDLERS,
   ...ARCHIVE_INSPECT_HANDLERS,
-});
+}));

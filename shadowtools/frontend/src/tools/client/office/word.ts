@@ -2,7 +2,6 @@
 import JSZip from "jszip";
 import MarkdownIt from "markdown-it";
 import { FileOut, TextOut } from "../shared/report";
-import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
 import {
   Budget,
@@ -11,6 +10,7 @@ import {
   buildZipMap,
   countWords,
   escXml,
+  needInputs,
   openOfficeZip,
   parseXmlDoc,
   rasterInfo,
@@ -25,6 +25,7 @@ import {
   type OfficeHandler,
   type Run,
 } from "./common";
+import { khOffice, pageLang } from "./kh";
 import { runtimeT } from "@/i18n/runtime";
 
 const PAGE_CSS =
@@ -295,7 +296,7 @@ function writeHtmlDoc(blocks: Block[], title: string, fullPage: boolean, images:
   closeLists();
   const body = out.join("\n");
   if (!fullPage) return `${body}\n`;
-  return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">\n<title>${escXml(title || "Document")}</title>\n<style>${PAGE_CSS}</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
+  return `<!DOCTYPE html>\n<html lang="${pageLang()}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">\n<title>${escXml(title || khOffice("Document"))}</title>\n<style>${PAGE_CSS}</style>\n</head>\n<body>\n${body}\n</body>\n</html>\n`;
 }
 
 function mdText(s: string): string {
@@ -760,7 +761,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
       if (i > 0 && Boolean(p.pageBreak ?? true)) merged.push({ type: "para", runs: [], kind: "pagebreak", level: 0, ordered: false });
       merged.push(...blocks);
     }
-    const docx = await buildDocxBytes(merged, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), "Merged document");
+    const docx = await buildDocxBytes(merged, String(p.font ?? "Calibri"), Number(p.fontSize ?? 11), khOffice("Merged document"));
     return new FileOut(new Blob([docx.slice().buffer], { type: DOCX_MIME }), "merged-document.docx", {
       ...docMeta(merged, budget),
       documents: up.length,
@@ -769,7 +770,7 @@ export const WORD_HANDLERS: Record<string, OfficeHandler> = {
 
   "extract-images-from-word": async (_p, files) => {
     const up = await needInputs(files, 1, 1, [".docx"], "Word document");
-    const { members, skipped } = await extractMedia(up[0].bytes, "docx", "word/media/", "Word document");
+    const { members, skipped } = await extractMedia(up[0].bytes, "docx", "word/media/", khOffice("Word document"));
     const zip = buildZipMap(members);
     const total = members.reduce((s, m) => s + m.data.length, 0);
     return new FileOut(new Blob([zip.slice().buffer], { type: "application/zip" }), `${stemOf(up[0].name)}-images.zip`, {

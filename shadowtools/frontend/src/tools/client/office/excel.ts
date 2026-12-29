@@ -3,9 +3,9 @@ import ExcelJS from "exceljs";
 import { styleTableSheet } from "@/lib/excel-style";
 import { strToU8 } from "fflate";
 import { FileOut, TextOut } from "../shared/report";
-import { needInputs } from "../shared/tabular";
 import { xErr } from "../shared/xkit";
-import { XLSX_MIME, asciiSafe, buildZipMap, escXml, openOfficeZip, readCoreProps, stemOf, uniqueName, type OfficeHandler } from "./common";
+import { khOffice, pageLang } from "./kh";
+import { XLSX_MIME, asciiSafe, buildZipMap, escXml, needInputs, openOfficeZip, readCoreProps, stemOf, uniqueName, type OfficeHandler } from "./common";
 import { runtimeT } from "@/i18n/runtime";
 
 type Book = Array<{ title: string; state: string; rows: unknown[][] }>;
@@ -157,7 +157,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
         addSource ? [...values, ...Array(width - values.length).fill(""), source] : values,
       );
       if (!outRows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.office.theseWorkbooksHaveNoData"));
-      const bytes = await writeBook([{ title: "Merged", rows: outRows }], header, header);
+      const bytes = await writeBook([{ title: khOffice("Merged"), rows: outRows }], header, header);
       return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", {
         workbooks: books.length,
         rows: outRows.length,
@@ -223,7 +223,7 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     const bodyHtml = parts.join("\n");
     const full = Boolean(p.fullPage ?? true);
     const page = full
-      ? `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">\n<title>${escXml(stemOf(up[0].name))}</title>\n<style>body{font-family:system-ui,'Noto Sans','Noto Sans Khmer',sans-serif;margin:1.5rem}table{border-collapse:collapse;margin:.5rem 0 2rem}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:#f2f2f2}</style>\n</head>\n<body>\n${bodyHtml}\n</body>\n</html>\n`
+      ? `<!DOCTYPE html>\n<html lang="${pageLang()}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">\n<title>${escXml(stemOf(up[0].name))}</title>\n<style>body{font-family:system-ui,'Noto Sans','Noto Sans Khmer',sans-serif;margin:1.5rem}table{border-collapse:collapse;margin:.5rem 0 2rem}td,th{border:1px solid #bbb;padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:#f2f2f2}</style>\n</head>\n<body>\n${bodyHtml}\n</body>\n</html>\n`
       : `${bodyHtml}\n`;
     return new FileOut(new Blob([page], { type: "application/octet-stream" }), `${stemOf(up[0].name)}.html`, {
       sheets: parts.length,

@@ -209,12 +209,12 @@ T11	active	claude	2026-12-29 10:01	Khmer completion for family 'nginx' (docs/par
 T12	done	claude	2026-12-29 10:04	Khmer completion for family 'jwt' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/jwt	jwt: kh-report.ts sentence dictionary wired once in index.ts, token viewer Khmer, t12-khmer test, folder 1724 pass
 T13	done	claude	2026-12-29 10:03	Khmer completion for family 'json' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/json	json: kh.ts jm/jr in E() and out(), 34 tests, json folder 417 passed
 T14	active	claude	2026-12-29 10:02	Khmer completion for family 'api' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/api	-
-T15	active	claude	2026-12-29 10:02	Khmer completion for family 'git' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/git	-
+T15	done	claude	2026-12-29 10:09	Khmer completion for family 'git' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/git	git: shared kh-lines dictionary in toEngine (362 tools now Khmer on sample 1); long tail of tool-specific prose and git's own output still English; 1693 tests pass
 T16	done	claude	2026-12-29 10:03	Khmer completion for family 'url' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/url	url Khmer dictionary in core/kh-lines.ts applied in toEngine; 938 url tests pass
 T17	active	claude	2026-12-29 10:03	Khmer completion for family 'uuid' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/uuid	-
 T18	done	claude	2026-12-29 10:06	Khmer completion for family 'xml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/xml	xml Khmer: construct names, field labels, TOML msg via xml/core/kh.ts; tests pass
-T19	active	claude	2026-12-29 10:04	Khmer completion for family 'yaml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/yaml	-
+T19	done	claude	2026-12-29 10:10	Khmer completion for family 'yaml' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/yaml	yaml: Khmer messages for security rule ids/alias/tag findings; rest already Khmer; 640 tests pass
 T20	done	claude	2026-12-29 10:05	Khmer completion for family 'image' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/image	image summaries localized via image/kh.ts; 43 pass
-T21	active	claude	2026-12-29 10:05	Khmer completion for family 'office' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/office	-
-T22	active	claude	2026-12-29 10:05	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	-
-T23	active	claude	2026-12-29 10:05	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	-
+T21	done	claude	2026-12-29 10:08	Khmer completion for family 'office' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/office	office Khmer: kh.ts dictionary, labels/cleared/titles; xkit range msgs out of scope
+T22	done	claude	2026-12-29 10:08	Khmer completion for family 'archive' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/archive	archive Khmer: kh.ts localizer, 5 tests, 23 pass
+T23	done	claude	2026-12-29 10:08	Khmer completion for family 'qr' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/qr	qr Khmer: kh.ts qrNote helper, notes localized, 3 tests, 15 pass
