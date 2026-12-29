@@ -40,3 +40,13 @@
   known defects, owner visual review (DEFERRED).
 - End state: rebuild frontend and backend, check health, leave the latest app running for the owner, final Excel report,
   list of limitations and manual review items.
+
+## Acceptance standard for every tool (user, 2026-12-29)
+A tool is complete only when its output is asserted against an independent expected result AND it passes, where applicable:
+functional and correctness checks, validation (empty, invalid, boundary), large inputs, repeated execution (same result
+every run, no state leaking), localization (en and km), responsive layout checks without screenshots (no horizontal
+overflow, no clipping, via computed geometry), accessibility (labels, roles, focus order, contrast by computed styles),
+regression tests, browser console errors (none), API failures (error shown, no crash) and file integrity (output file
+opens and matches an oracle). Opening or running without error is never a PASS. Visual appearance stays DEFERRED TO OWNER.
+Existing valid evidence is kept and not retested unless its build or a shared dependency changed. Run independent checks
+in parallel.

@@ -20,3 +20,9 @@ images, finish with `RESULT: blocked cannot view images`.
 Targeted tests only: `bash ../../scripts/with-lock.sh test -- npx vitest run <paths> --maxWorkers=2` from
 shadowtools/frontend. No Docker, no build, no git commands that change anything. Finish with a short report in
 docs/parallel/reports/<task id>.md whose last line is `RESULT: done` or `RESULT: blocked <reason>`.
+
+## Added acceptance checks (2026-12-29)
+Besides known-answer correctness, also test per tool where applicable: large input (e.g. 1 MB text, 100k rows) finishes
+without freezing and gives the right result; boundary values; running twice gives identical output; no console errors;
+API failure shown as an error message; produced files re-opened and compared with an oracle. Record the extra checks in the
+oracle column. No screenshots.

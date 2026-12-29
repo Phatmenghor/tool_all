@@ -21,7 +21,7 @@ A19	pending	-	-	Admin, account and unpublished tool screens: inventory and test	
 A20	pending	-	-	Fix every FAIL from the browser run, retest, keep both rows	after A15
 A21	pending	-	-	UI/UX improvement per layout group (shared components first) with before/after screenshots	after A16
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
-A23	active	claude	2026-12-29 10:41	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	dashboard built and checked signed in; per-tool expected/actual output not built
+A23	done	claude	2026-12-29 10:45	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	metrics script, dashboard section and test done (ea03a967); per-tool expected/actual not built
 A24	active	claude	2026-12-29 10:41	File tools marked NOT TESTED: run them with real sample files	engine level: 75/99 PASS, 0 FAIL, 24 NOT TESTED (webp x4, pptx, audio 8, video 10, free-api need a real browser/service); UI upload path unexercised; see reports/A24.md
 A25	done	-	2026-12-28 21:17	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	covered by W27 (components/shared, workspace/panels, shell)
 A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest
@@ -222,6 +222,8 @@ T24	done	claude	2026-12-29 10:21	Khmer tail for git family (T15 partial)	kh-line
 T25	done	claude	2026-12-29 10:25	Khmer tail for api family (T14 partial)	api kh tail: ~180 lines/patterns, t25 test
 T26	done	claude	2026-12-29 10:25	Khmer tail for nginx family (T11 partial)	nginx kh tail + validator catalogue, t26 test
 T27	done	claude	2026-12-29 10:20	Shared Khmer gaps	shared Khmer gaps fixed; keys en+km, test t27-shared-khmer, i18n:check+tsc ok
-F080	active	codex1	2026-12-29 10:41	Correctness re-check of every tool whose latest verdict is not PASS (68 tools)	engine-level tests where possible; browser-only ones stay NOT TESTED honestly; see docs/parallel/BRIEF_VERIFY.md
-F081	done	codex2	2026-12-29 10:44	Evidence audit: reconcile every tool's latest verdict, oracle text and build; write docs/report/coverage.md	File audit in docs/report/coverage.md, 6018 slugs, 55 latest non-PASS at snapshot
+F080	done	codex1	2026-12-29 10:46	Correctness re-check of every tool whose latest verdict is not PASS (68 tools)	implemented by codex1; see docs/parallel/reports/F080.md; browser verification pending
+F081	done	codex2	2026-12-29 10:45	Evidence audit: reconcile every tool's latest verdict, oracle text and build; write docs/report/coverage.md	implemented by codex2; see docs/parallel/reports/F081.md; browser verification pending
 F082	pending	-	2026-12-29 11:05	Correctness re-check of the 86 further tools whose latest verdict is not PASS (header-aware count)	same as F080; browser-only ones stay NOT TESTED honestly
+R01	pending	-	2026-12-29 11:15	Robustness harness for all tools: large input, boundary, repeated run, determinism, no uncaught errors (node level, bulk script)	generic script over every engine using the shared test helpers; report failures per slug in docs/parallel/reports/R01-tools.csv; no browser
+R02	pending	-	2026-12-29 11:15	Automated a11y and responsive geometry checks (no screenshots): labels, roles, focus order, overflow, clipping, console errors, API failure states	browser; extend the existing verify scripts; run after the A17/A18 browser runs finish to keep load down
