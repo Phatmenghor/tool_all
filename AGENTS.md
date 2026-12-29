@@ -60,5 +60,13 @@ memory, swap and measured throughput, but never fall back to one agent because o
 (browser functional batches, audits, reports) into independent tasks and dispatch workers for them immediately. Heavy
 builds and full test runs stay serialized through `scripts/with-lock.sh`. No screenshots and no AI visual review.
 
+## Execution strategy: maximum speed, no browsers (user, 2026-12-29)
+No Playwright, Chrome or Chromium runs, no screenshots, no AI visual, responsive or accessibility browser tests. Browser-dependent
+checks are DEFERRED TO OWNER and never counted as passed; replace them with equivalent non-browser tests (engine, unit,
+integration, jsdom, backend API, PostgreSQL) where technically possible. Use up to 10 agents (Claude 7, Codex profiles 1-3)
+on engine correctness for all tools, fixes, validation and boundary tests, en/km completeness, shared component source
+fixes, backend and PostgreSQL checks, performance, cleanup, regression runs, production build, rebuild and the final Excel
+report. Use bulk scripts and shared fixes. Stop only project-owned browser processes, never the user's own browsers.
+
 ## Priority (user, 2026-12-29): no screenshots
 No screenshot capture or AI visual review unless the user asks again; visual review is DEFERRED TO OWNER and never counted as passed. Fix defects, functional correctness, Khmer/English and builds first (docs/DECISIONS.md).
