@@ -128,6 +128,7 @@ export function sumSizes(files: { size: number }[]): number {
 
 /** Turns a summary key such as "loudnessBefore" into "Loudness before". */
 export function labelOfKey(key: string): string {
+  if (/[\u1780-\u17FF]/.test(key)) return key; // already Khmer: no case to change
   const spaced = key
     .replace(/([A-Z])/g, " $1")
     .replace(/[_-]+/g, " ")

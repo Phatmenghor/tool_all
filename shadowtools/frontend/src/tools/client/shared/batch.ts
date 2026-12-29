@@ -64,7 +64,11 @@ export function withBatch(engine: ReportEngine, zipName = "videos.zip"): ReportE
     return new FileOut(
       new Blob([zip.slice().buffer], { type: "application/zip" }),
       zipName,
-      { files: ok.length, failed: items.length - ok.length, size: sizeText(zip.length) },
+      {
+        [runtimeT("engineErrors.shared.zipFiles")]: ok.length,
+        [runtimeT("engineErrors.shared.zipFailed")]: items.length - ok.length,
+        [runtimeT("engineErrors.shared.zipSize")]: sizeText(zip.length),
+      },
       items,
     );
   };

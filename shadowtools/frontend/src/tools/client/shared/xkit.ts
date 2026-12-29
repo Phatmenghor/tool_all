@@ -3,6 +3,7 @@ import type { ToolParams } from "./params";
 import Decimal from "decimal.js";
 import { ClientToolError, FileOut, TextOut, type ReportData, type ReportEngine } from "./report";
 import { runtimeT } from "@/i18n/runtime";
+import { fieldText } from "./field-text";
 
 const MAX_TEXT = 2_000;
 const MAX_AREA = 200_000;
@@ -20,7 +21,15 @@ interface XOptionSpec {
   options?: { value: string; label: string }[];
 }
 
-const cap = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
+/** An option label in the page language when it is known; an English page keeps the label exactly as written. */
+const shownLabel = (label: string) => {
+  const shown = fieldText(label);
+  return shown.toLowerCase() === label.toLowerCase() ? label : shown;
+};
+const cap = (s: string) => {
+  const l = shownLabel(s);
+  return l.slice(0, 1).toUpperCase() + l.slice(1);
+};
 
 function parseOne(spec: XOptionSpec, raw: unknown): unknown {
   const { type: t, label } = spec;
@@ -39,16 +48,16 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
       throw xErr(
         "INVALID_RANGE",
         spec.max !== undefined
-          ? `${cap(label)} must be between ${spec.min} and ${spec.max}.`
-          : `${cap(label)} must be at least ${spec.min}.`,
+          ? runtimeT("engineErrors.shared.mustBeBetweenAnd2", { label: cap(label), lo: spec.min, hi: spec.max })
+          : runtimeT("engineErrors.shared.mustBeAtLeast", { label: cap(label), min: spec.min }),
       );
     }
     if (spec.max !== undefined && d.gt(spec.max)) {
       throw xErr(
         "INVALID_RANGE",
         spec.min !== undefined
-          ? `${cap(label)} must be between ${spec.min} and ${spec.max}.`
-          : `${cap(label)} must be at most ${spec.max}.`,
+          ? runtimeT("engineErrors.shared.mustBeBetweenAnd2", { label: cap(label), lo: spec.min, hi: spec.max })
+          : runtimeT("engineErrors.shared.mustBeAtMost", { label: cap(label), max: spec.max }),
       );
     }
     const isIntSpec =
@@ -81,7 +90,7 @@ function parseOne(spec: XOptionSpec, raw: unknown): unknown {
   if (v.length > maxLen)
     throw xErr("TEXT_TOO_LONG", runtimeT("engineErrors.shared.isTooLongAtMost", { label: cap(label), US: maxLen.toLocaleString("en-US") }));
   if (t === "textarea" && spec.required && v.trim() === "")
-    throw xErr("EMPTY_INPUT", runtimeT("engineErrors.shared.pleaseFillIn", { label }));
+    throw xErr("EMPTY_INPUT", runtimeT("engineErrors.shared.pleaseFillIn", { label: shownLabel(label) }));
   return v;
 }
 

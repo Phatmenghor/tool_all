@@ -28,13 +28,17 @@ export async function loadMedia(): Promise<Mb> {
 
 /** MP3 and FLAC need a small extra encoder, downloaded only when that format is chosen. */
 export async function ensureAudioEncoder(kind: "mp3" | "flac"): Promise<void> {
-  if (kind === "mp3" && !mp3Ready) {
-    (await import("@mediabunny/mp3-encoder")).registerMp3Encoder();
-    mp3Ready = true;
-  }
-  if (kind === "flac" && !flacReady) {
-    (await import("@mediabunny/flac-encoder")).registerFlacEncoder();
-    flacReady = true;
+  try {
+    if (kind === "mp3" && !mp3Ready) {
+      (await import("@mediabunny/mp3-encoder")).registerMp3Encoder();
+      mp3Ready = true;
+    }
+    if (kind === "flac" && !flacReady) {
+      (await import("@mediabunny/flac-encoder")).registerFlacEncoder();
+      flacReady = true;
+    }
+  } catch {
+    throw err("ENCODER_UNAVAILABLE", runtimeT("engineErrors.shared.audioEncoderUnavailable", { kind: kind.toUpperCase() }));
   }
 }
 
