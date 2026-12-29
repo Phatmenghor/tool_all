@@ -9,19 +9,19 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 ai=${1:?codex, antigravity or claude}
 while [ ! -e docs/parallel/STOP ]; do
   bash scripts/task.sh reap >/dev/null
-  # code tasks first; then Antigravity reviews screenshots first and the others check correctness first
-  order="W F V"; [ "$ai" = antigravity ] && order="W V F"
+  # code tasks first; V (visual review) tasks are DEFERRED TO OWNER and never claimed (user, 2026-12-29)
+  order="W F T"
   id=""
   for prefix in $order; do id=$(bash scripts/task.sh next "$ai" "$prefix") && break; id=""; done
   [ -n "$id" ] || { echo "queue empty"; exit 3; }
-  brief=BRIEF_UI_PASS; case "$id" in [FV]*) brief=BRIEF_VERIFY ;; esac
+  brief=BRIEF_UI_PASS; case "$id" in [FV]*) brief=BRIEF_VERIFY ;; T*) brief=BRIEF_KHMER ;; esac
   report=docs/parallel/reports/$id.md
   previous=$([ -f "$report" ] && echo "A previous worker left $report and partly changed files: continue from there.")
-  prompt="Read docs/parallel/$brief.md and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' docs/TASKS.tsv). $previous"
+  prompt="Read docs/parallel/$brief.md and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' docs/TASKS.tsv). It is already claimed for you as $ai: do not claim another task. NO screenshots and NO browser (user, 2026-12-29). Do not commit or push. Other workers edit other tool families now: stay inside the families of your slugs and re-read a file right before editing it. $previous"
   [ "$ai" = antigravity ] && prompt="$prompt Do NOT run any terminal command (none can be approved here): use only your file read, search and edit tools, and write tests not run in the report."
   echo "$(date '+%F %T') $ai starts $id"
   case "$ai" in
-    codex) codex exec -s workspace-write -C "$PWD" "$prompt" < /dev/null & ;;
+    codex|codex[0-9]) codex exec -s workspace-write -C "$PWD" "$prompt" < /dev/null & ;;
     antigravity) agy --mode accept-edits --print-timeout 30m -p "$prompt" < /dev/null & ;;
     claude) # edits are allowed; the only shell command allowed is a locked, targeted test run
       claude -p "$prompt Run tests only as: bash ../../scripts/with-lock.sh test -- npx vitest run <paths> (from shadowtools/frontend)." \

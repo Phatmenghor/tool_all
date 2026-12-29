@@ -76,7 +76,7 @@ const lua: Fn = (o) => {
 const perl: Fn = (o) => {
   const { value } = readJson(o);
   return out(
-    `use strict;\nuse warnings;\n\nmy $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`,
+    `use strict;\nuse warnings;\nuse utf8; # the string literals below are UTF-8\n\nmy $${ident((o.str("rootName", "data") ?? "data") || "data", "snake", "perl", true)} = ${perlLit(value, indentOpt(o))};\n`,
     "data.pl",
     {},
     undefined,

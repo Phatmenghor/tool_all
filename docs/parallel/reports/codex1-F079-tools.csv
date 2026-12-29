@@ -1,0 +1,48 @@
+slug,category,verdict,oracle,note
+nginx-user-agent-blocker,nginx-tools,PASS,Hand-specified directives and fixture option values,a07-security-cases.test.ts
+nginx-version-checker,nginx-tools,PASS,1.18 is an end-of-life line; a bare nginx header hides the version,a07-checkers.test.ts
+nginx-website-availability-checker,nginx-tools,PASS,503 is down and 2.5 s exceeds the 1.5 s limit,a07-checkers.test.ts
+password-entropy-crack-time-calculator,security-privacy-tools,PASS,reports the uniform model's length and entropy,k5-known-answers.test.ts
+pdf-to-excel,pdf-tools,PASS,puts the page text into worksheet cells,a07-converters.test.ts
+pdf-to-jpg,pdf-tools,PASS,renders every page at the chosen DPI into real images and a matching ZIP,pdf-client-conversions.test.ts
+pdf-to-png,pdf-tools,PASS,renders every page at the chosen DPI into real images and a matching ZIP,pdf-client-conversions.test.ts
+pdf-to-powerpoint,pdf-tools,PASS,"makes one slide per rendered page, sized like the page",a07-converters.test.ts supplied page rasters only
+pdf-to-word,pdf-tools,PASS,writes the page lines in order,a07-converters.test.ts
+php-cron-script-generator,cron-tools,PASS,crontab line carries the typed expression; lock and exit codes present,f018-generator-structure.test.ts
+php-uuid-code-generator,uuid,PASS,Language v4 API and inclusion toggle,codex-gen-contracts.test.ts
+png-to-pdf,pdf-tools,PASS,"combines PNG images into one PDF, one page each, in upload order",pdf-client-conversions.test.ts
+png-to-webp,image-tools,PASS,preserves all pixels of a two-color fixture within its codec tolerance,f076-correctness.test.ts
+powerpoint-to-images,document-office-tools,NOT TESTED,,Browser layout required for rendered output (six validation checks passed)
+powerpoint-to-pdf,pdf-tools,NOT TESTED,,Browser layout required for rendered output
+protect-pdf,pdf-tools,PASS,requires the supplied password and preserves the pages,a07-page-files.test.ts
+quartz-cron-to-spring-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+quartz-cron-to-unix-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+quartz-job-generator,cron-tools,PASS,annotations follow the toggles; JobBuilder identity quoted,f018-generator-structure.test.ts
+rearrange-pdf-pages,pdf-tools,PASS,moves the last page to the front,a07-page-files.test.ts
+rotate-pdf,pdf-tools,PASS,adds to the selected page's existing rotation,a07-page-files.test.ts
+rust-uuid-code-generator,uuid,PASS,Language v4 API and inclusion toggle,codex-gen-contracts.test.ts
+sign-pdf,pdf-tools,PASS,places the stamp on the specified page and within the specified rectangle,pdf-client-conversions.test.ts
+split-pdf,pdf-tools,PASS,preserves range boundaries and member order,a07-page-files.test.ts
+spring-cron-to-quartz-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+spring-cron-to-unix-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+sql-test-case-generator,sql-tools,PASS,SQLite enforcement and hand-counted violations after schema drift,a07-playground.test.ts
+unix-cron-to-quartz-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+unix-cron-to-spring-cron,cron-tools,PASS,hand conversion of cron field and weekday numbering,k4-known-answers.test.ts
+unlock-pdf,pdf-tools,PASS,exports pages readable without a password after authorized opening,a07-page-files.test.ts
+video-compressor-target-size,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-format-converter,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-merger-concatenator,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-mute-remove-audio,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-resizer-aspect-ratio-cropper,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-rotate-flip-editor,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-speed-changer,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-to-audio-extractor,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-to-gif-converter,video-tools,NOT TESTED,,Browser media pipeline required for file output
+video-trimmer-cutter,video-tools,NOT TESTED,,Browser media pipeline required for file output
+watermark-pdf,pdf-tools,PASS,stamps the text only on the selected page,a07-converters.test.ts
+webp-to-jpg,image-tools,PASS,preserves all pixels of a two-color fixture within its codec tolerance,f076-correctness.test.ts
+webp-to-png,image-tools,PASS,preserves all pixels of a two-color fixture within its codec tolerance,f076-correctness.test.ts
+word-to-pdf,pdf-tools,NOT TESTED,,Browser layout required for rendered output
+yaml-diff-checker,yaml-tools,PASS,hand diff,w4-known-answers.test.ts
+yaml-formatter,yaml-tools,PASS,js-yaml + Ruby Psych,w4-known-answers.test.ts
+yaml-path-tester,yaml-tools,PASS,hand selection,w4-known-answers.test.ts

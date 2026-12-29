@@ -694,7 +694,10 @@ const objcType = (t: TRef): string =>
               : `${t.name} *`;
 const objc: Render = (c) => {
   need(c);
-  return c.m.classes
+  // The classes refer to each other: forward-declare them so the header compiles whatever the order.
+  const names = c.m.classes.map((cl) => cl.name);
+  const head = names.length > 1 ? `@class ${names.join(", ")};\n\n` : "";
+  return head + c.m.classes
     .map(
       (cl) =>
         `@interface ${cl.name} : NSObject\n${fields(cl, "camel", "objc", true)

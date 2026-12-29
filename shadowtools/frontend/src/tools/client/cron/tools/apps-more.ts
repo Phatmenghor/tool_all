@@ -697,7 +697,9 @@ public sealed class ${cls}(ILogger<${cls}> log) : BackgroundService
 `,
         `${cls}.cs`,
       );
-    const sec = scheduleText(line(o, "schedule", "*/5 * * * *", true), "unix");
+    const typed = line(o, "schedule", "*/5 * * * *", true);
+    const withSeconds = typed.trim().split(/\s+/).length === 6;
+    const sec = scheduleText(typed, withSeconds ? "cron6" : "unix");
     return out(
       `${cm(sec.notes, "//")}// dotnet add package Cronos
 using Cronos;
@@ -706,7 +708,7 @@ using Microsoft.Extensions.Logging;
 
 public sealed class ${cls}(ILogger<${cls}> log) : BackgroundService
 {
-    private static readonly CronExpression Cron = CronExpression.Parse(${JSON.stringify(sec.expr)}, CronFormat.Standard);
+    private static readonly CronExpression Cron = CronExpression.Parse(${JSON.stringify(sec.expr)}, ${withSeconds ? "CronFormat.IncludeSeconds" : "CronFormat.Standard"});
     private static readonly TimeZoneInfo Zone = TimeZoneInfo.FindSystemTimeZoneById(${JSON.stringify(zone(o))});
 
     protected override async Task ExecuteAsync(CancellationToken stop)

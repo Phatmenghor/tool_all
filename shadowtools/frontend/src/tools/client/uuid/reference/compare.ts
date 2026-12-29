@@ -402,8 +402,8 @@ export const COMPARE_REFS: RefSet = {
     ],
     [
       "Collision odds",
-      "v4 has a larger random space; v7 only collides within the same millisecond and generator, with 74 random bits (or a counter) to separate them. Both are very low in normal use, and neither is a guarantee.",
-      "v4 មានលំហចៃដន្យធំជាង។ v7 បុកគ្នាតែក្នុងមីលីវិនាទី និង generator ដូចគ្នា ដោយមាន ៧៤ ប៊ីតចៃដន្យ (ឬឧបករណ៍រាប់) ដើម្បីបំបែក។ ទាំងពីរទាបខ្លាំងក្នុងការប្រើធម្មតា ហើយគ្មានមួយណាជាការធានាទេ។",
+      "v4 has a larger random space. v7 only collides within the same millisecond, with 74 remaining bits to distinguish IDs. A local counter can separate IDs from one generator. Independent generators can still collide.",
+      "v4 មានលំហចៃដន្យធំជាង។ v7 អាចស្ទួនគ្នាតែក្នុងមីលីវិនាទីដូចគ្នា ដោយប្រើប៊ីតនៅសល់ ៧៤ ដើម្បីសម្គាល់ ID ផ្សេងគ្នា។ ឧបករណ៍រាប់ក្នុង generator មួយអាចបំបែក ID របស់វា។ ID ពី generator ឯករាជ្យនៅតែអាចស្ទួនគ្នា។",
       "",
       "collision odds",
     ],

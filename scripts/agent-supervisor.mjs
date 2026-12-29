@@ -5,14 +5,16 @@
 import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, closeSync, existsSync, openSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { cpus, loadavg } from "node:os";
+import { PROFILES, readAll } from "./codex-accounts.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = (f) => root + f;
 // Claude about 75%, Codex 25% (user, 2026-12-28): 3+1, or 6+1 while the machine has room (user, 2026-12-29). Antigravity is disabled.
-const BASE = { codex: 1, claude: 3 };
-const ROOMY = { codex: 1, claude: 6 }; // user 2026-12-29: 6 Claude + 1 Codex, Antigravity off
-const MAX_CLAUDE = 6;
+const CODEX = PROFILES.map((p) => p.id); // codex1..codex3 = CODEX_HOME ~/.codex-account-N, each its own account
+const BASE = { claude: 3, codex1: 1, codex2: 1, codex3: 1 };
+const ROOMY = { claude: 5, codex1: 1, codex2: 1, codex3: 1 }; // user 2026-12-29: 5 Claude + 3 Codex profiles, Antigravity off
+const MAX_CLAUDE = 5;
 const MINUTE = 60_000;
 // Matched against the last lines of a failed run only.
 const CAUSES = [
@@ -22,8 +24,10 @@ const CAUSES = [
   ["rate limit", /rate.?limit|too many requests|\b429\b|overloaded/i, 5],
   ["context full", /context (length|window)|prompt is too long|maximum context/i, 0],
 ];
-const providers = Object.fromEntries(["codex", "claude"].map((ai) => [ai, { until: 0, reason: "", crashes: 0, capacity: null, probe: false }]));
+const providers = Object.fromEntries(["claude", ...CODEX].map((ai) => [ai, { until: 0, reason: "", crashes: 0, capacity: null, probe: false }]));
 const children = new Map(); // pid -> {ai, log}
+const profiles = {}; // codexN -> last reading from scripts/codex-accounts.mjs (no tokens, e-mails or account ids)
+const lastOk = {}; // ai -> ISO time of the last worker that exited 0
 let runs = 0;
 let capacityAt = 0;
 let handoffAt = 0;
@@ -40,20 +44,26 @@ const pending = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").f
 // Includes workers started by hand or by an earlier supervisor, so a restart never doubles them.
 const running = (ai) => sh("pgrep", ["-f", `agent-worker.sh ${ai}$`]).split("\n").filter(Boolean).length;
 
-/** Lowest remaining percentage per provider from scripts/ai-usage.sh; null when it cannot be read. */
-function readCapacity() {
-  const text = sh("bash", ["scripts/ai-usage.sh"]).replace(/\x1b\[[0-9;]*m/g, "");
-  const block = (start, end) => text.slice(text.indexOf(start), end ? text.indexOf(end) : undefined);
-  const lowest = (part, label) => {
-    const found = [...part.matchAll(new RegExp(`${label}.*?([\\d.]+)%`, "g"))].map((m) => Number(m[1]));
-    return found.length ? Math.min(...found) : null;
-  };
-  providers.codex.capacity = lowest(block("Codex (OpenAI)", "Gemini (Antigravity)"), "(?:5-hour|Weekly) limit");
+/** Reads every Codex profile through its own app-server (account/read, account/rateLimits/read). A profile that is signed out,
+ * blocked or at its limit gets no new worker until its reported reset time; nothing is retried against an exhausted account. */
+async function readCapacity() {
+  for (const r of await readAll()) {
+    profiles[r.id] = { ...r, readAt: Date.now() };
+    const p = providers[r.id];
+    const left = r.usedPrimary == null ? null : 100 - Math.max(r.usedPrimary, r.usedSecondary ?? 0);
+    p.capacity = left;
+    if (r.auth === false) { p.until = Date.now() + 30 * MINUTE; p.reason = "sign-in (codex login with this CODEX_HOME)"; }
+    else if (r.auth && (r.allowed === false || r.reachedType)) {
+      p.until = Math.max(Date.now() + 5 * MINUTE, (r.retryAt ?? 0) * 1000 + 60_000);
+      p.reason = `usage limit (${r.reachedType ?? "blocked"}); back at ${new Date(p.until).toISOString().slice(11, 16)}Z`;
+    } else if (r.auth && left !== null && left < 2) { p.until = Date.now() + 30 * MINUTE; p.reason = `usage limit (${left}% left)`; }
+    else if (r.auth && p.reason && /^(usage limit|sign-in)/.test(p.reason) && p.until <= Date.now()) { p.reason = ""; p.until = 0; }
+  }
 }
 
 function unavailable(ai) {
   const p = providers[ai];
-  if (p.capacity !== null && p.capacity < 2) return `usage limit (${p.capacity}% left)`;
+  if (ai !== "claude" && profiles[ai]?.auth === false) return p.reason || "sign-in";
   if (Date.now() < p.until) return p.reason;
   if (ai === "claude" && !/"loggedIn":\s*true/.test(sh("claude", ["auth", "status"]))) return "sign-in (run: claude auth login)";
   return "";
@@ -62,25 +72,78 @@ function unavailable(ai) {
 function start(ai) {
   const log = `/private/tmp/claude-501/run-${ai}-${Date.now()}-${++runs}.log`;
   const out = openSync(log, "a");
-  const child = spawn("bash", ["scripts/agent-worker.sh", ai], { cwd: root, env: { ...process.env, ONESHOT: "1" }, stdio: ["ignore", out, out] });
+  const home = PROFILES.find((x) => x.id === ai)?.home; // explicit CODEX_HOME: shell functions do not exist in this background process
+  const child = spawn("bash", ["scripts/agent-worker.sh", ai], { cwd: root, env: { ...process.env, ONESHOT: "1", ...(home ? { CODEX_HOME: home } : {}) }, stdio: ["ignore", out, out] });
   closeSync(out);
   children.set(child.pid, { ai, log });
   child.on("exit", (code) => {
     children.delete(child.pid);
     const p = providers[ai];
-    if (code === 0) Object.assign(p, { crashes: 0, probe: false });
+    if (code === 0) { Object.assign(p, { crashes: 0, probe: false }); lastOk[ai] = new Date().toISOString(); }
     if (code !== 10) return;
     const tail = readFileSync(log, "utf8").split("\n").slice(-20).join("\n");
     const [reason, , minutes] = CAUSES.find(([, pattern]) => pattern.test(tail)) ?? ["crash"];
     p.reason = reason;
     p.probe = reason === "usage limit"; // after the pause try a single worker until one succeeds
+    if (ai !== "claude") readCapacity().catch(() => {}); // refresh this profile now: its reset time decides the pause
     p.until = Date.now() + (minutes ?? Math.min(30, 2 ** p.crashes++)) * MINUTE;
     note(`${ai} stopped: ${reason}; log ${log}`);
   });
 }
 
+
+// ---- machine and scaling -------------------------------------------------------------------------------------------
+const START_TOTAL = 6, MAX_TOTAL = 10;
+let allowedTotal = START_TOTAL;   // total agents (in-app Claude + Codex profiles) this machine should carry; moves 6 -> 8 -> 10 and back
+let lastScaleAt = 0;
+let lastSwap = null;
+let throughputThen = null;        // done tasks/hour when we last scaled up
+const numberOf = (text, pattern) => Number(pattern.exec(text)?.[1] ?? NaN);
+function machine() {
+  const swapUsed = numberOf(sh("sysctl", ["-n", "vm.swapusage"]), /used = ([\d.]+)/);
+  const swapDelta = lastSwap === null || Number.isNaN(swapUsed) ? 0 : swapUsed - lastSwap; // MB since the last sample
+  lastSwap = swapUsed;
+  const cpuSum = sh("ps", ["-A", "-o", "%cpu="]).split("\n").reduce((a, l) => a + (Number(l) || 0), 0);
+  const therm = sh("pmset", ["-g", "therm"]);
+  const limit = numberOf(therm, /CPU_Speed_Limit\s*=\s*(\d+)/);
+  const disk = sh("df", ["-k", "/"]).split("\n")[1]?.split(/\s+/) ?? [];
+  return {
+    cpuPercent: Math.round(cpuSum / cpus().length), load: Number(loadavg()[0].toFixed(2)), cores: cpus().length,
+    memoryFreePercent: numberOf(sh("memory_pressure", ["-Q"]), /free percentage:\s*(\d+)/),
+    swapUsedMB: Math.round(swapUsed), swapDeltaMB: Math.round(swapDelta),
+    diskFreeGB: Math.round(Number(disk[3]) / 1048576), thermalLimit: Number.isNaN(limit) ? null : limit, // 100 = no throttling
+    gpu: "not used: Claude and Codex inference is remote; the local workloads here are CPU-bound",
+  };
+}
+function tasksDone(hours) {
+  const cutoff = Date.now() - hours * 3_600_000;
+  return readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => {
+    const c = l.split("\t");
+    return c[1] === "done" && Date.parse(c[3]?.replace(" ", "T") + ":00") >= cutoff;
+  }).length;
+}
+function rescale(m, activeTotal) {
+  if (Date.now() - lastScaleAt < 5 * MINUTE) return;
+  const pressure = m.memoryFreePercent < 25 || m.load > m.cores * 1.5 || m.swapDeltaMB > 300 || (m.thermalLimit !== null && m.thermalLimit < 100);
+  const roomy = m.memoryFreePercent > 45 && m.load < m.cores * 0.9 && m.swapDeltaMB <= 50 && (m.thermalLimit === null || m.thermalLimit >= 100);
+  const rate = tasksDone(1);
+  let next = allowedTotal;
+  let why = "";
+  if (pressure && allowedTotal > START_TOTAL - 2) { next = Math.max(4, allowedTotal - 2); why = `pressure (free ${m.memoryFreePercent}%, load ${m.load}, swap ${m.swapDeltaMB >= 0 ? "+" : ""}${m.swapDeltaMB} MB)`; }
+  else if (roomy && activeTotal >= allowedTotal && allowedTotal < MAX_TOTAL) {
+    // only grow while the last growth paid off: done/hour did not fall since we scaled up
+    if (throughputThen === null || rate >= throughputThen * 0.8) { next = allowedTotal + 2; throughputThen = rate; why = `room (free ${m.memoryFreePercent}%, load ${m.load}); done/h ${rate}`; }
+  } else if (roomy && allowedTotal < START_TOTAL) { next = START_TOTAL; why = "pressure gone"; }
+  if (next !== allowedTotal) {
+    appendFileSync(file("docs/parallel/scale-history.log"), `${new Date().toISOString().slice(0, 19)} ${allowedTotal} -> ${next}: ${why}\n`);
+    note(`scale ${allowedTotal} -> ${next}: ${why}`);
+    allowedTotal = next;
+    lastScaleAt = Date.now();
+  }
+}
+
 let previous = "";
-function tick() {
+async function tick() {
   if (existsSync(file("docs/parallel/STOP"))) process.exit(0);
   sh("bash", ["scripts/task.sh", "reap"]);
   if (Date.now() - handoffAt > 5 * MINUTE) {
@@ -89,29 +152,37 @@ function tick() {
   }
   if (Date.now() - capacityAt > 5 * MINUTE) {
     capacityAt = Date.now();
-    readCapacity();
+    await readCapacity().catch(() => {});
   }
   const reasons = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, unavailable(ai)]));
-  const free = Number(/free percentage:\s*(\d+)/.exec(sh("memory_pressure", ["-Q"]))?.[1] ?? 100);
-  const load = loadavg()[0];
-  const mix = load < cpus().length && free > 40 ? ROOMY : BASE;
-  const lost = reasons.codex ? mix.codex : 0;
-  const target = { codex: reasons.codex ? 0 : mix.codex, claude: reasons.claude ? 0 : Math.min(MAX_CLAUDE, mix.claude + lost) };
-  const swap = Number(/used = (\d+)/.exec(sh("sysctl", ["-n", "vm.swapusage"]))?.[1] ?? 0);
-  const busy = free < 15 || load > cpus().length * 2 || (swap > 8192 && free < 30); // macOS keeps swap long after the pressure is gone; no new processes until it calms down
+  const m = machine();
+  const free = Number.isNaN(m.memoryFreePercent) ? 100 : m.memoryFreePercent;
+  const load = m.load;
+  const claudeActive = readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => /^[A-Z]+\d+\tactive\tclaude\t/.test(l)).length; // in-app Claude workers claim as claude
+  const mix = ROOMY;
+  // headless Claude needs `claude auth login`; in-app Claude workers are started by the lead session and are not counted here
+  const target = { claude: reasons.claude ? 0 : Math.min(MAX_CLAUDE, mix.claude), ...Object.fromEntries(CODEX.map((id) => [id, reasons[id] ? 0 : mix[id]])) };
+  const swap = m.swapUsedMB;
+  const busy = free < 15 || load > cpus().length * 2 || (swap > 8192 && free < 30) || m.swapDeltaMB > 500; // macOS keeps swap long after the pressure is gone; no new processes until it calms down
   const active = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, running(ai)]));
   for (const [ai, p] of Object.entries(providers)) if (p.probe) target[ai] = Math.min(target[ai], 1);
   const queue = pending();
+  const activeCodex = CODEX.reduce((a, id) => a + active[id], 0);
+  rescale(m, claudeActive + activeCodex);
+  // Codex profiles fill whatever the allowed total leaves after the in-app Claude workers
+  let codexRoom = Math.max(0, allowedTotal - claudeActive - activeCodex);
   // one new worker per tick, so the load is measured before the next one
-  const next = busy || !queue ? undefined : Object.keys(BASE).find((ai) => active[ai] < target[ai]);
+  const next = busy || !queue || codexRoom <= 0 ? undefined : Object.keys(BASE).find((ai) => active[ai] < target[ai]);
   if (next) start(next);
   const summary = JSON.stringify([target, reasons]);
   if (summary !== previous) note(`mix ${Object.entries(target).map(([a, n]) => `${a}=${n}`).join(" ")}${Object.entries(reasons).filter(([, r]) => r).map(([a, r]) => `; ${a}: ${r}`).join("")}`);
   previous = summary;
-  const state = { at: new Date().toISOString(), target, active, reasons, capacity: Object.fromEntries(Object.entries(providers).map(([a, p]) => [a, p.capacity])), pending: queue, memoryFree: free, load, holding: busy };
+  const state = { at: new Date().toISOString(), profiles: Object.fromEntries(Object.entries(profiles).map(([id, r]) => [id, { auth: r.auth, plan: r.plan, workspace: r.workspace, allowed: r.allowed, reachedType: r.reachedType, usedPrimary: r.usedPrimary, usedSecondary: r.usedSecondary, resetsPrimary: r.resetsPrimary, resetsSecondary: r.resetsSecondary, retryAt: r.retryAt, readAt: new Date(r.readAt).toISOString(), lastOk: lastOk[id] ?? null, error: r.error ?? null }])), target, active, reasons, capacity: Object.fromEntries(Object.entries(providers).map(([a, p]) => [a, p.capacity])), pending: queue, memoryFree: free, load, holding: busy, machine: m, scale: { allowedTotal, max: MAX_TOTAL, claudeActive, totalActive: claudeActive + activeCodex }, done: { lastHour: tasksDone(1), last24h: tasksDone(24) } };
   writeFileSync(file("docs/parallel/supervisor.json.tmp"), JSON.stringify(state));
   renameSync(file("docs/parallel/supervisor.json.tmp"), file("docs/parallel/supervisor.json"));
 }
 
-tick();
-setInterval(tick, 20_000);
+let ticking = false;
+const safeTick = async () => { if (ticking) return; ticking = true; try { await tick(); } catch (error) { note(`tick failed: ${error.message}`); } finally { ticking = false; } };
+await safeTick();
+setInterval(safeTick, 30_000);

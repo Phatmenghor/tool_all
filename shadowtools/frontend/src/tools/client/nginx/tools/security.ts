@@ -310,7 +310,7 @@ genTool({
         h.sub("map", ["$http_origin", "$cors_origin"], "free", (m) => {
           m.entry("default", '""');
           for (const o of origins) {
-            if (o.includes("*")) m.entry(`"~^${o.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\\\*/g, "[a-z0-9-]+")}$"`, "$http_origin");
+            if (o.includes("*")) m.entry(`"~^${o.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[a-z0-9-]+")}$"`, "$http_origin");
             else m.entry(q(o), "$http_origin");
           }
         });
@@ -1186,7 +1186,7 @@ genTool({
         if (c.o.bool("traversal", true))
           h.sub("map", ["$request_uri", "$bad_uri"], "free", (m) => {
             m.entry("default", 0);
-            m.entry('"~*(\\.\\./|\\.\\.%2f|%2e%2e|%00|\\\\\\.\\\\\\.)"', 1);
+            m.entry('"~*(\\.\\./|\\.\\.\\\\\\\\|\\.\\.%2f|\\.\\.%5c|%2e%2e|%00)"', 1);
           });
       },
       server(s) {
@@ -1427,7 +1427,9 @@ genTool({
     const level = c.o.choice("level", ["basic", "strict", "paranoid"] as const, "strict");
     const strict = level !== "basic";
     const para = level === "paranoid";
-    const tls = tlsFromOptions(c);
+    const tlsBase = tlsFromOptions(c);
+    // securityHeaders() below emits the single HSTS header (with preload when paranoid), so the TLS scaffold must not add a second one.
+    const tls = tlsBase ? { ...tlsBase, hsts: false } : undefined;
     const nodes = scaffold(c, {
       domain: domainOpt(c),
       tls: tls && { ...tls, profile: para ? "modern" : "intermediate", ocsp: strict },
