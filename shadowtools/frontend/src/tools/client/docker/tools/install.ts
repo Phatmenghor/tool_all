@@ -1,6 +1,6 @@
 /* Docker Tools: installation and platform tools, part 1 (engine, plugins, Linux distributions, Desktop guides, WSL2). */
 import { DISTROS, DISTRO_LABEL, repoInstall, distroOf, archOf, type Distro } from "../core/c-install";
-import { bo, invalid, lim, nu, se, tool, tx, type DockerOption, type DockerTool } from "../core/c-kit";
+import { bo, invalid, lim, nu, pick, se, tool, tx, type DockerOption, type DockerTool } from "../core/c-kit";
 import { out } from "../core/spec";
 import { installMore } from "./install-more";
 
@@ -379,39 +379,65 @@ export const installTools: Record<string, DockerTool> = {
     run: (o) => {
       const si = o.str("chip", "apple-silicon") === "apple-silicon";
       const L = [
-        "# Docker Desktop on macOS",
+        pick(["# Docker Desktop on macOS", "# Docker Desktop លើ macOS"]),
         "",
-        "## 1. Install",
+        pick(["## 1. Install", "## 1. ដំឡើង"]),
         ...(o.str("installer", "homebrew") === "homebrew"
           ? ["```bash", "brew install --cask docker", "```"]
           : [
-              `Download the ${si ? "Apple silicon" : "Intel"} .dmg from https://docs.docker.com/desktop/setup/install/mac-install/, open it and drag Docker to Applications.`,
+              pick([
+                `Download the ${si ? "Apple silicon" : "Intel"} .dmg from https://docs.docker.com/desktop/setup/install/mac-install/, open it and drag Docker to Applications.`,
+                `ទាញយកឯកសារ .dmg សម្រាប់ ${si ? "Apple silicon" : "Intel"} ពី https://docs.docker.com/desktop/setup/install/mac-install/ រួចបើកឯកសារ ហើយអូស Docker ទៅថត Applications។`,
+              ]),
             ]),
-        "Open Docker from Applications and accept the license agreement. Wait for the whale icon to report that Docker is running.",
+        pick([
+          "Open Docker from Applications and accept the license agreement. Wait for the whale icon to report that Docker is running.",
+          "បើក Docker ពីថត Applications ហើយយល់ព្រមតាមលក្ខខណ្ឌអាជ្ញាប័ណ្ណ។ រង់ចាំរហូតដល់រូបត្រីបាឡែនបង្ហាញថា Docker កំពុងដំណើរការ។",
+        ]),
         "",
         ...(si
           ? [
-              "## 2. Apple silicon: Rosetta (only for amd64 images)",
+              pick(["## 2. Apple silicon: Rosetta (only for amd64 images)", "## 2. Apple silicon៖ Rosetta (សម្រាប់តែ image amd64)"]),
               "```bash",
               "softwareupdate --install-rosetta --agree-to-license",
               "```",
-              "Docker Desktop's setting 'Use Rosetta for x86_64/amd64 emulation' makes amd64 images faster.",
+              pick([
+                "Docker Desktop's setting 'Use Rosetta for x86_64/amd64 emulation' makes amd64 images faster.",
+                "ការកំណត់ Use Rosetta for x86_64/amd64 emulation ក្នុង Docker Desktop ជួយឱ្យ image amd64 ដំណើរការលឿនជាងមុន។",
+              ]),
               "",
             ]
           : []),
-        `## ${si ? "3" : "2"}. Verify`,
+        pick([`## ${si ? "3" : "2"}. Verify`, `## ${si ? "3" : "2"}. ផ្ទៀងផ្ទាត់`]),
         "```bash",
         "docker version",
         "docker compose version",
         "docker run --rm hello-world",
-        si ? "docker run --rm --platform linux/amd64 alpine uname -m   # x86_64 under emulation" : "docker run --rm alpine uname -m",
+        si
+          ? pick([
+              "docker run --rm --platform linux/amd64 alpine uname -m   # x86_64 under emulation",
+              "docker run --rm --platform linux/amd64 alpine uname -m   # ត្រាប់តាមស្ថាបត្យកម្ម x86_64",
+            ])
+          : "docker run --rm alpine uname -m",
         "```",
         "",
-        "## Good to know",
-        "- Docker runs in a Linux virtual machine: set memory, CPUs and disk in Settings, Resources.",
-        "- Bind mounts cross the VM boundary and are slower than named volumes; prefer volumes for databases and node_modules.",
-        "- --network host is limited because the host is the VM; publish ports with -p. Containers reach your Mac as host.docker.internal.",
-        "- Alternatives with the same CLI: Colima, Rancher Desktop, Podman Desktop.",
+        pick(["## Good to know", "## ចំណុចគួរដឹង"]),
+        pick([
+          "- Docker runs in a Linux virtual machine: set memory, CPUs and disk in Settings, Resources.",
+          "- Docker ដំណើរការក្នុងម៉ាស៊ីននិម្មិត Linux។ កំណត់អង្គចងចាំ CPU និងថាសក្នុង Settings > Resources។",
+        ]),
+        pick([
+          "- Bind mounts cross the VM boundary and are slower than named volumes; prefer volumes for databases and node_modules.",
+          "- Bind mount ឆ្លងកាត់ព្រំដែនម៉ាស៊ីននិម្មិត ហើយយឺតជាង named volume។ សម្រាប់មូលដ្ឋានទិន្នន័យ និង node_modules គួរប្រើ volume។",
+        ]),
+        pick([
+          "- --network host is limited because the host is the VM; publish ports with -p. Containers reach your Mac as host.docker.internal.",
+          "- ជម្រើស --network host មានដែនកំណត់ ព្រោះ host ជាម៉ាស៊ីននិម្មិត។ ប្រើ -p ដើម្បីបើកច្រក។ Container អាចភ្ជាប់ទៅ Mac របស់អ្នកតាម host.docker.internal។",
+        ]),
+        pick([
+          "- Alternatives with the same CLI: Colima, Rancher Desktop, Podman Desktop.",
+          "- ជម្រើសផ្សេងទៀតដែលប្រើ CLI ដូចគ្នា៖ Colima, Rancher Desktop និង Podman Desktop។",
+        ]),
       ];
       return out(L.join("\n"), "docker-macos-setup.md", { chip: o.str("chip", "apple-silicon") }, "text/markdown");
     },

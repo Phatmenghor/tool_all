@@ -1,6 +1,6 @@
 /* Agent C: generated scripts and configurations of the deployment, CI/CD, Swarm and installation tools are syntactically valid and never contain unsafe patterns. */
 import { execFileSync } from "node:child_process";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { parseYaml } from "../../yaml/core";
 import type { DockerTool } from "../core/spec";
 import { parseCompose } from "../core/compose";
@@ -61,6 +61,26 @@ const YAML_TOOLS = new Set([
 ]);
 
 describe("generated output", () => {
+  it("localizes Swarm configuration findings and preserves the service name", async () => {
+    const tool = swarmTools["docker-swarm-configuration-analyzer"];
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const text = await gen(tool, {
+        input: "services:\n  web:\n    image: nginx:1.27\n    deploy:\n      replicas: 1\n",
+      });
+      expect(text.trimEnd().split("\n")).toEqual([
+        "# ការពិនិត្យការកំណត់ Swarm",
+        "",
+        "- web: មាន replica ចំនួន 1៖ គ្មាន replica បម្រុងពេល node មានបញ្ហា ឬពេលធ្វើបច្ចុប្បន្នភាព។",
+        "- web: គ្មានការកំណត់កម្រិតប្រើប្រាស់ធនធាន។",
+        "- web: គ្មានការត្រួតពិនិត្យស្ថានភាពដំណើរការ។",
+        "- web: គ្មានគោលការណ៍ធ្វើបច្ចុប្បន្នភាព (លំនាំដើម៖ stop-first)។",
+        "- web: គ្មានលក្ខខណ្ឌកំណត់ទីតាំង (អាចដំណើរការលើ manager)។",
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it.each(all.map((x) => [x.slug, x.i] as const))("%s sample %i", async (slug, i) => {
     const x = all.find((y) => y.slug === slug && y.i === i)!;
     const text = await gen(x.t, x.s);

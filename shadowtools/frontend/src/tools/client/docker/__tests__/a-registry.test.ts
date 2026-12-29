@@ -60,6 +60,23 @@ describe("registry tools", () => {
     await expect(run(T["azure-acr-login-command-generator"], "", { registry: "BAD_NAME" })).rejects.toThrow();
     await expect(run(T["google-artifact-registry-login-command-generator"], "", { project: "x; rm" })).rejects.toThrow();
   });
+  it.each(["az-login", "token", "service-principal"])("localizes Azure ACR %s instructions", async (method) => {
+    const tool = T["azure-acr-login-command-generator"];
+    const opts = { ...tool.samples[0], method, shell: "bash" };
+    const originalLanguage = document.documentElement.lang;
+    try {
+      document.documentElement.lang = "en";
+      const english = (await run(tool, "", opts)).text.split("\n");
+      document.documentElement.lang = "km";
+      const khmer = (await run(tool, "", opts)).text.split("\n");
+      const comments = khmer.filter((line) => line.startsWith("#"));
+      expect(comments.length).toBeGreaterThan(0);
+      for (const line of comments) expect(line).toMatch(/[\u1780-\u17ff]/);
+      expect(khmer.filter((line) => !line.startsWith("#"))).toEqual(english.filter((line) => !line.startsWith("#")));
+    } finally {
+      document.documentElement.lang = originalLanguage;
+    }
+  });
   it("destructive tools preview first and gate the real action", async () => {
     const gc = await run(T["docker-registry-garbage-collection-command-generator"], "", {
       container: "registry",

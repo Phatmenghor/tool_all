@@ -1,6 +1,6 @@
 /* Docker Tools: troubleshooting analyzers. One engine (core/c-diag.ts) matches pasted output against known patterns; each tool selects its own categories. */
 import { renderFindings, scan, type Cat } from "../core/c-diag";
-import { inputD, lim, tool, type DockerTool } from "../core/c-kit";
+import { inputD, lim, pick, tool, type DockerTool } from "../core/c-kit";
 import { out } from "../core/spec";
 import { troubleshootingMore } from "./troubleshooting-more";
 
@@ -8,6 +8,7 @@ interface Cfg {
   slug: string;
   kh: string;
   title: string;
+  titleKh?: string;
   /** English and Khmer noun phrase: "build errors". */
   what: [string, string];
   cats: readonly Cat[] | null;
@@ -46,7 +47,7 @@ function analyzer(c: Cfg): DockerTool {
     refs: c.refs ?? ["cli-reference", "run-reference"],
     run: (_o, text) => {
       const r = scan(text, c.cats);
-      return out(renderFindings(c.title, r), "docker-analysis.md", { findings: r.findings.length }, "text/markdown");
+      return out(renderFindings(pick([c.title, c.titleKh ?? c.title]), r), "docker-analysis.md", { findings: r.findings.length }, "text/markdown");
     },
   });
 }
@@ -56,6 +57,7 @@ const CFG: Cfg[] = [
     slug: "docker-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុស Docker",
     title: "Docker Error Analysis",
+    titleKh: "ការវិភាគកំហុស Docker",
     what: ["Docker errors", "កំហុស Docker"],
     cats: null,
     s: [
@@ -81,6 +83,7 @@ const CFG: Cfg[] = [
     slug: "docker-compose-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុស Docker Compose",
     title: "Docker Compose Error Analysis",
+    titleKh: "ការវិភាគកំហុស Docker Compose",
     what: ["Compose errors", "កំហុស Compose"],
     cats: ["compose", "dependency", "env"],
     s: [
@@ -139,6 +142,7 @@ const CFG: Cfg[] = [
     slug: "docker-port-binding-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសចងច្រក Docker",
     title: "Port Binding Error Analysis",
+    titleKh: "ការវិភាគកំហុសចងច្រក Docker",
     what: ["port binding errors", "កំហុសចងច្រក"],
     cats: ["port"],
     s: ["Bind for 0.0.0.0:8080 failed: port is already allocated", "Error: listen EADDRINUSE: address already in use :::3000"],
@@ -162,6 +166,7 @@ const CFG: Cfg[] = [
     slug: "docker-image-pull-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសទាញ Docker Image",
     title: "Image Pull Error Analysis",
+    titleKh: "ការវិភាគកំហុសទាញ Docker Image",
     what: ["image pull errors", "កំហុសទាញ image"],
     cats: ["pull", "network", "tls", "proxy", "arch", "auth"],
     s: [
@@ -175,6 +180,7 @@ const CFG: Cfg[] = [
     slug: "docker-image-push-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុស Push Docker Image",
     title: "Image Push Error Analysis",
+    titleKh: "ការវិភាគកំហុស Push Docker Image",
     what: ["image push errors", "កំហុស push image"],
     cats: ["push", "auth", "network", "tls"],
     s: ["denied: requested access to the resource is denied", "received unexpected HTTP status: 413 Request Entity Too Large"],
@@ -185,6 +191,7 @@ const CFG: Cfg[] = [
     slug: "docker-registry-authentication-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសផ្ទៀងផ្ទាត់ Registry",
     title: "Registry Authentication Error Analysis",
+    titleKh: "ការវិភាគកំហុសផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Registry",
     what: ["registry login errors", "កំហុសចូល registry"],
     cats: ["auth", "push", "pull"],
     sensitive: true,
@@ -212,6 +219,7 @@ const CFG: Cfg[] = [
     slug: "docker-proxy-connection-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសតភ្ជាប់ Proxy",
     title: "Proxy Connection Error Analysis",
+    titleKh: "ការវិភាគកំហុសតភ្ជាប់ Proxy",
     what: ["proxy errors", "កំហុស proxy"],
     cats: ["proxy", "network", "tls"],
     sensitive: true,
@@ -239,6 +247,7 @@ const CFG: Cfg[] = [
     slug: "docker-disk-space-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសទំហំថាស Docker",
     title: "Disk Space Error Analysis",
+    titleKh: "ការវិភាគកំហុសទំហំថាស Docker",
     what: ["disk space errors", "កំហុសទំហំថាស"],
     cats: ["disk", "cache"],
     s: [
@@ -265,6 +274,7 @@ const CFG: Cfg[] = [
     slug: "docker-environment-variable-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសអថេរបរិស្ថាន Docker",
     title: "Environment Variable Error Analysis",
+    titleKh: "ការវិភាគកំហុសអថេរបរិស្ថាន Docker",
     what: ["environment variable errors", "កំហុសអថេរបរិស្ថាន"],
     cats: ["env", "compose"],
     sensitive: true,
@@ -279,6 +289,7 @@ const CFG: Cfg[] = [
     slug: "docker-daemon-connection-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសតភ្ជាប់ Docker Daemon",
     title: "Daemon Connection Error Analysis",
+    titleKh: "ការវិភាគកំហុសតភ្ជាប់ Docker Daemon",
     what: ["daemon connection errors", "កំហុសតភ្ជាប់ daemon"],
     cats: ["daemon", "permission"],
     s: [
@@ -292,6 +303,7 @@ const CFG: Cfg[] = [
     slug: "docker-selinux-permission-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសសិទ្ធិ SELinux",
     title: "SELinux Permission Error Analysis",
+    titleKh: "ការវិភាគកំហុសសិទ្ធិ SELinux",
     what: ["SELinux denials", "ការបដិសេធ SELinux"],
     cats: ["selinux", "permission", "volume"],
     s: [
@@ -305,6 +317,7 @@ const CFG: Cfg[] = [
     slug: "docker-compose-dependency-error-analyzer",
     kh: "ឧបករណ៍វិភាគកំហុសពឹងផ្អែក Docker Compose",
     title: "Compose Dependency Error Analysis",
+    titleKh: "ការវិភាគកំហុសភាពអាស្រ័យ Docker Compose",
     what: ["Compose dependency errors", "កំហុសពឹងផ្អែក Compose"],
     cats: ["dependency", "compose", "health"],
     s: [

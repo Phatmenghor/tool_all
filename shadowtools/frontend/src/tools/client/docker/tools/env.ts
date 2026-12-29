@@ -28,6 +28,7 @@ import {
   type DockerTool,
   type Json,
 } from "../core/b-kit";
+import { pick } from "../core/c-kit";
 import { findSecrets } from "../core/b-sec";
 import {
   SECRET_KEY,
@@ -205,18 +206,24 @@ export const envTools: Record<string, DockerTool> = {
         });
       return out(
         join(
-          cmt(".env (keep out of git; commit a .env.example without values):"),
+          cmt(pick([
+            ".env (keep out of git; commit a .env.example without values):",
+            ".env (កុំបញ្ចូលក្នុង Git។ បញ្ចូលឯកសារ .env.example ដែលគ្មានតម្លៃ)៖",
+          ])),
           items.map((x) => `${x.k}=${writeValue(hidden(x) ? "" : x.v)}`).join("\n"),
-          cmt("Compose Specification:"),
+          cmt(pick(["Compose Specification:", "តាមលក្ខណៈបច្ចេកទេស Compose៖"])),
           `services:\n  ${yq(svc)}:\n    image: your-image:tag\n    environment:\n${items.map((x) => `      ${x.k}: \${${x.k}${hidden(x) || x.v === "" ? `:?set ${x.k}` : `:-${x.v.replace(/[}$]/g, "")}`}}`).join("\n")}`,
-          cmt("docker run (values come from your shell, never typed here):"),
+          cmt(pick([
+            "docker run (values come from your shell, never typed here):",
+            "docker run (តម្លៃមកពី shell របស់អ្នក។ កុំវាយតម្លៃនៅទីនេះ)៖",
+          ])),
           block(
             shell,
             ["docker", "run", "-d"],
             items.map((x) => ["-e", x.k]),
             ["your-image:tag"],
           ),
-          cmt("or: " + line(shell, "docker", "run", "--env-file", ".env", "your-image:tag")),
+          cmt(pick(["or: ", "ឬ៖ "]) + line(shell, "docker", "run", "--env-file", ".env", "your-image:tag")),
         ),
         "env.txt",
       );

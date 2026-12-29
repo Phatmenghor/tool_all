@@ -585,7 +585,7 @@ export const checkTools: Record<string, EncTool> = {
             status: "mismatch",
             encodedBytes: enc.length,
             firstMismatch: at + 1,
-            note: `${b.length} bytes in, ${back.length} bytes back`,
+            note: pick(D(`${b.length} bytes in, ${back.length} bytes back`, `បញ្ចូល ${b.length} បៃ ទទួលបានមកវិញ ${back.length} បៃ`)),
           };
         } catch (e) {
           if (id === "z85" && b.length % 4)
@@ -594,7 +594,10 @@ export const checkTools: Record<string, EncTool> = {
               status: "skipped",
               encodedBytes: null,
               firstMismatch: null,
-              note: "Z85 only encodes whole 4-byte groups (input is not a multiple of 4)",
+              note: pick(D(
+                "Z85 only encodes whole 4-byte groups (input is not a multiple of 4)",
+                "Z85 អាចអ៊ិនកូដតែក្រុមដែលមាន 4 បៃពេញប៉ុណ្ណោះ (ចំនួនបៃបញ្ចូលមិនមែនជាពហុគុណនៃ 4 ទេ)។",
+              )),
             };
           return { codec: id, status: "error", encodedBytes: null, firstMismatch: null, note: e instanceof Error ? e.message : String(e) };
         }

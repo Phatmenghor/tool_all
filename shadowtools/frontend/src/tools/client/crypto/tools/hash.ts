@@ -189,7 +189,15 @@ const checksumTool = (
 ): CTool =>
   tool([area(), inputEnc, ...opts, ...extra], async (o, ctx) => {
     const d = bytesIn(o, ctx);
-    return { checksum: name, inputBytes: d.length, value: await fn(d, o), note: "Non-cryptographic: detects accidents, not tampering." };
+    const isKhmer = typeof document !== "undefined" && document.documentElement.lang === "km";
+    return {
+      checksum: name,
+      inputBytes: d.length,
+      value: await fn(d, o),
+      note: isKhmer
+        ? "មិនមែនជាមុខងារគ្រីបតូទេ។ វារកឃើញកំហុសដោយចៃដន្យ ប៉ុន្តែមិនអាចរកឃើញការកែប្រែដោយចេតនាបានទេ។"
+        : "Non-cryptographic: detects accidents, not tampering.",
+    };
   });
 
 async function readFiles(files: File[], min = 1): Promise<{ name: string; data: Bytes }[]> {

@@ -400,7 +400,7 @@ export const programmingTools: Record<string, Body> = {
             `            new ${pascal(x.entity)} { Id = ${i + 1}, ${entityFields(x)
               .map(
                 (f) =>
-                  `${pascal(f.name)} = ${typeof r[f.name] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(String(r[f.name])) ? `new DateTime(${String(r[f.name]).split("-").map(Number).join(", ")})` : typeof r[f.name] === "string" ? J(r[f.name]) : typeof r[f.name] === "number" && !Number.isInteger(r[f.name]) ? `${String(r[f.name])}m` : String(r[f.name])}`,
+                  `${pascal(f.name)} = ${typeof r[f.name] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(String(r[f.name])) ? `new System.DateTime(${String(r[f.name]).split("-").map(Number).join(", ")})` : typeof r[f.name] === "string" ? J(r[f.name]) : typeof r[f.name] === "number" && !Number.isInteger(r[f.name]) ? `${String(r[f.name])}m` : String(r[f.name])}`,
               )
               .join(", ")} }`,
         )

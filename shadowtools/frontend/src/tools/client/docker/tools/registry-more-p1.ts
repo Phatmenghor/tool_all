@@ -1,5 +1,6 @@
 /* Docker Tools: Docker Hub reference inspection, Harbor, GitLab, GitHub, AWS, Azure and Google registries, migration between registries and retention policies. (part 1 of 2) */
 import { stringifyYaml } from "../../yaml/core";
+import { pick } from "../core/c-kit";
 import { comment } from "../core/cmdgen";
 import { parseImageRef, quote, requireText, type Json, type Shell } from "../core/docker-common";
 import { fail } from "../core/errors";
@@ -44,7 +45,10 @@ export interface HarborOpts {
 }
 export function harborYml(h: HarborOpts): string[] {
   return [
-    "# harbor.yml (compare with harbor.yml.tmpl of the release you install)",
+    pick([
+      "# harbor.yml (compare with harbor.yml.tmpl of the release you install)",
+      "# harbor.yml (ប្រៀបធៀបជាមួយ harbor.yml.tmpl នៃកំណែដែលអ្នកដំឡើង)",
+    ]),
     `hostname: ${h.hostname}`,
     "",
     "http:",
@@ -52,7 +56,10 @@ export function harborYml(h: HarborOpts): string[] {
     ...(h.https ? ["", "https:", `  port: ${h.httpsPort}`, `  certificate: ${h.certificate}`, `  private_key: ${h.privateKey}`] : []),
     ...(h.externalUrl ? ["", `external_url: ${h.externalUrl}`] : []),
     "",
-    "# CHANGE BOTH PASSWORDS BEFORE RUNNING THE INSTALLER (use a password manager; do not commit this file)",
+    pick([
+      "# CHANGE BOTH PASSWORDS BEFORE RUNNING THE INSTALLER (use a password manager; do not commit this file)",
+      "# ប្តូរពាក្យសម្ងាត់ទាំងពីរមុនដំណើរការកម្មវិធីដំឡើង (ប្រើកម្មវិធីគ្រប់គ្រងពាក្យសម្ងាត់ ហើយកុំ commit ឯកសារនេះ)",
+    ]),
     "harbor_admin_password: CHANGE_ME_ADMIN_PASSWORD",
     "",
     "database:",
@@ -253,13 +260,11 @@ export const registryMorePart1: Record<string, DockerTool> = {
           : shell === "powershell"
             ? `curl.exe --fail --silent --show-error --user admin --header "Content-Type: application/json" --data "@project.json" "${url}"`
             : `curl --fail --silent --show-error --user admin --header "Content-Type: application/json" --data @project.json "${url}"`;
-      return out(
-        `${json}\n\n${comment(shell, "save the JSON above as project.json, then run (curl asks for the password; use a robot account or an admin you trust, over HTTPS):")}\n${cmd}`.replace(
-          /^\{/,
-          "{",
-        ),
-        "project.json",
-      );
+      const guidance = pick([
+        "save the JSON above as project.json, then run (curl asks for the password; use a robot account or an admin you trust, over HTTPS):",
+        "រក្សាទុក JSON ខាងលើជា project.json រួចដំណើរការពាក្យបញ្ជា (curl នឹងសួរពាក្យសម្ងាត់។ ប្រើគណនី robot ឬគណនីអ្នកគ្រប់គ្រងដែលអ្នកទុកចិត្ត តាម HTTPS)៖",
+      ]);
+      return out(`${json}\n\n${comment(shell, guidance)}\n${cmd}`, "project.json");
     },
   }),
   "gitlab-container-registry-configuration-generator": mk({

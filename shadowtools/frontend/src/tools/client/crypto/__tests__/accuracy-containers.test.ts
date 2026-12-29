@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { CRYPTO_TOOLS } from "..";
+import samples from "../samples/samples.json";
 
 // jsdom has its own Uint8Array realm; OpenPGP.js checks instanceof against it. Browsers have a single realm.
 vi.hoisted(() => {
@@ -173,6 +174,18 @@ describe("OpenPGP (gpg is the oracle)", () => {
       (r) => expect(r.valid).toBe(false),
       () => {},
     );
+  });
+  it("[pgp-signature-validator] verifies the published detached-signature examples", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      vi.setSystemTime(new Date("2026-12-29T00:00:00Z"));
+      for (const sample of samples["pgp-signature-validator"]) {
+        const result = await run("pgp-signature-validator", sample.options);
+        expect(result.valid).toBe(true);
+      }
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("[pgp-file-encryption-decryption] gpg decrypts the encrypted file", async () => {
     const r = await run("pgp-file-encryption-decryption", { publicKeys: K().pub }, "", [ff(M, "a.txt")]);

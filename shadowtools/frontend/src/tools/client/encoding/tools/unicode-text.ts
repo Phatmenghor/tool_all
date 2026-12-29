@@ -1,6 +1,6 @@
 /* Unicode text tools (1/3): encoder, escape, code points, inspector, normalizer, finder and counter. */
 import { utf8 } from "../core/bytes";
-import { ERR, fail } from "../core/errors";
+import { ERR, fail, pick } from "../core/errors";
 import { sel, bool, num, textTool, textOut, type EncTool } from "../core/spec";
 import { BLOCKS, charName, blockOf, namedCodePoints, NAME_NOTE } from "../core/char-names";
 import { ESCAPE_FORMATS, escapeUnicode, unescapeUnicode, type EscapeFormat, type EscapeScope } from "../core/unicode-escape";
@@ -392,6 +392,7 @@ const unicodeCharacterInspector = textTool(
     const max = o.int("maxChars", 200, 1, MAX_ROWS);
     const rows = cps.slice(0, max).map((cp, i) => inspectRow(cp, i));
     const scripts = new Set(rows.map((r) => r.script as string).filter((s) => s !== "Common" && s !== "Inherited" && s !== "-"));
+    const namedCount = rows.filter((r) => r.nameSource !== "unavailable").length;
     return {
       codePoints: cps.length,
       utf16Units: text.length,
@@ -399,7 +400,10 @@ const unicodeCharacterInspector = textTool(
       listed: rows.length,
       truncated: cps.length > rows.length,
       scripts: Array.from(scripts).join(", "),
-      nameCoverage: `${rows.filter((r) => r.nameSource !== "unavailable").length} of ${rows.length} listed characters have a bundled name`,
+      nameCoverage: pick([
+        `${namedCount} of ${rows.length} listed characters have a bundled name`,
+        `តួអក្សរ ${namedCount} ក្នុងចំណោម ${rows.length} ដែលបានរាយ មានឈ្មោះក្នុងតារាងភ្ជាប់មកជាមួយ។`,
+      ]),
       characters: rows,
     };
   },
@@ -610,7 +614,11 @@ const unicodeCharacterFinder = textTool(
       searchedBy: how,
       matches: found.length,
       capped,
-      note: how === "name" ? NAME_NOTE[0] : "Results come from the browser's Unicode data.",
+      note: pick(
+        how === "name"
+          ? NAME_NOTE
+          : ["Results come from the browser's Unicode data.", "លទ្ធផលបានមកពីទិន្នន័យ Unicode របស់កម្មវិធីរុករក។"],
+      ),
       results: found.map(finderRow),
     };
   },

@@ -37,7 +37,7 @@ export const dockerfileMore: Record<string, DockerTool> = {
       tx("licenses", "", "org.opencontainers.image.licenses (SPDX id such as MIT)", "org.opencontainers.image.licenses (SPDX id ដូចជា MIT)"),
     ],
     s: [
-      { input: "", title: "myapp", version: "2.1.0", source: "https://github.com/example/myapp", licenses: "MIT" },
+      { input: "com.example.team=platform", title: "myapp", version: "2.1.0", source: "https://github.com/example/myapp", licenses: "MIT" },
       { input: "com.example.team=platform\ncom.example.tier=backend", title: "api", description: "Orders API", authors: "Platform team" },
     ],
     rel: ["dockerfile-generator", "dockerfile-linter", "docker-image-metadata-viewer"],

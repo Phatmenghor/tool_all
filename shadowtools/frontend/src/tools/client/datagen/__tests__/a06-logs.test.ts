@@ -99,8 +99,13 @@ const PARSERS: Record<string, (l: string) => Parsed> = {
     return { t: time(m[1]), error: m[2] === "error" };
   },
   "kubernetes-log-generator": (l) => {
-    const m = match(l, `${ISO} ([IWE])(\\d{4}) \\d+ \\w+\\.go:\\d+\\] pod=default/[a-z]+-[0-9a-f]{5} .+`);
+    const m = match(l, `${ISO} ([IWE])(\\d{4}) \\d+ \\w+\\.go:\\d+\\] pod=default/[a-z]+-[0-9a-f]{5} (.+)`);
     expect(m[3]).toBe(m[1].slice(5, 7) + m[1].slice(8, 10));
+    expect(m[4]).toMatch({
+      I: /^(Pod started|Successfully pulled image)$/,
+      W: /^Readiness probe failed$/,
+      E: /^Back-off restarting failed container$/,
+    }[m[2] as "I" | "W" | "E"]);
     return { t: time(m[1]), error: m[2] === "E" };
   },
   "linux-syslog-generator": (l) => {

@@ -1,5 +1,5 @@
 /* Tests for the Unicode & character encoding group: samples, spec vectors, legacy charset vectors, round trips and hostile input. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { ClientToolError, FileOut, TextOut } from "../../shared/report";
@@ -211,6 +211,22 @@ describe("code points, surrogates and inspection", () => {
 });
 
 describe("finder and counter", () => {
+  it("localizes finder and inspector coverage notes in Khmer", () => {
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      expect(report("unicode-character-finder", "snowman")).toMatchObject({
+        note: expect.stringContaining("ឈ្មោះមកពីតារាង"),
+        results: [expect.objectContaining({ codePoint: "U+2603", name: "SNOWMAN" })],
+      });
+      expect(report("unicode-character-finder", "U+2603").note).toBe("លទ្ធផលបានមកពីទិន្នន័យ Unicode របស់កម្មវិធីរុករក។");
+      expect(report("unicode-character-inspector", "A").nameCoverage).toBe(
+        "តួអក្សរ 1 ក្នុងចំណោម 1 ដែលបានរាយ មានឈ្មោះក្នុងតារាងភ្ជាប់មកជាមួយ។",
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("finds by name, code, range, script, category and block", () => {
     expect(report("unicode-character-finder", "snowman").results[0]).toMatchObject({ codePoint: "U+2603" });
     expect(report("unicode-character-finder", "U+2603").results[0].name).toBe("SNOWMAN");
@@ -456,6 +472,20 @@ describe("converter, validator and detector", () => {
     for (const c of r.candidates) expect(c.confidence).toBeLessThan(1);
     expect(err("character-encoding-detector", "")).toMatch(/Enter some input/);
   });
+
+  it("localizes the confidence guidance without changing the ranked candidates", () => {
+    const input = "63 61 66 c3 a9";
+    const english = report("character-encoding-detector", input);
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const khmer = report("character-encoding-detector", input);
+      expect(khmer).toMatchObject({ best: "UTF-8", candidates: english.candidates });
+      expect(khmer.note).toContain("លទ្ធផលនេះជាការប៉ាន់ស្មាន");
+      expect(khmer.note).toContain("មិនមែនជាប្រូបាប៊ីលីតេទេ");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 describe("byte order marks", () => {
@@ -498,6 +528,25 @@ describe("byte order marks", () => {
 });
 
 describe("mojibake", () => {
+  it("localizes the diagnosis and repair instructions for Khmer", () => {
+    const input = "CafÃ©";
+    expect(report("mojibake-detector", input)).toMatchObject({
+      verdict: "very likely mojibake",
+      suggestedFix: "encode as windows-1252, decode as UTF-8",
+      repairedPreview: "Café",
+    });
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      expect(report("mojibake-detector", input)).toMatchObject({
+        verdict: "ទំនងខ្លាំងថាជាអត្ថបទខូចដោយសារការឌីកូដខុស",
+        suggestedFix: "អ៊ិនកូដជា windows-1252 រួចឌីកូដជា UTF-8",
+        repairedPreview: "Café",
+      });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("detects the classic patterns", () => {
     expect(report("mojibake-detector", "caf\u00c3\u00a9").suspected).toBe(true);
     expect(report("mojibake-detector", "It\u00e2\u20ac\u2122s").patterns[0].pattern).toMatch(/UTF-8 bytes shown as Latin-1/);

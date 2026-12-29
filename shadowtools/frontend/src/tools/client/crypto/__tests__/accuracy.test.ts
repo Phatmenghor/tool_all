@@ -5,7 +5,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import zlib from "node:zlib";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { CRYPTO_TOOLS } from "..";
 
 const enc = (s: string) => Buffer.from(s);
@@ -468,6 +468,32 @@ describe("OTP and tokens", () => {
     has("u-1"),
   );
   k("token-expiration-calculator", "exp - iat", "", { token: tok, currentTime: "1700000000" }, has("3600"));
+
+  it("localizes token result prose without changing signature verification or expiration", async () => {
+    const signatureOptions = { token: tok, hmacSecret: "k3y" };
+    const expirationOptions = { token: tok, currentTime: "1700003610" };
+    const englishSignature = await run("token-signature-inspector", "", signatureOptions);
+    const englishExpiration = await run("token-expiration-calculator", "", expirationOptions);
+
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const signature = await run("token-signature-inspector", "", signatureOptions);
+      expect(signature.hmacValid).toBe(true);
+      expect(signature.signatureHex).toBe(englishSignature.signatureHex);
+      expect(englishSignature.warnings).toContain("HMAC tokens share one secret between issuer and verifier");
+      expect(signature.warnings).toEqual([expect.stringMatching(/[\u1780-\u17FF]/u)]);
+
+      const expiration = await run("token-expiration-calculator", "", expirationOptions);
+      expect(expiration.secondsRemaining).toBe(-10);
+      expect(expiration.expired).toBe(true);
+      expect(englishExpiration.remaining).toBe("expired 10s ago");
+      expect(expiration.remaining).toContain("10s");
+      expect(expiration.remaining).toMatch(/[\u1780-\u17FF]/u);
+      expect(expiration.refreshAdvice).toMatch(/[\u1780-\u17FF]/u);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 describe("random generators: format, length and uniqueness", () => {

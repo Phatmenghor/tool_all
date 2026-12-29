@@ -1,5 +1,5 @@
 /* Unicode text tools (2/3): invisible, confusable and replacement-character detectors and the surrogate pair converter. */
-import { ERR, fail } from "../core/errors";
+import { ERR, fail, pick } from "../core/errors";
 import { bool, num, sel, str, textTool, textOut, type EncTool } from "../core/spec";
 import { charName } from "../core/char-names";
 import { decodeBytes, getCharset } from "../core/legacy-charsets";
@@ -115,7 +115,10 @@ const invisibleTool = textTool(
       codePoints: cps.length,
       byKind: Object.entries(kinds).map(([kind, count]) => ({ kind, count })),
       bidiWarning: bidi
-        ? "Bidirectional controls can make source code or file names display differently from what they contain (Trojan Source)."
+        ? pick([
+            "Bidirectional controls can make source code or file names display differently from what they contain (Trojan Source).",
+            "តួបញ្ជាទិសដៅអាចធ្វើឱ្យកូដប្រភព ឬឈ្មោះឯកសារបង្ហាញខុសពីខ្លឹមសារពិត (Trojan Source)។",
+          ])
         : "",
       findings: rows,
     };
@@ -303,10 +306,19 @@ const replacementTool = textTool(
               run,
               likelyCause:
                 run === 1
-                  ? "one bad byte: a Latin-1 / Windows-1252 letter (é, ü ...) read as UTF-8, or one damaged byte"
+                  ? pick([
+                      "one bad byte: a Latin-1 / Windows-1252 letter (é, ü ...) read as UTF-8, or one damaged byte",
+                      "បៃមិនត្រឹមត្រូវមួយ៖ តួអក្សរ Latin-1 ឬ Windows-1252 (é, ü ...) ត្រូវបានអានជា UTF-8 ឬមានបៃខូចមួយ។",
+                    ])
                   : run === 2
-                    ? "a two-byte character of a legacy charset (Shift_JIS, GBK, Big5, EUC-KR ...) read as UTF-8"
-                    : "several bad bytes in a row: a file in another encoding, a truncated multi-byte character or binary data",
+                    ? pick([
+                        "a two-byte character of a legacy charset (Shift_JIS, GBK, Big5, EUC-KR ...) read as UTF-8",
+                        "តួអក្សរពីរបៃនៃសំណុំតួអក្សរចាស់ (Shift_JIS, GBK, Big5, EUC-KR ...) ត្រូវបានអានជា UTF-8។",
+                      ])
+                    : pick([
+                        "several bad bytes in a row: a file in another encoding, a truncated multi-byte character or binary data",
+                        "បៃមិនត្រឹមត្រូវជាប់គ្នាច្រើន៖ ឯកសារប្រើកូដផ្សេង តួអក្សរច្រើនបៃត្រូវបានកាត់ផ្តាច់ ឬទិន្នន័យគោលពីរ។",
+                      ]),
               context: `${ctx ? ctxOf(cps, i, ctx) : ""}`,
             });
           }
@@ -319,8 +331,11 @@ const replacementTool = textTool(
         replacementCharacters: total,
         codePoints: cps.length,
         explanation: total
-          ? "The text already contains U+FFFD, so the original bytes were replaced and cannot be recovered from this text. Re-read the source file with the right charset. Paste the raw bytes (hex or Base64) to find the cause."
-          : "No U+FFFD found.",
+          ? pick([
+              "The text already contains U+FFFD, so the original bytes were replaced and cannot be recovered from this text. Re-read the source file with the right charset. Paste the raw bytes (hex or Base64) to find the cause.",
+              "អត្ថបទនេះមាន U+FFFD រួចហើយ។ បៃដើមត្រូវបានជំនួស ហើយមិនអាចស្ដារពីអត្ថបទនេះបានទេ។ សូមអានឯកសារប្រភពម្ដងទៀតដោយប្រើសំណុំតួអក្សរត្រឹមត្រូវ។ បិទភ្ជាប់បៃដើមជា hex ឬ Base64 ដើម្បីរកមូលហេតុ។",
+            ])
+          : pick(["No U+FFFD found.", "រកមិនឃើញ U+FFFD ទេ។"]),
         findings: rows,
       };
     }

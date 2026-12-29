@@ -1,6 +1,6 @@
 /* Detection, validation and analysis tools: samples, spec vectors, golden values and hostile inputs. */
 import pako from "pako";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { encodeBase } from "../core/base-codecs";
 import { TextOut } from "../../shared/report";
 import { ANALYSIS_TOOLS } from "../tools/analysis";
@@ -277,6 +277,19 @@ describe("round trip, compatibility and troubleshooter", () => {
     expect(z.skipped).toBe(1);
     await expect(run("encoding-round-trip-tester", "abc", { codecs: "nope" })).rejects.toThrow(/Unknown codec/);
     await expect(run("encoding-round-trip-tester", "x".repeat(70_000))).rejects.toThrow(/64 KiB/);
+  });
+  it("explains a skipped Z85 round trip in Khmer", async () => {
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const result = await run("encoding-round-trip-tester", "abc", { codecs: "z85,base64" });
+      expect(result).toMatchObject({ inputBytes: 3, passed: 1, skipped: 1 });
+      expect(rows(result, "results")).toMatchObject([
+        { codec: "z85", status: "skipped", note: expect.stringContaining("ពហុគុណនៃ 4") },
+        { codec: "base64", status: "ok", encodedBytes: Buffer.from("abc").toString("base64").length, note: null },
+      ]);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
   it("compatibility", async () => {
     const r = await run("encoding-compatibility-checker", "Caf\u00e9 \u20ac \u65e5");

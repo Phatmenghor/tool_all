@@ -325,8 +325,14 @@ export const logTools: Record<string, Body> = {
     what: ["Kubernetes pod logs", "កំណត់ហេតុ pod Kubernetes"],
     related: ["docker-log-generator", "json-log-generator", "incident-test-data-generator"],
     name: "kubernetes",
-    fmt: (c) =>
-      `${iso(c.t)} ${c.level === "ERROR" ? "E" : c.level === "WARN" ? "W" : "I"}${pad(new Date(c.t).getUTCMonth() + 1)}${pad(new Date(c.t).getUTCDate())} ${c.x.int(1, 99)} ${c.x.pick(["kubelet.go", "controller.go", "reconciler.go"])}:${c.x.int(10, 900)}] pod=default/${c.service}-${hex(c.x, 5)} ${c.x.pick(["Pod started", "Readiness probe failed", "Back-off restarting failed container", "Successfully pulled image"])}`,
+    fmt: (c) => {
+      const level = c.level === "ERROR" ? "E" : c.level === "WARN" ? "W" : "I";
+      const date = new Date(c.t);
+      const prefix = `${iso(c.t)} ${level}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())} ${c.x.int(1, 99)} ${c.x.pick(["kubelet.go", "controller.go", "reconciler.go"])}:${c.x.int(10, 900)}] pod=default/${c.service}-${hex(c.x, 5)}`;
+      const message =
+        level === "E" ? "Back-off restarting failed container" : level === "W" ? "Readiness probe failed" : c.x.pick(["Pod started", "Successfully pulled image"]);
+      return `${prefix} ${message}`;
+    },
   }),
   "linux-syslog-generator": logTool({
     what: ["Linux syslog lines", "បន្ទាត់ syslog Linux"],

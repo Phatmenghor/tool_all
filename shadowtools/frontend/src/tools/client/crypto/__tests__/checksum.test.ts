@@ -1,8 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { CRC_MODELS, adler32, crc, fletcher, fnv, murmur3_32, murmur3_x64_128, siphash, xxhash } from "../algos/checksum";
 import { utf8 } from "../core/bytes";
+import { HASH_TOOLS } from "../tools/hash";
 
 describe("checksum catalogue vectors", () => {
+  it("localizes the CRC report note while keeping the check value", async () => {
+    const root = document.documentElement;
+    const previousLanguage = root.lang;
+    const run = HASH_TOOLS["crc32-calculator"].run;
+    const input = { text: "123456789", options: { variant: "crc32" }, files: [] };
+    try {
+      root.lang = "en";
+      expect(await run(input)).toMatchObject({
+        value: "cbf43926",
+        note: "Non-cryptographic: detects accidents, not tampering.",
+      });
+      root.lang = "km";
+      expect(await run(input)).toMatchObject({
+        value: "cbf43926",
+        note: expect.stringMatching(/[ក-៿]/),
+      });
+    } finally {
+      root.lang = previousLanguage;
+    }
+  });
+
   it.each(Object.entries(CRC_MODELS))("%s check value", (name, m) => {
     expect(crc(name, utf8("123456789"))).toBe(m.check);
   });

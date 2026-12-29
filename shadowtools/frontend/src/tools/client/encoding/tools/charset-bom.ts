@@ -1,5 +1,5 @@
 /* Byte order mark detector and remover, mojibake detector and repair tool. */
-import { ERR, fail } from "../core/errors";
+import { ERR, fail, isKhmer, pick } from "../core/errors";
 import { repairMulti, suspicion, repairWith } from "../core/mojibake";
 import { bool, num, sel, textOut, textTool, type EncTool } from "../core/spec";
 import { BOM_SIGNATURES, findBom, scanUtf8 } from "../core/utf";
@@ -224,29 +224,41 @@ const mojibakeDetector = textTool(
       score: s.score,
       verdict:
         s.score >= 60
-          ? "very likely mojibake"
+          ? pick(["very likely mojibake", "ទំនងខ្លាំងថាជាអត្ថបទខូចដោយសារការឌីកូដខុស"])
           : s.score >= 15
-            ? "probably mojibake"
+            ? pick(["probably mojibake", "ទំនងជាអត្ថបទខូចដោយសារការឌីកូដខុស"])
             : s.hits.length
-              ? "a few suspicious sequences"
-              : "no mojibake patterns found",
+              ? pick(["a few suspicious sequences", "មានលំដាប់តួអក្សរគួរឱ្យសង្ស័យមួយចំនួន"])
+              : pick(["no mojibake patterns found", "រកមិនឃើញលំនាំអត្ថបទខូចដោយសារការឌីកូដខុស"]),
       nonAsciiCharacters: s.nonAscii,
     };
     if (o.bool("tryRepair", true) && s.hits.length) {
       const r = repairMulti(text, "auto", "utf-8", 3, true);
       if (r.steps.length) {
         report.suggestedFix = r.steps
-          .map((st) => `encode as ${st.assumed}, decode as ${st.actual.toUpperCase()}${st.partial ? " (suspect runs only)" : ""}`)
-          .join(" then ");
+          .map((st) =>
+            pick([
+              `encode as ${st.assumed}, decode as ${st.actual.toUpperCase()}${st.partial ? " (suspect runs only)" : ""}`,
+              `អ៊ិនកូដជា ${st.assumed} រួចឌីកូដជា ${st.actual.toUpperCase()}${st.partial ? " (តែលំដាប់តួអក្សរគួរឱ្យសង្ស័យ)" : ""}`,
+            ]),
+          )
+          .join(pick([" then ", " បន្ទាប់មក "]));
         report.passesNeeded = r.steps.length;
         report.doubleEncoded = r.steps.length > 1;
         report.repairedPreview = r.text.slice(0, 300);
       } else {
         const cyr = repairWith(text, "windows-1252", "windows-1251");
         if (cyr.ok) {
-          report.suggestedFix = "encode as windows-1252, decode as Windows-1251";
+          report.suggestedFix = pick([
+            "encode as windows-1252, decode as Windows-1251",
+            "អ៊ិនកូដជា windows-1252 រួចឌីកូដជា Windows-1251",
+          ]);
           report.repairedPreview = cyr.text.slice(0, 300);
-        } else report.suggestedFix = `no safe automatic repair: ${r.stopReason}`;
+        } else {
+          report.suggestedFix = isKhmer()
+            ? "រកមិនឃើញវិធីជួសជុលដោយស្វ័យប្រវត្តិដែលមានសុវត្ថិភាពទេ។"
+            : `no safe automatic repair: ${r.stopReason}`;
+        }
       }
     }
     report.patterns = s.hits;

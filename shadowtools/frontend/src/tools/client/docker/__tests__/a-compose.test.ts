@@ -1,5 +1,5 @@
 /* Agent A: Compose tools. Every generated file is re-parsed and linted for errors. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { lintCompose, parseCompose, servicesOf } from "../core/compose";
 import { composeTools } from "../tools/compose";
 import { run, runAllSamples } from "./a-util";
@@ -9,6 +9,26 @@ const BASE =
   "services:\n  web:\n    image: nginx:1.27\n    ports: ['8080:80']\n    depends_on: [api]\n  api:\n    image: ex/api:1.0\n    environment:\n      DB_PASSWORD: hunter2\n      A: '1'\n    depends_on:\n      db: {condition: service_healthy}\n  db:\n    image: postgres:17\n    volumes: [data:/var/lib/postgresql/data]\n    healthcheck: {test: [CMD-SHELL, pg_isready]}\nvolumes:\n  data:\n";
 
 const errors = (text: string) => lintCompose(parseCompose(text)).filter((i) => i.severity === "error" && i.rule !== "plaintextSecret");
+
+it("reports cycle guidance in Khmer while preserving the dependency path", async () => {
+  vi.stubGlobal("document", { documentElement: { lang: "km" } });
+  try {
+    const tool = T["docker-compose-circular-dependency-detector"];
+    const input = "services: {a: {image: x, depends_on: [b]}, b: {image: y, depends_on: [a]}}";
+    expect((await run(tool, input)).json).toMatchObject({
+      hasCycle: true,
+      cycles: ["a -> b -> a"],
+      advice: expect.stringMatching(/^ដើម្បីបំបែកវដ្ត.*depends_on/),
+    });
+    expect((await run(tool, BASE)).json).toMatchObject({
+      hasCycle: false,
+      cycles: [],
+      advice: "រកមិនឃើញវដ្តពឹងផ្អែកគ្នាទេ",
+    });
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});
 
 describe("compose tools: samples", () => {
   it("has the 33 manifest tools", () => {

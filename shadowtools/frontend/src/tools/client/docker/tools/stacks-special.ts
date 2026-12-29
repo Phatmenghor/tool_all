@@ -1,4 +1,5 @@
 /* Docker Tools: stack generators with their own logic: Ollama + Qwen, Harbor (harbor.yml and installer), microservices and the custom multi-service stack. */
+import { pick } from "../core/c-kit";
 import type { Json } from "../core/docker-common";
 import { fail } from "../core/errors";
 import { bo, limit, mk, nu, ta, tx, type DockerTool } from "../core/kit";
@@ -131,14 +132,26 @@ export const stackSpecial: Record<string, DockerTool> = {
         externalUrl: "",
       });
       const cmds = [
-        `# 1) download the offline installer and its signature from the Harbor releases page (https://github.com/goharbor/harbor/releases) for ${version}, then verify the checksum or signature`,
-        "# 2) extract it:    tar xzf harbor-offline-installer-" + version + ".tgz && cd harbor",
-        "# 3) put the file above in this folder as harbor.yml and set both passwords",
-        ...(https
-          ? ["# 4) place the certificate and key at the paths above (readable only by root)"]
-          : ["# 4) HTTP only: clients need insecure-registries in daemon.json; prefer HTTPS for anything beyond a lab"]),
-        `# 5) generate the compose file and start:  sudo ./install.sh${trivy ? " --with-trivy" : ""}`,
-        "# 6) later:  docker compose -f docker-compose.yml down / up -d   (inside the harbor folder)",
+        pick([
+          `# 1) download the offline installer and its signature from the Harbor releases page (https://github.com/goharbor/harbor/releases) for ${version}, then verify the checksum or signature`,
+          `# 1) ទាញយកកម្មវិធីដំឡើងក្រៅបណ្ដាញកំណែ ${version} និងហត្ថលេខាពីទំព័រចេញផ្សាយ Harbor (https://github.com/goharbor/harbor/releases) រួចផ្ទៀងផ្ទាត់ checksum ឬហត្ថលេខា`,
+        ]),
+        `# 2) ${pick(["extract it:", "ពន្លាឯកសារ៖"])}    tar xzf harbor-offline-installer-${version}.tgz && cd harbor`,
+        pick([
+          "# 3) put the file above in this folder as harbor.yml and set both passwords",
+          "# 3) ដាក់ឯកសារខាងលើក្នុងថតនេះដោយប្រើឈ្មោះ harbor.yml ហើយកំណត់ពាក្យសម្ងាត់ទាំងពីរ",
+        ]),
+        https
+          ? pick([
+              "# 4) place the certificate and key at the paths above (readable only by root)",
+              "# 4) ដាក់វិញ្ញាបនបត្រ និងសោតាមផ្លូវខាងលើ (មានតែ root ដែលអាចអានបាន)",
+            ])
+          : pick([
+              "# 4) HTTP only: clients need insecure-registries in daemon.json; prefer HTTPS for anything beyond a lab",
+              "# 4) សម្រាប់ HTTP តែប៉ុណ្ណោះ ម៉ាស៊ីនភ្ញៀវត្រូវការ insecure-registries ក្នុង daemon.json។ ប្រើ HTTPS សម្រាប់បរិស្ថានក្រៅពីការសាកល្បង",
+            ]),
+        `# 5) ${pick(["generate the compose file and start:", "បង្កើតឯកសារ Compose រួចចាប់ផ្តើម៖"])}  sudo ./install.sh${trivy ? " --with-trivy" : ""}`,
+        `# 6) ${pick(["later:", "ពេលក្រោយ៖"])}  docker compose -f docker-compose.yml down / up -d   ${pick(["(inside the harbor folder)", "(ក្នុងថត harbor)"])}`,
       ];
       return out([...y, "", ...cmds].join("\n"), "harbor.yml");
     },

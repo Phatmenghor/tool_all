@@ -10,6 +10,16 @@ const rec = (c: RecCfg): Body => records(c);
 const round = (v: number, d = 6) => +v.toFixed(d);
 const bbox: DgOption[] = [n("minLat", -90, -90, 90), n("maxLat", 90, -90, 90), n("minLng", -180, -180, 180), n("maxLng", 180, -180, 180)];
 const KH_BOX = { minLat: 10.4, maxLat: 14.7, minLng: 102.3, maxLng: 107.6 };
+// These reference coordinates use a different city from the IANA zone identifier.
+const LOCATION_ANCHOR_NAMES: Partial<Record<string, string>> = {
+  VN: "Hanoi",
+  CN: "Beijing",
+  US: "Washington, DC",
+  CA: "Ottawa",
+  BR: "Brasília",
+  ZA: "Pretoria",
+  AE: "Abu Dhabi",
+};
 
 function box(run: Run, def = { minLat: -90, maxLat: 90, minLng: -180, maxLng: 180 }) {
   const b = {
@@ -118,20 +128,20 @@ export const geoTools: Record<string, Body> = {
   "random-location-generator": rec({
     fields: "name:city,country,timezone",
     fixed: true,
-    what: ["random locations with coordinates", "ទីតាំងចៃដន្យជាមួយកូអរដោណេ"],
+    what: ["randomly selected reference locations with coordinates", "ទីតាំងយោងដែលជ្រើសដោយចៃដន្យជាមួយកូអរដោណេ"],
     related: ["geographic-coordinate-generator", "random-city-generator", "cambodia-location-generator"],
     refs: ["geojson"],
     name: "locations",
     post: (rows, run) =>
-      rows.map((r, i) => {
+      rows.map((_, i) => {
         const x = rr(run, i, "loc");
         const c = x.pick(B.COUNTRIES);
         return {
-          name: r.name,
+          name: LOCATION_ANCHOR_NAMES[c.iso2] ?? c.tz.slice(c.tz.lastIndexOf("/") + 1).replaceAll("_", " "),
           country: run.loc === "kh" ? c.kh : c.name,
           iso2: c.iso2,
-          lat: round(c.lat + x.float(-1, 1), 4),
-          lng: round(c.lng + x.float(-1, 1), 4),
+          lat: c.lat,
+          lng: c.lng,
           timezone: c.tz,
         };
       }),

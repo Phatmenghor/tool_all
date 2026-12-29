@@ -257,12 +257,44 @@ export const INDUSTRIES = L(
 export const DEPARTMENTS = L(
   "Human Resources|ធនធានមនុស្ស,Finance|ហិរញ្ញវត្ថុ,Engineering|វិស្វកម្ម,Sales|លក់,Marketing|ទីផ្សារ,Operations|ប្រតិបត្តិការ,Customer Support|គាំទ្រអតិថិជន,Legal|ច្បាប់,Procurement|លទ្ធកម្ម,IT|ព័ត៌មានវិទ្យា,Quality Assurance|ធានាគុណភាព,Administration|រដ្ឋបាល",
 );
-export const PRODUCTS = L(
-  "Wireless Mouse,Mechanical Keyboard,USB-C Cable,Laptop Stand,Desk Lamp,Water Bottle,Backpack,Running Shoes,Cotton T-Shirt,Ceramic Mug,Notebook,Bluetooth Speaker,Phone Case,Coffee Beans,Green Tea,Rice Cooker,Yoga Mat,Sunglasses,Umbrella,Power Bank,Monitor,Office Chair,Wall Clock,Tote Bag,Face Mask",
-);
-export const PRODUCTS_KH = L(
-  "កុំព្យូទ័រកណ្តុរ,ក្តារចុច,ខ្សែ USB,ជើងទ្រកុំព្យូទ័រ,ចង្កៀងតុ,ដបទឹក,កាបូបស្ពាយ,ស្បែកជើងរត់,អាវយឺត,កែវសេរ៉ាមិច,សៀវភៅកត់ត្រា,អូប៉ាល័រប៊្លូធូស,ស្រោមទូរស័ព្ទ,គ្រាប់កាហ្វេ,តែបៃតង,ឆ្នាំងបាយអគ្គិសនី,កម្រាលយ៉ូហ្គា,វ៉ែនតាការពារភ្នែក,ឆ័ត្រ,បារ៉ាស៊ីតសាកថ្ម",
-);
+const inventoryCategories = {
+  electronics: "Electronics|គ្រឿងអេឡិចត្រូនិក",
+  home: "Home & Kitchen|ផ្ទះ និងផ្ទះបាយ",
+  clothing: "Clothing|សម្លៀកបំពាក់",
+  sports: "Sports|កីឡា",
+  beauty: "Beauty|សម្រស់",
+  grocery: "Grocery|គ្រឿងទេស",
+  office: "Office|ការិយាល័យ",
+};
+export const INVENTORY_PRODUCTS = [
+  { name: "Wireless Mouse|កុំព្យូទ័រកណ្តុរ", category: inventoryCategories.electronics },
+  { name: "Mechanical Keyboard|ក្តារចុច", category: inventoryCategories.electronics },
+  { name: "USB-C Cable|ខ្សែ USB", category: inventoryCategories.electronics },
+  { name: "Laptop Stand|ជើងទ្រកុំព្យូទ័រ", category: inventoryCategories.office },
+  { name: "Desk Lamp|ចង្កៀងតុ", category: inventoryCategories.home },
+  { name: "Water Bottle|ដបទឹក", category: inventoryCategories.home },
+  { name: "Backpack|កាបូបស្ពាយ", category: inventoryCategories.clothing },
+  { name: "Running Shoes|ស្បែកជើងរត់", category: inventoryCategories.sports },
+  { name: "Cotton T-Shirt|អាវយឺត", category: inventoryCategories.clothing },
+  { name: "Ceramic Mug|កែវសេរ៉ាមិច", category: inventoryCategories.home },
+  { name: "Notebook|សៀវភៅកត់ត្រា", category: inventoryCategories.office },
+  { name: "Bluetooth Speaker|អូប៉ាល័រប៊្លូធូស", category: inventoryCategories.electronics },
+  { name: "Phone Case|ស្រោមទូរស័ព្ទ", category: inventoryCategories.electronics },
+  { name: "Coffee Beans|គ្រាប់កាហ្វេ", category: inventoryCategories.grocery },
+  { name: "Green Tea|តែបៃតង", category: inventoryCategories.grocery },
+  { name: "Rice Cooker|ឆ្នាំងបាយអគ្គិសនី", category: inventoryCategories.home },
+  { name: "Yoga Mat|កម្រាលយ៉ូហ្គា", category: inventoryCategories.sports },
+  { name: "Sunglasses|វ៉ែនតាការពារភ្នែក", category: inventoryCategories.clothing },
+  { name: "Umbrella|ឆ័ត្រ", category: inventoryCategories.clothing },
+  { name: "Power Bank|បារ៉ាស៊ីតសាកថ្ម", category: inventoryCategories.electronics },
+  { name: "Monitor", category: inventoryCategories.electronics },
+  { name: "Office Chair", category: inventoryCategories.office },
+  { name: "Wall Clock", category: inventoryCategories.home },
+  { name: "Tote Bag", category: inventoryCategories.clothing },
+  { name: "Face Mask", category: inventoryCategories.beauty },
+];
+export const PRODUCTS = INVENTORY_PRODUCTS.map(({ name }) => name.split("|")[0]);
+export const PRODUCTS_KH = INVENTORY_PRODUCTS.filter(({ name }) => name.includes("|")).map(({ name }) => name.split("|")[1]);
 export const BRANDS = L(
   "Aurora,Bluepeak,Cinder,Dunmore,Elmwood,Fernleaf,Glowline,Harvest&Co,Ironbark,Juniper,Kestrel,Lumina,Maplewood,Northwind,Ostara",
 );

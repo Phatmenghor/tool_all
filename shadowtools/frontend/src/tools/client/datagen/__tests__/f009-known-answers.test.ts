@@ -118,6 +118,14 @@ test("entity-framework-seed-generator", "EF Core HasData specifies distinct prim
   expect(output.match(/new Widget \{[^}]+\}/g)).toEqual(['new Widget { Id = 1, Label = "demo" }', 'new Widget { Id = 2, Label = "demo" }']);
 });
 
+test("entity-framework-seed-generator", "EF Core seed dates use a type that resolves without implicit System imports", async () => {
+  const output = await tool("entity-framework-seed-generator", {
+    entity: "Widget",
+    fields: "created:constant(2024-02-29)",
+    count: 1,
+  });
+  expect(output).toContain("Created = new System.DateTime(2024, 2, 29)");
+});
 test("laravel-seeder-generator", "Laravel DB facade inserts two known associative arrays into widgets", async () => {
   const output = await tool("laravel-seeder-generator", { entity: "Widget", fields: "label:constant(demo)", count: 2, seed: "fixture" });
   expect(output).toContain("DB::table('widgets')->insert([");

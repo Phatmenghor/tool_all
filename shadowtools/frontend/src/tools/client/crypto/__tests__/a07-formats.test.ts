@@ -21,7 +21,7 @@ kat(category, "encrypted-file-format-inspector", "ZIP local-header flag and hand
 });
 
 kat(category, "otp-authentication-qr-code-generator", "Hand-built OTP URI decoded from the SVG by jsQR", async () => {
-  const output = await run(category, "otp-authentication-qr-code-generator", {
+  const options = {
     type: "hotp",
     label: "test account",
     issuer: "Example & Co",
@@ -29,10 +29,25 @@ kat(category, "otp-authentication-qr-code-generator", "Hand-built OTP URI decode
     algorithm: "sha1",
     digits: 6,
     counter: 7,
-  });
+  };
+  const output = await run(category, "otp-authentication-qr-code-generator", options);
   const expected =
     "otpauth://hotp/Example%20%26%20Co:test%20account?secret=GEZDGNBVGY3TQOJQ&issuer=Example%20%26%20Co&algorithm=SHA1&digits=6&counter=7";
   expect(output.uri).toBe(expected);
+  const pageLanguage = document.documentElement.lang;
+  try {
+    document.documentElement.lang = "en";
+    const english = await run(category, "otp-authentication-qr-code-generator", options);
+    expect(english.note).toContain("never share or screenshot");
+
+    document.documentElement.lang = "km";
+    const khmer = await run(category, "otp-authentication-qr-code-generator", options);
+    expect(khmer.note).toContain("កុំចែករំលែក");
+    expect(khmer.uri).toBe(expected);
+    expect(khmer.qrSvg).toBe(output.qrSvg);
+  } finally {
+    document.documentElement.lang = pageLanguage;
+  }
 
   const svg = new DOMParser().parseFromString(output.qrSvg, "image/svg+xml");
   const [, , width, height] = svg.documentElement.getAttribute("viewBox")!.split(" ").map(Number);

@@ -1,5 +1,6 @@
 /* Movie & Entertainment and Education Data Generators. Titles, people, schools and scores are invented; URLs use reserved example domains. */
 import * as B from "../core/banks";
+import { Opts } from "../../shared/opts";
 import { DAY, isoDate } from "../core/fields";
 import { makeRows, startRun, sel, text, type DgOption, type Run } from "../core/spec";
 import { records, type Body, type RecCfg } from "./build";
@@ -15,6 +16,14 @@ const tc = (ms: number, sep = ","): string => {
 };
 
 const MOVIE = "movieId:seq(1),title:movieTitle,genre,year:year(1990;2026),runtime,rating:rating,mpaa,studio";
+const LEGACY_SCHOOL_FIELDS = "schoolId:seq(1),school,city,province,address,phone,students:int(80;2500),principal:fullName";
+const SCHOOL_FIELDS = LEGACY_SCHOOL_FIELDS.replace(",province,", ",province:state,");
+const schoolRecords = rec({
+  fields: SCHOOL_FIELDS,
+  what: ["schools", "សាលារៀន"],
+  related: ["university-data-generator", "teacher-data-generator", "classroom-data-generator"],
+  name: "schools",
+});
 
 export const entertainmentTools: Record<string, Body> = {
   "movie-data-generator": rec({
@@ -275,12 +284,15 @@ export const entertainmentTools: Record<string, Body> = {
     name: "teachers",
     synthetic: true,
   }),
-  "school-data-generator": rec({
-    fields: "schoolId:seq(1),school,city,province,address,phone,students:int(80;2500),principal:fullName",
-    what: ["schools", "សាលារៀន"],
-    related: ["university-data-generator", "teacher-data-generator", "classroom-data-generator"],
-    name: "schools",
-  }),
+  "school-data-generator": {
+    ...schoolRecords,
+    // Existing tool definitions and saved settings can supply the original default explicitly.
+    run: (options, input) =>
+      schoolRecords.run(
+        options.raw.fields === LEGACY_SCHOOL_FIELDS ? new Opts({ ...options.raw, fields: SCHOOL_FIELDS }) : options,
+        input,
+      ),
+  },
   "university-data-generator": rec({
     fields: "universityId:seq(1),university,city,country,founded:year(1900;2015),students:int(500;40000),faculty",
     what: ["universities", "សាកលវិទ្យាល័យ"],

@@ -1,4 +1,5 @@
 /* Service catalog and stack builder for the Compose stack generators and the environment configuration generators. Images are pinned to specific tags known at the time of writing: newer tags may exist. Secrets are never written: passwords are ${VAR:?} references (or Docker secrets files) and .env.example gets placeholders. (part 2 of 3) */
+import { pick } from "./c-kit";
 import { clean, Part } from "./stacks-p1";
 
 export const PARTSPart1: Record<string, Part> = {
@@ -108,7 +109,10 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["kafka-data"],
     );
-    c.notes.push("host clients connect to localhost:29092, containers to kafka:9092");
+    c.notes.push(pick([
+      "host clients connect to localhost:29092, containers to kafka:9092",
+      "កម្មវិធីភ្ញៀវនៅលើម៉ាស៊ីនមេភ្ជាប់ទៅ localhost:29092 ហើយ container ភ្ជាប់ទៅ kafka:9092",
+    ]));
   },
   "kafka-kraft": (c) => {
     c.add(
@@ -360,7 +364,10 @@ export const PARTSPart1: Record<string, Part> = {
       healthcheck: c.hc("pg_isready -U sonar -d sonar"),
     });
     if (!c.volumes.includes("postgres-data")) c.volumes.push("postgres-data");
-    c.notes.push("SonarQube needs vm.max_map_count=262144 on the Docker host");
+    c.notes.push(pick([
+      "SonarQube needs vm.max_map_count=262144 on the Docker host",
+      "SonarQube ត្រូវការ vm.max_map_count=262144 នៅលើម៉ាស៊ីនដែលដំណើរការ Docker",
+    ]));
   },
   nexus: (c) => {
     c.add(
@@ -438,9 +445,10 @@ export const PARTSPart1: Record<string, Part> = {
       }),
       ["vault-data"],
     );
-    c.notes.push(
+    c.notes.push(pick([
       "file storage with TLS disabled is for development; initialise and unseal Vault yourself (vault operator init) and enable TLS for anything real",
-    );
+      "ការផ្ទុកជាឯកសារដោយបិទ TLS គឺសម្រាប់ការអភិវឌ្ឍ។ សូមចាប់ផ្តើម Vault ដោយប្រើ vault operator init រួចដោះសោ Vault ហើយបើក TLS សម្រាប់ការប្រើប្រាស់ជាក់ស្តែង",
+    ]));
   },
   portainer: (c) => {
     c.add(

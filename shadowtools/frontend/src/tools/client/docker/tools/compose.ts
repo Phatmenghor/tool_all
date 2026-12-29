@@ -1,6 +1,7 @@
 /* Docker Tools: Compose analysis and transformation tools (Compose Specification). Static only: nothing is started and no daemon is contacted. */
 import { checkText } from "../core/docker-common";
 import { REFS } from "./compose-p1";
+import { pick } from "../core/c-kit";
 import { isObj, isSecretName, str, unique, parseJson, type Json } from "../core/docker-common";
 import {
   dependencyGraph,
@@ -315,8 +316,11 @@ export const composeTools: Record<string, DockerTool> = {
         hasCycle: cycles.length > 0,
         cycles: cycles.map((c) => c.join(" -> ")),
         advice: cycles.length
-          ? "Break a cycle by removing the weakest dependency: usually the one that is only needed at runtime, not at startup (use a retry loop or a healthcheck instead of depends_on)."
-          : "no cycle found",
+          ? pick([
+              "Break a cycle by removing the weakest dependency: usually the one that is only needed at runtime, not at startup (use a retry loop or a healthcheck instead of depends_on).",
+              "ដើម្បីបំបែកវដ្ត សូមដកភាពអាស្រ័យដែលចាំបាច់តែពេលសេវាកំពុងដំណើរការ។ អាចប្រើការសាកល្បងភ្ជាប់ឡើងវិញ ឬការត្រួតពិនិត្យស្ថានភាពសេវា ជំនួស depends_on។",
+            ])
+          : pick(["no cycle found", "រកមិនឃើញវដ្តពឹងផ្អែកគ្នាទេ"]),
         services: g.nodes.length,
         edges: g.edges.length,
       };

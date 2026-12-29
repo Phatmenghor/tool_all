@@ -13,6 +13,43 @@ const rows = async (slug: string, options: Record<string, unknown> = {}) => JSON
 const ISO4217: Record<string, string> = { KH: "KHR", IN: "INR", TH: "THB", VN: "VND", US: "USD", JP: "JPY", GB: "GBP", CH: "CHF", BR: "BRL", AU: "AUD", CA: "CAD" };
 
 describe("data generator coherence", () => {
+  it("uses the same region and postal code in shipping address fields and the formatted address", async () => {
+    const legacyFields = "recipient:fullName,phone,address,city,province,postalCode,country";
+    const sample = { count: 80, seed: "demo" };
+    const english = await rows("shipping-address-generator", sample);
+    expect(await rows("shipping-address-generator", { ...sample, fields: legacyFields })).toEqual(english);
+    for (const row of english) {
+      expect(row.address.endsWith(`, ${row.city}, ${row.province} ${row.postalCode}, ${row.country}`), row.address).toBe(true);
+    }
+    for (const row of await rows("shipping-address-generator", { ...sample, locale: "kh" })) {
+      expect(row.city).toBe(row.province);
+      expect(row.address.endsWith(`${row.province} ${row.postalCode}`), row.address).toBe(true);
+    }
+  });
+
+  it.each([
+    ["inventory-data-generator", "product"],
+    ["product-catalog-generator", "name"],
+    ["product-data-generator", "name"],
+  ])("%s pairs products with their categories in English and Khmer", async (slug, nameKey) => {
+    const expected = [
+      { locale: "en", product: "Laptop Stand", category: "Office" },
+      { locale: "en", product: "Coffee Beans", category: "Grocery" },
+      { locale: "kh", product: "ក្តារចុច", category: "គ្រឿងអេឡិចត្រូនិក" },
+      { locale: "kh", product: "គ្រាប់កាហ្វេ", category: "គ្រឿងទេស" },
+    ];
+    for (const fields of [undefined, "group:category,item:product"]) {
+      for (const locale of ["en", "kh"]) {
+        const records = await rows(slug, { count: 250, locale, fields });
+        for (const { product, category } of expected.filter((entry) => entry.locale === locale)) {
+          const matches = records.filter((record) => (fields ? record.item : record[nameKey]) === product);
+          expect(matches.length, product).toBeGreaterThan(0);
+          for (const match of matches) expect(fields ? match.group : match.category, product).toBe(category);
+        }
+      }
+    }
+  });
+
   it("country-iso-code-generator: currency is the ISO 4217 code of the row's country", async () => {
     for (const seed of ["a", "b", "c", "d", "e"]) {
       for (const r of await rows("country-iso-code-generator", { count: 60, seed })) {

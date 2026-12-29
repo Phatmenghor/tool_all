@@ -1,5 +1,5 @@
 /* Agent C: installation tools use the official repositories, verify keys and never pipe downloads into a shell. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { installTools } from "../tools/install";
 import { run } from "./a-util";
 
@@ -7,6 +7,23 @@ const t = async (slug: string, o: Record<string, unknown> = {}, input = "") => (
 
 describe("installation tools", () => {
   it("has 25 tools", () => expect(Object.keys(installTools)).toHaveLength(25));
+  it("localizes the macOS guide for both installer samples", async () => {
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const slug = "docker-macos-setup-guide-generator";
+      const homebrew = await t(slug);
+      expect(homebrew).toContain("## 1. ដំឡើង");
+      expect(homebrew).toContain("brew install --cask docker");
+      expect(homebrew).toContain("## 3. ផ្ទៀងផ្ទាត់");
+      expect(homebrew).toContain("docker run --rm --platform linux/amd64 alpine uname -m");
+      const dmg = await t(slug, { chip: "intel", installer: "dmg" });
+      expect(dmg).toContain("ទាញយកឯកសារ .dmg សម្រាប់ Intel");
+      expect(dmg).toContain("## 2. ផ្ទៀងផ្ទាត់");
+      expect(dmg).not.toContain("--install-rosetta");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("never pipes a download into a shell or disables verification", async () => {
     for (const [slug, tool] of Object.entries(installTools)) {
       for (const s of tool.samples) {

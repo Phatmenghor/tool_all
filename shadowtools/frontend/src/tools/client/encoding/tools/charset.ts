@@ -1,6 +1,6 @@
 /* Character set tools: detector, converter, validator and the nine legacy charset converters. */
 import { detectCharset } from "../core/charset-detect";
-import { ERR, fail, type Pair } from "../core/errors";
+import { ERR, fail, pick, type Pair } from "../core/errors";
 import { CHARSET_IDS, decodeBytes, decodeStrict, encodeText, getCharset, type Charset, type Unmappable } from "../core/legacy-charsets";
 import { bool, sel, str, textOut, textTool, type EncOption, type EncTool } from "../core/spec";
 import { MODE_OPT, bytesFormatOpt, cpsOf, hexCp, readBytes, separatorOpt, upperOpt, writeBytes } from "./unicode-common";
@@ -62,7 +62,10 @@ const detector = textTool(
       nonAsciiBytes: d.nonAsciiBytes,
       asciiOnly: d.asciiOnly,
       byteOrderMark: d.bom ?? "none",
-      note: "Heuristic result: confidences compare candidates and are not probabilities. Confirm with the source or the file's declared charset.",
+      note: pick([
+        "Heuristic result: confidences compare candidates and are not probabilities. Confirm with the source or the file's declared charset.",
+        "លទ្ធផលនេះជាការប៉ាន់ស្មាន។ ពិន្ទុទំនុកចិត្តប្រើសម្រាប់ប្រៀបធៀបសំណុំតួអក្សរដែលអាចត្រូវគ្នា មិនមែនជាប្រូបាប៊ីលីតេទេ។ សូមផ្ទៀងផ្ទាត់ជាមួយប្រភព ឬសំណុំតួអក្សរដែលបានបញ្ជាក់ក្នុងឯកសារ។",
+      ]),
       candidates: d.candidates.map((c, i) => ({ rank: i + 1, ...c })),
     };
   },

@@ -4,13 +4,16 @@ import { writeFileSync } from "node:fs";
 import { loadCryptoTsBundle } from "./load-crypto-ts.mjs";
 
 const FIXED = Date.parse("2027-01-01T00:00:00Z");
+// The validator fixture must already be valid when opened before the general capture date.
+const PGP_VALIDATOR_DATE = Date.parse("2026-12-24T00:00:00Z");
+let captureDate = FIXED;
 const RealDate = Date;
 globalThis.Date = class extends RealDate {
   constructor(...a) {
-    super(...(a.length ? a : [FIXED]));
+    super(...(a.length ? a : [captureDate]));
   }
   static now() {
-    return FIXED;
+    return captureDate;
   }
 };
 
@@ -31,6 +34,7 @@ const random = {};
 const failures = [];
 for (const [slug, tool] of Object.entries(c.CRYPTO_TOOLS)) {
   if (only && slug !== only) continue;
+  captureDate = slug === "pgp-signature-validator" ? PGP_VALIDATOR_DATE : FIXED;
   try {
     const basic = await s.chainBasic(slug, tool, s.basicSample(slug, tool), runPlain);
     const outs = [];

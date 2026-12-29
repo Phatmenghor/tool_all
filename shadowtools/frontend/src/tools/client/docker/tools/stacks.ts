@@ -1,6 +1,7 @@
 /* Docker Tools: the 54 Compose stack generators. Most are data-driven from stacks-data.ts and core/stacks.ts; Ollama + Qwen, Harbor, microservices and the custom stack have their own logic. */
 
 import { mk, type DockerTool } from "../core/kit";
+import { pick } from "../core/c-kit";
 import { out } from "../core/spec";
 import { buildStack, stackCompose } from "../core/stacks";
 import { STACKS, type StackDef } from "./stacks-data";
@@ -37,7 +38,7 @@ function fromDef(d: StackDef): [string, DockerTool] {
       run: (o) => {
         const so = readStack(o);
         const b = buildStack(parts, so);
-        const text = stackCompose(`${d.label} stack`, b, so);
+        const text = stackCompose(pick([`${d.label} stack`, `Stack សម្រាប់ ${d.label}`]), b, so);
         return out(text, "compose.yaml", { services: Object.keys(b.services).length });
       },
     }),

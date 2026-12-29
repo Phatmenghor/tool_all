@@ -5,6 +5,8 @@ import { ctEqual, fromBase64, fromUtf8, toHex } from "../core/bytes";
 import { fail } from "../core/errors";
 import { area, num, pass, sel, tool, type CTool } from "../core/spec";
 
+const tokenMessage = (en: string, kh: string) => (typeof document !== "undefined" && document.documentElement.lang === "km" ? kh : en);
+
 interface Decoded {
   header: Record<string, unknown>;
   payload: Record<string, unknown>;
@@ -206,7 +208,7 @@ export const TOKEN_TOOLS: Record<string, CTool> = {
         exp,
         expiresAt: iso(exp),
         secondsRemaining: exp - now,
-        remaining: exp > now ? human(exp - now) : `expired ${human(now - exp)} ago`,
+        remaining: exp > now ? human(exp - now) : tokenMessage(`expired ${human(now - exp)} ago`, `បានផុតកំណត់ ${human(now - exp)} មុន`),
         expired: now > exp,
         ...(iat
           ? {
@@ -215,7 +217,10 @@ export const TOKEN_TOOLS: Record<string, CTool> = {
               percentUsed: Math.min(100, Math.max(0, Math.round(((now - iat) / (exp - iat)) * 1000) / 10)),
             }
           : {}),
-        refreshAdvice: "Refresh at about 80% of the lifetime or on a 401; add 30-60 s of clock-skew tolerance.",
+        refreshAdvice: tokenMessage(
+          "Refresh at about 80% of the lifetime or on a 401; add 30-60 s of clock-skew tolerance.",
+          "សូមធ្វើបច្ចុប្បន្នភាពថូខិននៅពេលប្រើបានប្រហែល 80% នៃរយៈពេលសុពលភាព ឬពេលទទួលបានកូដ 401។ អនុញ្ញាតឱ្យម៉ោងខុសគ្នា 30–60 វិនាទី។",
+        ),
       };
     },
   ),
@@ -252,9 +257,13 @@ export const TOKEN_TOOLS: Record<string, CTool> = {
         signatureHex: toHex(d.signature).slice(0, 128),
       };
       const warnings: string[] = [];
-      if (alg.toLowerCase() === "none") warnings.push("alg=none: the token is unsigned and must be rejected");
-      if (!d.signature.length) warnings.push("signature part is empty");
-      if (alg.startsWith("HS")) warnings.push("HMAC tokens share one secret between issuer and verifier");
+      if (alg.toLowerCase() === "none")
+        warnings.push(tokenMessage("alg=none: the token is unsigned and must be rejected", "alg=none៖ ថូខិនគ្មានហត្ថលេខា ហើយត្រូវតែបដិសេធ។"));
+      if (!d.signature.length) warnings.push(tokenMessage("signature part is empty", "ផ្នែកហត្ថលេខាទទេ។"));
+      if (alg.startsWith("HS"))
+        warnings.push(
+          tokenMessage("HMAC tokens share one secret between issuer and verifier", "អ្នកចេញថូខិន HMAC និងអ្នកផ្ទៀងផ្ទាត់ប្រើសោសម្ងាត់តែមួយរួមគ្នា។"),
+        );
       const secret = o.str("hmacSecret", "") ?? "";
       if (secret && alg.startsWith("HS")) {
         const e = o.choice("secretEncoding", ["utf8", "base64", "hex"], "utf8");
@@ -267,7 +276,12 @@ export const TOKEN_TOOLS: Record<string, CTool> = {
         const mac = await hmac(`sha${alg.slice(2)}`, key, new TextEncoder().encode(d.signingInput));
         out.hmacValid = ctEqual(mac, d.signature);
       } else if (secret)
-        warnings.push("a secret was given but the algorithm is not HMAC: use the JWT signature validator for RSA / ECDSA / EdDSA keys");
+        warnings.push(
+          tokenMessage(
+            "a secret was given but the algorithm is not HMAC: use the JWT signature validator for RSA / ECDSA / EdDSA keys",
+            "បានបញ្ចូលសោសម្ងាត់ ប៉ុន្តែក្បួនដោះស្រាយមិនមែនជា HMAC ទេ។ សូមប្រើឧបករណ៍ផ្ទៀងផ្ទាត់ហត្ថលេខា JWT សម្រាប់សោ RSA / ECDSA / EdDSA។",
+          ),
+        );
       out.warnings = warnings;
       return out;
     },

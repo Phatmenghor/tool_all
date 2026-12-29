@@ -2,7 +2,7 @@
 import { DAY, isoDate } from "../core/fields";
 import type { Row } from "../core/format";
 import { makeRows, startRun, text, type Run } from "../core/spec";
-import type { Opts } from "../../shared/opts";
+import { Opts } from "../../shared/opts";
 import { records, type Body, type RecCfg } from "./build";
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
@@ -36,6 +36,16 @@ const totals = (lines: { lineTotal: number }[], taxRate = 0.1) => {
   return { subtotal, taxRate, tax, total: r2(subtotal + tax) };
 };
 const rec = (c: RecCfg): Body => records({ ...c, synthetic: c.synthetic });
+
+const LEGACY_SHIPPING_FIELDS = "recipient:fullName,phone,address,city,province,postalCode,country";
+const SHIPPING_FIELDS = LEGACY_SHIPPING_FIELDS.replace(",province,", ",province:state,");
+const shippingRecords = rec({
+  fields: SHIPPING_FIELDS,
+  what: ["shipping addresses", "អាសយដ្ឋានដឹកជញ្ជូន"],
+  related: ["delivery-data-generator", "address-generator", "cambodia-address-generator"],
+  name: "shipping-addresses",
+  synthetic: true,
+});
 
 export const commerceTools: Record<string, Body> = {
   // ---- business
@@ -346,6 +356,7 @@ export const commerceTools: Record<string, Body> = {
     what: ["inventory records", "កំណត់ត្រាសារពើភ័ណ្ឌ"],
     related: ["product-stock-generator", "product-data-generator", "supplier-data-generator"],
     name: "inventory",
+    init: () => ({ pairInventoryFields: true }),
   }),
   "crm-test-data-generator": rec({
     fields:
@@ -363,6 +374,7 @@ export const commerceTools: Record<string, Body> = {
     what: ["products", "ផលិតផល"],
     related: ["product-catalog-generator", "product-name-generator", "product-variant-generator"],
     name: "products",
+    init: () => ({ pairInventoryFields: true }),
   }),
   "product-name-generator": rec({
     fields: "name:product",
@@ -487,6 +499,7 @@ export const commerceTools: Record<string, Body> = {
     what: ["product catalogs", "កាតាឡុកផលិតផល"],
     related: ["product-data-generator", "e-commerce-dataset-generator", "product-category-generator"],
     name: "catalog",
+    init: () => ({ pairInventoryFields: true }),
   }),
   "shopping-cart-data-generator": rec({
     fields: "customer:fullName,email",
@@ -551,13 +564,14 @@ export const commerceTools: Record<string, Body> = {
     related: ["customer-order-generator", "payment-status-generator", "shipping-tracking-test-data-generator"],
     name: "order-statuses",
   }),
-  "shipping-address-generator": rec({
-    fields: "recipient:fullName,phone,address,city,province,postalCode,country",
-    what: ["shipping addresses", "អាសយដ្ឋានដឹកជញ្ជូន"],
-    related: ["delivery-data-generator", "address-generator", "cambodia-address-generator"],
-    name: "shipping-addresses",
-    synthetic: true,
-  }),
+  "shipping-address-generator": {
+    ...shippingRecords,
+    run: (options, input) =>
+      shippingRecords.run(
+        options.raw.fields === LEGACY_SHIPPING_FIELDS ? new Opts({ ...options.raw, fields: SHIPPING_FIELDS }) : options,
+        input,
+      ),
+  },
   "shipping-tracking-test-data-generator": rec({
     fields: "trackingNo,carrier",
     what: ["shipping tracking events", "ព្រឹត្តិការណ៍តាមដានដឹកជញ្ជូន"],

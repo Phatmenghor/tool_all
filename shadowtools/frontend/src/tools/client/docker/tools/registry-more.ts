@@ -1,5 +1,6 @@
 /* Docker Tools: Docker Hub reference inspection, Harbor, GitLab, GitHub, AWS, Azure and Google registries, migration between registries and retention policies. */
 import { registryMorePart1 } from "./registry-more-p1";
+import { pick } from "../core/c-kit";
 import { comment } from "../core/cmdgen";
 import { quote, type Json } from "../core/docker-common";
 import { fail } from "../core/errors";
@@ -59,19 +60,29 @@ export const registryMore: Record<string, DockerTool> = {
       const repo = req(o.str("repository", ""), REPO, "repository", "lower case path such as team/app");
       const tag = req(o.str("tag", ""), /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/, "tag", "a valid image tag");
       const m = o.choice("method", ["az-login", "token", "service-principal"] as const, "az-login");
-      const c = (t: string): string => comment(shell, t);
+      const c = (en: string, kh: string): string => comment(shell, pick([en, kh]));
       const L: string[] = [];
-      if (m === "az-login") L.push(c("sign in to Azure first (az login), then:"), `az acr login --name ${name}`);
+      if (m === "az-login")
+        L.push(c("sign in to Azure first (az login), then:", "ចូល Azure ជាមុន (az login) រួចដំណើរការ៖"), `az acr login --name ${name}`);
       else if (m === "token")
         L.push(
-          c("for machines without a Docker daemon: prints an access token (valid about 3 hours)"),
+          c(
+            "for machines without a Docker daemon: prints an access token (valid about 3 hours)",
+            "សម្រាប់ម៉ាស៊ីនដែលគ្មាន Docker daemon៖ បង្ហាញ token ចូលប្រើដែលមានសុពលភាពប្រហែល 3 ម៉ោង",
+          ),
           `az acr login --name ${name} --expose-token --output tsv --query accessToken`,
-          c("then use it as the password of the user 00000000-0000-0000-0000-000000000000:"),
+          c(
+            "then use it as the password of the user 00000000-0000-0000-0000-000000000000:",
+            "បន្ទាប់មក ប្រើ token នេះជាពាក្យសម្ងាត់សម្រាប់អ្នកប្រើ 00000000-0000-0000-0000-000000000000៖",
+          ),
           loginStdin("ACR_TOKEN", server, "00000000-0000-0000-0000-000000000000", shell),
         );
       else
         L.push(
-          c("ACR_SP_SECRET is the service principal secret, read from your environment or secret store"),
+          c(
+            "ACR_SP_SECRET is the service principal secret, read from your environment or secret store",
+            "ACR_SP_SECRET ជាតម្លៃសម្ងាត់របស់ service principal ដែលអានពីអថេរបរិស្ថាន ឬឃ្លាំងរក្សាទុកតម្លៃសម្ងាត់",
+          ),
           loginStdin("ACR_SP_SECRET", server, req(o.str("appId", ""), /^[0-9a-fA-F-]{36}$/, "appId", "a GUID"), shell),
         );
       L.push(`docker tag ${repo.split("/").pop()}:${tag} ${server}/${repo}:${tag}`, `docker push ${server}/${repo}:${tag}`);

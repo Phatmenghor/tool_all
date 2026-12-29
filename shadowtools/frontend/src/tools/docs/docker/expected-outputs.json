@@ -40,7 +40,7 @@
     "RUN --mount=type=secret,id=npmrc npm ci && \\\n    npm run build"
   ],
   "dockerfile-label-generator": [
-    "LABEL org.opencontainers.image.title=\"myapp\" \\\n      org.opencontainers.image.version=\"2.1.0\" \\\n      org.opencontainers.image.source=\"https://github.com/example/myapp\" \\\n      org.opencontainers.image.licenses=\"MIT\"",
+    "LABEL org.opencontainers.image.title=\"myapp\" \\\n      org.opencontainers.image.version=\"2.1.0\" \\\n      org.opencontainers.image.source=\"https://github.com/example/myapp\" \\\n      org.opencontainers.image.licenses=\"MIT\" \\\n      com.example.team=\"platform\"",
     "LABEL org.opencontainers.image.title=\"api\" \\\n      org.opencontainers.image.description=\"Orders API\" \\\n      org.opencontainers.image.version=\"1.0.0\" \\\n      org.opencontainers.image.authors=\"Platform team\" \\\n      com.example.team=\"platform\" \\\n      com.example.tier=\"backend\""
   ],
   "dockerfile-editor": [

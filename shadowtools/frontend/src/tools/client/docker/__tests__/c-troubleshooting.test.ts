@@ -1,5 +1,5 @@
 /* Agent C: troubleshooting analyzers match their own samples, handle hostile input and never print secrets. */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { redact } from "../core/c-kit";
 import { ALL_RULES } from "../core/c-diag";
 import { troubleshootingTools } from "../tools/troubleshooting";
@@ -12,6 +12,52 @@ const text = async (slug: string, input: string, o: Record<string, unknown> = {}
 
 describe("troubleshooting tools", () => {
   it("has 28 tools", () => expect(Object.keys(troubleshootingTools)).toHaveLength(28));
+  it.each([
+    ["docker-image-pull-error-analyzer", "manifest unknown: manifest unknown", "ការវិភាគកំហុសទាញ Docker Image", "pull-manifest"],
+    [
+      "docker-image-push-error-analyzer",
+      "tag invalid: tag already exists (immutable tag)",
+      "ការវិភាគកំហុស Push Docker Image",
+      "push-immutable",
+    ],
+    ["docker-compose-error-analyzer", "yaml: line 7: mapping values are not allowed in this context", "ការវិភាគកំហុស Docker Compose", "compose-yaml"],
+    [
+      "docker-compose-dependency-error-analyzer",
+      "dependency failed to start: container db is unhealthy",
+      "ការវិភាគកំហុសភាពអាស្រ័យ Docker Compose",
+      "health-unhealthy",
+    ],
+  ])("localizes the heading of %s while preserving the diagnostic identifier", async (slug, input, title, rule) => {
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const report = await text(slug, input);
+      expect(report.split("\n")[0]).toBe(`# ${title}`);
+      expect(report).toContain(`## 1. ${rule} (error)`);
+      expect(report).toContain(input);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+  it.each([
+    ["docker-error-analyzer", "ការវិភាគកំហុស Docker", "compose-name-conflict"],
+    ["docker-disk-space-error-analyzer", "ការវិភាគកំហុសទំហំថាស Docker", "disk-full"],
+    ["docker-environment-variable-error-analyzer", "ការវិភាគកំហុសអថេរបរិស្ថាន Docker", "env-missing-var"],
+    ["docker-daemon-connection-error-analyzer", "ការវិភាគកំហុសតភ្ជាប់ Docker Daemon", "daemon-not-running"],
+    ["docker-port-binding-error-analyzer", "ការវិភាគកំហុសចងច្រក Docker", "port-allocated"],
+    ["docker-registry-authentication-error-analyzer", "ការវិភាគកំហុសផ្ទៀងផ្ទាត់អត្តសញ្ញាណ Registry", "auth-unauthorized"],
+    ["docker-proxy-connection-error-analyzer", "ការវិភាគកំហុសតភ្ជាប់ Proxy", "net-refused"],
+    ["docker-selinux-permission-error-analyzer", "ការវិភាគកំហុសសិទ្ធិ SELinux", "selinux-denied"],
+  ])("renders the Khmer heading for %s", async (slug, title, rule) => {
+    const { input } = troubleshootingTools[slug].samples[0];
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const report = await text(slug, String(input));
+      expect(report.split("\n")[0]).toBe(`# ${title}`);
+      expect(report).toContain(`## 1. ${rule} (`);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("rules have unique ids, Khmer text and valid regexes", () => {
     const ids = new Set<string>();
     for (const r of ALL_RULES) {
@@ -81,6 +127,20 @@ describe("troubleshooting tools", () => {
 });
 
 describe("exit code lookup", () => {
+  it("localizes report headings and preserves standard signal names in Khmer", async () => {
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    try {
+      const report = await text("docker-container-exit-code-lookup", "127\n137\n42\n138");
+      expect(report.split("\n")[0]).toBe("# កូដចាកចេញ");
+      expect(report).toContain("## 127: រកពាក្យបញ្ជាមិនឃើញ");
+      expect(report).toContain("## 137: SIGKILL (128+9)");
+      expect(report).toContain("## 42: កំណត់ដោយកម្មវិធី");
+      expect(report).toContain("## 138: សញ្ញា 10 (128+10)");
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("explains known codes, signals and application codes", async () => {
     const out = await text("docker-container-exit-code-lookup", "137\n143\n130\n139\n127\n42\n255");
     expect(out).toContain("SIGKILL");

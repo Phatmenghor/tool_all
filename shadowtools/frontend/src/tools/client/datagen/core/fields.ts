@@ -100,10 +100,11 @@ const phone = (c: Ctx) => {
 // ---- address
 const provIdx = (c: Ctx) => (c.memo.prov ??= c.r.int(0, B.PROVINCES.length - 1)) as number;
 const province = (c: Ctx) => B.form(B.PROVINCES[provIdx(c)], kh(c));
-const postalKh = (c: Ctx) => {
+const postalKh = (c: Ctx): string => {
   const p = provIdx(c);
-  return pad(p === 0 ? 12 : p, 2) + digits(c, 3);
+  return (c.memo.postalKh ??= pad(p === 0 ? 12 : p, 2) + digits(c, 3)) as string;
 };
+const postalIntl = (c: Ctx) => (c.memo.postalIntl ??= digits(c, 5)) as string;
 const street = (c: Ctx) =>
   kh(c)
     ? `${c.r.bool() ? "ផ្លូវ " + khDigits(c.r.int(1, 600)) : B.form(c.r.pick(B.KH_STREETS), true)}`
@@ -118,7 +119,7 @@ const cambodiaAddress = (c: Ctx) =>
 const intlAddress = (c: Ctx) => {
   const co = COUNTRY_MEMO(c);
   const loc = cityRegion(c);
-  return `${intlStreet(c)}, ${loc.city}, ${loc.region} ${digits(c, 5)}, ${co.name}`;
+  return `${intlStreet(c)}, ${loc.city}, ${loc.region} ${postalIntl(c)}, ${co.name}`;
 };
 /** Country of this row: walks a seeded shuffle of the country table (no repeats while rows <= pool), else random. */
 /** Department of the row; job titles are drawn from this department so the two always fit. */
@@ -200,7 +201,14 @@ const company = (c: Ctx) =>
   (c.memo.company ??= `${c.r.pick(B.COMPANY_A)} ${c.r.pick(B.COMPANY_B)} ${c.r.pick(B.COMPANY_SUFFIX)}`) as string;
 const money = (c: Ctx, lo: number, hi: number) => +c.r.float(lo, hi).toFixed(2);
 const sku = (c: Ctx) => `${c.r.chars(3, "ABCDEFGHJKLMNPQRSTUVWXYZ")}-${digits(c, 5)}`;
-const productName = (c: Ctx) => (kh(c) && c.r.bool(0.5) ? c.r.pick(B.PRODUCTS_KH) : c.r.pick(B.PRODUCTS));
+function inventoryProduct(c: Ctx): (typeof B.INVENTORY_PRODUCTS)[number] {
+  return (c.memo.inventoryProduct ??= c.r.pick(B.INVENTORY_PRODUCTS)) as (typeof B.INVENTORY_PRODUCTS)[number];
+}
+
+const productName = (c: Ctx) => {
+  if (c.memo.pairInventoryFields) return B.form(inventoryProduct(c).name, kh(c));
+  return kh(c) && c.r.bool(0.5) ? c.r.pick(B.PRODUCTS_KH) : c.r.pick(B.PRODUCTS);
+};
 const coupon = (c: Ctx) =>
   `${c.r.pick(["SAVE", "PROMO", "DEAL", "TEST"])}${c.r.pick([5, 10, 15, 20, 25])}-${c.r.chars(4, "ABCDEFGHJKLMNPQRSTUVWXYZ23456789")}`;
 
@@ -326,7 +334,7 @@ const FIELDS: Record<string, FieldFn> = {
   district: (c) => pickForm(c, B.DISTRICTS),
   commune: (c) => pickForm(c, B.COMMUNES),
   village: (c) => pickForm(c, B.VILLAGES),
-  postalCode: (c) => (kh(c) ? khDigits(postalKh(c)) : digits(c, 5)),
+  postalCode: (c) => (kh(c) ? khDigits(postalKh(c)) : postalIntl(c)),
   zip: (c) => `${digits(c, 5)}${c.r.bool(0.3) ? "-" + digits(c, 4) : ""}`,
   country: (c) => (kh(c) ? COUNTRY_MEMO(c).kh : COUNTRY_MEMO(c).name),
   countryIso2: (c) => COUNTRY_MEMO(c).iso2,
@@ -385,7 +393,7 @@ const FIELDS: Record<string, FieldFn> = {
   hireDate: (c) => isoDate(c.anchor - c.r.int(30, 3650) * DAY),
   product: productName,
   brand: (c) => c.r.pick(B.BRANDS),
-  category: (c) => pickForm(c, B.PRODUCT_CATS),
+  category: (c) => c.memo.pairInventoryFields ? B.form(inventoryProduct(c).category, kh(c)) : pickForm(c, B.PRODUCT_CATS),
   sku,
   price: (c) => money(c, arg(c, 0, 1), arg(c, 1, 500)),
   discount: (c) => c.r.pick([0, 5, 10, 15, 20, 25, 30, 50]),

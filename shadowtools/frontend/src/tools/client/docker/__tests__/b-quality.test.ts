@@ -1,7 +1,7 @@
 /* Agent B quality gates: slugs match the manifest, secrets never leave sensitive tools, hostile inputs fail cleanly and
  * generated YAML/JSON re-parses. Imports only B modules so it runs while the other families are unfinished. */
 import { readFileSync } from "node:fs";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import YAML from "yaml";
 import { FileOut, TextOut } from "@/tools/client/shared/report";
 import { LINKS } from "../core/links";
@@ -123,6 +123,23 @@ describe("B secrets", () => {
     const hidden = await run(t, "TOKEN=abcdefghij1234567890");
     expect(hidden.includes("abcdefghij1234567890")).toBe(false);
   });
+});
+
+it("localizes environment generator guidance and preserves configuration syntax", async () => {
+  const generator = envTools["docker-environment-variable-generator"];
+  const input = "DB_HOST=db\nDB_PASSWORD";
+  const english = await run(generator, input);
+  vi.stubGlobal("document", { documentElement: { lang: "km" } });
+  try {
+    const khmer = await run(generator, input);
+    expect(khmer).toContain("# តាមលក្ខណៈបច្ចេកទេស Compose៖");
+    expect(khmer).toContain("# ឬ៖ docker run --env-file .env your-image:tag");
+    const config = (output: string) => output.split("\n").filter((line) => !line.startsWith("#"));
+    expect(config(khmer)).toEqual(config(english));
+    expect(config(khmer)).toContain("DB_PASSWORD=");
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });
 
 describe("B hostile input", () => {

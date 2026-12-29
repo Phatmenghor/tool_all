@@ -37,9 +37,9 @@ const SIGNALS: Record<number, string> = {
   14: "SIGALRM",
   15: "SIGTERM",
 };
-const CODES: Record<number, [string, Pair, Pair]> = {
+const CODES: Record<number, [Pair, Pair, Pair]> = {
   0: [
-    "success",
+    ["success", "ជោគជ័យ"],
     [
       "The process finished successfully. A container that exits 0 completed its job.",
       "ដំណើរការបានបញ្ចប់ដោយជោគជ័យ។ container ដែលចេញ 0 បានបញ្ចប់ការងារ។",
@@ -47,7 +47,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["Normal for one-shot jobs. A service should keep a foreground process.", "ធម្មតាសម្រាប់ការងារម្តង។ service គួររក្សាដំណើរការនៅផ្ទៃមុខ។"],
   ],
   1: [
-    "general error",
+    ["general error", "កំហុសទូទៅ"],
     [
       "The application exited with an error. Docker adds nothing: the program decided.",
       "កម្មវិធីចេញដោយមានកំហុស។ Docker មិនបន្ថែមអ្វីទេ៖ កម្មវិធីបានសម្រេច។",
@@ -55,7 +55,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["Read docker logs NAME.", "អាន docker logs NAME។"],
   ],
   2: [
-    "misuse / usage error",
+    ["misuse / usage error", "កំហុសក្នុងការប្រើប្រាស់"],
     [
       "Many programs and shells use 2 for wrong arguments or a syntax error in a script.",
       "កម្មវិធី និង shell ជាច្រើនប្រើ 2 សម្រាប់អាគុយម៉ង់ខុស ឬកំហុសវាក្យសម្ព័ន្ធក្នុងស្គ្រីប។",
@@ -63,7 +63,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["Check CMD/ENTRYPOINT arguments and the script syntax.", "ពិនិត្យអាគុយម៉ង់ CMD/ENTRYPOINT និងវាក្យសម្ព័ន្ធស្គ្រីប។"],
   ],
   125: [
-    "docker run failed",
+    ["docker run failed", "docker run បរាជ័យ"],
     [
       "The Docker daemon could not run the container (invalid flag, daemon error).",
       "Docker daemon មិនអាចដំណើរការ container (ទង់មិនត្រឹមត្រូវ កំហុស daemon)។",
@@ -71,7 +71,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["Read the error printed by docker run itself, and docker run --help.", "អានកំហុសដែល docker run បោះពុម្ពខ្លួនឯង និង docker run --help។"],
   ],
   126: [
-    "command not executable",
+    ["command not executable", "មិនអាចប្រតិបត្តិពាក្យបញ្ជាបាន"],
     [
       "The command exists but cannot be executed: missing execute permission, wrong format, or it is a directory.",
       "ពាក្យបញ្ជាមាន ប៉ុន្តែមិនអាចប្រតិបត្តិ៖ ខ្វះសិទ្ធិប្រតិបត្តិ ទម្រង់ខុស ឬជាថត។",
@@ -79,7 +79,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["chmod +x the file (or COPY --chmod=755).", "chmod +x ឯកសារ (ឬ COPY --chmod=755)។"],
   ],
   127: [
-    "command not found",
+    ["command not found", "រកពាក្យបញ្ជាមិនឃើញ"],
     [
       "The command in CMD or ENTRYPOINT does not exist in the image or is not on PATH.",
       "ពាក្យបញ្ជាក្នុង CMD ឬ ENTRYPOINT មិនមានក្នុង image ឬមិនស្ថិតលើ PATH។",
@@ -90,12 +90,12 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ],
   ],
   128: [
-    "invalid exit argument",
+    ["invalid exit argument", "អាគុយម៉ង់របស់ exit មិនត្រឹមត្រូវ"],
     ["Rarely seen: an invalid argument to exit.", "កម្រឃើញ៖ អាគុយម៉ង់មិនត្រឹមត្រូវទៅ exit។"],
     ["Check the entrypoint script.", "ពិនិត្យស្គ្រីប entrypoint។"],
   ],
   134: [
-    "SIGABRT (128+6)",
+    ["SIGABRT (128+6)", "SIGABRT (128+6)"],
     [
       "The program called abort(): a failed assertion, a glibc 'double free' or similar.",
       "កម្មវិធីហៅ abort()៖ assertion បរាជ័យ 'double free' របស់ glibc ឬស្រដៀងគ្នា។",
@@ -106,7 +106,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ],
   ],
   137: [
-    "SIGKILL (128+9)",
+    ["SIGKILL (128+9)", "SIGKILL (128+9)"],
     [
       "The process was killed: the kernel OOM killer (memory limit), docker kill, or docker stop after its timeout expired.",
       "ដំណើរការត្រូវបានសម្លាប់៖ OOM killer របស់ kernel (ដែនកំណត់អង្គចងចាំ) docker kill ឬ docker stop បន្ទាប់ពី timeout ផុត។",
@@ -117,7 +117,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ],
   ],
   139: [
-    "SIGSEGV (128+11)",
+    ["SIGSEGV (128+11)", "SIGSEGV (128+11)"],
     [
       "Segmentation fault: a crash in native code, often a binary built for another libc or architecture, or a bad native module.",
       "Segmentation fault៖ ការគាំងក្នុងកូដ native ជាញឹកញាប់ binary ដែល build សម្រាប់ libc ឬ architecture ផ្សេង ឬម៉ូឌុល native អាក្រក់។",
@@ -128,7 +128,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ],
   ],
   141: [
-    "SIGPIPE (128+13)",
+    ["SIGPIPE (128+13)", "SIGPIPE (128+13)"],
     [
       "The process wrote to a closed pipe (for example a command piped into head).",
       "ដំណើរការសរសេរទៅ pipe ដែលបានបិទ (ឧទាហរណ៍ពាក្យបញ្ជាដែល pipe ទៅ head)។",
@@ -136,7 +136,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ["Usually harmless in scripts; handle the closed pipe or ignore it.", "ជាធម្មតាមិនបង្កគ្រោះថ្នាក់ក្នុងស្គ្រីប៖ ដោះស្រាយ pipe ដែលបិទ ឬមិនអើពើ។"],
   ],
   143: [
-    "SIGTERM (128+15)",
+    ["SIGTERM (128+15)", "SIGTERM (128+15)"],
     [
       "The process received the polite stop signal (docker stop, Compose down, orchestrator). Many runtimes (JVM, Node without a handler) report 143 for a normal shutdown.",
       "ដំណើរការទទួលសញ្ញាបញ្ឈប់ដោយសុភាព (docker stop, Compose down, orchestrator)។ runtime ជាច្រើន (JVM, Node ដោយគ្មាន handler) រាយការណ៍ 143 សម្រាប់ការបិទធម្មតា។",
@@ -147,7 +147,7 @@ const CODES: Record<number, [string, Pair, Pair]> = {
     ],
   ],
   255: [
-    "exit status out of range / generic failure",
+    ["exit status out of range / generic failure", "ស្ថានភាពចាកចេញលើសដែនកំណត់ ឬបរាជ័យទូទៅ"],
     [
       "Many tools use 255 for a fatal error (ssh, PHP, some runtimes); it can also be -1 wrapped around.",
       "ឧបករណ៍ជាច្រើនប្រើ 255 សម្រាប់កំហុសធ្ងន់ធ្ងរ (ssh, PHP, runtime ខ្លះ)៖ វាក៏អាចជា -1 ដែលរុំជុំវិញ។",
@@ -156,25 +156,27 @@ const CODES: Record<number, [string, Pair, Pair]> = {
   ],
 };
 
-function describeCode(n: number): { name: string; why: Pair; todo: Pair } {
+function describeCode(n: number): { name: Pair; why: Pair; todo: Pair } {
   const known = CODES[n];
   if (known) return { name: known[0], why: known[1], todo: known[2] };
   if (n > 128 && n < 256) {
-    const sig = SIGNALS[n - 128] ?? `signal ${n - 128}`;
+    const sig = SIGNALS[n - 128];
+    const en = sig ?? `signal ${n - 128}`;
+    const kh = sig ?? `សញ្ញា ${n - 128}`;
     return {
-      name: `${sig} (128+${n - 128})`,
+      name: [`${en} (128+${n - 128})`, `${kh} (128+${n - 128})`],
       why: [
-        `The process was ended by signal ${n - 128} (${sig}): exit code = 128 + signal number.`,
-        `ដំណើរការត្រូវបានបញ្ចប់ដោយ signal ${n - 128} (${sig})៖ exit code = 128 + លេខ signal។`,
+        `The process was ended by signal ${n - 128} (${en}): exit code = 128 + signal number.`,
+        `ដំណើរការត្រូវបានបញ្ចប់ដោយ signal ${n - 128} (${kh})៖ exit code = 128 + លេខ signal។`,
       ],
       todo: [
-        `Find who or what sent ${sig}: docker events, the orchestrator, or a crash (docker logs).`,
-        `រកអ្នក ឬអ្វីដែលផ្ញើ ${sig}៖ docker events, orchestrator ឬការគាំង (docker logs)។`,
+        `Find who or what sent ${en}: docker events, the orchestrator, or a crash (docker logs).`,
+        `រកអ្នក ឬអ្វីដែលផ្ញើ ${kh}៖ docker events, orchestrator ឬការគាំង (docker logs)។`,
       ],
     };
   }
   return {
-    name: "application-defined",
+    name: ["application-defined", "កំណត់ដោយកម្មវិធី"],
     why: [
       "Codes from 3 to 124 are chosen by the application: Docker gives them no meaning.",
       "កូដពី 3 ដល់ 124 ត្រូវបានជ្រើសដោយកម្មវិធី៖ Docker មិនផ្តល់អត្ថន័យទេ។",
@@ -183,7 +185,7 @@ function describeCode(n: number): { name: string; why: Pair; todo: Pair } {
   };
 }
 
-export const exitCodeText = (n: number): string => describeCode(n).name;
+export const exitCodeText = (n: number): string => describeCode(n).name[0];
 
 // ------------------------------------------------------------------------------------------------- units
 const UNIT: Record<string, number> = { b: 1, kb: 1e3, mb: 1e6, gb: 1e9, kib: 1024, mib: 1024 ** 2, gib: 1024 ** 3, tib: 1024 ** 4 };
@@ -227,10 +229,10 @@ export const troubleshootingMore: Record<string, DockerTool> = {
           if (codes.length >= 30) break;
         }
       if (!codes.length) invalid("no exit code between 0 and 255 found");
-      const L = ["# Exit codes", ""];
+      const L = [`# ${pick(["Exit codes", "កូដចាកចេញ"])}`, ""];
       for (const n of codes) {
         const d = describeCode(n);
-        L.push(`## ${n}: ${d.name}`, "", pick(d.why), "", `${pick(["Next step", "ជំហានបន្ទាប់"])}: ${pick(d.todo)}`, "");
+        L.push(`## ${n}: ${pick(d.name)}`, "", pick(d.why), "", `${pick(["Next step", "ជំហានបន្ទាប់"])}: ${pick(d.todo)}`, "");
       }
       L.push(
         pick([
@@ -303,7 +305,7 @@ export const troubleshootingMore: Record<string, DockerTool> = {
             "| | |",
             "| --- | --- |",
             `| status | ${str(st.Status) || "?"} |`,
-            `| exit code | ${code ?? "?"}${code === null ? "" : ` (${describeCode(code).name})`} |`,
+            `| exit code | ${code ?? "?"}${code === null ? "" : ` (${pick(describeCode(code).name)})`} |`,
             `| OOMKilled | ${String(st.OOMKilled ?? "?")} |`,
             `| restart count | ${num(c.RestartCount) ?? "?"} |`,
             `| restart policy | ${str(pol.Name) || "?"}${num(pol.MaximumRetryCount) ? ` (max ${num(pol.MaximumRetryCount)})` : ""} |`,
@@ -745,14 +747,25 @@ export const troubleshootingMore: Record<string, DockerTool> = {
           ),
         )
         .slice(0, 25);
-      const L = [`# ${redact(title)}`, "", "## Environment", ""];
+      const L = [`# ${redact(title)}`, "", pick(["## Environment", "## បរិស្ថាន"]), ""];
       L.push(
-        ...(env.length ? env.map((l) => `- ${redact(l).slice(0, 160)}`) : ["- (no docker version or info lines found in the paste)"]),
+        ...(env.length
+          ? env.map((l) => `- ${redact(l).slice(0, 160)}`)
+          : [pick(["- (no docker version or info lines found in the paste)", "- (រកមិនឃើញបន្ទាត់ docker version ឬ docker info ក្នុងអត្ថបទដែលបានបិទភ្ជាប់)"])]),
         "",
       );
-      L.push("## Analysis", "", ...renderFindings("Findings", r).split("\n").slice(2), "");
-      if (n > 0) L.push("## Excerpt (masked)", "", "```", ...all.slice(0, n).map((l) => redact(l.slice(0, 300))), "```", "");
-      L.push(`_${ALL_RULES.length} known patterns checked._`);
+      L.push(pick(["## Analysis", "## ការវិភាគ"]), "", ...renderFindings("Findings", r).split("\n").slice(2), "");
+      if (n > 0) {
+        L.push(
+          pick(["## Excerpt (masked)", "## អត្ថបទដកស្រង់ (បានបិទបាំង)"]),
+          "",
+          "```",
+          ...all.slice(0, n).map((l) => redact(l.slice(0, 300))),
+          "```",
+          "",
+        );
+      }
+      L.push(pick([`_${ALL_RULES.length} known patterns checked._`, `_បានពិនិត្យលំនាំដែលស្គាល់ចំនួន ${ALL_RULES.length}._`]));
       return out(L.join("\n"), "docker-report.md", { findings: r.findings.length }, "text/markdown");
     },
   }),

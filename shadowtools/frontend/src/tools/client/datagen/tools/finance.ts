@@ -411,14 +411,19 @@ export const financeTools: Record<string, Body> = {
       const run = startRun(o, { count: 1, format: "csv" });
       const [p, rate, m] = [o.num("principal", 10000, 1), o.num("annualRate", 12, 0, 100), o.int("months", 12, 1, 600)];
       const pay = payment(p, rate, m);
+      const anchor = new Date(run.anchor);
       let bal = p;
       const rows = Array.from({ length: m }, (_, i) => {
         const interest = r2((bal * rate) / 1200);
         const principal = i === m - 1 ? r2(bal) : r2(pay - interest);
         bal = r2(bal - principal);
+        const due = new Date(anchor);
+        // Day zero of the following month gives the last day of the due month.
+        due.setUTCMonth(anchor.getUTCMonth() + i + 2, 0);
+        due.setUTCDate(Math.min(anchor.getUTCDate(), due.getUTCDate()));
         return {
           installment: i + 1,
-          dueDate: isoDate(run.anchor + (i + 1) * 30 * DAY),
+          dueDate: isoDate(due.getTime()),
           payment: r2(principal + interest),
           principal,
           interest,
