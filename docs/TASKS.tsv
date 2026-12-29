@@ -22,7 +22,7 @@ A20	pending	-	-	Fix every FAIL from the browser run, retest, keep both rows	afte
 A21	pending	-	-	UI/UX improvement per layout group (shared components first) with before/after screenshots	after A16
 A22	pending	-	-	Light and dark theme review and contrast fixes across tools, account and admin pages	-
 A23	done	claude	2026-12-29 10:45	Admin verification dashboard (status from the same evidence as the Excel; queue retest, pause, export; admin only)	metrics script, dashboard section and test done (ea03a967); per-tool expected/actual not built
-A24	active	claude	2026-12-29 10:41	File tools marked NOT TESTED: run them with real sample files	engine level: 75/99 PASS, 0 FAIL, 24 NOT TESTED (webp x4, pptx, audio 8, video 10, free-api need a real browser/service); UI upload path unexercised; see reports/A24.md
+A24	blocked	claude	2026-12-29 10:54	File tools marked NOT TESTED: run them with real sample files	36 of 37 browser file tools PASS (cFile.md); free-api NOT TESTED: service on port 8082 is not running
 A25	done	-	2026-12-28 21:17	Shared component audit: custom controls that duplicate components/custom (raw elements, hand-made buttons, tabs, tables)	covered by W27 (components/shared, workspace/panels, shell)
 A26	done	claude	2026-12-28 12:12	Request tester tools without a sample: add an offline (dry run) sample so Run can be verified	offline preview for 4 testers; gRPC testers need browser retest
 W01	done	codex	2026-12-28 20:41	UI/UX pass: git	implemented by codex; see docs/parallel/reports/W01.md; browser verification pending
@@ -194,7 +194,7 @@ F075	done	codex2	2026-12-29 09:54	Correctness batch (docs/parallel/BRIEF_VERIFY.
 F076	done	codex	2026-12-29 09:43	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	23 PASS / 0 FAIL / 27 NOT TESTED
 F077	done	claude	2026-12-29 09:43	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	40 PASS / 0 FAIL / 10 NOT TESTED
 F078	done	claude	2026-12-29 09:44	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	50 PASS / 0 FAIL / 0 NOT TESTED
-F079	active	claude	2026-12-29 10:41	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	reassigned to a Claude worker; Claude shell can run a localhost listener and the headless browser
+F079	done	claude	2026-12-29 10:54	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	13 browser-only outputs PASS in real headless Chrome with independent oracles (ffprobe, sharp, OCR, pdfinfo); see cFile.md
 T01	done	claude	2026-12-29 09:52	Khmer completion for family 'csv' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/csv	csv already Khmer-complete; added t01-khmer.test.ts, 22 tests pass
 T02	done	claude	2026-12-29 09:52	Khmer completion for family 'datetime' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/datetime	datetime km values: answers, weekdays, units, dayShift, notes; 7 tests pass
 T03	done	claude	2026-12-29 09:54	Khmer completion for family 'dev' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/dev	dev Khmer: kh.ts helper, cron/timestamp/base64/notes; 48 tests pass
