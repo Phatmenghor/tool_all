@@ -1487,7 +1487,7 @@ defineTool({
     if (t("reload"))
       out.push(
         ...sec(
-          "Test and reload (no dropped connections)",
+          khActive() ? "សាកល្បង និងផ្ទុកឡើងវិញ (ដោយមិនផ្ដាច់ការតភ្ជាប់)" : "Test and reload (no dropped connections)",
           `${X}${nginx} -t`,
           `${X}${nginx} -t && ${m === "systemd" ? `sudo systemctl reload ${n}` : `${X}${nginx} -s reload`}`,
           `${X}${nginx} -t -c /path/to/other.conf   # test a different file`,
@@ -1496,7 +1496,7 @@ defineTool({
     if (t("config"))
       out.push(
         ...sec(
-          "Configuration and build",
+          khActive() ? "ការកំណត់រចនាសម្ព័ន្ធ និងការចងក្រង" : "Configuration and build",
           `${X}${nginx} -T   # print the whole effective config (all includes)`,
           `${X}${nginx} -V   # version, modules and compile flags`,
           `${X}${nginx} -v`,
@@ -1524,7 +1524,7 @@ defineTool({
       if (m !== "windows" && m !== "k8s")
         out.push(
           ...sec(
-            "Quick log statistics (combined log format)",
+            khActive() ? "ស្ថិតិរហ័សពីកំណត់ហេតុ (ទម្រង់ combined)" : "Quick log statistics (combined log format)",
             `${X}awk '{print $9}' /var/log/nginx/access.log | sort | uniq -c | sort -rn   # status codes`,
             `${X}awk '{print $1}' /var/log/nginx/access.log | sort | uniq -c | sort -rn | head   # top IPs`,
             `${X}grep -c " 502 " /var/log/nginx/access.log`,
@@ -1534,7 +1534,7 @@ defineTool({
     if (t("signals") && m !== "k8s")
       out.push(
         ...sec(
-          "Signals (the nginx -s forms work everywhere)",
+          khActive() ? "សញ្ញាបញ្ជា (អាចប្រើ nginx -s បានគ្រប់ទីកន្លែង)" : "Signals (the nginx -s forms work everywhere)",
           `${X}${nginx} -s reload   # re-read config (HUP)`,
           `${X}${nginx} -s reopen   # reopen log files (USR1), use after rotating logs`,
           `${X}${nginx} -s quit     # graceful stop: finish requests`,
@@ -1550,7 +1550,7 @@ defineTool({
     if (t("network"))
       out.push(
         ...sec(
-          "Ports and connectivity",
+          khActive() ? "ច្រក និងការតភ្ជាប់" : "Ports and connectivity",
           ...(m === "windows"
             ? ["netstat -ano | findstr :80", "curl.exe -I http://localhost"]
             : [

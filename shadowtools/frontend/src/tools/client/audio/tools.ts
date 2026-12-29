@@ -179,9 +179,10 @@ export const audioSpeedPitch: ReportEngine = async ({ options: o, files, onProgr
   const to = pickExt(o.to, file);
   const speed = num(o.speed, 1);
   if (speed < 0.5 || speed > 2) throw err("INVALID_NUMBER", runtimeT("engineErrors.audio.speedMustBeBetween05"));
+  const pcm = await decodeFile(file); // read first, so a broken file is never handed back as "nothing to change"
   if (speed === 1 && to === extOf(file.name)) return unchanged(file);
   const keep = choice(o, "pitch", ["keep", "change"] as const, "keep") === "keep";
-  const out = changeSpeed(await decodeFile(file), speed, keep);
+  const out = changeSpeed(pcm, speed, keep);
   const blob = await encodePcm(out, to, 192, onProgress);
   return fileOut(blob, outName(file.name, `-${speed}x`, to), {
     speed: `${speed}x`,
@@ -199,7 +200,7 @@ export const audioRingtone: ReportEngine = async ({ options: o, files, onProgres
   const start = parseTime(o.start, tx("Start time"), 0) ?? 0;
   if (start >= dur - 0.2)
     throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theStartIsPastTheEnd", { lengthLabel: lengthLabel(pcm) }));
-  const len = Math.min(num(o.length, 30), 40, dur - start);
+  const len = Math.min(Math.max(1, num(o.length, 30)), 40, dur - start);
   const f = Math.min(num(o.fade, 1), len / 2);
   const out = fade(slice(pcm, start, start + len), f, f);
   const blob = await encodePcm(out, to, 128, onProgress);

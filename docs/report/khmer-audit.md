@@ -4,21 +4,21 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 
 | Family | Tools | Fully Khmer (0 English lines) | Remaining English lines | Not audited (no call succeeded: needs files, canvas or no sample) |
 |---|---:|---:|---:|---:|
-| jwt | 253 | 195 | 648 | 0 |
-| api | 569 | 362 | 494 | 112 |
-| git | 870 | 751 | 457 | 0 |
-| uuid | 280 | 236 | 131 | 0 |
-| encoding | 263 | 205 | 124 | 15 |
-| datagen | 588 | 549 | 122 | 0 |
-| sql | 248 | 197 | 112 | 2 |
-| cron | 567 | 541 | 75 | 0 |
+| jwt | 253 | 195 | 635 | 0 |
+| api | 569 | 377 | 414 | 112 |
+| git | 870 | 788 | 328 | 0 |
+| datagen | 588 | 550 | 121 | 0 |
+| encoding | 263 | 207 | 117 | 15 |
+| sql | 248 | 208 | 77 | 2 |
 | docker | 670 | 636 | 65 | 0 |
-| url | 407 | 347 | 44 | 38 |
-| crypto | 272 | 147 | 38 | 106 |
+| cron | 567 | 544 | 63 | 0 |
+| crypto | 272 | 148 | 31 | 106 |
+| uuid | 280 | 258 | 30 | 0 |
+| url | 407 | 352 | 27 | 38 |
 | color | 389 | 93 | 19 | 277 |
 | text | 8 | 4 | 12 | 0 |
-| nginx | 115 | 59 | 9 | 51 |
 | datetime | 5 | 3 | 5 | 0 |
+| nginx | 115 | 60 | 4 | 51 |
 | dev | 21 | 20 | 3 | 0 |
 | yaml | 142 | 132 | 3 | 7 |
 | sec | 5 | 3 | 2 | 1 |
@@ -33,14 +33,13 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 | qr | 6 | 1 | 0 | 5 |
 | units | 8 | 8 | 0 | 0 |
 | video | 10 | 0 | 0 | 10 |
-| **Total** | 5995 | 4569 | 2364 | 842 |
+| **Total** | 5995 | 4667 | 1957 | 842 |
 
 ## Top 50 remaining lines
 
 | Count | Family | Line |
 |---:|---|---|
 | 27 | git | On branch main |
-| 22 | git | File       HEAD     Index    Work     State |
 | 18 | git | Thumbs.db |
 | 18 | git | Thumbs.db:encryptable |
 | 18 | git | Desktop.ini |
@@ -59,13 +58,11 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 | 7 | api | List pets |
 | 7 | encoding | LZ4 frame |
 | 7 | git | HostName github.com |
-| 7 | git | Ref                 Commit   Points at |
 | 6 | api | Create a pet |
 | 6 | api | Get a pet |
 | 6 | api | Delete a pet |
 | 6 | encoding | Base64URL |
 | 6 | git | Merge made by the 'ort' strategy. |
-| 6 | git | File   HEAD     Index    Work     State |
 | 5 | api | Manage pets in a store. |
 | 5 | cron | SUMMARY:Nightly job |
 | 5 | encoding | Snappy framed |
@@ -73,7 +70,6 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 | 5 | git | Changes not staged for commit: |
 | 5 | git | Successfully rebased and updated refs/heads/feature. |
 | 5 | jwt | Demo User |
-| 5 | sql | SQLite (sql.js WASM, in-memory) |
 | 5 | sql | Dara Ly |
 | 4 | api | System.out.println(response); |
 | 4 | api | SpringApplication.run(Application.class, args); |
@@ -89,6 +85,10 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 | 4 | api | - X-Request-ID |
 | 4 | api | ### Retry-After |
 | 4 | api | ### HTTP Message Signatures |
+| 4 | docker | Local Volumes |
+| 4 | docker | Build Cache |
+| 4 | docker | Start-Sleep -Seconds 2 |
+| 4 | docker | Set-Location /srv/app |
 
 ## Worst tools (top 40 by remaining lines)
 
@@ -111,26 +111,26 @@ Runs each tool in km on its samples (spec samples, else golden cases, else doc e
 | jwt | jwks-reference | 20 |
 | jwt | oauth2-reference | 20 |
 | jwt | bearer-token-reference | 20 |
-| git | git-repository-simulator | 19 |
 | jwt | jwt-registered-claims-reference | 19 |
 | api | api-usage-example-generator | 18 |
 | jwt | jwk-reference | 18 |
+| jwt | rsa-key-pair-generator | 17 |
 | jwt | jwt-signature-reference | 17 |
 | jwt | jwt-access-token-reference | 17 |
 | jwt | oauth-grant-types-reference | 17 |
 | jwt | jwt-refresh-token-reference | 16 |
 | jwt | jwe-reference | 15 |
-| api | http-authentication-reference | 14 |
 | git | git-merge-simulator | 14 |
-| jwt | rsa-key-pair-generator | 14 |
-| uuid | guid-reference | 14 |
-| sql | sql-transaction-simulator | 13 |
-| api | go-api-client-generator | 12 |
 | api | api-request-header-transformation-generator | 12 |
+| api | http-authentication-reference | 12 |
 | encoding | endianness-reference | 12 |
 | git | git-ssh-multiple-account-configuration-generator | 12 |
-| git | git-stash-simulator | 12 |
 | jwt | jwt-header-reference | 12 |
 | jwt | jwt-id-token-reference | 12 |
 | jwt | oauth-pkce-reference | 12 |
-| jwt | jwt-vs-session-authentication | 12 |
+| sql | sql-transaction-simulator | 12 |
+| api | api-documentation-generator | 11 |
+| api | rest-api-documentation-generator | 11 |
+| api | api-documentation-to-markdown | 11 |
+| git | git-ssh-configuration-generator | 11 |
+| git | git-command-playground | 11 |

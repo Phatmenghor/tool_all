@@ -169,7 +169,7 @@ Run 'git status --short --branch'¦ដំណើរការ 'git status --short 
 Run 'git remote -v'¦ដំណើរការ 'git remote -v'
 Run 'git branch -vv'¦ដំណើរការ 'git branch -vv'
 Run 'git config --list --show-origin'¦ដំណើរការ 'git config --list --show-origin'
-Clone the repository¦Clone repository
+Clone the repository¦ចម្លងឃ្លាំង
 The push succeeds.¦push ជោគជ័យ។
 Quick start¦ចាប់ផ្តើមរហ័ស
 Semantic Versioning; see CHANGELOG.md.¦Semantic Versioning។ មើល CHANGELOG.md។

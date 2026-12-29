@@ -435,9 +435,9 @@ export const timezoneTools: Record<string, CronTool> = {
         const z = /^[A-Za-z]+(?:\/[A-Za-z0-9_+-]+)+$|^UTC$/.test(n) || /^[+-]\d/.test(n) ? getZone(n) : null;
         if (!z) {
           bad += 1;
-          return `INVALID  ${n}${/^[A-Z]{3,4}$/.test(n) ? `  (${say(["abbreviations are not IANA zones", "អក្សរកាត់មិនមែនជាតំបន់ IANA ទេ"], lang)})` : ""}`;
+          return `${say(["INVALID", "មិនត្រឹមត្រូវ"], lang)}  ${n}${/^[A-Z]{3,4}$/.test(n) ? `  (${say(["abbreviations are not IANA zones", "អក្សរកាត់មិនមែនជាតំបន់ IANA ទេ"], lang)})` : ""}`;
         }
-        return `OK       ${n}  ${offsetLabel(z.offsetAt(ref))}  ${z.isFixed ? say(["fixed offset (not a named zone: CRON_TZ and Kubernetes need an IANA name)", "offset ថេរ (មិនមែនតំបន់មានឈ្មោះទេ CRON_TZ និង Kubernetes ត្រូវការឈ្មោះ IANA)"], lang) : hasDst(z, ref) ? say(["has daylight saving this year", "មានម៉ោងរដូវក្តៅឆ្នាំនេះ"], lang) : say(["no daylight saving this year", "គ្មានម៉ោងរដូវក្តៅឆ្នាំនេះ"], lang)}`;
+        return `${say(["OK", "ត្រឹមត្រូវ"], lang)}       ${n}  ${offsetLabel(z.offsetAt(ref))}  ${z.isFixed ? say(["fixed offset (not a named zone: CRON_TZ and Kubernetes need an IANA name)", "offset ថេរ (មិនមែនតំបន់មានឈ្មោះទេ CRON_TZ និង Kubernetes ត្រូវការឈ្មោះ IANA)"], lang) : hasDst(z, ref) ? say(["has daylight saving this year", "មានម៉ោងរដូវក្តៅឆ្នាំនេះ"], lang) : say(["no daylight saving this year", "គ្មានម៉ោងរដូវក្តៅឆ្នាំនេះ"], lang)}`;
       });
       return out(
         [`${names.length} ${say(["names", "ឈ្មោះ"], lang)}, ${bad} ${say(["invalid", "មិនត្រឹមត្រូវ"], lang)}`, "", ...res].join("\n"),

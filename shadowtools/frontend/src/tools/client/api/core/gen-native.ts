@@ -1,4 +1,5 @@
 /* API Tools: Go, Kotlin, Rust, Ruby, Swift, Dart and Flutter templates. */
+import { pick } from "./spec";
 import {
   hasBody,
   headerParams,
@@ -64,7 +65,7 @@ export function goClient(ctx: GenCtx): GenFile[] {
         : ctx.auth === "basic"
           ? `\tif u, p := os.Getenv(${L(AUTH_ENV.user)}), os.Getenv(${L(AUTH_ENV.pass)}); u != "" {\n\t\treq.SetBasicAuth(u, p)\n\t}`
           : "";
-  const src = `// Package ${pkg} is a generated API client. Credentials come from environment variables, never from source code.
+  const src = `// Package ${pkg} ${pick(["is a generated API client. Credentials come from environment variables, never from source code.", "ជាកម្មវិធីភ្ញៀវ API ដែលបានបង្កើត។ ព័ត៌មានផ្ទៀងផ្ទាត់មកពីអថេរបរិស្ថាន មិនត្រូវដាក់ក្នុងកូដឡើយ។"])}
 package ${pkg}
 
 import (
@@ -89,13 +90,13 @@ type Error struct {
 
 func (e *Error) Error() string { return fmt.Sprintf("HTTP %d", e.Status) }
 
-// Client talks to ${L(ctx.model.title).slice(1, -1)}.
+// ${pick(["Client talks to", "Client ទាក់ទងទៅ"])} ${L(ctx.model.title).slice(1, -1)}.
 type Client struct {
 	BaseURL string
 	HTTP    *http.Client
 }
 
-// NewClient returns a client with a 30 second timeout that never follows redirects silently.
+// ${pick(["NewClient returns a client with a 30 second timeout that never follows redirects silently.", "NewClient ផ្ដល់កម្មវិធីភ្ញៀវដែលកំណត់ពេលរង់ចាំ ៣០ វិនាទី និងមិនតាមការបញ្ជូនបន្តដោយស្វ័យប្រវត្តិ។"])}
 func NewClient(baseURL string) *Client {
 	if baseURL == "" {
 		baseURL = ${L(ctx.baseUrl)}

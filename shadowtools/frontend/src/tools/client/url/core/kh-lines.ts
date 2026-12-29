@@ -83,8 +83,7 @@ const DICT: Record<string, string> = {
   "pattern present": "មានលំនាំ",
   "Directory traversal sequence": "លំដាប់ឆ្លងកាត់ថត",
   "SQL injection pattern": "លំនាំ SQL injection",
-  "SQL injection": "SQL injection",
-  "Template injection": "Template injection",
+
   "JNDI lookup": "ការស្វែងរក JNDI",
   "Patterns are signs to review; escaping and parameterized queries are the defence, not URL filtering.":
     "លំនាំគឺជាសញ្ញាត្រូវពិនិត្យ៖ ការ escape និង query មានប៉ារ៉ាម៉ែត្រជាការការពារ មិនមែនការច្រោះ URL ទេ។",
@@ -414,8 +413,18 @@ export function khText(text: string): string {
     .join("\n");
 }
 
+const injectionKinds: Record<string, string> = {
+  "SQL injection": "ការបញ្ចូលកូដ SQL",
+  "LDAP / XPath injection": "ការបញ្ចូលកូដ LDAP / XPath",
+  "Cross-site scripting": "ការបញ្ចូលស្គ្រីបឆ្លងគេហទំព័រ",
+  "CRLF / header injection": "ការបញ្ចូល CRLF ឬបឋមកថា",
+  "Template injection": "ការបញ្ចូលកូដក្នុងពុម្ព",
+  "Command injection": "ការបញ្ចូលពាក្យបញ្ជា",
+};
+
 function deep(v: unknown, key: string): unknown {
   if (typeof v === "string") {
+    if ((key === "kind" || key === "kinds") && Object.hasOwn(injectionKinds, v)) return injectionKinds[v];
     const id = IDS[v];
     if (id && (key === "check" || key === "code" || key === "issue" || key === "reason" || key === "id" || key === "type" || key === "kind")) return id;
     if (WORD_KEYS.has(key) && WORDS[v]) return WORDS[v];

@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Tools module rebase (agent B): analyzers, planners, history visualizers, reflog, cherry-pick and bisect. Part 2 of 2. */
 import { asciiGraph, dotGraph, mermaidGraph, parseGraphLog, svgGraph, Graph } from "../core/b-graph";
 import { BASE_OPT, BRANCH_OPT, CONFIRM_PUSH, SHELL_OPT, backupLine, backupName, safePush } from "../core/b-hist";
@@ -37,7 +38,7 @@ export const rebaseMore: Record<string, GitTool> = {
         L.push(
           table(
             ["File", "State", "What to do"],
-            st.conflicts.map((e) => [e.path, `${e.x}${e.y}`, CONFLICT_MEANING[`${e.x}${e.y}`] ?? "resolve and git add"]),
+            st.conflicts.map((e) => [e.path, `${e.x}${e.y}`, gitLabel(CONFLICT_MEANING[`${e.x}${e.y}`] ?? "resolve and git add")]),
           ),
         );
         L.push(
@@ -657,7 +658,7 @@ export const rebaseMore: Record<string, GitTool> = {
       else {
         L.push(
           `Conflicts: ${st.conflicts.length || files.length}`,
-          ...st.conflicts.map((e) => `  ${e.x}${e.y} ${e.path}: ${CONFLICT_MEANING[`${e.x}${e.y}`] ?? ""}`),
+          ...st.conflicts.map((e) => `  ${e.x}${e.y} ${e.path}: ${gitLabel(CONFLICT_MEANING[`${e.x}${e.y}`] ?? "")}`),
           ...(!st.conflicts.length ? files.map((f) => `  ${f[1]}: ${f[2]}`) : []),
           "",
           sideNote("cherry-pick"),

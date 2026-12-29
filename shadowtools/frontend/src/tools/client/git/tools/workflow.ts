@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Workflow Tools (agent C): branching model generators, strategy chooser, diagrams, comparison and a branch-list checker. Text only. */
 import {
   MODEL_IDS,
@@ -276,10 +277,10 @@ const comparison = tool({
       want.length === 0 || want.includes("all")
         ? [...MODEL_IDS]
         : want.map((m) => ((MODEL_IDS as readonly string[]).includes(m) ? (m as ModelId) : invalid(`unknown model "${m.slice(0, 40)}"`)));
-    const head = ["Model", "Cadence", "Complexity", "Releases", "Hotfix", "CI"];
+    const head = ["Model", "Cadence", "Complexity", "Releases", "Hotfix", "CI"].map(gitLabel);
     const rows = ids.map((id) => {
       const t = modelTraits(id);
-      return [modelTitle(id), t.cadence, t.complexity, t.releases, t.hotfix, t.ci];
+      return [modelTitle(id), t.cadence, t.complexity, t.releases, t.hotfix, t.ci].map(gitLabel);
     });
     if (o.choice("format", ["table", "markdown"] as const, "table") === "markdown")
       return out(

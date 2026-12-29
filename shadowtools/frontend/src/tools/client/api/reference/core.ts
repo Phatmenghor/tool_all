@@ -1,5 +1,25 @@
 /* API Tools reference data model and the one factory that turns sections of entries into a searchable bilingual Markdown reference. */
 import { reportWord } from "@/i18n/report-words";
+
+const terms: Record<string, string> = {
+  "URI templates": "គំរូ URI",
+  "JWT access tokens": "ថូខឹនចូលប្រើ JWT",
+  "Pseudo-headers": "បឋមកថានិម្មិត",
+  "Datagrams and WebTransport": "Datagrams និង WebTransport",
+  "Offset / limit": "ចំណុចចាប់ផ្ដើម / ដែនកំណត់",
+  "Cursor (keyset / seek)": "ទស្សន៍ទ្រនិច (keyset / seek)",
+  "Sparse fieldsets": "ការជ្រើសតែវាលដែលត្រូវការ",
+  "Correlation id": "លេខសម្គាល់សម្រាប់ភ្ជាប់សំណើ",
+  "Multi-tenancy": "ការប្រើប្រព័ន្ធរួមដោយអតិថិជនច្រើន",
+  "Service mesh": "បណ្ដាញសេវា",
+  "Envoy / Istio gateway": "ច្រកចេញចូល Envoy / Istio",
+  "Browser API": "API របស់កម្មវិធីរុករក"
+};
+
+function khmerTerm(term: string): string {
+  if (/^(Cookie|Link|Deprecation|Sunset|Idempotency-Key) header$/.test(term)) return "បឋមកថា " + term.slice(0, -7);
+  return terms[term] ?? reportWord(term);
+}
 import { Opts } from "../../shared/opts";
 import { defineTool, isKhmer, out, selectOpt, textOpt, numOpt, type ApiTool, type Pair } from "../core/spec";
 
@@ -85,7 +105,7 @@ export function renderRef(
     for (const x of found) {
       if (shown >= opts.limit) break;
       shown++;
-      lines.push(`### ${opts.kh ? reportWord(x.term) : x.term}`, "", opts.kh ? x.kh || x.en : x.en, "");
+      lines.push(`### ${opts.kh ? khmerTerm(x.term) : x.term}`, "", opts.kh ? x.kh || x.en : x.en, "");
       if (x.example) lines.push(x.example.includes("`") ? `Example: ${x.example}` : `Example: \`${x.example}\``, "");
       if (x.link) lines.push(`Link: ${x.link}`, "");
     }

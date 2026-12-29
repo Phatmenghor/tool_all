@@ -15,11 +15,13 @@ import {
   envName,
   type Cfg,
 } from "../core/codegen";
-import { failErr, type Pair } from "../core/errors";
+import { khKnownLine } from "../core/kh-lines";
+import { failErr, isKhmer, type Pair } from "../core/errors";
 import { FX_TOKENS } from "../core/fixtures";
 import { Opts } from "../../shared/opts";
 import { form, num, select, text, textarea, type JwtOption, type JwtTool, type SampleValues } from "../core/spec";
 
+const configComment = (line: string) => isKhmer() ? (khKnownLine(line) ?? line) : line;
 const P = (en: string, kh: string): Pair => [en, kh];
 const HS_NOTE =
   "Requires a secret of at least 32 random bytes (48 for HS384, 64 for HS512) in the environment variable; HMAC keys are shared by every verifier.";
@@ -191,7 +193,7 @@ const springBoot = gen({
       const esc = (v: string) => v.replace(/\\/g, "\\\\").replace(/([:=#! ])/g, "\\$1");
       const base = "spring.security.oauth2.resourceserver.jwt";
       return [
-        "# Spring Boot resource server. No secret is stored here.",
+        configComment("# Spring Boot resource server. No secret is stored here."),
         c.hmac ? `app.jwt.secret=${secretRef}` : `${base}.jwk-set-uri=${esc(c.jwksUri)}`,
         `${base}.issuer-uri=${esc(c.issuer)}`,
         `${base}.jws-algorithms=${c.alg}`,
@@ -199,7 +201,7 @@ const springBoot = gen({
       ].join("\n");
     }
     const lines = [
-      "# Spring Boot resource server. No secret is stored here.",
+      configComment("# Spring Boot resource server. No secret is stored here."),
       "spring:",
       "  security:",
       "    oauth2:",
@@ -671,7 +673,7 @@ const nodeConfig = gen({
       banner("#", ".env.example"),
       c.hmac
         ? `# ${c.envVariable}= (set at least 32 random bytes; never commit the real value)`
-        : "# No secret is needed: public keys are fetched from the JWKS URL above.",
+        : configComment("# No secret is needed: public keys are fetched from the JWKS URL above."),
     ].join("\n"),
   samples: [{ algorithm: "RS256" }, advanced("HS256")],
 });
@@ -1720,6 +1722,7 @@ const nginxConfig = tool({
         "",
         banner("//", "/etc/nginx/jwt.mjs"),
         'import crypto from "crypto";',
+
         `const ISSUER = ${q.js(issuer)};`,
         `const AUDIENCES = ${JSON.stringify(aud)};`,
         `const ALG = ${q.js(alg)};`,
@@ -1865,8 +1868,8 @@ const gatewayConfig = tool({
     } else {
       const hs = alg.startsWith("HS");
       out = [
-        "# Kong declarative configuration (jwt plugin). Kong open source verifies the signature, exp and nbf only;",
-        "# it does NOT check aud or iss by itself: add a pre-function or a plugin such as openid-connect (Enterprise) for that.",
+        configComment("# Kong declarative configuration (jwt plugin). Kong open source verifies the signature, exp and nbf only;"),
+        configComment("# it does NOT check aud or iss by itself: add a pre-function or a plugin such as openid-connect (Enterprise) for that."),
         '_format_version: "3.0"',
         "services:",
         "- name: api",

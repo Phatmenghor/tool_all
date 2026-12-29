@@ -1,4 +1,5 @@
 /* API Tools: mock API and test data tools (part 2): webhook, auth, CRUD, pagination, errors, simulators, headers, templating, schema data, datasets. */
+import { pick } from "../core/spec";
 import { ar, bo, box, nu, pretty, se, tx, parseDoc, type Obj } from "../core/an-kit";
 import { csvCell, sqlIdent, sqlStr } from "../core/codeesc";
 import { Faker, Rng, genFromSchema, isObj, parseQueryString, renderTemplate, resolveRef, safeKey } from "../core/mockdata";
@@ -826,7 +827,7 @@ const delaySim = defineTool({
     const first = v
       .slice(0, 15)
       .map((x, i) => [String(i + 1), `${x} ms`, "#".repeat(Math.min(40, Math.round((x / Math.max(1, s.p99)) * 40)))]);
-    const cfg = `# WireMock (response)\n"fixedDelayMilliseconds": ${s.p50}\n"delayDistribution": ${JSON.stringify(m.dist === "uniform" ? { type: "uniform", lower: m.baseMs, upper: Math.max(m.baseMs, m.spreadMs) } : { type: "lognormal", median: Math.max(1, s.p50), sigma: 0.4 })}\n\n# Express\nsetTimeout(send, ${s.p50});\n\n# Spring\nThread.sleep(${s.p50}L);`;
+    const cfg = `# ${pick(["WireMock (response)", "WireMock (ការឆ្លើយតប)"])}\n"fixedDelayMilliseconds": ${s.p50}\n"delayDistribution": ${JSON.stringify(m.dist === "uniform" ? { type: "uniform", lower: m.baseMs, upper: Math.max(m.baseMs, m.spreadMs) } : { type: "lognormal", median: Math.max(1, s.p50), sigma: 0.4 })}\n\n# Express\nsetTimeout(send, ${s.p50});\n\n# Spring\nThread.sleep(${s.p50}L);`;
     return out(
       `distribution: ${m.dist}, ${n} requests, seed ${seedOf(o)}\n\n${table(
         ["stat", "ms"],

@@ -394,7 +394,7 @@ export const bomSections: Section[] = [
   sec(
     "table",
     "Byte order marks",
-    "Byte order mark",
+    "សញ្ញាសម្គាល់លំដាប់បៃ",
     table(`
 UTF-8|Bytes EF BB BF (U+FEFF encoded in UTF-8). Not needed for byte order; only a signature.|បៃ EF BB BF (U+FEFF អ៊ិនកូដជា UTF-8)។ មិនត្រូវការសម្រាប់លំដាប់បៃ គ្រាន់តែជាហត្ថលេខា។|EF BB BF|Excel needs it to read UTF-8 CSV correctly
 UTF-16BE|Bytes FE FF.|បៃ FE FF។|FE FF 00 41|Big-endian

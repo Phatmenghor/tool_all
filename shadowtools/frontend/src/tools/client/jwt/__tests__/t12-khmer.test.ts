@@ -45,6 +45,13 @@ describe("JWT tools in Khmer", () => {
     expect(t).toMatch(KHMER);
     expect(t).not.toMatch(/NOT VERIFIED|^Algorithm:|^TIMES|ago\)/m);
   });
+  it("localizes configuration comments and preserves the comment marker", async () => {
+    const slug = "spring-boot-jwt-configuration-generator";
+    setLang("km");
+    expect(await run(slug)).toContain("# Spring Boot resource server។ គ្មានសម្ងាត់រក្សាទុកទីនេះទេ។");
+    setLang("en");
+    expect(await run(slug)).toContain("# Spring Boot resource server. No secret is stored here.");
+  });
   it("English output is unchanged", async () => {
     setLang("en");
     const dec = JSON.stringify(await run("jwt-decoder"));

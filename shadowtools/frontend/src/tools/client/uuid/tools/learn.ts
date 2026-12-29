@@ -34,6 +34,95 @@ const LIMIT: Pair = [
   "នេះជាសេចក្តីសង្ខេបនៃការបញ្ជាក់សាធារណៈ ហើយអាចយឺតជាងប្រភព។ ប្រភពចម្បងដែលភ្ជាប់គឺជាសិទ្ធិអំណាច។ លេខសម្គាល់ដែលបង្កើតមិនមែនជាលេខដែលត្រូវបានកំណត់ជាផ្លូវការទេ ហើយប្រូបាប៊ីលីតេគឺជាការប៉ាន់ស្មាន មិនមែនការធានាទេ។",
 ];
 
+const khHeadings: Record<string, string> = {
+  "Version 4 (random)": "កំណែ 4 (ចៃដន្យ)",
+  "Nil and Max UUID": "UUID ប្រភេទ Nil និង Max",
+  "Version 1 layout": "រចនាសម្ព័ន្ធកំណែ 1",
+  "Version 6 layout": "រចនាសម្ព័ន្ធកំណែ 6",
+  "Version 7 layout": "រចនាសម្ព័ន្ធកំណែ 7",
+  "Version 4 layout": "រចនាសម្ព័ន្ធកំណែ 4",
+  "Version 8 layout": "រចនាសម្ព័ន្ធកំណែ 8",
+  "Timestamp epochs": "ពេលចាប់ផ្តើមរាប់ត្រាពេលវេលា",
+  "Monotonicity methods (v7)": "វិធីរក្សាលំដាប់កើនឡើង (v7)",
+  "DNS namespace": "លំហឈ្មោះ DNS",
+  "Hash input": "ទិន្នន័យបញ្ចូលសម្រាប់ hash",
+  "Same input, same output": "ទិន្នន័យបញ្ចូលដូចគ្នា ផ្តល់លទ្ធផលដូចគ្នា",
+  "Minting your own namespace": "ការបង្កើតលំហឈ្មោះផ្ទាល់ខ្លួន",
+  "Namespace is not a registry": "លំហឈ្មោះមិនមែនជាបញ្ជីចុះឈ្មោះទេ",
+  "Newer hash choices": "ជម្រើសមុខងារ hash ថ្មីៗ",
+  "GUID and UUID": "GUID និង UUID",
+  "Record layout": "រចនាសម្ព័ន្ធកំណត់ត្រា",
+  "ToByteArray example": "ឧទាហរណ៍ ToByteArray",
+  "Variant bits of legacy GUIDs": "ប៊ីតសម្គាល់ប្រភេទរងនៃ GUID ជំនាន់ចាស់",
+  "SQL Server docs": "ឯកសារ SQL Server",
+  "Interop byte swapping": "ការប្តូរលំដាប់បៃរវាងប្រព័ន្ធ",
+  "NEWID and NEWSEQUENTIALID": "NEWID និង NEWSEQUENTIALID",
+  "Monotonic mode": "របៀបរក្សាលំដាប់កើនឡើង",
+  "ULID spec": "លក្ខណៈបច្ចេកទេស ULID",
+  "Monotonic side effect": "ផលប៉ះពាល់នៃការរក្សាលំដាប់កើនឡើង",
+  "Default alphabet": "សំណុំតួអក្សរលំនាំដើម",
+  "Custom alphabet": "សំណុំតួអក្សរផ្ទាល់ខ្លួន",
+  "No modulo bias": "គ្មានភាពលម្អៀងពីការយកសំណល់",
+  "Case sensitive": "ប្រកាន់អក្សរធំតូច",
+  "Default length": "ប្រវែងលំនាំដើម",
+  "Worker ID assignment": "ការផ្តល់លេខសម្គាល់ដល់ worker",
+  "Twitter epoch": "ពេលចាប់ផ្តើមរាប់របស់ Twitter",
+  "Time range": "ចន្លោះពេល",
+  "What it is": "និយមន័យ",
+  "Machine ID": "លេខសម្គាល់ម៉ាស៊ីន",
+  "Compared with Snowflake": "ការប្រៀបធៀបជាមួយ Snowflake",
+  "Timestamp epoch": "ពេលចាប់ផ្តើមរាប់ត្រាពេលវេលា",
+  "Text form": "ទម្រង់អត្ថបទ",
+  "CUID (v1) status": "ស្ថានភាព CUID (v1)",
+  "CUID2 length": "ប្រវែង CUID2",
+  "Prefix rules": "ច្បាប់សម្រាប់បុព្វបទ",
+  "UUID inside": "UUID នៅខាងក្នុង",
+  "Why a prefix": "ហេតុអ្វីត្រូវប្រើបុព្វបទ",
+  "Database storage": "ការរក្សាទុកក្នុងមូលដ្ឋានទិន្នន័យ",
+  "Suffix encoding": "ការអ៊ិនកូដបច្ច័យ",
+  "Nil value": "តម្លៃ Nil",
+  "Node bits": "ប៊ីតសម្គាល់ថ្នាំង",
+  "Default epoch": "ពេលចាប់ផ្តើមរាប់លំនាំដើម",
+  "Extracting the time": "ការស្រង់ពេលវេលា",
+  "Leases and reuse": "ការផ្តល់សិទ្ធិប្រើបណ្តោះអាសន្ន និងការប្រើឡើងវិញ",
+  "Clock skew": "ភាពខុសគ្នារវាងម៉ោងនាឡិកា",
+  "Clock moving backwards": "នាឡិកាដើរថយក្រោយ",
+  "Unique by construction": "មិនស្ទួនតាមរបៀបបង្កើត",
+  "Gaps are normal": "ការរំលងលេខជារឿងធម្មតា",
+  "Gapless numbering": "ការដាក់លេខដោយមិនរំលង",
+  "Business sequences": "លំដាប់លេខសម្រាប់អាជីវកម្ម",
+  "Business information leak": "ការលេចធ្លាយព័ត៌មានអាជីវកម្ម",
+  "Entropy and length": "អង់ត្រូពី និងប្រវែង",
+  "Case sensitivity": "ការប្រកាន់អក្សរធំតូច",
+  "Random source": "ប្រភពតម្លៃចៃដន្យ",
+  "InnoDB clustered key": "សោជាក្រុមរបស់ InnoDB",
+  "SQL Server clustered index": "លិបិក្រមជាក្រុមរបស់ SQL Server",
+  "Index locality": "ភាពនៅជិតគ្នានៃធាតុក្នុងលិបិក្រម",
+  "A common compromise": "ដំណោះស្រាយសម្របសម្រួលដែលប្រើញឹកញាប់",
+  "Merging databases": "ការបញ្ចូលមូលដ្ឋានទិន្នន័យចូលគ្នា",
+  "Random bits": "ប៊ីតចៃដន្យ",
+  "Database support": "ការគាំទ្រពីមូលដ្ឋានទិន្នន័យ",
+  "When to pick which": "ពេលណាគួរជ្រើសរើសមួយណា",
+  "URLs and readability": "URL និងភាពងាយស្រួលអាន",
+  "Uniqueness model": "វិធីធានាភាពមិនស្ទួន",
+  "Clock dependence": "ការពឹងផ្អែកលើនាឡិកា",
+  "Operations cost": "ចំណាយប្រតិបត្តិការ",
+  "Rule of thumb": "គោលការណ៍ណែនាំទូទៅ",
+  "Birthday bound formula": "រូបមន្តកំណត់ព្រំប្រូបាប៊ីលីតេតាមបញ្ហាថ្ងៃកំណើត",
+  "Base64 URL alphabet (Nano ID default)": "សំណុំតួអក្សរ Base64 URL (លំនាំដើមរបស់ Nano ID)",
+  "Entropy formula": "រូបមន្តអង់ត្រូពី",
+  "Only random characters count": "រាប់តែតួអក្សរចៃដន្យប៉ុណ្ណោះ",
+  "Valid is not issued": "ត្រឹមត្រូវមិនមានន័យថាបានចេញជាផ្លូវការទេ",
+  "Always keep a unique constraint": "រក្សាលក្ខខណ្ឌហាមស្ទួនជានិច្ច",
+  "Decide what uniqueness you need": "កំណត់វិសាលភាពដែលត្រូវការភាពមិនស្ទួន",
+  "Never claim guaranteed uniqueness": "កុំអះអាងថាធានាភាពមិនស្ទួនដាច់ខាត",
+  "Use a secure random source": "ប្រើប្រភពតម្លៃចៃដន្យដែលមានសុវត្ថិភាព",
+  "Size the random part": "កំណត់ទំហំផ្នែកចៃដន្យ",
+  "Think about index order": "ពិចារណាលំដាប់ក្នុងលិបិក្រម",
+  "Do not leak what you must not": "កុំបញ្ចេញព័ត៌មានដែលត្រូវរក្សាការសម្ងាត់",
+  "Test with fake clocks and seeds": "សាកល្បងជាមួយនាឡិកាក្លែងធ្វើ និងតម្លៃចាប់ផ្តើម",
+};
+
 function activeLocale(): "en" | "kh" {
   if (typeof document !== "undefined") {
     const lang = document.documentElement.lang.toLowerCase();
@@ -47,13 +136,19 @@ export function runReference(entries: readonly Ref[], o: Opts): ReportData {
   const query = (o.str("search", "") ?? "").trim().toLowerCase();
   const pick = o.choice("locale", ["auto", "en", "kh"] as const, "auto");
   const locale = pick === "auto" ? activeLocale() : pick;
+  // English pages keep canonical terms even when the example requests a Khmer description.
+  const khLabels = locale === "kh" && activeLocale() === "kh";
   const matches = entries
-    .filter(([term, en, kh, example, notes]) => !query || [term, en, kh, example, notes].some((s) => s.toLowerCase().includes(query)))
+    .filter(([term, en, kh, example, notes]) => {
+      const fields = [term, en, kh, example, notes];
+      if (khLabels) fields.push(khHeadings[term] ?? "", khHeadings[notes] ?? "");
+      return !query || fields.some((s) => s.toLowerCase().includes(query));
+    })
     .map(([term, en, kh, example, notes]) => ({
-      term,
+      term: khLabels ? khHeadings[term] ?? term : term,
       description: locale === "kh" ? kh : en,
       ...(example ? { example } : {}),
-      ...(notes ? { notes } : {}),
+      ...(notes ? { notes: khLabels ? khHeadings[notes] ?? notes : notes } : {}),
     }));
   return { locale, totalEntries: entries.length, matchCount: matches.length, matches };
 }

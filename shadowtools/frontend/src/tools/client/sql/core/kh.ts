@@ -114,7 +114,7 @@ const EXACT: Record<string, string> = {
   "Keep transactions short and free of network/UI calls.": "រក្សា transaction ឱ្យខ្លី និងគ្មានការហៅបណ្តាញ/UI។",
   "ENGINE= storage engine clause": "ឃ្លា storage engine ENGINE=",
   "ENUM(...) column type": "ប្រភេទជួរឈរ ENUM(...)",
-  "FULLTEXT index": "FULLTEXT index",
+  "FULLTEXT index": "លិបិក្រម FULLTEXT",
   "MySQL optimizer hints": "ការណែនាំ optimizer របស់ MySQL",
   "UNSIGNED numeric modifier": "ឧបករណ៍កែប្រែលេខ UNSIGNED",
   "ON DUPLICATE KEY UPDATE": "ON DUPLICATE KEY UPDATE",
@@ -134,7 +134,11 @@ const EXACT: Record<string, string> = {
   // feature names (dialect comparison)
   "Boolean Literals": "តម្លៃ Boolean ផ្ទាល់",
   "Identifier Quoting": "ការដាក់សញ្ញាកត់ឈ្មោះ",
-  "Materialized Views": "Materialized View",
+  "Materialized Views": "ទិដ្ឋភាពដែលរក្សាទុកលទ្ធផល",
+  "Auto-Increment / Identity": "ការបង្កើនដោយស្វ័យប្រវត្តិ / Identity",
+  "IN subquery": "សំណួររង IN",
+  "SQLite (sql.js WASM, in-memory)": "SQLite (sql.js WASM ក្នុងអង្គចងចាំ)",
+  "PostgreSQL (PGlite WASM, in-memory)": "PostgreSQL (PGlite WASM ក្នុងអង្គចងចាំ)",
   "OFFSET/FETCH requires ORDER BY": "OFFSET/FETCH ត្រូវការ ORDER BY",
   "RETURNING Clause": "ឃ្លា RETURNING",
   "Row-Level Security": "សុវត្ថិភាពកម្រិតជួរដេក",
@@ -231,7 +235,7 @@ function compat(s: string): string {
 const PROSE_KEYS = new Set([
   "message", "recommendation", "why", "suggestedFix", "suggestion", "advice", "reason", "note", "disclaimer", "guidance", "fix",
   "role", "area", "analysisMode", "sandboxPolicy", "securityNotice", "compatibilityBanner", "cannotInferNote", "nextStep", "issue",
-  "location", "feature", "strategy", "context", "severity", "prompt", "title", "detail", "rationale",
+  "engine", "location", "feature", "strategy", "context", "severity", "prompt", "title", "detail", "rationale",
 ]);
 const LIST_KEYS = new Set(["warnings", "items", "mitigationChecklist", "unsupportedBehaviors", "findings", "rationale", "notes", "steps"]);
 

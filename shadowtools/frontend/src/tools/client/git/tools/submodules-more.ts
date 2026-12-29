@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Subtree and Worktree Tools (agent C): subtree commands, migration planner, worktree commands, analyzer, workflow and the submodule vs subtree comparison. */
 import { O, bo, destructive, inp, invalid, out, pathArg, q, refName, se, tool, tx, type GitTool } from "../core/c-kit";
 import { parseWorktrees, repoUrl, subPath } from "../core/c-submod";
@@ -496,7 +497,7 @@ const compare = tool({
       ["Pitfalls", "detached HEAD, forgotten pointer commits, CI needs extra steps", "history mix, inconsistent --squash use"],
       ["Tooling", "built in, widely supported by hosts", "contrib command, less IDE support"],
       ["Best for", "pinned, versioned dependencies you rarely edit", "code you vendor and sometimes change, simple for users"],
-    ];
+    ].map((row) => row.map(gitLabel));
     if (o.choice("format", ["table", "markdown"] as const, "table") === "markdown")
       return out(
         [`| ${rows[0].join(" | ")} |`, "|---|---|---|", ...rows.slice(1).map((r) => `| ${r.join(" | ")} |`)].join("\n"),

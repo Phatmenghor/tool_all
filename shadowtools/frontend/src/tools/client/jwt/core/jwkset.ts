@@ -2,7 +2,7 @@
 import { b64uDecode, checkText, utf8 } from "./bytes";
 import { ck, type Check } from "./claims";
 import { spkiFromCertificate, pemBlocks } from "./der";
-import { failErr } from "./errors";
+import { failErr, pick } from "./errors";
 import { duplicateMembers, isObject, parseJson, type JsonObject } from "./jwt";
 import {
   CURVE_SIZES,
@@ -105,7 +105,7 @@ export function summarizeJwk(j: Jwk) {
       }>`;
     else
       members[k] =
-        typeof v === "string" ? (v.length > 60 ? `${v.slice(0, 24)}...(${v.length} chars)` : v) : (JSON.stringify(v)?.slice(0, 80) ?? "");
+        typeof v === "string" ? (v.length > 60 ? `${v.slice(0, 24)}...(${v.length} ${pick(["chars", "តួអក្សរ"])})` : v) : (JSON.stringify(v)?.slice(0, 80) ?? "");
   }
   return {
     kty: j.kty,

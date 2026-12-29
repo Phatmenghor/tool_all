@@ -1,4 +1,5 @@
 /* Group 1: Formatting & Editing engines (11 new tools; sql-formatter is reused in place). */
+import { khActive } from "../core/kh";
 import { format as sqlFormat } from "sql-formatter";
 import { ClientToolError } from "../../shared/report";
 import { runtimeT } from "@/i18n/runtime";
@@ -169,24 +170,30 @@ export const formatTools: Record<string, SqlTool> = {
       const dialect = getDialect(opts);
       const style = opts.choice("style", ["line", "block", "header"] as const, "header");
       const author = (opts.str("author", "team") ?? "team").replace(/[\r\n*\/]/g, "").trim() || "team";
-      const purpose = (opts.str("purpose", "Describe query intent") ?? "Describe query intent").replace(/[\r\n*\/]/g, "").trim();
+      const km = khActive();
+      const purposeLabel = km ? "គោលបំណង" : "Purpose";
+      const authorLabel = km ? "អ្នកនិពន្ធ" : "Author";
+      const rawPurpose = (opts.str("purpose", "Describe query intent") ?? "Describe query intent").replace(/[\r\n*\/]/g, "").trim();
+      const purpose = km && rawPurpose === "Describe query intent" ? "ពណ៌នាគោលបំណងនៃសំណួរ" : rawPurpose;
       const slices = splitSqlStatements(source, dialect);
       if (slices.length === 0) throw new ClientToolError("EMPTY_SQL", runtimeT("sqlTools.errors.emptySql"));
       const annotated = slices
         .map((slice) => {
-          const summary = `Statement ${slice.index}: ${slice.kind} (lines ${slice.startLine}-${slice.endLine})`;
+          const summary = km
+            ? `សេចក្តីបញ្ជា ${slice.index}: ${slice.kind} (បន្ទាត់ ${slice.startLine}-${slice.endLine})`
+            : `Statement ${slice.index}: ${slice.kind} (lines ${slice.startLine}-${slice.endLine})`;
           if (style === "line") {
-            return `-- ${summary}\n-- Purpose: ${purpose}\n${slice.text};`;
+            return `-- ${summary}\n-- ${purposeLabel}: ${purpose}\n${slice.text};`;
           }
           if (style === "block") {
-            return `/* ${summary} | Author: ${author} | Purpose: ${purpose} */\n${slice.text};`;
+            return `/* ${summary} | ${authorLabel}: ${author} | ${purposeLabel}: ${purpose} */\n${slice.text};`;
           }
           return [
             "/*",
             ` * ${summary}`,
-            ` * Dialect: ${DIALECT_SPECS[dialect].label}`,
-            ` * Author:  ${author}`,
-            ` * Purpose: ${purpose}`,
+            ` * ${km ? "គ្រាមភាសា SQL" : "Dialect"}: ${DIALECT_SPECS[dialect].label}`,
+            ` * ${authorLabel}:  ${author}`,
+            ` * ${purposeLabel}: ${purpose}`,
             " */",
             `${slice.text};`,
           ].join("\n");

@@ -47,6 +47,7 @@ import {
   textOpt,
   type ApiTool,
   ERR,
+  pick,
 } from "../core/spec";
 import { countIssues, fmtIssues, redactOpt, section, table, verdict } from "./http-common";
 
@@ -202,13 +203,15 @@ const methodReference = defineTool({
     const fmt = o.choice("format", ["table", "json", "markdown"] as const, "table");
     if (fmt === "json")
       return out(JSON.stringify(METHODS_TABLE, null, 2) + "\n", "methods.json", "application/json", { found: METHODS_TABLE.length });
-    const yn = (b: boolean) => (b ? "yes" : "no");
+    const labels: Record<string, string> = { yes: "បាទ/ចាស", no: "ទេ", rare: "កម្រ", none: "គ្មាន", allowed: "អនុញ្ញាត", expected: "រំពឹងថាមាន", "no-semantics": "គ្មានន័យកំណត់" };
+    const label = (key: string) => fmt === "table" ? pick([key, labels[key] ?? key]) : key;
+    const yn = (b: boolean) => label(b ? "yes" : "no");
     const rows = METHODS_TABLE.map((m) => [
       m.method,
       yn(m.safe),
       yn(m.idempotent),
-      m.cacheable,
-      m.requestBody,
+      label(m.cacheable),
+      label(m.requestBody),
       m.rfc.replace(/ section.*/, ""),
     ]);
     if (fmt === "markdown")
@@ -314,8 +317,8 @@ const cookieParser = defineTool({
       const c = parseSetCookie(raw);
       const v = redact ? "<redacted>" : c.value;
       const rows: string[][] = [
-        ["Name", c.name || "(empty)"],
-        ["Value", v + (!redact && dec(c.value) !== c.value ? `   (decoded: ${dec(c.value)})` : "")],
+        [pick(["Name", "ឈ្មោះ"]), c.name || "(empty)"],
+        [pick(["Value", "តម្លៃ"]), v + (!redact && dec(c.value) !== c.value ? `   (decoded: ${dec(c.value)})` : "")],
       ];
       rows.push(["Domain", c.domain ? `${c.domain} (and its subdomains)` : "(host-only: the exact host that set it)"]);
       rows.push(["Path", c.path ?? "(default: directory of the request path)"]);
@@ -327,10 +330,10 @@ const cookieParser = defineTool({
             : "session cookie (until the browser closes)";
       rows.push(["Lifetime", life]);
       rows.push(
-        ["Secure", c.secure ? "yes" : "no"],
-        ["HttpOnly", c.httpOnly ? "yes (hidden from JavaScript)" : "no"],
+        ["Secure", c.secure ? pick(["yes", "មាន"]) : pick(["no", "គ្មាន"])],
+        ["HttpOnly", c.httpOnly ? pick(["yes (hidden from JavaScript)", "មាន (លាក់ពី JavaScript)"]) : pick(["no", "គ្មាន"])],
         ["SameSite", c.sameSite ?? "(not set: browsers use Lax)"],
-        ["Partitioned", c.partitioned ? "yes (CHIPS)" : "no"],
+        ["Partitioned", c.partitioned ? pick(["yes (CHIPS)", "មាន (CHIPS)"]) : pick(["no", "គ្មាន"])],
       );
       if (c.priority) rows.push(["Priority", c.priority]);
       if (c.unknown.length) rows.push(["Unknown", c.unknown.join("; ")]);

@@ -105,6 +105,7 @@ export const KH_TERMS: Readonly<Record<string, string>> = {
   "Encode formula": "រូបមន្តអ៊ិនកូដ",
   "Decode formula": "រូបមន្តឌីកូដ",
   Ranges: "ជួរ",
+  "MIME sniffing": "ការសន្និដ្ឋានប្រភេទ MIME ពីខ្លឹមសារ",
   "Byte order mark": "សញ្ញាសម្គាល់លំដាប់បៃ",
   "Byte order": "លំដាប់បៃ",
   "Lone surrogates": "Surrogate ឯកោ",

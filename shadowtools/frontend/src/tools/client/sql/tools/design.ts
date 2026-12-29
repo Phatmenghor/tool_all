@@ -1,4 +1,5 @@
 /* Group 8: Comparison & Database Design engines (15 tools), including SVG ER diagrams and FD normalization. */
+import { khActive } from "../core/kh";
 import { ClientToolError, TextOut } from "../../shared/report";
 import { runtimeT } from "@/i18n/runtime";
 import { mapSqlType, quoteIdent, quoteQualified } from "../core/dialects";
@@ -531,16 +532,17 @@ export const designTools: Record<string, SqlTool> = {
         );
       }
 
+      const km = khActive();
       const md = schema.tables
         .map((t) => {
           const rows = t.columns.map(
             (c) =>
-              `| \`${c.name}\` | \`${c.rawType}\` | ${c.nullable ? "YES" : "NO"} | ${c.primaryKey ? "PK" : c.references ? `FK -> ${c.references.table}.${c.references.column}` : "-"} | ${c.defaultValue ?? "-"} |`,
+              `| \`${c.name}\` | \`${c.rawType}\` | ${c.nullable ? (km ? "បាទ/ចាស" : "YES") : (km ? "ទេ" : "NO")} | ${c.primaryKey ? "PK" : c.references ? `FK -> ${c.references.table}.${c.references.column}` : "-"} | ${c.defaultValue ?? "-"} |`,
           );
-          return `## ${t.name}\n\n| Column | Type | Nullable | Key | Default |\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}`;
+          return `## ${t.name}\n\n${km ? "| ជួរឈរ | ប្រភេទ | អនុញ្ញាត NULL | សោ | តម្លៃលំនាំដើម |" : "| Column | Type | Nullable | Key | Default |"}\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}`;
         })
         .join("\n\n");
-      return new TextOut(`# Database Data Dictionary\n\n${md}\n`, "data-dictionary.md", "text/markdown", {
+      return new TextOut(`# ${km ? "វចនានុក្រមទិន្នន័យនៃមូលដ្ឋានទិន្នន័យ" : "Database Data Dictionary"}\n\n${md}\n`, "data-dictionary.md", "text/markdown", {
         dialect,
         tables: schema.tables.length,
       });
@@ -551,29 +553,30 @@ export const designTools: Record<string, SqlTool> = {
   "sql-schema-documentation-generator": fromSqlText(
     (source, opts) => {
       const dialect = getDialect(opts);
+      const km = khActive();
       const title = (opts.str("title", "Database Schema Documentation") ?? "Database Schema Documentation").trim();
       const schema = parseSchemaDdl(source, dialect);
       if (schema.tables.length === 0) throw new ClientToolError("NO_DDL_TABLES", runtimeT("sqlTools.errors.noDdlTables"));
       const lines = [
-        `# ${title}`,
+        `# ${km && title === "Database Schema Documentation" ? "ឯកសារពិពណ៌នាគ្រោងមូលដ្ឋានទិន្នន័យ" : title}`,
         "",
-        `- **Dialect**: ${dialect}`,
-        `- **Tables**: ${schema.tables.length}`,
-        `- **Views**: ${schema.views.length}`,
-        `- **Indexes**: ${schema.indexes.length}`,
+        `- **${km ? "គ្រាមភាសា SQL" : "Dialect"}**: ${dialect}`,
+        `- **${km ? "តារាង" : "Tables"}**: ${schema.tables.length}`,
+        `- **${km ? "ទិដ្ឋភាព" : "Views"}**: ${schema.views.length}`,
+        `- **${km ? "លិបិក្រម" : "Indexes"}**: ${schema.indexes.length}`,
         "",
-        "## ER Diagram (Mermaid)",
+        km ? "## ដ្យាក្រាម ER (Mermaid)" : "## ER Diagram (Mermaid)",
         "",
         "```mermaid",
         buildMermaidEr(schema),
         "```",
         "",
-        "## Tables",
+        km ? "## តារាង" : "## Tables",
         "",
       ];
       for (const t of schema.tables) {
         lines.push(`### \`${t.name}\``, "");
-        lines.push("| Column | Type | Nullable | Constraints |");
+        lines.push(km ? "| ជួរឈរ | ប្រភេទ | អនុញ្ញាត NULL | លក្ខខណ្ឌ |" : "| Column | Type | Nullable | Constraints |");
         lines.push("| --- | --- | --- | --- |");
         for (const c of t.columns) {
           const flags = [
@@ -584,7 +587,7 @@ export const designTools: Record<string, SqlTool> = {
           ]
             .filter(Boolean)
             .join(", ");
-          lines.push(`| ${c.name} | ${c.rawType} | ${c.nullable ? "Yes" : "No"} | ${flags || "-"} |`);
+          lines.push(`| ${c.name} | ${c.rawType} | ${c.nullable ? (km ? "បាទ/ចាស" : "Yes") : (km ? "ទេ" : "No")} | ${flags || "-"} |`);
         }
         lines.push("");
       }

@@ -1,6 +1,13 @@
 /* Khmer for the fixed headings and sentences of this family's output, keyed by the English line without its Markdown,
  * list or comment marker. Code, identifiers, header names and user data have no entry and stay as they are. */
 const LINES: ReadonlyMap<string, string> = new Map([
+  ["Compact serialization", "ទម្រង់សរសេរបង្រួម"],
+  ["Tenant id", "លេខសម្គាល់ tenant"],
+  ["Prototype pollution", "ការកែប្រែ prototype ដោយគ្មានការអនុញ្ញាត"],
+  ["Token endpoint", "ចំណុចចូលសម្រាប់ស្នើសុំ token"],
+  ["UserInfo endpoint", "ចំណុចចូលសម្រាប់ទាញយក UserInfo"],
+  ["Step-up", "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណបន្ថែម"],
+  ["it does NOT check aud or iss by itself: add a pre-function or a plugin such as openid-connect (Enterprise) for that.", "វាមិនពិនិត្យ aud ឬ iss ដោយខ្លួនឯងទេ។ សូមបន្ថែម pre-function ឬ plugin ដូចជា openid-connect (Enterprise) ដើម្បីពិនិត្យ។"],
   ["Kong declarative configuration (jwt plugin). Kong open source verifies the signature, exp and nbf only;", "ការកំណត់រចនាសម្ព័ន្ធ Kong បែប declarative (plugin jwt)។ Kong open source ផ្ទៀងផ្ទាត់តែហត្ថលេខា exp និង nbf ប៉ុណ្ណោះ;"],
   ["A security token that any party in possession can use, like cash.", "Token សុវត្ថិភាពដែលអ្នកណាកាន់ក៏ប្រើបាន ដូចសាច់ប្រាក់។"],
   ["Always send over HTTPS; a bearer token on plain HTTP is exposed.", "ផ្ញើលើ HTTPS ជានិច្ច; bearer token លើ HTTP ធម្មតាត្រូវបានលាតត្រដាង។"],
@@ -558,7 +565,7 @@ const LINES: ReadonlyMap<string, string> = new Map([
   ["Key distribution", "ការចែកចាយសោ"],
   ["Mixed model", "គំរូចម្រុះ"],
   ["Standard profile", "Profile ស្តង់ដារ"],
-  ["Bearer header", "Header Bearer"],
+  ["Bearer header", "បឋមកថា Bearer"],
   ["Best fit", "ស័ក្តិសមបំផុត"],
   ["Browser storage", "ការផ្ទុកក្នុង browser"],
   ["Cross-domain and APIs", "ឆ្លង domain និង API"],

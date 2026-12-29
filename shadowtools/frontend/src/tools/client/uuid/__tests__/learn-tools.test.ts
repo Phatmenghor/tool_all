@@ -278,3 +278,17 @@ describe("check digit worked examples", () => {
     expect(JSON.stringify(CHECK_ENTRIES).toLowerCase()).toContain("registered");
   });
 });
+
+it("finds the Khmer UUID heading by either name and respects explicit English", () => {
+  const previous = document.documentElement.lang;
+  try {
+    document.documentElement.lang = "km";
+    const search = "Version 4 (random)";
+    const term = "កំណែ 4 (ចៃដន្យ)";
+    expect(run("uuid-reference", { search, locale: "kh" }).matches).toContainEqual(expect.objectContaining({ term }));
+    expect(run("uuid-reference", { search: term, locale: "kh" }).matches).toContainEqual(expect.objectContaining({ term }));
+    expect(run("uuid-reference", { search, locale: "en" }).matches).toContainEqual(expect.objectContaining({ term: search }));
+  } finally {
+    document.documentElement.lang = previous;
+  }
+});

@@ -799,7 +799,7 @@ const rateConfig = sens({
         `import { rateLimit } from "express-rate-limit";\n\napp.use("/api", rateLimit({\n  windowMs: ${windowMs},\n  limit: ${n + burst},\n  standardHeaders: "draft-7", // RateLimit and RateLimit-Policy headers\n  legacyHeaders: false,\n  keyGenerator: (req) => ${exKey},\n  message: { error: "rate_limited" },\n}));`,
       ],
       kong: [
-        "Kong (declarative)",
+        pick(["Kong (declarative)", "Kong (ការកំណត់រចនាសម្ព័ន្ធបែបប្រកាស)"]),
         `plugins:\n  - name: rate-limiting\n    config:\n      ${per === "second" ? "second" : per}: ${n}\n      policy: local\n      limit_by: ${key === "ip" ? "ip" : key === "api-key" ? "header" : "consumer"}${key === "api-key" ? "\n      header_name: x-api-key" : ""}\n      fault_tolerant: true\n      hide_client_headers: false`,
       ],
       spring: [

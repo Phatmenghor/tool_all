@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Command Generators (agent A): builder, parser, validator, explainer and 39 per-command generators driven by core/git-cmds.ts. Nothing here runs Git. */
 import { assess, gitLine, parseCommand, tokenize, type Finding, type Parsed, type Shell } from "../core/git-cli";
 import { CMDS, CMD_ORDER } from "../core/git-cmds";
@@ -392,7 +393,7 @@ const validator = mk({
       }
       if (issues.some((x) => x.startsWith("ERROR") || x.startsWith("DANGER"))) bad += 1;
       res.push(
-        `${i + 1}. ${issues.length ? "ISSUES" : "OK"}  ${line.length > 90 ? `${line.slice(0, 89)}…` : line}`,
+        `${i + 1}. ${gitLabel(issues.length ? "ISSUES" : "OK")}  ${line.length > 90 ? `${line.slice(0, 89)}…` : line}`,
         ...issues.map((x) => `     ${x}`),
       );
     });

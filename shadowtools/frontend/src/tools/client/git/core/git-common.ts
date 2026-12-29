@@ -1,3 +1,4 @@
+import { gitLabel } from "./kh-table";
 /* Shared kit of agent A: option catalog, tool constructor, text readers and report helpers. Pure functions, nothing runs Git. */
 import type { Opts } from "../../shared/opts";
 import type { EngineResult } from "../../shared/report";
@@ -263,6 +264,7 @@ export const padL = (s: string | number, n: number): string => String(s).padStar
 
 /** Plain table with a header row and aligned columns. */
 export function table(head: readonly string[], rows: readonly (readonly (string | number)[])[]): string {
+  head = head.map(gitLabel);
   const all = [head, ...rows.map((r) => r.map(String))];
   const w = head.map((_, i) => Math.max(...all.map((r) => String(r[i] ?? "").length)));
   const fmt = (r: readonly (string | number)[]) =>

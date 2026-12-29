@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Branch Tools part 1 (agent A): names, conventions, typed branch generators and the branch command wrappers. */
 import { gitLine, type Shell } from "../core/git-cli";
 import {
@@ -114,7 +115,7 @@ const nameValidator = mk({
           p.push("no type prefix like feature/ or bugfix/");
         if (n.length < 3 || n.length > 60) p.push("length should be 3 to 60 characters");
       }
-      res.push(`${p.length ? "INVALID" : "OK     "} ${n}`, ...p.map((x) => `        ${x}`));
+      res.push(`${p.length ? gitLabel("INVALID") : gitLabel("OK").padEnd(7)} ${n}`, ...p.map((x) => `        ${x}`));
     }
     return out(res.join("\n"), "branch-names.txt");
   },

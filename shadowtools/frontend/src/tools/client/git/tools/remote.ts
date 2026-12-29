@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Remote & Synchronization Tools part 1 (agent A): URL generator, parser and validator, remote command wrappers, tracking, upstream, fetch configuration and refspec tools. */
 import { gitLine, type Shell } from "../core/git-cli";
 import { allLines, bo, c, fail, inp, json, line, mk, out, readLines, se, table, tx, withRelated, type GitTool } from "../core/git-common";
@@ -402,9 +403,9 @@ const refspecGen = mk({
       `Kind    : ${r.kind === "delete" ? "delete the destination (push only)" : r.kind === "pattern" ? "pattern (one * on each side)" : "single ref"}`,
       `Force   : ${r.force ? "yes (+): updates even without fast-forward" : "no"}`,
       "",
-      `Fetch   : git fetch ${remote} '${spec}'`,
-      `Push    : git push ${remote} '${spec}'`,
-      `Config  : git config --add remote.${remote}.fetch '${spec}'`,
+      `${gitLabel("Fetch   ")}: git fetch ${remote} '${spec}'`,
+      `${gitLabel("Push    ")}: git push ${remote} '${spec}'`,
+      `${gitLabel("Config  ")}: git config --add remote.${remote}.fetch '${spec}'`,
     ];
     if (r.kind === "delete")
       rows.push("", "# Deleting a remote ref: preview first with git push --dry-run, then run it. Same as git push --delete.");
@@ -454,7 +455,7 @@ const refspecValidator = mk({
       .map((x) => x.trim())
       .filter(Boolean)) {
       const p = validateRefspec(l);
-      res.push(`${p.length ? "INVALID" : "OK     "} ${l}`, ...p.map((x) => `        ${x.en}`));
+      res.push(`${p.length ? gitLabel("INVALID") : gitLabel("OK").padEnd(7)} ${l}`, ...p.map((x) => `        ${x.en}`));
     }
     return out(res.join("\n"), "git-refspec-validate.txt");
   },

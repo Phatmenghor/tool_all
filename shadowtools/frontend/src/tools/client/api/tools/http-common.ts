@@ -8,7 +8,29 @@ import { LIMITS, boolOpt, numOpt, pick, type ApiOption, type Pair } from "../cor
 export const TAB = "\u0009";
 
 /** Aligned plain-text table. */
+const columns: Record<string, string> = {
+  "Name": "ឈ្មោះ",
+  "Canonical": "ឈ្មោះស្តង់ដារ",
+  "Value": "តម្លៃ",
+  "Code": "កូដ",
+  "Reason": "មូលហេតុ",
+  "Class": "ក្រុម",
+  "Meaning": "អត្ថន័យ",
+  "Method": "វិធីសាស្ត្រ",
+  "Safe": "មានសុវត្ថិភាព",
+  "Idempotent": "លទ្ធផលដដែលពេលធ្វើឡើងវិញ",
+  "Cacheable": "អាចរក្សាទុកក្នុងឃ្លាំងបណ្ដោះអាសន្ន",
+  "Request body": "តួសំណើ",
+  "Defined in": "កំណត់ក្នុង",
+  "Field": "វាល",
+  "Decoded": "ក្រោយឌិកូដ",
+  "Status": "ស្ថានភាព",
+  "Kind": "ប្រភេទ",
+  "Cache / note": "ឃ្លាំងបណ្ដោះអាសន្ន / កំណត់ចំណាំ"
+};
+
 export function table(head: string[], rows: string[][]): string {
+  head = head.map((label) => pick([label, columns[label] ?? label]));
   const all = [head, ...rows];
   const w = head.map((_, i) => Math.min(60, Math.max(...all.map((r) => (r[i] ?? "").length))));
   const line = (r: string[]) =>

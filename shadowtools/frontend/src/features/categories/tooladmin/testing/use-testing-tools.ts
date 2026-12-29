@@ -117,11 +117,13 @@ export function useTestingTools({ filters, search, sort, content, totalPages, lo
     const index = content.findIndex((r) => r.toolId === sheet?.id);
     const local = index >= 0 ? content[index + direction] : undefined;
     if (local) return openSheet(local.toolId);
+    // rows at or above the current one are behind us, even when the drawer never showed them
+    const behind = new Set(content.slice(0, index + 1).map((r) => r.toolId));
     try {
       // forwards, the current page is asked again first: reviewed tools may have left the filtered list
       for (let pageNo = direction === 1 ? filters.pageNo : filters.pageNo - 1; pageNo >= 1; pageNo += direction) {
         const page = await fetchTestingTools(query(pageNo));
-        const row = direction === 1 ? page.content.find((r) => !seen.current.has(r.toolId)) : page.content[page.content.length - 1];
+        const row = direction === 1 ? page.content.find((r) => !seen.current.has(r.toolId) && !behind.has(r.toolId)) : page.content[page.content.length - 1];
         if (row) {
           if (pageNo === filters.pageNo) reload();
           else dispatch(toolsActions.setPageNo(pageNo));

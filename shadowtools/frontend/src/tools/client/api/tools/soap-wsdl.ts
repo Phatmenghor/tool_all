@@ -1,5 +1,6 @@
 /* API Tools: WSDL tools of the SOAP group. wsdl-viewer, wsdl-validator and wsdl-generator delegate to the XML Tools WSDL engines (the same
  * functions the XML family exposes) and add the API-oriented model on top. */
+import { pick } from "../core/spec";
 import { ClientToolError } from "../../shared/report";
 import { escapeXml, printXml } from "../../xml/core/serialize";
 import { integrationTools } from "../../xml/tools/protocol";
@@ -213,7 +214,7 @@ function javaClient(m: WsdlModel, ops: FlatOperation[], o: { pkg: string; jakart
     `//    wsimport -keep -extension -p ${o.pkg} -s src/main/java -d target/classes ${JSON.stringify(o.wsdlUrl)}`,
     `//    Maven alternative: org.codehaus.mojo:jaxws-maven-plugin, goal wsimport, <wsdlUrls><wsdlUrl>${escapeXml(o.wsdlUrl)}</wsdlUrl></wsdlUrls>`,
     `//`,
-    `// 2) Hand-written JAX-WS skeleton for the same contract (complex types come from wsimport).`,
+    `// 2) ${pick(["Hand-written JAX-WS skeleton for the same contract (complex types come from wsimport).", "គ្រោង JAX-WS សរសេរដោយដៃសម្រាប់កិច្ចសន្យាដដែល (ប្រភេទស្មុគស្មាញមកពី wsimport)។"])}`,
     `package ${o.pkg};`,
     "",
     sortedImports,
@@ -223,7 +224,7 @@ function javaClient(m: WsdlModel, ops: FlatOperation[], o: { pkg: string; jakart
     methods.join("\n\n"),
     "}",
     "",
-    `// Client usage (separate file Client.java)`,
+    `// ${pick(["Client usage (separate file Client.java)", "ការប្រើប្រាស់កម្មវិធីភ្ញៀវ (ឯកសារ Client.java ដាច់ដោយឡែក)"])}`,
     `// import ${jx}.xml.ws.BindingProvider; import ${jx}.xml.ws.Service; import javax.xml.namespace.QName; import java.net.URL;`,
     `// Service service = Service.create(new URL(${javaStr(o.wsdlUrl)}), new QName(${javaStr(m.targetNamespace)}, ${javaStr(svc)}));`,
     `// ${sei} port = service.getPort(${sei}.class);`,

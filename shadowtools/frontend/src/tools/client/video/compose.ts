@@ -166,159 +166,166 @@ async function compose(mb: Mb, clips: ClipPlan[], o: ComposeOpts): Promise<Blob>
   let prevClipOut = 0;
   let offset = 0;
   let nextFrame = 0;
-  for (let ci = 0; ci < clips.length; ci++) {
-    const c = clips[ci];
-    const clipOut = (c.end - c.start) / c.speed;
-    const hasPrev = ci > 0 && T > 0;
-    const hasNext = ci < clips.length - 1 && T > 0;
-    const kind = o.transition?.kinds[ci - 1] ?? "fade";
-    const myTail: TailFrame[] = [];
-    const tailN = hasNext ? Math.round(T * RATE) : 0;
-    const audioTail = { l: new Float32Array(tailN), r: new Float32Array(tailN) };
-    const vt = await c.info.input.getPrimaryVideoTrack();
-    const at = await c.info.input.getPrimaryAudioTrack();
-    const doVideo = async () => {
-      const sink = new mb.CanvasSink(vt!);
-      for await (const wf of sink.canvases(c.start, c.end)) {
-        const u = (wf.timestamp - c.start) / c.speed;
-        const t = offset + u;
-        const inTail = hasNext && u >= clipOut - T;
-        if (!inTail && o.fpsCap > 0) {
-          if (t + 1e-6 < nextFrame) continue;
-          nextFrame = Math.max(nextFrame + 1 / o.fpsCap, t + 0.001);
-        }
-        if (inTail && myTail.length && u - myTail[myTail.length - 1].u < 1 / 30 - 1e-6) continue;
-        const src = wf.canvas;
-        const k = Math.min(o.width / src.width, o.height / src.height);
-        const w = Math.round(src.width * k);
-        const h = Math.round(src.height * k);
-        inCtx.fillStyle = o.bar;
-        inCtx.fillRect(0, 0, o.width, o.height);
-        inCtx.drawImage(src, Math.round((o.width - w) / 2), Math.round((o.height - h) / 2), w, h);
-        if (inTail) {
-          // these pictures are blended into the start of the next clip instead of being written now
-          myTail.push({
-            u,
-            bmp: await createImageBitmap(inCanvas, {
+  const bitmaps: ImageBitmap[] = []; // every transition picture, so a failed merge still frees them
+  try {
+    for (let ci = 0; ci < clips.length; ci++) {
+      const c = clips[ci];
+      const clipOut = (c.end - c.start) / c.speed;
+      const hasPrev = ci > 0 && T > 0;
+      const hasNext = ci < clips.length - 1 && T > 0;
+      const kind = o.transition?.kinds[ci - 1] ?? "fade";
+      const myTail: TailFrame[] = [];
+      const tailN = hasNext ? Math.round(T * RATE) : 0;
+      const audioTail = { l: new Float32Array(tailN), r: new Float32Array(tailN) };
+      const vt = await c.info.input.getPrimaryVideoTrack();
+      const at = await c.info.input.getPrimaryAudioTrack();
+      const doVideo = async () => {
+        const sink = new mb.CanvasSink(vt!);
+        for await (const wf of sink.canvases(c.start, c.end)) {
+          const u = (wf.timestamp - c.start) / c.speed;
+          const t = offset + u;
+          const inTail = hasNext && u >= clipOut - T;
+          if (!inTail && o.fpsCap > 0) {
+            if (t + 1e-6 < nextFrame) continue;
+            nextFrame = Math.max(nextFrame + 1 / o.fpsCap, t + 0.001);
+          }
+          if (inTail && myTail.length && u - myTail[myTail.length - 1].u < 1 / 30 - 1e-6) continue;
+          const src = wf.canvas;
+          const k = Math.min(o.width / src.width, o.height / src.height);
+          const w = Math.round(src.width * k);
+          const h = Math.round(src.height * k);
+          inCtx.fillStyle = o.bar;
+          inCtx.fillRect(0, 0, o.width, o.height);
+          inCtx.drawImage(src, Math.round((o.width - w) / 2), Math.round((o.height - h) / 2), w, h);
+          if (inTail) {
+            // these pictures are blended into the start of the next clip instead of being written now
+            const bmp = await createImageBitmap(inCanvas, {
               resizeWidth: Math.round(o.width * scale),
               resizeHeight: Math.round(o.height * scale),
-            }),
-          });
-          continue;
-        }
-        if (hasPrev && u < T && prevTail.length) {
-          const want = prevClipOut - T + u;
-          let best = prevTail[0];
-          for (const f of prevTail) if (Math.abs(f.u - want) < Math.abs(best.u - want)) best = f;
-          drawTransition(ctx, kind, best.bmp, inCanvas, u / T, o.width, o.height);
-        } else if (c.intro && u < c.intro.seconds)
-          drawTransition(ctx, c.intro.kind, black, inCanvas, u / c.intro.seconds, o.width, o.height);
-        else if (c.outro && u >= clipOut - c.outro.seconds)
-          drawTransition(ctx, c.outro.kind, inCanvas, black, (u - (clipOut - c.outro.seconds)) / c.outro.seconds, o.width, o.height);
-        else ctx.drawImage(inCanvas, 0, 0);
-        await vSource.add(t, Math.max(wf.duration / c.speed, 0.001));
-        o.onProgress?.(Math.min(97, Math.round(((t + wf.duration) / total) * 100)), `${ci + 1} / ${clips.length}`);
-      }
-    };
-    const doAudio = async () => {
-      if (aSource) {
-        const want = Math.round(clipOut * RATE);
-        let written = 0;
-        const headN = hasPrev && prevAudioTail ? prevAudioTail.l.length : 0;
-        const emit = async (l: Float32Array, r: Float32Array) => {
-          const take = Math.min(l.length, want - written);
-          if (take <= 0) return;
-          const outL = l.slice(0, take);
-          const outR = r.slice(0, take);
-          const tailStart = want - tailN;
-          const inN = c.intro ? Math.round(c.intro.seconds * RATE) : 0;
-          const outN = c.outro ? Math.round(c.outro.seconds * RATE) : 0;
-          for (let i = 0; i < take; i++) {
-            const g = written + i;
-            if (g < inN || g >= want - outN) {
-              // the sound fades in and out with the picture
-              const gain = g < inN ? g / inN : (want - g) / outN;
-              outL[i] *= gain;
-              outR[i] *= gain;
-            }
-            if (g < headN) {
-              // the start of this clip fades in while the end of the last one fades out
-              const x = (g / headN) * (Math.PI / 2);
-              outL[i] = outL[i] * Math.sin(x) + prevAudioTail!.l[g] * Math.cos(x);
-              outR[i] = outR[i] * Math.sin(x) + prevAudioTail!.r[g] * Math.cos(x);
-            }
-            if (g >= tailStart) {
-              audioTail.l[g - tailStart] = outL[i];
-              audioTail.r[g - tailStart] = outR[i];
-            }
+            });
+            bitmaps.push(bmp);
+            myTail.push({ u, bmp });
+            continue;
           }
-          const keep = Math.max(0, Math.min(take, tailStart - written));
-          if (keep > 0) await aSource!.add(makeBuffer(outL.subarray(0, keep), outR.subarray(0, keep)));
-          written += take;
-        };
-        if (at && (await at.canDecode())) {
-          const asink = new mb.AudioBufferSink(at);
-          const stretch = c.speed === 1 ? null : new StreamStretcher(2, c.speed);
-          const l: Float32Array[] = [];
-          const r: Float32Array[] = [];
-          let have = 0;
-          const flush = async (all: boolean) => {
-            while (have >= (all ? 1 : CHUNK_S * RATE)) {
-              const n = all ? have : Math.round(CHUNK_S * RATE);
-              const cat = (parts: Float32Array[]) => {
-                const x = new Float32Array(n);
-                let p = 0;
-                while (p < n && parts.length) {
-                  const a = parts[0];
-                  const t = Math.min(a.length, n - p);
-                  x.set(a.subarray(0, t), p);
-                  p += t;
-                  if (t === a.length) parts.shift();
-                  else parts[0] = a.subarray(t);
-                }
-                return x;
-              };
-              await emit(cat(l), cat(r));
-              have -= n;
+          if (hasPrev && u < T && prevTail.length) {
+            const want = prevClipOut - T + u;
+            let best = prevTail[0];
+            for (const f of prevTail) if (Math.abs(f.u - want) < Math.abs(best.u - want)) best = f;
+            drawTransition(ctx, kind, best.bmp, inCanvas, u / T, o.width, o.height);
+          } else if (c.intro && u < c.intro.seconds)
+            drawTransition(ctx, c.intro.kind, black, inCanvas, u / c.intro.seconds, o.width, o.height);
+          else if (c.outro && u >= clipOut - c.outro.seconds)
+            drawTransition(ctx, c.outro.kind, inCanvas, black, (u - (clipOut - c.outro.seconds)) / c.outro.seconds, o.width, o.height);
+          else ctx.drawImage(inCanvas, 0, 0);
+          await vSource.add(t, Math.max(wf.duration / c.speed, 0.001));
+          o.onProgress?.(Math.min(97, Math.round(((t + wf.duration) / total) * 100)), `${ci + 1} / ${clips.length}`);
+        }
+      };
+      const doAudio = async () => {
+        if (aSource) {
+          const want = Math.round(clipOut * RATE);
+          let written = 0;
+          const headN = hasPrev && prevAudioTail ? prevAudioTail.l.length : 0;
+          const emit = async (l: Float32Array, r: Float32Array) => {
+            const take = Math.min(l.length, want - written);
+            if (take <= 0) return;
+            const outL = l.slice(0, take);
+            const outR = r.slice(0, take);
+            const tailStart = want - tailN;
+            const inN = c.intro ? Math.round(c.intro.seconds * RATE) : 0;
+            const outN = c.outro ? Math.round(c.outro.seconds * RATE) : 0;
+            for (let i = 0; i < take; i++) {
+              const g = written + i;
+              if (g < inN || g >= want - outN) {
+                // the sound fades in and out with the picture
+                const gain = g < inN ? g / inN : (want - g) / outN;
+                outL[i] *= gain;
+                outR[i] *= gain;
+              }
+              if (g < headN) {
+                // the start of this clip fades in while the end of the last one fades out
+                const x = (g / headN) * (Math.PI / 2);
+                outL[i] = outL[i] * Math.sin(x) + prevAudioTail!.l[g] * Math.cos(x);
+                outR[i] = outR[i] * Math.sin(x) + prevAudioTail!.r[g] * Math.cos(x);
+              }
+              if (g >= tailStart) {
+                audioTail.l[g - tailStart] = outL[i];
+                audioTail.r[g - tailStart] = outR[i];
+              }
             }
+            const keep = Math.max(0, Math.min(take, tailStart - written));
+            if (keep > 0) await aSource!.add(makeBuffer(outL.subarray(0, keep), outR.subarray(0, keep)));
+            written += take;
           };
-          for await (const wb of asink.buffers(c.start, c.end)) {
-            let [bl, br] = toStereo(wb.buffer);
-            if (stretch) {
-              stretch.push([bl, br]);
-              [bl, br] = stretch.pull();
+          if (at && (await at.canDecode())) {
+            const asink = new mb.AudioBufferSink(at);
+            const stretch = c.speed === 1 ? null : new StreamStretcher(2, c.speed);
+            const l: Float32Array[] = [];
+            const r: Float32Array[] = [];
+            let have = 0;
+            const flush = async (all: boolean) => {
+              while (have >= (all ? 1 : CHUNK_S * RATE)) {
+                const n = all ? have : Math.round(CHUNK_S * RATE);
+                const cat = (parts: Float32Array[]) => {
+                  const x = new Float32Array(n);
+                  let p = 0;
+                  while (p < n && parts.length) {
+                    const a = parts[0];
+                    const t = Math.min(a.length, n - p);
+                    x.set(a.subarray(0, t), p);
+                    p += t;
+                    if (t === a.length) parts.shift();
+                    else parts[0] = a.subarray(t);
+                  }
+                  return x;
+                };
+                await emit(cat(l), cat(r));
+                have -= n;
+              }
+            };
+            for await (const wb of asink.buffers(c.start, c.end)) {
+              let [bl, br] = toStereo(wb.buffer);
+              if (stretch) {
+                stretch.push([bl, br]);
+                [bl, br] = stretch.pull();
+              }
+              l.push(bl);
+              r.push(br);
+              have += bl.length;
+              await flush(false);
             }
-            l.push(bl);
-            r.push(br);
-            have += bl.length;
-            await flush(false);
+            if (stretch) {
+              stretch.finish();
+              const [bl, br] = stretch.pull();
+              l.push(bl);
+              r.push(br);
+              have += bl.length;
+            }
+            await flush(true);
           }
-          if (stretch) {
-            stretch.finish();
-            const [bl, br] = stretch.pull();
-            l.push(bl);
-            r.push(br);
-            have += bl.length;
+          while (written < want) {
+            // silence for clips without sound, or to finish the last fraction
+            const n = Math.min(RATE, want - written);
+            await emit(new Float32Array(n), new Float32Array(n));
           }
-          await flush(true);
         }
-        while (written < want) {
-          // silence for clips without sound, or to finish the last fraction
-          const n = Math.min(RATE, want - written);
-          await emit(new Float32Array(n), new Float32Array(n));
-        }
-      }
-    };
-    // the muxer holds a track back until the other has caught up, so both must run together
-    await Promise.all([doVideo(), doAudio()]);
+      };
+      // the muxer holds a track back until the other has caught up, so both must run together
+      await Promise.all([doVideo(), doAudio()]);
+      for (const f of prevTail) f.bmp.close();
+      prevTail = myTail;
+      prevAudioTail = audioTail;
+      prevClipOut = clipOut;
+      offset += clipOut - (hasNext ? T : 0);
+    }
     for (const f of prevTail) f.bmp.close();
-    prevTail = myTail;
-    prevAudioTail = audioTail;
-    prevClipOut = clipOut;
-    offset += clipOut - (hasNext ? T : 0);
+    await output.finalize();
+  } catch (error) {
+    await output.cancel().catch(() => {});
+    throw error;
+  } finally {
+    for (const bmp of bitmaps) bmp.close(); // closing twice is harmless
   }
-  for (const f of prevTail) f.bmp.close();
-  await output.finalize();
   return new Blob([output.target.buffer!], { type: mimeOf(o.ext) });
 }
 

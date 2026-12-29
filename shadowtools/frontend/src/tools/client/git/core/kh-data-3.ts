@@ -80,7 +80,7 @@ Thank you for helping. This page explains how to propose a change.¦អរគុ
 Getting started¦ការចាប់ផ្តើម
 Create a branch from the latest default branch:¦បង្កើតសាខាពីសាខាលំនាំដើមចុងក្រោយ៖
 All tests must pass before you open a pull request.¦test ទាំងអស់ត្រូវជោគជ័យមុនបើក pull request។
-Pull requests¦Pull request
+Pull requests¦សំណើបញ្ចូលកូដ
 Keep one topic per pull request; link the issue it closes.¦មួយ pull request មួយប្រធានបទ។ ភ្ជាប់ issue ដែលវាបិទ។
 Describe what changed and how you tested it.¦ពិពណ៌នាអ្វីដែលបានប្តូរ និងរបៀបសាកល្បង។
 Open an issue.¦បើក issue។

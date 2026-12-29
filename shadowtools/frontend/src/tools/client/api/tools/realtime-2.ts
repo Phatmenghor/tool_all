@@ -1,4 +1,5 @@
 /* API Tools: Socket.IO, STOMP and MQTT-over-WebSocket tools. All wire formats come from core/rt-codecs.ts (implemented locally, no client libraries). */
+import { pick } from "../core/spec";
 import {
   boolOpt,
   defineTool,
@@ -278,7 +279,7 @@ export const SOCKETIO_TOOLS: ApiToolMap = {
       if (mode === "encode") {
         const nsp = o.str("namespace", "/", false, null, 100) ?? "/";
         let id = o.int("firstAckId", 1, 0, 1_000_000);
-        lines.push(`Namespace: ${nsp}`, "", `CONNECT frame:   ${"4" + encodeSio({ type: 0, nsp })}`);
+        lines.push(`Namespace: ${nsp}`, "", `${pick(["CONNECT frame:", "ស៊ុម CONNECT៖"])}   ${"4" + encodeSio({ type: 0, nsp })}`);
         for (const e of parseEmits(text)) {
           const pkt = encodeSio({ type: 2, nsp, ...(e.ack ? { id: id } : {}), data: [e.event, ...e.args] });
           lines.push(`EVENT ${e.event}${e.ack ? ` (ack id ${id})` : ""}:  4${pkt}`);

@@ -92,7 +92,7 @@ export const REFS_A: Record<string, RefDef> = {
       ),
       sec(
         "URI reference",
-        "URI reference",
+        "សេចក្តីយោង URI",
         "A URI reference is either a full URI or a relative reference (no scheme), such as ../a?b=1 or //example.com/x, resolved against a base URI (RFC 3986 section 5).",
         "URI reference គឺជា URI ពេញលេញ ឬ relative reference (គ្មាន scheme) ដូចជា ../a?b=1 ឬ //example.com/x ដែលដោះស្រាយធៀបនឹង base URI (RFC 3986 ផ្នែក 5)។",
       ),
@@ -528,7 +528,7 @@ export const REFS_A: Record<string, RefDef> = {
       ),
       sec(
         "Dot segments",
-        "Dot segment",
+        "ផ្នែកផ្លូវដែលមានតែចំណុច",
         "/a/./b/../c resolves to /a/c (RFC 3986 section 5.2.4). Browsers resolve dot segments before sending the request; encoded dots (%2e) are also treated as dots by the WHATWG parser.",
         "/a/./b/../c ដោះស្រាយទៅ /a/c (RFC 3986 ផ្នែក 5.2.4)។ Browser ដោះស្រាយ dot segment មុនផ្ញើសំណើ៖ ចុចដែល encode (%2e) ក៏ត្រូវបានចាត់ទុកជាចុចដោយ parser WHATWG ដែរ។",
       ),
@@ -643,7 +643,7 @@ export const REFS_A: Record<string, RefDef> = {
       ),
       sec(
         "Single-page apps",
-        "Single-page app",
+        "កម្មវិធីទំព័រតែមួយ",
         "Hash routing (#/users/1) works without server configuration because the server never sees the hash. The History API with real paths needs the server to return the app for every route.",
         "Hash routing (#/users/1) ដំណើរការដោយមិនត្រូវការការកំណត់ម៉ាស៊ីនបម្រើ ព្រោះម៉ាស៊ីនបម្រើមិនឃើញ hash។ History API ជាមួយ path ពិតត្រូវការឲ្យម៉ាស៊ីនបម្រើត្រឡប់កម្មវិធីសម្រាប់គ្រប់ route។",
       ),

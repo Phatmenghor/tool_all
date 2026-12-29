@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Tags & Release Tools part 1 (agent A): tag commands, semantic versions and tag analysis. */
 import { gitLine, type Shell } from "../core/git-cli";
 import { CMDS } from "../core/git-cmds";
@@ -90,7 +91,7 @@ const nameValidator = mk({
       const p = r.problems.map((x) => x.en);
       if (n.startsWith("-")) p.unshift("starts with a dash: Git would read it as an option");
       if (o.bool("requireSemver") && !(/^v/.test(n) && parseSemver(n.slice(1)))) p.push("not vMAJOR.MINOR.PATCH");
-      res.push(`${p.length ? "INVALID" : "OK     "} ${n}`, ...p.map((x) => `        ${x}`));
+      res.push(`${p.length ? gitLabel("INVALID") : gitLabel("OK").padEnd(7)} ${n}`, ...p.map((x) => `        ${x}`));
     }
     return out(res.join("\n"), "git-tag-names.txt");
   },
@@ -422,7 +423,7 @@ const verValidator = mk({
     for (const l of allLines(text)
       .map((x) => x.trim())
       .filter(Boolean)) {
-      if (parseSemver(l)) res.push(`OK      ${l}`);
+      if (parseSemver(l)) res.push(`${gitLabel("OK").padEnd(7)} ${l}`);
       else {
         const why = /^[vV]/.test(l)
           ? "leading v is not part of the version (use it only in the tag name)"
@@ -433,7 +434,7 @@ const verValidator = mk({
               : /-.*(^|\.)0\d+(\.|$|\+)/.test(l)
                 ? "numeric pre-release identifiers must not have leading zeros"
                 : "invalid character or empty identifier";
-        res.push(`INVALID ${l}  (${why})`);
+        res.push(`${gitLabel("INVALID")} ${l}  (${why})`);
       }
     }
     return out(res.join("\n"), "semver-validate.txt");

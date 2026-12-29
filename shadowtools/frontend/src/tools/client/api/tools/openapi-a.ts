@@ -34,6 +34,7 @@ import {
   fromText,
   jsonOut,
   numOpt,
+  pick,
   out,
   selectOpt,
   textOpt,
@@ -343,9 +344,10 @@ const generator = defineTool({
 // ---------------------------------------------------------------- validator
 
 export function renderIssues(issues: Issue[]): string {
+  const severity = { warning: "ព្រមាន", error: "កំហុស", info: "ព័ត៌មាន" };
   if (!issues.length) return "No findings.\n";
   return (
-    issues.map((i) => `${i.severity.toUpperCase().padEnd(7)} ${i.rule.padEnd(30)} ${i.pointer || "/"}\n        ${i.message}`).join("\n") +
+    issues.map((i) => `${pick([i.severity.toUpperCase(), severity[i.severity]]).padEnd(7)} ${i.rule.padEnd(30)} ${i.pointer || "/"}\n        ${i.message}`).join("\n") +
     "\n"
   );
 }
@@ -581,7 +583,7 @@ const schemaInspector = defineTool({
         String(Array.isArray(s?.required) ? s.required.length : 0),
         String(usedBy.get(k)!.size),
         String(opUse.get(k)!.size),
-        circular(k) ? "circular" : usedBy.get(k)!.size + opUse.get(k)!.size === 0 ? "unused" : "",
+        circular(k) ? pick(["circular", "យោងជាវដ្ត"]) : usedBy.get(k)!.size + opUse.get(k)!.size === 0 ? pick(["unused", "មិនបានប្រើ"]) : "",
       ];
     });
     const unused = rows.filter((r) => r[6] === "unused").length;

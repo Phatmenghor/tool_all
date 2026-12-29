@@ -213,7 +213,7 @@ const R: Record<string, Ref> = {
       [
         "Mock vs fake vs stub",
         "A stub returns fixed answers, a mock also checks how it was called, and fake data is just realistic content.",
-        "Mock Fake Stub",
+        "ការប្រៀបធៀប Mock, Fake និង Stub",
         "Stub ត្រឡប់ចម្លើយថេរ Mock ពិនិត្យថាត្រូវបានហៅយ៉ាងណាផងដែរ ហើយទិន្នន័យ fake គ្រាន់តែជាខ្លឹមសារជាក់ស្តែង។",
       ],
       [

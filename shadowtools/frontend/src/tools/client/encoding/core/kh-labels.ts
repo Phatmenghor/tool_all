@@ -100,6 +100,8 @@ export const KH_LABELS: Readonly<Record<string, string>> = {
     "ចុះហត្ថលេខាដោយខ្លួនឯង (អ្នកចេញដូចម្ចាស់)៖ វាត្រូវបានទុកចិត្តលុះត្រាតែអ្នកបន្ថែមវាដោយខ្លួនឯង",
   "Plain text": "អត្ថបទធម្មតា",
   "SVG image": "រូបភាព SVG",
+  "Intl.Segmenter (extended grapheme clusters)": "Intl.Segmenter (ចង្កោមតួអក្សរពង្រីក)",
+  "fallback approximation (Intl.Segmenter is not available in this browser)": "ការប៉ាន់ស្មានជំនួស (កម្មវិធីរុករកនេះមិនមាន Intl.Segmenter)",
   "PDF document": "ឯកសារ PDF",
   "XML document": "ឯកសារ XML",
   "HTML document": "ឯកសារ HTML",
@@ -108,7 +110,7 @@ export const KH_LABELS: Readonly<Record<string, string>> = {
 
 /** Report keys whose values are labels written by the tools. Keys that carry the visitor's data (text, output, decoded ...) are not listed. */
 const LABEL_KEYS = new Set(
-  "categoryName category script scripts block description meaning context method warnings risks hints note notes evidence reason reasons message name type format detected detectedType contentType".split(
+  "typeName bestMatch graphemeMethod categoryName category script scripts block description meaning context method warnings risks hints note notes evidence reason reasons message name type format detected detectedType contentType".split(
     " ",
   ),
 );

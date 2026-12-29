@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 import { isKhPage } from "../core/spec";
 /* Git Tools module merge, part 2 (agent B): resolution, statistics, merge-base, history analysis, recovery and reference tools. */
 import { Graph, parseGraphLog } from "../core/b-graph";
@@ -678,7 +679,7 @@ export const mergeMore: Record<string, GitTool> = {
           ["Fast-forward", "merge --ff-only", "Straight line", "No", "reset (local) / revert"],
           ["Squash", "merge --squash", "One commit per feature", "No (new commit)", "revert <commit>"],
           ["Rebase + ff", "rebase then merge --ff-only", "Straight line", "Yes (branch)", "reflog / ORIG_HEAD"],
-        ],
+        ].map((row) => row.map(gitLabel)),
       );
       const f = S(o, "focus", "all");
       const parts = [

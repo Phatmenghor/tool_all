@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Tools module auth (agent B): HTTPS tokens, credential helpers, provider SSH setup, troubleshooting and the security checklist. Part 2 of 2. */
 import { parseConfig } from "../core/b-config";
 import { bo, clean, destructive, fail, G, inp, mk, need, note, out, S, se, shellOf, table, tx, type GitTool } from "../core/b-kit";
@@ -350,7 +351,7 @@ export const authMore: Record<string, GitTool> = {
             : /^cache\b/.test(v)
               ? "memory only, forgotten after the timeout"
               : /^(manager|manager-core|osxkeychain|libsecret|wincred)$/.test(v)
-                ? "OS secure store"
+                ? gitLabel("OS secure store")
                 : v.startsWith("!")
                   ? "runs a shell command"
                   : "custom helper"

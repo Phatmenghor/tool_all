@@ -1,3 +1,4 @@
+import { gitLabel } from "../core/kh-table";
 /* Git Tools module merge (agent B): merge command builders, strategies, three-way merge and conflict marker tools. */
 import { Graph, parseGraphLog } from "../core/b-graph";
 import { hasMarkers, parseConflicts, resolveConflicts, stripMarkers, type Choice } from "../core/b-conflict";
@@ -128,7 +129,7 @@ export const mergeTools: Record<string, GitTool> = withRelated({
               `   ${note(o, "dry run, Git 2.38+: prints a tree id, or the conflicting files")}`,
           ]),
         );
-      parts.push(section(o, "2. Merge", [G(o, "switch", tgt), G(o, "merge", ...args.slice(1))]));
+      parts.push(section(o, gitLabel("2. Merge"), [G(o, "switch", tgt), G(o, "merge", ...args.slice(1))]));
       if (ff === "squash")
         parts.push(
           section(o, "3. Squash leaves the changes staged: commit them yourself", [G(o, "commit", "-m", msg || `Squash merge ${src}`)]),
@@ -315,7 +316,7 @@ export const mergeTools: Record<string, GitTool> = withRelated({
           G(o, "fetch", "origin"),
           G(o, "merge-base", "--is-ancestor", tgt, src),
         ]),
-        section(o, "2. Merge", [G(o, "switch", tgt), G(o, "merge", "--ff-only", src)]),
+        section(o, gitLabel("2. Merge"), [G(o, "switch", tgt), G(o, "merge", "--ff-only", src)]),
         section(o, 'If git says "Not possible to fast-forward": the target has commits the branch lacks', [
           `${note(o, "option A: bring the branch up to date, then fast-forward")}`,
           G(o, "switch", src),

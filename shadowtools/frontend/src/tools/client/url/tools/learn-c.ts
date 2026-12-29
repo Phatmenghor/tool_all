@@ -259,7 +259,7 @@ export const REFS_C: Record<string, RefDef> = {
     secs: [
       sec(
         "Open redirect",
-        "Open redirect",
+        "ការបញ្ជូនបន្តដោយគ្មានការកំណត់គោលដៅ",
         "Redirect only to paths of your own site or to an allow-list of hosts. Reject //evil.test, /\\evil.test, and URLs with a scheme you did not expect.",
         "redirect ទៅតែ path នៃគេហទំព័រខ្លួន ឬបញ្ជីអនុញ្ញាត host ប៉ុណ្ណោះ។ បដិសេធ //evil.test, /\\evil.test និង URL ដែលមាន scheme មិនរំពឹងទុក។",
       ),

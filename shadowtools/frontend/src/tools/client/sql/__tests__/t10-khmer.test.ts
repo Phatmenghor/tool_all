@@ -59,3 +59,15 @@ describe("SQL tools in Khmer", () => {
     expect(km).toContain("SELECT 1");
   });
 });
+
+it("localizes comment labels while preserving custom purpose, author and SQL", async () => {
+  const options = { style: "header", author: "Data Team", purpose: "Monthly Report" };
+  setLang("en");
+  const en = await run("sql-comment-generator", 0, options);
+  expect(en.text).toContain(" * Purpose: Monthly Report");
+  setLang("km");
+  const km = await run("sql-comment-generator", 0, options);
+  expect(km.text).toContain(" * គោលបំណង: Monthly Report");
+  expect(km.text).toContain(" * អ្នកនិពន្ធ:  Data Team");
+  expect(km.text.split("*/")[1]).toBe(en.text.split("*/")[1]);
+});

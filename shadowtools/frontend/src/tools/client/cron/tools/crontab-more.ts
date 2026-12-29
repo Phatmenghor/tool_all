@@ -1,3 +1,4 @@
+import { langOf, say } from "../core/cron-common";
 /* Cron Tools, Crontab Management Tools, part 2: extractors, configuration generators, backup/restore/install/migrate scripts, permission checker. */
 import {
   cronEscape,
@@ -429,8 +430,9 @@ const commentGen = mk({
     const cmd = cronEscape(line(o, "command", "/usr/local/bin/backup.sh", true));
     const c = (k: string, d: string) => line(o, k, d).replace(/\s+/g, " ");
     const ticket = c("ticket", "");
+    const lang = langOf(o);
     return out(
-      `${[`# Purpose : ${c("purpose", "")}`, `# Owner   : ${c("owner", "")}`, `# Added   : ${c("date", "")}`, ...(ticket ? [`# Ticket  : ${ticket}`] : []), `# Schedule: ${sc.text}`, `${sc.text} ${cmd}`].join("\n")}\n`,
+      `${[`# ${say(["Purpose ", "គោលបំណង"], lang)}: ${c("purpose", "")}`, `# ${say(["Owner   ", "ម្ចាស់"], lang)}: ${c("owner", "")}`, `# ${say(["Added   ", "ថ្ងៃបន្ថែម"], lang)}: ${c("date", "")}`, ...(ticket ? [`# ${say(["Ticket  ", "លេខសំណើ"], lang)}: ${ticket}`] : []), `# ${say(["Schedule", "កាលវិភាគ"], lang)}: ${sc.text}`, `${sc.text} ${cmd}`].join("\n")}\n`,
       "crontab.txt",
     );
   },
