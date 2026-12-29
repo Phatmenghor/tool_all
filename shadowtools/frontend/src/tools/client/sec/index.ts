@@ -11,6 +11,7 @@ import { commaNum, pyFixed, pyRound } from "../shared/py";
 import { FileOut } from "../shared/report";
 import { xErr, xkitEngine } from "../shared/xkit";
 import { runtimeT } from "@/i18n/runtime";
+import { secKh } from "./core/kh";
 
 const enc = new TextEncoder();
 const dec = new TextDecoder("utf-8", { fatal: false });
@@ -597,7 +598,7 @@ function secureRandBelow(max: number): number {
   }
 }
 
-export const SEC_ENGINES = xkitEngine(category, {
+const SEC_BASE = xkitEngine(category, {
   "aes-gcm-text-encryptor": async (p) => {
     const pw = String(p.password ?? "");
     if (!pw) throw xErr("MISSING_PASSWORD", runtimeT("engineErrors.sec.pleaseEnterAPassword"));
@@ -1972,3 +1973,8 @@ export const SEC_ENGINES = xkitEngine(category, {
     };
   },
 });
+
+/** Every engine result goes through the Khmer pass once (a no-op unless the page language is Khmer). */
+export const SEC_ENGINES: typeof SEC_BASE = Object.fromEntries(
+  Object.entries(SEC_BASE).map(([slug, run]) => [slug, async (input: Parameters<typeof run>[0]) => secKh(await run(input))]),
+);

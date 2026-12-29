@@ -20,7 +20,10 @@ function validUri(value: string): boolean {
 }
 
 function timestamp(value: string): boolean {
-  return /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
+  if (!/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(value)) return false;
+  const date = value.slice(0, 10);
+  const midnight = new Date(date);
+  return Number.isFinite(Date.parse(value)) && midnight.toISOString().slice(0, 10) === date;
 }
 
 function child(parent: Element, name: string, required = true): Element | undefined {

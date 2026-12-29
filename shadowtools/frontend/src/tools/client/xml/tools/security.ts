@@ -5,9 +5,12 @@ import { elements, MAX_XML_LENGTH, parseXml } from "../core/parse";
 import { printXml } from "../core/serialize";
 import { fromText, xmlText, type XmlTool } from "./spec";
 
-function risks(source: string) {
+function inspectableMarkup(source: string): string {
   if (source.length > MAX_XML_LENGTH) throw new ClientToolError("XML_LIMIT", runtimeT("xmlTools.errors.limit"));
-  const markup = source.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, "");
+  return source.replace(/<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>/g, " ");
+}
+
+function risks(markup: string) {
   const checks = {
     doctype: /<!DOCTYPE\b/,
     entityDeclarations: /<!ENTITY\b/,
@@ -70,11 +73,14 @@ export const securityTools = {
     for (const node of instructions) node.parentNode?.removeChild(node);
     return xmlText(printXml(doc, { source }));
   }),
-  "xml-xxe-risk-analyzer": fromText((source) => ({ indicators: risks(source) })),
-  "xml-security-analyzer": fromText((source) => ({
-    indicators: risks(source),
-    activeMarkup: /<\s*(?:[\w.-]+:)?(?:script|iframe|foreignObject)\b|\son[a-z]+\s*=/i.test(source),
-  })),
+  "xml-xxe-risk-analyzer": fromText((source) => ({ indicators: risks(inspectableMarkup(source)) })),
+  "xml-security-analyzer": fromText((source) => {
+    const markup = inspectableMarkup(source);
+    return {
+      indicators: risks(markup),
+      activeMarkup: /<\s*(?:[\w.-]+:)?(?:script|iframe|foreignObject)\b|\son[a-z]+\s*=/i.test(markup),
+    };
+  }),
   "xml-sensitive-data-masking": fromText(
     (source, opts) => {
       const doc = parseXml(source);

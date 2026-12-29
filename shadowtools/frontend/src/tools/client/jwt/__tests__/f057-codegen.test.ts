@@ -16,7 +16,7 @@ const SECRET = "0123456789abcdef0123456789abcdef-secret";
 const ISS = "https://idp.f057.test";
 const AUD = "api://f057";
 const py = (code: string, env: Record<string, string> = {}) =>
-  execFileSync("python3", ["-I", "-c", code], { encoding: "utf8", env: { ...env, PATH: process.env.PATH! } as NodeJS.ProcessEnv });
+  execFileSync("python3", ["-I", "-c", code], { encoding: "utf8", env: { ...env, PATH: process.env.PATH! } as unknown as NodeJS.ProcessEnv });
 
 describe("F057 JWT code generators", () => {
   it("javascript-jwt-code-generator: generated module signs/verifies, rejects wrong secret, issuer, audience, expiry", async () => {

@@ -170,7 +170,8 @@ async function tick() {
   const activeCodex = CODEX.reduce((a, id) => a + active[id], 0);
   rescale(m, claudeActive + activeCodex);
   // Codex profiles fill whatever the allowed total leaves after the in-app Claude workers
-  let codexRoom = Math.max(0, allowedTotal - claudeActive - activeCodex);
+  // allowedTotal is the recommended size for the lead session's in-app Claude workers; Codex profiles are not starved by it, only held back by `busy` below
+  const codexRoom = CODEX.some((id) => active[id] < target[id]) ? 1 : 0;
   // one new worker per tick, so the load is measured before the next one
   const next = busy || !queue || codexRoom <= 0 ? undefined : Object.keys(BASE).find((ai) => active[ai] < target[ai]);
   if (next) start(next);

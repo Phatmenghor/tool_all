@@ -1,0 +1,51 @@
+slug,category,verdict,oracle,note
+xml-viewer,xml-tools,PASS,Verbatim XML source fixture,xml/__tests__/a07-documents.test.ts
+xpath-reference,xml-tools,PASS,Native DOM XPath evaluates the published count example,xml/__tests__/a07-protocols.test.ts
+xquery-reference,xml-tools,PASS,XQuery sequence semantics from a hand-checked quantified expression,xml/__tests__/a07-protocols.test.ts
+xquery-tester,xml-tools,PASS,Hand-filtered and lexically ordered attribute values + Hand-filtered duplicate values,xml/__tests__/a07-protocols.test.ts | xml/__tests__/f074.test.ts
+xsd-reference,xml-tools,PASS,System xmllint checks the minimum inclusive boundary from the example,xml/__tests__/a07-protocols.test.ts
+xslt-reference,xml-tools,PASS,DOM checks the XSLT 1.0 stylesheet namespace and version,xml/__tests__/a07-protocols.test.ts
+xslt-validator,xml-tools,PASS,System xsltproc executes the XSLT 1.0 fixture and rejects an invalid select,xml/__tests__/a07-protocols.test.ts
+yaml-to-xml,xml-tools,PASS,Hand-escaped XML from a js-yaml event fixture,xml/__tests__/a07-documents.test.ts
+alertmanager-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+ansible-inventory-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+ansible-playbook-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+ansible-playbook-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+argo-cd-application-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+asyncapi-yaml-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+asyncapi-yaml-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+azure-pipelines-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+azure-pipelines-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+bitbucket-pipelines-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+ci-cd-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,yaml/__tests__/a07-references.test.ts
+circleci-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+cloudformation-template-generator,yaml-tools,PASS,js-yaml decoding of a hand-wrapped SQS resource template,yaml/__tests__/a07-platform.test.ts
+cloudformation-template-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+docker-compose-analyzer,yaml-tools,PASS,Hand-mapped service dependency and profile,yaml/__tests__/a07-configuration.test.ts
+docker-compose-converter,yaml-tools,PASS,Hand-written fixture parsed by js-yaml,yaml/__tests__/a07-configuration.test.ts
+docker-compose-generator,yaml-tools,PASS,Hand-written fixture parsed by js-yaml,yaml/__tests__/a07-configuration.test.ts
+docker-compose-validator,yaml-tools,PASS,Compose service dependency requirement,yaml/__tests__/a07-configuration.test.ts
+docker-compose-yaml-reference,yaml-tools,PASS,js-yaml decodes the reference example against hand-mapped configuration,yaml/__tests__/a07-references.test.ts
+excel-to-yaml,yaml-tools,PASS,js-yaml decodes typed cells from a selected independent workbook sheet,yaml/__tests__/a07-references.test.ts
+github-actions-workflow-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+github-actions-workflow-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+gitlab-ci-cd-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+gitlab-ci-cd-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+haproxy-data-plane-api-config-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+helm-values-generator,yaml-tools,PASS,js-yaml readback of hand-mapped platform configuration,yaml/__tests__/a07-platform.test.ts
+helm-values-validator,yaml-tools,PASS,Hand-labeled valid fixture and missing or invalid platform field,yaml/__tests__/a07-platform.test.ts
+kubernetes-configmap-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-cronjob-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-daemonset-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-deployment-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-hpa-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-ingress-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-job-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-manifest-analyzer,yaml-tools,PASS,Hand-mapped Kubernetes resource metadata,yaml/__tests__/a07-configuration.test.ts
+kubernetes-manifest-validator,yaml-tools,PASS,Kubernetes Service port range,yaml/__tests__/a07-configuration.test.ts
+kubernetes-namespace-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-networkpolicy-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-persistentvolume-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-persistentvolumeclaim-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-rbac-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts
+kubernetes-secret-generator,yaml-tools,PASS,Hand-written Kubernetes manifest and js-yaml + Kubernetes resource scope and custom name,yaml/__tests__/a07-configuration.test.ts | yaml/__tests__/f074.test.ts

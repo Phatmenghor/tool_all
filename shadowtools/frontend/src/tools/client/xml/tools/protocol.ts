@@ -184,8 +184,8 @@ export const integrationTools = {
     const root = parseXml(source).documentElement;
     if (root.namespaceURI !== SVG || root.localName !== "svg") invalid();
     const viewBox = root.getAttribute("viewBox");
-    if (viewBox) {
-      const values = viewBox.trim().split(/[\t\r\n ,]+/);
+    if (viewBox !== null) {
+      const values = viewBox.trim().split(/[\t\r\n ]*,[\t\r\n ]*|[\t\r\n ]+/);
       if (
         values.length !== 4 ||
         values.some((value) => !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(value) || !Number.isFinite(Number(value))) ||

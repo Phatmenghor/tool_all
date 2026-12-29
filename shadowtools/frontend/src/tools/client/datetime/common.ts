@@ -146,3 +146,27 @@ export const isoWeekLabel = (d: Ymd) => {
   const [y, w] = isoCalendar(d);
   return `${y}-W${pad(w)}`;
 };
+
+/* Khmer wording for the values the date and time reports put in their answers. English output is never touched. */
+export const khOn = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
+
+/** English text, or the Khmer text when the page shows Khmer. */
+export const kh = (en: string, km: string): string => (khOn() ? km : en);
+
+const WEEKDAYS_KH = ["ថ្ងៃច័ន្ទ", "ថ្ងៃអង្គារ", "ថ្ងៃពុធ", "ថ្ងៃព្រហស្បតិ៍", "ថ្ងៃសុក្រ", "ថ្ងៃសៅរ៍", "ថ្ងៃអាទិត្យ"];
+
+/** Weekday name for a weekday index 0 (Monday) to 6 (Sunday). */
+export const weekdayName = (index: number): string => (khOn() ? WEEKDAYS_KH[index] : WEEKDAYS[index]);
+
+const UNITS_KH: Record<string, string> = {
+  years: "ឆ្នាំ",
+  months: "ខែ",
+  weeks: "សប្តាហ៍",
+  days: "ថ្ងៃ",
+  hours: "ម៉ោង",
+  minutes: "នាទី",
+  seconds: "វិនាទី",
+};
+
+/** Unit word after a number ("3 days"): the English key, or Khmer. */
+export const unitName = (unit: string): string => (khOn() ? (UNITS_KH[unit] ?? unit) : unit);

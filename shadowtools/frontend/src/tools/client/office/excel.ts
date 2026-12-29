@@ -138,29 +138,24 @@ export const EXCEL_HANDLERS: Record<string, OfficeHandler> = {
     const header = Boolean(p.header ?? true);
     const addSource = Boolean(p.addSource);
     if (mode === "stack") {
-      const outRows: unknown[][] = [];
-      let head: unknown[] | null = null;
+      const stacked: Array<{ values: unknown[]; source: string }> = [];
+      let width = 0;
       for (const { name, book } of books) {
         const rows = book[0]?.rows ?? [];
         if (!rows.length) continue;
-        let body = rows;
-        if (header) {
-          if (head === null) {
-            head = [...rows[0], ...(addSource ? ["Source file"] : [])];
-            outRows.push(head);
-          }
-          body = rows.slice(1);
+        if (header && !stacked.length) {
+          stacked.push({ values: rows[0], source: "Source file" });
+          width = rows[0].length;
         }
-        for (const r of body) {
-          if (addSource && head) {
-            outRows.push([...r, ...Array(Math.max(0, head.length - 1 - r.length)).fill(""), asciiSafe(name)]);
-          } else if (addSource) {
-            outRows.push([...r, asciiSafe(name)]);
-          } else {
-            outRows.push([...r]);
-          }
+        const source = asciiSafe(name);
+        for (const values of header ? rows.slice(1) : rows) {
+          width = Math.max(width, values.length);
+          stacked.push({ values, source });
         }
       }
+      const outRows = stacked.map(({ values, source }) =>
+        addSource ? [...values, ...Array(width - values.length).fill(""), source] : values,
+      );
       if (!outRows.length) throw xErr("EMPTY_TABLE", runtimeT("engineErrors.office.theseWorkbooksHaveNoData"));
       const bytes = await writeBook([{ title: "Merged", rows: outRows }], header, header);
       return new FileOut(new Blob([bytes.slice().buffer], { type: XLSX_MIME }), "merged-workbook.xlsx", {

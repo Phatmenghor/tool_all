@@ -5,6 +5,7 @@ import { commaNum, pf, pyFixed, pyRound } from "../shared/py";
 import { casefold, cpLen, pyExpand, pyLstrip, pyRegex, pyStrip } from "../shared/pytext";
 import DATA from "./text-data.json";
 import { runtimeT } from "@/i18n/runtime";
+import { shownWidth, tx, khActive } from "./kh";
 
 const T = DATA as unknown as { stop: string[] };
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
@@ -72,7 +73,7 @@ function listResult(found: string[], unique: boolean, sort: string, fmt: string,
 const SPECIAL_SPACES = /[\xa0  -   　]/g;
 
 function removeExtraSpaces(o: Opts): TextOut {
-  let s = textIn(o);
+  let s = textIn(o, "input", true, MAX_INPUT_CHARS, tx("some text"));
   const trim = o.bool("trimLines", true);
   const keepIndent = o.bool("keepIndent", false);
   if (o.bool("fixSpecial", true)) s = s.replace(SPECIAL_SPACES, " ");
@@ -141,7 +142,7 @@ function removeEmptyLines(o: Opts): TextOut {
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/-]/g, "\\$&");
 
 function findAndReplaceText(o: Opts): TextOut {
-  const s = textIn(o);
+  const s = textIn(o, "input", true, MAX_INPUT_CHARS, tx("some text"));
   const find = o.str("find", null, true, null, 1001) || "";
   if (find.length > 1000) throw E("PATTERN_TOO_LONG", runtimeT("engineErrors.text.theTextToFindIsLonger"));
   const repl = o.str("replace", "", false, null, 5000) || "";
@@ -193,8 +194,8 @@ function findAndReplaceText(o: Opts): TextOut {
 // ================================================================================================= group 2: lines
 
 function compareLists(o: Opts): TextOut {
-  const aText = textIn(o, "input", true, MAX_INPUT_CHARS, "List A");
-  const bText = textIn(o, "listB", true, MAX_INPUT_CHARS, "List B");
+  const aText = textIn(o, "input", true, MAX_INPUT_CHARS, tx("List A"));
+  const bText = textIn(o, "listB", true, MAX_INPUT_CHARS, tx("List B"));
   if (aText.length + bText.length > MAX_INPUT_CHARS) throw E("INVALID_OPTION", runtimeT("engineErrors.text.theTwoListsTogetherAreToo"));
   const trim = o.bool("trim", true);
   const cs = o.bool("caseSensitive", false);
@@ -218,8 +219,8 @@ function compareLists(o: Opts): TextOut {
   const meta = { onlyA: onlyA.length, onlyB: onlyB.length, common: common.length, union: union.length };
   let result: string;
   if (mode === "summary") {
-    const block = (title: string, items: string[]) => `${title} (${items.length}):\n` + (items.length ? items.join("\n") : "(none)");
-    result = [block("Only in list A", onlyA), block("Only in list B", onlyB), block("In both lists", common)].join("\n\n");
+    const block = (title: string, items: string[]) => `${title} (${items.length}):\n` + (items.length ? items.join("\n") : tx("(none)"));
+    result = [block(tx("Only in list A"), onlyA), block(tx("Only in list B"), onlyB), block(tx("In both lists"), common)].join("\n\n");
   } else result = { "only-a": onlyA, "only-b": onlyB, common, union, different: [...onlyA, ...onlyB] }[mode].join("\n");
   return R(result, "result.txt", meta);
 }
@@ -234,7 +235,7 @@ const W = "\\p{L}\\p{N}_";
 const EMAIL = new RegExp(`(?<![${W}.+\\-])[${W}.+\\-]{1,64}@(?:[${W}\\-]{1,63}\\.){1,10}[A-Za-z]{2,24}(?![${W}\\-])`, "gu");
 
 function extractEmails(o: Opts): TextOut {
-  const s = textIn(o);
+  const s = textIn(o, "input", true, MAX_INPUT_CHARS, tx("some text"));
   const [unique, sort, fmt] = listOpts(o);
   const lower = o.bool("lowercase", false);
   const items: string[] = [];
@@ -242,7 +243,7 @@ function extractEmails(o: Opts): TextOut {
     items.push(lower ? m[0].toLowerCase() : m[0]);
     if (items.length >= MAX_LIST_ITEMS) break;
   }
-  return listResult(items, unique, sort, fmt, "No email addresses found.");
+  return listResult(items, unique, sort, fmt, tx("No email addresses found."));
 }
 
 const URL_RE = new RegExp(`(?<![${W}@./-])(?:(?:https?|ftps?|sftp|wss?)://|www\\.)[^\\s<>"'\`\\u200b\\u17d4\\u17d5]{2,2000}`, "giu");
@@ -260,7 +261,7 @@ function trimUrl(u: string): string {
 }
 
 function extractUrls(o: Opts): TextOut {
-  const s = textIn(o);
+  const s = textIn(o, "input", true, MAX_INPUT_CHARS, tx("some text"));
   const [unique, sort, fmt] = listOpts(o);
   const www = o.bool("includeWww", true);
   const items: string[] = [];
@@ -271,7 +272,7 @@ function extractUrls(o: Opts): TextOut {
     items.push(u);
     if (items.length >= MAX_LIST_ITEMS) break;
   }
-  return listResult(items, unique, sort, fmt, "No web addresses (URLs) found.");
+  return listResult(items, unique, sort, fmt, tx("No web addresses (URLs) found."));
 }
 
 /** `unicodedata.digit(c)` for decimal digits of any script. */
@@ -295,7 +296,7 @@ export interface WordFrequencyRow {
 }
 
 function wordFrequencyCounter(o: Opts): TextOut {
-  const s = textIn(o);
+  const s = textIn(o, "input", true, MAX_INPUT_CHARS, tx("some text"));
   const top = o.int("top", 50, 1, 1000) || 50;
   const minLen = o.int("minLength", 1, 1, 50) || 1;
   const minCount = o.int("minCount", 1, 1, 1000) || 1;
@@ -314,7 +315,7 @@ function wordFrequencyCounter(o: Opts): TextOut {
     .slice(0, top);
   const used = [...counted.values()].reduce((a, b) => a + b, 0) || 1;
   const meta = { totalWords: total, uniqueWords: unique };
-  if (!rows.length) return R("No words found.", "result.txt", fmt === "table" ? { ...meta, words: [] } : meta);
+  if (!rows.length) return R(tx("No words found."), "result.txt", fmt === "table" ? { ...meta, words: [] } : meta);
   const pct = (c: number) => `${pyFixed((c * 100) / used, 2)}%`;
   const wordsForReport = (): WordFrequencyRow[] =>
     rows.map(([word, count], i) => ({ rank: i + 1, word, count, percent: pyRound((count * 100) / used, 2) }));
@@ -326,12 +327,15 @@ function wordFrequencyCounter(o: Opts): TextOut {
     const lines = ["rank,word,count,percent", ...rows.map(([w, c], i) => `${i + 1},"${w.replace(/"/g, '""')}",${c},${pct(c)}`)];
     return R(lines.join("\n"), "result.csv", meta);
   }
+  // Khmer headings carry combining marks that take no column: pad by what is shown (English: same as pyLjust/pyRjust)
+  const pad = (s: string, n: number) => (khActive() ? s + " ".repeat(Math.max(0, n - shownWidth(s))) : pyLjust(s, n));
+  const padL = (s: string, n: number) => (khActive() ? " ".repeat(Math.max(0, n - shownWidth(s))) + s : pyRjust(s, n));
   const ww = Math.max(4, ...rows.map(([w]) => cpLen(w)));
   const lines = [
-    `Total words: ${total}`,
-    `Different words: ${unique}`,
+    `${tx("Total words")}: ${total}`,
+    `${tx("Different words")}: ${unique}`,
     "",
-    `${pyRjust("#", 4)}  ${pyLjust("Word", ww)}  ${pyRjust("Count", 6)}  ${pyRjust("Share", 7)}`,
+    `${pyRjust("#", 4)}  ${pad(tx("Word"), ww)}  ${padL(tx("Count"), 6)}  ${padL(tx("Share"), 7)}`,
   ];
   rows.forEach(([w, c], i) =>
     lines.push(`${pyRjust(String(i + 1), 4)}  ${pyLjust(w, ww)}  ${pyRjust(String(c), 6)}  ${pyRjust(pct(c), 7)}`),

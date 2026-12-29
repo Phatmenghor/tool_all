@@ -4,6 +4,7 @@ import { applyPalette, GIFEncoder, quantize } from "gifenc";
 import { readExif } from "../shared/exif";
 import { PyFloat } from "../shared/py";
 import { decompressFrames, parseGIF } from "gifuct-js";
+import { encode as encodePng } from "fast-png";
 import * as jpeg from "jpeg-js";
 import { strToU8, zipSync } from "fflate";
 import UPNG from "upng-js";
@@ -977,7 +978,9 @@ export async function encodeImageEx(
       }
     }
     if (!bytes) {
-      bytes = new Uint8Array(UPNG.encode([img.rgba.slice().buffer], img.width, img.height, cnum));
+      bytes = cnum
+        ? new Uint8Array(UPNG.encode([img.rgba.slice().buffer], img.width, img.height, cnum))
+        : encodePng({ width: img.width, height: img.height, data: img.rgba, channels: 4 });
     }
     if (opts.dpi) bytes = new Uint8Array(injectPngPhys(bytes, opts.dpi));
     return { bytes, ext: "png", mime: "image/png" };

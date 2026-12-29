@@ -4,12 +4,12 @@ import { runtimeT } from "@/i18n/runtime";
 import { addDays, dayOfYear, diffDays, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { pyRound, totalSeconds } from "../shared/py";
 import { UTC, addSeconds, localize, naiveOf, nowUtc, offStr, stamp, stampNaive, toZone, tzIn, wall, ymdOf, type Aware } from "../shared/tz";
-import { WEEKDAYS, addMonths, dateLines, intOpt, isoWeekLabel, isoYmd, parseDate, parseDt } from "./common";
+import { addMonths, dateLines, intOpt, isoWeekLabel, isoYmd, kh, parseDate, parseDt, unitName, weekdayName } from "./common";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const MAX_SPAN_DAYS = 36600;
 const WEEKENDS: Record<string, number[]> = { "sat-sun": [5, 6], "fri-sat": [4, 5], "sun-only": [6], none: [] };
-const wd = (d: Ymd) => WEEKDAYS[weekday(d)];
+const wd = (d: Ymd) => weekdayName(weekday(d));
 
 export function addSubtractTimeCalculator(o: Options): ReportData {
   const [zname, ztz] = tzIn(optStr(o, "zone", "UTC") || "UTC");
@@ -32,11 +32,11 @@ export function addSubtractTimeCalculator(o: Options): ReportData {
     throw e;
   }
   const rw = wall(r);
-  const parts = keys.filter((k) => v[k]).map((k) => `${v[k]} ${k}`);
+  const parts = keys.filter((k) => v[k]).map((k) => `${v[k]} ${unitName(k)}`);
   return {
     answer: stamp(r, !!(start.sec % 60 || v.seconds)),
     start: stampNaive(start),
-    operation: sign < 0 ? "subtract" : "add",
+    operation: sign < 0 ? kh("subtract", "ដក") : kh("add", "បូក"),
     amount: parts.join(", "),
     zone: zname,
     weekday: wd(ymdOf(rw)),
@@ -87,7 +87,7 @@ export function workingDaysCalculator(o: Options): ReportData {
   const holN = days.filter((d) => hol.has(keyOf(d)) && !wk.includes(weekday(d))).length;
   const work = days.filter((d) => !isOff(d)).length;
   return {
-    answer: `${work} working days`,
+    answer: kh(`${work} working days`, `${work} ថ្ងៃធ្វើការ`),
     startDate: isoYmd(start),
     endDate: isoYmd(end),
     workingDays: work,
@@ -113,7 +113,10 @@ export function countdownTargetCalculator(o: Options): ReportData {
   rem %= 3600;
   const [minutes, seconds] = [Math.floor(rem / 60), rem % 60];
   return {
-    answer: `${days} days, ${hours} hours, ${minutes} minutes ` + (past ? "since the target" : "to go"),
+    answer: kh(
+      `${days} days, ${hours} hours, ${minutes} minutes ` + (past ? "since the target" : "to go"),
+      `${days} ថ្ងៃ ${hours} ម៉ោង ${minutes} នាទី ` + (past ? "ក្រោយកាលបរិច្ឆេទគោលដៅ" : "ទៀត"),
+    ),
     target: stamp(target),
     zone: zname,
     now: stamp(now),

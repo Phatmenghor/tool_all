@@ -189,17 +189,17 @@ F067	done	claude	2026-12-29 09:33	Correctness batch (docs/parallel/BRIEF_VERIFY.
 F068	done	claude	2026-12-29 09:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	38 PASS / 0 FAIL / 12 NOT TESTED
 F069	done	claude	2026-12-29 09:38	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	43 PASS / 0 FAIL / 7 NOT TESTED
 F073	done	codex	2026-12-29 09:41	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	50 PASS / 0 FAIL / 0 NOT TESTED
-F074	active	codex	2026-12-29 09:36	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
-F075	active	codex	2026-12-29 09:36	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	-
+F074	done	codex1	2026-12-29 09:52	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	implemented by codex1; see docs/parallel/reports/F074.md; browser verification pending
+F075	active	codex2	2026-12-29 09:51	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	claimed by an unscoped codex run that ended; no report
 F076	done	codex	2026-12-29 09:43	Correctness batch (docs/parallel/BRIEF_VERIFY.md)	23 PASS / 0 FAIL / 27 NOT TESTED
 F077	done	claude	2026-12-29 09:43	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	40 PASS / 0 FAIL / 10 NOT TESTED
 F078	done	claude	2026-12-29 09:44	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	50 PASS / 0 FAIL / 0 NOT TESTED
 F079	blocked	codex1	2026-12-29 09:46	Correctness batch of tools whose latest row is not PASS (NOT TESTED/BLOCKED/PENDING/FAIL); see BRIEF_VERIFY.md	see docs/parallel/reports/F079.md
-T01	pending	-	2026-12-29 10:10	Khmer completion for family 'csv' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/csv	-
-T02	pending	-	2026-12-29 10:10	Khmer completion for family 'datetime' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/datetime	-
-T03	pending	-	2026-12-29 10:10	Khmer completion for family 'dev' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/dev	-
-T04	pending	-	2026-12-29 10:10	Khmer completion for family 'sec' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/sec	-
-T05	pending	-	2026-12-29 10:10	Khmer completion for family 'text' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/text	-
+T01	done	claude	2026-12-29 09:52	Khmer completion for family 'csv' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/csv	csv already Khmer-complete; added t01-khmer.test.ts, 22 tests pass
+T02	done	claude	2026-12-29 09:52	Khmer completion for family 'datetime' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/datetime	datetime km values: answers, weekdays, units, dayShift, notes; 7 tests pass
+T03	active	claude	2026-12-29 09:50	Khmer completion for family 'dev' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/dev	-
+T04	done	claude	2026-12-29 09:52	Khmer completion for family 'sec' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/sec	sec: Khmer pass for strength/answers/yes-no/vault mode, 4 tests, 29 pass
+T05	done	claude	2026-12-29 09:52	Khmer completion for family 'text' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/text	text family Khmer: kh.ts dictionary, 8 tools, khmer.test.ts, 242 pass
 T06	pending	-	2026-12-29 10:10	Khmer completion for family 'units' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/units	-
 T07	pending	-	2026-12-29 10:10	Khmer completion for family 'calculator' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/calculator	-
 T08	pending	-	2026-12-29 10:10	Khmer completion for family 'audio' (docs/parallel/BRIEF_KHMER.md): shadowtools/frontend/src/tools/client/audio	-

@@ -19,7 +19,7 @@ import {
   type Naive,
 } from "../shared/tz";
 import { runtimeT } from "@/i18n/runtime";
-import { intOpt, parseDate, parseDt, parseTime, uiLabel, zonesIn, type Time } from "./common";
+import { intOpt, kh, parseDate, parseDt, parseTime, uiLabel, zonesIn, type Time } from "./common";
 
 const E = (code: string, msg: string) => new ClientToolError(code, msg);
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -46,11 +46,20 @@ export function timezoneConverter(o: Options): ReportData {
       offset: "UTC" + offStr(b.off),
       abbreviation: tzname(b),
       dayShift:
-        shift === 0 ? "same day" : shift === 1 ? "next day" : shift === -1 ? "previous day" : `${shift >= 0 ? "+" : ""}${shift} days`,
+        shift === 0
+          ? kh("same day", "ថ្ងៃដដែល")
+          : shift === 1
+            ? kh("next day", "ថ្ងៃបន្ទាប់")
+            : shift === -1
+              ? kh("previous day", "ថ្ងៃមុន")
+              : `${shift >= 0 ? "+" : ""}${shift} ${kh("days", "ថ្ងៃ")}`,
     };
   });
   const out: ReportData = {
-    answer: `${stamp(a)} in ${zname} is ${rows[0].localTime} in ${rows[0].zone}`,
+    answer: kh(
+      `${stamp(a)} in ${zname} is ${rows[0].localTime} in ${rows[0].zone}`,
+      `${stamp(a)} ក្នុង ${zname} ត្រូវនឹង ${rows[0].localTime} ក្នុង ${rows[0].zone}`,
+    ),
     from: zname,
     fromTime: stamp(a),
     fromOffset: "UTC" + offStr(a.off),
@@ -61,10 +70,14 @@ export function timezoneConverter(o: Options): ReportData {
   if (twice)
     out.note =
       occurrence !== "earlier"
-        ? typeof document !== "undefined" && document.documentElement.lang === "km"
-          ? "ម៉ោងនេះកើតឡើងពីរដងដោយសារការបង្វិលនាឡិកាថយក្រោយ។ លទ្ធផលប្រើម៉ោងលើកទីពីរ។"
-          : "This clock time happens twice because the clocks go back. The result uses the second occurrence."
-        : "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).";
+        ? kh(
+            "This clock time happens twice because the clocks go back. The result uses the second occurrence.",
+            "ម៉ោងនេះកើតឡើងពីរដងដោយសារការបង្វិលនាឡិកាថយក្រោយ។ លទ្ធផលប្រើម៉ោងលើកទីពីរ។",
+          )
+        : kh(
+            "This clock time happens twice because the clocks go back; the earlier one was used (set 'Repeated hour' to later to use the second).",
+            "ម៉ោងនេះកើតឡើងពីរដងដោយសារការបង្វិលនាឡិកាថយក្រោយ ហើយបានប្រើលើកទីមួយ (កំណត់ «ម៉ោងដែលកើតឡើងម្តងទៀត» ទៅ «ក្រោយ» ដើម្បីប្រើលើកទីពីរ)។",
+          );
   return out;
 }
 
@@ -106,7 +119,9 @@ export function worldClockMeetingPlanner(o: Options): ReportData {
     }
   }
   const out: ReportData = {
-    answer: best ? `${best} meeting start time(s) work for everyone` : "No time works for everyone on that day",
+    answer: best
+      ? kh(`${best} meeting start time(s) work for everyone`, `មានម៉ោងចាប់ផ្តើមប្រជុំ ${best} ដែលសមស្របសម្រាប់មនុស្សគ្រប់គ្នា`)
+      : kh("No time works for everyone on that day", "គ្មានម៉ោងណាសមស្របសម្រាប់មនុស្សគ្រប់គ្នាក្នុងថ្ងៃនោះទេ"),
     date: isoDate(naiveOf(day)),
     firstZone: firstName,
     zones: zs.length,
@@ -115,7 +130,7 @@ export function worldClockMeetingPlanner(o: Options): ReportData {
     goodStartTimes: best,
   };
   if (slots.length) out.slots = slots;
-  else out.tip = "Try a shorter meeting, wider work hours, or a different date.";
+  else out.tip = kh("Try a shorter meeting, wider work hours, or a different date.", "សាកល្បងកិច្ចប្រជុំខ្លីជាងនេះ ម៉ោងធ្វើការវែងជាងនេះ ឬកាលបរិច្ឆេទផ្សេង។");
   return out;
 }
 

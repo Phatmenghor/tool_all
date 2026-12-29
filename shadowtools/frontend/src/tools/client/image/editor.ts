@@ -405,7 +405,7 @@ export function applyImageEditorPipeline(im: RgbaImage, p: Record<string, unknow
 
   let out = im;
   if (rotateDeg === "90" || rotateDeg === "180" || rotateDeg === "270") {
-    out = rotateExact(out, Number(rotateDeg) as 90 | 180 | 270);
+    out = rotateExact(out, rotateDeg === "90" ? 270 : rotateDeg === "270" ? 90 : 180);
   }
   if (flipMode === "horizontal" || flipMode === "both") out = flipRgba(out, true);
   if (flipMode === "vertical" || flipMode === "both") out = flipRgba(out, false);
