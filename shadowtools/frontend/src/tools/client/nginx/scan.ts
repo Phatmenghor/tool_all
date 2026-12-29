@@ -1,6 +1,7 @@
 /* Registry of the analyzer, log and diagnostic Nginx tools: option specs (for the screens and the seed) and browser engines that also receive files and progress. */
 import type { ClientToolInput } from "@/tools/types";
 import type { EngineResult, ReportEngine } from "../shared/report";
+import { khEngine } from "./kh";
 import type { OptSpec } from "./tools/common";
 
 export interface ScanToolDef {
@@ -30,5 +31,5 @@ export function defineScanTool(def: ScanToolDef): ScanToolDef {
 
 /** slug -> engine, built lazily so the family files can register first. */
 export function scanEngines(): Record<string, ReportEngine> {
-  return Object.fromEntries(SCAN_TOOLS.map((d) => [d.slug, (input: ClientToolInput) => d.run(input)]));
+  return Object.fromEntries(SCAN_TOOLS.map((d) => [d.slug, khEngine((input: ClientToolInput) => d.run(input))]));
 }

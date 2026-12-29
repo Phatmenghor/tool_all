@@ -1,6 +1,7 @@
 /* Search over the directive database (used by the Directive Reference tool and the docs). */
 import { CTX_LABEL, DIRECTIVES, unavailableReason, type DirectiveDef } from "./directives";
 import "./directives-kh";
+import { khActive } from "./kh";
 import { OPTIONAL_MODULES, type Target } from "./target";
 
 export interface DirectiveQuery {
@@ -56,7 +57,7 @@ export function argSummary(d: DirectiveDef): string {
 export function directiveMarkdown(d: DirectiveDef): string {
   return [
     `### ${d.name}`,
-    d.description,
+    khActive() && d.descriptionKh ? d.descriptionKh : d.description,
     "",
     `- Contexts: ${contextList(d).join(", ")}`,
     `- Arguments: ${argSummary(d)}`,
