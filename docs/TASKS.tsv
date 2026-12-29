@@ -224,3 +224,4 @@ T26	done	claude	2026-12-29 10:25	Khmer tail for nginx family (T11 partial)	nginx
 T27	done	claude	2026-12-29 10:20	Shared Khmer gaps	shared Khmer gaps fixed; keys en+km, test t27-shared-khmer, i18n:check+tsc ok
 F080	active	codex1	2026-12-29 10:41	Correctness re-check of every tool whose latest verdict is not PASS (68 tools)	engine-level tests where possible; browser-only ones stay NOT TESTED honestly; see docs/parallel/BRIEF_VERIFY.md
 F081	done	codex2	2026-12-29 10:44	Evidence audit: reconcile every tool's latest verdict, oracle text and build; write docs/report/coverage.md	File audit in docs/report/coverage.md, 6018 slugs, 55 latest non-PASS at snapshot
+F082	pending	-	2026-12-29 11:05	Correctness re-check of the 86 further tools whose latest verdict is not PASS (header-aware count)	same as F080; browser-only ones stay NOT TESTED honestly
