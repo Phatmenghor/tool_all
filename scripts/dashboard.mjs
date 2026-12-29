@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { cpus, freemem, platform, totalmem } from "node:os";
 import { fileURLToPath } from "node:url";
+import { buildMetrics } from "./report/engineering-metrics.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (f) => {
@@ -189,6 +190,28 @@ function evidence() {
 // Which inventory groups a task title covers.
 const GROUPS = { calculator: "calculator-tools", units: "unit-conversion-tools", datetime: "date-time-tools", text: "text-tools", dev: "developer-tools", sec: "security-privacy-tools", csv: "data-csv-tools", office: "document-office-tools", archive: "file-archive-tools", image: "image-tools", qr: "qr-barcode-tools", audio: "audio-tools", video: "video-tools", datagen: "data-generators", uuid: "uuid-id-generators", PDF: "pdf" };
 
+function engineering() {
+  try { return buildMetrics(root); } catch (error) { console.error(error); return null; }
+}
+
+function engineeringSection(m) {
+  if (!m) return `<h2 id="engineering">Engineering metrics</h2><p>UNKNOWN (metrics could not be computed)</p>`;
+  const f = m.functionalCorrectness, tr = m.translation, d = m.knownDefects, a = m.automatedTests, p = m.progress;
+  const n = (v) => (typeof v === "number" ? v.toLocaleString("en") : v);
+  const pc = (v) => (typeof v === "number" ? `${v}%` : v);
+  const partial = tr.families.filter((x) => x.state !== "done").map((x) => `${x.report} ${x.family}: ${x.state}`);
+  const rows = [
+    ["Implementation", pc(m.implementation.percent), `${n(m.implementation.implemented)} of ${n(m.tools.total)} tools exposed; ${m.implementation.basis}`],
+    ["Functional correctness", pc(f.percentPass), `PASS ${n(f.PASS)}, NOT TESTED ${n(f["NOT TESTED"])}, PENDING ${n(f.PENDING)}, BLOCKED ${n(f.BLOCKED)}, FAIL ${n(f.FAIL)}, PARTIAL ${n(f.PARTIAL)}, no row ${n(f.noRow)}; per-tool rate ${f.toolsPerHour}`],
+    ["Automated testing", a.passed === UNKNOWN_TEXT ? UNKNOWN_TEXT : `${n(a.passed)} passed, ${n(a.failed)} failed`, `checkpoint ${a.checkpoint} at ${a.at}; these do not replace per-tool verification`],
+    ["Translation (Khmer)", `${tr.done}/${tr.reports} reports done`, `string-level coverage ${tr.stringLevelCoveragePercent}${partial.length ? `; not done: ${partial.join("; ")}` : ""}; ${tr.note}`],
+    ["Known defects", `${n(d.openBugRows)} open, ${n(d.failTools)} FAIL tools`, Object.entries(d.byStatus).map(([k, v]) => `${k} ${v}`).join(", ")],
+    ["Owner visual review", m.ownerVisualReview.state, "never counted as passed"],
+    ["Task throughput", `${p.doneTasksPerHour24h}/h (24 h), ${p.doneLastHour} in the last hour`, `ETA ${p.eta.hours === UNKNOWN_TEXT ? UNKNOWN_TEXT : p.eta.hours + " h"} for ${p.eta.scope}; ${p.eta.assumption}`],
+  ];
+  return `<h2 id="engineering">Engineering metrics</h2><div class="scroll" tabindex="0" role="region" aria-label="Engineering metrics"><table><tr><th>Area<th>Value<th>Detail</tr>${rows.map((r) => `<tr><td>${esc(r[0])}<td><b>${esc(r[1])}</b><td>${esc(r[2])}</tr>`).join("")}</table></div><p>Generated ${esc(m.generatedAt)}. Read-only; also in docs/report/engineering-metrics.json.</p>`;
+}
+
 function state() {
   const counts = JSON.parse(read("docs/parallel/coverage.json") || '{"counts":{}}').counts;
   const tasks = read("docs/TASKS.tsv").split("\n").filter((l) => /^[WFV]\d/.test(l)).map((l) => {
@@ -219,7 +242,7 @@ function state() {
     done: done.filter((t) => t.owner === ai).length, rate: hours > 0.05 ? done.filter((t) => t.owner === ai).length / hours : 0,
   }));
   return {
-    evidence: evidence(), host: { cpuUsage, memory: memory(), swap: swap() },
+    engineering: engineering(), evidence: evidence(), host: { cpuUsage, memory: memory(), swap: swap() },
     commit: command("git", ["log", "-1", "--format=%h %s"]), sup, history, perProvider, tasks, done, rate, workers, total: sum(tasks), implemented: sum(done), verified: sum(tasks.filter((t) => t.verified)) };
 }
 
@@ -293,6 +316,7 @@ const text = {
   "Next": "បន្ទាប់",
 };
 
+const UNKNOWN_TEXT = "UNKNOWN";
 const kinds = { correctness: "Correctness", browser: "Browser", visual: "Visual", blocked: "Blocked" };
 const PAGE_SIZE = 25;
 
@@ -419,6 +443,7 @@ td, th { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: l
 </style></head><body>
 <header><h1>${t("ShadowTools progress")}</h1><a href="?${esc(switchLanguage)}" lang="${lang === "en" ? "km" : "en"}">${lang === "en" ? "ខ្មែរ" : "English"}</a></header>
 <main><div class="c">${cards.map(([label, value]) => `<div>${t(label)}<b>${esc(value)}</b></div>`).join("")}</div>
+${engineeringSection(s.engineering)}
 ${failureSection(filterFailures(s.evidence.failures, params), params, lang, t)}
 <div class="scroll" tabindex="0" role="region" aria-label="${t("Provider workload")}"><table><tr><th>${t("Provider")}<th>${t("Workers")}<th>${t("Capacity left")}<th>${t("Groups done")}<th>${t("Speed")}<th>${t("State")}</tr>${providers}</table></div>
 <h2>Codex profiles</h2><div class="scroll" tabindex="0" role="region" aria-label="Codex profiles"><table><tr><th>Profile<th>Sign-in<th>Plan<th>Session limit<th>Weekly limit<th>Workers<th>State<th>Last successful run</tr>${profiles}</table></div>

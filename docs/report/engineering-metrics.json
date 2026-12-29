@@ -1,0 +1,210 @@
+{
+  "generatedAt": "2026-12-29T03:44:42.190Z",
+  "tools": {
+    "total": 6018,
+    "noRow": 0,
+    "unknownSlugsInReports": 0
+  },
+  "implementation": {
+    "implemented": 6018,
+    "percent": 100,
+    "basis": "inventory status READY (a tool exists and is exposed); says nothing about correctness"
+  },
+  "functionalCorrectness": {
+    "PASS": 5864,
+    "NOT TESTED": 132,
+    "PENDING": 3,
+    "BLOCKED": 4,
+    "FAIL": 0,
+    "PARTIAL": 15,
+    "otherVerdict": 0,
+    "noRow": 0,
+    "percentPass": 97.4,
+    "basis": "latest row per slug across docs/parallel/reports/*tools.csv (newest file wins); PASS requires an independent oracle",
+    "toolsPerHour": "UNKNOWN",
+    "toolsPerHourNote": "verdict rows carry no timestamps, so a per-tool rate is not measurable"
+  },
+  "automatedTests": {
+    "passed": 19032,
+    "failed": 0,
+    "checkpoint": "full-tree-tsc-eslint-vitest",
+    "at": "2026-12-29 10:30",
+    "note": "19032 passed 0 failed"
+  },
+  "translation": {
+    "reports": 27,
+    "done": 27,
+    "partial": 0,
+    "percentOfReportsDone": 100,
+    "stringLevelCoveragePercent": "UNKNOWN",
+    "note": "A report with RESULT: done means that worker finished its audited slice; it is not a percentage of all Khmer strings. Tail reports (T24 to T27) exist because earlier passes left gaps.",
+    "families": [
+      {
+        "report": "T01.md",
+        "family": "csv Khmer completion",
+        "state": "done"
+      },
+      {
+        "report": "T02.md",
+        "family": "Khmer completion: datetime (5 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T03.md",
+        "family": "Khmer completion, family dev (Developer Tools, 21 exposed tools)",
+        "state": "done"
+      },
+      {
+        "report": "T04.md",
+        "family": "Khmer: family sec (security-privacy-tools)",
+        "state": "done"
+      },
+      {
+        "report": "T05.md",
+        "family": "Khmer: text family (8 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T06.md",
+        "family": "Khmer: units family",
+        "state": "done"
+      },
+      {
+        "report": "T07.md",
+        "family": "Khmer completion, family calculator (10 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T08.md",
+        "family": "Khmer completion, family audio (Audio Tools, 8 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T09.md",
+        "family": "Khmer completion: video family",
+        "state": "done"
+      },
+      {
+        "report": "T10.md",
+        "family": "Khmer completion, family sql (SQL Tools, ~250 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T11.md",
+        "family": "Khmer completion: nginx family",
+        "state": "done"
+      },
+      {
+        "report": "T12.md",
+        "family": "Khmer completion, family jwt (251 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T13.md",
+        "family": "Khmer completion, family json (json-tools folder)",
+        "state": "done"
+      },
+      {
+        "report": "T14.md",
+        "family": "Khmer completion, family api (API Tools, ~330 tools)",
+        "state": "done"
+      },
+      {
+        "report": "T15.md",
+        "family": "Khmer completion: git family",
+        "state": "done"
+      },
+      {
+        "report": "T16.md",
+        "family": "Khmer completion: url family",
+        "state": "done"
+      },
+      {
+        "report": "T17.md",
+        "family": "Khmer completion: uuid family",
+        "state": "done"
+      },
+      {
+        "report": "T18.md",
+        "family": "Khmer completion: xml family",
+        "state": "done"
+      },
+      {
+        "report": "T19.md",
+        "family": "Khmer completion: yaml family",
+        "state": "done"
+      },
+      {
+        "report": "T20.md",
+        "family": "Khmer completion: image family",
+        "state": "done"
+      },
+      {
+        "report": "T21.md",
+        "family": "Khmer completion: office family",
+        "state": "done"
+      },
+      {
+        "report": "T22.md",
+        "family": "Khmer completion: archive family",
+        "state": "done"
+      },
+      {
+        "report": "T23.md",
+        "family": "Khmer completion: qr family",
+        "state": "done"
+      },
+      {
+        "report": "T24.md",
+        "family": "Khmer: git prose tail",
+        "state": "done"
+      },
+      {
+        "report": "T25.md",
+        "family": "Khmer tail: api family",
+        "state": "done"
+      },
+      {
+        "report": "T26.md",
+        "family": "Khmer tail: nginx family",
+        "state": "done"
+      },
+      {
+        "report": "T27.md",
+        "family": "shared Khmer gaps",
+        "state": "done"
+      }
+    ]
+  },
+  "knownDefects": {
+    "openBugRows": 7,
+    "byStatus": {
+      "FAIL": 6,
+      "PASS": 10,
+      "IN PROGRESS": 1
+    },
+    "failTools": 0,
+    "source": "docs/report/bugs.csv and FAIL verdicts"
+  },
+  "ownerVisualReview": {
+    "state": "DEFERRED TO OWNER",
+    "counted": false
+  },
+  "progress": {
+    "taskStatuses": {
+      "done": 129,
+      "pending": 5,
+      "active": 9,
+      "deferred": 82
+    },
+    "doneLastHour": 30,
+    "doneLast24h": 120,
+    "doneTasksPerHour24h": 5,
+    "source": "docs/parallel/supervisor.json done",
+    "eta": {
+      "hours": 2.8,
+      "scope": "queued task rows only (pending + active)",
+      "assumption": "average done-tasks per hour over the last 24 h stays constant; deferred tasks and tools with no verdict row are not included"
+    }
+  }
+}
