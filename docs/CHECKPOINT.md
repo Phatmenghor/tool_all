@@ -1,8 +1,8 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-29 11:03 by claude
-- **Last completed:** account handoff prepared; SESSION_HANDOFF.md written (2026-12-29 11:03)
-- **Next pending:** collect running worker reports, review uncommitted WIP, full chain, rebuild, final Excel (docs/parallel/SESSION_HANDOFF.md)
-- **Running now:** R01a/b/c, R03, R04, R05 (claude in-app); F082 codex1, F083 codex2 (supervisor); see docs/parallel/SESSION_HANDOFF.md
+Updated: 2026-12-29 11:04 by claude
+- **Last completed:** all workers stopped and tasks released for account swap (2026-12-29 11:04)
+- **Next pending:** new account: read docs/parallel/SESSION_HANDOFF.md, restart supervisor (nohup node scripts/agent-supervisor.mjs), re-dispatch R01a/b/c R03 R04 R05 F082 F083
+- **Running now:** nothing running: all workers and the supervisor stopped for an account swap (dashboard still up)
 - **Blockers:** Codex 3 credits depleted until about 05:29Z; headless claude not signed in; free-api service 8082 down; browser checks DEFERRED TO OWNER
 
 ## Resume in 3 steps

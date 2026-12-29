@@ -185,3 +185,5 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-29 10:44 [codex2] F081 coverage audit verified all 6018 inventory rows, F080 ongoing
 - 2026-12-29 10:45 [claude] F080 re-check 50 engine PASS and 18 NOT TESTED
 - 2026-12-29 11:03 [claude] account handoff prepared; SESSION_HANDOFF.md written
+- 2026-12-29 11:04 [codex1] F082 86 engine/output PASS, 131 targeted tests passed
+- 2026-12-29 11:04 [claude] all workers stopped and tasks released for account swap

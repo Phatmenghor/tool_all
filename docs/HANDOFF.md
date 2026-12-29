@@ -1,4 +1,4 @@
-# Handoff (generated 2026-12-29T04:03Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-29T04:04Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
@@ -6,15 +6,14 @@ Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/D
 ## Progress
 - Fully completed: 1371 of 6018 (22.8%)
 - Correctness passed: 6013. Screenshots captured: 6018. Visually reviewed: 3707, with a failure: 2314. Browser run failing: 45.
-- Queue: 90 done, 2 active, 0 pending, 0 blocked or failed.
+- Queue: 90 done, 0 active, 2 pending, 0 blocked or failed.
 
 ## Git
-- Branch development, 40484545 Execution strategy: no browsers, maximum speed; defer browser tasks to owner; add R01-R05, F083
-- Uncommitted files: 41 (keep them; they may belong to a running worker)
+- Branch development, 674e9f71 Account handoff: session handoff notes, checkpoint, F080/F081 reports
+- Uncommitted files: 35 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
-- F082 codex1 since 2026-12-29 11:01
-- F083 codex2 since 2026-12-29 11:01
+- none
 
 ## Blocked
 - none
