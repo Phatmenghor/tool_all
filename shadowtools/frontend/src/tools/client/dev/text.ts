@@ -1,6 +1,7 @@
 /* Developer Tools - regex, diff, code and text utilities (12 tools), ported from dev_text.py. */
 import { ClientToolError, type TextOut } from "../shared/report";
-import { Opts, R, dumpJson, textIn } from "../shared/opts";
+import { Opts, R, dumpJson } from "../shared/opts";
+import { khActive, khPhrase, textIn, tx, MONTHS_KH, WEEKDAYS_KH } from "./kh";
 import { PyFloat, pf, pyRound } from "../shared/py";
 import { PyDict, isDict, loadJson, type PyVal } from "../shared/pyjson";
 import { makeRng, type Rng } from "../shared/py-random";
@@ -132,7 +133,7 @@ async function regexTester(o: Opts): Promise<TextOut> {
     ["matchCount", total],
     ["matches", matches],
   ] as [string, PyVal][]);
-  if (total > matches.length) report.set("note", `Showing the first ${matches.length} of ${total} matches.`);
+  if (total > matches.length) report.set("note", khActive() ? khPhrase.matchesShown(matches.length, total) : `Showing the first ${matches.length} of ${total} matches.`);
   if (replaced !== null) report.set("replaced", replaced);
   if (warnings.length) report.set("warnings", warnings);
   return R(dumpJson(report) + "\n", "regex-result.json", { matches: total });
@@ -309,7 +310,7 @@ function jsonDiffChecker(o: Opts): TextOut {
     ["summary", summary],
     ["changes", changes],
   ] as [string, PyVal][]);
-  if (changes.length >= 2000) report.set("note", "Only the first 2000 differences are listed.");
+  if (changes.length >= 2000) report.set("note", tx("Only the first 2000 differences are listed."));
   return R(dumpJson(report) + "\n", "json-diff.json", {
     identical: !changes.length,
     added: summary.get("added") as number,
@@ -596,7 +597,7 @@ function wordCharByteCounter(o: Opts): TextOut {
     ],
     [
       "note",
-      "Words are counted between spaces; languages written without spaces (Khmer, Thai, Chinese) count each space-separated phrase as one word.",
+      tx("Words are counted between spaces; languages written without spaces (Khmer, Thai, Chinese) count each space-separated phrase as one word."),
     ],
   ] as [string, PyVal][]);
   return R(dumpJson(report) + "\n", "counts.json", { words: words.length, characters: cpLen(text) });
@@ -907,6 +908,53 @@ function parseField(s: string, [field, lo, hi, names]: Spec): Set<number> {
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const p2 = (n: number) => String(n).padStart(2, "0");
 const sortNum = (s: Set<number>) => [...s].sort((a, b) => a - b);
+const DOW_KH = ["ថ្ងៃអាទិត្យ", ...WEEKDAYS_KH.slice(0, 6)];
+
+/** Same description as describe(), in Khmer (the English text is built unchanged below). */
+function describeKh(expr: string[], sets: Set<number>[]): string {
+  const [mi, ho, dom, mon, dow] = expr;
+  const [mset, hset] = sets;
+  const simple = (x: string) => [...x].every((ch) => /\d/.test(ch) || ch === ",");
+  const parts: string[] = [];
+  let mpart: string;
+  if (mi === "*") mpart = "រៀងរាល់នាទី";
+  else if (/^\*\/\d+$/.test(mi)) mpart = `រៀងរាល់ ${Number(mi.slice(2))} នាទី`;
+  else if (simple(mi)) mpart = "នៅនាទីទី " + sortNum(mset).join(", ");
+  else mpart = `នៅនាទីទី ${mi}`;
+  if (ho === "*") parts.push(mpart + (mpart.startsWith("នៅនាទីទី") ? " នៃរៀងរាល់ម៉ោង" : ""));
+  else if (simple(mi) && simple(ho) && mset.size * hset.size <= 6)
+    parts.push(
+      "នៅម៉ោង " +
+        sortNum(hset)
+          .flatMap((h) => sortNum(mset).map((m) => `${p2(h)}:${p2(m)}`))
+          .join(", "),
+    );
+  else if (/^\d+-\d+$/.test(ho)) {
+    const [a, b] = ho.split("-");
+    parts.push(`${mpart}, ចន្លោះម៉ោង ${p2(Number(a))}:00 ដល់ ${p2(Number(b))}:59`);
+  } else if (/^\*\/\d+$/.test(ho)) parts.push(`${mpart}, រៀងរាល់ ${Number(ho.slice(2))} ម៉ោង`);
+  else if (simple(ho)) parts.push(`${mpart}, ក្នុងម៉ោងទី ${sortNum(hset).join(", ")}`);
+  else parts.push(`${mpart}, ក្នុងម៉ោងទី ${ho}`);
+  if (dom !== "*" && dom !== "?") parts.push(`នៅថ្ងៃទី ${dom} នៃខែ`);
+  if (mon !== "*")
+    parts.push(
+      "ក្នុងខែ " +
+        sortNum(sets[3])
+          .map((m) => MONTHS_KH[m - 1])
+          .join(", "),
+    );
+  if (dow !== "*" && dow !== "?") {
+    const d = sortNum(sets[4]);
+    if (d.join() === "1,2,3,4,5") parts.push("ក្នុងថ្ងៃធ្វើការ (ថ្ងៃច័ន្ទដល់ថ្ងៃសុក្រ)");
+    else if (d.join() === "0,6") parts.push("ក្នុងចុងសប្តាហ៍");
+    else parts.push("នៅ" + d.map((x) => DOW_KH[x % 7]).join(", "));
+  }
+  let text = parts.join(" ");
+  if (dom !== "*" && dom !== "?" && dow !== "*" && dow !== "?")
+    text += " (នៅពេលកំណត់ទាំងថ្ងៃនៃខែ និងថ្ងៃក្នុងសប្តាហ៍ ការងារនឹងដំណើរការនៅពេលណាមួយក្នុងចំណោមពីរត្រូវគ្នា)";
+  return text;
+}
+
 
 function describe(expr: string[], sets: Set<number>[]): string {
   const [mi, ho, dom, mon, dow] = expr;
@@ -1004,7 +1052,7 @@ function cronExpressionParser(o: Opts): TextOut {
             if (t > start) {
               const td = new Date(t);
               runs.push(
-                `${td.getUTCFullYear()}-${p2(td.getUTCMonth() + 1)}-${p2(td.getUTCDate())} ${p2(h)}:${p2(m)}:${p2(s)} UTC (${DOW3[td.getUTCDay()]})`,
+                `${td.getUTCFullYear()}-${p2(td.getUTCMonth() + 1)}-${p2(td.getUTCDate())} ${p2(h)}:${p2(m)}:${p2(s)} UTC (${khActive() ? DOW_KH[td.getUTCDay()] : DOW3[td.getUTCDay()]})`,
               );
               if (runs.length >= count) break outer;
             }
@@ -1024,7 +1072,7 @@ function cronExpressionParser(o: Opts): TextOut {
     ["expression", raw],
     ["normalized", raw.toLowerCase() in MACROS ? expr : null],
     ["fields", fieldsDict],
-    ["description", describe(fields, sets) + (hasSeconds ? ` (seconds: ${secField})` : "")],
+    ["description", khActive() ? describeKh(fields, sets) + (hasSeconds ? ` (វិនាទី៖ ${secField})` : "") : describe(fields, sets) + (hasSeconds ? ` (seconds: ${secField})` : "")],
     ["timezone", "UTC"],
     [
       "startedFrom",
@@ -1032,7 +1080,7 @@ function cronExpressionParser(o: Opts): TextOut {
     ],
     ["nextRuns", runs],
   ] as [string, PyVal][]);
-  if (!runs.length) report.set("note", "No run time was found in the next 8 years (for example, February 30th never happens).");
+  if (!runs.length) report.set("note", tx("No run time was found in the next 8 years (for example, February 30th never happens)."));
   return R(dumpJson(report) + "\n", "cron.json", { nextRuns: runs.length });
 }
 

@@ -3,6 +3,7 @@
 import { ClientToolError, choice, noFiles, type Options, type ReportData, type ReportEngine } from "../shared/report";
 import { CEIL, D, HALF_UP, MAX_SCHEDULE, amount, dec, div, integral, money as M, need, pct, q2, rate, type Dec } from "../shared/decimal";
 import { runtimeT } from "@/i18n/runtime";
+import { compoundingText, khActive, spanText, tx } from "./kh";
 
 const ZERO = new D(0);
 const sum = (xs: Dec[]) => xs.reduce((a, b) => a.add(b), ZERO);
@@ -79,6 +80,7 @@ function schedOut(rows: Row[], view: "yearly" | "monthly"): ReportData[] {
 }
 
 function yearsText(months: number): string {
+  if (khActive()) return spanText(Math.floor(months / 12), months % 12);
   const y = Math.floor(months / 12);
   const m = months % 12;
   const ys = `${y} year${y !== 1 ? "s" : ""}`;
@@ -209,7 +211,7 @@ export const compoundInterestCalculator: ReportEngine = ({ options: o, files }) 
     totalContributions: M(totC),
     totalInterest: M(bal.sub(totC)),
     effectiveAnnualRatePercent: pct(apy, 4),
-    compounding: freq,
+    compounding: compoundingText(freq),
     months,
     yearByYear: rows,
   };
@@ -259,7 +261,7 @@ export const salesTaxVatCalculator: ReportEngine = ({ options: o, files }) => {
     taxAmount: M(tax),
     priceWithTax: M(gross),
     ratePercent: pct(r, 4),
-    mode: mode === "add" ? "tax added to the price" : "tax taken out of the price",
+    mode: mode === "add" ? tx("tax added to the price", "បូកពន្ធបន្ថែមលើតម្លៃ") : tx("tax taken out of the price", "ដកពន្ធចេញពីតម្លៃ"),
   };
 };
 

@@ -3,6 +3,7 @@
 import { ClientToolError } from "../shared/report";
 import { ensureAudioEncoder, fmtTime } from "../video/common";
 import { resamplePcm, seconds, type Pcm } from "./dsp";
+import { tx } from "./kh";
 import { runtimeT } from "@/i18n/runtime";
 
 export type AudioExt = "mp3" | "wav" | "flac" | "ogg" | "opus" | "m4a" | "aac" | "m4r";
@@ -126,7 +127,7 @@ export async function encodePcm(pcm: Pcm, ext: AudioExt, kbps: number, onProgres
     const buf = new AudioBuffer({ length: len, numberOfChannels: src.ch.length, sampleRate: src.rate });
     src.ch.forEach((c, i) => buf.copyToChannel(c.subarray(at, at + len) as Float32Array<ArrayBuffer>, i));
     await source.add(buf);
-    onProgress?.(Math.min(98, Math.round(((at + len) / n) * 100)), "saving");
+    onProgress?.(Math.min(98, Math.round(((at + len) / n) * 100)), tx("saving"));
   }
   await output.finalize();
   const bytes = output.target.buffer;

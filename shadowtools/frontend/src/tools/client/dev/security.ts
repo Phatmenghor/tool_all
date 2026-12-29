@@ -9,7 +9,8 @@ import { md5, ripemd160, sha1 } from "@noble/hashes/legacy.js";
 import { sha224, sha256, sha384, sha512, sha512_224, sha512_256 } from "@noble/hashes/sha2.js";
 import { keccak_256, sha3_224, sha3_256, sha3_384, sha3_512 } from "@noble/hashes/sha3.js";
 import { ClientToolError, type TextOut } from "../shared/report";
-import { Opts, R, dumpJson, textIn } from "../shared/opts";
+import { Opts, R, dumpJson } from "../shared/opts";
+import { khActive, khPhrase, textIn, tx } from "./kh";
 import { commaNum, pf, pyCapitalize as pyCapitalizeWord, pyFixed, pyRound } from "../shared/py";
 import { PyDict, type PyVal } from "../shared/pyjson";
 import { makeRng } from "../shared/py-random";
@@ -68,7 +69,7 @@ function hashGenerator(o: Opts): TextOut {
       ? Object.keys(HASHES).map((n) => `${n}: ${encDigest(HASHES[n](data), how, up)}`)
       : [encDigest(HASHES[algo](data), how, up)];
   const meta: Record<string, string | number> = { bytes: data.length };
-  if (WEAK.has(algo)) meta.warning = `${algo.toUpperCase()} is not safe for passwords or signatures; use SHA-256 or better.`;
+  if (WEAK.has(algo)) meta.warning = khActive() ? khPhrase.weakHash(algo.toUpperCase()) : `${algo.toUpperCase()} is not safe for passwords or signatures; use SHA-256 or better.`;
   return R(lines.join("\n") + "\n", "hash.txt", meta);
 }
 
@@ -100,7 +101,7 @@ function uuidGenerator(o: Opts): TextOut {
     );
   }
   const meta: Record<string, string | number> = { count, version: ver };
-  if (ver === "v3" || ver === "v5") meta.note = "v3/v5 are deterministic: the same namespace and name always give the same UUID.";
+  if (ver === "v3" || ver === "v5") meta.note = tx("v3/v5 are deterministic: the same namespace and name always give the same UUID.");
   return R(lines.join("\n") + "\n", "uuids.txt", meta);
 }
 

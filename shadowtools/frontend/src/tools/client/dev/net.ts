@@ -1,6 +1,7 @@
 /* Developer Tools - group 6: time, networking, numbers and HTTP reference data (8 tools), ported from dev_net.py. */
 import { ClientToolError, type TextOut } from "../shared/report";
-import { Opts, R, dumpJson, textIn } from "../shared/opts";
+import { Opts, R, dumpJson } from "../shared/opts";
+import { khActive, khPhrase, textIn, tx, WEEKDAYS_KH } from "./kh";
 import { WEEKDAYS, dayOfYear, parseIsoDate, toOrdinal, weekday, type Ymd } from "../shared/dates";
 import { compressedV6, explodedV6, formatV4, inNet, isGlobal, isMulticast, isPrivate, parseV4, parseV6, type Version } from "../shared/ip";
 import { loadJson } from "../shared/pyjson";
@@ -139,7 +140,7 @@ function convertUnixTimestamp(
   if (!raw) throw badTs();
   if (raw.toLowerCase() === "now") {
     micros = (Date.now() - EPOCH_MS) * 1000;
-    kind = "current time";
+    kind = tx("current time");
   } else if (/^-?\d+(\.\d+)?$/.test(raw)) {
     const num = Number(raw);
     if (!Number.isFinite(num)) throw badTs();
@@ -149,13 +150,16 @@ function convertUnixTimestamp(
     }
     const mult = unit === "s" ? 1_000_000 : unit === "ms" ? 1_000 : unit === "us" ? 1 : 0.001;
     micros = Math.round(num * mult);
-    kind = `Unix timestamp in ${unit === "s" ? "seconds" : unit === "ms" ? "milliseconds" : unit === "us" ? "microseconds" : "nanoseconds"}`;
+    kind = tx(`Unix timestamp in ${unit === "s" ? "seconds" : unit === "ms" ? "milliseconds" : unit === "us" ? "microseconds" : "nanoseconds"}`);
   } else {
     const parsed = parseIsoDateTime(raw, tzMin);
     if (!parsed) throw badTs();
     micros = parsed.micros;
-    kind = "date and time";
-    if (parsed.assumedTz) kind += ` (read as ${tzMin === 0 ? "UTC" : "UTC" + fmtOffset(tzMin)} because no offset was given)`;
+    kind = tx("date and time");
+    if (parsed.assumedTz) {
+      const zone = tzMin === 0 ? "UTC" : "UTC" + fmtOffset(tzMin);
+      kind += khActive() ? khPhrase.readAs(zone) : ` (read as ${zone} because no offset was given)`;
+    }
   }
 
   const utc = splitMicros(micros);
@@ -165,7 +169,7 @@ function convertUnixTimestamp(
   const isoUtc = `${isoPad(utc.y, 4)}-${isoPad(utc.m)}-${isoPad(utc.d)}T${isoPad(utc.hh)}:${isoPad(utc.mm)}:${isoPad(utc.ss)}${usPart}Z`;
   const ymd: Ymd = { y: utc.y, m: utc.m, d: utc.d };
   const dowIdx = weekday(ymd);
-  const dow = WEEKDAYS[dowIdx];
+  const dow = khActive() ? WEEKDAYS_KH[dowIdx] : WEEKDAYS[dowIdx];
   const rfc2822Utc = `${DAYS_SHORT[dowIdx]}, ${isoPad(utc.d)} ${MONTHS_SHORT[utc.m - 1]} ${isoPad(utc.y, 4)} ${isoPad(utc.hh)}:${isoPad(utc.mm)}:${isoPad(utc.ss)} GMT`;
   const unixSeconds = micros >= 0 ? Math.floor(micros / 1_000_000) : -Math.floor(-micros / 1_000_000);
   const out: UnixTimestampResult = {

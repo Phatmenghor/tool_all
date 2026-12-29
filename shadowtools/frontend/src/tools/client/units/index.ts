@@ -39,8 +39,31 @@ const NUM_RE = /^[+-]?(?:\d[\d,_ ]*(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d{1,3})?$/;
 
 const err = (code: string, message: string) => new ClientToolError(code, message);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+/** Khmer wording the shared dictionaries lack: notes, the temperature remark and a few unit and quantity names. */
+const khOn = () => typeof document !== "undefined" && document.documentElement.lang === "km";
+const KH_OWN: Record<string, string> = {
+  Volume: "មាឌ (ចំណុះ)",
+  "Thou (mil) (mil)": "ធៅ (mil)",
+  "Nibble (4 bits) (nibble)": "នីបប៊ល (៤ ប៊ីត) (nibble)",
+  "Thou (mil)": "ធៅ (mil)",
+  "Nibble (4 bits)": "នីបប៊ល (៤ ប៊ីត)",
+  "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems.":
+    "ម៉ាសត្រូវបានបង្ហាញជាខ្នាត avoirdupois (1 lb = 0.45359237 kg); អោនស៍ troy និងការ៉ាត់សម្រាប់លោហធាតុ និងត្បូង។",
+  "Temperature scales have different zero points, so one factor is not enough.":
+    "មាត្រដ្ឋានសីតុណ្ហភាពមានចំណុចសូន្យខុសគ្នា ដូច្នេះមេគុណតែមួយមិនគ្រប់គ្រាន់ទេ។",
+  "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled.":
+    "ពាក់កណ្ដាលលីត្រ ក្វាត និងហ្គាឡុងរបស់អាមេរិក និងអង់គ្លេស (imperial) មានទំហំខុសគ្នា ដូច្នេះមួយៗមានស្លាកសម្គាល់។",
+  "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude.":
+    "Mach បង្ហាញនៅកម្រិតទឹកសមុទ្រ និង 15 °C (340.29 m/s); ល្បឿនសំឡេងពិតប្រាកដប្រែប្រួលតាមសីតុណ្ហភាព និងកម្ពស់។",
+  "Decimal (SI) units: 1 GB = 1,000,000,000 bytes. Binary (IEC) units: 1 GiB = 1,073,741,824 bytes (1,024³). Drives are sold in GB, operating systems often show GiB.":
+    "ខ្នាតទសភាគ (SI): 1 GB = 1,000,000,000 បៃ។ ខ្នាតគោលពីរ (IEC): 1 GiB = 1,073,741,824 បៃ (1,024³)។ ដ្រាយលក់ជា GB ប៉ុន្តែប្រព័ន្ធប្រតិបត្តិការតែងបង្ហាញជា GiB។",
+  "Absolute CSS units follow the web standard (1 in = 96 px = 72 pt), so cm, mm and in are not guaranteed to match a physical ruler on screen.":
+    "ខ្នាត CSS ដាច់ខាត ធ្វើតាមស្តង់ដារវេប (1 in = 96 px = 72 pt) ដូច្នេះ cm, mm និង in មិនធានាថាត្រូវនឹងបន្ទាត់ពិតលើអេក្រង់ទេ។",
+};
 /** A unit, quantity or note name in the page language (the dropdowns use the same entries); English when there is none. */
 const tx = (english: string) => {
+  const own = khOn() ? KH_OWN[english] : undefined;
+  if (own) return own;
   const out = localizeCategoryText(runtimeT, english);
   // The English entries are keyed without case ("metre (m)" would come back as "Metre (m)"), so keep our own wording.
   return /[\u1780-\u17ff]/.test(out) ? out : english;
@@ -149,7 +172,7 @@ const unitLabel = (u: Unit) => {
   return full === unitName(u) ? u.label : full.replace(` (${u.symbol})`, "");
 };
 // "Volume" is translated elsewhere as loudness, which is the wrong word for capacity.
-const quantityName = (qty: string) => (qty === "Volume" ? qty : tx(qty));
+const quantityName = (qty: string) => (qty === "Volume" && !khOn() ? qty : tx(qty));
 
 const UNITS = new Map<string, Unit[]>();
 function units(slug: string): Unit[] {

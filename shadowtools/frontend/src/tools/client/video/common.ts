@@ -2,6 +2,7 @@
  * conversion with progress, and turns library problems into short messages a person can act on. */
 import { ClientToolError, FileOut } from "../shared/report";
 import { runtimeT } from "@/i18n/runtime";
+import { localizeSummary, vk } from "./kh";
 
 export type Mb = typeof import("mediabunny");
 type MbInput = InstanceType<Mb["Input"]>;
@@ -10,7 +11,7 @@ type MbInput = InstanceType<Mb["Input"]>;
 export const MAX_DURATION_S = 1200;
 export const MAX_SIDE = 4096;
 
-const err = (code: string, message: string) => new ClientToolError(code, message);
+const err = (code: string, message: string) => new ClientToolError(code, vk(message));
 
 let mediaLib: Promise<Mb> | null = null;
 let mp3Ready = false;
@@ -45,7 +46,7 @@ export function parseTime(raw: unknown, label: string, fallback: number | null):
   if (!s) return fallback;
   const parts = s.split(":");
   if (parts.length > 3 || parts.some((p) => !/^\d+(\.\d+)?$/.test(p.trim()))) {
-    throw err("INVALID_TIME", runtimeT("engineErrors.video.mustLookLike90130", { label }));
+    throw err("INVALID_TIME", runtimeT("engineErrors.video.mustLookLike90130", { label: vk(label) }));
   }
   return parts.reduce((acc, p) => acc * 60 + Number(p), 0);
 }
@@ -212,7 +213,7 @@ export async function convert(
   return new Blob([buf], { type: mimeOf(ext) });
 }
 
-export const outFile = (blob: Blob, name: string, summary: Record<string, unknown>) => new FileOut(blob, name, summary);
+export const outFile = (blob: Blob, name: string, summary: Record<string, unknown>) => new FileOut(blob, name, localizeSummary(summary));
 export const sizeLabel = (bytes: number) =>
   bytes >= 1048576 ? `${(bytes / 1048576).toFixed(2)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 export { err as videoError };

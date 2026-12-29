@@ -6,7 +6,8 @@ import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { format as sqlFormat } from "sql-formatter";
 import Ajv2020 from "ajv/dist/2020";
 import { ClientToolError, type TextOut } from "../shared/report";
-import { Opts, R, dumpJson, textIn } from "../shared/opts";
+import { Opts, R, dumpJson } from "../shared/opts";
+import { textIn, tx } from "./kh";
 import { PyFloat, pyFloatRepr } from "../shared/py";
 import { PyDict, checkSize, isDict, loadJson, type PyVal } from "../shared/pyjson";
 import { csvRead, csvRow } from "../shared/pytext";
@@ -124,7 +125,7 @@ function jsonSchemaValidator(o: Opts): TextOut {
     errorCount: found.length,
     errors: found.slice(0, 100),
   };
-  if (found.length > 100) report.note = "Only the first 100 errors are listed.";
+  if (found.length > 100) report.note = tx("Only the first 100 errors are listed.");
   return R(dumpJson(report) + "\n", "validation-report.json", { valid: !found.length, errors: found.length });
 }
 

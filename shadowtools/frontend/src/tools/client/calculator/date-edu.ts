@@ -2,6 +2,7 @@
 import { ClientToolError, noFiles, type ReportEngine } from "../shared/report";
 import { WEEKDAYS, cmp, dateIn, daysInMonth, diffDays, iso, isLeap, today, weekday, type Ymd } from "../shared/dates";
 import { runtimeT } from "@/i18n/runtime";
+import { khActive, spanText, weekdayText } from "./kh";
 
 /** Whole years, months and days from a to b (a <= b). */
 function ymdBetween(a: Ymd, b: Ymd): [number, number, number] {
@@ -41,16 +42,16 @@ export const ageCalculator: ReportEngine = ({ options: o, files }) => {
   return {
     birthDate: iso(born),
     onDate: iso(on),
-    age: `${y} years, ${m} months, ${d} days`,
+    age: khActive() ? spanText(y, m, d) : `${y} years, ${m} months, ${d} days`,
     years: y,
     months: y * 12 + m,
     weeks: Math.floor(days / 7),
     days,
     hours: days * 24,
     minutes: days * 1440,
-    bornOnA: WEEKDAYS[weekday(born)],
+    bornOnA: weekdayText(WEEKDAYS[weekday(born)]),
     nextBirthday: iso(nb),
     daysUntilNextBirthday: diffDays(nb, on),
-    nextBirthdayWeekday: WEEKDAYS[weekday(nb)],
+    nextBirthdayWeekday: weekdayText(WEEKDAYS[weekday(nb)]),
   };
 };

@@ -3,6 +3,7 @@
 import { applyPalette, GIFEncoder, quantize } from "gifenc";
 import { choice } from "../shared/report";
 import type { ReportEngine } from "../shared/report";
+import { vk } from "./kh";
 import { fmtTime, loadMedia, needFiles, num, openVideo, outFile, parseTime, sizeLabel, stem, videoError } from "./common";
 import { runtimeT } from "@/i18n/runtime";
 
@@ -144,7 +145,7 @@ export const videoToGif: ReportEngine = async ({ options: o, files, onProgress }
       gctx.drawImage(wc.canvas, 0, 0, width, height);
       rgbaFrames.push(gctx.getImageData(0, 0, width, height).data);
     } else if (rgbaFrames.length) rgbaFrames.push(rgbaFrames[rgbaFrames.length - 1]);
-    onProgress?.(Math.round((++i / frames) * 55), "reading frames");
+    onProgress?.(Math.round((++i / frames) * 55), vk("reading frames"));
   }
   if (!rgbaFrames.length) throw videoError("NO_FRAMES", runtimeT("engineErrors.video.noPicturesCouldBeReadFrom"));
 
@@ -183,7 +184,7 @@ export const videoToGif: ReportEngine = async ({ options: o, files, onProgress }
       delay: sequence[k].ms,
       repeat: loop ? 0 : -1,
     });
-    onProgress?.(55 + Math.round(((k + 1) / sequence.length) * 43), "building the GIF");
+    onProgress?.(55 + Math.round(((k + 1) / sequence.length) * 43), vk("building the GIF"));
     if (k % 6 === 5) await new Promise((r) => setTimeout(r, 0));
   }
   gif.finish();

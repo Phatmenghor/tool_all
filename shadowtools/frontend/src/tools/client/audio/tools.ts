@@ -1,7 +1,8 @@
 /* The eight Audio Tools. Each one reads the file into numbers, applies the change in dsp.ts and writes the result. */
 import { ClientToolError, FileOut, choice } from "../shared/report";
 import type { ReportEngine } from "../shared/report";
-import { needFiles, num, parseTime } from "../video/common";
+import { num, parseTime } from "../video/common";
+import { needAudioFiles, readingNote, tx } from "./kh";
 import { MAX_AUDIO_S, decodeFile, encodePcm, extOf, lengthLabel, outName, sizeLabel, type AudioExt } from "./codec";
 import {
   changeSpeed,
@@ -27,9 +28,9 @@ import { runtimeT } from "@/i18n/runtime";
 
 const err = (code: string, message: string) => new ClientToolError(code, message);
 const ALL_EXT = ["mp3", "wav", "flac", "ogg", "m4a", "opus", "aac"] as const;
-const FILE = (files: File[] | undefined) => needFiles(files, 1, 1, "audio")[0];
+const FILE = (files: File[] | undefined) => needAudioFiles(files, 1, 1)[0];
 const kbpsOf = (v: unknown, def = 192) => Math.min(320, Math.max(8, Math.round(num(v, def))));
-const dbLabel = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)}` : "silent");
+const dbLabel = (v: number) => (Number.isFinite(v) ? `${v.toFixed(1)}` : tx("silent"));
 
 /** The "Save as" choice: a format name, or "same" to keep the input's own format. */
 function pickExt(value: unknown, file: File): AudioExt {
@@ -60,8 +61,8 @@ export const audioTrimmer: ReportEngine = async ({ options: o, files, onProgress
   const to = pickExt(o.to, file);
   const pcm = await decodeFile(file);
   const dur = seconds(pcm);
-  const start = parseTime(o.start, "Start time", 0) ?? 0;
-  const end = Math.min(parseTime(o.end, "End time", null) ?? dur, dur);
+  const start = parseTime(o.start, tx("Start time"), 0) ?? 0;
+  const end = Math.min(parseTime(o.end, tx("End time"), null) ?? dur, dur);
   if (start >= dur) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theStartTimeIsAfterThe", { lengthLabel: lengthLabel(pcm) }));
   if (end <= start) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theEndMustBeAfterThe", { lengthLabel: lengthLabel(pcm) }));
   const fin = num(o.fade_in ?? o.fade, 0),
@@ -82,7 +83,7 @@ export const audioTrimmer: ReportEngine = async ({ options: o, files, onProgress
 };
 
 export const audioMerger: ReportEngine = async ({ options: o, files, onProgress }) => {
-  const list = needFiles(files, 2, 20, "audio");
+  const list = needAudioFiles(files, 2, 20);
   const to = choice(o, "to", ALL_EXT, "mp3") as AudioExt;
   const cf = Math.max(0, Math.min(10, num(o.crossfade, 0)));
   const clips: Pcm[] = [];
@@ -90,7 +91,7 @@ export const audioMerger: ReportEngine = async ({ options: o, files, onProgress 
   for (let i = 0; i < list.length; i++) {
     const c = await decodeFile(list[i], MAX_AUDIO_S - total);
     total += seconds(c);
-    onProgress?.(Math.round(((i + 1) / list.length) * 45), `reading ${i + 1} / ${list.length}`);
+    onProgress?.(Math.round(((i + 1) / list.length) * 45), readingNote(i + 1, list.length));
     clips.push(c);
   }
   const rate = clips[0].rate;
@@ -101,7 +102,7 @@ export const audioMerger: ReportEngine = async ({ options: o, files, onProgress 
       throw err("CROSSFADE_TOO_LONG", runtimeT("engineErrors.audio.trackIsTooShortForA", { i: i + 1, cf }));
   });
   const merged = join(same, cf);
-  const blob = await encodePcm(merged, to, kbpsOf(o.bitrate), (p) => onProgress?.(45 + Math.round(p * 0.55), "saving"));
+  const blob = await encodePcm(merged, to, kbpsOf(o.bitrate), (p) => onProgress?.(45 + Math.round(p * 0.55), tx("saving")));
   return fileOut(blob, `merged.${to}`, {
     tracks: list.length,
     length: lengthLabel(merged),
@@ -184,7 +185,7 @@ export const audioSpeedPitch: ReportEngine = async ({ options: o, files, onProgr
   const blob = await encodePcm(out, to, 192, onProgress);
   return fileOut(blob, outName(file.name, `-${speed}x`, to), {
     speed: `${speed}x`,
-    pitch: keep ? "kept" : "changes with speed",
+    pitch: keep ? tx("kept") : tx("changes with speed"),
     length: lengthLabel(out),
     size: sizeLabel(blob.size),
   });
@@ -195,7 +196,7 @@ export const audioRingtone: ReportEngine = async ({ options: o, files, onProgres
   const to = choice(o, "to", ["m4r", "mp3", "ogg"] as const, "m4r") as AudioExt;
   const pcm = await decodeFile(file);
   const dur = seconds(pcm);
-  const start = parseTime(o.start, "Start time", 0) ?? 0;
+  const start = parseTime(o.start, tx("Start time"), 0) ?? 0;
   if (start >= dur - 0.2)
     throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theStartIsPastTheEnd", { lengthLabel: lengthLabel(pcm) }));
   const len = Math.min(num(o.length, 30), 40, dur - start);
@@ -218,20 +219,20 @@ export const audioNoiseReduction: ReportEngine = async ({ options: o, files, onP
   if (lp > 0 && hp >= lp && hp > 0) throw err("INVALID_RANGE", runtimeT("engineErrors.audio.theLowPassFrequencyMustBe"));
   if (hp <= 0 && lp <= 0 && level === "off") throw err("NO_FILTER", runtimeT("engineErrors.audio.turnOnAtLeastOneOf"));
   let pcm = await decodeFile(file);
-  onProgress?.(15, "filtering");
+  onProgress?.(15, tx("filtering"));
   if (hp > 0) pcm = highpass(pcm, hp);
   if (lp > 0) pcm = lowpass(pcm, lp);
   if (level === "light" || level === "medium" || level === "strong") {
     pcm = await denoise(pcm, level as DenoiseLevel, async (d) => {
-      onProgress?.(15 + Math.round(d * 70), "reducing hiss");
+      onProgress?.(15 + Math.round(d * 70), tx("reducing hiss"));
       await new Promise((r) => setTimeout(r, 0));
     });
   }
-  const blob = await encodePcm(pcm, to, 192, (p) => onProgress?.(85 + Math.round(p * 0.13), "saving"));
+  const blob = await encodePcm(pcm, to, 192, (p) => onProgress?.(85 + Math.round(p * 0.13), tx("saving")));
   return fileOut(blob, outName(file.name, "-cleaned", to), {
-    highpass: hp > 0 ? `${hp} Hz` : "off",
-    lowpass: lp > 0 ? `${lp} Hz` : "off",
-    hissReduction: level,
+    highpass: hp > 0 ? `${hp} Hz` : tx("off"),
+    lowpass: lp > 0 ? `${lp} Hz` : tx("off"),
+    hissReduction: tx(level),
     frames: frames(pcm),
     size: sizeLabel(blob.size),
   });
@@ -239,7 +240,7 @@ export const audioNoiseReduction: ReportEngine = async ({ options: o, files, onP
 
 /** Nothing was asked to change: hand back the original, so no quality is lost to re-encoding. */
 const unchanged = (file: File) =>
-  fileOut(file, file.name, { note: "Nothing to change, so this is your original file", size: sizeLabel(file.size) });
+  fileOut(file, file.name, { note: tx("Nothing to change, so this is your original file"), size: sizeLabel(file.size) });
 
 function fileOut(blob: Blob, name: string, summary: Record<string, unknown>) {
   return new FileOut(blob, name, summary);

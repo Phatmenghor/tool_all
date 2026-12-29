@@ -1,6 +1,7 @@
 /* Developer Tools - encoding, decoding and escaping (10 tools), ported from dev_encoding.py. */
 import { ClientToolError, type TextOut } from "../shared/report";
-import { Opts, R, textIn } from "../shared/opts";
+import { Opts, R } from "../shared/opts";
+import { khActive, textIn, tx, khPhrase } from "./kh";
 import { pyDumps } from "../shared/py";
 import { JsonError, loads, type PyVal } from "../shared/pyjson";
 import { CODEPOINT2NAME, escapeHtml, unescapeHtml } from "../shared/html";
@@ -82,15 +83,15 @@ function decodeBase64(text: string): Uint8Array {
   if (!s) throw E("MISSING_OPTION", runtimeT("engineErrors.dev.pasteSomeBase64First"));
   if (!/^[A-Za-z0-9+/_-]*={0,2}$/.test(s)) {
     const bad = cps(s).find((c) => !/[A-Za-z0-9+/_=-]/.test(c)) ?? "?";
-    throw E("INVALID_BASE64", `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`);
+    throw E("INVALID_BASE64", khActive() ? khPhrase.base64Char(bad.includes("'") ? `"${bad}"` : `'${bad}'`) : `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`);
   }
   let core = s.replace(/=+$/, "");
-  if (core.includes("=")) throw E("INVALID_BASE64", "This is not valid Base64: '=' padding can only appear at the end.");
+  if (core.includes("=")) throw E("INVALID_BASE64", tx("This is not valid Base64: '=' padding can only appear at the end."));
   if (core.length % 4 === 1)
-    throw E("INVALID_BASE64", "This is not valid Base64: the length is not possible for Base64 data (some characters are missing).");
+    throw E("INVALID_BASE64", tx("This is not valid Base64: the length is not possible for Base64 data (some characters are missing)."));
   core = core.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (core.length % 4)) % 4);
   const out = b64decodeStrict(core);
-  if (!out) throw E("INVALID_BASE64", "This is not valid Base64.");
+  if (!out) throw E("INVALID_BASE64", tx("This is not valid Base64."));
   return out;
 }
 
