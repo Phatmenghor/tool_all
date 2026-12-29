@@ -36,6 +36,18 @@ describe("default result view of cron tools", () => {
     expect(screen.getByTestId("html-preview").getAttribute("srcdoc")).toContain("<li>one</li>");
   });
 
+  it("renders hostile HTML inside a fully sandboxed frame (no scripts, no same-origin)", () => {
+    show("cron-tools", "text/html", '<script>alert(1)</script><a href="javascript:alert(1)">x</a>');
+    const frame = screen.getByTestId("html-preview");
+    expect(frame.getAttribute("sandbox")).toBe("");
+    expect(frame.getAttribute("sandbox")).not.toMatch(/allow-scripts|allow-same-origin/);
+  });
+
+  it("never turns Markdown links into javascript: anchors", () => {
+    show("cron-tools", "text/markdown", "[x](javascript:alert(1))");
+    expect(screen.getByTestId("html-preview").getAttribute("srcdoc")).not.toMatch(/<a\s[^>]*href/i);
+  });
+
   it("keeps the source for other tools", () => {
     show("other", "text/html", "<p>x</p>");
     expect(screen.queryByTestId("html-preview")).toBeNull();

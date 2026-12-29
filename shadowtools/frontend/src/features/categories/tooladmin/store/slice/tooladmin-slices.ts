@@ -1,11 +1,13 @@
 /**
  * Slices for the admin tool category, all built with the shared CRUD factory.
  */
+import { createAction, type UnknownAction } from "@reduxjs/toolkit";
 import { createCrudSlice } from "@/redux/store/crud-factory";
+import { TESTING_DEFAULT_FILTERS, type TestingFilters } from "../../testing/testing-filters";
 import { ToolSummary } from "@/features/categories";
 import { fetchAdminToolsService, updateAdminToolService } from "../thunks/tooladmin-thunks";
 
-export interface ToolFilters {
+export interface ToolFilters extends TestingFilters {
   search: string;
   pageNo: number;
   pageSize: number;
@@ -21,6 +23,7 @@ export const TOOL_DEFAULT_FILTERS: ToolFilters = {
   categorySlug: "ALL",
   status: "ALL",
   strategy: "ALL",
+  ...TESTING_DEFAULT_FILTERS,
 };
 
 const toolsSlice = createCrudSlice<ToolSummary, ToolFilters>({
@@ -30,4 +33,13 @@ const toolsSlice = createCrudSlice<ToolSummary, ToolFilters>({
 });
 
 export const toolsActions = toolsSlice.actions;
-export const adminToolsReducer = toolsSlice.reducer;
+/** Updates one loaded row in place (no refetch, so page and scroll position stay). */
+export const patchToolRow = createAction<{ id: string } & Record<string, unknown>>("adminTools/patchRow");
+
+export function adminToolsReducer(state: ReturnType<typeof toolsSlice.reducer> | undefined, action: UnknownAction) {
+  if (state?.data && patchToolRow.match(action)) {
+    const content = state.data.content.map((r) => (r.id === action.payload.id ? { ...r, ...action.payload } : r));
+    return { ...state, data: { ...state.data, content } };
+  }
+  return toolsSlice.reducer(state, action);
+}

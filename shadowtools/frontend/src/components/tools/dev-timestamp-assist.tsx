@@ -427,7 +427,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                   : "bg-muted text-muted-foreground",
               )}
             >
-              {Number(summaryObj.matchCount ?? 0)} {Number(summaryObj.matchCount ?? 0) === 1 ? "match" : "matches"}
+              {Number(summaryObj.matchCount ?? 0)} {Number(summaryObj.matchCount ?? 0) === 1 ? t("sharedUi.match") : t("sharedUi.matches")}
             </AppBadge>
           ) : (
             statusPill && (

@@ -4,6 +4,7 @@
  * names, RFC numbers, times, tokens, keys and user data stay as they are. A sentence with no rule stays English. */
 import { FileOut, TextOut } from "../../shared/report";
 import { isKhmer } from "./errors";
+import { khKnownLine } from "./kh-lines";
 
 type Rule = readonly [RegExp, string];
 const E = String.raw;
@@ -230,6 +231,9 @@ const RULES: Rule[] = [
   [/^Redirect back with a single-use code that is valid for (\d+) seconds\.$/, "ប្តូរទិសត្រឡប់មកវិញជាមួយកូដប្រើម្តងដែលមានសុពលភាព $1 វិនាទី។"],
   [/^state matches the stored value\.$/, "state ត្រូវនឹងតម្លៃដែលបានរក្សាទុក។"],
   [/^Exchange the code at the token endpoint\.$/, "ដូរកូដនៅ token endpoint។"],
+  [/^privateJwks holds SECRETS and is not saved anywhere: store it now\.$/, "privateJwks ផ្ទុកសម្ងាត់ ហើយមិនត្រូវបានរក្សាទុកទីណាទេ៖ សូមរក្សាទុកវាឥឡូវនេះ។"],
+  [/^Publish only publicJwks \(for example at (\S+?)\)\.$/, "ផ្សាយតែ publicJwks ប៉ុណ្ណោះ (ឧទាហរណ៍នៅ $1)។"],
+  [/^Generated with the browser CSPRNG \(crypto\.getRandomValues\); shown once, never stored or logged\.$/, "បង្កើតដោយ CSPRNG របស់ browser (crypto.getRandomValues); បង្ហាញតែម្តង មិនរក្សាទុក ឬកត់ក្នុង log ឡើយ។"],
   [/^OpenID Connect (Core|Discovery) section ([\d.]+)$/, "OpenID Connect $1 ផ្នែក $2"],
   [/^RFC (\d+)bis section ([\d.]+)$/, "RFC $1bis ផ្នែក $2"],
 ];
@@ -239,7 +243,7 @@ export function khSentence(s: string): string {
   if (!isKhmer() || !/[A-Za-z]/.test(s)) return s;
   for (const [re, kh] of RULES) if (re.test(s)) return s.replace(re, kh);
   // several sentences in one value: translate each one that has a rule
-  const parts = s.split(/(?<=\.) (?=[A-Z])/);
+  const parts = s.split(/(?<=[.។]) (?=[A-Za-z])/);
   if (parts.length > 1) {
     const done = parts.map((p) => RULES.find(([re]) => re.test(p)) ? p.replace(RULES.find(([re]) => re.test(p))![0], RULES.find(([re]) => re.test(p))![1]) : p);
     if (done.some((p, i) => p !== parts[i])) return done.join(" ");
@@ -247,10 +251,20 @@ export function khSentence(s: string): string {
   return s;
 }
 
+/** A sentence rule first; otherwise the known headings and lines of the family, line by line. */
+const khText = (s: string): string => {
+  const ruled = khSentence(s);
+  return ruled !== s ? ruled : s.split("\n").map((l) => khKnownLine(l) ?? l).join("\n");
+};
+
 const walk = (v: unknown): unknown => {
-  if (typeof v === "string") return khSentence(v);
+  if (typeof v === "string") return khText(v);
   if (Array.isArray(v)) return v.map(walk);
-  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+  if (v && typeof v === "object") {
+    // a reference entry shown in English keeps its English term and text
+    const english = "en" in v;
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, english && (k === "en" || k === "term") ? (typeof x === "string" ? khSentence(x) : x) : walk(x)]));
+  }
   return v;
 };
 

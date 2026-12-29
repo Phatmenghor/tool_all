@@ -25,7 +25,7 @@ for (const f of list("docs/report/results", /^ui-.*\.jsonl$/)) {
 }
 const complete = [...slugs].filter((s) => correct.has(s) && captured.has(s) && reviewed.has(s) && !failing.has(s) && !autoFail.has(s)).length;
 
-const tasks = read("docs/TASKS.tsv").split("\n").filter((l) => /^[WFV]\d/.test(l)).map((l) => l.split("\t"));
+const tasks = read("docs/TASKS.tsv").split("\n").filter((l) => /^[A-Z]+\d+[a-z]?\t/.test(l)).map((l) => l.split("\t"));
 const of = (status) => tasks.filter((t) => t[1] === status);
 const changed = git("status", "--short").split("\n").filter(Boolean);
 const previousNext = read("docs/HANDOFF.md").split("## Next actions\n")[1]?.trim();
@@ -38,7 +38,7 @@ Finish and verify all ${slugs.size} tools: docs/MASTER_REQUIREMENTS.md. Decision
 ## Progress
 - Fully completed: ${complete} of ${slugs.size} (${((complete / slugs.size) * 100).toFixed(1)}%)
 - Correctness passed: ${correct.size}. Screenshots captured: ${captured.size}. Visually reviewed: ${reviewed.size}, with a failure: ${failing.size}. Browser run failing: ${autoFail.size}.
-- Queue: ${of("done").length} done, ${of("active").length} active, ${of("pending").length} pending, ${of("blocked").length + of("failed").length} blocked or failed.
+- Queue: ${of("done").length} done, ${of("active").length} active, ${of("pending").length} pending, ${of("blocked").length + of("failed").length} blocked or failed, ${of("deferred").length} deferred to the owner.
 
 ## Git
 - Branch ${git("branch", "--show-current")}, ${git("log", "-1", "--format=%h %s")}
@@ -49,6 +49,9 @@ ${of("active").map((t) => `- ${t[0]} ${t[2]} since ${t[3]}`).join("\n") || "- no
 
 ## Blocked
 ${[...of("blocked"), ...of("failed")].map((t) => `- ${t[0]}: ${t[5]}`).join("\n") || "- none"}
+
+## Execution rules (permanent)
+6-10 concurrent agents when resources allow; refill as workers finish; report idle capacity with its reason. Details: CLAUDE.md "Permanent execution rules"; Claude tasks to dispatch: docs/parallel/dispatch.json.
 
 ## Workers
 - Supervisor: node scripts/agent-supervisor.mjs (stop: touch docs/parallel/STOP). Screenshots: node scripts/report/supervisor.mjs. Dashboard: node scripts/dashboard.mjs (http://127.0.0.1:3999).

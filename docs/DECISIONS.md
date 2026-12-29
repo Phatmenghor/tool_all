@@ -50,3 +50,4 @@ regression tests, browser console errors (none), API failures (error shown, no c
 opens and matches an oracle). Opening or running without error is never a PASS. Visual appearance stays DEFERRED TO OWNER.
 Existing valid evidence is kept and not retested unless its build or a shared dependency changed. Run independent checks
 in parallel.
+- 2026-12-29 New scope: test management in the Admin Tools listing (docs/parallel/BRIEF_TESTING.md). Manual review is the owner's; engineering completion, manual completion and overall verification are reported separately.

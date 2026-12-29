@@ -1,5 +1,6 @@
 /* Encoding & Decoding engine registry: every family merged into one slug -> EncTool table and one engine table. */
 import type { ReportEngine } from "../shared/report";
+import { khLabels } from "./core/kh-labels";
 import type { EncTool } from "./core/spec";
 import { ANALYSIS_TOOLS } from "./tools/analysis";
 import { BASE_TOOLS } from "./tools/base";
@@ -56,7 +57,17 @@ function khmerName(name: string): string {
   if (name === "Multipart Form Data Parser") return "ឧបករណ៍ញែក Multipart Form Data";
   return `${name} (ខ្មែរ)`;
 }
-for (const tool of Object.values(ALL)) tool.nameKh = khmerName(tool.nameKh);
+for (const [slug, tool] of Object.entries(ALL)) {
+  const run = tool.run;
+  ALL[slug] = {
+    ...tool,
+    nameKh: khmerName(tool.nameKh),
+    run: (input) => {
+      const r = run(input);
+      return r instanceof Promise ? r.then(khLabels) : khLabels(r);
+    },
+  };
+}
 
 export const ENCODING_TOOLS: Record<string, EncTool> = ALL;
 

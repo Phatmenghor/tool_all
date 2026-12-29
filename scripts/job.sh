@@ -6,6 +6,7 @@
 # Every job is listed in docs/.jobs.tsv with its pid, log and exit-code file. Logs live in /private/tmp/claude-501/jobs.
 set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
+source scripts/alive.sh
 REG=docs/.jobs.tsv; DIR=/private/tmp/claude-501/jobs; LOCK=/private/tmp/claude-501/heavy.lock
 mkdir -p "$DIR"; touch "$REG"
 now() { date '+%Y-%m-%d %H:%M'; }
@@ -22,7 +23,7 @@ case "${1:-status}" in
     while IFS=$'\t' read -r n pid at log ex purpose cmd; do
       [ -n "$name" ] && [ "$n" != "$name" ] && continue
       if [ -s "$ex" ]; then code=$(cat "$ex"); [ "$code" = 0 ] && st="FINISHED ok" || st="FAILED exit $code"
-      elif kill -0 "$pid" 2>/dev/null; then st="RUNNING"
+      elif alive "$pid"; then st="RUNNING"
       else st="STOPPED (no exit code; probably killed, rerun it)"; fi
       printf '%-22s %-26s pid %-6s since %s\n   %s\n   log: %s\n   last: %s\n' "$n" "$st" "$pid" "$at" "$purpose" "$log" "$(tail -n 1 "$log" 2>/dev/null | cut -c1-110)"
     done < "$REG";;

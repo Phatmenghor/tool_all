@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Testing & Edge Case Data Generators: boundary values, invalid and malformed inputs, Unicode and Khmer samples, size limits and inert validation payloads. */
 import { emit, fail, makeRows, startRun, sel, text, type DgOption, type Run } from "../core/spec";
 import type { Row } from "../core/format";
@@ -774,7 +775,7 @@ export const testingTools: Record<string, Body> = {
         category,
         payload: JSON.stringify(payload),
         expected: "must be rejected or safely escaped",
-        note: "inert test string, run only against your own systems",
+        note: notice("inert test string, run only against your own systems", "ខ្សែអក្សរសាកល្បងគ្មានសកម្មភាព។ ប្រើតែលើប្រព័ន្ធរបស់អ្នកប៉ុណ្ណោះ"),
       })),
   }),
 };

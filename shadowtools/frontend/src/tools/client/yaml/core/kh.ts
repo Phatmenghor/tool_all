@@ -44,3 +44,26 @@ export function withKhmerMessages(run: ReportEngine): ReportEngine {
     return result instanceof Promise ? result.then(apply) : apply(result);
   };
 }
+
+/** Keep Ajv paths, keywords and schema-supplied names intact. */
+export function schemaMessage(error: import("ajv").ErrorObject) {
+  if (!isKm()) return error.message;
+  const { keyword, params: p } = error;
+  switch (keyword) {
+    case "required": return `ខ្វះសោចាំបាច់ «${p.missingProperty}»។`;
+    case "additionalProperties": return `មិនអនុញ្ញាតឱ្យមានសោបន្ថែម «${p.additionalProperty}» ទេ។`;
+    case "type": return `តម្លៃត្រូវតែមានប្រភេទ ${p.type}។`;
+    case "pattern": return `តម្លៃត្រូវតែត្រូវនឹងលំនាំ ${p.pattern}។`;
+    case "enum": return "សូមជ្រើសរើសតម្លៃមួយក្នុងចំណោមតម្លៃដែលអនុញ្ញាត។";
+    case "maximum":
+    case "minimum":
+    case "exclusiveMaximum":
+    case "exclusiveMinimum": return `តម្លៃត្រូវតែ ${p.comparison} ${p.limit}។`;
+    case "minLength": return `អត្ថបទត្រូវមានយ៉ាងតិច ${p.limit} តួអក្សរ។`;
+    case "maxLength": return `អត្ថបទអាចមានច្រើនបំផុត ${p.limit} តួអក្សរ។`;
+    case "minItems": return `បញ្ជីត្រូវមានយ៉ាងតិច ${p.limit} ធាតុ។`;
+    case "maxItems": return `បញ្ជីអាចមានច្រើនបំផុត ${p.limit} ធាតុ។`;
+    case "uniqueItems": return `ធាតុនៅទីតាំង ${p.i} និង ${p.j} ស្ទួនគ្នា។`;
+    default: return `តម្លៃមិនបំពេញលក្ខខណ្ឌ ${keyword} ក្នុងគ្រោងទិន្នន័យទេ។`;
+  }
+}

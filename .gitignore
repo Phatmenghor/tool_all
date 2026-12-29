@@ -62,3 +62,6 @@ docs/report/status/
 docs/parallel/heartbeats/
 docs/parallel/supervisor.json
 docs/parallel/supervisor-history.log
+
+# runtime state of the agent supervisor
+docs/parallel/dispatch.json

@@ -1,6 +1,6 @@
 /* MIME family: transfer encodings (RFC 2045), encoded-words (RFC 2047), extended parameters (RFC 8187) and multipart/form-data. */
 import { decodeBase, encodeBase } from "../core/base-codecs";
-import { LIMITS, checkBytes, concat, latin1ToBytes, toHex, utf8, utf8Strict, wrapLines, bytesToLatin1 } from "../core/bytes";
+import { LIMITS, checkBytes, concat, concatAll, latin1ToBytes, toHex, utf8, utf8Strict, wrapLines, bytesToLatin1 } from "../core/bytes";
 import { fail, type Pair } from "../core/errors";
 import { formatBytes, parseBytes, type ByteFormat } from "../core/io";
 import { area, bool, sel, str, textOut, textTool, type EncTool } from "../core/spec";
@@ -116,7 +116,7 @@ export function encodeWords(text: string, charset: "utf-8" | "iso-8859-1", enc: 
   const chars = Array.from(text).map((c) => charsetBytes(c, charset));
   let e = enc;
   if (e === "auto") {
-    const flat = concat(...chars);
+    const flat = concatAll(chars);
     const q = qWord(flat, "text").length;
     e = q <= Math.ceil(flat.length / 3) * 4 ? "Q" : "B";
   }
@@ -585,7 +585,7 @@ export const MIME_TOOLS: Record<string, EncTool> = {
         );
         return textOut(out, "encoded-word.txt", {
           words: out.split(/\r?\n? /).length,
-          longestWord: Math.max(...out.split(/\r?\n? /).map((w) => w.length)),
+          longestWord: out.split(/\r?\n? /).reduce((n, w) => Math.max(n, w.length), 0),
         });
       }
       const r = decodeWords(unfold(text), o.bool("strict"));

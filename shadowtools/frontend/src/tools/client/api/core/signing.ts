@@ -248,7 +248,7 @@ export function parseChallenge(text: string): DigestChallenge {
     .replace(/^www-authenticate\s*:\s*/i, "")
     .replace(/^digest\s+/i, "");
   const kv: Record<string, string> = Object.create(null) as Record<string, string>;
-  const re = /([A-Za-z][\w-]*)\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s,]+))/g;
+  const re = /([A-Za-z][\w-]{0,127})\s*=\s*(?:"((?:[^"\\]|\\.)*)"|([^\s,]+))/g;
   let m: RegExpExecArray | null;
   while ((m = re.exec(t))) kv[m[1].toLowerCase()] = (m[2] ?? m[3]).replace(/\\(.)/g, "$1");
   if (!kv.realm || !kv.nonce)

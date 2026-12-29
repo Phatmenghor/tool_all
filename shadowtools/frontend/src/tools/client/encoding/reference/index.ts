@@ -15,6 +15,9 @@ import {
   xmlSections,
 } from "./data-web";
 import type { Entry, Section } from "./data";
+import { KH_NOTES, KH_TERMS } from "./kh-terms";
+
+const BYTE_NOTE = /^UTF-8 byte (0x[0-9A-F]+)$/;
 
 const D = (en: string, kh: string): Pair => [en, kh];
 
@@ -66,6 +69,8 @@ export function referenceTool(m: RefMeta): EncTool {
     (o) => {
       const choice = o.choice("locale", ["auto", "en", "kh"], "auto");
       const kh = choice === "kh" || (choice === "auto" && isKhmer());
+      // Headings and notes follow the page language only, so the documented locale=kh examples stay as published.
+      const km = kh && isKhmer();
       const section = o.choice("section", ["all", ...ids], "all");
       const limit = o.int("limit", 200, 1, 1000);
       const q = (o.str("search", "") ?? "").trim().toLowerCase();
@@ -79,9 +84,13 @@ export function referenceTool(m: RefMeta): EncTool {
         matchCount: all.length,
         shown: Math.min(all.length, limit),
         sections: m.sections.map((s) => ({ id: s.id, title: kh ? s.title[1] : s.title[0], entries: s.entries.length })),
-        matches: all
-          .slice(0, limit)
-          .map(({ s, x }) => ({ section: s.id, term: x.term, description: kh ? x.kh || x.en : x.en, example: x.example, notes: x.extra })),
+        matches: all.slice(0, limit).map(({ s, x }) => ({
+          section: s.id,
+          term: km ? (KH_TERMS[x.term] ?? x.term) : x.term,
+          description: kh ? x.kh || x.en : x.en,
+          example: km ? (KH_NOTES[x.example] ?? x.example) : x.example,
+          notes: km ? (KH_NOTES[x.extra] ?? x.extra.replace(BYTE_NOTE, "បៃ UTF-8 $1")) : x.extra,
+        })),
       };
     },
   );

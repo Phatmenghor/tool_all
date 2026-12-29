@@ -58,7 +58,7 @@ function flattenChildren(node: React.ReactNode): React.ReactNode[] {
 /** List page header: breadcrumbs, title, search, filters and the create button. */
 export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
   title,
-  searchPlaceholder = "Search...",
+  searchPlaceholder: searchPlaceholderProp,
   searchValue,
   customAddNewButton,
   onSearchChange,
@@ -81,6 +81,7 @@ export const CardHeaderSection: React.FC<CardHeaderSectionProps> = ({
   const router = useRouter();
   const isMobile = useIsMobile();
   const { t } = useOptionalI18n();
+  const searchPlaceholder = searchPlaceholderProp ?? t("sharedUi.searchList");
   const panelId = useId();
   const [innerOpen, setInnerOpen] = useState(activeFilterCount > 0);
   const open = filtersOpen ?? innerOpen;

@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Business & Company and E-Commerce Data Generators: companies, employees, payroll, invoices, orders, products, carts, coupons and shipping. */
 import { DAY, isoDate } from "../core/fields";
 import type { Row } from "../core/format";
@@ -102,7 +103,7 @@ export const commerceTools: Record<string, Body> = {
           ...r,
           registeredOn: isoDate(run.anchor - x.int(30, 3650) * DAY),
           status: x.pick(["active", "active", "dormant", "dissolved"]),
-          note: "Synthetic test number, not registered with any authority",
+          note: notice("Synthetic test number, not registered with any authority", "លេខសាកល្បងដែលមិនបានចុះបញ្ជីជាមួយអាជ្ញាធរណាមួយ"),
         };
       }),
   }),
@@ -250,7 +251,7 @@ export const commerceTools: Record<string, Body> = {
           value: r2(x.float(1000, 250000)),
           currency: "USD",
           status: x.pick(["draft", "active", "active", "expired"]),
-          note: "Synthetic test contract, not a legal document",
+          note: notice("Synthetic test contract, not a legal document", "កិច្ចសន្យាសាកល្បងនេះគ្មានអានុភាពផ្លូវច្បាប់ទេ"),
         };
       }),
   }),

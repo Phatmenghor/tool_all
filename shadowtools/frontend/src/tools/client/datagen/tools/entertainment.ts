@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Movie & Entertainment and Education Data Generators. Titles, people, schools and scores are invented; URLs use reserved example domains. */
 import * as B from "../core/banks";
 import { Opts } from "../../shared/opts";
@@ -427,7 +428,7 @@ export const entertainmentTools: Record<string, Body> = {
         ["Final exams", "ប្រឡងចុងឆ្នាំ", `${y}-11-16`, `${y}-11-27`],
         ["Year ends", "បញ្ចប់ឆ្នាំសិក្សា", `${y}-12-18`, `${y}-12-18`],
       ];
-      const rows = ev.map(([en, k, s, e]) => ({ event: kh ? k : en, start: s, end: e, note: "Indicative dates for testing only" }));
+      const rows = ev.map(([en, k, s, e]) => ({ event: kh ? k : en, start: s, end: e, note: notice("Indicative dates for testing only", "កាលបរិច្ឆេទប្រហាក់ប្រហែលសម្រាប់តែការសាកល្បង") }));
       if (run.format === "csv")
         return text(
           "event,start,end,note\n" + rows.map((r) => `${r.event},${r.start},${r.end},${r.note}`).join("\n"),

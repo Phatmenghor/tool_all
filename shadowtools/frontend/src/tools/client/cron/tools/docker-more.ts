@@ -1,5 +1,5 @@
 /* Cron Tools, Docker Cron Tools part 2: backups, log rotation, pruning (dry-run first), verification, environment and logging configuration, permission analyzer, troubleshooting. */
-import { destructiveWarning, line, maskSecrets, mk, out, se, ta, tx, bo, shq, textOf, SECRET_NAME, type CronTool } from "../core/b-kit";
+import { cronKh, destructiveWarning, line, maskSecrets, mk, out, se, ta, tx, bo, shq, textOf, SECRET_NAME, type CronTool } from "../core/b-kit";
 import { DLIM, DOCKER_REFS, O2, dname, hostTool, imageRef } from "../core/b-docker";
 import { troubleReport, analyzeText, type Rule } from "../core/b-trouble";
 import { vixieSchedule } from "../core/b-sched";
@@ -262,7 +262,7 @@ const pruneTool = (
       const cmd = `${prune}${a} -f --filter "until=${u}"`;
       return [
         destructiveWarning(`removes Docker ${kind === "builder" ? "build cache" : `${kind}s`}`),
-        `# Dry run: what exists now (nothing is removed by these commands)`,
+        cronKh() ? "# សាកល្បងបង្ហាញអ្វីដែលមានបច្ចុប្បន្ន (ពាក្យបញ្ជាទាំងនេះមិនលុបអ្វីឡើយ)" : `# Dry run: what exists now (nothing is removed by these commands)`,
         list,
         `docker system df`,
         `log "listing done"`,

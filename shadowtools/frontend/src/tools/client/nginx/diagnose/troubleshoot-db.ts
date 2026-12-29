@@ -697,7 +697,7 @@ export const ERROR_PATTERNS: ErrorPattern[] = [
     "Resolver timeout",
     "upstream",
     "medium",
-    /(?:[^\s]+) could not be resolved \((?:2: Server failure|3: Host not found|110: Operation timed out)\)/i,
+    /[^\s] could not be resolved \((?:2: Server failure|3: Host not found|110: Operation timed out)\)/i,
     "The resolver directive could not resolve a name used at runtime.",
     [
       "Check the resolver address is reachable and fast: resolver 1.1.1.1 valid=300s; resolver_timeout 5s;",

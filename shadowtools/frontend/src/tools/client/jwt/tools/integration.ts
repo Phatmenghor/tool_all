@@ -438,7 +438,8 @@ const nimbus = (c: Cfg): string[] => {
       ? `    processor.setJWSKeySelector(new JWSVerificationKeySelector<>(${alg}, new ImmutableSecret<>(secret)));`
       : `    processor.setJWSKeySelector(new JWSVerificationKeySelector<>(${alg}, source));`,
     "    processor.setJWTClaimsSetVerifier(new DefaultJWTClaimsVerifier<>(",
-    "        AUDIENCES,",
+    // Nimbus probes contains(null), which Set.of rejects.
+    "        new HashSet<>(AUDIENCES),",
     "        new JWTClaimsSet.Builder().issuer(ISSUER).build(),",
     '        new HashSet<>(Arrays.asList("sub", "exp", "iat")),',
     "        null));",
@@ -732,6 +733,7 @@ const PYJWT_ALGS = [
   "ES256K",
   "EdDSA",
 ];
+const hmacBytes = (alg: string) => alg === "HS512" ? 64 : alg === "HS384" ? 48 : 32;
 const audPy = (c: Cfg) => `[${uniq(c.audiences).map(q.python).join(", ")}]`;
 function pyVerifyBody(c: Cfg): string[] {
   return [
@@ -745,8 +747,8 @@ function pyVerifyBody(c: Cfg): string[] {
     ...(c.hmac
       ? [
           `_SECRET = os.environ[${q.python(c.envVariable)}]  # raises KeyError when unset`,
-          "if len(_SECRET.encode()) < 32:",
-          '    raise RuntimeError("The JWT secret is shorter than 32 bytes")',
+          `if len(_SECRET.encode()) < ${hmacBytes(c.alg)}:`,
+          `    raise RuntimeError("The JWT secret is shorter than ${hmacBytes(c.alg)} bytes")`,
         ]
       : [`_JWKS = PyJWKClient(${q.python(c.jwksUri)})  # caches keys; selects by kid`]),
     "",
@@ -1233,8 +1235,8 @@ const goCode = gen({
       ...(c.hmac
         ? [
             `\tsecret := os.Getenv(${q.go(c.envVariable)})`,
-            "\tif len(secret) < 32 {",
-            '\t\treturn nil, errors.New("the JWT secret is missing or shorter than 32 bytes")',
+            `\tif len(secret) < ${hmacBytes(c.alg)} {`,
+            `\t\treturn nil, errors.New("the JWT secret is missing or shorter than ${hmacBytes(c.alg)} bytes")`,
             "\t}",
             "\treturn []byte(secret), nil",
           ]

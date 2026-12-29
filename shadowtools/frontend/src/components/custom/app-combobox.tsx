@@ -2,6 +2,7 @@
  * pass `onSearchChange` and the list is whatever the API returned for the typed text (nothing is filtered in the browser). */
 "use client";
 
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Check, ChevronDown, Loader2, Search, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -54,9 +55,9 @@ export function AppCombobox({
   options,
   value,
   onValueChange,
-  placeholder = "Select…",
-  searchPlaceholder = "Search…",
-  emptyText = "Nothing found",
+  placeholder: placeholderProp,
+  searchPlaceholder: searchPlaceholderProp,
+  emptyText: emptyTextProp,
   disabled = false,
   className,
   variant = "pill",
@@ -74,6 +75,10 @@ export function AppCombobox({
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
 }: AppComboboxProps) {
+  const { t } = useOptionalI18n();
+  const placeholder = placeholderProp ?? t("sharedUi.select");
+  const searchPlaceholder = searchPlaceholderProp ?? t("sharedUi.search");
+  const emptyText = emptyTextProp ?? t("sharedUi.nothingFound");
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -159,7 +164,7 @@ export function AppCombobox({
           {clearable && value ? (
             <span
               role="button"
-              aria-label="Clear"
+              aria-label={t("sharedUi.clear")}
               onClick={(e) => {
                 e.stopPropagation();
                 pick("");

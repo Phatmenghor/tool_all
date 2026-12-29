@@ -14,12 +14,15 @@ class RO {
   disconnect() {}
 }
 (globalThis as unknown as { ResizeObserver: typeof RO }).ResizeObserver = RO;
-Element.prototype.scrollIntoView = () => {};
-Element.prototype.hasPointerCapture = () => false;
+// Tests may opt into the node environment, where there is no DOM to patch.
+if (typeof Element !== "undefined") {
+  Element.prototype.scrollIntoView = () => {};
+  Element.prototype.hasPointerCapture = () => false;
+}
 
 // Newer Node versions ship an experimental global localStorage that shadows jsdom's and is unusable without a file;
 // install a plain in-memory Storage so components reading localStorage behave the same on every Node version.
-if (typeof window.localStorage?.getItem !== "function") {
+if (typeof window !== "undefined" && typeof window.localStorage?.getItem !== "function") {
   const store = new Map<string, string>();
   const memory: Storage = {
     get length() {

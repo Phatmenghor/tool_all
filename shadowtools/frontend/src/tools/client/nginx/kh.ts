@@ -8,6 +8,9 @@ import { ISSUE_CATALOG } from "./validator";
 export const khActive = (): boolean => typeof document !== "undefined" && /^(km|kh)/i.test(document.documentElement.lang);
 
 const EXACT: Record<string, string> = {
+  "Fix the application (queries, external calls) or scale the workers": "កែបញ្ហាក្នុងកម្មវិធី (សំណួរទៅមូលដ្ឋានទិន្នន័យ ការហៅទៅសេវាខាងក្រៅ) ឬបង្កើនចំនួន worker",
+  "nginx 1.25+ with http_v3_module: listen 443 quic reuseport; add_header Alt-Svc 'h3=\":443\"; ma=86400'; and open UDP 443.":
+    "nginx 1.25+ ជាមួយ http_v3_module: listen 443 quic reuseport; add_header Alt-Svc 'h3=\":443\"; ma=86400'; ហើយបើកច្រក UDP 443។",
   // report titles and verdicts
   "Access log analysis": "ការវិភាគ access log",
   "Content Security Policy": "Content Security Policy",
@@ -638,7 +641,7 @@ const LABELS: Record<string, string> = {
   Validation: "ការផ្ទៀងផ្ទាត់",
 };
 const SEV: Record<string, string> = { CRITICAL: "ធ្ងន់ធ្ងរបំផុត", HIGH: "ខ្ពស់", MEDIUM: "មធ្យម", LOW: "ទាប", INFO: "ព័ត៌មាន", ERROR: "កំហុស", WARNING: "ការព្រមាន" };
-const CAT: Record<string, string> = { security: "សុវត្ថិភាព", performance: "ដំណើរការ", reliability: "ភាពជឿជាក់" };
+const CAT: Record<string, string> = { security: "សុវត្ថិភាព", performance: "ប្រសិទ្ធភាព", reliability: "ភាពជឿជាក់" };
 const STATUS_KH: Record<string, string> = {
   "Bad Request": "សំណើមិនត្រឹមត្រូវ",
   "Not Found": "រកមិនឃើញ",
@@ -793,7 +796,7 @@ RULES.push(
 /** Translate one string: exact entry, then a template, otherwise unchanged. */
 export function khs(s: string): string {
   if (!s) return s;
-  const e = EXACT[s];
+  const e = Object.hasOwn(EXACT, s) ? EXACT[s] : undefined;
   if (e !== undefined) return e;
   for (const [re, fn] of RULES) {
     const m = re.exec(s);
@@ -836,13 +839,13 @@ function khStep(s: string): string {
 }
 
 /** Translate one line of a text result: keeps indentation, never touches `#` comment lines or configuration. */
-function khLine(line: string): string {
+export function khLine(line: string): string {
   const m = /^(\s*)(.*)$/.exec(line)!;
   const body = m[2];
   if (!body) return line;
   if (body.startsWith("#") && !/^# \d+ directive\(s\)/.test(body)) return line;
   const lab = /^(- )?([A-Za-z][A-Za-z ]*?): ?(.*)$/.exec(body);
-  if (lab && LABELS[lab[2]] !== undefined && !/^(Availability)/.test(lab[2])) {
+  if (lab && Object.hasOwn(LABELS, lab[2]) && !/^(Availability)/.test(lab[2])) {
     const rest = lab[3];
     const v = lab[2] === "Repeatable" || lab[2] === "Arguments" || lab[2] === "Default" ? khs(rest) : khStep(rest);
     return `${m[1]}${lab[1] ?? ""}${LABELS[lab[2]]}៖${rest || lab[2] === "Fix" ? " " : ""}${v}`;

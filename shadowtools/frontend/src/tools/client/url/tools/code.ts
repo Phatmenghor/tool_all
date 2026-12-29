@@ -1,3 +1,4 @@
+import { expectedLabel } from "../core/kh-lines";
 /* URL Tools: code generators for building, parsing, validating, encoding and normalizing URLs in 15 languages, and redirect configuration for web servers. */
 import {
   EXT,
@@ -472,7 +473,7 @@ const parserTool = (
       void m;
       const raw = text.trim();
       const exp = parserOut(raw);
-      const hdr = (c: string) => `${c} Expected output:\n${exp.map((l) => `${c}   ${l}`).join("\n")}\n`;
+      const hdr = (c: string) => `${c} ${expectedLabel()}\n${exp.map((l) => `${c}   ${l}`).join("\n")}\n`;
       const L = (s: string) => lit(lang === "python" ? "python" : lang, s);
       if (lang === "java") {
         const cls = ident(o.str("className", "UrlParserExample") ?? "", "UrlParserExample");
@@ -538,7 +539,7 @@ const springTemplate = tool({
     const cls = ident(o.str("className", "UriTemplateExample") ?? "", "UriTemplateExample");
     const expanded = tpl.replace(/\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_, n: string) => strictEnc(values.get(n)!));
     const J = (s: string) => lit("java", s);
-    const code = `// Expected output: ${expanded}\nimport java.net.URI;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\nimport org.springframework.web.util.UriComponentsBuilder;\n\npublic class ${cls} {\n    public static void main(String[] args) {\n        Map<String, Object> variables = new LinkedHashMap<>();\n${vars.map((v) => `        variables.put(${J(v)}, ${J(values.get(v)!)});`).join("\n")}\n\n        URI uri = UriComponentsBuilder.fromUriString(${J(tpl)})\n                .encode()\n                .buildAndExpand(variables)\n                .toUri();\n        System.out.println(uri);\n    }\n}\n`;
+    const code = `// ${expectedLabel()} ${expanded}\nimport java.net.URI;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\nimport org.springframework.web.util.UriComponentsBuilder;\n\npublic class ${cls} {\n    public static void main(String[] args) {\n        Map<String, Object> variables = new LinkedHashMap<>();\n${vars.map((v) => `        variables.put(${J(v)}, ${J(values.get(v)!)});`).join("\n")}\n\n        URI uri = UriComponentsBuilder.fromUriString(${J(tpl)})\n                .encode()\n                .buildAndExpand(variables)\n                .toUri();\n        System.out.println(uri);\n    }\n}\n`;
     return out(code, `${cls}.java`, { expectedOutput: expanded });
   },
 });

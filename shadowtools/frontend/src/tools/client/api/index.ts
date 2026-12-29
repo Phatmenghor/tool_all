@@ -51,7 +51,7 @@ const ALL_API_TOOLS: ApiToolMap = {
 
 /** Every tool with its report prose localized once (Khmer pages only; English output is unchanged). */
 export const API_TOOLS: ApiToolMap = Object.fromEntries(
-  Object.entries(ALL_API_TOOLS).map(([slug, tool]) => [slug, { ...tool, run: async (input) => localizeApi(await tool.run(input)) }]),
+  Object.entries(ALL_API_TOOLS).map(([slug, tool]) => [slug, { ...tool, run: async (input) => localizeApi(await tool.run(input), input.options.language !== "en") }]),
 );
 
 /** Slugs owned by other families (XML, Crypto, JWT, Encoding) are linked, not re-implemented here. */

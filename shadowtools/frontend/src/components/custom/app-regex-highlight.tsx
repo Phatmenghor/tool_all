@@ -1,6 +1,7 @@
 "use client";
 
 /** App regex highlight component (custom area). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -22,10 +23,12 @@ export interface AppRegexHighlightProps {
 export function AppRegexHighlight({
   text,
   matches,
-  label = "Highlighted Matches",
+  label: labelProp,
   className,
   "data-testid": testId = "app-regex-highlight",
 }: AppRegexHighlightProps) {
+  const { t } = useOptionalI18n();
+  const label = labelProp ?? t("sharedUi.highlightedMatches");
   const cps = Array.from(text);
   const sorted = [...matches]
     .filter((m) => Number.isFinite(m.index) && Number.isFinite(m.end) && m.end > m.index && m.index >= 0 && m.end <= cps.length)
@@ -69,11 +72,11 @@ export function AppRegexHighlight({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 bg-muted/25 px-3.5 py-2 text-xs">
         <span className="font-medium text-muted-foreground">{label}</span>
         <span className="font-mono text-xs font-medium text-foreground">
-          {hitCount === 0 ? "No matches" : `${hitCount} ${hitCount === 1 ? "match" : "matches"} highlighted`}
+          {hitCount === 0 ? t("sharedUi.noMatches") : hitCount === 1 ? t("sharedUi.oneHighlighted") : t("sharedUi.manyHighlighted", { count: hitCount })}
         </span>
       </div>
       <div className="select-all whitespace-pre-wrap break-words px-3.5 py-3 font-mono text-xs leading-relaxed text-foreground sm:text-[13px]">
-        {nodes.length > 0 ? nodes : <span className="text-muted-foreground">(empty text)</span>}
+        {nodes.length > 0 ? nodes : <span className="text-muted-foreground">{t("sharedUi.emptyText")}</span>}
       </div>
     </div>
   );

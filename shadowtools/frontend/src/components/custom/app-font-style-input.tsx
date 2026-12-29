@@ -4,6 +4,7 @@
  * - Empty size / colour means "use the default", which is shown faded (same rule as every number field).
  * - Compact mode (per-item style): a swatch only, with a small reset when the item has its own style.
  * - showHex mode (the default style for many items): the swatch plus the smart colour text box. */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Bold, RotateCcw, Type } from "lucide-react";
 import { AppColorInput } from "@/components/custom/app-color-input";
 import { Input } from "@/components/ui/input";
@@ -35,7 +36,7 @@ export interface AppFontStyleInputProps {
 
 export function AppFontStyleInput({
   id,
-  label = "Text",
+  label: labelProp,
   value,
   defaults,
   onChange,
@@ -45,6 +46,8 @@ export function AppFontStyleInput({
   disabled,
   className,
 }: AppFontStyleInputProps) {
+  const { t } = useOptionalI18n();
+  const label = labelProp ?? t("sharedUi.text");
   const ownColor = parseColor(value.color);
   const shownColor = ownColor ?? defaults.color;
   // Match the default field height for the full-width style and use the small size for each item.
@@ -59,8 +62,8 @@ export function AppFontStyleInput({
       onClick={() => onChange({ ...value, bold: !isBold })}
       disabled={disabled}
       aria-pressed={isBold}
-      aria-label={`${label} bold`}
-      title={isBold ? "Bold (click for regular)" : "Regular (click for bold)"}
+      aria-label={t("sharedUi.boldAria", { label })}
+      title={t(isBold ? "sharedUi.boldTitle" : "sharedUi.regularTitle")}
       className={cn(
         "flex shrink-0 items-center justify-center rounded-lg border",
         height,
@@ -96,7 +99,7 @@ export function AppFontStyleInput({
         "border-input bg-card px-2",
         disabled && "opacity-50",
       )}
-      title="Font size"
+      title={t("sharedUi.fontSize")}
     >
       <Type className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
       <Input
@@ -110,7 +113,7 @@ export function AppFontStyleInput({
         onChange={(e) => setSize(e.target.value)}
         onBlur={onSizeBlur}
         disabled={disabled}
-        aria-label={`${label} font size (pt)`}
+        aria-label={t("sharedUi.fontSizeAria", { label })}
         className="h-[var(--control-sm)] w-11 rounded-none border-0 bg-transparent px-1 text-center tabular-nums shadow-none focus-visible:-outline-offset-2"
         data-testid={id ? `${id}-size` : "font-size"}
       />
@@ -128,7 +131,7 @@ export function AppFontStyleInput({
           value={shownColor}
           onChange={(hex) => onChange({ ...value, color: hex })}
           disabled={disabled}
-          aria-label={`${label} colour`}
+          aria-label={t("sharedUi.colourAria", { label })}
           className="min-w-[10rem] flex-1"
         />
       </div>
@@ -145,7 +148,7 @@ export function AppFontStyleInput({
           ownColor ? "border-[var(--border-subtle-hex)]" : "border-dashed border-muted-foreground/40",
           disabled && "cursor-not-allowed opacity-50",
         )}
-        title={ownColor ? `Colour ${ownColor}` : `Default colour ${defaults.color}`}
+        title={ownColor ? t("sharedUi.colourTitle", { color: ownColor }) : t("sharedUi.defaultColour", { color: defaults.color })}
       >
         <span
           className={cn("absolute inset-1 rounded-md", !ownColor && "opacity-45")}
@@ -157,7 +160,7 @@ export function AppFontStyleInput({
           value={shownColor}
           onChange={(e) => onChange({ ...value, color: e.target.value.toLowerCase() })}
           disabled={disabled}
-          aria-label={`${label} colour`}
+          aria-label={t("sharedUi.colourAria", { label })}
           className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           data-testid={id ? `${id}-color` : "font-color"}
         />
@@ -166,8 +169,8 @@ export function AppFontStyleInput({
         <button
           type="button"
           onClick={() => onChange({ size: "", color: "", bold: "" })}
-          title="Use the default style"
-          aria-label={`${label}: use the default style`}
+          title={t("sharedUi.useDefaultStyle")}
+          aria-label={t("sharedUi.useDefaultStyleAria", { label })}
           className="flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-md text-muted-foreground transition hover:bg-muted hover:text-foreground"
           data-testid={id ? `${id}-reset` : "font-reset"}
         >

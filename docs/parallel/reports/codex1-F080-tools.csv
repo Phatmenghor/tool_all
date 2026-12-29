@@ -1,3 +1,4 @@
+slug,category,verdict,oracle,note
 json-to-kotlin,json-tools,PASS,Handwritten four-field declarations or literal,f080-models.test.ts generated text only - no compilation
 json-to-php,json-tools,PASS,Handwritten four-field declarations or literal,f080-models.test.ts generated text only - no compilation
 json-to-rust,json-tools,PASS,Handwritten four-field declarations or literal,f080-models.test.ts generated text only - no compilation

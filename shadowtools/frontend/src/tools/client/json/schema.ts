@@ -656,7 +656,10 @@ function sqlLit(v: J | undefined, d: Dialect): string {
     .replace(/\0/g, "");
   return (d === "sqlserver" ? "N" : "") + `'${esc}'`;
 }
-const dialectOf = (o: Opts) => (o.str("dialect", "postgresql") ?? "postgresql") as Dialect;
+const dialectOf = (o: Opts): Dialect => {
+  const d = o.str("dialect", "postgresql");
+  return d === "mysql" || d === "sqlserver" || d === "sqlite" ? d : "postgresql";
+};
 const tableName = (o: Opts) => {
   const t = (o.str("table", "my_table") ?? "my_table").trim();
   if (!/^[A-Za-z_][\w.]*$/.test(t)) throw E("INVALID_TABLE", "The table name may only have letters, numbers, underscores and dots.");

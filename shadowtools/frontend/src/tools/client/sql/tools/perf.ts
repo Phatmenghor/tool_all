@@ -88,7 +88,7 @@ function parsePgExplain(raw: string) {
     const et = /Execution Time:\s*([\d.]+)\s*ms/i.exec(line);
     if (et) executionTimeMs = Number(et[1]);
     const nm =
-      /(?:->\s*)?([A-Za-z ]+?)(?:\s+on\s+([A-Za-z0-9_."]+))?\s+\(cost=([\d.]+)\.\.([\d.]+)\s+rows=(\d+)\s+width=\d+\)(?:\s+\(actual time=[\d.]+\.\.([\d.]+)\s+rows=(\d+)\s+loops=(\d+)\))?/i.exec(
+      /(?:->\s*)?([A-Za-z ]{1,200}?)(?:\s+on\s+([A-Za-z0-9_."]+))?\s+\(cost=([\d.]+)\.\.([\d.]+)\s+rows=(\d+)\s+width=\d+\)(?:\s+\(actual time=[\d.]+\.\.([\d.]+)\s+rows=(\d+)\s+loops=(\d+)\))?/i.exec(
         line,
       );
     if (nm) {

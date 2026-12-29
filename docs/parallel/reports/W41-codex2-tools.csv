@@ -1,0 +1,33 @@
+slug,category,verdict,oracle,note
+json-to-kotlin,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-php,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-rust,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-scala,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-lua,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-r,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-visual-basic,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-yup,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-mongoose-schema,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+json-to-prisma-schema,json-tools,PASS,"Hand-written integer, decimal, string and boolean fields or literals","f080-models, generated text only"
+go-uuid-code-generator,uuid-id-generators,PASS,uuid.New() present iff v4 enabled,"codex-gen-contracts, generated text only"
+kotlin-uuid-code-generator,uuid-id-generators,PASS,UUID.randomUUID() present iff v4 enabled,"codex-gen-contracts, generated text only"
+csharp-uuid-code-generator,uuid-id-generators,PASS,Guid.NewGuid() present iff v4 enabled,"codex-gen-contracts, generated text only"
+yaml-to-typescript,yaml-tools,PASS,"number/string/boolean for decimal, quoted digits and true",f080-yaml
+yaml-to-php,yaml-tools,PASS,"float/string/bool for decimal, quoted digits and true",f080-yaml
+yaml-unsafe-tag-detector,yaml-tools,PASS,exact custom tag and offset excluding quoted and core tags,f080-yaml
+grpc-request-tester,api-tools,PASS,expected OK and JSON subset,a05-api-batch6 mocked gRPC-Web frames
+grpc-unary-request-tester,api-tools,PASS,two identical OK responses,a05-api-batch6 mocked gRPC-Web frames
+grpc-server-streaming-tester,api-tools,PASS,two streamed messages,a05-api-batch6 mocked gRPC-Web frames
+excel-to-pdf,pdf-tools,PASS,cell text on both sheets,a07-converters or a07-page-files
+jpg-to-pdf,pdf-tools,PASS,"JPEG page dimensions, margins and centre pixel",pdf-client-conversions
+merge-pdf,pdf-tools,PASS,input widths in order,a07-converters or a07-page-files
+delete-pdf-pages,pdf-tools,PASS,both adjacent pages retained,a07-converters or a07-page-files
+extract-pdf-pages,pdf-tools,PASS,two selected pages,a07-converters or a07-page-files
+add-page-numbers,pdf-tools,PASS,running number per page,a07-converters or a07-page-files
+compress-pdf,pdf-tools,PASS,unchanged page text and no size increase,a07-converters or a07-page-files
+free-api,free-api,PASS,GET and four bytes for Khmer letter and punctuation,f080-api Axios adapter
+java-jwt-code-generator,jwt-tools,PASS,Nimbus generated token verified with jose,f080 Java compilation and execution
+fastapi-jwt-configuration-generator,jwt-tools,PASS,HS512 rejects 63 bytes and forwards exact policy for 64,w41-validation Python with mocked libraries
+asp-net-core-jwt-configuration-generator,jwt-tools,PASS,"HS512 only, 17 second skew, expiry required, audience validation",w41-validation generated text only
+csharp-jwt-code-generator,jwt-tools,PASS,"HS512 only, 17 second skew, expiry required, audience validation",w41-validation generated text only
+go-jwt-code-generator,jwt-tools,PASS,"HS512 only, 17 second skew, expiry required, audience validation",w41-validation generated text only

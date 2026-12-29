@@ -300,6 +300,13 @@ describe("detector, comparison and calculators", () => {
     expect(m(6)).toEqual([]);
     expect(r.recognised).toBe(6);
   });
+  it("lists repeated IDs once in order of their second occurrence", async () => {
+    const a = "01BX5ZZKBKACTAV9WEVGEMMVRY";
+    const b = "01ARYZ6S41TSV4RRFFQ69G5FAV";
+    const r = await report("distributed-id-comparison", {}, [a, b, b, a, b].join("\n"));
+    expect(r.duplicates).toEqual([b, a]);
+  });
+
   it("compares order by time and as text", async () => {
     const r = await report(
       "distributed-id-comparison",

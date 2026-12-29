@@ -56,7 +56,9 @@ export function fromHex(text: string): Uint8Array {
   return out;
 }
 
-export const concat = (...parts: Uint8Array[]): Uint8Array => {
+export const concat = (...parts: Uint8Array[]): Uint8Array => concatAll(parts);
+/** Same as concat for lists too long to pass as arguments. */
+export const concatAll = (parts: readonly Uint8Array[]): Uint8Array => {
   const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
   let o = 0;
   for (const p of parts) {

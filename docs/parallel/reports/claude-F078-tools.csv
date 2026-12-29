@@ -1,3 +1,4 @@
+slug,category,verdict,oracle,note
 nginx-api-endpoint-blocker,nginx-tools,PASS,"allow/deny all inside each listed and regex location, open fall-through, actuator toggle",nginx/__tests__/f078-nginx-correctness.test.ts (new). nginx -t not installed: structural brace/semicolon check only
 nginx-basic-authentication-generator,nginx-tools,PASS,"apr1 hash == openssl passwd -apr1, sha1 == node:crypto, bcrypt verified by Apache htpasswd -vb",nginx/__tests__/f078-nginx-correctness.test.ts (new). nginx -t not installed: structural brace/semicolon check only
 nginx-content-security-policy-generator,nginx-tools,PASS,parsed CSP directives equal typed source lists,nginx/__tests__/f078-nginx-correctness.test.ts (new). nginx -t not installed: structural brace/semicolon check only

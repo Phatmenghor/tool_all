@@ -296,7 +296,7 @@ export const loginTool = mk({
       fail("badInput", { message: "enter only the NAME of an environment variable, not its value (letters, digits, underscore)" });
     if (src === "file" && (secret === "" || /[\n\r]/.test(secret)))
       fail("badInput", { message: "enter the path of the file that holds the token" });
-    if (src === "env" && !isSecretName(secret) && /[a-z]{3,}.*[0-9]{3,}|^ghp_|^glpat-|^eyJ/.test(secret))
+    if (src === "env" && !isSecretName(secret) && /[a-z]{3}.*[0-9]{3}|^ghp_|^glpat-|^eyJ/.test(secret))
       fail("badInput", { message: "that looks like a token itself: enter the variable name instead" });
     const w = ["docker", "login", ...(server ? [server] : []), "--username", user, "--password-stdin"];
     const cmd = joinCommand(w, shell, false);

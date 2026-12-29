@@ -616,7 +616,7 @@ Object.assign(securitySignTools, {
       bo("signed", false, ["Include signed and expiring link items.", "រួមធាតុតំណចុះហត្ថលេខា និងផុតកំណត់។"]),
       bo("tracking", false, ["Include tracking parameter items.", "រួមធាតុប៉ារ៉ាម៉ែត្រតាមដាន។"]),
       se("format", ["markdown", "text", "json"], "markdown", ["Output format.", "ទម្រង់លទ្ធផល។"]),
-      se("language", ["en", "kh"], "en", ["Language of the checklist items.", "ភាសានៃធាតុក្នុងបញ្ជី។"]),
+      se("language", ["auto", "en", "kh"], "auto", ["Language of the checklist items.", "ភាសានៃធាតុក្នុងបញ្ជី។"]),
     ],
     s: [
       { format: "markdown" },
@@ -625,7 +625,8 @@ Object.assign(securitySignTools, {
     rel: ["url-security-analyzer", "url-ssrf-risk-analyzer", "url-open-redirect-risk-analyzer"],
     refs: ["owasp-ssrf", "owasp-redirects", "rfc3986"],
     run: (o: Opts) => {
-      const lang = o.choice("language", ["en", "kh"] as const, "en") === "kh" ? 1 : 0;
+      const language = o.choice("language", ["auto", "en", "kh"] as const, "auto");
+      const lang = language === "kh" || (language === "auto" && typeof document !== "undefined" && document.documentElement.lang === "km") ? 1 : 0;
       const sections = [
         "always",
         ...["userInput", "redirects", "fetching", "signed", "tracking"].filter((k) =>
@@ -640,7 +641,11 @@ Object.assign(securitySignTools, {
           {},
           "application/json",
         );
-      const title = (s: string): string => s.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+      const headings: Record<string, string> = {
+        always: "គ្រប់ករណី", userInput: "ទិន្នន័យពីអ្នកប្រើ", redirects: "ការបញ្ជូនបន្ត",
+        fetching: "ការទាញយក", signed: "URL មានហត្ថលេខា", tracking: "ការតាមដាន",
+      };
+      const title = (s: string): string => lang ? headings[s] : s.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
       const body = sections
         .map((s) =>
           fmt === "markdown"
@@ -649,7 +654,7 @@ Object.assign(securitySignTools, {
         )
         .join("\n\n");
       return out(
-        fmt === "markdown" ? `# URL security checklist\n\n${body}` : body,
+        fmt === "markdown" ? `# ${lang ? "បញ្ជីត្រួតពិនិត្យសុវត្ថិភាព URL" : "URL security checklist"}\n\n${body}` : body,
         fmt === "markdown" ? "url-security-checklist.md" : "url-security-checklist.txt",
         { sections: sections.length },
         fmt === "markdown" ? "text/markdown" : "text/plain",

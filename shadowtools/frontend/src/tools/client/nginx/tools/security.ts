@@ -1,3 +1,4 @@
+import { khActive } from "../kh";
 /* Security group generators: headers, TLS, CORS, CSP, HSTS, rate and connection limits, IP rules, endpoint / method / user agent
  * blockers, basic auth, path traversal, hotlinks, request size, version hiding, hardening and mutual TLS. */
 import { Block, hideServerHeader, limitConnZone, limitReqZone, proxyBody, securityHeaders, type SecurityHeaderOpts } from "../builders";
@@ -158,7 +159,7 @@ genTool({
       const b = c.g.block("h");
       securityHeaders(b, { ...o, hide: false });
       return emitConfig(c, b.nodes, "security-headers.conf", [
-        "# Save as /etc/nginx/snippets/security-headers.conf and 'include' it where needed.",
+        (khActive() ? "# រក្សាទុកជា /etc/nginx/snippets/security-headers.conf ហើយប្រើ 'include' នៅកន្លែងដែលត្រូវការ។" : "# Save as /etc/nginx/snippets/security-headers.conf and 'include' it where needed."),
         "# add_header is not inherited when a location defines its own add_header, so include this file in those locations.",
       ]);
     }

@@ -1,0 +1,27 @@
+slug,category,verdict,oracle,note
+video-format-converter,video-tools,PASS,"MP4 to WebM: vp8 and opus, 64x48, ten red frames","video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-compressor-target-size,video-tools,PASS,"Output not above the 0.1 MB target, 20 frames, 2 s","video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-trimmer-cutter,video-tools,PASS,Trim 1-2 s of red then blue gives ten blue frames,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-merger-concatenator,video-tools,PASS,Red clip then blue clip gives ten red then ten blue frames,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-resizer-aspect-ratio-cropper,video-tools,PASS,1:1 centre crop gives 48x48 with red left and blue right,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-rotate-flip-editor,video-tools,PASS,Quarter turn clockwise puts the left colour on top at 48x64,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-to-audio-extractor,video-tools,PASS,WAV of 1 s with 440 rising zero crossings and no picture,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-to-gif-converter,video-tools,PASS,5 fps GIF at 32x24: five red then five blue frames,"video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-speed-changer,video-tools,PASS,"Double speed gives 1 s, red half then blue half","video/__tests__/n01-video.test.ts; real engine, codec and canvas layer replaced by native ffmpeg and Skia, output read back with ffprobe"
+video-mute-remove-audio,video-tools,PASS,Ten 64x48 frames and no audio stream (ffprobe),video/__tests__/f080-video.test.ts rerun by N01; packet copy
+audio-format-converter,audio-tools,PASS,Stereo duplication sample count and levels,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-trimmer-cutter,audio-tools,PASS,One second slice,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-merger-joiner,audio-tools,PASS,Positive then negative clips,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-compressor-size-reducer,audio-tools,PASS,Voice MP3 length and level,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-volume-normalizer-booster,audio-tools,PASS,6.0206 dB doubles amplitude,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-speed-pitch-changer,audio-tools,PASS,Double speed halves length,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-ringtone-maker,audio-tools,PASS,One second MP3,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+audio-noise-reduction-highpass-filter,audio-tools,PASS,High pass removes a DC signal,audio/__tests__/f080-media.test.ts rerun by N01; ffmpeg decodes the output
+bson-to-json,json-tools,PASS,"Byte vectors from bsonspec.org plus hand-encoded int64, bool, null",json/__tests__/n01-binary-table.test.ts
+messagepack-to-json,json-tools,PASS,Byte vectors from the msgpack.org specification formats,json/__tests__/n01-binary-table.test.ts
+json-table-viewer,json-tools,PASS,"Hand-made table: column union, numeric sort and paging, search",json/__tests__/n01-binary-table.test.ts
+json-schema-editor,api-tools,PASS,Hand-written expected schema after add property and required,"API Tools engine (active route): api/__tests__/k3-schema, a05-api-batch3-perf-schema, f082 rerun by N01"
+json-schema-viewer,api-tools,PASS,"Expected path, type and required rows","API Tools engine (active route): api/__tests__/k3-schema, a05-api-batch3-perf-schema, f082 rerun by N01"
+json-schema-generator,api-tools,PASS,Hand-inferred types and required keys,"API Tools engine (active route): api/__tests__/k3-schema, a05-api-batch3-perf-schema, f082 rerun by N01"
+json-schema-validator,api-tools,PASS,Valid and invalid payloads against minimum and email format,"API Tools engine (active route): api/__tests__/k3-schema, a05-api-batch3-perf-schema, f082 rerun by N01"
+powerpoint-to-images,document-office-tools,NOT TESTED,,Slides are laid out by pptx-preview in a DOM and rasterised by html2canvas; both need a layout engine that Node and jsdom do not have. Only input validation is tested.

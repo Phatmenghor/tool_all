@@ -1,3 +1,4 @@
+import { isKhPage } from "../core/spec";
 /* Git Tools module merge, part 2 (agent B): resolution, statistics, merge-base, history analysis, recovery and reference tools. */
 import { Graph, parseGraphLog } from "../core/b-graph";
 import { parseConflicts, resolveConflicts, stripMarkers, type Choice } from "../core/b-conflict";
@@ -256,19 +257,37 @@ export const mergeMore: Record<string, GitTool> = {
         `A: ${a.id} ${a.subject}`,
         `B: ${b.id} ${b.subject}`,
         "",
-        bases.length
-          ? `Merge base${bases.length > 1 ? "s" : ""} (git merge-base --all): ${bases.join(", ")}`
-          : "No common ancestor in the pasted list (unrelated histories, or the list is cut short).",
-        `Commits only in A (A is ahead of B by): ${onlyA.length}`,
-        `Commits only in B (A is behind B by): ${onlyB.length}`,
-        "",
-        a.id === bases[0]
-          ? "A is an ancestor of B: merging B into A is a fast-forward."
-          : b.id === bases[0]
-            ? "B is an ancestor of A: B is already merged into A."
-            : "The branches have diverged: a real merge (three-way) is needed.",
-        "",
-        `Reproduce: git merge-base --all ${a.id.slice(0, 7)} ${b.id.slice(0, 7)}`,
+        ...(isKhPage()
+          ? [
+              bases.length
+                ? `បុព្វបុរសរួមល្អបំផុត (git merge-base --all)៖ ${bases.join(", ")}`
+                : "រកមិនឃើញបុព្វបុរសរួមក្នុងបញ្ជីនេះទេ។ ប្រវត្តិអាចមិនទាក់ទងគ្នា ឬបញ្ជីមិនពេញលេញ។",
+              `ចំនួន commit ដែលមានតែក្នុង A៖ ${onlyA.length}`,
+              `ចំនួន commit ដែលមានតែក្នុង B៖ ${onlyB.length}`,
+              "",
+              a.id === bases[0]
+                ? "A ជាបុព្វបុរសរបស់ B។ អាចបញ្ចូល B ទៅ A ដោយ fast-forward។"
+                : b.id === bases[0]
+                  ? "B ជាបុព្វបុរសរបស់ A។ B បានបញ្ចូលទៅ A រួចហើយ។"
+                  : "សាខាបានបែកគ្នា។ ត្រូវបញ្ចូលគ្នាតាមវិធីបីផ្លូវ។",
+              "",
+              `សាកល្បងឡើងវិញ៖ git merge-base --all ${a.id.slice(0, 7)} ${b.id.slice(0, 7)}`,
+            ]
+          : [
+              bases.length
+                ? `Merge base${bases.length > 1 ? "s" : ""} (git merge-base --all): ${bases.join(", ")}`
+                : "No common ancestor in the pasted list (unrelated histories, or the list is cut short).",
+              `Commits only in A (A is ahead of B by): ${onlyA.length}`,
+              `Commits only in B (A is behind B by): ${onlyB.length}`,
+              "",
+              a.id === bases[0]
+                ? "A is an ancestor of B: merging B into A is a fast-forward."
+                : b.id === bases[0]
+                  ? "B is an ancestor of A: B is already merged into A."
+                  : "The branches have diverged: a real merge (three-way) is needed.",
+              "",
+              `Reproduce: git merge-base --all ${a.id.slice(0, 7)} ${b.id.slice(0, 7)}`,
+            ]),
         `           git rev-list --left-right --count ${a.id.slice(0, 7)}...${b.id.slice(0, 7)}`,
       ];
       return out(lines.join("\n"), "merge-base.txt", { bases: bases.length, ahead: onlyA.length, behind: onlyB.length });

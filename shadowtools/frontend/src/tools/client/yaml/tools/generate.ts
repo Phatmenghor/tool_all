@@ -5,6 +5,7 @@ import { parseJson } from "../../json/core";
 import { sampleFromJsonSchema } from "../../json/schema";
 import { TextOut } from "../../shared/report";
 import { documentValue, parseYaml, stringifyDocuments, stringifyYaml, stringifyYamlStream, yamlError } from "../core";
+import { schemaMessage } from "../core/kh";
 import { compileLocalYamlSchema, isRecord } from "../core/schema";
 import { fromText, versionOf, versionOption, yamlText, type YamlTool } from "./spec";
 
@@ -74,7 +75,7 @@ export const generationTools: Record<string, YamlTool> = {
         return {
           document: index + 1,
           valid,
-          errors: (validate.errors ?? []).map((item) => ({ path: item.instancePath || "/", keyword: item.keyword, message: item.message })),
+          errors: (validate.errors ?? []).map((item) => ({ path: item.instancePath || "/", keyword: item.keyword, message: schemaMessage(item) })),
         };
       });
       return { valid: documents.every((doc) => doc.valid), documents };

@@ -1,6 +1,9 @@
 """Builds the master verification workbook from evidence files only. Rerun at any time.
 
-Inputs (docs/report/): inventory.jsonl, results/ui-<variant>.jsonl, bugs.csv, security.csv, testruns.csv.
+Test status (automated, manual, overall) comes from docs/report/control/test-evidence.json; refresh it first with
+`node scripts/report/export-test-evidence.mjs`. Manual results belong to the owner (admin Tools table) and are
+NOT_TESTED here; browser and visual checks are DEFERRED TO OWNER and never counted as passed.
+Inputs (docs/report/): control/test-evidence.json, inventory.jsonl, results/ui-<variant>.jsonl, bugs.csv, security.csv, testruns.csv.
 A tool is never PASS overall on a smoke sweep alone: functional depth and UI review are tracked separately.
 Run with a Python that has openpyxl (the Codex runtime bundles one, see scripts/report/build.sh).
 """
@@ -22,7 +25,9 @@ REPORT = ROOT / "docs/report"
 VARIANTS = ["desktop-en-light", "desktop-kh-dark", "phone-en-dark", "phone-kh-light"]
 EXTRA_VARIANTS = ["tablet-en-light", "tablet-kh-dark"]
 NT = "NOT TESTED"
-FILLS = {"PASS": "C6EFCE", "FAIL": "FFC7CE", "BLOCKED": "FFEB9C", NT: "EDEDED", "IN PROGRESS": "DDEBF7", "PENDING": "FFF2CC", "NOT APPLICABLE": "F2F2F2"}
+FILLS = {"PASS": "C6EFCE", "FAIL": "FFC7CE", "BLOCKED": "FFEB9C", NT: "EDEDED", "IN PROGRESS": "DDEBF7", "PENDING": "FFF2CC", "NOT APPLICABLE": "F2F2F2",
+         "PASSED": "C6EFCE", "FAILED": "FFC7CE", "PARTIAL": "FFEB9C", "NOT_TESTED": "EDEDED", "MANUAL_PENDING": "FFF2CC",
+         "FULLY_VERIFIED": "C6EFCE", "DEFERRED TO OWNER": "DDEBF7"}
 
 
 def jsonl(path):
@@ -82,7 +87,11 @@ tested_by = {}
 for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
     ai = "Codex" if part.name.startswith(("codex", "K")) else "Gemini" if part.name.startswith("antigravity") else "Claude"
     with part.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
-        for r in csv.DictReader(handle):
+        rows = csv.DictReader(handle)
+        if not {"slug", "verdict"} <= set(rows.fieldnames or []):
+            print(f"warning: {part.name} has no slug/verdict header row, skipped (the evidence export skips it too)")
+            continue
+        for r in rows:
             accuracy[r["slug"]] = r
             tested_by.setdefault(r["slug"], {})[ai] = r["verdict"]
 
@@ -156,7 +165,8 @@ HEADER = ["Tool ID", "Tool name", "Category", "Subcategory", "Group", "Tool URL"
           "Desktop UI", "Tablet UI", "Mobile UI", "English", "Khmer", "Light mode", "Dark mode", "Visual review",
           "Input validation", "Copy and download", "Accessibility", "Performance", "Console errors", "Bugs",
           "Bug fix status", "Retest", "Original issues", "Screenshot evidence", "Layout group", "Group representative verdict", "Test log", "Worker", "Commit tested", "Last verified",
-          "Overall", "Remaining actions and notes", "Functional approval"]
+          "Screen check status", "Remaining actions and notes", "Functional approval",
+          "Automated status", "Manual status", "Overall status"]
 CHECKS = HEADER[9:23]
 # Every failure ever recorded stays visible, also after it was fixed and retested.
 first_failures = collections.defaultdict(list)
@@ -233,6 +243,31 @@ def functional_verdict(slug, row):
 for t, r in zip(inventory, tool_rows):
     r.append(functional_verdict(t["slug"], r))
 
+# Same rule as the backend (features/testing/component/TestStatusRules.java), with no retest flag in a fresh report.
+def overall_status(automated, manual):
+    both = (automated, manual)
+    for state in ("FAILED", "BLOCKED"):
+        if state in both:
+            return state
+    if "RETEST_REQUIRED" in both:
+        return "RETEST_REQUIRED"
+    if both == ("PASSED", "PASSED"):
+        return "FULLY_VERIFIED"
+    if "PARTIAL" in both:
+        return "PARTIAL"
+    return "MANUAL_PENDING" if both == ("PASSED", "NOT_TESTED") else "PENDING"
+
+
+evidence_file = REPORT / "control/test-evidence.json"
+if not evidence_file.exists():
+    raise SystemExit("Missing test-evidence.json: run node scripts/report/export-test-evidence.mjs first")
+evidence_data = json.loads(evidence_file.read_text(encoding="utf-8"))
+evidence = {t["slug"]: t for t in evidence_data["tools"]}
+MANUAL = "NOT_TESTED"  # the owner records manual results in the admin table; engineering never fills them in
+for t, r in zip(inventory, tool_rows):
+    automated_status = evidence.get(t["slug"], {}).get("status", "NOT_TESTED")
+    r.extend([automated_status, MANUAL, overall_status(automated_status, MANUAL)])
+
 # The admin dashboard reads this file: same rows as the workbook, so the two cannot disagree.
 CONTROL = REPORT / "control"
 queued = set((CONTROL / "queue.txt").read_text().split()) if (CONTROL / "queue.txt").exists() else set()
@@ -244,8 +279,8 @@ for t, r in zip(inventory, tool_rows):
     automated = ("FAIL" if failed else "PENDING" if not latest else
                  "IN PROGRESS" if len(latest) < 6 else
                  "PASS" if all(row["status"] == "PASS" for row in latest.values()) else "NOT TESTED")
-    stage = ("RETESTING" if slug in queued else "VERIFIED" if r[col("Overall")] == "PASS" else
-             "FAILED" if r[col("Overall")] == "FAIL" else "TESTING" if automated == "IN PROGRESS" else
+    stage = ("RETESTING" if slug in queued else "VERIFIED" if r[col("Screen check status")] == "PASS" else
+             "FAILED" if r[col("Screen check status")] == "FAIL" else "TESTING" if automated == "IN PROGRESS" else
              "VISUAL REVIEW" if automated == "PASS" and r[col("Engine correctness")] == "PASS" else "PENDING")
     checks = [r[col(n)] for n in CHECKS]
     fixers = {f["owner"] for f in (json.loads((REPORT / "fixes.json").read_text()) if (REPORT / "fixes.json").exists() else []) if slug in f["slugs"]}
@@ -290,6 +325,25 @@ ID = ["Tool name", "Category", "Subcategory", "Tool URL"]
 wb = Workbook()
 wb.remove(wb.active)
 summary = wb.create_sheet("Summary Dashboard")
+status_header = ["Tool ID", *ID, "Automated status", "Manual status", "Overall status"]
+status_rows = [[*r_, evidence.get(t["slug"], {}).get("source", ""), evidence.get(t["slug"], {}).get("testedAt") or "",
+                evidence.get(t["slug"], {}).get("note", "")] for t, r_ in zip(inventory, pick(status_header))]
+sheet(wb, "Test Status", status_header + ["Automated evidence source", "Automated tested at", "Automated note"], status_rows,
+      {"Tool name": 40, "Tool URL": 44, "Automated status": 18, "Manual status": 16, "Overall status": 20,
+       "Automated evidence source": 50, "Automated note": 80})
+
+# Browser and visual checks: left to the owner. Past sweep or review rows elsewhere in the workbook are history only.
+DEFERRED = "DEFERRED TO OWNER"
+tasks = list(csv.DictReader((ROOT / "docs/TASKS.tsv").open(encoding="utf-8"), delimiter="\t"))
+deferred_rows = [["Check", name, DEFERRED, len(tool_rows), ""] for name in (
+    "Real browser execution", "On-screen output correctness", "Desktop, tablet and mobile layout", "Light and dark mode",
+    "Visual review and screenshots", "Accessibility in a real browser", "Manual review in the admin Tools table")]
+deferred_rows += [["Task", t["id"], DEFERRED, "", t["title"]] for t in tasks if t["status"] == "deferred"]
+deferred_rows += [["Tool", r_[col("Tool name")], DEFERRED, 1, f"{r_[col('Tool URL')]}: only browser-run evidence exists"]
+                  for t, r_ in zip(inventory, tool_rows)
+                  if evidence.get(t["slug"], {}).get("note", "").startswith("browser-run evidence only")]
+sheet(wb, "Deferred to Owner", ["Kind", "Item", "State", "Tools affected", "Detail"], deferred_rows,
+      {"Item": 44, "State": 22, "Detail": 110})
 sheet(wb, "All Tools Inventory", HEADER, tool_rows, {"Tool name": 40, "Tool URL": 44, "Remaining actions and notes": 80})
 
 groups = collections.defaultdict(list)
@@ -297,21 +351,20 @@ for r in tool_rows:
     groups[(r[col("Category")], r[col("Subcategory")])].append(r)
 cat_rows = []
 for i, ((cat, sub), rows) in enumerate(sorted(groups.items()), 2):
-    c = collections.Counter(r[col("Overall")] for r in rows)
-    e = sum(r[col("Engine correctness")] == "PASS" for r in rows)
-    b = sum(r[col("Real browser execution")] == "PASS" for r in rows)
-    cat_rows.append([cat, sub, len(rows), c["PASS"], c["FAIL"], c["BLOCKED"], c["IN PROGRESS"], c[PENDING], e, b,
-                     f"=IFERROR(D{i}/C{i},0)", f"=IFERROR(I{i}/C{i},0)"])
-ws = sheet(wb, "Category Progress", ["Category", "Subcategory", "Tools", "Complete", "Failed", "Blocked", "In progress",
-           "Pending", "Engine PASS", "Browser PASS", "Complete %", "Engine %"], cat_rows, {"Category": 24, "Subcategory": 32})
-for letter in "KL":
-    for cell in ws[letter][1:]:
-        cell.number_format = "0.0%"
+    c = collections.Counter(r[col("Automated status")] for r in rows)
+    cat_rows.append([cat, sub, len(rows), c["PASSED"], c["FAILED"], c["PARTIAL"], c["BLOCKED"], c["NOT_TESTED"],
+                     sum(r[col("Manual status")] != "NOT_TESTED" for r in rows),
+                     sum(r[col("Overall status")] == "FULLY_VERIFIED" for r in rows), f"=IFERROR(D{i}/C{i},0)"])
+ws = sheet(wb, "Category Progress", ["Category", "Subcategory", "Tools", "Automated passed", "Automated failed",
+           "Automated partial", "Automated blocked", "Automated not tested", "Manual reviewed", "Fully verified",
+           "Automated %"], cat_rows, {"Category": 24, "Subcategory": 32})
+for cell in ws["K"][1:]:
+    cell.number_format = "0.0%"
 
 sheet(wb, "Functional Correctness", ID + ["Verdict", "Independent oracle", "Note"],
       [[*pick(ID, [r])[0], accuracy.get(r[5][1:], {}).get("verdict", NT), accuracy.get(r[5][1:], {}).get("oracle", ""),
         accuracy.get(r[5][1:], {}).get("note", "")] for r in tool_rows], {"Tool name": 40, "Independent oracle": 40, "Note": 60})
-sheet(wb, "Real Browser Testing", ["Tool", "Variant", "Result", "Actual", "Tested at", "Evidence"],
+sheet(wb, "Browser History (not counted)", ["Tool", "Variant", "Result", "Actual", "Tested at", "Evidence"],
       [[s, v, r["status"], r["note"], r["at"], f"docs/report/results/ui-{v}.jsonl"] for v in VARIANTS for s, r in ui[v].items()],
       {"Tool": 44, "Actual": 70})
 vis_header = ["slug", "viewport", "locale", "theme", "verdict", "screenshot", "note", "commit", "date"]
@@ -335,15 +388,15 @@ workers = collections.Counter()
 for part in sorted((ROOT / "docs/parallel/reports").glob("*-tools.csv"), key=lambda p: p.name):
     with part.open(newline="", encoding="utf-8-sig", errors="replace") as handle:
         for r in csv.DictReader(handle):
-            workers[(part.name.split("-")[0], r["verdict"])] += 1
-tasks = list(csv.DictReader((ROOT / "docs/TASKS.tsv").open(), delimiter="\t"))
+            if r.get("slug") and r.get("verdict"):
+                workers[(part.name.split("-")[0], r["verdict"])] += 1
 sheet(wb, "Worker Progress", ["Task or worker", "Owner", "Status", "Detail"],
       [[t["id"], t["owner"], t["status"], t["title"] + " | " + t["note"]] for t in tasks]
       + [[w, "", v, f"{n} tools"] for (w, v), n in sorted(workers.items())], {"Detail": 110})
 from_csv("Test Evidence", runs, ["Suite", "Result", "Passed", "Failed", "When", "Evidence"], {"Suite": 40, "Evidence": 60})
 
 history = REPORT / "history.csv"
-overall = collections.Counter(r[col("Overall")] for r in tool_rows)
+overall = collections.Counter(r[col("Screen check status")] for r in tool_rows)
 entry = [datetime.datetime.now().strftime("%Y-%m-%d %H:%M"), COMMIT, len(tool_rows), overall["PASS"], overall["FAIL"],
          sum(r[col("Engine correctness")] == "PASS" for r in tool_rows), len(visual)]
 with history.open("a", newline="") as handle:
@@ -355,29 +408,58 @@ with history.open(newline="") as handle:
     hist = list(csv.reader(handle))
 sheet(wb, "Verification History", hist[0], hist[1:], {"When": 20})
 
-last = len(tool_rows) + 1
-rng = lambda name: f"'All Tools Inventory'!{get_column_letter(col(name) + 1)}2:{get_column_letter(col(name) + 1)}{last}"
-summary.append(["Measure", "Value"])
-count = lambda name, value: f'=COUNTIF({rng(name)},"{value}")'
-for label, value in [
-    ("Generated", entry[0]), ("Commit", COMMIT), ("Total tools", f"=COUNTA('All Tools Inventory'!A2:A{last})"),
-    ("Completed (every check PASS)", count("Overall", "PASS")), ("Failed", count("Overall", "FAIL")),
-    ("Blocked", count("Overall", "BLOCKED")), ("In progress", count("Overall", "IN PROGRESS")), ("Pending", count("Overall", PENDING)),
-    ("Overall verification progress", "=IFERROR(B5/B4,0)"),
-    ("Engine correctness PASS", count("Engine correctness", "PASS")), ("Engine correctness not tested", count("Engine correctness", NT)),
-    ("Real browser execution PASS", count("Real browser execution", "PASS")),
-    ("Visual review PASS", count("Visual review", "PASS")), ("Bugs recorded", len(bugs)),
-]:
+total = len(tool_rows)
+tally = lambda name: collections.Counter(r[col(name)] for r in tool_rows)
+automated_count, manual_count, overall_count = tally("Automated status"), tally("Manual status"), tally("Overall status")
+reviewed = total - manual_count["NOT_TESTED"]
+open_tasks = [t["id"] for t in tasks if t["status"] not in ("done", "deferred")]
+share = lambda n: n / total if total else 0
+percent_rows = []
+
+
+def line(label, value, percent=False):
     summary.append([label, value])
-summary["B10"].number_format = "0.0%"
-summary.column_dimensions["A"].width = 40
-summary.column_dimensions["B"].width = 22
+    if percent:
+        summary.cell(summary.max_row, 2).number_format = "0.00%"
+    if label.isupper():
+        summary.cell(summary.max_row, 1).font = Font(bold=True)
+
+
+summary.append(["Measure", "Value"])
+line("Generated", entry[0])
+line("Commit", COMMIT)
+line("Evidence generated", evidence_data.get("generatedAt", ""))
+line("Total tools", total)
+line("ENGINEERING COMPLETION", "")
+line("Engineering completion (tools with an automated PASS)", share(automated_count["PASSED"]), True)
+for state in ("PASSED", "FAILED", "PARTIAL", "BLOCKED", "NOT_TESTED"):
+    line(f"Automated {state}", automated_count[state])
+line("Engineering tasks not yet done (excluding deferred)", len(open_tasks))
+line("Open task IDs", ", ".join(open_tasks))
+line("OWNER MANUAL REVIEW", "")
+line("Owner manual review completion", share(reviewed), True)
+line("Manually reviewed", reviewed)
+line("Manual NOT_TESTED", manual_count["NOT_TESTED"])
+line("FULLY VERIFIED (automated AND manual PASSED)", "")
+line("Fully verified completion", share(overall_count["FULLY_VERIFIED"]), True)
+overall_first = summary.max_row + 1
+for state in ("FULLY_VERIFIED", "MANUAL_PENDING", "FAILED", "PARTIAL", "BLOCKED", "PENDING", "RETEST_REQUIRED"):
+    line(f"Overall {state}", overall_count[state])
+overall_last = summary.max_row
+line("NOT COUNTED AS PASSED", "")
+line("Deferred to owner (browser and visual checks)", "DEFERRED TO OWNER, see sheet 'Deferred to Owner'")
+line("Manual column", "Snapshot: not read from the live database; the admin Tools table holds the owner's results")
+line("Bugs recorded", len(bugs))
+summary.column_dimensions["A"].width = 55
+summary.column_dimensions["B"].width = 90
 for cell in summary[1]:
     cell.font = Font(bold=True)
+for row in summary.iter_rows(min_row=2):
+    row[1].alignment = Alignment(horizontal="left", wrap_text=True)
 pie = PieChart()
-pie.title = "Overall completion"
-pie.add_data(Reference(summary, min_col=2, min_row=5, max_row=9))
-pie.set_categories(Reference(summary, min_col=1, min_row=5, max_row=9))
+pie.title = "Overall status"
+pie.add_data(Reference(summary, min_col=2, min_row=overall_first, max_row=overall_last))
+pie.set_categories(Reference(summary, min_col=1, min_row=overall_first, max_row=overall_last))
 summary.add_chart(pie, "D2")
 
 out = REPORT / "ShadowTools_Full_Project_Verification_Report.xlsx"
@@ -392,4 +474,4 @@ for attempt in range(10):
         if attempt == 9:
             raise
         time.sleep(3)
-print(out, f"tools={len(tool_rows)}", {v: len(ui[v]) for v in VARIANTS})
+print(out, f"tools={total}", "automated", dict(automated_count), "overall", dict(overall_count))

@@ -4,7 +4,7 @@ import { sec, type RefDef } from "../core/c-learn";
 export const REFS_C: Record<string, RefDef> = {
   "utm-parameter-reference": {
     en: "UTM Parameter Reference",
-    kh: "ឯកសារយោង UTM Parameter",
+    kh: "ឯកសារយោងអំពីប៉ារ៉ាម៉ែត្រ UTM",
     ov: [
       "UTM parameters are query parameters that tell analytics where a visit came from: utm_source, utm_medium, utm_campaign, utm_term and utm_content.",
       "UTM parameter គឺជាប៉ារ៉ាម៉ែត្រ query ដែលប្រាប់ analytics ថាការចូលមើលមកពីណា៖ utm_source utm_medium utm_campaign utm_term និង utm_content។",
@@ -47,7 +47,7 @@ export const REFS_C: Record<string, RefDef> = {
   },
   "url-shortening-reference": {
     en: "URL Shortening Reference",
-    kh: "ឯកសារយោង URL Shortening",
+    kh: "ឯកសារយោងអំពីការបង្រួម URL ឱ្យខ្លី",
     ov: [
       "A short URL is a small address that redirects to a longer one. The service stores a code, such as /s/aB3xY9, and answers with a redirect.",
       "URL ខ្លីគឺជាអាសយដ្ឋានតូចដែល redirect ទៅអាសយដ្ឋានវែងជាង។ សេវាផ្ទុកកូដ ដូចជា /s/aB3xY9 ហើយឆ្លើយដោយ redirect។",
@@ -96,7 +96,7 @@ export const REFS_C: Record<string, RefDef> = {
   },
   "signed-url-reference": {
     en: "Signed URL Reference",
-    kh: "ឯកសារយោង Signed URL",
+    kh: "ឯកសារយោងអំពីURL មានហត្ថលេខាឌីជីថល",
     ov: [
       "A signed URL carries a signature, computed with a secret, that proves the link was issued by the owner and has not been changed, usually for a limited time.",
       "Signed URL មាន signature ដែលគណនាដោយអាថ៌កំបាំង ដែលបញ្ជាក់ថាតំណត្រូវបានចេញដោយម្ចាស់ និងមិនត្រូវបានផ្លាស់ប្តូរ ជាធម្មតាសម្រាប់រយៈពេលកំណត់។",
@@ -185,7 +185,7 @@ export const REFS_C: Record<string, RefDef> = {
   },
   "jdbc-connection-url-reference": {
     en: "JDBC Connection URL Reference",
-    kh: "ឯកសារយោង JDBC Connection URL",
+    kh: "ឯកសារយោងអំពីURL សម្រាប់ភ្ជាប់តាម JDBC",
     ov: [
       "A JDBC URL names the driver and the database: jdbc:<subprotocol>:<driver-specific part>. Each driver has its own syntax.",
       "JDBC URL ដាក់ឈ្មោះ driver និងមូលដ្ឋានទិន្នន័យ៖ jdbc:<subprotocol>:<ផ្នែកជាក់លាក់នៃ driver>។ driver នីមួយៗមានវាក្យសម្ព័ន្ធផ្ទាល់ខ្លួន។",
@@ -401,8 +401,8 @@ export const REFS_C: Record<string, RefDef> = {
       "ប្រើជាផែនទីនៃផ្នែករបស់ RFC និងច្បាប់ ABNF ដែលអ្នកជួបញឹកញាប់បំផុត។",
     ],
     limit: [
-      "A map, not the text. It replaces RFC 3986 STD 66 and obsoletes RFC 1738 and 2396; browsers follow the WHATWG URL Standard where it differs.",
-      "ផែនទី មិនមែនអត្ថបទទេ។ វាជំនួស STD 66 RFC 3986 និងលុបចោល RFC 1738 និង 2396៖ browser តាមស្តង់ដារ WHATWG URL កន្លែងដែលខុស។",
+      "A map, not the text. RFC 3986 is STD 66; browsers follow the WHATWG URL Standard where it differs.",
+      "ផែនទី មិនមែនអត្ថបទទេ។ RFC 3986 គឺជា STD 66៖ browser តាមស្តង់ដារ WHATWG URL កន្លែងដែលខុស។",
     ],
     secs: [
       sec(
@@ -472,7 +472,7 @@ export const REFS_C: Record<string, RefDef> = {
       ),
     ],
     ex: {
-      code: "https://ខ្មែរ.example/ផ្លូវ?q=ក\n -> https://xn--... .example/%E1%9E%95%E1%9F%92%E1%9E%9B%E1%9E%BC%E1%9E%9C?q=%E1%9E%80",
+      code: "https://ខ្មែរ.example/ផ្លូវ?q=ក\n -> https://xn--j2e0cg3n2c.example/%E1%9E%95%E1%9F%92%E1%9E%9B%E1%9E%BC%E1%9E%9C?q=%E1%9E%80",
       note: [
         "The path and the query use UTF-8 percent-encoding, the host uses Punycode.",
         "path និង query ប្រើ UTF-8 percent-encoding ហើយ host ប្រើ Punycode។",

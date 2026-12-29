@@ -1,3 +1,4 @@
+slug,category,verdict,oracle,note
 5-field-to-6-field-cron-converter,cron-tools,PASS,hand conversion of cron fields and weekday numbering,"k4-known-answers.test.ts re-run 2026-12-29, 49 passed; invalid input rejected"
 6-field-to-5-field-cron-converter,cron-tools,PASS,hand conversion of cron fields and weekday numbering,"k4-known-answers.test.ts re-run 2026-12-29, 49 passed; invalid input rejected"
 6-field-to-7-field-cron-converter,cron-tools,PASS,hand conversion of cron fields and weekday numbering,"k4-known-answers.test.ts re-run 2026-12-29, 49 passed; invalid input rejected"

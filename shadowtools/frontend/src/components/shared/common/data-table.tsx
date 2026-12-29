@@ -346,7 +346,7 @@ export function DataTableWithPagination<T = unknown>({
               )}
               {totalElements !== undefined && (
                 <span className="tabular-nums">
-                  {totalElements} {totalElements === 1 ? "entry" : "entries"}
+                  {totalElements} {t(totalElements === 1 ? "sharedUi.entry" : "sharedUi.entries")}
                 </span>
               )}
             </div>

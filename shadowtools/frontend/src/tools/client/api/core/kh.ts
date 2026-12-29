@@ -4,8 +4,9 @@
  * data are never changed. Unknown text stays as it is, so nothing is lost. English output is returned untouched. */
 import { FileOut, TextOut, type EngineResult } from "../../shared/report";
 import { isKhmer } from "./spec";
+import { khKnownLine } from "./kh-lines";
 
-const TAG: Record<string, string> = {
+const TAG: Record<string, string> = Object.assign(Object.create(null), {
   PASS: "ជាប់",
   FAIL: "បរាជ័យ",
   WARN: "ព្រមាន",
@@ -18,10 +19,10 @@ const TAG: Record<string, string> = {
   BREAKING: "ប៉ះពាល់",
   VALID: "ត្រឹមត្រូវ",
   OK: "ល្អ",
-};
+});
 
 /** Section headings written as `== X ==` or `=== X ===` (also `# X` / `## X` Markdown headings of the same text). */
-const HEAD: Record<string, string> = {
+const HEAD: Record<string, string> = Object.assign(Object.create(null), {
   // titles and headings of generated documents
   "MQTT client": "ម៉ាស៊ីនភ្ញៀវ MQTT",
   "MQTT publish tester": "ឧបករណ៍សាកល្បងការផ្សាយ MQTT",
@@ -136,9 +137,9 @@ const HEAD: Record<string, string> = {
   "Route definition": "និយមន័យ route",
   "Declared directives": "Directive ដែលបានប្រកាស",
   "Reflection list": "បញ្ជី reflection",
-};
+});
 
-const EXACT: Record<string, string> = {
+const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   // notes and plan lines
   "Dry run: nothing was sent.": "Dry run៖ មិនបានផ្ញើអ្វីទេ។",
   "DRY RUN: nothing was sent.": "DRY RUN៖ មិនបានផ្ញើអ្វីទេ។",
@@ -321,10 +322,11 @@ const EXACT: Record<string, string> = {
   "the endpoint answers with a 2xx status (any 2xx)": "endpoint ឆ្លើយជាមួយស្ថានភាព 2xx (2xx ណាមួយ)",
   "the endpoint answers with a 2xx status (and echoes the challenge value)": "endpoint ឆ្លើយជាមួយស្ថានភាព 2xx (ហើយឆ្លុះតម្លៃ challenge)",
   "Rule of thumb: never reuse or renumber a field, reserve what you delete, add instead of change.": "ច្បាប់ទូទៅ៖ កុំប្រើឡើងវិញ ឬដាក់លេខវាលថ្មី, បម្រុងទុកអ្វីដែលលុប, បន្ថែមជំនួសឱ្យការផ្លាស់ប្តូរ។",
-};
+});
 
 /** Message templates with data: [pattern, replacement] (replacement uses $1.. for the captured identifiers and numbers). */
 const PATTERNS: [RegExp, string][] = [
+  [/^FAILED \(([\w-]+)\) after (\d+(?:\.\d+)?) ms: (.+)$/, "បរាជ័យ ($1) បន្ទាប់ពី $2 ms៖ $3"],
   [/^Dry ?run: (\d+) request\(s\) prepared, nothing was sent\.$/i, "DRY RUN៖ បានរៀបចំសំណើ $1 ប៉ុន្តែមិនបានផ្ញើអ្វីទេ។"],
   [/^Assertions planned: (\d+) \(evaluated when the run is not a dry run\)\.$/, "ការអះអាងដែលបានគ្រោង៖ $1 (វាយតម្លៃនៅពេលមិនមែន dry run)។"],
   [/^Request chain: (\d+) step\(s\) \(dry run\)$/, "ខ្សែសង្វាក់សំណើ៖ $1 ជំហាន (dry run)"],
@@ -363,7 +365,8 @@ const PATTERNS: [RegExp, string][] = [
   [/^Fields counted: (\d+)\s+Aliased fields: (\d+)$/, "វាលដែលរាប់៖ $1   វាលដែលមាន alias៖ $2"],
   [/^Deepest nesting: (\d+) \(limit (\d+)\)$/, "ជម្រៅជាន់ក្នុងជ្រៅបំផុត៖ $1 (ដែនកំណត់ $2)"],
   [/^Entries: (\d+) of (\d+) after filters\. This tool keeps no history: the list exists only in this run\.$/, "ធាតុ៖ $1 ក្នុងចំណោម $2 បន្ទាប់ពីត្រង។ ឧបករណ៍នេះមិនរក្សាប្រវត្តិទេ៖ បញ្ជីមានតែក្នុងការដំណើរការនេះ។"],
-  [/^Body: (\d+) chars of GraphQL(?:, (\d+) variables)?$/, "Body៖ GraphQL $1 តួអក្សរ"],
+  [/^Body: (\d+) chars of GraphQL, (\d+) variables$/, "Body៖ GraphQL $1 តួអក្សរ, អថេរ $2"],
+  [/^Body: (\d+) chars of GraphQL$/, "Body៖ GraphQL $1 តួអក្សរ"],
   [/^Security schemes \((\d+)\):$/, "គ្រោងការណ៍សុវត្ថិភាព ($1)៖"],
   [/^Multipart parts \((\d+), (.+) of data\):$/, "ផ្នែក multipart ($1, ទិន្នន័យ $2)៖"],
   [/^Line endings: (.+)$/, "ចុងបន្ទាត់៖ $1"],
@@ -558,7 +561,21 @@ Object.assign(EXACT, {
   "Scripts:": "ស្គ្រីប៖",
 });
 
+Object.assign(EXACT, {
+  "One request message, then the server sends 0..n response messages and finishes with trailers (grpc-status). The client may cancel at any time; DEADLINE_EXCEEDED applies to the whole stream.": "ផ្ញើសំណើមួយ រួចម៉ាស៊ីនមេផ្ញើសារឆ្លើយតប 0..n ហើយបញ្ចប់ដោយ trailers (grpc-status)។ ម៉ាស៊ីនភ្ញៀវអាចបោះបង់គ្រប់ពេល។ DEADLINE_EXCEEDED អនុវត្តចំពោះស្ទ្រីមទាំងមូល។",
+  "Finding: the stream completed with OK but sent no message (an empty stream is legal; check the filter).": "លទ្ធផល៖ ស្ទ្រីមបញ្ចប់ដោយ OK តែគ្មានសារ (ស្ទ្រីមទទេអាចទទួលយកបាន សូមពិនិត្យតម្រង)។",
+  "Finding: the deadline expired. For streams the deadline covers the whole call: raise -max-time or send keepalive messages.": "លទ្ធផល៖ ផុតពេលកំណត់សម្រាប់ការហៅទាំងមូល។ បង្កើន -max-time ឬផ្ញើសារ keepalive។",
+  "Finding: UNAVAILABLE mid-stream usually means a connection reset or proxy idle timeout: check keepalive (grpc.keepalive_time_ms) and load balancer timeouts.": "លទ្ធផល៖ UNAVAILABLE ក្នុងពេលស្ទ្រីមច្រើនបណ្តាលមកពីការតភ្ជាប់ត្រូវបានកំណត់ឡើងវិញ ឬ proxy ផុតពេលរង់ចាំ។ ពិនិត្យ keepalive (grpc.keepalive_time_ms) និងពេលរង់ចាំរបស់ឧបករណ៍ចែកបន្ទុក។",
+  "Finding: UNIMPLEMENTED means the path /package.Service/Method does not exist on the server: check the package and service name spelling.": "លទ្ធផល៖ UNIMPLEMENTED មានន័យថាគ្មានផ្លូវ /package.Service/Method លើម៉ាស៊ីនមេ។ ពិនិត្យអក្ខរាវិរុទ្ធឈ្មោះកញ្ចប់ និងសេវា។",
+  "first message contains the expected JSON": "សារដំបូងមាន JSON ដែលរំពឹងទុក"
+});
+MSG.push(
+  [/^status ([A-Z_]+|none) \(expected ([A-Z_]+)\)$/, "ស្ថានភាព $1 (រំពឹង $2)"],
+  [/^latency (\d+(?:\.\d+)?) ms \(limit (\d+) ms\)$/, "រយៈពេលរង់ចាំ $1 ms (កម្រិត $2 ms)"],
+);
 PATTERNS.push(
+  [/^Finding: (\d+) responses on a client-streaming call: only one is allowed, the server violates the contract\.$/, "លទ្ធផល៖ ម៉ាស៊ីនមេផ្ញើការឆ្លើយតប $1 សម្រាប់ការហៅ client-streaming ដែលអនុញ្ញាតតែមួយ។ នេះបំពានកិច្ចសន្យា។"],
+  [/^Finding: (\d+) message\(s\) were planned but the log says (\d+) were sent\.$/, "លទ្ធផល៖ គ្រោងផ្ញើ $1 សារ តែកំណត់ហេតុបង្ហាញថាបានផ្ញើ $2 សារ។"],
   [/^Generated PowerShell helpers for (.+)\.$/, "ជំនួយ PowerShell ដែលបានបង្កើតសម្រាប់ $1។"],
   [/^Local file for the cURL command: (.+)$/, "ឯកសារក្នុងម៉ាស៊ីនសម្រាប់ពាក្យបញ្ជា cURL៖ $1"],
   [/^Encoded body \((\d+) bytes\): (.+)$/, "Body ដែលបានអ៊ិនកូដ ($1 បៃ)៖ $2"],
@@ -587,6 +604,21 @@ PATTERNS.push(
   [/^Target host (.+) is loopback: the request leaves YOUR browser and goes straight to it; ShadowTools servers never see it\.$/, "ម៉ាស៊ីនគោលដៅ $1 ជា loopback៖ សំណើចេញពីកម្មវិធីរុករករបស់អ្នក ហើយទៅត្រង់ទីនោះ ម៉ាស៊ីនបម្រើ ShadowTools មិនឃើញទេ។"],
   [/^Actual types of (\d+) leaf value\(s\)$/, "ប្រភេទពិតនៃតម្លៃស្លឹក $1"],
   [/^Welch t \(mean\): (\S+) \(likely a real difference in the mean\)$/, "Welch t (មធ្យម)៖ $1 (ទំនងជាភាពខុសគ្នាពិតនៃមធ្យម)"],
+);
+
+/** `# <API name> <what the document is>` titles of the generated documents; the API name is the user's. */
+const DOC_TITLE: Record<string, string> = {
+  authentication: "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ",
+  errors: "កំហុស",
+  "integration guide": "មគ្គុទ្ទេសក៍តភ្ជាប់",
+  "quick start": "ការចាប់ផ្តើមរហ័ស",
+  requests: "សំណើ",
+  responses: "ការឆ្លើយតប",
+  "usage examples": "ឧទាហរណ៍ប្រើប្រាស់",
+};
+PATTERNS.push(
+  [/^# (.+) (authentication|errors|integration guide|quick start|requests|responses|usage examples)$/, "# $1៖ $2"],
+  [/^Request failed \(([\w-]+)\) after (\d+) ms: (.+)$/, "សំណើបរាជ័យ ($1) បន្ទាប់ពី $2 ms៖ $3"],
 );
 
 const trMsg = (s: string): string => {
@@ -633,7 +665,7 @@ function khBody(b: string): string {
   }
   const gen = /^\[([\w-]+)\](\s+)(.*)$/.exec(b);
   if (gen && !TAG[gen[1]]) return `[${gen[1]}]${gen[2]}${trMsg(gen[3])}`;
-  for (const [re, to] of PATTERNS) if (re.test(b)) return b.replace(re, to);
+  for (const [re, to] of PATTERNS) if (re.test(b)) return b.replace(re, to).replace(/៖ ([a-z ]+)$/, (all, kind: string) => (DOC_TITLE[kind] ? `៖ ${DOC_TITLE[kind]}` : all));
   const sev = SEV_RE.exec(b);
   if (sev && TAG[sev[1]]) {
     const r = sev[3];
@@ -647,7 +679,7 @@ function khBody(b: string): string {
 const khLineNum = (s: string): string => s.replace(/ \(line (\d+)\)/, " (បន្ទាត់ $1)");
 
 /** Translates one line, keeping indentation and list / checkbox prefixes. */
-export function khApiLine(line: string): string {
+export function khApiLine(line: string, known = true): string {
   if (!line.trim()) return line;
   const m = /^(\s*(?:- \[ \] |\[ \] |- |## |# )?)(.*)$/.exec(line);
   if (!m) return line;
@@ -655,36 +687,39 @@ export function khApiLine(line: string): string {
   const whole = khBody(line);
   if (whole !== line) return whole;
   const rest = khBody(m[2]);
-  return rest !== m[2] ? m[1] + rest : line;
+  return rest !== m[2] ? m[1] + rest : ((known ? khKnownLine(line) : undefined) ?? line);
 }
 
-export function khApiText(text: string): string {
-  return text.split("\n").map(khApiLine).join("\n");
+export function khApiText(text: string, known = true): string {
+  return text.split("\n").map((l) => khApiLine(l, known)).join("\n");
 }
 
-function walk(v: unknown): unknown {
-  if (typeof v === "string") return v.includes("\n") ? khApiText(v) : khApiLine(v);
-  if (Array.isArray(v)) return v.map(walk);
-  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+function walk(v: unknown, known: boolean): unknown {
+  if (typeof v === "string") return v.includes("\n") ? khApiText(v, known) : khApiLine(v, known);
+  if (Array.isArray(v)) return v.map((x) => walk(x, known));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, known)]));
   return v;
 }
 
-/** Khmer pages only: translates the known prose of a finished result. English (and any other language) is returned untouched. */
-export function localizeApi(r: EngineResult): EngineResult {
+/** Khmer pages only: translates the known prose of a finished result. English (and any other language) is returned untouched.
+ * `known` = false (the tool was asked for English text) leaves the line dictionary (kh-lines.ts) out. */
+export function localizeApi(r: EngineResult, known = true): EngineResult {
   if (!isKhmer() || r === null || typeof r !== "object" || r instanceof FileOut) return r;
   if (r instanceof TextOut) {
     const mime = r.mime;
     let text = r.text;
     if (/json/.test(mime)) {
       try {
-        text = JSON.stringify(walk(JSON.parse(r.text)), null, 2) + (r.text.endsWith("\n") ? "\n" : "");
+        text = JSON.stringify(walk(JSON.parse(r.text), known), null, 2) + (r.text.endsWith("\n") ? "\n" : "");
       } catch {
         return r;
       }
     } else if (/^text\/(plain|markdown)/.test(mime)) {
-      text = khApiText(r.text);
+      text = khApiText(r.text, known);
     } else return r;
-    return text === r.text ? r : new TextOut(text, r.filename, r.mime, r.meta, r.batchItems);
+    const note = r.meta?.note;
+    const meta = known && typeof note === "string" ? { ...r.meta, note: khKnownLine(note) ?? note } : r.meta;
+    return text === r.text && meta?.note === note ? r : new TextOut(text, r.filename, r.mime, meta, r.batchItems);
   }
-  return walk(r) as EngineResult;
+  return walk(r, known) as EngineResult;
 }

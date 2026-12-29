@@ -15,9 +15,7 @@ class DatabaseUpgradeTest {
 
     @Test
     void populatedUpgradeRetainsHistoricalViolationsAndRejectsNewOnes() {
-        var dataSource = new DriverManagerDataSource(
-                "jdbc:h2:mem:t08-upgrade;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1",
-                "sa", "");
+        var dataSource = database("t08-upgrade");
         Flyway.configure().dataSource(dataSource).target("79").load().migrate();
         var jdbc = new JdbcTemplate(dataSource);
         UUID feedback = UUID.randomUUID();
@@ -110,6 +108,28 @@ class DatabaseUpgradeTest {
         assertThat(jdbc.queryForObject(name, String.class, "color-picker")).isEqualTo("កម្មវិធីជ្រើសរើសពណ៌");
         assertThat(jdbc.queryForObject(name, String.class, "hex-to-rgb")).isEqualTo("បម្លែង HEX ទៅ RGB");
         assertThat(jdbc.queryForObject(name, String.class, "hex-color-picker")).isEqualTo("edited by admin");
+    }
+
+    @Test
+    void testManagementUpgradeGivesEveryExistingToolAnUntestedStateAndKeepsData() {
+        var dataSource = database("v93-testing");
+        Flyway.configure().dataSource(dataSource).target("92").load().migrate();
+        var jdbc = new JdbcTemplate(dataSource);
+        UUID user = account(jdbc, "keeper@example.test");
+        Integer tools = jdbc.queryForObject("select count(*) from tool_definitions", Integer.class);
+
+        Flyway.configure().dataSource(dataSource).load().migrate();
+
+        assertThat(tools).isPositive();
+        assertThat(jdbc.queryForObject("select count(*) from tool_definitions", Integer.class)).isEqualTo(tools);
+        assertThat(jdbc.queryForObject("""
+                select count(*) from tool_test_states s join tool_definitions t on t.id = s.tool_id
+                where s.version = 0 and s.automated_status = 'NOT_TESTED' and s.manual_status = 'NOT_TESTED'
+                  and s.overall_status = 'PENDING' and not s.retest_required and not s.draft
+                """, Integer.class)).isEqualTo(tools);
+        assertThat(jdbc.queryForObject("select count(*) from tool_test_history", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("select email from users where id = ?", String.class, user))
+                .isEqualTo("keeper@example.test");
     }
 
     /** The URL may point at a real PostgreSQL through TEST_UPGRADE_DB_URL, with one schema per test. */

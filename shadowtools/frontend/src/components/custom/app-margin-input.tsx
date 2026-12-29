@@ -3,6 +3,7 @@
 /* One margin field for the whole app: Top / Right / Bottom / Left laid out around a small page, so it is clear which
  * side each number sets. The lock in the middle links all four: typing in one sets them all. Empty means "use the
  * default", which is shown as the placeholder (same rule as every other number field). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Link2, Link2Off } from "lucide-react";
 import * as React from "react";
 import { Input } from "@/components/ui/input";
@@ -34,7 +35,7 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function AppMarginInput({
   idPrefix,
-  label = "Margins",
+  label: labelProp,
   value,
   defaults = {},
   onChange,
@@ -46,6 +47,8 @@ export function AppMarginInput({
   presets,
   hint,
 }: AppMarginInputProps) {
+  const { t } = useOptionalI18n();
+  const label = labelProp ?? t("sharedUi.margins");
   const allSame = SIDES.every((s) => value[s] === value.top);
   const [linked, setLinked] = React.useState(false);
 
@@ -58,7 +61,7 @@ export function AppMarginInput({
   const box = (side: MarginSide, pos: string) => (
     <div className={cn("flex flex-col items-center gap-0.5", pos)}>
       <label htmlFor={`${idPrefix}${cap(side)}`} className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-        {cap(side)}
+        {t(`sharedUi.${side}`)}
       </label>
       <Input
         id={`${idPrefix}${cap(side)}`}
@@ -70,7 +73,7 @@ export function AppMarginInput({
         placeholder={defaults[side] !== undefined ? String(defaults[side]) : "0"}
         onChange={(e) => set(side, e.target.value)}
         disabled={disabled}
-        aria-label={`${cap(side)} margin (${unit})`}
+        aria-label={t("sharedUi.marginAria", { side: t(`sharedUi.${side}`), unit })}
         className="w-[4.5rem] px-2 text-center tabular-nums"
         data-testid={`margin-${side}`}
       />
@@ -94,7 +97,7 @@ export function AppMarginInput({
               if (next && !allSame) onChange({ top: value.top, right: value.top, bottom: value.top, left: value.top });
             }}
             aria-pressed={linked}
-            title={linked ? "Unlink: set each side on its own" : "Link: one value for all sides"}
+            title={t(linked ? "sharedUi.unlinkSides" : "sharedUi.linkSides")}
             className={cn(
               "flex items-center gap-1 rounded-md px-2 py-1 text-xs transition hover:bg-muted",
               linked ? "text-primary" : "text-muted-foreground",
@@ -102,14 +105,14 @@ export function AppMarginInput({
             data-testid="margin-link"
           >
             {linked ? <Link2 className="h-3.5 w-3.5" aria-hidden="true" /> : <Link2Off className="h-3.5 w-3.5" aria-hidden="true" />}
-            {linked ? "All sides" : "Each side"}
+            {t(linked ? "sharedUi.allSides" : "sharedUi.eachSide")}
           </button>
         </div>
         {box("right", "col-start-3 row-start-2")}
         {box("bottom", "col-start-2 row-start-3")}
       </div>
       {presets && presets.length > 0 && (
-        <div className="flex flex-wrap gap-1.5 sm:max-w-sm" role="group" aria-label={`${label} presets`}>
+        <div className="flex flex-wrap gap-1.5 sm:max-w-sm" role="group" aria-label={t("sharedUi.presets", { label })}>
           {presets.map((p) => {
             const active = SIDES.every((s) => (value[s] === "" ? defaults[s] : value[s]) === p.value);
             return (

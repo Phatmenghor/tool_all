@@ -174,7 +174,13 @@ export const distCalcTools: Record<string, IdTool> = {
       const timed = items.filter((i) => i.timestampMs !== null);
       const byTime = [...timed].sort((a, b) => a.timestampMs! - b.timestampMs! || a.index - b.index).map((i) => i.index);
       const byText = [...items].sort((a, b) => (a.value < b.value ? -1 : a.value > b.value ? 1 : a.index - b.index)).map((i) => i.index);
-      const duplicates = [...new Set(rows.filter((v, i) => rows.indexOf(v) !== i))];
+      const seen = new Set<string>();
+      const repeated = new Set<string>();
+      for (const value of rows) {
+        if (seen.has(value)) repeated.add(value);
+        else seen.add(value);
+      }
+      const duplicates = [...repeated];
       const [a, b] = items;
       const delta = a.timestampMs !== null && b.timestampMs !== null ? b.timestampMs - a.timestampMs : null;
       return {

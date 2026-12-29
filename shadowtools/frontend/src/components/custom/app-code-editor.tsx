@@ -164,10 +164,10 @@ export function AppCodeEditor({
               )}
             >
               <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-success" : "bg-destructive")} aria-hidden="true" />
-              {jsonState.valid ? "Valid JSON" : "Invalid JSON"}
+              {t(jsonState.valid ? "sharedUi.validJson" : "sharedUi.invalidJson")}
             </span>
           )}
-          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">Modified</span>}
+          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">{t("sharedUi.modified")}</span>}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -179,12 +179,12 @@ export function AppCodeEditor({
                 variant="ghost"
                 disabled={!jsonState.valid}
                 data-testid="code-editor-format"
-                title="Format"
+                title={t("sharedUi.format")}
                 onClick={handleFormat}
                 leftIcon={<Sparkles className="h-3 w-3" />}
                 className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
               >
-                <span className="sr-only sm:not-sr-only">Format</span>
+                <span className="sr-only sm:not-sr-only">{t("sharedUi.format")}</span>
               </AppButton>
               <AppButton
                 type="button"
@@ -192,12 +192,12 @@ export function AppCodeEditor({
                 variant="ghost"
                 disabled={!jsonState.valid}
                 data-testid="code-editor-minify"
-                title="Minify"
+                title={t("sharedUi.minify")}
                 onClick={handleMinify}
                 leftIcon={<Minimize2 className="h-3 w-3" />}
                 className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
               >
-                <span className="sr-only sm:not-sr-only">Minify</span>
+                <span className="sr-only sm:not-sr-only">{t("sharedUi.minify")}</span>
               </AppButton>
             </>
           )}
@@ -207,12 +207,12 @@ export function AppCodeEditor({
               size="sm"
               variant="ghost"
               data-testid="code-editor-reset"
-              title="Reset"
+              title={t("sharedUi.reset")}
               onClick={() => onChange(originalValue)}
               leftIcon={<RotateCcw className="h-3 w-3" />}
               className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
             >
-              <span className="sr-only sm:not-sr-only">Reset</span>
+              <span className="sr-only sm:not-sr-only">{t("sharedUi.reset")}</span>
             </AppButton>
           )}
           {onClear && (
@@ -221,12 +221,12 @@ export function AppCodeEditor({
               size="sm"
               variant="ghost"
               data-testid="code-editor-clear"
-              title="Clear"
+              title={t("sharedUi.clear")}
               onClick={onClear}
               leftIcon={<RotateCcw className="h-3 w-3" />}
               className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
             >
-              <span className="sr-only sm:not-sr-only">Clear</span>
+              <span className="sr-only sm:not-sr-only">{t("sharedUi.clear")}</span>
             </AppButton>
           )}
           <AppButton
@@ -235,12 +235,12 @@ export function AppCodeEditor({
             variant="ghost"
             disabled={!value}
             data-testid="code-editor-copy"
-            title={copied ? "Copied" : "Copy"}
+            title={t(copied ? "sharedUi.copied" : "sharedUi.copy")}
             onClick={() => void handleCopy()}
             leftIcon={copied ? <Check className="h-3 w-3 text-success" /> : <Copy className="h-3 w-3" />}
             className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
           >
-            <span className="sr-only sm:not-sr-only">{copied ? "Copied" : "Copy"}</span>
+            <span className="sr-only sm:not-sr-only">{t(copied ? "sharedUi.copied" : "sharedUi.copy")}</span>
           </AppButton>
           <AppDownloadMenu
             text={value}
@@ -258,13 +258,13 @@ export function AppCodeEditor({
             size="sm"
             variant="ghost"
             data-testid="code-editor-fullscreen"
-            title={fullscreen ? "Exit" : "Fullscreen"}
+            title={t(fullscreen ? "sharedUi.exit" : "sharedUi.fullscreen")}
             aria-pressed={fullscreen}
             onClick={() => setFullscreen((f) => !f)}
             leftIcon={fullscreen ? <X className="h-3 w-3" /> : <Maximize2 className="h-3 w-3" />}
             className="h-7 gap-0 px-1.5 text-xs sm:gap-1 sm:px-2"
           >
-            <span className="sr-only sm:not-sr-only">{fullscreen ? "Exit" : "Fullscreen"}</span>
+            <span className="sr-only sm:not-sr-only">{t(fullscreen ? "sharedUi.exit" : "sharedUi.fullscreen")}</span>
           </AppButton>
         </div>
       </div>
@@ -318,7 +318,7 @@ export function AppCodeEditor({
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-sm">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" aria-hidden="true" />
-              Updating…
+              {t("sharedUi.updating")}
             </span>
           </div>
         )}
@@ -338,7 +338,7 @@ export function AppCodeEditor({
       {/* Status Footer */}
       <div className="flex items-center justify-between border-t border-border/50 bg-muted/20 px-3 py-1 font-mono text-xs text-muted-foreground">
         <span>
-          {lines.length} {lines.length === 1 ? "line" : "lines"} · {value.length} chars
+          {lines.length} {t(lines.length === 1 ? "sharedUi.line" : "sharedUi.lines")} · {value.length} {t("sharedUi.chars")}
         </span>
         <span id={shortcutHintId}>{t(readOnly ? "codeEditor.readOnly" : "codeEditor.indentShortcut")}</span>
       </div>

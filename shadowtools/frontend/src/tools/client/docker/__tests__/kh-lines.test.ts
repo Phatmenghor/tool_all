@@ -62,3 +62,8 @@ describe("Khmer explanatory lines of generated Docker output", () => {
     expect(env).toContain("holds a real-looking secret");
   });
 });
+
+it("translates headings and named comment lines, keeping commands and logs", () => {
+  const out = khComments("## Host configuration\n# Create network db-net\n#   (then start Docker Desktop or your distribution again)\ndocker network create db-net\nERROR db down");
+  expect(out.split("\n")).toEqual(["## ការកំណត់ម៉ាស៊ីនមេ", "# បង្កើតបណ្ដាញ db-net", "#   (រួចចាប់ផ្តើម Docker Desktop ឬ distribution របស់អ្នកម្ដងទៀត)", "docker network create db-net", "ERROR db down"]);
+});

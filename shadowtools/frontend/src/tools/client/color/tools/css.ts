@@ -1,3 +1,4 @@
+import { khActive } from "../core/kh";
 /* Group 8: CSS and frontend colour tools (35 tools). */
 import type { Opts } from "../../shared/opts";
 import { BLACK, WHITE, parsePaletteText, swatches } from "../core/kit";
@@ -494,7 +495,7 @@ const bootstrapConfig = makeTool(
     const ok = readColor(o, "success", "success", "#198754");
     const d = readColor(o, "danger", "danger", "#dc3545");
     const sc = bootstrapScale(p);
-    const scss = `$primary: ${hexOf(p)};\n$secondary: ${hexOf(s)};\n$success: ${hexOf(ok)};\n$danger: ${hexOf(d)};\n\n// Generated primary tint/shade tokens\n${sc.map((x) => `$primary-${x.key}: ${hexOf(x.color)};`).join("\n")}\n`;
+    const scss = `$primary: ${hexOf(p)};\n$secondary: ${hexOf(s)};\n$success: ${hexOf(ok)};\n$danger: ${hexOf(d)};\n\n// ${khActive() ? "អថេរសម្រាប់ពណ៌ចម្បងស្រាល និងចាស់" : "Generated primary tint/shade tokens"}\n${sc.map((x) => `$primary-${x.key}: ${hexOf(x.color)};`).join("\n")}\n`;
     return textOut(scss, "bootstrap-colors.scss", "text/x-scss", { tokens: sc.length + 4 });
   },
   [

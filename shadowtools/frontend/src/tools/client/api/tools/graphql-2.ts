@@ -425,7 +425,7 @@ const schemaComparison = defineTool({
   nameKh: "ឧបករណ៍ប្រៀបធៀប GraphQL Schema",
   desc: [
     "Compares two schemas (old in the first box, new in the second) and lists every difference: types, fields, arguments, enum values, union members, interfaces, directives and field type changes, with the number of breaking changes.",
-    "ប្រៀបធៀប schema ពីរ (ចាស់ក្នុងប្រអប់ទីមួយ ថ្មីក្នុងប្រអប់ទីពីរ) ហើយរាយភាពខុសគ្នាទាំងអស់៖ ប្រភេទ វាល អាគុយម៉ង់ តម្លៃ enum សមាជិក union interface directive និងការផ្លាស់ប្តូរប្រភេទវាល ជាមួយចំនួនការផ្លាស់ប្តូរដែលបំបែក។",
+    "ប្រៀបធៀប schema ពីរ (ចាស់ក្នុងប្រអប់ទីមួយ ថ្មីក្នុងប្រអប់ទីពីរ) ហើយរាយភាពខុសគ្នាទាំងអស់៖ ប្រភេទ វាល អាគុយម៉ង់ តម្លៃ enum សមាជិក union interface directive និងការផ្លាស់ប្តូរប្រភេទវាល ជាមួយចំនួនការផ្លាស់ប្តូរដែលបំបែកភាពឆបគ្នា។",
   ],
   use: [
     "Use it to see what changed between two schema versions; use the Breaking Change Detector for the safety verdict.",
@@ -482,10 +482,10 @@ const FIXES: Record<string, string> = {
   INPUT_FIELD_DEFAULT_VALUE_CHANGE: "Clients relying on the old default will see different results; announce it.",
 };
 const breaking = defineTool({
-  nameKh: "ឧបករណ៍រកការផ្លាស់ប្តូរដែលបំបែក GraphQL",
+  nameKh: "ឧបករណ៍រកការផ្លាស់ប្តូរដែលបំបែកភាពឆបគ្នា GraphQL",
   desc: [
     "Finds breaking and dangerous changes between an old and a new schema with graphql-js findBreakingChanges and findDangerousChanges, explains each with the safe alternative and suggests the semantic version bump.",
-    "រកការផ្លាស់ប្តូរដែលបំបែក និងគ្រោះថ្នាក់រវាង schema ចាស់ និងថ្មី ដោយ findBreakingChanges និង findDangerousChanges របស់ graphql-js ពន្យល់នីមួយៗជាមួយជម្រើសសុវត្ថិភាព ហើយណែនាំការកើនកំណែ semantic។",
+    "រកការផ្លាស់ប្តូរដែលបំបែកភាពឆបគ្នា និងគ្រោះថ្នាក់រវាង schema ចាស់ និងថ្មី ដោយ findBreakingChanges និង findDangerousChanges របស់ graphql-js ពន្យល់នីមួយៗជាមួយជម្រើសសុវត្ថិភាព ហើយណែនាំការកើនកំណែ semantic។",
   ],
   use: [
     "Use it in a release check so clients are not broken by a schema change.",
@@ -497,7 +497,7 @@ const breaking = defineTool({
     areaOpt("other", SDL_V2, ["The NEW schema (SDL).", "schema ថ្មី (SDL)។"], true),
     selectOpt("failOn", ["breaking", "dangerous"], "breaking", [
       "Verdict fails on breaking changes only, or on dangerous ones too.",
-      "សេចក្តីសម្រេចបរាជ័យលើការផ្លាស់ប្តូរដែលបំបែកតែប៉ុណ្ណោះ ឬលើគ្រោះថ្នាក់ផងដែរ។",
+      "សេចក្តីសម្រេចបរាជ័យលើការផ្លាស់ប្តូរដែលបំបែកភាពឆបគ្នាតែប៉ុណ្ណោះ ឬលើគ្រោះថ្នាក់ផងដែរ។",
     ]),
   ],
   samples: [

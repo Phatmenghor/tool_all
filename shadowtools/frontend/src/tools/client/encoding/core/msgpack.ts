@@ -1,6 +1,6 @@
 /* MessagePack (full spec incl. ext and the timestamp extension -1) <-> JSON-like values with `$` markers for the non-JSON types. */
 import { decodeBase, encodeBase } from "./base-codecs";
-import { toHex, fromHex, utf8, utf8Strict, LIMITS, concat } from "./bytes";
+import { toHex, fromHex, utf8, utf8Strict, LIMITS, concatAll } from "./bytes";
 import { fail, type Pair } from "./errors";
 import { F64, hasOnly, isObj, type JsonVal } from "./values";
 
@@ -325,7 +325,7 @@ export function encodeMsgpack(value: JsonVal): Uint8Array {
     }
   };
   walk(value, 0);
-  return concat(...o.parts);
+  return concatAll(o.parts);
 }
 
 function f64bits(v: number): bigint {

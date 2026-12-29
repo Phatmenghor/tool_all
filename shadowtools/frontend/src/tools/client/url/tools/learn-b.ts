@@ -112,7 +112,7 @@ export const REFS_B: Record<string, RefDef> = {
   },
   "absolute-and-relative-url-reference": {
     en: "Absolute and Relative URL Reference",
-    kh: "ឯកសារយោង URL Absolute និង Relative",
+    kh: "ឯកសារយោងអំពីURL ដាច់ខាត និង URL ធៀប",
     ov: [
       "An absolute URL has a scheme. A relative reference leaves parts out and is resolved against a base URL (the page URL or the base element).",
       "URL absolute មាន scheme។ relative reference ទុកផ្នែកខ្លះចោល ហើយដោះស្រាយធៀបនឹង URL មូលដ្ឋាន (URL ទំព័រ ឬ ធាតុ base)។",
@@ -166,7 +166,7 @@ export const REFS_B: Record<string, RefDef> = {
   },
   "url-normalization-reference": {
     en: "URL Normalization Reference",
-    kh: "ឯកសារយោង URL Normalization",
+    kh: "ឯកសារយោងអំពីការធ្វើឱ្យ URL មានទម្រង់ស្តង់ដារ",
     ov: [
       "Normalization rewrites a URL into a standard form so that equivalent URLs compare equal, using only changes that do not change what it identifies.",
       "Normalization សរសេរ URL ឡើងវិញជាទម្រង់ស្តង់ដារ ដើម្បីឲ្យ URL ស្មើគ្នាប្រៀបធៀបស្មើ ដោយប្រើតែការផ្លាស់ប្តូរដែលមិនប្តូរអ្វីដែលវាកំណត់។",
@@ -256,7 +256,7 @@ export const REFS_B: Record<string, RefDef> = {
   },
   "url-template-reference": {
     en: "URL Template Reference",
-    kh: "ឯកសារយោង URL Template",
+    kh: "ឯកសារយោងអំពីគំរូ URL",
     ov: [
       "A URI Template (RFC 6570) is a string with {variable} expressions that expand into a URI, for example /users/{id}{?page,sort}.",
       "URI Template (RFC 6570) គឺជាខ្សែអក្សរដែលមាន expression {variable} ដែលពង្រីកទៅជា URI ឧទាហរណ៍ /users/{id}{?page,sort}។",
@@ -299,7 +299,7 @@ export const REFS_B: Record<string, RefDef> = {
   },
   "url-pattern-reference": {
     en: "URL Pattern Reference",
-    kh: "ឯកសារយោង URL Pattern",
+    kh: "ឯកសារយោងអំពីលំនាំ URL",
     ov: [
       "URLPattern is a web standard for matching URLs with patterns such as /users/:id and /files/*. Many routers use similar but not identical syntax.",
       "URLPattern គឺជាស្តង់ដារវ៉ិបសម្រាប់ផ្គូផ្គង URL ជាមួយ pattern ដូចជា /users/:id និង /files/*។ router ជាច្រើនប្រើវាក្យសម្ព័ន្ធស្រដៀងគ្នា ប៉ុន្តែមិនដូចគ្នាទេ។",
@@ -358,7 +358,7 @@ export const REFS_B: Record<string, RefDef> = {
   },
   "url-redirect-reference": {
     en: "URL Redirect Reference",
-    kh: "ឯកសារយោង URL Redirect",
+    kh: "ឯកសារយោងអំពីការបញ្ជូនបន្តទៅ URL ផ្សេង",
     ov: [
       "A redirect is an HTTP response (3xx) with a Location header that sends the client to another URL.",
       "redirect គឺជាការឆ្លើយ HTTP (3xx) ដែលមាន header Location ដែលបញ្ជូន client ទៅ URL ផ្សេង។",

@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Custom Dataset & Bulk Generation: builders, conditional/formula/dependency/relationship datasets, bulk exporters and the dataset utilities (validate, analyze, compare, mask, split, merge ...). */
 import * as B from "../core/banks";
 import { DAY, isoDate } from "../core/fields";
@@ -784,7 +785,7 @@ export const customTools: Record<string, Body> = {
       const dups = [...groups.entries()].filter(([, v]) => v.length > 1);
       return dups.length
         ? dups.map(([key, v]) => ({ key: key, rows: v.join(","), count: v.length }))
-        : [{ key: "-", rows: "", count: 0, note: "no duplicates found" }];
+        : [{ key: "-", rows: "", count: 0, note: notice("no duplicates found", "រកមិនឃើញទិន្នន័យស្ទួនទេ") }];
     },
   }),
   "dataset-comparison-tool": {

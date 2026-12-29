@@ -3,6 +3,7 @@ import { CORE_TOPICS } from "../reference/core";
 import { KDF_TOPICS } from "../reference/kdf";
 import { PROTOCOL_TOPICS } from "../reference/protocols";
 import type { Topic } from "../reference/data";
+import { KH_TERMS } from "../reference/kh-terms";
 import { sel, text, tool, type CTool } from "../core/spec";
 
 export const REFERENCE_TOPICS: Record<string, Topic> = { ...CORE_TOPICS, ...KDF_TOPICS, ...PROTOCOL_TOPICS };
@@ -21,7 +22,7 @@ const makeTool = (t: Topic): CTool =>
           .filter((e) => !q || `${e.term} ${e.en} ${e.kh} ${e.example}`.toLowerCase().includes(q))
           .map((e) =>
             km
-              ? { term: e.term, description: e.kh || e.en, ...(e.example ? { example: e.example } : {}) }
+              ? { term: KH_TERMS[e.term] ?? e.term, description: e.kh || e.en, ...(e.example ? { example: e.example } : {}) }
               : { term: e.term, description: e.en, descriptionKh: e.kh, ...(e.example ? { example: e.example } : {}) },
           ),
         title: s.title,

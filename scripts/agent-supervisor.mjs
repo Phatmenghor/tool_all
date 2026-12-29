@@ -1,20 +1,21 @@
 /* Keeps the task queue staffed: node scripts/agent-supervisor.mjs   (stop: touch docs/parallel/STOP)
  * Normal mix codex 4, antigravity 2, claude 1. Slots a provider cannot fill (limit, sign-in, repeated failure) go to
  * Claude, up to 7. Nothing running is interrupted; the mix returns to normal when the provider does. A failed worker
- * has already put its task back in the queue (scripts/agent-worker.sh). State for the dashboard: docs/parallel/. */
+ * has already put its task back in the queue (scripts/agent-worker.sh); dead owners are re-queued by `task.sh reap`.
+ * Claude work the supervisor cannot start itself (headless claude signed out) is listed in docs/parallel/dispatch.json for
+ * the lead session. State for the dashboard: docs/parallel/. */
 import { execFileSync, spawn } from "node:child_process";
 import { appendFileSync, closeSync, existsSync, openSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { cpus, loadavg } from "node:os";
 import { PROFILES, readAll } from "./codex-accounts.mjs";
 import { fileURLToPath } from "node:url";
+import { plan } from "./agent-dispatch.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const file = (f) => root + f;
-// Claude about 75%, Codex 25% (user, 2026-12-28): 3+1, or 6+1 while the machine has room (user, 2026-12-29). Antigravity is disabled.
+// Claude 7 + one worker per Codex profile = 10 (user, 2026-12-29). Antigravity is disabled.
 const CODEX = PROFILES.map((p) => p.id); // codex1..codex3 = CODEX_HOME ~/.codex-account-N, each its own account
-const BASE = { claude: 3, codex1: 1, codex2: 1, codex3: 1 };
-const ROOMY = { claude: 5, codex1: 1, codex2: 1, codex3: 1 }; // user 2026-12-29: 5 Claude + 3 Codex profiles, Antigravity off
-const MAX_CLAUDE = 5;
+const MAX_CLAUDE = 7;
 const MINUTE = 60_000;
 // Matched against the last lines of a failed run only.
 const CAUSES = [
@@ -40,7 +41,21 @@ const sh = (cmd, args) => {
   }
 };
 const note = (text) => appendFileSync(file("docs/parallel/supervisor-history.log"), `${new Date().toISOString().slice(0, 19)} ${text}\n`);
-const pending = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => /^[WFV]\d+\tpending\t/.test(l)).length;
+const rows = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").slice(1).filter(Boolean).map((l) => {
+  const [id, status, owner, at, title] = l.split("\t");
+  return { id, status, owner, at, title };
+});
+const eligibility = (ai) => sh("bash", ["scripts/task.sh", "eligible", ai]).split("\n").filter(Boolean).map((l) => l.split("\t"));
+const writeJson = (name, value) => {
+  writeFileSync(file(`${name}.tmp`), JSON.stringify(value, null, 1));
+  renameSync(file(`${name}.tmp`), file(name));
+};
+function leaseOf(id) {
+  try {
+    const [pid, at] = readFileSync(file(`docs/parallel/heartbeats/${id}`), "utf8").trim().split(" ");
+    return { pid: pid === "-" ? null : Number(pid), ageSeconds: Math.round(Date.now() / 1000 - Number(at)) };
+  } catch { return null; }
+}
 // Includes workers started by hand or by an earlier supervisor, so a restart never doubles them.
 const running = (ai) => sh("pgrep", ["-f", `agent-worker.sh ${ai}$`]).split("\n").filter(Boolean).length;
 
@@ -78,6 +93,7 @@ function start(ai) {
   children.set(child.pid, { ai, log });
   child.on("exit", (code) => {
     children.delete(child.pid);
+    setTimeout(safeTick, 2000); // replace a finished worker at once while eligible tasks exist
     const p = providers[ai];
     if (code === 0) { Object.assign(p, { crashes: 0, probe: false }); lastOk[ai] = new Date().toISOString(); }
     if (code !== 10) return;
@@ -154,33 +170,42 @@ async function tick() {
     capacityAt = Date.now();
     await readCapacity().catch(() => {});
   }
-  const reasons = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, unavailable(ai)]));
+  const reasons = Object.fromEntries(["claude", ...CODEX].map((ai) => [ai, unavailable(ai)]));
   const m = machine();
   const free = Number.isNaN(m.memoryFreePercent) ? 100 : m.memoryFreePercent;
   const load = m.load;
-  const claudeActive = readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => /^[A-Z]+\d+\tactive\tclaude\t/.test(l)).length; // in-app Claude workers claim as claude
-  const mix = ROOMY;
-  // headless Claude needs `claude auth login`; in-app Claude workers are started by the lead session and are not counted here
-  const target = { claude: reasons.claude ? 0 : Math.min(MAX_CLAUDE, mix.claude), ...Object.fromEntries(CODEX.map((id) => [id, reasons[id] ? 0 : mix[id]])) };
+  const tasks = rows();
+  const claudeActive = tasks.filter((t) => t.status === "active" && t.owner === "claude").length; // in-app and headless
+  // headless Claude needs `claude auth login`; without it the lead session dispatches from docs/parallel/dispatch.json
+  const target = { claude: reasons.claude ? 0 : MAX_CLAUDE, ...Object.fromEntries(CODEX.map((id) => [id, reasons[id] ? 0 : 1])) };
   const swap = m.swapUsedMB;
   const busy = free < 15 || load > cpus().length * 2 || (swap > 8192 && free < 30) || m.swapDeltaMB > 500; // macOS keeps swap long after the pressure is gone; no new processes until it calms down
-  const active = Object.fromEntries(Object.keys(BASE).map((ai) => [ai, running(ai)]));
+  const active = Object.fromEntries(["claude", ...CODEX].map((ai) => [ai, running(ai)]));
   for (const [ai, p] of Object.entries(providers)) if (p.probe) target[ai] = Math.min(target[ai], 1);
-  const queue = pending();
+  const title = Object.fromEntries(tasks.map((t) => [t.id, t.title]));
+  const claudeList = eligibility("claude");
+  const codexList = eligibility("codex");
+  const eligibleFor = (list) => list.filter(([, why]) => why === "ok").map(([id]) => ({ id, title: title[id] }));
+  const claudeEligible = eligibleFor(claudeList), codexEligible = eligibleFor(codexList);
+  const held = claudeList.filter(([id, why]) => why !== "ok" && !codexEligible.some((t) => t.id === id)).map(([id, why]) => ({ id, why }));
   const activeCodex = CODEX.reduce((a, id) => a + active[id], 0);
   rescale(m, claudeActive + activeCodex);
-  // Codex profiles fill whatever the allowed total leaves after the in-app Claude workers
-  // allowedTotal is the recommended size for the lead session's in-app Claude workers; Codex profiles are not starved by it, only held back by `busy` below
-  const codexRoom = CODEX.some((id) => active[id] < target[id]) ? 1 : 0;
-  // one new worker per tick, so the load is measured before the next one
-  const next = busy || !queue || codexRoom <= 0 ? undefined : Object.keys(BASE).find((ai) => active[ai] < target[ai]);
+  const total = claudeActive + activeCodex;
+  // Codex profiles are not starved by allowedTotal (it sizes the Claude side), only held back by `busy` and the maximum.
+  // One new worker per tick, so the load is measured before the next one.
+  let next;
+  if (!busy && total < MAX_TOTAL) {
+    next = codexEligible.length ? CODEX.find((ai) => active[ai] < target[ai]) : undefined;
+    if (!next && claudeEligible.length && claudeActive < target.claude && total < allowedTotal) next = "claude";
+  }
+  const dispatch = plan({ allowedTotal, max: MAX_TOTAL, maxClaude: MAX_CLAUDE, codex: CODEX.map((id) => ({ id, active: active[id], target: target[id], reason: reasons[id] })), claudeActive, claudeEligible, codexEligible, busy, headlessClaude: !reasons.claude });
+  writeJson("docs/parallel/dispatch.json", { at: new Date().toISOString(), heartbeat: "each dispatched agent: bash scripts/task.sh claim claude <id>, then bash scripts/task.sh heartbeat <id> at least every 3 hours", ...dispatch, held });
   if (next) start(next);
   const summary = JSON.stringify([target, reasons]);
   if (summary !== previous) note(`mix ${Object.entries(target).map(([a, n]) => `${a}=${n}`).join(" ")}${Object.entries(reasons).filter(([, r]) => r).map(([a, r]) => `; ${a}: ${r}`).join("")}`);
   previous = summary;
-  const state = { at: new Date().toISOString(), profiles: Object.fromEntries(Object.entries(profiles).map(([id, r]) => [id, { auth: r.auth, plan: r.plan, workspace: r.workspace, allowed: r.allowed, reachedType: r.reachedType, usedPrimary: r.usedPrimary, usedSecondary: r.usedSecondary, resetsPrimary: r.resetsPrimary, resetsSecondary: r.resetsSecondary, retryAt: r.retryAt, readAt: new Date(r.readAt).toISOString(), lastOk: lastOk[id] ?? null, error: r.error ?? null }])), target, active, reasons, capacity: Object.fromEntries(Object.entries(providers).map(([a, p]) => [a, p.capacity])), pending: queue, memoryFree: free, load, holding: busy, machine: m, scale: { allowedTotal, max: MAX_TOTAL, claudeActive, totalActive: claudeActive + activeCodex }, done: { lastHour: tasksDone(1), last24h: tasksDone(24) } };
-  writeFileSync(file("docs/parallel/supervisor.json.tmp"), JSON.stringify(state));
-  renameSync(file("docs/parallel/supervisor.json.tmp"), file("docs/parallel/supervisor.json"));
+  const state = { at: new Date().toISOString(), profiles: Object.fromEntries(Object.entries(profiles).map(([id, r]) => [id, { auth: r.auth, plan: r.plan, workspace: r.workspace, allowed: r.allowed, reachedType: r.reachedType, usedPrimary: r.usedPrimary, usedSecondary: r.usedSecondary, resetsPrimary: r.resetsPrimary, resetsSecondary: r.resetsSecondary, retryAt: r.retryAt, readAt: new Date(r.readAt).toISOString(), lastOk: lastOk[id] ?? null, error: r.error ?? null }])), target, active, reasons, capacity: Object.fromEntries(Object.entries(providers).map(([a, p]) => [a, p.capacity])), pending: tasks.filter((t) => t.status === "pending").length, eligible: { claude: claudeEligible.length, codex: codexEligible.length }, assignments: tasks.filter((t) => t.status === "active").map((t) => ({ id: t.id, owner: t.owner, title: t.title, since: t.at, lease: leaseOf(t.id) })), idle: dispatch.idle, dispatch: dispatch.dispatch, memoryFree: free, load, holding: busy, machine: m, scale: { allowedTotal, max: MAX_TOTAL, claudeActive, totalActive: total }, done: { lastHour: tasksDone(1), last24h: tasksDone(24) } };
+  writeJson("docs/parallel/supervisor.json", state);
 }
 
 let ticking = false;

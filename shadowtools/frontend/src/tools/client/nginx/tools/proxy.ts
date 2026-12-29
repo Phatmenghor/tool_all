@@ -1,3 +1,4 @@
+import { khActive } from "../kh";
 /* Reverse Proxy & Routing group (14 tools): reverse proxy, load balancer, API gateway, WebSocket, TCP/UDP/gRPC proxies, rewrites,
  * redirects, path routing, failover and maintenance mode. */
 import { Block, cacheZone, limitReqZone, listenBlock, proxyBody, upstreamBlock, websocketMap, type UpstreamServer } from "../builders";
@@ -367,7 +368,7 @@ function streamScaffold(c: ToolCtx, build: (st: Block) => void, name: string) {
   build(body);
   const root: Block = full ? mainSection(c.g) : c.g.root();
   root.sub("stream", [], "st", (st) => st.push(body.nodes));
-  return emitConfig(c, root.nodes, name, ["# Place the stream block at the top level of nginx.conf (not inside http)."]);
+  return emitConfig(c, root.nodes, name, [(khActive() ? "# ដាក់ប្លុក stream នៅកម្រិតកំពូលនៃ nginx.conf ក្រៅប្លុក http។" : "# Place the stream block at the top level of nginx.conf (not inside http).")]);
 }
 
 const BACKENDS = (def: string) =>

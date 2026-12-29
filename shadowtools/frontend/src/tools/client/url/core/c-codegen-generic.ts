@@ -1,3 +1,4 @@
+import { expectedLabel } from "./kh-lines";
 /* Programs that validate, encode, normalize and edit the query of URLs, in 11 languages, with reference implementations used for the expected output. */
 import { strictEnc, lit, type GLang, type Lang } from "./c-codegen";
 
@@ -42,7 +43,7 @@ export function refQuery(u: string, set: [string, string] | null, remove: string
   return `${head}${params.length ? `?${params.join("&")}` : ""}${frag}`;
 }
 
-const hdr = (c: string, lines: string[]) => `${c} Expected output:\n${lines.map((l) => `${c}   ${l}`).join("\n")}\n`;
+const hdr = (c: string, lines: string[]) => `${c} ${expectedLabel()}\n${lines.map((l) => `${c}   ${l}`).join("\n")}\n`;
 
 type Feature = "validate" | "encode" | "normalize" | "query";
 export interface GenOpts {

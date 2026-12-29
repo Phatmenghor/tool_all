@@ -1,6 +1,7 @@
 /* One typed spec per tool: engine, options, bilingual texts and documentation samples. Docs, seed and tests all read it. */
 import { Opts } from "../../shared/opts";
-import { TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
+import { FileOut, TextOut, type EngineResult, type ReportEngine } from "../../shared/report";
+import { khDeep, khText } from "./kh-lines";
 import { LIMITS, fail } from "./errors";
 
 export type Pair = readonly [en: string, kh: string];
@@ -58,8 +59,17 @@ export function toEngine(t: CronTool): ReportEngine {
     const ctx: Record<string, unknown> = { ...options, _signal: signal };
     if (onProgress)
       ctx._progress = (done: number, total: number, detail: string) => onProgress(total > 0 ? Math.round((done / total) * 100) : 0, detail);
-    return t.run(new Opts(ctx), raw);
+    const result = t.run(new Opts(ctx), raw);
+    if (typeof document === "undefined" || document.documentElement.lang !== "km") return result;
+    return result instanceof Promise ? result.then(localize) : localize(result);
   };
+}
+
+/** Khmer pages: translate the known explanatory lines of a result (see kh-lines.ts). */
+function localize(r: EngineResult): EngineResult {
+  if (r instanceof FileOut) return r;
+  if (r instanceof TextOut) return new TextOut(khText(r.text), r.filename, r.mime, khDeep(r.meta), r.batchItems);
+  return khDeep(r);
 }
 
 /** Plain text result helper. */

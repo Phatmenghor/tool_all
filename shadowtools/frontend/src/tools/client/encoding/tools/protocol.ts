@@ -156,6 +156,7 @@ function authReport(raw: string) {
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
+  if (lines.length === 0) fail("BAD_AUTH", E_HTTP, { detail: "enter an Authorization header" });
   if (lines.length > 1) fail("BAD_AUTH", E_HTTP, { detail: "enter one Authorization header per run" });
   const header = lines[0].match(/^(proxy-)?authorization\s*:\s*/i);
   const c = parseCredentials(header ? lines[0].slice(header[0].length) : lines[0]);

@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Application & API Data Generators: requests, responses, mocks, tokens, webhooks, messages (Kafka, RabbitMQ, MQTT), events and configuration. */
 import * as B from "../core/banks";
 import { isoDateTime } from "../core/fields";
@@ -301,7 +302,7 @@ export const appTools: Record<string, Body> = {
               : scheme === "hmac"
                 ? `HMAC-SHA256 keyId=mock-${x.int(1, 99)}, signature=${x.chars(43, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")}`
                 : `Bearer ${await mockJwt({ sub: user, iat: Math.floor(run.anchor / 1000), exp: Math.floor(run.anchor / 1000) + o.int("ttlMinutes", 60, 1, 525600) * 60 })}`;
-        rows.push({ user, scheme, authorization: header, note: "Mock credential for tests, grants nothing" });
+        rows.push({ user, scheme, authorization: header, note: notice("Mock credential for tests, grants nothing", "ព័ត៌មានចូលប្រើសាកល្បងនេះមិនផ្តល់សិទ្ធិអ្វីទេ") });
       }
       return text(json(rows), "auth.json", { seed: run.seed }, "application/json");
     },
@@ -337,7 +338,7 @@ export const appTools: Record<string, Body> = {
           token_type: "Bearer",
           expires_in: run.o.int("ttlMinutes", 60, 1, 525600) * 60,
           scope: "read write",
-          note: "Mock token, not valid anywhere",
+          note: notice("Mock token, not valid anywhere", "ថូខិនសាកល្បងនេះប្រើមិនបាននៅទីណាទេ"),
         })),
       ),
   }),
@@ -351,7 +352,7 @@ export const appTools: Record<string, Body> = {
           refresh_token: `mock_rt_${rr(run, i, "rt").chars(48, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")}`,
           expires_in: 30 * 86400,
           rotating: true,
-          note: "Mock token, not valid anywhere",
+          note: notice("Mock token, not valid anywhere", "ថូខិនសាកល្បងនេះប្រើមិនបាននៅទីណាទេ"),
         })),
       ),
   }),
@@ -384,7 +385,7 @@ export const appTools: Record<string, Body> = {
           token: await mockJwt(payload, alg),
           payload,
           ...(alg === "HS256" ? { signingKey: MOCK_SECRET } : {}),
-          note: "Mock token for tests, grants nothing",
+          note: notice("Mock token for tests, grants nothing", "ថូខិនសាកល្បងនេះមិនផ្តល់សិទ្ធិអ្វីទេ"),
         });
       }
       return text(json(out), "mock-jwt.json", { seed: run.seed }, "application/json");

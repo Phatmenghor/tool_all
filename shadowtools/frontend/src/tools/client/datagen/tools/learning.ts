@@ -652,7 +652,7 @@ export const learningTools: Record<string, Body> = Object.fromEntries(
     {
       options: opts,
       samples: [
-        { language: "en", format: "markdown" },
+        { language: "auto", format: "markdown" },
         { language: "kh", format: "text" },
       ],
       related: r.related,

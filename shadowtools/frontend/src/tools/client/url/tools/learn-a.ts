@@ -352,7 +352,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-protocol-reference": {
     en: "URL Protocol Reference",
-    kh: "ឯកសារយោង URL Protocol",
+    kh: "ឯកសារយោងអំពីពិធីការ URL",
     ov: [
       "The scheme names the URL type, the protocol is how the client talks to the server. https means HTTP over TLS; ws means WebSocket.",
       "scheme ដាក់ឈ្មោះប្រភេទ URL ហើយ protocol គឺជាវិធីដែល client និយាយជាមួយម៉ាស៊ីនបម្រើ។ https មានន័យថា HTTP តាម TLS ហើយ ws មានន័យថា WebSocket។",
@@ -404,7 +404,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-hostname-reference": {
     en: "URL Hostname Reference",
-    kh: "ឯកសារយោង URL Hostname",
+    kh: "ឯកសារយោងអំពីឈ្មោះម៉ាស៊ីនក្នុង URL",
     ov: [
       "The host of a URL is a registered name (example.com), an IPv4 address (192.0.2.1) or an IPv6 address in brackets ([2001:db8::1]).",
       "host នៃ URL គឺជាឈ្មោះដែលបានចុះបញ្ជី (example.com) អាសយដ្ឋាន IPv4 (192.0.2.1) ឬអាសយដ្ឋាន IPv6 ក្នុងតង្កៀប ([2001:db8::1])។",
@@ -457,7 +457,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-port-reference": {
     en: "URL Port Reference",
-    kh: "ឯកសារយោង URL Port",
+    kh: "ឯកសារយោងអំពីច្រកក្នុង URL",
     ov: [
       "The port is a number from 0 to 65535 after the host and a colon. When it is missing, the default port of the scheme is used.",
       "port គឺជាលេខពី 0 ដល់ 65535 បន្ទាប់ពី host និងសញ្ញា : ។ ពេលមិនមាន port លំនាំដើមនៃ scheme ត្រូវបានប្រើ។",
@@ -506,7 +506,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-path-reference": {
     en: "URL Path Reference",
-    kh: "ឯកសារយោង URL Path",
+    kh: "ឯកសារយោងអំពីផ្លូវក្នុង URL",
     ov: [
       "The path is the part after the authority and before ? or #. It is a list of segments separated by slashes.",
       "path គឺជាផ្នែកបន្ទាប់ពី authority និងមុន ? ឬ # ។ វាជាបញ្ជី segment ដែលបំបែកដោយ slash។",
@@ -556,7 +556,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-query-parameter-reference": {
     en: "URL Query Parameter Reference",
-    kh: "ឯកសារយោង URL Query Parameter",
+    kh: "ឯកសារយោងអំពីប៉ារ៉ាម៉ែត្រសំណួរក្នុង URL",
     ov: [
       "The query follows the first ? and lasts up to the fragment. By convention it is a list of name=value pairs joined by &.",
       "query ដើរតាម ? ដំបូង ហើយរហូតដល់ fragment។ តាមទម្លាប់វាជាបញ្ជីគូ name=value ដែលភ្ជាប់ដោយ &។",
@@ -609,7 +609,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "url-fragment-reference": {
     en: "URL Fragment Reference",
-    kh: "ឯកសារយោង URL Fragment",
+    kh: "ឯកសារយោងអំពីផ្នែកបន្ទាប់ពី # ក្នុង URL",
     ov: [
       "The fragment follows the first # and points to a part of the resource, such as an element id. It is handled by the browser.",
       "fragment ដើរតាម # ដំបូង ហើយចង្អុលទៅផ្នែកមួយនៃធនធាន ដូចជា id នៃធាតុ។ វាត្រូវបានដោះស្រាយដោយ browser។",
@@ -659,7 +659,7 @@ export const REFS_A: Record<string, RefDef> = {
   },
   "percent-encoding-reference": {
     en: "Percent Encoding Reference",
-    kh: "ឯកសារយោង Percent Encoding",
+    kh: "ឯកសារយោងអំពីការអ៊ិនកូដដោយប្រើសញ្ញាភាគរយ",
     ov: [
       "Percent-encoding writes a byte as % and two hexadecimal digits, so any character can be placed in a URL: a space is %20 and é (UTF-8 bytes C3 A9) is %C3%A9.",
       "Percent-encoding សរសេរ byte ជា % និងខ្ទង់ hexadecimal ពីរ ដូច្នេះតួអក្សរណាក៏អាចដាក់ក្នុង URL បាន៖ ចន្លោះគឺ %20 ហើយ é (byte UTF-8 C3 A9) គឺ %C3%A9។",

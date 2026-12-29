@@ -1,21 +1,23 @@
 #!/usr/bin/env bash
 # Run a heavy command (clean, build, test, migration, Docker rebuild, browser run) under the one shared lock.
 #   bash scripts/with-lock.sh <label> -- <command...>
-# Claude Code, Codex CLI and Antigravity all use this. A lock whose owner process has died is taken over.
+# Claude Code, Codex CLI and Antigravity all use this. A lock is taken over only when its owner process
+# certainly no longer exists (scripts/alive.sh).
 set -uo pipefail
-LOCK=/private/tmp/claude-501/heavy.lock
+source "$(dirname "$0")/alive.sh"
+LOCK=${HEAVY_LOCK:-/private/tmp/claude-501/heavy.lock}
 OWNER=$LOCK.owner
 label=${1:?label}; shift; [ "${1:-}" = "--" ] && shift
 mkdir -p "$(dirname "$LOCK")"
 # Fair scheduling: backend tests, builds and rebuilds queue with priority. While such a job waits (live pid in
 # $PRIO), ordinary jobs (vitest, tsc, eslint, captures) let it go first instead of starving it.
-PRIO=/private/tmp/claude-501/heavy.priority
+PRIO=${LOCK%.lock}.priority
 case "$label" in backend-test*|build*|rebuild*|deploy*) priority=1;; *) priority=0;; esac
 if [ "$priority" = 1 ]; then echo "$$ $label" > "$PRIO"; fi
 waited=0
-until { if [ "$priority" = 0 ]; then pp=$(awk 'NR==1{print $1}' "$PRIO" 2>/dev/null); [ -z "$pp" ] || [ "$pp" = "$$" ] || ! kill -0 "$pp" 2>/dev/null; fi; } && mkdir "$LOCK" 2>/dev/null; do
+until { if [ "$priority" = 0 ]; then pp=$(awk 'NR==1{print $1}' "$PRIO" 2>/dev/null); [ -z "$pp" ] || [ "$pp" = "$$" ] || ! alive "$pp"; fi; } && mkdir "$LOCK" 2>/dev/null; do
   pid=$(awk 'NR==1{print $1}' "$OWNER" 2>/dev/null)
-  if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
+  if [ -n "$pid" ] && ! alive "$pid"; then
     echo "stale lock from dead pid $(cat "$OWNER"): taking over" >&2
     rm -f "$OWNER"; rmdir "$LOCK" 2>/dev/null; continue
   fi

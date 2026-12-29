@@ -1,11 +1,16 @@
 "use client";
 
 /** Dialog component (ui area). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+
+function CloseLabel() {
+  return <>{useOptionalI18n().t("sharedUi.close")}</>;
+}
 
 const Dialog = DialogPrimitive.Root;
 
@@ -50,7 +55,7 @@ const DialogContent = React.forwardRef<
       {!hideCloseButton && (
         <DialogPrimitive.Close className="absolute right-3 top-3 grid h-[var(--control-md)] w-[var(--control-md)] place-items-center rounded-lg text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed data-[state=open]:bg-accent coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]">
           <X className="h-4 w-4" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only"><CloseLabel /></span>
         </DialogPrimitive.Close>
       )}
     </DialogPrimitive.Content>

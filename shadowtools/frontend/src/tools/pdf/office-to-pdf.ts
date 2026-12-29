@@ -95,10 +95,12 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
   host.setAttribute("aria-hidden", "true");
   host.style.cssText = `position:fixed;left:-20000px;top:0;width:${SLIDE_PX}px;background:#fff;pointer-events:none;`;
   document.body.appendChild(host);
+  let previewer: { destroy?: () => void } | undefined;
   try {
     // the deck's own slide shape decides the height (16:9 unless the file says otherwise)
     const ratio = await slideRatio(buf);
     const viewer = init(host, { width: SLIDE_PX, height: Math.round(SLIDE_PX * ratio), mode: "list" });
+    previewer = viewer;
     try {
       await viewer.preview(buf);
     } catch {
@@ -133,6 +135,7 @@ export async function pptxToPdf(file: Blob, name: string): Promise<GeneratedPdfO
       summary: `${slides.length} ${slides.length === 1 ? "slide" : "slides"}`,
     };
   } finally {
+    previewer?.destroy?.(); // charts stay alive in memory until the previewer is destroyed
     host.remove();
   }
 }
@@ -162,10 +165,11 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
   host.setAttribute("aria-hidden", "true");
   host.style.cssText = `position:fixed;left:-20000px;top:0;width:${SLIDE_PX}px;background:#fff;pointer-events:none;`;
   document.body.appendChild(host);
+  let viewer: ReturnType<typeof init> | undefined;
   try {
     // the deck's own slide shape decides the height (16:9 unless the file says otherwise)
     const size = await slideSize(buf);
-    const viewer = init(host, { width: SLIDE_PX, height: Math.round(SLIDE_PX * size.ratio), mode: "list" });
+    viewer = init(host, { width: SLIDE_PX, height: Math.round(SLIDE_PX * size.ratio), mode: "list" });
     try {
       await viewer.preview(buf);
     } catch {
@@ -208,6 +212,7 @@ export async function pptxToImages(buf: ArrayBuffer, opt: PptxImageOptions): Pro
     }
     return { total, images };
   } finally {
+    viewer?.destroy(); // charts stay alive in memory until the previewer is destroyed
     host.remove();
   }
 }

@@ -325,7 +325,7 @@ function diagnose(text: string, symptom: string): Diagnosis[] {
       ],
     );
   const c = text.replace(/\s+/g, "");
-  if (c.length >= 12 && !/ /.test(text.trim()) && /^[A-Za-z0-9+/_-]+={0,2}$/.test(c) && /[0-9+/_=-]|(?=.*[a-z])(?=.*[A-Z])/.test(c)) {
+  if (c.length >= 12 && !/ /.test(text.trim()) && /^[A-Za-z0-9+/_-]+={0,2}$/.test(c) && (/[0-9+/_=-]/.test(c) || (/[a-z]/.test(c) && /[A-Z]/.test(c)))) {
     if (/[-_]/.test(c) && /[+/]/.test(c))
       add(
         "base64-mixed",

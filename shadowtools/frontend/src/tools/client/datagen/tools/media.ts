@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Image, File & Media Data Generators. Every tool returns a real, valid file built in the browser (PNG, JPEG, GIF, WebP, SVG, PDF, DOCX, XLSX, ZIP, WAV, AVI/MP4/WebM, SRT/VTT). */
 import { FileOut } from "../../shared/report";
 import {
@@ -500,7 +501,7 @@ export const mediaTools: Record<string, Body> = {
         ),
         "application/pdf",
         "test.pdf",
-        { pages, note: "Built-in PDF fonts print Latin text only; other scripts show as ?" },
+        { pages, note: notice("Built-in PDF fonts print Latin text only; other scripts show as ?", "ពុម្ពអក្សរ PDF ដែលមានស្រាប់បង្ហាញតែអក្សរឡាតាំង។ អក្សរផ្សេងទៀតបង្ហាញជា ?") },
       );
     },
   },
@@ -645,7 +646,7 @@ export const mediaTools: Record<string, Body> = {
     run: async (o) => {
       const run = startRun(o, { count: 1, format: "zip" });
       const k = o.int("files", 3, 1, 200);
-      const files: Record<string, string> = { "README.txt": "Synthetic test archive made by ShadowTools Data Generators.\n" };
+      const files: Record<string, string> = { "README.txt": notice("Synthetic test archive made by ShadowTools Data Generators.\n", "បណ្ណសារសាកល្បងបង្កើតដោយ ShadowTools Data Generators។\n") };
       for (let i = 0; i < k; i++) {
         const rows = makeRows({ ...run, count: 3, rng: run.rng.fork(`z${i}`) }, "id:seq(1),n:fullName,c:city");
         files[`docs/file-${i + 1}.${i % 2 ? "csv" : "txt"}`] =

@@ -1,3 +1,4 @@
+import { khActive } from "../kh";
 /* Configuration group (12 tools): generator, formatter, validator, minifier, comparison, analyzer, server / location / upstream /
  * virtual host / environment generators and the directive reference. */
 import {
@@ -310,9 +311,11 @@ defineTool({
         ].join("\n") + "\n";
     else if (fmt === "markdown")
       text = [
-        "# Nginx config comparison",
+        (khActive() ? "# ការប្រៀបធៀបការកំណត់រចនាសម្ព័ន្ធ Nginx" : "# Nginx config comparison"),
         "",
-        `Added ${summary.added}, removed ${summary.removed}, changed ${summary.changed}`,
+        khActive()
+          ? `បានបន្ថែម ${summary.added} បានលុប ${summary.removed} បានកែប្រែ ${summary.changed}`
+          : `Added ${summary.added}, removed ${summary.removed}, changed ${summary.changed}`,
         "",
         "```diff",
         changesToText(changes).trimEnd(),
@@ -539,7 +542,7 @@ genTool({
           b.d("return", 204);
       }
     });
-    return emitConfig(c, l.nodes, "location.conf", ["# Put this inside a server { } block."]);
+    return emitConfig(c, l.nodes, "location.conf", [(khActive() ? "# ដាក់វាក្នុងប្លុក server { }។" : "# Put this inside a server { } block.")]);
   },
 });
 
@@ -799,7 +802,7 @@ genTool({
         });
       },
     });
-    return emitConfig(c, nodes, `${env}.conf`, [`# Environment: ${env}`]);
+    return emitConfig(c, nodes, `${env}.conf`, [(khActive() ? `# បរិស្ថាន: ${env}` : `# Environment: ${env}`)]);
   },
 });
 

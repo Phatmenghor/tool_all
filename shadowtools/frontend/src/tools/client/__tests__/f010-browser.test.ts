@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- harness calls untyped tool tables */
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -24,7 +25,7 @@ describe.skipIf(!process.env.TOOLS_CHROME || !process.env.TOOLS_PLAYWRIGHT_CORE)
         "jszip", "docx-preview", "pptx-preview", "html2canvas", "jspdf", "jspdf-autotable",
         "fflate", "exceljs", "jpeg-js", "upng-js", "utif2", "gifuct-js", "gifenc",
         "heic-decode", "mammoth", "@cantoo/pdf-lib", "pdfjs-dist/legacy/build/pdf.mjs",
-        "iconv-lite", "markdown-it", "marked", "pako", "pptxgenjs",
+        "nprogress", "iconv-lite", "markdown-it", "marked", "pako", "pptxgenjs",
       ] },
       server: { host: "127.0.0.1", port: 0, hmr: false },
     });
@@ -42,7 +43,7 @@ describe.skipIf(!process.env.TOOLS_CHROME || !process.env.TOOLS_PLAYWRIGHT_CORE)
       const result: number[] = await page.evaluate(async ({ slug, filename, bytes, options }: {
         slug: string; filename: string; bytes: number[]; options: Record<string, unknown>;
       }) => {
-        const load = (url: string) => import(/* @vite-ignore */ url);
+        const load = new Function("u", "return import(u)") as (url: string) => Promise<any>;
         const file = new File([Uint8Array.from(bytes)], filename);
         let blob: Blob;
         if (slug.endsWith("-to-pdf")) {

@@ -219,6 +219,13 @@
   background-color: var(--category-icon-surface);
 }
 
+/* WCAG AA: muted text (#64748B) is 4.34:1 on the gray chip surface (#F1F5F9); use secondary text there. Light only; a hover:text-foreground control still changes on hover. */
+:root:not(.dark) .bg-muted.text-muted-foreground:not(.hover\:text-foreground:hover),
+:root:not(.dark) .bg-secondary.text-muted-foreground:not(.hover\:text-foreground:hover),
+:root:not(.dark) .bg-accent.text-muted-foreground:not(.hover\:text-foreground:hover) {
+  color: hsl(var(--secondary-foreground));
+}
+
 .dark {
   --link: var(--primary);
   --bg-page: hsl(var(--background));

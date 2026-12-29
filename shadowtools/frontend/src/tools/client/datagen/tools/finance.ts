@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Banking & Financial Test Data and Healthcare Test Data Generators. Everything is invented: reserved test cards, ZZ IBANs, TEST SWIFT codes, SYN- diagnosis codes. */
 import * as B from "../core/banks";
 import { DAY, isoDate } from "../core/fields";
@@ -73,7 +74,7 @@ export const financeTools: Record<string, Body> = {
         ...r,
         currency: rr(run, i, "cur").pick(["USD", "KHR"]),
         balance: r2(rr(run, i, "bal").float(0, 50000)),
-        note: "Synthetic test account",
+        note: notice("Synthetic test account", "គណនីសាកល្បង"),
       })),
   }),
   "bank-account-test-number-generator": rec({
@@ -184,7 +185,7 @@ export const financeTools: Record<string, Body> = {
     what: ["IBAN-format test numbers (ZZ country code)", "លេខសាកល្បងទម្រង់ IBAN (កូដប្រទេស ZZ)"],
     related: ["swift-bic-format-test-data-generator", "bank-account-test-number-generator", "synthetic-bank-account-generator"],
     name: "iban-test",
-    post: (rows) => rows.map((r) => ({ ...r, note: "ZZ is a user-assigned code: this IBAN cannot belong to a real bank" })),
+    post: (rows) => rows.map((r) => ({ ...r, note: notice("ZZ is a user-assigned code: this IBAN cannot belong to a real bank", "ZZ ជាកូដដែលអ្នកប្រើកំណត់ ដូច្នេះ IBAN នេះមិនអាចជារបស់ធនាគារពិតទេ") })),
   }),
   "swift-bic-format-test-data-generator": rec({
     fields: "swift,bank:company,city",
@@ -239,7 +240,7 @@ export const financeTools: Record<string, Body> = {
           pair: `${base}/${quote}`,
           rate,
           inverse: +(1 / rate).toFixed(6),
-          note: "Invented rate for testing, not market data",
+          note: notice("Invented rate for testing, not market data", "អត្រាសន្មតសម្រាប់សាកល្បង មិនមែនជាទិន្នន័យទីផ្សារទេ"),
         };
       }),
   }),
@@ -345,7 +346,7 @@ export const financeTools: Record<string, Body> = {
       if (run.format === "json")
         return text(
           JSON.stringify(
-            { openingBalance: o.num("openingBalance", 1000), transactions: rows, closingBalance: bal, note: "Synthetic statement" },
+            { openingBalance: o.num("openingBalance", 1000), transactions: rows, closingBalance: bal, note: notice("Synthetic statement", "របាយការណ៍គណនីសាកល្បង") },
             null,
             2,
           ),
@@ -510,7 +511,7 @@ export const financeTools: Record<string, Body> = {
           riskRating: x.pick(["low", "low", "medium", "high"]),
           pep: x.bool(0.03),
           verified: x.bool(0.9),
-          note: "Synthetic identity, never a real person or document",
+          note: notice("Synthetic identity, never a real person or document", "អត្តសញ្ញាណសន្មត មិនតំណាងឱ្យបុគ្គល ឬឯកសារពិតទេ"),
         };
       }),
   }),
@@ -719,7 +720,7 @@ export const financeTools: Record<string, Body> = {
           referenceLow: lo,
           referenceHigh: hi,
           flag: v < lo ? "low" : v > hi ? "high" : "normal",
-          note: "Invented value",
+          note: notice("Invented value", "តម្លៃសន្មត"),
         };
       }),
   }),

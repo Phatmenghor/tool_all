@@ -1,3 +1,4 @@
+import { cronKh } from "./b-kit";
 /* Rule engine shared by the troubleshooting tools of agent B (systemd timers, Docker cron, Kubernetes CronJobs).
  * It matches known patterns in pasted text and reports the evidence line. It never claims certainty. */
 
@@ -40,8 +41,8 @@ export function troubleReport(text: string, rules: readonly Rule[], subject: str
     matched: matches.length,
     note:
       matches.length === 0
-        ? "No known pattern matched. This does not mean there is no problem: read the full log, and check the schedule, the time zone and the permissions."
-        : "These are possible causes found by pattern matching on the text you pasted. Treat them as leads to check, not as a diagnosis.",
+        ? cronKh() ? "រកមិនឃើញលំនាំដែលស្គាល់ទេ។ បញ្ហាអាចនៅតែមាន។ សូមអានកំណត់ហេតុទាំងមូល ហើយពិនិត្យកាលវិភាគ តំបន់ពេលវេលា និងសិទ្ធិ។" : "No known pattern matched. This does not mean there is no problem: read the full log, and check the schedule, the time zone and the permissions."
+        : cronKh() ? "នេះជាមូលហេតុដែលអាចកើតមាន ដោយផ្អែកលើលំនាំក្នុងអត្ថបទដែលអ្នកបានបិទភ្ជាប់។ សូមប្រើជាតម្រុយសម្រាប់ពិនិត្យ មិនមែនជាការសន្និដ្ឋានទេ។" : "These are possible causes found by pattern matching on the text you pasted. Treat them as leads to check, not as a diagnosis.",
     possibleCauses: matches,
   };
 }

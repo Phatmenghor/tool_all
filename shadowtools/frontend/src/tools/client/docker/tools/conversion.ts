@@ -39,6 +39,7 @@ const runs = (t: string, shell: Shell) => {
     .filter((w) => /^(docker|podman|sudo)$/.test(w[0] ?? "") || w.includes("docker"))
     .map((w) => runFromWords(w));
   if (specs.length === 0) fail("badInput", { message: "no docker run command found" });
+  if (specs.length > 200) fail("badInput", { message: "too many docker run commands: convert at most 200 at a time" });
   for (const s of specs) {
     if (s.image === "") fail("badInput", { message: "a docker run command has no image" });
   }

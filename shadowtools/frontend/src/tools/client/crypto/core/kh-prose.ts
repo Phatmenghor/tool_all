@@ -14,7 +14,7 @@ const T: Record<string, string> = {
   "A keyed PRF for hash tables; not a general-purpose MAC.": "PRF មានកូនសោសម្រាប់តារាង hash មិនមែនជា MAC ទូទៅទេ។",
   "The tag is appended to the ciphertext.": "tag ត្រូវបានភ្ជាប់នៅចុង ciphertext។",
   "IV || ciphertext (|| tag): paste into Decrypt with the IV box empty.": "IV || ciphertext (|| tag)៖ បិទភ្ជាប់ទៅក្នុងការឌិគ្រីប ដោយទុកប្រអប់ IV ឱ្យទទេ។",
-  "SIV tag is the first 16 bytes of the ciphertext.": "tag របស់ SIV គឺ 16 ប៊ៃដំបូងនៃ ciphertext។",
+  "SIV tag is the first 16 bytes of the ciphertext.": "tag របស់ SIV គឺ 16 បៃដំបូងនៃ ciphertext។",
   "Use an authenticated mode (AES-GCM, ChaCha20-Poly1305).": "ប្រើមុខងារដែលមានការផ្ទៀងផ្ទាត់ (AES-GCM, ChaCha20-Poly1305)។",
   "RSAES-PKCS1-v1_5 is vulnerable to padding-oracle (Bleichenbacher) attacks. Compatibility only; use RSA-OAEP.":
     "RSAES-PKCS1-v1_5 ងាយរងការវាយប្រហារ padding-oracle (Bleichenbacher)។ សម្រាប់ភាពឆបគ្នាប៉ុណ្ណោះ ត្រូវប្រើ RSA-OAEP។",
@@ -40,12 +40,12 @@ const T: Record<string, string> = {
   "Argon2d is data-dependent (side-channel exposed): not for password hashing on shared hosts.":
     "Argon2d អាស្រ័យលើទិន្នន័យ (ងាយរងការវាយប្រហារតាមបណ្ដាញចំហៀង)៖ មិនសម្រាប់ hash ពាក្យសម្ងាត់នៅលើម៉ាស៊ីនចែករំលែកទេ។",
   "HKDF stretches already-strong key material; it is not a password hash.": "HKDF ពង្រីកសម្ភារកូនសោដែលរឹងមាំរួចហើយ វាមិនមែនជា hash ពាក្យសម្ងាត់ទេ។",
-  "bcrypt only uses the first 72 bytes of the password.": "bcrypt ប្រើតែ 72 ប៊ៃដំបូងនៃពាក្យសម្ងាត់ប៉ុណ្ណោះ។",
-  "72-byte password limit; widely supported.": "កំណត់ពាក្យសម្ងាត់ 72 ប៊ៃ គាំទ្រយ៉ាងទូលំទូលាយ។",
+  "bcrypt only uses the first 72 bytes of the password.": "bcrypt ប្រើតែ 72 បៃដំបូងនៃពាក្យសម្ងាត់ប៉ុណ្ណោះ។",
+  "72-byte password limit; widely supported.": "កំណត់ពាក្យសម្ងាត់ 72 បៃ គាំទ្រយ៉ាងទូលំទូលាយ។",
   "FIPS-approved; cheap for GPUs to attack.": "អនុម័តដោយ FIPS ប៉ុន្តែ GPU វាយប្រហារបានថោក។",
   "Never store passwords as plain fast hashes.": "កុំរក្សាទុកពាក្យសម្ងាត់ជា hash លឿនធម្មតាឡើយ។",
   "Per-user random salt (>= 16 bytes) is stored in the hash string; an optional secret pepper lives outside the database.":
-    "salt ចៃដន្យសម្រាប់អ្នកប្រើម្នាក់ៗ (>= 16 ប៊ៃ) ត្រូវរក្សាទុកក្នុងខ្សែ hash ហើយ pepper សម្ងាត់ (ជម្រើស) ស្ថិតនៅក្រៅមូលដ្ឋានទិន្នន័យ។",
+    "salt ចៃដន្យសម្រាប់អ្នកប្រើម្នាក់ៗ (>= 16 បៃ) ត្រូវរក្សាទុកក្នុងខ្សែ hash ហើយ pepper សម្ងាត់ (ជម្រើស) ស្ថិតនៅក្រៅមូលដ្ឋានទិន្នន័យ។",
   "Unique per password; stored next to the hash; not secret.": "ប្លែកសម្រាប់ពាក្យសម្ងាត់នីមួយៗ រក្សាទុកជាប់នឹង hash មិនមែនជាសម្ងាត់ទេ។",
   "Keep the pepper out of the database (secret manager / HSM); apply it as HMAC(pepper, password) before the password hash. Never logged or stored by this tool.":
     "រក្សា pepper ឱ្យនៅក្រៅមូលដ្ឋានទិន្នន័យ (កម្មវិធីគ្រប់គ្រងសម្ងាត់ / HSM) ប្រើវាជា HMAC(pepper, password) មុន hash ពាក្យសម្ងាត់។ ឧបករណ៍នេះមិនកត់ត្រា ឬរក្សាទុកវាទេ។",
@@ -68,7 +68,7 @@ const T: Record<string, string> = {
   "Built-in list of 256 words (8 bits per word); use 6+ words. Not a replacement for a password manager.":
     "បញ្ជីពាក្យដែលមានស្រាប់ 256 ពាក្យ (8 ប៊ីតក្នុងមួយពាក្យ) ប្រើយ៉ាងតិច 6 ពាក្យ។ មិនជំនួសកម្មវិធីគ្រប់គ្រងពាក្យសម្ងាត់ទេ។",
   "CBC: 16 random bytes, never reused predictably. CTR/GCM: use a nonce (see Nonce Generator). 16 bytes for AES-CBC / CTR, 8 for 3DES / Blowfish.":
-    "CBC៖ 16 ប៊ៃចៃដន្យ មិនត្រូវប្រើឡើងវិញតាមរបៀបដែលទាយបានទេ។ CTR/GCM៖ ប្រើ nonce (មើលឧបករណ៍បង្កើត Nonce)។ 16 ប៊ៃសម្រាប់ AES-CBC / CTR និង 8 សម្រាប់ 3DES / Blowfish។",
+    "CBC៖ 16 បៃចៃដន្យ មិនត្រូវប្រើឡើងវិញតាមរបៀបដែលទាយបានទេ។ CTR/GCM៖ ប្រើ nonce (មើលឧបករណ៍បង្កើត Nonce)។ 16 បៃសម្រាប់ AES-CBC / CTR និង 8 សម្រាប់ 3DES / Blowfish។",
   "A random 96-bit nonce is safe for about 2^32 messages per key; beyond that use a counter or XChaCha20 (192-bit nonce). Never reuse a nonce with the same key.":
     "nonce ចៃដន្យ 96 ប៊ីតមានសុវត្ថិភាពសម្រាប់សារប្រហែល 2^32 ក្នុងមួយកូនសោ លើសពីនេះត្រូវប្រើអ្នករាប់ ឬ XChaCha20 (nonce 192 ប៊ីត)។ កុំប្រើ nonce ដដែលជាមួយកូនសោដដែលឡើយ។",
   "session / cookie signing secret": "សម្ងាត់ចុះហត្ថលេខា session / cookie",
@@ -116,7 +116,7 @@ const T: Record<string, string> = {
   "signature algorithm is not none": "ក្បួនដោះស្រាយហត្ថលេខាមិនមែនជា none ទេ",
   "Claim checks only. Verify the signature against the provider's JWKS (discovery document) before trusting any claim.":
     "ពិនិត្យតែ claim ប៉ុណ្ណោះ។ សូមផ្ទៀងផ្ទាត់ហត្ថលេខាជាមួយ JWKS របស់អ្នកផ្តល់ (ឯកសារ discovery) មុនជឿ claim ណាមួយ។",
-  "SHT1: AES-256-GCM, key = PBKDF2-HMAC-SHA256(password, 16-byte random salt)": "SHT1៖ AES-256-GCM, កូនសោ = PBKDF2-HMAC-SHA256(ពាក្យសម្ងាត់, salt ចៃដន្យ 16 ប៊ៃ)",
+  "SHT1: AES-256-GCM, key = PBKDF2-HMAC-SHA256(password, 16-byte random salt)": "SHT1៖ AES-256-GCM, កូនសោ = PBKDF2-HMAC-SHA256(ពាក្យសម្ងាត់, salt ចៃដន្យ 16 បៃ)",
   "Only this tool family reads this format. Keep the password safe: there is no recovery.":
     "មានតែក្រុមឧបករណ៍នេះប៉ុណ្ណោះដែលអានទម្រង់នេះបាន។ សូមរក្សាពាក្យសម្ងាត់ឱ្យមានសុវត្ថិភាព ព្រោះគ្មានការស្តារឡើងវិញទេ។",
   "Structure and key names stay readable; only string values are encrypted (AES-256-GCM, key from the password). Numbers, booleans and keys are not hidden.":
@@ -149,6 +149,18 @@ const T: Record<string, string> = {
   "Static table; versions move quickly: confirm against your runtime's documentation.": "តារាងថេរ ជំនាន់ផ្លាស់ប្តូរលឿន៖ សូមផ្ទៀងផ្ទាត់ជាមួយឯកសាររបស់ runtime របស់អ្នក។",
   "Reporting detailed padding errors to a remote peer enables padding-oracle attacks.":
     "ការរាយការណ៍កំហុស padding លម្អិតទៅភាគីពីចម្ងាយអនុញ្ញាតឱ្យមានការវាយប្រហារ padding-oracle។",
+  "Random key from the browser CSPRNG; copy it now, it is not stored.": "កូនសោចៃដន្យពី CSPRNG របស់កម្មវិធីរុករក សូមចម្លងឥឡូវនេះ ព្រោះវាមិនត្រូវបានរក្សាទុកទេ។",
+  "BLAKE3 specification": "លក្ខណៈបច្ចេកទេស BLAKE3",
+  "IRTF draft-irtf-cfrg-xchacha": "សេចក្ដីព្រាង IRTF draft-irtf-cfrg-xchacha",
+  "FIPS 46-3 (withdrawn)": "FIPS 46-3 (បានដកហូត)",
+  "Add a MAC (encrypt-then-MAC) or prefer an AEAD.": "បន្ថែម MAC (អ៊ិនគ្រីបរួចបន្ទាប់មក MAC) ឬជ្រើស AEAD។",
+  "Compatibility only.": "សម្រាប់ភាពឆបគ្នាប៉ុណ្ណោះ។",
+  "Send your public value to the peer; paste theirs to compute the shared secret. Plain DH is unauthenticated (man-in-the-middle).": "ផ្ញើតម្លៃសាធារណៈរបស់អ្នកទៅភាគីម្ខាងទៀត ហើយបិទភ្ជាប់តម្លៃរបស់គេ ដើម្បីគណនាសម្ងាត់រួម។ DH ធម្មតាគ្មានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណទេ (ការវាយប្រហារ man-in-the-middle)។",
+  "Bleichenbacher padding-oracle attacks; compatibility only.": "ការវាយប្រហារ padding-oracle (Bleichenbacher) សម្រាប់ភាពឆបគ្នាប៉ុណ្ណោះ។",
+  "Ephemeral pair generated because no public key was given.": "គូកូនសោបណ្ដោះអាសន្នត្រូវបានបង្កើត ព្រោះមិនបានផ្តល់កូនសោសាធារណៈ។",
+  "Unrecognized format.": "ទម្រង់មិនស្គាល់។",
+  "OWASP-recommended": "តាមអនុសាសន៍ OWASP",
+  "Good when Argon2 is unavailable.": "ល្អនៅពេលគ្មាន Argon2។",
   // Short phrases, labels and glossary terms
   "iss present": "មាន iss",
   "sub present": "មាន sub",
@@ -174,7 +186,7 @@ const T: Record<string, string> = {
   "Preimage resistance": "ភាពធន់នឹង preimage",
   "Second-preimage resistance": "ភាពធន់នឹង second-preimage",
   "Collision resistance": "ភាពធន់នឹងការបុកគ្នា",
-  "Avalanche effect": "ឥទ្ធិពលភ្លៀងធ្លាក់ (Avalanche)",
+  "Avalanche effect": "ឥទ្ធិពល avalanche",
   "Keyed authentication": "ការផ្ទៀងផ្ទាត់ដោយកូនសោ",
   "Length extension": "ការពង្រីកប្រវែង",
   "Elliptic curves": "ខ្សែកោងអេលីបទិក",
@@ -189,8 +201,8 @@ const T: Record<string, string> = {
   "Not encryption": "មិនមែនជាការអ៊ិនគ្រីប",
   "Webhooks and APIs": "Webhook និង API",
   "Cost factor": "កត្តាថ្លៃដើម",
-  "NUL bytes": "ប៊ៃ NUL",
-  "Memory hardness": "ភាពរឹងនៃអង្គចងចាំ",
+  "NUL bytes": "បៃ NUL",
+  "Memory hardness": "ភាពត្រូវការអង្គចងចាំខ្ពស់",
   "Memory example": "ឧទាហរណ៍អង្គចងចាំ",
   "Tag length": "ប្រវែង tag",
   "Output length": "ប្រវែងលទ្ធផល",
@@ -218,7 +230,7 @@ const T: Record<string, string> = {
   "Random keys from a CSPRNG": "កូនសោចៃដន្យពី CSPRNG",
   "Derive keys from passwords with a KDF": "ទាញកូនសោពីពាក្យសម្ងាត់ដោយ KDF",
   "Do not invent algorithms": "កុំបង្កើតក្បួនដោះស្រាយថ្មីខ្លួនឯង",
-  "Prefer hybrid encryption": "ពេញចិត្តការអ៊ិនគ្រីបបែបលាយ",
+  "Prefer hybrid encryption": "ជ្រើសការអ៊ិនគ្រីបបែបលាយ",
   "Authenticate public keys": "ផ្ទៀងផ្ទាត់កូនសោសាធារណៈ",
   "ECDSA nonce reuse": "ការប្រើ nonce ដដែលរបស់ ECDSA",
   "Validate public keys": "ផ្ទៀងផ្ទាត់កូនសោសាធារណៈ",
@@ -239,7 +251,7 @@ const T: Record<string, string> = {
 
 const RULES: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^valid for another (.+)$/, (m) => `នៅមានសុពលភាពរយៈពេលទៀត ${m[1]}`],
-  [/^ISO 10126 possible \(random bytes then length (\d+)\) - indistinguishable from random$/, (m) => `ប្រហែល ISO 10126 (ប៊ៃចៃដន្យ បន្ទាប់មកប្រវែង ${m[1]}) - មិនអាចញែកចេញពីទិន្នន័យចៃដន្យបានទេ`],
+  [/^ISO 10126 possible \(random bytes then length (\d+)\) - indistinguishable from random$/, (m) => `ប្រហែល ISO 10126 (បៃចៃដន្យ បន្ទាប់មកប្រវែង ${m[1]}) - មិនអាចញែកចេញពីទិន្នន័យចៃដន្យបានទេ`],
 ];
 
 /** Khmer text for a known English crypto note, or the input unchanged. */

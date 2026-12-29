@@ -11,7 +11,7 @@ const WORDS: Record<string, string> = {
   "multiple global elements": "ធាតុសកលច្រើន",
   "content of xsl:value-of": "មាតិកានៃ xsl:value-of",
   "XML declaration in output": "ការប្រកាស XML ក្នុងលទ្ធផល",
-  "absolute return path": "ផ្លូវ return ដាច់ខាត",
+  "absolute return path": "ផ្លូវដាច់ខាតក្នុងឃ្លា return",
   "choice branch occurrence": "ចំនួនលើកនៃសាខា choice",
 };
 
@@ -27,7 +27,7 @@ const PATTERNS: [RegExp, string][] = [
   [/^(<!ATTLIST [^>]*>) definition$/, "$1 និយមន័យ"],
   [/^(<!ATTLIST [^>]*>) attribute type (.+)$/, "$1 ប្រភេទគុណលក្ខណៈ $2"],
   [/^(<!ATTLIST [^>]*>) attribute default (.+)$/, "$1 តម្លៃលំនាំដើមគុណលក្ខណៈ $2"],
-  [/^FLWOR query (.+)$/, "query FLWOR $1"],
+  [/^FLWOR query (.+)$/, "សំណួរ FLWOR $1"],
   [/^path (.+)$/, "ផ្លូវ $1"],
 ];
 

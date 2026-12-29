@@ -1554,8 +1554,8 @@ const expiryTool = sens({
         const g = (k: string): number | undefined => (typeof j.payload[k] === "number" ? (j.payload[k] as number) : undefined);
         [exp, iat, nbf] = [g("exp"), g("iat"), g("nbf")];
         label = `JWT ${label.slice(0, 12)}...`;
-      } else if (/[a-z_]+\s*=/.test(line)) {
-        const kv = Object.fromEntries([...line.matchAll(/([a-z_]+)\s*=\s*(\S+)/gi)].map((m) => [m[1].toLowerCase(), m[2]]));
+      } else if (/[a-z_]\s*=/.test(line)) {
+        const kv = Object.fromEntries([...line.matchAll(/([a-z_]{1,64})\s*=\s*(\S+)/gi)].map((m) => [m[1].toLowerCase(), m[2]]));
         if (kv.exp) exp = parseT(kv.exp);
         if (kv.iat) iat = parseT(kv.iat);
         if (kv.nbf) nbf = parseT(kv.nbf);

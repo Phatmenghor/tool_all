@@ -85,3 +85,11 @@ Give each agent separate files. One integration agent owns the shared registries
 `docs/registry.ts`, `family-samples.ts`, `screens/index.ts`, `sensitive.ts`, both `client-manifest.json`, i18n part
 index). Workers write progress to `docs/AGY_PROGRESS_<FAMILY>.md` so a stopped agent can be resumed. When a usage
 limit hits (Claude 5-hour or weekly, Codex, Antigravity), save progress there, swap the account and resume.
+
+### Permanent execution rules (user, 2026-12-29)
+- Run 6-10 concurrent agents whenever independent work and machine resources (CPU, RAM, swap) allow; check all three Codex profiles.
+- A new or switched account restores this strategy first: check live workers, release abandoned tasks, then dispatch.
+- Give new work to a worker as soon as one finishes; replace terminated workers; never leave an eligible independent task waiting.
+  Headless claude is not signed in, so the lead session dispatches Claude agents from docs/parallel/dispatch.json.
+- One owner per file; serialize only real dependencies and heavy jobs (scripts/with-lock.sh). Keep valid evidence; retest only what changed.
+- Progress updates state the active workers, their assignments and why any capacity is idle.

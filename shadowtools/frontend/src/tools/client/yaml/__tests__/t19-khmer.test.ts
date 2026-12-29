@@ -48,3 +48,14 @@ describe("YAML security tools in Khmer", () => {
     ]);
   });
 });
+
+it("localizes schema diagnostics while preserving paths and keywords", async () => {
+  const source = "name: Tea";
+  const options = { source, schema: '{"properties":{"name":{"type":"integer"}}}' };
+  const validate = () => YAML_TOOLS["yaml-schema-validator"].run({ text: source, options } as never);
+  expect(await validate()).toMatchObject({ documents: [{ errors: [{ message: "must be integer" }] }] });
+  document.documentElement.lang = "km";
+  expect(await validate()).toMatchObject({
+    documents: [{ errors: [{ path: "/name", keyword: "type", message: "តម្លៃត្រូវតែមានប្រភេទ integer។" }] }],
+  });
+});

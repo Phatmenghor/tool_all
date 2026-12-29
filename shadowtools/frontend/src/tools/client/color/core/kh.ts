@@ -428,6 +428,9 @@ export function khColorName(name: string): string | null {
 }
 
 const PLAIN: Record<string, string> = {
+  "UI Engineering Checklist": "បញ្ជីត្រួតពិនិត្យការអភិវឌ្ឍចំណុចប្រទាក់អ្នកប្រើ",
+  "Color Wheel Geometry (HSL / OKLCH)": "ធរណីមាត្ររង្វង់ពណ៌ (HSL / OKLCH)",
+  "UX Design Conventions (informational)": "ទម្លាប់រចនាបទពិសោធន៍អ្នកប្រើ (សម្រាប់ជាព័ត៌មាន)",
   // fixed enumerations
   Analogous: "ពណ៌ជិតគ្នា",
   analogous: "ពណ៌ជិតគ្នា",
@@ -577,7 +580,7 @@ const PLAIN: Record<string, string> = {
   "Additive (RGB light) vs subtractive (CMY/RYB pigment) mixing, hue/chroma/lightness attributes, and visual contrast principles.":
     "ការលាយបន្ថែម (ពន្លឺ RGB) ប្រៀបធៀបនឹងការលាយដក (ថ្នាំជ្រលក់ CMY/RYB) លក្ខណៈលាំពណ៌ ក្រូម៉ា ភាពភ្លឺ និងគោលការណ៍កម្រិតពណ៌ផ្ទុយ។",
   "All 16 W3C Compositing and Blending Level 1 modes: separable (multiply, screen, overlay...) and non-separable (hue, saturation, color, luminosity).":
-    "របៀបទាំង 16 នៃ W3C Compositing and Blending Level 1៖ ប្រភេទដែលបំបែកបាន (multiply, screen, overlay...) និងប្រភេទដែលបំបែកមិនបាន (hue, saturation, color, luminosity)។",
+    "របៀបលាយពណ៌ទាំង 16 តាមស្តង់ដារ W3C Compositing and Blending Level 1៖ ប្រភេទដែលបំបែកបាន (multiply, screen, overlay...) និងប្រភេទដែលបំបែកមិនបាន (hue, saturation, color, luminosity)។",
   "Common UI and cultural associations of hues — with the caveat that colour meaning is strongly culture- and context-dependent.":
     "ការភ្ជាប់អត្ថន័យទូទៅរបស់លាំពណ៌ក្នុង UI និងវប្បធម៌ ប៉ុន្តែអត្ថន័យនៃពណ៌អាស្រ័យយ៉ាងខ្លាំងលើវប្បធម៌ និងបរិបទ។",
   "Comparison of device-dependent RGB spaces (sRGB, Display P3, Adobe RGB, Rec. 2020) and device-independent CIE/OK perceptual spaces.":

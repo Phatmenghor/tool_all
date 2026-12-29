@@ -2,13 +2,12 @@
  * Value is a plain "YYYY-MM-DD" string (no timezone shifts). Day, month and year views, Today and Clear actions. */
 "use client";
 
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-const WEEKDAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const toKey = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
@@ -37,7 +36,7 @@ type View = "days" | "months" | "years";
 export function AppDatePicker({
   value,
   onChange,
-  placeholder = "Select date",
+  placeholder,
   min,
   max,
   disabled,
@@ -46,6 +45,9 @@ export function AppDatePicker({
   id,
   className,
 }: AppDatePickerProps) {
+  const { t } = useOptionalI18n();
+  const months = t("sharedUi.months").split(",");
+  const weekdays = t("sharedUi.weekdays").split(",");
   const selected = parse(value);
   const today = new Date();
   const [open, setOpen] = useState(false);
@@ -108,7 +110,7 @@ export function AppDatePicker({
             className,
           )}
         >
-          <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>{label ?? placeholder}</span>
+          <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>{label ?? placeholder ?? t("sharedUi.selectDate")}</span>
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
           </span>
@@ -120,7 +122,7 @@ export function AppDatePicker({
         <div className="mb-2 flex items-center justify-between">
           <button
             type="button"
-            aria-label="Previous"
+            aria-label={t("sharedUi.previous")}
             className={navBtn}
             onClick={() =>
               view === "days" ? shiftMonth(-1) : view === "years" ? setYearPage((p) => p - 12) : setCursor((c) => ({ ...c, y: c.y - 1 }))
@@ -133,13 +135,13 @@ export function AppDatePicker({
             className="h-[var(--control-sm)] rounded-full px-3 text-sm font-medium hover:bg-muted coarse:min-h-[var(--touch-target)]"
             onClick={() => setView(view === "days" ? "months" : view === "months" ? "years" : "days")}
           >
-            {view === "days" && `${MONTHS[cursor.m]} ${cursor.y}`}
+            {view === "days" && `${months[cursor.m]} ${cursor.y}`}
             {view === "months" && cursor.y}
             {view === "years" && `${yearPage} – ${yearPage + 11}`}
           </button>
           <button
             type="button"
-            aria-label="Next"
+            aria-label={t("sharedUi.next")}
             className={navBtn}
             onClick={() =>
               view === "days" ? shiftMonth(1) : view === "years" ? setYearPage((p) => p + 12) : setCursor((c) => ({ ...c, y: c.y + 1 }))
@@ -152,7 +154,7 @@ export function AppDatePicker({
         {view === "days" && (
           <div className="coarse:overflow-x-auto">
             <div className="grid grid-cols-7 text-center text-xs font-medium text-muted-foreground coarse:min-w-[calc(7*var(--touch-target))]">
-              {WEEKDAYS.map((d) => (
+              {weekdays.map((d) => (
                 <span key={d} className="py-1">
                   {d}
                 </span>
@@ -188,7 +190,7 @@ export function AppDatePicker({
 
         {view === "months" && (
           <div className="grid grid-cols-3 gap-2 py-1">
-            {MONTHS.map((m, i) => (
+            {months.map((m, i) => (
               <button
                 key={m}
                 type="button"
@@ -201,7 +203,7 @@ export function AppDatePicker({
                   cursor.m === i && "bg-primary/10 font-medium text-primary",
                 )}
               >
-                {m.slice(0, 3)}
+                {/[\u1780-\u17ff]/.test(m) ? m : m.slice(0, 3)}
               </button>
             ))}
           </div>
@@ -235,7 +237,7 @@ export function AppDatePicker({
             className="h-[var(--control-sm)] rounded-full px-3 text-sm font-medium text-primary hover:bg-primary/10 coarse:min-h-[var(--touch-target)]"
             onClick={() => !isDisabledDay(todayKey) && pick(todayKey)}
           >
-            Today
+            {t("sharedUi.today")}
           </button>
           {clearable && value ? (
             <button
@@ -246,7 +248,7 @@ export function AppDatePicker({
                 setOpen(false);
               }}
             >
-              <X className="h-3.5 w-3.5" /> Clear
+              <X className="h-3.5 w-3.5" /> {t("sharedUi.clear")}
             </button>
           ) : null}
         </div>

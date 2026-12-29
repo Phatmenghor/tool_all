@@ -2,10 +2,49 @@
  * One post-processing step in toEngine (core/spec.ts) instead of a patch per tool: a line is translated only when its text is
  * in the dictionary (after removing a leading "N. " / "N) " number and a "WARNING: " prefix), so commands, flags, image names
  * and unknown lines stay as written. English output is never touched. */
+import { K04, K04_RE } from "./kh-k04";
 
 const WARN_KH = "ការព្រមាន៖ ";
 
 const DICT: Record<string, string> = {
+  "## Next steps": "## ជំហានបន្ទាប់",
+  "Docker Hub: anonymous pulls are rate limited": "Docker Hub៖ ការទាញដោយមិនចូលគណនីមានកម្រិតចំនួនដង",
+  "Find a narrower capability.": "ជ្រើសសិទ្ធិដែលមានវិសាលភាពតូចជាងនេះ។",
+  "Generated from docker run commands. Review before running; existing containers are skipped, never removed.": "បង្កើតពីពាក្យបញ្ជា docker run។ សូមពិនិត្យមុនដំណើរការ។ កុងតឺន័រដែលមានស្រាប់នឹងត្រូវរំលង ដោយមិនលុបឡើយ។",
+  "Log in to the registry first: docker login ... --password-stdin": "ចូលឃ្លាំងរូបភាពជាមុន៖ docker login ... --password-stdin",
+  "Log in first (the secret is read from stdin): docker login REGISTRY --username USER --password-stdin": "ចូលគណនីជាមុន (អានព័ត៌មានសម្ងាត់ពី stdin)៖ docker login REGISTRY --username USER --password-stdin",
+  "Keep the archive and its checksum together; store them outside the Docker host.": "រក្សាឯកសារបណ្ណសារ និងតម្លៃផ្ទៀងផ្ទាត់របស់វាជាមួយគ្នា នៅក្រៅម៉ាស៊ីន Docker។",
+  "Disk use before:": "ការប្រើប្រាស់ថាសមុនពេលដំណើរការ៖",
+  "Docker asks 'Are you sure?' before removing. Tick 'I understand' to add --force for scripts.": "Docker សួរ 'Are you sure?' មុនលុប។ ធីក 'I understand' ដើម្បីបន្ថែម --force សម្រាប់ស្គ្រីប។",
+  "(image default, usually root)": "(លំនាំដើមរបស់រូបភាព ជាទូទៅគឺ root)",
+  "Compose equivalent:": "ទម្រង់ Compose សមមូល៖",
+  "Microservices stack": "ក្រុមសេវាកម្មខ្នាតតូច",
+  "Custom multi-service stack": "ក្រុមសេវាកម្មច្រើនដែលកំណត់ផ្ទាល់ខ្លួន",
+  "Read-only check: which networks is the container on now?": "ពិនិត្យដោយអានតែប៉ុណ្ណោះ៖ តើកុងតឺន័រស្ថិតនៅលើបណ្ដាញណាខ្លះឥឡូវនេះ?",
+  "Read-only preview: who is on the network?": "មើលជាមុនដោយអានតែប៉ុណ្ណោះ៖ តើមានអ្នកណាខ្លះលើបណ្ដាញ?",
+  "The command (force flag only if you ticked the confirmation):": "ពាក្យបញ្ជា (ប្រើជម្រើសបង្ខំតែពេលអ្នកធីកបញ្ជាក់)៖",
+  "- The default bridge (docker0) has no automatic name resolution; a user-defined bridge like this one does.": "- bridge លំនាំដើម (docker0) មិនអាចបម្លែងឈ្មោះទៅជាអាសយដ្ឋានដោយស្វ័យប្រវត្តិទេ។ bridge ដែលអ្នកបង្កើតដូចនេះអាចធ្វើបាន។",
+  "- Disabling masquerade removes outbound NAT: containers can then only reach addresses you route yourself.": "- ការបិទ masquerade ដក NAT ចេញសម្រាប់ចរាចរណ៍ចេញ។ កុងតឺន័រអាចទៅដល់តែអាសយដ្ឋានដែលអ្នកកំណត់ផ្លូវដោយខ្លួនឯង។",
+  "Platform notes:": "កំណត់សម្គាល់អំពីប្រព័ន្ធ៖",
+  "Prerequisite check (read-only):": "ពិនិត្យលក្ខខណ្ឌជាមុន (អានតែប៉ុណ្ណោះ)៖",
+  "- Run 'docker swarm init' on the first manager before creating an overlay network.": "- ដំណើរការ 'docker swarm init' លើម៉ាស៊ីនគ្រប់គ្រងដំបូង មុនបង្កើតបណ្ដាញ overlay។",
+  "- Reserve the --ip-range on your DHCP server so it is not handed to other devices.": "- បម្រុងទុក --ip-range នៅលើម៉ាស៊ីនមេ DHCP ដើម្បីកុំឱ្យវាចែកអាសយដ្ឋានទាំងនោះទៅឧបករណ៍ផ្សេង។",
+  "- Promiscuous mode may have to be enabled on the NIC or virtual switch (VMware, Hyper-V, Proxmox).": "- អ្នកអាចត្រូវបើកមុខងារ promiscuous នៅលើ NIC ឬស្វ៊ីចនិម្មិត (VMware, Hyper-V, Proxmox)។",
+  "- Containers on this network cannot reach the internet or the host's LAN.": "- កុងតឺន័រលើបណ្ដាញនេះមិនអាចចូលអ៊ីនធឺណិត ឬបណ្ដាញ LAN របស់ម៉ាស៊ីនមេបានទេ។",
+  "Counts come only from the pasted report; they say nothing about vulnerabilities the scanner did not look for.": "ចំនួននេះយកពីរបាយការណ៍ដែលបានបិទភ្ជាប់ប៉ុណ្ណោះ ហើយមិនបង្ហាញពីចំណុចខ្សោយដែលកម្មវិធីស្កេនមិនបានស្វែងរកទេ។",
+  "The Docker socket is exposed: whoever controls the container controls the host.": "Docker socket ត្រូវបានបើកចំហ។ អ្នកដែលគ្រប់គ្រងកុងតឺន័រក៏គ្រប់គ្រងម៉ាស៊ីនមេដែរ។",
+  "Do not mount it; use a socket proxy with a read-only allow-list, or rootless Docker.": "កុំភ្ជាប់វា។ ប្រើប្រូកស៊ី socket ដែលអនុញ្ញាតតែប្រតិបត្តិការអានក្នុងបញ្ជី ឬ Docker ដែលមិនប្រើសិទ្ធិ root។",
+  "All Linux capabilities are added.": "បានបន្ថែមសិទ្ធិ Linux ទាំងអស់។",
+  "Drop ALL and add back only what is required.": "ដកសិទ្ធិទាំងអស់ (ALL) រួចបន្ថែមវិញតែសិទ្ធិចាំបាច់។",
+  "Privileged container: all capabilities, all devices, no seccomp/AppArmor confinement.": "កុងតឺន័រមានសិទ្ធិពេញលេញ អាចប្រើឧបករណ៍ទាំងអស់ និងគ្មានការរឹតត្បិតពី seccomp/AppArmor។",
+  "Remove it; add only the capability or device you need (--cap-add, --device).": "ដកវាចេញ រួចបន្ថែមតែសិទ្ធិ ឬឧបករណ៍ចាំបាច់ (--cap-add, --device)។",
+  "The Docker API listens on every interface over TCP.": "Docker API រង់ចាំការតភ្ជាប់ TCP នៅគ្រប់ចំណុចប្រទាក់បណ្ដាញ។",
+  "Host network namespace: no network isolation.": "ប្រើ namespace បណ្ដាញរបស់ម៉ាស៊ីនមេ ដូច្នេះបណ្ដាញមិនដាច់ពីគ្នាទេ។",
+  "Use a user-defined bridge and publish only the ports you need.": "ប្រើបណ្ដាញ bridge ដែលអ្នកកំណត់ ហើយបើកតែច្រកចាំបាច់។",
+  "Seccomp filtering is switched off.": "ការត្រងដោយ Seccomp ត្រូវបានបិទ។",
+  "Keep the default profile, or supply a custom profile.": "រក្សាទម្រង់លំនាំដើម ឬផ្ដល់ទម្រង់ផ្ទាល់ខ្លួន។",
+  "AppArmor confinement is switched off.": "ការរឹតត្បិតដោយ AppArmor ត្រូវបានបិទ។",
+  "Keep the default docker-default profile.": "រក្សាទម្រង់លំនាំដើម docker-default។",
   "Generated text: copy the parts you need. Shell commands and Compose (YAML) sections are separate; review before you run.":
     "អត្ថបទដែលបង្កើត៖ ចម្លងផ្នែកដែលអ្នកត្រូវការ។ ពាក្យបញ្ជា Shell និងផ្នែក Compose (YAML) ដាច់ដោយឡែកពីគ្នា។ សូមពិនិត្យមុនដំណើរការ។",
   "Generated text: review it before you install it.": "អត្ថបទដែលបង្កើត៖ សូមពិនិត្យមុនតំឡើង។",
@@ -322,8 +361,9 @@ const PREFIX: [RegExp, (m: RegExpExecArray) => string][] = [
 
 /** Khmer text of one comment body, or null when there is no translation. */
 function translateBody(body: string): string | null {
-  const direct = DICT[body] ?? ITEMS[body];
+  const direct = DICT[body] ?? ITEMS[body] ?? K04[body];
   if (direct) return direct;
+  for (const [re, km] of K04_RE) if (re.test(body)) return body.replace(re, km);
   for (const [re, f] of ITEM_RES) {
     const m = re.exec(body);
     if (m) return f(m);
@@ -335,7 +375,7 @@ function translateBody(body: string): string | null {
   return translateMsg(body);
 }
 
-const LINE = /^(\s*(?:\/\/\s|#\s|- \[ \] |- |")?)(\d+[.)]\s+)?(WARNING: )?(.*?)("?,?)$/;
+const LINE = /^(\s*(?:\/\/\s+|#\s+|- \[ \] |- |")?)(\d+[.)]\s+)?(WARNING: )?(.*?)("?,?)$/;
 
 /** Translates the known comment lines of a generated text into Khmer; every other line is returned unchanged. */
 export function khComments(text: string): string {

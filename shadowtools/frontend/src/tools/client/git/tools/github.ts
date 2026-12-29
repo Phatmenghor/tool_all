@@ -240,7 +240,7 @@ export function analyzeWorkflow(text: string): string[] {
   const doc: unknown = parsed.toJS();
   const f: string[] = inspectGithub(doc).map((x) => `${x.severity.toUpperCase()} ${x.path}: ${x.message}`);
   const add = (s: string) => f.push(s);
-  const d = doc as {
+  const d = (doc ?? {}) as {
     on?: unknown;
     jobs?: Record<
       string,

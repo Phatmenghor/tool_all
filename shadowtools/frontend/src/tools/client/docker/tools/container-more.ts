@@ -558,7 +558,7 @@ export const containerMore: Record<string, DockerTool> = Object.fromEntries([
         elasticsearch: ["nofile=65535:65535", "memlock=-1:-1", "nproc=4096:4096"],
       };
       const items = new Map<string, [number, number]>();
-      for (const l of [...PRE[o.str("preset", "none") ?? "none"], ...lines(t)]) {
+      for (const l of [...(PRE[o.str("preset", "none") ?? "none"] ?? []), ...lines(t)]) {
         const m = /^([a-z]+)\s*[=\s]\s*(-?\d+)(?::(-?\d+))?$/.exec(l);
         if (!m || !NAMES.includes(m[1]))
           fail("badInput", { message: `bad ulimit "${l.slice(0, 40)}" (name=soft[:hard]; names: ${NAMES.join(", ")})` });

@@ -1,3 +1,4 @@
+import { khActive } from "../kh";
 /* Performance group: proxy cache, browser and static caching, gzip, brotli, proxy buffers, timeouts, keep-alive, worker calculators,
  * uploads, HTTP/2 and HTTP/3 generators, plus the performance analyzer. */
 import { Block, brotliBlock, cacheZone, gzipBlock, proxyBody, upstreamBlock, websocketMap, COMPRESSIBLE_TYPES } from "../builders";
@@ -534,7 +535,7 @@ genTool({
       },
     });
     return emitConfig(c, nodes, "proxy-buffers.conf", [
-      `# Buffer memory per connection: ${Math.round(total / 1024)}k (${parts[0]} x ${parts[1]}) + ${size} header buffer`,
+      (khActive() ? `# អង្គចងចាំបណ្ដោះអាសន្នក្នុងមួយការតភ្ជាប់: ${Math.round(total / 1024)}k (${parts[0]} x ${parts[1]}) + ${size} សម្រាប់ header` : `# Buffer memory per connection: ${Math.round(total / 1024)}k (${parts[0]} x ${parts[1]}) + ${size} header buffer`),
     ]);
   },
 });
@@ -933,7 +934,7 @@ genTool({
       "info",
       "HTTP/2 server push (http2_push) was removed in nginx 1.25.1 and is no longer supported by browsers; use Link: rel=preload instead.",
     );
-    return emitConfig(c, nodes, "http2.conf", ["# Test: curl -I --http2 https://example.com  (look for 'HTTP/2 200')"]);
+    return emitConfig(c, nodes, "http2.conf", [(khActive() ? "# សាកល្បង: curl -I --http2 https://example.com  (រកមើល 'HTTP/2 200')" : "# Test: curl -I --http2 https://example.com  (look for 'HTTP/2 200')")]);
   },
 });
 
@@ -996,8 +997,8 @@ genTool({
       },
     });
     return emitConfig(c, nodes, "http3.conf", [
-      "# Open UDP 443 in the firewall (TCP 443 stays open). Test: curl --http3 -I https://example.com",
-      "# Reload does not change QUIC listeners: restart nginx the first time you add 'quic'.",
+      (khActive() ? "# បើកច្រក UDP 443 ក្នុងជញ្ជាំងភ្លើង (ទុក TCP 443 ឱ្យបើក)។ សាកល្បង: curl --http3 -I https://example.com" : "# Open UDP 443 in the firewall (TCP 443 stays open). Test: curl --http3 -I https://example.com"),
+      (khActive() ? "# ការផ្ទុកឡើងវិញមិនប្តូរការស្ដាប់ QUIC ទេ។ ចាប់ផ្តើម nginx ឡើងវិញពេលបន្ថែម 'quic' លើកដំបូង។" : "# Reload does not change QUIC listeners: restart nginx the first time you add 'quic'."),
     ]);
   },
 });

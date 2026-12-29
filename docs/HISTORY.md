@@ -187,3 +187,6 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-29 11:03 [claude] account handoff prepared; SESSION_HANDOFF.md written
 - 2026-12-29 11:04 [codex1] F082 86 engine/output PASS, 131 targeted tests passed
 - 2026-12-29 11:04 [claude] all workers stopped and tasks released for account swap
+- 2026-12-29 11:11 [codex2] W41 verified 126 slugs, fixed JWT Python/Go minimum key lengths, see W41.md
+- 2026-12-29 11:14 [claude] verified F082: 86/86 PASS, 397 tests in 18 files
+- 2026-12-29 11:18 [codex1] F083 regression sweep complete, 631 tests passed, see F083.md

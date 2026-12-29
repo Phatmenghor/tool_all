@@ -6,6 +6,10 @@ import { FileOut, TextOut } from "../../shared/report";
 
 /** Whole sentences and phrases. */
 const DICT: Record<string, string> = {
+  "IPv4 address without a scheme": "អាសយដ្ឋាន IPv4 គ្មានគ្រោងការណ៍ URL",
+  "IPv6 literal without a scheme": "អាសយដ្ឋាន IPv6 ផ្ទាល់គ្មានគ្រោងការណ៍ URL",
+  "Unique local fc00::/7": "អាសយដ្ឋានមូលដ្ឋានឯកតា fc00::/7",
+  "This network 0.0.0.0/8 (unspecified)": "បណ្ដាញនេះ 0.0.0.0/8 (មិនបានបញ្ជាក់)",
   // url-inspector / url-analyzer / url-format-detector
   "RFC 3986 allows ASCII only": "RFC 3986 អនុញ្ញាតតែ ASCII ប៉ុណ្ណោះ",
   "internationalized or punycode host": "ម៉ាស៊ីនអន្តរជាតិ ឬ punycode",
@@ -429,3 +433,6 @@ export function localizeUrlResult<T>(r: T): T {
   if (r instanceof FileOut) return r;
   return deep(r, "") as T;
 }
+
+export const expectedLabel = () =>
+  typeof document !== "undefined" && document.documentElement.lang === "km" ? "លទ្ធផលរំពឹងទុក៖" : "Expected output:";

@@ -191,4 +191,9 @@ describe("generators", () => {
     expect(out).toContain("new DefaultJWTClaimsVerifier<>(");
     expect(out).not.toContain("DefaultJWTClaimsSetVerifier");
   });
+  it("java generator passes a mutable HashSet to Nimbus (the verifier probes contains(null), which Set.of rejects)", async () => {
+    const out = await gen("java-jwt-code-generator", { algorithm: "RS256" });
+    expect(out).toContain("new HashSet<>(AUDIENCES)");
+    expect(out).not.toMatch(/DefaultJWTClaimsVerifier<>\(\s*AUDIENCES,/);
+  });
 });

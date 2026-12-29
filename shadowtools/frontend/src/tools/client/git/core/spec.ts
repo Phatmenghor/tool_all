@@ -50,7 +50,7 @@ export interface GitTool {
 
 export const defineTool = (t: GitTool): GitTool => t;
 
-const isKhPage = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
+export const isKhPage = (): boolean => typeof document !== "undefined" && document.documentElement.lang === "km";
 /** Khmer pages: translate the known explanatory lines of the generated text (see kh-lines.ts); English is never touched. */
 const localize = (r: EngineResult): EngineResult =>
   isKhPage() && r instanceof TextOut ? new TextOut(khLines(r.text), r.filename, r.mime, r.meta, r.batchItems) : r;

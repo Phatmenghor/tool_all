@@ -1,7 +1,7 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-29 11:04 by claude
-- **Last completed:** all workers stopped and tasks released for account swap (2026-12-29 11:04)
-- **Next pending:** new account: read docs/parallel/SESSION_HANDOFF.md, restart supervisor (nohup node scripts/agent-supervisor.mjs), re-dispatch R01a/b/c R03 R04 R05 F082 F083
+Updated: 2026-12-29 11:27 by claude
+- **Last completed:** F083 regression sweep complete, 631 tests passed, see F083.md (2026-12-29 11:18)
+- **Next pending:** TM lead: verify TM2 with backend, add statistics to export, rebuild backend (applies V93), import test evidence, commit and push
 - **Running now:** nothing running: all workers and the supervisor stopped for an account swap (dashboard still up)
 - **Blockers:** Codex 3 credits depleted until about 05:29Z; headless claude not signed in; free-api service 8082 down; browser checks DEFERRED TO OWNER
 

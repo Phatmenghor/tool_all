@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -49,6 +50,25 @@ public class VerificationFiles {
     Path screenshot(String recorded) {
         var match = SCREENSHOT.matcher(recorded);
         return match.matches() ? existing("previews/" + match.group(1) + "/" + match.group(2)) : null;
+    }
+
+    /** Automated test evidence written by scripts/report/export-test-evidence.mjs, or null. */
+    public Path testEvidence() {
+        return existing("control/test-evidence.json");
+    }
+
+    /** Appends tools to the queue scripts/report/run-tool-tests.mjs consumes. */
+    public synchronized void queueTests(List<String> slugs) {
+        if (slugs.stream().anyMatch(s -> s == null || !SLUG.matcher(s).matches())) {
+            throw new IllegalArgumentException("Invalid tool name");
+        }
+        Path file = control().resolve("test-queue.jsonl");
+        try {
+            Files.write(file, slugs.stream().map(s -> "{\"slug\":\"" + s + "\"}").toList(),
+                    StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     /** Adds tools to the retest queue the browser sweep reads. Returns how many are now queued. */

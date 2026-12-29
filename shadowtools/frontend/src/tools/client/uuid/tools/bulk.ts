@@ -1,5 +1,6 @@
 /* Bulk Generation & Processing (26 tools): generate, validate, convert, format, compare, dedupe, sort, shuffle, merge, split and
  * filter ID lists (this file), analyse them (bulk-analysis.ts) and export them (bulk-export.ts). */
+import { khActive } from "../core/kh-words";
 import type { Opts } from "../../shared/opts";
 import { csvRow } from "../../shared/pytext";
 import { protectCell } from "../../shared/tabular";
@@ -698,7 +699,7 @@ const listTools: Record<string, IdTool> = {
       const blocks = sizes.map((n, i) => {
         const chunk = list.slice(at, at + n);
         at += n;
-        return `${labels ? `# Part ${i + 1} of ${parts} (${n} items)\n` : ""}${chunk.join("\n")}`;
+        return `${labels ? khActive() ? `# ផ្នែកទី ${i + 1} ក្នុងចំណោម ${parts} (${n} ធាតុ)\n` : `# Part ${i + 1} of ${parts} (${n} items)\n` : ""}${chunk.join("\n")}`;
       });
       return out(blocks.join("\n\n"), "ids-parts.txt", { parts, total: list.length });
     },

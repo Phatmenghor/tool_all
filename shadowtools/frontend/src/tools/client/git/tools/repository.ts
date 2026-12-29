@@ -1,3 +1,4 @@
+import { isKhPage } from "../core/spec";
 /* Git Repository Tools part 1 (agent A): configuration, inspection, structure, size, health, history and file inventory of pasted output. */
 import { gitLine, type Shell } from "../core/git-cli";
 import {
@@ -111,10 +112,15 @@ const inspector = mk({
   refs: [...R, "git-status"],
   run: (_o, text) => {
     const s = parseStatus(allLines(text));
+    const km = isKhPage();
     const next = s.conflicted
-      ? "resolve the conflicts, git add the files, then continue the merge or rebase"
+      ? km
+        ? "ដោះស្រាយការប៉ះទង្គិច ប្រើ git add លើឯកសារ រួចបន្ត merge ឬ rebase"
+        : "resolve the conflicts, git add the files, then continue the merge or rebase"
       : s.behind && s.ahead
-        ? "diverged: git pull --rebase (or merge), then git push"
+        ? km
+          ? "សាខាបែកគ្នា៖ git pull --rebase (ឬ merge) រួច git push"
+          : "diverged: git pull --rebase (or merge), then git push"
         : s.behind
           ? "git pull --ff-only"
           : s.ahead
@@ -122,16 +128,29 @@ const inspector = mk({
             : s.staged
               ? "git commit"
               : s.unstaged || s.untracked
-                ? "git add, then git commit"
-                : "nothing to do";
+                ? km
+                  ? "git add រួច git commit"
+                  : "git add, then git commit"
+                : km
+                  ? "គ្មានអ្វីត្រូវធ្វើ"
+                  : "nothing to do";
     return out(
-      [
-        `Branch: ${s.branch || "(unknown)"}${s.upstream ? `  upstream: ${s.upstream}` : "  (no upstream)"}${s.detached ? "  DETACHED HEAD" : ""}${s.gone ? "  (upstream gone)" : ""}`,
-        `Ahead ${s.ahead}, behind ${s.behind}`,
-        `Staged ${s.staged}, unstaged ${s.unstaged}, untracked ${s.untracked}, conflicted ${s.conflicted}`,
-        `Working tree: ${s.clean ? "clean" : "has changes"}`,
-        `Next: ${next}`,
-      ].join("\n"),
+      (km
+        ? [
+            `សាខា៖ ${s.branch || "(មិនស្គាល់)"}${s.upstream ? `  សាខាដើម៖ ${s.upstream}` : "  (គ្មានសាខាដើម)"}${s.detached ? "  HEAD ផ្ដាច់ពីសាខា" : ""}${s.gone ? "  (សាខាដើមលែងមាន)" : ""}`,
+            `នាំមុខ ${s.ahead} នៅក្រោយ ${s.behind}`,
+            `បានត្រៀម ${s.staged} មិនទាន់ត្រៀម ${s.unstaged} មិនបានតាមដាន ${s.untracked} មានការប៉ះទង្គិច ${s.conflicted}`,
+            `ថតការងារ៖ ${s.clean ? "គ្មានការផ្លាស់ប្ដូរ" : "មានការផ្លាស់ប្ដូរ"}`,
+            `ជំហានបន្ទាប់៖ ${next}`,
+          ]
+        : [
+            `Branch: ${s.branch || "(unknown)"}${s.upstream ? `  upstream: ${s.upstream}` : "  (no upstream)"}${s.detached ? "  DETACHED HEAD" : ""}${s.gone ? "  (upstream gone)" : ""}`,
+            `Ahead ${s.ahead}, behind ${s.behind}`,
+            `Staged ${s.staged}, unstaged ${s.unstaged}, untracked ${s.untracked}, conflicted ${s.conflicted}`,
+            `Working tree: ${s.clean ? "clean" : "has changes"}`,
+            `Next: ${next}`,
+          ]
+      ).join("\n"),
       "git-inspect.txt",
     );
   },

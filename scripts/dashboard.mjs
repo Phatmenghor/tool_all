@@ -409,6 +409,8 @@ function page(s, params) {
   const machineLine = `Agents ${s.sup.scale?.totalActive ?? "UNKNOWN"} active of ${s.sup.scale?.allowedTotal ?? "UNKNOWN"} allowed (max ${s.sup.scale?.max ?? 10}) · in-app Claude ${s.sup.scale?.claudeActive ?? "UNKNOWN"} · CPU ${pct(mc.cpuPercent)} · load ${mc.load ?? "UNKNOWN"}/${mc.cores ?? "?"} · memory free ${pct(mc.memoryFreePercent)} · swap ${mc.swapUsedMB ?? "UNKNOWN"} MB (${mc.swapDeltaMB ?? 0} MB since last sample) · disk free ${mc.diskFreeGB ?? "UNKNOWN"} GB · thermal limit ${mc.thermalLimit ?? "none reported"} · GPU not used (remote inference) · tasks done last hour ${s.sup.done?.lastHour ?? "UNKNOWN"}, last 24 h ${s.sup.done?.last24h ?? "UNKNOWN"}`;
   const scaleLog = (() => { try { return readFileSync(root + "docs/parallel/scale-history.log", "utf8").trim().split("\n").slice(-8).reverse().map((l) => `<li>${esc(l)}</li>`).join(""); } catch { return ""; } })();
   const history = s.history.map((h) => `<li>${esc(h)}</li>`).join("");
+  const list = (items, line) => `<ul>${(items ?? []).map((i) => `<li>${esc(line(i))}</li>`).join("") || "<li>none</li>"}</ul>`;
+  const dispatching = `<h2>Claude tasks to dispatch now</h2>${list(s.sup.dispatch, (d) => `${d.id}: ${d.title} (${d.reason})`)}<h2>Idle slots</h2>${list(s.sup.idle, (i) => `slot ${i.slot} (${i.for}): ${i.reason}`)}`;
   const rows = s.tasks.map((t) => `<tr class="${esc(t.status)}"><td>${t.id}</td><td>${esc(t.status)}</td><td>${esc(t.owner)}</td><td>${t.tools || ""}</td><td>${t.verified ? "yes" : "no"}</td><td>${esc(t.title.replace("UI/UX pass: ", ""))}</td><td>${esc(t.note === "-" ? "" : t.note)}</td></tr>`).join("");
   return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -447,7 +449,7 @@ ${engineeringSection(s.engineering)}
 ${failureSection(filterFailures(s.evidence.failures, params), params, lang, t)}
 <div class="scroll" tabindex="0" role="region" aria-label="${t("Provider workload")}"><table><tr><th>${t("Provider")}<th>${t("Workers")}<th>${t("Capacity left")}<th>${t("Groups done")}<th>${t("Speed")}<th>${t("State")}</tr>${providers}</table></div>
 <h2>Codex profiles</h2><div class="scroll" tabindex="0" role="region" aria-label="Codex profiles"><table><tr><th>Profile<th>Sign-in<th>Plan<th>Session limit<th>Weekly limit<th>Workers<th>State<th>Last successful run</tr>${profiles}</table></div>
-<p>${esc(machineLine)}</p>${scaleLog ? `<h2>Scaling history</h2><ul>${scaleLog}</ul>` : ""}
+<p>${esc(machineLine)}</p>${dispatching}${scaleLog ? `<h2>Scaling history</h2><ul>${scaleLog}</ul>` : ""}
 <div class="scroll" tabindex="0" role="region" aria-label="${t("Worker assignments")}"><table><tr><th>${t("Worker")}<th>${t("Task")}<th>${t("State")}<th>${t("Heartbeat")}</tr>${workers}</table></div>
 <div class="scroll" tabindex="0" role="region" aria-label="${t("Task queue")}"><table><tr><th>${t("Task")}<th>${t("Status")}<th>${t("Owner")}<th>${t("Tools")}<th>${t("Verified")}<th>${t("Group")}<th>${t("Note")}</tr>${rows}</table></div>
 <h2>${t("Fallback history")}</h2><ul>${history}</ul></main>

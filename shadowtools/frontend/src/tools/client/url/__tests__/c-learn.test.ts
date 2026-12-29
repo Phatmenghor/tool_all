@@ -27,3 +27,17 @@ describe("reference pages", () => {
     }
   });
 });
+
+describe("URL reference host example", () => {
+  it("the Khmer IDN example host matches the real Punycode and RFC 3986 is described as STD 66", async () => {
+    const { domainToASCII } = await import("node:url");
+    const { REFS_C } = await import("../tools/learn-c");
+    const ascii = domainToASCII("ខ្មែរ.example");
+    expect(ascii).toBe("xn--j2e0cg3n2c.example");
+    const refs = Object.values(REFS_C);
+    const ex = refs.find((r) => r.ex?.code.includes("xn--"));
+    expect(ex?.ex?.code).toContain(`https://${ascii}/`);
+    const std = refs.find((r) => r.limit?.[0].includes("STD 66"));
+    expect(std?.limit?.[0]).not.toMatch(/obsoletes/);
+  });
+});

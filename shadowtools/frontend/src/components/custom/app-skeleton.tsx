@@ -1,4 +1,6 @@
+"use client";
 /* Application-level Skeleton components with animated layouts for public and admin pages. */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -17,8 +19,9 @@ export function AppGridSkeleton({
   itemClassName?: string;
   className?: string;
 }) {
+  const { t } = useOptionalI18n();
   return (
-    <div className={className} aria-busy="true" aria-label="Loading">
+    <div className={className} aria-busy="true" aria-label={t("sharedUi.loading")}>
       {Array.from({ length: count }).map((_, i) => (
         <AppSkeleton key={i} className={cn("w-full rounded-xl", itemClassName)} />
       ))}
@@ -48,8 +51,9 @@ function ToolCardSkeleton() {
 
 /* Full animated grid of ToolCardSkeleton items. */
 export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
+  const { t } = useOptionalI18n();
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading tools">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label={t("sharedUi.loadingTools")}>
       {Array.from({ length: count }).map((_, i) => (
         <ToolCardSkeleton key={i} />
       ))}
@@ -59,8 +63,9 @@ export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
 
 /* Full animated grid of CategoryCard skeletons. */
 export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
+  const { t } = useOptionalI18n();
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading categories">
+    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label={t("sharedUi.loadingCategories")}>
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card p-3 shadow-sm sm:p-3.5">
           <AppSkeleton className="h-9 w-9 shrink-0 rounded-lg" />
@@ -76,11 +81,12 @@ export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
 
 /* Full animated hero banner skeleton for the home page. */
 export function HeroSkeleton() {
+  const { t } = useOptionalI18n();
   return (
     <section
       className="overflow-hidden rounded-[20px] border border-border/70 bg-card/60 px-5 py-7 shadow-sm sm:px-8 sm:py-9 lg:px-10 lg:py-10"
       aria-busy="true"
-      aria-label="Loading hero"
+      aria-label={t("sharedUi.loadingHero")}
     >
       <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="space-y-5 lg:col-span-7">
@@ -104,8 +110,9 @@ export function HeroSkeleton() {
 
 /* Full animated workspace skeleton for individual PDF tool pages. */
 export function ToolWorkspaceSkeleton() {
+  const { t } = useOptionalI18n();
   return (
-    <div className="space-y-8" aria-busy="true" aria-label="Loading tool workspace">
+    <div className="space-y-8" aria-busy="true" aria-label={t("sharedUi.loadingWorkspace")}>
       <div className="space-y-3">
         <AppSkeleton className="h-4 w-48 rounded-md" />
         <AppSkeleton className="h-9 w-72 rounded-xl" />
@@ -121,8 +128,9 @@ export function ToolWorkspaceSkeleton() {
 
 /* Full animated skeleton for account pages while session restores. */
 export function AccountPageSkeleton() {
+  const { t } = useOptionalI18n();
   return (
-    <div className="space-y-6" aria-busy="true" aria-label="Loading account">
+    <div className="space-y-6" aria-busy="true" aria-label={t("sharedUi.loadingAccount")}>
       <div className="space-y-2">
         <AppSkeleton className="h-7 w-44 rounded-lg" />
         <AppSkeleton className="h-4 w-72 rounded-md" />

@@ -700,7 +700,10 @@ export function fromMsgpack(buf: Uint8Array): J {
 
 // ------------------------------------------------------------------------------------------------ text encodings
 export const b64encode = (s: string, urlSafe: boolean) => {
-  const bin = String.fromCharCode(...new TextEncoder().encode(s));
+  const u = new TextEncoder().encode(s);
+  let bin = "";
+  // in blocks: spreading a large array into one call overflows the stack
+  for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000));
   const b = btoa(bin);
   return urlSafe ? b.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : b;
 };

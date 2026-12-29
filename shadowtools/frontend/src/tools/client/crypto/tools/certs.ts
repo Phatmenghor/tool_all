@@ -1,6 +1,6 @@
 /* Certificates and key management: X.509 / CSR decode and generate, key conversion, PKCS#12, JKS, SSH public keys, private-key protection.
  * Decoding uses pkijs/asn1js; generation and PKCS#12 use node-forge (RSA keys only: stated honestly in the docs). JWK/JWKS/JWT are owned by the JWT tools. */
-import { FileOut } from "../../shared/report";
+import { ClientToolError, FileOut } from "../../shared/report";
 import { md5 } from "@noble/hashes/legacy.js";
 import { sha1 } from "@noble/hashes/legacy.js";
 import { sha256 } from "@noble/hashes/sha2.js";
@@ -317,9 +317,19 @@ CERT_TOOLS["certificate-signing-request-generator"] = tool(
     };
   },
 );
-CERT_TOOLS["certificate-signing-request-decoder"] = tool([PEMIN()], (o, ctx) =>
-  describeCsr(pemOrDer(textOf(o, ctx), /CERTIFICATE REQUEST/)[0]),
-);
+/** Turns an ASN.1 parser exception into the tool's own "malformed input" error. */
+const parsing = async <T>(what: string, run: () => T | Promise<T>): Promise<T> => {
+  try {
+    return await run();
+  } catch (e) {
+    if (e instanceof ClientToolError) throw e;
+    return fail("badFormat", { what, reason: (e instanceof Error ? e.message : String(e)).slice(0, 200) });
+  }
+};
+CERT_TOOLS["certificate-signing-request-decoder"] = tool([PEMIN()], (o, ctx) => {
+  const der = pemOrDer(textOf(o, ctx), /CERTIFICATE REQUEST/)[0];
+  return parsing("certificate signing request", () => describeCsr(der));
+});
 CERT_TOOLS["certificate-fingerprint-generator"] = tool([PEMIN(), sel("hash", ["sha256", "sha1", "md5"])], (o, ctx) => {
   const h = o.choice("hash", ["sha256", "sha1", "md5"], "sha256");
   return {
@@ -337,8 +347,12 @@ CERT_TOOLS["certificate-chain-validator"] = tool(
   async (o, ctx) => {
     const forge = await forgeLib();
     const mk = (d: Uint8Array) => forge.pki.certificateFromPem(toPem("CERTIFICATE", d));
-    const chain = certsFrom(ctx.text || (o.str("chain", "", true) ?? "")).map(mk);
-    const roots = (o.str("trustedRoots", "") ?? "").trim() ? certsFrom(o.str("trustedRoots", "") ?? "").map(mk) : [];
+    const load = (t: string) => {
+      const ders = certsFrom(t);
+      return parsing("certificate", () => ders.map(mk));
+    };
+    const chain = await load(ctx.text || (o.str("chain", "", true) ?? ""));
+    const roots = (o.str("trustedRoots", "") ?? "").trim() ? await load(o.str("trustedRoots", "") ?? "") : [];
     const now = new Date();
     const links = chain.map((c, i) => {
       const issuer =

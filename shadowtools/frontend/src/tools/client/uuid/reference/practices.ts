@@ -34,7 +34,7 @@ export const PRACTICE_REFS: RefSet = {
     [
       "InnoDB clustered key",
       "In MySQL InnoDB the primary key is the clustered index and every secondary index stores a copy of it. A large random primary key therefore enlarges all indexes and scatters inserts.",
-      "ក្នុង MySQL InnoDB primary key គឺជា clustered index ហើយ secondary index នីមួយៗរក្សាច្បាប់ចម្លងរបស់វា។ primary key ចៃដន្យធំដូច្នេះពង្រីក index ទាំងអស់ ហើយបែកការបញ្ចូល។",
+      "ក្នុង MySQL InnoDB ទិន្នន័យត្រូវបានរៀបតាមសោចម្បង ហើយសន្ទស្សន៍រងនីមួយៗរក្សាច្បាប់ចម្លងនៃសោនេះ។ ដូច្នេះ សោចម្បងចៃដន្យដែលមានទំហំធំធ្វើឱ្យសន្ទស្សន៍ទាំងអស់កាន់តែធំ ហើយជួរថ្មីត្រូវបានបញ្ចូលនៅទីតាំងផ្សេងៗគ្នា។",
       "",
       "MySQL",
     ],

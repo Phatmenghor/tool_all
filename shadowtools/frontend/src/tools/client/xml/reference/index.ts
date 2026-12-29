@@ -12,9 +12,13 @@ function reference(entries: Entry[]): XmlTool {
         .toLowerCase()
         .trim();
       const kh = typeof document !== "undefined" && document.documentElement.lang === "km";
+      const terms = new Map([
+        ["Attribute namespace", "លំហឈ្មោះគុណលក្ខណៈ"],
+        ["Encoding declaration", "សេចក្ដីប្រកាសអំពីការអ៊ិនកូដ"],
+      ]);
       const matches = entries
-        .filter((entry) => entry.some((field) => field?.toLowerCase().includes(query)))
-        .map(([term, en, translation, example]) => ({ term, description: kh ? translation : en, ...(example ? { example } : {}) }));
+        .filter((entry) => (kh && terms.get(entry[0])?.includes(query)) || entry.some((field) => field?.toLowerCase().includes(query)))
+        .map(([term, en, translation, example]) => ({ term: kh ? terms.get(term) ?? term : term, description: kh ? translation : en, ...(example ? { example } : {}) }));
       return { matches };
     },
   };

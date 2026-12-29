@@ -110,6 +110,7 @@ const endiannessConverter: EncTool = textTool(
             { t, n: h.length, w: width, d: digits },
           );
         }
+        if (words.length + h.length / digits > RADIX_LIMITS.maxLines) fail("INPUT_TOO_LARGE", ERR.tooLarge, { limit: "5,000 words" });
         for (let p = 0; p < h.length; p += digits) words.push({ token: t, value: BigInt(`0x${h.slice(p, p + digits)}`) });
       }),
     );

@@ -2,7 +2,7 @@
 import JSON5 from "json5";
 import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { Opts } from "../shared/opts";
-import { FileOut, TextOut } from "../shared/report";
+import { ClientToolError, FileOut, TextOut } from "../shared/report";
 import { E, J, JObj, MAX_JSON_CHARS, bytes, dump, file, indentOf, isObj, out, parseJson, plain, readJson, readText, sizeText, walk } from "./core";
 import {
   b64bytes,
@@ -307,7 +307,7 @@ const base64ToJson: Fn = (o) => {
   try {
     s = new TextDecoder("utf-8", { fatal: true }).decode(b64bytes(t));
   } catch (e) {
-    throw e instanceof Error && "code" in e ? e : E("INVALID_BASE64", "The Base64 text does not decode to valid UTF-8 text.");
+    throw e instanceof ClientToolError ? e : E("INVALID_BASE64", "The Base64 text does not decode to valid UTF-8 text.");
   }
   const { value } = readJson(new Opts({ input: s }));
   return out(dump(value, indentOf(o)) + "\n", "data.json", {});

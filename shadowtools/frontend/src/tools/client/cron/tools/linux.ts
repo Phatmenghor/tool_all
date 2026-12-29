@@ -1,6 +1,7 @@
 /* Cron Tools, Linux Cron Command Generators (21 tools). Every tool returns shell text for the user to read and run; nothing is executed here. */
 import {
   cronEscape,
+  cronKh,
   destructiveWarning,
   ident,
   line,
@@ -65,7 +66,7 @@ function svc(d: Distro, action: string): string[] {
       enable: `rc-update add ${unit} default`,
       disable: `rc-update del ${unit} default`,
     };
-    return [`# Alpine uses OpenRC`, m[action]];
+    return [cronKh() ? "# Alpine ប្រើ OpenRC" : `# Alpine uses OpenRC`, m[action]];
   }
   if (d === "macos")
     return [
@@ -199,7 +200,7 @@ const edit = mk({
     const e = o.choice("editor", ["default", "nano", "vim", "vi", "nvim", "emacs"], "default");
     const pre = e === "default" ? "" : `EDITOR=${e} `;
     return out(
-      `${pre}crontab -e${uf(u)}\n\n# crontab -e saves only when the editor exits normally and checks the syntax of the lines on save (Vixie/Debian).\n# Make sure the file ends with a newline.\n# Back up first: crontab -l${uf(u)} > crontab.backup\n`,
+      `${pre}crontab -e${uf(u)}\n\n# crontab -e saves only when the editor exits normally and checks the syntax of the lines on save (Vixie/Debian).\n# ${cronKh() ? "សូមប្រាកដថាឯកសារបញ្ចប់ដោយតួចុះបន្ទាត់។" : "Make sure the file ends with a newline."}\n# Back up first: crontab -l${uf(u)} > crontab.backup\n`,
       "crontab-edit.sh",
     );
   },
@@ -219,13 +220,13 @@ const install = mk({
     const sc = vixieSchedule(schedLine(o));
     const cmd = cronEscape(line(o, "command", "/usr/local/bin/backup.sh", true));
     return out(
-      `# 1. Save the current crontab first
+      `# ${cronKh() ? "1. រក្សាទុក crontab បច្ចុប្បន្នជាមុន" : "1. Save the current crontab first"}
 crontab -l${uf(u)} > "crontab.backup.$(date +%s)" 2>/dev/null || true
 
-# 2. Replace the whole crontab with a file (the file must end with a newline)
+# ${cronKh() ? "2. ជំនួស crontab ទាំងមូលដោយឯកសារដែលបញ្ចប់ដោយតួចុះបន្ទាត់" : "2. Replace the whole crontab with a file (the file must end with a newline)"}
 crontab${uf(u)} ${shq(f)}
 
-# 3. Or append ONE line without losing the others
+# ${cronKh() ? "3. ឬបន្ថែមតែមួយបន្ទាត់ដោយមិនបាត់បន្ទាត់ផ្សេងទៀត" : "3. Or append ONE line without losing the others"}
 ( crontab -l${uf(u)} 2>/dev/null; echo ${shq(`${sc.text} ${cmd}`)} ) | crontab${uf(u)} -
 
 # WARNING: step 2 and any command that ends in "| crontab -" replace everything. If "crontab -l" fails
@@ -293,7 +294,7 @@ const userCmd = mk({
     if (p !== "none")
       L3.push(
         "",
-        `# If /etc/cron.allow exists only the users listed in it may use crontab; otherwise /etc/cron.deny is read.`,
+        `# ${cronKh() ? "បើមាន /etc/cron.allow មានតែអ្នកប្រើក្នុងបញ្ជីប៉ុណ្ណោះអាចប្រើ crontab បាន។ បើគ្មាន ប្រព័ន្ធអាន /etc/cron.deny។" : "If /etc/cron.allow exists only the users listed in it may use crontab; otherwise /etc/cron.deny is read."}`,
         `echo ${u} | sudo tee -a /etc/cron.${p} > /dev/null`,
         `sudo chown root:root /etc/cron.${p} && sudo chmod 640 /etc/cron.${p}`,
         p === "allow" ? "# WARNING: creating /etc/cron.allow locks out every user not listed in it (root always may)." : "",
@@ -333,7 +334,7 @@ const logCmd = mk({
     const f = line(o, "filter", "");
     const body = LOGS[dist(o)].map((l) => (f && !l.startsWith("#") ? `${l.replace(/ #.*$/, "")} | grep -F -- ${shq(f)}` : l));
     return out(
-      `${body.join("\n")}\n\n# The log shows when cron STARTED a job, not whether the command succeeded; the output goes to mail or your own log file.\n`,
+      `${body.join("\n")}\n\n# ${cronKh() ? "កំណត់ហេតុបង្ហាញពេល cron ចាប់ផ្ដើមការងារ តែមិនបញ្ជាក់ពីជោគជ័យទេ។ លទ្ធផលត្រូវផ្ញើទៅអ៊ីមែល ឬឯកសារកំណត់ហេតុរបស់អ្នក។" : "The log shows when cron STARTED a job, not whether the command succeeded; the output goes to mail or your own log file."}\n`,
       "cron-log.sh",
     );
   },
@@ -379,7 +380,7 @@ const journalctl = mk({
     if (g) parts.push("--grep", q(g));
     parts.push("-n", String(o.int("lines", 100, 1, 100000)));
     if (o.bool("follow", false)) parts.push("-f");
-    return out(`${parts.join(" ")}\n\n# Add -o short-iso for ISO timestamps or -o json for machine-readable output.\n`, "journalctl.sh");
+    return out(`${parts.join(" ")}\n\n# ${cronKh() ? "បន្ថែម -o short-iso សម្រាប់ពេលវេលាទម្រង់ ISO ឬ -o json សម្រាប់លទ្ធផលដែលម៉ាស៊ីនអាចអានបាន។" : "Add -o short-iso for ISO timestamps or -o json for machine-readable output."}\n`, "journalctl.sh");
   },
 });
 

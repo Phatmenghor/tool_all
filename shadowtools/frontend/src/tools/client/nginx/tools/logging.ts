@@ -1,3 +1,4 @@
+import { khActive } from "../kh";
 /* Logging generators: log_format, JSON and LEEF formats, syslog shipping and logrotate. */
 import { Block } from "../builders";
 import { TextOut } from "../../shared/report";
@@ -168,7 +169,7 @@ genTool({
       return name;
     });
     return emitConfig(c, nodes, "log-format.conf", [
-      "# Analyze the logs with the Access Log Analyzer: the key=value fields are read automatically.",
+      (khActive() ? "# វិភាគកំណត់ហេតុដោយប្រើ Access Log Analyzer។ វាអានវាល key=value ដោយស្វ័យប្រវត្តិ។" : "# Analyze the logs with the Access Log Analyzer: the key=value fields are read automatically."),
     ]);
   },
 });
@@ -256,7 +257,7 @@ genTool({
       return name;
     });
     return emitConfig(c, nodes, "json-log-format.conf", [
-      "# One JSON object per line: read it with Filebeat, Vector, Promtail or Fluent Bit.",
+      (khActive() ? "# វត្ថុ JSON មួយក្នុងមួយបន្ទាត់។ អានដោយប្រើ Filebeat, Vector, Promtail ឬ Fluent Bit។" : "# One JSON object per line: read it with Filebeat, Vector, Promtail or Fluent Bit."),
     ]);
   },
 });
@@ -323,8 +324,8 @@ genTool({
     });
     const out = emitConfig(c, nodes, "leef-log-format.conf", [
       ver === "2.0"
-        ? `# LEEF 2.0, delimiter "${delim}": User-Agent or URL values containing that character can split a field.`
-        : "# LEEF 1.0 uses a tab between attributes (written as \\t, which nginx turns into a real tab).",
+        ? (khActive() ? `# LEEF 2.0 ប្រើសញ្ញាបំបែក "${delim}"។ តម្លៃ User-Agent ឬ URL ដែលមានសញ្ញានេះអាចបំបែកវាល។` : `# LEEF 2.0, delimiter "${delim}": User-Agent or URL values containing that character can split a field.`)
+        : (khActive() ? "# LEEF 1.0 ប្រើតួអក្សរថេបរវាងគុណលក្ខណៈ (សរសេរជា \\t ដែល nginx បម្លែងជាថេបពិត)។" : "# LEEF 1.0 uses a tab between attributes (written as \\t, which nginx turns into a real tab)."),
     ]);
     return out;
   },
@@ -439,13 +440,13 @@ genTool({
     const rsys = [
       "# /etc/rsyslog.d/30-nginx.conf",
       ...(remote
-        ? ["# On the collector (the machine that receives the UDP messages):", 'module(load="imudp")', 'input(type="imudp" port="514")', ""]
+        ? [(khActive() ? "# នៅលើម៉ាស៊ីនប្រមូល (ម៉ាស៊ីនទទួលសារ UDP):" : "# On the collector (the machine that receives the UDP messages):"), 'module(load="imudp")', 'input(type="imudp" port="514")', ""]
         : []),
       `if $syslogfacility-text == '${fa}' and $programname == '${tag}' then /var/log/nginx-remote/access.log`,
       `if $syslogfacility-text == '${efa}' and $programname == '${tag}' then /var/log/nginx-remote/error.log`,
       "& stop",
       "",
-      "# Then: mkdir -p /var/log/nginx-remote && systemctl restart rsyslog",
+      (khActive() ? "# បន្ទាប់មក: mkdir -p /var/log/nginx-remote && systemctl restart rsyslog" : "# Then: mkdir -p /var/log/nginx-remote && systemctl restart rsyslog"),
     ].join("\n");
     return emitBundle(
       c,
@@ -607,9 +608,9 @@ genTool({
     const problems = checkLogrotate(body);
     if (problems.length) fail(`The generated file failed the syntax check: ${problems.join("; ")}`);
     const notes = [
-      "# Install:  sudo cp nginx.logrotate /etc/logrotate.d/nginx",
-      "# Test:     sudo logrotate -d /etc/logrotate.d/nginx   (dry run, changes nothing)",
-      "# Force:    sudo logrotate -f /etc/logrotate.d/nginx",
+      (khActive() ? "# ដំឡើង:  sudo cp nginx.logrotate /etc/logrotate.d/nginx" : "# Install:  sudo cp nginx.logrotate /etc/logrotate.d/nginx"),
+      (khActive() ? "# សាកល្បង: sudo logrotate -d /etc/logrotate.d/nginx   (រត់សាកល្បងដោយគ្មានការផ្លាស់ប្តូរ)" : "# Test:     sudo logrotate -d /etc/logrotate.d/nginx   (dry run, changes nothing)"),
+      (khActive() ? "# បង្ខំ: sudo logrotate -f /etc/logrotate.d/nginx" : "# Force:    sudo logrotate -f /etc/logrotate.d/nginx"),
       ...(method === "usr1"
         ? ["# nginx reopens its log files when it receives USR1; without this, it keeps writing to the rotated (renamed) file."]
         : []),

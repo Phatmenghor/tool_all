@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:44:42.190Z",
+  "generatedAt": "2026-12-29T05:55:55.028Z",
   "tools": {
     "total": 6018,
     "noRow": 0,
@@ -11,25 +11,25 @@
     "basis": "inventory status READY (a tool exists and is exposed); says nothing about correctness"
   },
   "functionalCorrectness": {
-    "PASS": 5864,
-    "NOT TESTED": 132,
-    "PENDING": 3,
-    "BLOCKED": 4,
+    "PASS": 6017,
+    "NOT TESTED": 1,
+    "PENDING": 0,
+    "BLOCKED": 0,
     "FAIL": 0,
-    "PARTIAL": 15,
+    "PARTIAL": 0,
     "otherVerdict": 0,
     "noRow": 0,
-    "percentPass": 97.4,
+    "percentPass": 100,
     "basis": "latest row per slug across docs/parallel/reports/*tools.csv (newest file wins); PASS requires an independent oracle",
     "toolsPerHour": "UNKNOWN",
     "toolsPerHourNote": "verdict rows carry no timestamps, so a per-tool rate is not measurable"
   },
   "automatedTests": {
-    "passed": 19032,
-    "failed": 0,
-    "checkpoint": "full-tree-tsc-eslint-vitest",
-    "at": "2026-12-29 10:30",
-    "note": "19032 passed 0 failed"
+    "passed": "UNKNOWN",
+    "failed": "UNKNOWN",
+    "checkpoint": "F082",
+    "at": "2026-12-29 11:14",
+    "note": "86/86 PASS, 397 tests in 18 files"
   },
   "translation": {
     "reports": 27,
@@ -192,19 +192,17 @@
   },
   "progress": {
     "taskStatuses": {
-      "done": 129,
-      "pending": 5,
-      "active": 9,
-      "deferred": 82
+      "done": 173,
+      "deferred": 93
     },
-    "doneLastHour": 30,
-    "doneLast24h": 120,
-    "doneTasksPerHour24h": 5,
+    "doneLastHour": 17,
+    "doneLast24h": 158,
+    "doneTasksPerHour24h": 6.6,
     "source": "docs/parallel/supervisor.json done",
     "eta": {
-      "hours": 2.8,
+      "hours": "UNKNOWN",
       "scope": "queued task rows only (pending + active)",
-      "assumption": "average done-tasks per hour over the last 24 h stays constant; deferred tasks and tools with no verdict row are not included"
+      "assumption": "no pending or active tasks"
     }
   }
 }

@@ -60,6 +60,14 @@ memory, swap and measured throughput, but never fall back to one agent because o
 (browser functional batches, audits, reports) into independent tasks and dispatch workers for them immediately. Heavy
 builds and full test runs stay serialized through `scripts/with-lock.sh`. No screenshots and no AI visual review.
 
+### Permanent execution rules (user, 2026-12-29)
+- Run 6-10 concurrent agents whenever independent work and machine resources (CPU, RAM, swap) allow; check all three Codex profiles.
+- A new or switched account restores this strategy first: check live workers, release abandoned tasks, then dispatch.
+- Give new work to a worker as soon as one finishes; replace terminated workers; never leave an eligible independent task waiting.
+  Headless claude is not signed in, so the lead session dispatches Claude agents from docs/parallel/dispatch.json.
+- One owner per file; serialize only real dependencies and heavy jobs (scripts/with-lock.sh). Keep valid evidence; retest only what changed.
+- Progress updates state the active workers, their assignments and why any capacity is idle.
+
 ## Execution strategy: maximum speed, no browsers (user, 2026-12-29)
 No Playwright, Chrome or Chromium runs, no screenshots, no AI visual, responsive or accessibility browser tests. Browser-dependent
 checks are DEFERRED TO OWNER and never counted as passed; replace them with equivalent non-browser tests (engine, unit,

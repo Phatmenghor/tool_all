@@ -215,7 +215,7 @@ export const queryTools: Record<string, UrlTool> = {
     ],
     use: [
       "Use it to find why a server rejects or misreads a query, or to validate generated links in a pipeline.",
-      "ប្រើដើម្បីរកមូលហេតុដែលម៉ាស៊ីនបម្រើបដិសេធ ឬអានខុស query ឬផ្ទៀងផ្ទាត់តំណដែលបានបង្កើតក្នុងបំពង់។",
+      "ប្រើដើម្បីរកមូលហេតុដែលម៉ាស៊ីនបម្រើបដិសេធ ឬអានខុស query ឬផ្ទៀងផ្ទាត់តំណដែលបានបង្កើតក្នុង pipeline។",
     ],
     lim: limit(
       "Browsers accept raw spaces and many non-ASCII characters in a query (they encode them while sending), so those are reported as warnings against RFC 3986, not as errors a browser would raise. The required and allowed lists are exact name matches; the tool knows nothing about your API's value types.",

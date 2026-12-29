@@ -268,7 +268,7 @@ export const distGenCoreTools: Record<string, IdTool> = {
     nameKh: "ឧបករណ៍បង្កើត CUID2",
     overview: [
       "Creates CUID2 values: a random first letter followed by a SHA3-512 hash of time, random salt, counter and fingerprint in base36 (24 characters by default).",
-      "បង្កើតតម្លៃ CUID2៖ អក្សរដំបូងចៃដន្យ តាមដោយ hash SHA3-512 នៃពេលវេលា អំបិលចៃដន្យ កម្មវិធីរាប់ និង fingerprint ជា base36 (លំនាំដើម ២៤ តួ)។",
+      "បង្កើតតម្លៃ CUID2៖ អក្សរដំបូងចៃដន្យ តាមដោយ hash SHA3-512 នៃពេលវេលា salt ចៃដន្យ កម្មវិធីរាប់ និង fingerprint ជា base36 (លំនាំដើម ២៤ តួ)។",
     ],
     use: ["you want opaque identifiers that do not reveal the creation time.", "អ្នកចង់បានលេខសម្គាល់ស្រអាប់ដែលមិនបង្ហាញពេលបង្កើត។"],
     limit: [

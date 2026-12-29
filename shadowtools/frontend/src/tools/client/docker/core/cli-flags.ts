@@ -292,11 +292,11 @@ export function parseDockerWords(words: readonly string[], onShortFlag?: (index:
   for (; i < w.length; i += 1) {
     const x = w[i];
     if (stopAtPositional && positionals >= need) {
-      args.push(...w.slice(i));
+      for (const a of w.slice(i)) args.push(a);
       break;
     }
     if (x === "--") {
-      args.push(...w.slice(i + 1));
+      for (const a of w.slice(i + 1)) args.push(a);
       break;
     }
     if (x.startsWith("-") && x.length > 1) {

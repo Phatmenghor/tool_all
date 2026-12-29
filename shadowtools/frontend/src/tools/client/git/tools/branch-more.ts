@@ -1,3 +1,4 @@
+import { isKhPage } from "../core/spec";
 /* Git Branch Tools part 2 (agent A): comparison, divergence, graphs, protection, cleanup, stale/merged/unmerged detectors, synchronization and recovery. */
 import { gitLine, type Shell } from "../core/git-cli";
 import { bo, c, destructive, fail, inp, json, line, mk, need, nu, out, readLines, se, table, tx, type GitTool } from "../core/git-common";
@@ -120,6 +121,7 @@ const divergence = mk({
   run: (_o, text) => {
     const bs = parseBranchVv(readLines(text));
     if (!bs.length) fail("aNothing", { expected: "git branch -vv output" });
+    const km = isKhPage();
     const rows = bs.map((b) => {
       const st = !b.upstream
         ? "no upstream"
@@ -138,15 +140,30 @@ const divergence = mk({
           : st === "behind"
             ? `git pull --ff-only`
             : st === "diverged"
-              ? "git pull --rebase (or merge), then push"
+              ? km
+                ? "git pull --rebase (ឬ merge) រួច git push"
+                : "git pull --rebase (or merge), then push"
               : st === "upstream gone"
-                ? `git branch --delete ${b.name} (after checking it is merged)`
+                ? `git branch --delete ${b.name} (${km ? "បន្ទាប់ពីពិនិត្យថាបានបញ្ចូលរួច" : "after checking it is merged"})`
                 : st === "no upstream"
                   ? `git push --set-upstream origin ${b.name}`
                   : "-";
-      return [b.current ? "*" : "", b.name, st, b.ahead, b.behind, act];
+      const status = km
+        ? {
+            "no upstream": "គ្មានសាខាដើម",
+            "upstream gone": "សាខាដើមលែងមាន",
+            diverged: "បែកគ្នា",
+            ahead: "នាំមុខ",
+            behind: "នៅក្រោយ",
+            "in sync": "ស្របគ្នា",
+          }[st]
+        : st;
+      return [b.current ? "*" : "", b.name, status, b.ahead, b.behind, act];
     });
-    return out(table(["", "branch", "status", "ahead", "behind", "next step"], rows), "branch-divergence.txt");
+    return out(
+      table(km ? ["", "សាខា", "ស្ថានភាព", "នាំមុខ", "នៅក្រោយ", "ជំហានបន្ទាប់"] : ["", "branch", "status", "ahead", "behind", "next step"], rows),
+      "branch-divergence.txt",
+    );
   },
 });
 

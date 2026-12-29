@@ -26,7 +26,7 @@ import {
 } from "../core/http-analyze";
 import { parseHttpMessage, shq } from "../core/request";
 import type { SendResult } from "../core/send";
-import { ERR, defineTool, fail, fromBoth, fromText, inputOpt, out, selectOpt, textOpt, areaOpt, type ApiTool } from "../core/spec";
+import { isKhmer, ERR, defineTool, fail, fromBoth, fromText, inputOpt, out, selectOpt, textOpt, areaOpt, type ApiTool } from "../core/spec";
 import { countIssues, fmtIssues, isUrlInput, netOptions, requestSpec, runNetwork, section, table } from "./http-common";
 
 const metaOf = (issues: readonly Issue[], extra: Record<string, unknown> = {}) => ({ ...countIssues(issues), ...extra });
@@ -607,6 +607,25 @@ const versionInspector = defineTool({
         if (hop) evidence += `\n${hop}`;
       } else return out(parts.join("\n") + "\n", "http-version.txt", "text/plain", {});
     }
+    const km = isKhmer();
+    const descriptions: Record<string, [string, string]> = {
+      "1.0": ["អត្ថបទ សំណើមួយក្នុងការតភ្ជាប់មួយ", "មិនតម្រូវឱ្យមាន Host ហើយតាមលំនាំដើមមិនរក្សាការតភ្ជាប់ទេ។"],
+      "1.1": ["អត្ថបទ រក្សាការតភ្ជាប់ បញ្ជូនជាកំណាត់", "តម្រូវឱ្យមាន Host។ សំណើមុនអាចរារាំងសំណើក្រោយក្នុងការតភ្ជាប់តែមួយ។"],
+      "2": ["ស៊ុមគោលពីរ ស្ទ្រីមច្រើន HPACK", "ឈ្មោះបឋមកថាជាអក្សរតូច គ្មាន Connection ឬ Upgrade។ ការរាំងស្ទះកើតនៅកម្រិត TCP។"],
+      "3": ["ស៊ុមគោលពីរលើស្ទ្រីម QUIC ប្រើ QPACK", "រកឃើញតាម Alt-Svc ឬកំណត់ត្រា DNS ប្រភេទ HTTPS។ ត្រូវអាចភ្ជាប់ទៅ UDP 443។"],
+    };
+    const labels = new Map([
+      ["negotiated", "បានព្រមព្រៀង"],
+      ["advertised", "បានប្រកាស"],
+      ["single token (curl %{http_version} or nextHopProtocol)", "តម្លៃតែមួយ (curl %{http_version} ឬ nextHopProtocol)"],
+      ["response status line", "បន្ទាត់ស្ថានភាពឆ្លើយតប"],
+      ["curl -v connection note", "កំណត់ចំណាំការតភ្ជាប់ curl -v"],
+      ["alternatives cleared", "បានលុបជម្រើស"],
+      ["2 (cleartext, h2c)", "2 (មិនអ៊ិនគ្រីប h2c)"],
+      ["WebSocket upgrade (HTTP/1.1 only)", "ប្ដូរទៅ WebSocket (តែ HTTP/1.1)"],
+    ]);
+    const label = (value: string) =>
+      km ? (labels.get(value) ?? value.replace(/^(Alt-Svc|Upgrade|HTTP2-Settings) header$/, "បឋមកថា $1")) : value;
     const found = detectVersions(evidence);
     const neg = found.filter((f) => f.kind === "negotiated");
     const adv = found.filter((f) => f.kind === "advertised");
@@ -615,53 +634,67 @@ const versionInspector = defineTool({
       issues.push({
         level: "warn",
         code: "NO_EVIDENCE",
-        message: "No protocol evidence found. Paste a status line (HTTP/2 200), curl -v output or `curl -w '%{http_version}'`.",
+        message: km
+          ? "គ្មានភស្តុតាងពិធីការ។ បិទភ្ជាប់បន្ទាត់ស្ថានភាព (HTTP/2 200) លទ្ធផល curl -v ឬ `curl -w '%{http_version}'`។"
+          : "No protocol evidence found. Paste a status line (HTTP/2 200), curl -v output or `curl -w '%{http_version}'`.",
       });
     if (!neg.length && found.length)
       issues.push({
         level: "info",
         code: "NOT_NEGOTIATED",
-        message: "The negotiated version is not shown; only advertised alternatives are.",
+        message: km
+          ? "បង្ហាញតែជម្រើសដែលបានប្រកាស។ គ្មានកំណែដែលបានព្រមព្រៀងទេ។"
+          : "The negotiated version is not shown; only advertised alternatives are.",
       });
     if (adv.some((a) => a.version === "3") && !neg.some((n) => n.version === "3"))
       issues.push({
         level: "info",
         code: "H3_ADVERTISED",
-        message:
-          "HTTP/3 is advertised through Alt-Svc: clients try QUIC on UDP 443 on a later request and fall back to HTTP/2 if it fails.",
+        message: km
+          ? "Alt-Svc ប្រកាស HTTP/3។ នៅសំណើបន្ទាប់ កម្មវិធីនឹងសាកល្បង QUIC លើ UDP 443 ហើយប្រើ HTTP/2 វិញបើបរាជ័យ។"
+          : "HTTP/3 is advertised through Alt-Svc: clients try QUIC on UDP 443 on a later request and fall back to HTTP/2 if it fails.",
       });
     if (new Set(neg.map((n) => n.version)).size > 1)
       issues.push({
         level: "info",
         code: "MIXED",
-        message: "Several versions appear: each hop (client to proxy, proxy to origin) negotiates its own.",
+        message: km
+          ? "មានកំណែច្រើន។ ការតភ្ជាប់នីមួយៗព្រមព្រៀងលើកំណែរៀងៗខ្លួន។"
+          : "Several versions appear: each hop (client to proxy, proxy to origin) negotiates its own.",
       });
     parts.push(
       section(
-        "Evidence",
+        km ? "ភស្តុតាង" : "Evidence",
         found.length
           ? table(
-              ["Kind", "Version", "Source", "Line"],
-              found.map((f) => [f.kind, f.version, f.source, f.evidence]),
+              km ? ["ប្រភេទ", "កំណែ", "ប្រភព", "បន្ទាត់"] : ["Kind", "Version", "Source", "Line"],
+              found.map((f) => [label(f.kind), label(f.version), label(f.source), f.evidence]),
             )
-          : "(none)",
+          : km
+            ? "(គ្មាន)"
+            : "(none)",
       ),
-      section("Findings", fmtIssues(issues) || "No problems found."),
+      section(km ? "លទ្ធផល" : "Findings", fmtIssues(issues) || (km ? "រកមិនឃើញបញ្ហាទេ។" : "No problems found.")),
       section(
-        "Versions at a glance",
+        km ? "សង្ខេបកំណែ" : "Versions at a glance",
         table(
-          ["HTTP", "Transport", "Framing", "Notes", "Spec"],
-          VERSION_FACTS.map((v) => [v.version, v.transport, v.framing, v.notes, v.rfc]),
+          km ? ["HTTP", "ការដឹកជញ្ជូន", "ទម្រង់ស៊ុម", "កំណត់ចំណាំ", "ស្តង់ដារ"] : ["HTTP", "Transport", "Framing", "Notes", "Spec"],
+          VERSION_FACTS.map((v) => [
+            v.version,
+            km ? v.transport.replace(" over ", " លើ ") : v.transport,
+            ...(km ? (descriptions[v.version] ?? [v.framing, v.notes]) : [v.framing, v.notes]),
+            v.rfc,
+          ]),
         ),
       ),
     );
     const u = isUrlInput(t) ? t : "https://example.com/";
     parts.push(
       section(
-        "Check it locally",
+        km ? "ពិនិត្យនៅលើម៉ាស៊ីនរបស់អ្នក" : "Check it locally",
         [
           `curl -sI --http2 -o /dev/null -w '%{http_version}\\n' ${shq(u)}`,
-          `curl -sI --http3 -o /dev/null -w '%{http_version}\\n' ${shq(u)}   # needs a curl built with HTTP/3`,
+          `curl -sI --http3 -o /dev/null -w '%{http_version}\\n' ${shq(u)}   # ${km ? "ត្រូវការ curl ដែលគាំទ្រ HTTP/3" : "needs a curl built with HTTP/3"}`,
           `curl -sI --http1.1 -o /dev/null -w '%{http_version}\\n' ${shq(u)}`,
           `curl -svI --http2 ${shq(u)} 2>&1 | grep -i 'alpn\\|< HTTP/\\|alt-svc'`,
         ].join("\n"),

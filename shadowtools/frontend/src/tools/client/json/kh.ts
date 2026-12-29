@@ -15,6 +15,10 @@ const apply = (rules: Rule[], text: string): string | undefined => {
 const NEED = (en: string, km: string): Rule => [new RegExp(`^This tool requires ${en}$`), `ឧបករណ៍នេះត្រូវការ${km}`];
 
 const MESSAGES: Rule[] = [
+  [/^The code is only text\. It is never run, so check it with your own compiler before you use it\.$/, "កូដនេះជាអត្ថបទប៉ុណ្ណោះ ហើយមិនត្រូវបានដំណើរការទេ។ សូមពិនិត្យដោយប្រើកម្មវិធីចងក្រងរបស់អ្នកមុនប្រើ។"],
+  [/^The SQL is only text\. It is never run\.$/, "SQL នេះជាអត្ថបទប៉ុណ្ណោះ ហើយមិនត្រូវបានដំណើរការទេ។"],
+  [/^All values are invented sample data\.$/, "តម្លៃទាំងអស់ជាទិន្នន័យគំរូប្រឌិត។"],
+  [/^XML has no arrays or numbers, so one repeated element becomes an array only when it appears more than once\.$/, "XML គ្មានប្រភេទអារេ ឬលេខទេ។ ធាតុមួយក្លាយជាអារេតែនៅពេលវាលេចឡើងច្រើនជាងមួយដង។"],
   // JSONPath / JMESPath / expressions
   [/^The key "(.*)" is not allowed because it could change how objects behave\.$/s, 'សោ "$1" មិនអនុញ្ញាតទេ ព្រោះវាអាចប្តូរការដំណើរការរបស់វត្ថុ (object)។'],
   [/^The key "(.*)" is not allowed\.$/s, 'សោ "$1" មិនអនុញ្ញាតទេ។'],

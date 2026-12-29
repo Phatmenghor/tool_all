@@ -4,6 +4,8 @@
  * dictionary, after removing a leading comment marker ("# ", "// ", "## ", "### ") and a "N. " / "N) " number, so commands,
  * refs, ids, file names and unknown lines stay as written. English output is never touched. */
 
+import { khMore } from "./kh-more";
+
 const DICT: Record<string, string> = {
   // ---- danger-command scaffold (safe order: preview, backup, command)
   "Read-only preview (run this first, nothing changes)": "មើលជាមុនសម្រាប់តែអាន (ដំណើរការវាមុន គ្មានអ្វីផ្លាស់ប្តូរទេ)",
@@ -282,6 +284,34 @@ const GIT_DESC: Record<string, string> = {
 const GIT_CMD_RE = /^(git [a-z-]+(?: \([^)]*\))?): (.+)$/;
 
 const DICT2: Record<string, string> = {
+  "WARNING: these commits are not in the new order and would be LOST:": "ការព្រមាន៖ commit ទាំងនេះមិនស្ថិតក្នុងលំដាប់ថ្មីទេ ហើយនឹងត្រូវបាត់បង់៖",
+  "WARNING: store writes passwords UNENCRYPTED to ~/.git-credentials. Prefer manager, osxkeychain or libsecret.": "ការព្រមាន៖ store រក្សាទុកពាក្យសម្ងាត់ក្នុង ~/.git-credentials ដោយគ្មានការអ៊ិនគ្រីប។ គួរប្រើ manager, osxkeychain ឬ libsecret។",
+  "WARNING: no passphrase. Keep the file readable only by you, and prefer a passphrase + ssh-agent.": "ការព្រមាន៖ គ្មានឃ្លាសម្ងាត់។ កំណត់សិទ្ធិឱ្យតែអ្នកអាចអានឯកសារនេះបាន ហើយគួរប្រើឃ្លាសម្ងាត់ជាមួយ ssh-agent។",
+  "WARNING: -s ours records the merge but throws away ALL changes of the other branch. It is not the same as -X ours.": "ការព្រមាន៖ -s ours កត់ត្រាការបញ្ចូលសាខា ប៉ុន្តែបោះបង់រាល់ការផ្លាស់ប្ដូររបស់សាខាម្ខាងទៀត។ វាខុសពី -X ours។",
+  "WARNING: when others pull this commit, git deletes the file from THEIR working tree (they must keep a copy).": "ការព្រមាន៖ ពេលអ្នកផ្សេងទាញយក commit នេះ Git នឹងលុបឯកសារពីថតការងាររបស់ពួកគេ (ពួកគេត្រូវរក្សាច្បាប់ចម្លងទុក)។",
+  "WARNING: Moving the branch back and force-pushing rewrites the remote branch again.": "ការព្រមាន៖ ការផ្លាស់ទីសាខាថយក្រោយ និងការ push ដោយបង្ខំ នឹងសរសេរសាខាពីចម្ងាយឡើងវិញម្ដងទៀត។",
+  "WARNING: reset --hard throws away the rebased result and any uncommitted changes.": "ការព្រមាន៖ reset --hard លុបលទ្ធផល rebase និងការកែប្រែដែលមិនទាន់ commit ទាំងអស់។",
+  "Recovery: the rebased result stays in the reflog": "ការស្ដារ៖ លទ្ធផល rebase នៅក្នុង reflog",
+  "WARNING: History rewriting changes EVERY commit id after the first changed commit: all clones, forks, open pull requests and tags diverge.": "ការព្រមាន៖ ការសរសេរប្រវត្តិឡើងវិញប្ដូរលេខសម្គាល់ commit ទាំងអស់បន្ទាប់ពី commit ដំបូងដែលបានកែ។ ដូច្នេះ clone, fork, pull request ដែលនៅបើក និង tag ទាំងអស់នឹងខុសគ្នា។",
+  "Recovery: the mirror backup.git; the old objects stay in the remote until its garbage collection": "ការស្ដារ៖ ច្បាប់ចម្លង backup.git។ វត្ថុចាស់នៅលើម៉ាស៊ីនមេរហូតដល់ការសម្អាតសំណល់",
+  "Recovery: not from Git; rebuildable items come back with the build, local files only from a backup": "ការស្ដារ៖ Git មិនអាចស្ដារបានទេ។ អាចបង្កើតធាតុដែលបានសាងសង់ឡើងវិញ និងស្ដារឯកសារក្នុងម៉ាស៊ីនតែពីច្បាប់បម្រុងទុក",
+  "Recovery: via the reflog (about 90 days) or the backup branch names below": "ការស្ដារ៖ តាម reflog (ប្រហែល ៩០ ថ្ងៃ) ឬឈ្មោះសាខាបម្រុងទុកខាងក្រោម",
+  "Recovery: from the mirror backup below; the old commits also stay in the host until it garbage-collects them": "ការស្ដារ៖ ពីច្បាប់ចម្លងខាងក្រោម។ commit ចាស់ក៏នៅលើម៉ាស៊ីនមេរហូតដល់ការសម្អាតសំណល់",
+  "Recovery: re-create a tag with `git tag <name> <sha>`; save the list below first": "ការស្ដារ៖ បង្កើត tag ឡើងវិញដោយប្រើ `git tag <name> <sha>`។ រក្សាទុកបញ្ជីខាងក្រោមជាមុន",
+  "Recovery: committed work stays on its branch; uncommitted files only from a backup": "ការស្ដារ៖ ការងារដែលបាន commit នៅលើសាខារបស់វា។ ឯកសារដែលមិនទាន់ commit អាចស្ដារបានតែពីច្បាប់បម្រុងទុក",
+  "WARNING: git clean -X deletes every ignored file permanently, including .env and local config.": "ការព្រមាន៖ git clean -X លុបឯកសារដែល Git មិនអើពើទាំងអស់ជាអចិន្ត្រៃយ៍ រួមទាំង .env និងការកំណត់ក្នុងម៉ាស៊ីន។",
+  "WARNING: reset --hard overwrites tracked files in the working tree and moves the branch. Uncommitted work cannot be recovered; committed work stays in the reflog.": "ការព្រមាន៖ reset --hard សរសេរជំនួសឯកសារដែល Git តាមដាន និងផ្លាស់ទីសាខា។ មិនអាចស្ដារការងារដែលមិនទាន់ commit បានទេ។ ការងារដែលបាន commit នៅក្នុង reflog។",
+  "Recovery: git reflog, then git reset --hard <sha> (committed work only)": "ការស្ដារ៖ git reflog រួច git reset --hard <sha> (តែការងារដែលបាន commit)",
+  "Recovery: none for uncommitted edits (a stash copy is made below)": "ការស្ដារ៖ មិនអាចស្ដារកំណែដែលមិនទាន់ commit បានទេ (មានការរក្សាច្បាប់ចម្លងក្នុង stash ខាងក្រោម)",
+  "WARNING: reset --hard deletes the commit's changes from your files.": "ការព្រមាន៖ reset --hard លុបការផ្លាស់ប្ដូររបស់ commit ចេញពីឯកសាររបស់អ្នក។",
+  "Recovery: git reflog (the commit stays for ~90 days)": "ការស្ដារ៖ git reflog (commit នៅសល់ប្រហែល ៩០ ថ្ងៃ)",
+  "Recovery: stash backup below (tracked and untracked files)": "ការស្ដារ៖ ច្បាប់ចម្លងក្នុង stash ខាងក្រោម (ឯកសារដែល Git តាមដាន និងមិនតាមដាន)",
+  "Recovery: not recoverable once pruned, except from a backup": "ការស្ដារ៖ ក្រោយពេលសម្អាត អាចស្ដារបានតែពីច្បាប់បម្រុងទុក",
+  "Recovery: not recoverable after pruning, except from a backup; within the grace period `git fsck --lost-found` can still find them": "ការស្ដារ៖ ក្រោយពេលសម្អាត អាចស្ដារបានតែពីច្បាប់បម្រុងទុក។ ក្នុងរយៈពេលអនុគ្រោះ អាចប្រើ `git fsck --lost-found` ដើម្បីរកវា",
+  "Recovery: not recoverable from Git; only from a file backup or your editor's local history": "ការស្ដារ៖ Git មិនអាចស្ដារបានទេ។ ប្រើច្បាប់បម្រុងទុកឯកសារ ឬប្រវត្តិក្នុងកម្មវិធីកែសម្រួល",
+  "Recovery: only from a backup": "ការស្ដារ៖ តែពីច្បាប់បម្រុងទុក",
+  "WARNING: reflog expire plus gc --prune=now permanently deletes unreachable commits (dropped stashes, abandoned branches, amended commits). The reflog is the only way back and it is erased.": "ការព្រមាន៖ reflog expire រួមជាមួយ gc --prune=now លុប commit ដែលមិនអាចទៅដល់ជាអចិន្ត្រៃយ៍ (stash ដែលបានលុប សាខាដែលបោះបង់ និង commit ដែលបានកែ)។ reflog ជាមធ្យោបាយស្ដារតែមួយ ហើយវាក៏ត្រូវបានលុបដែរ។",
+  "Recovery: restore from before-prune.bundle (git clone before-prune.bundle)": "ការស្ដារ៖ ស្ដារពី before-prune.bundle (git clone before-prune.bundle)",
   // ---- notes under generated commands
   "Note: --amend rewrites the last commit; do not amend a commit that is already pushed to a shared branch.": "ចំណាំ៖ --amend សរសេរ commit ចុងក្រោយឡើងវិញ។ កុំ amend commit ដែលបាន push ទៅសាខាចែករំលែករួចហើយ។",
   "Note: --filter needs a server with partial clone support.": "ចំណាំ៖ --filter ត្រូវការម៉ាស៊ីនមេដែលគាំទ្រ partial clone។",
@@ -443,7 +473,40 @@ const EQ_RE = /^(\s*)== (.+) ==(\s*)$/;
 const SCOPE_RE = /^Scope: (\w+)\s+file: (.+)$/;
 const VARS_RE = /^Variables expected: (.+)$/;
 
-const lookup = (s: string): string | undefined => DICT[s] ?? DICT2[s];
+const lookup = (s: string): string | undefined =>
+  Object.hasOwn(DICT, s) ? DICT[s] : Object.hasOwn(DICT2, s) ? DICT2[s] : undefined;
+
+const discardScopes: Record<string, string> = {
+  file: "ក្នុងឯកសារ",
+  tracked: "ក្នុងឯកសារដែល Git តាមដាន",
+  untracked: "ក្នុងឯកសារដែល Git មិនតាមដាន",
+  everything: "ទាំងអស់",
+};
+
+function reportOrWarning(body: string): string | undefined {
+  const total = /^Total lines (added|deleted): (\d+)$/.exec(body);
+  if (total) return `ចំនួនបន្ទាត់ដែលបាន${total[1] === "added" ? "បន្ថែម" : "លុប"}សរុប៖ ${total[2]}`;
+  const authors = /^Total (\d+) commits, (\d+) authors\. Bus factor \(people for 50%\): (\d+)\.$/.exec(body);
+  if (authors) return `សរុប ${authors[1]} commit ពីអ្នកនិពន្ធ ${authors[2]} នាក់។ ចំនួនអ្នកនិពន្ធដែលរួមចំណែក 50%៖ ${authors[3]} នាក់។`;
+  const share = /^Commits: (\d+) of (\d+) \(([\d.]+%)\)$/.exec(body);
+  if (share) return `ចំនួន commit៖ ${share[1]} ក្នុងចំណោម ${share[2]} (${share[3]})`;
+  const span = /^Commits: (\d+) over (\d+) days \((\S+) to (\S+)\)$/.exec(body);
+  if (span) return `ចំនួន commit៖ ${span[1]} ក្នុងរយៈពេល ${span[2]} ថ្ងៃ (ពី ${span[3]} ដល់ ${span[4]})`;
+  const requests = /^(Pull|Merge) requests: (\d+)  merged (\d+)  closed unmerged (\d+)  open (\d+)$/.exec(body);
+  if (requests) return `សំណើ ${requests[1]}៖ ${requests[2]}  បានបញ្ចូល ${requests[3]}  បានបិទដោយមិនបញ្ចូល ${requests[4]}  នៅបើក ${requests[5]}`;
+  const size = /^Size \((lines|files) changed\): median ([\d.,]+), largest (\d+)$/.exec(body);
+  if (size) return `ទំហំ (ចំនួន${size[1] === "lines" ? "បន្ទាត់" : "ឯកសារ"}ដែលបានកែ)៖ មេដ្យាន ${size[2]} ធំបំផុត ${size[3]}`;
+  const restore = /^WARNING: restore overwrites (.+) in the working tree: edits that are not committed are lost\.$/.exec(body);
+  if (restore) return `ការព្រមាន៖ restore សរសេរជំនួស ${restore[1]} ក្នុងថតការងារ។ ការកែប្រែដែលមិនទាន់ commit នឹងបាត់បង់។`;
+  const discard = /^WARNING: Discarding (file|tracked|untracked|everything) changes is permanent for anything not committed\.( -x also removes ignored files such as \.env and local config\.)?$/.exec(body);
+  if (discard) return `ការព្រមាន៖ ការបោះបង់ការកែប្រែ${discardScopes[discard[1]]} នឹងលុបការងារដែលមិនទាន់ commit ជាអចិន្ត្រៃយ៍។${discard[2] ? " -x ក៏លុបឯកសារដែល Git មិនអើពើ ដូចជា .env និងឯកសារកំណត់រចនាសម្ព័ន្ធក្នុងម៉ាស៊ីនដែរ។" : ""}`;
+  const push = /^WARNING: A forced push replaces (\S+) with your local (\S+)\. Commits that exist only on the remote are removed, and teammates who pulled them must reset\.(?: (\S+) usually is a protected branch: do not do this\.)?$/.exec(body);
+  if (push) return `ការព្រមាន៖ ការ push ដោយបង្ខំជំនួស ${push[1]} ដោយ ${push[2]} ក្នុងម៉ាស៊ីន។ commit ដែលមានតែនៅលើម៉ាស៊ីនមេនឹងត្រូវលុប ហើយសមាជិកក្រុមដែលបានទាញវាត្រូវធ្វើ reset។${push[3] ? ` ជាទូទៅ ${push[3]} ជាសាខាដែលបានការពារ។ កុំធ្វើបែបនេះ។` : ""}`;
+  const backup = /^Recovery: backup branch (\S+)$/.exec(body);
+  if (backup) return `ការស្ដារ៖ សាខាបម្រុងទុក ${backup[1]}`;
+  const recovery = /^Recovery: (git push \S+ backup\/\S+ --force-with-lease), or git reset to the backup branch$/.exec(body);
+  if (recovery) return `ការស្ដារ៖ ${recovery[1]} ឬប្រើ git reset ទៅសាខាបម្រុងទុក`;
+}
 
 function khLine(line: string): string {
   if (line.length < 4 || line.length > 600) return line;
@@ -455,6 +518,11 @@ function khLine(line: string): string {
   const m = MARK_RE.exec(line);
   if (!m) return line;
   const [, lead, mark = "", num = "", body, tail] = m;
+  const field = /^(Environment |Global opts |Subcommand  |Arguments   |Paths \(--\)  ): (.+)$/.exec(body);
+  if (field) {
+    const names: Record<string, string> = { Environment: "បរិស្ថាន", "Global opts": "ជម្រើសទូទៅ", Subcommand: "ពាក្យបញ្ជារង", Arguments: "អាគុយម៉ង់", "Paths (--)": "ផ្លូវ (--)" };
+    return lead + mark + num + names[field[1].trim()] + "៖ " + (field[2] === "(none)" ? "(គ្មាន)" : field[2]) + tail;
+  }
   const sim = SIM_RE.exec(body);
   if (sim) {
     const sc = SCENARIO_KH[sim[1]];
@@ -466,12 +534,12 @@ function khLine(line: string): string {
   const rr = REWRITE_REC_RE.exec(body);
   if (rr) return `${lead}${mark}${num}ការស្តារ៖ សាខាបម្រុងទុកក្នុងម៉ាស៊ីនរបស់អ្នក ${rr[1]} និងសាខាបម្រុងទុកពីចម្ងាយដែលបានបង្កើតខាងក្រោម (ជា ref ក្នុងម៉ាស៊ីន មិនមែនជាច្បាប់ចម្លងនៅលើម៉ាស៊ីនមេទេ)${body.slice(rr[0].length)}${tail}`;
   const gc = GIT_CMD_RE.exec(body);
-  if (gc && GIT_DESC[gc[2]]) return `${lead}${mark}${num}${gc[1]}: ${GIT_DESC[gc[2]]}${tail}`;
+  if (gc && Object.hasOwn(GIT_DESC, gc[2])) return `${lead}${mark}${num}${gc[1]}: ${GIT_DESC[gc[2]]}${tail}`;
   const scope = SCOPE_RE.exec(body);
   if (scope) return `${lead}${mark}${num}វិសាលភាព៖ ${scope[1]}   ឯកសារ៖ ${scope[2]}${tail}`;
   const vars = VARS_RE.exec(body);
   if (vars) return `${lead}${mark}${num}អថេរដែលរំពឹងទុក៖ ${vars[1]}${tail}`;
-  const hit = lookup(body) ?? lookup(body.replace(/:$/, ""));
+  const hit = reportOrWarning(body) ?? lookup(body) ?? lookup(body.replace(/:$/, ""));
   if (hit !== undefined) {
     const colon = !lookup(body) && lookup(body.replace(/:$/, "")) ? "៖" : "";
     return `${lead}${mark}${num}${hit}${colon}${tail}`;
@@ -483,7 +551,8 @@ function khLine(line: string): string {
 export function khLines(text: string): string {
   let changed = false;
   const out = text.split("\n").map((l) => {
-    const t = khLine(l);
+    const first = khLine(l);
+    const t = first === l ? khMore(l) : first;
     if (t !== l) changed = true;
     return t;
   });

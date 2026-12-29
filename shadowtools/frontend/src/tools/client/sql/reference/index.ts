@@ -36,7 +36,9 @@ function makeReferenceTool(entries: readonly SqlRefEntry[]): SqlTool {
         .map(([term, en, kh, example, compatibility]) => ({
           term,
           description: lang === "kh" ? kh : en,
-          example,
+          example: lang === "kh" && example === "Decompose overlapping candidate keys cleanly."
+            ? "បំបែកតារាងឱ្យបានត្រឹមត្រូវ នៅពេលសោបេក្ខភាពមានជួរឈររួមគ្នា។"
+            : example,
           compatibility,
         }));
       return {

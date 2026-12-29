@@ -1,3 +1,4 @@
+import { notice } from "./notice";
 /* Programming & Integration: faker-library code generators and framework seeders/fixtures. The output code is deterministic where the library supports seeding, and embeds sample data for field types that have no library call. */
 import { camel, callFor, csType, lit, LIB_NAME, pascal, snake, tsType, type Lib } from "../core/codegen";
 import { hashSeed } from "../core/rng";
@@ -414,7 +415,7 @@ export const programmingTools: Record<string, Body> = {
     related: ["liquibase-seed-data-generator", "sql-test-fixture-generator", "spring-boot-data-seeder-generator"],
     refs: ["flyway", "sqlInsert"],
     render: (x, o) =>
-      `-- Flyway versioned migration: V2__seed_data.sql\n-- Synthetic test data only. Do not run in production.\n${insertSql((o.str("dialect", "postgresql") ?? "postgresql") as "postgresql", `${snake(x.entity)}s`, sqlRows(x), 50)}`,
+      `-- ${notice("Flyway versioned migration: V2__seed_data.sql\n-- Synthetic test data only. Do not run in production.", "ការផ្លាស់ប្តូរតាមកំណែ Flyway: V2__seed_data.sql\n-- ទិន្នន័យសម្រាប់តែសាកល្បង។ កុំដំណើរការលើប្រព័ន្ធផលិតកម្ម។")}\n${insertSql((o.str("dialect", "postgresql") ?? "postgresql") as "postgresql", `${snake(x.entity)}s`, sqlRows(x), 50)}`,
   }),
   "liquibase-seed-data-generator": fileTool({
     name: "liquibase",

@@ -1,3 +1,4 @@
+import { expectedLabel } from "./kh-lines";
 /* Code generation for the URL programming tools: one URL model, literal quoting per language and the program templates. Every program prints the URL it builds
  * (or the verdicts it computes) and starts with a comment that holds the expected output, so the generated code can be compiled, run and compared. */
 import { invalid } from "./c-kit";
@@ -128,7 +129,7 @@ const arr = (lang: Lang, items: string[]) => items.join(", ") + (items.length &&
 const origin = (m: Model) => `${m.scheme}://${m.host}${m.port ? `:${m.port}` : ""}`;
 const pairsOf = (m: Model) => m.query.map(([k, v]) => [k, v] as const);
 export const plusLangs: Lang[] = ["rust", "dart"];
-const head = (lang: Lang, expected: string) => `${COMMENT[lang]} Expected output: ${expected}\n`;
+const head = (lang: Lang, expected: string) => `${COMMENT[lang]} ${expectedLabel()} ${expected}\n`;
 const F = (m: Model) => (m.fragment !== null ? m.fragment : null);
 
 export type Kind = "uri-builder" | "url-api" | "searchparams" | "builder" | "spring-component" | "ts-builder" | "next-builder";

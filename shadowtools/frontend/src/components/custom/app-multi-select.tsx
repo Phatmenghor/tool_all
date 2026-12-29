@@ -1,6 +1,7 @@
 "use client";
 
 /** App multi select component (custom area). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import { useMemo, useState } from "react";
 import { Check, ChevronDown, Search } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -46,9 +47,9 @@ export function AppMultiSelect({
   options,
   value,
   onChange,
-  placeholder = "Choose…",
-  searchPlaceholder = "Search…",
-  emptyText = "Nothing found",
+  placeholder: placeholderProp,
+  searchPlaceholder: searchPlaceholderProp,
+  emptyText: emptyTextProp,
   allLabel = "All",
   noneLabel = "None",
   selectedLabel = "selected",
@@ -58,6 +59,10 @@ export function AppMultiSelect({
   className,
   ...aria
 }: AppMultiSelectProps) {
+  const { t } = useOptionalI18n();
+  const placeholder = placeholderProp ?? t("sharedUi.choose");
+  const searchPlaceholder = searchPlaceholderProp ?? t("sharedUi.search");
+  const emptyText = emptyTextProp ?? t("sharedUi.nothingFound");
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const on = new Set(value);

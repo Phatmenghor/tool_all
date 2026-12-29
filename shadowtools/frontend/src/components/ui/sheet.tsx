@@ -1,12 +1,17 @@
 "use client";
 
 /** Sheet component (ui area). */
+import { useOptionalI18n } from "@/context/i18n-provider";
 import * as React from "react";
 import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+
+function CloseLabel() {
+  return <>{useOptionalI18n().t("sharedUi.close")}</>;
+}
 
 const Sheet = SheetPrimitive.Root;
 
@@ -58,7 +63,7 @@ const SheetContent = React.forwardRef<React.ElementRef<typeof SheetPrimitive.Con
       <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
         <SheetPrimitive.Close className="absolute right-3 top-3 grid h-[var(--control-md)] w-[var(--control-md)] place-items-center rounded-lg text-muted-foreground transition-colors hover:text-foreground disabled:cursor-not-allowed data-[state=open]:bg-secondary coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]">
           <X className="h-4 w-4" />
-          <span className="sr-only">Close</span>
+          <span className="sr-only"><CloseLabel /></span>
         </SheetPrimitive.Close>
         {children}
       </SheetPrimitive.Content>
