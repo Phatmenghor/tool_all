@@ -65,3 +65,13 @@ docs/parallel/supervisor-history.log
 
 # runtime state of the agent supervisor
 docs/parallel/dispatch.json
+
+# Antivirus (bank PC) flags native binaries and compiled classes: never commit them
+*.exe
+*.dll
+*.msi
+*.scr
+*.class
+*.war
+*.so
+*.dylib
