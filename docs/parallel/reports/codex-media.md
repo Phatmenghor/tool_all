@@ -1,9 +1,0 @@
-Fixed SEC-06 in T03. New uploads record the uploader in the database. Attaching or deleting managed media requires ownership. Replacement cleanup runs after the profile update commits and checks that no profile still references the image.
-
-Public image URLs remain readable. Legacy images still render and can be replaced. Attaching or deleting a legacy image requires an ownership record.
-
-**Verified under the shared lock.** Maven passed all 22 targeted tests, including cross-account authorization, legacy reads, reference protection, and rollback. Flyway applied V80 on H2, and `git diff --check` passed. Live PostgreSQL and storage delivery were outside this test run.
-
-**Files changed** include [MediaOwnership](/Users/shadow/Freelance/tool_all/learning-mode/backend/src/main/java/com/shadowtools/features/middleware/files/component/MediaOwnership.java), [MediaUrls](/Users/shadow/Freelance/tool_all/learning-mode/backend/src/main/java/com/shadowtools/features/middleware/files/component/MediaUrls.java), [MediaServiceImpl](/Users/shadow/Freelance/tool_all/learning-mode/backend/src/main/java/com/shadowtools/features/middleware/files/service/impl/MediaServiceImpl.java), the [V80 migration](/Users/shadow/Freelance/tool_all/learning-mode/backend/src/main/java/com/shadowtools/features/middleware/files/migration/V80__media_ownership.java), and the [media tests](/Users/shadow/Freelance/tool_all/learning-mode/backend/src/test/java/com/shadowtools/features/middleware/files).
-
-The shared checkpoint and security CSV remain for the lead to update under the board’s write scope. The startup script cleared a lock it reported as stale after its process check was denied. Each Maven attempt acquired the lock independently.

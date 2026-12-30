@@ -1,9 +1,0 @@
-slug,category,verdict,oracle,note
-length-distance-converter,Unit Converters,PASS,factors from unit definitions; 17 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-weight-mass-converter,Unit Converters,PASS,factors from unit definitions; 13 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-temperature-converter,Unit Converters,PASS,factors from unit definitions; 5 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-area-converter,Unit Converters,PASS,factors from unit definitions; 10 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-volume-capacity-converter,Unit Converters,PASS,factors from unit definitions; 18 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-speed-velocity-converter,Unit Converters,PASS,factors from unit definitions; 8 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-data-storage-converter,Unit Converters,PASS,factors from unit definitions; 19 on-screen rows,"engine output only; not approved: Khmer headings (shared)"
-css-typography-unit-converter,Unit Converters,PASS,factors from unit definitions; 14 on-screen rows,"engine output only; not approved: Khmer headings (shared)"

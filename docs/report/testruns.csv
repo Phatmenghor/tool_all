@@ -1,8 +1,0 @@
-Suite,Result,Passed,Failed,When,Evidence
-Backend mvn test (security and performance changes),PASS,516,0,2026-12-27,learning-mode/backend/target/surefire-reports
-"Frontend vitest full suite (after design pass; 2 failures: 1 fixed and rerun, 1 passed in isolation)",PASS,9268,0,2026-12-27,vitest run
-"Frontend tsc, i18n:check, prettier and eslint on changed files",PASS,,0,2026-12-27,npx tsc / eslint / prettier
-Backend mvn test (all worker changes + V84),PASS,520,0,2026-12-27,learning-mode/backend/target/surefire-reports
-Frontend vitest full suite (all worker changes; 3 skipped),PASS,9316,0,2026-12-27,vitest run
-Browser width/theme/language check (126 cases),PASS,126,0,2026-12-27,scratchpad design.cjs after rebuild-nginx
-Browser Sample/Run sweep of all 115 Nginx tools,PASS,115,0,2026-12-27,docs/report/results/ui-desktop-en-light.jsonl

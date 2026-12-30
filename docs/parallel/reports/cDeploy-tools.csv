@@ -1,6 +1,0 @@
-slug,category,verdict,oracle,note
-rest-api-client,api-tools,PASS,sample output asserted by verify-api-ui.mjs in headless Chrome (desktop-en-light only),live container localhost:3000; other 3 variants NOT TESTED
-http-request-builder,api-tools,PASS,sample output asserted by verify-api-ui.mjs in headless Chrome (desktop-en-light only),live container localhost:3000; other 3 variants NOT TESTED
-api-request-tester,api-tools,PASS,sample output asserted by verify-api-ui.mjs in headless Chrome (desktop-en-light only),live container localhost:3000; other 3 variants NOT TESTED
-get-request-tester,api-tools,PASS,sample output asserted by verify-api-ui.mjs in headless Chrome (desktop-en-light only),live container localhost:3000; other 3 variants NOT TESTED
-post-request-tester,api-tools,PASS,sample output asserted by verify-api-ui.mjs in headless Chrome (desktop-en-light only),live container localhost:3000; other 3 variants NOT TESTED

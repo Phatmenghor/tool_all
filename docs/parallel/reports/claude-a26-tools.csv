@@ -1,8 +1,0 @@
-slug,category,verdict,oracle,note
-graphql-playground,graphql-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call","engine only; browser run and visual retest pending a rebuild"
-graphql-request-tester,graphql-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call","engine only; browser run and visual retest pending a rebuild"
-graphql-subscription-tester,graphql-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call","engine only; browser run and visual retest pending a rebuild"
-rest-api-idempotency-tester,rest-api-design-tools,PASS,"V69 seeded form defaults (dryRun off, example address) with fetch and WebSocket stubbed: preview shown, no network call","engine only; browser run and visual retest pending a rebuild"
-grpc-request-tester,grpc-and-protocol-buffers,NOT TESTED,"component test of the warning banner only","banner is one expandable line now; browser retest pending a rebuild"
-grpc-unary-request-tester,grpc-and-protocol-buffers,NOT TESTED,"component test of the warning banner only","banner is one expandable line now; browser retest pending a rebuild"
-grpc-server-streaming-tester,grpc-and-protocol-buffers,NOT TESTED,"component test of the warning banner only","banner is one expandable line now; browser retest pending a rebuild"

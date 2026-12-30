@@ -1,3 +1,0 @@
-slug,category,verdict,oracle,note
-scheduled-log-rotation-generator,cron-tools,PASS,literal billing configuration and state paths,w44-logrotate and docs
-free-api,free-api,PASS,GET and four UTF-8 bytes for Khmer letter and punctuation,f080-api mock only
