@@ -5,7 +5,7 @@ cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 b=$(git rev-parse --abbrev-ref HEAD)
 git add -A
 # secrets and data never go to git, even if someone force-added them
-bad=$(git diff --cached --name-only --diff-filter=AM | grep -E '(^|/)\.env$|^data/|^backups/' || true)
+bad=$(git diff --cached --name-only --diff-filter=AM | grep -E '(^|/)\.env$|^data/' || true)
 if [ -n "$bad" ]; then
   echo "!! Refusing to commit these files, unstage them first:" >&2
   echo "$bad" >&2

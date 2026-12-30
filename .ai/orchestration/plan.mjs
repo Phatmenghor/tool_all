@@ -1,5 +1,5 @@
 /* Turns a short request into an execution mode and a chain of tasks over the seven SDLC stages.
- * Stages: analysis, design, development, review (an independent gate on development), testing, delivery, memory.
+ * Stages: analysis, design, development, review (an independent gate on development), testing, delivery.
  * Groups (reusable responsibilities, not permanent agents): coordinator, designer, developer, qa, delivery. */
 export const MODES = {
   QUICK: { workers: 1, label: "one worker, direct change, targeted check" },
@@ -43,15 +43,14 @@ const STAGES = {
   development: { group: "developer", title: "Development: implement with tests and translations", gates: ["review"] },
   testing: { group: "qa", title: "Testing and correction: functional, regression, actual output", caps: ["testing"] },
   delivery: { group: "delivery", title: "Build and delivery: typecheck, lint, format, translations, build, cleanup", caps: ["devops"], needs: ["heavy"] },
-  memory: { group: "delivery", title: "Memory and documentation: update memory, record verified results", caps: ["documentation"] },
 };
 /** Stages per mode and type. Visual work adds the design stage; light modes drop stages instead of adding agents. */
 export function stagesFor(mode, type) {
   const visual = ["ui", "new-tool", "feature"].includes(type);
   if (mode === "QUICK") return ["development"];
   if (mode === "STANDARD") return [...(visual && type === "ui" ? ["design"] : []), "development", "delivery"];
-  if (mode === "ADVANCED") return ["analysis", ...(visual ? ["design"] : []), "development", "testing", "delivery", "memory"];
-  return ["analysis", "design", "development", "testing", "delivery", "memory"];
+  if (mode === "ADVANCED") return ["analysis", ...(visual ? ["design"] : []), "development", "testing", "delivery"];
+  return ["analysis", "design", "development", "testing", "delivery"];
 }
 
 export function planRequest(text, { type, mode, feature, owns = [], priority = 50 }) {

@@ -1,3 +1,4 @@
+import { tmpdir } from "node:os";
 /* Runs real engines with a Node DOM and checks complete XML results with xmllint. */
 import { spawnSync } from "node:child_process";
 import assert from "node:assert/strict";
@@ -71,7 +72,7 @@ for (const [slug, basic] of toolFixtures) {
 }
 
 if (native) {
-  const directory = mkdtempSync(fileURLToPath(new URL("../../../backups/xml-verification-", import.meta.url)));
+  const directory = mkdtempSync(join(tmpdir(), "xml-verification-"));
   const write = (name, text) => {
     const filename = join(directory, name);
     writeFileSync(filename, text);

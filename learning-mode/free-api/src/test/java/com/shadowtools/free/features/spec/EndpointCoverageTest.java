@@ -54,6 +54,5 @@ class EndpointCoverageTest extends ApiTestSupport {
 
         assertThat(calls).as("documented operations").isEqualTo(275);
         assertThat(failures).isEmpty();
-        System.out.println("EndpointCoverageTest: " + calls + " operations answered");
     }
 }

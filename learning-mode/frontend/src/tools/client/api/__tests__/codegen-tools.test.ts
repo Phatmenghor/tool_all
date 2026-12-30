@@ -358,7 +358,6 @@ describe("syntax checks with the available toolchains", () => {
     if (TOOLCHAIN.swift) expect(syntaxProblems("x", "// File: a.swift\nfunc (\n")).not.toEqual([]);
     if (TOOLCHAIN.dart) expect(syntaxProblems("x", "// File: a.dart\nclass {\n")).not.toEqual([]);
     if (TOOLCHAIN.ruby) expect(syntaxProblems("x", "// File: a.rb\ndef (\n")).not.toEqual([]);
-    console.log("toolchains", JSON.stringify(TOOLCHAIN));
   });
   for (const slug of SLUGS) {
     it(`${slug}: both samples and all auth styles are syntactically valid`, async () => {

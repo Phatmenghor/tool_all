@@ -11,7 +11,7 @@ const cli = fileURLToPath(new URL("../cli.mjs", import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), "ai-cli-"));
 const workers = join(dir, "workers.json");
 writeFileSync(workers, JSON.stringify({ workers: { claude: { provider: "claude", mode: "external", capabilities: "all", max: 3 }, mock1: { provider: "mock", capabilities: "all" } } }));
-const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, AI_WORK_DIR: join(dir, "work"), AI_WORKERS_FILE: workers } });
+const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: "utf8", env: { ...process.env, AI_WORK_DIR: join(dir, "work"), AI_WORKERS_FILE: workers, AI_INTEGRATIONS_FILE: join(dir, "none.json") } });
 const json = (...args) => JSON.parse(run(...args, "--json").stdout);
 
 test("doctor passes on this repository", () => {
@@ -27,7 +27,7 @@ test("plan picks the mode, creates the stage chain and tasks can be filtered", (
   assert.equal(p.tasks[0].status, "READY");
   assert.equal(json("tasks", "--status", "ready").length, 1);
   assert.equal(json("tasks", "--role", "developer").length, 1);
-  assert.equal(json("tasks", "--status", "pending,ready").length, 5);
+  assert.equal(json("tasks", "--status", "pending,ready").length, 4);
   const quick = json("plan", "Fix the typo in the footer text");
   assert.equal(quick.mode, "QUICK");
   assert.equal(quick.tasks.length, 1);
@@ -64,8 +64,8 @@ test("status, workers and report run and never invent usage figures", () => {
   assert.equal(w.status, 0);
   const rep = run("report");
   assert.equal(rep.status, 0);
-  assert.ok(existsSync(join(dir, "work/reports/FINAL_REPORT.md")));
-  assert.match(readFileSync(join(dir, "work/reports/FINAL_REPORT.md"), "utf8"), /## Tasks/);
+  assert.match(rep.stdout, /## Tasks/);
+  assert.ok(!existsSync(join(dir, "work/reports")), "report must not write a file");
 });
 
 test("pause stops new work and resume recovers; stop with no scheduler is harmless", () => {

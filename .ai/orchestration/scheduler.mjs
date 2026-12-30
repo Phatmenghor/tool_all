@@ -25,9 +25,9 @@ export function releaseCoordinator(db, id) {
 }
 
 export function buildPrompt(task, cfg) {
-  const group = task.role ? `You act as the ${task.role} group (see WORKFLOW.md).` : "";
+  const group = task.role ? `You act as the ${task.role} group (see .ai/config/workflow.json).` : "";
   return [
-    `Read CLAUDE.md, .ai/PROJECT.md, .ai/MEMORY.md and .ai/standards/rules.md; load only the skill and standards your task needs. ${group}`,
+    `Read CLAUDE.md; load only the .ai/skills/<name>/SKILL.md your task needs. ${group}`,
     `You are doing task ${task.id}: ${task.title}.`,
     task.description && `Description: ${task.description}`,
     task.acceptance.length && `Acceptance criteria: ${task.acceptance.join("; ")}`,

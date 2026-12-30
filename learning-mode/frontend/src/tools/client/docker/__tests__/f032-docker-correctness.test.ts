@@ -1,23 +1,66 @@
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 /* F032-F034 correctness: independent oracles (bash -n, JSON.parse, js-yaml + Compose Specification rules) over every sample. */
 import { describe, it, expect } from "vitest";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { load, loadAll } from "js-yaml";
 import { DOCKER_TOOLS, DOCKER_ENGINES } from "..";
 import { splitSample } from "@/tools/docs/docker/samples";
 import { TextOut } from "../../shared/report";
 
-// vitest runs from learning-mode/frontend; the batch lists live in the repository
-const ROOT = join(process.cwd(), "../../docs/parallel/batches/");
-const SLUGS = ["F032"].flatMap((f) =>
-  existsSync(ROOT + f + ".txt")
-    ? readFileSync(ROOT + f + ".txt", "utf8")
-        .split(/\r?\n/)
-        .filter(Boolean)
-    : [],
-);
+const SLUGS = [
+  "docker-buildx-cache-cleanup-generator",
+  "docker-buildx-configuration-generator",
+  "docker-buildx-installation-command-generator",
+  "docker-cadvisor-configuration-generator",
+  "docker-canary-deployment-configuration-generator",
+  "docker-capability-configuration-generator",
+  "docker-capability-drop-generator",
+  "docker-centos-stream-setup-generator",
+  "docker-ci-cd-configuration-validator",
+  "docker-ci-cd-pipeline-analyzer",
+  "docker-ci-cd-rollback-pipeline-generator",
+  "docker-circleci-configuration-generator",
+  "docker-cis-benchmark-checklist",
+  "docker-cleanup-impact-analyzer",
+  "docker-cleanup-preview-tool",
+  "docker-cleanup-script-generator",
+  "docker-command-builder",
+  "docker-command-to-ansible-task",
+  "docker-command-to-bash",
+  "docker-command-to-ci-cd-pipeline",
+  "docker-command-to-powershell",
+  "docker-command-to-systemd-service",
+  "docker-command-to-windows-cmd",
+  "docker-compose-circular-dependency-detector",
+  "docker-compose-command-generator",
+  "docker-compose-comparison",
+  "docker-compose-config-generator",
+  "docker-compose-dependency-analyzer",
+  "docker-compose-dependency-visualizer",
+  "docker-compose-deployment-script-generator",
+  "docker-compose-development-configuration-generator",
+  "docker-compose-editor",
+  "docker-compose-environment-generator",
+  "docker-compose-environment-variable-extractor",
+  "docker-compose-environment-variable-validator",
+  "docker-compose-formatter",
+  "docker-compose-health-check-generator",
+  "docker-compose-installation-command-generator",
+  "docker-compose-json-to-yaml",
+  "docker-compose-legacy-configuration-migrator",
+  "docker-compose-linter",
+  "docker-compose-merger",
+  "docker-compose-network-generator",
+  "docker-compose-optimizer",
+  "docker-compose-override-generator",
+  "docker-compose-performance-analyzer",
+  "docker-compose-port-conflict-detector",
+  "docker-compose-port-mapping-generator",
+  "docker-compose-production-configuration-generator",
+  "docker-compose-profile-generator",
+];
 const TOP = new Set(["name", "version", "include", "services", "networks", "volumes", "secrets", "configs", "models"]);
 const RESTART = /^(no|always|unless-stopped|on-failure(:\d+)?)$/;
 const SVC_KEYS_BAD = ["container-name", "env_files"];

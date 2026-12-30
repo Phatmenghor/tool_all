@@ -1,23 +1,29 @@
 # Project instructions
 
-Shared by all assistants (CLAUDE.md, AGENTS.md and GEMINI.md are identical: edit CLAUDE.md, copy to the others).
+Shared by every assistant. CLAUDE.md, AGENTS.md and GEMINI.md are identical: edit CLAUDE.md, then run `bash scripts/ai sync-entry`.
 
-## Before any request
-Read `.ai/PROJECT.md`, `.ai/WORKFLOW.md`, `.ai/MEMORY.md` and `.ai/standards/rules.md`; then only the standards,
-skills (`.ai/skills/<name>/SKILL.md`) and references the task needs. Then `git status`, `git log -5` and `bash scripts/ai status` (workers, queue, who owns which files).
-For a feature or fix of any size use `bash scripts/ai plan "<request>"`; any authorized worker (Claude, Codex, others) takes any of the five groups
-in `.ai/WORKFLOW.md`. Multi-agent work and the shared queue are a standing requirement: see `.ai/WORKFLOW.md`.
+Learning Mode (formerly ShadowTools): `learning-mode/frontend` (Next.js, React, TypeScript), `learning-mode/backend` (Spring Boot, PostgreSQL, Flyway), `free-api`, `movie`, `resource-storage`. About 6,000 browser tools. The Java package `com.shadowtools` and database names stay unchanged.
 
-## Safety rules (always)
-- **Never run Java on a Windows computer**, the Windows work PC above all: no `java`, `javac`, `mvn`,
-  `scripts/test-backend.sh` or backend image build, not inside Docker either. Do not touch `learning-mode/backend/target`,
-  add antivirus exclusions or rewrite tests to avoid detection. Report backend tests there as NOT TESTED. On the Mac,
-  Java and backend tests are allowed and routine; on any other
-  computer, ask first.
-- The repository is public: no passwords, keys, tokens, cookies, customer or personal data, private infrastructure or
-  incident details in any file.
-- Heavy jobs one at a time through `bash scripts/with-lock.sh`. Stop only processes you started. Preserve data,
-  local configuration and other people's uncommitted work.
-- Commit verified changes to `development` and push. No force push, no production deployment. Ask before new
-  dependency versions, destructive database work or anything irreversible or paid.
+## Start of every session
+`git status`, `git log -5`, `bash scripts/ai status` (workers, queue, file ownership). Read a skill (`.ai/skills/<name>/SKILL.md`) only when the task needs it.
+
+## Safety rules
+- **Never run Java on a Windows computer** (above all the bank PC GIT-MENGHOR): no `java`, `javac`, `mvn`, `scripts/test-backend.sh`, no backend image build, not inside Docker either. Maven refuses to compile tests on Windows. On the Mac, Java and backend tests are allowed; on any other computer ask first. Report backend tests there as NOT TESTED.
+- The repository is public: no passwords, keys, tokens, cookies, customer or personal data, private infrastructure details in any file.
+- Heavy jobs one at a time through `bash scripts/with-lock.sh <label> -- <cmd>`. Stop only processes you started. Preserve data, local configuration and other people's uncommitted work.
+- Commit verified changes to `development` and push. No force push, no production deployment. Ask before new dependency versions, destructive database work, anything irreversible or paid.
 - Never claim an unexecuted or partly tested item as passed; never change an expected value just to pass.
+- No binaries in Git (`bash scripts/check-no-binaries.sh`). No browser or screenshot runs and no AI visual review unless the owner asks; visual review is the owner's.
+
+## Source-only policy
+Keep only the latest working source and essential configuration. Do not create documentation, Markdown, reports, handoff or memory files, backups, screenshot archives or progress logs in the repository. Report progress and results in chat only. Use the system temp directory for disposable artifacts and delete them afterwards. Keep code comments only where they explain non-obvious business logic.
+
+## Workflow (six stages, take only the ones the task needs)
+1 Analysis, 2 Design (visual changes only: reuse the design system and the Figma file), 3 Development (reuse existing components, no duplicates), 4 Review (correctness, security, maintainability, performance, UI consistency), 5 Testing (targeted first, full suites alone), 6 Delivery (build, clean temp files, review the diff, commit, push).
+
+## Agents
+Work groups: coordinator, designer, developer, qa, delivery. Any capable worker can take any group. Provider order: Codex, Antigravity, Claude Code; use the highest-priority provider that is available and permitted, never rotate accounts to get around limits. Four active agents by default (five at most, coordinator included); one heavy build or full test run at a time. Modes by size: QUICK 1, STANDARD 2, ADVANCED 4, FULL 5 workers. Config: `.ai/config/workflow.json`.
+
+## Commands
+`bash scripts/ai doctor|status|workers|tasks|plan|start|resume|pause|stop|verify|design|report` (Node, no install needed).
+Checks: `cd learning-mode/frontend && npm run typecheck && npm run lint && npm run i18n:check && npm test`; backend on the Mac only: `bash scripts/with-lock.sh backend -- bash scripts/test-backend.sh`.

@@ -30,24 +30,8 @@ function toolSource(root) {
   return { count: null, source: "unknown" };
 }
 
-function reportCounts(root) {
-  let functional = { value: null, source: "unknown" }, visual = { value: null, source: "unknown" };
-  const csv = join(root, "docs/report/ShadowTools_Tool_Test_Status.csv");
-  if (existsSync(csv)) {
-    const [h, ...rows] = parseCsv(csv); const i = h.indexOf("automated_status");
-    if (i >= 0) functional = { value: rows.filter((r) => r[i] === "PASSED").length, source: "docs/report/ShadowTools_Tool_Test_Status.csv (automated_status=PASSED)" };
-  }
-  const dir = join(root, "docs/report/visual");
-  if (existsSync(dir)) {
-    const slugs = new Set(); let files = 0;
-    for (const f of readdirSync(dir).filter((n) => n.endsWith(".csv"))) {
-      files++; const [h, ...rows] = parseCsv(join(dir, f)); const s = h.indexOf("slug"), v = h.indexOf("verdict");
-      if (s < 0 || v < 0) continue;
-      for (const r of rows) if (/^(PASS|PASSED|REVIEWED|OK)$/i.test(r[v])) slugs.add(r[s]);
-    }
-    if (files) visual = { value: slugs.size, source: "docs/report/visual/*.csv (distinct slugs with verdict PASS/REVIEWED/OK; 'NOT REVIEWED' excluded)" };
-  }
-  return { functional, visual };
+function reportCounts() {
+  return { functional: { value: null, source: "unknown" }, visual: { value: null, source: "unknown" } };
 }
 
 export function scanDesign({ root = ROOT, write = true } = {}) {
@@ -108,7 +92,7 @@ function compact(o) {
 export function designStatus({ root = ROOT } = {}) {
   const f = join(root, ".ai/design/screens.json");
   const reg = readJson(f);
-  const local = readJson(join(root, ".ai/config/integrations.local.json"));
+  const local = readJson(process.env.AI_INTEGRATIONS_FILE ?? join(root, ".ai/config/integrations.local.json"));
   const integ = (k) => {
     const c = local?.[k];
     if (!c) return { configured: false, state: "not configured", readWrite: "unverified", verifiedCapabilities: [] };

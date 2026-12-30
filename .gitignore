@@ -7,8 +7,12 @@
 
 # OS & editor
 .DS_Store
+Thumbs.db
+Desktop.ini
 .idea/
 *.iml
+*.swp
+*~
 
 # Node / Next.js
 node_modules/
@@ -34,6 +38,13 @@ data/
 logs/
 *.log
 backups/
+backup/
+*.bak
+*.backup
+*.orig
+*.old
+*.save
+*.dump
 
 # Local database exports (keep maintained SQL sources visible)
 *.sql
@@ -47,24 +58,11 @@ tmp/
 # Movie / shared storage
 movie/backend/storage/
 resource-storage/storage/
-movie/docs/evidence/target/
-
-# agent worktrees
-.claude/worktrees/
 
 # Source folders that share a name with the data/ and logs/ rules above
 !learning-mode/frontend/src/**/data/
 !learning-mode/frontend/src/**/logs/
 target-cli/
-docs/report/control/
-docs/report/status/
-docs/parallel/heartbeats/
-docs/parallel/supervisor.json
-docs/parallel/supervisor-history.log
-
-# runtime state of the agent supervisor
-docs/parallel/dispatch.json
-
 # Antivirus (bank PC) flags native binaries and compiled classes: never commit them
 *.exe
 *.dll
@@ -79,3 +77,13 @@ docs/parallel/dispatch.json
 .ai/work/
 .ai/config/workers.json
 .ai/config/*.local.json
+
+# Disposable output: screenshots, traces, reports, local agent state
+playwright-report/
+test-results/
+.turbo/
+.cache/
+*.png.diff
+screenshots/
+.claude/worktrees/
+.claude/settings.local.json

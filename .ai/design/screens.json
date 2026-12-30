@@ -1,5 +1,5 @@
 {
-"generatedAt": "2026-12-30T14:21:43.161Z",
+"generatedAt": "2026-12-30T14:39:58.333Z",
 "note": "Template coverage is NOT visual verification. Counts are computed from code and existing reports; null means no trustworthy source.",
 "groups": [
  {"id":"01","name":"Design system","screens":[
@@ -102,11 +102,11 @@
  "uniqueTemplates": 4,
  "individuallyDesignedScreens": 0,
  "implementedScreens": 44,
- "functionallyVerifiedTools": 6017,
- "functionallyVerifiedToolsSource": "docs/report/ShadowTools_Tool_Test_Status.csv (automated_status=PASSED)",
+ "functionallyVerifiedTools": null,
+ "functionallyVerifiedToolsSource": "unknown",
  "visuallyReviewedTools": null,
  "visuallyReviewedToolsSource": "owner review is deferred; nothing counts as visually reviewed until the owner does it",
- "aiScreenedToolsWithPassRow": 3126,
- "aiScreenedToolsSource": "docs/report/visual/*.csv (distinct slugs with verdict PASS/REVIEWED/OK; 'NOT REVIEWED' excluded) (AI screening on older builds, many rows FAIL; NOT a review)"
+ "aiScreenedToolsWithPassRow": null,
+ "aiScreenedToolsSource": "unknown (AI screening on older builds, many rows FAIL; NOT a review)"
 }
 }

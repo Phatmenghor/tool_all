@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* `ai` command: node .ai/orchestration/cli.mjs <command>   (or: bash scripts/ai <command>)
- *   doctor status workers tasks task plan design start resume pause stop verify report import-legacy */
+ *   doctor status workers tasks task plan design start resume pause stop verify report */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { hostname, platform } from "node:os";
@@ -50,7 +50,7 @@ function currentWork(db, queue) {
     const m = getMeta(db, `feature:${f}`)?.mode;
     if (m && (!mode || order.indexOf(m) > order.indexOf(mode))) mode = m;
   }
-  const stages = ["analysis", "design", "development", "review", "testing", "delivery", "memory"];
+  const stages = ["analysis", "design", "development", "review", "testing", "delivery"];
   const running = queue.list({ status: ["RUNNING", "REVIEW", "TESTING"] }).map((t) => t.stage).filter(Boolean);
   const stage = stages.find((s) => running.includes(s)) ?? null;
   return { mode, stage };
@@ -92,7 +92,7 @@ const cmds = {
     check("five skill groups", skills.length === 5, skills.join(", "));
     for (const f of ["CLAUDE.md", "AGENTS.md", "GEMINI.md"]) {
       const p = join(ROOT, f);
-      check(`${f} points to .ai/`, existsSync(p) && /\.ai\/PROJECT\.md/.test(readFileSync(p, "utf8")));
+      check(`${f} names the ai commands`, existsSync(p) && /scripts\/ai status/.test(readFileSync(p, "utf8")));
     }
     const same = ["AGENTS.md", "GEMINI.md"].every((f) => existsSync(join(ROOT, f)) && readFileSync(join(ROOT, f), "utf8") === readFileSync(join(ROOT, "CLAUDE.md"), "utf8"));
     check("entry points identical", same, same ? "" : "run: bash scripts/ai sync-entry");
@@ -325,28 +325,11 @@ const cmds = {
       ``, `## Open or blocked tasks`, table(queue.list({ status: ["BLOCKED", "NEEDS_FIX"] }).map((t) => ({ id: t.id, status: t.status, why: (t.blocking_reason || t.checkpoint).slice(0, 80) })), ["id", "status", "why"]),
       ``, `## Integrations`, `Design: ${JSON.stringify((await (await import("./design.mjs")).designStatus({ root: ROOT })).integrations)}`,
       `Docker: ${spawnSync("docker", ["info", "--format", "{{.ServerVersion}}"], { encoding: "utf8" }).stdout.trim() || "not available"}; Java: ${javaAllowed(cfg) ? "allowed here" : "restricted here"}; browser: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted"}`,
-      ``, `## Structure`, `Shared AI workspace: .ai/ (PROJECT, WORKFLOW, MEMORY; standards/development+testing+rules; design/DESIGN+components+screens.json; skills/ research design development testing delivery; config/; orchestration/ with tests; work/ git-ignored). Five groups: coordinator, designer, developer, qa, delivery. Seven stages; modes QUICK/STANDARD/ADVANCED/FULL; provider priority ${(cfg.providerPriority ?? []).join(" > ")}.`,
+      ``, `## Structure`, `Shared AI workspace: .ai/ (config, skills, orchestration+rules; design/DESIGN+components+screens.json; skills/ research design development testing delivery; config/; orchestration/ with tests; work/ git-ignored). Five groups: coordinator, designer, developer, qa, delivery. Seven stages; modes QUICK/STANDARD/ADVANCED/FULL; provider priority ${(cfg.providerPriority ?? []).join(" > ")}.`,
       `Orchestration tests use simulated workers: failover, recovery and limits are verified there, not against real provider limits.`,
       ``, `## Restrictions here`, `Java: ${javaAllowed(cfg) ? "allowed" : "NOT permitted"}; browser runs: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted (visual review deferred to the owner)"}`,
     ];
-    const file = join(workDir(), "reports", "FINAL_REPORT.md");
-    mkdirSync(join(workDir(), "reports"), { recursive: true });
-    writeFileSync(file, lines.join("\n") + "\n");
-    out(`report written: ${file.replace(ROOT + "/", "")}`);
-  },
-
-  "import-legacy"() {
-    const { queue } = ctx();
-    const f = join(workDir(), "tasks/QUEUE.tsv");
-    if (!existsSync(f)) return out("no legacy queue (.ai/work/tasks/QUEUE.tsv)");
-    const rows = readFileSync(f, "utf8").split("\n").slice(1).filter(Boolean).map((l) => l.split("\t"));
-    let n = 0;
-    for (const [id, status, owner, , title, note] of rows) {
-      if (!["pending", "blocked"].includes(status) || /^V/.test(id)) continue; // finished work and the visual tasks deferred to the owner stay out
-      const r = queue.add({ id: `L-${id}`, title: title || id, description: note, feature: "legacy", needs: /^V/.test(id) ? ["browser"] : [] });
-      if (!r.duplicate) n++;
-    }
-    out(`imported ${n} open legacy tasks (done ones are history, not copied)`);
+    out(lines.join("\n"));
   },
 };
 
@@ -358,7 +341,7 @@ cmds["sync-entry"] = () => {
 const name = pos.shift();
 const fn = cmds[name];
 if (!fn) {
-  console.log("usage: bash scripts/ai <doctor|status|workers|tasks|task|plan|design|start|resume|pause|stop|verify|report|import-legacy|sync-entry> [--json]");
+  console.log("usage: bash scripts/ai <doctor|status|workers|tasks|task|plan|design|start|resume|pause|stop|verify|report|sync-entry> [--json]");
   process.exit(name ? 2 : 0);
 }
 try {

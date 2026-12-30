@@ -249,7 +249,7 @@ test("QUICK is one task and one worker; ADVANCED chains the stages with an indep
   assert.deepEqual(quick.tasks[0].spec.gates, [], "small tasks use self-review with a targeted check");
   const adv = planRequest("Add a new migration for tool usage statistics", { owns: ["learning-mode/backend/src/main"] });
   assert.equal(adv.mode, "ADVANCED");
-  assert.deepEqual(adv.stages, ["analysis", "development", "testing", "delivery", "memory"]);
+  assert.deepEqual(adv.stages, ["analysis", "development", "testing", "delivery"]);
   const { queue } = make();
   for (const t of adv.tasks) queue.add({ ...t.spec });
   assert.equal(queue.get(`${adv.feature}/analysis`).status, "READY");

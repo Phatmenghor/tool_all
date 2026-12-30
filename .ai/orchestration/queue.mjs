@@ -142,7 +142,7 @@ export class Queue {
       let reason = "";
       if (needs.includes("browser") && !this.cfg.browserAllowed) {
         status = "BLOCKED";
-        reason = "deferred to owner: browser runs are not permitted unless the owner asks (see .ai/standards/rules.md)";
+        reason = "deferred to owner: browser runs are not permitted unless the owner asks (see CLAUDE.md)";
       }
       const module = owns.find((o) => !o.startsWith("@"))?.split("/").slice(0, 2).join("/") ?? "";
       this.db

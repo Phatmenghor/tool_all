@@ -99,10 +99,6 @@
     "@migrations": [
       "learning-mode/backend/src/main/resources/db/migration"
     ],
-    "@memory": [
-      ".ai/MEMORY.md",
-      ".ai/PROJECT.md"
-    ],
     "@routing": [
       "learning-mode/frontend/src/app"
     ]
@@ -188,8 +184,7 @@
     "development",
     "review",
     "testing",
-    "delivery",
-    "memory"
+    "delivery"
   ],
   "modes": {
     "QUICK": 1,

@@ -1,3 +1,4 @@
+import { tmpdir } from "node:os";
 /* Optional local-image verification for generated YAML and compiled model examples. */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -126,9 +127,7 @@ export function runYamlDocker(outputs) {
     count(0, 0, checks.length);
     return 0;
   }
-  const backupsDir = fileURLToPath(new URL("../../../backups", import.meta.url));
-  mkdirSync(backupsDir, { recursive: true });
-  const root = mkdtempSync(join(backupsDir, "yaml-docker-"));
+  const root = mkdtempSync(join(tmpdir(), "yaml-docker-"));
   let passed = 0;
   let failed = 0;
   let skipped = 0;
