@@ -4,7 +4,9 @@ Shared by all assistants (CLAUDE.md, AGENTS.md and GEMINI.md are identical: edit
 
 ## Before any request
 Read `.ai/PROJECT.md`, `.ai/WORKFLOW.md`, `.ai/MEMORY.md` and `.ai/standards/rules.md`; then only the standards,
-skills (`.ai/skills/<name>/SKILL.md`) and references the task needs. Then `git status` and `git log -5`.
+skills (`.ai/skills/<name>/SKILL.md`) and references the task needs. Then `git status`, `git log -5` and `bash scripts/ai status` (workers, queue, who owns which files).
+For a feature or fix of any size use `bash scripts/ai plan "<request>"`; any authorized worker (Claude, Codex, others) takes any of the five groups
+in `.ai/WORKFLOW.md`. Multi-agent work and the shared queue are a standing requirement: see `.ai/WORKFLOW.md`.
 
 ## Safety rules (always)
 - **Never run Java on a Windows computer**, the Windows work PC above all: no `java`, `javac`, `mvn`,

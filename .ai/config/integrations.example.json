@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to integrations.local.json (git-ignored). No tokens, keys or cookies belong here: connectors authenticate through the AI tool's own connector UI. verifiedCapabilities stays empty until a real read AND write test succeeded.",
+  "stitch": { "provider": "google-stitch", "canonicalProjectUrl": "", "mode": "manual", "verifiedCapabilities": [], "lastVerifiedAt": null },
+  "figma": { "provider": "figma", "canonicalProjectUrl": "", "mode": "mcp", "verifiedCapabilities": [], "lastVerifiedAt": null }
+}

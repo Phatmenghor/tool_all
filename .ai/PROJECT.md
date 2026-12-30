@@ -1,6 +1,6 @@
 # Project entry point
 
-Monorepo of **ShadowTools**, a web app of several thousand developer and office tools that run in the browser, plus
+Monorepo of **Learning Mode** (formerly ShadowTools), a web app of several thousand developer and office tools that run in the browser, plus
 supporting apps. Development stage, not production. Branch `development` (`main` is the PR base).
 
 ## Apps and layout
@@ -14,11 +14,11 @@ supporting apps. Development stage, not production. Branch `development` (`main`
 
 ## Read next (only what the task needs)
 - Always: [WORKFLOW.md](WORKFLOW.md), [MEMORY.md](MEMORY.md), [standards/rules.md](standards/rules.md).
-- Standards: [code](standards/code.md), [ui](standards/ui.md), [api](standards/api.md), [testing](standards/testing.md).
-- Skills: `skills/{research,development,ui-ux,testing,review,deployment}/SKILL.md`.
-- Roles: `agents/{coordinator,developer,reviewer,tester}.md`.
-- References: [architecture](references/architecture.md), [components](references/components.md), [packages](references/packages.md).
-- Local, git-ignored working files: `work/` (task queue `work/tasks/QUEUE.tsv`, `work/reports/FINAL_REPORT.md`).
+- Standards: [development](standards/development.md) (code, UI, API, database, security), [testing](standards/testing.md).
+- Skills: `skills/{research,design,development,testing,delivery}/SKILL.md`. Design: [design/DESIGN.md](design/DESIGN.md), [design/components.md](design/components.md), `design/screens.json`.
+- References: [architecture](references/architecture.md), [packages](references/packages.md), [decisions](references/decisions.md), [requirements](references/requirements.md).
+- Config: `config/workflow.json`, `config/workers.example.json`, `config/integrations.example.json` (local copies `workers.json`, `integrations.local.json` are git-ignored).
+- Local, git-ignored working files: `work/` (task queue `work/queue.db`, reports, logs).
 
 ## Environments and verification
 | Where | Allowed |

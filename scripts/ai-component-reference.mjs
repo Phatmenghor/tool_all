@@ -1,4 +1,4 @@
-// Writes .ai/references/components.md from the header comments of components/custom and components/shared.
+// Writes .ai/design/components.md from the header comments of components/custom and components/shared.
 // Usage: node scripts/ai-component-reference.mjs
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -76,5 +76,5 @@ const out = [
   table(rows.shared),
   "",
 ].join("\n");
-writeFileSync(join(repo, ".ai/references/components.md"), out);
-console.log(`.ai/references/components.md: ${rows.custom.length} custom, ${rows.shared.length} shared`);
+writeFileSync(join(repo, ".ai/design/components.md"), out);
+console.log(`.ai/design/components.md: ${rows.custom.length} custom, ${rows.shared.length} shared`);

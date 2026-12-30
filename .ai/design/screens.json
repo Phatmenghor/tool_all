@@ -1,0 +1,112 @@
+{
+"generatedAt": "2026-12-30T14:21:43.161Z",
+"note": "Template coverage is NOT visual verification. Counts are computed from code and existing reports; null means no trustworthy source.",
+"groups": [
+ {"id":"01","name":"Design system","screens":[
+  {"id":"tokens","name":"Colour and spacing tokens","component":"learning-mode/frontend/src/styles/globals.css","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"brand","name":"Brand logo","component":"learning-mode/frontend/src/components/site/brand-logo.tsx","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"02","name":"Shared components","screens":[
+  {"id":"ui-primitives","name":"UI primitives (19 files)","component":"learning-mode/frontend/src/components/ui","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"site-components","name":"Site components","component":"learning-mode/frontend/src/components/site","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"tool-components","name":"Tool components","component":"learning-mode/frontend/src/components/tools","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"03","name":"Homepage and navigation","screens":[
+  {"id":"/","name":"/","route":"/","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/privacy","name":"/privacy","route":"/privacy","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/terms","name":"/terms","route":"/terms","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"navigation","name":"Header, navigation and footer","component":"learning-mode/frontend/src/components/layout","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"04","name":"Authentication","screens":[
+  {"id":"/forgot-password","name":"/forgot-password","route":"/forgot-password","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/login","name":"/login","route":"/login","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/register","name":"/register","route":"/register","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"05","name":"Tool catalog","screens":[
+  {"id":"/categories","name":"/categories","route":"/categories","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/categories/[...path]","name":"/categories/[...path]","route":"/categories/[...path]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/free-api/[tab]","name":"/free-api/[tab]","route":"/free-api/[tab]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/tools/[category]/[tool]","name":"/tools/[category]/[tool]","route":"/tools/[category]/[tool]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/tools/[category]","name":"/tools/[category]","route":"/tools/[category]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/tools","name":"/tools","route":"/tools","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"06","name":"Tool interfaces","screens":[
+  {"id":"tool-page","name":"Tool page route","component":"learning-mode/frontend/src/app/(site)/tools/[category]/[tool]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"editor-output","name":"Template editor-output","component":"learning-mode/frontend/src/workspace/layouts/editor-output.tsx","state":"template","designRef":{"stitch":null,"figma":null}},
+  {"id":"form-result","name":"Template form-result","component":"learning-mode/frontend/src/workspace/layouts/form-result.tsx","state":"template","designRef":{"stitch":null,"figma":null}},
+  {"id":"file-batch","name":"Template file-batch","component":"learning-mode/frontend/src/workspace/layouts/file-batch.tsx","state":"template","designRef":{"stitch":null,"figma":null}},
+  {"id":"pdf-workspace","name":"Template pdf-workspace","component":"learning-mode/frontend/src/workspace/panels/pdf-workspace.tsx","state":"template","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"07","name":"User account","screens":[
+  {"id":"/favorites","name":"/favorites","route":"/favorites","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/profile","name":"/profile","route":"/profile","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/account/favorites","name":"/account/favorites","route":"/account/favorites","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/account/history","name":"/account/history","route":"/account/history","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/account","name":"/account","route":"/account","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"08","name":"Administration","screens":[
+  {"id":"/admin/categories/[id]","name":"/admin/categories/[id]","route":"/admin/categories/[id]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/categories","name":"/admin/categories","route":"/admin/categories","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/feedback","name":"/admin/feedback","route":"/admin/feedback","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/free-api","name":"/admin/free-api","route":"/admin/free-api","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin","name":"/admin","route":"/admin","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/profile","name":"/admin/profile","route":"/admin/profile","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/roles","name":"/admin/roles","route":"/admin/roles","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/settings","name":"/admin/settings","route":"/admin/settings","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/subcategories","name":"/admin/subcategories","route":"/admin/subcategories","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/tool-usage","name":"/admin/tool-usage","route":"/admin/tool-usage","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/tools/[slug]/edit","name":"/admin/tools/[slug]/edit","route":"/admin/tools/[slug]/edit","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/tools/[slug]","name":"/admin/tools/[slug]","route":"/admin/tools/[slug]","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/tools","name":"/admin/tools","route":"/admin/tools","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"/admin/users","name":"/admin/users","route":"/admin/users","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]},
+ {"id":"09","name":"System states","screens":[
+  {"id":"forbidden","name":"forbidden","route":"/forbidden","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"maintenance","name":"maintenance","route":"/maintenance","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"not-found","name":"not-found","component":"learning-mode/frontend/src/app/(dashboard)/admin/not-found.tsx","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"error","name":"error","component":"learning-mode/frontend/src/app/(dashboard)/admin/error.tsx","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"loading","name":"loading","component":"learning-mode/frontend/src/app/(site)/(home)/loading.tsx","state":"implemented","designRef":{"stitch":null,"figma":null}},
+  {"id":"global-error","name":"global-error","component":"learning-mode/frontend/src/app/global-error.tsx","state":"implemented","designRef":{"stitch":null,"figma":null}}
+ ]}
+],
+"templates": [
+ {
+  "id": "editor-output",
+  "component": "learning-mode/frontend/src/workspace/layouts/editor-output.tsx",
+  "tools": null,
+  "toolsSource": "assigned at runtime by workspace/lib/infer.ts; not computed statically"
+ },
+ {
+  "id": "form-result",
+  "component": "learning-mode/frontend/src/workspace/layouts/form-result.tsx",
+  "tools": null,
+  "toolsSource": "assigned at runtime by workspace/lib/infer.ts; not computed statically"
+ },
+ {
+  "id": "file-batch",
+  "component": "learning-mode/frontend/src/workspace/layouts/file-batch.tsx",
+  "tools": null,
+  "toolsSource": "assigned at runtime by workspace/lib/infer.ts; not computed statically"
+ },
+ {
+  "id": "pdf-workspace",
+  "component": "learning-mode/frontend/src/workspace/panels/pdf-workspace.tsx",
+  "tools": null,
+  "toolsSource": "assigned at runtime by workspace/lib/infer.ts; not computed statically"
+ }
+],
+"counts": {
+ "registeredRoutes": 34,
+ "registeredTools": 6017,
+ "registeredToolsSource": "learning-mode/frontend/src/tools/client-manifest.json",
+ "uniqueTemplates": 4,
+ "individuallyDesignedScreens": 0,
+ "implementedScreens": 44,
+ "functionallyVerifiedTools": 6017,
+ "functionallyVerifiedToolsSource": "docs/report/ShadowTools_Tool_Test_Status.csv (automated_status=PASSED)",
+ "visuallyReviewedTools": null,
+ "visuallyReviewedToolsSource": "owner review is deferred; nothing counts as visually reviewed until the owner does it",
+ "aiScreenedToolsWithPassRow": 3126,
+ "aiScreenedToolsSource": "docs/report/visual/*.csv (distinct slugs with verdict PASS/REVIEWED/OK; 'NOT REVIEWED' excluded) (AI screening on older builds, many rows FAIL; NOT a review)"
+}
+}

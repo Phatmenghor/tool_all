@@ -1,0 +1,7 @@
+# Build contexts are the app folders; this keeps AI tooling and local work out of any image built from the repo root.
+.ai
+.claude
+.git
+backups
+data
+*.log

@@ -1,0 +1,205 @@
+{
+  "capabilities": [
+    "research",
+    "analysis",
+    "planning",
+    "architecture",
+    "design",
+    "frontend",
+    "backend",
+    "database",
+    "testing",
+    "review",
+    "security",
+    "performance",
+    "documentation",
+    "devops",
+    "coordination"
+  ],
+  "roles": {
+    "coordinator": [
+      "research",
+      "analysis",
+      "planning",
+      "architecture",
+      "coordination"
+    ],
+    "designer": [
+      "design"
+    ],
+    "developer": [
+      "frontend",
+      "backend",
+      "database"
+    ],
+    "qa": [
+      "testing",
+      "review",
+      "security",
+      "performance"
+    ],
+    "delivery": [
+      "devops",
+      "documentation"
+    ]
+  },
+  "limits": {
+    "leaseMinutes": 15,
+    "maxAttempts": 3,
+    "coordinatorLeaseMinutes": 2,
+    "tickSeconds": 20,
+    "heavyAtOnce": 1,
+    "workerRunMinutes": 45
+  },
+  "concurrency": {
+    "start": 4,
+    "min": 1,
+    "max": 5,
+    "changeEverySeconds": 60,
+    "reduceWhen": {
+      "swapUsedPercent": 80,
+      "loadPerCore": 2,
+      "memoryPressure": [
+        "warn",
+        "critical"
+      ],
+      "diskFreeGb": 5
+    },
+    "raiseWhen": {
+      "swapUsedPercent": 50,
+      "loadPerCore": 1
+    },
+    "_comment": "agents counted INCLUDING the coordinator; child workers = agents - 1"
+  },
+  "restrictions": {
+    "javaForbiddenOs": [
+      "win32"
+    ],
+    "javaForbiddenHosts": [
+      "GIT-MENGHOR"
+    ],
+    "browserAllowed": false
+  },
+  "sharedPaths": {
+    "@git": [],
+    "@i18n": [
+      "learning-mode/frontend/src/i18n/messages"
+    ],
+    "@styles": [
+      "learning-mode/frontend/src/styles"
+    ],
+    "@design-tokens": [
+      "learning-mode/frontend/tailwind.config.ts"
+    ],
+    "@packages": [
+      "learning-mode/frontend/package.json",
+      "learning-mode/frontend/package-lock.json",
+      "learning-mode/backend/pom.xml"
+    ],
+    "@migrations": [
+      "learning-mode/backend/src/main/resources/db/migration"
+    ],
+    "@memory": [
+      ".ai/MEMORY.md",
+      ".ai/PROJECT.md"
+    ],
+    "@routing": [
+      "learning-mode/frontend/src/app"
+    ]
+  },
+  "verify": {
+    "orchestration": {
+      "cmd": "node --test .ai/orchestration/tests/",
+      "heavy": false
+    },
+    "no-binaries": {
+      "cmd": "bash scripts/check-no-binaries.sh",
+      "heavy": false
+    },
+    "frontend-typecheck": {
+      "cmd": "npm run typecheck",
+      "cwd": "learning-mode/frontend",
+      "heavy": true
+    },
+    "frontend-lint": {
+      "cmd": "npm run lint",
+      "cwd": "learning-mode/frontend",
+      "heavy": true
+    },
+    "frontend-format": {
+      "cmd": "npm run format:check",
+      "cwd": "learning-mode/frontend",
+      "heavy": false
+    },
+    "frontend-i18n": {
+      "cmd": "npm run i18n:check",
+      "cwd": "learning-mode/frontend",
+      "heavy": false
+    },
+    "frontend-tests": {
+      "cmd": "npm test",
+      "cwd": "learning-mode/frontend",
+      "heavy": true,
+      "alone": true
+    },
+    "frontend-build": {
+      "cmd": "npm run build",
+      "cwd": "learning-mode/frontend",
+      "heavy": true
+    },
+    "backend-h2": {
+      "cmd": "bash scripts/test-backend.sh",
+      "heavy": true,
+      "needs": [
+        "java"
+      ]
+    }
+  },
+  "groups": {
+    "coordinator": [
+      "research",
+      "analysis",
+      "planning",
+      "architecture",
+      "coordination"
+    ],
+    "designer": [
+      "design"
+    ],
+    "developer": [
+      "frontend",
+      "backend",
+      "database"
+    ],
+    "qa": [
+      "testing",
+      "review",
+      "security",
+      "performance"
+    ],
+    "delivery": [
+      "devops",
+      "documentation"
+    ]
+  },
+  "stages": [
+    "analysis",
+    "design",
+    "development",
+    "review",
+    "testing",
+    "delivery",
+    "memory"
+  ],
+  "modes": {
+    "QUICK": 1,
+    "STANDARD": 2,
+    "ADVANCED": 4,
+    "FULL": 5
+  },
+  "providerPriority": [
+    "codex",
+    "antigravity",
+    "claude"
+  ]
+}

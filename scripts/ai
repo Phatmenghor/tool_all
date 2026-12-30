@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Project AI workflow command. Usage: bash scripts/ai <doctor|status|workers|tasks|task|plan|start|resume|pause|stop|verify|report>
+# Windows, macOS and Linux all run the same Node script: node .ai/orchestration/cli.mjs <command>
+exec node "$(cd "$(dirname "$0")/.." && pwd)/.ai/orchestration/cli.mjs" "$@"
