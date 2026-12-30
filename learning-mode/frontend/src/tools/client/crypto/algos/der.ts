@@ -46,7 +46,10 @@ export const seq = (...p: Uint8Array[]) => tlv(0x30, ...p);
 export const oct = (p: Uint8Array) => tlv(0x04, p);
 export const bitStr = (p: Uint8Array) => tlv(0x03, Uint8Array.of(0), p);
 export const intDer = (v: number | Uint8Array): Bytes => {
-  const b = typeof v === "number" ? Uint8Array.of(v) : v;
+  let b = typeof v === "number" ? Uint8Array.of(v) : v;
+  let start = 0;
+  while (start < b.length - 1 && b[start] === 0 && !(b[start + 1] & 0x80)) start++;
+  b = b.subarray(start);
   return tlv(0x02, b[0] & 0x80 ? concat(Uint8Array.of(0), b) : b);
 };
 export const ctx = (n: number, ...p: Uint8Array[]) => tlv(0xa0 | n, ...p);
