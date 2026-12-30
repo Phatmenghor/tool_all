@@ -86,7 +86,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AuthenticationException.class)
     public ResponseEntity<ApiResponse<Object>> handleAuthentication(
             AuthenticationException ex, HttpServletRequest request) {
-        log.warn("Authentication failed: {} from ip={}", ex.getMessage(), clientIp(request));
+        log.warn("Authentication failed: {} from ip={}", ex.getClass().getSimpleName(), clientIp(request));
         return taggedFailure(
                 HttpStatus.UNAUTHORIZED,
                 "We couldn't sign you in. Please check your email and password.",
@@ -97,7 +97,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ApiResponse<Object>> handleAccessDenied(
             AccessDeniedException ex, HttpServletRequest request) {
-        log.warn("Access denied: {} — {}", request.getRequestURI(), ex.getMessage());
+        log.warn("Access denied: {} — {}", request.getRequestURI(), ex.getClass().getSimpleName());
         return taggedFailure(
                 HttpStatus.FORBIDDEN,
                 "You don't have permission to do that.",
@@ -108,7 +108,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DisabledException.class)
     public ResponseEntity<ApiResponse<Object>> handleDisabled(
             DisabledException ex, HttpServletRequest request) {
-        log.warn("Disabled account login attempt: {}", ex.getMessage());
+        log.warn("Disabled account login attempt");
         return taggedFailure(
                 HttpStatus.FORBIDDEN,
                 "Your account has been disabled. Please contact support.",
@@ -119,7 +119,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(LockedException.class)
     public ResponseEntity<ApiResponse<Object>> handleLocked(
             LockedException ex, HttpServletRequest request) {
-        log.warn("Locked account login attempt: {}", ex.getMessage());
+        log.warn("Locked account login attempt");
         return taggedFailure(
                 HttpStatus.FORBIDDEN,
                 "Your account has been locked. Please contact support.",
@@ -302,7 +302,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<ApiResponse<Object>> handleDataAccess(
             DataAccessException ex, HttpServletRequest request) {
-        log.error("DB access error for {}: {}", request.getRequestURI(), ex.getMessage(), ex);
+        log.error("DB access error for {}: {}", request.getRequestURI(), ex.getClass().getSimpleName());
         return taggedFailure(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "We couldn't save your changes. Please try again.",
@@ -314,11 +314,9 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleSQL(
             SQLException ex, HttpServletRequest request) {
         log.error(
-                "SQL error for {} [state={}]: {}",
+                "SQL error for {} [state={}]",
                 request.getRequestURI(),
-                ex.getSQLState(),
-                ex.getMessage(),
-                ex);
+                ex.getSQLState());
         return taggedFailure(
                 HttpStatus.INTERNAL_SERVER_ERROR, UNEXPECTED_MESSAGE, "DATABASE_ERROR");
     }
@@ -328,10 +326,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiResponse<Object>> handleIncorrectResultSize(
             IncorrectResultSizeDataAccessException ex,
             HttpServletRequest request) {
-        log.error(
-                "Data integrity issue — multiple results for single query: {}",
-                ex.getMessage(),
-                ex);
+        log.error("Data integrity issue — multiple results for single query");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(
                         ApiResponse.failure(

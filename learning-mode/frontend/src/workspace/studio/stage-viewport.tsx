@@ -56,10 +56,10 @@ export function StageViewport({ width, height, resetKey, children, apiRef, onSca
   const fit = fitScale(box, { w: width, h: height });
   const shown: View = fitted ? { scale: fit, x: 0, y: 0 } : view;
 
+  const scaleCb = useLatest(onScale);
   useEffect(() => {
-    onScale?.(shown.scale, fitted);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown.scale, fitted]);
+    scaleCb.current?.(shown.scale, fitted);
+  }, [shown.scale, fitted, scaleCb]);
 
   const commit = useCallback((v: View) => {
     setFitted(false);

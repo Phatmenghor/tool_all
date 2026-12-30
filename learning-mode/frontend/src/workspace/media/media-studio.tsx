@@ -73,7 +73,7 @@ export function MediaStudio(props: LayoutProps) {
   // Two or more files on a trim tool: start recording each file's part right away.
   useEffect(() => {
     if (cfg.trim && files.length > 1 && !values.ranges && file) session.setValues(withRanges(values, file, true));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- recording starts only when the number of files changes
   }, [files.length]);
 
   // A new file in the stage starts a clean info card.
@@ -104,7 +104,7 @@ export function MediaStudio(props: LayoutProps) {
     } else {
       setView({ kind: "original" });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the view follows a new result, not the rows derived from it
   }, [resultKey]);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)

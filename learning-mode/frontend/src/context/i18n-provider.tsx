@@ -48,7 +48,7 @@ export function I18nProvider({ initialLocale = DEFAULT_LOCALE, children }: { ini
     } else {
       applyLocaleToDocument(locale);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the stored locale is applied once on mount
   }, []);
 
   const setLocale = useCallback(

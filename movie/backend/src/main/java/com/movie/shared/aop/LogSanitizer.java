@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 public class LogSanitizer {
     private static final Pattern SECRET_PAIR =
             Pattern.compile(
-                    "(?i)(\"?[a-z_]*(?:password|passwd|secret|token|key|authorization|cookie)[a-z_]*\"?"
+                    "(?i)(\"?[a-z_]*(?:password|passwd|secret|token|key|authorization|cookie|otp|session)[a-z_]*\"?"
                         + "\\s*[:=]\\s*)(\"[^\"]*\"|[^,;&}\\s]+)");
     private static final Pattern BEARER = Pattern.compile("(?i)(bearer\\s+)[A-Za-z0-9._~+/=-]+");
     private static final String TRUNCATED_SUFFIX = "...(truncated)";

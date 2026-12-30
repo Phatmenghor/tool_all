@@ -28,7 +28,12 @@ export function RolesScreen() {
     failureMessage: t("admin.roles.deleteFailed"),
   });
 
-  const columns = useMemo(() => rolesTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const openAction = list.openAction;
+  const setDeleting = del.setDeleting;
+  const columns = useMemo(
+    () => rolesTableColumns({ t, onEdit: (r) => openAction("edit", r.id), onDelete: setDeleting }),
+    [t, openAction, setDeleting],
+  );
 
   const save = async (payload: RolePayload, id?: string) => {
     if (id) list.updateItem(await updateRole(id, payload));

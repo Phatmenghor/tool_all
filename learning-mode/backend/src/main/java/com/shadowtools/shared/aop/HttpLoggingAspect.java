@@ -36,7 +36,7 @@ public class HttpLoggingAspect {
 
     private static final Pattern SECRET =
             Pattern.compile(
-                    "(?i)(.*(password|passwd|secret|token|credential|authorization|apikey|api_key|otp)|code|otpcode)");
+                    "(?i)(.*(password|passwd|secret|token|credential|authorization|apikey|api_key|otp|cookie|session|bearer|privatekey|private_key|signature)|code|otpcode)");
     private static final String MASK = "***";
 
     private final ObjectMapper mapper;
@@ -161,7 +161,8 @@ public class HttpLoggingAspect {
         return fields;
     }
 
-    private static void mask(JsonNode node) {
+    /** Replaces secret values in place; package-private for tests. */
+    static void mask(JsonNode node) {
         if (node instanceof ObjectNode o) {
             for (Map.Entry<String, JsonNode> e : o.properties()) {
                 String key = e.getKey();

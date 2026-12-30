@@ -58,9 +58,10 @@ export function ToolUsageScreen() {
   const editing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
 
+  const openAction = list.openAction;
   const columns = useMemo(
-    () => toolUsageTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: setDeleting }),
-    [t], // eslint-disable-line react-hooks/exhaustive-deps
+    () => toolUsageTableColumns({ t, onEdit: (r) => openAction("edit", r.id), onDelete: setDeleting }),
+    [t, openAction],
   );
 
   const detailFields: DetailFields = useMemo(

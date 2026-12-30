@@ -145,7 +145,7 @@ export function useToolRunner(
     }
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (!liveOn && output) setStale(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only an edit marks the result stale; a new result or a mode change must not
   }, [session.text, session.values, session.files]);
 
   // Clearing the files clears their result.

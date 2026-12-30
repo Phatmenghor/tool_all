@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNod
 import { Check, ChevronDown, Loader2, Search, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import { useLatest } from "@/hooks/use-latest";
 
 export interface ComboboxOption {
   value: string;
@@ -100,12 +101,13 @@ export function AppCombobox({
   };
 
   // remote mode: tell the parent what was typed (debounced) so it can call the API
+  const searchRef = useLatest(onSearchChange);
+  const remote = Boolean(onSearchChange);
   useEffect(() => {
-    if (!onSearchChange) return;
-    const t = setTimeout(() => onSearchChange(query.trim()), 250);
+    if (!remote) return;
+    const t = setTimeout(() => searchRef.current?.(query.trim()), 250);
     return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query]);
+  }, [query, remote, searchRef]);
 
   const normValue = (value ?? "").trim().toLowerCase();
   const selected = options.find((o) => o.value.toLowerCase() === normValue);

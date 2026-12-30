@@ -103,7 +103,7 @@ export function usePreviewRun({ engine, slug, fields, values, files, enabled, de
       }
     }, delay);
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` encodes every input that changes the request; files and fields are read through refs
   }, [key, enabled, invalid, engine, slug, delay]);
 
   return { result: state.forFiles === filesKey ? state.result : null, running: state.running, error: state.error, ms: state.ms };

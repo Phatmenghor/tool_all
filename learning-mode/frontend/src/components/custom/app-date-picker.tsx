@@ -62,7 +62,7 @@ export function AppDatePicker({
       setYearPage(Math.floor((s?.y ?? today.getFullYear()) / 12) * 12);
       setView("days");
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the calendar jumps to the value only when the picker opens
   }, [open]);
 
   const isDisabledDay = (key: string) => (!!min && key < min) || (!!max && key > max);

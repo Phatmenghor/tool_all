@@ -179,7 +179,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
   const dur = metaDur > 0 ? metaDur : wave.status === "ready" ? wave.duration : 0;
   const thumbs = useFilmstrip(source.url, dur, 12, isVideo && source.blob.size < 400 * 1024 * 1024);
 
-  const latest = useLatest({ range, loop, onDuration });
+  const latest = useLatest({ range, loop, onDuration, onInfo });
 
   // A new source starts from the beginning.
   useEffect(() => {
@@ -193,18 +193,15 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
 
   useEffect(() => {
     if (dur > 0) latest.current.onDuration?.(dur);
-    onInfo?.({ duration: dur || undefined });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dur]);
+    latest.current.onInfo?.({ duration: dur || undefined });
+  }, [dur, latest]);
   const waveInfo = wave.status === "ready" ? wave : null;
   useEffect(() => {
-    if (waveInfo) onInfo?.({ sampleRate: waveInfo.sampleRate, channels: waveInfo.channels });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [waveInfo]);
+    if (waveInfo) latest.current.onInfo?.({ sampleRate: waveInfo.sampleRate, channels: waveInfo.channels });
+  }, [waveInfo, latest]);
   useEffect(() => {
-    if (natural.w) onInfo?.({ width: natural.w, height: natural.h });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [natural.w, natural.h]);
+    if (natural.w) latest.current.onInfo?.({ width: natural.w, height: natural.h });
+  }, [natural.w, natural.h, latest]);
 
   const fx = original ? effects : NO_EFFECTS;
 

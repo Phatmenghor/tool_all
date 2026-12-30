@@ -1,5 +1,6 @@
 /** Redux store setup: middleware. */
 import { Middleware, UnknownAction } from "@reduxjs/toolkit";
+import { REDACTED, redact } from "@/lib/redact";
 
 const isProduction = process.env.NODE_ENV === "production";
 const enableLogging = process.env.NEXT_PUBLIC_REDUX_LOGGING === "true" || !isProduction;
@@ -11,6 +12,14 @@ interface ActionWithPayload extends UnknownAction {
 const asAction = (action: unknown): ActionWithPayload =>
   typeof action === "object" && action !== null && "type" in action ? (action as ActionWithPayload) : { type: "unknown" };
 
+/** Auth payloads are never printed; every other payload is printed with secret fields masked. */
+export function safePayload(type: string, payload: unknown): unknown {
+  if (type.startsWith("auth/") && payload !== undefined && payload !== null) {
+    return typeof payload === "object" ? { fields: Object.keys(payload as object), values: REDACTED } : REDACTED;
+  }
+  return redact(payload);
+}
+
 export const authLoggingMiddleware: Middleware = () => (next) => (action) => {
   if (!enableLogging) {
     return next(action);
@@ -18,7 +27,7 @@ export const authLoggingMiddleware: Middleware = () => (next) => (action) => {
 
   const typed = asAction(action);
   if (typed.type.startsWith("auth/")) {
-    console.log("🔐 [AUTH]", typed.type, typed.payload);
+    console.log("🔐 [AUTH]", typed.type, safePayload(typed.type, typed.payload));
   }
 
   return next(action);
@@ -41,7 +50,7 @@ export const userLoggingMiddleware: Middleware = () => (next) => (action) => {
     };
 
     const icon = icons[typed.type] ?? "👤";
-    console.log(`${icon} [USERS]`, typed.type, typed.payload);
+    console.log(`${icon} [USERS]`, typed.type, safePayload(typed.type, typed.payload));
   }
 
   return next(action);
@@ -54,7 +63,7 @@ export const errorLoggingMiddleware: Middleware = () => (next) => (action) => {
 
   const typed = asAction(action);
   if (typed.type.endsWith("/rejected")) {
-    console.warn("⚠️ [API REJECTED]", typed.type, typed.payload);
+    console.warn("⚠️ [API REJECTED]", typed.type, safePayload(typed.type, typed.payload));
   }
 
   return next(action);

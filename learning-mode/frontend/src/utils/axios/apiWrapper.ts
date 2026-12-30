@@ -1,6 +1,7 @@
 // utils/apiWrapper.ts
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { getErrorMessage } from "@/lib/errors";
+import { redact } from "@/lib/redact";
 
 export const createApiThunk = <ReturnType, ArgType = void, RawType = ReturnType>(
   typePrefix: string,
@@ -16,7 +17,7 @@ export const createApiThunk = <ReturnType, ArgType = void, RawType = ReturnType>
       return options?.transformResponse ? options.transformResponse(response) : (response as unknown as ReturnType);
     } catch (error: unknown) {
       if (options?.logError !== false) {
-        console.error(`Error in ${typePrefix}:`, error);
+        console.error(`Error in ${typePrefix}:`, redact(error));
       }
 
       // one friendly message for every kind of failure (see lib/errors.ts)

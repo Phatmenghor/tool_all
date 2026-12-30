@@ -200,7 +200,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     const mine = all[rKey];
     if (mine || Object.keys(all).length)
       latest.current.onChange({ ...latest.current.values, start: "", end: "", length: "", ...(mine ?? {}) } as OptionValues);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- each file's saved part is applied once when the panel mounts
   }, []);
   const boxes = `${values.start ?? ""}|${values.end ?? ""}|${values.length ?? ""}`;
   useEffect(() => {
@@ -214,7 +214,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
     const entry = { start: v.start ?? "", end: v.end ?? "", length: v.length ?? "" };
     if (JSON.stringify(all[rKey]) === JSON.stringify(entry)) return;
     latest.current.onChange({ ...v, ranges: JSON.stringify({ ...all, [rKey]: entry }) });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the part is saved only when a box value changes
   }, [boxes]);
 
   const emit = useCallback(

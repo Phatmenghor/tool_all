@@ -52,7 +52,7 @@ export function AppTimezoneSelect({
       hint: formatCurrentTimeForOffset(o.offsetMinutes, now),
       searchText: o.searchText,
     }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `open` only refreshes the live clock hints when the list opens
   }, [rawOptions, mode, open]);
 
   const localTz = useMemo(() => detectBrowserTimezone(), []);

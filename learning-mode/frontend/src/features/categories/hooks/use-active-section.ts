@@ -8,7 +8,8 @@ export function useActiveSection(ids: readonly string[]): string {
   const [active, setActive] = useState("");
   const key = ids.join("|");
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined" || ids.length === 0) return;
+    const list = key ? key.split("|") : [];
+    if (typeof IntersectionObserver === "undefined" || list.length === 0) return;
     const visible = new Set<string>();
     const observer = new IntersectionObserver(
       (entries) => {
@@ -16,16 +17,15 @@ export function useActiveSection(ids: readonly string[]): string {
           if (e.isIntersecting) visible.add(e.target.id);
           else visible.delete(e.target.id);
         }
-        setActive(ids.find((id) => visible.has(id)) ?? "");
+        setActive(list.find((id) => visible.has(id)) ?? "");
       },
       { rootMargin: "-120px 0px -55% 0px" },
     );
-    for (const id of ids) {
+    for (const id of list) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` is the stable identity of `ids`
   }, [key]);
   return active;
 }

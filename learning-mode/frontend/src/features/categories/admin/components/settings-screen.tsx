@@ -28,7 +28,12 @@ export function SettingsScreen() {
     failureMessage: t("admin.settings.deleteFailed"),
   });
 
-  const columns = useMemo(() => settingsTableColumns({ t, onEdit: (s) => list.openAction("edit", s.key), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const openAction = list.openAction;
+  const setDeleting = del.setDeleting;
+  const columns = useMemo(
+    () => settingsTableColumns({ t, onEdit: (s) => openAction("edit", s.key), onDelete: setDeleting }),
+    [t, openAction, setDeleting],
+  );
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">

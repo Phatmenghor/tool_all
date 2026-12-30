@@ -110,7 +110,7 @@ export function FaqTab({
     setDraft(init);
     setInitialSnap(JSON.stringify(init));
     setFormError(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the form resets when the dialog opens or the edited row changes
   }, [modalOpen, modalMode, editingId]);
 
   const run = async (fn: () => Promise<ListChange<AdminFaq>>, ok: string) => {

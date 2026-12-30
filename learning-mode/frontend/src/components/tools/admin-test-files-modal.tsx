@@ -136,7 +136,7 @@ export function AdminTestFilesModal({
       active = false;
     };
     // Callbacks (onSelectFiles, t) are intentionally not deps: re-fetching on every parent render would reload the list.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- callbacks (onSelectFiles, t) are not deps: re-fetching on every parent render would reload the list
   }, [open, categorySlug, toolSlug, acceptKey, onOpenChange, onBrowseLocal]);
 
   const list = useMemo(() => {

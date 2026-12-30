@@ -497,7 +497,6 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
   useEffect(() => {
     if (runner.error && runner.error !== lastErr.current) {
       lastErr.current = runner.error;
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- surface errors instead of staying on pre-run input tree
       setTab("result");
       return;
     }
@@ -612,7 +611,7 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
       ];
     }
     return undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `oa` and `t` are read at build time; the listed inputs and locale are what change the tabs
   }, [slug, parsedJson, csvTable, csvTotalRows, locale]);
 
   const defaultView =

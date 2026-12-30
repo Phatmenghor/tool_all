@@ -74,7 +74,8 @@ export function CategoryList({ parent, grand, allSubcategories = false }: Props)
   // kept while the dialog is open: patching the row after a save must not reload the form
   const editing = useMemo(
     () => (list.ui.action === "edit" ? (list.items.find((c) => c.id === list.ui.id) ?? null) : null),
-    [list.ui.action, list.ui.id, list.loading], // eslint-disable-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the row is looked up when the dialog or the loading state changes; a patched row must not reload the form
+    [list.ui.action, list.ui.id, list.loading],
   );
 
   const del = useDeleteConfirm<CategorySummary>({

@@ -321,8 +321,9 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
   let budget = MAX_UNCOMPRESSED;
   for (const e of entries) {
     const clean = cleanMemberPath(e.filename, true);
+    const junk = skipJunk && (isJunkPath(clean) || isJunkPath(e.filename.replace(/\\/g, "/")));
     if (e.isDir) {
-      if (!used.has(clean.toLowerCase()) && !(skipJunk && isJunkPath(clean))) {
+      if (!used.has(clean.toLowerCase()) && !junk) {
         used.add(clean.toLowerCase());
         out.push({ name: clean, data: null });
       }
@@ -339,7 +340,7 @@ export async function readZipMembers(data: Uint8Array, skipJunk = true): Promise
     if (raw.length > budget || raw.length > MAX_UNCOMPRESSED)
       throw xErr("ARCHIVE_TOO_LARGE", runtimeT("engineErrors.archive.theExtractedArchiveExceedsSize"));
     budget -= raw.length;
-    if (skipJunk && isJunkPath(clean)) continue;
+    if (junk) continue;
     out.push({ name: uniqueMemberName(clean, used), data: raw });
   }
   return out;

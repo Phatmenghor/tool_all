@@ -325,7 +325,7 @@ export function SshInput(props: LayoutProps) {
   // The engine reports a passphrase but does not encrypt the key with it, so the box is not offered and is always empty.
   useEffect(() => {
     if (session.values.passphrase) session.setValue("passphrase", "");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `session` changes every render; only a typed passphrase should trigger the clear
   }, [session.values.passphrase]);
   return (
     <div className="space-y-4" data-testid="ssh-input">

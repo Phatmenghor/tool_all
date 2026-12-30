@@ -22,6 +22,24 @@ export function AppSegmentBar({ count, active, marks = {}, onSelect, labelFor, c
     <div
       className={cn("flex items-center gap-1 rounded-xl bg-muted p-1 coarse:overflow-x-auto", className)}
       role="tablist"
+      onKeyDown={(e) => {
+        const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
+        const at = tabs.indexOf(document.activeElement as HTMLElement);
+        if (at < 0) return;
+        const next =
+          e.key === "ArrowRight" || e.key === "ArrowDown"
+            ? Math.min(at + 1, tabs.length - 1)
+            : e.key === "ArrowLeft" || e.key === "ArrowUp"
+              ? Math.max(at - 1, 0)
+              : e.key === "Home"
+                ? 0
+                : e.key === "End"
+                  ? tabs.length - 1
+                  : -1;
+        if (next < 0) return;
+        e.preventDefault();
+        tabs[next].focus();
+      }}
       data-testid={aria["data-testid"]}
     >
       {Array.from({ length: count }, (_, i) => i + 1).map((n) => {

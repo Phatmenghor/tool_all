@@ -413,7 +413,7 @@ function EntryPreview({ entry, read }: { entry: ZipCdEntry; read: (e: ZipCdEntry
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the preview reloads only when another entry is picked
   }, [entry.filename]);
   const url = useObjectUrl(blob);
   return (

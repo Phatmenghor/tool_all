@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLatest } from "@/hooks/use-latest";
 import { MailWarning, Star } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { CustomSelect } from "@/components/shared/common/custom-select";
@@ -40,6 +41,8 @@ export function FeedbackScreen() {
   const dispatch = useAppDispatch();
   const stats = useAppSelector((s) => s.feedback.stats);
   const list = useServerList<FeedbackResponseModel, Filters>({ endpoint: "/api/v1/admin/feedback/all", filters: DEFAULTS });
+  const listRef = useLatest(list);
+  const openAction = list.openAction;
   const [deleting, setDeleting] = useState<FeedbackResponseModel | null>(null);
   const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
   const reviewing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;
@@ -52,21 +55,20 @@ export function FeedbackScreen() {
   // Viewing details calls the detail API, which marks an unread message read.
   useEffect(() => {
     if (!viewId) return;
-    const f = list.items.find((x) => x.id === viewId);
+    const f = listRef.current.items.find((x) => x.id === viewId);
     if (!f || f.isRead) return;
     dispatch(fetchFeedbackByIdService(viewId))
       .unwrap()
       .then((row) => {
-        list.updateItem(row);
+        listRef.current.updateItem(row);
         refreshStats();
       })
       .catch(() => {});
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [viewId]);
+  }, [viewId, dispatch, refreshStats, listRef]);
 
   const columns = useMemo(
-    () => feedbackTableColumns({ t, onReview: (f) => list.openAction("edit", f.id), onDelete: setDeleting }),
-    [t], // eslint-disable-line react-hooks/exhaustive-deps
+    () => feedbackTableColumns({ t, onReview: (f) => openAction("edit", f.id), onDelete: setDeleting }),
+    [t, openAction],
   );
 
   const statusOptions = ["ALL", ...FEEDBACK_STATUSES].map((s) => ({

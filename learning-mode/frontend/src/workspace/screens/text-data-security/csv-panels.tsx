@@ -157,7 +157,7 @@ export function CsvInput(props: LayoutProps) {
     } catch {
       /* no hand-off */
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the hand-off is read once on mount
   }, []);
 
   // After a sample, pasted text or a hand-off, run straight away (small by nature); picked files wait for Run.

@@ -7,6 +7,7 @@ import type { UserAuthResponseModel } from "@/features/auth/store/models/respons
 import { toast } from "sonner";
 import { tError } from "@/lib/errors";
 import { isDataWrite, notifyDataChanged } from "@/lib/data-change";
+import { describeBody, redact, redactHeaders, redactText } from "@/lib/redact";
 
 // Define types
 type RequestMetadata = {
@@ -170,8 +171,8 @@ const logger = {
 
   // New method for request body logs specifically
   requestBody: (method: string, url: string, data: unknown, requestId?: string): void => {
-    // Request bodies can contain credentials: development only.
     if (!isDevelopment) return;
+    url = redactText(url);
     const timestamp = formatTimestamp();
     const logId = requestId ? `[${requestId}] ` : "";
     const messagePrefix = `REQUEST BODY [${method.toUpperCase()}] ${url}:`;
@@ -180,27 +181,13 @@ const logger = {
       console.group(`%c${timestamp} ${logId}${messagePrefix}`, colors.purple);
 
       // Log the raw body
-      console.log("%cRequest payload:", colors.cyan, formatRequestData(data));
-
-      // If it's an object, also log its structure separately
-      if (data && typeof data === "object" && !Array.isArray(data)) {
-        console.log("%cPayload structure:", colors.cyan);
-        // Log each top-level property separately for better visibility
-        Object.entries(data as Record<string, unknown>).forEach(([key, value]) => {
-          const valueType = Array.isArray(value)
-            ? `Array[${(value as []).length}]`
-            : value && typeof value === "object"
-              ? "Object"
-              : typeof value;
-          console.log(`%c${key}: ${valueType}`, colors.cyan, value);
-        });
-      }
+      console.log("%cRequest payload (field names only):", colors.cyan, describeBody(data));
 
       console.groupEnd();
     } else {
       // For server-side, use a simpler approach
       console.log(`${colors.purple}${timestamp} ${logId}${messagePrefix}${colors.reset}`);
-      console.log(`${colors.cyan}Request payload:${colors.reset}`, formatRequestData(data));
+      console.log(`${colors.cyan}Request payload (field names only):${colors.reset}`, describeBody(data));
     }
 
     // Add to memory logs with detailed structure
@@ -209,7 +196,7 @@ const logger = {
       requestId: requestId || "unknown",
       level: "request-body",
       message: `Request Body for ${method.toUpperCase()} ${url}`,
-      data: formatRequestData(data),
+      data: describeBody(data),
     });
   },
 };
@@ -219,6 +206,7 @@ const formatRequestData = (data: unknown): unknown => {
   if (!data) return undefined;
 
   try {
+    data = redact(data);
     const dataStr = JSON.stringify(data);
     // If data is large, provide better structured preview
     if (dataStr.length > 5000) {
@@ -325,20 +313,9 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
 
       // Always log basic request info
       logger.log(
-        `Request: ${config.method?.toUpperCase()} ${config.url}`,
+        `Request: ${config.method?.toUpperCase()} ${redactText(config.url ?? "")}`,
         {
-          headers: Object.keys(config.headers).reduce(
-            (acc, key) => {
-              // Don't log sensitive headers like Authorization
-              if (key !== "Authorization") {
-                acc[key] = config.headers[key];
-              } else {
-                acc[key] = "[REDACTED]";
-              }
-              return acc;
-            },
-            {} as Record<string, unknown>,
-          ),
+          headers: redactHeaders(config.headers),
         },
         requestId,
       );
@@ -353,7 +330,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
           // Add additional structured logging for mutation operations
           const dataSize = JSON.stringify(config.data).length;
           logger.warn(
-            `Mutation operation: ${config.method.toUpperCase()} ${config.url}`,
+            `Mutation operation: ${config.method.toUpperCase()} ${redactText(config.url ?? "")}`,
             {
               payloadSize: `${dataSize} bytes`,
               contentType: config.headers["Content-Type"],
@@ -365,7 +342,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       } else {
         // Log when there's no request body but method typically has one
         if (config.method && ["post", "put", "patch"].includes(config.method.toLowerCase())) {
-          logger.warn(`Empty request body for ${config.method.toUpperCase()} ${config.url}`, undefined, requestId);
+          logger.warn(`Empty request body for ${config.method.toUpperCase()} ${redactText(config.url ?? "")}`, undefined, requestId);
         }
       }
 
@@ -394,7 +371,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
 
       // Log status and duration with request ID
       logger.success(
-        `Response: ${response.config.method?.toUpperCase()} ${response.config.url}`,
+        `Response: ${response.config.method?.toUpperCase()} ${redactText(response.config.url ?? "")}`,
         {
           status: response.status,
           statusText: response.statusText,
@@ -404,35 +381,8 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
         requestId,
       );
 
-      // Log response data if in development mode
-      if (isDevelopment) {
-        const dataSize = JSON.stringify(response.data).length;
-        if (dataSize > 10000) {
-          logger.log(`Response data (truncated):`, undefined, requestId);
-
-          // Handle array data
-          if (Array.isArray(response.data)) {
-            logger.log(`Array with ${response.data.length} items. First 2 items:`, response.data.slice(0, 2), requestId);
-          }
-          // Handle object data
-          else if (typeof response.data === "object" && response.data !== null) {
-            const preview: Record<string, unknown> = {};
-            const keys = Object.keys(response.data).slice(0, 5);
-
-            keys.forEach((key) => {
-              preview[key] = response.data[key];
-            });
-
-            if (Object.keys(response.data).length > 5) {
-              preview["..."] = `${Object.keys(response.data).length - 5} more properties`;
-            }
-
-            logger.log(`Object data preview:`, preview, requestId);
-          }
-        } else {
-          logger.log(`Response data:`, response.data, requestId);
-        }
-      }
+      // Response bodies can carry tokens (login, refresh): log field names only.
+      if (isDevelopment) logger.log(`Response body`, describeBody(response.data), requestId);
 
       return response;
     },
@@ -480,10 +430,10 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Log error with details and request ID
       const errorDetails = {
         method: err.config?.method?.toUpperCase(),
-        url: err.config?.url,
+        url: redactText(err.config?.url ?? ""),
         status: err.response?.status,
         statusText: err.response?.statusText,
-        message: err.message,
+        message: redactText(err.message),
       };
 
       if (err.response?.status !== 401) {
@@ -493,7 +443,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Enhanced error request body logging
       if (err.config?.data) {
         // Log with comprehensive details
-        if (isDevelopment) logger.error(`Request body for failed request:`, formatRequestData(err.config.data), requestId);
+        if (isDevelopment) logger.error(`Request body for failed request:`, describeBody(err.config.data), requestId);
 
         // Add additional dedicated request body logging for errors
         logger.requestBody(
@@ -516,7 +466,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
             (errorResponseData as { error?: { message?: string } }).error?.message ||
             (errorResponseData as { message?: string }).message ||
             (errorResponseData as { error?: string; message?: string }).error ||
-            JSON.stringify(errorResponseData);
+            JSON.stringify(redact(errorResponseData));
 
           // Try to extract validation errors if present
           const validationErrors =
@@ -525,12 +475,12 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
             (errorResponseData as { fieldErrors?: unknown }).fieldErrors;
 
           formattedErrorData = {
-            errorMessage,
-            ...(validationErrors ? { validationErrors } : {}),
+            errorMessage: typeof errorMessage === "string" ? redactText(errorMessage) : errorMessage,
+            ...(validationErrors ? { validationErrors: redact(validationErrors) } : {}),
             rawError: formatRequestData(errorResponseData),
           };
         } else {
-          formattedErrorData = errorResponseData;
+          formattedErrorData = redact(errorResponseData);
         }
 
         logger.error(`Error response data:`, formattedErrorData, requestId);

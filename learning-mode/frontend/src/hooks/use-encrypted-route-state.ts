@@ -20,13 +20,14 @@ export function useEncryptedRouteState<S extends RouteState>(
 
   const defaultsRef = useRef(defaults);
   const cbRef = useLatest(onExternalChange);
+  const legacyRef = useLatest(options.legacyParams);
 
   /** State found in the URL when the page first rendered (null = default view). Stable for the life of the page. */
   const initial = useMemo(() => {
     const d = decodeRouteState<S>(token);
     // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
     return d ? ({ ...defaultsRef.current, ...d } as S) : null;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the first URL token is read once; later URL changes arrive through onExternalChange
   }, []);
 
   const lastKey = useRef<string>(stateKey(initial ?? defaults, defaults));
@@ -40,12 +41,11 @@ export function useEncryptedRouteState<S extends RouteState>(
       const params = new URLSearchParams(window.location.search);
       if (t) params.set(ROUTE_STATE_PARAM, t);
       else params.delete(ROUTE_STATE_PARAM);
-      for (const k of options.legacyParams ?? []) params.delete(k);
+      for (const k of legacyRef.current ?? []) params.delete(k);
       const qs = params.toString();
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [router, pathname],
+    [router, pathname, legacyRef],
   );
 
   // Back / Forward / a pasted link changed ?q= without us writing it

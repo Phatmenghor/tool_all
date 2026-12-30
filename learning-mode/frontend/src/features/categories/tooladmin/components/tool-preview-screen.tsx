@@ -30,7 +30,7 @@ export function ToolPreviewScreen() {
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     if (initial?.lang === "en" || initial?.lang === "kh") setLang(initial.lang);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the language from the URL is applied once on mount
   }, []);
 
   useEffect(() => {

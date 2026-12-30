@@ -108,7 +108,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     const view = { search: trimmed, pageNo: page, pageSize, ...filters, ...uiState.routeState } as Base & F & RouteUiState;
     write(view);
     dispatch(listCacheActions.storeView({ list: listId, view: view as unknown as Record<string, unknown> }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `write` changes with the route, and storing the view on every such change would loop; only the view itself triggers a write
   }, [trimmed, page, pageSize, filters, uiState.routeState]);
 
   const sortKey = JSON.stringify(uiState.sort ?? null);
@@ -117,7 +117,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     for (const [k, v] of Object.entries(filters)) p[k] = filterParam(v);
     if (uiState.sort) Object.assign(p, uiState.sort);
     return mapParams ? mapParams(p) : p;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `sortKey` is the identity of uiState.sort; mapParams must be a stable reference (see Options)
   }, [trimmed, page, pageSize, filters, sortKey]);
 
   const load = useCallback(async () => {
@@ -164,9 +164,8 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
       loadedOnce.current = true;
     }
     const { action, id } = uiState.ui;
-    if ((action === "edit" || action === "view") && (!id || !items.some((r) => rowId(r) === id))) uiState.closeUi();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, items, uiState.ui]);
+    if ((action === "edit" || action === "view") && (!id || !items.some((r) => rowId(r) === id))) uiRef.current?.closeUi();
+  }, [loading, items, uiState.ui, rowId]);
 
   // writes patch the loaded page: no request, no loading state (the write itself already dropped the cached pages)
   const patch = (change: (d: PagedData<T>) => PagedData<T>) => setData((d) => (d ? change(d) : d));
@@ -224,7 +223,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     /** The exact request body the list is using now (search, paging, filters, sort), e.g. for export or bulk delete. */
     params,
     ui: uiState.ui,
-    openAction: (a: UiAction, id?: string) => uiState.setUi(a, id),
+    openAction: uiState.setUi as (a: UiAction, id?: string) => void,
     closeAction: uiState.closeUi,
     rowId,
     /** Spread onto <CardHeaderSection />: search submit, filter count / clear and the persisted filter drawer. */

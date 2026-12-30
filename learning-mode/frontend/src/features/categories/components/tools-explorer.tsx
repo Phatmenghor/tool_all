@@ -99,8 +99,7 @@ export function ToolsExplorer({
   useEffect(() => {
     // pageNo stays in the URL state only so that older shared links still decode
     if (!embedded) write({ search: trimmed, category, group, pageNo: 1 });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trimmed, category, group]);
+  }, [embedded, write, trimmed, category, group]);
 
   // the header search while already on /tools puts a plain ?q=word in the URL: take it as a new search
   const urlQuery = searchParams.get("q");

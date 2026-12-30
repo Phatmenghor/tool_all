@@ -157,7 +157,7 @@ export function CodeMirrorEditor({
       view.current = null;
     };
     // the document is created once; later values are synced below
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the editor is created once; later values are synced by the effect below
   }, []);
 
   const label = aria["aria-label"];

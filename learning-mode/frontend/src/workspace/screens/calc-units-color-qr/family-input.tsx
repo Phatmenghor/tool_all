@@ -58,7 +58,7 @@ export function FamilyInput(props: LayoutProps & { children?: ReactNode; prefill
       if (changed) session.setValues(next);
     }, 80);
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- prefill runs once per tool after hydration, never again on later edits
   }, [hydrated, slug]);
 
   return (

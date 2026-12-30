@@ -145,7 +145,7 @@ export function ProfileForms() {
 
   useEffect(() => {
     if (!editInfo) resetInfo();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `resetInfo` reads the current user; it runs when the user or the edit mode changes
   }, [currentUser, editInfo]);
 
   const saveProfile = async (d: ProfileFormData) => {

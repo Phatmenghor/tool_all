@@ -79,11 +79,21 @@ it("names marked page tabs and supports native Enter activation", async () => {
   expect(select).toHaveBeenCalledExactlyOnceWith(3);
 });
 
-it.fails("W47: ArrowRight should move focus to the next page tab", async () => {
+it("W47: arrow keys, Home and End move focus between page tabs without selecting", async () => {
   const user = userEvent.setup();
-  render(<AppSegmentBar count={3} active={1} onSelect={vi.fn()} />);
-  const [first, second] = screen.getAllByRole("tab");
+  const select = vi.fn();
+  render(<AppSegmentBar count={3} active={1} onSelect={select} />);
+  const [first, second, third] = screen.getAllByRole("tab");
   first.focus();
   await user.keyboard("{ArrowRight}");
   expect(second).toHaveFocus();
+  await user.keyboard("{End}");
+  expect(third).toHaveFocus();
+  await user.keyboard("{ArrowRight}");
+  expect(third).toHaveFocus();
+  await user.keyboard("{ArrowLeft}");
+  expect(second).toHaveFocus();
+  await user.keyboard("{Home}");
+  expect(first).toHaveFocus();
+  expect(select).not.toHaveBeenCalled();
 });

@@ -111,13 +111,13 @@ export function PagesPicker({
   // An untouched order means "keep as is", so write it out instead of leaving blank (= reverse).
   useEffect(() => {
     if (mode === "order" && cur && total > 0 && !value.trim()) onChange?.(order.join(", "));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the mode, page or page count changes, not on each edit of the value
   }, [mode, cur?.id, total]);
   // Pick every page up front; the visitor then unticks what they do not want.
   useEffect(() => {
     if (mode === "select" && autoSelectAll && cur && total > 0 && !value.trim())
       onChange?.(pagesToSpec(Array.from({ length: total }, (_, i) => i + 1)));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs when the mode, page or page count changes, not on each edit of the value
   }, [mode, autoSelectAll, cur?.id, total]);
 
   if (!cur)

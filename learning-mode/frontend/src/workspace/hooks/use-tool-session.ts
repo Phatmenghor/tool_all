@@ -46,7 +46,7 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     setText("");
     setFiles([]);
     setValues(mergeDefaults(fields, presetOptions));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a different tool (slug) resets the session; field changes of the same tool must not
   }, [slug]);
 
   // Apply saved / shared / handed-over state once per tool, after the stored preferences have loaded.
@@ -82,7 +82,7 @@ export function useToolSession(detail: ToolDetail, shape: ToolShape, previewMode
     }
     setValues(next);
     if (nextText !== null) setText(nextText);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- options are loaded once per tool after storage hydration; later edits must not be overwritten
   }, [hydrated, slug]);
 
   // Remember the options (never inputs or secrets).
