@@ -1,6 +1,6 @@
 # Checkpoint: read this first (keep it under 30 lines)
-Updated: 2026-12-30 07:36 by claude
-- **Last completed:** F083 regression sweep complete, 631 tests passed, see F083.md (2026-12-29 11:18)
+Updated: 2026-12-30 09:15 by claude
+- **Last completed:** Work PC: pulled 8a4ded20, rebuilt with --keep-data, all services healthy; Dockerfiles skip test compile (claude) (2026-12-30 09:15)
 - **Next pending:** PostgreSQL rerun optional; rebuild containers; final Excel; owner review list
 - **Running now:** nothing running: all workers and the supervisor stopped for an account swap (dashboard still up)
 - **Blockers:** Codex 3 credits depleted until about 05:29Z; headless claude not signed in; free-api service 8082 down; browser checks DEFERRED TO OWNER

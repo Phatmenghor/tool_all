@@ -191,3 +191,6 @@ One line per finished task: `- date time [agent] what`. `scripts/checkpoint.sh d
 - 2026-12-29 11:14 [claude] verified F082: 86/86 PASS, 397 tests in 18 files
 - 2026-12-29 11:18 [codex1] F083 regression sweep complete, 631 tests passed, see F083.md
 - 2026-12-30 07:36 [claude] verified full-mac-chain: tsc eslint i18n vitest 25238 pass; next build ok; backend H2 576 pass 0 fail
+- 2026-12-30 09:15 [claude] Work PC: pulled 8a4ded20, rebuilt with --keep-data, all services healthy; Dockerfiles skip test compile (claude)
+- 2026-12-30 09:15 [claude] verified workpc-services: site 3000, backend 8081, free-api 8082 all HTTP 200; 6018 active tools
+- 2026-12-30 09:15 [claude] Work PC: pulled 8a4ded20, rebuilt with --keep-data, all services healthy; Dockerfiles skip test compile (claude)

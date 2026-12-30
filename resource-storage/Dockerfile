@@ -4,7 +4,7 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 COPY pom.xml lombok.config ./
 COPY src ./src
-RUN --mount=type=cache,target=/root/.m2 mvn clean package -DskipTests -B -q
+RUN --mount=type=cache,target=/root/.m2 mvn clean package -Dmaven.test.skip=true -B -q
 
 FROM scratch AS localjar
 COPY target/resource-storage.jar /app/target/resource-storage.jar

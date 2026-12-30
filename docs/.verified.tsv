@@ -70,3 +70,4 @@ backend-postgres16	f9704c47eb12	2026-12-29 09:34	549 backend tests passed on Pos
 full-tree-tsc-eslint-vitest	90dc4a5ebbfe	2026-12-29 10:30	19032 passed 0 failed
 F082	f821df3c0598	2026-12-29 11:14	86/86 PASS, 397 tests in 18 files
 full-mac-chain	939a9e16b3ca	2026-12-30 07:36	tsc eslint i18n vitest 25238 pass; next build ok; backend H2 576 pass 0 fail
+workpc-services	1144a193f573	2026-12-30 09:15	site 3000, backend 8081, free-api 8082 all HTTP 200; 6018 active tools
