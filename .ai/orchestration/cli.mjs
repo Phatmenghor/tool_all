@@ -323,6 +323,10 @@ const cmds = {
       ``, `## Workers`, table(workers.all().map((w) => ({ id: w.id, provider: w.provider, state: w.enabled ? w.state : "DISABLED", usage: w.capacity?.known && w.capacity.usedPercent !== null ? `${w.capacity.usedPercent}%` : "unknown", reason: w.reason })), ["id", "provider", "state", "usage", "reason"]),
       ``, `## Verification (recorded by ai verify)`, Object.keys(ver).length ? table(Object.entries(ver).map(([k, v]) => ({ check: k, result: v.result, when: ago(v.at) })), ["check", "result", "when"]) : "nothing recorded",
       ``, `## Open or blocked tasks`, table(queue.list({ status: ["BLOCKED", "NEEDS_FIX"] }).map((t) => ({ id: t.id, status: t.status, why: (t.blocking_reason || t.checkpoint).slice(0, 80) })), ["id", "status", "why"]),
+      ``, `## Integrations`, `Design: ${JSON.stringify((await (await import("./design.mjs")).designStatus({ root: ROOT })).integrations)}`,
+      `Docker: ${spawnSync("docker", ["info", "--format", "{{.ServerVersion}}"], { encoding: "utf8" }).stdout.trim() || "not available"}; Java: ${javaAllowed(cfg) ? "allowed here" : "restricted here"}; browser: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted"}`,
+      ``, `## Structure`, `Shared AI workspace: .ai/ (PROJECT, WORKFLOW, MEMORY; standards/development+testing+rules; design/DESIGN+components+screens.json; skills/ research design development testing delivery; config/; orchestration/ with tests; work/ git-ignored). Five groups: coordinator, designer, developer, qa, delivery. Seven stages; modes QUICK/STANDARD/ADVANCED/FULL; provider priority ${(cfg.providerPriority ?? []).join(" > ")}.`,
+      `Orchestration tests use simulated workers: failover, recovery and limits are verified there, not against real provider limits.`,
       ``, `## Restrictions here`, `Java: ${javaAllowed(cfg) ? "allowed" : "NOT permitted"}; browser runs: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted (visual review deferred to the owner)"}`,
     ];
     const file = join(workDir(), "reports", "FINAL_REPORT.md");
