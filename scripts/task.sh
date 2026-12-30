@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared task queue for Claude Code, Codex CLI and Antigravity (docs/TASKS.tsv).
+# Shared task queue for Claude Code, Codex CLI and Antigravity (.ai/work/tasks/QUEUE.tsv).
 #   task.sh list                      show the queue
 #   task.sh claim <ai> [id]           take the given task, or the first pending one (atomic)
 #   task.sh done|fail|block|release <id> "<note>"
@@ -13,7 +13,9 @@
 set -euo pipefail
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 source scripts/alive.sh
-F=docs/TASKS.tsv
+F=.ai/work/tasks/QUEUE.tsv
+# The queue is local (git-ignored): start an empty one on a fresh clone.
+[ -f "$F" ] || { mkdir -p "$(dirname "$F")"; printf 'id\tstatus\towner\tupdated\ttitle\tnote\n' >"$F"; }
 LOCK=${TASKS_LOCK:-/private/tmp/shadowtools-tasks.lock}
 mkdir -p "$(dirname "$LOCK")"
 cmd=${1:-list}

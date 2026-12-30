@@ -11,6 +11,7 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { RichTextEditor } from "@/components/shared/editor/rich-text-editor";
 import { ConfirmModal, EntityFormModal } from "@/components/shared/modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import type { ListChange } from "@/lib/list-patch";
 import type { AdminSection } from "@/features/categories/categories.model";
 import { SECTION_TYPES, errMsg, moved, stripHtml, studioApi, toKey } from "./studio-common";
 
@@ -20,7 +21,8 @@ export type SectionVisibilityFilter = "ALL" | "VISIBLE" | "HIDDEN";
 interface Props {
   toolId: string;
   sections: AdminSection[];
-  onChanged?: () => Promise<void> | void;
+  /** The write that just succeeded, so the loaded list can be patched. */
+  onChanged?: (change: ListChange<AdminSection>) => Promise<void> | void;
   search?: string;
   onSearchChange?: (v: string) => void;
   visibility?: SectionVisibilityFilter;
@@ -113,11 +115,10 @@ export function GuideTab({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalOpen, modalMode, editingId]);
 
-  const run = async (fn: () => Promise<unknown>, ok: string) => {
+  const run = async (fn: () => Promise<ListChange<AdminSection>>, ok: string) => {
     setBusy(true);
     try {
-      await fn();
-      await onChanged?.();
+      await onChanged?.(await fn());
       showToast.success(ok);
     } catch (e) {
       showToast.error(errMsg(e, t("admin.toolStudio.saveFailed")));
@@ -129,14 +130,13 @@ export function GuideTab({
   const move = (i: number, d: number) => {
     const next = moved(list, i, d);
     if (next === list) return;
-    void run(
-      () =>
-        studioApi.reorderSections(
-          toolId,
-          next.map((s) => s.id as string),
-        ),
-      t("admin.toolStudio.reordered"),
-    );
+    void run(async () => {
+      await studioApi.reorderSections(
+        toolId,
+        next.map((s) => s.id as string),
+      );
+      return { type: "reorder", ids: next.map((s) => s.sectionKey) };
+    }, t("admin.toolStudio.reordered"));
   };
 
   const submitModal = async (e?: React.BaseSyntheticEvent) => {
@@ -149,12 +149,12 @@ export function GuideTab({
     setSaving(true);
     setFormError(null);
     try {
-      await studioApi.saveSection(toolId, {
+      const row = await studioApi.saveSection(toolId, {
         ...draft,
         sortOrder,
         sectionKey: draft.sectionKey.trim() || toKey(draft.titleEn),
       });
-      await onChanged?.();
+      await onChanged?.({ type: "save", row });
       showToast.success(t("admin.toolStudio.saved"));
       closeModal();
     } catch (err) {
@@ -172,7 +172,7 @@ export function GuideTab({
     <AppCard className="rounded-2xl border-border/80" data-testid="guide-tab">
       <AppCardHeader className="flex flex-col gap-3 pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 space-y-1">
-          <AppCardTitle className="text-base">{cardTitle}</AppCardTitle>
+          <AppCardTitle>{cardTitle}</AppCardTitle>
           <p className="text-xs text-muted-foreground">{t("admin.toolStudio.sections.intro")}</p>
         </div>
         <AppButton className="h-[var(--control-md)] shrink-0" leftIcon={<Plus />} onClick={openCreate}>
@@ -285,7 +285,10 @@ export function GuideTab({
                       tooltip={s.visible ? t("admin.toolStudio.hide") : t("admin.toolStudio.show")}
                       disabled={busy}
                       onClick={() =>
-                        void run(() => studioApi.saveSection(toolId, { ...s, visible: !s.visible }), t("admin.toolStudio.saved"))
+                        void run(
+                          async () => ({ type: "save", row: await studioApi.saveSection(toolId, { ...s, visible: !s.visible }) }),
+                          t("admin.toolStudio.saved"),
+                        )
                       }
                     />
                     <ActionButton
@@ -402,7 +405,7 @@ export function GuideTab({
         onConfirm={async () => {
           if (!delTarget?.id) return;
           await studioApi.deleteSection(toolId, delTarget.id);
-          await onChanged?.();
+          await onChanged?.({ type: "remove", id: delTarget.sectionKey });
           showToast.success(t("admin.toolStudio.deleted"));
           setDelTarget(null);
         }}

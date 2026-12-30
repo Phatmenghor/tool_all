@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const alertVariants = cva(
-  "relative grid w-full items-center gap-x-2.5 gap-y-1 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:[&>*:not(svg)]:col-start-2 [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:shrink-0 [&>svg]:text-foreground",
+  "relative grid w-full items-center gap-x-2.5 gap-y-1 rounded-[var(--r-alert)] border px-4 py-3 text-sm has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:[&>*:not(svg)]:col-start-2 [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:shrink-0 [&>svg]:text-foreground",
   {
     variants: {
       variant: {

@@ -32,7 +32,7 @@ interface Props {
 function ImageThumb({ file }: { file: File }) {
   const url = useObjectUrl(file);
   return (
-    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-md border border-border bg-white shadow-sm">
+    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-border bg-white shadow-sm">
       {url && <AppImage local src={url} alt="" draggable={false} className="absolute inset-0 h-full w-full object-contain" />}
     </div>
   );
@@ -83,7 +83,7 @@ export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemo
             "shadow-2xs group relative min-w-0 cursor-grab rounded-xl border-2 bg-card p-1.5 transition active:cursor-grabbing motion-reduce:transition-none",
             dragFrom === idx && "opacity-40",
             dragOver === idx && dragFrom !== idx
-              ? "border-primary bg-primary/10"
+              ? "border-primary bg-selected"
               : activeId === it.id
                 ? "border-primary/60"
                 : "border-border",
@@ -98,7 +98,7 @@ export function PagesFilesGrid({ items, kind, activeId, onActive, onMove, onRemo
           >
             {kind === "pdf" ? (
               it.locked ? (
-                <div className="flex aspect-[3/4] w-full items-center justify-center rounded-md border border-dashed border-border bg-muted/40">
+                <div className="flex aspect-[3/4] w-full items-center justify-center rounded-lg border border-dashed border-border bg-muted/40">
                   <Lock className="h-5 w-5 text-muted-foreground" aria-hidden="true" />
                 </div>
               ) : (

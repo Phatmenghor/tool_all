@@ -1,10 +1,9 @@
-/* Tool usage logs: one record per tool opening. Server-side search, filters, sort and paging; details, create / edit / delete, bulk delete by filter and CSV export. */
+/* Tool usage logs: one record per tool opening. Server-side search, filters, sort and paging; details and create / edit / delete of one record. */
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, Eye, Plus, Trash2, Users } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Plus } from "lucide-react";
 import { CardHeaderSection } from "@/components/layout/card-header-section";
-import { AppButton } from "@/components/custom/app-button";
 import { AppInput, AppLabel as Label } from "@/components/custom";
 import { CustomSelect } from "@/components/shared/common/custom-select";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
@@ -18,15 +17,12 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
-import { useAppDispatch, useAppSelector } from "@/redux/store";
+import { useAppDispatch } from "@/redux/store";
 import type { DetailFields } from "@/components/shared/common/row-detail";
 import { USAGE_SOURCES, type ToolUsageLogResponse } from "@/features/tool-usage/store/models/response/tool-usage-response";
 import {
   createToolUsageService,
-  deleteAllToolUsageService,
   deleteToolUsageService,
-  exportToolUsage,
-  fetchToolUsageStatsService,
   updateToolUsageService,
 } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
 
@@ -39,19 +35,6 @@ const mapParams = (p: Record<string, unknown>) => {
   const { tool, ...rest } = p;
   return tool ? { ...rest, toolSlugs: [tool] } : rest;
 };
-
-/** datetime-local value to the API's local date-time. */
-const apiDate = (v: string, end = false) => (v ? (v.length === 16 ? `${v}:${end ? "59" : "00"}` : v) : undefined);
-
-/** The filter part of the current list request, for export and bulk delete (search + filters, never paging or sort). */
-function filterBody(params: Record<string, unknown>) {
-  const { pageNo: _p, pageSize: _s, sortBy: _b, sortDirection: _d, ...filter } = params;
-  const body: Record<string, unknown> = { ...filter };
-  if (typeof body.from === "string") body.from = apiDate(body.from);
-  if (typeof body.to === "string") body.to = apiDate(body.to, true);
-  if (!body.search) delete body.search;
-  return body;
-}
 
 function DateFilter({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (v: string) => void }) {
   return (
@@ -68,24 +51,12 @@ function DateFilter({ id, label, value, onChange }: { id: string; label: string;
 export function ToolUsageScreen() {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
-  const stats = useAppSelector((s) => s.toolUsage.stats);
   const { categories } = usePublicCategories();
   const list = useServerList<ToolUsageLogResponse, Filters>({ endpoint: ENDPOINT, filters: DEFAULTS, mapParams });
   const [deleting, setDeleting] = useState<ToolUsageLogResponse | null>(null);
-  const [deletingAll, setDeletingAll] = useState(false);
-  const [exporting, setExporting] = useState(false);
   const viewId = list.ui.action === "view" ? (list.ui.id ?? null) : null;
   const editing = list.ui.action === "edit" ? (list.items.find((x) => x.id === list.ui.id) ?? null) : null;
   const modalOpen = list.ui.action === "create" || !!editing;
-
-  const refreshStats = useCallback(() => dispatch(fetchToolUsageStatsService({ includeTest: true, days: 7 })), [dispatch]);
-  useEffect(() => {
-    refreshStats();
-  }, [refreshStats]);
-  const afterChange = () => {
-    list.reload();
-    refreshStats();
-  };
 
   const columns = useMemo(
     () => toolUsageTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: setDeleting }),
@@ -116,28 +87,6 @@ export function ToolUsageScreen() {
 
   const selectOptions = (all: string, items: { value: string; label: string }[]) => [{ value: "ALL", label: all }, ...items];
 
-  const doExport = async () => {
-    setExporting(true);
-    try {
-      const { blob, fileName } = await exportToolUsage({ ...filterBody(list.params), maxRows: 50000 });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = fileName;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast.success(t("admin.usage.exported", { name: fileName }));
-    } catch (e) {
-      showToast.error(getErrorMessage(e, t("admin.usage.exportFailed")));
-    } finally {
-      setExporting(false);
-    }
-  };
-
-  const testCount = stats?.testRecords ?? 0;
-
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
@@ -150,34 +99,10 @@ export function ToolUsageScreen() {
         searchPlaceholder={t("admin.usage.searchPlaceholder")}
         onSearchChange={(e) => list.setSearch(e.target.value)}
         {...list.headerProps}
-        customAddNewButton={
-          <div className="flex flex-wrap items-center gap-2">
-            <AppButton
-              variant="outline"
-              className="h-10 gap-2 px-3 py-0"
-              onClick={doExport}
-              disabled={exporting}
-              data-testid="usage-export"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              {exporting ? t("admin.usage.exporting") : t("admin.usage.export")}
-            </AppButton>
-            <AppButton
-              variant="outline"
-              className="h-10 gap-2 px-3 py-0 text-destructive hover:text-destructive"
-              onClick={() => setDeletingAll(true)}
-              disabled={list.totalElements === 0}
-              data-testid="usage-delete-all"
-            >
-              <Trash2 className="h-4 w-4" aria-hidden="true" />
-              {t("admin.usage.deleteMatching")}
-            </AppButton>
-            <AppButton className="h-10 gap-2 px-4 py-0" onClick={() => list.openAction("create")} data-testid="new-button">
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              {t("admin.usage.new")}
-            </AppButton>
-          </div>
-        }
+        buttonIcon={<Plus className="h-3 w-3" />}
+        buttonText={t("admin.common.new")}
+        buttonTooltip={t("admin.usage.new")}
+        openModal={() => list.openAction("create")}
         customSelect={
           <>
             <div className="w-full min-w-0 space-y-1">
@@ -242,18 +167,6 @@ export function ToolUsageScreen() {
           </>
         }
       />
-      <p className="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-sm text-muted-foreground" data-testid="usage-summary">
-        <span className="inline-flex items-center gap-1.5">
-          <Eye className="h-4 w-4" aria-hidden="true" />
-          {t("admin.usage.summary", { total: list.totalElements.toLocaleString() })}
-        </span>
-        {testCount > 0 && (
-          <span className="inline-flex items-center gap-1.5">
-            <Users className="h-4 w-4" aria-hidden="true" />
-            {t("admin.usage.summaryTest", { test: testCount.toLocaleString() })}
-          </span>
-        )}
-      </p>
       <DataTableWithPagination
         tableTitle={t("admin.usage.tableTitle")}
         detailHide={["id", "toolId", "userId", "guest"]}
@@ -281,21 +194,19 @@ export function ToolUsageScreen() {
         onClose={list.closeAction}
         onCreate={async (body) => {
           try {
-            await dispatch(createToolUsageService(body)).unwrap();
+            list.addItem(await dispatch(createToolUsageService(body)).unwrap());
           } catch (e) {
             throw getErrorMessage(e, t("admin.usage.form.saveFailed"));
           }
           showToast.success(t("admin.usage.form.created"));
-          afterChange();
         }}
         onUpdate={async (body) => {
           try {
-            await dispatch(updateToolUsageService(body)).unwrap();
+            list.updateItem(await dispatch(updateToolUsageService(body)).unwrap());
           } catch (e) {
             throw getErrorMessage(e, t("admin.usage.form.saveFailed"));
           }
           showToast.success(t("admin.usage.form.updated"));
-          afterChange();
         }}
       />
       <DeleteConfirmationModal
@@ -309,33 +220,12 @@ export function ToolUsageScreen() {
         onDelete={async () => {
           try {
             await dispatch(deleteToolUsageService(deleting!.id)).unwrap();
+            list.removeItem(deleting!.id);
             showToast.success(t("admin.usage.delete.done"));
-            afterChange();
           } catch (e) {
             showToast.error(getErrorMessage(e, t("admin.usage.delete.failed")));
           } finally {
             setDeleting(null);
-          }
-        }}
-      />
-      <DeleteConfirmationModal
-        isOpen={deletingAll}
-        onClose={() => setDeletingAll(false)}
-        variant="critical"
-        requireConfirmation
-        confirmationText={t("admin.usage.deleteAll.confirmText")}
-        title={t("admin.usage.deleteAll.title")}
-        description={t("admin.usage.deleteAll.description", { count: list.totalElements.toLocaleString() })}
-        onDelete={async () => {
-          try {
-            const res = await dispatch(deleteAllToolUsageService({ ...filterBody(list.params), confirm: true })).unwrap();
-            showToast.success(t("admin.usage.deleteAll.done", { count: res.deleted.toLocaleString() }));
-            list.setPage(1);
-            afterChange();
-          } catch (e) {
-            showToast.error(getErrorMessage(e, t("admin.usage.deleteAll.failed")));
-          } finally {
-            setDeletingAll(false);
           }
         }}
       />

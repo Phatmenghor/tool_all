@@ -205,7 +205,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
   };
 
   return (
-    <li className="min-w-0 space-y-2 rounded-xl border border-border bg-card p-3">
+    <li className="min-w-0 space-y-2 rounded-2xl border border-border bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium text-foreground tabular-nums">
           {kh ? `ឯកសារ #${index + 1}` : `Document #${index + 1}`}
@@ -226,7 +226,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
       <pre
         tabIndex={0}
         aria-label={kh ? `ឯកសារ #${index + 1}` : `Document #${index + 1}`}
-        className="max-h-48 max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs"
+        className="max-h-48 max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs"
       >
         {text.split("\n").map((line, lineIndex) => (
           <span key={lineIndex} className="block">
@@ -320,7 +320,7 @@ export function XmlReferenceOutput(props: LayoutProps) {
                               <pre
                                 tabIndex={0}
                                 aria-label={term}
-                                className="max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs text-foreground"
+                                className="max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs text-foreground"
                               >
                                 {example}
                               </pre>
@@ -401,7 +401,7 @@ function SoapTesterReport({ data }: { data: Record<string, unknown> }) {
           <pre
             tabIndex={0}
             aria-label="curl"
-            className="max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs text-foreground"
+            className="max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs text-foreground"
           >
             {command}
           </pre>

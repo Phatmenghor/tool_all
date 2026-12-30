@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import type { CodeLanguage } from "../lib/types";
 import { TOKEN_CLASS, tokenizeLine } from "./highlight";
 
-export const LINE_HEIGHT = 20;
+export const LINE_HEIGHT = 26;
 const OVERSCAN = 20;
 /** Past this many characters per document the tint is skipped; the text itself is always shown in full. */
 export const HIGHLIGHT_LIMIT = 400_000;
@@ -96,7 +96,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
       {plain && (
         <AppTextarea
           aria-label={ariaLabel ? `${ariaLabel} · ${plainLabel}` : plainLabel}
-          className="min-h-0 flex-1 resize-none font-mono text-[13px]"
+          className="code-surface min-h-0 flex-1 resize-none font-mono text-[15px] leading-[26px] md:text-[15px]"
           value={text}
           readOnly
           spellCheck={false}
@@ -112,7 +112,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
         aria-label={ariaLabel}
         tabIndex={0}
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-        className="relative min-h-0 flex-1 overflow-auto bg-background font-mono text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="relative min-h-0 flex-1 overflow-auto code-surface font-mono text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         <div style={wrap ? undefined : { height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
           <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>
@@ -123,13 +123,13 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
                 <div
                   key={n}
                   style={wrap ? { minHeight: LINE_HEIGHT } : { height: LINE_HEIGHT }}
-                  className={cn("flex leading-5", wrap ? "whitespace-pre-wrap" : "whitespace-pre", bad && "bg-destructive/10")}
+                  className={cn("flex leading-[26px]", wrap ? "whitespace-pre-wrap" : "whitespace-pre", bad && "bg-destructive/10")}
                 >
                   <span
                     aria-hidden="true"
                     style={{ minWidth: `${gutter + 2}ch` }}
                     className={cn(
-                      "sticky left-0 z-[1] shrink-0 select-none bg-muted/40 px-2 text-right tabular-nums text-muted-foreground",
+                      "code-gutter sticky left-0 z-[1] shrink-0 select-none px-2.5 text-right tabular-nums",
                       bad && "bg-destructive/20 font-semibold text-destructive",
                     )}
                   >

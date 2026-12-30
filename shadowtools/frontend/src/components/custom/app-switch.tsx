@@ -18,7 +18,7 @@ export const AppSwitch = React.forwardRef<HTMLButtonElement, AppSwitchProps>(
       disabled={disabled}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "relative inline-flex h-5 w-9 shrink-0 items-center justify-center rounded-full before:absolute before:h-5 before:w-9 before:rounded-full before:transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+        "relative inline-flex h-7 w-12 shrink-0 items-center justify-center rounded-full before:absolute before:h-7 before:w-12 before:rounded-full before:transition-colors disabled:cursor-not-allowed disabled:opacity-50",
         checked ? "before:bg-primary" : "before:bg-input",
         className,
       )}
@@ -26,8 +26,8 @@ export const AppSwitch = React.forwardRef<HTMLButtonElement, AppSwitchProps>(
     >
       <span
         className={cn(
-          "relative block h-4 w-4 rounded-full transition-transform",
-          checked ? "translate-x-2 bg-primary-foreground" : "-translate-x-2 bg-card",
+          "relative block h-6 w-6 rounded-full shadow-md transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          checked ? "translate-x-2.5 bg-primary-foreground" : "-translate-x-2.5 bg-primary-foreground",
         )}
       />
     </button>

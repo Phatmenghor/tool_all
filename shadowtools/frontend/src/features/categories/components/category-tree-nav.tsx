@@ -31,9 +31,9 @@ function Row({ node, depth, active, onNavigate }: { node: CategoryNode; depth: n
       aria-current={active ? "page" : undefined}
       data-testid={`tree-link-${node.slug}`}
       className={cn(
-        "flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-sm transition-colors hover:bg-accent light:coarse:min-h-[var(--touch-target)]",
+        "flex min-h-[var(--control-md)] items-center justify-between gap-2 rounded-xl px-2.5 py-2 text-sm transition-colors hover:bg-muted coarse:min-h-[var(--touch-target)]",
         depth === 0 && "font-medium",
-        active ? "bg-primary/10 light:bg-selected font-medium text-primary" : "text-foreground/80",
+        active ? "bg-selected font-medium text-selected-foreground" : "text-foreground",
       )}
     >
       <span className="flex min-w-0 items-center gap-2">
@@ -41,14 +41,16 @@ function Row({ node, depth, active, onNavigate }: { node: CategoryNode; depth: n
           <CategoryIconBadge
             name={node.icon}
             path={node.path || node.slug}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-muted text-foreground"
-            iconClassName="h-3.5 w-3.5"
+            className="grid size-8 shrink-0 place-items-center rounded-lg"
+            iconClassName="size-[1.125rem]"
             compact
           />
         )}
-        <span className="truncate">{node.name}</span>
+        <span className="min-w-0 break-words leading-snug">{node.name}</span>
       </span>
-      <span className={cn("shrink-0 text-xs tabular-nums", active ? "text-primary" : "text-muted-foreground")}>{count(node)}</span>
+      <span className={cn("shrink-0 text-xs tabular-nums", active ? "text-selected-foreground" : "text-muted-foreground")}>
+        {count(node)}
+      </span>
     </AppLink>
   );
 }
@@ -69,7 +71,7 @@ export function CategoryTreeNav({ tree, activePath = "", onNavigate, className }
         clearLabel={t("category.clearSearch")}
         placeholder={t("category.searchCategories")}
         aria-label={t("category.searchCategories")}
-        className="h-9 text-sm"
+        className="h-11 text-sm"
       />
       {shown.length === 0 ? (
         <p className="px-2 text-sm text-muted-foreground">{t("category.noCategoryFound")}</p>

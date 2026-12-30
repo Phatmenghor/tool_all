@@ -19,7 +19,7 @@ const out = join(fileURLToPath(new URL("../../..", import.meta.url)), "backups/u
 mkdirSync(out, { recursive: true });
 
 const PUBLIC = ["/", "/tools", "/categories", "/categories/developer-tools", "/sql-formatter", "/random-hex-color-generator", "/login", "/register", "/forgot-password", "/privacy", "/favorites"];
-const ADMIN = ["/admin", "/admin/users", "/admin/roles", "/admin/categories", "/admin/tools", "/admin/feedback", "/admin/tool-usage", "/admin/settings", "/admin/verification", "/admin/profile"];
+const ADMIN = ["/admin", "/admin/users", "/admin/roles", "/admin/categories", "/admin/tools", "/admin/feedback", "/admin/tool-usage", "/admin/settings", "/admin/profile"];
 
 function inspect() {
   const doc = document.documentElement;

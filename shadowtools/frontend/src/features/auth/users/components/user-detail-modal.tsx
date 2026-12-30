@@ -71,7 +71,6 @@ export function UserDetailModal({
       isOpen
       onClose={onClose}
       title={t("admin.users.detailsTitle")}
-      badge={<span className={`text-xs font-medium uppercase tracking-wide ${getStatusColor(user.status)}`}>{user.status}</span>}
       size="2xl"
       flush
       onEdit={() => onEdit(user)}

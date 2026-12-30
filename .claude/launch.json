@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend-dev",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["shadowtools/frontend/node_modules/next/dist/bin/next", "dev", "shadowtools/frontend", "-p", "3000"],
+      "port": 3000
+    }
+  ]
+}

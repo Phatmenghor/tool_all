@@ -7,11 +7,6 @@ const API = "/api/v1/admin/settings";
 /** Paged list endpoint used by the settings table. */
 export const SETTINGS_LIST_ENDPOINT = `${API}/all`;
 
-/** All settings. */
-export async function fetchSettings(): Promise<SiteSetting[]> {
-  return (await axiosClientWithAuth.get(API)).data.data;
-}
-
 /** Creates a setting. */
 export async function createSetting(payload: SettingPayload): Promise<SiteSetting> {
   return (await axiosClientWithAuth.post(API, payload)).data.data;

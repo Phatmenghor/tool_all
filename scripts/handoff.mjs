@@ -1,7 +1,7 @@
-/* Writes docs/HANDOFF.md, the current state for any new session or account: node scripts/handoff.mjs ["next action"]
+/* Writes .ai/work/reports/HANDOFF.md, the current state for any new session or account: node scripts/handoff.mjs ["next action"]
  * Generated from the queue, the evidence files and git (atomic write). The supervisor runs it every five minutes. */
 import { execFileSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -25,15 +25,15 @@ for (const f of list("docs/report/results", /^ui-.*\.jsonl$/)) {
 }
 const complete = [...slugs].filter((s) => correct.has(s) && captured.has(s) && reviewed.has(s) && !failing.has(s) && !autoFail.has(s)).length;
 
-const tasks = read("docs/TASKS.tsv").split("\n").filter((l) => /^[A-Z]+\d+[a-z]?\t/.test(l)).map((l) => l.split("\t"));
+const tasks = read(".ai/work/tasks/QUEUE.tsv").split("\n").filter((l) => /^[A-Z]+\d+[a-z]?\t/.test(l)).map((l) => l.split("\t"));
 const of = (status) => tasks.filter((t) => t[1] === status);
 const changed = git("status", "--short").split("\n").filter(Boolean);
-const previousNext = read("docs/HANDOFF.md").split("## Next actions\n")[1]?.trim();
+const previousNext = read(".ai/work/reports/HANDOFF.md").split("## Next actions\n")[1]?.trim();
 const next = process.argv[2] ?? previousNext ?? "Claim the next pending task: bash scripts/task.sh list";
 const text = `# Handoff (generated ${new Date().toISOString().slice(0, 16)}Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
-Finish and verify all ${slugs.size} tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
+Finish and verify all ${slugs.size} tools. Rules: .ai/standards/rules.md. State and decisions: .ai/MEMORY.md.
 
 ## Progress
 - Fully completed: ${complete} of ${slugs.size} (${((complete / slugs.size) * 100).toFixed(1)}%)
@@ -51,7 +51,7 @@ ${of("active").map((t) => `- ${t[0]} ${t[2]} since ${t[3]}`).join("\n") || "- no
 ${[...of("blocked"), ...of("failed")].map((t) => `- ${t[0]}: ${t[5]}`).join("\n") || "- none"}
 
 ## Execution rules (permanent)
-6-10 concurrent agents when resources allow; refill as workers finish; report idle capacity with its reason. Details: CLAUDE.md "Permanent execution rules"; Claude tasks to dispatch: docs/parallel/dispatch.json.
+Scale agents to free memory; refill as workers finish; report idle capacity with its reason (.ai/standards/rules.md). Claude tasks to dispatch: docs/parallel/dispatch.json.
 
 ## Workers
 - Supervisor: node scripts/agent-supervisor.mjs (stop: touch docs/parallel/STOP). Screenshots: node scripts/report/supervisor.mjs. Dashboard: node scripts/dashboard.mjs (http://127.0.0.1:3999).
@@ -59,5 +59,6 @@ ${[...of("blocked"), ...of("failed")].map((t) => `- ${t[0]}: ${t[5]}`).join("\n"
 ## Next actions
 ${next}
 `;
-writeFileSync(`${root}docs/HANDOFF.md.tmp`, text);
-renameSync(`${root}docs/HANDOFF.md.tmp`, `${root}docs/HANDOFF.md`);
+mkdirSync(`${root}.ai/work/reports`, { recursive: true });
+writeFileSync(`${root}.ai/work/reports/HANDOFF.md.tmp`, text);
+renameSync(`${root}.ai/work/reports/HANDOFF.md.tmp`, `${root}.ai/work/reports/HANDOFF.md`);

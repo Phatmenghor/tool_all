@@ -214,7 +214,7 @@ function engineeringSection(m) {
 
 function state() {
   const counts = JSON.parse(read("docs/parallel/coverage.json") || '{"counts":{}}').counts;
-  const tasks = read("docs/TASKS.tsv").split("\n").filter((l) => /^[WFV]\d/.test(l)).map((l) => {
+  const tasks = read(".ai/work/tasks/QUEUE.tsv").split("\n").filter((l) => /^[WFV]\d/.test(l)).map((l) => {
     const [id, status, owner, at, title, note] = l.split("\t");
     const words = title.replace(/^UI\/UX pass: /, "").split(/[\s(]+/);
     const tools = words.reduce((n, w) => n + (counts[GROUPS[w] ?? `${w}-tools`] ?? 0), 0);
@@ -380,7 +380,7 @@ function page(s, params) {
   const switchLanguage = new URLSearchParams(params);
   switchLanguage.set("lang", lang === "en" ? "km" : "en");
   const left = s.tasks.length - s.done.length;
-  const checkpoint = existsSync(`${root}docs/CHECKPOINT.md`) ? statSync(`${root}docs/CHECKPOINT.md`).mtime.toLocaleString() : "-";
+  const checkpoint = existsSync(`${root}.ai/MEMORY.md`) ? statSync(`${root}.ai/MEMORY.md`).mtime.toLocaleString() : "-";
   const e = s.evidence;
   const share = (ai) => (s.done.length ? `${Math.round((s.done.filter((t) => t.owner === ai).length / s.done.length) * 100)}%` : "-");
   const cards = [

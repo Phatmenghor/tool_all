@@ -74,7 +74,7 @@ export function ImageCompare({ beforeUrl, afterUrl, position, onPosition, scale,
           style={{ width: Math.max(1, 2 * inv) }}
         />
         <span
-          className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full border border-input bg-card text-xs font-semibold text-foreground shadow-lg"
+          className="absolute left-1/2 top-1/2 flex items-center justify-center rounded-full border border-input bg-card text-xs font-semibold text-foreground shadow-sm"
           style={{ width: 30, height: 30, transform: `translate(-50%, -50%) scale(${inv})` }}
           aria-hidden="true"
         >

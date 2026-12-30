@@ -246,7 +246,7 @@ export function AesOutput(props: LayoutProps) {
                 {tds(enc ? "encryptedText" : "decryptedText")}
               </h4>
               <pre
-                className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-sm"
+                className="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-editor p-3 font-mono text-sm"
                 data-testid="aes-output-text"
               >
                 {body}
@@ -384,7 +384,7 @@ export function SshOutput(props: LayoutProps) {
                   </PaneButton>
                 </div>
               </div>
-              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs">
+              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-editor p-3 font-mono text-xs">
                 {pub}
               </pre>
             </section>
@@ -408,7 +408,7 @@ export function SshOutput(props: LayoutProps) {
               </div>
               <pre
                 className={cn(
-                  "max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-muted/20 p-3 font-mono text-xs",
+                  "max-h-72 overflow-auto whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-editor p-3 font-mono text-xs",
                   !reveal && "select-none blur-sm",
                 )}
                 aria-hidden={!reveal}
@@ -556,7 +556,7 @@ export function TotpOutput(props: LayoutProps) {
         const pct = Math.max(0, Math.min(100, (remaining / period) * 100));
         return (
           <div className="space-y-4 p-3" data-testid="totp-result">
-            <div className="rounded-xl border border-border/70 bg-muted/20 p-4 text-center">
+            <div className="rounded-2xl border border-border/70 bg-muted/20 p-4 text-center">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("currentCode")}</p>
               <p
                 className="my-1 font-mono text-4xl font-medium tabular-nums tracking-widest sm:text-5xl"
@@ -589,7 +589,7 @@ export function TotpOutput(props: LayoutProps) {
               </span>
             </p>
             {uri && (
-              <section className="flex flex-wrap items-center gap-4 rounded-xl border border-border/70 p-3" aria-label={tds("setupLink")}>
+              <section className="flex flex-wrap items-center gap-4 rounded-2xl border border-border/70 p-3" aria-label={tds("setupLink")}>
                 <QrSvg text={uri} label={tds("scanToAdd")} />
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{tds("scanToAdd")}</h4>
@@ -640,7 +640,7 @@ export function EntropyInput(props: LayoutProps) {
         <StrengthMeter strength={strengthOf(passwordBits(password))} bits={passwordBits(password)} testId="password-meter" />
       </div>
       <fieldset
-        className={cn("space-y-3 rounded-xl border border-border/70 p-3", typed && "opacity-50")}
+        className={cn("space-y-3 rounded-2xl border border-border/70 p-3", typed && "opacity-50")}
         disabled={typed || runner.running}
         data-testid="entropy-pattern"
       >
@@ -677,7 +677,7 @@ export function EntropyOutput(props: LayoutProps) {
         const fmt = (n: number) => n.toLocaleString(numberLocale(locale));
         return (
           <div className="space-y-4 p-3" data-testid="entropy-result">
-            <div className="rounded-xl border border-border/70 bg-muted/20 p-4">
+            <div className="rounded-2xl border border-border/70 bg-muted/20 p-4">
               <p className="flex items-baseline gap-2">
                 <span className="text-4xl font-medium tabular-nums" data-testid="entropy-bits">
                   {bits.toLocaleString(numberLocale(locale), { maximumFractionDigits: 1 })}

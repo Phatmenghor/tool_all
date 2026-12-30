@@ -41,7 +41,9 @@ describe("RecordDetailModal", () => {
     expect(document.querySelectorAll("[data-wide]").length).toBeGreaterThan(0);
     expect(screen.getByTestId("code-block").className).not.toContain("bg-background/70");
     // Text-only condition color (no background pill)
-    const headerBadge = screen.getByTestId("app-modal-header").querySelector("span.text-success");
+    // the header carries no tag; the status is listed in the body
+    expect(screen.getByTestId("app-modal-header")).not.toHaveTextContent("ACTIVE");
+    const headerBadge = screen.getByTestId("app-modal-body").querySelector(".text-success");
     expect(headerBadge).toHaveTextContent("ACTIVE");
     expect(headerBadge?.className).not.toContain("bg-");
   });

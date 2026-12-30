@@ -29,17 +29,15 @@ export function NodeHeader({ node, crumbs, homeLabel, categoriesLabel, toolsLabe
         <CategoryIconBadge
           name={node.icon}
           path={node.path || node.slug}
-          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-muted text-foreground"
-          iconClassName="h-7 w-7"
+          className="grid size-14 shrink-0 place-items-center rounded-2xl sm:size-16"
+          iconClassName="size-7 sm:size-8"
         />
         <div className="min-w-0">
-          <h1 className="title-page">{node.name}</h1>
+          <h1 className="title-page break-words">{node.name}</h1>
           <p className="mt-0.5 text-sm text-muted-foreground" data-testid="node-count">
             {node.implementedTools === 1 ? `1 ${toolsLabel.toLowerCase()}` : `${node.implementedTools} ${toolsLabel.toLowerCase()}`}
           </p>
-          {node.description && (
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">{node.description}</p>
-          )}
+          {node.description && <p className="mt-2 max-w-3xl text-base leading-relaxed text-description">{node.description}</p>}
         </div>
       </div>
     </header>

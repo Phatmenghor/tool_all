@@ -32,7 +32,11 @@ export function useAdminTool(slug: string) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- intentional reset/sync when the inputs change (deriving it would change timing)
     void load();
   }, [load]);
-  return { state, load };
+  /** Applies a section / FAQ write to the loaded content, without asking for the tool again. */
+  const patchContent = useCallback((change: (content: AdminToolPreview["content"]) => AdminToolPreview["content"]) => {
+    setState((s) => (s.kind === "ok" ? { kind: "ok", data: { ...s.data, content: change(s.data.content) } } : s));
+  }, []);
+  return { state, load, patchContent };
 }
 
 /** Slim inline Status / Visibility / Engine row (text colour only). */

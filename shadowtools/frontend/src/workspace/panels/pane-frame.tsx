@@ -42,13 +42,13 @@ export function PaneFrame({
 
   const overflowLabel = t("studio.paneActions", { pane: label });
   return (
-    <div className={cn("flex h-full min-h-0 flex-col bg-background", className)} data-testid={testId}>
+    <div className={cn("flex h-full min-h-0 flex-col bg-editor", className)} data-testid={testId}>
       {!hideHeader && (
         <div
           ref={header}
-          className="flex min-h-10 shrink-0 items-center justify-between gap-2 border-b border-border bg-card px-2 py-1 [container-type:inline-size] sm:px-3"
+          className="flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-border bg-toolbar px-2 py-1 [container-type:inline-size] sm:px-3"
         >
-          <h3 className="min-w-0 break-words text-xs font-medium text-foreground">{localizeCategoryText(t, label)}</h3>
+          <h3 className="min-w-0 break-words text-sm font-semibold text-heading">{localizeCategoryText(t, label)}</h3>
           {(actions || secondaryActions) && (
             <div className="flex max-w-[65%] flex-wrap items-center justify-end gap-0.5">
               {actions}
@@ -95,7 +95,7 @@ export const PaneButton = forwardRef<
       title={typeof children === "string" ? children : undefined}
       {...rest}
       className={cn(
-        "inline-flex min-h-[var(--control-sm)] shrink-0 items-center gap-1.5 rounded-md px-2 text-xs font-medium text-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-primary/10 aria-pressed:text-primary motion-reduce:transition-none [&_svg]:h-3.5 [&_svg]:w-3.5",
+        "inline-flex min-h-[var(--control-sm)] shrink-0 coarse:min-h-[var(--touch-target)] items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-secondary-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 aria-pressed:bg-selected aria-pressed:text-selected-foreground motion-reduce:transition-none [&_svg]:h-4 [&_svg]:w-4",
         className,
       )}
     >

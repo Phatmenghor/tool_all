@@ -40,7 +40,7 @@ export function ThemeToggle() {
       </AppDropdownMenuTrigger>
       <AppDropdownMenuContent align="end" className="w-36">
         {OPTIONS.map(({ value, labelKey, icon: Icon }) => (
-          <AppDropdownMenuItem key={value} onClick={() => setTheme(value)} className="flex items-center justify-between">
+          <AppDropdownMenuItem key={value} onClick={() => setTheme(value)} className="flex min-h-11 items-center justify-between">
             <span className="flex items-center gap-2">
               <Icon className="h-4 w-4 text-muted-foreground" />
               <span>{t(labelKey)}</span>

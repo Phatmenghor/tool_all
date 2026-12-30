@@ -16,10 +16,10 @@ export interface AppSegmentBarProps {
   "data-testid"?: string;
 }
 
-/* Story-style progress bar: one tappable segment per step. The active one is thick, marked ones are lit. */
+/* Segmented step bar: one tappable segment per step. The active one is tall, marked ones are lit. */
 export function AppSegmentBar({ count, active, marks = {}, onSelect, labelFor, className, ...aria }: AppSegmentBarProps) {
   return (
-    <div className={cn("flex gap-1 coarse:overflow-x-auto", className)} role="tablist" data-testid={aria["data-testid"]}>
+    <div className={cn("flex items-center gap-1 rounded-xl bg-muted p-1 coarse:overflow-x-auto", className)} role="tablist" data-testid={aria["data-testid"]}>
       {Array.from({ length: count }, (_, i) => i + 1).map((n) => {
         const marked = marks[n] ?? 0;
         const label = labelFor?.(n, marked) ?? `Step ${n}`;
@@ -33,8 +33,8 @@ export function AppSegmentBar({ count, active, marks = {}, onSelect, labelFor, c
             title={label}
             onClick={() => onSelect(n)}
             className={cn(
-              "min-w-1 flex-1 rounded-full transition-colors coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] coarse:bg-clip-content",
-              n === active ? "h-2 bg-primary coarse:py-[18px]" : "h-1.5 coarse:py-[19px]",
+              "min-w-1 flex-1 rounded-lg transition-colors coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
+              n === active ? "h-6 bg-primary shadow-sm" : "h-4",
               n !== active && (marked > 0 ? "bg-primary/85 hover:bg-primary" : "bg-input hover:bg-muted-foreground"),
             )}
           />

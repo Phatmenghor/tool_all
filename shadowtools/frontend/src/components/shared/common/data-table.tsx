@@ -301,7 +301,7 @@ export function DataTableWithPagination<T = unknown>({
   if (loading) {
     return (
       <div className="space-y-3">
-        <div className={cn("overflow-x-auto rounded-2xl border border-border/80 bg-card", className)}>
+        <div className={cn("overflow-x-auto rounded-[var(--radius-lg)] border border-border/80 bg-card", className)}>
           <AppTable className="w-full text-sm">
             <AppTableHead>
               <AppTableRow>{columns.map(renderHeaderCell)}</AppTableRow>
@@ -335,9 +335,9 @@ export function DataTableWithPagination<T = unknown>({
 
   return (
     <div className="space-y-3">
-      <div className={cn("overflow-hidden rounded-2xl border border-border/80 bg-card", className)}>
+      <div className={cn("overflow-hidden rounded-[var(--radius-lg)] border border-border/80 bg-card", className)}>
         {hasToolbar && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-muted/25 px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-toolbar px-4 py-2.5">
             <div className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground">
               {tableTitle && (
                 <span title={tableTitle} className="min-w-0 truncate font-medium text-foreground">
@@ -358,7 +358,7 @@ export function DataTableWithPagination<T = unknown>({
                     type="button"
                     variant="outline"
                     size="icon"
-                    className="h-[var(--control-sm)] w-[var(--control-sm)] rounded-lg"
+                    className="h-[var(--control-sm)] w-[var(--control-sm)]"
                     disabled={!canScrollLeft}
                     onClick={() => scrollByAmount(-240)}
                     aria-label={t("table.scrollLeft")}
@@ -369,7 +369,7 @@ export function DataTableWithPagination<T = unknown>({
                     type="button"
                     variant="outline"
                     size="icon"
-                    className="h-[var(--control-sm)] w-[var(--control-sm)] rounded-lg"
+                    className="h-[var(--control-sm)] w-[var(--control-sm)]"
                     disabled={!canScrollRight}
                     onClick={() => scrollByAmount(240)}
                     aria-label={t("table.scrollRight")}
@@ -463,7 +463,7 @@ export function DataTableWithPagination<T = unknown>({
               <AppButton
                 variant="outline"
                 size="sm"
-                className={cn("rounded-lg", classes.button)}
+                className={classes.button}
                 disabled={currentPage <= 1}
                 onClick={() => goToPage(currentPage - 1)}
               >
@@ -481,7 +481,7 @@ export function DataTableWithPagination<T = unknown>({
                     key={item}
                     variant={item === currentPage ? "default" : "outline"}
                     size="sm"
-                    className={cn("rounded-lg", classes.pageButton)}
+                    className={classes.pageButton}
                     onClick={() => goToPage(item)}
                   >
                     {item}
@@ -492,7 +492,7 @@ export function DataTableWithPagination<T = unknown>({
               <AppButton
                 variant="outline"
                 size="sm"
-                className={cn("rounded-lg", classes.button)}
+                className={classes.button}
                 disabled={currentPage >= totalPages}
                 onClick={() => goToPage(currentPage + 1)}
               >

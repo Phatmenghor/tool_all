@@ -47,7 +47,7 @@ export function ImageFilmstrip({ files, selected, onSelect, onRemove, onMove, on
   return (
     <ul
       ref={list}
-      className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-border bg-card px-2 py-2"
+      className="flex shrink-0 items-stretch gap-2 overflow-x-auto border-t border-border bg-toolbar px-2 py-2"
       role="list"
       aria-label={t("imageStudio.filmstrip")}
       data-testid="image-filmstrip"

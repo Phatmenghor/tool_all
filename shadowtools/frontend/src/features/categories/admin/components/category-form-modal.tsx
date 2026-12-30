@@ -1,8 +1,8 @@
-/* Create / edit a category, subcategory or group: slug, icon, status, featured and English / Khmer texts. */
+/* Create / edit a category, subcategory or group: slug, icon, status and English / Khmer texts. */
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckInput, FormSection, SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
+import { FormSection, SelectInput, slugify, TextArea, TextInput } from "@/components/admin/entity-fields";
 import { AppTabs } from "@/components/custom/app-tabs";
 import { CategoryIcon, CATEGORY_ICON_NAMES } from "@/components/site/category-icon";
 import { showToast } from "@/components/shared/common/show-toast";
@@ -17,15 +17,16 @@ const STATUS = (["ACTIVE", "PLANNED", "DISABLED"] as const).map((s) => ({ value:
 const EMPTY_TR: CategoryTranslation = { name: "", description: "", seoTitle: "", seoDescription: "", introContent: "" };
 
 interface FormState {
+  /** Chosen parent (only when the parent is picked in the form). */
+  parentId: string;
   slug: string;
   icon: string;
   status: CategoryStatus;
-  featured: boolean;
   en: CategoryTranslation;
   kh: CategoryTranslation;
 }
 
-const EMPTY: FormState = { slug: "", icon: "Wrench", status: "ACTIVE", featured: false, en: EMPTY_TR, kh: EMPTY_TR };
+const EMPTY: FormState = { parentId: "", slug: "", icon: "Wrench", status: "ACTIVE", en: EMPTY_TR, kh: EMPTY_TR };
 
 export interface CategoryFormModalProps {
   open: boolean;
@@ -33,6 +34,9 @@ export interface CategoryFormModalProps {
   node: CategorySummary | null;
   /** Parent of the node to create (null = a new top-level category). */
   parent: CategorySummary | null;
+  /** When set and there is no fixed parent, a new node picks its parent from these. */
+  parentOptions?: CategorySummary[];
+  defaultParentId?: string;
   onClose: () => void;
   onSave: (id: string | null, payload: CategoryPayload) => Promise<void>;
 }
@@ -40,10 +44,11 @@ export interface CategoryFormModalProps {
 const levelKey = (level: number) => (level === 0 ? "category" : level === 1 ? "subcategory" : "group");
 
 /** Modal form shared by the three levels; the title and labels follow the level. */
-export function CategoryFormModal({ open, node, parent, onClose, onSave }: CategoryFormModalProps) {
+export function CategoryFormModal({ open, node, parent, parentOptions, defaultParentId = "", onClose, onSave }: CategoryFormModalProps) {
   const { t } = useOptionalI18n();
   const isCreate = !node;
-  const level = node ? node.level : parent ? parent.level + 1 : 0;
+  const pickParent = isCreate && !parent && !!parentOptions;
+  const level = node ? node.level : parent ? parent.level + 1 : pickParent ? 1 : 0;
   const [form, setForm] = useState<FormState>(EMPTY);
   const [initial, setInitial] = useState(JSON.stringify(EMPTY));
   const [lang, setLang] = useState<"en" | "kh">("en");
@@ -56,10 +61,10 @@ export function CategoryFormModal({ open, node, parent, onClose, onSave }: Categ
     let live = true;
     const base: FormState = node
       ? {
+          parentId: "",
           slug: node.slug,
           icon: node.icon ?? "Wrench",
           status: node.status,
-          featured: node.featured,
           en: {
             name: node.name,
             description: node.description ?? "",
@@ -69,7 +74,7 @@ export function CategoryFormModal({ open, node, parent, onClose, onSave }: Categ
           },
           kh: EMPTY_TR,
         }
-      : EMPTY;
+      : { ...EMPTY, parentId: defaultParentId };
     // eslint-disable-next-line react-hooks/set-state-in-effect -- reset the form whenever the dialog opens for another node
     setForm(base);
     setInitial(JSON.stringify(base));
@@ -102,18 +107,18 @@ export function CategoryFormModal({ open, node, parent, onClose, onSave }: Categ
 
   const submit = async (e?: React.BaseSyntheticEvent) => {
     e?.preventDefault();
+    if (pickParent && !form.parentId) return setError(t("admin.categories.parentRequired"));
     if (form.en.name.trim().length < 2) return setError(t("admin.categories.nameMin"));
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(form.slug.trim())) return setError(t("admin.categories.slugInvalid"));
     setBusy(true);
     setError(null);
     try {
       await onSave(node?.id ?? null, {
-        parentId: node ? undefined : (parent?.id ?? null),
+        parentId: node ? undefined : (parent?.id ?? (form.parentId || null)),
         name: form.en.name.trim(),
         slug: form.slug.trim(),
         icon: form.icon,
         status: form.status,
-        featured: form.featured,
         description: form.en.description,
         seoTitle: form.en.seoTitle,
         seoDescription: form.en.seoDescription,
@@ -145,6 +150,19 @@ export function CategoryFormModal({ open, node, parent, onClose, onSave }: Categ
       <div className="space-y-6">
         {parent && <p className="text-sm text-muted-foreground">{t("admin.categories.insideOf", { name: parent.name })}</p>}
         <FormSection title={t("admin.categories.general")}>
+          {pickParent && (
+            <SelectInput
+              id="cat-parent"
+              label={t("admin.categories.parent")}
+              required
+              value={form.parentId}
+              placeholder={t("admin.categories.pickParent")}
+              options={parentOptions.map((c) => ({ value: c.id, label: c.name }))}
+              disabled={busy}
+              onChange={(v) => setForm((f) => ({ ...f, parentId: v }))}
+              className="md:col-span-2"
+            />
+          )}
           <TextInput
             id="cat-slug"
             label={t("admin.common.slug")}
@@ -177,13 +195,6 @@ export function CategoryFormModal({ open, node, parent, onClose, onSave }: Categ
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary" aria-hidden="true">
               <CategoryIcon name={form.icon} className="h-5 w-5" />
             </span>
-            <CheckInput
-              id="cat-featured"
-              label={t("admin.categories.featured")}
-              checked={form.featured}
-              disabled={busy}
-              onChange={(v) => setForm((f) => ({ ...f, featured: v }))}
-            />
           </div>
         </FormSection>
 

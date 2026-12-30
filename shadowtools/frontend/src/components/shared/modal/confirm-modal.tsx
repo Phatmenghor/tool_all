@@ -105,7 +105,7 @@ export function ConfirmModal({
   const red = destructive ?? variant === "danger";
 
   return (
-    <AppModal open={isOpen} onClose={() => !loading && onClose()} size={size}>
+    <AppModal open={isOpen} onClose={() => !loading && onClose()} size={size} className="sm:rounded-[var(--r-section)]">
       <AppModalHeader
         title={title}
         leading={<AppModalIcon tone={TONE[variant]}>{ICON[variant]}</AppModalIcon>}

@@ -19,7 +19,7 @@ Envelope, errors, auth are the same as in `tool-usage.md`:
 All new calls are `POST` with a JSON body (no path variables, no query params). `400` validation, `401` no token, `403` not admin, `404` unknown record, `409` conflict (`SLUG_TAKEN`, `CODE_TAKEN`, `CATEGORY_NOT_EMPTY`, ...), `422` rule violated. Public calls take the language from `Accept-Language` (`kh` or `km` -> Khmer, else English) or the optional query `?lang=en|kh`, as the existing `/public/tools/all`.
 Pagination is the existing one: `pageNo` (1-based), `pageSize` (1-100), `search`, `sortBy`, `sortDirection`; responses use `PaginationResponse` (`content`, `pageNo`, `pageSize`, `totalElements`, `totalPages`, `last`... exactly as `/public/tools/all` returns today).
 
-Migrations: `V56__category_hierarchy.sql` (schema + taxonomy + all 292 tools moved), `V57__nginx_tools.sql` (Nginx subcategory, 7 groups, 115 tools). Mapping table: `docs/CATEGORY_MIGRATION.md`.
+Migrations: `V56__category_hierarchy.sql` (schema + taxonomy + all 292 tools moved), `V57__nginx_tools.sql` (Nginx subcategory, 7 groups, 115 tools). Rules: [Database](../DATABASE.md).
 
 ---
 

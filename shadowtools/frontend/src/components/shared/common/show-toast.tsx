@@ -9,12 +9,12 @@ const defaultOptions: ToastOptions = {
   pauseOnHover: true,
   draggable: true,
   // Popover surface in both themes; the type icon and progress bar keep the status colour.
-  className: "!rounded-xl !border !border-border !bg-popover !text-popover-foreground !shadow-lg",
+  className: "!rounded-[var(--r-toast)] !border !border-border !bg-popover !text-popover-foreground !shadow-lg",
 };
 
 export const showToast = {
-  success: (message: string) => {
-    toast.success(message, defaultOptions);
+  success: (message: string, options?: ToastOptions) => {
+    toast.success(message, { ...defaultOptions, ...options });
   },
 
   error: (message: string) => {

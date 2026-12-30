@@ -181,7 +181,6 @@ export function RecordDetailModal({
   const audit = [...auditKeys, ...("lastLoginAt" in record && !auditKeys.includes("lastLoginAt") ? ["lastLoginAt"] : [])];
   const last = fields?.last ?? [];
   const info = entries.filter(([k]) => !audit.includes(k)).sort(([a], [b]) => (last.includes(a) ? 1 : 0) - (last.includes(b) ? 1 : 0));
-  const status = typeof record.status === "string" ? record.status : undefined;
   return (
     <DetailModal
       isOpen
@@ -189,13 +188,6 @@ export function RecordDetailModal({
       title={title}
       size={extra && detailSizeFor(info) === "2xl" ? "3xl" : detailSizeFor(info)}
       onEdit={onEdit}
-      badge={
-        status ? (
-          <span className={`text-xs font-medium uppercase tracking-wide ${TEXT_TONE[status.toUpperCase()] ?? "text-foreground"}`}>
-            {status}
-          </span>
-        ) : undefined
-      }
     >
       <div className="space-y-4">
         <DetailSection title={t("table.information")} columns={2}>

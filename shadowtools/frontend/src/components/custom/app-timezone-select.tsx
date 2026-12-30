@@ -69,7 +69,7 @@ export function AppTimezoneSelect({
         onChange(localTargetValue);
         setOpen(false);
       }}
-      className="flex w-full items-center gap-2 rounded-xl border border-border/60 bg-muted/30 px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
+      className="flex w-full items-center gap-2 rounded-lg border border-border/60 bg-muted/30 px-2.5 py-2 text-left text-xs transition-colors hover:bg-accent"
     >
       <LocateFixed className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">

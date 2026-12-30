@@ -77,7 +77,7 @@ export function AppDiffViewer({
     return (
       <div
         data-testid="diff-identical-banner"
-        className={cn("rounded-xl border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success", className)}
+        className={cn("rounded-[var(--r-alert)] border border-success/30 bg-success/10 px-4 py-3 text-sm font-medium text-success", className)}
       >
         {identicalMessage}
       </div>

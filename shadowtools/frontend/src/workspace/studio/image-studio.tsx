@@ -560,7 +560,7 @@ export function ImageStudioLayout(props: LayoutProps) {
         onClick={session.resetOptions}
         disabled={session.changedCount === 0}
         data-testid="studio-reset"
-        className="inline-flex min-h-8 items-center gap-1 rounded-md px-2 text-xs text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
+        className="inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-40"
       >
         <RotateCcw className="h-3 w-3" aria-hidden="true" />
         {t("studio.reset")}
@@ -577,7 +577,7 @@ export function ImageStudioLayout(props: LayoutProps) {
       aria-label={t("imageStudio.panels")}
       data-testid="section-tabs"
       className="flex-wrap"
-      tabClassName="min-h-[var(--control-sm)] rounded-md px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
+      tabClassName="min-h-[var(--control-sm)] rounded-lg px-2.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
       activeClassName="bg-accent text-foreground"
       inactiveClassName="text-muted-foreground hover:bg-accent"
       value={section?.id ?? ""}
@@ -678,7 +678,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             onClick={() => setSectionId(s.id)}
             className={cn(
               "flex h-11 w-11 flex-col items-center justify-center gap-0.5 rounded-lg text-xs leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              on ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+              on ? "bg-selected text-selected-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
             )}
           >
             <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -721,7 +721,7 @@ export function ImageStudioLayout(props: LayoutProps) {
   const body = mobile ? (
     <div className="flex h-full min-h-0 flex-col">
       {stage}
-      <div className="shrink-0 border-t border-border bg-card">
+      <div className="shrink-0 border-t border-border bg-toolbar">
         {!empty && <div className="px-3 py-1.5">{readout}</div>}
         {optionsOpen && !empty && (
           <div className="max-h-[36dvh] space-y-3 overflow-y-auto border-t border-border px-3 py-3" data-testid="options-sheet">
@@ -733,7 +733,7 @@ export function ImageStudioLayout(props: LayoutProps) {
       </div>
       {!optionsOpen && filmstrip}
       {!empty && (
-        <div className="flex shrink-0 items-center gap-2 border-t border-border bg-card px-3 py-2">
+        <div className="flex shrink-0 items-center gap-2 border-t border-border bg-toolbar px-3 py-2">
           <AppButton
             bare
             type="button"
@@ -742,7 +742,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             data-testid="mobile-options"
             className={cn(
               "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60",
-              optionsOpen ? "border-primary bg-accent text-foreground" : "border-border text-foreground",
+              optionsOpen ? "border-primary bg-selected text-selected-foreground" : "border-border text-foreground",
             )}
           >
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
@@ -796,7 +796,7 @@ export function ImageStudioLayout(props: LayoutProps) {
           {empty ? <p className="text-xs leading-relaxed text-muted-foreground">{t("imageStudio.emptyHint")}</p> : controls}
         </div>
         {!empty && (
-          <div className="space-y-3 border-t border-border bg-card px-3 py-3">
+          <div className="space-y-3 border-t border-border bg-toolbar px-3 py-3">
             {readout}
             {downloads}
           </div>
@@ -871,7 +871,7 @@ function ZoomBtn({
       data-testid={testId}
       onClick={onClick}
       className={cn(
-        "flex h-[var(--control-md)] w-[var(--control-md)] items-center justify-center rounded-md hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-[var(--control-sm)] md:w-[var(--control-sm)]",
+        "flex h-[var(--control-md)] w-[var(--control-md)] items-center justify-center rounded-lg hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 md:h-[var(--control-sm)] md:w-[var(--control-sm)]",
         active && "bg-accent",
       )}
     >

@@ -2,46 +2,38 @@
 
 /** Auth card component (site area). */
 import type { ReactNode } from "react";
-import Link from "next/link";
-import { ArrowLeft, Zap } from "lucide-react";
-import { AppCard, AppCardContent, AppCardHeader } from "@/components/custom/app-card";
 import { FadeIn } from "@/components/site/motion-primitives";
-import { useOptionalI18n } from "@/context/i18n-provider";
+import { cn } from "@/lib/utils";
 
 /** Props of AuthCard. */
 export interface AuthCardProps {
   title: string;
-  description?: string;
+  /** Large copy beside the card, shown from 1024px: a light first line, an accent second line and one sentence. */
+  hero: { line1: string; line2: string; text: string };
+  /** The two-column screens (register): 660px instead of 496px. */
+  wide?: boolean;
   children: ReactNode;
   footer?: ReactNode;
 }
 
-/** Shared authentication card shell with brand icon, title, subtitle, and footer links. */
-export function AuthCard({ title, description, children, footer }: AuthCardProps) {
-  const { t } = useOptionalI18n();
+/** The one stage of every auth screen: hero copy and a glass card with heading, content and footer link. */
+export function AuthCard({ title, hero, wide = false, children, footer }: AuthCardProps) {
   return (
-    <FadeIn className="w-full max-w-md">
-      <AppCard className="w-full rounded-2xl border-border bg-card shadow-sm">
-        <AppCardHeader className="space-y-2.5 text-center">
-          <Link
-            href="/"
-            title={t("nav.home")}
-            className="mx-auto inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 font-medium text-primary transition hover:bg-primary/10"
-          >
-            <ArrowLeft className="size-4" aria-hidden="true" />
-            <Zap className="size-5" aria-hidden="true" />
-            ShadowTools
-          </Link>
-          <h1 className="title-page break-words text-foreground">
-            {title}
-          </h1>
-          {description && <p className="text-sm text-muted-foreground">{description}</p>}
-        </AppCardHeader>
-        <AppCardContent className="space-y-4">
+    <FadeIn className={cn("auth-stage", wide && "auth-stage-wide")}>
+      <div className="auth-hero">
+        <p className="auth-hero-title">
+          <span className="block">{hero.line1}</span>
+          <span className="auth-hero-accent block">{hero.line2}</span>
+        </p>
+        <p className="auth-hero-text">{hero.text}</p>
+      </div>
+      <div className="auth-card w-full">
+        <h1 className="break-words text-[1.75rem] font-[650] leading-snug tracking-tight text-title sm:text-[1.875rem]">{title}</h1>
+        <div className="auth-body">
           {children}
-          {footer && <div className="space-y-2 pt-1 text-center text-sm">{footer}</div>}
-        </AppCardContent>
-      </AppCard>
+          {footer && <div className="auth-footer text-center text-[0.9375rem]">{footer}</div>}
+        </div>
+      </div>
     </FadeIn>
   );
 }

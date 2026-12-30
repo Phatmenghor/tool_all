@@ -59,7 +59,7 @@ export function AppColorInput({
       <div className="flex items-stretch">
         <label
           className={cn(
-            "ui-swatch ui-hit-target relative shrink-0 cursor-pointer overflow-hidden rounded-lg border border-input",
+            "ui-swatch ui-hit-target relative shrink-0 cursor-pointer overflow-hidden rounded-xl border border-input",
             swatchClassName ?? "h-[var(--control-md)] w-12",
             "focus-within:z-10 focus-within:ring-2 focus-within:ring-ring coarse:min-h-[var(--touch-target)]",
             !swatchOnly && "rounded-r-none border-r-0",

@@ -27,7 +27,7 @@ export function OfflineBanner() {
     <div
       role="status"
       data-testid="offline-banner"
-      className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 border-b border-border bg-muted/95 px-4 py-2 text-xs font-medium text-foreground backdrop-blur-md sm:text-sm"
+      className="sticky top-0 z-50 flex flex-wrap items-center justify-center gap-3 border-b border-border bg-muted/95 px-4 py-2 text-sm text-foreground backdrop-blur-md"
     >
       <span className="inline-flex items-center gap-2">
         <WifiOff className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -36,9 +36,9 @@ export function OfflineBanner() {
       <AppButton
         bare
         onClick={() => window.location.reload()}
-        className="border-current/25 inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-0.5 text-xs font-medium transition-opacity hover:opacity-80"
+        className="border-current/25 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-3 text-sm font-medium transition-opacity hover:opacity-80"
       >
-        <RotateCcw className="h-3 w-3" aria-hidden="true" />
+        <RotateCcw className="h-4 w-4" aria-hidden="true" />
         <span>{t("common.retry")}</span>
       </AppButton>
     </div>

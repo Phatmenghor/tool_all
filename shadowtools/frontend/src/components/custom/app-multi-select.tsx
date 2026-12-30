@@ -97,7 +97,7 @@ export function AppMultiSelect({
           data-testid={aria["data-testid"]}
           disabled={disabled}
           className={cn(
-            "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
+            "ui-field group flex h-[var(--control-md)] w-full rounded-xl cursor-pointer select-none items-center justify-between gap-2 px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
             "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
             className,
           )}
@@ -108,7 +108,7 @@ export function AppMultiSelect({
           </span>
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={6} className="w-[var(--radix-popover-trigger-width)] min-w-64 rounded-2xl p-2 shadow-xl">
+      <PopoverContent align="start" sideOffset={6} className="w-[var(--radix-popover-trigger-width)] min-w-64 p-2 shadow-lg">
         <div className="flex items-center justify-between gap-2 px-1.5 pb-1.5 text-xs">
           <span />
           <span className="flex items-center gap-3">
@@ -140,7 +140,7 @@ export function AppMultiSelect({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={searchPlaceholder}
-              className="ui-field h-[var(--control-md)] w-full bg-muted pl-8 pr-3 text-xs coarse:min-h-[var(--touch-target)]"
+              className="ui-field h-[var(--control-md)] w-full rounded-full bg-muted pl-8 pr-3 text-xs coarse:min-h-[var(--touch-target)]"
             />
           </div>
         )}
@@ -159,7 +159,7 @@ export function AppMultiSelect({
                   aria-selected={active}
                   disabled={o.disabled}
                   onClick={() => toggle(o.value)}
-                  className="flex min-h-[var(--control-md)] w-full items-center gap-2.5 rounded-xl px-2.5 py-1 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 coarse:min-h-[var(--touch-target)]"
+                  className="flex min-h-[var(--control-md)] w-full items-center gap-2.5 rounded-lg px-2.5 py-1 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50 coarse:min-h-[var(--touch-target)]"
                 >
                   <span
                     className={cn(

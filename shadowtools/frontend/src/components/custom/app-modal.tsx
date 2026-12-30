@@ -17,6 +17,7 @@ export const APP_MODAL_SIZES = {
   full: "sm:max-w-[min(92vw,72rem)]",
 } as const;
 export type AppModalSize = keyof typeof APP_MODAL_SIZES;
+const LARGE = new Set<AppModalSize>(["2xl", "3xl", "full"]);
 
 export interface AppModalProps {
   open: boolean;
@@ -33,8 +34,13 @@ export function AppModal({ open, onClose, size = "lg", className, children }: Ap
         data-testid="app-modal"
         data-size={size}
         className={cn(
-          "flex max-h-[92vh] w-[calc(100vw-1.5rem)] flex-col gap-0 overflow-hidden rounded-2xl border border-border bg-card p-0 text-card-foreground shadow-xl",
+          "outline-none focus:outline-none focus-visible:outline-none focus-visible:ring-0 [&>button.absolute]:right-4 [&>button.absolute]:top-5",
+          "flex max-h-[92vh] w-[calc(100vw-1.5rem)] flex-col gap-0 overflow-hidden rounded-3xl border border-border bg-card p-0 text-card-foreground shadow-lg",
           APP_MODAL_SIZES[size],
+          LARGE.has(size) && "sm:rounded-[var(--r-sheet)]",
+          // phones: the same dialog docks to the bottom edge as a sheet (body scrolls, focus handling unchanged)
+          "max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:max-h-[92dvh] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-t-[var(--r-sheet)] max-sm:border-x-0 max-sm:border-b-0",
+          "max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:zoom-in-100 max-sm:data-[state=closed]:slide-out-to-left-0 max-sm:data-[state=open]:slide-in-from-left-0 max-sm:data-[state=closed]:slide-out-to-bottom max-sm:data-[state=open]:slide-in-from-bottom",
           className,
         )}
       >
@@ -91,12 +97,12 @@ export function AppModalHeader({ title, description, leading, badge, className }
   return (
     <header
       data-testid="app-modal-header"
-      className={cn("flex shrink-0 items-start gap-3 border-b border-border/80 px-6 py-3 pr-16", className)}
+      className={cn("flex min-h-[5rem] shrink-0 items-center gap-3.5 border-b border-border/80 bg-muted/30 px-6 py-3 pr-16", className)}
     >
       {leading}
       <div className="min-w-0 flex-1">
-        <div className="flex min-h-[var(--control-md)] min-w-0 items-center gap-2 coarse:min-h-[var(--touch-target)]">
-          <DialogTitle title={title} className="min-w-0 truncate text-lg font-medium [line-height:var(--line-ui)]">
+        <div className="flex min-w-0 items-center gap-2">
+          <DialogTitle title={title} className="min-w-0 title-card truncate">
             {title}
           </DialogTitle>
           {badge}
@@ -124,13 +130,13 @@ export function AppModalBody({ flush = false, error, className, children }: AppM
   return (
     <div
       data-testid="app-modal-body"
-      className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin]", !flush && "px-6 py-5 pb-6", className)}
+      className={cn("min-h-0 flex-1 overflow-y-auto overscroll-contain", !flush && "px-6 py-5 pb-6", className)}
     >
       {error && (
         <div
           role="alert"
           className={cn(
-            "mb-4 flex items-start gap-2 rounded-xl border border-destructive/40 bg-destructive/10 p-3 text-sm font-medium text-destructive",
+            "mb-4 flex items-start gap-2 rounded-[var(--r-alert)] border border-destructive/40 bg-destructive/10 p-3 text-sm font-medium text-destructive",
             flush && "mx-6 mt-4",
           )}
         >
@@ -155,7 +161,7 @@ export function AppModalFooter({ hint, className, children }: AppModalFooterProp
     <footer
       data-testid="app-modal-footer"
       className={cn(
-        "flex shrink-0 flex-col-reverse gap-2 border-t border-border/80 bg-muted/30 px-6 py-3.5 sm:flex-row sm:items-center sm:justify-between",
+        "flex shrink-0 flex-col-reverse gap-2 border-t border-border/80 bg-muted/30 px-6 py-3.5 max-sm:pb-[max(0.875rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:justify-between",
         className,
       )}
     >

@@ -94,7 +94,7 @@ export function PreviewModal({
         <DialogPrimitive.Content
           style={dragY > 0 ? { transform: `translateY(${dragY}px)`, transition: dragging ? "none" : undefined } : undefined}
           className={cn(
-            "fixed z-50 flex flex-col overflow-hidden bg-card text-card-foreground shadow-2xl outline-none duration-300",
+            "fixed z-50 flex flex-col overflow-hidden bg-card text-card-foreground shadow-lg outline-none duration-300",
             "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             // Mobile: native bottom sheet
             "inset-x-0 bottom-0 top-[calc(env(safe-area-inset-top)+10px)] rounded-t-[22px] border-t border-border/60",
@@ -112,7 +112,7 @@ export function PreviewModal({
         >
           {/* Grab handle + header (swipe down to dismiss on mobile) */}
           <div
-            className="shrink-0 touch-none border-b border-border/60 bg-card/95 backdrop-blur-xl sm:touch-auto"
+            className="shrink-0 touch-none border-b border-border/60 bg-toolbar backdrop-blur-xl sm:touch-auto"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -175,7 +175,7 @@ export function PreviewModal({
           </div>
 
           {footer && (
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-card/95 px-3 py-2.5 pb-[max(env(safe-area-inset-bottom),10px)] sm:px-5 sm:py-3">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-border/70 bg-toolbar px-3 py-2.5 pb-[max(env(safe-area-inset-bottom),10px)] sm:px-5 sm:py-3">
               {footer}
             </div>
           )}

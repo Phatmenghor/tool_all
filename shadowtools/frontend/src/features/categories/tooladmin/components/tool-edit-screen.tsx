@@ -15,6 +15,7 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
 import { useRouter } from "@/hooks/use-router";
+import { applyListChange } from "@/lib/list-patch";
 import { fetchAdminCategoryTreeService } from "@/features/categories/admin/store/thunks/admin-thunks";
 import { updateAdminToolService } from "@/features/categories/tooladmin/store/thunks/tooladmin-thunks";
 import { moveToolPlacement } from "@/features/categories/admin/services/categories-admin.service";
@@ -57,7 +58,7 @@ export function ToolEditScreen() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const tree = useAppSelector((s) => s.admin.tree);
-  const { state, load } = useAdminTool(slug);
+  const { state, load, patchContent } = useAdminTool(slug);
 
   const [routeState, setRouteState] = useState<EditRouteState>(DEFAULTS);
   const { initial, write } = useEncryptedRouteState<EditRouteState>(DEFAULTS, (next) => setRouteState(next));
@@ -73,8 +74,8 @@ export function ToolEditScreen() {
   }, [routeState, write]);
 
   useEffect(() => {
-    if (tree.length === 0) void dispatch(fetchAdminCategoryTreeService());
-  }, [tree.length, dispatch]);
+    void dispatch(fetchAdminCategoryTreeService());
+  }, [dispatch]);
 
   // Drop stale edit modal ids from ?q= once preview content finishes loading
   useEffect(() => {
@@ -200,7 +201,7 @@ export function ToolEditScreen() {
           <GuideTab
             toolId={tool.id}
             sections={preview.content.sections}
-            onChanged={load}
+            onChanged={(change) => patchContent((c) => ({ ...c, sections: applyListChange(c.sections, change, (s) => s.sectionKey) }))}
             search={routeState.secQ}
             onSearchChange={(secQ) => patchRoute({ secQ })}
             visibility={routeState.secVis}
@@ -219,7 +220,7 @@ export function ToolEditScreen() {
           <FaqTab
             toolId={tool.id}
             faqs={preview.content.faqs}
-            onChanged={load}
+            onChanged={(change) => patchContent((c) => ({ ...c, faqs: applyListChange(c.faqs, change, (f) => String(f.id)) }))}
             search={routeState.faqQ}
             onSearchChange={(faqQ) => patchRoute({ faqQ })}
             status={routeState.faqSt}

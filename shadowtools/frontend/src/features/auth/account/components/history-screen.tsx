@@ -31,7 +31,7 @@ export function HistoryScreen() {
         <EmptyState title={t("admin.feedback.historyEmpty")} />
       ) : (
         <AppSimpleTable
-          className="rounded-xl border bg-card"
+          className="rounded-2xl border border-border bg-card"
           rows={history}
           getRowKey={(h) => h.id}
           ariaLabel={t("studio.history")}

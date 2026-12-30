@@ -190,7 +190,7 @@ export function AdminTestFilesModal({
           <AppDialogDescription className="text-xs sm:text-sm">{t("admin.testFiles.subtitle")}</AppDialogDescription>
         </AppDialogHeader>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/25 px-5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-toolbar px-5 py-2.5">
           <AppTabs
             look="pill"
             value={tab}
@@ -332,7 +332,7 @@ export function AdminTestFilesModal({
           )}
         </div>
 
-        <AppDialogFooter className="flex flex-col-reverse gap-2 border-t border-border/70 bg-muted/20 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <AppDialogFooter className="flex flex-col-reverse gap-2 border-t border-border/70 bg-toolbar px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <AppButton
             type="button"
             variant="outline"

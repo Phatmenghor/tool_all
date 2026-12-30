@@ -33,7 +33,7 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
     <div
       data-testid="pdf-password-card"
       className={cn(
-        "mt-1.5 rounded-xl border p-3 sm:p-3.5",
+        "mt-1.5 rounded-2xl border p-3 sm:p-3.5",
         bad ? "border-destructive/40 bg-destructive/5" : "border-warning/30 bg-warning/5",
       )}
     >
@@ -76,7 +76,7 @@ export function PdfPasswordCard({ id, fileName, value, onChange, onUnlock, wrong
             bare
             disabled={disabled || unlocking}
             aria-pressed={show}
-            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
+            className="absolute inset-y-0 right-0 flex w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
             label={show ? t("pdfMeta.hidePassword") : t("pdfMeta.showPassword")}
             onClick={() => setShow((s) => !s)}
           >

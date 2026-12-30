@@ -3,7 +3,7 @@
 "use client";
 
 import { useOptionalI18n } from "@/context/i18n-provider";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Check, ChevronDown, Loader2, Search, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
@@ -13,8 +13,11 @@ export interface ComboboxOption {
   label: string;
   description?: string;
   searchText?: string;
+  /** @deprecated Options are text only; this is not rendered. */
   icon?: ReactNode;
   hint?: string;
+  /** Real number of items behind the option, shown on the right in the current language. */
+  count?: number;
   disabled?: boolean;
 }
 
@@ -28,7 +31,7 @@ export interface AppComboboxProps {
   emptyText?: string;
   disabled?: boolean;
   className?: string;
-  /** Visual variant: "pill" (default rounded search bar) or "field" (matches form SelectTrigger/Input). */
+  /** Kept for existing callers; both values use the same field geometry. */
   variant?: "pill" | "field";
   /** Whether a non-empty value shows an inline Clear (X) icon instead of ChevronDown. Defaults to true. */
   clearable?: boolean;
@@ -44,11 +47,17 @@ export interface AppComboboxProps {
   loading?: boolean;
   /** Shows a "clear" option that sets the value to "" (e.g. "All categories"). */
   clearLabel?: string;
+  /** Right-hand text of the clear option, e.g. the total count. */
+  clearHint?: string;
   leadingIcon?: ReactNode;
   "aria-label"?: string;
   "aria-invalid"?: boolean;
   "aria-describedby"?: string;
 }
+
+const SEARCH_THRESHOLD = 8;
+const OPTION_ROW =
+  "flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50";
 
 export function AppCombobox({
   id,
@@ -70,12 +79,13 @@ export function AppCombobox({
   onSearchChange,
   loading = false,
   clearLabel,
+  clearHint,
   leadingIcon,
   "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid,
   "aria-describedby": ariaDescribedBy,
 }: AppComboboxProps) {
-  const { t } = useOptionalI18n();
+  const { t, locale } = useOptionalI18n();
   const placeholder = placeholderProp ?? t("sharedUi.select");
   const searchPlaceholder = searchPlaceholderProp ?? t("sharedUi.search");
   const emptyText = emptyTextProp ?? t("sharedUi.nothingFound");
@@ -115,7 +125,33 @@ export function AppCombobox({
     setOpen(false);
   };
 
+  // the search box only for long lists; it stays once shown, so a short server answer does not remove it mid-typing
+  const [wasLong, setWasLong] = useState(false);
+  if (!wasLong && options.length > SEARCH_THRESHOLD) setWasLong(true);
+  const showSearch = wasLong || options.length > SEARCH_THRESHOLD || query !== "";
+
   const isField = variant === "field";
+  const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
+
+  const content = useRef<HTMLDivElement>(null);
+  const rows = () => Array.from(content.current?.querySelectorAll<HTMLButtonElement>('[role="option"]:not(:disabled)') ?? []);
+  const focusStart = () => {
+    const list = rows();
+    const target =
+      content.current?.querySelector<HTMLElement>("input") ?? list.find((el) => el.getAttribute("aria-selected") === "true") ?? list[0];
+    target?.focus();
+  };
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const inSearch = e.target instanceof HTMLInputElement;
+    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key) || (inSearch && e.key !== "ArrowDown")) return;
+    const list = rows();
+    if (!list.length) return;
+    e.preventDefault();
+    const at = list.indexOf(document.activeElement as HTMLButtonElement);
+    const to =
+      e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : e.key === "ArrowDown" ? at + 1 : at - 1;
+    list[(to + list.length) % list.length].focus();
+  };
 
   return (
     <Popover open={isOpen} onOpenChange={setOpen}>
@@ -131,18 +167,11 @@ export function AppCombobox({
           aria-describedby={ariaDescribedBy}
           disabled={disabled}
           data-testid={triggerTestId}
+          title={selected?.label}
           className={cn(
-            isField
-              ? cn(
-                  "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
-                  "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
-                  ariaInvalid && "border-destructive",
-                )
-              : cn(
-                  "flex h-[var(--control-lg)] w-full items-center gap-2.5 rounded-full border border-input bg-card px-4 text-left text-sm transition-colors",
-                  "hover:bg-muted disabled:opacity-50",
-                  isOpen && "ring-2 ring-primary",
-                ),
+            "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-1 text-left text-sm text-foreground coarse:min-h-[var(--touch-target)]",
+            "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
+            ariaInvalid && "border-destructive",
             className,
           )}
         >
@@ -183,57 +212,67 @@ export function AppCombobox({
       </PopoverTrigger>
 
       <PopoverContent
+        ref={content}
         align="start"
-        sideOffset={isField ? 6 : 8}
+        sideOffset={6}
+        collisionPadding={8}
+        onKeyDown={onKeyDown}
+        onOpenAutoFocus={(e) => {
+          e.preventDefault();
+          focusStart();
+        }}
         className={cn(
-          "w-[var(--radix-popover-trigger-width)] shadow-xl",
-          isField ? "min-w-72 rounded-2xl p-2" : "min-w-64 rounded-3xl p-2",
+          "w-[var(--radix-popover-trigger-width)] max-w-[calc(100vw-1rem)] rounded-[var(--r-menu)] p-2 shadow-lg",
+          isField ? "min-w-72" : "min-w-64",
         )}
       >
-        <div className="relative">
-          <Search
-            className={cn(
-              "pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground",
-              isField ? "h-3.5 w-3.5" : "h-4 w-4",
-            )}
-            aria-hidden="true"
-          />
-          <input
-            autoFocus
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            data-testid={searchInputTestId}
-            placeholder={searchPlaceholder}
-            className={cn(
-              "ui-field h-[var(--control-md)] w-full bg-muted coarse:min-h-[var(--touch-target)]",
-              isField ? "pl-8 pr-8 text-xs" : "rounded-full pl-9 pr-9 text-sm",
-            )}
-          />
-          {loading && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />}
-        </div>
+        {showSearch && (
+          <div className="relative mb-1.5">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+              aria-hidden="true"
+            />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              data-testid={searchInputTestId}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+              className="ui-field h-[var(--control-md)] w-full rounded-xl bg-muted pl-9 pr-9 text-sm coarse:min-h-[var(--touch-target)]"
+            />
+            {loading && <Loader2 className="absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-muted-foreground" />}
+          </div>
+        )}
 
-        {headerSlot && !query.trim() && <div className="mt-1.5">{headerSlot}</div>}
+        {headerSlot && !query.trim() && <div className="mb-1.5">{headerSlot}</div>}
 
-        <div role="listbox" className={cn("max-h-64 space-y-0.5 overflow-y-auto", isField ? "mt-1.5 pr-0.5" : "mt-2")}>
+        <div
+          role="listbox"
+          aria-label={ariaLabel ?? placeholder}
+          className="max-h-[min(20rem,calc(var(--radix-popover-content-available-height,24rem)-5rem))] space-y-0.5 overflow-y-auto"
+        >
           {clearLabel && !query && (
             <button
               type="button"
+              role="option"
+              aria-selected={!value}
               onClick={() => pick("")}
-              className={cn(
-                "flex w-full items-center gap-3 text-left transition-colors hover:bg-accent",
-                isField ? "rounded-xl px-2.5 py-2 text-xs" : "rounded-2xl px-3 py-2.5 text-sm",
-                !value && "bg-primary/10 font-medium text-primary",
-              )}
+              className={cn(OPTION_ROW, !value && "bg-selected font-semibold text-selected-foreground")}
             >
-              <span className="flex-1 truncate">{clearLabel}</span>
-              {!value && <Check className="h-4 w-4 shrink-0" />}
+              <span className="min-w-0 flex-1 break-words">{clearLabel}</span>
+              {clearHint && <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{clearHint}</span>}
+              {!value && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
             </button>
           )}
+          {visible.length === 0 && loading && !showSearch && (
+            <Loader2 className="mx-auto my-4 h-4 w-4 animate-spin text-muted-foreground" />
+          )}
           {visible.length === 0 && !loading ? (
-            <p className={cn("py-6 text-center text-muted-foreground", isField ? "text-xs" : "text-sm")}>{emptyText}</p>
+            <p className="py-6 text-center text-sm text-muted-foreground">{emptyText}</p>
           ) : (
             visible.map((o) => {
               const active = o.value.toLowerCase() === normValue;
+              const right = o.hint ?? (o.count === undefined ? undefined : numbers.format(o.count));
               return (
                 <button
                   key={o.value}
@@ -241,24 +280,16 @@ export function AppCombobox({
                   role="option"
                   aria-selected={active}
                   disabled={o.disabled}
+                  title={o.label}
                   onClick={() => pick(o.value)}
-                  className={cn(
-                    "flex w-full items-center justify-between gap-2 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50",
-                    isField ? "rounded-xl px-2.5 py-2 text-xs" : "rounded-2xl px-3 py-2.5 text-sm",
-                    active && "bg-primary/10 font-medium text-primary",
-                  )}
+                  className={cn(OPTION_ROW, active && "bg-selected font-semibold text-selected-foreground")}
                 >
-                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                    {o.icon}
-                    <div className="min-w-0 flex-1">
-                      <div className="truncate font-medium text-foreground">{o.label}</div>
-                      {o.description && <div className="truncate text-xs font-normal text-muted-foreground">{o.description}</div>}
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {o.hint && <span className="font-mono text-xs tabular-nums text-muted-foreground">{o.hint}</span>}
-                    {active && <Check className={cn("shrink-0 text-primary", isField ? "h-3.5 w-3.5" : "h-4 w-4")} aria-hidden="true" />}
-                  </div>
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-2 break-words">{o.label}</span>
+                    {o.description && <span className="block truncate text-xs font-normal text-muted-foreground">{o.description}</span>}
+                  </span>
+                  {right && <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{right}</span>}
+                  {active && <Check className="h-4 w-4 shrink-0" aria-hidden="true" />}
                 </button>
               );
             })

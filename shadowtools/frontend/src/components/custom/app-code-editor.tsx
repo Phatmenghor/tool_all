@@ -143,7 +143,7 @@ export function AppCodeEditor({
         "flex flex-col overflow-hidden bg-background/80",
         fullscreen
           ? "fixed inset-0 z-[9999] h-dvh w-screen rounded-none border-0 bg-background shadow-xl"
-          : "rounded-xl border border-border/70",
+          : "rounded-[var(--r-editor)] border border-border/70",
         className,
       )}
       data-testid="app-code-editor"
@@ -151,7 +151,7 @@ export function AppCodeEditor({
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3 py-1.5 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1 rounded-md border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-xs font-medium uppercase tracking-wide text-foreground">
+          <span className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-background/80 px-1.5 py-0.5 font-mono text-xs font-medium uppercase tracking-wide text-foreground">
             <Code2 className="h-3 w-3 text-primary" aria-hidden="true" />
             {language}
           </span>
@@ -167,7 +167,7 @@ export function AppCodeEditor({
               {t(jsonState.valid ? "sharedUi.validJson" : "sharedUi.invalidJson")}
             </span>
           )}
-          {modified && <span className="rounded-md bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">{t("sharedUi.modified")}</span>}
+          {modified && <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">{t("sharedUi.modified")}</span>}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">

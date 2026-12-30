@@ -52,7 +52,6 @@
     "expected",
     "actual",
     "suggestions",
-    "hasAttachment",
     "automatedEvidence"
   ],
   "automatedEvidence": [
@@ -61,38 +60,6 @@
     "note",
     "testedAt",
     "gitCommit"
-  ],
-  "history": [
-    "at",
-    "source",
-    "previousStatus",
-    "newStatus",
-    "checklist",
-    "remarks",
-    "expected",
-    "actual",
-    "issueType",
-    "severity",
-    "testedBy",
-    "toolVersion",
-    "gitCommit",
-    "retestReason"
-  ],
-  "stats": [
-    "total",
-    "automatedPassed",
-    "automatedFailed",
-    "manualPassed",
-    "manualFailed",
-    "manualPending",
-    "inProgress",
-    "retestRequired",
-    "blocked",
-    "fullyVerified",
-    "remaining",
-    "automatedPercent",
-    "manualPercent",
-    "overallPercent"
   ],
   "bulkResult": [
     "processed",
@@ -145,8 +112,7 @@
     "severity",
     "hasRemarks",
     "hasUnresolved",
-    "quickFilter",
-    "toolIds"
+    "quickFilter"
   ],
   "testStatuses": [
     "NOT_TESTED",

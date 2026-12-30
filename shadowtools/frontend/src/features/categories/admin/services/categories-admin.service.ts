@@ -1,4 +1,4 @@
-/* Admin categories API (body-based POST): tree, CRUD, reorder, move and tool placement / links. */
+/* Admin categories API (body-based POST): tree, CRUD and tool placement / links. */
 import { axiosClientWithAuth } from "@/utils/axios";
 import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import type { CategoryNode, CategorySummary, ToolSummary } from "@/features/categories";
@@ -6,6 +6,9 @@ import type { CategoryDetail, CategoryPayload, ToolLinks, ToolPlacementBody } fr
 
 const A = API_ENDPOINTS.ADMIN;
 const post = async <T>(url: string, body: unknown): Promise<T> => (await axiosClientWithAuth.post(url, body)).data.data;
+
+/** Paged list endpoint: `level: 0` for the categories, `parentId` for the children of one node, `level: 1` alone for every subcategory. */
+export const CATEGORIES_LIST_ENDPOINT = A.CATEGORIES_ALL;
 
 /** The whole tree with every status, empty nodes included. */
 export const fetchAdminCategoryTree = () => post<CategoryNode[]>(A.CATEGORIES_TREE, {});
@@ -24,14 +27,6 @@ export const updateCategory = (id: string, payload: Partial<CategoryPayload>) =>
 export const deleteCategory = async (id: string): Promise<void> => {
   await post(A.CATEGORIES_DELETE, { id });
 };
-
-/** Sets the order of the siblings of `parentId` (all categories when absent); `ids` must be exactly those siblings. */
-export const reorderCategories = (ids: string[], parentId?: string | null) =>
-  post<CategorySummary[]>(A.CATEGORIES_REORDER, { parentId: parentId ?? undefined, ids });
-
-/** Re-parents a node (and its subtree), optionally at a 1-based position. */
-export const moveCategory = (id: string, newParentId: string | null, position?: number) =>
-  post<CategorySummary>(A.CATEGORIES_MOVE, { id, newParentId: newParentId ?? undefined, position });
 
 /** Sets the primary subcategory (and group) of a tool. */
 export const moveToolPlacement = (body: ToolPlacementBody) => post<ToolSummary>(A.CATEGORY_TOOLS_MOVE, body);

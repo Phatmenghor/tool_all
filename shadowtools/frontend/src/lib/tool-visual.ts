@@ -12,7 +12,7 @@ import { unitGroupOf, type UnitGroup } from "@/lib/unit-tools";
 import { randomGroupOf, type RandomGroup } from "@/lib/random-tools";
 import { colorGroupOf, type ColorGroup } from "@/lib/color-tools";
 import { fontGroupOf, type FontGroup } from "@/lib/font-tools";
-import { extraVisual } from "@/lib/extra-visual";
+import { extraVisual, keywordIcon } from "@/lib/extra-visual";
 import { ALargeSmall, Baseline, Brackets, Heading, LetterText, LineHeight, MoveHorizontal, ScanText, Variable } from "lucide-react";
 import {
   ArrowUpDown,
@@ -866,9 +866,11 @@ export function toolVisual(slug: string): ToolVisual {
     const base = (IMAGE_HUE[group] + h - 18 + 360) % 360;
     return { Icon: IMAGE_ICONS[slug] ?? (group === "convert" ? ImageUp : ImageDown), ...g(base, (base + 24) % 360) };
   }
-  const rule = RULES.find((r) => r.match.test(slug));
+  // RULES describe PDF tools; elsewhere their substrings mislead ("design" is not "sign", "password" is not "word").
+  const pdf = slug.includes("pdf");
+  const rule = pdf ? RULES.find((r) => r.match.test(slug)) : undefined;
   if (rule) return { Icon: rule.Icon, ...g(rule.hue[0], rule.hue[1]) };
   let h = 0;
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return { Icon: slug.includes("pdf") ? FileText : Wrench, ...g(h, (h + 30) % 360) };
+  return { Icon: pdf ? FileText : (keywordIcon(slug) ?? Wrench), ...g(h, (h + 30) % 360) };
 }

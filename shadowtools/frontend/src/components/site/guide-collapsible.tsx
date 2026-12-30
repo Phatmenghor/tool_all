@@ -19,7 +19,7 @@ export function GuideCollapsible({
   title: ReactNode;
   icon?: ReactNode;
   defaultOpen?: boolean;
-  /** `section` = bolder row for About / Good to know; `item` = lighter row for FAQ questions. */
+  /** `section` = larger row for About / Good to know; `item` = regular row for FAQ questions. */
   variant?: "section" | "item";
   children: ReactNode;
 }) {
@@ -35,13 +35,13 @@ export function GuideCollapsible({
           aria-controls={`${id}-panel`}
           onClick={() => setOpen((o) => !o)}
           className={cn(
-            "group -mx-1.5 flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring coarse:min-h-[var(--touch-target)]",
-            variant === "section" ? "text-sm font-medium text-foreground" : "text-sm font-medium text-foreground",
+            "group -mx-1.5 flex min-h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-3 rounded-xl px-1.5 py-2 text-left leading-relaxed transition-colors duration-200 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring coarse:min-h-[var(--touch-target)]",
+            variant === "section" ? "text-base font-medium text-foreground" : "text-sm font-medium text-foreground",
           )}
         >
           <span className="flex min-w-0 items-center gap-2.5">
             {icon && <span className="pointer-events-none inline-flex shrink-0 items-center">{icon}</span>}
-            <span className="min-w-0 truncate">{title}</span>
+            <span className="min-w-0 break-words">{title}</span>
           </span>
           <ChevronDown
             className={cn(

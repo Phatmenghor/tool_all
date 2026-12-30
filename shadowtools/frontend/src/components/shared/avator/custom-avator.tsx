@@ -100,11 +100,11 @@ export const CustomAvatar: React.FC<CustomerAvatarProps> = ({ imageUrl, name, si
           onMouseEnter={handlePreviewMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="relative rounded-2xl border border-border bg-card p-6 text-card-foreground shadow-2xl">
+          <div className="relative rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-lg">
             <div className="flex flex-col items-center gap-4">
               {/* Loading spinner */}
               {imageLoading && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-2xl bg-card/80">
+                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-3xl bg-card/80">
                   <div className="flex flex-col items-center gap-3">
                     <div className="h-12 w-12 animate-spin motion-reduce:animate-none rounded-full border-4 border-primary/30 border-t-primary"></div>
                     <p className="text-sm text-muted-foreground">{t("common.loadingImage")}</p>

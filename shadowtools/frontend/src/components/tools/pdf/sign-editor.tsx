@@ -354,7 +354,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
       </div>
 
       {panel === "draw" && (
-        <div className="space-y-2 rounded-xl border border-border/70 p-3">
+        <div className="space-y-2 rounded-2xl border border-border/70 p-3">
           <canvas
             ref={canvasRef}
             width={560}
@@ -413,7 +413,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
         </div>
       )}
       {panel === "type" && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border/70 p-3">
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border/70 p-3">
           <AppInput
             aria-label={tr("Typed signature")}
             value={typed}
@@ -500,7 +500,7 @@ export function SignEditor({ files, stamps, onChange, disabled }: Props) {
                 data-testid="sign-trash"
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border shadow-lg backdrop-blur transition-all duration-150 motion-reduce:transition-none",
+                  "pointer-events-none absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center rounded-full border shadow-md backdrop-blur transition-all duration-150 motion-reduce:transition-none",
                   overTrash
                     ? "h-14 w-14 border-destructive bg-destructive text-destructive-foreground"
                     : "h-11 w-11 border-border bg-card/95 text-foreground",

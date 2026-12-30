@@ -164,7 +164,7 @@ function antigravity() {
 }
 
 function tasks() {
-  const file = join(root, "docs/TASKS.tsv");
+  const file = join(root, ".ai/work/tasks/QUEUE.tsv");
   return existsSync(file) ? readFileSync(file, "utf8").split("\n").slice(1).map((l) => l.split("\t")) : [];
 }
 

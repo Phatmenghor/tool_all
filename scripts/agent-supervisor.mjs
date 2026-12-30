@@ -41,7 +41,9 @@ const sh = (cmd, args) => {
   }
 };
 const note = (text) => appendFileSync(file("docs/parallel/supervisor-history.log"), `${new Date().toISOString().slice(0, 19)} ${text}\n`);
-const rows = () => readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").slice(1).filter(Boolean).map((l) => {
+/* The queue is local and may not exist yet on a fresh clone. */
+const queueText = () => (existsSync(file(".ai/work/tasks/QUEUE.tsv")) ? readFileSync(file(".ai/work/tasks/QUEUE.tsv"), "utf8") : "");
+const rows = () => queueText().split("\n").slice(1).filter(Boolean).map((l) => {
   const [id, status, owner, at, title] = l.split("\t");
   return { id, status, owner, at, title };
 });
@@ -133,7 +135,7 @@ function machine() {
 }
 function tasksDone(hours) {
   const cutoff = Date.now() - hours * 3_600_000;
-  return readFileSync(file("docs/TASKS.tsv"), "utf8").split("\n").filter((l) => {
+  return queueText().split("\n").filter((l) => {
     const c = l.split("\t");
     return c[1] === "done" && Date.parse(c[3]?.replace(" ", "T") + ":00") >= cutoff;
   }).length;

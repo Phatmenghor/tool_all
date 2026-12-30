@@ -201,7 +201,7 @@ export function KeyValueReport({
             ))}
           </dl>
         )}
-        <pre className="max-w-full whitespace-pre-wrap break-words rounded-xl border bg-background p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">{data.result}</pre>
+        <pre className="max-w-full whitespace-pre-wrap break-words rounded-2xl border bg-editor p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">{data.result}</pre>
       </div>
     );
   }
@@ -246,7 +246,7 @@ export function KeyValueReport({
             <div key={k} className="min-w-0 border-b py-1.5 sm:col-span-2">
               <dt className="mb-1 text-muted-foreground">{nice(k)}</dt>
               <dd>
-                <pre className="max-w-full whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-3 text-xs leading-relaxed [overflow-wrap:anywhere]">
+                <pre className="max-w-full whitespace-pre-wrap break-words rounded-lg border border-border bg-editor p-3 text-xs leading-relaxed [overflow-wrap:anywhere]">
                   {JSON.stringify(v, null, 2)}
                 </pre>
               </dd>

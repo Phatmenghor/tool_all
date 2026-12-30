@@ -16,6 +16,7 @@ import { countActiveFilters, ROUTE_UI_DEFAULTS, useListUiState, type RouteUiStat
 import { useStore } from "react-redux";
 import { useAppDispatch, useAppSelector, type RootState } from "@/redux/store";
 import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
+import { addToPage, clearPage, emptiesLaterPage, removeFromPage, updateInPage } from "@/lib/list-patch";
 
 export type { PagedData };
 
@@ -25,6 +26,8 @@ interface Options<F extends Record<string, string>> {
   pageSize?: number;
   /** Initial filter values; "ALL" means "no filter". */
   filters?: F;
+  /** Name of this table when several share one endpoint, so each keeps its own last view (default: the endpoint). */
+  listId?: string;
   /** Field used to identify a row in ?q= (default "id"). */
   idKey?: string;
   /** Last step before a request: reshape the body (e.g. one picked value into an array field). Keep it a stable reference. */
@@ -39,6 +42,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   filters: initialFilters,
   idKey = "id",
   mapParams,
+  listId = endpoint,
 }: Options<F>) {
   const defaults = useMemo(
     () =>
@@ -74,7 +78,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   const dispatch = useAppDispatch();
   const reduxStore = useStore<RootState>();
   // without ?q= (e.g. back from a detail page through a menu link) the table opens on its last view, kept in Redux
-  const savedView = useAppSelector((s) => s.listCache.views[endpoint]) as (Base & F & RouteUiState) | undefined;
+  const savedView = useAppSelector((s) => s.listCache.views[listId]) as (Base & F & RouteUiState) | undefined;
   const start = split((initial ?? (savedView ? { ...defaults, ...savedView } : defaults)) as Base & F & RouteUiState);
   // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   if (committed.current === "" && start.base.search) committed.current = start.base.search;
@@ -103,7 +107,7 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
   useEffect(() => {
     const view = { search: trimmed, pageNo: page, pageSize, ...filters, ...uiState.routeState } as Base & F & RouteUiState;
     write(view);
-    dispatch(listCacheActions.storeView({ list: endpoint, view: view as unknown as Record<string, unknown> }));
+    dispatch(listCacheActions.storeView({ list: listId, view: view as unknown as Record<string, unknown> }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trimmed, page, pageSize, filters, uiState.routeState]);
 
@@ -164,6 +168,20 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, items, uiState.ui]);
 
+  // writes patch the loaded page: no request, no loading state (the write itself already dropped the cached pages)
+  const patch = (change: (d: PagedData<T>) => PagedData<T>) => setData((d) => (d ? change(d) : d));
+  /** Put the row the create API returned first. */
+  const addItem = (row: T) => patch((d) => addToPage(d, row, rowId));
+  /** Replace a row with the one the update API returned. */
+  const updateItem = (row: T) => patch((d) => updateInPage(d, row, rowId));
+  /** Drop a deleted row; an emptied later page goes back one. */
+  const removeItem = (id: string) => {
+    patch((d) => removeFromPage(d, id, rowId));
+    if (emptiesLaterPage(items.length, page)) setPage(page - 1);
+  };
+  /** Every row matching the filters was deleted. */
+  const clearItems = () => patch((d) => clearPage<T, PagedData<T>>(d));
+
   const setSearch = (v: string) => setSearchState(v);
   const commitSearch = (v: string) => {
     committed.current = v;
@@ -199,6 +217,10 @@ export function useServerList<T, F extends Record<string, string> = Record<strin
     setFilter,
     clearFilters,
     reload: load,
+    addItem,
+    updateItem,
+    removeItem,
+    clearItems,
     /** The exact request body the list is using now (search, paging, filters, sort), e.g. for export or bulk delete. */
     params,
     ui: uiState.ui,

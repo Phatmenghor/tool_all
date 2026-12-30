@@ -28,9 +28,8 @@ export const categoryServerService = {
     }
   },
 
-  getAllTools: (pageSize = 100) => serverPost<Paged<ToolSummary>>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, { pageSize, sortBy: "sortOrder" }),
-
-  getFeaturedTools: (pageSize = 8) => serverPost<Paged<ToolSummary>>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, { pageSize, featured: true }),
+  /** First page of the catalog, with the same body the tools explorer sends, so the client does not fetch it again. */
+  getToolsPage: (pageSize: number) => serverPost<Paged<ToolSummary>>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, { pageNo: 1, pageSize }),
 
   getToolDetail: (slug: string) => serverGet<ToolDetail>(API_ENDPOINTS.PUBLIC.TOOL_DETAIL(slug)),
 
@@ -42,14 +41,15 @@ export const categoryServerService = {
 
   getPublicSettings: (revalidate = 120) => serverGetOptional<Record<string, string>>(API_ENDPOINTS.PUBLIC.SETTINGS, {}, revalidate),
 
-  getHomePageData: async () => {
-    const [tree, popular, all, featured, settings] = await Promise.all([
+  getHomePageData: async (pageSize: number) => {
+    const [tree, popular, firstPage, settings] = await Promise.all([
       categoryServerService.getTree().catch(() => [] as CategoryNode[]),
-      categoryServerService.getPopularTools(8),
-      categoryServerService.getAllTools(100),
-      categoryServerService.getFeaturedTools(8).catch(() => ({ content: [] as ToolSummary[] })),
+      // a wide pool: the popular section picks a mix of families from it
+      categoryServerService.getPopularTools(40),
+      // on failure the explorer loads the page itself
+      categoryServerService.getToolsPage(pageSize).catch(() => undefined),
       categoryServerService.getPublicSettings(120),
     ]);
-    return { tree, popular, all: all.content, featured: featured.content, settings };
+    return { tree, popular, firstPage, settings };
   },
 };

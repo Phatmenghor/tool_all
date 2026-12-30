@@ -17,25 +17,30 @@ function ChildCard({ node }: { node: CategorySummary }) {
     <AppLink
       href={ROUTES.PUBLIC.CATEGORY(node.path)}
       data-testid={`child-${node.slug}`}
-      className="group flex h-full min-w-0 flex-col items-start gap-2 rounded-2xl border border-border bg-card p-3 light:p-4 transition-colors hover:border-primary/40"
+      className="ui-card-link group flex h-full min-w-0 flex-col items-stretch gap-3 p-5 text-foreground hover:text-foreground sm:p-7"
     >
-      <span className="flex w-full min-w-0 items-center gap-2">
+      <span className="flex w-full min-w-0 items-center gap-3.5">
         <CategoryIconBadge
           name={node.icon}
           path={node.path || node.slug}
-          className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"
+          className="grid size-12 shrink-0 place-items-center rounded-2xl sm:size-14"
+          iconClassName="size-6 sm:size-7"
         />
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-medium" title={node.name}>
+          <span className="title-category-card block break-words" title={node.name}>
             {node.name}
           </span>
-          <span className="block text-xs text-muted-foreground">
+          <span className="block text-sm text-muted-foreground">
             {node.implementedTools === 1 ? t("category.toolCountOne") : t("category.toolCount", { count })}
           </span>
         </span>
-        <ArrowRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <ArrowRight
+          className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
       </span>
-      {node.description && <span className="line-clamp-2 text-xs text-muted-foreground">{node.description}</span>}
+      {node.description && <span className="card-desc line-clamp-2">{node.description}</span>}
     </AppLink>
   );
 }
@@ -43,7 +48,7 @@ function ChildCard({ node }: { node: CategorySummary }) {
 /** Responsive grid of child nodes. */
 export function ChildGrid({ nodes }: { nodes: readonly CategorySummary[] }) {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="ui-card-grid">
       {nodes.map((n) => (
         <ChildCard key={n.id} node={n} />
       ))}
@@ -55,9 +60,9 @@ export function ChildGrid({ nodes }: { nodes: readonly CategorySummary[] }) {
 export function ToolRow({ title, tools, testId }: { title: string; tools: readonly ToolSummary[]; testId: string }) {
   if (tools.length === 0) return null;
   return (
-    <section aria-label={title} data-testid={testId} className="space-y-3">
+    <section aria-label={title} data-testid={testId} className="space-y-5">
       <h2 className="title-section">{title}</h2>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="ui-card-grid">
         {tools.slice(0, 8).map((t) => (
           <ToolCard key={t.id} tool={t} />
         ))}

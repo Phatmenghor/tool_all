@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import type { CodeLanguage } from "../lib/types";
 import { LINE_HEIGHT, Line, HIGHLIGHT_LIMIT } from "./code-view";
 
-interface Props {
+export interface CodeEditorProps {
   value: string;
   onChange: (v: string) => void;
   language?: CodeLanguage;
@@ -43,7 +43,7 @@ export function CodeEditor({
   autoFocus,
   className,
   ...aria
-}: Props) {
+}: CodeEditorProps) {
   const area = useRef<HTMLTextAreaElement>(null);
   const gutter = useRef<HTMLDivElement>(null);
   const tintRef = useRef<HTMLDivElement>(null);
@@ -85,19 +85,19 @@ export function CodeEditor({
   const bad = errorLine && errorLine > 0 ? errorLine : null;
 
   return (
-    <div className={cn("relative flex h-full min-h-0 overflow-hidden bg-card font-mono text-[13px]", className)} data-testid="code-editor">
+    <div className={cn("relative flex h-full min-h-0 overflow-hidden code-surface font-mono text-[15px]", className)} data-testid="code-editor">
       {!wrap && (
         <div
           ref={gutter}
           aria-hidden="true"
-          className="shrink-0 select-none overflow-hidden border-r border-border bg-muted/30 py-2 text-right tabular-nums text-muted-foreground"
+          className="code-gutter shrink-0 select-none overflow-hidden py-2 text-right tabular-nums"
           style={{ minWidth: gutterWidth }}
         >
           {lines.map((_, i) => (
             <div
               key={i}
               style={{ height: LINE_HEIGHT }}
-              className={cn("px-2 leading-5", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}
+              className={cn("px-2 leading-[26px]", bad === i + 1 && "bg-destructive/20 font-semibold text-destructive")}
             >
               {i + 1}
             </div>
@@ -113,10 +113,10 @@ export function CodeEditor({
             className="pointer-events-none absolute inset-0 overflow-hidden py-2 [scrollbar-gutter:stable]"
           >
             {lines.map((l, i) => (
-              <div key={i} style={{ minHeight: LINE_HEIGHT }} className={cn("flex leading-5", bad === i + 1 && "bg-destructive/10")}>
+              <div key={i} style={{ minHeight: LINE_HEIGHT }} className={cn("flex leading-[26px]", bad === i + 1 && "bg-destructive/10")}>
                 <div
                   className={cn(
-                    "shrink-0 select-none border-r border-border bg-muted/30 px-2 text-right tabular-nums text-muted-foreground",
+                    "code-gutter shrink-0 select-none px-2 text-right tabular-nums",
                     bad === i + 1 && "bg-destructive/20 font-semibold text-destructive",
                   )}
                   style={{ width: gutterWidth }}
@@ -137,7 +137,7 @@ export function CodeEditor({
                   <div
                     key={i}
                     style={{ height: LINE_HEIGHT }}
-                    className={cn("whitespace-pre px-3 leading-5", bad === i + 1 && "bg-destructive/10")}
+                    className={cn("whitespace-pre px-3 leading-[26px]", bad === i + 1 && "bg-destructive/10")}
                   >
                     <Line text={l} lang={language} tint />
                   </div>
@@ -167,8 +167,8 @@ export function CodeEditor({
           style={{ lineHeight: `${LINE_HEIGHT}px`, ...(wrap && { left: gutterWidth, width: `calc(100% - ${gutterWidth})` }) }}
           className={cn(
             wrap ? "whitespace-pre-wrap break-words [scrollbar-gutter:stable]" : "whitespace-pre",
-            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[13px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[13px]",
-            tint ? "text-transparent caret-foreground selection:bg-primary/25 selection:text-transparent" : "text-foreground",
+            "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[15px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[15px]",
+            tint ? "text-transparent caret-[color:var(--code-cursor)] selection:bg-primary/25 selection:text-transparent" : "text-[color:var(--code-fg)]",
           )}
           data-testid="code-editor-input"
         />

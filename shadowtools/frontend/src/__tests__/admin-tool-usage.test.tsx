@@ -50,7 +50,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 vi.mock("@/hooks/use-router", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn(), back: vi.fn() }) }));
-const unwrap = vi.hoisted(() => vi.fn(async () => ({ deleted: 2 })));
+const unwrap = vi.hoisted(() => vi.fn(async () => ({})));
 const dispatch = vi.hoisted(() => vi.fn((a: unknown) => (typeof a === "function" ? { unwrap } : a)));
 vi.mock("@/redux/store", () => ({ useAppDispatch: () => dispatch, useAppSelector: (sel: (s: unknown) => unknown) => sel(state) }));
 vi.mock("react-redux", async (orig) => ({ ...(await orig<object>()), useStore: () => ({ getState: () => state }) }));
@@ -69,11 +69,8 @@ vi.mock("@/hooks/use-public-categories", () => ({
     search: vi.fn(),
   }),
 }));
-const exportFn = vi.hoisted(() => vi.fn(async () => ({ blob: new Blob(["x"]), fileName: "tool-usage-test.csv" })));
 vi.mock("@/features/tool-usage/store/thunks/tool-usage-thunks", async (orig) => ({
   ...(await orig<object>()),
-  exportToolUsage: exportFn,
-  deleteAllToolUsageService: (b: unknown) => ({ type: "deleteAll", b }),
   deleteToolUsageService: (b: unknown) => ({ type: "delete", b }),
   fetchToolUsageStatsService: (b: unknown) => ({ type: "stats", b }),
   createToolUsageService: (b: unknown) => ({ type: "create", b }),
@@ -98,8 +95,6 @@ beforeEach(() => {
       dispatchEvent: () => false,
     }),
   });
-  URL.createObjectURL = vi.fn(() => "blob:x");
-  URL.revokeObjectURL = vi.fn();
   post.mockImplementation(async (url: string) => {
     if (url.endsWith("/tool-usage/all"))
       return { data: { data: { content: [row, registered], pageNo: 1, pageSize: 15, totalElements: 2, totalPages: 1 } } };
@@ -118,8 +113,6 @@ describe("Admin tool usage page", () => {
     expect(screen.getByText("ann@example.com")).toBeInTheDocument();
     expect(screen.getByText("abcdef1234")).toBeInTheDocument();
     expect(screen.getAllByText("Test").length).toBeGreaterThan(0);
-    expect(screen.getByTestId("usage-summary")).toHaveTextContent("2 records");
-    expect(screen.getByTestId("usage-summary")).toHaveTextContent("3 test records");
     expect(listBodies()[0]).toMatchObject({ pageNo: 1, pageSize: 15 });
     expect(post.mock.calls.every(([u]) => !String(u).includes("?"))).toBe(true);
   });
@@ -140,34 +133,12 @@ describe("Admin tool usage page", () => {
     await waitFor(() => expect(listBodies().some((b) => b.search === "merge")).toBe(true));
   });
 
-  it("exports the filtered rows to a CSV file without paging fields", async () => {
+  it("offers no export or bulk delete, only the records and single-row actions", async () => {
     render(<UsagePage />);
     await screen.findByText("Merge PDF");
-    fireEvent.click(screen.getByTestId("usage-export"));
-    await waitFor(() => expect(exportFn).toHaveBeenCalled());
-    const body = (exportFn.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
-    expect(body).toMatchObject({ maxRows: 50000 });
-    expect(body).not.toHaveProperty("pageNo");
-    expect(body).not.toHaveProperty("pageSize");
-  });
-
-  it("bulk delete needs the typed confirmation and sends confirm: true with the current filters", async () => {
-    render(<UsagePage />);
-    await screen.findByText("Merge PDF");
-    fireEvent.click(screen.getByTestId("usage-delete-all"));
-    const dialog = await screen.findByRole("dialog");
-    expect(dialog).toHaveTextContent("2 records");
-    const confirm = within(dialog).getByRole("button", { name: /Delete permanently/ });
-    expect(confirm).toBeDisabled();
-    fireEvent.change(within(dialog).getByRole("textbox"), { target: { value: "DELETE" } });
-    await waitFor(() => expect(confirm).toBeEnabled());
-    fireEvent.click(confirm);
-    await waitFor(() => expect(dispatch.mock.calls.some(([a]) => (a as { type?: string }).type === "deleteAll")).toBe(true));
-    const action = dispatch.mock.calls
-      .map(([a]) => a as { type?: string; b?: Record<string, unknown> })
-      .find((a) => a.type === "deleteAll")!;
-    expect(action.b).toMatchObject({ confirm: true });
-    expect(action.b).not.toHaveProperty("pageNo");
+    expect(screen.queryByTestId("usage-export")).toBeNull();
+    expect(screen.queryByTestId("usage-delete-all")).toBeNull();
+    expect(screen.queryByTestId("usage-summary")).toBeNull();
   });
 
   it("opens the new-record form with the tool picker", async () => {

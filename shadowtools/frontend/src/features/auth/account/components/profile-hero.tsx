@@ -31,7 +31,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
     <div className={className}>
       {/* cover photo */}
       <div
-        className={cn("relative h-40 w-full overflow-hidden bg-secondary sm:h-72", rounded === "all" ? "rounded-3xl" : "sm:rounded-b-3xl")}
+        className={cn("relative h-40 w-full overflow-hidden bg-secondary sm:h-72", rounded === "all" ? "rounded-2xl" : "sm:rounded-b-2xl")}
       >
         <AppImage
           src={currentUser.coverUrl}
@@ -44,7 +44,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
           bare
           onClick={() => coverInput.current?.click()}
           disabled={busy === "coverUrl"}
-          className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-medium shadow-lg ring-1 ring-border hover:bg-muted"
+          className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-xl bg-background px-3 py-2 text-sm font-medium ring-1 ring-border hover:bg-muted"
         >
           {busy === "coverUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
           <span className="hidden sm:inline">
@@ -68,7 +68,7 @@ export function ProfileHero({ rounded = "bottom", className }: { rounded?: "bott
             label={t("profile.changePhoto")}
             onClick={() => avatarInput.current?.click()}
             disabled={busy === "avatarUrl"}
-            className="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-muted shadow-md ring-2 ring-background hover:bg-accent"
+            className="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full bg-muted ring-2 ring-background hover:bg-accent"
           >
             {busy === "avatarUrl" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Camera className="h-4 w-4" />}
           </AppIconButton>

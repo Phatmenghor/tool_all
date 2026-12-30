@@ -50,7 +50,7 @@ export function CropExtras({
           ))}
         </div>
       </div>
-      <div className="flex items-center justify-between gap-2 rounded-md bg-muted px-2.5 py-2 text-xs text-muted-foreground">
+      <div className="flex items-center justify-between gap-2 rounded-lg bg-muted px-2.5 py-2 text-xs text-muted-foreground">
         <span className="tabular-nums" data-testid="crop-readout">
           {cropRect ? t("imageStudio.cropSize", { w: Math.round(cropRect.w), h: Math.round(cropRect.h) }) : "—"}
         </span>
@@ -111,7 +111,7 @@ export function ResizeExtras({ fields, values, setValues, orig }: Pick<ExtrasPro
         </div>
       </div>
       {target && (
-        <p className="rounded-md bg-muted px-2.5 py-2 text-xs tabular-nums text-foreground" data-testid="resize-target">
+        <p className="rounded-lg bg-muted px-2.5 py-2 text-xs tabular-nums text-foreground" data-testid="resize-target">
           {target}
         </p>
       )}
@@ -149,7 +149,7 @@ export function StripExtras({ file }: Pick<ExtrasProps, "file">) {
   if (!file) return null;
   const meta = found?.file === file ? found.meta : null;
   return (
-    <div className="rounded-md bg-muted px-2.5 py-2 text-xs text-muted-foreground" data-testid="strip-extras">
+    <div className="rounded-lg bg-muted px-2.5 py-2 text-xs text-muted-foreground" data-testid="strip-extras">
       <p className="mb-1 font-medium text-foreground">{t("imageStudio.metaFound")}</p>
       {meta && (meta.exif > 0 || meta.gps) ? (
         <ul className="space-y-0.5">

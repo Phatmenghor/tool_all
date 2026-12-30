@@ -18,7 +18,7 @@ export function CategoryGrid({ categories, emptyTitle, className }: CategoryGrid
   }
 
   return (
-    <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>
+    <div className={cn("ui-card-grid", className)}>
       {categories.map((category) => (
         <CategoryCard key={category.id} category={category} />
       ))}

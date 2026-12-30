@@ -7,26 +7,28 @@ import { ROUTES } from "@/constants/app-routes/routes";
 import { toolVisual } from "@/lib/tool-visual";
 import { ToolSummary } from "@/features/categories";
 
-/** Tool card: its own icon and colour, name, two lines of description, and quick favorite button. Only usable tools are listed. */
-export function ToolCard({ tool, showCategory = false }: { tool: ToolSummary; showCategory?: boolean }) {
+/** Tool card: category-coloured icon, name, favorite heart and up to three lines of description. The whole card opens the tool. */
+export function ToolCard({ tool }: { tool: ToolSummary }) {
   const { Icon } = toolVisual(tool.slug);
+  const description = tool.shortDescription?.replaceAll("`", "");
   return (
-    <div className="group relative flex h-full min-w-0 flex-col gap-2 rounded-2xl border border-border bg-card p-4 transition-colors duration-200 hover:bg-muted/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
-      <div className="flex min-w-0 items-center gap-2">
-        <ToolIconBadge icon={Icon} family={tool.slug} />
-        <ToolTitle title={tool.name} as="h3" className="flex-1 text-sm font-medium leading-snug">
-          <Link href={ROUTES.PUBLIC.TOOL(tool.slug)} className="outline-none after:absolute after:inset-0 after:content-['']">
+    <div className="ui-card-link group relative flex h-full min-w-0 flex-col gap-3 p-5 sm:min-h-[11.5rem] sm:p-6 lg:p-7">
+      <div className="flex min-w-0 items-center gap-3">
+        <ToolIconBadge
+          icon={Icon}
+          family={tool.slug}
+          path={tool.path || tool.categorySlug}
+          className="size-[3.25rem] rounded-2xl sm:size-14 [&_svg]:size-[1.625rem] sm:[&_svg]:size-7"
+        />
+        <ToolTitle title={tool.name} as="h3" className="title-tool-card flex-1">
+          {/* The link covers the card, so its tooltip is where the clamped description can be read in full. */}
+          <Link href={ROUTES.PUBLIC.TOOL(tool.slug)} title={description} className="outline-none after:absolute after:inset-0 after:content-['']">
             {tool.name}
           </Link>
         </ToolTitle>
-        <FavoriteToolButton tool={tool} iconOnly />
+        <FavoriteToolButton tool={tool} iconOnly className="-mr-2 h-11 w-11" />
       </div>
-      {tool.shortDescription && <p className="line-clamp-2 text-sm text-muted-foreground">{tool.shortDescription.replaceAll("`", "")}</p>}
-      {showCategory && (
-        <p className="mt-auto self-start rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-          {tool.subcategoryName || tool.categoryName}
-        </p>
-      )}
+      {description && <p className="card-desc line-clamp-3">{description}</p>}
     </div>
   );
 }

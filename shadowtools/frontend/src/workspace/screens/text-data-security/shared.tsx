@@ -57,7 +57,7 @@ export function StatChips({
     .filter((x): x is { label: string; value: number; key: string } => x !== null);
   if (items.length === 0) return null;
   return (
-    <ul className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-muted/10 px-3 py-2" data-testid={testId}>
+    <ul className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-toolbar px-3 py-2" data-testid={testId}>
       {items.map((i) => (
         <li key={i.key} className="flex items-baseline gap-1.5 text-xs text-muted-foreground" data-testid={`stat-${i.key}`}>
           <span className="text-base font-medium tabular-nums text-foreground">{i.value.toLocaleString(numberLocale(locale))}</span>
@@ -112,7 +112,7 @@ export function ChoiceToggle({
               onClick={() => onChange(o.value)}
               data-testid={`choice-${field.name}-${o.value}`}
               className={cn(
-                "h-[var(--control-sm)] rounded-md px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 motion-reduce:transition-none",
+                "h-[var(--control-sm)] rounded-lg px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50 motion-reduce:transition-none",
                 on ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
               )}
             >

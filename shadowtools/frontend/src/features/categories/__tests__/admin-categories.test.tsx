@@ -1,17 +1,21 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { Provider } from "react-redux";
+import { configureStore } from "@reduxjs/toolkit";
 import { I18nProvider } from "@/context/i18n-provider";
+import { reducers } from "@/redux/store/reducers";
 import { CategoriesScreen } from "../admin/components/categories-screen";
+import { SubcategoriesScreen } from "../admin/components/subcategories-screen";
 import { ToolLinksPanel } from "../tooladmin/components/tool-links-panel";
-import { moveTargets, siblingsOf, subcategoryOptions } from "../admin/store/models/tree";
-import { CAT_DEV, GROUP_CONFIG, SUB_JSON, SUB_NGINX, TREE } from "./fixtures";
+import { subcategoryOptions } from "../admin/store/models/tree";
+import { TREE } from "./fixtures";
 
 const svc = vi.hoisted(() => ({
+  CATEGORIES_LIST_ENDPOINT: "/api/v1/admin/categories/all",
   createCategory: vi.fn(async () => ({})),
   updateCategory: vi.fn(async () => ({})),
   deleteCategory: vi.fn(async () => undefined),
-  reorderCategories: vi.fn(async () => []),
-  moveCategory: vi.fn(async () => ({})),
+  fetchAdminCategoryTree: vi.fn(async () => []),
   fetchAdminCategory: vi.fn(async () => ({ translations: { en: { name: "Developer Tools" }, kh: { name: "ឧបករណ៍អ្នកអភិវឌ្ឍន៍" } } })),
   linkTool: vi.fn(async () => ({
     toolId: "t",
@@ -25,17 +29,30 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/admin/categories",
   useSearchParams: () => new URLSearchParams(),
 }));
-vi.mock("@/redux/store", () => ({
-  useAppDispatch: () => () => ({ unwrap: async () => TREE }),
-  useAppSelector: (sel: (s: unknown) => unknown) => sel({ admin: { tree: TREE } }),
-}));
-vi.mock("../admin/store/thunks/admin-thunks", () => ({ fetchAdminCategoryTreeService: () => ({ type: "tree" }) }));
+const fetchList = vi.hoisted(() => vi.fn());
+vi.mock("@/features/common/services/paged-list.service", () => ({ fetchPagedList: fetchList }));
+vi.mock("@/hooks/use-encrypted-route-state", async () => {
+  const { useState } = await import("react");
+  return {
+    useEncryptedRouteState: (defaults: unknown) => {
+      const [initial] = useState(() => defaults);
+      return { initial, write: () => {} };
+    },
+  };
+});
 vi.mock("@/components/shared/common/show-toast", () => ({ showToast: { success: vi.fn(), error: vi.fn() } }));
 
-const wrap = (ui: React.ReactNode) => <I18nProvider initialLocale="en">{ui}</I18nProvider>;
+const wrap = (ui: React.ReactNode) => (
+  <Provider store={configureStore({ reducer: reducers, middleware: (g) => g({ serializableCheck: false, immutableCheck: false }) })}>
+    <I18nProvider initialLocale="en">{ui}</I18nProvider>
+  </Provider>
+);
+
+const rows = TREE.map((node) => ({ ...node, children: undefined }));
 
 beforeEach(() => {
   vi.clearAllMocks();
+  fetchList.mockResolvedValue({ content: rows, pageNo: 1, pageSize: 15, totalElements: rows.length, totalPages: 1 });
   Object.defineProperty(window, "matchMedia", {
     writable: true,
     configurable: true,
@@ -53,65 +70,61 @@ beforeEach(() => {
 });
 
 describe("tree helpers", () => {
-  it("lists subcategories with their category and finds siblings", () => {
+  it("lists subcategories with their category", () => {
     expect(subcategoryOptions(TREE).map((o) => o.label)).toEqual([
       "Developer Tools / Nginx Tools",
       "Developer Tools / JSON Tools",
       "Documents / PDF Tools",
     ]);
-    expect(siblingsOf(TREE, "s2").map((n) => n.slug)).toEqual(["nginx-tools", "json-tools"]);
-    expect(siblingsOf(TREE, "c2").map((n) => n.slug)).toEqual(["developer-tools", "documents"]);
-  });
-
-  it("offers only valid parents: a subcategory moves between categories, a group between subcategories, a category never", () => {
-    expect(moveTargets(TREE, SUB_JSON).map((o) => o.label)).toEqual(["Developer Tools", "Documents"]);
-    const groupTargets = moveTargets(TREE, GROUP_CONFIG).map((o) => o.label);
-    expect(groupTargets).not.toContain("Developer Tools / Nginx Tools / Configuration");
-    expect(groupTargets).toContain("Developer Tools / JSON Tools");
-    expect(moveTargets(TREE, CAT_DEV)).toEqual([]);
   });
 });
 
 describe("admin categories screen", () => {
-  it("shows the three-level tree and expands a subcategory with groups", async () => {
+  it("lists only the top-level categories", async () => {
     render(wrap(<CategoriesScreen />));
     expect(await screen.findByTestId("admin-node-developer-tools")).toBeInTheDocument();
-    expect(screen.getByTestId("admin-node-nginx-tools")).toBeInTheDocument();
-    expect(screen.queryByTestId("admin-node-configuration")).not.toBeInTheDocument();
-    fireEvent.click(within(screen.getByTestId("admin-node-nginx-tools")).getByRole("button", { name: "Expand Nginx Tools" }));
-    expect(screen.getByTestId("admin-node-configuration")).toBeInTheDocument();
+    expect(screen.queryByTestId("admin-node-nginx-tools")).not.toBeInTheDocument();
+    expect(fetchList).toHaveBeenCalledWith(
+      "/api/v1/admin/categories/all",
+      expect.objectContaining({ level: 0, sortBy: "createdAt", sortDirection: "DESC" }),
+    );
   });
 
-  it("reorders siblings by swapping ids and toggles active / featured through the update call", async () => {
+  it("offers only view, edit and delete on a row", async () => {
     render(wrap(<CategoriesScreen />));
-    const row = await screen.findByTestId("admin-node-json-tools");
-    fireEvent.click(within(row).getAllByRole("button", { name: "Move up" })[0]);
-    await waitFor(() => expect(svc.reorderCategories).toHaveBeenCalledWith(["s2", "s1"], "c1"));
-    fireEvent.click(within(row).getAllByRole("switch", { name: "Show JSON Tools on the site" })[0]);
-    await waitFor(() => expect(svc.updateCategory).toHaveBeenCalledWith("s2", { status: "DISABLED" }));
-    fireEvent.click(within(row).getByRole("button", { name: "Feature JSON Tools" }));
-    await waitFor(() => expect(svc.updateCategory).toHaveBeenCalledWith("s2", { featured: true }));
+    await screen.findByTestId("admin-node-documents");
+    expect(screen.getAllByRole("button", { name: "Edit category" })).toHaveLength(rows.length);
+    expect(screen.getAllByRole("button", { name: "Delete category" })).toHaveLength(rows.length);
+    for (const gone of [/move/i, /feature/i, /add subcategory/i])
+      expect(screen.queryByRole("button", { name: gone })).not.toBeInTheDocument();
+    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
   });
 
-  it("adds a subcategory under a category with the parent id and both languages", async () => {
-    render(wrap(<CategoriesScreen />));
-    const row = await screen.findByTestId("admin-node-developer-tools");
-    fireEvent.click(within(row).getAllByRole("button", { name: "Add subcategory" })[0]);
-    fireEvent.change(await screen.findByLabelText(/^Name/), { target: { value: "Web Servers" } });
-    fireEvent.click(screen.getByRole("button", { name: /create|save/i }));
-    await waitFor(() => expect(svc.createCategory).toHaveBeenCalled());
-    const payload = (svc.createCategory.mock.calls[0] as unknown as [Record<string, unknown>])[0];
-    expect(payload).toMatchObject({ parentId: "c1", name: "Web Servers", slug: "web-servers" });
-    expect(payload.translations).toMatchObject({ en: { name: "Web Servers" } });
+  it("lists every subcategory newest first", async () => {
+    render(wrap(<SubcategoriesScreen />));
+    await waitFor(() =>
+      expect(fetchList).toHaveBeenCalledWith(
+        "/api/v1/admin/categories/all",
+        expect.objectContaining({ level: 1, sortBy: "createdAt", sortDirection: "DESC" }),
+      ),
+    );
+    expect(svc.fetchAdminCategoryTree).toHaveBeenCalled();
   });
 
-  it("deletes after confirmation and reports a refused delete", async () => {
+  it("removes a deleted row without listing again and keeps a refused one", async () => {
     svc.deleteCategory.mockRejectedValueOnce(new Error("CATEGORY_NOT_EMPTY"));
     render(wrap(<CategoriesScreen />));
-    const row = await screen.findByTestId("admin-node-documents");
-    fireEvent.click(within(row).getAllByRole("button", { name: "Delete category" })[0]);
-    fireEvent.click(await screen.findByRole("button", { name: /^delete$/i }));
+    await screen.findByTestId("admin-node-documents");
+    const remove = async () => {
+      fireEvent.click(screen.getAllByRole("button", { name: "Delete category" })[1]);
+      fireEvent.click(await screen.findByRole("button", { name: /^delete$/i }));
+    };
+    await remove();
     await waitFor(() => expect(svc.deleteCategory).toHaveBeenCalledWith("c2"));
+    expect(screen.getByTestId("admin-node-documents")).toBeInTheDocument();
+    await remove();
+    await waitFor(() => expect(screen.queryByTestId("admin-node-documents")).not.toBeInTheDocument());
+    expect(fetchList).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -134,5 +147,3 @@ describe("ToolLinksPanel", () => {
     expect(onChanged).toHaveBeenCalledWith([]);
   });
 });
-
-void SUB_NGINX;

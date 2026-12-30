@@ -16,11 +16,11 @@ while [ ! -e docs/parallel/STOP ]; do
     T[0-9]*) brief=docs/parallel/BRIEF_KHMER.md ;;
     [FV][0-9]*) brief=docs/parallel/BRIEF_VERIFY.md ;;
     W[0-9]*) brief=docs/parallel/BRIEF_UI_PASS.md ;;
-    *) brief=docs/HANDOFF.md ;;
+    *) brief=.ai/MEMORY.md ;;
   esac
   report=docs/parallel/reports/$id.md
   previous=$([ -f "$report" ] && echo "A previous worker left $report and partly changed files: continue from there.")
-  prompt="Read $brief and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' docs/TASKS.tsv). It is already claimed for you as $ai: do not claim another task. NO screenshots and NO browser (user, 2026-12-29). Do not commit or push. Other workers edit other files now: stay inside the files of your task and re-read a file right before editing it. Finish by writing $report whose last line is 'RESULT: done' or 'RESULT: blocked <reason>'. $previous"
+  prompt="Read $brief and do task $id: $(awk -F'\t' -v id="$id" '$1==id{print $5}' .ai/work/tasks/QUEUE.tsv). It is already claimed for you as $ai: do not claim another task. NO screenshots and NO browser (user, 2026-12-29). Do not commit or push. Other workers edit other files now: stay inside the files of your task and re-read a file right before editing it. Finish by writing $report whose last line is 'RESULT: done' or 'RESULT: blocked <reason>'. $previous"
   [ "$ai" = antigravity ] && prompt="$prompt Do NOT run any terminal command (none can be approved here): use only your file read, search and edit tools, and write tests not run in the report."
   echo "$(date '+%F %T') $ai starts $id"
   case "$ai" in

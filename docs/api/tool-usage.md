@@ -34,7 +34,7 @@ Response `data`:
 { "recorded": true, "reason": "RECORDED" }
 ```
 
-`reason` is one of: `RECORDED`, `DUPLICATE` (same `openId` already stored: retry or race), `REPEAT` (same visitor opened the same tool again within 5 seconds: double click or double render), `UNKNOWN_TOOL` (no such tool, or not open to visitors), `RATE_LIMITED` (more than 60 openings per minute from one visitor), `UNAVAILABLE` (storage problem; ignore).
+`reason` is one of: `RECORDED`, `DUPLICATE` (same `openId` already stored: retry or race), `REPEAT` (same visitor opened the same tool again within 30 minutes: double click, double render or page refresh), `UNKNOWN_TOOL` (no such tool, or not open to visitors), `RATE_LIMITED` (more than 60 openings per minute from one visitor), `UNAVAILABLE` (storage problem; ignore).
 
 Only `400` is returned for a malformed body (missing `toolSlug`, bad `openId`).
 

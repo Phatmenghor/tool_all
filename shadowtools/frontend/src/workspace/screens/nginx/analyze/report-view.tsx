@@ -66,7 +66,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
   return (
     <div className="min-w-0 space-y-4 text-sm [overflow-wrap:anywhere]" data-testid="scan-report">
       <div
-        className={cn("flex flex-wrap items-center gap-3 rounded-xl border p-3", VERDICT[report.verdict.level])}
+        className={cn("flex flex-wrap items-center gap-3 rounded-2xl border p-3", VERDICT[report.verdict.level])}
         data-testid="scan-verdict"
       >
         {report.score !== null && report.score !== undefined ? (
@@ -127,7 +127,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
           </h3>
           <ul className="space-y-2">
             {report.findings.map((f, k) => (
-              <li key={`${f.id}-${k}`} className="rounded-xl border bg-card p-3" data-testid={`finding-${f.id}`}>
+              <li key={`${f.id}-${k}`} className="rounded-2xl border bg-card p-3" data-testid={`finding-${f.id}`}>
                 <div className="flex flex-wrap items-center gap-2">
                   <AppBadge className={cn("border-transparent uppercase", TONE[f.severity])}>{t(`studio.scan.sev.${f.severity}`)}</AppBadge>
                   <span className="font-medium">{f.title}</span>
@@ -135,7 +135,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
                 </div>
                 <p className="mt-1 text-muted-foreground">{f.detail}</p>
                 {f.evidence ? (
-                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-2 font-mono text-xs">
+                  <pre className="mt-2 overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-editor p-2 font-mono text-xs">
                     {f.evidence}
                   </pre>
                 ) : null}
@@ -200,7 +200,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
                 <AppBadge soft>{c.os}</AppBadge>
                 {c.label}
               </p>
-              <pre className="select-all overflow-x-auto whitespace-pre-wrap break-all rounded-lg bg-muted p-2 font-mono text-xs">
+              <pre className="select-all overflow-x-auto whitespace-pre-wrap break-all rounded-lg border border-border bg-editor p-2 font-mono text-xs">
                 {c.command}
               </pre>
             </div>

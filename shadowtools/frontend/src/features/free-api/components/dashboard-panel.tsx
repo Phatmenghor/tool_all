@@ -123,7 +123,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
           {statistics && (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <AppCard className={panel}>
-                <h3>{t("freeApi.dashboard.daily")}</h3>
+                <h3 className="title-card">{t("freeApi.dashboard.daily")}</h3>
                 {statistics.daily.map((d) => (
                   <div key={d.date} className="flex items-center gap-2 text-xs">
                     <span className="w-24 shrink-0 tabular-nums">{d.date}</span>
@@ -133,19 +133,19 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
                 ))}
               </AppCard>
               <AppCard className={panel}>
-                <h3>{t("freeApi.dashboard.topEndpoints")}</h3>
+                <h3 className="title-card">{t("freeApi.dashboard.topEndpoints")}</h3>
                 {statistics.topEndpoints.map((e) => (
                   <p key={e.endpoint} className="break-all text-xs">
                     {e.count} · {e.endpoint}
                   </p>
                 ))}
-                <h3>{t("freeApi.dashboard.methods")}</h3>
+                <h3 className="title-card">{t("freeApi.dashboard.methods")}</h3>
                 <p className="text-xs">
                   {Object.entries(statistics.methods)
                     .map(([m, n]) => `${m} ${n}`)
                     .join(" · ")}
                 </p>
-                <h3>{t("freeApi.dashboard.statuses")}</h3>
+                <h3 className="title-card">{t("freeApi.dashboard.statuses")}</h3>
                 <p className="text-xs">
                   {Object.entries(statistics.statuses)
                     .map(([s, n]) => `${s}: ${n}`)
@@ -160,7 +160,7 @@ export default function DashboardPanel({ apiKey }: { apiKey: string }) {
             </p>
           )}
           <AppCard className={panel}>
-            <h3>{t("freeApi.dashboard.restoreTitle")}</h3>
+            <h3 className="title-card">{t("freeApi.dashboard.restoreTitle")}</h3>
             {!apiKey && <p className="text-xs text-muted-foreground">{freeApiLabel(t, "sandboxKeyHint")}</p>}
             <div className="flex flex-wrap gap-2">
               <AppInput

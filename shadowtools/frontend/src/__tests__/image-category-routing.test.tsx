@@ -134,8 +134,6 @@ describe("Image category routing & filtering", () => {
             name: "Image Tools",
             icon: "Image",
             status: "ACTIVE",
-            featured: false,
-            sortOrder: 1,
             childCount: 0,
             toolCount: 60,
             implementedTools: 60,

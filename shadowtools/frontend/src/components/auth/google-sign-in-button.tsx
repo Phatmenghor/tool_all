@@ -13,7 +13,14 @@ import { getErrorMessage } from "@/lib/errors";
 import { useLatest } from "@/hooks/use-latest";
 
 /** "or" divider + the official Google button. Renders nothing when NEXT_PUBLIC_GOOGLE_CLIENT_ID is not set. */
-export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuthResponseModel) => void }) {
+export function GoogleSignInButton({
+  onSuccess,
+  hideDivider = false,
+}: {
+  onSuccess: (result: UserAuthResponseModel) => void;
+  /** Set when the screen stacks it with the other providers and draws its own divider. */
+  hideDivider?: boolean;
+}) {
   const clientId = getGoogleClientId();
   const { t } = useOptionalI18n();
   const { dispatch } = useAuthState();
@@ -48,7 +55,7 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
           text: "continue_with",
           shape: "rectangular",
           width,
-          logo_alignment: "left",
+          logo_alignment: "center",
         });
       })
       .catch(() => {
@@ -61,12 +68,14 @@ export function GoogleSignInButton({ onSuccess }: { onSuccess: (result: UserAuth
 
   if (!clientId) return null;
   return (
-    <div className="mt-5 space-y-4" data-testid="google-sign-in">
-      <div className="flex items-center gap-3 text-xs uppercase text-muted-foreground" role="separator">
-        <span className="h-px flex-1 bg-border" />
-        {t("auth.or")}
-        <span className="h-px flex-1 bg-border" />
-      </div>
+    <div className={hideDivider ? undefined : "mt-5 space-y-4"} data-testid="google-sign-in">
+      {!hideDivider && (
+        <div className="flex items-center gap-3 text-xs uppercase text-muted-foreground" role="separator">
+          <span className="h-px flex-1 bg-border" />
+          {t("auth.or")}
+          <span className="h-px flex-1 bg-border" />
+        </div>
+      )}
       <div ref={holder} className="flex min-h-10 w-full justify-center" aria-label={t("auth.continueWithGoogle")} />
     </div>
   );

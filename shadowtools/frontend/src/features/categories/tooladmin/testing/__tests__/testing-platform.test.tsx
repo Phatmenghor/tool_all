@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { translator } from "@/i18n";
-import { testingColumns } from "../testing-columns";
+import { TestingCell } from "../testing-status";
 import { isWindowsClient, needsBackend, showWindowsRemark, WindowsTestingNotice } from "../testing-platform";
 import { toToolRow, type TestingRow } from "../testing.model";
 
@@ -50,8 +50,7 @@ const base: TestingRow = {
 } as unknown as TestingRow;
 
 function cell(row: TestingRow, windows?: boolean) {
-  const { columns } = testingColumns({ t: translator("en"), selected: new Set(), onSelect: () => {}, windows });
-  const { container } = render(<div>{columns[0].render!(toToolRow(row as never), 0)}</div>);
+  const { container } = render(<TestingCell row={toToolRow(row)} windows={windows} />);
   return container.innerHTML;
 }
 

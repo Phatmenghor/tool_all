@@ -43,7 +43,7 @@ export const eff = (f: OptionField, values: OptionValues) => {
 const EMPTY = "__empty__";
 
 const fieldBox =
-  "w-full rounded-md border border-border bg-muted px-2 py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
+  "w-full rounded-lg border border-border bg-muted px-2 py-1.5 text-sm text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50";
 
 /** Option controls for the image studio side panel. */
 export function StudioControls({ fields, names, values, onChange, disabled, variants }: ControlsProps) {
@@ -101,7 +101,7 @@ function FieldControl({
           variant="ghost"
           size="icon"
           onClick={() => onChange(f.name, undefined)}
-          className="h-6 w-6 shrink-0 rounded text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="h-6 w-6 shrink-0 rounded text-muted-foreground coarse:h-11 coarse:w-11 hover:bg-accent hover:text-foreground"
           title={t("imageStudio.resetField")}
           aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}
         >
@@ -282,8 +282,8 @@ export function Chip({
       title={title}
       onClick={onClick}
       className={cn(
-        "min-h-8 rounded-md border px-2.5 py-1 text-xs font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50 motion-reduce:transition-none",
-        active ? "border-primary bg-accent text-foreground" : "border-border bg-muted text-muted-foreground hover:bg-accent",
+        "min-h-9 rounded-lg border px-2.5 py-1 text-xs font-medium leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 disabled:opacity-50 motion-reduce:transition-none",
+        active ? "border-primary bg-selected text-selected-foreground" : "border-border bg-muted text-muted-foreground hover:bg-accent",
         className,
       )}
     >

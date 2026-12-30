@@ -1,7 +1,7 @@
 /* Tool studio API: preview, sections, FAQs and translations of one admin tool. */
 import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import { axiosClientWithAuth } from "@/utils/axios";
-import type { AdminToolPreview } from "@/features/categories/categories.model";
+import type { AdminFaq, AdminSection, AdminToolPreview } from "@/features/categories/categories.model";
 
 const ADMIN = API_ENDPOINTS.ADMIN;
 
@@ -15,8 +15,8 @@ export async function fetchToolPreview(slug: string, locale: string): Promise<Ad
 
 /** Studio write calls; every function resolves when the server accepted the change. */
 export const studioApi = {
-  saveSection: async (toolId: string, body: unknown): Promise<void> => {
-    await axiosClientWithAuth.put(ADMIN.TOOL_SECTIONS(toolId), body);
+  saveSection: async (toolId: string, body: unknown): Promise<AdminSection> => {
+    return (await axiosClientWithAuth.put(ADMIN.TOOL_SECTIONS(toolId), body)).data.data;
   },
   deleteSection: async (toolId: string, id: string): Promise<void> => {
     await axiosClientWithAuth.delete(ADMIN.TOOL_SECTION_BY_ID(toolId, id));
@@ -24,8 +24,8 @@ export const studioApi = {
   reorderSections: async (toolId: string, orderedIds: string[]): Promise<void> => {
     await axiosClientWithAuth.put(ADMIN.TOOL_SECTIONS_REORDER(toolId), { orderedIds });
   },
-  saveFaq: async (toolId: string, body: unknown): Promise<void> => {
-    await axiosClientWithAuth.put(ADMIN.TOOL_FAQS(toolId), body);
+  saveFaq: async (toolId: string, body: unknown): Promise<AdminFaq> => {
+    return (await axiosClientWithAuth.put(ADMIN.TOOL_FAQS(toolId), body)).data.data;
   },
   deleteFaq: async (toolId: string, id: string): Promise<void> => {
     await axiosClientWithAuth.delete(ADMIN.TOOL_FAQ_BY_ID(toolId, id));

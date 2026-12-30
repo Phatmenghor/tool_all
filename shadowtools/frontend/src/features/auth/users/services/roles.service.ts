@@ -14,13 +14,13 @@ export async function fetchRoles(): Promise<RoleModel[]> {
 }
 
 /** Creates a role. */
-export async function createRole(payload: RolePayload): Promise<void> {
-  await axiosClientWithAuth.post(API, payload);
+export async function createRole(payload: RolePayload): Promise<RoleModel> {
+  return (await axiosClientWithAuth.post(API, payload)).data.data;
 }
 
 /** Updates a role. */
-export async function updateRole(id: string, payload: RolePayload): Promise<void> {
-  await axiosClientWithAuth.put(`${API}/${id}`, payload);
+export async function updateRole(id: string, payload: RolePayload): Promise<RoleModel> {
+  return (await axiosClientWithAuth.put(`${API}/${id}`, payload)).data.data;
 }
 
 /** Deletes a role. */

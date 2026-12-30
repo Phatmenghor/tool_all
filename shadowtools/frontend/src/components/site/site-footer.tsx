@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { SITE_NAME } from "@/lib/site";
+import { BrandLogo } from "@/components/site/brand-logo";
 
 interface Labels {
   tagline: string;
@@ -21,11 +22,11 @@ export function SiteFooter({ labels }: { labels: Labels }) {
   const link =
     "inline-flex h-[var(--control-md)] coarse:min-h-[var(--touch-target)] items-center text-muted-foreground transition-colors hover:text-foreground";
   return (
-    <footer className="mt-12 border-t border-border bg-card">
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <footer id="site-footer" tabIndex={-1} className="mt-16 border-t border-border bg-surface-1">
+      <div className="mx-auto flex w-full max-w-[90rem] flex-col gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-10">
         <div>
-          <p className="font-medium">{SITE_NAME}</p>
-          <p className="text-sm text-muted-foreground">{labels.tagline}</p>
+          <BrandLogo />
+          <p className="mt-2 text-sm text-muted-foreground">{labels.tagline}</p>
         </div>
         <nav aria-label={t("nav.footerNav")} className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link href={ROUTES.PUBLIC.TOOLS} className={link}>

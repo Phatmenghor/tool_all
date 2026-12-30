@@ -1,8 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
+import { toolsActions, TOOL_DEFAULT_FILTERS } from "../../store/slice/tooladmin-slices";
 import { ToolsScreen } from "../../components/tools-screen";
+import { testingChoice, testingChoiceFilters, visibleFilters } from "../testing-status";
 import { toToolRow, type TestingRow } from "../testing.model";
 
 const api = vi.hoisted(() => ({
@@ -33,34 +35,49 @@ const row: TestingRow = {
   retestRequired: false,
   version: 0,
 };
+const untested: TestingRow = { ...row, toolId: "t2", slug: "other", name: "Other Tool", automatedStatus: "FAILED" };
 
-describe("admin tools page with test management", () => {
+describe("admin tools page testing status", () => {
   beforeEach(() => {
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
     api.fetchTestingTools.mockResolvedValue({
-      content: [toToolRow(row)],
+      content: [toToolRow(row), toToolRow(untested)],
       pageNo: 1,
       pageSize: 15,
-      totalElements: 1,
+      totalElements: 2,
       totalPages: 1,
     });
-    api.fetchTestingStats.mockResolvedValue({ total: 1, automatedPercent: 100, manualPercent: 0, overallPercent: 0 });
   });
 
-  it("lists testing columns beside the existing ones and filters from a quick filter", async () => {
+  it("shows only the two done statuses and sends their filters", async () => {
     render(
       <Provider store={store}>
         <ToolsScreen />
       </Provider>,
     );
     expect(await screen.findByText("Text Cleaner")).toBeInTheDocument();
-    for (const header of ["Runtime", "Created", "Automated test", "Manual test", "Overall verification", "Tested by"])
-      expect(screen.getByRole("columnheader", { name: new RegExp(header) })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Testing actions for Text Cleaner" })).toBeInTheDocument();
-    expect(await screen.findByTestId("counter-total")).toHaveTextContent("1");
-    fireEvent.click(screen.getByRole("button", { name: "Never tested" }));
+    expect(screen.getByRole("columnheader", { name: /Testing/ })).toBeInTheDocument();
+    for (const gone of ["Automated test", "Overall verification", "Tested by"])
+      expect(screen.queryByRole("columnheader", { name: new RegExp(gone) })).not.toBeInTheDocument();
+    expect(screen.getByText("Auto testing done")).toBeInTheDocument();
+    expect(screen.queryByText("Manual testing done")).not.toBeInTheDocument();
+    expect(screen.getByText("---")).toBeInTheDocument();
+    expect(api.fetchTestingStats).not.toHaveBeenCalled();
+
+    act(() => {
+      store.dispatch(toolsActions.setFilters(testingChoiceFilters("MANUAL")));
+    });
     await waitFor(() =>
-      expect(api.fetchTestingTools).toHaveBeenLastCalledWith(expect.objectContaining({ quickFilter: "NEVER_TESTED", pageNo: 1 })),
+      expect(api.fetchTestingTools).toHaveBeenLastCalledWith(
+        expect.objectContaining({ manualStatus: "PASSED", retestRequired: false, pageNo: 1 }),
+      ),
     );
+  });
+
+  it("maps the two choices and drops filters the page cannot show", () => {
+    expect(testingChoice(testingChoiceFilters("AUTO"))).toBe("AUTO");
+    expect(testingChoice(testingChoiceFilters("ALL"))).toBe("ALL");
+    const sent = visibleFilters({ ...TOOL_DEFAULT_FILTERS, quickFilter: "NEVER_TESTED", severity: "HIGH", manualStatus: "FAILED" });
+    expect(sent).toEqual(TOOL_DEFAULT_FILTERS);
   });
 });

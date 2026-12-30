@@ -12,6 +12,7 @@ import { AppDispatch, useAppSelector } from "@/redux/store";
 import { isFresh, listCacheActions } from "@/redux/store/list-cache-slice";
 import type { BaseFilters } from "@/redux/store/crud-factory";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { emptiesLaterPage } from "@/lib/list-patch";
 
 /** Sort key and direction of a list. */
 interface ListSort {
@@ -183,6 +184,11 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
   };
   const sortProps = { sortKey: uiState.sortKey, sortOrder: uiState.sortOrder, onSortChange: uiState.onSortChange };
 
+  /** After a delete: the slice already dropped the row; only an emptied later page needs the previous one. */
+  const afterDelete = () => {
+    if (emptiesLaterPage(o.contentLength, o.pagination.currentPage)) o.dispatch(o.setPageNo(o.pagination.currentPage - 1));
+  };
+
   const confirmDelete = async () => {
     if (!del.item || !o.remove) return;
     setIsDeleting(true);
@@ -190,7 +196,7 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
       await o.remove(del.item.id);
       showToast.success(t("crud.deleted", { entity: o.entityName, name: o.itemLabel(del.item) }));
       handlers.closeDelete();
-      if (o.contentLength === 1 && o.pagination.currentPage > 1) o.dispatch(o.setPageNo(o.pagination.currentPage - 1));
+      afterDelete();
     } catch (error) {
       showToast.error((error as string) || t("crud.deleteFailed", { entity: o.entityName.toLowerCase() }));
     } finally {
@@ -205,6 +211,7 @@ export function useCrudListPage<T extends { id: string }, F extends BaseFilters>
     isDeleting,
     handlers,
     confirmDelete,
+    afterDelete,
     handlePageChange,
     ui: uiState.ui,
     headerProps,

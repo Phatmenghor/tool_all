@@ -5,7 +5,6 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.enums.CheckStatus;
-import com.shadowtools.enums.OverallStatus;
 import com.shadowtools.enums.TestSource;
 import com.shadowtools.enums.TestStatus;
 import com.shadowtools.exception.BusinessException;
@@ -13,21 +12,16 @@ import com.shadowtools.features.masterdata.component.CategoryTree;
 import com.shadowtools.features.masterdata.models.ToolCategory;
 import com.shadowtools.features.masterdata.models.ToolDefinition;
 import com.shadowtools.features.testing.component.TestChecklist;
-import com.shadowtools.features.testing.component.TestCsv;
 import com.shadowtools.features.testing.component.TestStatusRules;
 import com.shadowtools.features.testing.dto.filter.TestFilterRequest;
 import com.shadowtools.features.testing.dto.request.ManualReviewRequest;
 import com.shadowtools.features.testing.dto.request.TestBulkRequest;
 import com.shadowtools.features.testing.dto.response.TestBulkResult;
 import com.shadowtools.features.testing.dto.response.TestDetail;
-import com.shadowtools.features.testing.dto.response.TestHistoryEntry;
 import com.shadowtools.features.testing.dto.response.TestImportResult;
 import com.shadowtools.features.testing.dto.response.TestRow;
-import com.shadowtools.features.testing.dto.response.TestStats;
-import com.shadowtools.features.testing.models.ToolTestAttachment;
 import com.shadowtools.features.testing.models.ToolTestHistory;
 import com.shadowtools.features.testing.models.ToolTestState;
-import com.shadowtools.features.testing.repository.ToolTestAttachmentRepository;
 import com.shadowtools.features.testing.repository.ToolTestHistoryRepository;
 import com.shadowtools.features.testing.repository.ToolTestStateRepository;
 import com.shadowtools.features.testing.service.ToolTestingService;
@@ -37,11 +31,6 @@ import com.shadowtools.security.SecurityUtils;
 import com.shadowtools.shared.dto.PaginationResponse;
 import com.shadowtools.shared.mapper.PaginationMapper;
 import com.shadowtools.shared.pagination.PaginationUtils;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.Tuple;
-import jakarta.persistence.criteria.CriteriaBuilder;
-import jakarta.persistence.criteria.CriteriaQuery;
-import jakarta.persistence.criteria.Root;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -68,14 +57,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.multipart.MultipartFile;
 
 @Service
 @RequiredArgsConstructor
 @Transactional
 public class ToolTestingServiceImpl implements ToolTestingService {
 
-    private static final long MAX_ATTACHMENT_BYTES = 2L * 1024 * 1024;
     private static final int MIN_REASON = 5;
     private static final Set<TestStatus> NEEDS_REASON =
             Set.of(TestStatus.FAILED, TestStatus.BLOCKED, TestStatus.NOT_APPLICABLE);
@@ -89,19 +76,16 @@ public class ToolTestingServiceImpl implements ToolTestingService {
 
     private final ToolTestStateRepository states;
     private final ToolTestHistoryRepository history;
-    private final ToolTestAttachmentRepository attachments;
     private final TestChecklist checklists;
     private final CategoryTree categoryTree;
     private final VerificationFiles files;
     private final SecurityUtils security;
     private final PaginationMapper paginationMapper;
     private final ObjectMapper mapper;
-    private final EntityManager entities;
 
     @Override
     public PaginationResponse<TestRow> search(TestFilterRequest f) {
         states.addMissingRows();
-        f.setToolIds(null);
         // The specification orders the rows, so the pageable carries no sort of its own.
         Pageable bounds = PaginationUtils.createPageable(f);
         Page<ToolTestState> page =
@@ -109,12 +93,6 @@ public class ToolTestingServiceImpl implements ToolTestingService {
         Map<UUID, ToolDefinition> tools = tools(page.getContent());
         return paginationMapper.toPaginationResponse(
                 page, list -> list.stream().map(s -> row(s, tools.get(s.getToolId()))).toList());
-    }
-
-    @Override
-    public TestStats stats(TestFilterRequest f) {
-        states.addMissingRows();
-        return statistics(specification(f));
     }
 
     @Override
@@ -127,20 +105,9 @@ public class ToolTestingServiceImpl implements ToolTestingService {
         applicable.forEach(k -> items.put(k, stored.getOrDefault(k, CheckStatus.NOT_TESTED)));
         return new TestDetail(row(s, tool), tool.getVersionLabel(),
                 s.getGitCommit() != null ? s.getGitCommit() : s.getAutomatedGitCommit(), items, applicable,
-                s.isDraft(), s.getExpected(), s.getActual(), s.getSuggestions(), attachments.existsById(toolId),
+                s.isDraft(), s.getExpected(), s.getActual(), s.getSuggestions(),
                 new TestDetail.AutomatedEvidence(s.getAutomatedStatus(), s.getAutomatedSource(),
                         s.getAutomatedNote(), s.getAutomatedTestedAt(), s.getAutomatedGitCommit()));
-    }
-
-    @Override
-    public List<TestHistoryEntry> history(UUID toolId) {
-        tool(toolId);
-        return history.findByToolIdOrderByAtDescRecordedAtDesc(toolId).stream()
-                .map(h -> new TestHistoryEntry(h.getAt(), h.getSource(), h.getPreviousStatus(), h.getNewStatus(),
-                        checklist(h.getChecklistJson()), h.getRemarks(), h.getExpected(), h.getActual(),
-                        h.getIssueType(), h.getSeverity(), h.getTestedBy(), h.getToolVersion(), h.getGitCommit(),
-                        h.getRetestReason()))
-                .toList();
     }
 
     @Override
@@ -236,43 +203,6 @@ public class ToolTestingServiceImpl implements ToolTestingService {
                 throw BusinessException.badRequest("Some checklist items have not passed yet.", open);
             }
         }
-    }
-
-    @Override
-    public void attach(UUID toolId, MultipartFile file) {
-        tool(toolId);
-        if (file.isEmpty() || file.getSize() > MAX_ATTACHMENT_BYTES) {
-            throw BusinessException.badRequest("The image must be at most 2 MB.");
-        }
-        byte[] content;
-        try {
-            content = file.getBytes();
-        } catch (IOException e) {
-            throw BusinessException.badRequest("The upload could not be read.");
-        }
-        String type = imageType(content);
-        if (type == null) {
-            throw BusinessException.unsupportedMediaType(
-                    "Only PNG, JPEG and WebP images are accepted.", "UNSUPPORTED_MEDIA_TYPE");
-        }
-        attachments.save(new ToolTestAttachment(toolId, type, content, now(), security.currentEmail()));
-    }
-
-    /** The type according to the file's own first bytes, never the client's claim. */
-    private static String imageType(byte[] b) {
-        if (b.length < 12) return null;
-        if (b[0] == (byte) 0x89 && b[1] == 'P' && b[2] == 'N' && b[3] == 'G') return "image/png";
-        if (b[0] == (byte) 0xFF && b[1] == (byte) 0xD8 && b[2] == (byte) 0xFF) return "image/jpeg";
-        if (Arrays.equals(b, 0, 4, "RIFF".getBytes(), 0, 4) && Arrays.equals(b, 8, 12, "WEBP".getBytes(), 0, 4)) {
-            return "image/webp";
-        }
-        return null;
-    }
-
-    @Override
-    public ToolTestAttachment attachment(UUID toolId) {
-        return attachments.findById(toolId)
-                .orElseThrow(() -> BusinessException.notFound("No attachment for this tool"));
     }
 
     @Override
@@ -437,38 +367,6 @@ public class ToolTestingServiceImpl implements ToolTestingService {
         return new TestImportResult(imported, unchanged, unknown, flagged);
     }
 
-    @Override
-    public byte[] exportCsv(TestFilterRequest f) {
-        states.addMissingRows();
-        Specification<ToolTestState> spec = specification(f);
-        List<ToolTestState> matching = states.findAll(spec);
-        Map<UUID, ToolDefinition> tools = tools(matching);
-        TestCsv csv = new TestCsv();
-        List<Object> header = new ArrayList<>(List.of("Tool ID", "Slug", "Name", "Category", "Subcategory", "Group",
-                "Strategy", "Tool status", "Automated status", "Manual status", "Overall status", "Retest required",
-                "Retest reason", "Last tested", "Tested by", "Issue type", "Severity", "Priority", "Expected",
-                "Actual", "Remarks", "Suggestions", "Tool version", "Git commit", "Automated source",
-                "Automated note", "Automated tested at"));
-        header.addAll(TestChecklist.KEYS);
-        csv.line(header);
-        for (ToolTestState s : matching) {
-            ToolDefinition t = tools.get(s.getToolId());
-            TestRow r = row(s, t);
-            List<Object> line = new ArrayList<>(Arrays.asList(r.toolId(), r.slug(), r.name(), r.categoryName(),
-                    r.subcategoryName(), r.groupName(), r.strategy(), r.toolStatus(), r.automatedStatus(),
-                    r.manualStatus(), r.overallStatus(), r.retestRequired(), r.retestReason(), r.lastTestedAt(),
-                    r.testedBy(), r.issueType(), r.severity(), r.priority(), s.getExpected(), s.getActual(),
-                    r.remarks(), s.getSuggestions(), t.getVersionLabel(), s.getGitCommit(), s.getAutomatedSource(),
-                    s.getAutomatedNote(), s.getAutomatedTestedAt()));
-            Map<String, CheckStatus> items = checklist(s.getChecklistJson());
-            Set<String> applicable = new HashSet<>(checklists.applicable(t));
-            TestChecklist.KEYS.forEach(k -> line.add(applicable.contains(k)
-                    ? items.getOrDefault(k, CheckStatus.NOT_TESTED) : CheckStatus.NOT_APPLICABLE));
-            csv.line(line);
-        }
-        return csv.bytes();
-    }
-
     // ─── Helpers ─────────────────────────────────────────────────────────────
 
     private Specification<ToolTestState> specification(TestFilterRequest f) {
@@ -483,54 +381,6 @@ public class ToolTestingServiceImpl implements ToolTestingService {
         if (slug == null || slug.isBlank()) return;
         ToolCategory n = snap.bySlug(slug);
         nodes.add(n == null || n.getLevel() != level ? Set.of() : snap.subtreeIds(n.getId()));
-    }
-
-    /** One grouped query, so the counters always agree with the listing's filters. */
-    private TestStats statistics(Specification<ToolTestState> spec) {
-        CriteriaBuilder cb = entities.getCriteriaBuilder();
-        CriteriaQuery<Tuple> query = cb.createTupleQuery();
-        Root<ToolTestState> root = query.from(ToolTestState.class);
-        query.where(spec.toPredicate(root, query, cb));
-        query.multiselect(root.get("automatedStatus"), root.get("manualStatus"), root.get("overallStatus"),
-                root.get("retestRequired"), cb.count(root));
-        query.groupBy(root.get("automatedStatus"), root.get("manualStatus"), root.get("overallStatus"),
-                root.get("retestRequired"));
-        long total = 0, autoPassed = 0, autoFailed = 0, autoDone = 0, passed = 0, failed = 0, untested = 0,
-                progress = 0, retest = 0, blocked = 0, verified = 0;
-        for (Tuple t : entities.createQuery(query).getResultList()) {
-            TestStatus auto = t.get(0, TestStatus.class);
-            TestStatus manual = t.get(1, TestStatus.class);
-            OverallStatus overall = t.get(2, OverallStatus.class);
-            boolean again = t.get(3, Boolean.class);
-            // Counts the same tools as the RETEST_REQUIRED quick filter.
-            boolean rerun = again || auto == TestStatus.RETEST_REQUIRED;
-            long n = t.get(4, Long.class);
-            total += n;
-            if (auto == TestStatus.PASSED) autoPassed += n;
-            if (auto == TestStatus.FAILED) autoFailed += n;
-            if (auto != TestStatus.NOT_TESTED && auto != TestStatus.IN_PROGRESS
-                    && auto != TestStatus.RETEST_REQUIRED) autoDone += n;
-            if (manual == TestStatus.PASSED) passed += n;
-            if (manual == TestStatus.FAILED) failed += n;
-            if (manual == TestStatus.NOT_TESTED) untested += n;
-            if (manual == TestStatus.IN_PROGRESS) progress += n;
-            if (rerun) retest += n;
-            if (overall == OverallStatus.BLOCKED) blocked += n;
-            if (overall == OverallStatus.FULLY_VERIFIED) verified += n;
-        }
-        TestFilterRequest mine = new TestFilterRequest();
-        mine.setQuickFilter("NEED_MY_REVIEW");
-        long needReview = states.count(spec.and(ToolTestSpecification.filter(mine, List.of())));
-        long reviewed = states.count(spec.and(ToolTestSpecification.reviewed())
-                .and((r, q, c) -> r.get("manualStatus").in(FINAL_RESULTS.stream()
-                        .filter(v -> v != TestStatus.BLOCKED).toList())));
-        return new TestStats(total, autoPassed, autoFailed, passed, failed, untested, progress, retest, blocked,
-                verified, needReview, percent(autoDone, total), percent(reviewed, total),
-                percent(verified, total));
-    }
-
-    private static double percent(long part, long total) {
-        return total == 0 ? 0 : Math.floor(part * 1000.0 / total) / 10;
     }
 
     private ToolTestState state(UUID toolId) {

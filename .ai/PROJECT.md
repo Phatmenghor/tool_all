@@ -1,0 +1,32 @@
+# Project entry point
+
+Monorepo of **ShadowTools**, a web app of several thousand developer and office tools that run in the browser, plus
+supporting apps. Development stage, not production. Branch `development` (`main` is the PR base).
+
+## Apps and layout
+| Path | What | Stack |
+|---|---|---|
+| `shadowtools/frontend` | Public site, tool workspace, admin, account | Next.js 16, React 19, TypeScript, Tailwind, Redux Toolkit |
+| `shadowtools/backend` | API, catalog, auth, usage, admin | Spring Boot 3.5, Java 25, PostgreSQL (Flyway), Redis |
+| `shadowtools/free-api` | Public free API service | Spring Boot |
+| `movie/`, `resource-storage/` | Movie app; shared image storage | Spring Boot and web frontend |
+| `services/`, `scripts/`, `docker-compose.yml`, `docker/` | Postgres, Redis, storage; deploy, test and helper scripts | Docker |
+
+## Read next (only what the task needs)
+- Always: [WORKFLOW.md](WORKFLOW.md), [MEMORY.md](MEMORY.md), [standards/rules.md](standards/rules.md).
+- Standards: [code](standards/code.md), [ui](standards/ui.md), [api](standards/api.md), [testing](standards/testing.md).
+- Skills: `skills/{research,development,ui-ux,testing,review,deployment}/SKILL.md`.
+- Roles: `agents/{coordinator,developer,reviewer,tester}.md`.
+- References: [architecture](references/architecture.md), [components](references/components.md), [packages](references/packages.md).
+- Local, git-ignored working files: `work/` (task queue `work/tasks/QUEUE.tsv`, `work/reports/FINAL_REPORT.md`).
+
+## Environments and verification
+| Where | Allowed |
+|---|---|
+| Any Windows computer | Frontend checks only. **Never Java, javac or Maven.** |
+| Mac (or Linux where Java is permitted) | Everything, including `bash scripts/verify-mac.sh` |
+
+- Frontend, in `shadowtools/frontend`: `npm run typecheck`, `npm run lint`, `npm run format:check`,
+  `npm run i18n:check`, `npm run specs:check`, `npm test`, `npm run build`. In a Linux container: `bash scripts/test-frontend.sh`.
+- Run locally: `bash scripts/deploy/up.sh services|tools|free-api|movie|all|down` (site :3000, API :8081).
+- Decisions: `references/decisions.md`; owner requirements: `references/requirements.md`.

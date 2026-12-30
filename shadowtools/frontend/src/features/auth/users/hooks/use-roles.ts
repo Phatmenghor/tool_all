@@ -5,10 +5,13 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import * as rolesService from "../services/roles.service";
 import type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { removeRow, replaceRow, upsertRow } from "@/lib/list-patch";
 
 export type { RoleModel, RolePayload } from "../store/models/type/roles-type";
 
-/** Loads roles once and exposes mutations that refresh the list. */
+const roleId = (r: RoleModel) => r.id;
+
+/** Loads roles once and exposes mutations that patch the loaded list. */
 export function useRoles() {
   const { t } = useOptionalI18n();
   const [roles, setRoles] = useState<RoleModel[]>([]);
@@ -27,18 +30,18 @@ export function useRoles() {
   }, [refresh]);
 
   const createRole = async (payload: RolePayload) => {
-    await rolesService.createRole(payload);
-    await refresh();
+    const row = await rolesService.createRole(payload);
+    setRoles((all) => upsertRow(all, row, roleId));
   };
 
   const updateRole = async (id: string, payload: RolePayload) => {
-    await rolesService.updateRole(id, payload);
-    await refresh();
+    const row = await rolesService.updateRole(id, payload);
+    setRoles((all) => replaceRow(all, row, roleId));
   };
 
   const deleteRole = async (id: string) => {
     await rolesService.deleteRole(id);
-    await refresh();
+    setRoles((all) => removeRow(all, id, roleId));
   };
 
   const roleOptions = useMemo(() => roles.map((r) => ({ value: r.code, label: r.name })), [roles]);

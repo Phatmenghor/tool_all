@@ -65,7 +65,7 @@ export function CopyButton({ text, id, className, label }: { text: string; id?: 
       onClick={() => copy(text, id)}
       aria-label={label ?? m("u.copy")}
       title={on ? m("u.copied") : (label ?? m("u.copy"))}
-      className={cn("h-7 w-7 shrink-0 rounded-md", className)}
+      className={cn("h-7 w-7 shrink-0 rounded-lg", className)}
     >
       {on ? (
         <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
@@ -259,7 +259,7 @@ export function SplitBar({
   const total = parts.reduce((s, p) => s + Math.max(0, p.value), 0);
   if (total <= 0) return null;
   return (
-    <figure data-testid={testId} className="space-y-2 rounded-xl border border-border/70 bg-card p-3">
+    <figure data-testid={testId} className="space-y-2 rounded-2xl border border-border/70 bg-card p-3">
       <figcaption className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{title}</figcaption>
       <div
         className="flex h-3 w-full overflow-hidden rounded-full bg-muted"

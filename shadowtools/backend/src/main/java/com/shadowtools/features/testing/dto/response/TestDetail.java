@@ -10,7 +10,7 @@ import java.util.Map;
 /** A row plus everything the review form shows. */
 public record TestDetail(@JsonUnwrapped TestRow row, String toolVersion, String gitCommit,
         Map<String, CheckStatus> checklist, List<String> applicable, boolean draft, String expected, String actual,
-        String suggestions, boolean hasAttachment, AutomatedEvidence automatedEvidence) {
+        String suggestions, AutomatedEvidence automatedEvidence) {
 
     public record AutomatedEvidence(TestStatus status, String source, String note, Instant testedAt,
             String gitCommit) {}

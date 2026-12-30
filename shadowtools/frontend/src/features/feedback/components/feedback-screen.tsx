@@ -13,7 +13,6 @@ import { FeedbackHistory } from "@/components/admin/feedback-history";
 import { StarRating } from "@/components/admin/feedback-badges";
 import type { DetailFields } from "@/components/shared/common/row-detail";
 import { feedbackTableColumns } from "@/components/tables";
-import { ROUTES } from "@/constants/app-routes/routes";
 import { getFeedbackRatingFilter, getFeedbackReadFilter } from "@/constants/filters";
 import { useServerList } from "@/hooks/use-server-list";
 import { getErrorMessage } from "@/lib/errors";
@@ -50,11 +49,6 @@ export function FeedbackScreen() {
     refreshStats();
   }, [refreshStats]);
 
-  const afterChange = () => {
-    list.reload();
-    refreshStats();
-  };
-
   // Viewing details calls the detail API, which marks an unread message read.
   useEffect(() => {
     if (!viewId) return;
@@ -62,7 +56,10 @@ export function FeedbackScreen() {
     if (!f || f.isRead) return;
     dispatch(fetchFeedbackByIdService(viewId))
       .unwrap()
-      .then(afterChange)
+      .then((row) => {
+        list.updateItem(row);
+        refreshStats();
+      })
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [viewId]);
@@ -80,10 +77,6 @@ export function FeedbackScreen() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[
-          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
-          { label: t("admin.feedback.breadcrumb"), href: "" },
-        ]}
         title={t("admin.feedback.title")}
         searchValue={list.search}
         searchPlaceholder={t("admin.feedback.search")}
@@ -151,12 +144,12 @@ export function FeedbackScreen() {
         onClose={list.closeAction}
         onSave={async (status, adminNote) => {
           try {
-            await dispatch(updateFeedbackService({ id: reviewing!.id, status, adminNote })).unwrap();
+            list.updateItem(await dispatch(updateFeedbackService({ id: reviewing!.id, status, adminNote })).unwrap());
           } catch (e) {
             throw getErrorMessage(e, t("admin.feedback.reviewFailed"));
           }
           showToast.success(t("admin.feedback.markedAs", { status: t(`admin.feedback.status.${status}`).toLowerCase() }));
-          afterChange();
+          refreshStats();
         }}
       />
       <DeleteConfirmationModal
@@ -168,8 +161,9 @@ export function FeedbackScreen() {
         onDelete={async () => {
           try {
             await dispatch(deleteFeedbackService(deleting!.id)).unwrap();
+            list.removeItem(deleting!.id);
             showToast.success(t("admin.feedback.deleted"));
-            afterChange();
+            refreshStats();
           } catch (e) {
             showToast.error(getErrorMessage(e, t("admin.feedback.deleteFailed")));
           } finally {

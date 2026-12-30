@@ -104,7 +104,7 @@ export function AppDatePicker({
           disabled={disabled}
           aria-label={label ? `Date: ${label}` : placeholder}
           className={cn(
-            "flex h-[var(--control-md)] w-full items-center gap-3 rounded-xl border bg-background px-3 text-left text-sm shadow-sm transition-colors coarse:min-h-[var(--touch-target)]",
+            "flex h-[var(--control-md)] w-full items-center gap-3 rounded-xl border bg-card px-3 text-left text-sm transition-colors coarse:min-h-[var(--touch-target)]",
             "hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50",
             invalid ? "border-destructive" : "border-input",
             className,
@@ -175,7 +175,7 @@ export function AppDatePicker({
                     aria-pressed={isSel}
                     className={cn(
                       "mx-auto flex h-[var(--control-sm)] w-[var(--control-sm)] items-center justify-center rounded-full text-sm transition coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
-                      isSel ? "bg-primary font-medium text-primary-foreground shadow" : "hover:bg-muted",
+                      isSel ? "bg-primary font-medium text-primary-foreground" : "hover:bg-muted",
                       !isSel && key === todayKey && "font-medium text-primary ring-1 ring-primary",
                       off && "cursor-not-allowed opacity-30 hover:bg-transparent",
                     )}
@@ -199,7 +199,7 @@ export function AppDatePicker({
                   setView("days");
                 }}
                 className={cn(
-                  "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
+                  "h-[var(--control-md)] rounded-lg text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
                   cursor.m === i && "bg-primary/10 font-medium text-primary",
                 )}
               >
@@ -220,7 +220,7 @@ export function AppDatePicker({
                   setView("months");
                 }}
                 className={cn(
-                  "h-[var(--control-md)] rounded-xl text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
+                  "h-[var(--control-md)] rounded-lg text-sm transition hover:bg-muted coarse:min-h-[var(--touch-target)]",
                   cursor.y === y && "bg-primary/10 font-medium text-primary",
                 )}
               >

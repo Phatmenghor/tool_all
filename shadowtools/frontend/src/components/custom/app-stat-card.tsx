@@ -21,7 +21,7 @@ export interface StatCardProps {
 /* Reusable KPI / statistics card for dashboards and overview pages. */
 export function StatCard({ icon, label, value, hint, href, iconClassName, className }: StatCardProps) {
   const card = (
-    <AppCard className={cn("h-full", href && "transition-colors hover:bg-muted/50", className)}>
+    <AppCard className={cn("h-full", href && "transition-colors hover:border-border-hover hover:bg-card-hover", className)}>
       <AppCardContent className="flex items-center gap-4 p-5">
         <div className={cn("rounded-lg bg-muted p-3 text-muted-foreground", iconClassName)}>
           <AppIcon icon={icon} size="md" />

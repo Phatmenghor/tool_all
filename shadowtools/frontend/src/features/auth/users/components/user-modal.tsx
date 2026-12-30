@@ -146,7 +146,7 @@ export default function UserModal({ isOpen, onClose, userId, mode }: Props) {
       isFetchingDetail={isFetchingDetail}
       error={reduxError}
       onSubmit={handleSubmit(onSubmit)}
-      className="max-w-3xl"
+      size="2xl"
     >
       <div className="space-y-6">
         <Section title={t("admin.users.sectionAccount")}>

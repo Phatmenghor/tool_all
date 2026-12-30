@@ -34,8 +34,6 @@ export const API_ENDPOINTS = {
     CATEGORIES_CREATE: "/api/v1/admin/categories/create",
     CATEGORIES_UPDATE: "/api/v1/admin/categories/update",
     CATEGORIES_DELETE: "/api/v1/admin/categories/delete",
-    CATEGORIES_REORDER: "/api/v1/admin/categories/reorder",
-    CATEGORIES_MOVE: "/api/v1/admin/categories/move",
     CATEGORY_TOOLS_MOVE: "/api/v1/admin/categories/tools/move",
     CATEGORY_TOOLS_LINK: "/api/v1/admin/categories/tools/link",
     CATEGORY_TOOLS_UNLINK: "/api/v1/admin/categories/tools/unlink",

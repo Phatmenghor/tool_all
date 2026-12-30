@@ -1,9 +1,11 @@
 "use client";
 
 /* Root-level fallback for errors that escape the root layout; renders its own html/body and picks the language from the cookie. */
+import { latinSans, notoSansKhmer } from "@/i18n/fonts";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, Home, RotateCcw, ServerCrash } from "lucide-react";
+import { BrandLogo } from "@/components/site/brand-logo";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocale, toHtmlLang, translator, type Locale } from "@/i18n";
 
 /** Reads the saved language from the locale cookie (falls back to English). */
@@ -25,9 +27,12 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
   }, [error]);
 
   return (
-    <html lang={toHtmlLang(locale)}>
+    <html lang={toHtmlLang(locale)} className={`${latinSans.variable} ${notoSansKhmer.variable}`}>
       <body className="flex min-h-screen items-center justify-center bg-background px-4 py-12 font-sans text-foreground antialiased">
-        <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-8 text-center shadow-sm">
+        <div className="w-full max-w-lg rounded-2xl border border-border bg-card p-8 text-center">
+          <div className="mb-6 flex justify-center">
+            <BrandLogo />
+          </div>
           <div className="relative mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
             <ServerCrash className="h-9 w-9" strokeWidth={1.7} aria-hidden="true" />
             <span className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-card">

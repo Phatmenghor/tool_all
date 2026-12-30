@@ -8,8 +8,8 @@ B=$'\033[1m'; G=$'\033[32m'; Y=$'\033[33m'; R=$'\033[31m'; D=$'\033[2m'; X=$'\03
 LOCK=/private/tmp/claude-501/heavy.lock
 sec() { printf '%s\n' "${B}$1${X}"; }
 
-sec "CHECKPOINT (docs/CHECKPOINT.md)"
-sed -n '/^Updated:/,/^## /p' docs/CHECKPOINT.md | sed '$d' | sed '/^$/d'
+sec "CURRENT STATE (.ai/MEMORY.md)"
+sed -n '/^Updated:/,/^## /p' .ai/MEMORY.md | sed '$d' | sed '/^$/d'
 
 sec "GIT"
 b=$(git rev-parse --abbrev-ref HEAD); ab=$(git rev-list --left-right --count "origin/$b...$b" 2>/dev/null | tr '\t' ' ')
@@ -46,9 +46,9 @@ if [ -z "$UP" ] && ! docker info >/dev/null 2>&1; then echo "  ${R}Docker is not
 fi
 
 sec "CHECKS ALREADY PASSED (skip these while the code is unchanged)"
-if [ -s docs/.verified.tsv ]; then
-  fp=$({ git rev-parse HEAD; git diff HEAD -- . ':!docs' ':!*.md'; git ls-files -o --exclude-standard -- . ':!docs' ':!*.md' | sort; } | shasum | cut -c1-12)
-  while IFS=$'\t' read -r n f t r; do [ "$f" = "$fp" ] && echo "  ${G}valid${X}  $n: $r ${D}($t)${X}" || echo "  ${Y}stale${X}  $n: code changed since $t, run it again"; done < docs/.verified.tsv
+if [ -s .ai/work/logs/verified.tsv ]; then
+  fp=$({ git rev-parse HEAD; git diff HEAD -- . ':!docs' ':!.ai' ':!*.md'; git ls-files -o --exclude-standard -- . ':!docs' ':!.ai' ':!*.md' | sort; } | shasum | cut -c1-12)
+  while IFS=$'\t' read -r n f t r; do [ "$f" = "$fp" ] && echo "  ${G}valid${X}  $n: $r ${D}($t)${X}" || echo "  ${Y}stale${X}  $n: code changed since $t, run it again"; done < .ai/work/logs/verified.tsv
 else echo "  none recorded"; fi
 
 sec "AI ACCOUNTS"

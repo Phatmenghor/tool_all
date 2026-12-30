@@ -1,62 +1,190 @@
 "use client";
 
-/* Free API admin page for the platform-wide limits (retention, rate limits, modules). */
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AppButton, AppCard, AppCheckboxField, AppInput } from "@/components/custom";
+/* Free API admin page: the platform-wide settings (modules and limits) in the shared admin table, edited one at a time. */
+import { useCallback, useEffect, useState } from "react";
+import { Edit, List } from "lucide-react";
+import { ActionButton } from "@/components/button/action-button";
+import { AppButton, AppCheckboxField, AppInput } from "@/components/custom";
+import { CardHeaderSection } from "@/components/layout/card-header-section";
+import { CustomSelect } from "@/components/shared/common/custom-select";
+import { DataTableWithPagination, type TableColumn } from "@/components/shared/common/data-table";
+import { showToast } from "@/components/shared/common/show-toast";
+import { EntityFormModal } from "@/components/shared/modal/entity-form-modal";
 import { useOptionalI18n } from "@/context/i18n-provider";
+import { getErrorMessage } from "@/lib/errors";
 import { useAppDispatch } from "@/redux/store";
 import { FreeApiPolicy, fetchFreeApiPolicyService, saveFreeApiPolicyService } from "../store/thunks/free-api-thunks";
-import { freeApiLabel, panel } from "./ui";
+import { freeApiLabel } from "./ui";
 
-/** Editable platform limits with a save button. */
+/** Upper limits the server enforces (the others share the common one). */
+const MAXIMUM: Record<string, number> = { max_days: 90 };
+const DEFAULT_MAXIMUM = 1_000_000;
+
+interface Row {
+  key: string;
+  name: string;
+  value: number | boolean;
+}
+
+/** The settings list with search, type filter and an edit dialog. */
 export default function AdminPanel() {
   const { t } = useOptionalI18n();
   const dispatch = useAppDispatch();
   const [policy, setPolicy] = useState<FreeApiPolicy>({});
-  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
+  const [type, setType] = useState("ALL");
+  const [editing, setEditing] = useState<Row | null>(null);
+  const [draft, setDraft] = useState<string | boolean>("");
+  const [formError, setFormError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
+  const load = useCallback(() => {
+    setLoading(true);
+    setError("");
     dispatch(fetchFreeApiPolicyService())
       .unwrap()
       .then(setPolicy)
-      .catch((e: string) => setMessage(`${freeApiLabel(t, "policyLoadError")} ${e}`));
+      .catch((e: string) => setError(`${freeApiLabel(t, "policyLoadError")} ${e}`))
+      .finally(() => setLoading(false));
   }, [dispatch, t]);
+  useEffect(load, [load]);
 
-  async function save() {
-    if (Object.values(policy).some((v) => typeof v !== "boolean" && !(Number(v) >= 1)))
-      return setMessage(freeApiLabel(t, "invalidPolicyNumber"));
+  const label = (key: string) => {
+    const path = `freeApi.admin.keys.${key}`;
+    const text = t(path);
+    return text === path ? key.replaceAll("_", " ") : text;
+  };
+  const rows: Row[] = Object.entries(policy)
+    .map(([key, value]) => ({ key, value, name: label(key) }))
+    .filter((r) => type === "ALL" || (typeof r.value === "boolean") === (type === "MODULE"))
+    .filter((r) => `${r.name} ${r.key}`.toLowerCase().includes(search.trim().toLowerCase()));
+
+  const openEdit = (row: Row) => {
+    setEditing(row);
+    setDraft(typeof row.value === "boolean" ? row.value : String(row.value));
+    setFormError(null);
+  };
+
+  const maximum = editing ? (MAXIMUM[editing.key] ?? DEFAULT_MAXIMUM) : DEFAULT_MAXIMUM;
+
+  /** The server takes every setting at once and returns them all, so the table is updated without another read. */
+  async function save(e?: React.BaseSyntheticEvent) {
+    e?.preventDefault();
+    if (!editing) return;
+    const value = typeof draft === "boolean" ? draft : Number(draft);
+    if (typeof value === "number" && !(Number.isInteger(value) && value >= 1 && value <= maximum))
+      return setFormError(t("freeApi.admin.range", { max: maximum }));
+    setSaving(true);
     try {
-      setPolicy(await dispatch(saveFreeApiPolicyService(policy)).unwrap());
-      setMessage(t("freeApi.common.saved"));
-    } catch (e) {
-      setMessage(String(e));
+      setPolicy(await dispatch(saveFreeApiPolicyService({ ...policy, [editing.key]: value })).unwrap());
+      setEditing(null);
+      showToast.success(t("freeApi.common.saved"));
+    } catch (failure) {
+      setFormError(getErrorMessage(failure));
+    } finally {
+      setSaving(false);
     }
   }
 
+  const columns: TableColumn<Row>[] = [
+    { key: "name", label: t("freeApi.admin.setting"), render: (r) => <span className="text-sm font-medium">{r.name}</span> },
+    {
+      key: "type",
+      label: t("freeApi.admin.typeLabel"),
+      render: (r) => (
+        <span className="text-sm text-muted-foreground">
+          {t(typeof r.value === "boolean" ? "freeApi.admin.module" : "freeApi.admin.limit")}
+        </span>
+      ),
+    },
+    {
+      key: "value",
+      label: t("freeApi.admin.value"),
+      render: (r) => (
+        <span className="text-sm tabular-nums">
+          {typeof r.value === "boolean" ? t(r.value ? "freeApi.admin.on" : "freeApi.admin.off") : r.value}
+        </span>
+      ),
+    },
+    {
+      key: "actions",
+      label: t("admin.common.actions"),
+      render: (r) => <ActionButton icon={<Edit className="h-4 w-4" />} tooltip={t("freeApi.admin.edit")} onClick={() => openEdit(r)} />,
+    },
+  ];
+
   return (
-    <AppCard className={panel}>
-      <h2 className="title-section">{t("freeApi.admin.title")}</h2>
-      <p role="status">{message}</p>
-      <AppButton variant="outline" size="sm" asChild>
-        <Link href="/admin/tools/free-api/edit">{t("freeApi.admin.listing")}</Link>
-      </AppButton>
-      {Object.entries(policy).map(([k, v]) =>
-        typeof v === "boolean" ? (
-          <AppCheckboxField
-            key={k}
-            label={k.replaceAll("_", " ")}
-            checked={v}
-            onChange={(checked) => setPolicy({ ...policy, [k]: checked })}
+    <div className="flex flex-1 flex-col gap-4 px-2">
+      <CardHeaderSection
+        title={t("freeApi.admin.title")}
+        searchValue={search}
+        searchPlaceholder={t("freeApi.admin.search")}
+        onSearchChange={(e) => setSearch(e.target.value)}
+        buttonText={t("freeApi.admin.listing")}
+        buttonHref="/admin/tools/free-api/edit"
+        buttonIcon={<List className="h-3 w-3" />}
+        activeFilterCount={type === "ALL" ? 0 : 1}
+        onClearFilters={() => setType("ALL")}
+        customSelect={
+          <CustomSelect
+            label={t("freeApi.admin.typeLabel")}
+            value={type}
+            onValueChange={setType}
+            options={[
+              { value: "ALL", label: t("freeApi.admin.typeAll") },
+              { value: "MODULE", label: t("freeApi.admin.module") },
+              { value: "LIMIT", label: t("freeApi.admin.limit") },
+            ]}
           />
-        ) : (
-          <label className="block space-y-1 text-sm" key={k}>
-            {k.replaceAll("_", " ")}
-            <AppInput type="number" value={v} min={1} onChange={(e) => setPolicy({ ...policy, [k]: Number(e.target.value) })} />
-          </label>
-        ),
+        }
+      />
+      {error && (
+        <div role="alert" className="flex flex-wrap items-center gap-2 text-sm text-destructive">
+          {error}
+          <AppButton variant="outline" size="sm" onClick={load}>
+            {t("common.retry")}
+          </AppButton>
+        </div>
       )}
-      {Object.keys(policy).length > 0 && <AppButton onClick={save}>{t("freeApi.common.save")}</AppButton>}
-    </AppCard>
+      <DataTableWithPagination
+        tableTitle={t("freeApi.admin.title")}
+        totalElements={rows.length}
+        data={rows}
+        columns={columns}
+        loading={loading}
+        viewable={false}
+        emptyMessage={t("freeApi.admin.empty")}
+        getRowKey={(r) => r.key}
+        currentPage={1}
+        totalPages={1}
+        onPageChange={() => {}}
+        showPagination={false}
+      />
+      <EntityFormModal
+        isOpen={!!editing}
+        onClose={() => setEditing(null)}
+        isCreate={false}
+        entityName={editing?.name ?? ""}
+        isSubmitting={saving}
+        isDirty={!!editing && String(draft) !== String(editing.value)}
+        error={formError}
+        onSubmit={save}
+        title={t("freeApi.admin.edit")}
+        description={editing?.name}
+        submitLabel={t("freeApi.common.save")}
+        size="md"
+      >
+        {typeof draft === "boolean" ? (
+          <AppCheckboxField label={editing?.name ?? ""} checked={draft} onChange={setDraft} />
+        ) : (
+          <label className="block space-y-1 text-sm">
+            {editing?.name}
+            <AppInput type="number" min={1} max={maximum} value={draft} onChange={(e) => setDraft(e.target.value)} />
+          </label>
+        )}
+      </EntityFormModal>
+    </div>
   );
 }

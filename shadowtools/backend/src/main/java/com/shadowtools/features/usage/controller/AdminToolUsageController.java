@@ -2,19 +2,15 @@ package com.shadowtools.features.usage.controller;
 
 import com.shadowtools.features.usage.dto.filter.ToolUsageFilterRequest;
 import com.shadowtools.features.usage.dto.request.UsageCreateRequest;
-import com.shadowtools.features.usage.dto.request.UsageDeleteAllRequest;
-import com.shadowtools.features.usage.dto.request.UsageExportRequest;
 import com.shadowtools.features.usage.dto.request.UsageIdRequest;
 import com.shadowtools.features.usage.dto.request.UsageStatsRequest;
 import com.shadowtools.features.usage.dto.request.UsageUpdateRequest;
 import com.shadowtools.features.usage.dto.response.ToolUsageLogResponse;
-import com.shadowtools.features.usage.dto.response.UsageDeleteAllResponse;
 import com.shadowtools.features.usage.dto.response.UsageStatsResponse;
 import com.shadowtools.features.usage.service.ToolUsageLogService;
 import com.shadowtools.features.usage.service.UsageStatsService;
 import com.shadowtools.shared.dto.ApiResponse;
 import com.shadowtools.shared.dto.PaginationResponse;
-import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,10 +20,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.io.IOException;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
 /**
  * Staff management of tool usage records. Every call is a POST and every input is in the JSON body
  * (ids included), so there are no path or query parameters.
@@ -36,8 +28,6 @@ import java.time.format.DateTimeFormatter;
 @RequestMapping("/api/v1/admin/tool-usage")
 @RequiredArgsConstructor
 public class AdminToolUsageController {
-
-    private static final DateTimeFormatter FILE_STAMP = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
     private final ToolUsageLogService service;
     private final UsageStatsService statsService;
@@ -77,13 +67,6 @@ public class AdminToolUsageController {
         return ResponseEntity.ok(ApiResponse.success("Usage record deleted successfully", null));
     }
 
-    @PostMapping("/delete-all")
-    public ResponseEntity<ApiResponse<UsageDeleteAllResponse>> deleteAll(
-            @Valid @RequestBody UsageDeleteAllRequest body) {
-        return ResponseEntity.ok(
-                ApiResponse.success("Usage records deleted successfully", service.deleteAll(body)));
-    }
-
     @PostMapping("/stats")
     public ResponseEntity<ApiResponse<UsageStatsResponse>> stats(
             @Valid @RequestBody(required = false) UsageStatsRequest body) {
@@ -91,18 +74,5 @@ public class AdminToolUsageController {
                 ApiResponse.success(
                         "Usage statistics retrieved successfully",
                         statsService.adminStats(body == null ? new UsageStatsRequest() : body)));
-    }
-
-    /** CSV of the matching records, written chunk by chunk. */
-    @PostMapping("/export")
-    public void export(
-            @Valid @RequestBody(required = false) UsageExportRequest body,
-            HttpServletResponse response)
-            throws IOException {
-        response.setContentType("text/csv;charset=UTF-8");
-        response.setHeader(
-                "Content-Disposition",
-                "attachment; filename=\"tool-usage-" + FILE_STAMP.format(LocalDateTime.now()) + ".csv\"");
-        service.exportCsv(body == null ? new UsageExportRequest() : body, response.getWriter());
     }
 }

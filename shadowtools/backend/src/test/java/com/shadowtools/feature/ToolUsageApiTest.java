@@ -202,7 +202,9 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(lastReason).isEqualTo("RATE_LIMITED");
 
         // Clean up so later statistics are not skewed.
-        adminPost("delete-all", filter("toolSlugs", used, "actor", "GUEST", "confirm", true));
+        for (String slug : used) {
+            jdbc.update("update tool_usage_logs set is_deleted = true where tool_slug = ? and user_id is null", slug);
+        }
         statsService.evictPublicCache();
     }
 
@@ -318,90 +320,6 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(adminRaw("all", filter("sortBy", "password")).getResponse().getStatus()).isEqualTo(400);
         assertThat(adminRaw("all", filter("pageSize", 500)).getResponse().getStatus()).isEqualTo(400);
         assertThat(adminRaw("all", filter("actor", "ROBOT")).getResponse().getStatus()).isEqualTo(400);
-    }
-
-    @Test
-    void bulkDeleteNeedsConfirmAndOnlyRemovesMatches() throws Exception {
-        String slug = slugs.get(17);
-        String other = slugs.get(18);
-        for (int i = 0; i < 3; i++) create(filter("toolSlug", slug));
-        create(filter("toolSlug", other));
-        long usesOther = useCount(other);
-
-        assertThat(adminRaw("delete-all", filter("toolSlugs", List.of(slug))).getResponse().getStatus()).isEqualTo(400);
-        assertThat(total(filter("toolSlugs", List.of(slug)))).isEqualTo(3);
-
-        JsonNode result = adminPost("delete-all", filter("toolSlugs", List.of(slug), "confirm", true));
-        assertThat(result.path("deleted").asLong()).isEqualTo(3);
-        assertThat(total(filter("toolSlugs", List.of(slug)))).isEqualTo(0);
-        assertThat(total(filter("toolSlugs", List.of(other)))).isEqualTo(1);
-        assertThat(useCount(slug)).isEqualTo(0);
-        assertThat(useCount(other)).isEqualTo(usesOther);
-    }
-
-    @Test
-    void exportIsCsvAndDefusesFormulas() throws Exception {
-        String slug = slugs.get(19);
-        create(filter("toolSlug", slug, "guestKey", "=cmd|calc"));
-        create(filter("toolSlug", slug, "source", "SHARE"));
-
-        MvcResult r =
-                mvc.perform(
-                                admin(post(ADMIN + "export"))
-                                        .contentType(MediaType.APPLICATION_JSON)
-                                        .content(json.writeValueAsString(filter("toolSlugs", List.of(slug), "maxRows", 10))))
-                        .andExpect(status().isOk())
-                        .andReturn();
-        assertThat(r.getResponse().getContentType()).startsWith("text/csv");
-        assertThat(r.getResponse().getHeader("Content-Disposition")).contains("attachment").contains(".csv");
-        String csv = r.getResponse().getContentAsString();
-        assertThat(csv).contains("id,occurredAt,toolSlug,toolName,category,actor");
-        assertThat(csv.lines().filter(l -> l.contains("\"" + slug + "\"")).count()).isEqualTo(2);
-        assertThat(csv).contains("\"'=cmd|calc\"").doesNotContain(",\"=cmd");
-
-        // maxRows caps the file.
-        MvcResult capped =
-                mvc.perform(
-                                admin(post(ADMIN + "export"))
-                                        .contentType(MediaType.APPLICATION_JSON)
-                                        .content(json.writeValueAsString(filter("toolSlugs", List.of(slug), "maxRows", 1))))
-                        .andReturn();
-        assertThat(capped.getResponse().getContentAsString().lines().filter(l -> l.contains("\"" + slug + "\"")).count()).isEqualTo(1);
-        assertThat(adminRaw("export", filter("maxRows", 0)).getResponse().getStatus()).isEqualTo(400);
-    }
-
-    @Test
-    void exportContinuesThroughRowsWithTheSameTimestamp() throws Exception {
-        String slug = slugs.get(19);
-        var toolId = jdbc.queryForObject("select id from tool_definitions where slug = ?", java.util.UUID.class, slug);
-        var stamp = java.time.LocalDateTime.of(2025, 2, 3, 4, 5);
-        String marker = "export-" + uid();
-        var ids = java.util.stream.IntStream.range(0, 1002)
-                .mapToObj(i -> java.util.UUID.randomUUID()).toList();
-        jdbc.batchUpdate("""
-                insert into tool_usage_logs (id, created_at, tool_id, tool_slug, open_id, source, occurred_at, guest_key)
-                values (?, current_timestamp, ?, ?, ?, 'MANUAL', ?, ?)
-                """, ids, 1002, (statement, id) -> {
-            statement.setObject(1, id);
-            statement.setObject(2, toolId);
-            statement.setString(3, slug);
-            statement.setString(4, id.toString());
-            statement.setObject(5, stamp);
-            statement.setString(6, marker);
-        });
-        try {
-            var expected = jdbc.queryForList("select id from tool_usage_logs where guest_key = ? order by id desc",
-                    java.util.UUID.class, marker);
-            var result = mvc.perform(admin(post(ADMIN + "export")).contentType(MediaType.APPLICATION_JSON)
-                            .content(json.writeValueAsString(filter("toolSlugs", List.of(slug),
-                                    "from", stamp, "to", stamp, "maxRows", 1001))))
-                    .andExpect(status().isOk()).andReturn();
-            var exported = result.getResponse().getContentAsString().lines().skip(1)
-                    .map(line -> java.util.UUID.fromString(line.substring(1, 37))).toList();
-            assertThat(exported).containsExactlyElementsOf(expected.subList(0, 1001));
-        } finally {
-            jdbc.update("delete from tool_usage_logs where guest_key = ?", marker);
-        }
     }
 
     // ---------------------------------------------------------------- statistics
@@ -529,7 +447,7 @@ class ToolUsageApiTest extends AbstractApiTest {
     @Test
     void onlyAdministratorsManageUsageRecords() throws Exception {
         String user = newUser().get("token");
-        for (String path : List.of("create", "get", "all", "update", "delete", "delete-all", "export", "stats")) {
+        for (String path : List.of("create", "get", "all", "update", "delete", "stats")) {
             mvc.perform(post(ADMIN + path).contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isUnauthorized());
             mvc.perform(bearer(post(ADMIN + path).contentType(MediaType.APPLICATION_JSON).content("{}"), user))

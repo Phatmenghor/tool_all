@@ -3,7 +3,6 @@
 /** Page for the admin/users route. */
 import { useMemo } from "react";
 import { Plus } from "lucide-react";
-import { ROUTES } from "@/constants/app-routes/routes";
 import { getStatusFilter } from "@/constants/filters";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useRoles } from "@/features/auth/users/hooks/use-roles";
@@ -89,10 +88,6 @@ export function UsersScreen() {
     <div className="flex flex-1 flex-col gap-4 px-2">
       <div className="space-y-4">
         <CardHeaderSection
-          breadcrumbs={[
-            { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
-            { label: t("admin.users.title"), href: "" },
-          ]}
           title={t("admin.users.title")}
           searchValue={filters.search}
           searchPlaceholder={t("admin.users.search")}

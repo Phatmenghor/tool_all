@@ -4,9 +4,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Pencil } from "lucide-react";
+import { Eye, Pencil } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
-import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, type AppModalSize } from "@/components/custom/app-modal";
+import { AppModal, AppModalBody, AppModalFooter, AppModalHeader, AppModalIcon, type AppModalSize } from "@/components/custom/app-modal";
 import { cn } from "@/lib/utils";
 import { useOptionalI18n } from "@/context/i18n-provider";
 
@@ -54,7 +54,18 @@ export function DetailModal({
   const { t } = useOptionalI18n();
   return (
     <AppModal open={isOpen} onClose={onClose} size={size}>
-      <AppModalHeader title={title} description={description} leading={leading} badge={badge} />
+      <AppModalHeader
+        title={title}
+        description={description ?? t("modal.detailDescription")}
+        leading={
+          leading ?? (
+            <AppModalIcon tone="detail">
+              <Eye />
+            </AppModalIcon>
+          )
+        }
+        badge={badge}
+      />
       <AppModalBody flush={flush}>{children}</AppModalBody>
       <AppModalFooter>
         {actions}
@@ -104,7 +115,7 @@ export function DetailSection({
 
 const isLongText = (v: unknown) => typeof v === "string" && (v.length > 80 || v.includes("\n"));
 
-/** One label / value row. Empty values render a muted "Not set". `wide` (or a long string) = full width, stacked. */
+/** One label / value row. Empty values render a muted "---". `wide` (or a long string) = full width, stacked. */
 export function DetailItem({ label, value, className, wide }: { label: string; value?: ReactNode; className?: string; wide?: boolean }) {
   const { t } = useOptionalI18n();
   const empty = value === null || value === undefined || value === "";

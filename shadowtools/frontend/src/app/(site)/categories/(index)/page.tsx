@@ -14,6 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** Route component: categories page. */
 export default async function CategoriesPage() {
-  const tree = await categoryServerService.getTree(0);
-  return <CategoryBrowser tree={tree} />;
+  const [tree, firstPage] = await Promise.all([
+    categoryServerService.getTree(0),
+    // only for the total: the same count /tools shows
+    categoryServerService.getToolsPage(1).catch(() => undefined),
+  ]);
+  return <CategoryBrowser tree={tree} totalTools={firstPage?.totalElements} />;
 }

@@ -87,7 +87,7 @@ export function PagesBigPreview({ file, name, password, pageCount, page, onPage,
             src={view.url}
             alt={t("pdfws.pageLabel", { page: n })}
             className={cn(
-              "max-w-full rounded-sm border border-border bg-white shadow-md transition-opacity motion-reduce:transition-none",
+              "max-w-full rounded-sm border border-border bg-white shadow-sm transition-opacity motion-reduce:transition-none",
               img ? "opacity-100" : "opacity-60",
             )}
             style={{ width: view.width / (typeof window !== "undefined" ? Math.min(2, window.devicePixelRatio || 1) : 1) }}

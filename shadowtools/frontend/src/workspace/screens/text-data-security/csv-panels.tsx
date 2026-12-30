@@ -329,7 +329,7 @@ function CsvPreview({
   };
 
   return (
-    <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3" data-testid="csv-preview">
+    <div className="space-y-2 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid="csv-preview">
       <div className="flex flex-wrap items-center gap-2 text-xs">
         <span className="font-medium uppercase tracking-wide text-muted-foreground">{tds("previewTitle")}</span>
         <span className="text-muted-foreground">{tds("previewNote", { count: body.length })}</span>
@@ -350,7 +350,7 @@ function CsvPreview({
                 data-testid={`csv-target-${n}`}
                 className={cn(
                   "h-[var(--control-sm)] rounded-full border px-2.5 text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
-                  activeTarget === n ? "border-primary bg-primary text-primary-foreground" : "border-border bg-background hover:bg-muted",
+                  activeTarget === n ? "border-primary bg-selected text-selected-foreground" : "border-border bg-background hover:bg-muted",
                 )}
               >
                 {labelFor(n)}
@@ -373,8 +373,8 @@ function CsvPreview({
                     onClick={() => pick(i)}
                     data-testid={`csv-col-${i}`}
                     className={cn(
-                      "rounded-md px-2 py-1 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
-                      picked(nameOf(i)) ? "bg-primary text-primary-foreground" : "bg-muted hover:bg-primary/15 disabled:hover:bg-muted",
+                      "rounded-lg px-2 py-1 font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-primary/40 motion-reduce:transition-none",
+                      picked(nameOf(i)) ? "bg-selected text-selected-foreground" : "bg-muted hover:bg-primary/15 disabled:hover:bg-muted",
                     )}
                   >
                     {nameOf(i)}
@@ -576,7 +576,7 @@ export function CsvOutput(props: LayoutProps) {
                 aria-pressed={view === "table"}
                 onClick={() => setView("table")}
                 data-testid="csv-view-table"
-                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-selected aria-pressed:text-selected-foreground"
               >
                 {tds("viewTable")}
               </AppButton>
@@ -587,7 +587,7 @@ export function CsvOutput(props: LayoutProps) {
                 aria-pressed={view === "text"}
                 onClick={() => setView("text")}
                 data-testid="csv-view-text"
-                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-primary/10 aria-pressed:text-primary"
+                className="h-[var(--control-sm)] px-2.5 text-xs font-medium aria-pressed:bg-selected aria-pressed:text-selected-foreground"
               >
                 {tds("viewCsv")}
               </AppButton>

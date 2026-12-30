@@ -13,7 +13,8 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<"input">>(
         onWheel?.(e);
       }}
       className={cn(
-        "ui-field flex h-[var(--control-md)] w-full px-3 py-1 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:cursor-not-allowed disabled:opacity-50 coarse:min-h-[var(--touch-target)]",
+        "ui-field flex h-[var(--control-md)] w-full rounded-xl px-3 py-1 text-sm file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground disabled:cursor-not-allowed disabled:opacity-50 coarse:min-h-[var(--touch-target)]",
+        type === "search" && "rounded-full px-4",
         // number fields: no up / down spinner arrows
         type === "number" &&
           "[appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none",

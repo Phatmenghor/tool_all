@@ -397,7 +397,7 @@ export function ScanResultsOutput(props: LayoutProps) {
               ) : null}
             </h4>
             {(f.codes ?? []).map((code, ci) => (
-              <article key={ci} className="space-y-1.5 rounded-xl border border-border/70 bg-card p-3" data-testid="scan-code">
+              <article key={ci} className="space-y-1.5 rounded-2xl border border-border/70 bg-card p-3" data-testid="scan-code">
                 <div className="flex flex-wrap items-center gap-1.5">
                   <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
                     {String(code.type ?? "")}

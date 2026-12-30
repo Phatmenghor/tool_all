@@ -118,7 +118,7 @@ export function UnitInput(props: LayoutProps) {
         </div>
       </div>
       {extra.length > 0 && (
-        <div className="space-y-2 rounded-xl border border-border/70 bg-muted/20 p-3">
+        <div className="space-y-2 rounded-2xl border border-border/70 bg-muted/20 p-3">
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("u.cssContext")}</p>
           <OptionsForm fields={extra} values={session.values} onChange={session.setValues} hideFieldExamples />
         </div>

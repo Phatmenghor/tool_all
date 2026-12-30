@@ -294,7 +294,7 @@ export function LivePagePreview({
           aria-busy="true"
         />
       ) : (
-        <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
+        <div className="mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-border/70 bg-muted/40 p-2">
           <div
             ref={boxRef}
             className={cn(
@@ -371,7 +371,7 @@ export function LivePagePreview({
             )}
             {skipped && !loading && (
               <span
-                className="absolute inset-x-3 bottom-3 rounded-md border border-border/60 bg-background/95 px-2.5 py-1.5 text-center text-xs text-muted-foreground shadow"
+                className="absolute inset-x-3 bottom-3 rounded-lg border border-border/60 bg-background/95 px-2.5 py-1.5 text-center text-xs text-muted-foreground shadow"
                 data-testid="live-skipped-banner"
               >
                 {skippedText ?? tr("Page {{n}} is outside “Pages”, so it stays unchanged.", { n: pageNo })}

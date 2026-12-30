@@ -249,7 +249,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="wm-dims">
+          <span className="rounded-lg bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="wm-dims">
             {nat ? `${nat.w} × ${nat.h} px` : file?.name}
           </span>
         </div>
@@ -328,7 +328,7 @@ export function ImageWatermarkAssist({ files, values, onChange, disabled }: Prop
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
+      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-border/70 bg-muted/40 p-2">
         <div
           ref={boxRef}
           data-testid="wm-preview-stage"

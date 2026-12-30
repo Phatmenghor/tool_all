@@ -6,12 +6,10 @@ import com.shadowtools.enums.ToolStatus;
 import com.shadowtools.shared.dto.BaseFilterRequest;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
-import java.util.List;
-import java.util.UUID;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-/** Filters, sorting and paging of the testing listing, statistics and export. */
+/** Filters, sorting and paging of the testing listing. */
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class TestFilterRequest extends BaseFilterRequest {
@@ -57,8 +55,4 @@ public class TestFilterRequest extends BaseFilterRequest {
     @Size(max = 40)
     @Pattern(regexp = "^[A-Z_]*$", message = "Invalid quick filter")
     private String quickFilter;
-
-    /** Export only: restrict to these tools. */
-    @Size(max = 10000)
-    private List<UUID> toolIds;
 }

@@ -90,7 +90,7 @@ export function PageThumb({
   return (
     <div
       ref={ref}
-      className={cn("relative w-full overflow-hidden rounded-md border border-border bg-white shadow-sm", className)}
+      className={cn("relative w-full overflow-hidden rounded-lg border border-border bg-white shadow-sm", className)}
       style={{ aspectRatio: `1 / ${ratio}` }}
       {...rest}
     >

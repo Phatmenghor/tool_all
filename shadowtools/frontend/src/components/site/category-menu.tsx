@@ -4,13 +4,14 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { AppLink } from "@/components/custom/app-link";
-import { AppPopover, AppPopoverContent, AppPopoverTrigger } from "@/components/custom/app-popover";
+import { AppPopover, AppPopoverContent, AppPopoverTrigger, MENU_SURFACE } from "@/components/custom/app-popover";
 import { AppSkeleton } from "@/components/custom/app-skeleton";
 import { AppToggleButton } from "@/components/custom/app-toggle-button";
 import { CategoryIconBadge } from "@/components/site/category-icon";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useCategoryTree } from "@/features/categories/hooks/use-category-tree";
+import { cn } from "@/lib/utils";
 
 /** Desktop mega menu; it fetches the tree the first time it opens. */
 export function CategoryMenu({ label, current: isCurrent }: { label: string; current?: boolean }) {
@@ -28,13 +29,13 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
           aria-haspopup="true"
           aria-current={isCurrent ? "location" : undefined}
           aria-expanded={open}
-          className="inline-flex h-[var(--control-md)] items-center gap-1 rounded-full px-3.5 text-sm font-medium text-muted-foreground transition hover:bg-accent hover:text-foreground aria-[current=location]:bg-accent light:aria-[current=location]:bg-selected aria-[current=location]:text-foreground coarse:min-h-[var(--touch-target)]"
+          className="inline-flex h-[var(--control-md)] items-center gap-1.5 rounded-nav-item px-3.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-muted hover:text-title data-[state=open]:bg-muted aria-[current=location]:bg-selected aria-[current=location]:text-selected-foreground coarse:min-h-[var(--touch-target)]"
         >
           {label}
           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
         </AppToggleButton>
       </AppPopoverTrigger>
-      <AppPopoverContent align="start" className="w-[42rem] max-w-[92vw] p-0">
+      <AppPopoverContent align="start" className={cn("w-[46rem] max-w-[92vw] overflow-hidden p-0", MENU_SURFACE)}>
         {loading ? (
           <div className="space-y-2 p-4">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -53,16 +54,17 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                     onClick={() => setOpen(false)}
                     onMouseEnter={() => setPicked(c.slug)}
                     onFocus={() => setPicked(c.slug)}
-                    className={`flex h-[var(--control-md)] items-center gap-2 rounded-lg px-2 text-sm font-medium hover:bg-accent coarse:min-h-[var(--touch-target)] ${current?.slug === c.slug ? "bg-accent light:bg-selected" : ""}`}
+                    className={`flex min-h-[var(--control-md)] items-center gap-2 rounded-lg px-2 py-1 text-sm font-medium hover:bg-accent coarse:min-h-[var(--touch-target)] ${current?.slug === c.slug ? "bg-selected text-selected-foreground" : ""}`}
                   >
                     <CategoryIconBadge
                       name={c.icon}
                       path={c.path || c.slug}
-                      className="flex h-6 w-6 items-center justify-center rounded-md bg-primary/10 text-primary"
-                      iconClassName="h-3.5 w-3.5"
+                      className="grid size-8 shrink-0 place-items-center rounded-lg"
+                      iconClassName="size-[1.125rem]"
                       compact
                     />
-                    <span className="truncate">{c.name}</span>
+                    <span className="min-w-0 flex-1 break-words leading-snug">{c.name}</span>
+                    <span className="text-xs tabular-nums text-muted-foreground">{c.implementedTools}</span>
                   </AppLink>
                 </li>
               ))}
@@ -72,7 +74,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                 <AppLink
                   href={ROUTES.PUBLIC.CATEGORY(current.path)}
                   onClick={() => setOpen(false)}
-                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-medium text-primary light:text-link hover:underline coarse:min-h-[var(--touch-target)]"
+                  className="mb-2 flex h-[var(--control-md)] items-center text-sm font-medium text-link hover:underline coarse:min-h-[var(--touch-target)]"
                 >
                   {t("category.allIn", { name: current.name })}
                 </AppLink>
@@ -82,9 +84,9 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
                       <AppLink
                         href={ROUTES.PUBLIC.CATEGORY(s.path)}
                         onClick={() => setOpen(false)}
-                        className="flex h-[var(--control-md)] items-center justify-between gap-2 rounded-lg px-2 text-sm hover:bg-accent coarse:min-h-[var(--touch-target)]"
+                        className="flex min-h-[var(--control-md)] items-center justify-between gap-2 rounded-lg px-2 py-1 text-sm hover:bg-accent coarse:min-h-[var(--touch-target)]"
                       >
-                        <span className="truncate">{s.name}</span>
+                        <span className="min-w-0 break-words leading-snug">{s.name}</span>
                         <span className="text-xs tabular-nums text-muted-foreground">{s.implementedTools}</span>
                       </AppLink>
                     </li>
@@ -98,7 +100,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
           <AppLink
             href={ROUTES.PUBLIC.CATEGORIES}
             onClick={() => setOpen(false)}
-            className="inline-flex h-[var(--control-md)] items-center text-sm font-medium text-primary light:text-link hover:underline coarse:min-h-[var(--touch-target)]"
+            className="inline-flex h-[var(--control-md)] items-center text-sm font-medium text-link hover:underline coarse:min-h-[var(--touch-target)]"
           >
             {t("common.viewAll")}
           </AppLink>

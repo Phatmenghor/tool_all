@@ -7,22 +7,22 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "ui-hit-target inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-transparent text-sm font-medium transition-[color,background-color,border-color,transform] active:scale-[0.98] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-45 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "ui-hit-target inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-control border border-transparent text-sm font-semibold transition-[color,background-color,border-color,transform] active:scale-[0.98] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-45 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] [&_svg]:pointer-events-none [&_svg]:size-[1.125rem] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-[hsl(var(--primary-hover))] active:bg-[hsl(var(--primary-active))]",
         destructive: "bg-destructive text-destructive-foreground hover:bg-[hsl(var(--destructive-hover))]",
-        outline: "border-input bg-card text-foreground hover:bg-muted",
+        outline: "border-border-strong bg-card text-foreground hover:border-border-hover hover:bg-card-hover",
         secondary: "bg-secondary text-secondary-foreground hover:bg-[hsl(var(--secondary-hover))]",
         soft: "bg-accent text-accent-foreground hover:bg-[hsl(var(--accent-hover))]",
         ghost: "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-link underline-offset-4 hover:underline",
       },
       size: {
         default: "h-[var(--control-md)] px-4 text-sm",
-        sm: "h-[var(--control-sm)] px-3 text-xs rounded-lg [&_svg]:size-3.5",
-        lg: "h-[var(--control-lg)] px-5 text-sm",
+        sm: "h-[var(--control-sm)] rounded-control-sm px-3 text-sm [&_svg]:size-4",
+        lg: "h-[var(--control-lg)] rounded-control-lg px-6 text-base",
         icon: "h-[var(--control-md)] w-[var(--control-md)]",
       },
     },

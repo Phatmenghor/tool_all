@@ -5,8 +5,6 @@ export function node(over: Partial<CategoryNode> & Pick<CategoryNode, "id" | "sl
   return {
     code: `cat_${over.slug}`,
     status: "ACTIVE",
-    featured: false,
-    sortOrder: 1,
     childCount: 0,
     toolCount: 0,
     plannedTools: 0,

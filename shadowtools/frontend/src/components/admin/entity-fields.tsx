@@ -217,7 +217,7 @@ export function CheckInput({
   return (
     <label
       htmlFor={id}
-      className={`flex w-full cursor-pointer items-center gap-2.5 self-end rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 text-sm font-medium transition-colors hover:border-border hover:bg-[var(--bg-surface-hover)] ${hint ? "min-h-10 py-2" : "h-10"} ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
+      className={`flex w-full cursor-pointer items-center gap-2.5 self-end rounded-xl border border-border bg-card px-3.5 text-sm font-medium transition-colors hover:border-border hover:bg-muted ${hint ? "min-h-10 py-2" : "h-10"} ${disabled ? "cursor-not-allowed opacity-50" : ""} ${className ?? ""}`}
     >
       <Checkbox id={id} checked={checked} onCheckedChange={(c) => onChange(c === true)} disabled={disabled} />
       <span className="min-w-0">
@@ -253,7 +253,7 @@ export function FormSection({
     <section className={`space-y-5 ${className ?? ""}`} aria-label={title}>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/50 pb-3">
         <div className="min-w-0 space-y-0.5">
-          <h3 title={title} className="truncate text-[15px] font-medium tracking-tight text-foreground">
+          <h3 title={title} className="truncate text-sm font-medium text-foreground">
             {title}
           </h3>
           {description && <p className="text-xs text-muted-foreground">{description}</p>}

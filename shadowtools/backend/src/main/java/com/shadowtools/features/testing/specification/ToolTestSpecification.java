@@ -51,7 +51,6 @@ public final class ToolTestSpecification extends BaseSpecification {
             Join<ToolTestState, ToolDefinition> tool = r.join("tool");
             List<Predicate> all = new ArrayList<>();
             all.add(cb.isFalse(tool.get("isDeleted")));
-            if (f.getToolIds() != null && !f.getToolIds().isEmpty()) all.add(r.get("toolId").in(f.getToolIds()));
             String like = likePattern(f.getSearch());
             if (like != null) {
                 all.add(cb.or(cb.like(cb.lower(tool.get("name")), like), cb.like(cb.lower(tool.get("slug")), like)));
@@ -130,11 +129,6 @@ public final class ToolTestSpecification extends BaseSpecification {
     private static Predicate needsReview(Root<ToolTestState> r, CriteriaBuilder cb) {
         return cb.or(r.get("manualStatus").in(AWAITING_REVIEW),
                 cb.isNotNull(r.get("retestAdminReason")), cb.isNotNull(r.get("retestManualReason")));
-    }
-
-    /** Tools whose manual review is finished and still stands. */
-    public static Specification<ToolTestState> reviewed() {
-        return (r, q, cb) -> cb.not(needsReview(r, cb));
     }
 
     private static Predicate inNodes(Set<UUID> ids, Join<ToolTestState, ToolDefinition> tool,

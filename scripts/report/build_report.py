@@ -334,7 +334,8 @@ sheet(wb, "Test Status", status_header + ["Automated evidence source", "Automate
 
 # Browser and visual checks: left to the owner. Past sweep or review rows elsewhere in the workbook are history only.
 DEFERRED = "DEFERRED TO OWNER"
-tasks = list(csv.DictReader((ROOT / "docs/TASKS.tsv").open(encoding="utf-8"), delimiter="\t"))
+queue = ROOT / ".ai/work/tasks/QUEUE.tsv"  # local file: absent on a fresh clone
+tasks = list(csv.DictReader(queue.open(encoding="utf-8"), delimiter="\t")) if queue.exists() else []
 deferred_rows = [["Check", name, DEFERRED, len(tool_rows), ""] for name in (
     "Real browser execution", "On-screen output correctness", "Desktop, tablet and mobile layout", "Light and dark mode",
     "Visual review and screenshots", "Accessibility in a real browser", "Manual review in the admin Tools table")]

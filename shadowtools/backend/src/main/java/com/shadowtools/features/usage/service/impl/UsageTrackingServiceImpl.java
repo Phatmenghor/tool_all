@@ -73,7 +73,7 @@ public class UsageTrackingServiceImpl implements UsageTrackingService {
         Optional<ToolDefinition> tool = resolver.find(request.getToolSlug(), staff);
         if (tool.isEmpty()) return UNKNOWN_TOOL;
 
-        // A double click or a page that rendered twice.
+        // A double click, double render or refresh within the repeat window.
         if (!guard.notRepeat(actor, tool.get().getSlug())) return REPEAT;
 
         ToolUsageLog row = new ToolUsageLog();

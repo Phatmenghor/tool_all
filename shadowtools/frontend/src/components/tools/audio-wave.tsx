@@ -433,7 +433,7 @@ function WavePlayer({ file, slug, values, onChange, disabled, compact, title, pe
               >
                 <span
                   className={cn(
-                    "flex h-10 w-3 items-center justify-center gap-px rounded-md bg-primary shadow-md ring-offset-background transition group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2",
+                    "flex h-10 w-3 items-center justify-center gap-px rounded-lg bg-primary shadow-md ring-offset-background transition group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2",
                     mode === "start" ? "rounded-r-none" : "rounded-l-none",
                   )}
                 >

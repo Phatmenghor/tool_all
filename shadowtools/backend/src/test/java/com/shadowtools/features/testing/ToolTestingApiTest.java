@@ -2,7 +2,6 @@ package com.shadowtools.features.testing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
@@ -21,7 +20,6 @@ import java.util.concurrent.CompletableFuture;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -70,6 +68,12 @@ class ToolTestingApiTest extends AbstractApiTest {
         return ok(get(API + "/" + t.id()), null);
     }
 
+    /** The stored history entries of a tool, newest first. */
+    private JsonNode history(Tool t) {
+        return json.valueToTree(jdbc.queryForList("select previous_status as \"previousStatus\", severity "
+                + "from tool_test_history where tool_id = ? order by occurred_at desc, recorded_at desc", t.id()));
+    }
+
     private Map<String, Object> review(Tool t, String status) throws Exception {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("version", detail(t).path("version").asLong());
@@ -105,7 +109,7 @@ class ToolTestingApiTest extends AbstractApiTest {
         mvc.perform(post(API + "/all").contentType(MediaType.APPLICATION_JSON).content("{}"))
                 .andExpect(r -> assertThat(r.getResponse().getStatus()).isEqualTo(401));
         String customer = newUser().get("token");
-        for (MockHttpServletRequestBuilder request : List.of(post(API + "/all"), post(API + "/export"),
+        for (MockHttpServletRequestBuilder request : List.of(post(API + "/all"),
                 post(API + "/import"), get(API + "/" + tool(0).id()))) {
             mvc.perform(request.contentType(MediaType.APPLICATION_JSON).content("{}")
                             .header("Authorization", "Bearer " + customer))
@@ -128,12 +132,6 @@ class ToolTestingApiTest extends AbstractApiTest {
         JsonNode first = ok(post(API + "/all"), Map.of("pageSize", 5, "sortBy", "lastTestedAt"));
         assertThat(first.path("content")).hasSize(5);
         assertThat(first.path("totalElements").asLong()).isEqualTo(tools);
-        assertThat(ok(post(API + "/stats"), Map.of()).path("total").asLong()).isEqualTo(tools);
-        JsonNode stats = ok(post(API + "/stats"), Map.of());
-        assertThat(stats.path("manualPending").asLong()).isEqualTo(ok(post(API + "/all"),
-                Map.of("manualStatus", "NOT_TESTED")).path("totalElements").asLong());
-        assertThat(stats.path("remaining").asLong()).isEqualTo(ok(post(API + "/all"),
-                Map.of("quickFilter", "NEED_MY_REVIEW")).path("totalElements").asLong());
         for (String sort : List.of("categoryName", "severity", "priority", "updatedAt", "createdAt")) {
             ok(post(API + "/all"), Map.of("sortBy", sort, "sortDirection", "ASC", "pageSize", 2));
         }
@@ -165,7 +163,7 @@ class ToolTestingApiTest extends AbstractApiTest {
         Map<String, Object> unknown = review(t, "PARTIAL");
         unknown.put("checklist", Map.of("fn.teleport", "PASSED"));
         assertThat(putStatus(t, unknown)).isEqualTo(400);
-        assertThat(ok(get(API + "/" + t.id() + "/history"), null)).isEmpty();
+        assertThat(history(t)).isEmpty();
 
         Map<String, Object> failed = review(t, "FAILED");
         failed.put("remarks", "Output is wrong, token=abc123secret");
@@ -189,7 +187,7 @@ class ToolTestingApiTest extends AbstractApiTest {
         assertThat(passed.path("issueType").isNull()).isTrue();
         assertThat(passed.path("overallStatus").asText()).isEqualTo("PENDING");
 
-        JsonNode history = ok(get(API + "/" + t.id() + "/history"), null);
+        JsonNode history = history(t);
         assertThat(history).hasSize(3);
         assertThat(history.get(2).path("previousStatus").asText()).isEqualTo("NOT_TESTED");
         assertThat(history.get(2).path("severity").asText()).isEqualTo("HIGH");
@@ -210,7 +208,7 @@ class ToolTestingApiTest extends AbstractApiTest {
             }));
         }
         assertThat(calls.stream().map(CompletableFuture::join).toList()).containsExactlyInAnyOrder(200, 409);
-        assertThat(ok(get(API + "/" + t.id() + "/history"), null)).hasSize(1);
+        assertThat(history(t)).hasSize(1);
     }
 
     @Test
@@ -226,7 +224,7 @@ class ToolTestingApiTest extends AbstractApiTest {
         JsonNode again = ok(post(API + "/import"), null);
         assertThat(again.path("imported").asInt()).isZero();
         assertThat(again.path("unchanged").asInt()).isEqualTo(1);
-        assertThat(ok(get(API + "/" + t.id() + "/history"), null)).hasSize(1);
+        assertThat(history(t)).hasSize(1);
 
         // A shared UI change alone leaves an automated pass valid.
         evidence(t, "PASSED", null, "a", "u2");
@@ -330,10 +328,12 @@ class ToolTestingApiTest extends AbstractApiTest {
         ok(post(API + "/import"), null);
         evidence(t, "PASSED", "2026-01-02T10:00:00Z", "a", "u1");
         ok(post(API + "/import"), null);
-        JsonNode history = ok(get(API + "/" + t.id() + "/history"), null);
+        List<Map<String, Object>> history = jdbc.queryForList("select occurred_at, tool_version from tool_test_history "
+                + "where tool_id = ? order by occurred_at desc, recorded_at desc", t.id());
         assertThat(history).hasSize(2);
-        assertThat(history.get(1).path("at").asText()).isEqualTo("2026-01-01T10:00:00Z");
-        assertThat(history.get(1).path("toolVersion").asText()).isNotBlank();
+        assertThat(((java.sql.Timestamp) history.get(1).get("occurred_at")).toInstant())
+                .isEqualTo(java.time.Instant.parse("2026-01-01T10:00:00Z"));
+        assertThat((String) history.get(1).get("tool_version")).isNotBlank();
     }
 
     @Test
@@ -345,12 +345,12 @@ class ToolTestingApiTest extends AbstractApiTest {
         assertThat(row.path("retestRequired").asBoolean()).isTrue();
         assertThat(row.path("retestReason").asText()).contains("rerun");
         assertThat(row.path("overallStatus").asText()).isEqualTo("RETEST_REQUIRED");
-        assertThat(ok(post(API + "/stats"), Map.of("search", t.slug())).path("retestRequired").asLong())
-                .isPositive();
+        assertThat(ok(post(API + "/all"), Map.of("search", t.slug(), "quickFilter", "RETEST_REQUIRED"))
+                .path("totalElements").asLong()).isPositive();
     }
 
     @Test
-    void bulkActionsExportAndAttachment() throws Exception {
+    void bulkActions() throws Exception {
         Tool a = tool(5);
         Tool b = tool(6);
         List<UUID> ids = List.of(a.id(), b.id(), UUID.randomUUID());
@@ -366,24 +366,8 @@ class ToolTestingApiTest extends AbstractApiTest {
                 .isEqualTo(400);
         assertThat(detail(a).path("priority").asText()).isEqualTo("CRITICAL");
         assertThat(detail(a).path("manualStatus").asText()).isEqualTo("IN_PROGRESS");
-
-        MockHttpServletResponse csv = send(post(API + "/export"), Map.of("toolIds", ids));
-        assertThat(csv.getStatus()).isEqualTo(200);
-        assertThat(csv.getContentAsString(StandardCharsets.UTF_8))
-                .contains(a.slug(), b.slug(), "fn.load", "\"'=1+1\"")
-                .hasLineCount(3);
-        assertThat(ok(post(API + "/stats"), Map.of("toolIds", ids)).path("total").asInt()).isEqualTo(2);
         assertThat(ok(post(API + "/all"), Map.of("quickFilter", "RECENTLY_UPDATED", "search", a.slug()))
                 .path("totalElements").asLong()).isPositive();
-
-        byte[] png = {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10, 0, 0, 0, 0, 1};
-        String url = API + "/" + a.id() + "/attachment";
-        assertThat(send(multipart(url).file(new MockMultipartFile("file", "a.png", "image/png", png)), null)
-                .getStatus()).isEqualTo(200);
-        assertThat(send(get(url), null).getContentAsByteArray()).isEqualTo(png);
-        assertThat(detail(a).path("hasAttachment").asBoolean()).isTrue();
-        assertThat(send(multipart(url).file(new MockMultipartFile(
-                "file", "a.png", "image/png", "<svg onload=x></svg>".getBytes())), null).getStatus()).isEqualTo(415);
     }
 
     @Test

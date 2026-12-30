@@ -83,7 +83,7 @@ function Node({ name, value, depth, openDepth }: { name?: string; value: unknown
 /** `openDepth`: how many levels start expanded (the root counts as the first). */
 export function TreeView({ value, className, openDepth = 2 }: { value: unknown; className?: string; openDepth?: number }) {
   return (
-    <ul className={cn("h-full overflow-auto bg-background p-3 font-mono text-[13px]", className)} data-testid="tree-view" role="list">
+    <ul className={cn("h-full overflow-auto code-surface p-3 font-mono text-[15px]", className)} data-testid="tree-view" role="list">
       <Node key={openDepth} value={value} depth={0} openDepth={openDepth} />
     </ul>
   );

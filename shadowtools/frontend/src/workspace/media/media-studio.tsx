@@ -292,7 +292,7 @@ export function MediaStudio(props: LayoutProps) {
                 key={`${f.name}-${f.size}-${i}`}
                 className={cn(
                   "flex items-center gap-2 rounded-lg border px-2 py-1.5 text-xs",
-                  on ? "border-primary bg-accent" : "border-border bg-card",
+                  on ? "border-primary bg-selected text-selected-foreground" : "border-border bg-card",
                   cfg.merge ? "w-full" : "max-w-[16rem]",
                 )}
                 data-testid={`media-file-${i}`}
@@ -320,7 +320,7 @@ export function MediaStudio(props: LayoutProps) {
                       title={t("moveEarlier")}
                       disabled={i === 0 || runner.running}
                       onClick={() => moveFile(i, -1)}
-                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
+                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                       data-testid={`media-up-${i}`}
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden />
@@ -332,7 +332,7 @@ export function MediaStudio(props: LayoutProps) {
                       title={t("moveLater")}
                       disabled={i === files.length - 1 || runner.running}
                       onClick={() => moveFile(i, 1)}
-                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
+                      className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                       data-testid={`media-down-${i}`}
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden />
@@ -346,7 +346,7 @@ export function MediaStudio(props: LayoutProps) {
                   title={t("remove")}
                   disabled={runner.running}
                   onClick={() => removeFile(i)}
-                  className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
+                  className="grid h-[var(--control-sm)] w-[var(--control-sm)] place-items-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground disabled:opacity-30"
                   data-testid={`media-remove-${i}`}
                 >
                   <X className="h-3.5 w-3.5" aria-hidden />
@@ -450,7 +450,7 @@ export function MediaStudio(props: LayoutProps) {
   const body = mobile ? (
     <div className="flex h-full min-h-0 flex-col">
       {stage}
-      <div className="flex shrink-0 items-center gap-2 border-t border-border/70 bg-background p-2" data-testid="mobile-bar">
+      <div className="flex shrink-0 items-center gap-2 border-t border-border/70 bg-toolbar p-2" data-testid="mobile-bar">
         <AppButton
           type="button"
           variant="outline"
@@ -499,12 +499,12 @@ export function MediaStudio(props: LayoutProps) {
         </p>
       )}
       {runner.running && (
-        <p className="border-t border-border/70 bg-background px-3 py-1 text-xs text-muted-foreground">
+        <p className="border-t border-border/70 bg-toolbar px-3 py-1 text-xs text-muted-foreground">
           {runner.detail ?? tt("workspace.processing")}
         </p>
       )}
       <Sheet open={sheet} onOpenChange={setSheet}>
-        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl" data-testid="options-sheet">
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto" data-testid="options-sheet">
           <SheetHeader>
             <SheetTitle>{tt("studio.options")}</SheetTitle>
             <SheetDescription className="sr-only">{tt("studio.optionsHelp")}</SheetDescription>

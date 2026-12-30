@@ -1,3 +1,5 @@
+import { join } from "node:path";
+import { tmpdir } from "node:os";
 /* F032-F034 correctness: independent oracles (bash -n, JSON.parse, js-yaml + Compose Specification rules) over every sample. */
 import { describe, it, expect } from "vitest";
 import { spawnSync } from "node:child_process";
@@ -7,8 +9,9 @@ import { DOCKER_TOOLS, DOCKER_ENGINES } from "..";
 import { splitSample } from "@/tools/docs/docker/samples";
 import { TextOut } from "../../shared/report";
 
-const ROOT = "/Users/shadow/Freelance/tool_all/docs/parallel/batches/";
-const SLUGS = ["F032"].flatMap((f) => (existsSync(ROOT + f + ".txt") ? readFileSync(ROOT + f + ".txt", "utf8").split("\n").filter(Boolean) : []));
+// vitest runs from shadowtools/frontend; the batch lists live in the repository
+const ROOT = join(process.cwd(), "../../docs/parallel/batches/");
+const SLUGS = ["F032"].flatMap((f) => (existsSync(ROOT + f + ".txt") ? readFileSync(ROOT + f + ".txt", "utf8").split(/\r?\n/).filter(Boolean) : []));
 const TOP = new Set(["name", "version", "include", "services", "networks", "volumes", "secrets", "configs", "models"]);
 const RESTART = /^(no|always|unless-stopped|on-failure(:\d+)?)$/;
 const SVC_KEYS_BAD = ["container-name", "env_files"];
@@ -120,7 +123,7 @@ describe("F032-F034 independent oracles over every sample", () => {
     });
   }
   it("report", () => {
-    writeFileSync("/private/tmp/claude-501/s/201795614640/scratchpad/oracle-rows.json", JSON.stringify(rows));
+    writeFileSync(join(tmpdir(), "f032-oracle-rows.json"), JSON.stringify(rows));
   });
 });
 void loadAll;

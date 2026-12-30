@@ -65,13 +65,13 @@ export function AppFontStyleInput({
       aria-label={t("sharedUi.boldAria", { label })}
       title={t(isBold ? "sharedUi.boldTitle" : "sharedUi.regularTitle")}
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-lg border",
+        "flex shrink-0 items-center justify-center rounded-[var(--r-control-sm)] border",
         height,
         showHex ? "w-[var(--control-md)]" : "w-[var(--control-sm)]",
         "transition disabled:cursor-not-allowed disabled:opacity-50",
         isBold
           ? "border-primary/60 bg-primary/15 text-primary"
-          : "border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] text-muted-foreground hover:text-foreground",
+          : "border-border bg-[var(--bg-surface)] text-muted-foreground hover:text-foreground",
         !ownBold && !showHex && "border-dashed",
       )}
       data-testid={id ? `${id}-bold` : "font-bold"}
@@ -94,7 +94,7 @@ export function AppFontStyleInput({
   const sizeBox = (
     <div
       className={cn(
-        "flex items-center rounded-lg border coarse:min-h-[var(--touch-target)]",
+        "flex items-center rounded-[var(--r-control-sm)] border coarse:min-h-[var(--touch-target)]",
         height,
         "border-input bg-card px-2",
         disabled && "opacity-50",
@@ -144,14 +144,14 @@ export function AppFontStyleInput({
       {boldBtn}
       <label
         className={cn(
-          "ui-swatch ui-hit-target relative h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 cursor-pointer overflow-hidden rounded-lg border border-input",
-          ownColor ? "border-[var(--border-subtle-hex)]" : "border-dashed border-muted-foreground/40",
+          "ui-swatch ui-hit-target relative h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 cursor-pointer overflow-hidden rounded-[var(--r-control-sm)] border border-input",
+          ownColor ? "border-border" : "border-dashed border-muted-foreground/40",
           disabled && "cursor-not-allowed opacity-50",
         )}
         title={ownColor ? t("sharedUi.colourTitle", { color: ownColor }) : t("sharedUi.defaultColour", { color: defaults.color })}
       >
         <span
-          className={cn("absolute inset-1 rounded-md", !ownColor && "opacity-45")}
+          className={cn("absolute inset-1 rounded-sm", !ownColor && "opacity-45")}
           style={{ backgroundColor: shownColor }}
           aria-hidden="true"
         />

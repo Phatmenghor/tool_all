@@ -87,7 +87,7 @@ function Swatch({ hex, title, sub, big, id }: { hex: string; title?: string; sub
       data-testid="swatch"
       data-hex={hex}
       className={cn(
-        "group flex min-w-0 flex-col justify-end rounded-xl border border-border p-3 text-left outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none",
+        "group flex min-w-0 flex-col justify-end rounded-2xl border border-border p-3 text-left outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/60 motion-reduce:transition-none",
         big ? "min-h-28" : "min-h-24",
       )}
       style={{ backgroundColor: hex, color: fg }}
@@ -192,7 +192,7 @@ export function pickerReport(c: ReportCtx): ReactNode {
       <section
         aria-label={c.m("h.formats")}
         data-testid="color-formats"
-        className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/70 bg-card"
+        className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card"
       >
         {formats.map(([name, value]) => (
           <div key={name} className="flex items-center gap-3 px-3 py-2">
@@ -280,7 +280,7 @@ export function tintsReport(c: ReportCtx): ReactNode {
         testId="scale-hero"
       >
         <div
-          className="mt-3 flex h-12 overflow-hidden rounded-xl border border-border"
+          className="mt-3 flex h-12 overflow-hidden rounded-2xl border border-border"
           data-testid="scale-strip"
           role="img"
           aria-label={String(c.d.answer ?? "")}

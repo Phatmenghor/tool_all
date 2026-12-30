@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { jsonErrorLine, tryParseJson } from "../lib/json-views";
 import type { CodeLanguage } from "../lib/types";
-import { CodeEditor } from "../viewers/code-editor";
+import { CodeField } from "../viewers/code-field";
 import { PaneButton, PaneFrame } from "./pane-frame";
 
 interface Props {
@@ -113,7 +113,7 @@ export function InputEditor({
         </>
       }
     >
-      <CodeEditor
+      <CodeField
         id={`ws-input-${id}`}
         value={value}
         onChange={onChange}

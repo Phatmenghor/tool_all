@@ -18,19 +18,19 @@ export interface PageSectionProps {
 /** Reusable section wrapper with consistent heading scale, optional "View All" link, and custom action slot. */
 export function PageSection({ title, description, icon, href, linkLabel, action, className, children }: PageSectionProps) {
   return (
-    <section className={cn("space-y-4", className)} aria-label={title}>
+    <section className={cn("space-y-5", className)} aria-label={title}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 title={title} className="title-section flex items-center gap-2">
+          <h2 title={title} className="title-feature flex items-center gap-2.5">
             {icon}
-            <span className="truncate">{title}</span>
+            <span className="min-w-0 break-words">{title}</span>
           </h2>
-          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+          {description && <p className="mt-1.5 text-sm text-description">{description}</p>}
         </div>
         <div className="flex shrink-0 items-center gap-3">
           {action}
           {href && linkLabel && (
-            <AppLink href={href} className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+            <AppLink href={href} className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-link hover:underline">
               {linkLabel}
               <ArrowRight className="h-4 w-4" strokeWidth={1.85} />
             </AppLink>

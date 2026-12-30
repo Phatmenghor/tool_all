@@ -110,7 +110,7 @@ export function computeMetrics(inputs) {
     ownerVisualReview: { state: "DEFERRED TO OWNER", counted: false },
     progress: {
       taskStatuses: statuses, doneLastHour: lastHour, doneLast24h: last24h, doneTasksPerHour24h: Math.round(perHour24 * 10) / 10,
-      source: sup ? "docs/parallel/supervisor.json done" : "docs/TASKS.tsv updated timestamps", eta,
+      source: sup ? "docs/parallel/supervisor.json done" : ".ai/work/tasks/QUEUE.tsv updated timestamps", eta,
     },
   };
 }
@@ -128,7 +128,7 @@ export function collectInputs(root) {
       const text = readFileSync(dir + f, "utf8");
       return { file: f, title: text.split("\n")[0], result: /^RESULT:\s*(.+)$/m.exec(text)?.[1].trim() ?? "", text };
     }),
-    bugsCsv: read("docs/report/bugs.csv"), verified: read("docs/.verified.tsv"), tasks: read("docs/TASKS.tsv"), supervisor,
+    bugsCsv: read("docs/report/bugs.csv"), verified: read(".ai/work/logs/verified.tsv"), tasks: read(".ai/work/tasks/QUEUE.tsv"), supervisor,
   };
 }
 

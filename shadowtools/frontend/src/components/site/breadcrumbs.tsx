@@ -30,7 +30,7 @@ export function Breadcrumbs({
                 variant="muted"
                 className="flex min-h-[var(--control-md)] min-w-0 items-center coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]"
               >
-                <span className="truncate" title={it.name}>
+                <span className="truncate leading-relaxed" title={it.name}>
                   {it.name}
                 </span>
               </AppLink>
@@ -40,7 +40,7 @@ export function Breadcrumbs({
                 title={it.name}
                 className="min-w-0 truncate font-medium text-foreground"
               >
-                <span className="truncate" title={it.name}>
+                <span className="truncate leading-relaxed" title={it.name}>
                   {it.name}
                 </span>
               </span>

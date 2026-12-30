@@ -112,7 +112,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
         bare
         onClick={handlePreviousPage}
         disabled={currentPage === 1}
-        className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
+        className={` ${classes.button} flex items-center gap-2 rounded-xl border font-medium transition-all duration-200 ${
           currentPage === 1
             ? "cursor-not-allowed border-border text-muted-foreground opacity-50"
             : "hover:border-border-strong border-border text-foreground hover:bg-muted"
@@ -137,13 +137,14 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
             <AppButton
               bare
               key={item}
+              aria-current={currentPage === item ? "page" : undefined}
               onClick={() => {
                 onPageChange(item);
                 scrollPageToTop();
               }}
-              className={` ${classes.pageButton} rounded-lg px-2 font-medium transition-all duration-200 ${
+              className={` ${classes.pageButton} rounded-xl px-2 font-medium transition-all duration-200 ${
                 currentPage === item
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "bg-primary text-primary-foreground"
                   : "hover:border-border-strong border border-border text-foreground hover:bg-muted"
               } `}
             >
@@ -158,7 +159,7 @@ export const CustomPagination: React.FC<CustomPaginationProps> = ({
         bare
         onClick={handleNextPage}
         disabled={currentPage === totalPages}
-        className={` ${classes.button} flex items-center gap-2 rounded-lg border font-medium transition-all duration-200 ${
+        className={` ${classes.button} flex items-center gap-2 rounded-xl border font-medium transition-all duration-200 ${
           currentPage === totalPages
             ? "cursor-not-allowed border-border text-muted-foreground opacity-50"
             : "hover:border-border-strong border-border text-foreground hover:bg-muted"

@@ -21,7 +21,7 @@ public class UsageGuard {
     static final Duration OPEN_ID_TTL = Duration.ofHours(24);
 
     /** The same visitor opening the same tool again inside this window counts once. */
-    static final Duration REPEAT_WINDOW = Duration.ofSeconds(5);
+    static final Duration REPEAT_WINDOW = Duration.ofMinutes(30);
 
     /** Openings one visitor can log per minute; more is a script, not a person. */
     public static final int MAX_PER_MINUTE = 60;

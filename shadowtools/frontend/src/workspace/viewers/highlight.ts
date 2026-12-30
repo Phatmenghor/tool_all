@@ -1,7 +1,7 @@
 /* A tiny, dependency-free syntax tint. It colours one line at a time; it is a reading aid, not a parser. */
 import type { CodeLanguage } from "../lib/types";
 
-export type TokenKind = "key" | "string" | "number" | "keyword" | "comment" | "punct" | "tag" | "attr" | "heading" | "plain";
+export type TokenKind = "key" | "string" | "number" | "keyword" | "comment" | "punct" | "tag" | "attr" | "heading" | "true" | "false" | "null" | "plain";
 export interface Token {
   text: string;
   kind: TokenKind;
@@ -9,15 +9,18 @@ export interface Token {
 
 /** Colour classes (light and dark) for each token kind. */
 export const TOKEN_CLASS: Record<TokenKind, string> = {
-  key: "text-info",
-  string: "text-success",
-  number: "text-warning",
-  keyword: "text-processing",
-  comment: "italic text-muted-foreground",
-  punct: "text-muted-foreground",
-  tag: "text-error",
-  attr: "text-warning",
-  heading: "font-semibold text-info",
+  key: "tok-key",
+  string: "tok-string",
+  number: "tok-number",
+  keyword: "tok-keyword",
+  comment: "tok-comment",
+  punct: "tok-punct",
+  tag: "tok-tag",
+  attr: "tok-attr",
+  heading: "tok-heading",
+  true: "tok-true",
+  false: "tok-false",
+  null: "tok-null",
   plain: "",
 };
 
@@ -92,7 +95,7 @@ export function tokenizeLine(line: string, lang: CodeLanguage): Token[] {
         if (m[1] !== undefined) return m[2] ? "key" : "string";
         const t = m[0];
         if (/^-?\d/.test(t)) return "number";
-        if (t === "true" || t === "false" || t === "null") return "keyword";
+        if (t === "true" || t === "false" || t === "null") return t;
         return "punct";
       });
     case "sql":

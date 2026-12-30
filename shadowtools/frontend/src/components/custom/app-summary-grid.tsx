@@ -97,11 +97,11 @@ export function AppSummaryGrid({ rows, className, "data-testid": testId = "ts-re
                   {row.chips.map((c, idx) => (
                     <span
                       key={`${c.label}-${idx}`}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 bg-muted/35 px-2.5 py-1 text-xs font-medium text-foreground"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/35 px-2.5 py-1 text-xs font-medium text-foreground"
                     >
                       <span className="select-all">{c.label}</span>
                       {c.count !== undefined && (
-                        <span className="rounded bg-primary/15 px-1.5 py-0.5 font-mono text-xs font-medium text-primary">
+                        <span className="rounded-full bg-primary/15 px-1.5 py-0.5 font-mono text-xs font-medium text-primary">
                           {c.count}
                         </span>
                       )}

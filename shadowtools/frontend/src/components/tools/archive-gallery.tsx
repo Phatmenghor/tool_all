@@ -171,7 +171,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
   return (
     <details
       open
-      className="group/archive overflow-hidden rounded-xl border border-border/70 bg-background/70"
+      className="group/archive overflow-hidden rounded-2xl border border-border/70 bg-background/70"
       data-testid="archive-gallery"
       aria-label={t("workspace.archiveContents")}
       role="region"
@@ -210,7 +210,7 @@ export function ArchiveGallery({ blob, loading = false, onPreview }: Props) {
               {list.map((i) => (
                 <li
                   key={i.path}
-                  className="shadow-2xs group overflow-hidden rounded-2xl border border-border/70 bg-background transition hover:-translate-y-0.5 hover:shadow-md"
+                  className="group overflow-hidden rounded-2xl border border-border/70 bg-background transition hover:border-border-hover"
                   data-testid="archive-image"
                 >
                   <div className="relative">

@@ -20,8 +20,6 @@ export interface CategorySummary {
   icon?: string | null;
   description?: string | null;
   status: CategoryStatus;
-  featured: boolean;
-  sortOrder: number;
   childCount: number;
   toolCount: number;
   plannedTools: number;

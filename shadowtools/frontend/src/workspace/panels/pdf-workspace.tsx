@@ -28,6 +28,7 @@ import { PagesBigPreview } from "../viewers/pages-big-preview";
 import { PagesFilesGrid } from "../viewers/pages-files-grid";
 import { PagesPicker, type PagesPickerFile } from "../viewers/pages-picker";
 import { PaneFrame } from "./pane-frame";
+import { PHONE_PRIMARY_ACTION } from "./run-bar";
 import { PdfOptionsPanel } from "./pdf-options-panel";
 import { PdfResultsPanel } from "./pdf-results-panel";
 
@@ -316,12 +317,12 @@ export function PdfWorkspace(props: LayoutProps) {
           )}
         </div>
 
-        <div className="shrink-0 space-y-2 border-t border-border/60 bg-muted/20 px-3 py-2" data-testid="run-bar">
+        <div className="shrink-0 space-y-2 border-t border-border/60 bg-toolbar px-3 py-2" data-testid="run-bar">
           {b.running && <ActivityProgress label={t("workspace.processing")} percent={b.progress || 1} />}
           <p id={submitHintId} className="break-words text-xs text-muted-foreground empty:hidden" data-testid="submit-hint">
             {!b.running && hint}
           </p>
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 max-md:flex-nowrap">
             <AppButton
               type="button"
               size="sm"
@@ -339,7 +340,7 @@ export function PdfWorkspace(props: LayoutProps) {
               variant={b.running ? "outline" : "default"}
               aria-disabled={!b.running && (b.busy || Boolean(b.reason))}
               aria-describedby={!b.running && hint ? submitHintId : undefined}
-              className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+              className={cn("aria-disabled:cursor-not-allowed aria-disabled:opacity-50", PHONE_PRIMARY_ACTION)}
               leftIcon={b.running ? <X /> : <Sparkles />}
               onClick={() => {
                 if (b.running) b.cancel();

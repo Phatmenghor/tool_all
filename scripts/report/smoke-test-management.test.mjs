@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { csvRecords, localBaseUrl, settings, smoke } from './smoke-test-management.mjs';
+import { localBaseUrl, settings, smoke } from './smoke-test-management.mjs';
 
 const EMAIL = 'admin@example.test';
 const PASSWORD = 'mock-only-value';
@@ -13,7 +13,7 @@ const ID = '11111111-1111-1111-1111-111111111111';
 /** A tiny stand-in for the backend. `bug` switches one behaviour off. */
 async function mock(bug) {
   const tool = { toolId: ID, slug: 'demo', version: 3, manualStatus: 'NOT_TESTED', automatedStatus: 'PASSED',
-    testedBy: null, priority: null, hasAttachment: false };
+    testedBy: null, priority: null };
   let imports = 0;
   const accepted = [];
   const server = createServer(async (req, res) => {
@@ -41,25 +41,14 @@ async function mock(bug) {
       }
       return send(200, { content: matches ? [tool] : [], totalElements: matches ? 1 : 0 });
     }
-    if (path === '/stats') {
-      return send(200, { total: matches ? 1 : 0, manualPassed: tool.manualStatus === 'PASSED' ? 1 : 0,
-        manualFailed: 0, automatedPercent: 100, manualPercent: 0, overallPercent: 0 });
-    }
     if (path === '/bulk') {
       if (!body.toolIds.length || body.action === 'APPROVE') return send(400);
       return send(200, { processed: 0, skipped: 1 });
-    }
-    if (path === '/export') {
-      res.writeHead(200, { 'content-type': 'text/csv;charset=UTF-8' });
-      return res.end('\uFEFF"Tool ID","Slug","Automated status","Manual status","Overall status"\r\n'
-        + `"${ID}","demo","PASSED","NOT_TESTED","a ""quoted""\nvalue"\r\n`);
     }
     if (path === `/${ID}`) {
       return send(200, { ...tool, applicable: ['fn.load'], checklist: { 'fn.load': 'NOT_TESTED' },
         automatedEvidence: { status: 'PASSED' } });
     }
-    if (path === `/${ID}/history`) return send(200, []);
-    if (path === `/${ID}/attachment`) return send(415);
     if (path === `/${ID}/manual`) {
       if (body.version !== null && body.version !== tool.version && bug !== 'stale') return send(409);
       const invalid = body.version === null || (!body.draft && ['FAILED', 'PASSED'].includes(body.status));
@@ -138,8 +127,4 @@ test('reads settings: environment over .env over .env.example', () => {
   } finally {
     rmSync(dir, { recursive: true });
   }
-});
-
-test('parses quoted CSV', () => {
-  assert.deepEqual(csvRecords('"a,b","c""d"\r\n"e\nf",\r\n'), [['a,b', 'c"d'], ['e\nf', '']]);
 });

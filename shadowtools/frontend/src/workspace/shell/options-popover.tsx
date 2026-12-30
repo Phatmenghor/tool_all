@@ -116,7 +116,7 @@ export function OptionsPopover({ fields, summary, basicNames, values, onChange, 
     return (
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>{trigger}</SheetTrigger>
-        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto rounded-t-2xl">
+        <SheetContent side="bottom" className="max-h-[85dvh] overflow-y-auto">
           <SheetHeader>
             <SheetTitle>{t("studio.options")}</SheetTitle>
             <SheetDescription className="sr-only">{t("studio.optionsHelp")}</SheetDescription>

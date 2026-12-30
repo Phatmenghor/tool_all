@@ -4,11 +4,12 @@ import { API_ENDPOINTS } from "@/constants/api/endpoints";
 import type { CategoryNode, CategoryNodeData, CategoryNodeRequest, CategorySummary, Paged, ToolSummary } from "@/features/categories";
 import type { CategoryListBody, ToolSearchBody } from "../store/models/public-category";
 
-const withLocale = (locale?: string) => (locale ? { params: { locale } } : undefined);
+const withLocale = (locale?: string, signal?: AbortSignal) =>
+  locale || signal ? { ...(locale ? { params: { locale } } : {}), ...(signal ? { signal } : {}) } : undefined;
 
 /** One page of tools matching the search body, localized with `locale`. */
-export async function searchPublicTools(body: ToolSearchBody, locale?: string): Promise<Paged<ToolSummary>> {
-  const res = await axiosClient.post<{ data: Paged<ToolSummary> }>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, body, withLocale(locale));
+export async function searchPublicTools(body: ToolSearchBody, locale?: string, signal?: AbortSignal): Promise<Paged<ToolSummary>> {
+  const res = await axiosClient.post<{ data: Paged<ToolSummary> }>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, body, withLocale(locale, signal));
   return res.data.data;
 }
 
@@ -25,8 +26,8 @@ export async function fetchPublicCategories(body: CategoryListBody = {}, locale?
 }
 
 /** Page data of one node (category, subcategory or group) with its tools. */
-export async function fetchCategoryNode(body: CategoryNodeRequest, locale?: string): Promise<CategoryNodeData> {
-  const res = await axiosClient.post<{ data: CategoryNodeData }>(API_ENDPOINTS.PUBLIC.CATEGORIES_NODE, body, withLocale(locale));
+export async function fetchCategoryNode(body: CategoryNodeRequest, locale?: string, signal?: AbortSignal): Promise<CategoryNodeData> {
+  const res = await axiosClient.post<{ data: CategoryNodeData }>(API_ENDPOINTS.PUBLIC.CATEGORIES_NODE, body, withLocale(locale, signal));
   return res.data.data;
 }
 

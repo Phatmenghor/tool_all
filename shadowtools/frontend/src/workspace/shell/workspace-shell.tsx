@@ -79,6 +79,26 @@ export function WorkspaceShell({
 
   const stacked = layout.stacked && !mobile;
 
+  const tabbed = mobile && !single;
+  const mobileTabs = tabbed && (
+    <AppTabs
+      look="segmented"
+      className={focus ? "mx-2 my-1 flex shrink-0" : "flex min-w-0 flex-1"}
+      tabClassName="h-auto min-h-11 min-w-0 flex-1 whitespace-normal break-words px-2 transition-none"
+      aria-label={title}
+      value={mobilePane}
+      onValueChange={onMobilePane}
+      items={(["input", "output"] as const).map((p) => ({
+        value: p,
+        ref: p === "output" ? resultTab : undefined,
+        label: p === "input" ? inputLabel : outputLabel,
+        id: `${tabsId}-${p}`,
+        controls: `${tabsId}-panel`,
+        "data-testid": `mobile-tab-${p}`,
+      }))}
+    />
+  );
+
   const node = (
     <section
       ref={shell}
@@ -86,13 +106,13 @@ export function WorkspaceShell({
       data-testid="tool-workspace-shell"
       data-focus={focus ? "true" : "false"}
       className={cn(
-        "flex min-h-0 scroll-mt-16 flex-col overflow-hidden border border-border/80 bg-card text-card-foreground outline-none",
-        focus ? "h-full border-0" : cn(frameSize, "rounded-2xl shadow-sm"),
+        "flex min-h-0 scroll-mt-20 flex-col overflow-hidden border border-border bg-card text-card-foreground outline-none",
+        focus ? "h-full border-0" : cn(frameSize, "rounded-2xl"),
       )}
     >
       <header
         className={cn(
-          "flex min-h-[var(--tool-header-height)] shrink-0 items-center gap-2 border-b border-border bg-card px-2 py-1 sm:px-3",
+          "flex min-h-[var(--tool-header-height)] shrink-0 items-center gap-2 border-b border-border bg-toolbar px-2 py-1.5 sm:px-3",
           focus && "flex-wrap",
         )}
       >
@@ -103,13 +123,13 @@ export function WorkspaceShell({
         ) : null}
         {/* The page header above already shows the name and the way back; Focus mode covers it, so repeat the name there. */}
         {focus && <ToolTitle title={title} as="h2" className="min-w-0 flex-1 text-sm font-medium" />}
-        {!focus && (
+        {/* Phone: Input | Result share the top row with settings and full screen (Focus mode keeps them on their own row). */}
+        {!focus && mobileTabs}
+        {!focus && !tabbed && (
           <span
             className={cn(
               "hidden shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium sm:inline-flex",
-              place === "device"
-                ? "bg-success/10 text-success"
-                : "bg-warning/10 text-warning",
+              place === "device" ? "bg-success/10 text-success" : "bg-warning/10 text-warning",
             )}
             data-testid="on-device-pill"
             data-place={place}
@@ -150,22 +170,7 @@ export function WorkspaceShell({
         <div className="min-h-0 flex-1 overflow-hidden">{single}</div>
       ) : mobile ? (
         <>
-          <AppTabs
-            look="segmented"
-            className="mx-2 my-1 flex shrink-0"
-            tabClassName="h-auto min-h-11 min-w-0 flex-1 whitespace-normal break-words transition-none"
-            aria-label={title}
-            value={mobilePane}
-            onValueChange={onMobilePane}
-            items={(["input", "output"] as const).map((p) => ({
-              value: p,
-              ref: p === "output" ? resultTab : undefined,
-              label: p === "input" ? inputLabel : outputLabel,
-              id: `${tabsId}-${p}`,
-              controls: `${tabsId}-panel`,
-              "data-testid": `mobile-tab-${p}`,
-            }))}
-          />
+          {focus && mobileTabs}
           <div
             ref={panel}
             role="tabpanel"
@@ -188,7 +193,7 @@ export function WorkspaceShell({
       )}
 
       <footer
-        className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border bg-card px-3 py-1 text-xs text-muted-foreground"
+        className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 border-t border-border bg-toolbar px-3 py-1.5 text-xs text-muted-foreground"
         data-testid="status-bar"
       >
         {status}

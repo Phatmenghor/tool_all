@@ -1,7 +1,19 @@
 import { CalendarClock, Container, FileSearch, GitBranch, Palette, type LucideIcon } from "lucide-react";
+import { categoryTone } from "@/components/site/category-icon";
 import { cn } from "@/lib/utils";
 
-export function ToolIconBadge({ icon: Icon, family, className }: { icon: LucideIcon; family?: string; className?: string }) {
+/** A tool's icon on a soft tile in its category colour (`path` is the category path or slug). */
+export function ToolIconBadge({
+  icon: Icon,
+  family,
+  path,
+  className,
+}: {
+  icon: LucideIcon;
+  family?: string;
+  path?: string | null;
+  className?: string;
+}) {
   const Glyph = family?.startsWith("git")
     ? GitBranch
     : family?.startsWith("cron")
@@ -14,8 +26,12 @@ export function ToolIconBadge({ icon: Icon, family, className }: { icon: LucideI
             ? FileSearch
             : Icon;
   return (
-    <span aria-hidden="true" className={cn("grid size-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground", className)}>
-      <Glyph className="size-5" strokeWidth={1.9} />
+    <span
+      aria-hidden="true"
+      data-category-tone={categoryTone(path)}
+      className={cn("grid size-11 shrink-0 place-items-center rounded-xl sm:size-12", className)}
+    >
+      <Glyph className="size-6" strokeWidth={1.75} />
     </span>
   );
 }

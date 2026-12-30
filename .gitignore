@@ -29,9 +29,8 @@ __pycache__/
 .pytest_cache/
 
 # Runtime / temp storage
-# data/migration holds the bundle made by scripts/setup.sh export; it is committed on purpose so a new computer gets the same data.
-data/*
-!data/migration/
+# data/ (including the bundle made by scripts/setup.sh export) holds real data and passwords: copy it by hand, never commit it.
+data/
 logs/
 *.log
 backups/
@@ -75,3 +74,6 @@ docs/parallel/dispatch.json
 *.war
 *.so
 *.dylib
+
+# AI working files stay local; the rest of .ai/ is shared
+.ai/work/

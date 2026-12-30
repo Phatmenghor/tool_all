@@ -122,7 +122,7 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
   if (!editor)
     return (
       <div
-        className="w-full rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)]"
+        className="w-full rounded-[var(--r-editor)] border border-border bg-card"
         style={{ minHeight }}
         aria-busy="true"
       />
@@ -141,13 +141,13 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
   return (
     <div
       className={cn(
-        "w-full overflow-hidden rounded-xl border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] focus-within:ring-2 focus-within:ring-ring/40",
+        "w-full overflow-hidden rounded-[var(--r-editor)] border border-border bg-card focus-within:ring-2 focus-within:ring-ring/40",
         disabled && "opacity-70",
       )}
       data-testid="rich-text-editor"
     >
       <div
-        className="flex flex-wrap items-center gap-0.5 border-b border-[var(--border-subtle-hex)] bg-muted/40 px-2 py-1.5"
+        className="flex flex-wrap items-center gap-0.5 border-b border-border bg-muted/40 px-2 py-1.5"
         role="toolbar"
         aria-label={t("admin.toolStudio.editor.toolbar")}
       >
@@ -275,11 +275,11 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
             onChange(e.target.value);
             editor.commands.setContent(e.target.value, { emitUpdate: false });
           }}
-          className="block min-h-0 w-full resize-y rounded-none border-0 bg-[var(--bg-surface)] p-3 font-mono text-xs text-foreground shadow-none outline-none hover:border-0 focus-visible:ring-0 md:text-xs"
+          className="block min-h-0 w-full resize-y rounded-none border-0 bg-card p-3 font-mono text-xs text-foreground shadow-none outline-none hover:border-0 focus-visible:ring-0 md:text-xs"
           style={{ minHeight }}
         />
       ) : (
-        <div style={{ minHeight }} className="w-full cursor-text bg-[var(--bg-surface)]" onClick={() => editor.chain().focus().run()}>
+        <div style={{ minHeight }} className="w-full cursor-text bg-card" onClick={() => editor.chain().focus().run()}>
           <EditorContent editor={editor} />
         </div>
       )}

@@ -14,13 +14,13 @@ import { ChildGrid } from "./node-overview";
 import type { CategoryNode } from "@/features/categories";
 
 /** The /categories screen body. */
-export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
+export function CategoryBrowser({ tree, totalTools }: { tree: readonly CategoryNode[]; totalTools?: number }) {
   const { t, locale } = useOptionalI18n();
   const [query, setQuery] = useState("");
   const shown = useMemo(() => filterTree(tree, query), [tree, query]);
   const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
   return (
-    <div className="space-y-6">
+    <div className="space-y-10">
       <Breadcrumbs
         label={t("category.breadcrumb")}
         items={[
@@ -34,7 +34,8 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
           <p className="mt-1 text-muted-foreground">
             {t("category.indexSummary", {
               categories: numbers.format(tree.length),
-              tools: numbers.format(tree.reduce((n, c) => n + c.implementedTools, 0)),
+              // distinct tools, the /tools rule: a tool listed in two categories counts once
+              tools: numbers.format(totalTools ?? tree.reduce((n, c) => n + c.implementedTools, 0)),
             })}
           </p>
         </div>
@@ -54,13 +55,14 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
         <EmptyState variant="search" title={t("category.noCategoryFound")} />
       ) : (
         shown.map((c) => (
-          <section key={c.id} aria-labelledby={`cat-${c.slug}`} data-testid={`category-${c.slug}`} className="space-y-3">
+          <section key={c.id} aria-labelledby={`cat-${c.slug}`} data-testid={`category-${c.slug}`} className="space-y-4">
             <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-start gap-2">
+              <div className="flex min-w-0 items-center gap-3.5">
                 <CategoryIconBadge
                   name={c.icon}
                   path={c.path || c.slug}
-                  className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary"
+                  className="grid size-12 shrink-0 place-items-center rounded-2xl"
+                  iconClassName="size-6"
                 />
                 <div className="min-w-0">
                   <h2 id={`cat-${c.slug}`} className="title-section break-words">
@@ -75,7 +77,7 @@ export function CategoryBrowser({ tree }: { tree: readonly CategoryNode[] }) {
               </div>
               <AppLink
                 href={ROUTES.PUBLIC.CATEGORY(c.path)}
-                className="flex min-h-11 shrink-0 items-center text-sm font-medium text-primary light:text-link hover:underline"
+                className="flex min-h-11 shrink-0 items-center text-sm font-medium text-link hover:underline"
               >
                 {t("common.viewAll")}
               </AppLink>

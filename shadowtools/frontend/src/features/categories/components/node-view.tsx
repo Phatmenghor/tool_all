@@ -1,7 +1,7 @@
 /* Category / subcategory / group page: tree navigation, search and filters, child cards, popular rows and tool sections. */
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { PanelLeft } from "lucide-react";
 import { AppButton } from "@/components/custom/app-button";
 import { AppSearchInput } from "@/components/custom/app-search-input";
@@ -9,20 +9,22 @@ import { AppSheet, AppSheetContent, AppSheetTitle, AppSheetTrigger } from "@/com
 import { AppTabs } from "@/components/custom/app-tabs";
 import { AppToggleButton } from "@/components/custom/app-toggle-button";
 import { ToolGridSkeleton } from "@/components/custom/app-skeleton";
-import { CustomPagination } from "@/components/shared/common/custom-pagination";
+import { BackToTop } from "@/components/site/back-to-top";
 import { EmptyState } from "@/components/site/empty-state";
+import { InfiniteFooter, LAZY_CARDS, SkipToFooter } from "@/components/site/infinite-list";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { useI18n } from "@/context/i18n-provider";
+import { toBatch, useInfiniteList, useListMemory, useScrollToResults } from "@/hooks/use-infinite-list";
 import { toolKind, type ToolKind } from "@/lib/category-path";
+import { BATCH_SIZE } from "@/lib/list-batch";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { fetchAllNodeTools, fetchCategoryNode } from "../services/public-category.service";
 import { CategoryTreeNav } from "./category-tree-nav";
 import { NodeHeader } from "./node-header";
 import { ChildGrid, ToolRow } from "./node-overview";
 import { GroupIndex, ToolSections, type ToolSection } from "./tool-sections";
-import type { CategoryNode, CategoryNodeData } from "@/features/categories";
+import type { CategoryNode, CategoryNodeData, ToolSummary } from "@/features/categories";
 
-const PAGE_SIZE = 24;
 type KindFilter = "all" | ToolKind;
 
 export interface NodeViewProps {
@@ -36,19 +38,22 @@ export interface NodeViewProps {
 export function NodeView({ initial, tree, tone }: NodeViewProps) {
   const { t, locale } = useI18n();
   const node = initial.node;
-  const flat = node.level === 0; // categories page through server results; deeper nodes load everything and group it locally
+  const flat = node.level === 0; // categories load server batches on scroll; deeper nodes load everything and group it locally
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<KindFilter>("all");
   const [onlyFeatured, setOnlyFeatured] = useState(false);
   const [onlyPopular, setOnlyPopular] = useState(false);
-  const [page, setPage] = useState(1);
   const [drawer, setDrawer] = useState(false);
   const [retry, setRetry] = useState(0);
   const typed = useDebounce(query, SEARCH_DEBOUNCE_MS);
-  const search = typed.trim();
+  // a restored search applies at once, without waiting for the debounce
+  const restored = useRef<string | null>(null);
+  const search = (query === restored.current ? query : typed).trim();
   const overview = !search && !onlyFeatured && !onlyPopular;
-  const key = JSON.stringify([node.path, search, onlyFeatured, onlyPopular, flat ? page : 0, locale]);
-  const initialKey = JSON.stringify([node.path, "", false, false, flat ? 1 : 0, locale]);
+  const sig = JSON.stringify([node.path, search, onlyFeatured, onlyPopular]);
+  const key = JSON.stringify([sig, locale]);
+  const initialSig = JSON.stringify([node.path, "", false, false]);
+  const initialKey = JSON.stringify([initialSig, locale]);
   const [state, setState] = useState<{ key: string; data: CategoryNodeData; failed: boolean }>({
     key: initialKey,
     data: initial,
@@ -56,15 +61,26 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
   });
   const data = state.data;
   const incomplete = !flat && data.tools.content.length < data.tools.totalElements;
-  const loading = state.key !== key || (incomplete && !state.failed);
+  const path = node.path.split("/");
+  const base = { path, search: search || undefined, featured: onlyFeatured || undefined, popular: onlyPopular || undefined };
+  const list = useInfiniteList<ToolSummary>({
+    queryKey: key,
+    fetchPage: async (pageNo, signal) => {
+      // deeper nodes use the effect below
+      if (!flat) return { items: [], total: 0, hasMore: false };
+      const next = await fetchCategoryNode({ ...base, pageNo, pageSize: BATCH_SIZE }, locale, signal);
+      if (pageNo === 1 && !signal.aborted) setState({ key, data: next, failed: false });
+      return toBatch(next.tools, pageNo);
+    },
+    initial: flat ? { key: initialKey, ...toBatch(initial.tools, 1) } : undefined,
+  });
+  const loading = flat ? !list.failed && list.pages === 0 : state.key !== key || (incomplete && !state.failed);
+  const failed = flat ? list.failed : state.failed && state.key === key;
 
   useEffect(() => {
-    if (state.key === key && !incomplete) return;
+    if (flat || (state.key === key && !incomplete)) return;
     let live = true;
-    const path = node.path.split("/");
-    const base = { path, search: search || undefined, featured: onlyFeatured || undefined, popular: onlyPopular || undefined };
-    const run = flat ? fetchCategoryNode({ ...base, pageNo: page, pageSize: PAGE_SIZE }, locale) : fetchAllNodeTools(base, locale);
-    run
+    fetchAllNodeTools(base, locale)
       .then((next) => live && setState({ key, data: next, failed: false }))
       .catch(() => live && setState((prev) => ({ ...prev, key, failed: true })));
     return () => {
@@ -73,7 +89,26 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `key` already encodes every input of the request
   }, [key, retry]);
 
+  const resultsRef = useRef<HTMLDivElement>(null);
+  useScrollToResults(resultsRef, JSON.stringify([sig, kind]));
+  useListMemory({
+    sig,
+    filters: { query: search, kind, onlyFeatured, onlyPopular },
+    pages: flat ? list.pages : 1,
+    ended: flat ? !list.loading && (!list.hasMore || list.moreFailed) : true,
+    ready: !loading,
+    onRestore: (saved) => {
+      restored.current = saved.filters.query;
+      setQuery(saved.filters.query);
+      setKind(saved.filters.kind);
+      setOnlyFeatured(saved.filters.onlyFeatured);
+      setOnlyPopular(saved.filters.onlyPopular);
+      if (flat) list.restore(JSON.stringify([saved.sig, locale]), saved.pages);
+    },
+  });
+
   const tools = useMemo(() => data.tools.content.filter((x) => kind === "all" || toolKind(x) === kind), [data, kind]);
+  const flatTools = list.items;
   const sections = useMemo<ToolSection[]>(() => {
     if (flat || data.children.length === 0 || data.children[0].level !== 2) return [];
     const known = new Set(data.children.map((g) => g.slug));
@@ -103,16 +138,16 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     setKind("all");
     setOnlyFeatured(false);
     setOnlyPopular(false);
-    setPage(1);
   };
 
   let body;
-  if (state.failed && state.key === key) {
+  if (failed) {
     body = (
       <EmptyState
         variant="error"
         title={t("category.loadFailed")}
         onRetry={() => {
+          if (flat) return list.retry();
           setState((prev) => ({ ...prev, key: "", failed: false }));
           setRetry((n) => n + 1);
         }}
@@ -122,9 +157,9 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     body = <ToolGridSkeleton count={flat ? 6 : 9} />;
   } else if (flat && overview) {
     body = (
-      <div className="space-y-8">
+      <div className="space-y-12 lg:space-y-16">
         {data.children.length > 0 ? (
-          <section aria-label={t("category.subcategories")} className="space-y-3">
+          <section aria-label={t("category.subcategories")} className="space-y-5">
             <h2 className="title-section">{t("category.subcategories")}</h2>
             <ChildGrid nodes={data.children} />
           </section>
@@ -138,17 +173,21 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
   } else if (flat) {
     body = (
       <div className="space-y-4">
-        <ToolGrid tools={tools} showCategory emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
-        {data.tools.totalPages > 1 && (
-          <div className="flex justify-center pt-2">
-            <CustomPagination currentPage={page} totalPages={data.tools.totalPages} onPageChange={setPage} />
-          </div>
-        )}
+        {list.hasMore && <SkipToFooter />}
+        <ToolGrid tools={flatTools} className={LAZY_CARDS} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
+        <InfiniteFooter
+          pages={list.pages}
+          hasMore={list.hasMore}
+          loadingMore={list.loadingMore}
+          failed={list.moreFailed}
+          onLoadMore={list.loadMore}
+          onRetry={list.retry}
+        />
       </div>
     );
   } else {
     body = (
-      <div className="space-y-8">
+      <div className="space-y-12 lg:space-y-16">
         {overview && kind === "all" && (
           <>
             <ToolRow title={t("category.popular")} tools={data.popularTools} testId="popular-row" />
@@ -171,7 +210,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
             )}
           </>
         ) : (
-          <ToolGrid tools={tools} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
+          <ToolGrid tools={tools} className={LAZY_CARDS} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
         )}
       </div>
     );
@@ -180,7 +219,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
   return (
     <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8">
       <aside className="hidden lg:block">
-        <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-1">{treeNav()}</div>
+        <div className="sticky top-[calc(var(--header-height)+1rem)] max-h-[calc(100vh-var(--header-height)-2rem)] overflow-y-auto pr-1">{treeNav()}</div>
       </aside>
 
       <div className="min-w-0 space-y-6">
@@ -201,7 +240,7 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
                 {t("category.browse")}
               </AppButton>
             </AppSheetTrigger>
-            <AppSheetContent side="left" className="w-80 overflow-y-auto">
+            <AppSheetContent side="left" className="w-80 max-w-[85vw] overflow-y-auto">
               <AppSheetTitle className="mb-4">{t("category.browse")}</AppSheetTitle>
               {treeNav(() => setDrawer(false))}
             </AppSheetContent>
@@ -209,36 +248,29 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
           <div className="min-w-0 flex-1">
             <AppSearchInput
               value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
+              onChange={(e) => setQuery(e.target.value)}
               onClear={() => setQuery("")}
               clearLabel={t("category.clearSearch")}
               placeholder={t("category.searchIn", { name: node.name })}
               aria-label={t("category.searchIn", { name: node.name })}
               maxLength={100}
-              className="h-10"
+              className="h-11"
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <AppToggleButton
               look="pill"
+              className="min-h-11 px-4 text-sm"
               active={onlyFeatured}
-              onClick={() => {
-                setOnlyFeatured((v) => !v);
-                setPage(1);
-              }}
+              onClick={() => setOnlyFeatured((v) => !v)}
             >
               {t("category.onlyFeatured")}
             </AppToggleButton>
             <AppToggleButton
               look="pill"
+              className="min-h-11 px-4 text-sm"
               active={onlyPopular}
-              onClick={() => {
-                setOnlyPopular((v) => !v);
-                setPage(1);
-              }}
+              onClick={() => setOnlyPopular((v) => !v)}
             >
               {t("category.onlyPopular")}
             </AppToggleButton>
@@ -247,15 +279,18 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
 
         {showKinds && <AppTabs look="pill" aria-label={t("category.kind.label")} items={kinds} value={kind} onValueChange={setKind} />}
 
-        {body}
+        <div ref={resultsRef} className="scroll-mt-24">
+          {body}
+        </div>
 
         {initial.relatedNodes.length > 0 && overview && (
-          <section aria-label={t("category.related")} className="space-y-3 border-t border-border/60 pt-6" data-testid="related-nodes">
+          <section aria-label={t("category.related")} className="space-y-5 border-t border-border/60 pt-6 lg:pt-10" data-testid="related-nodes">
             <h2 className="title-section">{t("category.related")}</h2>
             <ChildGrid nodes={initial.relatedNodes} />
           </section>
         )}
       </div>
+      <BackToTop />
     </div>
   );
 }

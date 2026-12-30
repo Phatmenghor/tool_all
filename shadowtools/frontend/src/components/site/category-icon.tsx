@@ -20,7 +20,6 @@ import {
   TrendingUp,
   Type,
   Video,
-  Wrench,
   Film,
   Atom,
   BarChart3,
@@ -40,6 +39,27 @@ import {
   Scale,
   Table2,
   Terminal,
+  CodeXml,
+  Binary,
+  Braces,
+  Container,
+  Fingerprint,
+  GitBranch,
+  Eye,
+  FileJson,
+  Gauge,
+  KeyRound,
+  Link,
+  Lock,
+  Network,
+  Rocket,
+  ScrollText,
+  Search,
+  Server,
+  Settings,
+  Shuffle,
+  Activity,
+  LayoutGrid,
   LucideIcon,
 } from "lucide-react";
 
@@ -83,6 +103,27 @@ const ICONS: Record<string, LucideIcon> = {
   Scale,
   Table2,
   Terminal,
+  CodeXml,
+  Binary,
+  Braces,
+  Container,
+  Fingerprint,
+  GitBranch,
+  Eye,
+  FileJson,
+  Gauge,
+  KeyRound,
+  Link,
+  Lock,
+  Network,
+  Rocket,
+  ScrollText,
+  Search,
+  Server,
+  Settings,
+  Shuffle,
+  Activity,
+  LayoutGrid,
 };
 
 const norm = (n: string) => n.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -104,33 +145,36 @@ const BY_KEY: Record<string, LucideIcon> = Object.fromEntries([
 /** Icon keys the admin icon picker offers (the names stored in the database). */
 export const CATEGORY_ICON_NAMES: readonly string[] = Object.keys(ICONS);
 
-/** Icon of a category node by its stored key (any case, dashes allowed); unknown keys fall back to a wrench. */
+/** Icon of a category node by its stored key (any case, dashes allowed); unknown keys fall back to a grid. */
 export function CategoryIcon({ name, className }: { name?: string | null; className?: string }) {
-  const Icon = (name && BY_KEY[norm(name)]) || Wrench;
-  return <Icon className={className} strokeWidth={1.85} aria-hidden="true" />;
+  const Icon = (name && BY_KEY[norm(name)]) || LayoutGrid;
+  return <Icon className={className} strokeWidth={1.75} aria-hidden="true" />;
 }
 
-/** A decorative icon tile whose light color follows the top-level category in its path. */
+/** Colour family of a category path: its top category, except date and time subcategories which have their own colour. */
+export function categoryTone(path?: string | null): string | undefined {
+  if (!path) return undefined;
+  const [top, sub = ""] = path.split("/");
+  return /(^|-)(date|time)(-|$)|time-zone|timer/.test(sub) && !sub.startsWith("crypto") && !sub.startsWith("websocket") ? "date-time" : top;
+}
+
+/** A decorative icon tile in the colour of its category. */
 export function CategoryIconBadge({
   name,
   path,
   className,
   iconClassName = "size-5",
-  compact = false,
 }: {
   name?: string | null;
   path: string;
   className: string;
   iconClassName?: string;
+  /** Kept for callers that size the tile themselves. */
   compact?: boolean;
 }) {
   return (
-    <span
-      aria-hidden="true"
-      className={compact ? className : `${className} light:size-11`}
-      data-category-tone={path.split("/", 1)[0]}
-    >
-      <CategoryIcon name={name} className={compact ? iconClassName : `${iconClassName} light:size-6`} />
+    <span aria-hidden="true" className={className} data-category-tone={categoryTone(path)}>
+      <CategoryIcon name={name} className={iconClassName} />
     </span>
   );
 }

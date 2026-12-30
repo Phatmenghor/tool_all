@@ -356,7 +356,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
     >
       <div
         ref={stageBox}
-        className="relative flex min-h-[180px] flex-1 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted"
+        className="relative flex min-h-[180px] flex-1 items-center justify-center overflow-hidden rounded-2xl border border-border bg-muted"
         data-testid="stage-view"
       >
         {isImage ? (
@@ -431,7 +431,7 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
               title={t("loop")}
               className={cn(
                 "grid h-8 w-8 place-items-center rounded-lg transition",
-                loop ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                loop ? "bg-selected text-selected-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
               )}
               data-testid="stage-loop"
             >

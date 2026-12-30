@@ -85,7 +85,7 @@ export function AppMarginInput({
       <legend className="mb-1.5 text-sm font-medium">
         {label} <span className="font-normal text-muted-foreground">({unit})</span>
       </legend>
-      <div className="grid grid-cols-[auto_1fr_auto] grid-rows-[auto_auto_auto] items-center gap-2 rounded-xl border border-dashed border-[var(--border-subtle-hex)] bg-muted/20 p-3 sm:max-w-sm">
+      <div className="grid grid-cols-[auto_1fr_auto] grid-rows-[auto_auto_auto] items-center gap-2 rounded-xl border border-dashed border-border bg-muted/20 p-3 sm:max-w-sm">
         {box("top", "col-start-2 row-start-1")}
         {box("left", "col-start-1 row-start-2")}
         <div className="col-start-2 row-start-2 flex min-h-16 items-center justify-center rounded-md border border-border bg-background">
@@ -99,7 +99,7 @@ export function AppMarginInput({
             aria-pressed={linked}
             title={t(linked ? "sharedUi.unlinkSides" : "sharedUi.linkSides")}
             className={cn(
-              "flex items-center gap-1 rounded-md px-2 py-1 text-xs transition hover:bg-muted",
+              "flex items-center gap-1 rounded-sm px-2 py-1 text-xs transition hover:bg-muted",
               linked ? "text-primary" : "text-muted-foreground",
             )}
             data-testid="margin-link"
@@ -125,7 +125,7 @@ export function AppMarginInput({
                   "rounded-full border px-2.5 py-1 text-xs transition",
                   active
                     ? "border-primary/60 bg-primary/15 text-primary"
-                    : "border-[var(--border-subtle-hex)] text-muted-foreground hover:border-primary/50 hover:text-foreground",
+                    : "border-border text-muted-foreground hover:border-primary/50 hover:text-foreground",
                 )}
                 data-testid={`margin-preset-${p.value}`}
               >

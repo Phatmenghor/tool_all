@@ -55,7 +55,7 @@ export function ReportLines({ text }: { text: string }) {
   const valid = /^valid\b/i.test(head);
   const invalid = /^invalid\b/i.test(head);
   return (
-    <div className="h-full overflow-auto bg-background py-1 font-mono text-[13px]" data-testid="report-lines">
+    <div className="h-full overflow-auto bg-editor py-1 font-mono text-[13px]" data-testid="report-lines">
       <div style={{ minWidth: "max-content" }}>
         {lines.map((l, i) => {
           const status = i === 0 && (valid || invalid);

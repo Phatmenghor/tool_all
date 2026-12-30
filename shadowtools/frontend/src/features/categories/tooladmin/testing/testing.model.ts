@@ -133,7 +133,6 @@ export interface TestingDetail extends TestingRow {
   expected?: string | null;
   actual?: string | null;
   suggestions?: string | null;
-  hasAttachment?: boolean;
   automatedEvidence?: {
     status: TestStatus;
     source?: string | null;
@@ -141,23 +140,6 @@ export interface TestingDetail extends TestingRow {
     testedAt?: string | null;
     gitCommit?: string | null;
   } | null;
-}
-
-export interface HistoryEntry {
-  at: string;
-  source: "MANUAL" | "AUTOMATED" | "SYSTEM";
-  previousStatus?: TestStatus | null;
-  newStatus?: TestStatus | null;
-  checklist?: Record<string, ItemValue> | null;
-  remarks?: string | null;
-  expected?: string | null;
-  actual?: string | null;
-  issueType?: string | null;
-  severity?: string | null;
-  testedBy?: string | null;
-  toolVersion?: string | null;
-  gitCommit?: string | null;
-  retestReason?: string | null;
 }
 
 export interface ManualReview {
@@ -175,35 +157,7 @@ export interface ManualReview {
   confirmedPersonally: boolean;
 }
 
-export interface TestingStats {
-  total: number;
-  automatedPassed: number;
-  automatedFailed: number;
-  manualPassed: number;
-  manualFailed: number;
-  manualPending: number;
-  inProgress: number;
-  retestRequired: number;
-  blocked: number;
-  fullyVerified: number;
-  remaining: number;
-  automatedPercent: number;
-  manualPercent: number;
-  overallPercent: number;
-}
-
 export type BulkAction = "ASSIGN_REVIEW" | "RETEST" | "RUN_AUTOMATED" | "SET_PRIORITY";
-export const BULK_LIMIT = 500;
-/** Largest page the list endpoint returns. */
-export const MAX_PAGE_SIZE = 100;
-/** Longest retest reason the server accepts. */
-export const RETEST_REASON_MAX = 500;
-
-const RESULTS: TestStatus[] = ["PASSED", "FAILED", "PARTIAL", "BLOCKED", "NOT_APPLICABLE"];
-/** Choosing a result completes a pending retest (the server keeps the flag if it is sent back set). */
-export function statusChange(status: TestStatus, retestRequired: boolean): Pick<ManualReview, "status" | "retestRequired"> {
-  return { status, retestRequired: status === "RETEST_REQUIRED" || (retestRequired && !RESULTS.includes(status)) };
-}
 
 /** Applicable checklist keys of a tool (the server derives them from the tool's metadata). */
 export function applicableKeys(detail: Pick<TestingDetail, "applicable">): string[] {
@@ -241,13 +195,3 @@ export function passAllApplicable(review: ManualReview): ManualReview {
 export const hasFailedItem = (checklist: Record<string, ItemValue>) =>
   Object.values(checklist).some((v) => v === "FAILED" || v === "PARTIAL");
 
-/** Why the review cannot be saved yet: an i18n key under admin.testing.errors, or null. Drafts are not checked. */
-export function reviewProblem(review: ManualReview): string | null {
-  if (review.draft) return null;
-  if (["FAILED", "BLOCKED", "NOT_APPLICABLE"].includes(review.status) && review.remarks.trim().length < 5) return "remarksRequired";
-  if (review.status === "PASSED") {
-    if (Object.values(review.checklist).some((v) => v !== "PASSED" && v !== "NOT_APPLICABLE")) return "itemsNotPassed";
-    if (!review.confirmedPersonally) return "confirmRequired";
-  }
-  return null;
-}

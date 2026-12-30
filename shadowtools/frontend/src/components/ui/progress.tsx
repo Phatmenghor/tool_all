@@ -23,7 +23,7 @@ const Progress = React.forwardRef<
       <ProgressPrimitive.Indicator
         className={cn(
           "relative h-full w-full flex-1 overflow-hidden transition-transform duration-200 ease-linear will-change-transform motion-reduce:transition-none",
-          done ? "bg-emerald-500" : "bg-primary",
+          done ? "bg-success" : "bg-primary",
           active && "progress-sheen",
           indicatorClassName,
         )}

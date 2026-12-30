@@ -16,6 +16,8 @@ import {
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { logoutService } from "@/features/auth/store/thunks/auth-thunks";
+import { authToast } from "@/components/auth/auth-toast";
+import { showToast } from "@/components/shared/common/show-toast";
 import { LogoutConfirm, ProfileAvatar } from "./profile-parts";
 
 /** Admin top-bar profile menu with a sign-out confirmation. */
@@ -29,6 +31,7 @@ export function AdminProfile() {
   const logout = async () => {
     setConfirm(false);
     await dispatch(logoutService());
+    showToast.success(t("auth.signedOut"), authToast("signed-out"));
     router.replace(ROUTES.AUTH.LOGIN);
   };
 

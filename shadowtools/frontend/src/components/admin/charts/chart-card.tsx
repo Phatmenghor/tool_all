@@ -56,7 +56,7 @@ export function ChartCard({
     <section className={cn("flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 sm:p-5", className)}>
       <header className="mb-3 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 title={title} className="truncate text-sm font-medium text-foreground sm:text-base">
+          <h2 title={title} className="title-card truncate">
             {title}
           </h2>
           {subtitle && <p className="mt-0.5 text-xs text-muted-foreground">{subtitle}</p>}

@@ -8,6 +8,7 @@
  */
 import { createSlice, PayloadAction, createSelector, AsyncThunk } from "@reduxjs/toolkit";
 import { Pagination } from "@/utils/common/pagination";
+import { addToPage, removeFromPage, updateInPage } from "@/lib/list-patch";
 import { useDispatch, useSelector } from "react-redux";
 // Type-only imports are erased at build time. A runtime import of "@/redux/store" here would create a cycle
 // (store -> reducers -> slices -> this file -> store).
@@ -60,6 +61,7 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
   thunks: CrudThunks<T>;
 }) {
   const { name, initialFilters, thunks } = options;
+  const idOf = (row: T) => row.id;
 
   const initialState: CrudState<T, F> = {
     data: null,
@@ -145,11 +147,7 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
           })
           .addCase(thunks.create.fulfilled, (state, action) => {
             state.operations.isCreating = false;
-            if (state.data) {
-              state.data.content = [action.payload as never, ...state.data.content];
-              state.data.totalElements += 1;
-              state.data.totalPages = Math.ceil(state.data.totalElements / state.data.pageSize);
-            }
+            if (state.data && action.payload) state.data = addToPage(state.data as PagedData<T>, action.payload as T, idOf) as never;
           })
           .addCase(thunks.create.rejected, (state, action) => {
             state.operations.isCreating = false;
@@ -166,11 +164,7 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
           .addCase(thunks.update.fulfilled, (state, action) => {
             state.operations.isUpdating = false;
             state.selected = action.payload as never;
-            if (state.data) {
-              state.data.content = state.data.content.map((item) =>
-                item.id === (action.payload as T).id ? ({ ...item, ...(action.payload as object) } as never) : item,
-              );
-            }
+            if (state.data && action.payload) state.data = updateInPage(state.data as PagedData<T>, action.payload as T, idOf) as never;
           })
           .addCase(thunks.update.rejected, (state, action) => {
             state.operations.isUpdating = false;
@@ -186,14 +180,9 @@ export function createCrudSlice<T extends { id: string }, F extends BaseFilters>
           })
           .addCase(thunks.remove.fulfilled, (state, action) => {
             state.operations.isDeleting = false;
-            if (state.data) {
-              state.data.content = state.data.content.filter((item) => item.id !== (action.payload as T).id);
-              state.data.totalElements = Math.max(0, state.data.totalElements - 1);
-              state.data.totalPages = Math.max(1, Math.ceil(state.data.totalElements / state.data.pageSize));
-              state.data.last = state.data.pageNo >= state.data.totalPages;
-              state.data.hasNext = !state.data.last;
-              state.data.hasPrevious = state.data.pageNo > 1;
-            }
+            // the thunk argument is the id that was deleted, whatever (if anything) the server sends back
+            const id = typeof action.meta.arg === "string" ? action.meta.arg : (action.payload as T).id;
+            if (state.data) state.data = removeFromPage(state.data as PagedData<T>, id, idOf) as never;
           })
           .addCase(thunks.remove.rejected, (state, action) => {
             state.operations.isDeleting = false;

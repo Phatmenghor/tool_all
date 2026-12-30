@@ -243,23 +243,22 @@ describe("Public Customer Profile & Favorites UI", () => {
     resetFavoritesSyncForTests();
   });
 
-  it("routes public profile menu clicks to /account (never /admin/profile) and displays Favorites + History", async () => {
+  it("routes public profile menu clicks to /account (never /admin/profile) and displays History + Admin console", async () => {
     const user = userEvent.setup();
     const t1 = sampleTool("t1", "pdf-reader", "PDF Reader");
     const store = makeStore([t1]);
 
     render(
       <Provider store={store}>
-        <PublicProfile labels={{ history: "My history", favorites: "Favorites", signOut: "Log out" }} />
+        <PublicProfile labels={{ history: "My history", signOut: "Log out" }} />
       </Provider>,
     );
 
     await user.click(screen.getByRole("button", { name: "Account menu" }));
-    expect(screen.getByText("Favorites (1)")).toBeInTheDocument();
     expect(screen.getByText("My history")).toBeInTheDocument();
     expect(screen.getByText("Admin console")).toBeInTheDocument();
 
-    await user.click(screen.getByText("See your profile"));
+    await user.click(screen.getByText("My profile"));
     expect(pushMock).toHaveBeenCalledWith("/account");
     expect(pushMock).not.toHaveBeenCalledWith("/admin/profile");
   });

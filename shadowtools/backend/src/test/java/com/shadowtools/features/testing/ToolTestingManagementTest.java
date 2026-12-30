@@ -2,7 +2,6 @@ package com.shadowtools.features.testing;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
@@ -25,7 +24,6 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockHttpServletResponse;
-import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
@@ -83,8 +81,11 @@ class ToolTestingManagementTest extends AbstractApiTest {
         return ok(get(API + "/" + t.id()), null);
     }
 
-    private JsonNode history(Tool t) throws Exception {
-        return ok(get(API + "/" + t.id() + "/history"), null);
+    /** The stored history entries of a tool, newest first. */
+    private JsonNode history(Tool t) {
+        return json.valueToTree(jdbc.queryForList("select source, new_status as \"newStatus\", "
+                + "retest_reason as \"retestReason\" from tool_test_history where tool_id = ? "
+                + "order by occurred_at desc, recorded_at desc", t.id()));
     }
 
     private JsonNode save(Tool t, String status, Map<String, Object> extra) throws Exception {
@@ -139,27 +140,20 @@ class ToolTestingManagementTest extends AbstractApiTest {
         Tool t = tool(120);
         String url = API + "/" + t.id();
         List<java.util.function.Supplier<MockHttpServletRequestBuilder>> endpoints = List.of(
-                () -> post(API + "/all"), () -> post(API + "/stats"), () -> get(url), () -> get(url + "/history"),
-                () -> put(url + "/manual"), () -> multipart(url + "/attachment").file(new MockMultipartFile(
-                        "file", "a.png", "image/png", new byte[] {(byte) 0x89, 'P', 'N', 'G', 13, 10, 26, 10, 0, 0, 0, 0})),
-                () -> get(url + "/attachment"), () -> post(API + "/bulk"), () -> post(API + "/import"),
-                () -> post(API + "/export"));
+                () -> post(API + "/all"), () -> get(url), () -> put(url + "/manual"),
+                () -> post(API + "/bulk"), () -> post(API + "/import"));
         String customer = newUser().get("token");
         long entries = jdbc.queryForObject("select count(*) from tool_test_history", Long.class);
         for (var endpoint : endpoints) {
             for (String token : new String[] {null, "not-a-token", customer}) {
                 MockHttpServletRequestBuilder request = endpoint.get();
-                if (!(request instanceof org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder)) {
-                    request.contentType(MediaType.APPLICATION_JSON).content("{}");
-                }
+                request.contentType(MediaType.APPLICATION_JSON).content("{}");
                 if (token != null) bearer(request, token);
                 MockHttpServletResponse r = mvc.perform(request).andReturn().getResponse();
                 assertThat(r.getStatus()).as(token).isEqualTo(token != null && token.equals(customer) ? 403 : 401);
             }
             MockHttpServletRequestBuilder mine = endpoint.get();
-            if (!(mine instanceof org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder)) {
-                mine.contentType(MediaType.APPLICATION_JSON).content("{}");
-            }
+            mine.contentType(MediaType.APPLICATION_JSON).content("{}");
             assertThat(mvc.perform(admin(mine)).andReturn().getResponse().getStatus()).isNotIn(401, 403, 500);
         }
         assertThat(jdbc.queryForObject("select count(*) from tool_test_history", Long.class)).isEqualTo(entries);
@@ -266,28 +260,6 @@ class ToolTestingManagementTest extends AbstractApiTest {
         for (var e : quick.entrySet()) {
             assertThat(listed(Map.of("quickFilter", e.getKey()))).as(e.getKey()).isEqualTo(sql(e.getValue()));
         }
-
-        // every counter equals the list under the filter a click on it sets, alone and inside a category
-        Map<String, Map<String, String>> counters = new LinkedHashMap<>();
-        counters.put("total", Map.of("quickFilter", "ALL"));
-        counters.put("automatedPassed", Map.of("automatedStatus", "PASSED"));
-        counters.put("automatedFailed", Map.of("automatedStatus", "FAILED"));
-        counters.put("manualPassed", Map.of("manualStatus", "PASSED"));
-        counters.put("manualFailed", Map.of("manualStatus", "FAILED"));
-        counters.put("manualPending", Map.of("manualStatus", "NOT_TESTED"));
-        counters.put("inProgress", Map.of("manualStatus", "IN_PROGRESS"));
-        counters.put("retestRequired", Map.of("quickFilter", "RETEST_REQUIRED"));
-        counters.put("blocked", Map.of("quickFilter", "BLOCKED"));
-        counters.put("fullyVerified", Map.of("quickFilter", "FULLY_VERIFIED"));
-        counters.put("remaining", Map.of("quickFilter", "NEED_MY_REVIEW"));
-        for (Map<String, Object> scope : List.<Map<String, Object>>of(Map.of(), Map.of("categorySlug", category.get("slug")))) {
-            JsonNode stats = ok(post(API + "/stats"), scope);
-            for (var e : counters.entrySet()) {
-                Map<String, Object> filter = new LinkedHashMap<>(scope);
-                filter.putAll(e.getValue());
-                assertThat(stats.path(e.getKey()).asLong()).as(e.getKey() + " " + scope).isEqualTo(listed(filter));
-            }
-        }
     }
 
     @Test
@@ -383,61 +355,5 @@ class ToolTestingManagementTest extends AbstractApiTest {
             assertThat(detail(t).path("version").asLong()).isEqualTo(versions.get(i));
             assertThat(detail(t).path("automatedStatus").asText()).isEqualTo("PASSED");
         }
-    }
-
-    @Test
-    void theCsvExportHoldsExactlyTheFilteredToolsWithTheirStoredValues() throws Exception {
-        mixedStates();
-        Tool t = tool(170);
-        String khmer = "ខ្មែរ, \"សាកល្បង\"\nបន្ទាត់ទីពីរ";
-        save(t, "FAILED", Map.of("remarks", khmer, "expected", "@cmd", "severity", "CRITICAL"));
-
-        MockHttpServletResponse r = send(post(API + "/export"), Map.of("manualStatus", "FAILED", "pageSize", 1));
-        assertThat(r.getStatus()).isEqualTo(200);
-        assertThat(r.getContentType()).isEqualToIgnoringCase("text/csv;charset=UTF-8");
-        assertThat(r.getHeader("Content-Disposition")).contains("attachment", "tool-testing.csv");
-        byte[] bytes = r.getContentAsByteArray();
-        assertThat(bytes).startsWith(0xEF, 0xBB, 0xBF);
-        List<List<String>> csv = parse(new String(bytes, 3, bytes.length - 3, StandardCharsets.UTF_8));
-        List<String> header = csv.get(0);
-        assertThat(header).hasSize(66);
-        List<List<String>> rows = csv.subList(1, csv.size());
-        assertThat(rows).allSatisfy(row -> assertThat(row).hasSize(66));
-        assertThat(rows.stream().map(row -> row.get(1)).toList()).containsExactlyInAnyOrderElementsOf(
-                jdbc.queryForList("select t.slug " + LIVE + " and s.manual_status = 'FAILED'", String.class));
-        List<String> row = rows.stream().filter(x -> x.get(1).equals(t.slug())).findFirst().orElseThrow();
-        assertThat(row.get(header.indexOf("Remarks"))).isEqualTo(khmer);
-        assertThat(row.get(header.indexOf("Expected"))).isEqualTo("'@cmd");
-        assertThat(row.get(header.indexOf("Severity"))).isEqualTo("CRITICAL");
-        assertThat(row.get(header.indexOf("Manual status"))).isEqualTo("FAILED");
-        assertThat(row.get(header.indexOf("Tested by"))).isEqualTo(ADMIN_EMAIL);
-        assertThat(row.get(header.indexOf("Name"))).isEqualTo(detail(t).path("name").asText());
-
-        // without filters every live tool has exactly one line
-        byte[] all = send(post(API + "/export"), Map.of()).getContentAsByteArray();
-        List<List<String>> every = parse(new String(all, 3, all.length - 3, StandardCharsets.UTF_8));
-        assertThat(every.stream().skip(1).map(x -> x.get(1)).distinct().count())
-                .isEqualTo(every.size() - 1L)
-                .isEqualTo(sql(null))
-                .isEqualTo(jdbc.queryForObject("select count(*) from tool_definitions where is_deleted = false", Long.class));
-    }
-
-    /** RFC 4180, independent of the writer under test. */
-    private static List<List<String>> parse(String text) {
-        List<List<String>> rows = new ArrayList<>();
-        List<String> row = new ArrayList<>();
-        var cell = java.util.regex.Pattern.compile("\\G(\"(?:[^\"]|\"\")*\"|[^\",\r\n]*)(,|\r\n)").matcher(text);
-        int end = 0;
-        while (cell.find()) {
-            String value = cell.group(1);
-            row.add(value.startsWith("\"") ? value.substring(1, value.length() - 1).replace("\"\"", "\"") : value);
-            if (!cell.group(2).equals(",")) {
-                rows.add(row);
-                row = new ArrayList<>();
-            }
-            end = cell.end();
-        }
-        assertThat(end).isEqualTo(text.length());
-        return rows;
     }
 }

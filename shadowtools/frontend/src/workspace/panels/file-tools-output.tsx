@@ -128,7 +128,7 @@ export function FileToolsOutput({ mode, ...props }: LayoutProps & { mode: FileTo
   const sizeStrip =
     out && session.files.length > 0 && outB !== null && outB > 0 && !NO_SIZE_COMPARE.has(detail.tool.slug) ? (
       <p
-        className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs tabular-nums text-muted-foreground"
+        className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-toolbar px-3 py-1.5 text-xs tabular-nums text-muted-foreground"
         data-testid="size-strip"
       >
         <span>

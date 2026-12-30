@@ -8,8 +8,8 @@ import { getErrorMessage } from "@/lib/errors";
 interface UseDeleteConfirmOptions<T> {
   /** Calls the service to delete the row. */
   remove: (row: T) => Promise<void>;
-  /** Runs after a successful delete (e.g. reload the list). */
-  onDeleted: () => void;
+  /** Runs after a successful delete (e.g. drop the row from the list). */
+  onDeleted: (row: T) => void;
   successMessage: string;
   failureMessage: string;
 }
@@ -24,7 +24,7 @@ export function useDeleteConfirm<T>({ remove, onDeleted, successMessage, failure
     try {
       await remove(deleting);
       showToast.success(successMessage);
-      onDeleted();
+      onDeleted(deleting);
     } catch (e) {
       showToast.error(getErrorMessage(e, failureMessage));
     } finally {

@@ -394,7 +394,7 @@ function MetaStrip({ meta }: { meta: Record<string, unknown> | undefined }) {
   if (items.length === 0) return null;
   return (
     <ul
-      className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-muted/10 px-3 py-1.5"
+      className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-toolbar px-3 py-1.5"
       data-testid="oa-meta-strip"
     >
       {items.map((item) => (
@@ -538,7 +538,7 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
   const sizeStrip =
     out && !isTextResult && session.files.length > 0 && outB !== null && outB > 0 && !NO_SIZE_COMPARE.has(slug) ? (
       <p
-        className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-muted/20 px-3 py-1.5 text-xs tabular-nums text-muted-foreground"
+        className="flex shrink-0 flex-wrap items-center gap-x-2 border-b border-border/60 bg-toolbar px-3 py-1.5 text-xs tabular-nums text-muted-foreground"
         data-testid="size-strip"
       >
         <span>

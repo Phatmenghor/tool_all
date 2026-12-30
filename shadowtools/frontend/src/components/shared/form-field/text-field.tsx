@@ -17,6 +17,7 @@ interface TextFieldProps<T extends FieldValues = FieldValues> {
   placeholder?: string;
   autoComplete?: string;
   className?: string;
+  hideRequiredMark?: boolean;
 }
 
 /** Text input bound to a react-hook-form control. */
@@ -31,13 +32,14 @@ export function TextField<T extends FieldValues = FieldValues>({
   placeholder,
   autoComplete = "off",
   className = "",
+  hideRequiredMark = false,
 }: TextFieldProps<T>) {
   const { t } = useOptionalI18n();
   const resolvedPlaceholder = placeholder ?? (label ? t("common.enter", { label: label.toLowerCase() }) : undefined);
   return (
     <div className={`space-y-2 ${className}`}>
       <AppLabel htmlFor={name} className="text-xs font-medium text-muted-foreground">
-        {label} {required && <span className="ml-1 text-destructive">*</span>}
+        {label} {required && !hideRequiredMark && <span className="ml-1 text-destructive">*</span>}
       </AppLabel>
       <Controller
         control={control}
@@ -51,11 +53,18 @@ export function TextField<T extends FieldValues = FieldValues>({
             placeholder={resolvedPlaceholder}
             disabled={disabled}
             autoComplete={autoComplete}
+            required={hideRequiredMark && required}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? `${name}-error` : undefined}
             className={`transition-colors ${disabled ? "bg-muted/50" : ""} ${error ? "border-destructive focus:border-destructive" : ""}`}
           />
         )}
       />
-      {error && <p className="text-xs text-destructive">{t(error.message ?? "")}</p>}
+      {error && (
+        <p id={`${name}-error`} className="text-xs text-destructive">
+          {t(error.message ?? "")}
+        </p>
+      )}
     </div>
   );
 }

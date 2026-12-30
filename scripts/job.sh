@@ -3,11 +3,12 @@
 #   bash scripts/job.sh start <name> "<purpose>" -- <command...>   run detached (waits for heavy.lock first)
 #   bash scripts/job.sh status [name]                              one look, no polling: alive / finished / failed + last log line
 #   bash scripts/job.sh register <name> <pid> <log> <exitfile> "<purpose>" "<command>"   record a job that is already running
-# Every job is listed in docs/.jobs.tsv with its pid, log and exit-code file. Logs live in /private/tmp/claude-501/jobs.
+# Every job is listed in .ai/work/logs/jobs.tsv with its pid, log and exit-code file. Logs live in /private/tmp/claude-501/jobs.
 set -u
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 source scripts/alive.sh
-REG=docs/.jobs.tsv; DIR=/private/tmp/claude-501/jobs; LOCK=/private/tmp/claude-501/heavy.lock
+mkdir -p .ai/work/logs
+REG=.ai/work/logs/jobs.tsv; DIR=/private/tmp/claude-501/jobs; LOCK=/private/tmp/claude-501/heavy.lock
 mkdir -p "$DIR"; touch "$REG"
 now() { date '+%Y-%m-%d %H:%M'; }
 drop() { grep -v "^$1	" "$REG" > "$REG.tmp"; mv "$REG.tmp" "$REG"; }

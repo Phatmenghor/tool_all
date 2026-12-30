@@ -29,7 +29,7 @@ export interface AppSelectProps {
 /* Application-level Select: the themed dropdown (not the browser's native list), without a label wrapper, for toolbars and forms. */
 export function AppSelect({ id, value, onValueChange, options, placeholder, disabled, size = "md", className, ...aria }: AppSelectProps) {
   const sizes = {
-    sm: "h-[var(--control-sm)] rounded-lg px-2.5 text-xs",
+    sm: "h-[var(--control-sm)] rounded-[var(--r-control-sm)] px-2.5 text-xs",
     md: undefined,
     lg: "h-[var(--control-lg)]",
   };

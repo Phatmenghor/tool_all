@@ -12,7 +12,9 @@ import { canAccessAdmin } from "@/lib/access";
 import { ROUTES } from "@/constants";
 import { showToast } from "@/components/shared/common/show-toast";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
-import { GoogleSignInButton } from "@/components/auth/google-sign-in-button";
+import { authToast } from "@/components/auth/auth-toast";
+import { AuthProviders } from "@/components/auth/auth-providers";
+import { AUTH_BUTTON, AUTH_FORM } from "@/components/auth/auth-styles";
 import type { UserResponseModel } from "@/features/auth/store/models/response/auth-response";
 import { loginService } from "@/features/auth/store/thunks/auth-thunks";
 import { LoginFormData, loginSchema } from "@/features/auth/store/models/schema/auth-schema";
@@ -36,9 +38,10 @@ function LoginForm() {
 
   /** Shared by email sign-in and "Continue with Google". */
   function finishLogin(user: UserResponseModel) {
-    showToast.success(t("auth.login.welcome", { name: user.fullName }));
+    showToast.success(t("auth.signedIn"), authToast("signed-in"));
     const next = searchParams.get("next");
-    const safe = next && next.startsWith("/") && !next.startsWith("//") ? next : null;
+    // "/\\host" and control characters are read by browsers like "//host", which would leave the site
+    const safe = next && next.startsWith("/") && !next.startsWith("//") && !/[\\\u0000-\u001f]/.test(next) ? next : null;
     // one sign-in for everyone: staff are pushed to the admin console, customers to the public site
     if (canAccessAdmin(user)) router.replace(safe?.startsWith("/admin") ? safe : ROUTES.DASHBOARD.INDEX);
     else router.replace(safe && !safe.startsWith("/admin") ? safe : ROUTES.PUBLIC.HOME);
@@ -56,49 +59,50 @@ function LoginForm() {
   return (
     <AuthCard
       title={t("auth.login.title")}
-      description={t("auth.login.description")}
+      hero={{ line1: t("auth.login.heroLine1"), line2: t("auth.login.heroLine2"), text: t("auth.login.heroText") }}
       footer={
-        <>
-          <p>
-            <AppLink href={ROUTES.AUTH.FORGOT} variant="primary" className="underline">
-              {t("auth.login.forgot")}
-            </AppLink>
-          </p>
-          <p className="text-muted-foreground">
-            {t("auth.login.noAccount")}{" "}
-            <AppLink href={ROUTES.AUTH.REGISTER} variant="primary" className="underline">
-              {t("auth.common.createAccount")}
-            </AppLink>
-          </p>
-        </>
+        <p className="text-muted-foreground">
+          {t("auth.login.noAccount")}{" "}
+          <AppLink href={ROUTES.AUTH.REGISTER} variant="primary" className="underline">
+            {t("auth.common.signUp")}
+          </AppLink>
+        </p>
       }
     >
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className={AUTH_FORM} noValidate>
         <TextField
           name="email"
           label={t("auth.common.email")}
           type="email"
           placeholder={t("auth.common.emailPh")}
-          autoComplete="email"
+          autoComplete="username"
           control={control}
           error={errors.email}
           required
+          hideRequiredMark
         />
         <PasswordField
           name="password"
           label={t("auth.common.password")}
+          labelAction={
+            <AppLink href={ROUTES.AUTH.FORGOT} variant="primary" className="text-sm">
+              {t("auth.login.forgot")}
+            </AppLink>
+          }
           placeholder={t("auth.common.passwordPh")}
+          autoComplete="current-password"
           control={control}
           error={errors.password}
           showPassword={showPassword}
           onTogglePassword={() => setShowPassword((v) => !v)}
           required
+          hideRequiredMark
         />
-        <AppButton type="submit" className="w-full" size="lg" loading={isLoading}>
+        <AppButton type="submit" className={AUTH_BUTTON} size="lg" loading={isLoading}>
           {t("auth.common.signIn")}
         </AppButton>
       </form>
-      <GoogleSignInButton onSuccess={(r) => finishLogin(r.user)} />
+      <AuthProviders onGoogleSuccess={(r) => finishLogin(r.user)} />
     </AuthCard>
   );
 }

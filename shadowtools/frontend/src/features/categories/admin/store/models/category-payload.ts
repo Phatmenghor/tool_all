@@ -12,7 +12,7 @@ export interface CategoryTranslation {
 
 type CategoryTranslations = { en: CategoryTranslation; kh: CategoryTranslation };
 
-/** Body of create / update. `parentId` is only honoured on create (use move afterwards). */
+/** Body of create / update. `parentId` is only honoured on create. */
 export interface CategoryPayload {
   parentId?: string | null;
   name: string;
@@ -20,7 +20,6 @@ export interface CategoryPayload {
   icon?: string;
   description?: string;
   status?: CategoryStatus;
-  featured?: boolean;
   seoTitle?: string;
   seoDescription?: string;
   introContent?: string;

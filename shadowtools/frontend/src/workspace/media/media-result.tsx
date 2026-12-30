@@ -77,7 +77,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
 
   return (
     <section
-      className="space-y-3 rounded-xl border border-border bg-card p-3 text-foreground"
+      className="space-y-3 rounded-2xl border border-border bg-card p-3 text-foreground"
       data-testid="media-result"
       aria-label={t("result")}
     >
@@ -173,7 +173,7 @@ export function MediaResult({ t, tt, output, rows, selected, onSelect, viewing, 
                       size="sm"
                       onClick={() => onSelect(i)}
                       aria-pressed={i === selected && viewing}
-                      className="border-border text-foreground hover:bg-accent aria-pressed:border-primary aria-pressed:bg-accent aria-pressed:text-foreground"
+                      className="border-border text-foreground hover:bg-accent aria-pressed:border-primary aria-pressed:bg-selected aria-pressed:text-selected-foreground"
                       data-testid={`media-result-view-${i}`}
                     >
                       <Eye aria-hidden />

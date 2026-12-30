@@ -28,7 +28,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           search: t("hero.searchPlaceholder"),
         }}
       />
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <main id="main" className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
         {maintenance ? (
           <ErrorState variant="maintenance" description={settings["site.maintenanceMessage"] || undefined} compact />
         ) : (

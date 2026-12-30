@@ -7,8 +7,9 @@ Movie catalog, browser playback, administration, and a Spring Boot image-storage
 Docker Desktop and Compose are needed. The workspace already has an `.env` with generated local credentials. For a new installation, copy `.env.example` to `.env` and populate it with a database password, a unique Redis password, a JWT secret of at least 32 bytes, a media key of at least 32 bytes, and an admin password of at least 6 characters and at most 72 UTF-8 bytes. The bootstrap account is created only when there is no active administrator. Existing users and passwords are preserved.
 
 ```sh
-deploy/scripts/start.sh
-deploy/scripts/status.sh
+# from the repository root
+bash scripts/setup.sh install --all --keep-data
+bash scripts/setup.sh status
 ```
 
 | Service | Default address |
@@ -26,7 +27,7 @@ PostgreSQL data is in the `movie-pg` volume. File-mode media lives under `backen
 
 ## Git workflow
 
-Use `./scripts/pull-code.sh` to fast-forward a clean working tree from its configured upstream. Use `./scripts/push-code.sh "Describe your changes"` to stage repository-wide additions, edits, and deletions, commit them, and push to the current branch's upstream. Git respects `.gitignore` for new files and uses your local credentials.
+From the repository root, `./git-pull.sh` rebases the current branch on `origin`, stashing and restoring local changes. `./git-push.sh "Describe your changes"` stages repository-wide additions, edits, and deletions, commits them, and pushes the current branch. Git respects `.gitignore` for new files and uses your local credentials.
 
 ## Architecture
 
@@ -104,14 +105,11 @@ Both services return a readable message, stable `data.errorCode`, and optional v
 
 ## Operations and verification
 
-See [deployment and recovery](deploy/README.md) and [review results](docs/CODEX_REVIEW_REPORT.md). From the repository root after starting the stack, run
+From the `movie` directory, run
 
 ```sh
 (cd backend && mvn test)
 (cd frontend && npm ci && npm run typecheck && npm run lint && npm test && npm run build)
-npm ci --prefix tests
-tests/node_modules/.bin/playwright install chromium
-HEADED=1 deploy/scripts/test.sh
 ```
 
-The integration suite creates temporary records and simulates provider responses. Keep it on the isolated test stack. No provider account is required.
+Backend tests are not run on Windows (see the Java policy in the repository `CLAUDE.md`). No provider account is required.

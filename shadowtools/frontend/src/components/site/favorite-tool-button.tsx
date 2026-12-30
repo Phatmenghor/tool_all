@@ -95,12 +95,12 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
         }
         title={saved ? t("nav.savedToFavorites") : t("nav.saveToFavorites")}
         className={cn(
-          "relative z-10 flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          saved ? "bg-error/15 text-error hover:bg-error/25" : "bg-muted/80 text-muted-foreground hover:bg-error/15 hover:text-error",
+          "relative z-10 flex h-[var(--control-sm)] w-[var(--control-sm)] shrink-0 items-center justify-center rounded-full transition-colors duration-200 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
+          saved ? "text-heart hover:bg-heart-soft" : "text-muted-foreground hover:bg-heart-soft hover:text-heart",
           className,
         )}
       >
-        <Heart className={cn("h-4 w-4 transition-transform duration-150", saved && "scale-110 fill-current")} aria-hidden="true" />
+        <Heart className={cn("size-5", saved && "heart-pop fill-current")} strokeWidth={1.75} aria-hidden="true" />
       </AppIconButton>
     );
   }
@@ -118,7 +118,7 @@ export function FavoriteToolButton({ tool, toolId, compact = false, iconOnly = f
         compact
           ? "h-[var(--control-md)] w-[var(--control-md)] gap-0 rounded-full px-0 sm:h-[var(--control-sm)] sm:w-auto sm:gap-2 sm:rounded-lg sm:px-3"
           : "gap-2",
-        saved && "text-error",
+        saved && "text-heart",
         className,
       )}
     >

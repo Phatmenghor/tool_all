@@ -41,7 +41,7 @@ export function PreviewLoader({ filename, steps }: { filename: string; steps: Pr
         />
         <div
           className={cn(
-            "relative flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-3xl bg-card shadow-sm ring-1 ring-inset",
+            "relative flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-2xl bg-card shadow-sm ring-1 ring-inset",
             kind.tone,
           )}
           aria-hidden="true"

@@ -36,26 +36,6 @@ export function settings(root = ROOT, env = process.env) {
   return { ...merged, ...Object.fromEntries(Object.entries(env).filter(([, v]) => v)) };
 }
 
-export function csvRecords(text) {
-  const records = [];
-  let record = [];
-  let cell = '';
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (quoted) {
-      if (c !== '"') cell += c;
-      else if (text[i + 1] === '"') cell += text[++i];
-      else quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === ',') (record.push(cell), (cell = ''));
-    else if (c === '\n') (record.push(cell), records.push(record), (record = []), (cell = ''));
-    else if (c !== '\r') cell += c;
-  }
-  if (cell || record.length) records.push([...record, cell]);
-  return records;
-}
-
 function check(condition, message) {
   if (!condition) throw new Error(message);
 }
@@ -66,7 +46,7 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   let token = null;
   const results = [];
 
-  async function call(method, path, { body, form, auth = token } = {}) {
+  async function call(method, path, { body, auth = token } = {}) {
     const headers = {};
     if (auth) headers.Authorization = `Bearer ${auth}`;
     if (body !== undefined) headers['Content-Type'] = 'application/json';
@@ -76,14 +56,14 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
       headers,
       redirect: 'error',
       signal: AbortSignal.timeout(60_000),
-      body: form ?? (body === undefined ? undefined : JSON.stringify(body)),
+      body: body === undefined ? undefined : JSON.stringify(body),
     });
     const bytes = Buffer.from(await response.arrayBuffer());
     let json = null;
     try {
       json = JSON.parse(bytes.toString('utf8'));
     } catch {
-      /* CSV or empty body */
+      /* empty or non-JSON body */
     }
     return { status: response.status, type: response.headers.get('content-type') ?? '', bytes, data: json?.data };
   }
@@ -96,7 +76,6 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   }
   const data = async (method, path, options) => (await expect(200, method, path, options)).data;
   const list = (filter = {}) => data('POST', `${API}/all`, { body: { pageNo: 1, pageSize: 100, ...filter } });
-  const stats = (filter = {}) => data('POST', `${API}/stats`, { body: filter });
 
   async function step(name, run) {
     try {
@@ -119,7 +98,6 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   await step('unauthorized access is rejected', async () => {
     for (const auth of [null, 'not-a-token']) {
       await expect([401, 403], 'POST', `${API}/all`, { body: {}, auth });
-      await expect([401, 403], 'POST', `${API}/export`, { body: {}, auth });
       await expect([401, 403], 'GET', `${API}/${NO_SUCH_ID}`, { auth });
       await expect([401, 403], 'POST', `${API}/import`, { auth });
     }
@@ -140,16 +118,13 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   });
 
   let page;
-  let total;
-  await step('list and stats agree', async () => {
+  let manualPassed;
+  await step('listing', async () => {
     page = await list();
-    total = await stats();
     check(page.content.length > 0, 'the listing is empty');
-    check(page.totalElements === total.total, `list ${page.totalElements} != stats ${total.total}`);
-    for (const key of ['automatedPercent', 'manualPercent', 'overallPercent']) {
-      check(total[key] >= 0 && total[key] <= 100, `${key} is out of range`);
-    }
-    return `${total.total} tools, manual passed ${total.manualPassed}`;
+    check(page.totalElements >= page.content.length, 'the total is smaller than the page');
+    manualPassed = (await list({ manualStatus: 'PASSED' })).totalElements;
+    return `${page.totalElements} tools, manual passed ${manualPassed}`;
   });
   if (!page?.content.length) return done();
 
@@ -159,7 +134,6 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
     for (const [field, value] of [['manualStatus', 'NOT_TESTED'], ['automatedStatus', 'PASSED']]) {
       const filtered = await list({ [field]: value });
       check(filtered.content.every((r) => r[field] === value), `${field} filter returned other rows`);
-      check(filtered.totalElements === (await stats({ [field]: value })).total, `${field}: list and stats differ`);
       if (field === 'manualStatus') row = filtered.content[0];
     }
     const sample = page.content[0];
@@ -171,17 +145,12 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   const path = `${API}/${sample.toolId}`;
 
   let detail;
-  let history;
-  await step('detail and history', async () => {
+  await step('detail', async () => {
     detail = await data('GET', path);
     check(detail.toolId === sample.toolId && detail.slug === sample.slug, 'detail is for another tool');
     check(Array.isArray(detail.applicable) && detail.applicable.length > 0, 'no checklist items');
     check(detail.applicable.every((k) => k in detail.checklist), 'checklist misses an applicable item');
     check(detail.automatedEvidence?.status, 'no automated evidence block');
-    history = await data('GET', `${path}/history`);
-    check(Array.isArray(history), 'history is not a list');
-    const times = history.map((h) => Date.parse(h.at));
-    check(times.every((t, i) => i === 0 || t <= times[i - 1]), 'history is not newest first');
     await expect(404, 'GET', `${API}/${NO_SUCH_ID}`);
   });
 
@@ -191,9 +160,6 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
     await expect(400, 'POST', `${API}/all`, { body: { manualStatus: 'NOPE' } });
     await expect(400, 'POST', `${API}/bulk`, { body: { toolIds: [], action: 'RETEST' } });
     await expect(400, 'POST', `${API}/bulk`, { body: { toolIds: [NO_SUCH_ID], action: 'APPROVE' } });
-    const form = new FormData();
-    form.append('file', new Blob(['this is not an image'], { type: 'image/png' }), 'fake.png');
-    await expect(415, 'POST', `${path}/attachment`, { form });
   });
 
   await step('bulk action on an unknown tool changes nothing', async () => {
@@ -217,27 +183,13 @@ export async function smoke({ baseUrl, email, password, log = console.log }) {
   });
 
   await step('the tool and the manual totals are unchanged', async () => {
-    check(detail && history, 'nothing to compare with');
+    check(detail, 'nothing to compare with');
     const after = await data('GET', path);
-    for (const key of ['version', 'manualStatus', 'testedBy', 'priority', 'hasAttachment']) {
+    for (const key of ['version', 'manualStatus', 'testedBy', 'priority']) {
       check(after[key] === detail[key], `${key} changed`);
     }
-    check((await data('GET', `${path}/history`)).length === history.length, 'history grew');
-    const now = await stats();
-    check(now.manualPassed === total.manualPassed && now.manualFailed === total.manualFailed, 'manual totals changed');
-  });
-
-  await step('CSV export', async () => {
-    const response = await expect(200, 'POST', `${API}/export`, { body: { toolIds: [sample.toolId] } });
-    check(response.type.startsWith('text/csv'), `content type is ${response.type}`);
-    check(response.bytes.subarray(0, 3).equals(Buffer.from([0xef, 0xbb, 0xbf])), 'no UTF-8 byte order mark');
-    const [header, ...rows] = csvRecords(response.bytes.subarray(3).toString('utf8'));
-    for (const name of ['Tool ID', 'Slug', 'Automated status', 'Manual status', 'Overall status']) {
-      check(header.includes(name), `column "${name}" is missing`);
-    }
-    check(rows.length === 1, `expected one row, got ${rows.length}`);
-    check(rows[0].length === header.length, 'row and header widths differ');
-    check(rows[0][header.indexOf('Slug')] === sample.slug, 'the row is for another tool');
+    const now = (await list({ manualStatus: 'PASSED' })).totalElements;
+    check(now === manualPassed, 'manual totals changed');
   });
 
   return done();

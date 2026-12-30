@@ -417,7 +417,7 @@ function EntryPreview({ entry, read }: { entry: ZipCdEntry; read: (e: ZipCdEntry
   }, [entry.filename]);
   const url = useObjectUrl(blob);
   return (
-    <div className="max-h-[40%] shrink-0 overflow-auto border-t border-border/60 bg-muted/20 p-3" data-testid="archive-entry-preview">
+    <div className="max-h-[40%] shrink-0 overflow-auto border-t border-border/60 bg-toolbar p-3" data-testid="archive-entry-preview">
       <p className="mb-1 truncate text-xs font-medium" title={entry.filename}>
         {entry.filename} · {formatBytes(entry.fileSize)}
       </p>

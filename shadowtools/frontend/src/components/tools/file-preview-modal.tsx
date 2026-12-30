@@ -519,7 +519,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
     >
       {loading && active && <PreviewLoader filename={active.filename} steps={steps} />}
 
-      {loadError && <p className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{loadError}</p>}
+      {loadError && <p className="rounded-2xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">{loadError}</p>}
 
       {!loading && !loadError && loaded && "note" in loaded && loaded.note && (
         <p className="mb-2 text-xs text-muted-foreground" data-testid="preview-note">
@@ -536,7 +536,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       )}
 
       {!loading && !loadError && loaded?.kind === "image" && (
-        <div className="flex min-h-[55dvh] items-center justify-center rounded-xl border border-border/60 bg-background/80 p-3 sm:p-6">
+        <div className="flex min-h-[55dvh] items-center justify-center rounded-2xl border border-border/60 bg-background/80 p-3 sm:p-6">
           <AppImage local src={loaded.url} alt={title} className="max-h-[75dvh] w-auto max-w-full rounded-lg object-contain shadow-sm" />
         </div>
       )}
@@ -545,7 +545,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         !loadError &&
         loaded?.kind === "html" &&
         (htmlSourceMode ? (
-          <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
+          <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-border/70 bg-editor p-4 font-mono text-xs leading-relaxed">
             {loaded.text}
           </pre>
         ) : (
@@ -564,12 +564,12 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
           </p>
           {loaded.urls.map((url, i) => (
             <figure key={url} className="space-y-1.5">
-              <div className="flex justify-center rounded-xl border border-border/60 bg-background/80 p-2 sm:p-4">
+              <div className="flex justify-center rounded-2xl border border-border/60 bg-background/80 p-2 sm:p-4">
                 <AppImage
                   local
                   src={url}
                   alt={t("filePreview.pageAlt", { title, n: i + 1 })}
-                  className="max-h-[75dvh] w-auto max-w-full rounded-md object-contain shadow-sm"
+                  className="max-h-[75dvh] w-auto max-w-full rounded-lg object-contain shadow-sm"
                 />
               </div>
               <figcaption className="text-center text-xs tabular-nums text-muted-foreground">
@@ -594,7 +594,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         !loadError &&
         loaded?.kind === "markdown" &&
         (htmlSourceMode ? (
-          <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
+          <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-border/70 bg-editor p-4 font-mono text-xs leading-relaxed">
             {loaded.text}
           </pre>
         ) : (
@@ -608,7 +608,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
         ))}
 
       {!loading && !loadError && loaded?.kind === "text" && (
-        <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-xl border border-border/70 bg-background p-4 font-mono text-xs leading-relaxed">
+        <pre className="h-full overflow-auto whitespace-pre-wrap break-words rounded-2xl border border-border/70 bg-editor p-4 font-mono text-xs leading-relaxed">
           {loaded.text}
         </pre>
       )}
@@ -616,7 +616,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "zip" && (
         <div className="space-y-4">
           {loaded.entries.length === 0 ? (
-            <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
               {t("toolUi.zipEmpty")}
             </p>
           ) : (
@@ -732,14 +732,14 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
             {t(loaded.slides.length === 1 ? "filePreview.slideCountOne" : "filePreview.slideCount", { n: loaded.slides.length })}
           </p>
           {loaded.slides.length === 0 && (
-            <p className="rounded-xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-2xl border border-border/60 bg-background p-6 text-center text-sm text-muted-foreground">
               {t("toolUi.noSlides")}
             </p>
           )}
           {loaded.slides.map((slide, i) => (
             <section
               key={i}
-              className="shadow-2xs space-y-3 rounded-xl border border-border/60 bg-background p-4 sm:p-5"
+              className="shadow-2xs space-y-3 rounded-2xl border border-border/60 bg-background p-4 sm:p-5"
               aria-label={t("filePreview.slideN", { n: i + 1 })}
             >
               <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -779,7 +779,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
       {!loading && !loadError && loaded?.kind === "pages" && <PageViewer pages={loaded.pages} title={title} />}
 
       {!loading && !loadError && (loaded?.kind === "video" || loaded?.kind === "audio") && (
-        <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 rounded-xl border border-border/60 bg-background/80 p-3 sm:p-6">
+        <div className="flex min-h-[30dvh] flex-col items-center justify-center gap-3 rounded-2xl border border-border/60 bg-background/80 p-3 sm:p-6">
           {mediaError ? (
             <p className="text-center text-sm text-muted-foreground">{t("toolUi.cannotPlay")}</p>
           ) : loaded.kind === "video" ? (
@@ -798,7 +798,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
 
       {!loading && !loadError && loaded?.kind === "unsupported" && active && (
         <div
-          className="flex flex-col items-center gap-3 rounded-xl border border-border/60 bg-background p-6 text-center sm:p-8"
+          className="flex flex-col items-center gap-3 rounded-2xl border border-border/60 bg-background p-6 text-center sm:p-8"
           data-testid="preview-info"
         >
           <FileQuestion className="h-10 w-10 text-muted-foreground" aria-hidden="true" />

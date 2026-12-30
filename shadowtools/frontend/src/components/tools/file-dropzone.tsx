@@ -166,7 +166,7 @@ export function FileDropzone({ label, accept, max, files, onChange, disabled, ma
             {files.map((f, i) => (
               <li
                 key={`${f.name}-${i}`}
-                className="flex items-center gap-3 rounded-xl border border-border/60 bg-background/60 p-2.5 transition-colors hover:border-border sm:p-3"
+                className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/60 p-2.5 transition-colors hover:border-border sm:p-3"
               >
                 <FileTypeTile filename={f.name} />
                 <div className="min-w-0 flex-1">

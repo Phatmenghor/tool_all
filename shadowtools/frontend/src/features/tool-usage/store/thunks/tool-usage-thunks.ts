@@ -4,13 +4,12 @@ import * as api from "../../services/tool-usage.service";
 import type {
   AllToolUsageRequest,
   CreateToolUsageRequest,
-  DeleteAllToolUsageRequest,
   ToolUsageStatsRequest,
   UpdateToolUsageRequest,
 } from "../models/request/tool-usage-request";
 import type { AllToolUsageResponseModel, ToolUsageLogResponse, ToolUsageStats } from "../models/response/tool-usage-response";
 
-export { exportToolUsage, fetchPopularTools, fetchTrendingTools } from "../../services/tool-usage.service";
+export { fetchPopularTools, fetchTrendingTools } from "../../services/tool-usage.service";
 
 export const fetchAllToolUsageService = createApiThunk<AllToolUsageResponseModel, AllToolUsageRequest>(
   "toolUsage/fetchAll",
@@ -24,11 +23,6 @@ export const createToolUsageService = createApiThunk<ToolUsageLogResponse, Creat
 export const updateToolUsageService = createApiThunk<ToolUsageLogResponse, UpdateToolUsageRequest>("toolUsage/update", api.updateToolUsage);
 
 export const deleteToolUsageService = createApiThunk<ToolUsageLogResponse, string>("toolUsage/delete", api.deleteToolUsage);
-
-export const deleteAllToolUsageService = createApiThunk<{ deleted: number }, DeleteAllToolUsageRequest>(
-  "toolUsage/deleteAll",
-  api.deleteAllToolUsage,
-);
 
 export const fetchToolUsageStatsService = createApiThunk<ToolUsageStats, ToolUsageStatsRequest | void>("toolUsage/stats", (body) =>
   api.fetchToolUsageStats(body ?? {}),

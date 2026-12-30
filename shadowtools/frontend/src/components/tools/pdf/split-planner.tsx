@@ -123,8 +123,8 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               data-testid={`split-mode-${id}`}
               onClick={() => setValues({ mode: id })}
               className={cn(
-                "flex min-w-0 flex-col items-center gap-1 rounded-xl border p-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                on ? "border-primary bg-primary/10 ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50 hover:bg-muted/40",
+                "flex min-w-0 flex-col items-center gap-1 rounded-2xl border p-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                on ? "border-primary bg-selected text-selected-foreground ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50 hover:bg-muted/40",
               )}
             >
               <Icon className={cn("h-5 w-5 shrink-0", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />
@@ -158,7 +158,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
         {mode === "every-page" && <p className="text-sm text-muted-foreground">{tr("Every page is saved as its own PDF.")}</p>}
       </div>
 
-      <div className="rounded-xl border border-border/60 bg-muted/30 p-3 text-sm" data-testid="split-summary" aria-live="polite">
+      <div className="rounded-2xl border border-border/60 bg-muted/30 p-3 text-sm" data-testid="split-summary" aria-live="polite">
         {!total ? (
           <span className="text-muted-foreground">{tr("Add a PDF to see what it will make.")}</span>
         ) : (
@@ -205,7 +205,7 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
                 )}
                 <div className="flex flex-wrap gap-1.5">
                   {plan.slice(0, 24).map((g, i) => (
-                    <span key={i} className="rounded-md border border-border bg-background px-2 py-0.5 text-xs tabular-nums">
+                    <span key={i} className="rounded-lg border border-border bg-background px-2 py-0.5 text-xs tabular-nums">
                       {g}
                     </span>
                   ))}

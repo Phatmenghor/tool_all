@@ -232,7 +232,7 @@ export function AppStatusPage({
       data-area={area}
       className={cn("flex w-full items-center justify-center px-4 py-10", compact ? "min-h-[60vh]" : "min-h-[75vh]", className)}
     >
-      <div className="w-full max-w-xl rounded-3xl border border-border/80 bg-card p-6 text-center shadow-sm sm:p-10">
+      <div className="w-full max-w-xl rounded-[var(--r-card)] border border-border bg-card p-6 text-center sm:p-10">
         {/* Layered custom icon emblem */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center">
           <div className={cn("flex h-20 w-20 items-center justify-center rounded-2xl", cfg.toneBg)}>
@@ -240,7 +240,7 @@ export function AppStatusPage({
           </div>
           <span
             aria-hidden="true"
-            className="absolute bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-card shadow-sm"
+            className="absolute bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-card"
           >
             <BadgeIcon className={cn("h-4 w-4", cfg.toneText)} strokeWidth={2} />
           </span>
@@ -259,7 +259,7 @@ export function AppStatusPage({
 
         {/* Maintenance detail strip */}
         {variant === "maintenance" && (
-          <dl className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-3 rounded-2xl bg-muted/40 p-4 text-left ring-1 ring-border/50 sm:grid-cols-2">
+          <dl className="mx-auto mt-6 grid max-w-md grid-cols-1 gap-3 rounded-xl bg-muted/40 p-4 text-left ring-1 ring-border/50 sm:grid-cols-2">
             <div>
               <dt className="text-xs font-medium text-muted-foreground">{t("errors.maintenanceStatus")}</dt>
               <dd className="mt-0.5 text-sm font-medium text-warning">{t("errors.maintenanceStatusValue")}</dd>

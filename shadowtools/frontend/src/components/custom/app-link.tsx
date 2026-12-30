@@ -11,7 +11,7 @@ const appLinkVariants = cva("ui-hit-target inline-flex items-center gap-1.5 tran
       primary: "font-medium text-primary hover:underline",
       muted: "text-muted-foreground hover:text-foreground hover:underline",
       nav: "rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground",
-      pill: "rounded-full border border-[var(--border-subtle-hex)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-[var(--text-primary)] shadow-sm hover:border-[var(--border-hover)] hover:text-[var(--brand-primary)]",
+      pill: "rounded-full border border-border bg-card px-3.5 py-1.5 text-sm font-medium text-foreground hover:border-border-hover hover:bg-card-hover hover:text-primary",
     },
   },
   defaultVariants: {

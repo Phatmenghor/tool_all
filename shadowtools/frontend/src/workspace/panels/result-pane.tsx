@@ -248,7 +248,7 @@ export function ResultPane({
   ) {
     body = (
       <div className="grid min-h-full place-items-center p-3">
-        <p className="max-w-full select-all rounded-xl border border-border bg-card p-4 font-mono text-lg text-foreground [overflow-wrap:anywhere]">
+        <p className="max-w-full select-all rounded-2xl border border-border bg-card p-4 font-mono text-lg text-foreground [overflow-wrap:anywhere]">
           {output.text?.trimEnd()}
         </p>
       </div>

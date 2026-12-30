@@ -9,23 +9,22 @@ import { cn } from "@/lib/utils";
 
 export interface ToolGridProps {
   tools: ToolSummary[];
-  showCategory?: boolean;
   emptyTitle?: string;
   emptyDescription?: string;
   className?: string;
 }
 
 /** Reusable, responsive 3-column tool grid with built-in empty state. */
-export function ToolGrid({ tools, showCategory = false, emptyTitle, emptyDescription, className }: ToolGridProps) {
+export function ToolGrid({ tools, emptyTitle, emptyDescription, className }: ToolGridProps) {
   const { t } = useOptionalI18n();
   if (tools.length === 0) {
     return <EmptyState title={emptyTitle ?? t("category.noToolsFound")} description={emptyDescription} />;
   }
 
   return (
-    <div className={cn("grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3", className)}>
+    <div className={cn("ui-card-grid", className)}>
       {tools.map((tool) => (
-        <ToolCard key={tool.id} tool={tool} showCategory={showCategory} />
+        <ToolCard key={tool.id} tool={tool} />
       ))}
     </div>
   );

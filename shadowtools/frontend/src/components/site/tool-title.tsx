@@ -14,7 +14,7 @@ export function isTitleClipped(text: { scrollWidth: number; scrollHeight: number
 /** Keep titles compact, with a keyboard and touch disclosure when the text clips. */
 export function ToolTitle({
   title,
-  as: Heading,
+  as,
   className,
   children,
 }: {
@@ -23,6 +23,7 @@ export function ToolTitle({
   className?: string;
   children?: ReactNode;
 }) {
+  const Heading = as;
   const { t } = useOptionalI18n();
   const row = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -46,7 +47,12 @@ export function ToolTitle({
 
   return (
     <div ref={row} className={cn("flex min-w-0 items-center gap-1", className)}>
-      <Heading ref={heading} title={title} className="line-clamp-2 min-w-0 flex-1 break-words sm:line-clamp-none sm:truncate">
+      {/* Page and card titles may take a second line, so long and Khmer names stay readable; a panel title (h2) stays on one line. */}
+      <Heading
+        ref={heading}
+        title={title}
+        className={cn("line-clamp-2 min-w-0 flex-1 break-words", as === "h2" && "sm:line-clamp-none sm:truncate")}
+      >
         {children ?? title}
       </Heading>
       {(clipped || open) && (

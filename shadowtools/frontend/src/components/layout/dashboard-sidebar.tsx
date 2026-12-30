@@ -3,7 +3,8 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronLeft, Zap } from "lucide-react";
+import { ChevronDown, ChevronLeft } from "lucide-react";
+import { BrandMark } from "@/components/site/brand-logo";
 import { AppButton, AppLink } from "@/components/custom";
 import { AppScrollArea } from "@/components/custom/app-scroll-area";
 import { cn } from "@/lib/utils";
@@ -44,24 +45,22 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
   }, [dispatch]);
   const badgeValue = (b?: string) => (b === "feedbackUnread" ? feedbackUnread : 0);
 
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    "Users & Roles": true,
-    Category: true,
-    Content: true,
-    System: true,
-  });
+  const isActive = (href: string) =>
+    pathname === href || (href !== ROUTES.DASHBOARD.INDEX && href !== ROUTES.PUBLIC.HOME && pathname.startsWith(href));
 
-  const toggleSection = (section: string) => {
-    setOpenSections((prev) => ({
-      ...prev,
-      [section]: !prev[section],
-    }));
-  };
+  // Groups start open; only the ones the user closed are remembered.
+  const [closedSections, setClosedSections] = useState<Record<string, boolean>>({});
+  const toggleSection = (section: string) => setClosedSections((prev) => ({ ...prev, [section]: !prev[section] }));
 
-  const isActive = (href?: string) =>
-    !!href && (pathname === href || (href !== ROUTES.DASHBOARD.INDEX && href !== ROUTES.PUBLIC.HOME && pathname.startsWith(href)));
+  // Navigating to a page reopens its group.
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    const active = SIDEBAR_MENU.find((group) => group.items.some((item) => isActive(item.href)));
+    if (active) setClosedSections((prev) => ({ ...prev, [active.title]: false }));
+  }
 
-  const visibleMenu = SIDEBAR_MENU;
+  const visibleMenu = SIDEBAR_MENU.filter((group) => group.items.length > 0);
 
   return (
     <>
@@ -78,9 +77,7 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
         <div className="flex h-[var(--header-height)] items-center justify-between border-b border-border/60 px-3.5">
           {!isCollapsed && (
             <AppLink href={ROUTES.DASHBOARD.INDEX} className="flex items-center gap-2.5 transition hover:opacity-90">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <Zap className="h-4 w-4 fill-current" />
-              </div>
+              <BrandMark />
               <div className="flex flex-col">
                 <span className="text-sm font-medium leading-tight tracking-tight text-foreground">ShadowTools</span>
                 <span className="text-xs font-medium text-muted-foreground">{t("adminNav.console")}</span>
@@ -102,129 +99,122 @@ export function DashboardSidebar({ isOpen, collapsed, onToggleCollapse, onToggle
 
         <AppScrollArea className="flex-1 py-3">
           <nav className="flex flex-col gap-1 px-2.5">
-            {visibleMenu.map((route) => {
-              const subItems = route.items;
-              const hasSubItems = !!subItems && subItems.length > 0;
+            {visibleMenu.map((group) => {
+              const sectionOpen = !closedSections[group.title];
+              const groupActive = group.items.some((item) => isActive(item.href));
+              const groupUnread = group.items.some((item) => badgeValue(item.badge) > 0);
 
-              if (hasSubItems) {
-                const sectionOpen = !!openSections[route.title];
-                const groupActive = subItems.some((item) => isActive(item.href));
-
-                if (isCollapsed) {
-                  return (
-                    <div key={route.title} className="space-y-1 border-t border-border/40 py-1 first:border-t-0">
-                      {subItems.map((sub) => (
-                        <AppButton
-                          key={sub.title}
-                          variant="ghost"
-                          asChild
-                          className={cn(
-                            "mx-auto flex w-[var(--control-md)] items-center justify-center rounded-lg p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
-                            isActive(sub.href) &&
-                              "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))]",
-                          )}
-                        >
-                          <AppLink href={sub.href || "#"} title={t(sub.titleKey)} className="flex items-center justify-center">
-                            {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
-                          </AppLink>
-                        </AppButton>
-                      ))}
-                    </div>
-                  );
-                }
-
+              if (isCollapsed) {
                 return (
-                  <div key={route.title} className="w-full pt-1">
-                    <AppButton
-                      type="button"
-                      variant="ghost"
-                      aria-expanded={sectionOpen}
-                      onClick={() => toggleSection(route.title)}
-                      className={cn(
-                        "w-full justify-between rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
-                        groupActive && "text-foreground",
-                      )}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        {route.icon && <route.icon className="pointer-events-none h-3.5 w-3.5 shrink-0" />}
-                        <span>{t(route.titleKey)}</span>
-                      </span>
-                      <ChevronDown
+                  <div key={group.title} className="space-y-1 border-t border-border/40 py-1 first:border-t-0">
+                    {group.items.map((sub) => (
+                      <AppButton
+                        key={sub.title}
+                        variant="ghost"
+                        asChild
                         className={cn(
-                          "pointer-events-none h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out",
-                          sectionOpen ? "rotate-0" : "-rotate-90",
+                          "mx-auto flex w-[var(--control-md)] items-center justify-center rounded-lg p-0 transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                          isActive(sub.href) &&
+                            "bg-selected font-medium text-selected-foreground hover:bg-selected hover:text-selected-foreground",
                         )}
-                      />
-                    </AppButton>
-
-                    <div
-                      inert={!sectionOpen}
-                      className={cn(
-                        "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
-                        sectionOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                      )}
-                    >
-                      <div className="min-h-0 overflow-hidden">
-                        <div className="ml-3 mt-1 flex flex-col gap-0.5 border-l border-border/60 pl-2.5">
-                          {subItems.map((sub) => (
-                            <AppButton
-                              key={sub.title}
-                              variant="ghost"
-                              asChild
-                              className={cn(
-                                "w-full justify-start rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
-                                isActive(sub.href) &&
-                                  "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
-                              )}
-                            >
-                              <AppLink href={sub.href || "#"} onClick={() => isMobile && onToggle()} className="flex items-center gap-2.5">
-                                {sub.icon && <sub.icon className="h-4 w-4 shrink-0" />}
-                                <span className="truncate">{t(sub.titleKey)}</span>
-                              </AppLink>
-                            </AppButton>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+                      >
+                        <AppLink href={sub.href} title={t(sub.titleKey)} className="flex items-center justify-center">
+                          <span className="relative shrink-0">
+                            <sub.icon className="h-4 w-4" />
+                            {badgeValue(sub.badge) > 0 && (
+                              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                            )}
+                          </span>
+                        </AppLink>
+                      </AppButton>
+                    ))}
                   </div>
                 );
               }
 
-              return (
-                <AppButton
-                  key={route.title}
-                  variant="ghost"
-                  asChild
-                  className={cn(
-                    "w-full rounded-lg transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
-                    isCollapsed ? "mx-auto w-[var(--control-md)] justify-center p-0" : "justify-start px-3",
-                    isActive(route.href) &&
-                      "bg-[hsl(var(--sidebar-accent))] font-medium text-[hsl(var(--sidebar-accent-foreground))] hover:bg-[hsl(var(--sidebar-accent))]",
-                  )}
-                >
-                  <AppLink
-                    href={route.href || "#"}
-                    onClick={() => isMobile && onToggle()}
-                    className={cn("flex w-full items-center gap-2.5", isCollapsed && "justify-center")}
-                    title={isCollapsed ? t(route.titleKey) : undefined}
-                  >
-                    <span className="relative shrink-0">
-                      {route.icon && <route.icon className="h-4 w-4" />}
-                      {isCollapsed && badgeValue(route.badge) > 0 && (
-                        <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                      )}
-                    </span>
-                    {!isCollapsed && <span className="truncate text-sm">{t(route.titleKey)}</span>}
-                    {!isCollapsed && badgeValue(route.badge) > 0 && (
-                      <span
-                        className="ml-auto rounded-full bg-primary px-1.5 py-px text-xs font-medium tabular-nums text-primary-foreground"
-                        aria-label={t("admin.feedback.unread", { count: badgeValue(route.badge) })}
-                      >
-                        {badgeValue(route.badge) > 99 ? "99+" : badgeValue(route.badge)}
-                      </span>
+              if (group.standalone) {
+                return group.items.map((item) => (
+                  <AppButton
+                    key={item.title}
+                    variant="ghost"
+                    asChild
+                    className={cn(
+                      "w-full justify-start rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                      isActive(item.href) &&
+                        "bg-selected font-medium text-selected-foreground hover:bg-selected hover:text-selected-foreground",
                     )}
-                  </AppLink>
-                </AppButton>
+                  >
+                    <AppLink href={item.href} onClick={() => isMobile && onToggle()} className="flex w-full items-center gap-2.5">
+                      <item.icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{t(item.titleKey)}</span>
+                    </AppLink>
+                  </AppButton>
+                ));
+              }
+
+              return (
+                <div key={group.title} className="w-full pt-1">
+                  <AppButton
+                    type="button"
+                    variant="ghost"
+                    aria-expanded={sectionOpen}
+                    onClick={() => toggleSection(group.title)}
+                    className={cn(
+                      "w-full justify-between rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent/70 hover:text-foreground",
+                      groupActive && "text-foreground",
+                    )}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <group.icon className="pointer-events-none h-3.5 w-3.5 shrink-0" />
+                      <span>{t(group.titleKey)}</span>
+                      {!sectionOpen && groupUnread && <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "pointer-events-none h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-out",
+                        sectionOpen ? "rotate-0" : "-rotate-90",
+                      )}
+                    />
+                  </AppButton>
+
+                  <div
+                    inert={!sectionOpen}
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none",
+                      sectionOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="ml-3 mt-1 flex flex-col gap-0.5 border-l border-border/60 pl-2.5">
+                        {group.items.map((sub) => (
+                          <AppButton
+                            key={sub.title}
+                            variant="ghost"
+                            asChild
+                            className={cn(
+                              "w-full justify-start rounded-lg px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-[hsl(var(--sidebar-accent))]/60 hover:text-[hsl(var(--sidebar-accent-foreground))]",
+                              isActive(sub.href) &&
+                                "bg-selected font-medium text-selected-foreground hover:bg-selected hover:text-selected-foreground",
+                            )}
+                          >
+                            <AppLink href={sub.href} onClick={() => isMobile && onToggle()} className="flex w-full items-center gap-2.5">
+                              <sub.icon className="h-4 w-4 shrink-0" />
+                              <span className="truncate">{t(sub.titleKey)}</span>
+                              {badgeValue(sub.badge) > 0 && (
+                                <span
+                                  className="ml-auto rounded-full bg-primary px-1.5 py-px text-xs font-medium tabular-nums text-primary-foreground"
+                                  aria-label={t("admin.feedback.unread", { count: badgeValue(sub.badge) })}
+                                >
+                                  {badgeValue(sub.badge) > 99 ? "99+" : badgeValue(sub.badge)}
+                                </span>
+                              )}
+                            </AppLink>
+                          </AppButton>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               );
             })}
           </nav>

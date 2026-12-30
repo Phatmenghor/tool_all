@@ -11,9 +11,10 @@
 # PostgreSQL / Redis / Resource Storage, restores the bundle (databases + uploaded files) when one
 # is given, creates the ShadowTools image key, then builds and starts backend, frontend and free-api.
 # Restoring REPLACES the databases and uploaded files without asking; what was there is first saved
-# in ~/tool_all_backups (the newest 3 are kept). --keep-data leaves the current data alone.
+# in ~/tool_all_backups (the newest 3 are kept). On a computer that already has databases a bundle is
+# restored only when you name it on the command line.
 # If an image cannot be built, the others still start; a failed frontend runs on this computer with npm.
-# --all also starts the movie site. The bundle holds passwords and all data and is committed to git by choice.
+# --all also starts the movie site. The bundle holds passwords and all data: never commit it.
 # Works with bash 3.2 (macOS) and Git Bash on Windows.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -69,6 +70,10 @@ preflight() {
 
 ensure_env() {
   if [ ! -f "$ENV_FILE" ]; then
+    # new random passwords would not open databases that already exist on this computer: stop instead of guessing
+    if [ "$ENV_FILE" = .env ] && docker volume inspect "$PG_VOLUME" >/dev/null 2>&1; then
+      die "This computer already has databases but no .env. Put your .env back (copy .env.example and fill in the same passwords), then run this again."
+    fi
     say "Creating .env from .env.example with new random secrets"
     cp .env.example "$ENV_FILE"
   fi
@@ -241,8 +246,8 @@ export_bundle() {
   # remove bundles from older versions of this script (timestamped names)
   for old in data/migration/tool_all_data_2*.tar.gz; do [ -f "$old" ] && rm -f "$old"; done
   say "Bundle ready: $out ($(wc -c <"$out" | tr -d ' ') bytes)"
-  note "It holds your .env passwords and all data. It is committed to git on purpose (a public repo means anyone can read it)."
-  note "On the new computer: git pull, then run  bash scripts/setup.sh  (it finds the newest bundle in data/migration/)."
+  note "It holds your .env passwords and all data: never commit it. Copy it to the other computer yourself."
+  note "On the new computer: clone, copy the bundle into data/migration/, then run  bash scripts/setup.sh"
 }
 
 # Saves the current databases and uploads before a restore replaces them. Any failure stops the script.
@@ -295,7 +300,7 @@ restore_bundle() { # restore_bundle <bundle> <fresh_pg:0|1>
 
 # --------------------------------------------------------------------------------------- install
 install() {
-  local bundle="" all=0 keep=0 arg fresh=0
+  local bundle="" all=0 keep=0 arg fresh=0 explicit=1
   for arg in "$@"; do
     case "$arg" in
       --all) all=1 ;;
@@ -306,12 +311,14 @@ install() {
     esac
   done
   if [ -z "$bundle" ]; then
+    explicit=0
     bundle=$(ls -1t data/migration/*.tar.gz 2>/dev/null | head -1 || true)
     [ -n "$bundle" ] && note "using the newest bundle: $bundle"
   fi
   preflight
   docker volume inspect "$PG_VOLUME" >/dev/null 2>&1 || fresh=1
-  if [ "$keep" = 1 ] && [ "$fresh" != 1 ]; then bundle=""; fi
+  # existing databases are only replaced when a bundle is named on the command line (and never with --keep-data)
+  if [ "$fresh" != 1 ] && { [ "$keep" = 1 ] || [ "$explicit" = 0 ]; }; then bundle=""; fi
 
   # A brand new database takes its password from .env, so the bundle's .env can be used as it is.
   if [ -n "$bundle" ] && [ "$fresh" = 1 ]; then

@@ -176,7 +176,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="resize-dims">
+          <span className="rounded-lg bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="resize-dims">
             {nat ? `${nat.w} × ${nat.h} → ${targetW} × ${targetH} px (${scalePct}%)` : `${targetW} × ${targetH} px (${scalePct}%)`}
           </span>
         </div>
@@ -225,7 +225,7 @@ export function ImageResizeAssist({ files, values, onChange, disabled }: Props) 
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-xl border border-border/70 bg-muted/40 p-2">
+      <div className="mx-auto w-full max-w-lg overflow-hidden rounded-2xl border border-border/70 bg-muted/40 p-2">
         <div
           ref={boxRef}
           data-testid="resize-stage"

@@ -63,7 +63,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
   };
 
   return (
-    <li className="min-w-0 space-y-2 rounded-xl border border-border bg-card p-3">
+    <li className="min-w-0 space-y-2 rounded-2xl border border-border bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-medium text-foreground tabular-nums">{title}</span>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -82,7 +82,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
       <pre
         tabIndex={0}
         aria-label={title}
-        className="max-h-48 max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs text-foreground"
+        className="max-h-48 max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs text-foreground"
       >
         {text.split("\n").map((line, lineIndex) => (
           <span key={lineIndex} className="block">
@@ -116,7 +116,7 @@ function YamlReferenceCards({ matches, kh }: { matches: ReferenceEntry[]; kh: bo
               <pre
                 tabIndex={0}
                 aria-label={term}
-                className="max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs text-foreground"
+                className="max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs text-foreground"
               >
                 {example.split("\n").map((line, index) => (
                   <span key={index} className="block">

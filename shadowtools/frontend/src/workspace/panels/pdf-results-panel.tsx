@@ -74,7 +74,7 @@ function ImageTile({
   const url = useObjectUrl(blob);
   return (
     <li className="min-w-0 space-y-1.5 rounded-xl border border-border/60 bg-background p-2">
-      {url && <AppImage local src={url} alt={name} className="w-full rounded-md border border-border object-contain" loading="lazy" />}
+      {url && <AppImage local src={url} alt={name} className="w-full rounded-lg border border-border object-contain" loading="lazy" />}
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="truncate font-medium">
           {name} · {formatBytes(blob.size)}
@@ -199,7 +199,7 @@ export function PdfResultsPanel({ results, sources, zipping, onDownloadAll, onEr
         })}
       </ul>
 
-      <div className="min-h-0 flex-1 border-t border-border/60 bg-muted/10">
+      <div className="min-h-0 flex-1 border-t border-border/60 bg-editor">
         {cur?.kind === "pdf" && <PdfViewer key={cur.id} blob={cur.blob} name={cur.outputName} pageCount={cur.pageCount} />}
         {cur?.kind === "images" && (
           <ul

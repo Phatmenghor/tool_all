@@ -24,7 +24,7 @@ interface EntityFormModalProps {
   icon?: React.ReactNode;
   title?: string;
   description?: string;
-  /** Mode badge next to the title (defaults to "New" / "Editing"). */
+  /** Mode badge next to the title (none by default). */
   badge?: React.ReactNode;
   submitLabel?: string;
   cancelLabel?: string;
@@ -73,20 +73,14 @@ export function EntityFormModal({
         title={title ?? t(isCreate ? "modal.createTitle" : "modal.updateTitle", { entity: entityName })}
         description={description ?? t(isCreate ? "modal.createDescription" : "modal.updateDescription", { entity: entityName })}
         leading={icon ?? <AppModalIcon tone={isCreate ? "primary" : "edit"}>{isCreate ? <Plus /> : <Pencil />}</AppModalIcon>}
-        badge={
-          badge ?? (
-            <span className={`shrink-0 text-xs font-medium uppercase tracking-wide ${isCreate ? "text-primary" : "text-warning"}`}>
-              {isCreate ? t("common.badgeNew") : t("common.badgeEditing")}
-            </span>
-          )
-        }
+        badge={badge}
       />
       {!isCreate && isFetchingDetail ? (
         <AppModalBody>
           <div data-testid="form-loading" className="space-y-4">
-            <AppSkeleton className="h-10 w-full" />
-            <AppSkeleton className="h-10 w-full" />
-            <AppSkeleton className="h-24 w-full" />
+            <AppSkeleton className="h-10 w-full rounded-xl" />
+            <AppSkeleton className="h-10 w-full rounded-xl" />
+            <AppSkeleton className="h-24 w-full rounded-[var(--r-control-lg)]" />
           </div>
         </AppModalBody>
       ) : (

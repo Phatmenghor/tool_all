@@ -549,7 +549,7 @@ function EditorAssist({
               ))}
             </div>
           )}
-          <span className="rounded-md bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="editor-dims">
+          <span className="rounded-lg bg-muted px-2 py-0.5 text-xs tabular-nums text-muted-foreground" data-testid="editor-dims">
             {previewBase
               ? outDims && (outDims.w !== previewBase.natW || outDims.h !== previewBase.natH) && !compareOriginal
                 ? `${previewBase.natW} × ${previewBase.natH} → ${outDims.w} × ${outDims.h} px`
@@ -769,7 +769,7 @@ function CsvAssist({
                 disabled={disabled || targets.length === 0}
                 data-testid={`csv-col-${i}`}
                 onClick={() => pick(i)}
-                className="rounded-md px-2 py-1 font-semibold transition"
+                className="rounded-lg px-2 py-1 font-semibold transition"
                 activeClassName="bg-primary text-primary-foreground"
                 inactiveClassName="bg-muted hover:bg-primary/15"
               >

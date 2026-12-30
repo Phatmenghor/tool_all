@@ -211,7 +211,7 @@ function publish() {
   }
   let tasks = [];
   try {
-    tasks = read(join(root, "docs/TASKS.tsv")).slice(1).map((l) => l.split("\t")).filter((c) => c[1] === "active")
+    tasks = read(join(root, ".ai/work/tasks/QUEUE.tsv")).slice(1).map((l) => l.split("\t")).filter((c) => c[1] === "active")
       .map(([id, , owner, updated, title]) => ({ id, owner, updated, title }));
   } catch {
     /* no queue */

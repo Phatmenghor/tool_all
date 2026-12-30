@@ -7,9 +7,7 @@ vi.mock("@/utils/axios", () => ({ axiosClientWithAuth: { post }, axiosClient: { 
 import reducer, { setUsageDays, setUsageIncludeTest } from "@/features/tool-usage/store/slice/tool-usage-slice";
 import {
   createToolUsageService,
-  deleteAllToolUsageService,
   deleteToolUsageService,
-  exportToolUsage,
   fetchAllToolUsageService,
   fetchPopularTools,
   fetchToolUsageByIdService,
@@ -34,7 +32,6 @@ describe("tool usage services: every call is a POST with a JSON body, never path
     await dispatch(createToolUsageService({ toolSlug: "merge-pdf", test: true }));
     await dispatch(updateToolUsageService({ id: "u1", source: "SEARCH" }));
     await dispatch(deleteToolUsageService("u1"));
-    await dispatch(deleteAllToolUsageService({ actor: "GUEST", confirm: true }));
     await dispatch(fetchToolUsageStatsService({ days: 7, includeTest: true }));
     await dispatch(fetchToolUsageStatsService());
     expect(post.mock.calls).toEqual([
@@ -43,7 +40,6 @@ describe("tool usage services: every call is a POST with a JSON body, never path
       ["/api/v1/admin/tool-usage/create", { toolSlug: "merge-pdf", test: true }],
       ["/api/v1/admin/tool-usage/update", { id: "u1", source: "SEARCH" }],
       ["/api/v1/admin/tool-usage/delete", { id: "u1" }],
-      ["/api/v1/admin/tool-usage/delete-all", { actor: "GUEST", confirm: true }],
       ["/api/v1/admin/tool-usage/stats", { days: 7, includeTest: true }],
       ["/api/v1/admin/tool-usage/stats", {}],
     ]);
@@ -51,21 +47,10 @@ describe("tool usage services: every call is a POST with a JSON body, never path
   });
 
   it("rejects with the server message when a call fails", async () => {
-    post.mockRejectedValue({ response: { status: 400, data: { message: "confirm must be true" } } });
-    const r = await dispatch(deleteAllToolUsageService({ confirm: true }));
-    expect(r.type).toBe("toolUsage/deleteAll/rejected");
-    expect(String(r.payload)).toContain("confirm");
-  });
-
-  it("exports the filtered rows as a blob and reads the file name from the response", async () => {
-    const blob = new Blob(["id,toolSlug"], { type: "text/csv" });
-    post.mockResolvedValue({ data: blob, headers: { "content-disposition": 'attachment; filename="tool-usage-2026-12-23.csv"' } });
-    const out = await exportToolUsage({ search: "pdf", maxRows: 100 });
-    expect(post).toHaveBeenCalledWith("/api/v1/admin/tool-usage/export", { search: "pdf", maxRows: 100 }, { responseType: "blob" });
-    expect(out.fileName).toBe("tool-usage-2026-12-23.csv");
-    expect(out.blob).toBe(blob);
-    post.mockResolvedValue({ data: blob, headers: {} });
-    expect((await exportToolUsage({})).fileName).toBe("tool-usage.csv");
+    post.mockRejectedValue({ response: { status: 400, data: { message: "Usage record not found" } } });
+    const r = await dispatch(deleteToolUsageService("u1"));
+    expect(r.type).toBe("toolUsage/delete/rejected");
+    expect(String(r.payload)).toContain("not found");
   });
 
   it("popular and trending are public, send the window in the body and fall back to an empty list", async () => {

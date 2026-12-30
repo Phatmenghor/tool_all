@@ -73,8 +73,8 @@ export function ToolWorkspace({ detail: rawDetail, previewMode = false, content 
         items={items}
         value={tab}
         onValueChange={selectTab}
-        className="grid grid-cols-3 bg-transparent px-0 sm:flex"
-        tabClassName="h-auto min-h-11 min-w-0 justify-center whitespace-normal break-words px-1.5 sm:px-3"
+        className="grid grid-cols-3 gap-0 bg-transparent px-0 sm:flex sm:gap-2"
+        tabClassName="h-auto min-h-12 min-w-0 justify-center whitespace-normal break-words px-1.5 text-sm coarse:min-h-12 sm:px-4"
       />
       {/* The workspace stays mounted while another tab is open, so its input and result are not lost. */}
       <div id="tool-panel-tool" role="tabpanel" aria-labelledby="tool-tab-tool" hidden={tab !== "tool"}>

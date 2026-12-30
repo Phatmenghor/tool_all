@@ -51,7 +51,7 @@ const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: s
     list: "flex shrink-0 border-b border-border/70 bg-muted/20",
     tab: "flex-1 border-b-2 px-3 text-sm font-medium transition-colors focus-visible:bg-muted motion-reduce:transition-none",
     on: "border-primary text-primary",
-    off: "border-transparent text-muted-foreground",
+    off: "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
   },
   tint: {
     list: "flex shrink-0 items-center gap-1 border-b border-border/60 bg-muted/20 px-2 py-1",
@@ -60,8 +60,8 @@ const LOOKS: Record<AppTabsLook, { list: string; tab: string; on: string; off: s
     off: "text-muted-foreground hover:text-foreground",
   },
   segmented: {
-    list: "inline-flex rounded-lg bg-muted p-0.5 text-xs",
-    tab: "rounded-md px-3 py-1.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+    list: "inline-flex items-center rounded-control bg-muted p-1 text-sm",
+    tab: "h-9 rounded-menu-item px-3.5 font-medium transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
     on: "bg-card text-foreground shadow-sm",
     off: "text-muted-foreground hover:text-foreground",
   },
@@ -145,7 +145,7 @@ export function AppTabs<T extends string = string>({
             data-testid={item["data-testid"]}
             onClick={() => onValueChange(item.value)}
             className={cn(
-              "inline-flex h-[var(--control-md)] items-center gap-1.5 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
+              "inline-flex h-[var(--control-md)] items-center gap-1.5 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] disabled:cursor-not-allowed disabled:opacity-40",
               style.tab,
               active ? style.on : style.off,
               tabClassName,

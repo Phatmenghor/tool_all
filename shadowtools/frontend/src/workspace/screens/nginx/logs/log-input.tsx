@@ -31,7 +31,7 @@ export function LogInput(props: LayoutProps) {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="shrink-0 space-y-2 border-b border-border/60 bg-muted/20 px-3 py-2.5" data-testid="nginx-log-file-bar">
+      <div className="shrink-0 space-y-2 border-b border-border/60 bg-toolbar px-3 py-2.5" data-testid="nginx-log-file-bar">
         <div className="flex flex-wrap items-center gap-2">
           <AppButton
             ref={openRef}

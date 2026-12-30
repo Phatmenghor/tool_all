@@ -16,7 +16,6 @@ export interface CategoryListBody {
   level?: number;
   parentSlug?: string;
   search?: string;
-  featured?: boolean;
 }
 
 /** Minimal tool row returned for picker lists. */

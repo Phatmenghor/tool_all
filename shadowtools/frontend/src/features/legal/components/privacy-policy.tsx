@@ -11,19 +11,19 @@ export async function PrivacyPolicy() {
   return (
     <StaticPage title={t("legal.privacy.title")} updated="2026-11-30">
       <p>{t("legal.privacy.intro")}</p>
-      <h2>{t("legal.privacy.filesHeading")}</h2>
+      <h2 className="title-section">{t("legal.privacy.filesHeading")}</h2>
       <ul>
         {FILE_KEYS.map((k) => (
           <li key={k}>{t(`legal.privacy.${k}`)}</li>
         ))}
       </ul>
-      <h2>{t("legal.privacy.accountHeading")}</h2>
+      <h2 className="title-section">{t("legal.privacy.accountHeading")}</h2>
       <ul>
         {ACCOUNT_KEYS.map((k) => (
           <li key={k}>{t(`legal.privacy.${k}`)}</li>
         ))}
       </ul>
-      <h2>{t("legal.privacy.choicesHeading")}</h2>
+      <h2 className="title-section">{t("legal.privacy.choicesHeading")}</h2>
       <p>{t("legal.privacy.choices")}</p>
     </StaticPage>
   );

@@ -70,7 +70,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
                       "relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-3 text-sm font-medium transition-colors",
                       active
                         ? "text-primary after:absolute after:inset-x-3 after:-bottom-px after:h-[3px] after:rounded-full after:bg-primary"
-                        : "text-muted-foreground hover:bg-muted",
+                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                   >
                     <span>{label}</span>

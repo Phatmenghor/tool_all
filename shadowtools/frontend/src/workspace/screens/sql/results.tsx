@@ -202,7 +202,7 @@ export function SqlReferenceOutput(props: LayoutProps) {
                             <pre
                               aria-label={term}
                               tabIndex={0}
-                              className="max-w-full overflow-auto rounded-lg bg-muted p-3 font-mono text-xs"
+                              className="max-w-full overflow-auto rounded-lg border border-border bg-editor p-3 font-mono text-xs"
                             >
                               {example}
                             </pre>

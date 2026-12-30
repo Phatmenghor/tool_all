@@ -2,7 +2,7 @@
 import { BaseGetAllRequest } from "@/utils/common/get-all-request";
 import type { UsageSource } from "../response/tool-usage-response";
 
-/** Filter fields shared by list, export and delete-all. */
+/** Filter fields of the list. */
 interface ToolUsageFilter {
   toolSlugs?: string[];
   categorySlug?: string;
@@ -34,16 +34,6 @@ export interface UpdateToolUsageRequest {
   source?: UsageSource;
   occurredAt?: string;
   test?: boolean;
-}
-
-export interface DeleteAllToolUsageRequest extends ToolUsageFilter {
-  search?: string;
-  confirm: true;
-}
-
-export interface ExportToolUsageRequest extends ToolUsageFilter {
-  search?: string;
-  maxRows?: number;
 }
 
 export interface ToolUsageStatsRequest {

@@ -15,15 +15,15 @@ const now = () => Math.floor(Date.now() / 1000);
 function fixture(t, rows) {
   const dir = mkdtempSync(join(tmpdir(), "queue-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  for (const d of ["scripts", "bin", "docs/parallel/heartbeats", "docs/parallel/reports"]) mkdirSync(join(dir, d), { recursive: true });
+  for (const d of ["scripts", "bin", "docs/parallel/heartbeats", "docs/parallel/reports", ".ai/work/tasks"]) mkdirSync(join(dir, d), { recursive: true });
   for (const f of COPIED) copyFileSync(scripts + f, join(dir, "scripts", f));
   execFileSync("git", ["init", "-q", dir]);
   const lines = rows.map(([id, status, owner, title = "title", note = "-"]) => [id, status, owner, "2000-01-01 00:00", title, note].join("\t"));
-  writeFileSync(join(dir, "docs/TASKS.tsv"), ["id\tstatus\towner\tupdated\ttitle\tnote", ...lines, ""].join("\n"));
+  writeFileSync(join(dir, ".ai/work/tasks/QUEUE.tsv"), ["id\tstatus\towner\tupdated\ttitle\tnote", ...lines, ""].join("\n"));
   const env = { ...process.env, HOME: dir, TASKS_LOCK: join(dir, "lock"), PATH: `${join(dir, "bin")}:${process.env.PATH}` };
   const run = (...args) => execFileSync("bash", ["scripts/task.sh", ...args], { cwd: dir, env, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
   const row = (id) => {
-    const c = readFileSync(join(dir, "docs/TASKS.tsv"), "utf8").split("\n").find((l) => l.startsWith(`${id}\t`)).split("\t");
+    const c = readFileSync(join(dir, ".ai/work/tasks/QUEUE.tsv"), "utf8").split("\n").find((l) => l.startsWith(`${id}\t`)).split("\t");
     return { status: c[1], owner: c[2], note: c[5] };
   };
   const lease = (id, pid, age, mark = "") => writeFileSync(join(dir, "docs/parallel/heartbeats", id), `${pid} ${now() - age} ${mark}\n`);
@@ -138,7 +138,7 @@ test("the handoff counts tasks of every prefix", (t) => {
   const f = fixture(t, [["TM1", "active", "claude"], ["R01a", "active", "claude"], ["W1", "done", "-"], ["S01", "pending", "-"], ["C01", "blocked", "-"]]);
   execFileSync("git", ["-C", f.dir, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "x"]);
   execFileSync(process.execPath, ["scripts/handoff.mjs"], { cwd: f.dir, env: f.env });
-  const text = readFileSync(join(f.dir, "docs/HANDOFF.md"), "utf8");
+  const text = readFileSync(join(f.dir, ".ai/work/reports/HANDOFF.md"), "utf8");
   assert.match(text, /Queue: 1 done, 2 active, 1 pending, 1 blocked or failed/);
   assert.match(text, /- R01a claude/);
 });

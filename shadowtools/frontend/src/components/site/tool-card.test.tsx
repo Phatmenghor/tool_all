@@ -36,10 +36,9 @@ it("gives navigation and Favorite independent keyboard stops and actions", async
   expect(push).toHaveBeenCalledWith(expect.stringContaining("next=%2Ftools"));
 });
 
-it("shows the specific subcategory and removes inline code delimiters from excerpts", () => {
+it("shows no category label, and keeps the full description reachable without inline code delimiters", () => {
   render(
     <ToolCard
-      showCategory
       tool={{
         id: "2",
         code: "git-sample",
@@ -54,6 +53,7 @@ it("shows the specific subcategory and removes inline code delimiters from excer
       }}
     />,
   );
-  expect(screen.getByText("Git Tools")).toBeVisible();
+  expect(screen.queryByText(/Git Tools|Developer Tools/)).not.toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Sample Git tool" })).toHaveAttribute("title", "Read name and date.");
   expect(screen.getByText("Read name and date.")).toBeVisible();
 });

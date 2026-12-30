@@ -140,7 +140,7 @@ export function AppDownloadMenu({
                 <span>{isOrig ? meta.label : t((meta as { labelKey: string }).labelKey)}</span>
               </span>
               {meta.ext && (
-                <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">{meta.ext}</span>
+                <span className="rounded-full bg-muted px-1.5 py-0.5 font-mono text-xs font-medium text-muted-foreground">{meta.ext}</span>
               )}
             </DropdownMenuItem>
           );

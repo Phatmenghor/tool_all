@@ -23,27 +23,25 @@ export function AppGridSkeleton({
   return (
     <div className={className} aria-busy="true" aria-label={t("sharedUi.loading")}>
       {Array.from({ length: count }).map((_, i) => (
-        <AppSkeleton key={i} className={cn("w-full rounded-xl", itemClassName)} />
+        <AppSkeleton key={i} className={cn("w-full rounded-2xl", itemClassName)} />
       ))}
     </div>
   );
 }
 
-/* Full animated skeleton matching a ToolCard (icon, title, description, badge). */
+/* Full animated skeleton matching a ToolCard (icon, title, favorite, three description lines). */
 function ToolCardSkeleton() {
   return (
-    <div className="flex h-full flex-col justify-between gap-3 rounded-xl border border-border/70 bg-card p-3.5 shadow-sm sm:p-4">
-      <div className="flex items-start gap-2.5">
-        <AppSkeleton className="h-9 w-9 shrink-0 rounded-lg" />
-        <div className="min-w-0 flex-1 space-y-2">
-          <AppSkeleton className="h-4 w-3/4 rounded-md" />
-          <AppSkeleton className="h-3 w-full rounded-md" />
-          <AppSkeleton className="h-3 w-2/3 rounded-md" />
-        </div>
+    <div className="flex h-full flex-col gap-3 rounded-[var(--r-card)] border border-border/70 bg-card p-5 sm:min-h-[11.5rem] sm:p-6 lg:p-7">
+      <div className="flex items-center gap-3">
+        <AppSkeleton className="size-[3.25rem] shrink-0 rounded-2xl sm:size-14" />
+        <AppSkeleton className="h-4 min-w-0 flex-1 rounded-md" />
+        <AppSkeleton className="size-6 shrink-0 rounded-full" />
       </div>
-      <div className="flex items-center justify-between pt-1">
-        <AppSkeleton className="h-5 w-14 rounded-full" />
-        <AppSkeleton className="h-6 w-6 rounded-full" />
+      <div className="space-y-2">
+        <AppSkeleton className="h-3 w-full rounded-md" />
+        <AppSkeleton className="h-3 w-full rounded-md" />
+        <AppSkeleton className="h-3 w-2/3 rounded-md" />
       </div>
     </div>
   );
@@ -53,7 +51,7 @@ function ToolCardSkeleton() {
 export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
   const { t } = useOptionalI18n();
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label={t("sharedUi.loadingTools")}>
+    <div className="ui-card-grid" aria-busy="true" aria-label={t("sharedUi.loadingTools")}>
       {Array.from({ length: count }).map((_, i) => (
         <ToolCardSkeleton key={i} />
       ))}
@@ -65,14 +63,16 @@ export function ToolGridSkeleton({ count = 12 }: { count?: number }) {
 export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
   const { t } = useOptionalI18n();
   return (
-    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label={t("sharedUi.loadingCategories")}>
+    <div className="ui-card-grid" aria-busy="true" aria-label={t("sharedUi.loadingCategories")}>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card p-3 shadow-sm sm:p-3.5">
-          <AppSkeleton className="h-9 w-9 shrink-0 rounded-lg" />
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <AppSkeleton className="h-4 w-2/3 rounded-md" />
-            <AppSkeleton className="h-3 w-1/2 rounded-md" />
-          </div>
+        <div
+          key={i}
+          className="flex min-h-44 flex-col gap-3 rounded-[var(--r-category-card)] border border-border/70 bg-card p-5 sm:min-h-[13.75rem] sm:p-7"
+        >
+          <AppSkeleton className="size-14 rounded-2xl sm:size-[3.75rem]" />
+          <AppSkeleton className="h-5 w-2/3 rounded-md" />
+          <AppSkeleton className="h-3 w-full rounded-md" />
+          <AppSkeleton className="mt-auto h-3 w-1/3 rounded-md" />
         </div>
       ))}
     </div>
@@ -84,7 +84,6 @@ export function HeroSkeleton() {
   const { t } = useOptionalI18n();
   return (
     <section
-      className="overflow-hidden rounded-[20px] border border-border/70 bg-card/60 px-5 py-7 shadow-sm sm:px-8 sm:py-9 lg:px-10 lg:py-10"
       aria-busy="true"
       aria-label={t("sharedUi.loadingHero")}
     >

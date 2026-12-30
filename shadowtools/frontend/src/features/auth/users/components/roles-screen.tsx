@@ -7,7 +7,6 @@ import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { rolesTableColumns } from "@/components/tables";
-import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
@@ -24,7 +23,7 @@ export function RolesScreen() {
 
   const del = useDeleteConfirm<RoleModel>({
     remove: (r) => deleteRole(r.id),
-    onDeleted: list.reload,
+    onDeleted: (r) => list.removeItem(r.id),
     successMessage: t("admin.roles.deleted"),
     failureMessage: t("admin.roles.deleteFailed"),
   });
@@ -32,18 +31,13 @@ export function RolesScreen() {
   const columns = useMemo(() => rolesTableColumns({ t, onEdit: (r) => list.openAction("edit", r.id), onDelete: del.setDeleting }), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const save = async (payload: RolePayload, id?: string) => {
-    if (id) await updateRole(id, payload);
-    else await createRole(payload);
-    list.reload();
+    if (id) list.updateItem(await updateRole(id, payload));
+    else list.addItem(await createRole(payload));
   };
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[
-          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
-          { label: t("admin.roles.title"), href: "" },
-        ]}
         title={t("admin.roles.title")}
         searchValue={list.search}
         searchPlaceholder={t("admin.roles.search")}

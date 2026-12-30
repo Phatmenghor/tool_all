@@ -379,12 +379,12 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
       className={cn(
         "overflow-hidden bg-muted/20",
         isFsOverlay
-          ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background shadow-2xl"
+          ? "fixed inset-0 z-[9999] flex h-dvh w-screen flex-col rounded-none border-0 bg-background"
           : "rounded-2xl border border-border/70",
       )}
       data-testid="ts-ide-preview"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/35 px-3 py-2 text-xs sm:px-3.5 sm:py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-toolbar px-3 py-2 text-xs sm:px-3.5 sm:py-2.5">
         <div className="flex min-w-0 flex-wrap items-center gap-2 leading-none">
           <Terminal className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span className="font-semibold text-foreground">{t("toolUi.result")}</span>
@@ -394,7 +394,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               <AppBadge
                 variant="secondary"
                 data-testid="diff-badge-identical"
-                className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
+                className="rounded-lg bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
               >
                 {t("toolUi.identical")}
               </AppBadge>
@@ -403,14 +403,14 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-added"
-                  className="rounded-md bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
+                  className="rounded-lg bg-success/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-success"
                 >
                   +{parsedDiff.added} {t("devSummary.added")}
                 </AppBadge>
                 <AppBadge
                   variant="secondary"
                   data-testid="diff-badge-removed"
-                  className="rounded-md bg-error/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-error"
+                  className="rounded-lg bg-error/10 px-2 py-0.5 font-mono text-xs font-semibold leading-normal text-error"
                 >
                   -{parsedDiff.removed} {t("devSummary.removed")}
                 </AppBadge>
@@ -421,7 +421,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               variant="secondary"
               data-testid="regex-match-badge"
               className={cn(
-                "rounded-md px-2 py-0.5 font-mono text-xs font-semibold leading-normal",
+                "rounded-lg px-2 py-0.5 font-mono text-xs font-semibold leading-normal",
                 Number(summaryObj.matchCount ?? 0) > 0
                   ? "bg-success/10 text-success"
                   : "bg-muted text-muted-foreground",
@@ -433,7 +433,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
             statusPill && (
               <AppBadge
                 variant="outline"
-                className="max-w-full break-words rounded-md border-border/60 bg-background/70 px-2 py-0.5 font-mono text-xs font-normal leading-normal text-muted-foreground"
+                className="max-w-full break-words rounded-lg border-border/60 bg-background/70 px-2 py-0.5 font-mono text-xs font-normal leading-normal text-muted-foreground"
               >
                 {statusPill}
               </AppBadge>

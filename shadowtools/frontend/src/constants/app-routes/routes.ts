@@ -3,6 +3,7 @@ import {
   Activity,
   BarChart3,
   FolderTree,
+  Folders,
   MessageSquareText,
   Megaphone,
   Settings,
@@ -41,32 +42,48 @@ export const ROUTES = {
     TOOL_PREVIEW: (slug: string) => `/admin/tools/${slug}`,
     TOOL_EDIT: (slug: string) => `/admin/tools/${slug}/edit`,
     CATEGORIES: "/admin/categories",
+    CATEGORY: (id: string) => `/admin/categories/${id}`,
+    SUBCATEGORIES: "/admin/subcategories",
     USERS: "/admin/users",
     ROLES: "/admin/roles",
     SETTINGS: "/admin/settings",
     FEEDBACK: "/admin/feedback",
     TOOL_USAGE: "/admin/tool-usage",
-    VERIFICATION: "/admin/verification",
     PROFILE: "/admin/profile",
   },
 } as const;
 
-/** One admin sidebar entry (a link or a group of links). */
+/** One admin sidebar link. */
 export type SidebarItem = {
   /** English title; also the stable id of the item. */
   title: string;
   /** i18n key (adminNav.*) used to show the title. */
   titleKey: string;
-  href?: string;
-  icon?: LucideIcon;
-  items?: SidebarItem[];
+  href: string;
+  icon: LucideIcon;
   /** Live counter shown next to the title (read from Redux by the sidebar). */
   badge?: "feedbackUnread";
 };
 
-/* Grouped admin sidebar menu (collapsible sections, Users & Roles on top). */
-export const SIDEBAR_MENU: SidebarItem[] = [
-  { title: "Dashboard", titleKey: "adminNav.dashboard", href: ROUTES.DASHBOARD.INDEX, icon: BarChart3 },
+/** A named, collapsible section of the admin sidebar. */
+export type SidebarGroup = {
+  title: string;
+  titleKey: string;
+  icon: LucideIcon;
+  items: SidebarItem[];
+  /** Shown as plain links, without a collapsible group header. */
+  standalone?: boolean;
+};
+
+/* Grouped admin sidebar menu: Dashboard stands alone, the other links sit in collapsible groups. */
+export const SIDEBAR_MENU: SidebarGroup[] = [
+  {
+    title: "Dashboard",
+    titleKey: "adminNav.dashboard",
+    icon: BarChart3,
+    standalone: true,
+    items: [{ title: "Dashboard", titleKey: "adminNav.dashboard", href: ROUTES.DASHBOARD.INDEX, icon: BarChart3 }],
+  },
   {
     title: "Users & Roles",
     titleKey: "adminNav.usersRoles",
@@ -77,25 +94,40 @@ export const SIDEBAR_MENU: SidebarItem[] = [
     ],
   },
   {
-    title: "Category",
-    titleKey: "adminNav.category",
+    title: "Catalog",
+    titleKey: "adminNav.catalog",
     icon: Wrench,
     items: [
       { title: "Categories", titleKey: "adminNav.categories", href: ROUTES.DASHBOARD.CATEGORIES, icon: FolderTree },
+      { title: "Subcategories", titleKey: "adminNav.subcategories", href: ROUTES.DASHBOARD.SUBCATEGORIES, icon: Folders },
       { title: "Free API Management", titleKey: "adminNav.freeApi", href: "/admin/free-api", icon: Wrench },
       { title: "Tool category", titleKey: "adminNav.toolCategory", href: ROUTES.DASHBOARD.TOOLS, icon: Wrench },
     ],
   },
-  { title: "Tool usage", titleKey: "adminNav.toolUsage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
-  { title: "Verification", titleKey: "adminNav.verification", href: ROUTES.DASHBOARD.VERIFICATION, icon: Activity },
-  { title: "Feedback", titleKey: "adminNav.feedback", href: ROUTES.DASHBOARD.FEEDBACK, icon: MessageSquareText, badge: "feedbackUnread" },
+  {
+    title: "Overview",
+    titleKey: "adminNav.overview",
+    icon: Activity,
+    items: [
+      { title: "Tool usage", titleKey: "adminNav.toolUsage", href: ROUTES.DASHBOARD.TOOL_USAGE, icon: Activity },
+      {
+        title: "Feedback",
+        titleKey: "adminNav.feedback",
+        href: ROUTES.DASHBOARD.FEEDBACK,
+        icon: MessageSquareText,
+        badge: "feedbackUnread",
+      },
+    ],
+  },
   {
     title: "System",
     titleKey: "adminNav.system",
     icon: Settings,
-    items: [{ title: "Settings", titleKey: "adminNav.settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone }],
+    items: [
+      { title: "Settings", titleKey: "adminNav.settings", href: ROUTES.DASHBOARD.SETTINGS, icon: Megaphone },
+      { title: "View website", titleKey: "adminNav.viewWebsite", href: ROUTES.PUBLIC.HOME, icon: Home },
+    ],
   },
-  { title: "View website", titleKey: "adminNav.viewWebsite", href: ROUTES.PUBLIC.HOME, icon: Home },
 ];
 
 /** Maps an English breadcrumb label to its i18n key (labels not listed, such as tool slugs, stay as they are). */
@@ -105,10 +137,10 @@ export const ADMIN_LABEL_KEYS: Record<string, string> = {
   Roles: "adminNav.roles",
   "Tool category": "adminNav.toolCategory",
   Categories: "adminNav.categories",
+  Subcategories: "adminNav.subcategories",
   Settings: "adminNav.settings",
   Feedback: "adminNav.feedback",
   "Tool usage logs": "adminNav.toolUsageLogs",
-  Verification: "adminNav.verification",
   "My profile": "adminNav.myProfile",
   Edit: "adminNav.edit",
 };
@@ -128,7 +160,6 @@ const ADMIN_LABELS: Record<string, string> = {
   "/admin/settings": "Settings",
   "/admin/feedback": "Feedback",
   "/admin/tool-usage": "Tool usage logs",
-  "/admin/verification": "Verification",
   "/admin/profile": "My profile",
 };
 
@@ -149,6 +180,10 @@ export function getAdminBreadcrumbs(pathname: string): AdminBreadcrumb[] {
   const toolSlug = /^\/admin\/tools\/([^/]+)\/?$/.exec(pathname)?.[1];
   if (toolSlug) {
     crumbs.push({ label: "Tool category", href: ROUTES.DASHBOARD.TOOLS }, { label: decodeURIComponent(toolSlug) });
+    return crumbs;
+  }
+  if (/^\/admin\/categories\/[^/]+\/?$/.test(pathname)) {
+    crumbs.push({ label: "Categories", href: ROUTES.DASHBOARD.CATEGORIES }, { label: "Subcategories" });
     return crumbs;
   }
   const label = ADMIN_LABELS[pathname];

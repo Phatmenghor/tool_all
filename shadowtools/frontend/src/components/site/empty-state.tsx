@@ -39,7 +39,7 @@ export function EmptyState({ variant = "default", icon, title, description, acti
       data-testid="empty-state"
       data-variant={variant}
       className={cn(
-        "flex flex-col items-center justify-center gap-3.5 rounded-2xl border border-border bg-card px-6 py-12 text-center",
+        "flex flex-col items-center justify-center gap-3.5 rounded-2xl border border-border bg-card px-4 py-12 text-center sm:px-6",
         className,
       )}
     >
@@ -47,15 +47,15 @@ export function EmptyState({ variant = "default", icon, title, description, acti
         {icon ?? <DefaultIcon className="h-5 w-5" strokeWidth={1.85} aria-hidden="true" />}
       </span>
       <div className="min-w-0 max-w-full space-y-1">
-        <p className="break-words text-sm font-medium text-foreground">
+        <p className="break-words text-base font-medium text-foreground">
           {title}
         </p>
-        {description && <p className="max-w-md text-xs leading-relaxed text-muted-foreground sm:text-sm">{description}</p>}
+        {description && <p className="max-w-md break-words text-sm leading-relaxed text-muted-foreground">{description}</p>}
       </div>
       {(action || onRetry) && (
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           {onRetry && (
-            <AppButton type="button" variant="outline" size="sm" onClick={onRetry} leftIcon={<RotateCcw />}>
+            <AppButton type="button" variant="outline" onClick={onRetry} leftIcon={<RotateCcw />}>
               {retryLabel ?? t("site.retry")}
             </AppButton>
           )}

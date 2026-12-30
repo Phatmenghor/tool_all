@@ -7,6 +7,8 @@ import { useForm, useWatch, type Resolver } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Pencil } from "lucide-react";
 import { AppButton } from "@/components/custom";
+import { AUTH_FORM } from "@/components/auth/auth-styles";
+import { FORM_GRID } from "@/components/shared/form-field/form-grid";
 import { TextField } from "@/components/shared/form-field/text-field";
 import { PasswordField } from "@/components/shared/form-field/password-field";
 import { DateField } from "@/components/shared/form-field/date-field";
@@ -31,7 +33,7 @@ import { toIntlLocale, type Locale } from "@/i18n";
 
 function Card({ title, hint, action, children }: { title: string; hint?: string; action?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-border/60 sm:p-6">
+    <section className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="title-section">{title}</h2>
@@ -324,33 +326,38 @@ export function ProfileForms() {
         }
       >
         {editPassword ? (
-          <form onSubmit={passwordForm.handleSubmit(changePassword)} className="space-y-4" noValidate>
+          <form onSubmit={passwordForm.handleSubmit(changePassword)} className={AUTH_FORM} noValidate>
             {hasPassword && (
               <PasswordField
                 control={passwordForm.control}
                 name="currentPassword"
+                hideRequiredMark
                 label={t("profile.form.currentPassword")}
                 placeholder={t("profile.form.currentPasswordPh")}
                 required
                 error={getFieldError(passwordForm.formState.errors.currentPassword)}
               />
             )}
-            <PasswordField
-              control={passwordForm.control}
-              name="newPassword"
-              label={t("profile.form.newPassword")}
-              placeholder={t("profile.form.newPasswordPh")}
-              required
-              error={getFieldError(passwordForm.formState.errors.newPassword)}
-            />
-            <PasswordField
-              control={passwordForm.control}
-              name="confirmPassword"
-              label={t("profile.form.confirmPassword")}
-              placeholder={t("profile.form.confirmPasswordPh")}
-              required
-              error={getFieldError(passwordForm.formState.errors.confirmPassword)}
-            />
+            <div className={FORM_GRID}>
+              <PasswordField
+                control={passwordForm.control}
+                name="newPassword"
+                hideRequiredMark
+                label={t("profile.form.newPassword")}
+                placeholder={t("profile.form.newPasswordPh")}
+                required
+                error={getFieldError(passwordForm.formState.errors.newPassword)}
+              />
+              <PasswordField
+                control={passwordForm.control}
+                name="confirmPassword"
+                hideRequiredMark
+                label={t("profile.form.confirmPassword")}
+                placeholder={t("profile.form.confirmPasswordPh")}
+                required
+                error={getFieldError(passwordForm.formState.errors.confirmPassword)}
+              />
+            </div>
             <div className="flex justify-end gap-2">
               <AppButton
                 type="button"

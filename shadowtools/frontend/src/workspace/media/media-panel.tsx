@@ -19,7 +19,7 @@ const SPEED_CHIPS_VIDEO = [0.25, 0.5, 1, 1.5, 2, 4];
 
 function Section({ title, children, testId }: { title: string; children: React.ReactNode; testId?: string }) {
   return (
-    <section className="space-y-2.5 rounded-xl border border-border/70 bg-muted/20 p-3" data-testid={testId}>
+    <section className="space-y-2.5 rounded-2xl border border-border/70 bg-muted/20 p-3" data-testid={testId}>
       <h4 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{title}</h4>
       {children}
     </section>
@@ -109,7 +109,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-xs tabular-nums transition",
                   speed === c
-                    ? "border-primary bg-accent font-medium text-foreground"
+                    ? "border-primary bg-selected text-selected-foreground font-medium"
                     : "border-border/70 text-muted-foreground hover:text-foreground",
                 )}
                 data-testid={`speed-chip-${c}`}
@@ -286,7 +286,7 @@ export function RunArea({ props, runLabelCount }: { props: LayoutProps; runLabel
   const { t } = useOptionalI18n();
   const { runner } = props;
   return (
-    <div className="shrink-0 space-y-2 border-t border-border/70 bg-background p-3" data-testid="run-area">
+    <div className="shrink-0 space-y-2 border-t border-border/70 bg-toolbar p-3" data-testid="run-area">
       {runner.running && (
         <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />
       )}

@@ -1,37 +1,47 @@
-/* ToolsExplorer: category combobox + search box + tool grid with pagination (15 per page).
- * Everything goes through the API: searching, picking a category and changing page each call it. */
+/* ToolsExplorer: category combobox + search box + tool grid that loads more as the visitor scrolls.
+ * Everything goes through the API: searching, picking a category and each further batch call it. */
 "use client";
 
 import { AppButton } from "@/components/custom/app-button";
 import { AppSearchInput } from "@/components/custom/app-search-input";
+import { AppLink } from "@/components/custom/app-link";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ROUTES } from "@/constants/app-routes/routes";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { AppCombobox } from "@/components/custom/app-combobox";
 import { AppSkeleton, ToolGridSkeleton } from "@/components/custom/app-skeleton";
-import { CategoryIconBadge } from "@/components/site/category-icon";
+import { BackToTop } from "@/components/site/back-to-top";
+import { ChipScroller } from "@/components/site/chip-scroller";
+import { EmptyState } from "@/components/site/empty-state";
+import { InfiniteFooter, LAZY_CARDS, SkipToFooter } from "@/components/site/infinite-list";
 import { ToolGrid } from "@/components/site/tool-grid";
-import { CustomPagination } from "@/components/shared/common/custom-pagination";
 import { useI18n } from "@/context/i18n-provider";
 import { usePublicCategories } from "@/hooks/use-public-categories";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/utils/debounce/debounce";
 import { useEncryptedRouteState } from "@/hooks/use-encrypted-route-state";
+import { toBatch, useInfiniteList, useListMemory, useScrollToResults } from "@/hooks/use-infinite-list";
+import { BATCH_SIZE } from "@/lib/list-batch";
+import { decodeRouteState } from "@/lib/route-state";
 import { searchPublicTools } from "@/features/categories/services/public-category.service";
 import { useCategoryTree } from "@/features/categories/hooks/use-category-tree";
 import type { Paged, ToolSummary } from "@/features/categories";
-
-const PAGE_SIZE = 15;
 
 /** Searchable tool list with category and group filters. */
 export function ToolsExplorer({
   initialCategory = "",
   initialGroup = "",
   initialQuery = "",
+  embedded = false,
+  initialData,
 }: {
   initialCategory?: string;
   initialGroup?: string;
   initialQuery?: string;
+  /** A section of another page: h2 heading, no breadcrumbs, a link to /tools, and the page URL is left alone. */
+  embedded?: boolean;
+  /** First unfiltered page already loaded by the server. */
+  initialData?: Paged<ToolSummary>;
 }) {
   const { t, locale } = useI18n();
   const searchParams = useSearchParams();
@@ -53,8 +63,6 @@ export function ToolsExplorer({
       setCategory(nextCategory);
       // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
       setGroup(nextGroup);
-      // eslint-disable-next-line react-hooks/immutability -- setter/loop is used only from callbacks that run after render
-      setPageState({ page: st.pageNo, forSearch: st.search.trim() });
     },
     { legacyParams: ["category", "group"] },
   );
@@ -62,23 +70,15 @@ export function ToolsExplorer({
     search: initialQuery,
     category: legacyCategory || initialCategory,
     group: legacyGroup || initialGroup,
-    pageNo: 1,
   };
   const submitted = useRef<string>(start.search);
   const [category, setCategory] = useState(start.category);
   const [group, setGroup] = useState(start.group);
   const [query, setQuery] = useState(start.search);
-  const [pageState, setPageState] = useState({ page: start.pageNo, forSearch: start.search.trim() });
-  const [data, setData] = useState<Paged<ToolSummary> | null>(null);
-  const [loading, setLoading] = useState(true);
   const typed = useDebounce(query, SEARCH_DEBOUNCE_MS);
   // eslint-disable-next-line react-hooks/refs -- ref is read in an event/async handler, never to render
   const debounced = query === submitted.current ? query : typed;
   const trimmed = debounced.trim();
-  // page returns to 1 only when the applied (debounced, trimmed) search changed
-  const page = pageState.forSearch === trimmed ? pageState.page : 1;
-  const setPage = (n: number) => setPageState({ page: n, forSearch: trimmed });
-
   const mountedLegacyRef = useRef(false);
   const prevLegacyRef = useRef(`${hasToken ? "1" : "0"}|${legacyCategory}|${legacyGroup}`);
   useEffect(() => {
@@ -93,65 +93,98 @@ export function ToolsExplorer({
     if (!hasToken && (legacyCategory || legacyGroup)) {
       setCategory(legacyCategory);
       setGroup(legacyGroup);
-      setPageState((prev) => ({ page: 1, forSearch: prev.forSearch }));
     }
   }, [hasToken, legacyCategory, legacyGroup]);
 
   useEffect(() => {
-    write({ search: trimmed, category, group, pageNo: page });
+    // pageNo stays in the URL state only so that older shared links still decode
+    if (!embedded) write({ search: trimmed, category, group, pageNo: 1 });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trimmed, category, group, page]);
+  }, [trimmed, category, group]);
 
-  const request = useRef(0);
+  // the header search while already on /tools puts a plain ?q=word in the URL: take it as a new search
+  const urlQuery = searchParams.get("q");
+  const seenUrlQuery = useRef(urlQuery);
+  useEffect(() => {
+    if (urlQuery === seenUrlQuery.current) return;
+    seenUrlQuery.current = urlQuery;
+    if (embedded || !urlQuery || decodeRouteState(urlQuery)) return;
+    const word = urlQuery.slice(0, 100);
+    submitted.current = word;
+    setQuery(word);
+    setCategory("");
+    setGroup("");
+  }, [urlQuery, embedded]);
+
   const { categories, loading: loadingCategories, search: searchCategories } = usePublicCategories();
   const activeCategory = useMemo(() => categories.find((c) => c.slug === category), [categories, category]);
 
-  const { tree, loading: loadingGroups } = useCategoryTree(true);
+  const { tree, loading: loadingGroups } = useCategoryTree(!embedded || Boolean(category));
   // subcategories of the picked category are the filter chips
   const groups = useMemo(() => tree.find((c) => c.slug === category)?.children ?? [], [tree, category]);
 
-  const load = useCallback(async () => {
-    const id = ++request.current;
-    setLoading(true);
-    try {
-      const result = await searchPublicTools(
-        { search: trimmed, categorySlug: category || undefined, subcategorySlug: group || undefined, pageNo: page, pageSize: PAGE_SIZE },
+  const sig = JSON.stringify([trimmed, category, group]);
+  const keyFor = (filters: string) => `tools|${embedded}|${locale}|${filters}`;
+  const list = useInfiniteList<ToolSummary>({
+    queryKey: keyFor(sig),
+    fetchPage: (pageNo, signal) =>
+      searchPublicTools(
+        { search: trimmed, categorySlug: category || undefined, subcategorySlug: group || undefined, pageNo, pageSize: BATCH_SIZE },
         locale,
-      );
-      if (id === request.current) setData(result);
-    } catch {
-      if (id === request.current) setData(null);
-    } finally {
-      if (id === request.current) setLoading(false);
-    }
-  }, [trimmed, category, group, page, locale]);
+        signal,
+      ).then((result) => toBatch(result, pageNo)),
+    initial: initialData ? { key: keyFor(JSON.stringify(["", "", ""])), ...toBatch(initialData, 1) } : undefined,
+  });
 
-  const lastFetchedKeyRef = useRef<string | null>(null);
-  useEffect(() => {
-    const key = JSON.stringify([trimmed, category, group, page, locale]);
-    if (lastFetchedKeyRef.current === key) return;
-    lastFetchedKeyRef.current = key;
-    load();
-  }, [load, trimmed, category, group, page, locale]);
+  const resultsRef = useRef<HTMLDivElement>(null);
+  useScrollToResults(resultsRef, sig);
+  useListMemory({
+    sig,
+    filters: { search: trimmed, category, group },
+    pages: list.pages,
+    ended: !list.loading && (!list.hasMore || list.moreFailed),
+    ready: !list.loading,
+    onRestore: (saved) => {
+      // on /tools the URL already carries the filters; the home page section has to put them back itself
+      if (embedded) {
+        submitted.current = saved.filters.search;
+        setQuery(saved.filters.search);
+        setCategory(saved.filters.category);
+        setGroup(saved.filters.group);
+      } else if (saved.sig !== sig) return;
+      list.restore(keyFor(saved.sig), saved.pages);
+    },
+  });
 
-  const total = data?.totalElements ?? 0;
+  // the combobox search narrows `categories`; the largest sum seen is the unfiltered one
+  const [allTotal, setAllTotal] = useState(0);
+  const shownTotal = categories.reduce((n, c) => n + c.implementedTools, 0);
+  if (shownTotal > allTotal) setAllTotal(shownTotal);
+
+  const total = list.total;
   const numbers = new Intl.NumberFormat(locale === "kh" ? "km-KH" : "en-US");
 
   return (
     <div className="space-y-6">
-      <Breadcrumbs
-        label={t("category.breadcrumb")}
-        items={[
-          { name: t("nav.home"), href: "/" },
-          { name: t("nav.tools"), href: ROUTES.PUBLIC.TOOLS },
-        ]}
-      />
+      {!embedded && (
+        <Breadcrumbs
+          label={t("category.breadcrumb")}
+          items={[
+            { name: t("nav.home"), href: "/" },
+            { name: t("nav.tools"), href: ROUTES.PUBLIC.TOOLS },
+          ]}
+        />
+      )}
       {/* header: title on the left, category combobox + search on the right */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="title-page">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
-          <p className="mt-1 text-muted-foreground" aria-live="polite">
-            {loading && !data
+          {embedded ? (
+            <h2 className="title-feature">{t("home.allTools")}</h2>
+          ) : (
+            <h1 className="title-page">{activeCategory ? activeCategory.name : t("nav.tools")}</h1>
+          )}
+          <p className="mt-1.5 text-sm text-muted-foreground" aria-live="polite">
+            {list.loading && total === 0
               ? t("category.loading")
               : total === 1
                 ? t("category.readyCountOne")
@@ -169,27 +202,18 @@ export function ToolsExplorer({
                 onValueChange={(v) => {
                   setCategory(v);
                   setGroup("");
-                  setPage(1);
                 }}
                 options={categories.map((c) => ({
                   value: c.slug,
                   label: c.name,
                   hint: numbers.format(c.implementedTools),
-                  icon: (
-                    <CategoryIconBadge
-                      name={c.icon}
-                      path={c.path || c.slug}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/10 text-primary"
-                      iconClassName="h-3.5 w-3.5"
-                      compact
-                    />
-                  ),
                 }))}
                 onSearchChange={searchCategories}
                 loading={loadingCategories}
                 placeholder={t("category.allCategories")}
                 searchPlaceholder={t("category.searchCategories")}
                 clearLabel={t("category.allCategories")}
+                clearHint={allTotal ? numbers.format(allTotal) : undefined}
                 emptyText={t("category.noCategoryFound")}
               />
             </div>
@@ -217,59 +241,60 @@ export function ToolsExplorer({
         </div>
       ) : (
         groups.length > 0 && (
-          <div
-            className="scrollbar-hide flex items-center gap-2 overflow-x-auto pb-1"
-            role="group"
-            aria-label={t("category.allSubcategories")}
-          >
-            <AppButton
-              bare
-              type="button"
-              onClick={() => {
-                setGroup("");
-                setPage(1);
-              }}
-              className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                !group
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-              }`}
-            >
+          <ChipScroller label={t("category.allSubcategories")} selectedKey={group || "all"}>
+            <AppButton bare className="ui-chip" data-chip-key="all" aria-pressed={!group} onClick={() => setGroup("")}>
               {t("category.allSubcategories")}
             </AppButton>
             {groups.map((g) => (
               <AppButton
                 bare
                 key={g.id}
-                type="button"
-                onClick={() => {
-                  setGroup(g.slug);
-                  setPage(1);
-                }}
-                className={`shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                  group === g.slug
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
-                }`}
+                className="ui-chip"
+                data-chip-key={g.slug}
+                aria-pressed={group === g.slug}
+                onClick={() => setGroup(g.slug)}
               >
                 {g.name}
               </AppButton>
             ))}
-          </div>
+          </ChipScroller>
         )
       )}
 
-      {loading ? (
-        <ToolGridSkeleton count={PAGE_SIZE} />
-      ) : (
-        <ToolGrid tools={data?.content ?? []} showCategory emptyTitle={t("site.noToolsTitle")} emptyDescription={t("site.noToolsHint")} />
-      )}
+      <div ref={resultsRef} className="scroll-mt-24 space-y-4">
+        {list.hasMore && <SkipToFooter />}
+        {list.failed ? (
+          <EmptyState variant="error" title={t("category.loadFailed")} onRetry={list.retry} />
+        ) : list.pages === 0 ? (
+          <ToolGridSkeleton count={12} />
+        ) : (
+          <>
+            <ToolGrid
+              tools={list.items}
+              className={LAZY_CARDS}
+              emptyTitle={t("site.noToolsTitle")}
+              emptyDescription={t("site.noToolsHint")}
+            />
+            <InfiniteFooter
+              pages={list.pages}
+              hasMore={list.hasMore}
+              loadingMore={list.loadingMore}
+              failed={list.moreFailed}
+              onLoadMore={list.loadMore}
+              onRetry={list.retry}
+            />
+          </>
+        )}
+      </div>
 
-      {data && data.totalPages > 1 && (
-        <div className="flex justify-center pt-2">
-          <CustomPagination currentPage={page} totalPages={data.totalPages} onPageChange={setPage} />
+      {embedded && (
+        <div className="flex justify-center">
+          <AppButton asChild variant="secondary">
+            <AppLink href={ROUTES.PUBLIC.TOOLS}>{t("hero.browse")}</AppLink>
+          </AppButton>
         </div>
       )}
+      <BackToTop />
     </div>
   );
 }

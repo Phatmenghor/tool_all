@@ -14,10 +14,8 @@ import com.shadowtools.features.testing.dto.request.ManualReviewRequest;
 import com.shadowtools.features.testing.dto.request.TestBulkRequest;
 import com.shadowtools.features.testing.dto.response.TestBulkResult;
 import com.shadowtools.features.testing.dto.response.TestDetail;
-import com.shadowtools.features.testing.dto.response.TestHistoryEntry;
 import com.shadowtools.features.testing.dto.response.TestImportResult;
 import com.shadowtools.features.testing.dto.response.TestRow;
-import com.shadowtools.features.testing.dto.response.TestStats;
 import com.shadowtools.shared.dto.BaseFilterRequest;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
@@ -72,8 +70,6 @@ class ToolTestingContractTest {
                 .containsExactlyInAnyOrderElementsOf(expected("detail"));
         assertThat(components(TestDetail.AutomatedEvidence.class))
                 .containsExactlyInAnyOrderElementsOf(expected("automatedEvidence"));
-        assertThat(components(TestHistoryEntry.class)).containsExactlyInAnyOrderElementsOf(expected("history"));
-        assertThat(components(TestStats.class)).containsExactlyInAnyOrderElementsOf(expected("stats"));
         assertThat(components(TestBulkResult.class)).containsExactlyInAnyOrderElementsOf(expected("bulkResult"));
         assertThat(components(TestImportResult.class)).containsExactlyInAnyOrderElementsOf(expected("importResult"));
         assertThat(components(ManualReviewRequest.class)).containsExactlyInAnyOrderElementsOf(expected("review"));

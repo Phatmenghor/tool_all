@@ -1,15 +1,20 @@
 "use client";
 
 /** Favorites view component (site area). */
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Heart, Search } from "lucide-react";
-import { AppButton, AppGridSkeleton, AppInput, AppLink, AppToggleButton, EmptyState } from "@/components/custom";
+import { AppButton, AppGridSkeleton, AppInput, AppLink, EmptyState } from "@/components/custom";
+import { BackToTop } from "@/components/site/back-to-top";
+import { ChipScroller } from "@/components/site/chip-scroller";
+import { InfiniteFooter, LAZY_CARDS, SkipToFooter } from "@/components/site/infinite-list";
 import { ToolCard } from "@/components/site/tool-card";
 import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useAppSelector } from "@/redux/store";
 import { useAuthState } from "@/features/auth/store/state/auth-state";
 import { selectAccount } from "@/features/auth/account/store/selectors/account-selectors";
+import { useListMemory, useScrollToResults } from "@/hooks/use-infinite-list";
+import { BATCH_SIZE } from "@/lib/list-batch";
 
 /** Favorite tools list with search and category filter. */
 export function FavoritesView({ mode = "public" }: { mode?: "public" | "account" }) {
@@ -42,6 +47,27 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
     });
   }, [favorites, query, categoryFilter]);
 
+  // favorites are already in memory: only the rendering is progressive
+  const sig = JSON.stringify([query, categoryFilter]);
+  const [visible, setVisible] = useState({ sig, pages: 1 });
+  const pages = visible.sig === sig ? visible.pages : 1;
+  const shown = filtered.slice(0, pages * BATCH_SIZE);
+  const hasMore = shown.length < filtered.length;
+  const resultsRef = useRef<HTMLDivElement>(null);
+  useScrollToResults(resultsRef, sig);
+  useListMemory({
+    sig,
+    filters: { query, categoryFilter },
+    pages,
+    ended: false,
+    ready: favoritesLoaded,
+    onRestore: (saved) => {
+      setQuery(saved.filters.query);
+      setCategoryFilter(saved.filters.categoryFilter);
+      setVisible({ sig: saved.sig, pages: saved.pages });
+    },
+  });
+
   if (mode === "public" && !isAuthenticated) {
     return (
       <div className="space-y-6">
@@ -50,7 +76,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           <p className="text-sm text-muted-foreground">{t("favorites.subtitle")}</p>
         </header>
         <EmptyState
-          icon={<Heart className="h-7 w-7 text-error" aria-hidden="true" />}
+          icon={<Heart className="h-7 w-7 text-heart" aria-hidden="true" />}
           title={t("favorites.signInTitle")}
           description={t("favorites.signInDescription")}
           action={
@@ -75,7 +101,7 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
           <div className="flex items-center gap-2.5">
             <h1 className="title-page">{t("favorites.title")}</h1>
             {favoritesLoaded && (
-              <span className="bg-primary/12 rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums text-primary">
+              <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium tabular-nums text-secondary-foreground">
                 {favorites.length}
               </span>
             )}
@@ -91,10 +117,10 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
       </div>
 
       {!favoritesLoaded ? (
-        <AppGridSkeleton count={3} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" />
+        <AppGridSkeleton count={3} className="ui-card-grid" />
       ) : favorites.length === 0 ? (
         <EmptyState
-          icon={<Heart className="h-7 w-7 text-error" aria-hidden="true" />}
+          icon={<Heart className="h-7 w-7 text-heart" aria-hidden="true" />}
           title={t("favorites.emptyTitle")}
           description={t("favorites.emptyDescription")}
           action={
@@ -122,29 +148,33 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
             </div>
 
             {categories.length > 1 && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <AppToggleButton
-                  active={categoryFilter === "ALL"}
+              <ChipScroller
+                label={t("favorites.allCategories")}
+                selectedKey={categoryFilter === "ALL" ? "all" : categoryFilter}
+                className="sm:flex-1"
+              >
+                <AppButton
+                  bare
+                  className="ui-chip"
+                  data-chip-key="all"
+                  aria-pressed={categoryFilter === "ALL"}
                   onClick={() => setCategoryFilter("ALL")}
-                  className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-                  activeClassName="bg-primary text-primary-foreground"
-                  inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                 >
                   {t("favorites.allCategories")}
-                </AppToggleButton>
+                </AppButton>
                 {categories.map((c) => (
-                  <AppToggleButton
+                  <AppButton
+                    bare
                     key={c.slug}
-                    active={categoryFilter === c.slug}
+                    className="ui-chip"
+                    data-chip-key={c.slug}
+                    aria-pressed={categoryFilter === c.slug}
                     onClick={() => setCategoryFilter(c.slug)}
-                    className="rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-                    activeClassName="bg-primary text-primary-foreground"
-                    inactiveClassName="bg-muted/70 text-muted-foreground hover:bg-muted hover:text-foreground"
                   >
                     {c.name}
-                  </AppToggleButton>
+                  </AppButton>
                 ))}
-              </div>
+              </ChipScroller>
             )}
           </div>
 
@@ -166,14 +196,19 @@ export function FavoritesView({ mode = "public" }: { mode?: "public" | "account"
               }
             />
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((tool) => (
-                <ToolCard key={tool.id} tool={tool} showCategory />
-              ))}
+            <div ref={resultsRef} className="scroll-mt-24 space-y-4">
+              {hasMore && <SkipToFooter />}
+              <div className={`ui-card-grid ${LAZY_CARDS}`}>
+                {shown.map((tool) => (
+                  <ToolCard key={tool.id} tool={tool} />
+                ))}
+              </div>
+              <InfiniteFooter pages={pages} hasMore={hasMore} onLoadMore={() => setVisible({ sig, pages: pages + 1 })} />
             </div>
           )}
         </>
       )}
+      <BackToTop />
     </div>
   );
 }

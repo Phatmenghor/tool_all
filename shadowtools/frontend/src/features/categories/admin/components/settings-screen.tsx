@@ -8,7 +8,6 @@ import { CardHeaderSection } from "@/components/layout/card-header-section";
 import { DataTableWithPagination } from "@/components/shared/common/data-table";
 import { DeleteConfirmationModal } from "@/components/shared/modal/delete-confirmation-modal";
 import { settingsTableColumns } from "@/components/tables";
-import { ROUTES } from "@/constants/app-routes/routes";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { useDeleteConfirm } from "@/features/common/hooks/use-delete-confirm";
 import { useServerList } from "@/hooks/use-server-list";
@@ -24,7 +23,7 @@ export function SettingsScreen() {
 
   const del = useDeleteConfirm<SiteSetting>({
     remove: (s) => deleteSetting(s.key),
-    onDeleted: list.reload,
+    onDeleted: (s) => list.removeItem(s.key),
     successMessage: t("admin.settings.deleted"),
     failureMessage: t("admin.settings.deleteFailed"),
   });
@@ -34,10 +33,6 @@ export function SettingsScreen() {
   return (
     <div className="flex flex-1 flex-col gap-4 px-2">
       <CardHeaderSection
-        breadcrumbs={[
-          { label: t("admin.common.dashboard"), href: ROUTES.DASHBOARD.INDEX },
-          { label: t("admin.settings.title"), href: "" },
-        ]}
         title={t("admin.settings.title")}
         searchValue={list.search}
         searchPlaceholder={t("admin.settings.search")}
@@ -73,9 +68,8 @@ export function SettingsScreen() {
         setting={editing}
         onClose={list.closeAction}
         onSave={async (payload, isCreate) => {
-          if (isCreate) await createSetting(payload);
-          else await updateSetting(payload);
-          list.reload();
+          if (isCreate) list.addItem(await createSetting(payload));
+          else list.updateItem(await updateSetting(payload));
         }}
       />
 

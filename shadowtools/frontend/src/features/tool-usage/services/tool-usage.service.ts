@@ -3,8 +3,6 @@ import { axiosClient, axiosClientWithAuth } from "@/utils/axios";
 import type {
   AllToolUsageRequest,
   CreateToolUsageRequest,
-  DeleteAllToolUsageRequest,
-  ExportToolUsageRequest,
   PopularToolsRequest,
   ToolUsageStatsRequest,
   UpdateToolUsageRequest,
@@ -44,22 +42,9 @@ export async function deleteToolUsage(id: string): Promise<ToolUsageLogResponse>
   return (await axiosClientWithAuth.post(`${API}/delete`, { id })).data.data;
 }
 
-/** Bulk delete by filter. The server refuses it without `confirm: true`. */
-export async function deleteAllToolUsage(body: DeleteAllToolUsageRequest): Promise<{ deleted: number }> {
-  return (await axiosClientWithAuth.post(`${API}/delete-all`, body)).data.data;
-}
-
 /** Usage statistics for the optional filter. */
 export async function fetchToolUsageStats(body: ToolUsageStatsRequest = {}): Promise<ToolUsageStats> {
   return (await axiosClientWithAuth.post(`${API}/stats`, body)).data.data;
-}
-
-/** CSV export of the filtered rows: the file as a Blob plus the server's suggested file name. */
-export async function exportToolUsage(body: ExportToolUsageRequest): Promise<{ blob: Blob; fileName: string }> {
-  const res = await axiosClientWithAuth.post(`${API}/export`, body, { responseType: "blob" });
-  const disposition = String(res.headers?.["content-disposition"] ?? "");
-  const fileName = /filename="?([^";]+)"?/i.exec(disposition)?.[1] ?? "tool-usage.csv";
-  return { blob: res.data as Blob, fileName };
 }
 
 /** Public: most opened tools from real (non-test) usage. Resolves to [] on any failure so a page never breaks on it. */

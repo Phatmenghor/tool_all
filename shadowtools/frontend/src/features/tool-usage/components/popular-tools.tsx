@@ -1,37 +1,66 @@
 "use client";
 
-/* PopularTools / TrendingTools: the most opened tools from real (non-test) usage, as a home-page section.
- * The usage API names tools in English; the card uses the localized tool from the list the page already has, or looks it up by slug. With no usage yet the popular section shows the page's own fallback list; the trending section hides. */
+/* PopularTools: the most opened tools from real (non-test) usage, as a home-page section.
+ * The usage API names tools in English; the card uses the localized tool from the list the page already has, or looks it up by slug. With no usage yet the section shows the page's own fallback list. */
 import { useEffect, useMemo, useState } from "react";
-import { Flame, TrendingUp } from "lucide-react";
+import { Flame } from "lucide-react";
 import { PageSection } from "@/components/site/page-section";
 import { ToolCard } from "@/components/site/tool-card";
 import { ToolGrid } from "@/components/site/tool-grid";
 import { AppIcon } from "@/components/custom/app-icon";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import type { ToolSummary } from "@/features/categories";
-import { fetchPopularTools, fetchTrendingTools } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
+import { fetchPopularTools } from "@/features/tool-usage/store/thunks/tool-usage-thunks";
 import type { PopularToolItem } from "@/features/tool-usage/store/models/response/tool-usage-response";
 import { searchPublicTools } from "@/features/categories/services/public-category.service";
 
+type RankedSlug = Pick<PopularToolItem, "slug" | "name" | "categorySlug">;
+
+/** Ranked list without duplicates, limited per name family (first slug word) and per category so one group cannot fill it.
+ * Caps relax only when the data is too narrow to reach `min`. */
+export function diversify<T extends { slug: string; categorySlug?: string | null }>(list: T[], max: number, min = Math.min(8, max)): T[] {
+  const out: T[] = [];
+  const seen = new Set<string>();
+  const families = new Map<string, number>();
+  const categories = new Map<string, number>();
+  const passes = [
+    { family: 2, category: 3, upTo: max },
+    { family: 3, category: max, upTo: max },
+    { family: max, category: max, upTo: min },
+  ];
+  for (const pass of passes) {
+    for (const x of list) {
+      const family = x.slug.split("-")[0];
+      const category = x.categorySlug ?? "";
+      const inFamily = families.get(family) ?? 0;
+      const inCategory = categories.get(category) ?? 0;
+      if (out.length >= pass.upTo || seen.has(x.slug) || inFamily >= pass.family || (category && inCategory >= pass.category)) continue;
+      out.push(x);
+      seen.add(x.slug);
+      families.set(family, inFamily + 1);
+      categories.set(category, inCategory + 1);
+    }
+  }
+  return out;
+}
+
 /** Props of PopularTools. */
 export interface PopularToolsProps {
-  variant?: "popular" | "trending";
   /** Tools the page already loaded: used to localize names and descriptions. */
   tools?: ToolSummary[];
-  /** Shown by the popular section while there is no usage data. */
+  /** Shown while there is no usage data. */
   fallback?: ToolSummary[];
   days?: number;
   limit?: number;
+  /** Mix families: ranks a larger usage pool, limits each family, and tops up from `fallback` when usage is thin. */
+  varied?: boolean;
   title?: string;
   href?: string;
   linkLabel?: string;
 }
 
-const growth = (g: number | null) => (g == null ? null : `${g > 0 ? "+" : ""}${Math.round(g)}%`);
-
 /** A card-ready tool for a usage item that no loaded list knows (English name from the usage API). */
-const synth = (p: PopularToolItem): ToolSummary => ({
+const synth = (p: RankedSlug): ToolSummary => ({
   id: p.slug,
   code: p.slug,
   name: p.name,
@@ -42,13 +71,15 @@ const synth = (p: PopularToolItem): ToolSummary => ({
   usable: true,
 });
 
+const NONE: ToolSummary[] = [];
+
 /** Most used tools, from real usage with a fallback list. */
 export function PopularTools({
-  variant = "popular",
-  tools = [],
-  fallback = [],
+  tools = NONE,
+  fallback = NONE,
   days = 30,
   limit = 8,
+  varied = false,
   title,
   href,
   linkLabel,
@@ -59,18 +90,23 @@ export function PopularTools({
 
   useEffect(() => {
     let live = true;
-    (variant === "trending" ? fetchTrendingTools : fetchPopularTools)({ days, limit }).then((r) => live && setItems(r));
+    fetchPopularTools({ days, limit: varied ? 40 : limit }).then((r) => live && setItems(r));
     return () => {
       live = false;
     };
-  }, [variant, days, limit]);
+  }, [days, limit, varied]);
 
   const known = useMemo(() => new Map([...fallback, ...tools].map((x) => [x.slug, x])), [fallback, tools]);
 
+  const picks = useMemo<RankedSlug[] | null>(
+    () => (items?.length ? (varied ? diversify<RankedSlug>([...items, ...fallback], limit) : items) : null),
+    [items, fallback, limit, varied],
+  );
+
   // a tool no loaded list has is looked up by slug (in the page language), so every card has its localized name and description
   useEffect(() => {
-    if (!items) return;
-    const missing = items.filter((p) => !known.has(p.slug) && !found[p.slug]);
+    if (!picks) return;
+    const missing = picks.filter((p) => !known.has(p.slug) && !found[p.slug]);
     if (!missing.length) return;
     let live = true;
     Promise.all(
@@ -87,44 +123,30 @@ export function PopularTools({
     return () => {
       live = false;
     };
-  }, [items, locale, known, found]);
+  }, [picks, locale, known, found]);
 
-  const trending = variant === "trending";
-  const icon = trending ? TrendingUp : Flame;
-  const heading = title ?? t(trending ? "home.trendingTitle" : "home.popular");
+  const icon = Flame;
+  const heading = title ?? t("home.popular");
 
-  // until usage data arrives (and when there is none) the popular section shows the page's own list, so nothing jumps; trending hides
-  if (items === null || items.length === 0) {
-    if (trending || fallback.length === 0) return null;
+  // until usage data arrives (and when there is none) the section shows the page's own list, so nothing jumps
+  if (picks === null) {
+    if (fallback.length === 0) return null;
     return (
-      <PageSection title={heading} icon={<AppIcon icon={icon} size="md" className="text-warning" />} href={href} linkLabel={linkLabel}>
-        <ToolGrid tools={fallback} />
+      <PageSection title={heading} icon={<AppIcon icon={icon} size="md" className="text-brandc" />} href={href} linkLabel={linkLabel}>
+        <ToolGrid tools={varied ? diversify(fallback, limit) : fallback} />
       </PageSection>
     );
   }
 
   return (
-    <PageSection title={heading} icon={<AppIcon icon={icon} size="md" className="text-warning" />} href={href} linkLabel={linkLabel}>
-      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid={`${variant}-tools`}>
-        {items.map((p) => (
-          <li key={p.slug} className="flex flex-col gap-1.5">
-            <div className="flex-1">
-              <ToolCard tool={known.get(p.slug) ?? found[p.slug] ?? synth(p)} />
-            </div>
-            <p className="px-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">#{p.rank}</span> · {t("home.views", { count: p.views.toLocaleString() })}
-              {trending && growth(p.growthPercent) ? (
-                <span className="ml-1.5 font-medium text-success">{growth(p.growthPercent)}</span>
-              ) : null}
-            </p>
+    <PageSection title={heading} icon={<AppIcon icon={icon} size="md" className="text-brandc" />} href={href} linkLabel={linkLabel}>
+      <ul className="ui-card-grid" data-testid="popular-tools">
+        {picks.map((p) => (
+          <li key={p.slug}>
+            <ToolCard tool={known.get(p.slug) ?? found[p.slug] ?? synth(p)} />
           </li>
         ))}
       </ul>
     </PageSection>
   );
-}
-
-/** Fastest growing tools (hidden until there is data). */
-export function TrendingTools(props: Omit<PopularToolsProps, "variant">) {
-  return <PopularTools {...props} variant="trending" />;
 }
