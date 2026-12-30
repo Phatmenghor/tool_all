@@ -23,6 +23,7 @@ const OLD_CATEGORY_SLUGS = [
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
+  turbopack: { resolveAlias: { "@aws-sdk/client-s3": "./src/lib/empty-module.ts" } },
   trailingSlash: false,
   poweredByHeader: false,
   allowedDevOrigins: ["127.0.0.1", "localhost"],

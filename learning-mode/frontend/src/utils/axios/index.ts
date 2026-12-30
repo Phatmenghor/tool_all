@@ -170,7 +170,8 @@ const logger = {
 
   // New method for request body logs specifically
   requestBody: (method: string, url: string, data: unknown, requestId?: string): void => {
-    // Always log request body logs regardless of environment
+    // Request bodies can contain credentials: development only.
+    if (!isDevelopment) return;
     const timestamp = formatTimestamp();
     const logId = requestId ? `[${requestId}] ` : "";
     const messagePrefix = `REQUEST BODY [${method.toUpperCase()}] ${url}:`;
@@ -492,7 +493,7 @@ const createAxiosInstance = (requiresAuth = false): AxiosInstance => {
       // Enhanced error request body logging
       if (err.config?.data) {
         // Log with comprehensive details
-        logger.error(`Request body for failed request:`, formatRequestData(err.config.data), requestId);
+        if (isDevelopment) logger.error(`Request body for failed request:`, formatRequestData(err.config.data), requestId);
 
         // Add additional dedicated request body logging for errors
         logger.requestBody(
