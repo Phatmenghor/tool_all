@@ -33,6 +33,7 @@ import type { TableColumn } from "@/components/shared/common/data-table";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { dateTimeFormat } from "@/utils/date/date-time-format";
 import { TestStatusBadge } from "./testing-badges";
+import { showWindowsRemark, WindowsRemark } from "./testing-platform";
 import type { ToolRow } from "./testing.model";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -79,7 +80,7 @@ export function TestingRowMenu({ row, onAction }: { row: ToolRow; onAction: (act
 }
 
 /** The select box and testing columns. */
-export function testingColumns(h: { t: T; selected: ReadonlySet<string>; onSelect: (id: string, on: boolean) => void }) {
+export function testingColumns(h: { t: T; selected: ReadonlySet<string>; onSelect: (id: string, on: boolean) => void; windows?: boolean }) {
   const select: TableColumn<ToolRow> = {
     key: "select",
     label: "",
@@ -95,7 +96,16 @@ export function testingColumns(h: { t: T; selected: ReadonlySet<string>; onSelec
     ),
   };
   const columns: TableColumn<ToolRow>[] = [
-    { key: "automatedStatus", label: h.t("admin.testing.col.automated"), render: (r) => <TestStatusBadge status={r.automatedStatus} /> },
+    { key: "automatedStatus", label: h.t("admin.testing.col.automated"), render: (r) =>
+        showWindowsRemark(r, h.windows === true) ? (
+          <div>
+            <TestStatusBadge status={r.automatedStatus} />
+            <WindowsRemark />
+          </div>
+        ) : (
+          <TestStatusBadge status={r.automatedStatus} />
+        ),
+    },
     { key: "manualStatus", label: h.t("admin.testing.col.manual"), render: (r) => <TestStatusBadge status={r.manualStatus} /> },
     { key: "overallStatus", label: h.t("admin.testing.col.overall"), render: (r) => <TestStatusBadge status={r.overallStatus} /> },
     {

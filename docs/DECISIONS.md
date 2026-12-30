@@ -51,3 +51,6 @@ opens and matches an oracle). Opening or running without error is never a PASS. 
 Existing valid evidence is kept and not retested unless its build or a shared dependency changed. Run independent checks
 in parallel.
 - 2026-12-29 New scope: test management in the Admin Tools listing (docs/parallel/BRIEF_TESTING.md). Manual review is the owner's; engineering completion, manual completion and overall verification are reported separately.
+
+## Windows ban enforced in code (user, 2026-12-30)
+Maven profile no-tests-on-windows skips compiling and running tests on Windows (verified: 414 main classes, 0 test classes with the profile on; 96 test classes and 576 passing tests on the Mac). test-backend.sh refuses on Windows. Admin Tools listing shows a Windows notice and a "Not tested on Windows" remark for non-client tools whose automated status is not PASSED. Antivirus flagged only compiled .class/.jar and java.exe running them; the repo tracks none (scripts/check-no-binaries.sh).

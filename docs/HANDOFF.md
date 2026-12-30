@@ -1,4 +1,4 @@
-# Handoff (generated 2026-12-29T07:06Z by scripts/handoff.mjs; do not edit)
+# Handoff (generated 2026-12-30T00:36Z by scripts/handoff.mjs; do not edit)
 
 ## Goal
 Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/DECISIONS.md.
@@ -9,8 +9,8 @@ Finish and verify all 6018 tools: docs/MASTER_REQUIREMENTS.md. Decisions: docs/D
 - Queue: 180 done, 0 active, 0 pending, 0 blocked or failed, 93 deferred to the owner.
 
 ## Git
-- Branch development, 557489bc Finish Khmer line review, testing-feature integration tests and media fixes
-- Uncommitted files: 3 (keep them; they may belong to a running worker)
+- Branch development, f36af5be Guard against committing executables: ignore native binaries, add scripts/check-no-binaries.sh
+- Uncommitted files: 16 (keep them; they may belong to a running worker)
 
 ## Active assignments (check the process before releasing: bash scripts/task.sh reap)
 - none

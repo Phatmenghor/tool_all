@@ -1222,6 +1222,7 @@
       "columns": "Columns",
       "actionsFor": "Testing actions for {{name}}",
       "selectTool": "Select {{name}}",
+      "windows": { "notice": "This is a Windows computer. Backend (Java) tests are banned here because of antivirus; they run on the MacBook and their results are imported. Tools that need the backend server are marked \"Not tested on Windows\".", "notTested": "Not tested on Windows" },
       "selectPage": "Select page",
       "selected": "{{count}} selected",
       "summary": "Testing summary",

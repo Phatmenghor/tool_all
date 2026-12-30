@@ -93,4 +93,18 @@
 			</plugin>
 		</plugins>
 	</build>
+
+	<profiles>
+		<!-- Windows: tests are never compiled or run. The bank PC antivirus (INC-306747) flags compiled test classes and
+		     java.exe running them. maven.test.skip=true skips compiling src/test as well, so no test .class file is created.
+		     Backend tests run on the MacBook only (scripts/test-backend.sh). -->
+		<profile>
+			<id>no-tests-on-windows</id>
+			<activation><os><family>windows</family></os></activation>
+			<properties>
+				<maven.test.skip>true</maven.test.skip>
+				<skipTests>true</skipTests>
+			</properties>
+		</profile>
+	</profiles>
 </project>

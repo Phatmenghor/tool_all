@@ -11,6 +11,7 @@ import { useTestingFilterControls } from "../testing/testing-filter-controls";
 import { TestingQuickDialog } from "../testing/testing-quick-dialog";
 import { TestingReviewSheet } from "../testing/testing-review-sheet";
 import { TestingSummary, type CounterFilter } from "../testing/testing-summary";
+import { useIsWindowsClient, WindowsTestingNotice } from "../testing/testing-platform";
 import { TestingToolbar } from "../testing/testing-toolbar";
 import { rememberScroll, useTestingTools } from "../testing/use-testing-tools";
 import type { ToolRow } from "../testing/testing.model";
@@ -83,7 +84,8 @@ export function ToolsScreen() {
       router.push(ROUTES.DASHBOARD.TOOL_PREVIEW(t.slug));
     },
   }) as TableColumn<ToolRow>[];
-  const added = testingColumns({ t, selected: testing.selected, onSelect: (id, on) => testing.select([id], on) });
+  const windows = useIsWindowsClient();
+  const added = testingColumns({ t, windows, selected: testing.selected, onSelect: (id, on) => testing.select([id], on) });
   const actions = base[base.length - 1];
   const dataColumns = [...base.slice(0, -1), ...added.columns];
   const columns: TableColumn<ToolRow>[] = [
@@ -152,6 +154,7 @@ export function ToolsScreen() {
         onFilter={applyCounter}
         onRetry={testing.refreshStats}
       />
+      <WindowsTestingNotice windows={windows} />
       <TestingToolbar
         selectedCount={testing.selected.size}
         pageSelected={rows.length > 0 && rows.every((r) => testing.selected.has(r.toolId))}
