@@ -6,12 +6,18 @@ const lineCases: [string, RegExp][] = [
   ["application", /^\S+ ERROR \[[^\]]+\] .+ user=\S+ requestId=[a-f0-9]{12}$/],
   ["server", /^\S+ web-01 \w+\[\d+\]: ERROR .+$/],
   ["nginx-access", /^\S+ - - \[.+ \+0000\] "[A-Z]+ \/\S* HTTP\/1\.1" [45]\d\d \d+ "-" ".+"$/],
-  ["nginx-error", /^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d \[error\] \d+#0: \*\d+ .+, client: \S+, server: example\.test, request: ".+ HTTP\/1\.1"$/],
+  [
+    "nginx-error",
+    /^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d \[error\] \d+#0: \*\d+ .+, client: \S+, server: example\.test, request: ".+ HTTP\/1\.1"$/,
+  ],
   ["apache-access", /^\S+ - \S+ \[.+ \+0000\] "[A-Z]+ \/\S* HTTP\/1\.1" [45]\d\d \d+ "https:\/\/example\.test\/" ".+"$/],
   ["apache-error", /^\[\w{3} \w{3} \d\d \d\d:\d\d:\d\d\.\d{6} \d{4}\] \[error\] \[pid \d+\] \[client \S+:\d+\] .+$/],
   ["spring-boot", /^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3}  ERROR \d+ --- \[[^\]]+\] [\w.]+ : .+$/],
   ["java-exception", /^\S+ ERROR java\.[\w.]+Exception: .+\n\tat .+\.java:\d+\)\n\tat .+\.java:\d+\)\n\tat .+\.java:\d+\)$/],
-  ["python-error", /^\S+ ERROR Traceback \(most recent call last\):\n  File ".+\.py", line \d+, in \w+\n[^\n]+\n  File ".+\.py", line \d+, in \w+\n    raise \w+Error\(".+"\)$/],
+  [
+    "python-error",
+    /^\S+ ERROR Traceback \(most recent call last\):\n  File ".+\.py", line \d+, in \w+\n[^\n]+\n  File ".+\.py", line \d+, in \w+\n    raise \w+Error\(".+"\)$/,
+  ],
   ["postgresql", /^\d{4}-\d\d-\d\d \S+ UTC \[\d+\] ERROR:  .+$/],
   ["mysql", /^\S+ \d+ \[ERROR\] \[MY-\d{6}\] \[Server\] .+$/],
   ["kubernetes", /^\S+ E\d{4} \d+ \w+\.go:\d+\] pod=default\/[\w-]+ .+$/],
@@ -25,10 +31,14 @@ const lineCases: [string, RegExp][] = [
 const from = Date.UTC(2026, 1, 2, 3, 4, 5);
 async function logs(slug: string, count: number) {
   const result = await DG_ENGINES[slug]({
-    text: "", options: { count, format: "json", seed: slug, errorPercent: 100, anchor: new Date(from).toISOString() },
+    text: "",
+    options: { count, format: "json", seed: slug, errorPercent: 100, anchor: new Date(from).toISOString() },
   });
   expect(result).toBeInstanceOf(TextOut);
-  return (result as TextOut).text.trimEnd().split("\n").map((line) => JSON.parse(line));
+  return (result as TextOut).text
+    .trimEnd()
+    .split("\n")
+    .map((line) => JSON.parse(line));
 }
 for (const [index, [name, pattern]] of lineCases.entries()) {
   const slug = name === "linux-syslog" ? "linux-syslog-generator" : `${name}-log-generator`;
@@ -61,9 +71,10 @@ const metrics = [
 for (const [index, [slug, metric, unit]] of metrics.entries()) {
   it(`[${slug}] records exactly spaced samples with the expected unit`, async () => {
     const intervalSeconds = 7 + index;
-    const output = await DG_ENGINES[slug]({
-      text: "", options: { points: 3, intervalSeconds, format: "json", seed: slug, anchor: new Date(from).toISOString() },
-    }) as TextOut;
+    const output = (await DG_ENGINES[slug]({
+      text: "",
+      options: { points: 3, intervalSeconds, format: "json", seed: slug, anchor: new Date(from).toISOString() },
+    })) as TextOut;
     const rows = JSON.parse(output.text);
     expect(rows).toHaveLength(3);
     for (const [i, row] of rows.entries()) {

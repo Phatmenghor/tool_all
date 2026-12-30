@@ -29,24 +29,30 @@ const TOOLS: [string, ClientCategory, Record<string, unknown>?][] = [
 
 /** The report's keys and record-table columns; colour swatches and crack times are drawn by their own views. */
 function headingKeys(data: Record<string, unknown>): string[] {
-  return Object.entries(data).filter(([key]) => key !== "swatches").flatMap(([key, value]) => {
-    const record = Array.isArray(value) && value[0] && typeof value[0] === "object" && !Array.isArray(value[0]);
-    return record && !/(rows|preview|crackTimes|swatches)$/i.test(key) ? [key, ...Object.keys(value[0] as object)] : [key];
-  });
+  return Object.entries(data)
+    .filter(([key]) => key !== "swatches")
+    .flatMap(([key, value]) => {
+      const record = Array.isArray(value) && value[0] && typeof value[0] === "object" && !Array.isArray(value[0]);
+      return record && !/(rows|preview|crackTimes|swatches)$/i.test(key) ? [key, ...Object.keys(value[0] as object)] : [key];
+    });
 }
 
 describe("report headings in Khmer", () => {
-  it.each(TOOLS)("%s", async (slug, category, options) => {
-    const engines = (await loadCategoryEngines(category)) as unknown as Record<string, (input: unknown) => unknown>;
-    const sample = (await loadFamilySamples(slug, false))[0];
-    const result = (await engines[slug]({ ...options, text: sample?.text ?? "", options: { ...sample?.options, ...options } })) as Record<
-      string,
-      unknown
-    >;
-    const data = (result.summary ?? result) as Record<string, unknown>;
-    const missing = headingKeys(data).filter((key) => !TERMS.has(key) && !KHMER.test(reportHeading(kh, key)));
-    expect([...new Set(missing)]).toEqual([]);
-  }, 400_000);
+  it.each(TOOLS)(
+    "%s",
+    async (slug, category, options) => {
+      const engines = (await loadCategoryEngines(category)) as unknown as Record<string, (input: unknown) => unknown>;
+      const sample = (await loadFamilySamples(slug, false))[0];
+      const result = (await engines[slug]({ ...options, text: sample?.text ?? "", options: { ...sample?.options, ...options } })) as Record<
+        string,
+        unknown
+      >;
+      const data = (result.summary ?? result) as Record<string, unknown>;
+      const missing = headingKeys(data).filter((key) => !TERMS.has(key) && !KHMER.test(reportHeading(kh, key)));
+      expect([...new Set(missing)]).toEqual([]);
+    },
+    400_000,
+  );
 
   it("translates the sentences the report views show", () => {
     for (const text of [

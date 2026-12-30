@@ -49,28 +49,33 @@ describe("learning and reference pages", () => {
     const kh = await run(learnTools["git-merge-vs-rebase"], "", { lang: "kh" });
     expect(kh).toContain("ឧទាហរណ៍");
   });
-  it.skipIf(!hasGit)("every self-contained example runs against a real git in a throw-away directory", () => {
-    const failures: string[] = [];
-    for (const p of ALL_PAGES) {
-      if (/^# needs|^mkdir -p w\/\.github|^cat >|^mkdir -p cfg|^mkdir w /.test(p.ex)) continue;
-      const dir = mkdtempSync(join(tmpdir(), "d-learn-"));
-      try {
-        const env = {
-          PATH: process.env.PATH ?? "",
-          HOME: dir,
-          GIT_CONFIG_GLOBAL: join(dir, ".gitconfig"),
-          GIT_CONFIG_NOSYSTEM: "1",
-          GIT_TERMINAL_PROMPT: "0",
-          GIT_EDITOR: "true",
-        } as unknown as NodeJS.ProcessEnv;
-        const r = spawnSync("bash", ["-e", "-c", p.ex], { cwd: dir, env, timeout: 30000 });
-        if (r.status !== 0) failures.push(`${p.slug}: exit ${r.status}: ${String(r.stderr).slice(0, 200)}`);
-      } finally {
-        rmSync(dir, { recursive: true, force: true });
+  it.skipIf(!hasGit)(
+    "every self-contained example runs against a real git in a throw-away directory",
+    () => {
+      const failures: string[] = [];
+      for (const p of ALL_PAGES) {
+        if (/^# needs|^mkdir -p w\/\.github|^cat >|^mkdir -p cfg|^mkdir w /.test(p.ex)) continue;
+        const dir = mkdtempSync(join(tmpdir(), "d-learn-"));
+        try {
+          const env = {
+            PATH: process.env.PATH ?? "",
+            HOME: dir,
+            GIT_CONFIG_GLOBAL: join(dir, ".gitconfig"),
+            GIT_CONFIG_NOSYSTEM: "1",
+            GIT_TERMINAL_PROMPT: "0",
+            GIT_EDITOR: "true",
+          } as unknown as NodeJS.ProcessEnv;
+          const r = spawnSync("bash", ["-e", "-c", p.ex], { cwd: dir, env, timeout: 30000 });
+          if (r.status !== 0) failures.push(`${p.slug}: exit ${r.status}: ${String(r.stderr).slice(0, 200)}`);
+        } finally {
+          rmSync(dir, { recursive: true, force: true });
+        }
       }
-    }
-    expect(failures).toEqual([]);
-  });
+      expect(failures).toEqual([]);
+      // One real git process per example: allow more than the 30 s default on a loaded machine (the assertions are unchanged).
+    },
+    120_000,
+  );
   it("hostile text input stays within the error contract", async () => {
     await hostile(learnTools);
   });

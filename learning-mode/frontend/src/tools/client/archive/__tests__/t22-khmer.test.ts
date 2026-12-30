@@ -9,7 +9,8 @@ import { FileOut, TextOut } from "../../shared/report";
 const f = (n: string, d: string | Uint8Array) => new NodeFile([d], n) as unknown as File;
 const setLang = (l: string) => document.documentElement.setAttribute("lang", l);
 const KHMER = /[\u1780-\u17ff]/;
-const go = (slug: string, files: File[], options: Record<string, unknown> = {}) => ARCHIVE_ENGINES[slug]({ text: "", options, files } as never);
+const go = (slug: string, files: File[], options: Record<string, unknown> = {}) =>
+  ARCHIVE_ENGINES[slug]({ text: "", options, files } as never);
 const zipBytes = async (extra?: (z: JSZip) => void) => {
   const z = new JSZip();
   z.file("a.txt", "hello");

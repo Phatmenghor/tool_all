@@ -617,8 +617,7 @@ const PLAIN: Record<string, string> = {
     "ទិដ្ឋភាពទូទៅនៃពិការភាពមើលពណ៌ protan, deutan, tritan និង achromatopsia ព្រមទាំងម៉ាទ្រីសក្លែងធ្វើក្នុង sRGB លីនេអ៊ែរ។",
   "Perceptually oriented lightness (L*) and opponent axes (a* green-red, b* blue-yellow) with D50 and D65 white points.":
     "ភាពភ្លឺ (L*) និងអ័ក្សពណ៌ផ្ទុយ (a* បៃតង–ក្រហម និង b* ខៀវ–លឿង) ផ្អែកលើការមើលឃើញ ដោយមានចំណុចស D50 និង D65។",
-  "Polar form of CIE Lab: Lightness (L), Chroma (C), and Hue angle (H).":
-    "ទម្រង់ប៉ូលនៃ CIE Lab៖ ភាពភ្លឺ (L) កម្រិតពណ៌ (C) និងមុំលាំពណ៌ (H)។",
+  "Polar form of CIE Lab: Lightness (L), Chroma (C), and Hue angle (H).": "ទម្រង់ប៉ូលនៃ CIE Lab៖ ភាពភ្លឺ (L) កម្រិតពណ៌ (C) និងមុំលាំពណ៌ (H)។",
   "Polar form of OKLab: ideal for accessible design systems, predictable lightness ramps, and CSS Color 4 gamut mapping.":
     "ទម្រង់ប៉ូលនៃ OKLab សម្រាប់ប្រព័ន្ធរចនាដែលងាយប្រើ លំដាប់ភាពភ្លឺដែលអាចព្យាករបាន និងការផ្គូផ្គងជួរពណ៌តាម CSS Color 4។",
   "Practical checklist: 60-30-10 balance, accessible defaults, semantic naming, and testing in greyscale and dark mode.":
@@ -651,8 +650,7 @@ const PLAIN: Record<string, string> = {
     "color-mix() របស់ CSS Color 5 ត្រូវបានគាំទ្រក្នុងកម្មវិធីរុករកទំនើប។ ការមើលជាមុនប្រើការបញ្ចូលតម្លៃរបស់ culori។",
   "CSS Color 5 features (color-mix, relative color syntax) are evolving; check browser support.":
     "មុខងារ CSS Color 5 (color-mix និងទម្រង់ពណ៌ទាក់ទង) កំពុងវិវត្ត សូមពិនិត្យការគាំទ្រក្នុងកម្មវិធីរុករក។",
-  "CSS Color 5 relative color syntax; verify target browser support.":
-    "ទម្រង់ពណ៌ទាក់ទងរបស់ CSS Color 5 សូមពិនិត្យការគាំទ្រក្នុងកម្មវិធីរុករកគោលដៅ។",
+  "CSS Color 5 relative color syntax; verify target browser support.": "ទម្រង់ពណ៌ទាក់ទងរបស់ CSS Color 5 សូមពិនិត្យការគាំទ្រក្នុងកម្មវិធីរុករកគោលដៅ។",
   "CSS filter recoloring is an sRGB approximation.": "ការផ្លាស់ពណ៌ដោយតម្រង CSS ជាការប៉ាន់ស្មានក្នុង sRGB។",
   "CSS has no true mesh gradient: this stacks radial gradients that fade to transparent, a common approximation.":
     "CSS មិនមានជម្រាលបែប mesh ពិតទេ៖ នេះគឺជាការដាក់ជម្រាលរង្វង់ជាច្រើនដែលរសាត់ទៅថ្លា ជាវិធីប៉ាន់ស្មានទូទៅ។",
@@ -661,16 +659,13 @@ const PLAIN: Record<string, string> = {
   "Evaluates standard sRGB CSS filter matrices; browser rendering may differ slightly due to gamut clamping.":
     "គណនាតាមម៉ាទ្រីសតម្រង CSS sRGB ស្តង់ដារ។ ការបង្ហាញក្នុងកម្មវិធីរុករកអាចខុសបន្តិចដោយសារការកាត់ជួរពណ៌។",
   "McCamy approximation (best near Planckian locus, 2000-12500 K)": "ការប៉ាន់ស្មាន McCamy (ល្អបំផុតជិតខ្សែ Planckian ចន្លោះ 2000-12500 K)",
-  "Outside 1000-40000 K: this colour has no meaningful colour temperature":
-    "ក្រៅចន្លោះ 1000-40000 K៖ ពណ៌នេះគ្មានសីតុណ្ហភាពពណ៌ដែលមានន័យទេ",
+  "Outside 1000-40000 K: this colour has no meaningful colour temperature": "ក្រៅចន្លោះ 1000-40000 K៖ ពណ៌នេះគ្មានសីតុណ្ហភាពពណ៌ដែលមានន័យទេ",
   "RAL Classic sRGB equivalents are approximate reference values; use physical RAL fan decks for manufacturing.":
     "តម្លៃ sRGB ស្មើនឹង RAL Classic ជាតម្លៃយោងប្រហាក់ប្រហែល។ សម្រាប់ផលិតកម្ម សូមប្រើសន្លឹកគំរូ RAL ពិត។",
   "Screen-to-CMYK conversions without an ICC profile are approximate.": "ការបម្លែងពីអេក្រង់ទៅ CMYK ដោយគ្មានប្រវត្តិរូប ICC គឺប្រហាក់ប្រហែល។",
-  "Simulation matrices are visual approximations, not medical diagnoses.":
-    "ម៉ាទ្រីសក្លែងធ្វើជាការប៉ាន់ស្មានដើម្បីមើល មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។",
+  "Simulation matrices are visual approximations, not medical diagnoses.": "ម៉ាទ្រីសក្លែងធ្វើជាការប៉ាន់ស្មានដើម្បីមើល មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។",
   "Stop order and positions are mirrored; the angle is unchanged.": "លំដាប់ និងទីតាំងចំណុចពណ៌ត្រូវបានបញ្ច្រាស ហើយមុំមិនប្តូរទេ។",
-  "The transparent end keeps the same RGB as the solid end, so there is no grey fringe.":
-    "ចុងថ្លារក្សា RGB ដូចចុងពណ៌ពេញ ដូច្នេះគ្មានគែមពណ៌ប្រផេះទេ។",
+  "The transparent end keeps the same RGB as the solid end, so there is no grey fringe.": "ចុងថ្លារក្សា RGB ដូចចុងពណ៌ពេញ ដូច្នេះគ្មានគែមពណ៌ប្រផេះទេ។",
   "approximated with 17 sRGB stops": "ប៉ាន់ស្មានដោយចំណុចពណ៌ sRGB ចំនួន 17",
   "native SVG stops": "ចំណុចពណ៌ SVG ដើម",
   "sRGB black-body curves and McCamy CCT are approximations.": "ខ្សែកោងវត្ថុខ្មៅ sRGB និង McCamy CCT ជាការប៉ាន់ស្មាន។",
@@ -703,7 +698,14 @@ const DYNAMIC: [RegExp, (m: RegExpExecArray) => string][] = [
 
 /** Khmer for one string value, or the same string when there is nothing to say differently. */
 export function khText(s: string): string {
-  return PLAIN[s] ?? ROWS_KH[s] ?? PALETTE_NAMES_KH[s] ?? khColorName(s) ?? DYNAMIC.reduce<string | null>((acc, [re, f]) => acc ?? (re.test(s) ? f(re.exec(s)!) : null), null) ?? s;
+  return (
+    PLAIN[s] ??
+    ROWS_KH[s] ??
+    PALETTE_NAMES_KH[s] ??
+    khColorName(s) ??
+    DYNAMIC.reduce<string | null>((acc, [re, f]) => acc ?? (re.test(s) ? f(re.exec(s)!) : null), null) ??
+    s
+  );
 }
 
 function walk(v: unknown, top: boolean): unknown {

@@ -25,7 +25,10 @@ for (const option of [...TOOLS, ...SCAN_TOOLS].flatMap((def) => def.options)) {
 
 export const NGINX_ENGINES: Record<string, ReportEngine> = {
   ...Object.fromEntries(
-    TOOLS.map((def: ToolDef) => [def.slug, khEngine((input: { options: Record<string, unknown> }) => def.run(makeCtx(def, input.options)))]),
+    TOOLS.map((def: ToolDef) => [
+      def.slug,
+      khEngine((input: { options: Record<string, unknown> }) => def.run(makeCtx(def, input.options))),
+    ]),
   ),
   ...SCAN_ENGINES,
 };

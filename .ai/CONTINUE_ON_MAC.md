@@ -29,21 +29,24 @@ category "featured"), grouped sidebar, Verification page removed, Free API and T
 "Auto testing done" and "Manual testing done"), usage logs with client IP (migration V94) and a 30-minute repeat
 window, unused backend code removed and duplicate DTOs merged.
 
-## Not verified
-- **Backend: nothing was compiled or tested.** Run `bash scripts/verify-mac.sh`. Watch V94 on H2 and PostgreSQL,
-  the MapStruct mappers, the `minLevel` category filter, the SQL in `AdminToolPreviewApiTest` and testing history.
-- **Frontend tests:** only the TypeScript check and the translation check passed on the final code. The full test
-  suite and the production build have not run since the admin changes and the rename. Expected outputs that contain
-  the old name were renamed with the sources, so check golden tests.
-- **Browser:** check the admin pages, popups, Subcategories, usage logs, English and Khmer, light and dark, mobile.
-  After the rename run `docker compose build` and check every service starts.
+## Verified on the Mac (2026-12-30, final code)
+- Backend: 552/552 on H2 and on PostgreSQL 16 (V94 and V95 apply, 0 failed); free-api, movie and resource-storage pass.
+- Frontend: typecheck, lint, prettier, i18n, option specs, full vitest (25285 passed, 0 failed, 44 skipped), `next build`.
+- Docker: `docker compose build` ok; backend and frontend containers healthy; page title reads "Learning Mode".
+- Fixed on the way: Prettier (436 files), CodeMirror packages were not installed (`npm ci`), option spec default and stored
+  site-name text renamed (V95), golden and doc outputs that the rename had broken, `parseJson` repeated-key scan was O(n^2)
+  (a 1 MB repair took 17 s), unused mail settings and `getRecentTools` removed, backend tests aligned with the removed
+  "create tool", "recent" and admin usage "get" endpoints, slow tests given longer timeouts (assertions unchanged).
 
-## Still open
-- Text stored in the database (tool descriptions, SEO titles, settings) may still say ShadowTools.
-- Tool category lost bulk actions, CSV/Excel export, evidence import from the screen and the review panel; a failed
-  test cannot be resolved from that list. Subcategories can no longer be moved to another parent from the screen.
-- The admin "create tool" endpoint was removed (tools come from migrations) and unused OTP and mail code was deleted:
-  confirm both.
-- Unused `spring.mail` settings, mail dependency and `MAIL_*` variables; `getRecentTools` / `TOOLS_RECENT` in the
-  frontend category code.
-- Credentials that were once committed should be rotated, the admin password first.
+## Not verified
+- **Browser:** the admin pages, popups, Subcategories, usage logs, English and Khmer, light and dark, mobile. Not run
+  (owner reviews; browser runs only if asked).
+- **Application tests with a real browser** for per-tool screens.
+
+## Still open (need the owner)
+- Admin Tool category list lost bulk actions, CSV/Excel export, evidence import and the review panel; a failed test cannot be
+  resolved from it. Subcategories cannot be moved to another parent from the screen. Confirm both are intended.
+- The admin "create tool" endpoint is gone (tools come from migrations; a backend test now asserts that). Confirm.
+- Credentials that were once committed must be rotated, the admin password first. The repo still holds a default admin
+  e-mail and a default seed password in `application-*.yaml` and `.env.example`: replace them with required environment variables.
+- Khmer wording has not been reviewed by a native speaker.

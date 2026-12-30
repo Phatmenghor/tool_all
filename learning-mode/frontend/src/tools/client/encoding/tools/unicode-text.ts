@@ -614,11 +614,7 @@ const unicodeCharacterFinder = textTool(
       searchedBy: how,
       matches: found.length,
       capped,
-      note: pick(
-        how === "name"
-          ? NAME_NOTE
-          : ["Results come from the browser's Unicode data.", "លទ្ធផលបានមកពីទិន្នន័យ Unicode របស់កម្មវិធីរុករក។"],
-      ),
+      note: pick(how === "name" ? NAME_NOTE : ["Results come from the browser's Unicode data.", "លទ្ធផលបានមកពីទិន្នន័យ Unicode របស់កម្មវិធីរុករក។"]),
       results: found.map(finderRow),
     };
   },

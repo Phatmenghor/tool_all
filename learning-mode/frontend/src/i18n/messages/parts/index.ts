@@ -66,7 +66,8 @@ import docsKh from "./docs.kh.json";
 import optionTermsEn from "./option-terms.en.json";
 import optionTermsKh from "./option-terms.kh.json";
 
-export const partsEn: Record<string, unknown>[] = [reportWordsEn, 
+export const partsEn: Record<string, unknown>[] = [
+  reportWordsEn,
   engineMessagesEn,
   categoriesEn,
   docsEn,
@@ -100,7 +101,8 @@ export const partsEn: Record<string, unknown>[] = [reportWordsEn,
   gitToolsDEn,
   optionTermsEn,
 ];
-export const partsKh: Record<string, unknown>[] = [reportWordsKh, 
+export const partsKh: Record<string, unknown>[] = [
+  reportWordsKh,
   engineMessagesKh,
   categoriesKh,
   docsKh,

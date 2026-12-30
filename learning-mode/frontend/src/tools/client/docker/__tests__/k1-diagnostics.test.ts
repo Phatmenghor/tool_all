@@ -23,7 +23,11 @@ const errors = [
   ["environment-variable-error-analyzer", 'The "K1_REGION" variable is not set. Defaulting to a blank string.', "env-missing-var"],
   ["daemon-connection-error-analyzer", "Cannot connect to the Docker daemon at unix:///tmp/another.sock", "daemon-not-running"],
   ["selinux-permission-error-analyzer", 'avc: denied { read } for comm="k1-worker"', "selinux-denied"],
-  ["compose-dependency-error-analyzer", 'service "k1-web" depends on undefined service "store": invalid compose project', "compose-undefined-ref"],
+  [
+    "compose-dependency-error-analyzer",
+    'service "k1-web" depends on undefined service "store": invalid compose project',
+    "compose-undefined-ref",
+  ],
 ] as const;
 
 it.each(errors.map(([slug, input, cause]) => [`docker-${slug}`, input, cause] as const))("%s", async (slug, text, cause) => {

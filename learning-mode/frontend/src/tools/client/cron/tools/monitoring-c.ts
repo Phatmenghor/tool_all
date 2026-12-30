@@ -800,7 +800,9 @@ const report = tool({
     const { entries, unparsed } = readLog(o, text);
     const rawTitle = oneLine(o.str("title", "Cron jobs report") ?? "", "title", 120).replace(/[#`]/g, "");
     // the two documented default titles follow the language; a title typed by the user is kept as typed
-    const title = isKh() ? ({ "Cron jobs report": "របាយការណ៍ការងារ Cron", "Backup report": "របាយការណ៍ការបម្រុងទុក" }[rawTitle] ?? rawTitle) : rawTitle;
+    const title = isKh()
+      ? ({ "Cron jobs report": "របាយការណ៍ការងារ Cron", "Backup report": "របាយការណ៍ការបម្រុងទុក" }[rawTitle] ?? rawTitle)
+      : rawTitle;
     const starts = entries.filter(isStart);
     const pairs = pairRuns(entries);
     const times = entries.map((e) => e.t).filter((t): t is number => t !== null);

@@ -6,10 +6,7 @@ afterEach(() => {
   document.documentElement.removeAttribute("lang");
 });
 
-it.each([
-  "cron-invalid-date-detector",
-  "cron-impossible-schedule-detector",
-])("localizes the expression heading for %s", async (slug) => {
+it.each(["cron-invalid-date-detector", "cron-impossible-schedule-detector"])("localizes the expression heading for %s", async (slug) => {
   const options = { input: "0 0 30 2 *", from: "2026-01-15 12:00" };
   document.documentElement.lang = "km";
   const kh = await run("cron-tools", slug, options);

@@ -35,7 +35,7 @@ function ColorInput({ detail, shape, session, runner, examples, applyExample, on
   const { t, locale } = useOptionalI18n();
   const { tool } = detail;
   const { status, statusNote = "" } = COLOR_TOOLS[tool.slug] ?? {};
-  const note = locale === "kh" ? KHMER_STATUS_NOTES[statusNote] ?? statusNote : statusNote;
+  const note = locale === "kh" ? (KHMER_STATUS_NOTES[statusNote] ?? statusNote) : statusNote;
   const rules = shape.files;
   const fields = (shape.layout === "file-batch" ? shape.inlineFields : shape.formFields).map((field) => {
     if (field.name === "width" && (PIXEL_DIMENSION_TOOLS.has(tool.slug) || CSS_WIDTH_TOOLS.has(tool.slug))) {

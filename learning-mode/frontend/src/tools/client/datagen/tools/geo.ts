@@ -679,7 +679,10 @@ export const geoTools: Record<string, Body> = {
         const reason = B.HTTP_STATUS.find((s) => s[0] === code)?.[1];
         // RFC 9110: 1xx, 204 and 304 carry no content; Date is an IMF-fixdate.
         const body = code < 200 || code === 204 || code === 304 ? null : code >= 400 ? { error: reason } : { ok: true, id: x.int(1, 999) };
-        const content = body && { "Content-Type": "application/json", "Content-Length": new TextEncoder().encode(JSON.stringify(body)).length };
+        const content = body && {
+          "Content-Type": "application/json",
+          "Content-Length": new TextEncoder().encode(JSON.stringify(body)).length,
+        };
         const location = code >= 300 && code < 400 && code !== 304 ? { Location: `https://example.test/items/${x.int(1, 999)}` } : {};
         return {
           status: code,

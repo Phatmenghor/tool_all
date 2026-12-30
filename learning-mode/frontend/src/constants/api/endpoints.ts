@@ -7,7 +7,6 @@ export const API_ENDPOINTS = {
     CATEGORIES_REDIRECTS: "/api/v1/public/categories/redirects",
     TOOLS_ALL: "/api/v1/public/tools/all",
     TOOLS_POPULAR: "/api/v1/public/tools/popular",
-    TOOLS_RECENT: "/api/v1/public/tools/recent",
     TOOL_DETAIL: (slug: string) => `/api/v1/public/tools/${slug}`,
     TOOL_RUN: (slug: string) => `/api/v1/public/tools/${slug}/run`,
     SETTINGS: "/api/v1/public/settings",

@@ -10,8 +10,18 @@ const cases = {
   "visual-basic": ["Id As Long", "Rate As Double", "Code As String", "Open As Boolean"],
   lua: ['local row = { ["id"] = 42, ["rate"] = -0.25, ["code"] = "A7", ["open"] = true }'],
   r: ['row <- list( `id` = 42, `rate` = -0.25, `code` = "A7", `open` = TRUE )'],
-  yup: ["id: yup.number().integer().required()", "rate: yup.number().required()", "code: yup.string().required()", "open: yup.boolean().required()"],
-  "mongoose-schema": ["id: { type: Number, required: true }", "rate: { type: Number, required: true }", "code: { type: String, required: true }", "open: { type: Boolean, required: true }"],
+  yup: [
+    "id: yup.number().integer().required()",
+    "rate: yup.number().required()",
+    "code: yup.string().required()",
+    "open: yup.boolean().required()",
+  ],
+  "mongoose-schema": [
+    "id: { type: Number, required: true }",
+    "rate: { type: Number, required: true }",
+    "code: { type: String, required: true }",
+    "open: { type: Boolean, required: true }",
+  ],
   "prisma-schema": ["id Int @id", "rate Float", "code String", "open Boolean"],
 };
 

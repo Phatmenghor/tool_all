@@ -130,7 +130,11 @@ export function worldClockMeetingPlanner(o: Options): ReportData {
     goodStartTimes: best,
   };
   if (slots.length) out.slots = slots;
-  else out.tip = kh("Try a shorter meeting, wider work hours, or a different date.", "សាកល្បងកិច្ចប្រជុំខ្លីជាងនេះ ម៉ោងធ្វើការវែងជាងនេះ ឬកាលបរិច្ឆេទផ្សេង។");
+  else
+    out.tip = kh(
+      "Try a shorter meeting, wider work hours, or a different date.",
+      "សាកល្បងកិច្ចប្រជុំខ្លីជាងនេះ ម៉ោងធ្វើការវែងជាងនេះ ឬកាលបរិច្ឆេទផ្សេង។",
+    );
   return out;
 }
 

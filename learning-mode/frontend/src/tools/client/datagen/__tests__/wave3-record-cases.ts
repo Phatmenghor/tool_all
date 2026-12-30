@@ -176,5 +176,5 @@ export const recordCases = {
   "windows-event-log-test-data-generator": "json",
   "withdrawal-test-data-generator": "json",
   "xml-data-generator": "xml",
-  "yaml-data-generator": "yaml"
+  "yaml-data-generator": "yaml",
 } as const;

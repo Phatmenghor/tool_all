@@ -84,9 +84,7 @@ async function buildSampleDocx(opts: {
         .join("")}</w:tbl>`
     : "";
 
-  const paraXml = opts.paragraphs
-    .map((p) => `<w:p><w:r><w:t xml:space="preserve">${p}</w:t></w:r></w:p>`)
-    .join("");
+  const paraXml = opts.paragraphs.map((p) => `<w:p><w:r><w:t xml:space="preserve">${p}</w:t></w:r></w:p>`).join("");
 
   const docXml = [
     '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',

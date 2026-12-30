@@ -10,7 +10,7 @@ export function BrandMark({ className }: { className?: string }) {
       focusable="false"
       viewBox="127 128 1000 1000"
       className={cn(
-        "size-[2.3125rem] shrink-0 transition-transform duration-200 md:size-[2.625rem] [a:active_&]:scale-95 [a:hover_&]:scale-105 motion-reduce:transform-none motion-reduce:transition-none",
+        "size-[2.3125rem] shrink-0 transition-transform duration-200 motion-reduce:transform-none motion-reduce:transition-none md:size-[2.625rem] [a:active_&]:scale-95 [a:hover_&]:scale-105",
         className,
       )}
     >

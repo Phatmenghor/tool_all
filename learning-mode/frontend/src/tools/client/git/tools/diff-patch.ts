@@ -837,8 +837,14 @@ export const patchTools: Record<string, GitTool> = {
         .join("\n");
       if (S(o, "wrap", "none") === "none") return out(`${diff}\n`, "converted.patch", { files: files.length }, "text/x-diff");
       // git am rejects a mail with an empty author, so an empty field falls back to a placeholder
-      const author = S(o, "author", "").replace(/[\r\n]+/g, " ").trim() || "Unknown <unknown@example.com>";
-      const subject = S(o, "subject", "").replace(/[\r\n]+/g, " ").trim() || "Apply converted diff";
+      const author =
+        S(o, "author", "")
+          .replace(/[\r\n]+/g, " ")
+          .trim() || "Unknown <unknown@example.com>";
+      const subject =
+        S(o, "subject", "")
+          .replace(/[\r\n]+/g, " ")
+          .trim() || "Apply converted diff";
       const mail = [
         `From ${sha1Hex(diff)} Mon Sep 17 00:00:00 2001`,
         `From: ${author}`,

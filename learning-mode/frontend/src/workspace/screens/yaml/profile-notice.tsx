@@ -26,11 +26,15 @@ export function YamlProfileNotice({ slug }: { slug: string }) {
       <AppPopoverContent align="start" className="max-h-[60dvh] w-[min(28rem,90vw)] space-y-3 overflow-auto text-sm">
         <div>
           <h3 className="font-medium">{t("yamlTools.profile.supports")}</h3>
-          <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">{locale === "kh" ? profile.supported.kh : profile.supported.en}</p>
+          <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">
+            {locale === "kh" ? profile.supported.kh : profile.supported.en}
+          </p>
         </div>
         <div>
           <h3 className="font-medium">{t("yamlTools.profile.excludes")}</h3>
-          <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">{locale === "kh" ? profile.unsupported.kh : profile.unsupported.en}</p>
+          <p className="mt-1 text-muted-foreground [overflow-wrap:anywhere]">
+            {locale === "kh" ? profile.unsupported.kh : profile.unsupported.en}
+          </p>
         </div>
       </AppPopoverContent>
     </AppPopover>

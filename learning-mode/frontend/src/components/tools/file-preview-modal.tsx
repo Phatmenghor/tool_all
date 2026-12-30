@@ -742,9 +742,7 @@ export function FilePreviewModal({ target, onClose }: FilePreviewModalProps) {
               className="shadow-2xs space-y-3 rounded-2xl border border-border/60 bg-background p-4 sm:p-5"
               aria-label={t("filePreview.slideN", { n: i + 1 })}
             >
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                {t("filePreview.slideN", { n: i + 1 })}
-              </p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t("filePreview.slideN", { n: i + 1 })}</p>
               {slide.lines.length === 0 && slide.imageUrls.length === 0 && (
                 <p className="text-sm italic text-muted-foreground">{t("filePreview.noText")}</p>
               )}

@@ -112,10 +112,7 @@ export function ToolFeedbackSection({ toolSlug, toolName }: { toolSlug: string; 
                   onClick={() => setRating(rating === n ? 0 : n)}
                   className="rounded p-0.5 transition-transform hover:scale-110 focus-visible:outline-2 focus-visible:outline-ring"
                 >
-                  <Star
-                    className={cn("h-7 w-7", n <= shown ? "fill-warning text-warning" : "text-muted-foreground")}
-                    aria-hidden="true"
-                  />
+                  <Star className={cn("h-7 w-7", n <= shown ? "fill-warning text-warning" : "text-muted-foreground")} aria-hidden="true" />
                 </AppToggleButton>
               ))}
               <span className="ml-2 text-sm tabular-nums text-muted-foreground">{rating ? `${rating}/5` : t("feedback.optional")}</span>

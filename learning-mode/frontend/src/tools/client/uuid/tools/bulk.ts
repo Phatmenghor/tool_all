@@ -699,7 +699,7 @@ const listTools: Record<string, IdTool> = {
       const blocks = sizes.map((n, i) => {
         const chunk = list.slice(at, at + n);
         at += n;
-        return `${labels ? khActive() ? `# ផ្នែកទី ${i + 1} ក្នុងចំណោម ${parts} (${n} ធាតុ)\n` : `# Part ${i + 1} of ${parts} (${n} items)\n` : ""}${chunk.join("\n")}`;
+        return `${labels ? (khActive() ? `# ផ្នែកទី ${i + 1} ក្នុងចំណោម ${parts} (${n} ធាតុ)\n` : `# Part ${i + 1} of ${parts} (${n} items)\n`) : ""}${chunk.join("\n")}`;
       });
       return out(blocks.join("\n\n"), "ids-parts.txt", { parts, total: list.length });
     },

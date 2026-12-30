@@ -57,7 +57,8 @@ export const isDateTime = (v: unknown): boolean =>
 export const isClock = (v: unknown) => typeof v === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
 
 /** RFC 9562 version 4, variant 10. */
-export const isUuid4 = (v: unknown) => typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v);
+export const isUuid4 = (v: unknown) =>
+  typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(v);
 
 export function luhn(pan: string): boolean {
   let sum = 0;
@@ -112,8 +113,14 @@ export const isPhone = (v: unknown) => {
   return !!m && CALLS.has(m[1]);
 };
 
-export const num = (lo: number, hi: number, decimals = 10) => (v: unknown) =>
-  typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi && Math.abs(v * 10 ** decimals - Math.round(v * 10 ** decimals)) < 1e-6;
+export const num =
+  (lo: number, hi: number, decimals = 10) =>
+  (v: unknown) =>
+    typeof v === "number" &&
+    Number.isFinite(v) &&
+    v >= lo &&
+    v <= hi &&
+    Math.abs(v * 10 ** decimals - Math.round(v * 10 ** decimals)) < 1e-6;
 export const int = (lo: number, hi: number) => (v: unknown) => Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi;
 export const oneOf = (list: string) => {
   const s = new Set(list.split("|"));

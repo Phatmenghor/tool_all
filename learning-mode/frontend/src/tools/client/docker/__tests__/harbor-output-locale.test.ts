@@ -5,24 +5,24 @@ import { run, yv } from "./a-util";
 
 afterEach(() => vi.unstubAllGlobals());
 
-it.each([
-  registryMorePart1["harbor-configuration-generator"],
-  stackSpecial["harbor-stack-generator"],
-])("translates Harbor password guidance in $slug", async (tool) => {
-  const options = { hostname: "registry.example.com", https: true };
-  const english = (await run(tool, "", options)).text;
-  vi.stubGlobal("document", { documentElement: { lang: "km" } });
-  const khmer = (await run(tool, "", options)).text;
+it.each([registryMorePart1["harbor-configuration-generator"], stackSpecial["harbor-stack-generator"]])(
+  "translates Harbor password guidance in $slug",
+  async (tool) => {
+    const options = { hostname: "registry.example.com", https: true };
+    const english = (await run(tool, "", options)).text;
+    vi.stubGlobal("document", { documentElement: { lang: "km" } });
+    const khmer = (await run(tool, "", options)).text;
 
-  expect(english).toContain("CHANGE BOTH PASSWORDS BEFORE RUNNING THE INSTALLER");
-  expect(khmer).toContain("ប្តូរពាក្យសម្ងាត់ទាំងពីរមុនដំណើរការកម្មវិធីដំឡើង");
-  expect(yv(khmer)).toEqual(yv(english));
-  expect(yv(khmer)).toMatchObject({
-    hostname: "registry.example.com",
-    harbor_admin_password: "CHANGE_ME_ADMIN_PASSWORD",
-    database: { password: "CHANGE_ME_DATABASE_PASSWORD" },
-  });
-});
+    expect(english).toContain("CHANGE BOTH PASSWORDS BEFORE RUNNING THE INSTALLER");
+    expect(khmer).toContain("ប្តូរពាក្យសម្ងាត់ទាំងពីរមុនដំណើរការកម្មវិធីដំឡើង");
+    expect(yv(khmer)).toEqual(yv(english));
+    expect(yv(khmer)).toMatchObject({
+      hostname: "registry.example.com",
+      harbor_admin_password: "CHANGE_ME_ADMIN_PASSWORD",
+      database: { password: "CHANGE_ME_DATABASE_PASSWORD" },
+    });
+  },
+);
 
 it("translates Harbor Project guidance and keeps the JSON and HTTPS command intact", async () => {
   const tool = registryMorePart1["harbor-project-configuration-generator"];

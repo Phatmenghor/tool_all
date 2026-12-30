@@ -8,8 +8,17 @@ import { output } from "./a03-util";
 
 const dirs: string[] = [];
 afterAll(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
-const env = { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1", GIT_AUTHOR_NAME: "Ada", GIT_AUTHOR_EMAIL: "ada@x.test", GIT_COMMITTER_NAME: "Ada", GIT_COMMITTER_EMAIL: "ada@x.test" };
-const git = (dir: string, args: string[], input?: string): string => execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", env, input, stdio: ["pipe", "pipe", "pipe"] });
+const env = {
+  ...process.env,
+  GIT_CONFIG_GLOBAL: "/dev/null",
+  GIT_CONFIG_NOSYSTEM: "1",
+  GIT_AUTHOR_NAME: "Ada",
+  GIT_AUTHOR_EMAIL: "ada@x.test",
+  GIT_COMMITTER_NAME: "Ada",
+  GIT_COMMITTER_EMAIL: "ada@x.test",
+};
+const git = (dir: string, args: string[], input?: string): string =>
+  execFileSync("git", ["-C", dir, ...args], { encoding: "utf8", env, input, stdio: ["pipe", "pipe", "pipe"] });
 function repo(files: Record<string, string | Buffer>): string {
   const dir = mkdtempSync(join(tmpdir(), "a03-df-"));
   dirs.push(dir);
@@ -19,10 +28,17 @@ function repo(files: Record<string, string | Buffer>): string {
   git(dir, ["commit", "-qm", "base"]);
   return dir;
 }
-const write = (dir: string, files: Record<string, string | Buffer>) => Object.entries(files).forEach(([f, c]) => writeFileSync(join(dir, f), c));
+const write = (dir: string, files: Record<string, string | Buffer>) =>
+  Object.entries(files).forEach(([f, c]) => writeFileSync(join(dir, f), c));
 
 const lines = (p: string, k: number) => Array.from({ length: k }, (_, i) => `${p} ${i + 1}`).join("\n") + "\n";
-const BASE = { "app.js": lines("line", 20), "old.txt": lines("gone", 3), "keep.py": "def f():\n    return 1\n", "ren.md": lines("doc", 10), "img.bin": Buffer.from([0, 1, 2, 3, 0]) };
+const BASE = {
+  "app.js": lines("line", 20),
+  "old.txt": lines("gone", 3),
+  "keep.py": "def f():\n    return 1\n",
+  "ren.md": lines("doc", 10),
+  "img.bin": Buffer.from([0, 1, 2, 3, 0]),
+};
 
 function change(): { dir: string; diff: string; numstat: [number, number, string][] } {
   const dir = repo(BASE);
@@ -48,7 +64,11 @@ const { diff, numstat } = change();
 const added = numstat.reduce((s, r) => s + r[0], 0);
 const deleted = numstat.reduce((s, r) => s + r[1], 0);
 
-const need = (out: string, parts: string[]) => expect(parts.filter((p) => !out.includes(p)), out).toEqual([]);
+const need = (out: string, parts: string[]) =>
+  expect(
+    parts.filter((p) => !out.includes(p)),
+    out,
+  ).toEqual([]);
 
 describe("A03 diff tools against git", () => {
   it("oracle sanity: git counted the changes we made", () => {
@@ -88,7 +108,15 @@ describe("A03 diff tools against git", () => {
     need(out, ["app.js", "old.txt", "new.txt", "renamed.md", "ren.md", "img.bin", "extra A"]);
   });
   it("git-diff-analyzer", async () => {
-    need(await output("git-diff-analyzer", {}, diff), ["Files              : 6", `Lines added        : ${added}`, `Lines deleted      : ${deleted}`, "Binary files       : 1", "img.bin: binary file", "keep.py: whitespace-only change", "old.txt: file deleted"]);
+    need(await output("git-diff-analyzer", {}, diff), [
+      "Files              : 6",
+      `Lines added        : ${added}`,
+      `Lines deleted      : ${deleted}`,
+      "Binary files       : 1",
+      "img.bin: binary file",
+      "keep.py: whitespace-only change",
+      "old.txt: file deleted",
+    ]);
   });
   it("git-diff-formatter", async () => {
     const out = await output("git-diff-formatter", { sort: true, dropIndex: true }, diff);
@@ -118,7 +146,10 @@ describe("A03 diff tools against git", () => {
   });
   it("git-diff-side-by-side-viewer", async () => {
     const out = await output("git-diff-side-by-side-viewer", { width: 40 }, diff);
-    expect(out.split("\n").some((l) => l.includes("line 3") && l.includes("line three")), out).toBe(true);
+    expect(
+      out.split("\n").some((l) => l.includes("line 3") && l.includes("line three")),
+      out,
+    ).toBe(true);
   });
   it("git-diff-unified-viewer", async () => {
     need(await output("git-diff-unified-viewer", { context: 1, lineNumbers: true }, diff), ["line three", "line 4", "extra B"]);
@@ -164,7 +195,11 @@ describe("A03 diff tools against git", () => {
   });
   it("git-patch-validator", async () => {
     const good = await output("git-patch-validator", {}, mbox);
-    const bad = await output("git-patch-validator", {}, mbox.replace(/^@@ -(\d+),(\d+)/m, (_, a, b) => `@@ -${a},${Number(b) + 3}`));
+    const bad = await output(
+      "git-patch-validator",
+      {},
+      mbox.replace(/^@@ -(\d+),(\d+)/m, (_, a, b) => `@@ -${a},${Number(b) + 3}`),
+    );
     expect(good).not.toMatch(/\[error\]|invalid|"valid": *false/i);
     expect(bad, bad).toMatch(/error|invalid|false|mismatch/i);
   });
@@ -197,14 +232,20 @@ describe("A03 diff tools against git", () => {
     expect(readFileSync(join(dir, "f.txt"), "utf8")).toBe("A\nb\nc\nd\ne\nf\ng\nh\ni\nJ\n");
   });
   it("git-patch-reverse-generator", async () => {
-    const text = git(repo({ "f.txt": "a\nb\n" }), ["rev-parse", "HEAD"]) && "diff --git a/f.txt b/f.txt\n--- a/f.txt\n+++ b/f.txt\n@@ -1,2 +1,3 @@\n a\n-b\n+B\n+c\n";
+    const text =
+      git(repo({ "f.txt": "a\nb\n" }), ["rev-parse", "HEAD"]) &&
+      "diff --git a/f.txt b/f.txt\n--- a/f.txt\n+++ b/f.txt\n@@ -1,2 +1,3 @@\n a\n-b\n+B\n+c\n";
     const out = await output("git-patch-reverse-generator", {}, text);
     const dir = repo({ "f.txt": "a\nB\nc\n" });
     git(dir, ["apply", "-"], out.slice(out.indexOf("diff --git")));
     expect(readFileSync(join(dir, "f.txt"), "utf8")).toBe("a\nb\n");
   });
   it("git-patch-apply-command-generator", async () => {
-    const out = await output("git-patch-apply-command-generator", { file: "c.patch", tool: "apply", threeWay: true, reverse: true, strip: 1, whitespace: "fix" }, "");
+    const out = await output(
+      "git-patch-apply-command-generator",
+      { file: "c.patch", tool: "apply", threeWay: true, reverse: true, strip: 1, whitespace: "fix" },
+      "",
+    );
     need(out, ["git apply --check -R --3way --whitespace=fix c.patch", "git apply -R --3way --whitespace=fix c.patch"]);
   });
   it("git-patch-applicability-checker", async () => {
@@ -226,7 +267,8 @@ describe("A03 diff tools against git", () => {
     expect(readFileSync(join(dir, "keep.py"), "utf8")).toContain("return 2");
   });
   it("unified-diff-to-git-patch-converter", async () => {
-    const plain = "diff -u a/f.txt b/f.txt\n--- a/f.txt\t2026-01-01 10:00:00.000000000 +0000\n+++ b/f.txt\t2026-01-02 10:00:00.000000000 +0000\n@@ -1,2 +1,2 @@\n a\n-b\n+B\n";
+    const plain =
+      "diff -u a/f.txt b/f.txt\n--- a/f.txt\t2026-01-01 10:00:00.000000000 +0000\n+++ b/f.txt\t2026-01-02 10:00:00.000000000 +0000\n@@ -1,2 +1,2 @@\n a\n-b\n+B\n";
     const out = await output("unified-diff-to-git-patch-converter", { strip: 1, wrap: "mail", subject: "Sub Q" }, plain);
     const dir = repo({ "f.txt": "a\nb\n" });
     git(dir, ["am", "-q"], out);
@@ -234,7 +276,11 @@ describe("A03 diff tools against git", () => {
     expect(git(dir, ["log", "--format=%s", "-1"])).toBe("Sub Q\n");
   });
   it("git-patch-sensitive-data-detector", async () => {
-    const out = await output("git-patch-sensitive-data-detector", {}, 'diff --git a/c.js b/c.js\n--- a/c.js\n+++ b/c.js\n@@ -1 +1,2 @@\n x\n+const k = "AKIAZ7XQ2LMN4PKR8VTB";\n');
+    const out = await output(
+      "git-patch-sensitive-data-detector",
+      {},
+      'diff --git a/c.js b/c.js\n--- a/c.js\n+++ b/c.js\n@@ -1 +1,2 @@\n x\n+const k = "AKIAZ7XQ2LMN4PKR8VTB";\n',
+    );
     need(out, ["c.js", "AWS"]);
     expect(out).not.toContain("AKIAZ7XQ2LMN4PKR8VTB");
   });

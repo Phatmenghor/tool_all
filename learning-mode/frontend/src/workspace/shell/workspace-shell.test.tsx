@@ -140,7 +140,11 @@ it("scrolls a workspace that is partly off screen back into view when a result o
 it("phone: the highlighted segment always matches the visible pane, also after the auto-switch on a result", async () => {
   const user = userEvent.setup();
   const rerender = setup(true);
-  const selected = () => screen.getAllByRole("tab").filter((t) => t.getAttribute("aria-selected") === "true").map((t) => t.textContent);
+  const selected = () =>
+    screen
+      .getAllByRole("tab")
+      .filter((t) => t.getAttribute("aria-selected") === "true")
+      .map((t) => t.textContent);
   expect(selected()).toEqual(["Input"]);
   expect(screen.getByText("Submit")).toBeInTheDocument();
   rerender({ done: true });

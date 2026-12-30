@@ -53,7 +53,11 @@ export default function EndpointSidebar({ selected, search, onSearch, onSelect }
           </div>
         ) : (
           Object.entries(groups).map(([name, ops]) => (
-            <details key={name} open={!!query || ops?.includes(selected)} className="rounded-xl border border-border/60 bg-muted/15 px-2 py-1.5">
+            <details
+              key={name}
+              open={!!query || ops?.includes(selected)}
+              className="rounded-xl border border-border/60 bg-muted/15 px-2 py-1.5"
+            >
               <summary className="flex cursor-pointer items-center justify-between gap-2 px-1 py-1 text-xs font-medium text-foreground">
                 <span className="min-w-0 truncate">{name}</span>
                 <AppBadge soft className="shrink-0 tabular-nums">

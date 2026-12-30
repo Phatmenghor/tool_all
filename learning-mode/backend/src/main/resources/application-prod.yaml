@@ -18,17 +18,6 @@ spring:
       timeout: 2s
   cache:
     type: redis
-  mail:
-    host: "${MAIL_HOST:smtp.gmail.com}"
-    port: "${MAIL_PORT:587}"
-    username: "${MAIL_USERNAME:}"
-    password: "${MAIL_PASSWORD:}"
-    properties:
-      mail.smtp.auth: "${MAIL_SMTP_AUTH:true}"
-      mail.smtp.starttls.enable: "${MAIL_SMTP_STARTTLS_ENABLE:true}"
-      mail.smtp.connectiontimeout: "${MAIL_SMTP_CONNECTION_TIMEOUT:5000}"
-      mail.smtp.timeout: "${MAIL_SMTP_TIMEOUT:5000}"
-      mail.smtp.writetimeout: "${MAIL_SMTP_WRITE_TIMEOUT:5000}"
   jpa:
     open-in-view: false
     hibernate:
@@ -51,7 +40,6 @@ server:
     min-response-size: 2048
 
 management:
-  health.mail.enabled: false
   endpoints.web:
     exposure.include: health,info,metrics,prometheus
     base-path: /actuator
@@ -82,9 +70,9 @@ app:
   login-lockout:
     max-failures: ${LOGIN_MAX_FAILURES:5}
     window-minutes: ${LOGIN_LOCK_MINUTES:15}
-  name: ShadowTools SaaS Platform
+  name: Learning Mode
   version: 1.0.0
-  description: ShadowTools - movie streaming platform API
+  description: Learning Mode - online tools platform API
   init:
     create-admin: true
     admin-email: "${APP_ADMIN_EMAIL:phatmenghor19@gmail.com}"

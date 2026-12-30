@@ -16,7 +16,12 @@ for (const [slug, input, dialect, expected] of [
 ] as const) {
   kat(category, slug, "hand-expanded cron field", async () => {
     const result = await check(slug, input, { dialect });
-    expect(result.split("\n").find((line: string) => line.startsWith("Selected values"))?.split(": ")[1]).toBe(expected);
+    expect(
+      result
+        .split("\n")
+        .find((line: string) => line.startsWith("Selected values"))
+        ?.split(": ")[1],
+    ).toBe(expected);
     await expect(check(slug, "", { dialect })).rejects.toThrow();
   });
 }

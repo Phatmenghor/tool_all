@@ -20,7 +20,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "ui-field group flex h-[var(--control-md)] w-full rounded-xl cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap px-3 py-1 text-sm text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground coarse:min-h-[var(--touch-target)] [&>span]:min-w-0 [&>span]:truncate",
+      "ui-field group flex h-[var(--control-md)] w-full cursor-pointer select-none items-center justify-between gap-2 whitespace-nowrap rounded-xl px-3 py-1 text-sm text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50 data-[placeholder]:text-muted-foreground coarse:min-h-[var(--touch-target)] [&>span]:min-w-0 [&>span]:truncate",
       className,
     )}
     {...props}
@@ -99,7 +99,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex min-h-11 w-full cursor-pointer select-none items-center break-words rounded-lg py-2 pl-3 pr-9 text-sm focus:bg-accent focus:text-accent-foreground data-[state=checked]:bg-selected data-[state=checked]:text-selected-foreground data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50",
+      "relative flex min-h-11 w-full cursor-pointer select-none items-center break-words rounded-lg py-2 pl-3 pr-9 text-sm focus:bg-accent focus:text-accent-foreground data-[disabled]:cursor-not-allowed data-[state=checked]:bg-selected data-[state=checked]:text-selected-foreground data-[disabled]:opacity-50",
       className,
     )}
     {...props}

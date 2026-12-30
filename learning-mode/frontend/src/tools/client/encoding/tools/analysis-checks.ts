@@ -325,7 +325,12 @@ function diagnose(text: string, symptom: string): Diagnosis[] {
       ],
     );
   const c = text.replace(/\s+/g, "");
-  if (c.length >= 12 && !/ /.test(text.trim()) && /^[A-Za-z0-9+/_-]+={0,2}$/.test(c) && (/[0-9+/_=-]/.test(c) || (/[a-z]/.test(c) && /[A-Z]/.test(c)))) {
+  if (
+    c.length >= 12 &&
+    !/ /.test(text.trim()) &&
+    /^[A-Za-z0-9+/_-]+={0,2}$/.test(c) &&
+    (/[0-9+/_=-]/.test(c) || (/[a-z]/.test(c) && /[A-Z]/.test(c)))
+  ) {
     if (/[-_]/.test(c) && /[+/]/.test(c))
       add(
         "base64-mixed",
@@ -594,10 +599,12 @@ export const checkTools: Record<string, EncTool> = {
               status: "skipped",
               encodedBytes: null,
               firstMismatch: null,
-              note: pick(D(
-                "Z85 only encodes whole 4-byte groups (input is not a multiple of 4)",
-                "Z85 អាចអ៊ិនកូដតែក្រុមដែលមាន 4 បៃពេញប៉ុណ្ណោះ (ចំនួនបៃបញ្ចូលមិនមែនជាពហុគុណនៃ 4 ទេ)។",
-              )),
+              note: pick(
+                D(
+                  "Z85 only encodes whole 4-byte groups (input is not a multiple of 4)",
+                  "Z85 អាចអ៊ិនកូដតែក្រុមដែលមាន 4 បៃពេញប៉ុណ្ណោះ (ចំនួនបៃបញ្ចូលមិនមែនជាពហុគុណនៃ 4 ទេ)។",
+                ),
+              ),
             };
           return { codec: id, status: "error", encodedBytes: null, firstMismatch: null, note: e instanceof Error ? e.message : String(e) };
         }

@@ -22,7 +22,11 @@ export function ToolCard({ tool }: { tool: ToolSummary }) {
         />
         <ToolTitle title={tool.name} as="h3" className="title-tool-card flex-1">
           {/* The link covers the card, so its tooltip is where the clamped description can be read in full. */}
-          <Link href={ROUTES.PUBLIC.TOOL(tool.slug)} title={description} className="outline-none after:absolute after:inset-0 after:content-['']">
+          <Link
+            href={ROUTES.PUBLIC.TOOL(tool.slug)}
+            title={description}
+            className="outline-none after:absolute after:inset-0 after:content-['']"
+          >
             {tool.name}
           </Link>
         </ToolTitle>

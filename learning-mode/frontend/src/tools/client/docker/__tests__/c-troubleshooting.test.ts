@@ -20,7 +20,12 @@ describe("troubleshooting tools", () => {
       "ការវិភាគកំហុស Push Docker Image",
       "push-immutable",
     ],
-    ["docker-compose-error-analyzer", "yaml: line 7: mapping values are not allowed in this context", "ការវិភាគកំហុស Docker Compose", "compose-yaml"],
+    [
+      "docker-compose-error-analyzer",
+      "yaml: line 7: mapping values are not allowed in this context",
+      "ការវិភាគកំហុស Docker Compose",
+      "compose-yaml",
+    ],
     [
       "docker-compose-dependency-error-analyzer",
       "dependency failed to start: container db is unhealthy",

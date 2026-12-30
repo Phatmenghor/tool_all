@@ -103,7 +103,8 @@ export function ResultPane({
   const cronTool = tool.categorySlug === "cron-tools" || tool.subcategorySlug === "cron-tools";
   const outputMime = output?.file?.mime;
   // A Markdown report is drawn for every tool except those whose job is to edit Markdown text (the source is the answer there).
-  const markdownPage = outputMime === "text/markdown" && hasText && shape.outputLanguage !== "markdown" && shape.inputLanguage !== "markdown";
+  const markdownPage =
+    outputMime === "text/markdown" && hasText && shape.outputLanguage !== "markdown" && shape.inputLanguage !== "markdown";
   const htmlPage = (cronTool && outputMime === "text/html" && hasText) || markdownPage;
   const hasTree = parsed.ok && typeof parsed.value === "object" && parsed.value !== null;
   const views = useMemo(() => {

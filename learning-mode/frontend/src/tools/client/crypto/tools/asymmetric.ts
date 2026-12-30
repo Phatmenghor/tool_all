@@ -203,9 +203,7 @@ function sigTools(slugAlg: SigAlg | null, file: boolean): { gen: CTool; val: CTo
         o.int("saltLength", 32, 0, 512),
       );
       const isKhmer = typeof document !== "undefined" && document.documentElement.lang === "km";
-      const validMessage = isKhmer
-        ? "ហត្ថលេខាមានសុពលភាពសម្រាប់ទិន្នន័យបញ្ចូល និងសោនេះ។"
-        : "Signature is valid for this exact input and key.";
+      const validMessage = isKhmer ? "ហត្ថលេខាមានសុពលភាពសម្រាប់ទិន្នន័យបញ្ចូល និងសោនេះ។" : "Signature is valid for this exact input and key.";
       const invalidMessage = isKhmer
         ? "មិនអាចផ្ទៀងផ្ទាត់ហត្ថលេខាបានទេ។ សូមពិនិត្យសោ ទិន្នន័យបញ្ចូល មុខងារហាស និងទម្រង់ហត្ថលេខា ឬពិនិត្យថាតើទិន្នន័យត្រូវបានកែប្រែឬអត់។"
         : "Signature does NOT verify: wrong key, wrong input, wrong hash/format or tampered data.";

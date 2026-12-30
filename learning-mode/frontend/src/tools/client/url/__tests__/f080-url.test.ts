@@ -3,7 +3,7 @@ import { URL_ENGINES } from "..";
 import type { TextOut } from "../../shared/report";
 
 async function run(slug: string, text = "", options = {}) {
-  return await URL_ENGINES[slug]({text, options}) as TextOut;
+  return (await URL_ENGINES[slug]({ text, options })) as TextOut;
 }
 
 it.each([
@@ -13,7 +13,11 @@ it.each([
   ["public-suffix-reference", "suffix co.uk, registrable domain example.co.uk", "suffix github.io, registrable domain me.github.io"],
   ["punycode-reference", new URL("https://bücher.example").hostname, new URL("https://münchen.de").hostname],
   ["signed-url-reference", "X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Expires=300&X-Amz-Signature="],
-  ["jdbc-connection-url-reference", "jdbc:postgresql://db.example.com:5432/shop?sslmode=verify-full", "jdbc:mysql://db.example.com:3306/shop?sslMode=VERIFY_IDENTITY"],
+  [
+    "jdbc-connection-url-reference",
+    "jdbc:postgresql://db.example.com:5432/shop?sslmode=verify-full",
+    "jdbc:mysql://db.example.com:3306/shop?sslMode=VERIFY_IDENTITY",
+  ],
   ["url-development-best-practices", "good: const u = new URL('https://api.test/search'); u.searchParams.set('q', userInput);"],
   ["rfc-3986-reference", "scheme 'https', authority 'a.test:8', path '/p', query 'q', fragment 'f'"],
   ["rfc-3987-reference", new URL("https://ខ្មែរ.example/ផ្លូវ?q=ក").href],
@@ -24,9 +28,8 @@ it.each([
 });
 
 it("route mappings", async () => {
-  expect((await run("nginx-redirect-rule-generator", "/one -> /two 307")).text)
-    .toContain("location = /one {\n    return 307 /two;\n}");
-  const page = await run("nextjs-route-generator", "/team/:member", {kind:"page"});
+  expect((await run("nginx-redirect-rule-generator", "/one -> /two 307")).text).toContain("location = /one {\n    return 307 /two;\n}");
+  const page = await run("nextjs-route-generator", "/team/:member", { kind: "page" });
   expect(page.text).toContain("app/team/[member]/page.tsx");
   expect(page.text).toContain("const { member } = await params;");
   const spring = await run("spring-boot-route-generator", "DELETE /team/:member");
@@ -50,7 +53,7 @@ it.each([
 });
 
 it("spring strict expansion", async () => {
-  const result = await run("spring-uricomponentsbuilder-generator", "https://site.test/{id}", {values:"id=a/b c"});
+  const result = await run("spring-uricomponentsbuilder-generator", "https://site.test/{id}", { values: "id=a/b c" });
   expect(result.meta.expectedOutput).toBe("https://site.test/a%2Fb%20c");
   expect(result.text).toMatch(/\.encode\(\)\s*\.buildAndExpand\(/);
 });

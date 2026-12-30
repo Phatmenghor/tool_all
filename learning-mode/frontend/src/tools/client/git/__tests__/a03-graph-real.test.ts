@@ -6,7 +6,11 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { output } from "./a03-util";
 
-const squash = (s: string) => s.split("\n").map((l) => l.replace(/^([*|\\/ ]+)/, (g) => g.replace(/ /g, "")).replace(/\s+$/, "")).filter(Boolean);
+const squash = (s: string) =>
+  s
+    .split("\n")
+    .map((l) => l.replace(/^([*|\\/ ]+)/, (g) => g.replace(/ /g, "")).replace(/\s+$/, ""))
+    .filter(Boolean);
 
 describe("A03 graph against git", () => {
   it("git-commit-tree-visualizer", async () => {
@@ -15,7 +19,20 @@ describe("A03 graph against git", () => {
     try {
       let t = 1_700_000_000;
       const git = (...a: string[]) =>
-        execFileSync("git", ["-C", dir, ...a], { encoding: "utf8", env: { ...process.env, GIT_CONFIG_GLOBAL: "/dev/null", GIT_CONFIG_NOSYSTEM: "1", GIT_AUTHOR_NAME: "A", GIT_AUTHOR_EMAIL: "a@x", GIT_COMMITTER_NAME: "A", GIT_COMMITTER_EMAIL: "a@x", GIT_AUTHOR_DATE: `${t} +0000`, GIT_COMMITTER_DATE: `${t++} +0000` } });
+        execFileSync("git", ["-C", dir, ...a], {
+          encoding: "utf8",
+          env: {
+            ...process.env,
+            GIT_CONFIG_GLOBAL: "/dev/null",
+            GIT_CONFIG_NOSYSTEM: "1",
+            GIT_AUTHOR_NAME: "A",
+            GIT_AUTHOR_EMAIL: "a@x",
+            GIT_COMMITTER_NAME: "A",
+            GIT_COMMITTER_EMAIL: "a@x",
+            GIT_AUTHOR_DATE: `${t} +0000`,
+            GIT_COMMITTER_DATE: `${t++} +0000`,
+          },
+        });
       const commit = (m: string) => git("commit", "-q", "--allow-empty", "-m", m);
       git("init", "-q", "-b", "main");
       commit("Start");

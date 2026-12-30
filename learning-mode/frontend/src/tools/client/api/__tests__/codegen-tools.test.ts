@@ -6,7 +6,8 @@ import path from "node:path";
 import ts from "typescript";
 import { TextOut } from "../../shared/report";
 import { CODEGEN_TOOLS } from "../tools/codegen-tools";
-import { bundle,
+import {
+  bundle,
   camel,
   checkBaseUrl,
   checkPackage,

@@ -387,7 +387,19 @@ export function filterVisibleJwtFields(
   if (slug === "jwt-encoder-decoder") {
     const mode = val("mode");
     if (mode === "decode") {
-      for (const n of ["header", "payload", "algorithm", "secret", "secretEncoding", "key", "kid", "allowUnsigned", "expiresIn", "notBefore", "addJti"]) {
+      for (const n of [
+        "header",
+        "payload",
+        "algorithm",
+        "secret",
+        "secretEncoding",
+        "key",
+        "kid",
+        "allowUnsigned",
+        "expiresIn",
+        "notBefore",
+        "addJti",
+      ]) {
         hidden.add(n);
       }
     } else if (mode === "encode") {
@@ -541,10 +553,7 @@ export function filterVisibleJwtFields(
     }
   }
 
-  if (
-    (slug === "oauth-authorization-url-generator" || slug === "oauth-authorization-request-builder") &&
-    val("codeMethod") === "none"
-  ) {
+  if ((slug === "oauth-authorization-url-generator" || slug === "oauth-authorization-request-builder") && val("codeMethod") === "none") {
     hidden.add("codeVerifier");
   }
 

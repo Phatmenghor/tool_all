@@ -66,10 +66,7 @@ export function ReportLines({ text }: { text: string }) {
               className={cn(
                 "whitespace-pre px-3 leading-6",
                 TONE[lineTone(l, invalid)],
-                status &&
-                  (valid
-                    ? "bg-success/10 font-medium text-success"
-                    : "bg-destructive/10 font-medium text-destructive"),
+                status && (valid ? "bg-success/10 font-medium text-success" : "bg-destructive/10 font-medium text-destructive"),
                 i === 0 && !status && lineTone(l, invalid) === "plain" && "font-medium",
               )}
             >
@@ -85,8 +82,7 @@ export function ReportLines({ text }: { text: string }) {
 function ResultTable({ table }: { table: ReturnType<typeof jsonTablePage> }) {
   const { t, locale } = useOptionalI18n();
   const { columns, rows, total, from, to, page, pages } = table;
-  if (!rows.length || !columns.length)
-    return <Note>{locale === "kh" ? "គ្មានជួរដេកត្រូវបង្ហាញទេ។" : "No rows to display."}</Note>;
+  if (!rows.length || !columns.length) return <Note>{locale === "kh" ? "គ្មានជួរដេកត្រូវបង្ហាញទេ។" : "No rows to display."}</Note>;
 
   const data = {
     columns,
@@ -174,7 +170,12 @@ export function BinaryTextInput(p: LayoutProps) {
   const upload = useRef(0);
   const value = spec ? p.session.inputText(spec.id) : "";
   const resetCount = p.session.resetCount;
-  useEffect(() => () => { upload.current += 1; }, [value, resetCount]);
+  useEffect(
+    () => () => {
+      upload.current += 1;
+    },
+    [value, resetCount],
+  );
   if (!spec) return null;
   const kh = locale === "kh";
   const field = spec.kind === "field" ? spec.field : null;

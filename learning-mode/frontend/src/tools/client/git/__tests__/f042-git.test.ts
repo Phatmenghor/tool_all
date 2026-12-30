@@ -55,7 +55,17 @@ const rejects = async (slug: string, text: string, o: Record<string, unknown>) =
 
 describe("GitOps and platform YAML", () => {
   it("argo-cd: parsed manifest carries the options; automated off drops syncPolicy.automated", async () => {
-    const y: any = parse(await run(T("argo-cd-gitops-configuration-generator"), "", { name: "web", repo: "https://git.example.com/a/b.git", path: "p/q", revision: "v1", namespace: "ns", prune: true, selfHeal: false }));
+    const y: any = parse(
+      await run(T("argo-cd-gitops-configuration-generator"), "", {
+        name: "web",
+        repo: "https://git.example.com/a/b.git",
+        path: "p/q",
+        revision: "v1",
+        namespace: "ns",
+        prune: true,
+        selfHeal: false,
+      }),
+    );
     expect(y.apiVersion).toBe("argoproj.io/v1alpha1");
     expect(y.kind).toBe("Application");
     expect(y.metadata.name).toBe("web");
@@ -73,7 +83,15 @@ describe("GitOps and platform YAML", () => {
     await rejects("argo-cd-gitops-configuration-generator", "", { namespace: "a b" });
   });
   it("flux: two documents GitRepository + Kustomization that reference each other", async () => {
-    const docs = parseAllDocuments(await run(T("flux-gitops-configuration-generator"), "", { name: "fleet", branch: "dev", path: "./c/x", interval: "5m", prune: false })).map((d) => d.toJS());
+    const docs = parseAllDocuments(
+      await run(T("flux-gitops-configuration-generator"), "", {
+        name: "fleet",
+        branch: "dev",
+        path: "./c/x",
+        interval: "5m",
+        prune: false,
+      }),
+    ).map((d) => d.toJS());
     expect(docs).toHaveLength(2);
     expect(docs[0].kind).toBe("GitRepository");
     expect(docs[0].spec.ref.branch).toBe("dev");
@@ -130,7 +148,10 @@ describe("GitOps and platform YAML", () => {
     await rejects("forgejo-actions-workflow-generator", "", { branch: "x\nkind: y" });
   });
   it("bug report and feature request templates: GitHub issue form YAML / GitLab markdown", async () => {
-    for (const [slug, id] of [["bug-report-template-generator", "Bug report"], ["feature-request-template-generator", "Feature request"]] as const) {
+    for (const [slug, id] of [
+      ["bug-report-template-generator", "Bug report"],
+      ["feature-request-template-generator", "Feature request"],
+    ] as const) {
       const y: any = parse(await run(T(slug), "", { platform: "github", title: "[X]:", labels: "one, two" }));
       expect(y.name).toBe(id);
       expect(y.title).toBe("[X]:");
@@ -149,7 +170,13 @@ describe("GitOps and platform YAML", () => {
 
 describe("shell generators run under bash and the real tools", () => {
   it("azure-devops branch policy: bash -n; counts, branch and flags follow the options", async () => {
-    const out = await run(T("azure-devops-branch-policy-generator"), "", { repoId: "r-1", branch: "release", reviewers: 3, buildId: "42", squashOnly: true });
+    const out = await run(T("azure-devops-branch-policy-generator"), "", {
+      repoId: "r-1",
+      branch: "release",
+      reviewers: 3,
+      buildId: "42",
+      squashOnly: true,
+    });
     bashN(out);
     const lines = out.split("\n").filter((l) => l.startsWith("az repos policy"));
     expect(lines.length).toBeGreaterThanOrEqual(4);
@@ -161,14 +188,25 @@ describe("shell generators run under bash and the real tools", () => {
     await rejects("azure-devops-branch-policy-generator", "", { branch: "x; rm -rf /" });
   });
   it("azure-devops repository configuration: bash -n and the documented ssh remote form", async () => {
-    const out = await run(T("azure-devops-repository-configuration-generator"), "", { organization: "https://dev.azure.com/acme", project: "Web", repo: "web-app", defaultBranch: "main" });
+    const out = await run(T("azure-devops-repository-configuration-generator"), "", {
+      organization: "https://dev.azure.com/acme",
+      project: "Web",
+      repo: "web-app",
+      defaultBranch: "main",
+    });
     bashN(out);
     expect(out).toContain("git remote add origin git@ssh.dev.azure.com:v3/acme/Web/web-app");
     expect(out).toContain("--default-branch refs/heads/main");
     await rejects("azure-devops-repository-configuration-generator", "", { organization: "http://evil.example.com" });
   });
   it("bitbucket restrictions: JSON bodies parse; kinds are the documented API kinds; bash -n", async () => {
-    const out = await run(T("bitbucket-branch-restriction-generator"), "", { workspace: "acme", repo: "web-app", pattern: "release/*", approvals: 2, builds: true });
+    const out = await run(T("bitbucket-branch-restriction-generator"), "", {
+      workspace: "acme",
+      repo: "web-app",
+      pattern: "release/*",
+      approvals: 2,
+      builds: true,
+    });
     bashN(out);
     const j = dataJson(out) as any[];
     expect(j.map((x) => x.kind)).toEqual(["force", "delete", "require_approvals_to_merge", "require_passing_builds_to_merge"]);
@@ -181,14 +219,28 @@ describe("shell generators run under bash and the real tools", () => {
     await rejects("bitbucket-branch-restriction-generator", "", { approvals: 99 });
   });
   it("bitbucket repository configuration: JSON body and bash -n; a quote in the description stays valid JSON", async () => {
-    const out = await run(T("bitbucket-repository-configuration-generator"), "", { workspace: "team", repo: "api", mainBranch: "trunk", private: false, description: `It's "quoted"` });
+    const out = await run(T("bitbucket-repository-configuration-generator"), "", {
+      workspace: "team",
+      repo: "api",
+      mainBranch: "trunk",
+      private: false,
+      description: `It's "quoted"`,
+    });
     bashN(out);
     const j = dataJson(out.replace(/'\\''/g, "'")) as any[];
     expect(j[0]).toMatchObject({ is_private: false, description: `It's "quoted"`, mainbranch: { type: "branch", name: "trunk" } });
     expect(out).toContain("/repositories/team/api");
   });
   it("forgejo repository configuration: JSON bodies and bash -n", async () => {
-    const out = await run(T("forgejo-repository-configuration-generator"), "", { host: "https://git.example.com", owner: "o", repo: "r", defaultBranch: "dev", squash: false, rebase: true, approvals: 3 });
+    const out = await run(T("forgejo-repository-configuration-generator"), "", {
+      host: "https://git.example.com",
+      owner: "o",
+      repo: "r",
+      defaultBranch: "dev",
+      squash: false,
+      rebase: true,
+      approvals: 3,
+    });
     bashN(out);
     const j = dataJson(out) as any[];
     expect(j[0]).toMatchObject({ default_branch: "dev", allow_squash_merge: false, allow_rebase: true });
@@ -198,7 +250,11 @@ describe("shell generators run under bash and the real tools", () => {
     await rejects("forgejo-repository-configuration-generator", "", { host: "ftp://x" });
   });
   it("git-alias-generator: running the commands makes git store exactly those aliases; the [alias] block parses", async () => {
-    const out = await run(T("git-alias-generator"), "", { preset: "all", custom: "wip=commit -am WIP\nq=!echo 'hi there'", scope: "global" });
+    const out = await run(T("git-alias-generator"), "", {
+      preset: "all",
+      custom: "wip=commit -am WIP\nq=!echo 'hi there'",
+      scope: "global",
+    });
     const home = tmp();
     const cfg = join(home, "gitconfig");
     const cmds = out.split("\n").filter((l) => l.startsWith("git config --global alias."));
@@ -235,7 +291,8 @@ describe("shell generators run under bash and the real tools", () => {
     await rejects("git-alias-manager", "", {});
   });
   it("git-almalinux installer: bash -n for both methods; source URL and tarball names follow the version; bad versions rejected", async () => {
-    for (const method of ["package", "source"]) bashN(await run(T("git-almalinux-installation-generator"), "", { method, version: "2.50.1" }));
+    for (const method of ["package", "source"])
+      bashN(await run(T("git-almalinux-installation-generator"), "", { method, version: "2.50.1" }));
     const src = await run(T("git-almalinux-installation-generator"), "", { method: "source", version: "2.45.2" });
     expect(src).toContain("git-2.45.2.tar.xz");
     expect(src).toContain("https://mirrors.edge.kernel.org/pub/software/scm/git/");
@@ -249,14 +306,17 @@ describe("shell generators run under bash and the real tools", () => {
     writeFileSync(join(repo, "a"), "1");
     git(repo, "add", "a");
     git(repo, "commit", "-q", "-m", "c1");
-    const out = await run(T("git-annotated-tag-generator"), "", { tagName: "v2.0.0", message: "Release 2.0.0\n\nBreaking: it's \"new\"; $(id) `x`." });
+    const out = await run(T("git-annotated-tag-generator"), "", {
+      tagName: "v2.0.0",
+      message: 'Release 2.0.0\n\nBreaking: it\'s "new"; $(id) `x`.',
+    });
     const cmd = out.split("\n").find((l) => l.startsWith("git tag"))!;
     bashN(cmd);
     const r = spawnSync("bash", ["-c", cmd], { cwd: repo, env: GENV(repo + "-home") as never, encoding: "utf8" });
     expect(r.status, r.stderr).toBe(0);
     expect(git(repo, "cat-file", "-t", "v2.0.0").trim()).toBe("tag");
     const body = git(repo, "tag", "-l", "--format=%(contents)", "v2.0.0").trim();
-    expect(body).toBe("Release 2.0.0\n\nBreaking: it's \"new\"; $(id) `x`.");
+    expect(body).toBe('Release 2.0.0\n\nBreaking: it\'s "new"; $(id) `x`.');
     // names git itself refuses are refused here too
     for (const bad of ["a b", "a..b", "-x", "v1.0.lock", "a~1", "a^", "a:b", "a\\b", "@{x}", ""]) {
       const ok = spawnSync("git", ["check-ref-format", `refs/tags/${bad}`]).status === 0;
@@ -274,9 +334,20 @@ describe("shell generators run under bash and the real tools", () => {
 describe("commits", () => {
   it("conventional-commit-generator: committing with the generated command yields exactly the generated message", async () => {
     const repo = newRepo();
-    const out = await run(T("conventional-commit-generator"), "", { type: "fix", scope: "api", description: "it's a \"fix\"", body: "Body line 1\n\nBody 2 $(id)", breaking: "Config now required.", footers: "Closes #42\nReviewed-by: Z" });
+    const out = await run(T("conventional-commit-generator"), "", {
+      type: "fix",
+      scope: "api",
+      description: 'it\'s a "fix"',
+      body: "Body line 1\n\nBody 2 $(id)",
+      breaking: "Config now required.",
+      footers: "Closes #42\nReviewed-by: Z",
+    });
     const msg = out.slice(0, out.indexOf("\n\n# valid"));
-    const cmd = out.slice(out.indexOf("# git commit") + 2).split("\n").map((l) => (l.startsWith("# ") ? l.slice(2) : l)).join("\n");
+    const cmd = out
+      .slice(out.indexOf("# git commit") + 2)
+      .split("\n")
+      .map((l) => (l.startsWith("# ") ? l.slice(2) : l))
+      .join("\n");
     bashN(cmd);
     writeFileSync(join(repo, "f"), "x");
     git(repo, "add", "f");
@@ -290,7 +361,9 @@ describe("commits", () => {
   });
   it("conventional-commit-generator: header and error cases", async () => {
     expect((await run(T("conventional-commit-generator"), "", { type: "feat", description: "x" })).split("\n")[0]).toBe("feat: x");
-    expect((await run(T("conventional-commit-generator"), "", { type: "feat", scope: "ui", description: "x", breaking: "y" })).split("\n")[0]).toBe("feat(ui)!: x");
+    expect(
+      (await run(T("conventional-commit-generator"), "", { type: "feat", scope: "ui", description: "x", breaking: "y" })).split("\n")[0],
+    ).toBe("feat(ui)!: x");
     await rejects("conventional-commit-generator", "", { type: "feat", description: "" });
     expect(await run(T("conventional-commit-generator"), "", { type: "feat", description: "x", scope: "a)b" })).toContain("# WARN");
     await rejects("conventional-commit-generator", "", { type: "feat", description: "x\ny" });
@@ -300,13 +373,27 @@ describe("commits", () => {
     const j = async (input: string) => JSON.parse(await run(T("conventional-commit-parser"), input, { format: "json" }));
     // spec example: feat with ! and BREAKING CHANGE footer
     const a = (await j("feat!: send an email to the customer when a product is shipped"))[0];
-    expect(a).toMatchObject({ type: "feat", scope: "", breaking: true, description: "send an email to the customer when a product is shipped", valid: true });
+    expect(a).toMatchObject({
+      type: "feat",
+      scope: "",
+      breaking: true,
+      description: "send an email to the customer when a product is shipped",
+      valid: true,
+    });
     const b = (await j("feat(api)!: send an email to the customer when a product is shipped"))[0];
     expect(b).toMatchObject({ type: "feat", scope: "api", breaking: true });
-    const c = (await j("feat: allow provided config object to extend other configs\n\nBREAKING CHANGE: `extends` key in config file is now used for extending other config files"))[0];
+    const c = (
+      await j(
+        "feat: allow provided config object to extend other configs\n\nBREAKING CHANGE: `extends` key in config file is now used for extending other config files",
+      )
+    )[0];
     expect(c.breaking).toBe(true);
     expect(c.footers[0]).toMatchObject({ token: "BREAKING CHANGE" });
-    const d = (await j("fix: prevent racing of requests\n\nIntroduce a request id and a reference to latest request. Dismiss\nincoming responses other than from latest request.\n\nRemove timeouts which were used to mitigate the racing issue but are\nobsolete now.\n\nReviewed-by: Z\nRefs: #123"))[0];
+    const d = (
+      await j(
+        "fix: prevent racing of requests\n\nIntroduce a request id and a reference to latest request. Dismiss\nincoming responses other than from latest request.\n\nRemove timeouts which were used to mitigate the racing issue but are\nobsolete now.\n\nReviewed-by: Z\nRefs: #123",
+      )
+    )[0];
     expect(d.body).toContain("Introduce a request id");
     expect(d.body).toContain("obsolete now.");
     expect(d.footers.map((f: any) => f.token)).toEqual(["Reviewed-by", "Refs"]);
@@ -359,12 +446,19 @@ describe("commits", () => {
       writeFileSync(join(d, "c.mjs"), cfg);
       const r = spawnSync("node", ["--check", join(d, "c.mjs")], { encoding: "utf8" });
       expect(r.status, r.stderr).toBe(0);
-      const ev = spawnSync("node", ["--input-type=module", "-e", `import c from ${JSON.stringify(join(d, "c.mjs"))}; process.stdout.write(JSON.stringify(c));`], { encoding: "utf8" });
+      const ev = spawnSync(
+        "node",
+        ["--input-type=module", "-e", `import c from ${JSON.stringify(join(d, "c.mjs"))}; process.stdout.write(JSON.stringify(c));`],
+        { encoding: "utf8" },
+      );
       expect(ev.status, ev.stderr).toBe(0);
       const mod = { default: JSON.parse(ev.stdout) };
       expect(mod.default.rules["header-max-length"]).toEqual([2, "always", 100]);
       expect(mod.default.rules["type-enum"][2]).toEqual(["feat", "fix"]);
-      const hook = out.split("\n").slice(out.split("\n").findIndex((l) => /^# \.(husky|githooks)\/commit-msg/.test(l)) + 1).join("\n");
+      const hook = out
+        .split("\n")
+        .slice(out.split("\n").findIndex((l) => /^# \.(husky|githooks)\/commit-msg/.test(l)) + 1)
+        .join("\n");
       bashN(hook);
       expect(hook).toContain('"$1"');
       expect(out).toMatch(/pnpm (add|install)/);
@@ -378,7 +472,11 @@ const gitSubcommands = new Set(
   execFileSync("git", ["--list-cmds=main,others,nohelpers"], { encoding: "utf8" }).split("\n").filter(Boolean).concat(["lfs"]),
 );
 const indentedGit = (s: string) =>
-  s.split("\n").filter((l) => /^ {4}git /.test(l)).flatMap((l) => l.trim().split(/\s*&&\s*/)).filter((l) => l.startsWith("git "));
+  s
+    .split("\n")
+    .filter((l) => /^ {4}git /.test(l))
+    .flatMap((l) => l.trim().split(/\s*&&\s*/))
+    .filter((l) => l.startsWith("git "));
 
 describe("workflow generators", () => {
   const slugs = [
@@ -389,7 +487,11 @@ describe("workflow generators", () => {
   ];
   it("every generated git command names a real git subcommand and every branch name passes git check-ref-format", async () => {
     for (const slug of slugs) {
-      for (const o of [{}, { main: "master", develop: "dev", remote: "upstream", merge: "merge", protect: false, diagram: false }, { merge: "rebase" }]) {
+      for (const o of [
+        {},
+        { main: "master", develop: "dev", remote: "upstream", merge: "merge", protect: false, diagram: false },
+        { merge: "rebase" },
+      ]) {
         const out = await run(T(slug), "", o);
         const cmds = indentedGit(out);
         expect(cmds.length, slug).toBeGreaterThan(2);
@@ -398,7 +500,8 @@ describe("workflow generators", () => {
           expect(gitSubcommands.has(sub), `${slug}: ${c}`).toBe(true);
         }
         const mm = (o as Record<string, string>).main ?? "main";
-        for (const b of [mm, (o as Record<string, string>).develop ?? "develop"]) expect(spawnSync("git", ["check-ref-format", "--branch", b]).status).toBe(0);
+        for (const b of [mm, (o as Record<string, string>).develop ?? "develop"])
+          expect(spawnSync("git", ["check-ref-format", "--branch", b]).status).toBe(0);
         if ((o as Record<string, string>).main) {
           // the environment-branch model has no main branch of its own: the option is not used there
           if (slug !== "environment-based-branch-workflow-generator") expect(out, slug).toContain("master");
@@ -417,7 +520,11 @@ describe("workflow generators", () => {
     }
   });
   it("squash/merge/rebase choice maps to the gh pr merge flag; invalid branch names and merge styles are rejected", async () => {
-    for (const [m, flag] of [["squash", "--squash"], ["merge", "--merge"], ["rebase", "--rebase"]] as const)
+    for (const [m, flag] of [
+      ["squash", "--squash"],
+      ["merge", "--merge"],
+      ["rebase", "--rebase"],
+    ] as const)
       expect(await run(T("feature-branch-workflow-generator"), "", { merge: m })).toContain(`gh pr merge ${flag}`);
     await rejects("feature-branch-workflow-generator", "", { merge: "octopus" });
     await rejects("feature-branch-workflow-generator", "", { main: "a b" });
@@ -427,7 +534,14 @@ describe("workflow generators", () => {
     await rejects("feature-branch-workflow-generator", "", { remote: "o;rm" });
   });
   it("gerrit: refs/for push syntax, clone URL and the ACL fragment parses with git config", async () => {
-    const out = await run(T("gerrit-git-workflow-generator"), "", { host: "review.acme.test", port: 29418, project: "tools/cli", branch: "develop", topic: "docs", user: "alice" });
+    const out = await run(T("gerrit-git-workflow-generator"), "", {
+      host: "review.acme.test",
+      port: 29418,
+      project: "tools/cli",
+      branch: "develop",
+      topic: "docs",
+      user: "alice",
+    });
     expect(out).toContain('git clone "ssh://alice@review.acme.test:29418/tools/cli" && cd "cli"');
     expect(out).toContain("git push origin HEAD:refs/for/develop%topic=docs");
     // the push destination is a valid ref and the topic option is the documented %topic= form
@@ -437,7 +551,12 @@ describe("workflow generators", () => {
     writeFileSync(f, acl);
     const l = execFileSync("git", ["config", "-f", f, "--list"], { encoding: "utf8" });
     expect(l).toContain("access.refs/heads/*.label-code-review=-2..+2 group Registered Users");
-    bashN(out.split("\n").filter((l2) => !l2.startsWith("[") && !l2.startsWith("\t") && !l2.startsWith("# Project ACL")).join("\n"));
+    bashN(
+      out
+        .split("\n")
+        .filter((l2) => !l2.startsWith("[") && !l2.startsWith("\t") && !l2.startsWith("# Project ACL"))
+        .join("\n"),
+    );
     await rejects("gerrit-git-workflow-generator", "", { host: "a b" });
     await rejects("gerrit-git-workflow-generator", "", { port: 0 });
     await rejects("gerrit-git-workflow-generator", "", { port: 70000 });
@@ -449,10 +568,15 @@ describe("workflow generators", () => {
 describe("markdown documents", () => {
   it("authors-file-generator: names, optional emails, order, de-duplication; matches git's own Name <email> form", async () => {
     const t = T("authors-file-generator");
-    const out = await run(t, "", { people: "Ada Lovelace <ada@example.com>\nAlan Turing\nAda Lovelace <ada@example.com>", includeEmail: true });
+    const out = await run(t, "", {
+      people: "Ada Lovelace <ada@example.com>\nAlan Turing\nAda Lovelace <ada@example.com>",
+      includeEmail: true,
+    });
     const names = out.split("\n").filter((l) => l && !l.startsWith("#"));
     expect(names).toEqual(["Ada Lovelace <ada@example.com>", "Alan Turing"]);
-    expect((await run(t, "", { people: "Ada <a@b.co>", includeEmail: false })).split("\n").filter((l) => l && !l.startsWith("#"))).toEqual(["Ada"]);
+    expect((await run(t, "", { people: "Ada <a@b.co>", includeEmail: false })).split("\n").filter((l) => l && !l.startsWith("#"))).toEqual([
+      "Ada",
+    ]);
     // the format is the one `git shortlog -sne` and mailmap use: parse it with git itself
     const repo = newRepo();
     writeFileSync(join(repo, ".mailmap"), "Ada Lovelace <ada@example.com>\n");
@@ -460,7 +584,12 @@ describe("markdown documents", () => {
     await expect(run(t, "", { people: "Evil <not an email>", includeEmail: true })).rejects.toThrow();
   });
   it("changelog-md-generator: Keep a Changelog headings in order, version/date from options, links from repo", async () => {
-    const out = await run(T("changelog-md-generator"), "", { version: "3.1.0", date: "2025-02-28", changes: "fixed: B\nadded: A\nsecurity: S\ndeprecated: D\nremoved: R\nchanged: C", repo: "o/r" });
+    const out = await run(T("changelog-md-generator"), "", {
+      version: "3.1.0",
+      date: "2025-02-28",
+      changes: "fixed: B\nadded: A\nsecurity: S\ndeprecated: D\nremoved: R\nchanged: C",
+      repo: "o/r",
+    });
     expect(out).toContain("## [3.1.0] - 2025-02-28");
     const order = ["Added", "Changed", "Deprecated", "Removed", "Fixed", "Security"].map((h) => out.indexOf(`### ${h}`));
     expect(order.every((i) => i > 0)).toBe(true);
@@ -484,7 +613,13 @@ describe("markdown documents", () => {
   it("contributing-md-generator: the bash blocks are valid shell and use the chosen branching/test command", async () => {
     for (const branching of ["feature-branch", "trunk", "gitflow"]) {
       for (const commits of ["conventional", "free"]) {
-        const out = await run(T("contributing-md-generator"), "", { branching, commits, testCmd: "make check", project: "demo", contact: "me@example.org" });
+        const out = await run(T("contributing-md-generator"), "", {
+          branching,
+          commits,
+          testCmd: "make check",
+          project: "demo",
+          contact: "me@example.org",
+        });
         expect(out.split("\n")[0]).toBe("# Contributing to demo");
         for (const m of out.matchAll(/```bash\n([\s\S]*?)```/g)) bashN(m[1].replace(/<[^>\n]+>/g, "name"));
         expect(out).toContain("make check");
@@ -496,7 +631,12 @@ describe("markdown documents", () => {
     await rejects("contributing-md-generator", "", { testCmd: "a\nrm -rf /" });
   });
   it("contribution-guide-generator: only the selected sections are emitted, in the documented order", async () => {
-    const all = await run(T("contribution-guide-generator"), "", { project: "P", main: "trunk", test: "make t", sections: "testing, setup" });
+    const all = await run(T("contribution-guide-generator"), "", {
+      project: "P",
+      main: "trunk",
+      test: "make t",
+      sections: "testing, setup",
+    });
     expect(all).toContain("## Set up");
     expect(all).toContain("## Tests");
     expect(all).not.toContain("## Workflow");
@@ -515,7 +655,10 @@ describe("markdown documents", () => {
     await rejects("contribution-guide-generator", "", { main: "a b" });
   });
   it("azure-devops and bitbucket pull request templates: checklist items follow the option, ticket line, empty ticket", async () => {
-    for (const [slug, head] of [["azure-devops-pull-request-template-generator", ".azuredevops/pull_request_template.md"], ["bitbucket-pull-request-template-generator", ""]] as const) {
+    for (const [slug, head] of [
+      ["azure-devops-pull-request-template-generator", ".azuredevops/pull_request_template.md"],
+      ["bitbucket-pull-request-template-generator", ""],
+    ] as const) {
       const out = await run(T(slug), "", { checks: "One; Two ; Three", ticket: "ABC-9" });
       expect(out.match(/^- \[ \] .*$/gm)).toEqual(["- [ ] One", "- [ ] Two", "- [ ] Three"]);
       expect(out).toContain("ABC-9");
@@ -554,19 +697,32 @@ describe(".gitattributes", () => {
     expect(a["tests"]["export-ignore"]).toBe("set");
     const v = await run(T("git-attributes-validator"), out, {});
     expect(v).not.toMatch(/\[error\]/);
-    const off = await run(T("git-attributes-generator"), "", { eol: false, scripts: false, binary: false, lfs: "", locks: false, exportIgnore: false });
+    const off = await run(T("git-attributes-generator"), "", {
+      eol: false,
+      scripts: false,
+      binary: false,
+      lfs: "",
+      locks: false,
+      exportIgnore: false,
+    });
     expect(off.split("\n").filter((l) => l && !l.startsWith("#"))).toEqual([]);
     // hostile LFS extensions are reduced to safe characters: every emitted line is a valid attribute line git accepts
     const hostile = await run(T("git-attributes-generator"), "", { lfs: "ps d,a\n*,x/../y" });
-    for (const l of hostile.split("\n").filter((x) => x && !x.startsWith("#"))) expect(l, l).toMatch(/^[A-Za-z0-9_.*\/-]+ [^\s]+( [^\s]+)*$/);
+    for (const l of hostile.split("\n").filter((x) => x && !x.startsWith("#")))
+      expect(l, l).toMatch(/^[A-Za-z0-9_.*\/-]+ [^\s]+( [^\s]+)*$/);
     expect(hostile).not.toMatch(/\.\./);
   });
   it("pattern tester agrees with git check-attr on a mixed file (precedence, macros, directories, unset)", async () => {
     const repo = newRepo();
-    const rules = "* text=auto\n*.sh text eol=lf\n*.png binary\n*.txt text eol=crlf\n*.txt -text\ndocs/** linguist-documentation\n/root.md export-ignore\n*.psd filter=lfs diff=lfs merge=lfs -text\nvendor/ -diff\n";
+    const rules =
+      "* text=auto\n*.sh text eol=lf\n*.png binary\n*.txt text eol=crlf\n*.txt -text\ndocs/** linguist-documentation\n/root.md export-ignore\n*.psd filter=lfs diff=lfs merge=lfs -text\nvendor/ -diff\n";
     const paths = ["a.sh", "docs/a/b.md", "root.md", "sub/root.md", "x.png", "a.txt", "d/a.txt", "f.psd", "src/a.c"];
     const real = checkAttr(repo, rules.replace("vendor/ -diff\n", ""), paths);
-    const tested = await run(T("git-attributes-pattern-tester"), `=== ATTRIBUTES ===\n${rules.replace("vendor/ -diff\n", "")}=== PATHS ===\n${paths.join("\n")}\n`, {});
+    const tested = await run(
+      T("git-attributes-pattern-tester"),
+      `=== ATTRIBUTES ===\n${rules.replace("vendor/ -diff\n", "")}=== PATHS ===\n${paths.join("\n")}\n`,
+      {},
+    );
     let cur = "";
     const got: Record<string, Record<string, string>> = {};
     for (const l of tested.split("\n")) {
@@ -614,7 +770,8 @@ describe("CODEOWNERS", () => {
     expect(await run(t, "[ab].ts @a", { platform: "gitlab" })).toContain("[ab].ts @a");
   });
   it("pattern tester: the GitHub documentation table (last match wins, * vs **, anchoring)", async () => {
-    const rules = "* @default\n*.js @js\n**/logs @anylogs\n/build/logs/ @logs\ndocs/* @docs\n/docs/ @alldocs-root\napps/ @apps\n/src/**/test.ts @tests";
+    const rules =
+      "* @default\n*.js @js\n**/logs @anylogs\n/build/logs/ @logs\ndocs/* @docs\n/docs/ @alldocs-root\napps/ @apps\n/src/**/test.ts @tests";
     const t = async (paths: string[]) => {
       const out = await run(T("codeowners-pattern-tester"), rules, { paths: paths.join("\n") });
       const m: Record<string, string> = {};
@@ -624,7 +781,17 @@ describe("CODEOWNERS", () => {
       }
       return m;
     };
-    const r = await t(["README.md", "a/b.js", "build/logs/x.txt", "docs/a.md", "docs/sub/b.md", "apps/web/x.go", "x/y/logs/z.txt", "src/a/b/test.ts", "other/build/logs/q"]);
+    const r = await t([
+      "README.md",
+      "a/b.js",
+      "build/logs/x.txt",
+      "docs/a.md",
+      "docs/sub/b.md",
+      "apps/web/x.go",
+      "x/y/logs/z.txt",
+      "src/a/b/test.ts",
+      "other/build/logs/q",
+    ]);
     expect(r["README.md"]).toBe("@default");
     expect(r["a/b.js"]).toBe("@js");
     expect(r["build/logs/x.txt"]).toBe("@logs");
@@ -644,11 +811,32 @@ describe("CODEOWNERS", () => {
   it("pattern tester agrees with git check-ignore for gitignore-compatible patterns", async () => {
     const repo = newRepo();
     const pats = ["*.js", "/a/", "b/*.md", "**/logs", "/c/**/d.ts", "e*", "f/"];
-    const paths = ["x.js", "q/x.js", "a/z", "b/r.md", "b/s/r.md", "m/logs/q", "c/d.ts", "c/1/2/d.ts", "e1", "z/e2", "f/g", "h/f/g", "k.txt"];
+    const paths = [
+      "x.js",
+      "q/x.js",
+      "a/z",
+      "b/r.md",
+      "b/s/r.md",
+      "m/logs/q",
+      "c/d.ts",
+      "c/1/2/d.ts",
+      "e1",
+      "z/e2",
+      "f/g",
+      "h/f/g",
+      "k.txt",
+    ];
     for (const pat of pats) {
       writeFileSync(join(repo, ".gitignore"), pat + "\n");
       const matched = new Set(
-        spawnSync("git", ["check-ignore", "--no-index", "--stdin"], { cwd: repo, input: paths.join("\n"), env: GENV(repo + "-home") as never, encoding: "utf8" }).stdout.split("\n").filter(Boolean),
+        spawnSync("git", ["check-ignore", "--no-index", "--stdin"], {
+          cwd: repo,
+          input: paths.join("\n"),
+          env: GENV(repo + "-home") as never,
+          encoding: "utf8",
+        })
+          .stdout.split("\n")
+          .filter(Boolean),
       );
       const out = await run(T("codeowners-pattern-tester"), `${pat} @o`, { paths: paths.join("\n") });
       for (const p of paths) {
@@ -679,7 +867,10 @@ describe("secret detectors", () => {
   const slack = "xoxb-" + "123456789012-abcdefghijkl";
   const aws = "AKIA" + "Z7XQ2LMN4PKR8VTB";
   const sg = "SG." + "a1B2c3D4e5F6g7H8a1B2c3D4e5F6g7H8" + "." + "i9J0k1L2m3N4o5P6i9J0k1L2m3N4o5P6";
-  const pem = "-----BEGIN RSA PRIVATE" + " KEY-----\nMIIBOgIBAAJBAKj34GkxFhD90vcNLYLInFEX6Ppy1tPf9Cnzj4p4WGeKLs1Pt8Qu\n-----END RSA PRIVATE" + " KEY-----";
+  const pem =
+    "-----BEGIN RSA PRIVATE" +
+    " KEY-----\nMIIBOgIBAAJBAKj34GkxFhD90vcNLYLInFEX6Ppy1tPf9Cnzj4p4WGeKLs1Pt8Qu\n-----END RSA PRIVATE" +
+    " KEY-----";
   const pemBody = "MIIBOgIBAAJBAKj34GkxFhD90vcNLYLInFEX6Ppy1tPf9Cnzj4p4WGeKLs1Pt8Qu";
   it("access-token detector: finds real-format tokens, masks them, ignores placeholders and env references", async () => {
     const t = T("git-access-token-detector");
@@ -690,7 +881,12 @@ describe("secret detectors", () => {
     expect(out).not.toContain(slack);
     expect(out).toMatch(/\(input\):1/);
     expect(out).toMatch(/\(input\):2/);
-    for (const clean of ["token: ${{ secrets.GITHUB_TOKEN }}", "const t = process.env.GITHUB_TOKEN", "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", "# set TOKEN=<your-token>"]) {
+    for (const clean of [
+      "token: ${{ secrets.GITHUB_TOKEN }}",
+      "const t = process.env.GITHUB_TOKEN",
+      "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "# set TOKEN=<your-token>",
+    ]) {
       expect(await run(t, clean, { format: "text" }), clean).toMatch(/No secret patterns matched/);
     }
     const j = JSON.parse(await run(t, `x=${gh}`, { format: "json" }));
@@ -709,7 +905,12 @@ describe("secret detectors", () => {
     // AWS length oracle: 20 characters, AKIA + 16
     expect(aws).toHaveLength(20);
     expect(out).toContain("(20 chars)");
-    for (const clean of ["const key = process.env.API_KEY;", "AKIA short", "the quick brown fox jumps over the lazy dog", "api_key = os.environ['KEY']"]) {
+    for (const clean of [
+      "const key = process.env.API_KEY;",
+      "AKIA short",
+      "the quick brown fox jumps over the lazy dog",
+      "api_key = os.environ['KEY']",
+    ]) {
       expect(await run(t, clean, { format: "text" }), clean).toMatch(/No secret patterns matched/);
     }
     // boundary: 19-char and 21-char strings are not an AWS key id

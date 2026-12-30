@@ -133,7 +133,11 @@ async function regexTester(o: Opts): Promise<TextOut> {
     ["matchCount", total],
     ["matches", matches],
   ] as [string, PyVal][]);
-  if (total > matches.length) report.set("note", khActive() ? khPhrase.matchesShown(matches.length, total) : `Showing the first ${matches.length} of ${total} matches.`);
+  if (total > matches.length)
+    report.set(
+      "note",
+      khActive() ? khPhrase.matchesShown(matches.length, total) : `Showing the first ${matches.length} of ${total} matches.`,
+    );
   if (replaced !== null) report.set("replaced", replaced);
   if (warnings.length) report.set("warnings", warnings);
   return R(dumpJson(report) + "\n", "regex-result.json", { matches: total });
@@ -597,7 +601,9 @@ function wordCharByteCounter(o: Opts): TextOut {
     ],
     [
       "note",
-      tx("Words are counted between spaces; languages written without spaces (Khmer, Thai, Chinese) count each space-separated phrase as one word."),
+      tx(
+        "Words are counted between spaces; languages written without spaces (Khmer, Thai, Chinese) count each space-separated phrase as one word.",
+      ),
     ],
   ] as [string, PyVal][]);
   return R(dumpJson(report) + "\n", "counts.json", { words: words.length, characters: cpLen(text) });
@@ -955,7 +961,6 @@ function describeKh(expr: string[], sets: Set<number>[]): string {
   return text;
 }
 
-
 function describe(expr: string[], sets: Set<number>[]): string {
   const [mi, ho, dom, mon, dow] = expr;
   const [mset, hset] = sets;
@@ -1072,7 +1077,12 @@ function cronExpressionParser(o: Opts): TextOut {
     ["expression", raw],
     ["normalized", raw.toLowerCase() in MACROS ? expr : null],
     ["fields", fieldsDict],
-    ["description", khActive() ? describeKh(fields, sets) + (hasSeconds ? ` (វិនាទី៖ ${secField})` : "") : describe(fields, sets) + (hasSeconds ? ` (seconds: ${secField})` : "")],
+    [
+      "description",
+      khActive()
+        ? describeKh(fields, sets) + (hasSeconds ? ` (វិនាទី៖ ${secField})` : "")
+        : describe(fields, sets) + (hasSeconds ? ` (seconds: ${secField})` : ""),
+    ],
     ["timezone", "UTC"],
     [
       "startedFrom",

@@ -30,7 +30,7 @@ returning text, HTML, JSON, files or statistics.
 
 ## Source layout
 
-| Path (under `shadowtools/`) | Content |
+| Path (under `learning-mode/`) | Content |
 |---|---|
 | `frontend/src/app` | routes (public site, authentication, account, admin dashboard) |
 | `frontend/src/features` | application features with their services and state |

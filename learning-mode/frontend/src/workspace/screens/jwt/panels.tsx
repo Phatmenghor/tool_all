@@ -153,10 +153,6 @@ export function resolveJwtOutputLanguage(
 
 /** Result pane for JWT tools: aligns CodeView syntax highlighting with the actual emitted output format. */
 export function JwtResultPane(props: LayoutProps) {
-  const outputLanguage = resolveJwtOutputLanguage(
-    props.runner.output?.file,
-    props.runner.output?.text,
-    props.shape.outputLanguage,
-  );
+  const outputLanguage = resolveJwtOutputLanguage(props.runner.output?.file, props.runner.output?.text, props.shape.outputLanguage);
   return <ResultPane {...props} shape={{ ...props.shape, outputLanguage }} />;
 }

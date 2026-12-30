@@ -16,10 +16,17 @@ const example = async (slug: string, term: string): Promise<string> => {
 kat(category, "excel-to-yaml", "js-yaml decodes typed cells from a selected independent workbook sheet", async () => {
   const book = new ExcelJS.Workbook();
   book.addWorksheet("Other").addRow(["ignore"]);
-  book.addWorksheet("Fixture").addRows([["sku", "qty", "active"], ["007", 2, false], ["012", 0, true]]);
+  book.addWorksheet("Fixture").addRows([
+    ["sku", "qty", "active"],
+    ["007", 2, false],
+    ["012", 0, true],
+  ]);
   const file = new NodeFile([new Uint8Array(await book.xlsx.writeBuffer())], "fixture.xlsx") as unknown as File;
   const output = await run(category, "excel-to-yaml", { sheet: 2, header: true }, undefined, [file]);
-  expect(load(output)).toEqual([{ sku: "007", qty: 2, active: false }, { sku: "012", qty: 0, active: true }]);
+  expect(load(output)).toEqual([
+    { sku: "007", qty: 2, active: false },
+    { sku: "012", qty: 0, active: true },
+  ]);
 });
 
 kat(category, "yaml-syntax-reference", "js-yaml decodes two separate YAML documents from the reference example", async () => {
@@ -38,9 +45,11 @@ kat(category, "yaml-anchors-and-aliases-reference", "js-yaml resolves the exampl
 
 kat(category, "yaml-tags-reference", "js-yaml event parser identifies the local tag and scalar value", async () => {
   const source = await example("yaml-tags-reference", "!local");
-  const scalars = [...parseEvents(source, {})].flatMap((event) => event.type === EVENT_SCALAR && event.tagStart >= 0 && "valueStart" in event
-    ? [{ tag: source.slice(event.tagStart, event.tagEnd), value: source.slice(event.valueStart, event.valueEnd) }]
-    : []);
+  const scalars = [...parseEvents(source, {})].flatMap((event) =>
+    event.type === EVENT_SCALAR && event.tagStart >= 0 && "valueStart" in event
+      ? [{ tag: source.slice(event.tagStart, event.tagEnd), value: source.slice(event.valueStart, event.valueEnd) }]
+      : [],
+  );
   expect(scalars).toEqual([{ tag: "!Ref", value: "DataBucket" }]);
 });
 
@@ -50,7 +59,9 @@ kat(category, "yaml-multiline-strings-reference", "js-yaml applies YAML folded b
 
 kat(category, "yaml-schema-reference", "js-yaml core and failsafe scalar resolution", async () => {
   expect(load(await example("yaml-schema-reference", "failsafe"), { schema: FAILSAFE_SCHEMA })).toEqual({ flag: "on" });
-  expect(load(await example("yaml-schema-reference", "core"), { schema: CORE_SCHEMA })).toEqual({ data: { ok: true, count: 16, empty: null } });
+  expect(load(await example("yaml-schema-reference", "core"), { schema: CORE_SCHEMA })).toEqual({
+    data: { ok: true, count: 16, empty: null },
+  });
 });
 
 kat(category, "yaml-1-1-and-1-2-comparison", "YAML 1.1 and 1.2 agree on quoted strings", async () => {
@@ -63,12 +74,18 @@ const examples = [
   ["docker-compose-yaml-reference", "ports", { ports: ["127.0.0.1:8080:80"] }],
   ["kubernetes-yaml-reference", "apiVersion / kind", { apiVersion: "apps/v1", kind: "Deployment" }],
   ["ci-cd-yaml-reference", "on / trigger / pipelines", { on: ["push", "pull_request"] }],
-  ["spring-boot-yaml-reference", "multi-document precedence", [
-    { server: { port: 8080 } }, { "spring.config.activate.on-profile": "dev", server: { port: 8081 } },
-  ]],
-  ["openapi-yaml-reference", "paths / responses", {
-    paths: { "/items": { get: { responses: { "200": { description: "Item list" } } } } },
-  }],
+  [
+    "spring-boot-yaml-reference",
+    "multi-document precedence",
+    [{ server: { port: 8080 } }, { "spring.config.activate.on-profile": "dev", server: { port: 8081 } }],
+  ],
+  [
+    "openapi-yaml-reference",
+    "paths / responses",
+    {
+      paths: { "/items": { get: { responses: { "200": { description: "Item list" } } } } },
+    },
+  ],
 ] as const;
 
 for (const [slug, term, expected] of examples) {

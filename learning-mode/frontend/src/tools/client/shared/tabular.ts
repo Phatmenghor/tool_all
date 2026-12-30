@@ -74,7 +74,10 @@ export async function needInputs(
     if (accept !== "*" && !accept.includes(ext)) {
       throw xErr(
         "UNSUPPORTED_TYPE",
-        runtimeT("engineErrors.shared.unsupportedFileTypeAccepted", { unknown: ext || runtimeT("engineErrors.shared.unknownType"), accept: accept.join(", ") }),
+        runtimeT("engineErrors.shared.unsupportedFileTypeAccepted", {
+          unknown: ext || runtimeT("engineErrors.shared.unknownType"),
+          accept: accept.join(", "),
+        }),
       );
     }
     const bytes = new Uint8Array(await f.arrayBuffer());

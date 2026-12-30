@@ -53,6 +53,23 @@ export function parseJson(text: string): Parsed {
   const src = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
   const warnings: string[] = [];
   let i = 0;
+  // Line of a position for the repeated-key warnings: newline offsets are indexed once (lazily), then binary-searched, so a
+  // file with thousands of repeated keys costs O(n log n) and not O(n^2).
+  let newlines: number[] | null = null;
+  const lineAt = (pos: number): number => {
+    if (!newlines) {
+      newlines = [];
+      for (let n = src.indexOf("\n"); n !== -1; n = src.indexOf("\n", n + 1)) newlines.push(n);
+    }
+    let lo = 0,
+      hi = newlines.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (newlines[mid] < pos) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo + 1;
+  };
   const fail = (msg: string, at = i): never => {
     const { line, col } = lineCol(src, at);
     throw new JsonSyntaxError(msg, line, col, at);
@@ -131,7 +148,7 @@ export function parseJson(text: string): Parsed {
           );
         const kAt = i;
         const k = str();
-        if (k in o) warnings.push(runtimeT("engineErrors.json.theKeyAppearsMoreThan", { k, line: lineCol(src, kAt).line }));
+        if (k in o) warnings.push(runtimeT("engineErrors.json.theKeyAppearsMoreThan", { k, line: lineAt(kAt) }));
         ws();
         if (src[i] !== ":") return fail('a ":" is missing after the key');
         i++;

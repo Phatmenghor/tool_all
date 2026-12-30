@@ -112,7 +112,7 @@ export function CodeView({ text, language = "text", errorLine, className, "aria-
         aria-label={ariaLabel}
         tabIndex={0}
         onScroll={(e) => setScrollTop(e.currentTarget.scrollTop)}
-        className="relative min-h-0 flex-1 overflow-auto code-surface font-mono text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="code-surface relative min-h-0 flex-1 overflow-auto font-mono text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
       >
         <div style={wrap ? undefined : { height: total * LINE_HEIGHT, minWidth: "max-content" }} className="relative">
           <div style={{ transform: `translateY(${first * LINE_HEIGHT}px)` }}>

@@ -690,7 +690,10 @@ function corsTool(preflight: boolean) {
           "Does it need a preflight?",
           pick(
             needsPreflight
-              ? ["Yes: the browser sends OPTIONS first (non-simple method or header).", "ត្រូវការ៖ កម្មវិធីរុករកផ្ញើ OPTIONS មុន (method ឬ header មិនមែនសាមញ្ញ)។"]
+              ? [
+                  "Yes: the browser sends OPTIONS first (non-simple method or header).",
+                  "ត្រូវការ៖ កម្មវិធីរុករកផ្ញើ OPTIONS មុន (method ឬ header មិនមែនសាមញ្ញ)។",
+                ]
               : ["No: a simple request, only the actual response is checked.", "មិនត្រូវការ៖ ជាសំណើសាមញ្ញ ពិនិត្យតែការឆ្លើយតបពិតប៉ុណ្ណោះ។"],
           ),
         ],
@@ -715,10 +718,14 @@ function corsTool(preflight: boolean) {
             "Observations",
             a.findings.map((x) => `[${x.severity.toUpperCase()}] ${x.id}: ${x.title}${x.fix ? ` Fix: ${x.fix}` : ""}`).join("\n"),
           ]);
-      } else parts.push(["Pasted headers", pick([
-        "None pasted: paste the output of the curl command above to analyse the exact headers.",
-        "មិនទាន់បានបិទភ្ជាប់ទេ៖ បិទភ្ជាប់លទ្ធផលនៃពាក្យបញ្ជា curl ខាងលើ ដើម្បីវិភាគ header ពិត។",
-      ])]);
+      } else
+        parts.push([
+          "Pasted headers",
+          pick([
+            "None pasted: paste the output of the curl command above to analyse the exact headers.",
+            "មិនទាន់បានបិទភ្ជាប់ទេ៖ បិទភ្ជាប់លទ្ធផលនៃពាក្យបញ្ជា curl ខាងលើ ដើម្បីវិភាគ header ពិត។",
+          ]),
+        ]);
       const headers = reqHeaders.filter((h) => h.toLowerCase() !== "content-type").map((h) => ({ name: h, value: "test" }));
       if (reqHeaders.some((h) => h.toLowerCase() === "content-type")) headers.push({ name: "Content-Type", value: "application/json" });
       const spec: RequestSpec = {

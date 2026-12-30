@@ -22,8 +22,7 @@ import { fail } from "../core/errors";
 import { area, bytesIn, inputEnc, num, pass, readInput, sel, tool, type COption, type CTool } from "../core/spec";
 
 const ALG = ["sha1", "sha256", "sha512"] as const;
-const otpMessage = (en: string, kh: string) =>
-  typeof document !== "undefined" && document.documentElement.lang === "km" ? kh : en;
+const otpMessage = (en: string, kh: string) => (typeof document !== "undefined" && document.documentElement.lang === "km" ? kh : en);
 const secretOpt = (): COption => ({ name: "secret", type: "password", required: true });
 const secretOf = (o: { str: (n: string, d?: string | null, r?: boolean) => string | null }) =>
   base32Decode(o.str("secret", "", true) ?? "");
@@ -173,9 +172,7 @@ export const OTP_TOOLS: Record<string, CTool> = {
         ...(u.algorithm !== "SHA1"
           ? [otpMessage("Many authenticator apps only support SHA1.", "កម្មវិធីផ្ទៀងផ្ទាត់ជាច្រើនគាំទ្រតែ SHA1 ប៉ុណ្ណោះ។")]
           : []),
-        ...(base32Decode(u.secret).length < 16
-          ? [otpMessage("Secret shorter than 128 bits.", "សោសម្ងាត់មានប្រវែងតិចជាង 128 ប៊ីត។")]
-          : []),
+        ...(base32Decode(u.secret).length < 16 ? [otpMessage("Secret shorter than 128 bits.", "សោសម្ងាត់មានប្រវែងតិចជាង 128 ប៊ីត។")] : []),
       ],
     };
   }),

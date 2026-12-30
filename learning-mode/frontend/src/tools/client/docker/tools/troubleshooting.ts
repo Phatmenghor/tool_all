@@ -47,7 +47,12 @@ function analyzer(c: Cfg): DockerTool {
     refs: c.refs ?? ["cli-reference", "run-reference"],
     run: (_o, text) => {
       const r = scan(text, c.cats);
-      return out(renderFindings(pick([c.title, c.titleKh ?? c.title]), r), "docker-analysis.md", { findings: r.findings.length }, "text/markdown");
+      return out(
+        renderFindings(pick([c.title, c.titleKh ?? c.title]), r),
+        "docker-analysis.md",
+        { findings: r.findings.length },
+        "text/markdown",
+      );
     },
   });
 }

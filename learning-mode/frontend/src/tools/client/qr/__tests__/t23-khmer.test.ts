@@ -6,7 +6,8 @@ import { FileOut, TextOut } from "../../shared/report";
 afterEach(() => document.documentElement.removeAttribute("lang"));
 const setLang = (l: string) => void (document.documentElement.lang = l);
 const KHMER = /[\u1780-\u17ff]/;
-const note = (r: unknown) => String(((r instanceof TextOut ? r.meta : r instanceof FileOut ? r.summary : {}) as Record<string, unknown>).note ?? "");
+const note = (r: unknown) =>
+  String(((r instanceof TextOut ? r.meta : r instanceof FileOut ? r.summary : {}) as Record<string, unknown>).note ?? "");
 
 it("barcode notes are Khmer in km and byte-identical English otherwise", async () => {
   const cases: Array<[Record<string, unknown>, string]> = [
@@ -23,14 +24,19 @@ it("barcode notes are Khmer in km and byte-identical English otherwise", async (
     expect(k).not.toMatch(/[a-z]{4,}/);
   }
   setLang("km");
-  expect(note(await QR_ENGINES["barcode-generator"]({ options: { type: "isbn10", value: "0306406152", format: "svg" } } as never))).toContain("9780306406157");
+  expect(
+    note(await QR_ENGINES["barcode-generator"]({ options: { type: "isbn10", value: "0306406152", format: "svg" } } as never)),
+  ).toContain("9780306406157");
 });
 
 it("scanner 'no code found' note is Khmer in km and English otherwise", async () => {
   setLang("en");
-  const qr = (await QR_ENGINES["wifi-qr-generator"]({ options: { ssid: "Home", password: "password1", format: "png" } } as never)) as FileOut;
+  const qr = (await QR_ENGINES["wifi-qr-generator"]({
+    options: { ssid: "Home", password: "password1", format: "png" },
+  } as never)) as FileOut;
   const png = new File([qr.blob], "q.png", { type: "image/png" });
-  const scan = async () => JSON.parse(((await QR_ENGINES["barcode-scanner"]({ options: { includeQr: false }, files: [png] } as never)) as TextOut).text);
+  const scan = async () =>
+    JSON.parse(((await QR_ENGINES["barcode-scanner"]({ options: { includeQr: false }, files: [png] } as never)) as TextOut).text);
   const e = await scan();
   expect(e.totalCodes).toBe(0);
   expect(e.note).toBe("No code was found. Try a sharper, larger picture with the whole code in view and a plain border around it.");
@@ -42,7 +48,9 @@ it("scanner 'no code found' note is Khmer in km and English otherwise", async ()
 
 it("styled QR and wifi notes are Khmer in km", async () => {
   setLang("km");
-  const r = await QR_ENGINES["wifi-qr-generator"]({ options: { ssid: "Home", password: "password1", dark: "#ffffff", light: "#000000", format: "svg" } } as never);
+  const r = await QR_ENGINES["wifi-qr-generator"]({
+    options: { ssid: "Home", password: "password1", dark: "#ffffff", light: "#000000", format: "svg" },
+  } as never);
   expect(note(r)).toMatch(KHMER);
   expect(note(r)).not.toMatch(/[a-z]{4,}/);
 });

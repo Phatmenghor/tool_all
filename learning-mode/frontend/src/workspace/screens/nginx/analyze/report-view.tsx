@@ -7,7 +7,14 @@ import { showToast } from "@/components/shared/common/show-toast";
 import { useOptionalI18n } from "@/context/i18n-provider";
 import { saveBlobAs } from "@/lib/download";
 import { cn } from "@/lib/utils";
-import { firstTableCsv, isScanReport, reportToCsv, reportToMarkdown, type ScanReport, type Severity } from "@/tools/client/nginx/analyze/report-model";
+import {
+  firstTableCsv,
+  isScanReport,
+  reportToCsv,
+  reportToMarkdown,
+  type ScanReport,
+  type Severity,
+} from "@/tools/client/nginx/analyze/report-model";
 import type { LayoutProps } from "../../../lib/types";
 import { ResultPane } from "../../../panels/result-pane";
 
@@ -112,9 +119,7 @@ export function ScanReportView({ report, slug }: { report: ScanReport; slug: str
               <dt className="truncate text-xs text-muted-foreground" title={k}>
                 {k}
               </dt>
-              <dd className="font-medium tabular-nums">
-                {String(v)}
-              </dd>
+              <dd className="font-medium tabular-nums">{String(v)}</dd>
             </div>
           ))}
         </dl>

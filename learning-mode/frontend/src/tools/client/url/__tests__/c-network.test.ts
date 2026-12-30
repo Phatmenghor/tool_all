@@ -346,11 +346,12 @@ describe("network tools", () => {
 describe("known scanner responses", () => {
   const start = "https://example.net/start";
   const end = "https://example.org/docs?utm_source=letter&edition=2";
-  const redirected = (code: number, from = start, to = end) => http({
-    finalUrl: to,
-    redirectCount: 1,
-    hops: [hop(0, from, code, to), hop(1, to, 200)],
-  });
+  const redirected = (code: number, from = start, to = end) =>
+    http({
+      finalUrl: to,
+      redirectCount: 1,
+      hops: [hop(0, from, code, to), hop(1, to, 200)],
+    });
 
   it.each([
     ["url-redirect-checker", 301, { redirects: 1, finalUrl: end, finalStatus: 200 }],
@@ -359,7 +360,11 @@ describe("known scanner responses", () => {
     ["permanent-redirect-checker", 308, { pass: true, redirects: 1 }],
     ["temporary-redirect-checker", 307, { pass: true, redirects: 1 }],
     ["short-url-expander", 302, { shortUrl: start, destination: end, destinationStatus: 200 }],
-    ["short-url-destination-inspector", 307, { host: "example.org", path: "/docs", trackingParameters: ["utm_source"], parameters: ["utm_source", "edition"] }],
+    [
+      "short-url-destination-inspector",
+      307,
+      { host: "example.org", path: "/docs", trackingParameters: ["utm_source"], parameters: ["utm_source", "edition"] },
+    ],
     ["short-url-redirect-analyzer", 308, { finalUrl: end, redirects: 1, permanentOnly: true, temporaryOnly: false }],
   ] as const)("%s computes the report for HTTP %i", async (slug, code, expected) => {
     const from = `${start}-${code}-${slug}`;
@@ -391,25 +396,38 @@ describe("known scanner responses", () => {
   it("url-response-size-checker treats an absent size as unknown and identity as uncompressed", async () => {
     scan.scanHttp.mockResolvedValue(http({ contentLength: null, contentEncoding: "Identity", bodyBytes: 5 }));
     expect(await run("url-response-size-checker", {}, "https://example.net/size")).toMatchObject({
-      contentLength: null, sizeKnown: false, compressed: false, bytesRead: 5,
+      contentLength: null,
+      sizeKnown: false,
+      compressed: false,
+      bytesRead: 5,
     });
   });
 
   it("http-response-header-checker filters case-insensitively and hides cookie values", async () => {
-    scan.scanHttp.mockResolvedValue(http({ headers: [
-      { name: "Set-Cookie", value: "sid=test-value" },
-      { name: "Cache-Control", value: "no-cache" },
-    ] }));
+    scan.scanHttp.mockResolvedValue(
+      http({
+        headers: [
+          { name: "Set-Cookie", value: "sid=test-value" },
+          { name: "Cache-Control", value: "no-cache" },
+        ],
+      }),
+    );
     expect(await run("http-response-header-checker", { filter: "COOKIE" }, "https://example.net/headers")).toMatchObject({
-      headerCount: 2, shown: 1, headers: ["Set-Cookie: (value hidden)"],
+      headerCount: 2,
+      shown: 1,
+      headers: ["Set-Cookie: (value hidden)"],
     });
   });
 
   it("url-cors-header-checker recognizes Origin in a comma-separated Vary header", async () => {
-    scan.scanHttp.mockResolvedValue(http({ headers: [
-      { name: "Access-Control-Allow-Origin", value: "https://example.org" },
-      { name: "Vary", value: "Accept-Encoding, origin" },
-    ] }));
+    scan.scanHttp.mockResolvedValue(
+      http({
+        headers: [
+          { name: "Access-Control-Allow-Origin", value: "https://example.org" },
+          { name: "Vary", value: "Accept-Encoding, origin" },
+        ],
+      }),
+    );
     expect(await run("url-cors-header-checker", {}, "https://example.net/cors")).toMatchObject({ issues: [] });
   });
 });

@@ -24,7 +24,7 @@ describe("nginx Khmer tail", () => {
     expect(khs("Key RSA 2048 bits")).toContain("RSA 2048");
     expect(khs("script-src allows 'unsafe-eval'")).toContain("script-src");
     expect(khs("Vary: Accept-Encoding is missing")).toMatch(KH);
-    expect(khs("add_header X-Frame-Options \"SAMEORIGIN\" always;")).toBe("add_header X-Frame-Options \"SAMEORIGIN\" always;");
+    expect(khs('add_header X-Frame-Options "SAMEORIGIN" always;')).toBe('add_header X-Frame-Options "SAMEORIGIN" always;');
   });
 
   it("validator report: issue lines, Why and Fix are Khmer in km, English stays", async () => {

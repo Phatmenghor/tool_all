@@ -29,7 +29,9 @@ it("aes-gcm-text-encryptor produces a Node/OpenSSL readable envelope", async () 
   const out = await run("aes-gcm-text-encryptor", { mode: "encrypt", password, iterations, text });
   const data = Buffer.from(String((out as Record<string, unknown>).encryptedText), "base64");
   expect(openEnvelope(data, "STAE1").toString("utf8")).toBe(text);
-  await expect(run("aes-gcm-text-encryptor", { mode: "decrypt", password, text: "YWJj" })).rejects.toMatchObject({ code: "INVALID_ENCRYPTED_TEXT" });
+  await expect(run("aes-gcm-text-encryptor", { mode: "decrypt", password, text: "YWJj" })).rejects.toMatchObject({
+    code: "INVALID_ENCRYPTED_TEXT",
+  });
 });
 
 it("encrypted-file-vault authenticates a UTF-8 filename and exact binary payload", async () => {
@@ -37,12 +39,12 @@ it("encrypted-file-vault authenticates a UTF-8 filename and exact binary payload
   const input = new NodeFile([Uint8Array.of(0, 9, 255)], "café.bin") as unknown as File;
   const output = await run("encrypted-file-vault", { mode: "encrypt", password, iterations }, [input]);
   expect(output).toBeInstanceOf(FileOut);
-  const data = (await new Promise<ArrayBuffer>((resolve, reject) => {
+  const data = await new Promise<ArrayBuffer>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as ArrayBuffer);
     reader.onerror = reject;
     reader.readAsArrayBuffer((output as FileOut).blob);
-  }));
+  });
   const filename = Buffer.from("café.bin");
   const payload = openEnvelope(Buffer.from(data), "STVAULT1");
   expect(payload.readUInt16BE(0)).toBe(filename.length);
@@ -52,7 +54,13 @@ it("encrypted-file-vault authenticates a UTF-8 filename and exact binary payload
 
 it("totp-2fa-authenticator-helper matches RFC 6238 Appendix B SHA-1 at 59 seconds", async () => {
   const result = await run("totp-2fa-authenticator-helper", {
-    secret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ", digits: "8", algorithm: "SHA1", period: 30, at_time: "59", issuer: "K5 Test", account: "fixture",
+    secret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
+    digits: "8",
+    algorithm: "SHA1",
+    period: 30,
+    at_time: "59",
+    issuer: "K5 Test",
+    account: "fixture",
   });
   expect(result).toMatchObject({ currentCode: "94287082", secondsRemaining: 1 });
   expect(new URL(String((result as Record<string, unknown>).otpauthUri)).searchParams.get("issuer")).toBe("K5 Test");
@@ -78,6 +86,7 @@ it("ssh-keypair-generator uses the matching RSA modulus and SHA-256 fingerprint"
 });
 
 it("password-entropy-crack-time-calculator reports the uniform model's length and entropy", async () => {
-  expect(await run("password-entropy-crack-time-calculator", { length: 10, lower: false, upper: false, digits: true, symbols: false }))
-    .toMatchObject({ length: 10, characterPool: 10, entropyBits: 33.22 });
+  expect(
+    await run("password-entropy-crack-time-calculator", { length: 10, lower: false, upper: false, digits: true, symbols: false }),
+  ).toMatchObject({ length: 10, characterPool: 10, entropyBits: 33.22 });
 });

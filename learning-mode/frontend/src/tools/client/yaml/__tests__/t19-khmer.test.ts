@@ -23,7 +23,7 @@ describe("YAML security tools in Khmer", () => {
   });
   it("other security tools: scanner, unsafe tags, configuration checker", async () => {
     document.documentElement.lang = "km";
-    expect((await run("yaml-secret-scanner", SOURCE.replace("b: *nope\n", "")))).toBeTruthy();
+    expect(await run("yaml-secret-scanner", SOURCE.replace("b: *nope\n", ""))).toBeTruthy();
     for (const slug of ["yaml-secret-scanner", "yaml-sensitive-data-detector", "yaml-configuration-security-checker"]) {
       const r = await run(slug, SOURCE.replace("b: *nope\n", ""));
       for (const f of r.documents[0]) expect(f.message).toMatch(KHMER);

@@ -113,7 +113,9 @@ export function wsTarget(raw: string, allow: ("ws" | "http")[] = ["ws", "http"])
 export function targetNotice(t: WsTarget): string[] {
   const n: string[] = [];
   if (t.kind !== "public")
-    n.push(`Target ${t.host} is ${t.kind}: the connection leaves YOUR browser and goes straight to it; Learning Mode servers never see it.`);
+    n.push(
+      `Target ${t.host} is ${t.kind}: the connection leaves YOUR browser and goes straight to it; Learning Mode servers never see it.`,
+    );
   if (!t.secure)
     n.push(
       "Plain ws:// is unencrypted: tokens and messages travel in clear text, and an https page cannot open ws:// to a non-loopback host (mixed content).",

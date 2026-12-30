@@ -322,7 +322,12 @@ describe("A04 JWT batch 1: decode/validate/alg (6), claims/lifecycle (14), JWS (
     expect(payload.at_hash).toBe(oidcHalfHashSha256(accessToken));
     expect(payload.c_hash).toBe(oidcHalfHashSha256(authCode));
     // Independent Node RSA-SHA256 verification oracle
-    const ok = cryptoVerify("RSA-SHA256", Buffer.from(`${h}.${p}`, "ascii"), createPublicKey(FX_KEYS.rsa.publicPem), Buffer.from(s, "base64url"));
+    const ok = cryptoVerify(
+      "RSA-SHA256",
+      Buffer.from(`${h}.${p}`, "ascii"),
+      createPublicKey(FX_KEYS.rsa.publicPem),
+      Buffer.from(s, "base64url"),
+    );
     expect(ok).toBe(true);
   });
 
@@ -718,9 +723,13 @@ describe("A04 JWT batch 1: decode/validate/alg (6), claims/lifecycle (14), JWS (
       password: JWE_PASSWORD,
       iterations: 1000,
     });
-    const { plaintext } = await jose.compactDecrypt(enc.jwe as string, await jose.importJWK({ kty: "oct", k: Buffer.from(JWE_PASSWORD).toString("base64url") }, "PBES2-HS256+A128KW"), {
-      keyManagementAlgorithms: ["PBES2-HS256+A128KW"], // jose refuses PBES2 unless it is asked for
-    });
+    const { plaintext } = await jose.compactDecrypt(
+      enc.jwe as string,
+      await jose.importJWK({ kty: "oct", k: Buffer.from(JWE_PASSWORD).toString("base64url") }, "PBES2-HS256+A128KW"),
+      {
+        keyManagementAlgorithms: ["PBES2-HS256+A128KW"], // jose refuses PBES2 unless it is asked for
+      },
+    );
     expect(new TextDecoder().decode(plaintext)).toBe("pbes2-check");
   });
 

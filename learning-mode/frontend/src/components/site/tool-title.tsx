@@ -7,7 +7,10 @@ import { useOptionalI18n } from "@/context/i18n-provider";
 import { cn } from "@/lib/utils";
 
 /** A title is clipped when it overflows sideways (one-line, wider screens) or is cut after its second line (phone). */
-export function isTitleClipped(text: { scrollWidth: number; scrollHeight: number; clientHeight: number }, container: { clientWidth: number }): boolean {
+export function isTitleClipped(
+  text: { scrollWidth: number; scrollHeight: number; clientHeight: number },
+  container: { clientWidth: number },
+): boolean {
   return text.scrollWidth > container.clientWidth || text.scrollHeight > text.clientHeight + 1;
 }
 

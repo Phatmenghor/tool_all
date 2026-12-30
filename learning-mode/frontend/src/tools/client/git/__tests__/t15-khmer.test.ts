@@ -11,13 +11,18 @@ const KH = /[\u1780-\u17ff]/;
 async function out(slug: string, lang: string, i: 0 | 1 = 0): Promise<string> {
   document.documentElement.lang = lang;
   const { input, ...rest } = GIT_TOOLS[slug].samples[i] as Record<string, string | number | boolean>;
-  const r = await toEngine(GIT_TOOLS[slug])({ options: { ...rest, ...(input === undefined ? {} : { input }) }, text: input === undefined ? "" : String(input) } as never);
+  const r = await toEngine(GIT_TOOLS[slug])({
+    options: { ...rest, ...(input === undefined ? {} : { input }) },
+    text: input === undefined ? "" : String(input),
+  } as never);
   return (r as TextOut).text;
 }
 
 describe("khLines", () => {
   it("translates known lines, keeps indentation, numbers and markers", () => {
-    expect(khLines("# 1. Read-only preview (run this first, nothing changes)")).toBe("# 1. មើលជាមុនសម្រាប់តែអាន (ដំណើរការវាមុន គ្មានអ្វីផ្លាស់ប្តូរទេ)");
+    expect(khLines("# 1. Read-only preview (run this first, nothing changes)")).toBe(
+      "# 1. មើលជាមុនសម្រាប់តែអាន (ដំណើរការវាមុន គ្មានអ្វីផ្លាស់ប្តូរទេ)",
+    );
     expect(khLines("  Safe fix, in this order:")).toBe("  ការជួសជុលដែលមានសុវត្ថិភាព តាមលំដាប់នេះ៖");
     expect(khLines("== Danger analysis ==")).toBe("== ការវិភាគគ្រោះថ្នាក់ ==");
     expect(khLines("Where a change lives:")).toContain("៖");
@@ -27,7 +32,9 @@ describe("khLines", () => {
     expect(khLines(t)).toBe(t);
   });
   it("translates the simulation banner for a known scenario only", () => {
-    const k = khLines("Simulation only: an in-memory repository (scenario: linear, 3 commits on main). Nothing on your disk is touched and nothing is executed.");
+    const k = khLines(
+      "Simulation only: an in-memory repository (scenario: linear, 3 commits on main). Nothing on your disk is touched and nothing is executed.",
+    );
     expect(k).toMatch(KH);
     expect(k).not.toContain("Simulation only");
     const u = "Simulation only: an in-memory repository (scenario: weird). Nothing on your disk is touched and nothing is executed.";

@@ -751,7 +751,12 @@ export const troubleshootingMore: Record<string, DockerTool> = {
       L.push(
         ...(env.length
           ? env.map((l) => `- ${redact(l).slice(0, 160)}`)
-          : [pick(["- (no docker version or info lines found in the paste)", "- (រកមិនឃើញបន្ទាត់ docker version ឬ docker info ក្នុងអត្ថបទដែលបានបិទភ្ជាប់)"])]),
+          : [
+              pick([
+                "- (no docker version or info lines found in the paste)",
+                "- (រកមិនឃើញបន្ទាត់ docker version ឬ docker info ក្នុងអត្ថបទដែលបានបិទភ្ជាប់)",
+              ]),
+            ]),
         "",
       );
       L.push(pick(["## Analysis", "## ការវិភាគ"]), "", ...renderFindings("Findings", r).split("\n").slice(2), "");

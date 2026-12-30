@@ -5,7 +5,6 @@ import { JWT_TOOLS } from "../../jwt";
 import { runSample as cronSample } from "@/tools/docs/cron/samples";
 import { runSample as jwtSample } from "@/tools/docs/jwt/example-output";
 
-
 for (const slug of Object.keys(CRON_TOOLS)) {
   it(`smoke|${slug}`, async () => {
     const tool = CRON_TOOLS[slug];

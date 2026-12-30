@@ -8,15 +8,22 @@ const C = "url-tools" as const;
 const R = async (slug: string) => String(await run(C, slug, {}, ""));
 const example = (md: string) => /## Worked example\n\n```\n([\s\S]*?)\n```/.exec(md)![1];
 
-kat(C, "internationalized-domain-name-reference", "worked example equals node's URL serialisation; punycode of bücher via domainToASCII", async () => {
-  const md = await R("internationalized-domain-name-reference");
-  const [src, out] = example(md).split("\n").map((l) => l.trim());
-  const dst = out.replace(/^-> /, "");
-  expect(new URL(src).href).toBe(dst);
-  expect(domainToASCII("bücher.example")).toBe("xn--bcher-kva.example");
-  for (const rfc of ["RFC 5890", "RFC 3987"]) expect(md).toContain(rfc);
-  expect(md).toContain("https://www.unicode.org/reports/tr46/");
-});
+kat(
+  C,
+  "internationalized-domain-name-reference",
+  "worked example equals node's URL serialisation; punycode of bücher via domainToASCII",
+  async () => {
+    const md = await R("internationalized-domain-name-reference");
+    const [src, out] = example(md)
+      .split("\n")
+      .map((l) => l.trim());
+    const dst = out.replace(/^-> /, "");
+    expect(new URL(src).href).toBe(dst);
+    expect(domainToASCII("bücher.example")).toBe("xn--bcher-kva.example");
+    for (const rfc of ["RFC 5890", "RFC 3987"]) expect(md).toContain(rfc);
+    expect(md).toContain("https://www.unicode.org/reports/tr46/");
+  },
+);
 
 kat(C, "domain-name-reference", "worked example label arithmetic; 63/253 limits and reserved names per RFC 1035/2606/6761", async () => {
   const md = await R("domain-name-reference");
@@ -35,14 +42,19 @@ kat(C, "domain-name-reference", "worked example label arithmetic; 63/253 limits 
   expect(md).toContain("RFC 6761");
 });
 
-kat(C, "deep-link-reference", "worked example AASA JSON parses with the documented applinks.details[].appIDs/components keys; assetlinks and autoVerify named", async () => {
-  const md = await R("deep-link-reference");
-  const json = example(md).split("\n").slice(1).join("\n");
-  const aasa = JSON.parse(json);
-  expect(aasa.applinks.details[0].appIDs[0]).toMatch(/^[A-Z0-9]+\.[\w.]+$/);
-  expect(aasa.applinks.details[0].components[0]["/"]).toBe("/products/*");
-  expect(md).toContain("/.well-known/apple-app-site-association");
-  expect(md).toContain("/.well-known/assetlinks.json");
-  expect(md).toContain('android:autoVerify="true"');
-  expect(md).toContain("applinks:example.com");
-});
+kat(
+  C,
+  "deep-link-reference",
+  "worked example AASA JSON parses with the documented applinks.details[].appIDs/components keys; assetlinks and autoVerify named",
+  async () => {
+    const md = await R("deep-link-reference");
+    const json = example(md).split("\n").slice(1).join("\n");
+    const aasa = JSON.parse(json);
+    expect(aasa.applinks.details[0].appIDs[0]).toMatch(/^[A-Z0-9]+\.[\w.]+$/);
+    expect(aasa.applinks.details[0].components[0]["/"]).toBe("/products/*");
+    expect(md).toContain("/.well-known/apple-app-site-association");
+    expect(md).toContain("/.well-known/assetlinks.json");
+    expect(md).toContain('android:autoVerify="true"');
+    expect(md).toContain("applinks:example.com");
+  },
+);

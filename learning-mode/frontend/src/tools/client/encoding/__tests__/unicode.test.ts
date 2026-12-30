@@ -219,9 +219,7 @@ describe("finder and counter", () => {
         results: [expect.objectContaining({ codePoint: "U+2603", name: "SNOWMAN" })],
       });
       expect(report("unicode-character-finder", "U+2603").note).toBe("លទ្ធផលបានមកពីទិន្នន័យ Unicode របស់កម្មវិធីរុករក។");
-      expect(report("unicode-character-inspector", "A").nameCoverage).toBe(
-        "តួអក្សរ 1 ក្នុងចំណោម 1 ដែលបានរាយ មានឈ្មោះក្នុងតារាងភ្ជាប់មកជាមួយ។",
-      );
+      expect(report("unicode-character-inspector", "A").nameCoverage).toBe("តួអក្សរ 1 ក្នុងចំណោម 1 ដែលបានរាយ មានឈ្មោះក្នុងតារាងភ្ជាប់មកជាមួយ។");
     } finally {
       vi.unstubAllGlobals();
     }

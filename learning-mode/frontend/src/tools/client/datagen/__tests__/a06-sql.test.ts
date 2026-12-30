@@ -12,7 +12,11 @@ const COLS = "id name email balance active created_at note".split(" ");
 type Row = Record<string, unknown>;
 
 const gen = async (slug: string, o: Record<string, unknown> = {}, text = "") =>
-  ((await DG_ENGINES[slug]({ options: { seed: "a06", locale: "en", fields: FIELDS, count: 7, table: "users", ...o }, text })) as { text: string }).text;
+  (
+    (await DG_ENGINES[slug]({ options: { seed: "a06", locale: "en", fields: FIELDS, count: 7, table: "users", ...o }, text })) as {
+      text: string;
+    }
+  ).text;
 async function seeded(slug: string, o: Record<string, unknown> = {}, text = "") {
   const out = await gen(slug, o, text);
   expect(await gen(slug, o, text)).toBe(out);
@@ -52,7 +56,10 @@ function checkRows(rows: Row[], n = 7) {
     if (r.name !== null) expect(String(r.name)).toMatch(/^\S+ \S+/);
     if (r.email !== null) expect(isReservedEmail(r.email), String(r.email)).toBe(true);
     if (r.note !== null) expect(r.note).toBe(NOTE);
-    if (r.balance !== null) expect(Number(r.balance) >= 0 && Number(r.balance) <= 5000 && Math.round(Number(r.balance) * 100) / 100 === Number(r.balance)).toBe(true);
+    if (r.balance !== null)
+      expect(Number(r.balance) >= 0 && Number(r.balance) <= 5000 && Math.round(Number(r.balance) * 100) / 100 === Number(r.balance)).toBe(
+        true,
+      );
     if (r.active !== null) expect([0, 1]).toContain(Number(r.active));
     if (r.created_at !== null) expect(isDateTime(String(r.created_at).replace(" ", "T").replace(/Z?$/, "Z"))).toBe(true);
   }
@@ -99,7 +106,8 @@ describe("a06 SQL generators run in SQLite", () => {
     ["sqlite-data-generator", true],
   ] as const)
     it(`[${slug}] creates the table and loads it`, async () => {
-      const own = /^(postgresql|mysql|mariadb|oracle|sqlite)-data/.exec(slug)?.[1] ?? (slug === "sql-server-data-generator" ? "sqlserver" : null);
+      const own =
+        /^(postgresql|mysql|mariadb|oracle|sqlite)-data/.exec(slug)?.[1] ?? (slug === "sql-server-data-generator" ? "sqlserver" : null);
       for (const dialect of own ? [own] : DIALECTS) {
         const sql = await seeded(slug, { dialect, createTable: creates, version: 12, description: "my seed!" });
         dialectRules(sql, dialect);
@@ -133,7 +141,8 @@ describe("a06 SQL generators run in SQLite", () => {
     }
   });
 
-  const DDL = "CREATE TABLE a (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL, email VARCHAR(80), born DATE);\nCREATE TABLE b (id INT PRIMARY KEY, a_id INT REFERENCES a(id), qty INT);";
+  const DDL =
+    "CREATE TABLE a (id INT PRIMARY KEY, name VARCHAR(50) NOT NULL, email VARCHAR(80), born DATE);\nCREATE TABLE b (id INT PRIMARY KEY, a_id INT REFERENCES a(id), qty INT);";
   for (const slug of ["database-schema-test-data-generator", "multi-table-dataset-generator"])
     it(`[${slug}] rows satisfy the pasted schema including foreign keys`, async () => {
       const sql = await seeded(slug, {}, DDL);
@@ -151,7 +160,14 @@ describe("a06 SQL generators run in SQLite", () => {
   it("[database-foreign-key-data-generator] children point at parents except the requested orphans", async () => {
     for (const dialect of DIALECTS) {
       for (const orphanRate of [0, 100]) {
-        const sql = await seeded("database-foreign-key-data-generator", { dialect, parents: 4, children: 12, parentTable: "p", childTable: "c", orphanRate });
+        const sql = await seeded("database-foreign-key-data-generator", {
+          dialect,
+          parents: 4,
+          children: 12,
+          parentTable: "p",
+          childTable: "c",
+          orphanRate,
+        });
         dialectRules(sql, dialect);
         const db = new DatabaseSync(":memory:");
         db.exec("CREATE TABLE p (id INTEGER PRIMARY KEY, name, email); CREATE TABLE c (id INTEGER PRIMARY KEY, parent_id, total, placed)");
@@ -167,11 +183,15 @@ describe("a06 SQL generators run in SQLite", () => {
     for (const dialect of DIALECTS) {
       const many = await seeded("database-relationship-data-generator", { dialect, relation: "many-to-many", left: 4, right: 3, links: 9 });
       const db = new DatabaseSync(":memory:");
-      db.exec("PRAGMA foreign_keys = ON; CREATE TABLE students(id INTEGER PRIMARY KEY, name); CREATE TABLE courses(id INTEGER PRIMARY KEY, title); CREATE TABLE enrollments(student_id REFERENCES students(id), course_id REFERENCES courses(id), PRIMARY KEY(student_id, course_id))");
+      db.exec(
+        "PRAGMA foreign_keys = ON; CREATE TABLE students(id INTEGER PRIMARY KEY, name); CREATE TABLE courses(id INTEGER PRIMARY KEY, title); CREATE TABLE enrollments(student_id REFERENCES students(id), course_id REFERENCES courses(id), PRIMARY KEY(student_id, course_id))",
+      );
       db.exec(toSqlite(many, dialect));
       expect(all(db, "enrollments")).toHaveLength(9);
       const one = await seeded("database-relationship-data-generator", { dialect, relation: "one-to-many", left: 3, right: 8 });
-      db.exec("CREATE TABLE authors(id INTEGER PRIMARY KEY, name); CREATE TABLE books(id INTEGER PRIMARY KEY, title, left_id REFERENCES authors(id))");
+      db.exec(
+        "CREATE TABLE authors(id INTEGER PRIMARY KEY, name); CREATE TABLE books(id INTEGER PRIMARY KEY, title, left_id REFERENCES authors(id))",
+      );
       db.exec(toSqlite(one, dialect));
       expect(all(db, "books")).toHaveLength(8);
     }
@@ -179,7 +199,14 @@ describe("a06 SQL generators run in SQLite", () => {
 });
 
 /** Splits a redis-cli line: bare words and double-quoted strings with backslash escapes. */
-const args = (line: string) => [...line.matchAll(/"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|(\S+)/g)].map((m) => (m[1] !== undefined ? m[1].replace(/\\(.)/g, (_, c: string) => ({ n: "\n", r: "\r", t: "\t" })[c] ?? c) : m[2] !== undefined ? m[2].replace(/\\(['\\])/g, "$1") : m[3]));
+const args = (line: string) =>
+  [...line.matchAll(/"((?:\\.|[^"\\])*)"|'((?:\\.|[^'\\])*)'|(\S+)/g)].map((m) =>
+    m[1] !== undefined
+      ? m[1].replace(/\\(.)/g, (_, c: string) => ({ n: "\n", r: "\r", t: "\t" })[c] ?? c)
+      : m[2] !== undefined
+        ? m[2].replace(/\\(['\\])/g, "$1")
+        : m[3],
+  );
 const REDIS = `name:fullName,email,note:constant(${NOTE})`;
 describe("a06 Redis and Elasticsearch commands", () => {
   it("[redis-key-value-data-generator] writes one key per row in each style", async () => {
@@ -222,7 +249,10 @@ describe("a06 Redis and Elasticsearch commands", () => {
   it("[elasticsearch-document-generator] is a _bulk body: action line, document line", async () => {
     const out = await seeded("elasticsearch-document-generator", { index: "people", fields: REDIS });
     expect(out.endsWith("\n")).toBe(true);
-    const lines = out.trimEnd().split("\n").map((l) => JSON.parse(l));
+    const lines = out
+      .trimEnd()
+      .split("\n")
+      .map((l) => JSON.parse(l));
     expect(lines).toHaveLength(14);
     for (let i = 0; i < 7; i++) {
       expect(lines[2 * i]).toEqual({ index: { _index: "people", _id: String(i + 1) } });

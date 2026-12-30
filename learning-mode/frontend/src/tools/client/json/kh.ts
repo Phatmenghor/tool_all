@@ -15,12 +15,21 @@ const apply = (rules: Rule[], text: string): string | undefined => {
 const NEED = (en: string, km: string): Rule => [new RegExp(`^This tool requires ${en}$`), `ឧបករណ៍នេះត្រូវការ${km}`];
 
 const MESSAGES: Rule[] = [
-  [/^The code is only text\. It is never run, so check it with your own compiler before you use it\.$/, "កូដនេះជាអត្ថបទប៉ុណ្ណោះ ហើយមិនត្រូវបានដំណើរការទេ។ សូមពិនិត្យដោយប្រើកម្មវិធីចងក្រងរបស់អ្នកមុនប្រើ។"],
+  [
+    /^The code is only text\. It is never run, so check it with your own compiler before you use it\.$/,
+    "កូដនេះជាអត្ថបទប៉ុណ្ណោះ ហើយមិនត្រូវបានដំណើរការទេ។ សូមពិនិត្យដោយប្រើកម្មវិធីចងក្រងរបស់អ្នកមុនប្រើ។",
+  ],
   [/^The SQL is only text\. It is never run\.$/, "SQL នេះជាអត្ថបទប៉ុណ្ណោះ ហើយមិនត្រូវបានដំណើរការទេ។"],
   [/^All values are invented sample data\.$/, "តម្លៃទាំងអស់ជាទិន្នន័យគំរូប្រឌិត។"],
-  [/^XML has no arrays or numbers, so one repeated element becomes an array only when it appears more than once\.$/, "XML គ្មានប្រភេទអារេ ឬលេខទេ។ ធាតុមួយក្លាយជាអារេតែនៅពេលវាលេចឡើងច្រើនជាងមួយដង។"],
+  [
+    /^XML has no arrays or numbers, so one repeated element becomes an array only when it appears more than once\.$/,
+    "XML គ្មានប្រភេទអារេ ឬលេខទេ។ ធាតុមួយក្លាយជាអារេតែនៅពេលវាលេចឡើងច្រើនជាងមួយដង។",
+  ],
   // JSONPath / JMESPath / expressions
-  [/^The key "(.*)" is not allowed because it could change how objects behave\.$/s, 'សោ "$1" មិនអនុញ្ញាតទេ ព្រោះវាអាចប្តូរការដំណើរការរបស់វត្ថុ (object)។'],
+  [
+    /^The key "(.*)" is not allowed because it could change how objects behave\.$/s,
+    'សោ "$1" មិនអនុញ្ញាតទេ ព្រោះវាអាចប្តូរការដំណើរការរបស់វត្ថុ (object)។',
+  ],
   [/^The key "(.*)" is not allowed\.$/s, 'សោ "$1" មិនអនុញ្ញាតទេ។'],
   [/^The name "(.*)" is not allowed\.$/s, 'ឈ្មោះ "$1" មិនអនុញ្ញាតទេ។'],
   [/^The expression has an unexpected character near "(.*)"\.$/s, 'កន្សោមមានតួអក្សរមិនរំពឹងទុកនៅជិត "$1"។'],
@@ -60,13 +69,22 @@ const MESSAGES: Rule[] = [
   [/^Enter the field to calculate, for example (.*)\.$/s, "សូមបញ្ចូលវាលដែលត្រូវគណនា ឧទាហរណ៍ $1។"],
   [/^"(.*)" is not an operation\. Use count, sum, avg, min or max\.$/s, '"$1" មិនមែនជាប្រតិបត្តិការទេ។ សូមប្រើ count, sum, avg, min ឬ max។'],
   // files and conversions
-  [/^This file is larger than 25 MB, which is more than the browser can handle comfortably\.$/, "ឯកសារនេះធំជាង 25 MB ដែលលើសពីអ្វីដែលកម្មវិធីរុករកអាចដោះស្រាយបានស្រួល។"],
-  [/^This input is larger than (.*) million characters, which is more than the browser can handle comfortably\.$/s, "ទិន្នន័យនេះវែងជាង $1 លានតួអក្សរ ដែលលើសពីអ្វីដែលកម្មវិធីរុករកអាចដោះស្រាយបានស្រួល។"],
+  [
+    /^This file is larger than 25 MB, which is more than the browser can handle comfortably\.$/,
+    "ឯកសារនេះធំជាង 25 MB ដែលលើសពីអ្វីដែលកម្មវិធីរុករកអាចដោះស្រាយបានស្រួល។",
+  ],
+  [
+    /^This input is larger than (.*) million characters, which is more than the browser can handle comfortably\.$/s,
+    "ទិន្នន័យនេះវែងជាង $1 លានតួអក្សរ ដែលលើសពីអ្វីដែលកម្មវិធីរុករកអាចដោះស្រាយបានស្រួល។",
+  ],
   [/^No <table> was found in this HTML\.$/, "រកមិនឃើញ <table> ក្នុង HTML នេះទេ។"],
   [/^This table has no rows\.$/, "តារាងនេះគ្មានជួរទេ។"],
   [/^More than 200,000 rows is too much for one browser-made workbook\.$/, "ជួរលើស 200,000 ច្រើនពេកសម្រាប់សៀវភៅការងារមួយដែលបង្កើតក្នុងកម្មវិធីរុករក។"],
   [/^Add an Excel \(\.xlsx\) file first\.$/, "សូមបន្ថែមឯកសារ Excel (.xlsx) ជាមុនសិន។"],
-  [/^This is not a readable \.xlsx file\. Older \.xls files are not supported\.$/, "នេះមិនមែនជាឯកសារ .xlsx ដែលអាចអានបានទេ។ ឯកសារ .xls ចាស់មិនត្រូវបានគាំទ្រទេ។"],
+  [
+    /^This is not a readable \.xlsx file\. Older \.xls files are not supported\.$/,
+    "នេះមិនមែនជាឯកសារ .xlsx ដែលអាចអានបានទេ។ ឯកសារ .xls ចាស់មិនត្រូវបានគាំទ្រទេ។",
+  ],
   [/^This workbook has no sheets\.$/, "សៀវភៅការងារនេះគ្មានសន្លឹកទេ។"],
   [/^No sheet called '(.*)'\. This workbook has: (.*)\.$/s, "គ្មានសន្លឹកឈ្មោះ '$1' ទេ។ សៀវភៅការងារនេះមាន៖ $2។"],
   [/^The sheet is empty\.$/, "សន្លឹកនេះទទេ។"],
@@ -75,10 +93,16 @@ const MESSAGES: Rule[] = [
   [/^Invalid JSON5 at line (\d+), column (\d+)\.$/, "JSON5 មិនត្រឹមត្រូវនៅបន្ទាត់ទី $1 ជួរឈរទី $2។"],
   [/^This is not valid JSON5\.$/, "នេះមិនមែនជា JSON5 ត្រឹមត្រូវទេ។"],
   [/^TOML needs an object at the top, such as (.*)\.$/s, "TOML ត្រូវការវត្ថុ (object) នៅកម្រិតលើ ដូចជា $1។"],
-  [/^TOML has no null value, so this data cannot be converted without losing information\. Remove the null values first\.$/, "TOML មិនមានតម្លៃ null ទេ ដូច្នេះទិន្នន័យនេះមិនអាចបំប្លែងដោយមិនបាត់ព័ត៌មានបានទេ។ សូមលុបតម្លៃ null ជាមុនសិន។"],
+  [
+    /^TOML has no null value, so this data cannot be converted without losing information\. Remove the null values first\.$/,
+    "TOML មិនមានតម្លៃ null ទេ ដូច្នេះទិន្នន័យនេះមិនអាចបំប្លែងដោយមិនបាត់ព័ត៌មានបានទេ។ សូមលុបតម្លៃ null ជាមុនសិន។",
+  ],
   [/^This is not valid TOML: (?:Invalid TOML document: )?(.*)$/s, "TOML នេះមិនត្រឹមត្រូវទេ៖ $1"],
   [/^Invalid TOML document: (.*)$/s, "ឯកសារ TOML មិនត្រឹមត្រូវ៖ $1"],
-  [/^Paste query results with a header line and at least one row \(.*\)\.$/s, "សូមបិទភ្ជាប់លទ្ធផលសំណួរ ដែលមានបន្ទាត់ក្បាល និងយ៉ាងតិចមួយជួរ (លទ្ធផល psql, MySQL ឬបំបែកដោយ tab)។"],
+  [
+    /^Paste query results with a header line and at least one row \(.*\)\.$/s,
+    "សូមបិទភ្ជាប់លទ្ធផលសំណួរ ដែលមានបន្ទាត់ក្បាល និងយ៉ាងតិចមួយជួរ (លទ្ធផល psql, MySQL ឬបំបែកដោយ tab)។",
+  ],
   [/^This text could not be repaired safely: (.*)$/s, "អត្ថបទនេះមិនអាចជួសជុលដោយសុវត្ថិភាពបានទេ៖ $1"],
   [/^This text has an escape sequence that is not valid.*$/s, "អត្ថបទនេះមានលំដាប់ escape មិនត្រឹមត្រូវ (ឧទាហរណ៍ backslash តែឯង ឬកូដ \\u ខូច)។"],
   [/^Enter some text to continue\.$/, "សូមបញ្ចូលអត្ថបទមួយចំនួនដើម្បីបន្ត។"],
@@ -105,35 +129,62 @@ const MESSAGES: Rule[] = [
   [/^Invalid XML near line (\d+): a CDATA block is not closed$/, "XML មិនត្រឹមត្រូវនៅជិតបន្ទាត់ទី $1៖ ប្លុក CDATA មិនបានបិទ"],
   [/^Invalid XML near line (\d+): there is extra content after the root element$/, "XML មិនត្រឹមត្រូវនៅជិតបន្ទាត់ទី $1៖ មានមាតិកាលើសបន្ទាប់ពីធាតុ root"],
   [/^Invalid XML near line (\d+): (.*)$/s, "XML មិនត្រឹមត្រូវនៅជិតបន្ទាត់ទី $1៖ $2"],
-  [/^BSON stores documents, so the JSON must be an object\. Wrap other values in an object first\.$/, "BSON រក្សាទុកឯកសារ ដូច្នេះ JSON ត្រូវតែជាវត្ថុ (object)។ សូមដាក់តម្លៃផ្សេងក្នុងវត្ថុជាមុនសិន។"],
+  [
+    /^BSON stores documents, so the JSON must be an object\. Wrap other values in an object first\.$/,
+    "BSON រក្សាទុកឯកសារ ដូច្នេះ JSON ត្រូវតែជាវត្ថុ (object)។ សូមដាក់តម្លៃផ្សេងក្នុងវត្ថុជាមុនសិន។",
+  ],
   [/^A BSON key cannot contain a null character\.$/, "សោ BSON មិនអាចមានតួអក្សរ null បានទេ។"],
-  [/^This is not a valid BSON document \(it ends too early or has an unknown type\)\.$/, "នេះមិនមែនជាឯកសារ BSON ត្រឹមត្រូវទេ (វាបញ្ចប់មុនពេល ឬមានប្រភេទមិនស្គាល់)។"],
+  [
+    /^This is not a valid BSON document \(it ends too early or has an unknown type\)\.$/,
+    "នេះមិនមែនជាឯកសារ BSON ត្រឹមត្រូវទេ (វាបញ្ចប់មុនពេល ឬមានប្រភេទមិនស្គាល់)។",
+  ],
   [/^This BSON document uses a value type \((.*)\) that this tool does not read\.$/, "ឯកសារ BSON នេះប្រើប្រភេទតម្លៃ ($1) ដែលឧបករណ៍នេះមិនអានទេ។"],
   [/^This is not valid MessagePack \(the data ends too early\)\.$/, "នេះមិនមែនជា MessagePack ត្រឹមត្រូវទេ (ទិន្នន័យបញ្ចប់មុនពេល)។"],
   [/^This MessagePack data uses a type \((.*)\) that this tool does not read\.$/, "ទិន្នន័យ MessagePack នេះប្រើប្រភេទ ($1) ដែលឧបករណ៍នេះមិនអានទេ។"],
   [/^There is extra data after the first MessagePack value\.$/, "មានទិន្នន័យលើសបន្ទាប់ពីតម្លៃ MessagePack ដំបូង។"],
   [/^This is not valid Base64 text\.$/, "នេះមិនមែនជាអត្ថបទ Base64 ត្រឹមត្រូវទេ។"],
   [/^"(.*)" is not correctly percent-encoded\.$/s, '"$1" មិនត្រូវបានអ៊ិនកូដភាគរយ (percent-encoded) ត្រឹមត្រូវទេ។'],
-  [/^A properties Unicode escape requires exactly four hexadecimal digits\.$/, "Unicode escape ក្នុង properties ត្រូវមានខ្ទង់គោលដប់ប្រាំមួយ (hex) ចំនួនបួនត្រឹមត្រូវ។"],
+  [
+    /^A properties Unicode escape requires exactly four hexadecimal digits\.$/,
+    "Unicode escape ក្នុង properties ត្រូវមានខ្ទង់គោលដប់ប្រាំមួយ (hex) ចំនួនបួនត្រឹមត្រូវ។",
+  ],
   [/^Line (\d+) is not in the form NAME=value\.$/, "បន្ទាត់ទី $1 មិនមានទម្រង់ NAME=value ទេ។"],
-  [/^Paste a Markdown table with a header row and a line such as \| --- \| --- \|\.$/, "សូមបិទភ្ជាប់តារាង Markdown ដែលមានជួរក្បាល និងបន្ទាត់ដូចជា | --- | --- |។"],
+  [
+    /^Paste a Markdown table with a header row and a line such as \| --- \| --- \|\.$/,
+    "សូមបិទភ្ជាប់តារាង Markdown ដែលមានជួរក្បាល និងបន្ទាត់ដូចជា | --- | --- |។",
+  ],
   [/^The second line must be the separator, such as \| --- \| --- \|\.$/, "បន្ទាត់ទីពីរត្រូវតែជាសញ្ញាបំបែក ដូចជា | --- | --- |។"],
   // generators, SQL, schema
-  [/^This generator needs (.*)\. A single value such as a number has no fields to describe\.$/s, "ម៉ាស៊ីនបង្កើតនេះត្រូវការ $1។ តម្លៃតែមួយ ដូចជាលេខ មិនមានវាលសម្រាប់ពិពណ៌នាទេ។"],
+  [
+    /^This generator needs (.*)\. A single value such as a number has no fields to describe\.$/s,
+    "ម៉ាស៊ីនបង្កើតនេះត្រូវការ $1។ តម្លៃតែមួយ ដូចជាលេខ មិនមានវាលសម្រាប់ពិពណ៌នាទេ។",
+  ],
   [/^This generator needs an object or a list of objects\.$/, "ម៉ាស៊ីនបង្កើតនេះត្រូវការវត្ថុ (object) ឬបញ្ជីវត្ថុ។"],
   [/^The primary key "(.*)" is not (?:one of the simple fields|a field|a key) of this JSON\.$/s, 'សោចម្បង "$1" មិនមែនជាវាលនៃ JSON នេះទេ។'],
   [/^The table name may only have letters, numbers, underscores and dots\.$/, "ឈ្មោះតារាងអាចមានតែអក្សរ លេខ សញ្ញាគូសក្រោម និងចំណុចប៉ុណ្ណោះ។"],
   [/^Every item must be an object, because each item becomes a row\.$/, "ធាតុនីមួយៗត្រូវតែជាវត្ថុ (object) ព្រោះធាតុនីមួយៗក្លាយជាជួរ។"],
-  [/^This tool needs an object or a list of objects, because each key becomes a column\.$/, "ឧបករណ៍នេះត្រូវការវត្ថុ (object) ឬបញ្ជីវត្ថុ ព្រោះសោនីមួយៗក្លាយជាជួរឈរ។"],
+  [
+    /^This tool needs an object or a list of objects, because each key becomes a column\.$/,
+    "ឧបករណ៍នេះត្រូវការវត្ថុ (object) ឬបញ្ជីវត្ថុ ព្រោះសោនីមួយៗក្លាយជាជួរឈរ។",
+  ],
   [/^The key "(.*)" is not a column in this JSON\.$/s, 'សោ "$1" មិនមែនជាជួរឈរក្នុង JSON នេះទេ។'],
   [/^There is nothing to update besides the key columns\.$/, "គ្មានអ្វីត្រូវធ្វើបច្ចុប្បន្នភាពក្រៅពីជួរឈរសោទេ។"],
-  [/^A row has no value for the key "(.*)", so its UPDATE would match nothing useful\.$/s, 'ជួរមួយគ្មានតម្លៃសម្រាប់សោ "$1" ដូច្នេះ UPDATE របស់វាមិនត្រូវនឹងអ្វីមានប្រយោជន៍ទេ។'],
+  [
+    /^A row has no value for the key "(.*)", so its UPDATE would match nothing useful\.$/s,
+    'ជួរមួយគ្មានតម្លៃសម្រាប់សោ "$1" ដូច្នេះ UPDATE របស់វាមិនត្រូវនឹងអ្វីមានប្រយោជន៍ទេ។',
+  ],
   [/^Enter a web address that starts with http:\/\/ or https:\/\/\.$/, "សូមបញ្ចូលអាសយដ្ឋានគេហទំព័រដែលចាប់ផ្តើមដោយ http:// ឬ https://។"],
   [/^The header "(.*)" should look like Name: value\.$/s, 'header "$1" ត្រូវមានទម្រង់ Name: value។'],
-  [/^This schema points to another file or address\. Remote references are not loaded for your safety\.$/, "schema នេះចង្អុលទៅឯកសារ ឬអាសយដ្ឋានផ្សេង។ ការយោងពីចម្ងាយមិនត្រូវបានផ្ទុកដើម្បីសុវត្ថិភាពរបស់អ្នកទេ។"],
+  [
+    /^This schema points to another file or address\. Remote references are not loaded for your safety\.$/,
+    "schema នេះចង្អុលទៅឯកសារ ឬអាសយដ្ឋានផ្សេង។ ការយោងពីចម្ងាយមិនត្រូវបានផ្ទុកដើម្បីសុវត្ថិភាពរបស់អ្នកទេ។",
+  ],
   [/^The schema itself is not valid: (.*)$/s, "schema ខ្លួនឯងមិនត្រឹមត្រូវទេ៖ $1"],
   [/^Line (\d+) is not valid JSON: (.*)$/s, "បន្ទាត់ទី $1 មិនមែនជា JSON ត្រឹមត្រូវទេ៖ $2"],
-  [/^Two keys became "(.*)" after the change, so one value replaced the other\.$/s, 'សោពីរក្លាយជា "$1" បន្ទាប់ពីការប្តូរ ដូច្នេះតម្លៃមួយបានជំនួសតម្លៃមួយទៀត។'],
+  [
+    /^Two keys became "(.*)" after the change, so one value replaced the other\.$/s,
+    'សោពីរក្លាយជា "$1" បន្ទាប់ពីការប្តូរ ដូច្នេះតម្លៃមួយបានជំនួសតម្លៃមួយទៀត។',
+  ],
 ];
 
 /** What the visitor is asked to enter ("the first schema"), as the sentence "Enter ..." names it. */
@@ -230,7 +281,10 @@ const LINES: Rule[] = [
   [/^Items  Path$/, "ធាតុ  ផ្លូវ"],
   [/^Path( +)Types$/, "ផ្លូវ$1ប្រភេទ"],
   [/^\* = required$/, "* = ចាំបាច់"],
-  [/^No differences: both JSON documents have the same data( \(key order is ignored\))?\.$/, "គ្មានភាពខុសគ្នា៖ ឯកសារ JSON ទាំងពីរមានទិន្នន័យដូចគ្នា$1។"],
+  [
+    /^No differences: both JSON documents have the same data( \(key order is ignored\))?\.$/,
+    "គ្មានភាពខុសគ្នា៖ ឯកសារ JSON ទាំងពីរមានទិន្នន័យដូចគ្នា$1។",
+  ],
   [/^Differences: (\d+)  \(added (\d+), removed (\d+), changed (\d+)\)$/, "ភាពខុសគ្នា៖ $1  (បន្ថែម $2 លុប $3 ប្តូរ $4)"],
   [/^The two schemas describe the same fields and rules\.$/, "schema ទាំងពីរពិពណ៌នាវាល និងច្បាប់ដូចគ្នា។"],
   [/^(\d+) differences?:$/, "ភាពខុសគ្នា $1៖"],
@@ -308,8 +362,5 @@ const REPORT_FILES = new Set([
 /** A text report in the page language; unchanged in English. */
 export function jr(text: string, filename: string): string {
   if (!khActive() || !REPORT_FILES.has(filename)) return text;
-  return text
-    .split("\n")
-    .map(reportLine)
-    .join("\n");
+  return text.split("\n").map(reportLine).join("\n");
 }

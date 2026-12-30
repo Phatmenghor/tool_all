@@ -3,7 +3,24 @@ import JSON5 from "json5";
 import { parse as tomlParse, stringify as tomlStringify } from "smol-toml";
 import { Opts } from "../shared/opts";
 import { ClientToolError, FileOut, TextOut } from "../shared/report";
-import { E, J, JObj, MAX_JSON_CHARS, bytes, dump, file, indentOf, isObj, out, parseJson, plain, readJson, readText, sizeText, walk } from "./core";
+import {
+  E,
+  J,
+  JObj,
+  MAX_JSON_CHARS,
+  bytes,
+  dump,
+  file,
+  indentOf,
+  isObj,
+  out,
+  parseJson,
+  plain,
+  readJson,
+  readText,
+  sizeText,
+  walk,
+} from "./core";
 import {
   b64bytes,
   b64encode,

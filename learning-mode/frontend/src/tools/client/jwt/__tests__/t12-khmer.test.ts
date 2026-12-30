@@ -5,7 +5,8 @@ import { TextOut } from "../../shared/report";
 
 const KHMER = /[\u1780-\u17ff]/;
 const setLang = (l: string) => document.documentElement.setAttribute("lang", l);
-const defaults = (slug: string) => Object.fromEntries(JWT_TOOLS[slug].options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default]));
+const defaults = (slug: string) =>
+  Object.fromEntries(JWT_TOOLS[slug].options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default]));
 const run = async (slug: string, i = 0): Promise<unknown> => {
   const t = JWT_TOOLS[slug];
   const r = await t.run({ options: { ...defaults(slug), ...t.samples[i] }, text: "", files: [] } as never);
@@ -30,11 +31,13 @@ describe("JWT tools in Khmer", () => {
   });
   it("no widely shared English sentence survives in any JSON report", async () => {
     setLang("km");
-    const bad = /NOT verified|NOT validated|Never trust|Never accept|Prefer ES|is a shared-secret MAC|Without (iss|aud)|Add (iss|aud|a unique jti)|Simulation only|Nothing was decrypted|no expected value was given|has passed\.|Valid for another|Expired .* ago|Generated with the browser|Live long/;
+    const bad =
+      /NOT verified|NOT validated|Never trust|Never accept|Prefer ES|is a shared-secret MAC|Without (iss|aud)|Add (iss|aud|a unique jti)|Simulation only|Nothing was decrypted|no expected value was given|has passed\.|Valid for another|Expired .* ago|Generated with the browser|Live long/;
     const hits: string[] = [];
     for (const slug of Object.keys(JWT_TOOLS).filter((k) => JWT_TOOLS[k].family !== "reference")) {
       for (const i of [0, 1]) {
-        for (const s of sentences(await run(slug, i))) if (!KHMER.test(s) && bad.test(s) && s.length < 400 && !/^\s*[{[]|[;{}]\s*$/.test(s)) hits.push(`${slug}: ${s.slice(0, 80)}`);
+        for (const s of sentences(await run(slug, i)))
+          if (!KHMER.test(s) && bad.test(s) && s.length < 400 && !/^\s*[{[]|[;{}]\s*$/.test(s)) hits.push(`${slug}: ${s.slice(0, 80)}`);
       }
     }
     expect(hits).toEqual([]);
@@ -59,7 +62,11 @@ describe("JWT tools in Khmer", () => {
     expect(dec).toContain("10m ago");
     expect(dec).not.toMatch(KHMER);
     const t = String(await run("jwt-token-viewer"));
-    expect(t.startsWith("NOT VERIFIED: decoded only. The signature and claims were not checked.\n\nAlgorithm: HS256\nSignature: 32 bytes\n\nHEADER")).toBe(true);
+    expect(
+      t.startsWith(
+        "NOT VERIFIED: decoded only. The signature and claims were not checked.\n\nAlgorithm: HS256\nSignature: 32 bytes\n\nHEADER",
+      ),
+    ).toBe(true);
     expect(t).toContain("TIMES\n  iat: 2030-03-17T17:46:40Z (10m ago)");
   });
 });

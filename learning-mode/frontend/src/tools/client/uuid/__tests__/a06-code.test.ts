@@ -23,7 +23,11 @@ const dartOk = spawnSync("dart", ["--version"]).status === 0 && PACKAGES.every((
 
 const dns = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 function v5(name: string) {
-  const h = createHash("sha1").update(Buffer.from(dns.replaceAll("-", ""), "hex")).update(name).digest().subarray(0, 16);
+  const h = createHash("sha1")
+    .update(Buffer.from(dns.replaceAll("-", ""), "hex"))
+    .update(name)
+    .digest()
+    .subarray(0, 16);
   h[6] = (h[6] & 0x0f) | 0x50;
   h[8] = (h[8] & 0x3f) | 0x80;
   return h.toString("hex").replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
@@ -33,7 +37,15 @@ describe.skipIf(!dartOk)("a06 Dart output runs", () => {
   const config = join(root, "package_config.json");
   writeFileSync(
     config,
-    JSON.stringify({ configVersion: 2, packages: PACKAGES.map((p) => ({ name: p.replace(/-[\d.]+$/, ""), rootUri: `file://${join(pub, p)}`, packageUri: "lib/", languageVersion: "3.4" })) }),
+    JSON.stringify({
+      configVersion: 2,
+      packages: PACKAGES.map((p) => ({
+        name: p.replace(/-[\d.]+$/, ""),
+        rootUri: `file://${join(pub, p)}`,
+        packageUri: "lib/",
+        languageVersion: "3.4",
+      })),
+    }),
   );
   const run = (name: string, source: string) => {
     const f = join(root, name);
@@ -96,7 +108,11 @@ function classpath(): string[] {
   return jars;
 }
 const cp = existsSync(m2) ? classpath() : [];
-const javaOk = spawnSync("javac", ["-version"]).status === 0 && ["spring-context-", "spring-web-", "spring-data-jpa-", "hibernate-core-", "jakarta.persistence-api-"].every((a) => cp.some((j) => j.split("/").pop()!.startsWith(a)));
+const javaOk =
+  spawnSync("javac", ["-version"]).status === 0 &&
+  ["spring-context-", "spring-web-", "spring-data-jpa-", "hibernate-core-", "jakarta.persistence-api-"].every((a) =>
+    cp.some((j) => j.split("/").pop()!.startsWith(a)),
+  );
 
 const filesOf = (text: string) =>
   text
@@ -166,7 +182,14 @@ it("[database-primary-key-comparison] sizes follow from the type widths", async 
   };
   const by = Object.fromEntries(r.results.map((x) => [x.strategy, x]));
   // int32, int64, 128-bit and 63-bit identifiers
-  for (const [name, bytes] of [["int identity", 4], ["bigint identity", 8], ["UUIDv4", 16], ["UUIDv7", 16], ["ULID", 16], ["Snowflake", 8]] as const)
+  for (const [name, bytes] of [
+    ["int identity", 4],
+    ["bigint identity", 8],
+    ["UUIDv4", 16],
+    ["UUIDv7", 16],
+    ["ULID", 16],
+    ["Snowflake", 8],
+  ] as const)
     expect([by[name].storageBytes, by[name].keyColumnAtRows]).toEqual([bytes, `${bytes} MiB`]);
   expect([by.UUIDv4.textLength, by.UUIDv7.textLength, by.ULID.textLength]).toEqual(["36", "36", "26"]);
   expect(by["int identity"].textLength).toBe(`up to ${String(2 ** 31 - 1).length} digits`);

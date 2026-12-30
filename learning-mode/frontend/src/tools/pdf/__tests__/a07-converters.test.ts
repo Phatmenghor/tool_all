@@ -25,15 +25,29 @@ const lines = async (blob: Blob) => (await extractPdfPagesText(blob, {})).pages.
 
 it("add-page-numbers prints the running number on each selected page", async () => {
   const out = await run("add-page-numbers", await fixture(), {
-    position: "bottom-center", format: "n", startNumber: 7, fontSize: 11, colorHex: "#000000", margin: 24, pages: "2-3",
+    position: "bottom-center",
+    format: "n",
+    startNumber: 7,
+    fontSize: 11,
+    colorHex: "#000000",
+    margin: 24,
+    pages: "2-3",
   });
   expect(await lines(out)).toEqual([["Alpha ledger"], ["Bravo ledger", "7"], ["Charlie ledger", "8"]]);
 });
 
 it("watermark-pdf stamps the text only on the selected page", async () => {
   const out = await run("watermark-pdf", await fixture(), {
-    text: "SECRET", style: "diagonal", font: "sans", fontSize: 30, opacity: 40, colorHex: "#ff0000",
-    rotation: 0, shadow: false, outline: false, pages: "2",
+    text: "SECRET",
+    style: "diagonal",
+    font: "sans",
+    fontSize: 30,
+    opacity: 40,
+    colorHex: "#ff0000",
+    rotation: 0,
+    shadow: false,
+    outline: false,
+    pages: "2",
   });
   const pages = await lines(out);
   expect(pages.map((page) => page.join(" ").includes("SECRET"))).toEqual([false, true, false]);
@@ -49,7 +63,10 @@ it("compress-pdf keeps every page and its text without growing", async () => {
 
 it("excel-to-pdf prints every cell of both sheets", async () => {
   const book = new ExcelJS.Workbook();
-  book.addWorksheet("Stock").addRows([["item", "count"], ["bolts", 417]]);
+  book.addWorksheet("Stock").addRows([
+    ["item", "count"],
+    ["bolts", 417],
+  ]);
   book.addWorksheet("Staff").addRows([["name"], ["Dara"]]);
   const out = await run("excel-to-pdf", new File([await book.xlsx.writeBuffer()], "two.xlsx"));
   const text = (await lines(out)).map((page) => page.join(" "));
@@ -78,7 +95,13 @@ it("pdf-to-powerpoint makes one slide per rendered page, sized like the page", a
   const png = await encodePng({ width: 4, height: 6, colorType: 2, bitDepth: 8, data: new Uint8Array(72).fill(200) });
   // page drawing needs a canvas, so two rendered pages of 300x600 px at 150 dpi are supplied
   const render = async () =>
-    [1, 2].map((n) => ({ pageNumber: n, filename: `p${n}.png`, blob: new Blob([png as BlobPart], { type: "image/png" }), width: 300, height: 600 }));
+    [1, 2].map((n) => ({
+      pageNumber: n,
+      filename: `p${n}.png`,
+      blob: new Blob([png as BlobPart], { type: "image/png" }),
+      width: 300,
+      height: 600,
+    }));
   const out = await pdfToPptxResult(await fixture(), { render, dpi: 150 });
   const zip = await JSZip.loadAsync(await out.blob.arrayBuffer());
   expect(Object.keys(zip.files).filter((name) => /^ppt\/slides\/slide\d+\.xml$/.test(name))).toHaveLength(2);

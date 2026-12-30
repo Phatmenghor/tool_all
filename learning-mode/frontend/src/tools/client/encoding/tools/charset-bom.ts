@@ -249,15 +249,10 @@ const mojibakeDetector = textTool(
       } else {
         const cyr = repairWith(text, "windows-1252", "windows-1251");
         if (cyr.ok) {
-          report.suggestedFix = pick([
-            "encode as windows-1252, decode as Windows-1251",
-            "អ៊ិនកូដជា windows-1252 រួចឌីកូដជា Windows-1251",
-          ]);
+          report.suggestedFix = pick(["encode as windows-1252, decode as Windows-1251", "អ៊ិនកូដជា windows-1252 រួចឌីកូដជា Windows-1251"]);
           report.repairedPreview = cyr.text.slice(0, 300);
         } else {
-          report.suggestedFix = isKhmer()
-            ? "រកមិនឃើញវិធីជួសជុលដោយស្វ័យប្រវត្តិដែលមានសុវត្ថិភាពទេ។"
-            : `no safe automatic repair: ${r.stopReason}`;
+          report.suggestedFix = isKhmer() ? "រកមិនឃើញវិធីជួសជុលដោយស្វ័យប្រវត្តិដែលមានសុវត្ថិភាពទេ។" : `no safe automatic repair: ${r.stopReason}`;
         }
       }
     }

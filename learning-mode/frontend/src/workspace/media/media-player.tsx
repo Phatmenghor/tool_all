@@ -149,7 +149,9 @@ function SoundMeter({ analyser, playing }: { analyser: AnalyserNode | null; play
     draw();
     return () => cancelAnimationFrame(raf);
   }, [analyser, playing]);
-  return <canvas ref={canvas} width={480} height={120} className="h-24 w-full max-w-md text-primary" aria-hidden data-testid="sound-meter" />;
+  return (
+    <canvas ref={canvas} width={480} height={120} className="h-24 w-full max-w-md text-primary" aria-hidden data-testid="sound-meter" />
+  );
 }
 
 /** Player stage with the waveform or video frame. */
@@ -397,7 +399,9 @@ export function MediaStage({ t, source, original, effects, trim, range, onRange,
             {t("previewFailed")}
           </p>
         )}
-        {!isImage && !dur && !broken && <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-muted-foreground" aria-hidden />}
+        {!isImage && !dur && !broken && (
+          <Loader2 className="absolute right-3 top-3 h-4 w-4 animate-spin text-muted-foreground" aria-hidden />
+        )}
       </div>
 
       {!isImage && (

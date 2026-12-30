@@ -311,7 +311,7 @@ defineTool({
         ].join("\n") + "\n";
     else if (fmt === "markdown")
       text = [
-        (khActive() ? "# ការប្រៀបធៀបការកំណត់រចនាសម្ព័ន្ធ Nginx" : "# Nginx config comparison"),
+        khActive() ? "# ការប្រៀបធៀបការកំណត់រចនាសម្ព័ន្ធ Nginx" : "# Nginx config comparison",
         "",
         khActive()
           ? `បានបន្ថែម ${summary.added} បានលុប ${summary.removed} បានកែប្រែ ${summary.changed}`
@@ -542,7 +542,7 @@ genTool({
           b.d("return", 204);
       }
     });
-    return emitConfig(c, l.nodes, "location.conf", [(khActive() ? "# ដាក់វាក្នុងប្លុក server { }។" : "# Put this inside a server { } block.")]);
+    return emitConfig(c, l.nodes, "location.conf", [khActive() ? "# ដាក់វាក្នុងប្លុក server { }។" : "# Put this inside a server { } block."]);
   },
 });
 
@@ -802,7 +802,7 @@ genTool({
         });
       },
     });
-    return emitConfig(c, nodes, `${env}.conf`, [(khActive() ? `# បរិស្ថាន: ${env}` : `# Environment: ${env}`)]);
+    return emitConfig(c, nodes, `${env}.conf`, [khActive() ? `# បរិស្ថាន: ${env}` : `# Environment: ${env}`]);
   },
 });
 

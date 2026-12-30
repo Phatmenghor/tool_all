@@ -8,12 +8,7 @@ const csvFile = (content: string, name = "data.csv") => new File([content], name
 
 describe("Data & CSV engines correctness", () => {
   it("clean-csv-data trims, collapses spaces, removes invisible chars, normalizes null tokens and drops empties", async () => {
-    const raw = [
-      "id,name,emptyCol,note",
-      '1,"  Sok   Dara\u200b ",,N/A',
-      ",,,",
-      "2,Chan  Nary,,-",
-    ].join("\n");
+    const raw = ["id,name,emptyCol,note", '1,"  Sok   Dara\u200b ",,N/A', ",,,", "2,Chan  Nary,,-"].join("\n");
 
     const res = await CSV_ENGINES["clean-csv-data"]({
       text: "",

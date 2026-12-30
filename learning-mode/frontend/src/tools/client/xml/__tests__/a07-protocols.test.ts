@@ -19,13 +19,21 @@ const wsdl = `<w:definitions xmlns:w="${w11}" xmlns:m="urn:fixture" targetNamesp
 
 kat(category, "excel-to-xml", "DOM readback of hand-mapped Excel cells", async () => {
   const book = new ExcelJS.Workbook();
-  book.addWorksheet("Fixture").addRows([["sku", "label"], ["007", "Tea & rice"], ["012", "café"]]);
+  book.addWorksheet("Fixture").addRows([
+    ["sku", "label"],
+    ["007", "Tea & rice"],
+    ["012", "café"],
+  ]);
   const file = new NodeFile([new Uint8Array(await book.xlsx.writeBuffer())], "fixture.xlsx") as unknown as File;
   const output = await run(category, "excel-to-xml", { root: "stock", row: "item" }, undefined, [file]);
   const root = documentOf(output).documentElement;
   expect(root.localName).toBe("stock");
-  expect(Array.from(root.children, (item) => [item.localName, item.querySelector("sku")?.textContent, item.querySelector("label")?.textContent]))
-    .toEqual([["item", "007", "Tea & rice"], ["item", "012", "café"]]);
+  expect(
+    Array.from(root.children, (item) => [item.localName, item.querySelector("sku")?.textContent, item.querySelector("label")?.textContent]),
+  ).toEqual([
+    ["item", "007", "Tea & rice"],
+    ["item", "012", "café"],
+  ]);
 });
 
 kat(category, "xquery-tester", "Hand-filtered and lexically ordered attribute values", async () => {
@@ -54,7 +62,10 @@ kat(category, "wsdl-generator", "DOM traversal of WSDL binding, request QName an
   const doc = documentOf(output);
   expect(doc.documentElement.namespaceURI).toBe(w11);
   expect(doc.documentElement.getAttribute("targetNamespace")).toBe("urn:fixture");
-  expect(Array.from(doc.getElementsByTagNameNS(w11, "message"), (item) => item.getAttribute("name"))).toEqual(["ReadRequest", "ReadResponse"]);
+  expect(Array.from(doc.getElementsByTagNameNS(w11, "message"), (item) => item.getAttribute("name"))).toEqual([
+    "ReadRequest",
+    "ReadResponse",
+  ]);
   expect(doc.getElementsByTagNameNS(w11, "part")[0].getAttribute("element")).toBe("tns:Read");
   expect(doc.getElementsByTagNameNS("http://schemas.xmlsoap.org/wsdl/soap/", "address")[0].getAttribute("location")).toBe(endpoint);
 });
@@ -65,15 +76,23 @@ kat(category, "soap-xml-formatter", "DOM readback of SOAP 1.2 envelope and escap
   const envelope = documentOf(output).documentElement;
   expect(envelope.namespaceURI).toBe(soap12);
   expect(envelope.firstElementChild?.localName).toBe("Body");
-  expect(envelope.firstElementChild?.firstElementChild).toMatchObject({ namespaceURI: "urn:fixture", localName: "read", textContent: "Tea & rice" });
+  expect(envelope.firstElementChild?.firstElementChild).toMatchObject({
+    namespaceURI: "urn:fixture",
+    localName: "read",
+    textContent: "Tea & rice",
+  });
   expect(output).toMatch(/\n  <s:Body>/);
 });
 
 kat(category, "wsdl-viewer", "Hand-listed WSDL 1.1 components and operation", async () => {
   expect(await xml("wsdl-viewer", wsdl)).toEqual({
-    version: "1.1", targetNamespace: "urn:fixture", components: [
-      { kind: "message", name: "ReadRequest" }, { kind: "part", name: "payload" },
-      { kind: "portType", name: "Reader" }, { kind: "operation", name: "Read" },
+    version: "1.1",
+    targetNamespace: "urn:fixture",
+    components: [
+      { kind: "message", name: "ReadRequest" },
+      { kind: "part", name: "payload" },
+      { kind: "portType", name: "Reader" },
+      { kind: "operation", name: "Read" },
     ],
   });
 });
@@ -87,7 +106,10 @@ kat(category, "wsdl-validator", "Hand-counted WSDL components and duplicate-name
 kat(category, "wsdl-to-soap-request", "DOM readback of WSDL input QName and SOAP envelope version", async () => {
   const w20Source = `<description xmlns="${w20}" xmlns:m="urn:fixture" targetNamespace="urn:fixture">
     <interface name="Reader"><operation name="Read"><input element="m:ReadInput"/></operation></interface></description>`;
-  for (const [source, envelopeNs] of [[wsdl, soap11], [w20Source, soap12]]) {
+  for (const [source, envelopeNs] of [
+    [wsdl, soap11],
+    [w20Source, soap12],
+  ]) {
     const output = await xml("wsdl-to-soap-request", source, { operation: "Read" });
     const root = documentOf(output).documentElement;
     expect(root.namespaceURI).toBe(envelopeNs);
@@ -137,15 +159,20 @@ kat(category, "xslt-reference", "DOM checks the XSLT 1.0 stylesheet namespace an
 kat(category, "xsd-reference", "System xmllint checks the minimum inclusive boundary from the example", async () => {
   const item = await reference("xsd-reference", "minInclusive minExclusive maxInclusive maxExclusive totalDigits fractionDigits");
   const schema = `<xs:schema xmlns:xs="${xsd}"><xs:element name="x"><xs:simpleType><xs:restriction base="xs:integer">${item.example}</xs:restriction></xs:simpleType></xs:element></xs:schema>`;
-  expect(sh({ "fixture.xsd": schema, "fixture.xml": "<x>0</x>" }, "xmllint", ["--nonet", "--noout", "--schema", "fixture.xsd", "fixture.xml"])).toBe("");
-  expect(() => sh({ "fixture.xsd": schema, "fixture.xml": "<x>-1</x>" }, "xmllint", ["--nonet", "--noout", "--schema", "fixture.xsd", "fixture.xml"])).toThrow(/minInclusive/);
+  expect(
+    sh({ "fixture.xsd": schema, "fixture.xml": "<x>0</x>" }, "xmllint", ["--nonet", "--noout", "--schema", "fixture.xsd", "fixture.xml"]),
+  ).toBe("");
+  expect(() =>
+    sh({ "fixture.xsd": schema, "fixture.xml": "<x>-1</x>" }, "xmllint", ["--nonet", "--noout", "--schema", "fixture.xsd", "fixture.xml"]),
+  ).toThrow(/minInclusive/);
 });
 
 kat(category, "dtd-reference", "System xmllint enforces the reference EMPTY declaration", async () => {
   const item = await reference("dtd-reference", "DOCTYPE");
   expect(sh({ "fixture.xml": `${item.example}<order/>` }, "xmllint", ["--nonet", "--valid", "--noout", "fixture.xml"])).toBe("");
-  expect(() => sh({ "fixture.xml": `${item.example}<order>content</order>` }, "xmllint", ["--nonet", "--valid", "--noout", "fixture.xml"]))
-    .toThrow(/was declared EMPTY/);
+  expect(() =>
+    sh({ "fixture.xml": `${item.example}<order>content</order>` }, "xmllint", ["--nonet", "--valid", "--noout", "fixture.xml"]),
+  ).toThrow(/was declared EMPTY/);
 });
 
 kat(category, "soap-reference", "W3C SOAP 1.2 envelope namespace", async () => {

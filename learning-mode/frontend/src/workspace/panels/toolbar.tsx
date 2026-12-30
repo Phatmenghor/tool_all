@@ -136,11 +136,7 @@ function HistoryMenu(props: HistoryProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <AppIconButton
-          label={t("studio.history")}
-          className="h-[var(--control-sm)] w-[var(--control-sm)]"
-          data-testid="history-button"
-        >
+        <AppIconButton label={t("studio.history")} className="h-[var(--control-sm)] w-[var(--control-sm)]" data-testid="history-button">
           <History aria-hidden="true" />
         </AppIconButton>
       </DropdownMenuTrigger>

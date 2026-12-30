@@ -959,7 +959,10 @@ const KEYWORDS: [LucideIcon, string][] = [
   [Cable, "connection|jdbc|client|integration|bridge"],
   [Server, "server|host|hostname|virtual-host|location|vhost|daemon|service"],
   [Clock, "time|timestamp|date|datetime|timezone|duration|expiry|expiring|ttl|age|daily|weekly|monthly|yearly"],
-  [Fingerprint, "uuid|guid|ulid|ksuid|cuid|cuid2|nanoid|nano|xid|tsid|typeid|objectid|snowflake|sonyflake|sqids|hashids|id|identifier|unique"],
+  [
+    Fingerprint,
+    "uuid|guid|ulid|ksuid|cuid|cuid2|nanoid|nano|xid|tsid|typeid|objectid|snowflake|sonyflake|sqids|hashids|id|identifier|unique",
+  ],
   [Cookie, "cookie|session"],
   [Contrast, "contrast|wcag|apca|accessibility|accessible|blindness|deuteranopia|protanopia|tritanopia"],
   [Blend, "gradient|blend|mix|mixer|mixing"],
@@ -970,7 +973,10 @@ const KEYWORDS: [LucideIcon, string][] = [
   [Barcode, "barcode|ean|upc|isbn|issn|gtin|sscc|gs1"],
   [QrCode, "qr"],
   [Table2, "table|csv|tsv|excel|spreadsheet|column|pivot|unpivot|matrix"],
-  [Database, "database|db|sql|postgresql|mysql|mariadb|oracle|sqlite|mongodb|redis|elasticsearch|opensearch|query|subquery|cte|index|upsert|insert|select|join|trigger|stored|materialized|migration|flyway|liquibase|prisma|hibernate|dataset|seed|record|schema-sql"],
+  [
+    Database,
+    "database|db|sql|postgresql|mysql|mariadb|oracle|sqlite|mongodb|redis|elasticsearch|opensearch|query|subquery|cte|index|upsert|insert|select|join|trigger|stored|materialized|migration|flyway|liquibase|prisma|hibernate|dataset|seed|record|schema-sql",
+  ],
   [Braces, "json|json5|jsonl|jsonpath|jmespath|bson|messagepack"],
   [CodeXml, "xml|xsd|xslt|xpath|xquery|dtd|wsdl|soap|html|atom|rss"],
   [FileText, "yaml|yml|toml|ini|readme|markdown|document|text|file|license"],
@@ -981,15 +987,30 @@ const KEYWORDS: [LucideIcon, string][] = [
   [Mail, "email|mail|mailto|smtp"],
   [Phone, "phone|telephone|sms|fax|whatsapp|telegram"],
   [MapPin, "address|country|city|province|district|commune|village|geographic|geojson|gps|latitude|longitude|postal|coordinate"],
-  [Banknote, "bank|banking|iban|payment|currency|invoice|price|salary|payroll|loan|interest|tax|expense|financial|credit|debit|deposit|withdrawal|refund|purchase|sales|fund|exchange"],
+  [
+    Banknote,
+    "bank|banking|iban|payment|currency|invoice|price|salary|payroll|loan|interest|tax|expense|financial|credit|debit|deposit|withdrawal|refund|purchase|sales|fund|exchange",
+  ],
   [GraduationCap, "student|school|course|grade|exam|teacher|university|education|classroom|faculty|academic|gpa"],
-  [Users, "user|person|name|profile|employee|customer|contact|company|organization|patient|team|actor|author|director|member|gender|occupation|biography|nickname|initials|department|family|nationality"],
+  [
+    Users,
+    "user|person|name|profile|employee|customer|contact|company|organization|patient|team|actor|author|director|member|gender|occupation|biography|nickname|initials|department|family|nationality",
+  ],
   [Terminal, "command|cli|shell|terminal|linux|windows|powershell|bash"],
   [FileCode, "dockerfile|script|snippet|code|boilerplate|manifest|kustomize|helm|cloudformation|ansible|template"],
-  [Sigma, "number|numeric|integer|decimal|floating|modulo|percent|percentage|sum|aggregate|statistical|distribution|regression|correlation|outlier|anomaly|exponential|binomial|poisson|weibull|bernoulli|uniform|normal"],
+  [
+    Sigma,
+    "number|numeric|integer|decimal|floating|modulo|percent|percentage|sum|aggregate|statistical|distribution|regression|correlation|outlier|anomaly|exponential|binomial|poisson|weibull|bernoulli|uniform|normal",
+  ],
   [Dices, "random|fake|faker|mock|synthetic|sample|datafaker"],
-  [Binary, "binary|hex|hexadecimal|octal|byte|base16|base32|base32hex|base36|base45|base58|base58check|base62|base64|base64url|base85|base91|ascii85|z85|ascii|utf|unicode|endianness|bit"],
-  [Languages, "encoding|charset|mojibake|punycode|internationalized|gbk|big5|gb18030|euc|tis|khmer|chinese|japanese|korean|english|multilingual"],
+  [
+    Binary,
+    "binary|hex|hexadecimal|octal|byte|base16|base32|base32hex|base36|base45|base58|base58check|base62|base64|base64url|base85|base91|ascii85|z85|ascii|utf|unicode|endianness|bit",
+  ],
+  [
+    Languages,
+    "encoding|charset|mojibake|punycode|internationalized|gbk|big5|gb18030|euc|tis|khmer|chinese|japanese|korean|english|multilingual",
+  ],
   [Regex, "regex|regular|pattern"],
   [Minimize2, "compressor|compression|minifier|gzip|zlib|zip|brotli"],
   [Calculator, "calculator|estimator|sizing"],
@@ -1009,7 +1030,10 @@ const KEYWORDS: [LucideIcon, string][] = [
   [Leaf, "spring|quarkus|micronaut"],
   [Cloud, "aws|azure|google|cloud|cloudflare|vercel|s3|firebase"],
   [Plug, "api|rest|graphql|openapi|swagger|grpc|asyncapi|pact|wiremock|mockserver|pagination"],
-  [Code2, "java|javascript|typescript|python|php|go|rust|ruby|kotlin|swift|csharp|cpp|c|dart|nodejs|node|deno|bun|react|angular|vue|nextjs|nuxt|nestjs|express|django|flask|fastapi|laravel|flutter|android|css|scss|less|tailwind|bootstrap|maven|gradle|asp"],
+  [
+    Code2,
+    "java|javascript|typescript|python|php|go|rust|ruby|kotlin|swift|csharp|cpp|c|dart|nodejs|node|deno|bun|react|angular|vue|nextjs|nuxt|nestjs|express|django|flask|fastapi|laravel|flutter|android|css|scss|less|tailwind|bootstrap|maven|gradle|asp",
+  ],
   [Sparkles, "generator"],
 ];
 const KEYWORD_RULES = KEYWORDS.map(([icon, words]) => [new RegExp(`-(${words})(s|es)?-`), icon] as const);

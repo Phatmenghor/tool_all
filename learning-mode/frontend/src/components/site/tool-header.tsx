@@ -31,21 +31,9 @@ function tidyDescription(description: string) {
   return `${text.slice(0, text.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "")}…`;
 }
 
-export function ToolHeader({
-  title,
-  description,
-  visual,
-  slug,
-  path,
-  backHref,
-  backLabel,
-  badge,
-  action,
-}: ToolHeaderProps) {
+export function ToolHeader({ title, description, visual, slug, path, backHref, backLabel, badge, action }: ToolHeaderProps) {
   return (
-    <header
-      className="grid min-h-12 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto] sm:gap-x-3"
-    >
+    <header className="grid min-h-12 min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 sm:grid-cols-[auto_auto_minmax(0,1fr)_auto] sm:gap-x-3">
       <AppLink
         href={backHref}
         title={backLabel}

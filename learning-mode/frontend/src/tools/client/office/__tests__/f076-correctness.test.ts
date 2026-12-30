@@ -29,7 +29,7 @@ async function run(slug: string, files: File[], options: Record<string, unknown>
 }
 
 const heading = '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>សួស្តី &amp; &lt;Q&gt;</w:t></w:r></w:p>';
-const bold = paragraph('<w:rPr><w:b/></w:rPr><w:t>East</w:t>');
+const bold = paragraph("<w:rPr><w:b/></w:rPr><w:t>East</w:t>");
 const lineBreak = paragraph("<w:t>One</w:t><w:br/><w:t>Two</w:t>");
 
 it.each([
@@ -46,11 +46,13 @@ it("merge-word-documents preserves order, run formatting and the page boundary",
   const zip = await JSZip.loadAsync(await result.arrayBuffer());
   const xml = new DOMParser().parseFromString(await zip.file("word/document.xml")!.async("string"), "application/xml");
   const paragraphs = Array.from(xml.getElementsByTagNameNS(wordNs, "p"));
-  expect(paragraphs.map((p) => ({
-    text: p.textContent,
-    bold: p.getElementsByTagNameNS(wordNs, "b").length > 0,
-    breakType: p.getElementsByTagNameNS(wordNs, "br")[0]?.getAttributeNS(wordNs, "type") ?? null,
-  }))).toEqual([
+  expect(
+    paragraphs.map((p) => ({
+      text: p.textContent,
+      bold: p.getElementsByTagNameNS(wordNs, "b").length > 0,
+      breakType: p.getElementsByTagNameNS(wordNs, "br")[0]?.getAttributeNS(wordNs, "type") ?? null,
+    })),
+  ).toEqual([
     { text: "East", bold: true, breakType: null },
     { text: "", bold: false, breakType: "page" },
     { text: "West", bold: false, breakType: null },
@@ -74,7 +76,12 @@ it("remove-office-metadata retains the requested title and document XML while cl
 });
 
 it("merge-excel-workbooks keeps the source in one column when rows extend past the header", async () => {
-  const east = await xlsx("east.xlsx", { Data: [["Item", "Count"], ["bolts", 3]] });
+  const east = await xlsx("east.xlsx", {
+    Data: [
+      ["Item", "Count"],
+      ["bolts", 3],
+    ],
+  });
   const west = await xlsx("west.xlsx", { Data: [["Item", "Count"], ["washers", 0, "spares"], ["nuts"]] });
   const blob = await run("merge-excel-workbooks", [east, west], { mode: "stack", header: true, addSource: true });
   const book = new ExcelJS.Workbook();
@@ -83,8 +90,7 @@ it("merge-excel-workbooks keeps the source in one column when rows extend past t
   const [sheet] = book.worksheets;
   expect(sheet.rowCount).toBe(4);
   expect(sheet.columnCount).toBe(4);
-  const rows = Array.from({ length: 4 }, (_, r) =>
-    Array.from({ length: 4 }, (_, c) => sheet.getCell(r + 1, c + 1).value ?? ""));
+  const rows = Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => sheet.getCell(r + 1, c + 1).value ?? ""));
   expect(rows).toEqual([
     ["Item", "Count", "", "Source file"],
     ["bolts", 3, "", "east.xlsx"],
@@ -95,14 +101,21 @@ it("merge-excel-workbooks keeps the source in one column when rows extend past t
 
 it("split-excel-sheets exports complete CSV members with Unicode and RFC 4180 escaping", async () => {
   const file = await xlsx("ledger.xlsx", {
-    East: [["Place", "Note"], ["កំពត", 'red, "green"']],
-    West: [["Active", "Count"], [false, 0]],
+    East: [
+      ["Place", "Note"],
+      ["កំពត", 'red, "green"'],
+    ],
+    West: [
+      ["Active", "Count"],
+      [false, 0],
+    ],
   });
   const out = await run("split-excel-sheets", [file], { format: "csv" });
   const zip = await JSZip.loadAsync(await out.arrayBuffer());
   expect(Object.keys(zip.files).sort()).toEqual(["East.csv", "West.csv"]);
-  expect((await zip.file("East.csv")!.async("string")).split(/\r?\n/).filter(Boolean))
-    .toEqual(["\ufeffPlace,Note", 'កំពត,"red, ""green"""']);
-  expect((await zip.file("West.csv")!.async("string")).split(/\r?\n/).filter(Boolean))
-    .toEqual(["\ufeffActive,Count", "FALSE,0"]);
+  expect((await zip.file("East.csv")!.async("string")).split(/\r?\n/).filter(Boolean)).toEqual([
+    "\ufeffPlace,Note",
+    'កំពត,"red, ""green"""',
+  ]);
+  expect((await zip.file("West.csv")!.async("string")).split(/\r?\n/).filter(Boolean)).toEqual(["\ufeffActive,Count", "FALSE,0"]);
 });

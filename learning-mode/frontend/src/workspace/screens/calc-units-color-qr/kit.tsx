@@ -67,11 +67,7 @@ export function CopyButton({ text, id, className, label }: { text: string; id?: 
       title={on ? m("u.copied") : (label ?? m("u.copy"))}
       className={cn("h-7 w-7 shrink-0 rounded-lg", className)}
     >
-      {on ? (
-        <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" />
-      ) : (
-        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-      )}
+      {on ? <Check className="h-3.5 w-3.5 text-success" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
     </AppButton>
   );
 }

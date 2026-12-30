@@ -31,7 +31,10 @@ const cases: [string, RegExp, Sample?][] = [
   ["bitbucket-scheduled-pipeline-configuration-generator", /^pipelines:[\s\S]*custom:/im],
   ["aws-eventbridge-rule-generator", /ScheduleExpression|put-rule/im],
   ["aws-eventbridge-scheduler-generator", /create-schedule|AWS::Scheduler::Schedule/im],
-  ["aws-lambda-scheduled-trigger-generator", /Type: AWS::Serverless::Function[\s\S]*Events:\s+Schedule:\s+Type: Schedule\s+Properties:\s+Schedule: cron\(0 \*\/6 \* \* \? \*\)\s+Enabled: true/m],
+  [
+    "aws-lambda-scheduled-trigger-generator",
+    /Type: AWS::Serverless::Function[\s\S]*Events:\s+Schedule:\s+Type: Schedule\s+Properties:\s+Schedule: cron\(0 \*\/6 \* \* \? \*\)\s+Enabled: true/m,
+  ],
   ["aws-rate-expression-generator", /rate\(\d+ (minute|hour|day)s?\)/im],
   ["azure-functions-timer-trigger-generator", /timerTrigger|TimerTrigger|timer_trigger/im],
   ["azure-logic-apps-recurrence-generator", /"frequency":\s*"(Day|Hour|Minute|Week|Month)"/im],
@@ -58,7 +61,11 @@ const cases: [string, RegExp, Sample?][] = [
   ["oracle-dbms-scheduler-job-generator", /DBMS_SCHEDULER\.CREATE_JOB/im],
   ["sql-server-agent-job-generator", /sp_add_job[\s\S]*sp_add_jobstep/im],
   ["database-scheduled-cleanup-generator", /DELETE FROM [\s\S]*WHERE/im],
-  ["database-scheduled-report-generator", /psql [^\n]*--csv -c 'SELECT count\(\*\) FROM orders' > "\$OUT\.part"\s+mv "\$OUT\.part" "\$OUT"/m, { query: "SELECT count(*) FROM orders" }],
+  [
+    "database-scheduled-report-generator",
+    /psql [^\n]*--csv -c 'SELECT count\(\*\) FROM orders' > "\$OUT\.part"\s+mv "\$OUT\.part" "\$OUT"/m,
+    { query: "SELECT count(*) FROM orders" },
+  ],
   ["database-scheduled-data-export-generator", /\\copy [^\n]* TO |COPY [^\n]* TO /im],
   ["database-scheduled-data-import-generator", /\\copy [^\n]* FROM |COPY [^\n]* FROM /im],
   ["database-scheduled-archiving-generator", /INSERT INTO[\s\S]*SELECT/im],
@@ -75,14 +82,23 @@ const cases: [string, RegExp, Sample?][] = [
   ["scheduled-http-health-check-generator", /curl[^\n]*(--fail|-f|http_code)/im],
   ["scheduled-website-availability-check-generator", /curl[^\n]*(--fail|-f|http_code)/im],
   ["scheduled-file-download-generator", /curl[^\n]*(--output|-o )/im],
-  ["scheduled-file-upload-generator", /^TARGET='backup@storage\.example\.com:\/srv\/backups\/app\/'[\s\S]*rsync [^\n]*-- "\$SRC" "\$TARGET"$/m],
+  [
+    "scheduled-file-upload-generator",
+    /^TARGET='backup@storage\.example\.com:\/srv\/backups\/app\/'[\s\S]*rsync [^\n]*-- "\$SRC" "\$TARGET"$/m,
+  ],
   ["scheduled-file-transfer-generator", /\b(scp|rsync|sftp)\b/im],
   ["scheduled-file-synchronization-generator", /rsync [^\n]*-/im],
   ["scheduled-file-backup-generator", /(cp|rsync|tar) [^\n]*\$/im],
-  ["scheduled-directory-backup-generator", /^rsync -a [^\n]*--link-dest="\$previous"[^\n]*"\$SRC" "\$BACKUP_DIR\/snap-\$stamp\.partial\/"\s+mv -- "\$BACKUP_DIR\/snap-\$stamp\.partial" "\$BACKUP_DIR\/snap-\$stamp"/m],
+  [
+    "scheduled-directory-backup-generator",
+    /^rsync -a [^\n]*--link-dest="\$previous"[^\n]*"\$SRC" "\$BACKUP_DIR\/snap-\$stamp\.partial\/"\s+mv -- "\$BACKUP_DIR\/snap-\$stamp\.partial" "\$BACKUP_DIR\/snap-\$stamp"/m,
+  ],
   ["scheduled-log-rotation-generator", /(logrotate|mv [^\n]*log)/im],
   ["scheduled-log-archiving-generator", /(tar|gzip) [^\n]*-/im],
-  ["scheduled-report-generator", /^REPORT_CMD='df -h --output=source,pcent,target'[\s\S]*bash -c "\$REPORT_CMD" > "\$file"\s+\[ -s "\$file" \] \|\| [^\n]*exit 1; \}\s+mail -s "\$SUBJECT" "\$TO" < "\$file"/m],
+  [
+    "scheduled-report-generator",
+    /^REPORT_CMD='df -h --output=source,pcent,target'[\s\S]*bash -c "\$REPORT_CMD" > "\$file"\s+\[ -s "\$file" \] \|\| [^\n]*exit 1; \}\s+mail -s "\$SUBJECT" "\$TO" < "\$file"/m,
+  ],
   ["scheduled-email-notification-generator", /(mailx?|sendmail) /im],
   ["scheduled-webhook-generator", /curl[^\n]*(POST|--data|-d )/im],
   ["scheduled-cache-refresh-generator", /curl[^\n]*|redis-cli/im],
@@ -97,5 +113,7 @@ it.each(cases)("%s produces the expected output", async (slug, expected, overrid
 });
 it("uses the documented daily event-count query when PostgreSQL report options are omitted", async () => {
   const result = await runText(CRON_TOOLS["database-scheduled-report-generator"], {});
-  expect(result).toMatch(/psql [^\n]*--csv -c [^\n]*date_trunc\([^\n]*created_at\) AS day, count\(\*\) AS n FROM public\.events GROUP BY 1 ORDER BY 1/);
+  expect(result).toMatch(
+    /psql [^\n]*--csv -c [^\n]*date_trunc\([^\n]*created_at\) AS day, count\(\*\) AS n FROM public\.events GROUP BY 1 ORDER BY 1/,
+  );
 });

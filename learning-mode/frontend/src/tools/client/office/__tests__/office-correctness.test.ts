@@ -50,7 +50,7 @@ describe("Document & Office engines correctness", () => {
       "brief.docx",
       [
         '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Report &lt;script&gt;</w:t></w:r></w:p>',
-        "<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Total</w:t></w:r><w:r><w:t xml:space=\"preserve\"> sales</w:t></w:r></w:p>",
+        '<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Total</w:t></w:r><w:r><w:t xml:space="preserve"> sales</w:t></w:r></w:p>',
         "<w:tbl><w:tr><w:tc><w:p><w:r><w:t>City</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>Qty</w:t></w:r></w:p></w:tc></w:tr><w:tr><w:tc><w:p><w:r><w:t>Kampot</w:t></w:r></w:p></w:tc><w:tc><w:p><w:r><w:t>7</w:t></w:r></w:p></w:tc></w:tr></w:tbl>",
       ].join(""),
     );

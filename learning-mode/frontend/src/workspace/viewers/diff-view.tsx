@@ -9,7 +9,7 @@ export function DiffView({ lines, className }: { lines: DiffLine[]; className?: 
   let a = 0;
   let b = 0;
   return (
-    <div className={cn("h-full overflow-auto code-surface font-mono text-[15px]", className)} data-testid="diff-view">
+    <div className={cn("code-surface h-full overflow-auto font-mono text-[15px]", className)} data-testid="diff-view">
       <div style={{ minWidth: "max-content" }}>
         {lines.map((l, i) => {
           if (l.type !== "add") a++;
@@ -29,10 +29,7 @@ export function DiffView({ lines, className }: { lines: DiffLine[]; className?: 
               >
                 {l.type === "add" ? "" : a}
               </span>
-              <span
-                aria-hidden="true"
-                className="w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground"
-              >
+              <span aria-hidden="true" className="w-9 shrink-0 select-none bg-muted/40 pr-2 text-right tabular-nums text-muted-foreground">
                 {l.type === "del" ? "" : b}
               </span>
               <span

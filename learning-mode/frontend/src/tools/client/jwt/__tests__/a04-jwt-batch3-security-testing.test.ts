@@ -446,7 +446,11 @@ describe("A04 JWT batch 3: Security (21) and Testing/Diagnostics (17)", () => {
     expect(payload.mock).toBe(true);
     expect(payload.roles).toEqual(["admin", "editor"]);
     expect(payload.exp).toBe(FX_NOW + 3600);
-    const expectedJti = createHash("sha256").update(`admin-1|${FX_NOW}|admin, editor`, "utf8").digest().subarray(0, 12).toString("base64url");
+    const expectedJti = createHash("sha256")
+      .update(`admin-1|${FX_NOW}|admin, editor`, "utf8")
+      .digest()
+      .subarray(0, 12)
+      .toString("base64url");
     expect(payload.jti).toBe(expectedJti);
     const [h, p, s] = (r.token as string).split(".");
     expect(s).toBe(hmacSha256B64u(FX_HS_SECRET, `${h}.${p}`));

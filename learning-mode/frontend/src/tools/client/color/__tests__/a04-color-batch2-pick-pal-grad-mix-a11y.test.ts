@@ -133,17 +133,22 @@ kat(category, "warm-color-generator", "Warm OKLCH hue band [15..95 deg] satisfie
   }
 });
 
-kat(category, "cool-color-generator", "Cool OKLCH hue band [180..280 deg] satisfies max(G,B) > R in sRGB with seed determinism", async () => {
-  const a = await runText("cool-color-generator", { count: 10, format: "hex", seed: "a04-cool", unique: true });
-  const b = await runText("cool-color-generator", { count: 10, format: "hex", seed: "a04-cool", unique: true });
-  expect(a).toBe(b);
-  const lines = a.split("\n");
-  expect(lines).toHaveLength(10);
-  for (const hex of lines) {
-    const [r, g, b8] = hexBytes(hex);
-    expect(Math.max(g, b8)).toBeGreaterThan(r);
-  }
-});
+kat(
+  category,
+  "cool-color-generator",
+  "Cool OKLCH hue band [180..280 deg] satisfies max(G,B) > R in sRGB with seed determinism",
+  async () => {
+    const a = await runText("cool-color-generator", { count: 10, format: "hex", seed: "a04-cool", unique: true });
+    const b = await runText("cool-color-generator", { count: 10, format: "hex", seed: "a04-cool", unique: true });
+    expect(a).toBe(b);
+    const lines = a.split("\n");
+    expect(lines).toHaveLength(10);
+    for (const hex of lines) {
+      const [r, g, b8] = hexBytes(hex);
+      expect(Math.max(g, b8)).toBeGreaterThan(r);
+    }
+  },
+);
 
 kat(category, "neutral-color-generator", "Low-chroma neutral band (RGB channel spread <= 50) and seed determinism", async () => {
   const a = await runText("neutral-color-generator", { count: 10, format: "hex", seed: "a04-neutral", unique: true });
@@ -201,64 +206,79 @@ kat(category, "random-color-palette-generator", "Deterministic seeded dark palet
   for (const hex of a.hexList) expect(wcagLuminanceHex(hex)).toBeLessThan(0.12);
 });
 
-kat(category, "brand-color-palette-generator", "8 brand roles preserving primary and WCAG AAA text contrast in light and dark modes", async () => {
-  const light = await runReport<{ mode: string; colors: { name: string; hex: string }[] }>("brand-color-palette-generator", {
-    color: "#1e90ff",
-    mode: "light",
-  });
-  expect(light.mode).toBe("light");
-  const lm = Object.fromEntries(light.colors.map((c) => [c.name, c.hex]));
-  expect(Object.keys(lm)).toEqual(["background", "surface", "text", "primary", "primary-light", "primary-dark", "secondary", "accent"]);
-  expect(lm.primary).toBe("#1e90ff");
-  expect(wcagLuminanceHex(lm.background)).toBeGreaterThan(0.9);
-  expect(wcagContrastHex(lm.text, lm.background)).toBeGreaterThanOrEqual(12);
+kat(
+  category,
+  "brand-color-palette-generator",
+  "8 brand roles preserving primary and WCAG AAA text contrast in light and dark modes",
+  async () => {
+    const light = await runReport<{ mode: string; colors: { name: string; hex: string }[] }>("brand-color-palette-generator", {
+      color: "#1e90ff",
+      mode: "light",
+    });
+    expect(light.mode).toBe("light");
+    const lm = Object.fromEntries(light.colors.map((c) => [c.name, c.hex]));
+    expect(Object.keys(lm)).toEqual(["background", "surface", "text", "primary", "primary-light", "primary-dark", "secondary", "accent"]);
+    expect(lm.primary).toBe("#1e90ff");
+    expect(wcagLuminanceHex(lm.background)).toBeGreaterThan(0.9);
+    expect(wcagContrastHex(lm.text, lm.background)).toBeGreaterThanOrEqual(12);
 
-  const dark = await runReport<{ mode: string; colors: { name: string; hex: string }[] }>("brand-color-palette-generator", {
-    color: "#1e90ff",
-    mode: "dark",
-  });
-  const dm = Object.fromEntries(dark.colors.map((c) => [c.name, c.hex]));
-  expect(dark.mode).toBe("dark");
-  expect(wcagLuminanceHex(dm.background)).toBeLessThan(0.05);
-  expect(wcagContrastHex(dm.text, dm.background)).toBeGreaterThanOrEqual(12);
-});
+    const dark = await runReport<{ mode: string; colors: { name: string; hex: string }[] }>("brand-color-palette-generator", {
+      color: "#1e90ff",
+      mode: "dark",
+    });
+    const dm = Object.fromEntries(dark.colors.map((c) => [c.name, c.hex]));
+    expect(dark.mode).toBe("dark");
+    expect(wcagLuminanceHex(dm.background)).toBeLessThan(0.05);
+    expect(wcagContrastHex(dm.text, dm.background)).toBeGreaterThanOrEqual(12);
+  },
+);
 
-kat(category, "website-color-palette-generator", "9 website UI roles with white light-mode background and WCAG AAA text contrast", async () => {
-  const res = await runReport<{ colors: { name: string; hex: string }[] }>("website-color-palette-generator", {
-    color: "#2563eb",
-    mode: "light",
-  });
-  const map = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
-  expect(Object.keys(map)).toEqual([
-    "background",
-    "surface",
-    "border",
-    "text",
-    "text-muted",
-    "primary",
-    "primary-hover",
-    "link",
-    "accent",
-  ]);
-  expect(map.background).toBe("#ffffff");
-  expect(map.primary).toBe("#2563eb");
-  expect(wcagContrastHex(map.text, map.background)).toBeGreaterThanOrEqual(12);
-});
+kat(
+  category,
+  "website-color-palette-generator",
+  "9 website UI roles with white light-mode background and WCAG AAA text contrast",
+  async () => {
+    const res = await runReport<{ colors: { name: string; hex: string }[] }>("website-color-palette-generator", {
+      color: "#2563eb",
+      mode: "light",
+    });
+    const map = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
+    expect(Object.keys(map)).toEqual([
+      "background",
+      "surface",
+      "border",
+      "text",
+      "text-muted",
+      "primary",
+      "primary-hover",
+      "link",
+      "accent",
+    ]);
+    expect(map.background).toBe("#ffffff");
+    expect(map.primary).toBe("#2563eb");
+    expect(wcagContrastHex(map.text, map.background)).toBeGreaterThanOrEqual(12);
+  },
+);
 
-kat(category, "dashboard-color-palette-generator", "11 dashboard roles (6 series + positive/negative) with WCAG AAA text contrast", async () => {
-  const res = await runReport<{ count: number; colors: { name: string; hex: string }[] }>("dashboard-color-palette-generator", {
-    color: "#2563eb",
-    mode: "light",
-  });
-  expect(res.count).toBe(11);
-  const map = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
-  expect(map.card).toBe("#ffffff");
-  expect(Object.keys(map)).toContain("series-1");
-  expect(Object.keys(map)).toContain("series-6");
-  expect(Object.keys(map)).toContain("positive");
-  expect(Object.keys(map)).toContain("negative");
-  expect(wcagContrastHex(map.text, map.background)).toBeGreaterThanOrEqual(12);
-});
+kat(
+  category,
+  "dashboard-color-palette-generator",
+  "11 dashboard roles (6 series + positive/negative) with WCAG AAA text contrast",
+  async () => {
+    const res = await runReport<{ count: number; colors: { name: string; hex: string }[] }>("dashboard-color-palette-generator", {
+      color: "#2563eb",
+      mode: "light",
+    });
+    expect(res.count).toBe(11);
+    const map = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
+    expect(map.card).toBe("#ffffff");
+    expect(Object.keys(map)).toContain("series-1");
+    expect(Object.keys(map)).toContain("series-6");
+    expect(Object.keys(map)).toContain("positive");
+    expect(Object.keys(map)).toContain("negative");
+    expect(wcagContrastHex(map.text, map.background)).toBeGreaterThanOrEqual(12);
+  },
+);
 
 kat(category, "pastel-color-palette-generator", "Pastel palette high WCAG luminance (>0.60) and deterministic seed replay", async () => {
   const a = await runReport<{ count: number; hexList: string[] }>("pastel-color-palette-generator", { count: 6, seed: "a04-pp" });
@@ -268,19 +288,24 @@ kat(category, "pastel-color-palette-generator", "Pastel palette high WCAG lumina
   for (const hex of a.hexList) expect(wcagLuminanceHex(hex)).toBeGreaterThan(0.6);
 });
 
-kat(category, "vintage-color-palette-generator", "Muted warm vintage band (R >= B and mid-light luminance) with seed determinism", async () => {
-  const a = await runReport<{ count: number; hexList: string[] }>("vintage-color-palette-generator", { count: 6, seed: "a04-vp" });
-  const b = await runReport<{ hexList: string[] }>("vintage-color-palette-generator", { count: 6, seed: "a04-vp" });
-  expect(a.count).toBe(6);
-  expect(a.hexList).toEqual(b.hexList);
-  for (const hex of a.hexList) {
-    const [r, , b8] = hexBytes(hex);
-    expect(r).toBeGreaterThanOrEqual(b8);
-    const lum = wcagLuminanceHex(hex);
-    expect(lum).toBeGreaterThan(0.15);
-    expect(lum).toBeLessThan(0.75);
-  }
-});
+kat(
+  category,
+  "vintage-color-palette-generator",
+  "Muted warm vintage band (R >= B and mid-light luminance) with seed determinism",
+  async () => {
+    const a = await runReport<{ count: number; hexList: string[] }>("vintage-color-palette-generator", { count: 6, seed: "a04-vp" });
+    const b = await runReport<{ hexList: string[] }>("vintage-color-palette-generator", { count: 6, seed: "a04-vp" });
+    expect(a.count).toBe(6);
+    expect(a.hexList).toEqual(b.hexList);
+    for (const hex of a.hexList) {
+      const [r, , b8] = hexBytes(hex);
+      expect(r).toBeGreaterThanOrEqual(b8);
+      const lum = wcagLuminanceHex(hex);
+      expect(lum).toBeGreaterThan(0.15);
+      expect(lum).toBeLessThan(0.75);
+    }
+  },
+);
 
 kat(category, "neon-color-palette-generator", "High-chroma neon palette (RGB spread >= 60) with seed determinism", async () => {
   const a = await runReport<{ count: number; hexList: string[] }>("neon-color-palette-generator", { count: 6, seed: "a04-np" });
@@ -362,26 +387,31 @@ kat(category, "nature-color-palette-generator", "Ocean cool hue recipe (max(G,B)
 
 // --------------------------------------------------------------------------- Group 4: Gradients (14)
 
-kat(category, "mesh-gradient-generator", "Stacked radial-gradient layers with same-RGB zero-alpha stops and trailing-newline tolerance", async () => {
-  const a = await runReport<{ css: string; baseColor: string; layers: number }>("mesh-gradient-generator", {
-    colors: "#ff0000\n#0000ff\n",
-    base: "#111827",
-    spread: 60,
-    seed: "a04-mesh",
-  });
-  const b = await runReport<{ css: string }>("mesh-gradient-generator", {
-    colors: "#ff0000\n#0000ff",
-    base: "#111827",
-    spread: 60,
-    seed: "a04-mesh",
-  });
-  expect(a.css).toBe(b.css);
-  expect(a.baseColor).toBe("#111827");
-  expect(a.layers).toBe(2);
-  expect(a.css).toContain("background-color: #111827;");
-  expect(a.css).toContain("#ff0000 0px, rgba(255, 0, 0, 0) 60%");
-  expect(a.css).toContain("#0000ff 0px, rgba(0, 0, 255, 0) 60%");
-});
+kat(
+  category,
+  "mesh-gradient-generator",
+  "Stacked radial-gradient layers with same-RGB zero-alpha stops and trailing-newline tolerance",
+  async () => {
+    const a = await runReport<{ css: string; baseColor: string; layers: number }>("mesh-gradient-generator", {
+      colors: "#ff0000\n#0000ff\n",
+      base: "#111827",
+      spread: 60,
+      seed: "a04-mesh",
+    });
+    const b = await runReport<{ css: string }>("mesh-gradient-generator", {
+      colors: "#ff0000\n#0000ff",
+      base: "#111827",
+      spread: 60,
+      seed: "a04-mesh",
+    });
+    expect(a.css).toBe(b.css);
+    expect(a.baseColor).toBe("#111827");
+    expect(a.layers).toBe(2);
+    expect(a.css).toContain("background-color: #111827;");
+    expect(a.css).toContain("#ff0000 0px, rgba(255, 0, 0, 0) 60%");
+    expect(a.css).toContain("#0000ff 0px, rgba(0, 0, 255, 0) 60%");
+  },
+);
 
 kat(category, "multi-color-gradient-generator", "Multi-color linear gradient stop distribution and loop closure", async () => {
   const res = await runReport<{ colors: number; css: string; stops: { hex: string; position: number }[] }>(
@@ -483,17 +513,22 @@ kat(category, "svg-gradient-generator", "SVG 1.1 linearGradient (90deg -> x1=0% 
   expect(rad).toContain('stop-color="#000000"');
 });
 
-kat(category, "tailwind-css-gradient-generator", "Tailwind v3 bg-gradient-to-*, v4 bg-linear-* and arbitrary gradient classes", async () => {
-  const res = await runReport<{ classes: string[] }>("tailwind-css-gradient-generator", {
-    stops: "#ff0000\n#00ff00\n#0000ff",
-    angle: 90,
-  });
-  expect(res.classes).toEqual([
-    "bg-gradient-to-r from-[#ff0000] via-[#00ff00] to-[#0000ff]",
-    "bg-linear-90 from-[#ff0000] via-[#00ff00] to-[#0000ff]",
-    "bg-[linear-gradient(90deg,#ff0000_0%,#00ff00_50%,#0000ff_100%)]",
-  ]);
-});
+kat(
+  category,
+  "tailwind-css-gradient-generator",
+  "Tailwind v3 bg-gradient-to-*, v4 bg-linear-* and arbitrary gradient classes",
+  async () => {
+    const res = await runReport<{ classes: string[] }>("tailwind-css-gradient-generator", {
+      stops: "#ff0000\n#00ff00\n#0000ff",
+      angle: 90,
+    });
+    expect(res.classes).toEqual([
+      "bg-gradient-to-r from-[#ff0000] via-[#00ff00] to-[#0000ff]",
+      "bg-linear-90 from-[#ff0000] via-[#00ff00] to-[#0000ff]",
+      "bg-[linear-gradient(90deg,#ff0000_0%,#00ff00_50%,#0000ff_100%)]",
+    ]);
+  },
+);
 
 kat(category, "gradient-editor", "Stop sorting even spacing and angle override on parsed CSS linear-gradient", async () => {
   const res = await runReport<{ css: string; stops: { hex: string; position: number }[] }>("gradient-editor", {
@@ -509,32 +544,37 @@ kat(category, "gradient-editor", "Stop sorting even spacing and angle override o
   ]);
 });
 
-kat(category, "gradient-color-stop-generator", "Linear and quadratic ease-in sRGB stop generation between #000000 and #ffffff", async () => {
-  const lin = await runReport<{ stops: { hex: string; position: number }[] }>("gradient-color-stop-generator", {
-    from: "#000000",
-    to: "#ffffff",
-    count: 5,
-    easing: "linear",
-    interpolation: "srgb",
-  });
-  expect(lin.stops).toEqual([
-    { hex: "#000000", position: 0 },
-    { hex: "#404040", position: 25 },
-    { hex: "#808080", position: 50 },
-    { hex: "#bfbfbf", position: 75 },
-    { hex: "#ffffff", position: 100 },
-  ]);
+kat(
+  category,
+  "gradient-color-stop-generator",
+  "Linear and quadratic ease-in sRGB stop generation between #000000 and #ffffff",
+  async () => {
+    const lin = await runReport<{ stops: { hex: string; position: number }[] }>("gradient-color-stop-generator", {
+      from: "#000000",
+      to: "#ffffff",
+      count: 5,
+      easing: "linear",
+      interpolation: "srgb",
+    });
+    expect(lin.stops).toEqual([
+      { hex: "#000000", position: 0 },
+      { hex: "#404040", position: 25 },
+      { hex: "#808080", position: 50 },
+      { hex: "#bfbfbf", position: 75 },
+      { hex: "#ffffff", position: 100 },
+    ]);
 
-  // Quadratic ease-in at t=0.5 gives t^2 = 0.25 -> 0.25 * 255 = 63.75 -> 64 (0x40).
-  const easeIn = await runReport<{ stops: { hex: string; position: number }[] }>("gradient-color-stop-generator", {
-    from: "#000000",
-    to: "#ffffff",
-    count: 3,
-    easing: "ease-in",
-    interpolation: "srgb",
-  });
-  expect(easeIn.stops[1]).toEqual({ hex: "#404040", position: 50 });
-});
+    // Quadratic ease-in at t=0.5 gives t^2 = 0.25 -> 0.25 * 255 = 63.75 -> 64 (0x40).
+    const easeIn = await runReport<{ stops: { hex: string; position: number }[] }>("gradient-color-stop-generator", {
+      from: "#000000",
+      to: "#ffffff",
+      count: 3,
+      easing: "ease-in",
+      interpolation: "srgb",
+    });
+    expect(easeIn.stops[1]).toEqual({ hex: "#404040", position: 50 });
+  },
+);
 
 kat(category, "gradient-to-css-converter", "CSS fallback background-color background-image and custom property export", async () => {
   const css = await runText("gradient-to-css-converter", {
@@ -563,25 +603,30 @@ kat(category, "gradient-to-svg-converter", "CSS linear-gradient to SVG conversio
   ).rejects.toThrow();
 });
 
-kat(category, "gradient-to-image-converter", "Independent fast-png pixel verification of rendered 90deg red-to-blue linear gradient", async () => {
-  const file = await runFile("gradient-to-image-converter", {
-    gradient: "linear-gradient(90deg, #ff0000, #0000ff)",
-    width: 16,
-    height: 4,
-  });
-  expect(file.filename).toBe("gradient.png");
-  const bytes = await blobBytes(file.blob);
-  const decoded = decodeFastPng(bytes);
-  expect(decoded.width).toBe(16);
-  expect(decoded.height).toBe(4);
-  const ch = decoded.channels;
-  // Left edge pixel (0, 0) is near pure red; right edge pixel (15, 0) is near pure blue.
-  expect(decoded.data[0]).toBeGreaterThanOrEqual(235);
-  expect(decoded.data[2]).toBeLessThanOrEqual(20);
-  const rightOff = 15 * ch;
-  expect(decoded.data[rightOff]).toBeLessThanOrEqual(20);
-  expect(decoded.data[rightOff + 2]).toBeGreaterThanOrEqual(235);
-});
+kat(
+  category,
+  "gradient-to-image-converter",
+  "Independent fast-png pixel verification of rendered 90deg red-to-blue linear gradient",
+  async () => {
+    const file = await runFile("gradient-to-image-converter", {
+      gradient: "linear-gradient(90deg, #ff0000, #0000ff)",
+      width: 16,
+      height: 4,
+    });
+    expect(file.filename).toBe("gradient.png");
+    const bytes = await blobBytes(file.blob);
+    const decoded = decodeFastPng(bytes);
+    expect(decoded.width).toBe(16);
+    expect(decoded.height).toBe(4);
+    const ch = decoded.channels;
+    // Left edge pixel (0, 0) is near pure red; right edge pixel (15, 0) is near pure blue.
+    expect(decoded.data[0]).toBeGreaterThanOrEqual(235);
+    expect(decoded.data[2]).toBeLessThanOrEqual(20);
+    const rightOff = 15 * ch;
+    expect(decoded.data[rightOff]).toBeLessThanOrEqual(20);
+    expect(decoded.data[rightOff + 2]).toBeGreaterThanOrEqual(235);
+  },
+);
 
 kat(category, "gradient-preview-tool", "5 evenly spaced sRGB preview samples between #000000 and #ffffff", async () => {
   const res = await runReport<{ samples: number; swatches: { hex: string }[] }>("gradient-preview-tool", {
@@ -594,20 +639,25 @@ kat(category, "gradient-preview-tool", "5 evenly spaced sRGB preview samples bet
 
 // --------------------------------------------------------------------------- Group 5: Mixing & Adjustment (3)
 
-kat(category, "color-scale-generator", "Equal OKLCH lightness steps from #000000 to #ffffff with strictly monotonic luminance", async () => {
-  const res = await runReport<{ values: string[] }>("color-scale-generator", {
-    from: "#000000",
-    to: "#ffffff",
-    steps: 5,
-    keepChroma: false,
-    format: "hex",
-  });
-  expect(res.values).toHaveLength(5);
-  expect(res.values[0]).toBe("#000000");
-  expect(res.values[4]).toBe("#ffffff");
-  const lums = res.values.map(wcagLuminanceHex);
-  for (let i = 1; i < lums.length; i++) expect(lums[i]).toBeGreaterThan(lums[i - 1]);
-});
+kat(
+  category,
+  "color-scale-generator",
+  "Equal OKLCH lightness steps from #000000 to #ffffff with strictly monotonic luminance",
+  async () => {
+    const res = await runReport<{ values: string[] }>("color-scale-generator", {
+      from: "#000000",
+      to: "#ffffff",
+      steps: 5,
+      keepChroma: false,
+      format: "hex",
+    });
+    expect(res.values).toHaveLength(5);
+    expect(res.values[0]).toBe("#000000");
+    expect(res.values[4]).toBe("#ffffff");
+    const lums = res.values.map(wcagLuminanceHex);
+    for (let i = 1; i < lums.length; i++) expect(lums[i]).toBeGreaterThan(lums[i - 1]);
+  },
+);
 
 kat(category, "color-ramp-generator", "Linear and quadratic ease-in sRGB ramp between #000000 and #ffffff", async () => {
   const lin = await runReport<{ values: string[] }>("color-ramp-generator", {
@@ -629,30 +679,35 @@ kat(category, "color-ramp-generator", "Linear and quadratic ease-in sRGB ramp be
   expect(easeIn.values).toEqual(["#000000", "#404040", "#ffffff"]);
 });
 
-kat(category, "color-temperature-adjuster", "White-balance scaling identity at 6500K warm shift at 3000K and cool shift at 12000K", async () => {
-  const id = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
-    colors: "#808080",
-    amount: 6500,
-    format: "hex",
-  });
-  expect(id.results[0].hex).toBe("#808080");
+kat(
+  category,
+  "color-temperature-adjuster",
+  "White-balance scaling identity at 6500K warm shift at 3000K and cool shift at 12000K",
+  async () => {
+    const id = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
+      colors: "#808080",
+      amount: 6500,
+      format: "hex",
+    });
+    expect(id.results[0].hex).toBe("#808080");
 
-  const warm = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
-    colors: "#808080",
-    amount: 3000,
-    format: "hex",
-  });
-  const [wr, , wb] = hexBytes(warm.results[0].hex);
-  expect(wr).toBeGreaterThan(wb);
+    const warm = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
+      colors: "#808080",
+      amount: 3000,
+      format: "hex",
+    });
+    const [wr, , wb] = hexBytes(warm.results[0].hex);
+    expect(wr).toBeGreaterThan(wb);
 
-  const cool = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
-    colors: "#808080",
-    amount: 12000,
-    format: "hex",
-  });
-  const [cr, , cb] = hexBytes(cool.results[0].hex);
-  expect(cb).toBeGreaterThan(cr);
-});
+    const cool = await runReport<{ results: { hex: string }[] }>("color-temperature-adjuster", {
+      colors: "#808080",
+      amount: 12000,
+      format: "hex",
+    });
+    const [cr, , cb] = hexBytes(cool.results[0].hex);
+    expect(cb).toBeGreaterThan(cr);
+  },
+);
 
 // --------------------------------------------------------------------------- Group 6: Accessibility (7)
 
@@ -734,14 +789,19 @@ kat(category, "achromatomaly-simulator", "Rec. 709 0.6-severity linear blend (#f
   expect(res.results[1].deltaE2000).toBe(0);
 });
 
-kat(category, "grayscale-accessibility-simulator", "Rec. 709 linear-light luminance projection and WCAG relativeLuminance on primaries", async () => {
-  const res = await runReport<{ results: { original: string; grayscale: string; relativeLuminance: number }[] }>(
-    "grayscale-accessibility-simulator",
-    { colors: "#ff0000\n#00ff00\n#0000ff\n#ffffff" },
-  );
-  expect(res.results.map((r) => r.grayscale)).toEqual(["#7f7f7f", "#dcdcdc", "#4c4c4c", "#ffffff"]);
-  expect(res.results[0].relativeLuminance).toBeCloseTo(0.2126, 3);
-  expect(res.results[1].relativeLuminance).toBeCloseTo(0.7152, 3);
-  expect(res.results[2].relativeLuminance).toBeCloseTo(0.0722, 3);
-  expect(res.results[3].relativeLuminance).toBe(1);
-});
+kat(
+  category,
+  "grayscale-accessibility-simulator",
+  "Rec. 709 linear-light luminance projection and WCAG relativeLuminance on primaries",
+  async () => {
+    const res = await runReport<{ results: { original: string; grayscale: string; relativeLuminance: number }[] }>(
+      "grayscale-accessibility-simulator",
+      { colors: "#ff0000\n#00ff00\n#0000ff\n#ffffff" },
+    );
+    expect(res.results.map((r) => r.grayscale)).toEqual(["#7f7f7f", "#dcdcdc", "#4c4c4c", "#ffffff"]);
+    expect(res.results[0].relativeLuminance).toBeCloseTo(0.2126, 3);
+    expect(res.results[1].relativeLuminance).toBeCloseTo(0.7152, 3);
+    expect(res.results[2].relativeLuminance).toBeCloseTo(0.0722, 3);
+    expect(res.results[3].relativeLuminance).toBe(1);
+  },
+);

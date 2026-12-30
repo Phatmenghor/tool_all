@@ -1,14 +1,7 @@
 /* Admin tool testing API (/api/v1/admin/tool-testing). */
 import { axiosClientWithAuth } from "@/utils/axios";
 import type { Paged } from "@/features/categories";
-import {
-  toToolRow,
-  type BulkAction,
-  type ManualReview,
-  type TestingDetail,
-  type TestingRow,
-  type ToolRow,
-} from "./testing.model";
+import { toToolRow, type BulkAction, type ManualReview, type TestingDetail, type TestingRow, type ToolRow } from "./testing.model";
 
 const API = "/api/v1/admin/tool-testing";
 type Body = Record<string, unknown>;

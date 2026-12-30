@@ -748,9 +748,7 @@ export function ImageStudioLayout(props: LayoutProps) {
             <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
             {t("studio.options")}
             {session.changedCount > 0 && (
-              <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">
-                {session.changedCount}
-              </span>
+              <span className="rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground">{session.changedCount}</span>
             )}
           </AppButton>
           <AppButton

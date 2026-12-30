@@ -8,15 +8,9 @@ import textOutput from "./text-output.json";
 
 const TEXT_OUTPUT = new Set<string>(textOutput);
 
-const YAML_OUTPUT = new Set<string>([
-  "spring-boot-jwt-configuration-generator",
-  "api-gateway-jwt-configuration-generator",
-]);
+const YAML_OUTPUT = new Set<string>(["spring-boot-jwt-configuration-generator", "api-gateway-jwt-configuration-generator"]);
 
-const TYPESCRIPT_OUTPUT = new Set<string>([
-  "typescript-jwt-code-generator",
-  "nextjs-jwt-configuration-generator",
-]);
+const TYPESCRIPT_OUTPUT = new Set<string>(["typescript-jwt-code-generator", "nextjs-jwt-configuration-generator"]);
 
 const CODE_OUTPUT = new Set<string>([
   "spring-security-jwt-configuration-generator",
@@ -50,7 +44,17 @@ const LARGE_FORM_FIELDS: Record<string, string[]> = {
   "jwt-access-token-generator": ["algorithm", "key", "issuer", "subject", "audience", "scope", "expiresIn"],
   "jwt-refresh-token-generator": ["refreshKind", "algorithm", "key", "issuer", "subject", "audience", "refreshExpiresIn"],
   "jwt-id-token-generator": ["algorithm", "key", "issuer", "subject", "audience", "nonce", "expiresIn"],
-  "jwt-token-pair-generator": ["algorithm", "key", "issuer", "subject", "audience", "scope", "accessExpiresIn", "refreshExpiresIn", "refreshKind"],
+  "jwt-token-pair-generator": [
+    "algorithm",
+    "key",
+    "issuer",
+    "subject",
+    "audience",
+    "scope",
+    "accessExpiresIn",
+    "refreshExpiresIn",
+    "refreshKind",
+  ],
   "oauth-authorization-url-generator": ["authEndpoint", "clientId", "redirectUri", "scope", "responseType", "codeMethod", "codeVerifier"],
   "oauth-authorization-request-builder": ["authEndpoint", "clientId", "redirectUri", "scope", "responseType", "codeMethod", "codeVerifier"],
   "jwe-encryption-decryption": ["mode", "input", "algorithm", "encryption", "key", "password"],

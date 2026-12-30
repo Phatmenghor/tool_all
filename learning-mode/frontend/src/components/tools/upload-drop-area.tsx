@@ -82,7 +82,7 @@ export function UploadDropArea({
       <div
         {...common}
         className={cn(
-          "group flex min-h-[78px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-border bg-card px-4 py-3.5 transition-colors duration-200 hover:border-primary/60 hover:bg-muted/50 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-5",
+          "group flex min-h-[78px] cursor-pointer items-center gap-3.5 rounded-2xl border-2 border-dashed border-border bg-card px-4 py-3.5 transition-colors duration-200 hover:border-primary/60 hover:bg-muted/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:px-5",
           reserveRight && "pr-14 sm:pr-28",
           disabled && "cursor-not-allowed opacity-60",
         )}
@@ -109,7 +109,7 @@ export function UploadDropArea({
     <div
       {...common}
       className={cn(
-        "group relative flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors duration-200 motion-reduce:transition-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6 sm:py-12",
+        "group relative flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed px-4 py-8 text-center transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none sm:px-6 sm:py-12",
         dragging
           ? "border-primary bg-primary/10 ring-4 ring-primary/10"
           : "border-border bg-card hover:border-primary/50 hover:bg-muted/50",
@@ -122,7 +122,7 @@ export function UploadDropArea({
         </span>
       </span>
       <p className="max-w-sm text-base font-medium leading-snug text-foreground">{dragging ? t("workspace.dropHere") : title}</p>
-      <span className="inline-flex items-center gap-2 min-h-[var(--control-md)] rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90">
+      <span className="inline-flex min-h-[var(--control-md)] items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors group-hover:bg-primary/90">
         <UploadCloud className="h-4 w-4" aria-hidden="true" />
         {cta}
       </span>

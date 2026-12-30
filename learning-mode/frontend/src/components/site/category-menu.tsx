@@ -29,7 +29,7 @@ export function CategoryMenu({ label, current: isCurrent }: { label: string; cur
           aria-haspopup="true"
           aria-current={isCurrent ? "location" : undefined}
           aria-expanded={open}
-          className="inline-flex h-[var(--control-md)] items-center gap-1.5 rounded-nav-item px-3.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-muted hover:text-title data-[state=open]:bg-muted aria-[current=location]:bg-selected aria-[current=location]:text-selected-foreground coarse:min-h-[var(--touch-target)]"
+          className="inline-flex h-[var(--control-md)] items-center gap-1.5 rounded-nav-item px-3.5 text-sm font-medium text-secondary-foreground transition-colors hover:bg-muted hover:text-title aria-[current=location]:bg-selected aria-[current=location]:text-selected-foreground data-[state=open]:bg-muted coarse:min-h-[var(--touch-target)]"
         >
           {label}
           <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />

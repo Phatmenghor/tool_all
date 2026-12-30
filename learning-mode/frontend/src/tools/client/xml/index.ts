@@ -66,7 +66,9 @@ const localized = (spec: XmlTool): XmlTool => ({
   },
 });
 
-export const XML_TOOLS: Record<string, XmlTool> = Object.fromEntries(Object.entries(ALL_TOOLS).map(([slug, spec]) => [slug, localized(spec)]));
+export const XML_TOOLS: Record<string, XmlTool> = Object.fromEntries(
+  Object.entries(ALL_TOOLS).map(([slug, spec]) => [slug, localized(spec)]),
+);
 
 export const XML_ENGINES: Record<string, ReportEngine> = Object.fromEntries(
   Object.entries(XML_TOOLS).map(([slug, spec]) => [slug, spec.run]),

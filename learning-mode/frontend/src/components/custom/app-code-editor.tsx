@@ -158,16 +158,15 @@ export function AppCodeEditor({
           {language === "json" && (
             <span
               data-testid="code-editor-status"
-              className={cn(
-                "inline-flex items-center gap-1.5 text-xs font-medium",
-                jsonState.valid ? "text-success" : "text-destructive",
-              )}
+              className={cn("inline-flex items-center gap-1.5 text-xs font-medium", jsonState.valid ? "text-success" : "text-destructive")}
             >
               <span className={cn("h-1.5 w-1.5 rounded-full", jsonState.valid ? "bg-success" : "bg-destructive")} aria-hidden="true" />
               {t(jsonState.valid ? "sharedUi.validJson" : "sharedUi.invalidJson")}
             </span>
           )}
-          {modified && <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">{t("sharedUi.modified")}</span>}
+          {modified && (
+            <span className="rounded-full bg-warning/10 px-1.5 py-0.5 text-xs font-medium text-warning">{t("sharedUi.modified")}</span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">

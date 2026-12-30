@@ -50,7 +50,14 @@ export function loadSpecs(family: string): Record<string, ToolSpec> {
     for (const [slug, t] of Object.entries(ENCODING_TOOLS)) {
       const s = t.samples[0];
       out[slug] = {
-        options: t.options.map((o) => ({ name: o.name, type: o.type, default: o.default, min: o.min, max: o.max, choices: o.options?.map((c) => c.value) })),
+        options: t.options.map((o) => ({
+          name: o.name,
+          type: o.type,
+          default: o.default,
+          min: o.min,
+          max: o.max,
+          choices: o.options?.map((c) => c.value),
+        })),
         sampleText: s.input ?? "",
         sampleOptions: s.options ?? {},
         needsFile: !!t.files && t.files.min > 0,
@@ -60,7 +67,14 @@ export function loadSpecs(family: string): Record<string, ToolSpec> {
     for (const [slug, t] of Object.entries(DOCKER_TOOLS)) {
       const { input, ...rest } = t.samples[0] as Record<string, string | number | boolean>;
       out[slug] = {
-        options: t.options.map((o) => ({ name: o.name, type: o.type, default: o.default, min: o.min, max: o.max, choices: o.options?.map((c) => c.value) })),
+        options: t.options.map((o) => ({
+          name: o.name,
+          type: o.type,
+          default: o.default,
+          min: o.min,
+          max: o.max,
+          choices: o.options?.map((c) => c.value),
+        })),
         sampleText: typeof input === "string" ? input : "",
         sampleOptions: rest,
         needsFile: false,
@@ -69,16 +83,35 @@ export function loadSpecs(family: string): Record<string, ToolSpec> {
   } else if (f?.backend) {
     const file = join(CATEGORY_DIR, f.backend);
     if (!existsSync(file)) return out;
-    const tools = JSON.parse(readFileSync(file, "utf8")) as { slug: string; definition?: { files?: unknown; options?: Record<string, unknown>[] } }[];
+    const tools = JSON.parse(readFileSync(file, "utf8")) as {
+      slug: string;
+      definition?: { files?: unknown; options?: Record<string, unknown>[] };
+    }[];
     for (const t of tools) {
       const opts = (t.definition?.options ?? []) as {
-        name: string; type: string; default?: unknown; min?: number; max?: number; options?: { value: string }[]; example?: string;
+        name: string;
+        type: string;
+        default?: unknown;
+        min?: number;
+        max?: number;
+        options?: { value: string }[];
+        example?: string;
       }[];
       const main = opts.find((o) => (o.type === "textarea" || o.type === "text") && o.example);
       out[t.slug] = {
-        options: opts.map((o) => ({ name: o.name, type: o.type, default: o.default, min: o.min, max: o.max, choices: o.options?.map((c) => c.value), example: o.example })),
+        options: opts.map((o) => ({
+          name: o.name,
+          type: o.type,
+          default: o.default,
+          min: o.min,
+          max: o.max,
+          choices: o.options?.map((c) => c.value),
+          example: o.example,
+        })),
         sampleText: main?.example ?? "",
-        sampleOptions: Object.fromEntries(opts.filter((o) => o !== main && typeof o.example === "string" && o.type !== "select").map((o) => [o.name, o.example])),
+        sampleOptions: Object.fromEntries(
+          opts.filter((o) => o !== main && typeof o.example === "string" && o.type !== "select").map((o) => [o.name, o.example]),
+        ),
         needsFile: !!t.definition?.files,
       };
     }
@@ -87,7 +120,8 @@ export function loadSpecs(family: string): Record<string, ToolSpec> {
 }
 
 /** Tools whose output is random or clock based by design: repeat runs are checked for shape, not equality. */
-export const NONDETERMINISTIC = /generat|random|uuid|guid|password|passphrase|token|dummy|fake|lorem|shuffle|picker|dice|coin|secret|nonce|salt|ulid|nanoid|keypair|key-pair|mock|placeholder|sample-data|now|current|timestamp|clock|countdown/i;
+export const NONDETERMINISTIC =
+  /generat|random|uuid|guid|password|passphrase|token|dummy|fake|lorem|shuffle|picker|dice|coin|secret|nonce|salt|ulid|nanoid|keypair|key-pair|mock|placeholder|sample-data|now|current|timestamp|clock|countdown/i;
 
 export type Sig = string;
 export function signature(r: unknown): Sig {
@@ -97,7 +131,12 @@ export function signature(r: unknown): Sig {
 }
 function shapeOf(v: unknown): unknown {
   if (Array.isArray(v)) return v.length ? [shapeOf(v[0])] : [];
-  if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, shapeOf((v as Record<string, unknown>)[k])]));
+  if (v && typeof v === "object")
+    return Object.fromEntries(
+      Object.keys(v)
+        .sort()
+        .map((k) => [k, shapeOf((v as Record<string, unknown>)[k])]),
+    );
   return v === null ? null : typeof v;
 }
 export function shapeSig(r: unknown): Sig {
@@ -213,7 +252,15 @@ export function buildCases(spec: ToolSpec, largeChars: number, family: string): 
       if (p.min !== undefined) vals.push(["min", p.min], ["below-min", p.min - 1]);
       if (p.max !== undefined) vals.push(["max", p.max], ["above-max", p.max + 1]);
       vals.push(["zero", 0], ["negative", -1], ["huge", 1e300], ["nan-string", "abc"], ["empty-string", ""]);
-      for (const [n, v] of vals) add(`${p.name}=${n}`, n === "below-min" || n === "above-max" || n === "nan-string" || n === "negative" || n === "huge" || n === "empty-string" ? "invalid" : "boundary", sample, { [p.name]: v });
+      for (const [n, v] of vals)
+        add(
+          `${p.name}=${n}`,
+          n === "below-min" || n === "above-max" || n === "nan-string" || n === "negative" || n === "huge" || n === "empty-string"
+            ? "invalid"
+            : "boundary",
+          sample,
+          { [p.name]: v },
+        );
     } else if (p.type === "select" && p.choices) {
       for (const c of p.choices.slice(0, 12)) add(`${p.name}=${c}`, "boundary", sample, { [p.name]: c });
       add(`${p.name}=bogus`, "invalid", sample, { [p.name]: "__bogus__" });
@@ -228,7 +275,8 @@ export function buildCases(spec: ToolSpec, largeChars: number, family: string): 
   add("invalid-truncated-json", "invalid", '{"a":[1,2,');
   add("invalid-binary", "invalid", "\u0000\u0001\u0002\ufffd\ud800");
   add("invalid-special", "invalid", "%%%%$$$$<<>>{{}}[[]]\\\\\\''\"\"");
-  if (spec.options.length) add("invalid-object-options", "invalid", sample, Object.fromEntries(spec.options.map((p) => [p.name, { x: 1 }])));
+  if (spec.options.length)
+    add("invalid-object-options", "invalid", sample, Object.fromEntries(spec.options.map((p) => [p.name, { x: 1 }])));
   if (spec.options.length) add("invalid-null-options", "invalid", sample, Object.fromEntries(spec.options.map((p) => [p.name, null])));
   return cases;
 }

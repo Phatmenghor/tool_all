@@ -1,7 +1,8 @@
 /* A tiny, dependency-free syntax tint. It colours one line at a time; it is a reading aid, not a parser. */
 import type { CodeLanguage } from "../lib/types";
 
-export type TokenKind = "key" | "string" | "number" | "keyword" | "comment" | "punct" | "tag" | "attr" | "heading" | "true" | "false" | "null" | "plain";
+export type TokenKind =
+  "key" | "string" | "number" | "keyword" | "comment" | "punct" | "tag" | "attr" | "heading" | "true" | "false" | "null" | "plain";
 export interface Token {
   text: string;
   kind: TokenKind;

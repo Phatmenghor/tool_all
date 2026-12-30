@@ -99,8 +99,8 @@ export const appTools: Record<string, Body> = {
           body: noBody
             ? null
             : ok
-            ? { data: { id: i + 1, name: rr(run, i, "nm").pick(B.WORDS) }, meta: { requestedAt: isoDateTime(run.anchor) } }
-            : { error: { code: s, message: B.HTTP_STATUS.find((x) => x[0] === s)?.[1] } },
+              ? { data: { id: i + 1, name: rr(run, i, "nm").pick(B.WORDS) }, meta: { requestedAt: isoDateTime(run.anchor) } }
+              : { error: { code: s, message: B.HTTP_STATUS.find((x) => x[0] === s)?.[1] } },
         };
       }),
   }),
@@ -302,7 +302,12 @@ export const appTools: Record<string, Body> = {
               : scheme === "hmac"
                 ? `HMAC-SHA256 keyId=mock-${x.int(1, 99)}, signature=${x.chars(43, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789")}`
                 : `Bearer ${await mockJwt({ sub: user, iat: Math.floor(run.anchor / 1000), exp: Math.floor(run.anchor / 1000) + o.int("ttlMinutes", 60, 1, 525600) * 60 })}`;
-        rows.push({ user, scheme, authorization: header, note: notice("Mock credential for tests, grants nothing", "ព័ត៌មានចូលប្រើសាកល្បងនេះមិនផ្តល់សិទ្ធិអ្វីទេ") });
+        rows.push({
+          user,
+          scheme,
+          authorization: header,
+          note: notice("Mock credential for tests, grants nothing", "ព័ត៌មានចូលប្រើសាកល្បងនេះមិនផ្តល់សិទ្ធិអ្វីទេ"),
+        });
       }
       return text(json(rows), "auth.json", { seed: run.seed }, "application/json");
     },

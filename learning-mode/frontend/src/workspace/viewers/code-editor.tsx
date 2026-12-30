@@ -85,7 +85,10 @@ export function CodeEditor({
   const bad = errorLine && errorLine > 0 ? errorLine : null;
 
   return (
-    <div className={cn("relative flex h-full min-h-0 overflow-hidden code-surface font-mono text-[15px]", className)} data-testid="code-editor">
+    <div
+      className={cn("code-surface relative flex h-full min-h-0 overflow-hidden font-mono text-[15px]", className)}
+      data-testid="code-editor"
+    >
       {!wrap && (
         <div
           ref={gutter}
@@ -168,7 +171,9 @@ export function CodeEditor({
           className={cn(
             wrap ? "whitespace-pre-wrap break-words [scrollbar-gutter:stable]" : "whitespace-pre",
             "absolute inset-0 h-full min-h-0 w-full resize-none overflow-auto rounded-none border-0 bg-transparent px-3 py-2 font-mono text-[15px] shadow-none outline-none placeholder:text-muted-foreground hover:border-0 focus-visible:border-0 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 md:text-[15px]",
-            tint ? "text-transparent caret-[color:var(--code-cursor)] selection:bg-primary/25 selection:text-transparent" : "text-[color:var(--code-fg)]",
+            tint
+              ? "text-transparent caret-[color:var(--code-cursor)] selection:bg-primary/25 selection:text-transparent"
+              : "text-[color:var(--code-fg)]",
           )}
           data-testid="code-editor-input"
         />

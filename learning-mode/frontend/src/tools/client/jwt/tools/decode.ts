@@ -538,7 +538,10 @@ const viewer: JwtTool = {
     const ind = o.int("indent", 2, 0, 8);
     const L = (en: string, kh: string) => pick([en, kh]);
     const lines = [
-      L("NOT VERIFIED: decoded only. The signature and claims were not checked.", "មិនបានផ្ទៀងផ្ទាត់៖ បានត្រឹមឌិកូដប៉ុណ្ណោះ។ ហត្ថលេខា និង claim មិនត្រូវបានត្រួតពិនិត្យទេ។"),
+      L(
+        "NOT VERIFIED: decoded only. The signature and claims were not checked.",
+        "មិនបានផ្ទៀងផ្ទាត់៖ បានត្រឹមឌិកូដប៉ុណ្ណោះ។ ហត្ថលេខា និង claim មិនត្រូវបានត្រួតពិនិត្យទេ។",
+      ),
       "",
       `${L("Algorithm", "ក្បួនដោះស្រាយ")}: ${r.signature.algorithm ?? L("(none)", "(គ្មាន)")}`,
       `${L("Signature", "ហត្ថលេខា")}: ${r.signature.present ? r.signature.bytes + L(" bytes", " បៃ") : L("empty", "ទទេ")}`,

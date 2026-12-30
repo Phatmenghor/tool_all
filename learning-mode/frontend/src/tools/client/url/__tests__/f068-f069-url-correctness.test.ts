@@ -24,10 +24,19 @@ kat(C, "python-url-builder-code-generator", "python3 executes the generated code
 kat(C, "ruby-url-builder-code-generator", "ruby executes the generated code; output equals WHATWG href", async () => {
   expect(sh({ "m.rb": await gen("ruby-url-builder-code-generator") }, "ruby", ["m.rb"]).trim()).toBe(ORACLE);
 });
-kat(C, "swift-url-builder-code-generator", "swiftc compiles and runs the generated code; output equals WHATWG href", async () => {
-  const out = sh({ "main.swift": await gen("swift-url-builder-code-generator") }, "sh", ["-c", "swiftc main.swift -o m 2>/dev/null && ./m"]);
-  expect(out.trim()).toBe(ORACLE);
-}, 150000);
+kat(
+  C,
+  "swift-url-builder-code-generator",
+  "swiftc compiles and runs the generated code; output equals WHATWG href",
+  async () => {
+    const out = sh({ "main.swift": await gen("swift-url-builder-code-generator") }, "sh", [
+      "-c",
+      "swiftc main.swift -o m 2>/dev/null && ./m",
+    ]);
+    expect(out.trim()).toBe(ORACLE);
+  },
+  150000,
+);
 for (const slug of ["typescript-url-builder-code-generator", "nextjs-url-builder-code-generator"]) {
   kat(C, slug, "node --experimental-strip-types executes the generated TS; output equals WHATWG href", async () => {
     const out = sh({ "m.ts": await gen(slug) }, "node", ["--experimental-strip-types", "--no-warnings", "m.ts"]);
@@ -36,7 +45,18 @@ for (const slug of ["typescript-url-builder-code-generator", "nextjs-url-builder
 }
 
 kat(C, "url-canonicalizer", "WHATWG URL normalization (dot segments, default port, host case) + SEO rules", async () => {
-  const opt = { https: true, www: "remove", trailingSlash: "keep", stripTracking: true, sortQuery: true, stripFragment: true, removeIndex: true, lowercasePath: false, allowParams: "", output: "urls" };
+  const opt = {
+    https: true,
+    www: "remove",
+    trailingSlash: "keep",
+    stripTracking: true,
+    sortQuery: true,
+    stripFragment: true,
+    removeIndex: true,
+    lowercasePath: false,
+    allowParams: "",
+    output: "urls",
+  };
   const out = await R("url-canonicalizer", "HTTP://WWW.Example.com:80/a/./b/../c/?z=1&a=2&utm_medium=x#f", opt);
   expect(out.trim()).toBe("https://example.com/a/c/?a=2&z=1");
   expect(new URL("http://WWW.Example.com:80/a/./b/../c/").pathname).toBe("/a/c/");
@@ -64,13 +84,18 @@ kat(C, "url-depth-analyzer", "hand count of non-empty path segments and mean (0+
 kat(C, "top-level-domain-extractor", "Public Suffix List facts: co.uk, com, xn--p1ai, unlisted localhost", async () => {
   const r = await R("top-level-domain-extractor", "https://a.b.co.uk/x\nexample.com\nxn--p1ai\nhttp://localhost/");
   expect(r.results.map((x: any) => [x.tld, x.publicSuffix, x.inPublicSuffixList])).toEqual([
-    ["uk", "co.uk", true], ["com", "com", true], ["xn--p1ai", "xn--p1ai", true], ["localhost", "localhost", false],
+    ["uk", "co.uk", true],
+    ["com", "com", true],
+    ["xn--p1ai", "xn--p1ai", true],
+    ["localhost", "localhost", false],
   ]);
 });
 kat(C, "subdomain-extractor", "PSL eTLD+1 split; IP has no subdomain", async () => {
   const r = await R("subdomain-extractor", "https://a.b.example.co.uk/x\nexample.com\n192.168.0.1");
   expect(r.results.map((x: any) => [x.subdomain, x.labels, x.depth, x.registrableDomain])).toEqual([
-    ["a.b", ["b", "a"], 2, "example.co.uk"], [null, [], 0, "example.com"], [null, [], 0, null],
+    ["a.b", ["b", "a"], 2, "example.co.uk"],
+    [null, [], 0, "example.com"],
+    [null, [], 0, null],
   ]);
   await rejects("subdomain-extractor", "");
 });
@@ -85,7 +110,10 @@ kat(C, "registrable-domain-extractor", "PSL: a suffix itself and an unlisted hos
 });
 kat(C, "public-suffix-detector", "PSL default rule for unlisted TLD; co.uk multi-label suffix", async () => {
   const r = await R("public-suffix-detector", "bar.co.uk\nx.unknowntld");
-  expect(r.results.map((x: any) => [x.publicSuffix, x.registrableDomain])).toEqual([["co.uk", "bar.co.uk"], ["unknowntld", "x.unknowntld"]]);
+  expect(r.results.map((x: any) => [x.publicSuffix, x.registrableDomain])).toEqual([
+    ["co.uk", "bar.co.uk"],
+    ["unknowntld", "x.unknowntld"],
+  ]);
 });
 
 kat(C, "seo-friendly-url-checker", "hand rules: lowercase, hyphens, no extension; slug suggestion", async () => {
@@ -96,13 +124,21 @@ kat(C, "seo-friendly-url-checker", "hand rules: lowercase, hyphens, no extension
   expect(r.results[1].seoFriendly).toBe(true);
 });
 kat(C, "seo-friendly-url-generator", "hand slug: diacritics folded, symbols dropped; empty rejected", async () => {
-  expect((await R("seo-friendly-url-generator", "Ünïcödé  Ärger & more!!", { baseUrl: "https://example.com/" })).trim()).toBe("https://example.com/unicode-arger-more");
+  expect((await R("seo-friendly-url-generator", "Ünïcödé  Ärger & more!!", { baseUrl: "https://example.com/" })).trim()).toBe(
+    "https://example.com/unicode-arger-more",
+  );
   await rejects("seo-friendly-url-generator", "", { baseUrl: "https://example.com/" });
 });
 
 kat(C, "jdbc-url-parser", "hand parse of jdbc URL; non-jdbc rejected as invalid", async () => {
   const r = await R("jdbc-url-parser", "jdbc:postgresql://db.example.com:5432/shop?ssl=true&user=a");
-  expect(r.results[0]).toMatchObject({ valid: true, vendor: "postgresql", hosts: [{ host: "db.example.com", port: 5432 }], database: "shop", properties: { ssl: "true", user: "a" } });
+  expect(r.results[0]).toMatchObject({
+    valid: true,
+    vendor: "postgresql",
+    hosts: [{ host: "db.example.com", port: 5432 }],
+    database: "shop",
+    properties: { ssl: "true", user: "a" },
+  });
   expect((await R("jdbc-url-parser", "http://x")).results[0].valid).toBe(false);
   expect((await R("jdbc-url-parser", "jdbc:mysql://h/db")).results[0].hosts).toEqual([{ host: "h", port: null }]);
 });
@@ -131,14 +167,26 @@ kat(C, "url-comparison-tool", "empty input rejected", async () => {
   await rejects("url-comparison-tool", "");
 });
 
-kat(C, "nginx-location-pattern-generator", "emitted PCRE-style regex executed as a JS RegExp: matches /api/users/42, rejects deeper paths", async () => {
-  const conf = String(await run(C, "nginx-location-pattern-generator", { upstream: "http://127.0.0.1:8080", static: "exact", caseInsensitive: true }, "/api/health\n/api/users/:id"));
-  const m = /location ~\* "([^"]+)"/.exec(conf);
-  expect(m).not.toBeNull();
-  const re = new RegExp(m![1], "i");
-  expect(re.exec("/api/users/42")?.groups?.id).toBe("42");
-  expect(re.exec("/API/Users/42/")?.groups?.id).toBe("42");
-  expect(re.test("/api/users/42/extra")).toBe(false);
-  expect(re.test("/api/users/")).toBe(false);
-  expect(conf).toContain("location = /api/health {");
-});
+kat(
+  C,
+  "nginx-location-pattern-generator",
+  "emitted PCRE-style regex executed as a JS RegExp: matches /api/users/42, rejects deeper paths",
+  async () => {
+    const conf = String(
+      await run(
+        C,
+        "nginx-location-pattern-generator",
+        { upstream: "http://127.0.0.1:8080", static: "exact", caseInsensitive: true },
+        "/api/health\n/api/users/:id",
+      ),
+    );
+    const m = /location ~\* "([^"]+)"/.exec(conf);
+    expect(m).not.toBeNull();
+    const re = new RegExp(m![1], "i");
+    expect(re.exec("/api/users/42")?.groups?.id).toBe("42");
+    expect(re.exec("/API/Users/42/")?.groups?.id).toBe("42");
+    expect(re.test("/api/users/42/extra")).toBe(false);
+    expect(re.test("/api/users/")).toBe(false);
+    expect(conf).toContain("location = /api/health {");
+  },
+);

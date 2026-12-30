@@ -3,8 +3,17 @@ import { planSplit } from "@/components/tools/pdf/split-planner";
 import { balancedPartRanges } from "@/tools/pdf/organize-engines";
 
 it("splits pages into parts whose sizes differ by at most one", () => {
-  expect(balancedPartRanges(10, 4)).toEqual([[0, 2], [3, 5], [6, 7], [8, 9]]);
-  expect(balancedPartRanges(3, 9)).toEqual([[0, 0], [1, 1], [2, 2]]);
+  expect(balancedPartRanges(10, 4)).toEqual([
+    [0, 2],
+    [3, 5],
+    [6, 7],
+    [8, 9],
+  ]);
+  expect(balancedPartRanges(3, 9)).toEqual([
+    [0, 0],
+    [1, 1],
+    [2, 2],
+  ]);
   expect(balancedPartRanges(0, 2)).toEqual([]);
 });
 

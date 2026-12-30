@@ -145,10 +145,10 @@ export function runReference(entries: readonly Ref[], o: Opts): ReportData {
       return !query || fields.some((s) => s.toLowerCase().includes(query));
     })
     .map(([term, en, kh, example, notes]) => ({
-      term: khLabels ? khHeadings[term] ?? term : term,
+      term: khLabels ? (khHeadings[term] ?? term) : term,
       description: locale === "kh" ? kh : en,
       ...(example ? { example } : {}),
-      ...(notes ? { notes: khLabels ? khHeadings[notes] ?? notes : notes } : {}),
+      ...(notes ? { notes: khLabels ? (khHeadings[notes] ?? notes) : notes } : {}),
     }));
   return { locale, totalEntries: entries.length, matchCount: matches.length, matches };
 }

@@ -16,16 +16,29 @@ const SECRET = "0123456789abcdef0123456789abcdef-secret";
 const ISS = "https://idp.f057.test";
 const AUD = "api://f057";
 const py = (code: string, env: Record<string, string> = {}) =>
-  execFileSync("python3", ["-I", "-c", code], { encoding: "utf8", env: { ...env, PATH: process.env.PATH! } as unknown as NodeJS.ProcessEnv });
+  execFileSync("python3", ["-I", "-c", code], {
+    encoding: "utf8",
+    env: { ...env, PATH: process.env.PATH! } as unknown as NodeJS.ProcessEnv,
+  });
 
 describe("F057 JWT code generators", () => {
   it("javascript-jwt-code-generator: generated module signs/verifies, rejects wrong secret, issuer, audience, expiry", async () => {
-    const code = await gen("javascript-jwt-code-generator", { algorithm: "HS256", mode: "both", lifetime: "10m", issuer: ISS, audience: AUD, envVariable: "JWT_SECRET", clockSkew: 5 });
+    const code = await gen("javascript-jwt-code-generator", {
+      algorithm: "HS256",
+      mode: "both",
+      lifetime: "10m",
+      issuer: ISS,
+      audience: AUD,
+      envVariable: "JWT_SECRET",
+      clockSkew: 5,
+    });
     const dir = path.resolve(".tmp-f057");
     mkdirSync(dir, { recursive: true });
     try {
       writeFileSync(path.join(dir, "gen.mjs"), code);
-      writeFileSync(path.join(dir, "run.mjs"), `
+      writeFileSync(
+        path.join(dir, "run.mjs"),
+        `
 import { verifyToken, signToken } from "./gen.mjs";
 import { SignJWT, jwtVerify } from "jose";
 const now = Math.floor(Date.now()/1000);
@@ -43,30 +56,70 @@ out.wrongIss = await bad(verifyToken(await mk({iss:"https://evil",aud:${JSON.str
 out.wrongAud = await bad(verifyToken(await mk({iss:${JSON.stringify(ISS)},aud:"other",exp:now+60})));
 out.expired = await bad(verifyToken(await mk({iss:${JSON.stringify(ISS)},aud:${JSON.stringify(AUD)},exp:now-50})));
 out.none = await bad(verifyToken("eyJhbGciOiJub25lIn0.eyJzdWIiOiJhIn0."));
-console.log(JSON.stringify(out));`);
-      const res = JSON.parse(execFileSync("node", ["run.mjs"], { cwd: dir, encoding: "utf8", env: { ...process.env, JWT_SECRET: SECRET } }));
-      expect(res).toEqual({ signedOk: true, verifyOwn: "alice", verifyJose: "s", wrongKey: true, wrongIss: true, wrongAud: true, expired: true, none: true });
+console.log(JSON.stringify(out));`,
+      );
+      const res = JSON.parse(
+        execFileSync("node", ["run.mjs"], { cwd: dir, encoding: "utf8", env: { ...process.env, JWT_SECRET: SECRET } }),
+      );
+      expect(res).toEqual({
+        signedOk: true,
+        verifyOwn: "alice",
+        verifyJose: "s",
+        wrongKey: true,
+        wrongIss: true,
+        wrongAud: true,
+        expired: true,
+        none: true,
+      });
       // short secret rejected at import
       let threw = false;
-      try { execFileSync("node", ["gen.mjs"], { cwd: dir, env: { ...process.env, JWT_SECRET: "short" }, stdio: "pipe" }); } catch { threw = true; }
+      try {
+        execFileSync("node", ["gen.mjs"], { cwd: dir, env: { ...process.env, JWT_SECRET: "short" }, stdio: "pipe" });
+      } catch {
+        threw = true;
+      }
       expect(threw).toBe(true);
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }, 60000);
 
   it("javascript-jwt-code-generator: RS256 variant parses as an ES module and names the JWKS URL", async () => {
-    const code = await gen("javascript-jwt-code-generator", { algorithm: "RS256", issuer: ISS, audience: AUD, jwksUri: "https://idp.f057.test/keys" });
+    const code = await gen("javascript-jwt-code-generator", {
+      algorithm: "RS256",
+      issuer: ISS,
+      audience: AUD,
+      jwksUri: "https://idp.f057.test/keys",
+    });
     expect(code).toContain('"https://idp.f057.test/keys"');
     expect(code).toContain('algorithms: ["RS256"]');
     expect(code).not.toMatch(/algorithms:.*none/i);
     const dir = path.resolve(".tmp-f057b");
     mkdirSync(dir, { recursive: true });
-    try { writeFileSync(path.join(dir, "g.mjs"), code); execFileSync("node", ["--check", "g.mjs"], { cwd: dir }); } finally { rmSync(dir, { recursive: true, force: true }); }
+    try {
+      writeFileSync(path.join(dir, "g.mjs"), code);
+      execFileSync("node", ["--check", "g.mjs"], { cwd: dir });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
     await expect(gen("javascript-jwt-code-generator", { algorithm: "none" })).rejects.toBeTruthy();
   });
 
   it("django-jwt-configuration-generator: the settings execute and carry the requested values", async () => {
-    const code = await gen("django-jwt-configuration-generator", { algorithm: "HS256", issuer: ISS, audience: AUD, clockSkew: 45, envVariable: "MY_JWT" });
-    const out = py(`import json,sys\nns={}\nexec(sys.stdin.read() if False else open('/dev/stdin').read(), ns)\n`.replace("open('/dev/stdin').read()", JSON.stringify(code)) + `s=ns['SIMPLE_JWT']\nprint(json.dumps({k:(v if isinstance(v,(str,int,bool)) else str(v)) for k,v in s.items()}))`, { MY_JWT: SECRET });
+    const code = await gen("django-jwt-configuration-generator", {
+      algorithm: "HS256",
+      issuer: ISS,
+      audience: AUD,
+      clockSkew: 45,
+      envVariable: "MY_JWT",
+    });
+    const out = py(
+      `import json,sys\nns={}\nexec(sys.stdin.read() if False else open('/dev/stdin').read(), ns)\n`.replace(
+        "open('/dev/stdin').read()",
+        JSON.stringify(code),
+      ) + `s=ns['SIMPLE_JWT']\nprint(json.dumps({k:(v if isinstance(v,(str,int,bool)) else str(v)) for k,v in s.items()}))`,
+      { MY_JWT: SECRET },
+    );
     const s = JSON.parse(out);
     expect(s).toMatchObject({ ALGORITHM: "HS256", SIGNING_KEY: SECRET, ISSUER: ISS, AUDIENCE: AUD, LEEWAY: 45 });
     // missing env -> KeyError, never a hard-coded key
@@ -79,7 +132,13 @@ console.log(JSON.stringify(out));`);
 
   it("fastapi-jwt-configuration-generator: valid Python (ast) with an explicit algorithm allow-list", async () => {
     for (const algorithm of ["ES256", "RS256", "HS256"]) {
-      const code = await gen("fastapi-jwt-configuration-generator", { algorithm, issuer: ISS, audience: AUD, clockSkew: 7, envVariable: "JWT_SECRET" });
+      const code = await gen("fastapi-jwt-configuration-generator", {
+        algorithm,
+        issuer: ISS,
+        audience: AUD,
+        clockSkew: 7,
+        envVariable: "JWT_SECRET",
+      });
       expect(py(`import ast;ast.parse(${JSON.stringify(code)});print("ok")`).trim()).toBe("ok");
       expect(code).toContain(`ALGORITHMS = ["${algorithm}"]`);
       expect(code).toContain(JSON.stringify(ISS));
@@ -106,10 +165,36 @@ console.log(JSON.stringify(out));`);
   });
 
   it("asp-net / csharp / go / java generators: carry the requested issuer, audience, algorithm and skew with balanced syntax (no compiler or library available to compile)", async () => {
-    const bal = (s: string) => { const st: string[] = []; let inStr = false; for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '"' && s[i - 1] !== "\\") inStr = !inStr; if (inStr) continue; if ("({[".includes(c)) st.push(c); else if (")}]".includes(c)) { if ("({[".indexOf(st.pop() ?? "x") !== ")}]".indexOf(c)) return false; } } return st.length === 0; };
-    for (const slug of ["asp-net-core-jwt-configuration-generator", "csharp-jwt-code-generator", "go-jwt-code-generator", "java-jwt-code-generator"]) {
-      const code = await gen(slug, { algorithm: "RS256", issuer: ISS, audience: AUD, clockSkew: 33, jwksUri: "https://idp.f057.test/jwks.json" });
-      expect(code).toContain(ISS); expect(code).toContain(AUD); expect(code).toMatch(/RS256|RsaSha256/);
+    const bal = (s: string) => {
+      const st: string[] = [];
+      let inStr = false;
+      for (let i = 0; i < s.length; i++) {
+        const c = s[i];
+        if (c === '"' && s[i - 1] !== "\\") inStr = !inStr;
+        if (inStr) continue;
+        if ("({[".includes(c)) st.push(c);
+        else if (")}]".includes(c)) {
+          if ("({[".indexOf(st.pop() ?? "x") !== ")}]".indexOf(c)) return false;
+        }
+      }
+      return st.length === 0;
+    };
+    for (const slug of [
+      "asp-net-core-jwt-configuration-generator",
+      "csharp-jwt-code-generator",
+      "go-jwt-code-generator",
+      "java-jwt-code-generator",
+    ]) {
+      const code = await gen(slug, {
+        algorithm: "RS256",
+        issuer: ISS,
+        audience: AUD,
+        clockSkew: 33,
+        jwksUri: "https://idp.f057.test/jwks.json",
+      });
+      expect(code).toContain(ISS);
+      expect(code).toContain(AUD);
+      expect(code).toMatch(/RS256|RsaSha256/);
       expect(bal(code)).toBe(true);
       expect(code).not.toMatch(/"none"/i);
       await expect(gen(slug, { algorithm: "none" })).rejects.toBeTruthy();

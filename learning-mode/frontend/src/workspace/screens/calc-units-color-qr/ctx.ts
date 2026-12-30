@@ -28,15 +28,7 @@ export interface ReportCtx {
 const UNIT = /(\d+)\s+(years?|months?|weeks?|days?|hours?|minutes?|seconds?)/g;
 
 /** Builds the context passed to the report renderers. */
-export function makeCtx(
-  slug: string,
-  d: Rec,
-  m: Msg,
-  t: ReportCtx["t"],
-  locale: string,
-  intl: string,
-  values: OptionValues,
-): ReportCtx {
+export function makeCtx(slug: string, d: Rec, m: Msg, t: ReportCtx["t"], locale: string, intl: string, values: OptionValues): ReportCtx {
   const used = new Set<string>();
   const ctx: ReportCtx = {
     slug,

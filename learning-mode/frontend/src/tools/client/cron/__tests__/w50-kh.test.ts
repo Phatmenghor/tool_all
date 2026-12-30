@@ -7,7 +7,7 @@ it("keeps destructive warnings commented and explains recovery in Khmer", () => 
   try {
     root.lang = "km";
     const lines = destructiveWarning("removes files", "--").split("\n");
-    expect(lines.every(line => line.startsWith("-- "))).toBe(true);
+    expect(lines.every((line) => line.startsWith("-- "))).toBe(true);
     expect(lines[1]).toContain("សាកល្បង");
     expect(lines[3]).toContain("ច្បាប់បម្រុង");
     root.lang = "en";

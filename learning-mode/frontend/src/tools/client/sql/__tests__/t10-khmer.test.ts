@@ -9,7 +9,10 @@ const KHMER = /[\u1780-\u17ff]/;
 const setLang = (l: string) => document.documentElement.setAttribute("lang", l);
 const run = async (slug: string, i = 0, extra: Record<string, unknown> = {}) => {
   const s = getSqlSamples(slug)[i];
-  return (await SQL_TOOLS[slug].run({ text: s.source ?? "", files: [], options: { ...(s.options ?? {}), ...extra } } as never)) as Record<string, any>;
+  return (await SQL_TOOLS[slug].run({ text: s.source ?? "", files: [], options: { ...(s.options ?? {}), ...extra } } as never)) as Record<
+    string,
+    any
+  >;
 };
 afterEach(() => setLang("en"));
 
@@ -30,7 +33,9 @@ describe("SQL tools in Khmer", () => {
     for (const slug of ["sql-injection-risk-analyzer", "sql-database-security-checklist", "sql-query-anti-pattern-detector"]) {
       const out = JSON.stringify(await run(slug));
       expect(out, slug).toMatch(KHMER);
-      expect(out, slug).not.toMatch(/Use parameterized queries|Use driver bind|Avoid SELECT|Enable DDL|Rotate credentials|Keep transactions short/);
+      expect(out, slug).not.toMatch(
+        /Use parameterized queries|Use driver bind|Avoid SELECT|Enable DDL|Rotate credentials|Keep transactions short/,
+      );
     }
   });
   it("reference compatibility notes are Khmer on a Khmer page and English elsewhere", async () => {

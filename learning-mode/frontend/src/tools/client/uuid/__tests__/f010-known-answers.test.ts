@@ -26,9 +26,12 @@ async function generated(slug: string, options: Record<string, unknown>) {
 
 it("spring-data-jpa-uuid-configuration-generator aligns the PostgreSQL DDL, JPA mapping, and repository", async () => {
   const source = await generated("spring-data-jpa-uuid-configuration-generator", {
-    database: "postgresql", idStrategy: "generated", includeRepository: true, configFormat: "yml",
+    database: "postgresql",
+    idStrategy: "generated",
+    includeRepository: true,
+    configFormat: "yml",
   });
-  expect(source).toContain('----- File: src/main/java/org/example/audit/AuditEvent.java -----');
+  expect(source).toContain("----- File: src/main/java/org/example/audit/AuditEvent.java -----");
   expect(source).toContain('@Table(name = "audit_event")');
   expect(source).toMatch(/@Id\s+@GeneratedValue\(strategy = GenerationType.UUID\)\s+private UUID id;/);
   expect(source).toContain("extends JpaRepository<AuditEvent, UUID>");
@@ -38,9 +41,13 @@ it("spring-data-jpa-uuid-configuration-generator aligns the PostgreSQL DDL, JPA 
 
 it("hibernate-uuid-configuration-generator maps a binary UUID and registers the same entity", async () => {
   const source = await generated("hibernate-uuid-configuration-generator", {
-    mapping: "annotations", style: "random", jdbcType: "binary-16",
+    mapping: "annotations",
+    style: "random",
+    jdbcType: "binary-16",
   });
-  expect(source).toMatch(/@Id\s+@GeneratedValue\s+@UuidGenerator\(style = UuidGenerator.Style.RANDOM\)\s+@JdbcTypeCode\(SqlTypes.BINARY\)\s+private UUID id;/);
+  expect(source).toMatch(
+    /@Id\s+@GeneratedValue\s+@UuidGenerator\(style = UuidGenerator.Style.RANDOM\)\s+@JdbcTypeCode\(SqlTypes.BINARY\)\s+private UUID id;/,
+  );
   const xml = source.split("----- File: META-INF/persistence.xml -----\n")[1];
   const root = new DOMParser().parseFromString(xml.trim(), "application/xml").documentElement;
   expect(root.namespaceURI).toBe("https://jakarta.ee/xml/ns/persistence");

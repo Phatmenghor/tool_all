@@ -8,7 +8,7 @@ async function generate(slug: string, algorithm = "HS512") {
   return (result as { text: string }).text;
 }
 
-it.each(["asp-net-core-jwt-configuration-generator", "csharp-jwt-code-generator"])("%s pins validation parameters", async slug => {
+it.each(["asp-net-core-jwt-configuration-generator", "csharp-jwt-code-generator"])("%s pins validation parameters", async (slug) => {
   const code = await generate(slug);
   for (const flag of ["ValidateIssuer", "ValidateAudience", "ValidateLifetime", "RequireExpirationTime", "ValidateIssuerSigningKey"]) {
     expect(code).toContain(flag + " = true");
@@ -27,7 +27,12 @@ it("go-jwt-code-generator restricts parser and rejects audience mismatch", async
 
 it("FastAPI passes the supplied bearer and exact policy to PyJWT", async () => {
   const code = await generate("fastapi-jwt-configuration-generator");
-  execFileSync("python3", ["-I", "-c", `
+  execFileSync(
+    "python3",
+    [
+      "-I",
+      "-c",
+      `
 import os, sys
 from unittest.mock import MagicMock
 from types import SimpleNamespace
@@ -48,10 +53,17 @@ assert current_claims(SimpleNamespace(credentials="sample")) == {"sub": "abc"}
 jwt.decode.assert_called_once_with("sample", "x"*64, algorithms=["HS512"],
     issuer="https://auth.example", audience=["orders"], leeway=17,
     options={"require": ["exp", "iat", "iss", "aud", "sub"]})
-`], { input: code });
+`,
+    ],
+    { input: code },
+  );
 });
 
-it.each([["HS256", 32], ["HS384", 48], ["HS512", 64]] as const)("RFC 7518 section 3.2 minimum for %s", async (alg, bytes) => {
+it.each([
+  ["HS256", 32],
+  ["HS384", 48],
+  ["HS512", 64],
+] as const)("RFC 7518 section 3.2 minimum for %s", async (alg, bytes) => {
   expect(await generate("go-jwt-code-generator", alg)).toContain(`if len(secret) < ${bytes} {`);
   expect(await generate("fastapi-jwt-configuration-generator", alg)).toContain(`if len(_SECRET.encode()) < ${bytes}:`);
 });

@@ -20,7 +20,17 @@ afterEach(() => setLang("en"));
 describe("video tools in Khmer", () => {
   it("renames summary keys and translates enumerations and notes", () => {
     setLang("km");
-    const s: Record<string, unknown> = localizeSummary({ target: "5 MB", fits: "yes", fit: "pad", note: "Nothing to change, so this is your original file", transition: "fade (0.5 s)", start: "none", rotate: "90cw", mirror: "h", size: "1.00 MB" });
+    const s: Record<string, unknown> = localizeSummary({
+      target: "5 MB",
+      fits: "yes",
+      fit: "pad",
+      note: "Nothing to change, so this is your original file",
+      transition: "fade (0.5 s)",
+      start: "none",
+      rotate: "90cw",
+      mirror: "h",
+      size: "1.00 MB",
+    });
     expect(Object.keys(s).join(" ")).not.toMatch(/[a-z]/);
     expect(JSON.stringify(s)).not.toMatch(/Nothing|yes|fade|pad/);
     expect(s["ទំហំ"]).toBe("1.00 MB");
@@ -34,14 +44,26 @@ describe("video tools in Khmer", () => {
     expect(() => needFiles([], 1, 1)).toThrow("Upload 1 video file.");
     expect(() => needFiles([], 1, 3)).toThrow("Upload 1 to 3 video files.");
     expect(() => parseTime("x", "Start time", 0)).toThrow(/^Start time must look like/);
-    expect(() => { throw videoError("X", "This video cannot be converted here: its format is not known."); }).toThrow("This video cannot be converted here: its format is not known.");
+    expect(() => {
+      throw videoError("X", "This video cannot be converted here: its format is not known.");
+    }).toThrow("This video cannot be converted here: its format is not known.");
   });
 
   it("translates file-count, time-label and conversion errors", () => {
     setLang("km");
-    for (const f of [() => needFiles([], 1, 1), () => needFiles([], 2, 5), () => needFiles([], 1, 1, "audio"), () => parseTime("x", "Start time", 0), () => parseTime("x", "End time", 0)]) {
+    for (const f of [
+      () => needFiles([], 1, 1),
+      () => needFiles([], 2, 5),
+      () => needFiles([], 1, 1, "audio"),
+      () => parseTime("x", "Start time", 0),
+      () => parseTime("x", "End time", 0),
+    ]) {
       let msg = "";
-      try { f(); } catch (e) { msg = (e as Error).message; }
+      try {
+        f();
+      } catch (e) {
+        msg = (e as Error).message;
+      }
       expect(msg).toMatch(KHMER);
       expect(msg).not.toMatch(/Upload|Start time|End time|must look/);
     }
@@ -51,11 +73,14 @@ describe("video tools in Khmer", () => {
 
   it("engine summaries come out in Khmer", async () => {
     setLang("km");
-    for (const [eng, o] of [[videoMute, {}], [videoRotate, { rotate: "90cw", flip: "h" }]] as const) {
+    for (const [eng, o] of [
+      [videoMute, {}],
+      [videoRotate, { rotate: "90cw", flip: "h" }],
+    ] as const) {
       const r = (await eng({ text: "", options: o, files: [file] })) as FileOut;
       expect(r.summary && Object.keys(r.summary).join(" ")).toMatch(KHMER);
       expect(JSON.stringify(r.summary)).not.toMatch(/unchanged|90cw|"mirror"|"rotate"|"size"/);
     }
-    expect(outFile(new Blob(), "a", { note: "x" }).summary).toEqual({ "កំណត់ចំណាំ": "x" });
+    expect(outFile(new Blob(), "a", { note: "x" }).summary).toEqual({ កំណត់ចំណាំ: "x" });
   });
 });

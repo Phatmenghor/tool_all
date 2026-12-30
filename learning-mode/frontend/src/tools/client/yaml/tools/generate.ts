@@ -75,7 +75,11 @@ export const generationTools: Record<string, YamlTool> = {
         return {
           document: index + 1,
           valid,
-          errors: (validate.errors ?? []).map((item) => ({ path: item.instancePath || "/", keyword: item.keyword, message: schemaMessage(item) })),
+          errors: (validate.errors ?? []).map((item) => ({
+            path: item.instancePath || "/",
+            keyword: item.keyword,
+            message: schemaMessage(item),
+          })),
         };
       });
       return { valid: documents.every((doc) => doc.valid), documents };

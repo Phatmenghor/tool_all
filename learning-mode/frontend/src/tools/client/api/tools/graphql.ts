@@ -401,7 +401,12 @@ const subscriptionTester = defineTool({
     const head = `# Message sequence (${proto})\n${seq.join("\n")}\n\n# Equivalent command\n${websocat}\n# then send the messages above, one per line\n\nTarget: ${u.host}\nNote: browsers cannot set headers on WebSocket requests; send credentials in connection_init (connectionParams) or a short-lived ticket in the URL.\n`;
     const placeholder = isPlaceholderTarget(url);
     if (o.bool("dryRun", true) || placeholder)
-      return out(`${head}\nDry run: nothing was opened.\n${placeholder ? `${PLACEHOLDER_NOTE}\n` : ""}`, "graphql-subscription.txt", "text/plain", { dryRun: true });
+      return out(
+        `${head}\nDry run: nothing was opened.\n${placeholder ? `${PLACEHOLDER_NOTE}\n` : ""}`,
+        "graphql-subscription.txt",
+        "text/plain",
+        { dryRun: true },
+      );
     const WS = (globalThis as { WebSocket?: typeof WebSocket }).WebSocket;
     if (!WS) return fail("UNSUPPORTED", ["WebSocket is not supported in this browser.", "កម្មវិធីរុករកនេះមិនគាំទ្រ WebSocket ទេ។"]);
     const log: string[] = [];

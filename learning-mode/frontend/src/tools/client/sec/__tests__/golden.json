@@ -42,7 +42,7 @@
    "slug": "totp-2fa-authenticator-helper",
    "options": {
     "secret": "JBSWY3DPEHPK3PXP",
-    "issuer": "Learning Mode",
+    "issuer": "ShadowTools",
     "account": "me@example.com",
     "digits": "6",
     "algorithm": "SHA1",
@@ -59,7 +59,7 @@
     "algorithm": "SHA1",
     "digits": 6,
     "periodSeconds": 30,
-    "otpauthUri": "otpauth://totp/LearningMode:me@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Learning Mode&algorithm=SHA1&digits=6&period=30"
+    "otpauthUri": "otpauth://totp/ShadowTools:me@example.com?secret=JBSWY3DPEHPK3PXP&issuer=ShadowTools&algorithm=SHA1&digits=6&period=30"
    }
   },
   {
@@ -117,7 +117,7 @@
     "digits": "6",
     "period": 30,
     "at_time": "1700000000",
-    "issuer": "Learning Mode",
+    "issuer": "ShadowTools",
     "account": "user@example.com"
    },
    "ok": {
@@ -130,7 +130,7 @@
     "algorithm": "SHA1",
     "digits": 6,
     "periodSeconds": 30,
-    "otpauthUri": "otpauth://totp/LearningMode:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Learning Mode&algorithm=SHA1&digits=6&period=30"
+    "otpauthUri": "otpauth://totp/ShadowTools:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=ShadowTools&algorithm=SHA1&digits=6&period=30"
    }
   },
   {

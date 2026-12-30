@@ -109,7 +109,7 @@ export function QuickControls({ t, cfg, values, onChange, disabled, keepLength }
                 className={cn(
                   "rounded-full border px-2.5 py-1 text-xs tabular-nums transition",
                   speed === c
-                    ? "border-primary bg-selected text-selected-foreground font-medium"
+                    ? "border-primary bg-selected font-medium text-selected-foreground"
                     : "border-border/70 text-muted-foreground hover:text-foreground",
                 )}
                 data-testid={`speed-chip-${c}`}

@@ -42,17 +42,23 @@ const cases = [
 ] as const;
 
 it.each(cases)("%s renders a known fact about %s", async (slug, query, fact) => {
-  const result = await URL_ENGINES[slug]({ text: query, options: {} }) as TextOut;
+  const result = (await URL_ENGINES[slug]({ text: query, options: {} })) as TextOut;
   const sections = result.text.split("\n").filter((line) => line.startsWith("## ") && line !== "## References");
   expect(sections.length).toBeGreaterThan(0);
   expect(result.meta.sections).toBe(sections.length);
-  expect(result.text.split(/\n## References\n/)[0].split("\n").slice(4).join("\n")).toMatch(fact);
+  expect(
+    result.text
+      .split(/\n## References\n/)[0]
+      .split("\n")
+      .slice(4)
+      .join("\n"),
+  ).toMatch(fact);
   expect(result.text).not.toContain("## Worked example");
 });
 
 it("url-structure-reference displays a worked example for empty input and rejects long filters", async () => {
   const slug = "url-structure-reference";
-  const result = await URL_ENGINES[slug]({ text: "", options: {} }) as TextOut;
+  const result = (await URL_ENGINES[slug]({ text: "", options: {} })) as TextOut;
   expect(result.text).toContain("## Worked example");
   await expect(async () => URL_ENGINES[slug]({ text: "x".repeat(101), options: {} })).rejects.toThrow(/longer than 100/);
 });

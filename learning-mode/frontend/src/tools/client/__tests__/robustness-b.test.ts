@@ -7,8 +7,19 @@ import { loadCategoryEngines } from "@/tools/client";
 import { FileOut, TextOut } from "@/tools/client/shared/report";
 import { CLIENT_CATEGORY_SLUGS, type ClientCategory } from "@/tools/client/slugs";
 
-const FAMILIES: ClientCategory[] = ["cron-tools", "nginx-tools", "sql-tools", "xml-tools", "yaml-tools", "url-tools", "uuid-id-generators", "jwt-tools", "api-tools"];
-const RANDOM = /uuid|ulid|nanoid|ksuid|guid|random|generator|generate|secret|token-gen|id-gen|snowflake|now|current|today|timestamp|jwt-.*(sign|create|build)|next|upcoming|benchmark/i;
+const FAMILIES: ClientCategory[] = [
+  "cron-tools",
+  "nginx-tools",
+  "sql-tools",
+  "xml-tools",
+  "yaml-tools",
+  "url-tools",
+  "uuid-id-generators",
+  "jwt-tools",
+  "api-tools",
+];
+const RANDOM =
+  /uuid|ulid|nanoid|ksuid|guid|random|generator|generate|secret|token-gen|id-gen|snowflake|now|current|today|timestamp|jwt-.*(sign|create|build)|next|upcoming|benchmark/i;
 
 beforeAll(() => {
   vi.useFakeTimers({ toFake: ["Date"] });
@@ -39,7 +50,12 @@ function norm(r: unknown): Res {
 }
 function shape(v: unknown): unknown {
   if (Array.isArray(v)) return v.length ? [shape(v[0])] : [];
-  if (v && typeof v === "object") return Object.fromEntries(Object.keys(v).sort().map((k) => [k, shape((v as Record<string, unknown>)[k])]));
+  if (v && typeof v === "object")
+    return Object.fromEntries(
+      Object.keys(v)
+        .sort()
+        .map((k) => [k, shape((v as Record<string, unknown>)[k])]),
+    );
   return v === null ? null : typeof v;
 }
 async function once(engine: (i: never) => unknown, text: string) {
@@ -54,31 +70,46 @@ async function once(engine: (i: never) => unknown, text: string) {
 for (const cat of FAMILIES) {
   describe(`robustness ${cat}`, () => {
     for (const slug of CLIENT_CATEGORY_SLUGS[cat]) {
-      it(slug, async () => {
-        const engines = await loadCategoryEngines(cat);
-        const engine = engines[slug];
-        expect(typeof engine).toBe("function");
-        for (const [name, text] of Object.entries(INPUTS)) {
-          const t0 = Date.now();
-          const a = await once(engine as never, text);
-          const ms = Date.now() - t0;
-          expect(ms, `${slug}/${name} took ${ms} ms`).toBeLessThan(20000);
-          if (!a.ok) {
-            const e = a.err;
-            const controlled = e instanceof Error && e.message.length > 0 && !(e instanceof TypeError) && !(e instanceof RangeError) && !(e instanceof ReferenceError);
-            expect(controlled, `${slug}/${name} uncontrolled: ${String(e instanceof Error ? e.stack?.split("\n").slice(0, 3).join(" | ") : e)}`).toBe(true);
+      it(
+        slug,
+        async () => {
+          const engines = await loadCategoryEngines(cat);
+          const engine = engines[slug];
+          expect(typeof engine).toBe("function");
+          for (const [name, text] of Object.entries(INPUTS)) {
+            const t0 = Date.now();
+            const a = await once(engine as never, text);
+            const ms = Date.now() - t0;
+            expect(ms, `${slug}/${name} took ${ms} ms`).toBeLessThan(20000);
+            if (!a.ok) {
+              const e = a.err;
+              const controlled =
+                e instanceof Error &&
+                e.message.length > 0 &&
+                !(e instanceof TypeError) &&
+                !(e instanceof RangeError) &&
+                !(e instanceof ReferenceError);
+              expect(
+                controlled,
+                `${slug}/${name} uncontrolled: ${String(e instanceof Error ? e.stack?.split("\n").slice(0, 3).join(" | ") : e)}`,
+              ).toBe(true);
+            }
+            if (name === "large" || name === "longline") continue; // repeat run only for small inputs (time)
+            const b = await once(engine as never, text);
+            expect(b.ok, `${slug}/${name} second run differs in success`).toBe(a.ok);
+            if (a.ok && b.ok) {
+              if (RANDOM.test(slug))
+                expect(shape(a.raw instanceof TextOut || a.raw instanceof FileOut ? a.res.kind : a.raw)).toEqual(
+                  shape(b.raw instanceof TextOut || b.raw instanceof FileOut ? b.res.kind : b.raw),
+                );
+              else expect(b.res, `${slug}/${name} not repeatable`).toEqual(a.res);
+            } else if (!a.ok && !b.ok) {
+              expect((b.err as Error).message).toBe((a.err as Error).message);
+            }
           }
-          if (name === "large" || name === "longline") continue; // repeat run only for small inputs (time)
-          const b = await once(engine as never, text);
-          expect(b.ok, `${slug}/${name} second run differs in success`).toBe(a.ok);
-          if (a.ok && b.ok) {
-            if (RANDOM.test(slug)) expect(shape(a.raw instanceof TextOut || a.raw instanceof FileOut ? a.res.kind : a.raw)).toEqual(shape(b.raw instanceof TextOut || b.raw instanceof FileOut ? b.res.kind : b.raw));
-            else expect(b.res, `${slug}/${name} not repeatable`).toEqual(a.res);
-          } else if (!a.ok && !b.ok) {
-            expect((b.err as Error).message).toBe((a.err as Error).message);
-          }
-        }
-      }, 120000);
+        },
+        120000,
+      );
     }
   });
 }

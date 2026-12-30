@@ -120,13 +120,7 @@ export function RichTextEditor({ value, onChange, placeholder, minHeight = 160, 
   }, [disabled, editor]);
 
   if (!editor)
-    return (
-      <div
-        className="w-full rounded-[var(--r-editor)] border border-border bg-card"
-        style={{ minHeight }}
-        aria-busy="true"
-      />
-    );
+    return <div className="w-full rounded-[var(--r-editor)] border border-border bg-card" style={{ minHeight }} aria-busy="true" />;
   const c = () => editor.chain().focus();
   const off = !!disabled || source;
 

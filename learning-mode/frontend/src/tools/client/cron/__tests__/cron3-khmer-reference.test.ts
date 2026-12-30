@@ -70,6 +70,8 @@ it("schedule conflict and overlap detectors stay different tools", async () => {
 
 it("log duration cells use Khmer units", async () => {
   kh();
-  const r = await run("cron-tools", "cron-execution-duration-analyzer", { input: "Jan 15 03:00:01 h CRON[1]: (u) CMD (a)\nJan 15 03:00:01 h CRON[1]: (u) CMD (a)" });
+  const r = await run("cron-tools", "cron-execution-duration-analyzer", {
+    input: "Jan 15 03:00:01 h CRON[1]: (u) CMD (a)\nJan 15 03:00:01 h CRON[1]: (u) CMD (a)",
+  });
   expect(r).not.toMatch(/\d ms\b/);
 });

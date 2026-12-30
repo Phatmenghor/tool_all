@@ -626,7 +626,8 @@ Object.assign(securitySignTools, {
     refs: ["owasp-ssrf", "owasp-redirects", "rfc3986"],
     run: (o: Opts) => {
       const language = o.choice("language", ["auto", "en", "kh"] as const, "auto");
-      const lang = language === "kh" || (language === "auto" && typeof document !== "undefined" && document.documentElement.lang === "km") ? 1 : 0;
+      const lang =
+        language === "kh" || (language === "auto" && typeof document !== "undefined" && document.documentElement.lang === "km") ? 1 : 0;
       const sections = [
         "always",
         ...["userInput", "redirects", "fetching", "signed", "tracking"].filter((k) =>
@@ -642,10 +643,14 @@ Object.assign(securitySignTools, {
           "application/json",
         );
       const headings: Record<string, string> = {
-        always: "គ្រប់ករណី", userInput: "ទិន្នន័យពីអ្នកប្រើ", redirects: "ការបញ្ជូនបន្ត",
-        fetching: "ការទាញយក", signed: "URL មានហត្ថលេខា", tracking: "ការតាមដាន",
+        always: "គ្រប់ករណី",
+        userInput: "ទិន្នន័យពីអ្នកប្រើ",
+        redirects: "ការបញ្ជូនបន្ត",
+        fetching: "ការទាញយក",
+        signed: "URL មានហត្ថលេខា",
+        tracking: "ការតាមដាន",
       };
-      const title = (s: string): string => lang ? headings[s] : s.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+      const title = (s: string): string => (lang ? headings[s] : s.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase()));
       const body = sections
         .map((s) =>
           fmt === "markdown"

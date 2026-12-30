@@ -17,16 +17,13 @@ import {
 export function fileKind(filename: string | null | undefined): { Icon: LucideIcon; tone: string } {
   const ext = (filename ?? "").split(".").pop()?.toLowerCase() ?? "";
   if (ext === "pdf") return { Icon: FileText, tone: "bg-error/10 text-error ring-error/20" };
-  if (["zip", "7z", "rar", "tar", "gz"].includes(ext))
-    return { Icon: FileArchive, tone: "bg-warning/10 text-warning ring-warning/20" };
+  if (["zip", "7z", "rar", "tar", "gz"].includes(ext)) return { Icon: FileArchive, tone: "bg-warning/10 text-warning ring-warning/20" };
   if (["png", "jpg", "jpeg", "webp", "gif", "svg", "bmp", "tif", "tiff", "ico", "avif", "heic", "heif"].includes(ext))
     return { Icon: FileImage, tone: "bg-processing/10 text-processing ring-processing/20" };
-  if (["doc", "docx", "odt", "rtf"].includes(ext))
-    return { Icon: FileText, tone: "bg-info/10 text-info ring-info/20" };
+  if (["doc", "docx", "odt", "rtf"].includes(ext)) return { Icon: FileText, tone: "bg-info/10 text-info ring-info/20" };
   if (["xls", "xlsx", "ods", "csv", "tsv"].includes(ext))
     return { Icon: FileSpreadsheet, tone: "bg-success/10 text-success ring-success/20" };
-  if (["ppt", "pptx", "odp"].includes(ext))
-    return { Icon: Presentation, tone: "bg-warning/10 text-warning ring-warning/20" };
+  if (["ppt", "pptx", "odp"].includes(ext)) return { Icon: Presentation, tone: "bg-warning/10 text-warning ring-warning/20" };
   if (["mp3", "wav", "ogg", "m4a", "flac", "opus", "aac"].includes(ext))
     return { Icon: FileAudio, tone: "bg-processing/10 text-processing ring-processing/20" };
   if (["mp4", "webm", "mov", "mkv", "avi", "m4v"].includes(ext))

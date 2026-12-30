@@ -72,7 +72,11 @@ export function AppRegexHighlight({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 bg-muted/25 px-3.5 py-2 text-xs">
         <span className="font-medium text-muted-foreground">{label}</span>
         <span className="font-mono text-xs font-medium text-foreground">
-          {hitCount === 0 ? t("sharedUi.noMatches") : hitCount === 1 ? t("sharedUi.oneHighlighted") : t("sharedUi.manyHighlighted", { count: hitCount })}
+          {hitCount === 0
+            ? t("sharedUi.noMatches")
+            : hitCount === 1
+              ? t("sharedUi.oneHighlighted")
+              : t("sharedUi.manyHighlighted", { count: hitCount })}
         </span>
       </div>
       <div className="select-all whitespace-pre-wrap break-words px-3.5 py-3 font-mono text-xs leading-relaxed text-foreground sm:text-[13px]">

@@ -379,11 +379,17 @@ const compressionInspector = defineTool({
     const rep = analyzeCompression(headers);
     const body = o.str("sampleBody", "", false, null, 2_000_000) ?? "";
     const parts2: string[] = [
-      section("Facts", table(["Field", "Value"], rep.facts.map(([key, value]) => {
-        if (isKhmer() && key === "Content-Encoding" && value === "(none: identity)") return [key, "(គ្មាន៖ identity)"];
-        if (isKhmer() && key === "Vary" && value === "(none)") return [key, "(គ្មាន)"];
-        return [key, value];
-      }))),
+      section(
+        "Facts",
+        table(
+          ["Field", "Value"],
+          rep.facts.map(([key, value]) => {
+            if (isKhmer() && key === "Content-Encoding" && value === "(none: identity)") return [key, "(គ្មាន៖ identity)"];
+            if (isKhmer() && key === "Vary" && value === "(none)") return [key, "(គ្មាន)"];
+            return [key, value];
+          }),
+        ),
+      ),
       section("Findings", fmtIssues(rep.issues) || "No problems found."),
     ];
     if (body) {

@@ -27,7 +27,10 @@ export function phoneShape(shape: ToolShape, customForm: boolean): ToolShape {
   if (customForm || shape.formFields.length <= PHONE_INLINE_FIELDS + 1) return shape;
   const rank = (f: OptionField) => (f.required ? 0 : 1);
   const keep = new Set(
-    [...shape.formFields].sort((a, b) => rank(a) - rank(b)).slice(0, PHONE_INLINE_FIELDS).map((f) => f.name),
+    [...shape.formFields]
+      .sort((a, b) => rank(a) - rank(b))
+      .slice(0, PHONE_INLINE_FIELDS)
+      .map((f) => f.name),
   );
   const moved = shape.formFields.filter((f) => !keep.has(f.name));
   return {

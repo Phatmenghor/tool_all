@@ -40,7 +40,7 @@ export function AppModal({ open, onClose, size = "lg", className, children }: Ap
           LARGE.has(size) && "sm:rounded-[var(--r-sheet)]",
           // phones: the same dialog docks to the bottom edge as a sheet (body scrolls, focus handling unchanged)
           "max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:max-h-[92dvh] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-t-[var(--r-sheet)] max-sm:border-x-0 max-sm:border-b-0",
-          "max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:zoom-in-100 max-sm:data-[state=closed]:slide-out-to-left-0 max-sm:data-[state=open]:slide-in-from-left-0 max-sm:data-[state=closed]:slide-out-to-bottom max-sm:data-[state=open]:slide-in-from-bottom",
+          "max-sm:data-[state=closed]:zoom-out-100 max-sm:data-[state=open]:zoom-in-100 max-sm:data-[state=closed]:slide-out-to-bottom max-sm:data-[state=closed]:slide-out-to-left-0 max-sm:data-[state=open]:slide-in-from-bottom max-sm:data-[state=open]:slide-in-from-left-0",
           className,
         )}
       >
@@ -102,7 +102,7 @@ export function AppModalHeader({ title, description, leading, badge, className }
       {leading}
       <div className="min-w-0 flex-1">
         <div className="flex min-w-0 items-center gap-2">
-          <DialogTitle title={title} className="min-w-0 title-card truncate">
+          <DialogTitle title={title} className="title-card min-w-0 truncate">
             {title}
           </DialogTitle>
           {badge}

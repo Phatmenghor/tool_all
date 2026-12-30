@@ -237,9 +237,9 @@
           "label": "Issuer",
           "type": "text",
           "required": false,
-          "default": "ShadowTools",
-          "placeholder": "ShadowTools",
-          "example": "ShadowTools"
+          "default": "Learning Mode",
+          "placeholder": "Learning Mode",
+          "example": "Learning Mode"
         },
         {
           "name": "account",

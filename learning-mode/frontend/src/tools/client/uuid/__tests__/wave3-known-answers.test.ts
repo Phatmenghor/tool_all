@@ -35,7 +35,9 @@ for (const [slug, term, description, example] of refs) {
     const result = await UUID_ENGINES[slug]({ text: "", options: { search: term.toUpperCase(), locale: "en" } });
     expect(result).toMatchObject({
       locale: "en",
-      matches: expect.arrayContaining([expect.objectContaining({ term, description: expect.stringMatching(description), ...(example ? { example } : {}) })]),
+      matches: expect.arrayContaining([
+        expect.objectContaining({ term, description: expect.stringMatching(description), ...(example ? { example } : {}) }),
+      ]),
     });
     const missing = await UUID_ENGINES[slug]({ text: "", options: { search: `unmatched-unit-sample:${slug}`, locale: "kh" } });
     expect(missing).toMatchObject({ locale: "kh", matchCount: 0, matches: [] });
@@ -53,38 +55,63 @@ it("[id-collision-probability-reference] outputs the one-million-draw birthday e
 it("[id-entropy-reference] gives the exact bits per hexadecimal character", async () => {
   const result = await UUID_ENGINES["id-entropy-reference"]({ text: "", options: { search: "hex" } });
   expect(result).toMatchObject({
-    matches: expect.arrayContaining([expect.objectContaining({ term: "Hexadecimal", description: expect.stringContaining("16 symbols (0-9 a-f), 4.000 bits per character") })]),
+    matches: expect.arrayContaining([
+      expect.objectContaining({
+        term: "Hexadecimal",
+        description: expect.stringContaining("16 symbols (0-9 a-f), 4.000 bits per character"),
+      }),
+    ]),
   });
 });
 it("[check-digit-algorithms-reference] includes the standard Luhn worked example", async () => {
   const result = await UUID_ENGINES["check-digit-algorithms-reference"]({ text: "", options: { search: "79927398713" } });
-  expect(result).toMatchObject({ matches: [expect.objectContaining({ term: expect.stringMatching(/Luhn/), example: expect.stringContaining("79927398713") })] });
+  expect(result).toMatchObject({
+    matches: [expect.objectContaining({ term: expect.stringMatching(/Luhn/), example: expect.stringContaining("79927398713") })],
+  });
 });
 
 const ddl: [string, Record<string, unknown>, string[]][] = [
-  ["postgresql-uuid-generator", { tableName: "records", columnName: "trace_id", kind: "uuidv7" }, [
-    '"trace_id" UUID DEFAULT uuidv7() PRIMARY KEY', 'INSERT INTO "records" DEFAULT VALUES RETURNING "trace_id";',
-  ]],
-  ["mysql-uuid-generator", { tableName: "study", columnName: "ref", storage: "binary16", swap: false }, [
-    '`ref` BINARY(16) NOT NULL DEFAULT (UUID_TO_BIN(UUID())) PRIMARY KEY', 'SELECT BIN_TO_UUID(`ref`) AS `ref` FROM `study`;',
-  ]],
-  ["mariadb-uuid-generator", { tableName: "stage", columnName: "id", storage: "binary16" }, [
-    "`id` BINARY(16) NOT NULL DEFAULT (UNHEX(REPLACE(UUID(), '-', ''))) PRIMARY KEY",
-  ]],
-  ["oracle-sys-guid-generator", { tableName: "samples", columnName: "public_id", uuid: "00112233-4455-4677-8899-aabbccddeeff" }, [
-    '"public_id" RAW(16) DEFAULT SYS_GUID() NOT NULL PRIMARY KEY', "00112233445546778899AABBCCDDEEFF",
-  ]],
-  ["oracle-sequence-generator", { name: "track", style: "sequence-only", startAt: 24, step: 2, cache: 4 }, [
-    'CREATE SEQUENCE "track" START WITH 24 INCREMENT BY 2 CACHE 4 NOCYCLE;', 'SELECT "track".NEXTVAL FROM dual;',
-  ]],
-  ["sql-server-newid-generator", { tableName: "dbo.audit", columnName: "row_id", clustered: false }, [
-    "[row_id] UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY NONCLUSTERED",
-    "INSERT INTO [dbo].[audit] OUTPUT inserted.[row_id] DEFAULT VALUES;",
-  ]],
-  ["sql-server-newsequentialid-reference", { tableName: "dbo.trace", columnName: "event_id" }, [
-    "[event_id] UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID() PRIMARY KEY CLUSTERED",
-    "INSERT INTO [dbo].[trace] OUTPUT inserted.[event_id] DEFAULT VALUES;",
-  ]],
+  [
+    "postgresql-uuid-generator",
+    { tableName: "records", columnName: "trace_id", kind: "uuidv7" },
+    ['"trace_id" UUID DEFAULT uuidv7() PRIMARY KEY', 'INSERT INTO "records" DEFAULT VALUES RETURNING "trace_id";'],
+  ],
+  [
+    "mysql-uuid-generator",
+    { tableName: "study", columnName: "ref", storage: "binary16", swap: false },
+    ["`ref` BINARY(16) NOT NULL DEFAULT (UUID_TO_BIN(UUID())) PRIMARY KEY", "SELECT BIN_TO_UUID(`ref`) AS `ref` FROM `study`;"],
+  ],
+  [
+    "mariadb-uuid-generator",
+    { tableName: "stage", columnName: "id", storage: "binary16" },
+    ["`id` BINARY(16) NOT NULL DEFAULT (UNHEX(REPLACE(UUID(), '-', ''))) PRIMARY KEY"],
+  ],
+  [
+    "oracle-sys-guid-generator",
+    { tableName: "samples", columnName: "public_id", uuid: "00112233-4455-4677-8899-aabbccddeeff" },
+    ['"public_id" RAW(16) DEFAULT SYS_GUID() NOT NULL PRIMARY KEY', "00112233445546778899AABBCCDDEEFF"],
+  ],
+  [
+    "oracle-sequence-generator",
+    { name: "track", style: "sequence-only", startAt: 24, step: 2, cache: 4 },
+    ['CREATE SEQUENCE "track" START WITH 24 INCREMENT BY 2 CACHE 4 NOCYCLE;', 'SELECT "track".NEXTVAL FROM dual;'],
+  ],
+  [
+    "sql-server-newid-generator",
+    { tableName: "dbo.audit", columnName: "row_id", clustered: false },
+    [
+      "[row_id] UNIQUEIDENTIFIER NOT NULL DEFAULT NEWID() PRIMARY KEY NONCLUSTERED",
+      "INSERT INTO [dbo].[audit] OUTPUT inserted.[row_id] DEFAULT VALUES;",
+    ],
+  ],
+  [
+    "sql-server-newsequentialid-reference",
+    { tableName: "dbo.trace", columnName: "event_id" },
+    [
+      "[event_id] UNIQUEIDENTIFIER NOT NULL DEFAULT NEWSEQUENTIALID() PRIMARY KEY CLUSTERED",
+      "INSERT INTO [dbo].[trace] OUTPUT inserted.[event_id] DEFAULT VALUES;",
+    ],
+  ],
 ];
 for (const [slug, options, expected] of ddl) {
   it(`[${slug}] generates the expected dialect clauses and identifiers`, async () => {

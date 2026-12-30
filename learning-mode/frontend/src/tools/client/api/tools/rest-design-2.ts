@@ -680,7 +680,12 @@ const idemTester = defineTool({
     const head = `# Request (sent ${attempts}x with the same ${hn}: ${key})\n${redactCurl}\n\nTarget: ${prev.target.host} (${prev.target.kind})${prev.notes.length ? "\n" + prev.notes.join("\n") : ""}\n${natural ? `Note: ${spec.method} is idempotent by definition, so this test only proves replay behaviour for POST/PATCH.\n` : ""}`;
     const placeholder = isPlaceholderTarget(spec.url);
     if (o.bool("dryRun", true) || placeholder)
-      return out(`${head}\nDry run: nothing was sent.\n${placeholder ? `${PLACEHOLDER_NOTE}\n` : ""}`, "idempotency-test.txt", "text/plain", { dryRun: true });
+      return out(
+        `${head}\nDry run: nothing was sent.\n${placeholder ? `${PLACEHOLDER_NOTE}\n` : ""}`,
+        "idempotency-test.txt",
+        "text/plain",
+        { dryRun: true },
+      );
     const results = [];
     for (let i = 0; i < attempts; i++)
       results.push(await sendRequest(spec, { timeoutMs: o.int("timeoutMs", 15000, 1000, LIMITS.timeoutMs) }));

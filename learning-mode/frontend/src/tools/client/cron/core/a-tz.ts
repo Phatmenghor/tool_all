@@ -117,11 +117,7 @@ export function dstReport(o: Opts, text: string, kind: "analysis" | "preview" | 
   const ref = l ? l.from : readWhen(o, "from", zone, now());
   const year = o.int("year", 0, 0, 9000) || new Date(ref).getUTCFullYear();
   const tr = zone.transitionsIn(Date.UTC(year, 0, 1), Date.UTC(year + 1, 0, 1));
-  const res = [
-    `${zone.id}, ${year}`,
-    ...(l ? [`${say(["Expression", "កន្សោម"], lang)}: ${l.expr}  (${l.dialect})`] : []),
-    "",
-  ];
+  const res = [`${zone.id}, ${year}`, ...(l ? [`${say(["Expression", "កន្សោម"], lang)}: ${l.expr}  (${l.dialect})`] : []), ""];
   if (!tr.length)
     res.push(
       say(

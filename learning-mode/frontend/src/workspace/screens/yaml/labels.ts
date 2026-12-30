@@ -204,10 +204,7 @@ function isReferenceSlug(slug: string): boolean {
   return slug.endsWith("-reference") || slug === "yaml-1-1-and-1-2-comparison";
 }
 
-function contextOverride(
-  slug: string,
-  field: OptionField,
-): { label?: Bilingual; help?: Bilingual; placeholder?: Bilingual } | null {
+function contextOverride(slug: string, field: OptionField): { label?: Bilingual; help?: Bilingual; placeholder?: Bilingual } | null {
   if (field.name === "source" && SOURCE_LABELS[slug]) {
     return { label: SOURCE_LABELS[slug] };
   }
@@ -215,10 +212,7 @@ function contextOverride(
     if (slug === "yaml-template-generator") {
       return {
         label: ["Template variables (YAML)", "អថេរពុម្ព (YAML)"],
-        help: [
-          "YAML mapping whose keys fill {{name}} placeholders in the template.",
-          "Mapping YAML ដែលផ្ដល់តម្លៃសម្រាប់ជំនួស {{name}} ក្នុងពុម្ព។",
-        ],
+        help: ["YAML mapping whose keys fill {{name}} placeholders in the template.", "Mapping YAML ដែលផ្ដល់តម្លៃសម្រាប់ជំនួស {{name}} ក្នុងពុម្ព។"],
       };
     }
     if (slug === "yaml-multi-document-processor") {

@@ -44,7 +44,8 @@ const size = { offsetWidth: 1280, offsetHeight: 720 };
 beforeEach(() => {
   Object.assign(state, { destroyed: 0, fake: null, broken: false, throws: false });
   // jsdom has no layout
-  for (const [key, value] of Object.entries(size)) Object.defineProperty(HTMLElement.prototype, key, { configurable: true, get: () => value });
+  for (const [key, value] of Object.entries(size))
+    Object.defineProperty(HTMLElement.prototype, key, { configurable: true, get: () => value });
 });
 afterEach(() => {
   for (const key of Object.keys(size)) delete (HTMLElement.prototype as unknown as Record<string, unknown>)[key];

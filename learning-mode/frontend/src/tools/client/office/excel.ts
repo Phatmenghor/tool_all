@@ -5,7 +5,18 @@ import { strToU8 } from "fflate";
 import { FileOut, TextOut } from "../shared/report";
 import { xErr } from "../shared/xkit";
 import { khOffice, pageLang } from "./kh";
-import { XLSX_MIME, asciiSafe, buildZipMap, escXml, needInputs, openOfficeZip, readCoreProps, stemOf, uniqueName, type OfficeHandler } from "./common";
+import {
+  XLSX_MIME,
+  asciiSafe,
+  buildZipMap,
+  escXml,
+  needInputs,
+  openOfficeZip,
+  readCoreProps,
+  stemOf,
+  uniqueName,
+  type OfficeHandler,
+} from "./common";
 import { runtimeT } from "@/i18n/runtime";
 
 type Book = Array<{ title: string; state: string; rows: unknown[][] }>;

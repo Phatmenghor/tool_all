@@ -240,8 +240,8 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(created.path("categorySlug").asText()).isNotBlank();
         assertThat(useCount(a)).isEqualTo(usesA + 1);
 
-        JsonNode got = adminPost("get", filter("id", id));
-        assertThat(got.path("toolSlug").asText()).isEqualTo(a);
+        // the create response is the stored row (there is no separate "get": the list and these responses carry it)
+        assertThat(created.path("toolSlug").asText()).isEqualTo(a);
 
         // Move it to another tool, make it a guest row and a test row.
         JsonNode updated =
@@ -257,7 +257,7 @@ class ToolUsageApiTest extends AbstractApiTest {
         assertThat(useCount(a)).isEqualTo(usesA);
 
         adminPost("delete", filter("id", id));
-        assertThat(adminRaw("get", filter("id", id)).getResponse().getStatus()).isEqualTo(404);
+        assertThat(adminRaw("update", filter("id", id, "toolSlug", b)).getResponse().getStatus()).isEqualTo(404);
         assertThat(adminRaw("delete", filter("id", id)).getResponse().getStatus()).isEqualTo(404);
     }
 
@@ -274,7 +274,7 @@ class ToolUsageApiTest extends AbstractApiTest {
                 .isEqualTo(404);
         assertThat(adminRaw("create", filter("source", "SEARCH")).getResponse().getStatus())
                 .isEqualTo(400);
-        assertThat(adminRaw("get", filter()).getResponse().getStatus()).isEqualTo(400);
+        assertThat(adminRaw("delete", filter()).getResponse().getStatus()).isEqualTo(400);
     }
 
     @Test
@@ -447,7 +447,7 @@ class ToolUsageApiTest extends AbstractApiTest {
     @Test
     void onlyAdministratorsManageUsageRecords() throws Exception {
         String user = newUser().get("token");
-        for (String path : List.of("create", "get", "all", "update", "delete", "stats")) {
+        for (String path : List.of("create", "all", "update", "delete", "stats")) {
             mvc.perform(post(ADMIN + path).contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isUnauthorized());
             mvc.perform(bearer(post(ADMIN + path).contentType(MediaType.APPLICATION_JSON).content("{}"), user))

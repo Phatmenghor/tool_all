@@ -103,7 +103,10 @@ class VideoEnc extends mb.CustomVideoEncoder {
     const { packets, config } = await unwrap(out, "video");
     if (packets.length !== frames.length) throw new Error(`encoded ${packets.length} of ${frames.length} frames`);
     packets.forEach((p, i) =>
-      this.onPacket(p.clone({ timestamp: frames[i].t, duration: frames[i].d }), i === 0 ? { decoderConfig: config! as VideoDecoderConfig } : undefined),
+      this.onPacket(
+        p.clone({ timestamp: frames[i].t, duration: frames[i].d }),
+        i === 0 ? { decoderConfig: config! as VideoDecoderConfig } : undefined,
+      ),
     );
   }
   close() {}
@@ -217,7 +220,12 @@ class Frame {
     return [{ offset: 0, stride: this.codedWidth * 4 }];
   }
   clone() {
-    return new Frame(this.data as BufferSource, { codedWidth: this.codedWidth, codedHeight: this.codedHeight, timestamp: this.timestamp, duration: this.duration });
+    return new Frame(this.data as BufferSource, {
+      codedWidth: this.codedWidth,
+      codedHeight: this.codedHeight,
+      timestamp: this.timestamp,
+      duration: this.duration,
+    });
   }
   close() {}
   toCanvas() {
@@ -261,9 +269,12 @@ export function install(stub: (name: string, value: unknown) => void) {
   ContextClass.prototype.drawImage = function (this: unknown, image: unknown, ...rest: unknown[]) {
     draw.call(this, image instanceof Frame ? image.toCanvas() : image, ...rest);
   };
-  stub("OffscreenCanvas", Object.assign(function (w: number, h: number) {
-    return createCanvas(w, h);
-  }, {}));
+  stub(
+    "OffscreenCanvas",
+    Object.assign(function (w: number, h: number) {
+      return createCanvas(w, h);
+    }, {}),
+  );
   Object.defineProperty((globalThis as Record<string, unknown>).OffscreenCanvas, Symbol.hasInstance, {
     value: (v: unknown) => v instanceof (CanvasClass as never),
   });
@@ -276,11 +287,14 @@ export function install(stub: (name: string, value: unknown) => void) {
     return Object.assign(c, { close() {} });
   });
   for (const name of ["VideoEncoder", "AudioEncoder"])
-    stub(name, class {
-      static async isConfigSupported() {
-        return { supported: false };
-      }
-    });
+    stub(
+      name,
+      class {
+        static async isConfigSupported() {
+          return { supported: false };
+        }
+      },
+    );
   mb.registerDecoder(VideoDec);
   mb.registerDecoder(AudioDec);
   mb.registerEncoder(VideoEnc);

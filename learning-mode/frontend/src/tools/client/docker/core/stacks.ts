@@ -27,10 +27,12 @@ export const PARTS: Record<string, Part> = {
         security_opt: ["no-new-privileges:true"],
       }),
     );
-    c.notes.push(pick([
-      "WARNING: Traefik reads /var/run/docker.sock (read-only) to discover containers; a read-only mount still exposes container metadata. Put a docker-socket-proxy in front for production. Label services with traefik.enable=true to route them",
-      "ការព្រមាន៖ Traefik អាន /var/run/docker.sock ដើម្បីរក container។ ទោះបីភ្ជាប់សម្រាប់តែអានក៏ដោយ វានៅតែបង្ហាញទិន្នន័យមេតារបស់ container។ សម្រាប់បរិស្ថានផលិតកម្ម សូមប្រើ docker-socket-proxy នៅពីមុខវា។ ដាក់ស្លាក traefik.enable=true លើសេវាដើម្បីបញ្ជូនចរាចរណ៍ទៅសេវាទាំងនោះ",
-    ]));
+    c.notes.push(
+      pick([
+        "WARNING: Traefik reads /var/run/docker.sock (read-only) to discover containers; a read-only mount still exposes container metadata. Put a docker-socket-proxy in front for production. Label services with traefik.enable=true to route them",
+        "ការព្រមាន៖ Traefik អាន /var/run/docker.sock ដើម្បីរក container។ ទោះបីភ្ជាប់សម្រាប់តែអានក៏ដោយ វានៅតែបង្ហាញទិន្នន័យមេតារបស់ container។ សម្រាប់បរិស្ថានផលិតកម្ម សូមប្រើ docker-socket-proxy នៅពីមុខវា។ ដាក់ស្លាក traefik.enable=true លើសេវាដើម្បីបញ្ជូនចរាចរណ៍ទៅសេវាទាំងនោះ",
+      ]),
+    );
   },
   haproxy: (c) => {
     c.add(
@@ -42,8 +44,12 @@ export const PARTS: Record<string, Part> = {
         depends_on: c.has("app") ? { app: { condition: "service_started" } } : undefined,
       }),
     );
-    c.notes.push(pick(["create ./haproxy/haproxy.cfg (frontend, backend and a stats listener on 8404)",
-"បង្កើត ./haproxy/haproxy.cfg (frontend, backend និង stats listener នៅច្រក 8404)"]));
+    c.notes.push(
+      pick([
+        "create ./haproxy/haproxy.cfg (frontend, backend and a stats listener on 8404)",
+        "បង្កើត ./haproxy/haproxy.cfg (frontend, backend និង stats listener នៅច្រក 8404)",
+      ]),
+    );
   },
   kong: (c) => {
     c.add(
@@ -85,8 +91,12 @@ export const PARTS: Record<string, Part> = {
       healthcheck: c.hc("pg_isready -U kong -d kong"),
     });
     if (!c.volumes.includes("postgres-data")) c.volumes.push("postgres-data");
-    c.notes.push(pick(["the Kong admin API on 8001 has no authentication: keep it on loopback or a private network",
-"Kong admin API នៅច្រក 8001 មិនមានការផ្ទៀងផ្ទាត់ទេ៖ សូមទុកវានៅលើ loopback ឬបណ្តាញឯកជន"]));
+    c.notes.push(
+      pick([
+        "the Kong admin API on 8001 has no authentication: keep it on loopback or a private network",
+        "Kong admin API នៅច្រក 8001 មិនមានការផ្ទៀងផ្ទាត់ទេ៖ សូមទុកវានៅលើ loopback ឬបណ្តាញឯកជន",
+      ]),
+    );
   },
   wordpress: (c) => {
     c.add(
@@ -117,8 +127,12 @@ export const PARTS: Record<string, Part> = {
       }),
       ["ollama-models"],
     );
-    c.notes.push(pick(["CPU only by default. For NVIDIA GPUs add deploy.resources.reservations.devices (driver: nvidia, count: all) and install the NVIDIA Container Toolkit on the host; GPU passthrough does not work on Docker Desktop for Mac",
-"លំនាំដើមប្រើតែ CPU។ សម្រាប់ NVIDIA GPU សូមបន្ថែម deploy.resources.reservations.devices (driver: nvidia, count: all) ហើយតំឡើង NVIDIA Container Toolkit លើម៉ាស៊ីន។ GPU passthrough មិនដំណើរការលើ Docker Desktop សម្រាប់ Mac ទេ"]));
+    c.notes.push(
+      pick([
+        "CPU only by default. For NVIDIA GPUs add deploy.resources.reservations.devices (driver: nvidia, count: all) and install the NVIDIA Container Toolkit on the host; GPU passthrough does not work on Docker Desktop for Mac",
+        "លំនាំដើមប្រើតែ CPU។ សម្រាប់ NVIDIA GPU សូមបន្ថែម deploy.resources.reservations.devices (driver: nvidia, count: all) ហើយតំឡើង NVIDIA Container Toolkit លើម៉ាស៊ីន។ GPU passthrough មិនដំណើរការលើ Docker Desktop សម្រាប់ Mac ទេ",
+      ]),
+    );
   },
   "open-webui": (c) => {
     c.add(
@@ -213,7 +227,12 @@ export const PARTS: Record<string, Part> = {
         healthcheck: c.hc("wget -q --spider http://127.0.0.1/ || exit 1"),
       }),
     );
-    c.notes.push(pick(["create ./nginx/default.conf with a server block that proxies to http://app:" + c.o.appPort, "បង្កើត ./nginx/default.conf ដែលមាន server block បញ្ជូនបន្តទៅ http://app:" + c.o.appPort]));
+    c.notes.push(
+      pick([
+        "create ./nginx/default.conf with a server block that proxies to http://app:" + c.o.appPort,
+        "បង្កើត ./nginx/default.conf ដែលមាន server block បញ្ជូនបន្តទៅ http://app:" + c.o.appPort,
+      ]),
+    );
   },
   spring: (c) =>
     c.add(
@@ -317,10 +336,12 @@ export function buildStack(parts: readonly string[], o: StackOpts): Built {
       ].includes(p),
     )
   )
-    c.notes.push(pick([
-      "applications and tools that connect to the database still read its password from .env (their images do not support *_FILE variables)",
-      "កម្មវិធី និងឧបករណ៍ដែលភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យនៅតែអានពាក្យសម្ងាត់ពី .env ព្រោះ image របស់វាមិនគាំទ្រអថេរ *_FILE",
-    ]));
+    c.notes.push(
+      pick([
+        "applications and tools that connect to the database still read its password from .env (their images do not support *_FILE variables)",
+        "កម្មវិធី និងឧបករណ៍ដែលភ្ជាប់ទៅមូលដ្ឋានទិន្នន័យនៅតែអានពាក្យសម្ងាត់ពី .env ព្រោះ image របស់វាមិនគាំទ្រអថេរ *_FILE",
+      ]),
+    );
   for (const [n, s] of Object.entries(c.services)) {
     if (o.restart && o.restart !== "no" && s.restart === undefined && n !== "kong-migrations") s.restart = o.restart;
     if (o.mode === "prod" || o.mode === "default") s.logging ??= { driver: "json-file", options: { "max-size": "10m", "max-file": "3" } };

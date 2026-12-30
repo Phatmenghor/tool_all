@@ -8,9 +8,33 @@ export const khActive = (): boolean => typeof document !== "undefined" && docume
 
 /** Fields whose string values are descriptive words or sentences written by the engines. */
 const FIELDS = new Set([
-  "explain", "notice", "meaning", "note", "advice", "formulas", "strategy", "textLength", "ordering", "indexLocality", "coordination", "guessable",
-  "reveals", "capacity", "use", "reason", "basis", "collisionProbability", "label", "kind", "status", "case", "earlier",
-  "byteOrder", "sqlServerOrder", "pageSplitRisk", "example",
+  "explain",
+  "notice",
+  "meaning",
+  "note",
+  "advice",
+  "formulas",
+  "strategy",
+  "textLength",
+  "ordering",
+  "indexLocality",
+  "coordination",
+  "guessable",
+  "reveals",
+  "capacity",
+  "use",
+  "reason",
+  "basis",
+  "collisionProbability",
+  "label",
+  "kind",
+  "status",
+  "case",
+  "earlier",
+  "byteOrder",
+  "sqlServerOrder",
+  "pageSplitRisk",
+  "example",
 ]);
 
 const DICT: Record<string, string> = {
@@ -53,7 +77,8 @@ const DICT: Record<string, string> = {
     "បន្ទាត់មួយត្រូវបានរាប់ម្តងសម្រាប់គ្រប់ប្រភេទដែលវាត្រូវតាមវាក្យសម្ព័ន្ធ៖ រូបរាងត្រួតគ្នា ដូច្នេះនេះគ្រាន់តែជាលទ្ធភាព មិនមែនប្រព័ន្ធដែលបង្កើតវាទេ។",
   "Shannon entropy describes the sample you pasted; the theoretical figure assumes uniformly random independent characters. Neither measures how securely the values were generated.":
     "អង់ត្រូពី Shannon ពិពណ៌នាគំរូដែលអ្នកបិទភ្ជាប់ ចំណែកតួលេខទ្រឹស្តីសន្មតថាតួអក្សរចៃដន្យឯករាជ្យស្មើគ្នា។ ទាំងពីរមិនវាស់ថាតម្លៃត្រូវបានបង្កើតដោយសុវត្ថិភាពប៉ុនណាទេ។",
-  "Syntax check only; a valid shape does not prove the value was ever issued.": "ពិនិត្យតែវាក្យសម្ព័ន្ធប៉ុណ្ណោះ៖ រូបរាងត្រឹមត្រូវមិនបញ្ជាក់ថាតម្លៃនេះធ្លាប់ត្រូវបានចេញទេ។",
+  "Syntax check only; a valid shape does not prove the value was ever issued.":
+    "ពិនិត្យតែវាក្យសម្ព័ន្ធប៉ុណ្ណោះ៖ រូបរាងត្រឹមត្រូវមិនបញ្ជាក់ថាតម្លៃនេះធ្លាប់ត្រូវបានចេញទេ។",
   "Only the two pasted lists are compared; the preview shows the first 100 of each part, pick a view for the full list.":
     "ប្រៀបធៀបតែបញ្ជីទាំងពីរដែលបានបិទភ្ជាប់ប៉ុណ្ណោះ៖ ការមើលជាមុនបង្ហាញ 100 ដំបូងនៃផ្នែកនីមួយៗ សូមជ្រើសរើសទិដ្ឋភាពដើម្បីមើលបញ្ជីពេញ។",
   "Order by time needs an embedded timestamp; the clock of the generator may be wrong.":
@@ -154,42 +179,67 @@ const PARTS: [RegExp, string | ((...m: string[]) => string)][] = [
 ];
 
 const CODE_COMMENTS: Record<string, string> = {
-  "JDK only (Java 17 or newer). java.util.UUID has no v7 generator, so v7 is written out below.": "ប្រើតែ JDK (Java 17 ឡើងទៅ)។ java.util.UUID គ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។",
+  "JDK only (Java 17 or newer). java.util.UUID has no v7 generator, so v7 is written out below.":
+    "ប្រើតែ JDK (Java 17 ឡើងទៅ)។ java.util.UUID គ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។",
   "Runs on Node.js 18 or newer (node:crypto).": "ដំណើរការលើ Node.js 18 ឡើងទៅ (node:crypto)។",
   "Works on Python 3.10 or newer (standard library only).": "ប្រើ Python 3.10 ឡើងទៅ (តែបណ្ណាល័យស្តង់ដារ)។",
-  "Uses java.util.UUID on the JVM, which has no v7 generator; v7 is written out below.": "ប្រើ java.util.UUID លើ JVM ដែលគ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។",
+  "Uses java.util.UUID on the JVM, which has no v7 generator; v7 is written out below.":
+    "ប្រើ java.util.UUID លើ JVM ដែលគ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។",
   "UuidV4 returns a random (version 4) UUID.": "UuidV4 ផ្តល់ UUID ចៃដន្យ (កំណែ ៤)។",
-  "UuidV7 returns a time-ordered (version 7) UUID; needs github.com/google/uuid v1.6.0 or newer.": "UuidV7 ផ្តល់ UUID តម្រៀបតាមពេលវេលា (កំណែ ៧)។ ត្រូវការ github.com/google/uuid v1.6.0 ឡើងទៅ។",
-  "UuidV5 returns the name-based (version 5, SHA-1) UUID of name inside namespace (for example uuid.NameSpaceDNS).": "UuidV5 ផ្តល់ UUID ផ្អែកលើឈ្មោះ (កំណែ ៥, SHA-1) ក្នុង namespace ដូចជា uuid.NameSpaceDNS។",
-  "UuidParse accepts only the 36-character 8-4-4-4-12 form (uuid.Parse alone also takes braces, urn: and 32 hex digits).": "UuidParse ទទួលតែទម្រង់ ៣៦ តួ 8-4-4-4-12។ uuid.Parse ក៏ទទួលសញ្ញាវង់ក្រចកអង្កាញ់ urn: និងលេខគោលដប់ប្រាំមួយ ៣២ ខ្ទង់ផងដែរ។",
+  "UuidV7 returns a time-ordered (version 7) UUID; needs github.com/google/uuid v1.6.0 or newer.":
+    "UuidV7 ផ្តល់ UUID តម្រៀបតាមពេលវេលា (កំណែ ៧)។ ត្រូវការ github.com/google/uuid v1.6.0 ឡើងទៅ។",
+  "UuidV5 returns the name-based (version 5, SHA-1) UUID of name inside namespace (for example uuid.NameSpaceDNS).":
+    "UuidV5 ផ្តល់ UUID ផ្អែកលើឈ្មោះ (កំណែ ៥, SHA-1) ក្នុង namespace ដូចជា uuid.NameSpaceDNS។",
+  "UuidParse accepts only the 36-character 8-4-4-4-12 form (uuid.Parse alone also takes braces, urn: and 32 hex digits).":
+    "UuidParse ទទួលតែទម្រង់ ៣៦ តួ 8-4-4-4-12។ uuid.Parse ក៏ទទួលសញ្ញាវង់ក្រចកអង្កាញ់ urn: និងលេខគោលដប់ប្រាំមួយ ៣២ ខ្ទង់ផងដែរ។",
   "Generator groups the UUID helpers; it holds no state.": "Generator ប្រមូលផ្តុំមុខងារជំនួយ UUID ដោយមិនរក្សាស្ថានភាព។",
   "Standard library only (securerandom, digest).": "ប្រើតែបណ្ណាល័យស្តង់ដារ (securerandom, digest)។",
   "Returns the 16 raw bytes of a valid UUID string.": "ផ្តល់ទិន្នន័យដើម ១៦ បៃពីខ្សែអក្សរ UUID ត្រឹមត្រូវ។",
-  "Foundation has no v7 generator, so v7 is written out below; v5 uses CryptoKit (Apple platforms).": "Foundation គ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។ v5 ប្រើ CryptoKit លើប្រព័ន្ធ Apple។",
+  "Foundation has no v7 generator, so v7 is written out below; v5 uses CryptoKit (Apple platforms).":
+    "Foundation គ្មានឧបករណ៍បង្កើត v7 ដូច្នេះកូដខាងក្រោមបង្កើតវាផ្ទាល់។ v5 ប្រើ CryptoKit លើប្រព័ន្ធ Apple។",
   "GenerationType.UUID needs Jakarta Persistence 3.1 or newer.": "GenerationType.UUID ត្រូវការ Jakarta Persistence 3.1 ឡើងទៅ។",
-  "Generated identifiers are not guaranteed unique; keep a unique constraint on the column.": "លេខសម្គាល់ដែលបង្កើតអាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
-  "UuidGenerator.Style needs Hibernate 6.2 or newer; TIME is the time-based (version 1) style.": "UuidGenerator.Style ត្រូវការ Hibernate 6.2 ឡើងទៅ។ TIME ផ្អែកលើពេលវេលា (កំណែ ១)។",
-  "Next.js App Router (Next.js 14 or newer). Generated identifiers are not guaranteed unique; keep a unique constraint on the column.": "Next.js App Router (Next.js 14 ឡើងទៅ)។ លេខសម្គាល់អាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
-  "Server only: uses node:crypto, do not import it from a Client Component.": "សម្រាប់ម៉ាស៊ីនមេប៉ុណ្ណោះ។ ប្រើ node:crypto ដូច្នេះកុំនាំចូលពី Client Component។",
-  "Next.js 14 caches GET handlers unless they are dynamic; ids must never be cached.": "Next.js 14 រក្សាទុកលទ្ធផល GET ក្នុងឃ្លាំងសម្ងាត់ លើកលែងតែករណី dynamic។ កុំរក្សាទុក ID ក្នុងឃ្លាំងសម្ងាត់។",
-  "Server Action: callable from forms and Client Components, runs only on the server.": "Server Action អាចហៅពីទម្រង់ និង Client Component ហើយដំណើរការតែលើម៉ាស៊ីនមេ។",
-  "Node.js 20 or newer. Generated identifiers are not guaranteed unique; keep a unique constraint on the column.": "Node.js 20 ឡើងទៅ។ លេខសម្គាល់អាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
+  "Generated identifiers are not guaranteed unique; keep a unique constraint on the column.":
+    "លេខសម្គាល់ដែលបង្កើតអាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
+  "UuidGenerator.Style needs Hibernate 6.2 or newer; TIME is the time-based (version 1) style.":
+    "UuidGenerator.Style ត្រូវការ Hibernate 6.2 ឡើងទៅ។ TIME ផ្អែកលើពេលវេលា (កំណែ ១)។",
+  "Next.js App Router (Next.js 14 or newer). Generated identifiers are not guaranteed unique; keep a unique constraint on the column.":
+    "Next.js App Router (Next.js 14 ឡើងទៅ)។ លេខសម្គាល់អាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
+  "Server only: uses node:crypto, do not import it from a Client Component.":
+    "សម្រាប់ម៉ាស៊ីនមេប៉ុណ្ណោះ។ ប្រើ node:crypto ដូច្នេះកុំនាំចូលពី Client Component។",
+  "Next.js 14 caches GET handlers unless they are dynamic; ids must never be cached.":
+    "Next.js 14 រក្សាទុកលទ្ធផល GET ក្នុងឃ្លាំងសម្ងាត់ លើកលែងតែករណី dynamic។ កុំរក្សាទុក ID ក្នុងឃ្លាំងសម្ងាត់។",
+  "Server Action: callable from forms and Client Components, runs only on the server.":
+    "Server Action អាចហៅពីទម្រង់ និង Client Component ហើយដំណើរការតែលើម៉ាស៊ីនមេ។",
+  "Node.js 20 or newer. Generated identifiers are not guaranteed unique; keep a unique constraint on the column.":
+    "Node.js 20 ឡើងទៅ។ លេខសម្គាល់អាចស្ទួនគ្នា។ រក្សាលក្ខខណ្ឌ UNIQUE លើជួរឈរ។",
   "Nano ID style: unbiased mask-and-reject over the alphabet.": "បែប Nano ID៖ ប្រើរបាំងប៊ីត និងបដិសេធតម្លៃក្រៅជួរ ដើម្បីជ្រើសតួអក្សរដោយគ្មានលម្អៀង។",
-  "Twitter Snowflake layout: 1 unused bit, 41 bits of milliseconds, 10 bits of worker id, 12 bits of sequence.": "ទម្រង់ Twitter Snowflake៖ ទុកចោល ១ ប៊ីត មិល្លីវិនាទី ៤១ ប៊ីត លេខសម្គាល់ worker ១០ ប៊ីត និងលេខលំដាប់ ១២ ប៊ីត។",
-  "Generated identifiers are not officially assigned by anyone and are not guaranteed unique: IDs from separate workers are unique only if every worker id is used by one running process at a time and clocks never go backwards.": "គ្មានស្ថាប័នផ្តល់លេខសម្គាល់នេះជាផ្លូវការទេ ហើយលេខអាចស្ទួនគ្នា។ ដើម្បីកុំឱ្យស្ទួន ត្រូវប្រើលេខ worker នីមួយៗក្នុងដំណើរការតែមួយក្នុងពេលតែមួយ ហើយនាឡិកាមិនត្រូវដើរថយក្រោយ។",
-  "ULID specification: 48-bit millisecond timestamp, 80 random bits, Crockford base32, 26 characters.": "លក្ខណៈ ULID៖ ត្រាពេលវេលាមិល្លីវិនាទី ៤៨ ប៊ីត ប៊ីតចៃដន្យ ៨០ និងតួអក្សរ Crockford base32 ចំនួន ២៦។",
+  "Twitter Snowflake layout: 1 unused bit, 41 bits of milliseconds, 10 bits of worker id, 12 bits of sequence.":
+    "ទម្រង់ Twitter Snowflake៖ ទុកចោល ១ ប៊ីត មិល្លីវិនាទី ៤១ ប៊ីត លេខសម្គាល់ worker ១០ ប៊ីត និងលេខលំដាប់ ១២ ប៊ីត។",
+  "Generated identifiers are not officially assigned by anyone and are not guaranteed unique: IDs from separate workers are unique only if every worker id is used by one running process at a time and clocks never go backwards.":
+    "គ្មានស្ថាប័នផ្តល់លេខសម្គាល់នេះជាផ្លូវការទេ ហើយលេខអាចស្ទួនគ្នា។ ដើម្បីកុំឱ្យស្ទួន ត្រូវប្រើលេខ worker នីមួយៗក្នុងដំណើរការតែមួយក្នុងពេលតែមួយ ហើយនាឡិកាមិនត្រូវដើរថយក្រោយ។",
+  "ULID specification: 48-bit millisecond timestamp, 80 random bits, Crockford base32, 26 characters.":
+    "លក្ខណៈ ULID៖ ត្រាពេលវេលាមិល្លីវិនាទី ៤៨ ប៊ីត ប៊ីតចៃដន្យ ៨០ និងតួអក្សរ Crockford base32 ចំនួន ២៦។",
   "ULIDs are not guaranteed unique and show their creation time.": "ULID អាចស្ទួនគ្នា និងបង្ហាញពេលបង្កើត។",
-  "Nano ID style generator: random bytes masked to the alphabet size, out-of-range values rejected (no modulo bias).": "បែប Nano ID៖ ប្រើរបាំងប៊ីតតាមទំហំសំណុំតួអក្សរ ហើយបដិសេធតម្លៃក្រៅជួរដើម្បីជៀសវាងលម្អៀង modulo។",
-  "Random IDs are not guaranteed unique; see the collision probability tools for size and alphabet.": "ID ចៃដន្យអាចស្ទួនគ្នា។ សូមមើលឧបករណ៍គណនាប្រូបាប៊ីលីតេស្ទួនសម្រាប់ទំហំ និងសំណុំតួអក្សរ។",
-  "Distributed ID pattern: Snowflake layout (41-bit time, 10-bit worker, 12-bit sequence) plus a worker-id registry.": "ID ចែកចាយ៖ ទម្រង់ Snowflake (ពេលវេលា ៤១ ប៊ីត worker ១០ ប៊ីត លេខលំដាប់ ១២ ប៊ីត) និងបញ្ជីលេខ worker។",
-  "Lease-table pattern (any SQL database), for fleets where ids must be handed out automatically:": "តារាងជួលក្នុងមូលដ្ឋានទិន្នន័យ SQL ណាមួយ សម្រាប់ប្រព័ន្ធដែលត្រូវចែកលេខដោយស្វ័យប្រវត្តិ៖",
-  "A row count of 1 means the id is yours; renew before the lease ends and stop generating IDs when a renewal fails.": "បើចំនួនជួរដេកស្មើ ១ អ្នកទទួលបានលេខនេះ។ បន្តសិទ្ធិមុនផុតកំណត់ ហើយឈប់បង្កើត ID បើបន្តមិនបាន។",
-  "A worker id may only be reused after the previous owner has stopped, otherwise two workers can create the same ID.": "ប្រើលេខ worker ឡើងវិញតែក្រោយម្ចាស់មុនឈប់ដំណើរការ បើមិនដូច្នោះទេ worker ពីរអាចបង្កើត ID ដូចគ្នា។",
-  "IdFactory makes 64-bit Snowflake IDs: 41 bits of milliseconds since the epoch, 10 bits of worker id, 12 bits of sequence.": "IdFactory បង្កើត Snowflake ID ៦៤ ប៊ីត៖ មិល្លីវិនាទីពីពេលគោល ៤១ ប៊ីត លេខ worker ១០ ប៊ីត និងលេខលំដាប់ ១២ ប៊ីត។",
-  "NewIdFactory returns a generator; pass nil for now to use the system clock (Unix milliseconds).": "NewIdFactory ផ្តល់ឧបករណ៍បង្កើត។ ផ្តល់ nil សម្រាប់ now ដើម្បីប្រើនាឡិកាប្រព័ន្ធ (មិល្លីវិនាទី Unix)។",
+  "Nano ID style generator: random bytes masked to the alphabet size, out-of-range values rejected (no modulo bias).":
+    "បែប Nano ID៖ ប្រើរបាំងប៊ីតតាមទំហំសំណុំតួអក្សរ ហើយបដិសេធតម្លៃក្រៅជួរដើម្បីជៀសវាងលម្អៀង modulo។",
+  "Random IDs are not guaranteed unique; see the collision probability tools for size and alphabet.":
+    "ID ចៃដន្យអាចស្ទួនគ្នា។ សូមមើលឧបករណ៍គណនាប្រូបាប៊ីលីតេស្ទួនសម្រាប់ទំហំ និងសំណុំតួអក្សរ។",
+  "Distributed ID pattern: Snowflake layout (41-bit time, 10-bit worker, 12-bit sequence) plus a worker-id registry.":
+    "ID ចែកចាយ៖ ទម្រង់ Snowflake (ពេលវេលា ៤១ ប៊ីត worker ១០ ប៊ីត លេខលំដាប់ ១២ ប៊ីត) និងបញ្ជីលេខ worker។",
+  "Lease-table pattern (any SQL database), for fleets where ids must be handed out automatically:":
+    "តារាងជួលក្នុងមូលដ្ឋានទិន្នន័យ SQL ណាមួយ សម្រាប់ប្រព័ន្ធដែលត្រូវចែកលេខដោយស្វ័យប្រវត្តិ៖",
+  "A row count of 1 means the id is yours; renew before the lease ends and stop generating IDs when a renewal fails.":
+    "បើចំនួនជួរដេកស្មើ ១ អ្នកទទួលបានលេខនេះ។ បន្តសិទ្ធិមុនផុតកំណត់ ហើយឈប់បង្កើត ID បើបន្តមិនបាន។",
+  "A worker id may only be reused after the previous owner has stopped, otherwise two workers can create the same ID.":
+    "ប្រើលេខ worker ឡើងវិញតែក្រោយម្ចាស់មុនឈប់ដំណើរការ បើមិនដូច្នោះទេ worker ពីរអាចបង្កើត ID ដូចគ្នា។",
+  "IdFactory makes 64-bit Snowflake IDs: 41 bits of milliseconds since the epoch, 10 bits of worker id, 12 bits of sequence.":
+    "IdFactory បង្កើត Snowflake ID ៦៤ ប៊ីត៖ មិល្លីវិនាទីពីពេលគោល ៤១ ប៊ីត លេខ worker ១០ ប៊ីត និងលេខលំដាប់ ១២ ប៊ីត។",
+  "NewIdFactory returns a generator; pass nil for now to use the system clock (Unix milliseconds).":
+    "NewIdFactory ផ្តល់ឧបករណ៍បង្កើត។ ផ្តល់ nil សម្រាប់ now ដើម្បីប្រើនាឡិកាប្រព័ន្ធ (មិល្លីវិនាទី Unix)។",
   "NextID returns the next ID, or an error if the clock moved backwards.": "NextID ផ្តល់ ID បន្ទាប់ ឬកំហុសបើនាឡិកាដើរថយក្រោយ។",
-  "Decode splits an ID into timestamp (Unix ms), worker id and sequence.": "Decode បំបែក ID ជាត្រាពេលវេលា (មិល្លីវិនាទី Unix) លេខ worker និងលេខលំដាប់។",
-  "WorkerIDRegistry hands out the worker id of this process.": "WorkerIDRegistry ផ្តល់លេខ worker សម្រាប់ដំណើរការនេះ។"
+  "Decode splits an ID into timestamp (Unix ms), worker id and sequence.":
+    "Decode បំបែក ID ជាត្រាពេលវេលា (មិល្លីវិនាទី Unix) លេខ worker និងលេខលំដាប់។",
+  "WorkerIDRegistry hands out the worker id of this process.": "WorkerIDRegistry ផ្តល់លេខ worker សម្រាប់ដំណើរការនេះ។",
 };
 
 function localizeText(s: string): string {
@@ -216,10 +266,12 @@ export function localizeIdResult(r: EngineResult): EngineResult {
   if (!khActive() || r instanceof FileOut) return r;
   if (r instanceof TextOut) {
     const meta = walk(r.meta ?? {}, false) as Record<string, unknown>;
-    const text = meta.language || meta.files
-      ? r.text.replace(/^( *)(\/\/|#)( +)(.+)$/gm, (line, indent, marker, gap, body) =>
-          Object.hasOwn(CODE_COMMENTS, body) ? indent + marker + gap + CODE_COMMENTS[body] : line)
-      : r.text;
+    const text =
+      meta.language || meta.files
+        ? r.text.replace(/^( *)(\/\/|#)( +)(.+)$/gm, (line, indent, marker, gap, body) =>
+            Object.hasOwn(CODE_COMMENTS, body) ? indent + marker + gap + CODE_COMMENTS[body] : line,
+          )
+        : r.text;
     return new TextOut(text, r.filename, r.mime, meta, r.batchItems);
   }
   return walk(r, false) as EngineResult;

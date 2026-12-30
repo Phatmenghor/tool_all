@@ -624,7 +624,9 @@ export const adminTools: Record<string, SqlTool> = {
         "# TYPE  DATABASE        USER            ADDRESS                 METHOD",
         "local   all             postgres                                peer",
         `${requireSsl ? "hostssl" : "host"}    ${db.padEnd(15)} ${user.padEnd(15)} ${cidr.padEnd(23)} ${auth}`,
-        khActive() ? "# បដិសេធការតភ្ជាប់ពីចម្ងាយដែលមិនប្រើ TLS ប្រសិនបើតម្រូវឱ្យប្រើ SSL" : "# Explicitly reject non-TLS remote traffic if SSL is required",
+        khActive()
+          ? "# បដិសេធការតភ្ជាប់ពីចម្ងាយដែលមិនប្រើ TLS ប្រសិនបើតម្រូវឱ្យប្រើ SSL"
+          : "# Explicitly reject non-TLS remote traffic if SSL is required",
         ...(requireSsl ? [`hostnossl all           all             0.0.0.0/0               reject`] : []),
       ].join("\n");
       return new TextOut(`${hba}\n`, "pg_hba.conf", "text/plain", { auth, requireSsl });

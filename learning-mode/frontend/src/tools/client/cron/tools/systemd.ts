@@ -215,7 +215,13 @@ interface Issue {
   severity: "error" | "warning" | "info";
   message: string;
 }
-function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calendars: string[]; expressions: string[]; persistent: boolean } {
+function checkTimer(text: string): {
+  issues: Issue[];
+  triggers: string[];
+  calendars: string[];
+  expressions: string[];
+  persistent: boolean;
+} {
   const u = parseUnit(text);
   const issues: Issue[] = u.problems.map((m) => ({ severity: "error", message: m }));
   const add = (severity: Issue["severity"], message: string) => issues.push({ severity, message });
@@ -257,8 +263,7 @@ function checkTimer(text: string): { issues: Issue[]; triggers: string[]; calend
     return r.ok ? [r.normalized] : [];
   });
   const persistent = isTrue(get(u, "Timer", "Persistent").at(-1) ?? "");
-  if (persistent && calendars.length === 0)
-    add("warning", "Persistent= only has an effect together with OnCalendar=.");
+  if (persistent && calendars.length === 0) add("warning", "Persistent= only has an effect together with OnCalendar=.");
   if (!u.sections.includes("Install"))
     add("warning", "No [Install] section: `systemctl enable` has no effect; add WantedBy=timers.target.");
   else if (!get(u, "Install", "WantedBy").some((v) => v.split(/\s+/).includes("timers.target")))
@@ -327,9 +332,10 @@ const analyzer = mk({
       realtime: r.calendars,
       monotonic: r.triggers.filter((x) => MONO.includes(x.split("=")[0])),
       persistent: r.persistent,
-      missedRunBehaviour: r.persistent && r.calendars.length > 0
-        ? "A run missed while the machine was off happens once at the next start."
-        : "A missed run is skipped.",
+      missedRunBehaviour:
+        r.persistent && r.calendars.length > 0
+          ? "A run missed while the machine was off happens once at the next start."
+          : "A missed run is skipped.",
       nextRuns: nextRuns.sort(),
       issues: r.issues,
     };
@@ -784,7 +790,10 @@ const dependency = mk({
   refs: ["systemd-service", "systemd-timer"],
   run: (o) => {
     const name = ident(o, "name", "backup");
-    const units = (key: string) => line(o, key, o.raw[key] == null ? "network-online.target" : "").split(/\s+/).filter(Boolean);
+    const units = (key: string) =>
+      line(o, key, o.raw[key] == null ? "network-online.target" : "")
+        .split(/\s+/)
+        .filter(Boolean);
     const after = units("after");
     const wants = units("wants");
     const names = [...after, ...wants];

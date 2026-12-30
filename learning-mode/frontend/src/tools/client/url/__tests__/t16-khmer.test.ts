@@ -6,7 +6,8 @@ import { khString, localizeUrlResult } from "../core/kh-lines";
 
 const KHMER = /[ក-៿]/;
 const setLang = (lang: string) => vi.stubGlobal("document", { documentElement: { lang } });
-const run = async (slug: string, input: string, options: Record<string, unknown> = {}) => URL_ENGINES[slug]({ options, text: input } as never);
+const run = async (slug: string, input: string, options: Record<string, unknown> = {}) =>
+  URL_ENGINES[slug]({ options, text: input } as never);
 afterEach(() => vi.unstubAllGlobals());
 
 describe("URL tools in Khmer", () => {
@@ -45,7 +46,9 @@ describe("URL tools in Khmer", () => {
   });
 
   it("sentence patterns keep the quoted values", () => {
-    expect(khString('The brand name "paypal" appears in the host but the registrable domain is "secure-paypal.com"')).toContain('"secure-paypal.com"');
+    expect(khString('The brand name "paypal" appears in the host but the registrable domain is "secure-paypal.com"')).toContain(
+      '"secure-paypal.com"',
+    );
     expect(khString("hyphens: Underscores join words: use hyphens")).toMatch(/^hyphens: .*[ក-៿]/);
     expect(khString("https://example.com/: not checked")).toMatch(/^https:\/\/example\.com\/: [ក-៿]/);
     expect(khString("something unknown stays")).toBe("something unknown stays");

@@ -19,7 +19,8 @@ const dir = mkdtempSync(join(tmpdir(), "a06-code-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 const gen = async (slug: string, seed = "a06") =>
-  ((await DG_ENGINES[slug]({ options: { entity: "User", fields: FIELDS, count: 3, seed, locale: "en" }, text: "" })) as { text: string }).text;
+  ((await DG_ENGINES[slug]({ options: { entity: "User", fields: FIELDS, count: 3, seed, locale: "en" }, text: "" })) as { text: string })
+    .text;
 /** The same seed must repeat and another must not. */
 async function code(slug: string) {
   const out = await gen(slug);
@@ -48,7 +49,10 @@ function checkRows(rows: Row[], id = true) {
 
 /** Type-strips and runs TypeScript/JavaScript with stand-ins for its imports. */
 function evaluate(source: string, modules: Record<string, unknown>, globals: Record<string, unknown> = {}) {
-  const out = ts.transpileModule(source, { reportDiagnostics: true, compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
+  const out = ts.transpileModule(source, {
+    reportDiagnostics: true,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
   expect(out.diagnostics?.map((d) => d.messageText)).toEqual([]);
   const cjs = { exports: {} as Record<string, unknown> };
   const require = (n: string) => {
@@ -56,7 +60,13 @@ function evaluate(source: string, modules: Record<string, unknown>, globals: Rec
     return modules[n];
   };
   const names = Object.keys(globals);
-  new Function("require", "module", "exports", "console", ...names, out.outputText)(require, cjs, cjs.exports, { log: () => {} }, ...names.map((n) => globals[n]));
+  new Function("require", "module", "exports", "console", ...names, out.outputText)(
+    require,
+    cjs,
+    cjs.exports,
+    { log: () => {} },
+    ...names.map((n) => globals[n]),
+  );
   return cjs.exports;
 }
 
@@ -101,7 +111,9 @@ g = {}
 with contextlib.redirect_stdout(io.StringIO()):
     exec(compile(open(sys.argv[1], encoding="utf-8").read(), "gen.py", "exec"), g)
 print(json.dumps(g["records"], default=str))`;
-    const rows: Row[] = JSON.parse(run("python3", ["-I", file("stub.py", stub), file("gen.py", await code("python-faker-code-generator"))]));
+    const rows: Row[] = JSON.parse(
+      run("python3", ["-I", file("stub.py", stub), file("gen.py", await code("python-faker-code-generator"))]),
+    );
     expect(rows.map((r) => [r.id, r.firstName, r.note])).toEqual([1, 2, 3].map((i) => [i, "Ann", NOTE]));
     expect(Object.keys(rows[0])).toEqual(COLS);
   });
@@ -137,7 +149,9 @@ public class Parse { public static void main(String[] a) throws Exception {
   out.forEach(System.out::println); } }`;
   async function javaStrings(slug: string, klass: string) {
     const source = await code(slug);
-    const lines = run("java", [file("Parse.java", PARSER), file(`${klass}.java`, source)]).trimEnd().split("\n");
+    const lines = run("java", [file("Parse.java", PARSER), file(`${klass}.java`, source)])
+      .trimEnd()
+      .split("\n");
     expect(lines[0]).toBe("errors=0");
     return { source, strings: lines.slice(1).map((l) => Buffer.from(l, "base64").toString("utf8")) };
   }
@@ -147,7 +161,14 @@ public class Parse { public static void main(String[] a) throws Exception {
   ])
     it(`[${slug}] is valid Java calling the library's methods`, async () => {
       const { source, strings } = await javaStrings(slug, klass);
-      for (const call of ["faker.name().firstName()", "faker.internet().emailAddress()", "faker.phoneNumber().cellPhone()", "faker.address().city()", "faker.bool().bool()", newApi])
+      for (const call of [
+        "faker.name().firstName()",
+        "faker.internet().emailAddress()",
+        "faker.phoneNumber().cellPhone()",
+        "faker.address().city()",
+        "faker.bool().bool()",
+        newApi,
+      ])
         expect(source).toContain(call);
       expect(strings).toContain(NOTE);
       for (const c of COLS) expect(strings).toContain(c);
@@ -169,12 +190,17 @@ public class Parse { public static void main(String[] a) throws Exception {
     const { strings } = await javaStrings("junit-test-data-generator", "UserDataTest");
     const rows = strings.filter((s) => /^\d+,/.test(s));
     // JUnit's @CsvSource: comma separated, single-quoted fields, '' for a quote inside them.
-    const csv = (line: string) => [...`${line},`.matchAll(/('(?:[^']|'')*'|[^,]*),/g)].map((m) => (m[1].startsWith("'") ? m[1].slice(1, -1).replaceAll("''", "'") : m[1].trim()));
-    checkRows(rows.map((l) => {
-      const cells = csv(l);
-      expect(cells, l).toHaveLength(COLS.length);
-      return Object.fromEntries(COLS.map((c, i) => [c, cells[i]]));
-    }));
+    const csv = (line: string) =>
+      [...`${line},`.matchAll(/('(?:[^']|'')*'|[^,]*),/g)].map((m) =>
+        m[1].startsWith("'") ? m[1].slice(1, -1).replaceAll("''", "'") : m[1].trim(),
+      );
+    checkRows(
+      rows.map((l) => {
+        const cells = csv(l);
+        expect(cells, l).toHaveLength(COLS.length);
+        return Object.fromEntries(COLS.map((c, i) => [c, cells[i]]));
+      }),
+    );
   }, 30_000);
 
   it("[pytest-fixture-generator] runs in python3 and yields the rows", async () => {
@@ -190,7 +216,11 @@ print(json.dumps(g["users"]()))`;
 
   it("[jest-mock-data-generator] runs and its own tests pass", async () => {
     let ran = 0;
-    const m = evaluate(await code("jest-mock-data-generator"), {}, { describe: (_: string, f: () => void) => f(), it: (_: string, f: () => void) => (ran++, f()), expect });
+    const m = evaluate(
+      await code("jest-mock-data-generator"),
+      {},
+      { describe: (_: string, f: () => void) => f(), it: (_: string, f: () => void) => (ran++, f()), expect },
+    );
     expect(ran).toBeGreaterThan(0);
     checkRows(m.users as Row[]);
   });
@@ -199,7 +229,10 @@ print(json.dumps(g["users"]()))`;
     const [data, route] = (await code("next-js-mock-data-generator")).split("// app/api/users/route.");
     expect(route).toContain('from "@/lib/mock-data"');
     checkRows(evaluate(data, {}).users as Row[]);
-    const json = evaluate(`//${route}`, { "next/server": { NextResponse: { json: (x: unknown) => x } }, "@/lib/mock-data": { users: ["sentinel"] } });
+    const json = evaluate(`//${route}`, {
+      "next/server": { NextResponse: { json: (x: unknown) => x } },
+      "@/lib/mock-data": { users: ["sentinel"] },
+    });
     expect(await (json.GET as () => unknown)()).toEqual(["sentinel"]);
   });
 
@@ -209,7 +242,12 @@ print(json.dumps(g["users"]()))`;
     evaluate(await code("node-js-mock-data-generator"), { express: Object.assign(() => app, { json: () => null }) });
     let body: unknown;
     let status = 200;
-    const res = { json: (x: unknown) => (body = x), status: (s: number) => ((status = s), res), sendStatus: (s: number) => (status = s), end: () => {} };
+    const res = {
+      json: (x: unknown) => (body = x),
+      status: (s: number) => ((status = s), res),
+      sendStatus: (s: number) => (status = s),
+      end: () => {},
+    };
     routes["/api/users"]({}, res);
     checkRows(body as Row[]);
     routes["/api/users/:id"]({ params: { id: "2" } }, res);
@@ -248,7 +286,16 @@ print(json.dumps(g["users"]()))`;
     const rows: Row[] = JSON.parse(fixture.slice(fixture.indexOf("\n[") + 1));
     checkRows(rows);
     let loaded = "";
-    evaluate(spec, {}, { describe: (_: string, f: () => void) => f(), it: (_: string, f: () => void) => f(), expect: () => ({ to: { have: { length: () => {} } } }), cy: { fixture: (n: string) => ((loaded = n), { then: (f: (r: Row[]) => void) => f(rows) }) } });
+    evaluate(
+      spec,
+      {},
+      {
+        describe: (_: string, f: () => void) => f(),
+        it: (_: string, f: () => void) => f(),
+        expect: () => ({ to: { have: { length: () => {} } } }),
+        cy: { fixture: (n: string) => ((loaded = n), { then: (f: (r: Row[]) => void) => f(rows) }) },
+      },
+    );
     expect(loaded).toBe("users.json");
   });
 
@@ -259,7 +306,10 @@ print(json.dumps(g["users"]()))`;
       expect(r.pk).toBe(i + 1);
       expect("id" in r.fields).toBe(false);
     });
-    checkRows(rows.map((r) => r.fields), false);
+    checkRows(
+      rows.map((r) => r.fields),
+      false,
+    );
   });
 
   const table = () => {
@@ -280,9 +330,15 @@ print(json.dumps(g["users"]()))`;
     });
 
   it("[liquibase-seed-data-generator] is YAML with one insert per row", async () => {
-    const doc = yaml(await code("liquibase-seed-data-generator")) as { databaseChangeLog: { changeSet: { changes: { insert: { tableName: string; columns: { column: { name: string; value: string } }[] } }[] } }[] };
+    const doc = yaml(await code("liquibase-seed-data-generator")) as {
+      databaseChangeLog: {
+        changeSet: { changes: { insert: { tableName: string; columns: { column: { name: string; value: string } }[] } }[] };
+      }[];
+    };
     const changes = doc.databaseChangeLog[0].changeSet.changes;
-    const rows = changes.map((c) => Object.fromEntries(c.insert.columns.filter((x) => x.column.value !== undefined).map((x) => [x.column.name, String(x.column.value)])));
+    const rows = changes.map((c) =>
+      Object.fromEntries(c.insert.columns.filter((x) => x.column.value !== undefined).map((x) => [x.column.name, String(x.column.value)])),
+    );
     checkRows(rows.filter((r) => Object.keys(r).length > 0));
   });
 });

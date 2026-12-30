@@ -13,7 +13,8 @@ const T: Record<string, string> = {
   "A Poly1305 key must be used for ONE message only.": "កូនសោ Poly1305 ត្រូវប្រើសម្រាប់សារតែមួយប៉ុណ្ណោះ។",
   "A keyed PRF for hash tables; not a general-purpose MAC.": "PRF មានកូនសោសម្រាប់តារាង hash មិនមែនជា MAC ទូទៅទេ។",
   "The tag is appended to the ciphertext.": "tag ត្រូវបានភ្ជាប់នៅចុង ciphertext។",
-  "IV || ciphertext (|| tag): paste into Decrypt with the IV box empty.": "IV || ciphertext (|| tag)៖ បិទភ្ជាប់ទៅក្នុងការឌិគ្រីប ដោយទុកប្រអប់ IV ឱ្យទទេ។",
+  "IV || ciphertext (|| tag): paste into Decrypt with the IV box empty.":
+    "IV || ciphertext (|| tag)៖ បិទភ្ជាប់ទៅក្នុងការឌិគ្រីប ដោយទុកប្រអប់ IV ឱ្យទទេ។",
   "SIV tag is the first 16 bytes of the ciphertext.": "tag របស់ SIV គឺ 16 បៃដំបូងនៃ ciphertext។",
   "Use an authenticated mode (AES-GCM, ChaCha20-Poly1305).": "ប្រើមុខងារដែលមានការផ្ទៀងផ្ទាត់ (AES-GCM, ChaCha20-Poly1305)។",
   "RSAES-PKCS1-v1_5 is vulnerable to padding-oracle (Bleichenbacher) attacks. Compatibility only; use RSA-OAEP.":
@@ -24,7 +25,8 @@ const T: Record<string, string> = {
     "បង្កើតដោយ CSPRNG របស់កម្មវិធីរុករក បង្ហាញតែម្តង ហើយមិនត្រូវបានរក្សាទុក ឬកត់ត្រាទេ។",
   "ephemeral ECDH + HKDF-SHA256 + AES-256-GCM (this tool's envelope; not interoperable with other ECIES variants)":
     "ECDH បណ្ដោះអាសន្ន + HKDF-SHA256 + AES-256-GCM (ស្រោមរបស់ឧបករណ៍នេះ មិនឆបគ្នាជាមួយ ECIES ប្រភេទផ្សេងទេ)",
-  "Textbook ElGamal is malleable and not CCA-secure. Learning only.": "ElGamal បែបសៀវភៅសិក្សាអាចត្រូវបានកែប្រែ ហើយមិនមានសុវត្ថិភាព CCA ទេ។ សម្រាប់រៀនប៉ុណ្ណោះ។",
+  "Textbook ElGamal is malleable and not CCA-secure. Learning only.":
+    "ElGamal បែបសៀវភៅសិក្សាអាចត្រូវបានកែប្រែ ហើយមិនមានសុវត្ថិភាព CCA ទេ។ សម្រាប់រៀនប៉ុណ្ណោះ។",
   "Default RSA encryption; small payloads only, wrap a symmetric key.": "ការអ៊ិនគ្រីប RSA លំនាំដើម សម្រាប់ទិន្នន័យតូចៗប៉ុណ្ណោះ ត្រូវរុំកូនសោស៊ីមេទ្រី។",
   "Small keys, fast; envelope formats differ between libraries.": "កូនសោតូច លឿន ទម្រង់ស្រោមខុសគ្នារវាងបណ្ណាល័យ។",
   "Malleable; seldom used outside PGP legacy.": "អាចត្រូវបានកែប្រែ កម្រប្រើក្រៅពីប្រព័ន្ធ PGP ចាស់។",
@@ -54,7 +56,8 @@ const T: Record<string, string> = {
   "Generated with the browser CSPRNG; shown once and never stored.": "បង្កើតដោយ CSPRNG របស់កម្មវិធីរុករក បង្ហាញតែម្តង ហើយមិនត្រូវបានរក្សាទុកទេ។",
   "ML-KEM decapsulation never fails on a wrong ciphertext (implicit rejection): compare the shared secret with the sender's.":
     "ការ decapsulation របស់ ML-KEM មិនដែលបរាជ័យលើ ciphertext ខុសទេ (ការបដិសេធដោយបង្កប់)៖ សូមប្រៀបធៀបសម្ងាត់រួមជាមួយរបស់អ្នកផ្ញើ។",
-  "No secret key given: an ephemeral pair was generated; nothing is stored.": "មិនបានផ្តល់កូនសោសម្ងាត់ទេ៖ គូបណ្ដោះអាសន្នត្រូវបានបង្កើត ហើយគ្មានអ្វីត្រូវបានរក្សាទុកទេ។",
+  "No secret key given: an ephemeral pair was generated; nothing is stored.":
+    "មិនបានផ្តល់កូនសោសម្ងាត់ទេ៖ គូបណ្ដោះអាសន្នត្រូវបានបង្កើត ហើយគ្មានអ្វីត្រូវបានរក្សាទុកទេ។",
   "'s' sets are small and slow, 'f' sets are fast and larger.": "ឈុត 's' តូច និងយឺត ឈុត 'f' លឿន និងធំជាង។",
   "Use hybrid key exchange (ML-KEM + X25519) during the transition; RSA / ECC are broken by large quantum computers (Shor).":
     "ប្រើការប្តូរកូនសោបែបលាយ (ML-KEM + X25519) ក្នុងអំឡុងពេលផ្លាស់ប្តូរ ព្រោះ RSA / ECC ត្រូវបានបំបែកដោយកុំព្យូទ័រកង់ទិចធំៗ (Shor)។",
@@ -92,10 +95,12 @@ const T: Record<string, string> = {
   "Send only the CSR to the certificate authority; keep the private key secret.": "ផ្ញើតែ CSR ទៅអាជ្ញាធរវិញ្ញាបនបត្រ ហើយរក្សាកូនសោឯកជនជាសម្ងាត់។",
   "Checks signatures and validity dates only (no revocation, name or policy constraints). Without trusted roots the last certificate must be self-signed; that does not make it trusted.":
     "ពិនិត្យតែហត្ថលេខា និងកាលបរិច្ឆេទសុពលភាពប៉ុណ្ណោះ (គ្មានការ revoke ឈ្មោះ ឬគោលការណ៍កំណត់)។ បើគ្មាន root ដែលទុកចិត្ត វិញ្ញាបនបត្រចុងក្រោយត្រូវចុះហត្ថលេខាដោយខ្លួនឯង ប៉ុន្តែនោះមិនធ្វើឱ្យវាគួរឱ្យទុកចិត្តទេ។",
-  "Compares the SubjectPublicKeyInfo derived from each input; no private value is shown.": "ប្រៀបធៀប SubjectPublicKeyInfo ដែលទាញចេញពីធាតុបញ្ចូលនីមួយៗ មិនបង្ហាញតម្លៃឯកជនទេ។",
+  "Compares the SubjectPublicKeyInfo derived from each input; no private value is shown.":
+    "ប្រៀបធៀប SubjectPublicKeyInfo ដែលទាញចេញពីធាតុបញ្ចូលនីមួយៗ មិនបង្ហាញតម្លៃឯកជនទេ។",
   "Private key material is never printed; only size, type and a fingerprint of the DER encoding.":
     "សម្ភារកូនសោឯកជនមិនដែលត្រូវបានបង្ហាញទេ បង្ហាញតែទំហំ ប្រភេទ និងស្នាមម្រាមដៃនៃការអ៊ិនកូដ DER។",
-  "RSA keys only. The same key in a different wrapper: nothing is re-encrypted.": "សម្រាប់តែកូនសោ RSA។ កូនសោដដែលក្នុងស្រោមផ្សេង៖ គ្មានអ្វីត្រូវបានអ៊ិនគ្រីបឡើងវិញទេ។",
+  "RSA keys only. The same key in a different wrapper: nothing is re-encrypted.":
+    "សម្រាប់តែកូនសោ RSA។ កូនសោដដែលក្នុងស្រោមផ្សេង៖ គ្មានអ្វីត្រូវបានអ៊ិនគ្រីបឡើងវិញទេ។",
   "Private key values are not shown here; use PKCS#12 to PEM to export them deliberately.":
     "តម្លៃកូនសោឯកជនមិនត្រូវបានបង្ហាញនៅទីនេះទេ សូមប្រើ PKCS#12 ទៅ PEM ដើម្បីនាំចេញដោយចេតនា។",
   "Use aes256 for modern tools; 3des only for old Java / Windows importers. The password protects the key and file.":
@@ -116,13 +121,15 @@ const T: Record<string, string> = {
   "signature algorithm is not none": "ក្បួនដោះស្រាយហត្ថលេខាមិនមែនជា none ទេ",
   "Claim checks only. Verify the signature against the provider's JWKS (discovery document) before trusting any claim.":
     "ពិនិត្យតែ claim ប៉ុណ្ណោះ។ សូមផ្ទៀងផ្ទាត់ហត្ថលេខាជាមួយ JWKS របស់អ្នកផ្តល់ (ឯកសារ discovery) មុនជឿ claim ណាមួយ។",
-  "SHT1: AES-256-GCM, key = PBKDF2-HMAC-SHA256(password, 16-byte random salt)": "SHT1៖ AES-256-GCM, កូនសោ = PBKDF2-HMAC-SHA256(ពាក្យសម្ងាត់, salt ចៃដន្យ 16 បៃ)",
+  "SHT1: AES-256-GCM, key = PBKDF2-HMAC-SHA256(password, 16-byte random salt)":
+    "SHT1៖ AES-256-GCM, កូនសោ = PBKDF2-HMAC-SHA256(ពាក្យសម្ងាត់, salt ចៃដន្យ 16 បៃ)",
   "Only this tool family reads this format. Keep the password safe: there is no recovery.":
     "មានតែក្រុមឧបករណ៍នេះប៉ុណ្ណោះដែលអានទម្រង់នេះបាន។ សូមរក្សាពាក្យសម្ងាត់ឱ្យមានសុវត្ថិភាព ព្រោះគ្មានការស្តារឡើងវិញទេ។",
   "Structure and key names stay readable; only string values are encrypted (AES-256-GCM, key from the password). Numbers, booleans and keys are not hidden.":
     "រចនាសម្ព័ន្ធ និងឈ្មោះកូនសោនៅតែអានបាន មានតែតម្លៃជាអក្សរប៉ុណ្ណោះដែលត្រូវអ៊ិនគ្រីប (AES-256-GCM កូនសោមកពីពាក្យសម្ងាត់)។ លេខ boolean និងឈ្មោះកូនសោមិនត្រូវបានលាក់ទេ។",
   "SHT1 envelope around the whole XML document": "ស្រោម SHT1 ជុំវិញឯកសារ XML ទាំងមូល",
-  "This is not W3C XML Encryption (xmlenc); it encrypts the whole document.": "នេះមិនមែនជា W3C XML Encryption (xmlenc) ទេ វាអ៊ិនគ្រីបឯកសារទាំងមូល។",
+  "This is not W3C XML Encryption (xmlenc); it encrypts the whole document.":
+    "នេះមិនមែនជា W3C XML Encryption (xmlenc) ទេ វាអ៊ិនគ្រីបឯកសារទាំងមូល។",
   "SHT1 envelope around the whole YAML document": "ស្រោម SHT1 ជុំវិញឯកសារ YAML ទាំងមូល",
   "Length only narrows the field: many algorithms share a digest size. Context (where the hash came from, salts, prefixes) decides. Salted or keyed hashes cannot be identified from the value.":
     "ប្រវែងគ្រាន់តែកាត់បន្ថយជម្រើស៖ ក្បួនដោះស្រាយជាច្រើនមានទំហំ digest ដូចគ្នា។ បរិបទ (ប្រភព hash, salt, បុព្វបទ) ជាអ្នកសម្រេច។ hash ដែលមាន salt ឬកូនសោមិនអាចកំណត់អត្តសញ្ញាណពីតម្លៃបានទេ។",
@@ -140,22 +147,27 @@ const T: Record<string, string> = {
     "ជ្រើសរើស AEAD (AES-GCM, ChaCha20-Poly1305)។ បើត្រូវប្រើ CBC ឬ CTR សូមបន្ថែម HMAC (អ៊ិនគ្រីបរួចបន្ទាប់មក MAC)។",
   "Estimate only (heuristics, not zxcvbn). Length and randomness matter most; use a password manager.":
     "ការប៉ាន់ស្មានប៉ុណ្ណោះ (heuristic មិនមែន zxcvbn ទេ)។ ប្រវែង និងភាពចៃដន្យសំខាន់បំផុត សូមប្រើកម្មវិធីគ្រប់គ្រងពាក្យសម្ងាត់។",
-  "uniformly random selection; human-chosen passwords have far less entropy.": "ការជ្រើសរើសចៃដន្យស្មើគ្នា ពាក្យសម្ងាត់ដែលមនុស្សជ្រើសមាន entropy តិចជាងច្រើន។",
+  "uniformly random selection; human-chosen passwords have far less entropy.":
+    "ការជ្រើសរើសចៃដន្យស្មើគ្នា ពាក្យសម្ងាត់ដែលមនុស្សជ្រើសមាន entropy តិចជាងច្រើន។",
   "Biased keystream, banned in TLS (RFC 7465)": "keystream លំអៀង ត្រូវបានហាមឃាត់ក្នុង TLS (RFC 7465)",
-  "Collisions demonstrated (SHAttered); fine only inside HMAC for old protocols": "បានបង្ហាញការបុកគ្នា (SHAttered) អាចប្រើបានតែក្នុង HMAC សម្រាប់ពិធីការចាស់ៗ",
+  "Collisions demonstrated (SHAttered); fine only inside HMAC for old protocols":
+    "បានបង្ហាញការបុកគ្នា (SHAttered) អាចប្រើបានតែក្នុង HMAC សម្រាប់ពិធីការចាស់ៗ",
   "Pattern based: review each hit in context (for example MD5 as a non-security checksum is acceptable).":
     "ផ្អែកលើលំនាំ៖ សូមពិនិត្យលទ្ធផលនីមួយៗតាមបរិបទ (ឧទាហរណ៍ MD5 ជា checksum ដែលមិនទាក់ទងសុវត្ថិភាពអាចទទួលយកបាន)។",
   "Leaks plaintext patterns": "លេចលំនាំនៃអត្ថបទដើម",
-  "Static table; versions move quickly: confirm against your runtime's documentation.": "តារាងថេរ ជំនាន់ផ្លាស់ប្តូរលឿន៖ សូមផ្ទៀងផ្ទាត់ជាមួយឯកសាររបស់ runtime របស់អ្នក។",
+  "Static table; versions move quickly: confirm against your runtime's documentation.":
+    "តារាងថេរ ជំនាន់ផ្លាស់ប្តូរលឿន៖ សូមផ្ទៀងផ្ទាត់ជាមួយឯកសាររបស់ runtime របស់អ្នក។",
   "Reporting detailed padding errors to a remote peer enables padding-oracle attacks.":
     "ការរាយការណ៍កំហុស padding លម្អិតទៅភាគីពីចម្ងាយអនុញ្ញាតឱ្យមានការវាយប្រហារ padding-oracle។",
-  "Random key from the browser CSPRNG; copy it now, it is not stored.": "កូនសោចៃដន្យពី CSPRNG របស់កម្មវិធីរុករក សូមចម្លងឥឡូវនេះ ព្រោះវាមិនត្រូវបានរក្សាទុកទេ។",
+  "Random key from the browser CSPRNG; copy it now, it is not stored.":
+    "កូនសោចៃដន្យពី CSPRNG របស់កម្មវិធីរុករក សូមចម្លងឥឡូវនេះ ព្រោះវាមិនត្រូវបានរក្សាទុកទេ។",
   "BLAKE3 specification": "លក្ខណៈបច្ចេកទេស BLAKE3",
   "IRTF draft-irtf-cfrg-xchacha": "សេចក្ដីព្រាង IRTF draft-irtf-cfrg-xchacha",
   "FIPS 46-3 (withdrawn)": "FIPS 46-3 (បានដកហូត)",
   "Add a MAC (encrypt-then-MAC) or prefer an AEAD.": "បន្ថែម MAC (អ៊ិនគ្រីបរួចបន្ទាប់មក MAC) ឬជ្រើស AEAD។",
   "Compatibility only.": "សម្រាប់ភាពឆបគ្នាប៉ុណ្ណោះ។",
-  "Send your public value to the peer; paste theirs to compute the shared secret. Plain DH is unauthenticated (man-in-the-middle).": "ផ្ញើតម្លៃសាធារណៈរបស់អ្នកទៅភាគីម្ខាងទៀត ហើយបិទភ្ជាប់តម្លៃរបស់គេ ដើម្បីគណនាសម្ងាត់រួម។ DH ធម្មតាគ្មានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណទេ (ការវាយប្រហារ man-in-the-middle)។",
+  "Send your public value to the peer; paste theirs to compute the shared secret. Plain DH is unauthenticated (man-in-the-middle).":
+    "ផ្ញើតម្លៃសាធារណៈរបស់អ្នកទៅភាគីម្ខាងទៀត ហើយបិទភ្ជាប់តម្លៃរបស់គេ ដើម្បីគណនាសម្ងាត់រួម។ DH ធម្មតាគ្មានការផ្ទៀងផ្ទាត់អត្តសញ្ញាណទេ (ការវាយប្រហារ man-in-the-middle)។",
   "Bleichenbacher padding-oracle attacks; compatibility only.": "ការវាយប្រហារ padding-oracle (Bleichenbacher) សម្រាប់ភាពឆបគ្នាប៉ុណ្ណោះ។",
   "Ephemeral pair generated because no public key was given.": "គូកូនសោបណ្ដោះអាសន្នត្រូវបានបង្កើត ព្រោះមិនបានផ្តល់កូនសោសាធារណៈ។",
   "Unrecognized format.": "ទម្រង់មិនស្គាល់។",
@@ -251,7 +263,10 @@ const T: Record<string, string> = {
 
 const RULES: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^valid for another (.+)$/, (m) => `នៅមានសុពលភាពរយៈពេលទៀត ${m[1]}`],
-  [/^ISO 10126 possible \(random bytes then length (\d+)\) - indistinguishable from random$/, (m) => `ប្រហែល ISO 10126 (បៃចៃដន្យ បន្ទាប់មកប្រវែង ${m[1]}) - មិនអាចញែកចេញពីទិន្នន័យចៃដន្យបានទេ`],
+  [
+    /^ISO 10126 possible \(random bytes then length (\d+)\) - indistinguishable from random$/,
+    (m) => `ប្រហែល ISO 10126 (បៃចៃដន្យ បន្ទាប់មកប្រវែង ${m[1]}) - មិនអាចញែកចេញពីទិន្នន័យចៃដន្យបានទេ`,
+  ],
 ];
 
 /** Khmer text for a known English crypto note, or the input unchanged. */

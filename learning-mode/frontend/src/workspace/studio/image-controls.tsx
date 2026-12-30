@@ -101,7 +101,7 @@ function FieldControl({
           variant="ghost"
           size="icon"
           onClick={() => onChange(f.name, undefined)}
-          className="h-6 w-6 shrink-0 rounded text-muted-foreground coarse:h-11 coarse:w-11 hover:bg-accent hover:text-foreground"
+          className="h-6 w-6 shrink-0 rounded text-muted-foreground hover:bg-accent hover:text-foreground coarse:h-11 coarse:w-11"
           title={t("imageStudio.resetField")}
           aria-label={`${t("imageStudio.resetField")}: ${L.label(f)}`}
         >

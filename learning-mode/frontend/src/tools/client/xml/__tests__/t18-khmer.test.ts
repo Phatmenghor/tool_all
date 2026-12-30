@@ -19,11 +19,17 @@ it("names unsupported constructs in Khmer and keeps tags and tokens as written",
   const dtd = await message("xml-sample-generator-from-dtd", "<a/>");
   expect(dtd).toContain("ការប្រកាស DTD");
   expect(dtd).not.toContain("DTD declaration");
-  const xsd = await message("xml-sample-generator-from-xsd", '<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="a" type="xs:foo"/></xs:schema>');
+  const xsd = await message(
+    "xml-sample-generator-from-xsd",
+    '<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="a" type="xs:foo"/></xs:schema>',
+  );
   expect(xsd).toMatch(KH);
   expect(xsd).not.toContain("type xs");
   expect(xsd).toContain("ប្រភេទ xs:foo");
-  const xslt = await message("xslt-validator", '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:template match="/"/></xsl:stylesheet>');
+  const xslt = await message(
+    "xslt-validator",
+    '<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"><xsl:template match="/"/></xsl:stylesheet>',
+  );
   expect(xslt).toContain("កំណែ XSLT 2.0");
   expect(xslt).not.toContain("XSLT version");
 });

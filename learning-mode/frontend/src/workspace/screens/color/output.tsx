@@ -70,19 +70,16 @@ const KHMER_SWATCH_ROLES: Record<string, string> = {
   "hue opposite": "លាំពណ៌ផ្ទុយ",
 };
 const KHMER_REPORT_NOTES: Record<string, string> = {
-  [CVD_SOURCES.machado]:
-    "ម៉ាទ្រីសកម្រិត 1.0 របស់ Machado, Oliveira និង Fernandes (2009)។ កម្រិតមធ្យមត្រូវបានប៉ាន់ស្មានដោយលាយជាលីនេអ៊ែរជាមួយម៉ាទ្រីសឯកតា។",
+  [CVD_SOURCES.machado]: "ម៉ាទ្រីសកម្រិត 1.0 របស់ Machado, Oliveira និង Fernandes (2009)។ កម្រិតមធ្យមត្រូវបានប៉ាន់ស្មានដោយលាយជាលីនេអ៊ែរជាមួយម៉ាទ្រីសឯកតា។",
   "Simulation only, not a medical diagnosis.": "នេះគ្រាន់តែជាការក្លែងធ្វើ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។",
   "Simulation only, not a medical diagnosis. Individual colour vision varies.":
     "នេះគ្រាន់តែជាការក្លែងធ្វើ មិនមែនជាការធ្វើរោគវិនិច្ឆ័យទេ។ ការមើលឃើញពណ៌ខុសគ្នាតាមមនុស្សម្នាក់ៗ។",
-  "Uses Rec. 709 luma weights; also see Image Tools for full photo editing.":
-    "ប្រើមេគុណពន្លឺ Rec. 709។ សម្រាប់ការកែរូបថតពេញលេញ សូមមើលឧបករណ៍រូបភាព។",
+  "Uses Rec. 709 luma weights; also see Image Tools for full photo editing.": "ប្រើមេគុណពន្លឺ Rec. 709។ សម្រាប់ការកែរូបថតពេញលេញ សូមមើលឧបករណ៍រូបភាព។",
   "WCAG 2.x relative luminance: L = 0.2126*R + 0.7152*G + 0.0722*B on linearized sRGB":
     "ពន្លឺធៀបតាម WCAG 2.x ក្នុង sRGB លីនេអ៊ែរ៖ L = 0.2126*R + 0.7152*G + 0.0722*B",
   "Perceptually oriented lightness (L*) and opponent axes (a* green-red, b* blue-yellow) with D50 and D65 white points.":
     "ភាពភ្លឺ (L*) និងអ័ក្សពណ៌ផ្ទុយ (a* បៃតង–ក្រហម និង b* ខៀវ–លឿង) ផ្អែកលើការមើលឃើញ ដោយមានចំណុចស D50 និង D65។",
-  "Polar form of CIE Lab: Lightness (L), Chroma (C), and Hue angle (H).":
-    "ទម្រង់ប៉ូលនៃ CIE Lab៖ ភាពភ្លឺ (L) កម្រិតពណ៌ (C) និងមុំលាំពណ៌ (H)។",
+  "Polar form of CIE Lab: Lightness (L), Chroma (C), and Hue angle (H).": "ទម្រង់ប៉ូលនៃ CIE Lab៖ ភាពភ្លឺ (L) កម្រិតពណ៌ (C) និងមុំលាំពណ៌ (H)។",
   "Modern perceptual colour space designed by Björn Ottosson (2020) for smooth gradients and gamut mapping.":
     "លំហពណ៌ផ្អែកលើការមើលឃើញ ដែល Björn Ottosson រចនានៅឆ្នាំ 2020 សម្រាប់ការផ្លាស់ពណ៌រលូន និងការផ្គូផ្គងជួរពណ៌។",
   "Polar form of OKLab: ideal for accessible design systems, predictable lightness ramps, and CSS Color 4 gamut mapping.":
@@ -111,9 +108,7 @@ const REPORT_NOTE_FIELDS = new Set(["matrixSource", "disclaimer", "model", "note
 
 function isSwatchList(value: unknown): value is SwatchItem[] {
   return (
-    Array.isArray(value) &&
-    value.length > 0 &&
-    value.every((item) => item && typeof item.hex === "string" && HEX_SWATCH.test(item.hex))
+    Array.isArray(value) && value.length > 0 && value.every((item) => item && typeof item.hex === "string" && HEX_SWATCH.test(item.hex))
   );
 }
 
@@ -192,7 +187,7 @@ export function ColorOutput(props: LayoutProps) {
             }
             if (locale !== "kh") return [key, value];
             if (key === "state" && typeof value === "string" && labels) return [key, labels[value] ?? value];
-            const text = typeof value === "string" && REPORT_NOTE_FIELDS.has(key) ? KHMER_REPORT_NOTES[value] ?? value : value;
+            const text = typeof value === "string" && REPORT_NOTE_FIELDS.has(key) ? (KHMER_REPORT_NOTES[value] ?? value) : value;
             return [KHMER_REPORT_LABELS[key] ?? key, text];
           }),
         );

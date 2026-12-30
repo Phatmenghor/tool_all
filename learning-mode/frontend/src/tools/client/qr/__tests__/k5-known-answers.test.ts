@@ -35,18 +35,28 @@ async function pixels(blob: Blob) {
 
 it.each([
   ["styled-qr-code-generator", { text: "https://store.test/item/24", shape: "square" }, "https://store.test/item/24"],
-  ["wifi-qr-generator", { ssid: "Guest; WiFi", security: "nopass", password: "old\npassword", hidden: true }, "WIFI:T:nopass;S:Guest\\; WiFi;H:true;;"],
-  ["vcard-qr-generator", { firstName: "Ada", lastName: "River", organization: "Books, Inc." },
-    "BEGIN:VCARD\r\nVERSION:3.0\r\nN:River;Ada;;;\r\nFN:Ada River\r\nORG:Books\\, Inc.\r\nEND:VCARD"],
+  [
+    "wifi-qr-generator",
+    { ssid: "Guest; WiFi", security: "nopass", password: "old\npassword", hidden: true },
+    "WIFI:T:nopass;S:Guest\\; WiFi;H:true;;",
+  ],
+  [
+    "vcard-qr-generator",
+    { firstName: "Ada", lastName: "River", organization: "Books, Inc." },
+    "BEGIN:VCARD\r\nVERSION:3.0\r\nN:River;Ada;;;\r\nFN:Ada River\r\nORG:Books\\, Inc.\r\nEND:VCARD",
+  ],
 ])("%s stores the expected payload as read by an independent QR decoder", async (slug, options, payload) => {
-  const result = await QR_ENGINES[slug as string]({ text: "", options: { ...options as object, format: "png" } });
+  const result = await QR_ENGINES[slug as string]({ text: "", options: { ...(options as object), format: "png" } });
   expect(result).toBeInstanceOf(FileOut);
   const { rgba, width, height } = await pixels((result as FileOut).blob);
   expect(jsQR(rgba, width, height)?.data).toBe(payload);
 });
 
 it("barcode-generator computes the EAN-13 check digit and encodes readable bars", async () => {
-  const result = await QR_ENGINES["barcode-generator"]({ text: "", options: { type: "ean13", value: "400638133393", format: "png", showText: false } });
+  const result = await QR_ENGINES["barcode-generator"]({
+    text: "",
+    options: { type: "ean13", value: "400638133393", format: "png", showText: false },
+  });
   expect(result).toBeInstanceOf(FileOut);
   const { rgba, width, height } = await pixels((result as FileOut).blob);
   const luminance = Uint8ClampedArray.from({ length: width * height }, (_, i) => rgba[4 * i]);
@@ -62,10 +72,9 @@ it.each(["qr-code-scanner", "barcode-scanner"])("%s recovers the known payload i
   const source = fixture?.files?.[0];
   if (!fixture?.text || !source) throw new Error("Missing external scanner fixture");
   const input = new File([Uint8Array.from(atob(source.base64), (c) => c.charCodeAt(0))], source.name);
-  const result = await QR_ENGINES[slug]({ text: "", options: fixture.options, files: [input] }) as TextOut;
-  const payloads = (text: string) => (JSON.parse(text) as { files: { codes: { text: string }[] }[] }).files.map((file) =>
-    file.codes.map(({ text: value }) => value),
-  );
+  const result = (await QR_ENGINES[slug]({ text: "", options: fixture.options, files: [input] })) as TextOut;
+  const payloads = (text: string) =>
+    (JSON.parse(text) as { files: { codes: { text: string }[] }[] }).files.map((file) => file.codes.map(({ text: value }) => value));
   const expected = payloads(fixture.text);
   expect(expected.flat()).toHaveLength(1);
   expect(expected.flat()[0]).toBeTruthy();

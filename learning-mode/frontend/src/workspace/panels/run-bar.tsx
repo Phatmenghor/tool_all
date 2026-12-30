@@ -17,7 +17,8 @@ export function shouldShowRunHint(s: { attempted: boolean; hasInput: boolean; ch
 }
 
 /** Phone: the main action fills the bottom row (54px high, 16px corners). Shared with the PDF workspace. */
-export const PHONE_PRIMARY_ACTION = "max-md:h-auto max-md:min-h-[var(--control-lg)] coarse:max-md:min-h-[var(--control-lg)] max-md:min-w-0 max-md:flex-1 max-md:whitespace-normal max-md:rounded-[var(--r-control-lg)] max-md:text-base";
+export const PHONE_PRIMARY_ACTION =
+  "max-md:h-auto max-md:min-h-[var(--control-lg)] coarse:max-md:min-h-[var(--control-lg)] max-md:min-w-0 max-md:flex-1 max-md:whitespace-normal max-md:rounded-[var(--r-control-lg)] max-md:text-base";
 
 /** Bottom of the input pane: the reason the tool cannot run yet, Clear, and Run (or Regenerate for random tools). Live tools only get Clear. */
 export function RunBar({ shape, session, runner, extra }: Pick<LayoutProps, "shape" | "session" | "runner"> & { extra?: React.ReactNode }) {
@@ -42,7 +43,12 @@ export function RunBar({ shape, session, runner, extra }: Pick<LayoutProps, "sha
       {runner.running && !shape.live && (
         <ActivityProgress label={t("workspace.processing")} detail={runner.detail ?? undefined} percent={runner.progress} />
       )}
-      <p id={hintId} className={cn("break-words text-xs text-muted-foreground empty:m-0 empty:h-0", !revealed && "sr-only")} aria-live="polite" data-testid="submit-hint">
+      <p
+        id={hintId}
+        className={cn("break-words text-xs text-muted-foreground empty:m-0 empty:h-0", !revealed && "sr-only")}
+        aria-live="polite"
+        data-testid="submit-hint"
+      >
         {!runner.running && reason}
       </p>
       <div className="flex flex-wrap items-center justify-end gap-2 max-md:flex-nowrap">

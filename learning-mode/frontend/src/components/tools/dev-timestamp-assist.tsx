@@ -422,9 +422,7 @@ export function DevResultView({ slug, text, filename, doneBadge, loading = false
               data-testid="regex-match-badge"
               className={cn(
                 "rounded-lg px-2 py-0.5 font-mono text-xs font-semibold leading-normal",
-                Number(summaryObj.matchCount ?? 0) > 0
-                  ? "bg-success/10 text-success"
-                  : "bg-muted text-muted-foreground",
+                Number(summaryObj.matchCount ?? 0) > 0 ? "bg-success/10 text-success" : "bg-muted text-muted-foreground",
               )}
             >
               {Number(summaryObj.matchCount ?? 0)} {Number(summaryObj.matchCount ?? 0) === 1 ? t("sharedUi.match") : t("sharedUi.matches")}

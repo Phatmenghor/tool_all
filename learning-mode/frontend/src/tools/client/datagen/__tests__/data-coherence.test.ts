@@ -10,7 +10,19 @@ const gen = async (slug: string, options: Record<string, unknown> = {}) => {
 const rows = async (slug: string, options: Record<string, unknown> = {}) => JSON.parse(await gen(slug, options)) as Record<string, any>[];
 
 // Independent ISO 4217 answers (not read from the generator tables).
-const ISO4217: Record<string, string> = { KH: "KHR", IN: "INR", TH: "THB", VN: "VND", US: "USD", JP: "JPY", GB: "GBP", CH: "CHF", BR: "BRL", AU: "AUD", CA: "CAD" };
+const ISO4217: Record<string, string> = {
+  KH: "KHR",
+  IN: "INR",
+  TH: "THB",
+  VN: "VND",
+  US: "USD",
+  JP: "JPY",
+  GB: "GBP",
+  CH: "CHF",
+  BR: "BRL",
+  AU: "AUD",
+  CA: "CAD",
+};
 
 describe("data generator coherence", () => {
   it("uses the same region and postal code in shipping address fields and the formatted address", async () => {
@@ -53,22 +65,55 @@ describe("data generator coherence", () => {
   it("inventory and product generators keep every product under its own category, with a plausible brand and price", async () => {
     // Independent answers written by hand, not read from the generator tables.
     const CATEGORY_EN: Record<string, string> = {
-      "Wireless Mouse": "Electronics", "Mechanical Keyboard": "Electronics", "USB-C Cable": "Electronics", "Bluetooth Speaker": "Electronics",
-      "Phone Case": "Electronics", "Power Bank": "Electronics", Monitor: "Electronics", "Laptop Stand": "Office", Notebook: "Office",
-      "Office Chair": "Office", "Desk Lamp": "Home & Kitchen", "Water Bottle": "Home & Kitchen", "Ceramic Mug": "Home & Kitchen",
-      "Rice Cooker": "Home & Kitchen", "Wall Clock": "Home & Kitchen", Backpack: "Clothing", "Cotton T-Shirt": "Clothing",
-      Sunglasses: "Clothing", Umbrella: "Clothing", "Tote Bag": "Clothing", "Running Shoes": "Sports", "Yoga Mat": "Sports",
-      "Coffee Beans": "Grocery", "Green Tea": "Grocery", "Face Mask": "Beauty",
+      "Wireless Mouse": "Electronics",
+      "Mechanical Keyboard": "Electronics",
+      "USB-C Cable": "Electronics",
+      "Bluetooth Speaker": "Electronics",
+      "Phone Case": "Electronics",
+      "Power Bank": "Electronics",
+      Monitor: "Electronics",
+      "Laptop Stand": "Office",
+      Notebook: "Office",
+      "Office Chair": "Office",
+      "Desk Lamp": "Home & Kitchen",
+      "Water Bottle": "Home & Kitchen",
+      "Ceramic Mug": "Home & Kitchen",
+      "Rice Cooker": "Home & Kitchen",
+      "Wall Clock": "Home & Kitchen",
+      Backpack: "Clothing",
+      "Cotton T-Shirt": "Clothing",
+      Sunglasses: "Clothing",
+      Umbrella: "Clothing",
+      "Tote Bag": "Clothing",
+      "Running Shoes": "Sports",
+      "Yoga Mat": "Sports",
+      "Coffee Beans": "Grocery",
+      "Green Tea": "Grocery",
+      "Face Mask": "Beauty",
     };
     const PRICE: Record<string, [number, number]> = {
-      Electronics: [8, 450], Office: [2, 300], "Home & Kitchen": [5, 180], Clothing: [6, 90], Sports: [12, 120], Grocery: [2, 35], Beauty: [3, 60],
+      Electronics: [8, 450],
+      Office: [2, 300],
+      "Home & Kitchen": [5, 180],
+      Clothing: [6, 90],
+      Sports: [12, 120],
+      Grocery: [2, 35],
+      Beauty: [3, 60],
     };
     const BRANDS: Record<string, string[]> = {
-      Electronics: ["Bluepeak", "Lumina", "Northwind", "Kestrel"], Office: ["Elmwood", "Bluepeak", "Maplewood", "Cinder"],
-      "Home & Kitchen": ["Maplewood", "Elmwood", "Juniper", "Aurora"], Clothing: ["Ironbark", "Dunmore", "Fernleaf", "Cinder"],
-      Sports: ["Kestrel", "Ironbark", "Northwind"], Grocery: ["Harvest&Co", "Fernleaf", "Ostara"], Beauty: ["Glowline", "Ostara", "Lumina"],
+      Electronics: ["Bluepeak", "Lumina", "Northwind", "Kestrel"],
+      Office: ["Elmwood", "Bluepeak", "Maplewood", "Cinder"],
+      "Home & Kitchen": ["Maplewood", "Elmwood", "Juniper", "Aurora"],
+      Clothing: ["Ironbark", "Dunmore", "Fernleaf", "Cinder"],
+      Sports: ["Kestrel", "Ironbark", "Northwind"],
+      Grocery: ["Harvest&Co", "Fernleaf", "Ostara"],
+      Beauty: ["Glowline", "Ostara", "Lumina"],
     };
-    for (const [slug, nameKey] of [["inventory-data-generator", "product"], ["product-catalog-generator", "name"], ["product-data-generator", "name"]] as const) {
+    for (const [slug, nameKey] of [
+      ["inventory-data-generator", "product"],
+      ["product-catalog-generator", "name"],
+      ["product-data-generator", "name"],
+    ] as const) {
       const seen = new Set<string>();
       for (const seed of ["a", "b", "c"]) {
         for (const r of await rows(slug, { count: 200, seed })) {
@@ -184,7 +229,17 @@ describe("data generator coherence", () => {
     for (const r of await rows("exchange-rate-test-data-generator", { count: 60, seed: "fx" })) {
       const [b, q] = r.pair.split("/");
       expect(b).not.toBe(q);
-      const usd: Record<string, number> = { USD: 1, EUR: 1.08, GBP: 1.27, JPY: 0.0067, THB: 0.028, KHR: 0.00025, SGD: 0.74, VND: 0.00004, CNY: 0.14 };
+      const usd: Record<string, number> = {
+        USD: 1,
+        EUR: 1.08,
+        GBP: 1.27,
+        JPY: 0.0067,
+        THB: 0.028,
+        KHR: 0.00025,
+        SGD: 0.74,
+        VND: 0.00004,
+        CNY: 0.14,
+      };
       const expected = usd[b] / usd[q];
       expect(r.rate / expected).toBeGreaterThan(0.96);
       expect(r.rate / expected).toBeLessThan(1.04);
@@ -208,7 +263,8 @@ describe("data generator coherence", () => {
       const dirs = r.path.split("/").slice(1, -1);
       expect(new Set(dirs).size).toBe(dirs.length);
     }
-    for (const r of await rows("fake-profile-generator", { count: 30, seed: "pf" })) expect(r.bio.toLowerCase()).toContain(`is a ${r.occupation.toLowerCase()} based in ${r.city.toLowerCase()}`);
+    for (const r of await rows("fake-profile-generator", { count: 30, seed: "pf" }))
+      expect(r.bio.toLowerCase()).toContain(`is a ${r.occupation.toLowerCase()} based in ${r.city.toLowerCase()}`);
   });
 });
 

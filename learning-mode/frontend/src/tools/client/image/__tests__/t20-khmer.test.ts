@@ -1,13 +1,25 @@
 import { afterEach, expect, it } from "vitest";
 import { imgWords } from "../kh";
 
-const setLang = (l: string) => { document.documentElement.lang = l; };
+const setLang = (l: string) => {
+  document.documentElement.lang = l;
+};
 afterEach(() => setLang("en"));
 
 const all = () => [
-  imgWords.keptOriginal(), imgWords.saved(12, "3 KB"), imgWords.from("3 KB"), imgWords.frames(4), imgWords.files(3),
-  imgWords.couldNotProcess(), imgWords.noMetadata(), imgWords.removed(["a"]), imgWords.exifTags(2), imgWords.gps(),
-  imgWords.comments(), imgWords.autoOriented(), imgWords.icc(),
+  imgWords.keptOriginal(),
+  imgWords.saved(12, "3 KB"),
+  imgWords.from("3 KB"),
+  imgWords.frames(4),
+  imgWords.files(3),
+  imgWords.couldNotProcess(),
+  imgWords.noMetadata(),
+  imgWords.removed(["a"]),
+  imgWords.exifTags(2),
+  imgWords.gps(),
+  imgWords.comments(),
+  imgWords.autoOriented(),
+  imgWords.icc(),
 ];
 
 it("English summaries stay byte-identical", () => {

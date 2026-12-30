@@ -54,26 +54,41 @@ const PARSERS: Record<string, (l: string) => Parsed> = {
     return { t: clf(m[2]), error: httpStatus(m[5]) };
   },
   "nginx-error-log-generator": (l) => {
-    const m = match(l, `(\\d{4})/(\\d\\d)/(\\d\\d) (\\d\\d:\\d\\d:\\d\\d) \\[(error|warn|notice)\\] \\d+#0: \\*\\d+ .+, client: ${IP}, server: example\\.test, request: ${REQ}`);
+    const m = match(
+      l,
+      `(\\d{4})/(\\d\\d)/(\\d\\d) (\\d\\d:\\d\\d:\\d\\d) \\[(error|warn|notice)\\] \\d+#0: \\*\\d+ .+, client: ${IP}, server: example\\.test, request: ${REQ}`,
+    );
     expect(isDocIp(m[6])).toBe(true);
     return { t: time(`${m[1]}-${m[2]}-${m[3]}T${m[4]}Z`), error: m[5] === "error" };
   },
   "apache-error-log-generator": (l) => {
-    const m = match(l, `\\[(\\w{3}) (\\w{3}) (\\d\\d) (\\d\\d:\\d\\d:\\d\\d)\\.\\d{6} (\\d{4})\\] \\[(error|warn)\\] \\[pid \\d+\\] \\[client ${IP}:\\d+\\] .+`);
+    const m = match(
+      l,
+      `\\[(\\w{3}) (\\w{3}) (\\d\\d) (\\d\\d:\\d\\d:\\d\\d)\\.\\d{6} (\\d{4})\\] \\[(error|warn)\\] \\[pid \\d+\\] \\[client ${IP}:\\d+\\] .+`,
+    );
     const t = time(`${m[5]}-${String(MONTHS.indexOf(m[2]) + 1).padStart(2, "0")}-${m[3]}T${m[4]}Z`);
     expect(new Intl.DateTimeFormat("en", { weekday: "short", timeZone: "UTC" }).format(t)).toBe(m[1]);
     return { t, error: m[6] === "error" };
   },
   "spring-boot-log-generator": (l) => {
-    const m = match(l, `(\\d{4}-\\d\\d-\\d\\d) (\\d\\d:\\d\\d:\\d\\d\\.\\d{3}) +(INFO|DEBUG|WARN|ERROR) +\\d+ --- \\[[\\w-]+\\] [\\w.]+ : .+`);
+    const m = match(
+      l,
+      `(\\d{4}-\\d\\d-\\d\\d) (\\d\\d:\\d\\d:\\d\\d\\.\\d{3}) +(INFO|DEBUG|WARN|ERROR) +\\d+ --- \\[[\\w-]+\\] [\\w.]+ : .+`,
+    );
     return { t: time(`${m[1]}T${m[2]}Z`), error: m[3] === "ERROR" };
   },
   "java-exception-log-generator": (l) => {
-    const m = match(l, `${ISO} ERROR (java\\.[\\w.]+(?:Exception)): (Cannot invoke .+|Connection refused: .+|Connection reset by peer|Order is already shipped and cannot be changed|Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)(\\n\\tat [\\w./$]+\\([\\w]+\\.java:\\d+\\)){3}`);
+    const m = match(
+      l,
+      `${ISO} ERROR (java\\.[\\w.]+(?:Exception)): (Cannot invoke .+|Connection refused: .+|Connection reset by peer|Order is already shipped and cannot be changed|Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)(\\n\\tat [\\w./$]+\\([\\w]+\\.java:\\d+\\)){3}`,
+    );
     return { t: time(m[1]), error: true };
   },
   "python-error-log-generator": (l) => {
-    const m = match(l, `${ISO} ERROR Traceback \\(most recent call last\\):\\n  File "[^"]+", line \\d+, in \\w+\\n    [^\\n]+\\n  File "[^"]+", line \\d+, in \\w+\\n    raise \\w+Error\\("(Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)"\\)`);
+    const m = match(
+      l,
+      `${ISO} ERROR Traceback \\(most recent call last\\):\\n  File "[^"]+", line \\d+, in \\w+\\n    [^\\n]+\\n  File "[^"]+", line \\d+, in \\w+\\n    raise \\w+Error\\("(Connection refused|Timeout after \\d+ ms|Null value in required field|Out of memory|Disk quota exceeded|Invalid token)"\\)`,
+    );
     return { t: time(m[1]), error: true };
   },
   "node-js-log-generator": (l) => {
@@ -95,17 +110,22 @@ const PARSERS: Record<string, (l: string) => Parsed> = {
     return { t: time(o.time), error: o.stream === "stderr" };
   },
   "structured-log-generator": (l) => {
-    const m = match(l, `time=${ISO} level=(info|debug|warn|error) service=\\w+ msg="[^"]+" user=user\\d+ duration_ms=\\d+ request_id=[0-9a-f]{12}`);
+    const m = match(
+      l,
+      `time=${ISO} level=(info|debug|warn|error) service=\\w+ msg="[^"]+" user=user\\d+ duration_ms=\\d+ request_id=[0-9a-f]{12}`,
+    );
     return { t: time(m[1]), error: m[2] === "error" };
   },
   "kubernetes-log-generator": (l) => {
     const m = match(l, `${ISO} ([IWE])(\\d{4}) \\d+ \\w+\\.go:\\d+\\] pod=default/[a-z]+-[0-9a-f]{5} (.+)`);
     expect(m[3]).toBe(m[1].slice(5, 7) + m[1].slice(8, 10));
-    expect(m[4]).toMatch({
-      I: /^(Pod started|Successfully pulled image)$/,
-      W: /^Readiness probe failed$/,
-      E: /^Back-off restarting failed container$/,
-    }[m[2] as "I" | "W" | "E"]);
+    expect(m[4]).toMatch(
+      {
+        I: /^(Pod started|Successfully pulled image)$/,
+        W: /^Readiness probe failed$/,
+        E: /^Back-off restarting failed container$/,
+      }[m[2] as "I" | "W" | "E"],
+    );
     return { t: time(m[1]), error: m[2] === "E" };
   },
   "linux-syslog-generator": (l) => {

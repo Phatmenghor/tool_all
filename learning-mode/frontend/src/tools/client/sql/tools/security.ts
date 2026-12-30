@@ -638,7 +638,9 @@ export const securityTools: Record<string, SqlTool> = {
   ),
 
   "sql-database-permission-analyzer": fromSqlText((source) => {
-    const lines = source.split(/\r?\n/).map((grant, idx) => ({ grant, line: idx + 1 }))
+    const lines = source
+      .split(/\r?\n/)
+      .map((grant, idx) => ({ grant, line: idx + 1 }))
       .filter(({ grant }) => /\bGRANT\b/i.test(grant));
     const risks: { line: number; severity: "high" | "medium"; grant: string; reason: string }[] = [];
     lines.forEach(({ grant: sourceLine, line }) => {

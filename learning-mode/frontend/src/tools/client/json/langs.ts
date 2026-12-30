@@ -697,17 +697,20 @@ const objc: Render = (c) => {
   // The classes refer to each other: forward-declare them so the header compiles whatever the order.
   const names = c.m.classes.map((cl) => cl.name);
   const head = names.length > 1 ? `@class ${names.join(", ")};\n\n` : "";
-  return head + c.m.classes
-    .map(
-      (cl) =>
-        `@interface ${cl.name} : NSObject\n${fields(cl, "camel", "objc", true)
-          .map(
-            (f) =>
-              `@property (nonatomic, ${f.type.k === "int" || f.type.k === "float" || f.type.k === "bool" ? "strong" : "copy"}, nullable) ${objcType(f.type)}${objcType(f.type).endsWith("*") ? "" : " "}${f.id};`,
-          )
-          .join("\n")}\n@end`,
-    )
-    .join("\n\n");
+  return (
+    head +
+    c.m.classes
+      .map(
+        (cl) =>
+          `@interface ${cl.name} : NSObject\n${fields(cl, "camel", "objc", true)
+            .map(
+              (f) =>
+                `@property (nonatomic, ${f.type.k === "int" || f.type.k === "float" || f.type.k === "bool" ? "strong" : "copy"}, nullable) ${objcType(f.type)}${objcType(f.type).endsWith("*") ? "" : " "}${f.id};`,
+            )
+            .join("\n")}\n@end`,
+      )
+      .join("\n\n")
+  );
 };
 const groovyType = (t: TRef): string =>
   t.k === "string" || t.k === "date"

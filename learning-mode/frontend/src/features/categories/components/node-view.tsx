@@ -174,7 +174,12 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
     body = (
       <div className="space-y-4">
         {list.hasMore && <SkipToFooter />}
-        <ToolGrid tools={flatTools} className={LAZY_CARDS} emptyTitle={t("category.noMatch")} emptyDescription={t("category.noMatchHint")} />
+        <ToolGrid
+          tools={flatTools}
+          className={LAZY_CARDS}
+          emptyTitle={t("category.noMatch")}
+          emptyDescription={t("category.noMatchHint")}
+        />
         <InfiniteFooter
           pages={list.pages}
           hasMore={list.hasMore}
@@ -219,7 +224,9 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
   return (
     <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-8">
       <aside className="hidden lg:block">
-        <div className="sticky top-[calc(var(--header-height)+1rem)] max-h-[calc(100vh-var(--header-height)-2rem)] overflow-y-auto pr-1">{treeNav()}</div>
+        <div className="sticky top-[calc(var(--header-height)+1rem)] max-h-[calc(100vh-var(--header-height)-2rem)] overflow-y-auto pr-1">
+          {treeNav()}
+        </div>
       </aside>
 
       <div className="min-w-0 space-y-6">
@@ -258,20 +265,10 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
             />
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <AppToggleButton
-              look="pill"
-              className="min-h-11 px-4 text-sm"
-              active={onlyFeatured}
-              onClick={() => setOnlyFeatured((v) => !v)}
-            >
+            <AppToggleButton look="pill" className="min-h-11 px-4 text-sm" active={onlyFeatured} onClick={() => setOnlyFeatured((v) => !v)}>
               {t("category.onlyFeatured")}
             </AppToggleButton>
-            <AppToggleButton
-              look="pill"
-              className="min-h-11 px-4 text-sm"
-              active={onlyPopular}
-              onClick={() => setOnlyPopular((v) => !v)}
-            >
+            <AppToggleButton look="pill" className="min-h-11 px-4 text-sm" active={onlyPopular} onClick={() => setOnlyPopular((v) => !v)}>
               {t("category.onlyPopular")}
             </AppToggleButton>
           </div>
@@ -284,7 +281,11 @@ export function NodeView({ initial, tree, tone }: NodeViewProps) {
         </div>
 
         {initial.relatedNodes.length > 0 && overview && (
-          <section aria-label={t("category.related")} className="space-y-5 border-t border-border/60 pt-6 lg:pt-10" data-testid="related-nodes">
+          <section
+            aria-label={t("category.related")}
+            className="space-y-5 border-t border-border/60 pt-6 lg:pt-10"
+            data-testid="related-nodes"
+          >
             <h2 className="title-section">{t("category.related")}</h2>
             <ChildGrid nodes={initial.relatedNodes} />
           </section>

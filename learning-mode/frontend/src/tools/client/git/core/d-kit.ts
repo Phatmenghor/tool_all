@@ -97,7 +97,10 @@ export const items = (v: string): string[] =>
 /** Rejects a URL that carries credentials (user:token@host) and returns the trimmed URL. An SSH user name is not a credential. */
 export function noCredUrl(value: string, name = "url"): string {
   const v = oneLine(value, name, 2000);
-  if (/^[a-z][a-z0-9+.-]*:\/\/[^/\s@]*:[^/\s@]*@/i.test(v) || (/^[a-z][a-z0-9+.-]*:\/\/[^/\s@]+@/i.test(v) && !/^(git\+)?ssh:\/\//i.test(v)))
+  if (
+    /^[a-z][a-z0-9+.-]*:\/\/[^/\s@]*:[^/\s@]*@/i.test(v) ||
+    (/^[a-z][a-z0-9+.-]*:\/\/[^/\s@]+@/i.test(v) && !/^(git\+)?ssh:\/\//i.test(v))
+  )
     invalid(`${name} contains credentials; use a credential helper or SSH instead of putting a token in the URL`);
   return v;
 }

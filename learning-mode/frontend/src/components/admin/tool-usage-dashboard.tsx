@@ -231,9 +231,7 @@ function UsageBody({ stats, days }: { stats: ToolUsageStats; days: number }) {
               {stats.recent.map((r) => (
                 <li key={r.id} className="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
                   <div className="min-w-0">
-                    <p className="flex items-center gap-2 truncate text-sm font-medium">
-                      {r.toolName}
-                    </p>
+                    <p className="flex items-center gap-2 truncate text-sm font-medium">{r.toolName}</p>
                     <div className="text-xs text-muted-foreground">
                       <VisitorCell row={r} t={t} />
                     </div>

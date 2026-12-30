@@ -40,7 +40,13 @@ const KIND_KH: Record<string, string> = {
   other: "ផ្សេងទៀត",
 };
 const kindLabel = (k: string): string => (isKh() ? (KIND_KH[k] ?? k) : k);
-const row = (e: Entry): string[] => [String(e.line), isoZ(e.t), e.user || e.host, kindLabel(e.kind), (e.cmd || e.msg || e.raw).slice(0, 160)];
+const row = (e: Entry): string[] => [
+  String(e.line),
+  isoZ(e.t),
+  e.user || e.host,
+  kindLabel(e.kind),
+  (e.cmd || e.msg || e.raw).slice(0, 160),
+];
 
 const viewer = tool({
   kh: "ឧបករណ៍មើលកំណត់ហេតុ Cron",

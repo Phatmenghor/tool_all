@@ -224,7 +224,9 @@ export function lintCrontab(f: CrontabFile, system: boolean): Finding[] {
       f.entries.length,
       "error",
       "no-final-newline",
-      cronKh() ? "បន្ទាត់ចុងក្រោយខ្វះតួចុះបន្ទាត់។ កំណែ cron ខ្លះអាចរំលង ឬបដិសេធបន្ទាត់នោះ។ សូមបន្ថែមតួចុះបន្ទាត់។" : "The last line has no newline at the end. Some cron versions ignore or reject a last line without a newline; add one.",
+      cronKh()
+        ? "បន្ទាត់ចុងក្រោយខ្វះតួចុះបន្ទាត់។ កំណែ cron ខ្លះអាចរំលង ឬបដិសេធបន្ទាត់នោះ។ សូមបន្ថែមតួចុះបន្ទាត់។"
+        : "The last line has no newline at the end. Some cron versions ignore or reject a last line without a newline; add one.",
     );
   const keys = new Map<string, number>();
   const seenVars = new Map<string, number>();
@@ -295,7 +297,9 @@ export function lintCrontab(f: CrontabFile, system: boolean): Finding[] {
             e.line,
             "info",
             "dst",
-            cronKh() ? "ម៉ោងក្នុងតំបន់ចន្លោះ 01:00 និង 03:00 អាចត្រូវរំលង ឬដំណើរការពីរដងពេលប្ដូរម៉ោងរដូវក្ដៅ។" : "A local time between 01:00 and 03:00 can be skipped or run twice when daylight saving time changes in your zone.",
+            cronKh()
+              ? "ម៉ោងក្នុងតំបន់ចន្លោះ 01:00 និង 03:00 អាចត្រូវរំលង ឬដំណើរការពីរដងពេលប្ដូរម៉ោងរដូវក្ដៅ។"
+              : "A local time between 01:00 and 03:00 can be skipped or run twice when daylight saving time changes in your zone.",
           );
       }
       if (e.macro === "@reboot")

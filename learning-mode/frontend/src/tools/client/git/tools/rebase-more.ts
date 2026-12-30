@@ -270,7 +270,10 @@ export const rebaseMore: Record<string, GitTool> = {
               ...(goal === "squash-all"
                 ? [G(o, "push", "--force-with-lease", "--all", rem), G(o, "push", "--force-with-lease", "--tags", rem)]
                 : [
-                    note(o, "filter-repo removes the remote on purpose, so add it again; --force-with-lease has no tracking ref to compare here"),
+                    note(
+                      o,
+                      "filter-repo removes the remote on purpose, so add it again; --force-with-lease has no tracking ref to compare here",
+                    ),
                     G(o, "remote", "add", rem, "<remote-url>"),
                     G(o, "push", "--force", "--all", rem),
                     G(o, "push", "--force", "--tags", rem),

@@ -13,7 +13,10 @@ async function run(slug: string, i = 0): Promise<string> {
   const s = t.samples[i];
   const r = await t.run({
     text: s.input ?? "",
-    options: { ...Object.fromEntries(t.options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default])), ...(s.options ?? {}) },
+    options: {
+      ...Object.fromEntries(t.options.filter((o) => o.default !== undefined).map((o) => [o.name, o.default])),
+      ...(s.options ?? {}),
+    },
   } as never);
   return r instanceof TextOut ? r.text : JSON.stringify(r);
 }
@@ -43,7 +46,9 @@ describe("API tools in Khmer", () => {
 
   it("identifiers, codes and numbers inside translated lines are kept", () => {
     setLang("km");
-    expect(khApiLine("[HIGH] CFG-DEBUG: Debug / development mode is enabled. (line 6)")).toBe("[ខ្ពស់] CFG-DEBUG: របៀប debug / អភិវឌ្ឍត្រូវបានបើក។ (បន្ទាត់ 6)");
+    expect(khApiLine("[HIGH] CFG-DEBUG: Debug / development mode is enabled. (line 6)")).toBe(
+      "[ខ្ពស់] CFG-DEBUG: របៀប debug / អភិវឌ្ឍត្រូវបានបើក។ (បន្ទាត់ 6)",
+    );
     expect(khApiLine("- [FIELD_REMOVED] Field Query.search was removed.")).toContain("Query.search");
     expect(khApiLine("Total response time: 292 ms")).toMatch(/292 ms/);
     expect(khApiLine("POST https://api.example.com/v1/users")).toBe("POST https://api.example.com/v1/users");

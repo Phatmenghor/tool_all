@@ -105,18 +105,15 @@ export function ScanInput({ detail, shape, session, runner, previewMode }: Layou
         testPicker={previewMode ? { categorySlug: tool.categorySlug, toolSlug: tool.slug, toolName: tool.name } : undefined}
       />
       {session.files.length === 0 && (
-        <AppButton
-          type="button"
-          variant="outline"
-          disabled={loading || runner.running}
-          onClick={() => void trySample()}
-        >
+        <AppButton type="button" variant="outline" disabled={loading || runner.running} onClick={() => void trySample()}>
           {loading ? t("workspace.processing") : t("studio.trySample")}
         </AppButton>
       )}
       {failed && (
         <p role="alert" className="text-sm text-destructive">
-          {locale === "kh" ? "មិនអាចផ្ទុករូបភាពគំរូបានទេ។ សូមសាកម្តងទៀត ឬផ្ទុករូបភាពរបស់អ្នក។" : "Could not load the sample image. Try again or upload your own."}
+          {locale === "kh"
+            ? "មិនអាចផ្ទុករូបភាពគំរូបានទេ។ សូមសាកម្តងទៀត ឬផ្ទុករូបភាពរបស់អ្នក។"
+            : "Could not load the sample image. Try again or upload your own."}
         </p>
       )}
       {shape.inlineFields.length > 0 && (
@@ -370,10 +367,7 @@ export function ScanResultsOutput(props: LayoutProps) {
     body = (
       <div className="h-full space-y-3 overflow-auto p-3 sm:p-4" data-testid="scan-results">
         <section
-          className={cn(
-            "rounded-2xl border p-4",
-            scan.total > 0 ? "border-success/40 bg-success/10" : "border-warning/40 bg-warning/10",
-          )}
+          className={cn("rounded-2xl border p-4", scan.total > 0 ? "border-success/40 bg-success/10" : "border-warning/40 bg-warning/10")}
           data-testid="scan-summary"
         >
           <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{m("h.scanFound")}</p>
@@ -399,9 +393,7 @@ export function ScanResultsOutput(props: LayoutProps) {
             {(f.codes ?? []).map((code, ci) => (
               <article key={ci} className="space-y-1.5 rounded-2xl border border-border/70 bg-card p-3" data-testid="scan-code">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">
-                    {String(code.type ?? "")}
-                  </span>
+                  <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-medium text-primary">{String(code.type ?? "")}</span>
                   {code.contentType && (
                     <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
                       {m.val(String(code.contentType))}

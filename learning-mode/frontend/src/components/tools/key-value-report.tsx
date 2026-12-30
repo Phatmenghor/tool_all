@@ -201,7 +201,9 @@ export function KeyValueReport({
             ))}
           </dl>
         )}
-        <pre className="max-w-full whitespace-pre-wrap break-words rounded-2xl border bg-editor p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">{data.result}</pre>
+        <pre className="max-w-full whitespace-pre-wrap break-words rounded-2xl border bg-editor p-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
+          {data.result}
+        </pre>
       </div>
     );
   }

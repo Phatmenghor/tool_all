@@ -8,7 +8,14 @@ import { describe, expect, it } from "vitest";
 import { decodeImageEx } from "../common";
 
 const sample = path.resolve(__dirname, "../../../../../../testing/images/image-tools/heic-to-jpg.heic");
-const hasSips = (() => { try { execFileSync("sips", ["--version"]); return true; } catch { return false; } })();
+const hasSips = (() => {
+  try {
+    execFileSync("sips", ["--version"]);
+    return true;
+  } catch {
+    return false;
+  }
+})();
 
 describe.skipIf(!hasSips || !fs.existsSync(sample))("heic-to-jpg pixel oracle", () => {
   it("decoded mean colour matches sips within 6 levels and size is identical", async () => {

@@ -37,9 +37,9 @@ export function causesSection(found: Found[]): string {
 
 const foot = (): string =>
   bilingual(
-  "These are possible causes found by matching text, ordered by how many lines matched. They are leads, not a diagnosis: confirm each on the host before changing anything.",
-  "ទាំងនេះជាមូលហេតុដែលអាចមានរកឃើញដោយផ្គូផ្គងអត្ថបទ តម្រៀបតាមចំនួនបន្ទាត់ដែលត្រូវគ្នា។ ពួកវាជាចំណុចនាំមុខ មិនមែនការធ្វើរោគវិនិច្ឆ័យទេ៖ បញ្ជាក់នីមួយៗលើម៉ាស៊ីនមុនផ្លាស់ប្តូរអ្វី។",
-);
+    "These are possible causes found by matching text, ordered by how many lines matched. They are leads, not a diagnosis: confirm each on the host before changing anything.",
+    "ទាំងនេះជាមូលហេតុដែលអាចមានរកឃើញដោយផ្គូផ្គងអត្ថបទ តម្រៀបតាមចំនួនបន្ទាត់ដែលត្រូវគ្នា។ ពួកវាជាចំណុចនាំមុខ មិនមែនការធ្វើរោគវិនិច្ឆ័យទេ៖ បញ្ជាក់នីមួយៗលើម៉ាស៊ីនមុនផ្លាស់ប្តូរអ្វី។",
+  );
 
 /** The structural findings of a pasted crontab (only when the text contains at least one job line). */
 function crontabFindings(text: string, ids: readonly string[] | "all"): string[] {

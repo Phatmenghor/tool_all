@@ -103,9 +103,16 @@ export function PublicNavbar({ labels }: { labels: HeaderLabels; locale: Locale 
   return (
     <header data-scrolled={scrolled} className="pointer-events-none sticky top-0 z-40 px-3 pt-[var(--header-gap)] sm:px-6 lg:px-10">
       <div className="ui-glass pointer-events-auto relative mx-auto flex h-[calc(var(--header-height)-var(--header-gap))] w-full max-w-[85rem] items-center gap-2 rounded-header px-2.5 sm:px-5">
-        <AppLink href="/" aria-label={SITE_NAME} className="flex h-[var(--control-md)] min-w-0 items-center coarse:min-h-[var(--touch-target)]">
+        <AppLink
+          href="/"
+          aria-label={SITE_NAME}
+          className="flex h-[var(--control-md)] min-w-0 items-center coarse:min-h-[var(--touch-target)]"
+        >
           {/* the wordmark goes first on narrow phones, before anything can overlap */}
-          <BrandLogo className="gap-2 sm:gap-2.5" wordmarkClassName="hidden whitespace-nowrap text-[1.1875rem] min-[400px]:inline sm:text-xl" />
+          <BrandLogo
+            className="gap-2 sm:gap-2.5"
+            wordmarkClassName="hidden whitespace-nowrap text-[1.1875rem] min-[400px]:inline sm:text-xl"
+          />
         </AppLink>
 
         <nav className="hidden shrink-0 items-center gap-1 md:flex lg:ml-4" aria-label={t("nav.mainNav")}>

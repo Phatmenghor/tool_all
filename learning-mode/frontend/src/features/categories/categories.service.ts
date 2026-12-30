@@ -35,8 +35,6 @@ export const categoryServerService = {
 
   getPopularTools: (limit = 8) => serverGet<ToolSummary[]>(`${API_ENDPOINTS.PUBLIC.TOOLS_POPULAR}?limit=${limit}`),
 
-  getRecentTools: (limit = 8) => serverGet<ToolSummary[]>(`${API_ENDPOINTS.PUBLIC.TOOLS_RECENT}?limit=${limit}`),
-
   searchTools: (search: string, pageSize = 60) => serverPost<Paged<ToolSummary>>(API_ENDPOINTS.PUBLIC.TOOLS_ALL, { search, pageSize }, 0),
 
   getPublicSettings: (revalidate = 120) => serverGetOptional<Record<string, string>>(API_ENDPOINTS.PUBLIC.SETTINGS, {}, revalidate),

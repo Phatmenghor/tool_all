@@ -36,7 +36,7 @@ async function readPngRow(result: unknown, width: number): Promise<number[]> {
   expect([png.readUInt32BE(16), png.readUInt32BE(20), png[24]]).toEqual([width, 1, 8]);
   expect([2, 6]).toContain(png[25]);
   const data: Buffer[] = [];
-  for (let i = 8; i + 12 <= png.length; ) {
+  for (let i = 8; i + 12 <= png.length;) {
     const size = png.readUInt32BE(i);
     if (png.toString("ascii", i + 4, i + 8) === "IDAT") data.push(png.subarray(i + 8, i + 8 + size));
     i += size + 12;
@@ -71,8 +71,22 @@ for (const [slug, pixel, options, expected] of [
 }
 
 for (const [slug, pixels] of [
-  ["image-color-quantization-tool", [[13, 19, 31, 255], [13, 19, 31, 128], [181, 21, 111, 255]]],
-  ["image-color-reduction-tool", [[0, 29, 67, 244], [113, 255, 25, 237], [113, 255, 25, 232]]],
+  [
+    "image-color-quantization-tool",
+    [
+      [13, 19, 31, 255],
+      [13, 19, 31, 128],
+      [181, 21, 111, 255],
+    ],
+  ],
+  [
+    "image-color-reduction-tool",
+    [
+      [0, 29, 67, 244],
+      [113, 255, 25, 237],
+      [113, 255, 25, 232],
+    ],
+  ],
 ] as const) {
   kat(category, slug, "two exact RGB clusters and PNG scanline read with Node zlib", async () => {
     expect(await readPngRow(await fromPixels(slug, pixels, { count: 2 }), pixels.length)).toEqual(pixels.flat());
@@ -95,37 +109,84 @@ for (const [slug, x, expected] of [
   ["image-pixel-color-inspector", 100, { hex: "#1f5ce980", alpha: 0.502 }],
 ] as const) {
   kat(category, slug, "fixture coordinates and RGBA channels", async () => {
-    expect(await fromPixels(slug, [[174, 25, 94, 255], [31, 92, 233, 128]], { x, y: 0 })).toMatchObject(expected);
+    expect(
+      await fromPixels(
+        slug,
+        [
+          [174, 25, 94, 255],
+          [31, 92, 233, 128],
+        ],
+        { x, y: 0 },
+      ),
+    ).toMatchObject(expected);
   });
 }
 
 kat(category, "image-average-color-calculator", "hand mean of two nontransparent pixels", async () => {
-  const result = await fromPixels("image-average-color-calculator", [[50, 70, 90, 255], [10, 30, 50, 255], [255, 255, 255, 0]]);
+  const result = await fromPixels("image-average-color-calculator", [
+    [50, 70, 90, 255],
+    [10, 30, 50, 255],
+    [255, 255, 255, 0],
+  ]);
   expect(result).toMatchObject({ sampledPixels: 2, bytes: { r: 30, g: 50, b: 70 } });
 });
 
 kat(category, "image-transparency-inspector", "hand count of alpha bytes", async () => {
-  const result = await fromPixels("image-transparency-inspector", [[0, 0, 0, 19], [0, 0, 0, 0], [0, 0, 0, 255], [0, 0, 0, 225]]);
-  expect(result).toMatchObject({ opaquePercent: 25, semiTransparentPercent: 50, fullyTransparentPercent: 25, alphaRange: { min: 0, max: 255 } });
+  const result = await fromPixels("image-transparency-inspector", [
+    [0, 0, 0, 19],
+    [0, 0, 0, 0],
+    [0, 0, 0, 255],
+    [0, 0, 0, 225],
+  ]);
+  expect(result).toMatchObject({
+    opaquePercent: 25,
+    semiTransparentPercent: 50,
+    fullyTransparentPercent: 25,
+    alphaRange: { min: 0, max: 255 },
+  });
 });
 
 kat(category, "image-color-histogram", "hand assignment of 8-bit channels to quartiles", async () => {
-  const result = await fromPixels("image-color-histogram", [[10, 180, 220, 255], [66, 180, 20, 255]], { bins: 4 });
+  const result = await fromPixels(
+    "image-color-histogram",
+    [
+      [10, 180, 220, 255],
+      [66, 180, 20, 255],
+    ],
+    { bins: 4 },
+  );
   expect(result).toMatchObject({ red: [1, 1, 0, 0], green: [0, 0, 2, 0], blue: [1, 0, 0, 1] });
 });
 
 kat(category, "image-color-frequency-analyzer", "round-to-nearest RGB quantization and hand counts", async () => {
-  const result = await fromPixels("image-color-frequency-analyzer", [[17, 32, 61, 255], [15, 33, 59, 255], [250, 10, 20, 0]], { quantizeStep: 16 });
+  const result = await fromPixels(
+    "image-color-frequency-analyzer",
+    [
+      [17, 32, 61, 255],
+      [15, 33, 59, 255],
+      [250, 10, 20, 0],
+    ],
+    { quantizeStep: 16 },
+  );
   expect(result).toMatchObject({ uniqueBuckets: 1, frequencies: [{ hex: "#102040", count: 2, percent: 100 }] });
 });
 
 kat(category, "image-color-distribution-analyzer", "hand luminance and chroma classification", async () => {
-  const result = await fromPixels("image-color-distribution-analyzer", [[10, 10, 10, 255], [0, 0, 255, 255], [255, 255, 255, 255], [128, 128, 128, 255]]);
-  expect(result).toMatchObject({ distributionPercent: { dark: 50, midtone: 25, light: 25, saturated: 25, neutral: 75, warm: 75, cool: 25 } });
+  const result = await fromPixels("image-color-distribution-analyzer", [
+    [10, 10, 10, 255],
+    [0, 0, 255, 255],
+    [255, 255, 255, 255],
+    [128, 128, 128, 255],
+  ]);
+  expect(result).toMatchObject({
+    distributionPercent: { dark: 50, midtone: 25, light: 25, saturated: 25, neutral: 75, warm: 75, cool: 25 },
+  });
 });
 
 kat(category, "image-color-comparison", "identical CIE Lab colors have zero CIEDE2000 distance", async () => {
   expect(await fromPixels("image-color-comparison", [[11, 122, 244, 255]])).toMatchObject({
-    imageA: { dominant: "#0b7af4" }, imageB: { dominant: "#0b7af4" }, dominantDeltaE2000: 0,
+    imageA: { dominant: "#0b7af4" },
+    imageB: { dominant: "#0b7af4" },
+    dominantDeltaE2000: 0,
   });
 });

@@ -34,12 +34,13 @@ describe("Khmer wording of date and time report values", () => {
   it("writes Khmer words in every answer, unit, weekday and day shift", () => {
     setLang("km");
     expect(run("timezone-converter", SAMPLES[0][1]).answer).toBe("2026-03-08 12:00 ក្នុង America/New_York ត្រូវនឹង 2026-03-08 16:00 ក្នុង UTC");
-    expect(run("timezone-converter", { fromZone: "UTC", toZones: "Asia/Phnom_Penh", dateTime: "2026-03-08 20:00" }).conversions[0].dayShift).toBe(
-      "ថ្ងៃបន្ទាប់",
-    );
-    expect(run("world-clock-meeting-planner", { zones: "UTC, America/Los_Angeles", date: "2026-03-09", workStart: "09:00", workEnd: "09:30" }).tip).toMatch(
-      /សាកល្បង/,
-    );
+    expect(
+      run("timezone-converter", { fromZone: "UTC", toZones: "Asia/Phnom_Penh", dateTime: "2026-03-08 20:00" }).conversions[0].dayShift,
+    ).toBe("ថ្ងៃបន្ទាប់");
+    expect(
+      run("world-clock-meeting-planner", { zones: "UTC, America/Los_Angeles", date: "2026-03-09", workStart: "09:00", workEnd: "09:30" })
+        .tip,
+    ).toMatch(/សាកល្បង/);
     expect(run("add-subtract-time-calculator", SAMPLES[2][1])).toMatchObject({
       operation: "បូក",
       amount: "1 ខែ, 3 ថ្ងៃ, 2 ម៉ោង",

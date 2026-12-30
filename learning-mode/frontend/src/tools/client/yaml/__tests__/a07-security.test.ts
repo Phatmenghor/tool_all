@@ -46,7 +46,9 @@ kat(category, "yaml-alias-expansion-analyzer", "Hand-counted alias expansion of 
 });
 
 kat(category, "yaml-sensitive-data-masking", "js-yaml decoding against hand-redacted anchor and alias values", async () => {
-  const output = await yaml("yaml-sensitive-data-masking", "password: &a placeholder\nbackup: *a\nname: example\n", { replacement: "MASKED" });
+  const output = await yaml("yaml-sensitive-data-masking", "password: &a placeholder\nbackup: *a\nname: example\n", {
+    replacement: "MASKED",
+  });
   expect(load(output)).toEqual({ password: "MASKED", backup: "MASKED", name: "example" });
 });
 

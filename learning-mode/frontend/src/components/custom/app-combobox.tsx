@@ -148,8 +148,7 @@ export function AppCombobox({
     if (!list.length) return;
     e.preventDefault();
     const at = list.indexOf(document.activeElement as HTMLButtonElement);
-    const to =
-      e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : e.key === "ArrowDown" ? at + 1 : at - 1;
+    const to = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : e.key === "ArrowDown" ? at + 1 : at - 1;
     list[(to + list.length) % list.length].focus();
   };
 

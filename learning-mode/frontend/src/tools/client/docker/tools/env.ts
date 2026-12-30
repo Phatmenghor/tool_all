@@ -206,17 +206,16 @@ export const envTools: Record<string, DockerTool> = {
         });
       return out(
         join(
-          cmt(pick([
-            ".env (keep out of git; commit a .env.example without values):",
-            ".env (កុំបញ្ចូលក្នុង Git។ បញ្ចូលឯកសារ .env.example ដែលគ្មានតម្លៃ)៖",
-          ])),
+          cmt(
+            pick([
+              ".env (keep out of git; commit a .env.example without values):",
+              ".env (កុំបញ្ចូលក្នុង Git។ បញ្ចូលឯកសារ .env.example ដែលគ្មានតម្លៃ)៖",
+            ]),
+          ),
           items.map((x) => `${x.k}=${writeValue(hidden(x) ? "" : x.v)}`).join("\n"),
           cmt(pick(["Compose Specification:", "តាមលក្ខណៈបច្ចេកទេស Compose៖"])),
           `services:\n  ${yq(svc)}:\n    image: your-image:tag\n    environment:\n${items.map((x) => `      ${x.k}: \${${x.k}${hidden(x) || x.v === "" ? `:?set ${x.k}` : `:-${x.v.replace(/[}$]/g, "")}`}}`).join("\n")}`,
-          cmt(pick([
-            "docker run (values come from your shell, never typed here):",
-            "docker run (តម្លៃមកពី shell របស់អ្នក។ កុំវាយតម្លៃនៅទីនេះ)៖",
-          ])),
+          cmt(pick(["docker run (values come from your shell, never typed here):", "docker run (តម្លៃមកពី shell របស់អ្នក។ កុំវាយតម្លៃនៅទីនេះ)៖"])),
           block(
             shell,
             ["docker", "run", "-d"],

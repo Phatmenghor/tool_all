@@ -3,8 +3,19 @@ import { expect } from "vitest";
 import { kat, run } from "../../dev/__tests__/w4-harness";
 
 for (const resource of [
-  "configmap", "cronjob", "daemonset", "deployment", "hpa", "ingress", "job",
-  "namespace", "networkpolicy", "persistentvolume", "persistentvolumeclaim", "rbac", "secret",
+  "configmap",
+  "cronjob",
+  "daemonset",
+  "deployment",
+  "hpa",
+  "ingress",
+  "job",
+  "namespace",
+  "networkpolicy",
+  "persistentvolume",
+  "persistentvolumeclaim",
+  "rbac",
+  "secret",
 ]) {
   const slug = `kubernetes-${resource}-generator`;
   kat("yaml-tools", slug, "Kubernetes resource scope and custom name", async () => {

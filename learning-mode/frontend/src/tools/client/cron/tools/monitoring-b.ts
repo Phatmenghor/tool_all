@@ -345,7 +345,9 @@ const exitTool = tool({
         ];
       });
     return out(
-      [`# ${bilingual("Exit codes", "កូដចេញ (exit code)")}`, "", table(["code", "times", "possible meaning", "what to check"], rows)].join("\n"),
+      [`# ${bilingual("Exit codes", "កូដចេញ (exit code)")}`, "", table(["code", "times", "possible meaning", "what to check"], rows)].join(
+        "\n",
+      ),
       "exit-codes.md",
       { codes: rows.length },
       "text/markdown",
@@ -841,7 +843,13 @@ const overlapping = tool({
         const prevEnd = v[i - 1].end!.t as number;
         const st = v[i].start.t as number;
         if (st < prevEnd)
-          rows.push([k.replace("\t", " ").slice(0, 60), isoZ(v[i - 1].start.t), isoZ(prevEnd), isoZ(st), `${(prevEnd - st) / 1000} ${isKh() ? "វិនាទី" : "s"}`]);
+          rows.push([
+            k.replace("\t", " ").slice(0, 60),
+            isoZ(v[i - 1].start.t),
+            isoZ(prevEnd),
+            isoZ(st),
+            `${(prevEnd - st) / 1000} ${isKh() ? "វិនាទី" : "s"}`,
+          ]);
       }
     }
     return out(

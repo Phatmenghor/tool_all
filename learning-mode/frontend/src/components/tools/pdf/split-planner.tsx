@@ -124,7 +124,9 @@ export function SplitPlanner({ values, setValues, pageCount, items = [], fileCou
               onClick={() => setValues({ mode: id })}
               className={cn(
                 "flex min-w-0 flex-col items-center gap-1 rounded-2xl border p-3 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                on ? "border-primary bg-selected text-selected-foreground ring-2 ring-primary/40" : "border-border/70 hover:border-primary/50 hover:bg-muted/40",
+                on
+                  ? "border-primary bg-selected text-selected-foreground ring-2 ring-primary/40"
+                  : "border-border/70 hover:border-primary/50 hover:bg-muted/40",
               )}
             >
               <Icon className={cn("h-5 w-5 shrink-0", on ? "text-primary" : "text-muted-foreground")} aria-hidden="true" />

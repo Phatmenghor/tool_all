@@ -251,14 +251,7 @@ export function CsvInput(props: LayoutProps) {
         </div>
       )}
       {session.files[0] && (
-        <CsvPreview
-          slug={slug}
-          file={session.files[0]}
-          fields={fields}
-          values={values}
-          onChange={setValues}
-          disabled={runner.running}
-        />
+        <CsvPreview slug={slug} file={session.files[0]} fields={fields} values={values} onChange={setValues} disabled={runner.running} />
       )}
     </div>
   );

@@ -632,7 +632,8 @@ function compare(a: J, b: J, arrays: "index" | "unordered" | string, path = "$",
       else compare(a[k], b[k], arrays, p, res, depth + 1);
     }
     for (const k of Object.keys(b))
-      if (!Object.hasOwn(a, k)) res.push({ kind: "added", path: /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${esc(k)}]`, b: b[k] });
+      if (!Object.hasOwn(a, k))
+        res.push({ kind: "added", path: /^[A-Za-z_]\w*$/.test(k) ? `${path}.${k}` : `${path}[${esc(k)}]`, b: b[k] });
     return res;
   }
   if (!deepEqual(a, b)) res.push({ kind: "changed", path, a, b });
@@ -722,12 +723,14 @@ const tableViewer: Fn = (o) => {
   };
   const width = columns.map((c) => Math.min(40, Math.max(c.length, ...rows.map((r) => cell(r, c).length))));
   const line = (cells: string[]) => cells.map((c, i) => c.padEnd(width[i])).join(" | ");
-  const text = [line(columns), width.map((w) => "-".repeat(w)).join("-+-"), ...rows.map((r) => line(columns.map((c) => cell(r, c))))].join("\n");
-  return out(
-    `${text}\n\nRows ${from}-${to} of ${total} (page ${page} of ${pages})\n`,
-    "table.txt",
-    { rows: total, columns: columns.length, table },
+  const text = [line(columns), width.map((w) => "-".repeat(w)).join("-+-"), ...rows.map((r) => line(columns.map((c) => cell(r, c))))].join(
+    "\n",
   );
+  return out(`${text}\n\nRows ${from}-${to} of ${total} (page ${page} of ${pages})\n`, "table.txt", {
+    rows: total,
+    columns: columns.length,
+    table,
+  });
 };
 const graphViewer: Fn = (o) => {
   const { value } = readJson(o);

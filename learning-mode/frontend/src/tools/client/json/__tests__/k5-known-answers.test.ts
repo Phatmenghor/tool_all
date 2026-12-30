@@ -15,12 +15,12 @@ async function text(slug: string, options: Record<string, unknown>) {
 describe("K5 JSON known answers", () => {
   it.each([
     ["json-viewer", '{"open":true}', "open: boolean  true"],
-    ["json-tree-viewer", '[null]', "[0]: null  null"],
+    ["json-tree-viewer", "[null]", "[0]: null  null"],
     ["json-table-viewer", '[{"qty":12},{"qty":2}]', "Rows 1-1 of 2 (page 1 of 2)"],
     ["json-compare", '{"old":1}', "- $.old: 1"],
     ["json-diff", '{"count":1}', "~ $.count: 1 -> 2"],
     ["json-split", "[14,25,36]", "// part-2\n[\n  36\n]"],
-    ["json-structure-analyzer", '[true,false]', "boolean x2"],
+    ["json-structure-analyzer", "[true,false]", "boolean x2"],
     ["json-statistics", '[null,{"on":true}]', "Total values: 4"],
     ["json-key-counter", '[{"x":1},{"x":2}]', "     2  x"],
     ["json-array-counter", '{"a":[[1,2],[]]}', "Items in total: 4"],
@@ -34,11 +34,24 @@ describe("K5 JSON known answers", () => {
   it.each([
     ["json-search-replace", '{"x":"a.b ab A.B"}', { find: "a.b", replace: "z" }, { x: "z ab z" }],
     ["json-mask-sensitive-data", '{"password":"abcdefgh","label":"public"}', {}, { password: "ab****gh", label: "public" }],
-    ["json-key-extractor", '[{"sku":3,"a.b":{"key":4}}]', {}, ['[0].sku', '[0]["a.b"]', '[0]["a.b"].key']],
+    ["json-key-extractor", '[{"sku":3,"a.b":{"key":4}}]', {}, ["[0].sku", '[0]["a.b"]', '[0]["a.b"].key']],
     ["json-value-extractor", '{"x":[0,false,null,""]}', {}, [0, false, null, ""]],
-    ["json-redactor", '{"customer":{"email":"x"},"email":"public"}', { fields: "customer.email", action: "remove" }, { customer: {}, email: "public" }],
+    [
+      "json-redactor",
+      '{"customer":{"email":"x"},"email":"public"}',
+      { fields: "customer.email", action: "remove" },
+      { customer: {}, email: "public" },
+    ],
     ["json-data-generator", "", { fields: "row:id", count: 3 }, [{ row: 1 }, { row: 2 }, { row: 3 }]],
-    ["json-random-data-generator", '{"productId":3,"nullable":null}', { count: 2 }, [{ productId: 1, nullable: null }, { productId: 2, nullable: null }]],
+    [
+      "json-random-data-generator",
+      '{"productId":3,"nullable":null}',
+      { count: 2 },
+      [
+        { productId: 1, nullable: null },
+        { productId: 2, nullable: null },
+      ],
+    ],
   ])("%s emits the expected JSON values", async (slug, input, options, expected) => {
     const result = await text(slug, { input, ...options });
     expect(JSON.parse(result.text)).toEqual(expected);
@@ -46,7 +59,8 @@ describe("K5 JSON known answers", () => {
 
   it("json-anonymizer gives one consistent pseudonym and retains unrelated fields", async () => {
     const { text: result } = await text("json-anonymizer", {
-      input: '[{"contact":"alice@example.net","id":1},{"contact":"alice@example.net","id":2}]', fields: "contact",
+      input: '[{"contact":"alice@example.net","id":1},{"contact":"alice@example.net","id":2}]',
+      fields: "contact",
     });
     const rows = JSON.parse(result);
     expect(rows.map((row: { id: number }) => row.id)).toEqual([1, 2]);
@@ -73,9 +87,7 @@ describe("K5 JSON known answers", () => {
       reader.readAsText((result as FileOut).blob);
     });
     const doc = new DOMParser().parseFromString(svg, "image/svg+xml");
-    expect(Array.from(doc.querySelectorAll("text"), (node) => node.textContent)).toEqual([
-      "root {1}", "order [2]", "0: 7", '1: "x&y"',
-    ]);
+    expect(Array.from(doc.querySelectorAll("text"), (node) => node.textContent)).toEqual(["root {1}", "order [2]", "0: 7", '1: "x&y"']);
     expect(doc.querySelectorAll("path")).toHaveLength(3);
   });
 

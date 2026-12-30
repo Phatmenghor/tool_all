@@ -4,13 +4,7 @@ import { createHash, createPublicKey } from "node:crypto";
 import { describe, expect } from "vitest";
 import { kat, run } from "../../dev/__tests__/w4-harness";
 import { FX_CERT_PEM, FX_HS_SECRET, FX_JWKS_TEXT, FX_KEYS, FX_NOW } from "../core/fixtures";
-import {
-  FX_ACCESS_JWT,
-  FX_ACCESS_TOKEN_VALUE,
-  FX_ID_TOKEN,
-  FX_ID_TOKEN_BAD,
-  FX_OPAQUE_TOKEN,
-} from "../core/oauth-fixtures";
+import { FX_ACCESS_JWT, FX_ACCESS_TOKEN_VALUE, FX_ID_TOKEN, FX_ID_TOKEN_BAD, FX_OPAQUE_TOKEN } from "../core/oauth-fixtures";
 
 const CAT = "jwt-tools";
 const NOW = String(FX_NOW + 100);

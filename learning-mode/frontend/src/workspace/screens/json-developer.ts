@@ -33,7 +33,15 @@ const def = (inL: CodeLanguage, outL: CodeLanguage, basic: string[], extra: Tool
 /** JSON in, source code out. */
 const codegen = (slugs: string[], out: CodeLanguage, basic: string[]) => {
   const name = basic.find((option) => option === "rootName" || option === "collection");
-  return group(slugs, def(J, out, basic.filter((option) => option !== name), name ? { inlineOptions: [name] } : {}));
+  return group(
+    slugs,
+    def(
+      J,
+      out,
+      basic.filter((option) => option !== name),
+      name ? { inlineOptions: [name] } : {},
+    ),
+  );
 };
 
 const JSON_DEVELOPER_SCREENS: Entry[] = [

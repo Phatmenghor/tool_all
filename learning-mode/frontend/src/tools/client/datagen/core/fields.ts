@@ -392,8 +392,9 @@ const FIELDS: Record<string, FieldFn> = {
   salary: (c) => c.r.int(25, 400) * 10,
   hireDate: (c) => isoDate(c.anchor - c.r.int(30, 3650) * DAY),
   product: productName,
-  brand: (c) => (c.memo.pairInventoryFields ? c.r.pick(B.INVENTORY_CATEGORY_FACTS[inventoryProduct(c).category].brands) : c.r.pick(B.BRANDS)),
-  category: (c) => c.memo.pairInventoryFields ? B.form(inventoryProduct(c).category, kh(c)) : pickForm(c, B.PRODUCT_CATS),
+  brand: (c) =>
+    c.memo.pairInventoryFields ? c.r.pick(B.INVENTORY_CATEGORY_FACTS[inventoryProduct(c).category].brands) : c.r.pick(B.BRANDS),
+  category: (c) => (c.memo.pairInventoryFields ? B.form(inventoryProduct(c).category, kh(c)) : pickForm(c, B.PRODUCT_CATS)),
   sku,
   price: (c) => {
     const [lo, hi] = c.memo.pairInventoryFields ? B.INVENTORY_CATEGORY_FACTS[inventoryProduct(c).category].price : [1, 500];

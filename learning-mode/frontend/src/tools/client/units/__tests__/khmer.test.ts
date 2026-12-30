@@ -31,12 +31,20 @@ describe("unit report names follow the page language", () => {
 });
 
 describe("notes, remarks and unit names are Khmer on a Khmer page", () => {
-  const slugs = ["weight-mass-converter", "temperature-converter", "volume-capacity-converter", "speed-velocity-converter", "data-storage-converter", "css-typography-unit-converter"];
+  const slugs = [
+    "weight-mass-converter",
+    "temperature-converter",
+    "volume-capacity-converter",
+    "speed-velocity-converter",
+    "data-storage-converter",
+    "css-typography-unit-converter",
+  ];
   it("has no English sentence left", () => {
     document.documentElement.lang = "km";
     for (const slug of slugs) {
       const r = run(slug, { value: 1 }) as Record<string, unknown>;
-      for (const k of ["note", "factor"]) if (typeof r[k] === "string" && !/^1 /.test(r[k] as string)) expect(r[k]).toMatch(/[\u1780-\u17ff]/);
+      for (const k of ["note", "factor"])
+        if (typeof r[k] === "string" && !/^1 /.test(r[k] as string)) expect(r[k]).toMatch(/[\u1780-\u17ff]/);
       expect(String(r.note ?? "")).not.toMatch(/\b(is shown|follow|Decimal|different)\b/);
     }
     const names = (run("length-distance-converter", { value: 1 }).allUnits ?? []).map((u) => u.unit);
@@ -45,7 +53,9 @@ describe("notes, remarks and unit names are Khmer on a Khmer page", () => {
     expect(st).not.toContain("Nibble (4 bits)");
   });
   it("English notes are unchanged", () => {
-    expect(run("temperature-converter", { value: 1 }).factor).toBe("Temperature scales have different zero points, so one factor is not enough.");
+    expect(run("temperature-converter", { value: 1 }).factor).toBe(
+      "Temperature scales have different zero points, so one factor is not enough.",
+    );
     expect(run("speed-velocity-converter", { value: 1 }).note).toMatch(/^Mach is shown at sea level/);
     expect(run("length-distance-converter", { value: 1 }).allUnits?.map((u) => u.unit)).toContain("Thou (mil)");
   });

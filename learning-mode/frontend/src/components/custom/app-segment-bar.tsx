@@ -19,7 +19,11 @@ export interface AppSegmentBarProps {
 /* Segmented step bar: one tappable segment per step. The active one is tall, marked ones are lit. */
 export function AppSegmentBar({ count, active, marks = {}, onSelect, labelFor, className, ...aria }: AppSegmentBarProps) {
   return (
-    <div className={cn("flex items-center gap-1 rounded-xl bg-muted p-1 coarse:overflow-x-auto", className)} role="tablist" data-testid={aria["data-testid"]}>
+    <div
+      className={cn("flex items-center gap-1 rounded-xl bg-muted p-1 coarse:overflow-x-auto", className)}
+      role="tablist"
+      data-testid={aria["data-testid"]}
+    >
       {Array.from({ length: count }, (_, i) => i + 1).map((n) => {
         const marked = marks[n] ?? 0;
         const label = labelFor?.(n, marked) ?? `Step ${n}`;

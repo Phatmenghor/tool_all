@@ -230,13 +230,7 @@ describe("XML layouts and specialized output views", () => {
     expect(setText).toHaveBeenCalledWith("");
     expect(setValues).toHaveBeenCalledWith(expect.objectContaining({ source: expect.stringContaining("<order>") }));
 
-    rerender(
-      <XmlEditorLayout
-        {...baseProps}
-        detail={detailFor("soap-api-tester")}
-        shape={shapeFor("soap-api-tester")}
-      />,
-    );
+    rerender(<XmlEditorLayout {...baseProps} detail={detailFor("soap-api-tester")} shape={shapeFor("soap-api-tester")} />);
     expect(screen.getByTestId("xml-info-notice")).toHaveAttribute("role", "note");
   });
 
@@ -358,7 +352,16 @@ describe("XML layouts and specialized output views", () => {
         {...({
           detail: detailFor("xml-to-excel"),
           shape: shapeFor("xml-to-excel"),
-          runner: { output: { json: { rows: [["sku", "qty"], ["A01", "2"]] } } },
+          runner: {
+            output: {
+              json: {
+                rows: [
+                  ["sku", "qty"],
+                  ["A01", "2"],
+                ],
+              },
+            },
+          },
         } as unknown as LayoutProps)}
       />,
     );

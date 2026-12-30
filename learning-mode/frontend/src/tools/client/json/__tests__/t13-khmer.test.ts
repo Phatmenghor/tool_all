@@ -41,9 +41,20 @@ describe("JSON tools in Khmer", () => {
     ["json-compare", { input: '{"a":1}', input2: '{"a":2,"b":3}' }, ["Differences:", "added", "changed"]],
     ["json-tree-viewer", { input: DOC, depth: 1 }, ["deeper levels hidden"]],
     ["json-table-viewer", { input: '[{"a":1}]' }, ["Rows ", "page "]],
-    ["json-schema-compare", { input: '{"type":"object","properties":{"a":{"type":"string"}}}', input2: '{"type":"object","properties":{"b":{"type":"string"}},"required":["b"]}' }, ["difference", "removed", "added", "now required"]],
+    [
+      "json-schema-compare",
+      {
+        input: '{"type":"object","properties":{"a":{"type":"string"}}}',
+        input2: '{"type":"object","properties":{"b":{"type":"string"}},"required":["b"]}',
+      },
+      ["difference", "removed", "added", "now required"],
+    ],
     ["json-schema-compare", { input: '{"type":"string"}', input2: '{"type":"string"}' }, ["The two schemas"]],
-    ["json-schema-validator", { input: '{"a":"x"}', schema: '{"type":"object","properties":{"a":{"type":"number"}},"required":["b"]}' }, ["Invalid:", "problem", "must be", "must have required", "expected"]],
+    [
+      "json-schema-validator",
+      { input: '{"a":"x"}', schema: '{"type":"object","properties":{"a":{"type":"number"}},"required":["b"]}' },
+      ["Invalid:", "problem", "must be", "must have required", "expected"],
+    ],
     ["json-schema-validator", { input: '{"a":1}', schema: '{"type":"object"}' }, ["Valid: the JSON matches"]],
     ["json-schema-viewer", { input: '{"type":"object","properties":{"a":{"type":"string"}},"required":["a"]}' }, ["= required"]],
   ];

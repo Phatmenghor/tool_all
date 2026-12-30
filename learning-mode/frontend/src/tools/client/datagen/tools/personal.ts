@@ -184,7 +184,8 @@ export const personalTools: Record<string, Body> = {
         rows.push(person("dad", "father", "male", 30, 60, 0), person("mom", "mother", "female", 28, 58, 1));
         // No child may be born before the younger parent turned 18.
         const oldest = Math.min(25, Math.min(...rows.slice(-2).map((p) => p.age)) - 18);
-        for (let k = 0; k < kids; k++) rows.push(person(`kid${k}`, k % 2 ? "daughter" : "son", k % 2 ? "female" : "male", 1, oldest, 2 + k));
+        for (let k = 0; k < kids; k++)
+          rows.push(person(`kid${k}`, k % 2 ? "daughter" : "son", k % 2 ? "female" : "male", 1, oldest, 2 + k));
       }
       return emit(rows, run, "families");
     },

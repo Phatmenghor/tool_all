@@ -282,7 +282,8 @@ export const ARCHIVE_TABULAR_HANDLERS: Record<string, (p: ToolParams, files: Fil
         throw xErr("TOO_MANY_ROWS", runtimeT("engineErrors.archive.thisSheetHasMoreThan2", { US: MAX_CELLS.toLocaleString("en-US") }));
       const rws = rows.map((row) => Array.from({ length: columns }, (_, index) => cellText(row[index])));
       const text = quoteAll
-        ? rws.map((r) => r.map((c) => `"${(protect ? protectCell(c) : c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") + (crlf ? "\r\n" : "\n")
+        ? rws.map((r) => r.map((c) => `"${(protect ? protectCell(c) : c).replace(/"/g, '""')}"`).join(delim)).join(crlf ? "\r\n" : "\n") +
+          (crlf ? "\r\n" : "\n")
         : toCsvText(rws, delim, protect, crlf);
       outputs.push({ title: ws.name, text: bom ? `\ufeff${text}` : text, rows: rws.length });
     }

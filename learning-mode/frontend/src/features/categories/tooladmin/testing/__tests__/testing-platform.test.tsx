@@ -45,8 +45,16 @@ describe("banner", () => {
 });
 
 const base: TestingRow = {
-  toolId: "t1", slug: "a", name: "A", categoryName: "C", strategy: "SERVER_API", toolStatus: "TESTED",
-  automatedStatus: "NOT_TESTED", manualStatus: "NOT_TESTED", overallStatus: "PENDING", retestRequired: false,
+  toolId: "t1",
+  slug: "a",
+  name: "A",
+  categoryName: "C",
+  strategy: "SERVER_API",
+  toolStatus: "TESTED",
+  automatedStatus: "NOT_TESTED",
+  manualStatus: "NOT_TESTED",
+  overallStatus: "PENDING",
+  retestRequired: false,
 } as unknown as TestingRow;
 
 function cell(row: TestingRow, windows?: boolean) {

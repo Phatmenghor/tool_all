@@ -24,7 +24,11 @@ kat(category, "encoding-and-decoding-reference", "Native HTML decoding confirms 
 });
 
 kat(category, "base-encoding-reference", "Node Buffer computes Base16 and Base64 examples", async () => {
-  for (const [term, encoding] of [["base16", "hex"], ["base64", "base64"], ["base64url", "base64url"]] as const) {
+  for (const [term, encoding] of [
+    ["base16", "hex"],
+    ["base64", "base64"],
+    ["base64url", "base64url"],
+  ] as const) {
     const output = await entry("base-encoding-reference", "encodings", term);
     const encoded = Buffer.from("Hello").toString(encoding);
     expect(output.example).toBe('"Hello" -> ' + (term === "base16" ? encoded.toUpperCase() : encoded));
@@ -52,15 +56,14 @@ for (const [slug, codec, answers] of [
 
 kat(category, "ascii-reference", "RFC 20 printable ASCII range and code units", async () => {
   const output = await entries("ascii-reference", "printable");
-  expect(output.map(({ example }) => example)).toEqual(
-    Array.from({ length: 95 }, (_, i) => String.fromCharCode(i + 32)),
-  );
+  expect(output.map(({ example }) => example)).toEqual(Array.from({ length: 95 }, (_, i) => String.fromCharCode(i + 32)));
   expect(output[33]).toMatchObject({ term: "A", notes: "dec 65  hex 41  oct 101  bin 01000001" });
 });
 
 kat(category, "unicode-reference", "Native NFD normalisation for the canonically equivalent accented letter", async () => {
-  const output = (await run(category, "unicode-reference", { search: "NFD", locale: "en" })).matches
-    .find((item: Entry) => item.term === "Normalization");
+  const output = (await run(category, "unicode-reference", { search: "NFD", locale: "en" })).matches.find(
+    (item: Entry) => item.term === "Normalization",
+  );
   expect(output).toMatchObject({ example: '"\\u00e9".normalize("NFD").length === 2' });
   expect(Array.from("é".normalize("NFD"), (char) => char.codePointAt(0))).toEqual([0x65, 0x301]);
 });
@@ -83,7 +86,8 @@ kat(category, "utf-16-reference", "Node Buffer UTF-16 little-endian and byte-swa
 
 kat(category, "utf-32-reference", "Unicode scalar U+1F600 and hand-written UTF-32 bytes", async () => {
   expect(await entry("utf-32-reference", "examples", "U+1F600")).toMatchObject({
-    example: "😀", description: "UTF-32BE 00 01 F6 00; UTF-32LE 00 F6 01 00",
+    example: "😀",
+    description: "UTF-32BE 00 01 F6 00; UTF-32LE 00 F6 01 00",
   });
 });
 
@@ -102,15 +106,17 @@ for (const [slug, radix, answer] of [
 
 kat(category, "number-base-conversion-reference", "Hand-conversion of decimal 1000 to five radices", async () => {
   expect(await entry("number-base-conversion-reference", "table", "1000")).toMatchObject({
-    description: "bin 1111101000  oct 1750  hex 3E8", example: "base 36: RS", notes: "base 32: V8",
+    description: "bin 1111101000  oct 1750  hex 3E8",
+    example: "base 36: RS",
+    notes: "base 32: V8",
   });
 });
 
 kat(category, "url-encoding-reference", "Native encodeURIComponent encodes U+0020", async () => {
   const matches = (await run(category, "url-encoding-reference", { search: "Percent-encoding", locale: "en" })).matches;
-  expect(matches).toEqual(expect.arrayContaining([
-    expect.objectContaining({ term: "Percent-encoding", example: encodeURIComponent(" ") }),
-  ]));
+  expect(matches).toEqual(
+    expect.arrayContaining([expect.objectContaining({ term: "Percent-encoding", example: encodeURIComponent(" ") })]),
+  );
 });
 
 for (const dialect of ["html", "xml"] as const) {
@@ -120,7 +126,8 @@ for (const dialect of ["html", "xml"] as const) {
     const meta = dialect === "html" ? await entries(slug, "core") : (await run(category, slug, { locale: "en" })).matches;
     const parser = new DOMParser();
     for (const name of names) {
-      const decoded = parser.parseFromString(`<p>${name}</p>`, dialect === "html" ? "text/html" : "application/xml")
+      const decoded = parser
+        .parseFromString(`<p>${name}</p>`, dialect === "html" ? "text/html" : "application/xml")
         .querySelector("p")!.textContent;
       expect(meta).toEqual(expect.arrayContaining([expect.objectContaining({ term: name, example: decoded })]));
     }
@@ -160,7 +167,8 @@ kat(category, "compression-reference", "Node zlib emits RFC 1952 GZIP header byt
 
 kat(category, "endianness-reference", "Hand-reversed 32-bit integer bytes", async () => {
   expect(await entry("endianness-reference", "examples", "uint32 0x12345678")).toMatchObject({
-    example: "BE 12 34 56 78", notes: "LE 78 56 34 12",
+    example: "BE 12 34 56 78",
+    notes: "LE 78 56 34 12",
   });
 });
 

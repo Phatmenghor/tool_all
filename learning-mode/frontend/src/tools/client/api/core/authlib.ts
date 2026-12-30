@@ -461,10 +461,14 @@ export async function runNetwork(steps: NetStep[], o: Opts): Promise<{ text: str
       ]);
     }
   }
-  if (dry) parts.push(["Dry run", pick([
-      "Nothing was sent. Turn off dryRun to send the request from your browser (the target must allow CORS).",
-      "គ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ dryRun ដើម្បីផ្ញើសំណើពីកម្មវិធីរុករករបស់អ្នក (គោលដៅត្រូវអនុញ្ញាត CORS)។",
-    ])]);
+  if (dry)
+    parts.push([
+      "Dry run",
+      pick([
+        "Nothing was sent. Turn off dryRun to send the request from your browser (the target must allow CORS).",
+        "គ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ dryRun ដើម្បីផ្ញើសំណើពីកម្មវិធីរុករករបស់អ្នក (គោលដៅត្រូវអនុញ្ញាត CORS)។",
+      ]),
+    ]);
   return { text: report(parts), outcomes };
 }
 

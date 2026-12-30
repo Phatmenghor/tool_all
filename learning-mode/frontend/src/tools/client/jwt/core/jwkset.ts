@@ -105,7 +105,11 @@ export function summarizeJwk(j: Jwk) {
       }>`;
     else
       members[k] =
-        typeof v === "string" ? (v.length > 60 ? `${v.slice(0, 24)}...(${v.length} ${pick(["chars", "តួអក្សរ"])})` : v) : (JSON.stringify(v)?.slice(0, 80) ?? "");
+        typeof v === "string"
+          ? v.length > 60
+            ? `${v.slice(0, 24)}...(${v.length} ${pick(["chars", "តួអក្សរ"])})`
+            : v
+          : (JSON.stringify(v)?.slice(0, 80) ?? "");
   }
   return {
     kty: j.kty,

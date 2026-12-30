@@ -60,7 +60,7 @@ function PreviewButton({ icon, label, testId }: { icon: ReactNode; label: string
       data-testid={testId}
       className={cn(
         AUTH_BUTTON,
-        "cursor-not-allowed whitespace-normal py-2 text-[0.9375rem] hover:border-border-strong hover:bg-card active:scale-100",
+        "hover:border-border-strong cursor-not-allowed whitespace-normal py-2 text-[0.9375rem] hover:bg-card active:scale-100",
       )}
     >
       {icon}

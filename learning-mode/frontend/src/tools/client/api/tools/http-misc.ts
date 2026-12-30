@@ -203,8 +203,16 @@ const methodReference = defineTool({
     const fmt = o.choice("format", ["table", "json", "markdown"] as const, "table");
     if (fmt === "json")
       return out(JSON.stringify(METHODS_TABLE, null, 2) + "\n", "methods.json", "application/json", { found: METHODS_TABLE.length });
-    const labels: Record<string, string> = { yes: "បាទ/ចាស", no: "ទេ", rare: "កម្រ", none: "គ្មាន", allowed: "អនុញ្ញាត", expected: "រំពឹងថាមាន", "no-semantics": "គ្មានន័យកំណត់" };
-    const label = (key: string) => fmt === "table" ? pick([key, labels[key] ?? key]) : key;
+    const labels: Record<string, string> = {
+      yes: "បាទ/ចាស",
+      no: "ទេ",
+      rare: "កម្រ",
+      none: "គ្មាន",
+      allowed: "អនុញ្ញាត",
+      expected: "រំពឹងថាមាន",
+      "no-semantics": "គ្មានន័យកំណត់",
+    };
+    const label = (key: string) => (fmt === "table" ? pick([key, labels[key] ?? key]) : key);
     const yn = (b: boolean) => label(b ? "yes" : "no");
     const rows = METHODS_TABLE.map((m) => [
       m.method,

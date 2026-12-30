@@ -143,9 +143,11 @@ export function table(head: string[], rows: (string | number | boolean | null | 
       .replace(/\|/g, "\\|")
       .replace(/\r?\n/g, " ");
   const words = reportTable(head, rows);
-  return [`| ${words.head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, ...words.rows.map((r) => `| ${r.map(cell).join(" | ")} |`)].join(
-    "\n",
-  );
+  return [
+    `| ${words.head.join(" | ")} |`,
+    `| ${head.map(() => "---").join(" | ")} |`,
+    ...words.rows.map((r) => `| ${r.map(cell).join(" | ")} |`),
+  ].join("\n");
 }
 
 /** Reads a text option with the family size cap; rejects NUL bytes. */

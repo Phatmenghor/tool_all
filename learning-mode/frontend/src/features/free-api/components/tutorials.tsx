@@ -39,7 +39,7 @@ export default function Tutorials() {
         {TUTORIALS.map(([key, op], i) => (
           <li
             key={key}
-            className="flex min-h-[var(--control-md)] items-center gap-3 rounded-xl border border-border/70 bg-muted/20 px-3 py-2 transition-colors hover:border-strong hover:bg-muted/40 coarse:min-h-[var(--touch-target)]"
+            className="hover:border-strong flex min-h-[var(--control-md)] items-center gap-3 rounded-xl border border-border/70 bg-muted/20 px-3 py-2 transition-colors hover:bg-muted/40 coarse:min-h-[var(--touch-target)]"
           >
             <span
               className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium tabular-nums text-muted-foreground"

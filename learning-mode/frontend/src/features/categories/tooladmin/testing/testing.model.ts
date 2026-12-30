@@ -194,4 +194,3 @@ export function passAllApplicable(review: ManualReview): ManualReview {
 
 export const hasFailedItem = (checklist: Record<string, ItemValue>) =>
   Object.values(checklist).some((v) => v === "FAILED" || v === "PARTIAL");
-

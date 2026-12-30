@@ -308,7 +308,9 @@ export const validationMoreTools: Record<string, CronTool> = {
         const m = DIALECTS[id].minIntervalMinutes;
         if (m && minGap < m) {
           flagged += 1;
-          res.push(`${DIALECT_NAMES[id][0]}: ${say(["documented shortest interval", "ចន្លោះខ្លីបំផុតដែលបានបញ្ជាក់"], l.lang)} ${m} ${say(["min", "នាទី"], l.lang)}.`);
+          res.push(
+            `${DIALECT_NAMES[id][0]}: ${say(["documented shortest interval", "ចន្លោះខ្លីបំផុតដែលបានបញ្ជាក់"], l.lang)} ${m} ${say(["min", "នាទី"], l.lang)}.`,
+          );
         }
       }
       if (!flagged) res.push(say(["OK: the frequency is below the thresholds.", "OK៖ ប្រេកង់ទាបជាងកម្រិត។"], l.lang));
@@ -340,7 +342,10 @@ export const validationMoreTools: Record<string, CronTool> = {
       const l = loadCron(o, text);
       const runs = nextRuns(l.c, l.from, o.int("count", 200, 2, 1000), { zone: l.zone });
       if (runs.length < 2)
-        return out(`${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}\n${say(["Fewer than two runs exist.", "មានការដំណើរការតិចជាងពីរ។"], l.lang)}`, "cron-gaps.txt");
+        return out(
+          `${say(["Expression", "កន្សោម"], l.lang)}: ${l.expr}\n${say(["Fewer than two runs exist.", "មានការដំណើរការតិចជាងពីរ។"], l.lang)}`,
+          "cron-gaps.txt",
+        );
       const st = intervalStats(runs);
       return out(
         [
@@ -353,7 +358,10 @@ export const validationMoreTools: Record<string, CronTool> = {
           "",
           say(["Gaps (most common first):", "ចន្លោះ (ញឹកញាប់បំផុតមុន)៖"], l.lang),
           ...st.distinct.map((d) => `  ${duration(d.gap, l.lang).padEnd(18)} x ${d.times}`),
-          "\n" + (st.min === st.max ? say(["Evenly spaced.", "ចន្លោះស្មើគ្នា។"], l.lang) : say(["Uneven: the gaps differ.", "មិនស្មើ៖ ចន្លោះខុសគ្នា។"], l.lang)),
+          "\n" +
+            (st.min === st.max
+              ? say(["Evenly spaced.", "ចន្លោះស្មើគ្នា។"], l.lang)
+              : say(["Uneven: the gaps differ.", "មិនស្មើ៖ ចន្លោះខុសគ្នា។"], l.lang)),
         ].join("\n"),
         "cron-gaps.txt",
         { min: st.min, max: st.max },
@@ -545,9 +553,7 @@ function overlapTool(slug: string, kh: string, kind: "overlap" | "conflict", rel
       ),
     ],
     s: [
-      kind === "conflict"
-        ? { input: "0 2 * * *\n3 2 * * *\n30 3 * * *", from: FROM }
-        : { input: "0 * * * *\n*/15 * * * *", from: FROM },
+      kind === "conflict" ? { input: "0 2 * * *\n3 2 * * *\n30 3 * * *", from: FROM } : { input: "0 * * * *\n*/15 * * * *", from: FROM },
       { input: "0 2 * * *\n5 2 * * *\n30 3 * * *", from: FROM, window: 10 },
     ],
     rel,
@@ -579,7 +585,13 @@ function overlapTool(slug: string, kh: string, kind: "overlap" | "conflict", rel
         "",
         win
           ? `${say(["Counting runs that start within", "រាប់ការដំណើរការដែលចាប់ផ្តើមក្នុងរយៈ"], lang)} ${win / 60_000} ${say(["min of each other (conflicts)", "នាទីពីគ្នា (ការប៉ះទង្គិច)"], lang)}`
-          : say(["Counting only runs in the same minute (overlaps); set Window to also catch near misses.", "រាប់តែការដំណើរការក្នុងនាទីតែមួយ (ការត្រួតគ្នា)។ កំណត់ Window ដើម្បីចាប់ការជិតគ្នាផងដែរ។"], lang),
+          : say(
+              [
+                "Counting only runs in the same minute (overlaps); set Window to also catch near misses.",
+                "រាប់តែការដំណើរការក្នុងនាទីតែមួយ (ការត្រួតគ្នា)។ កំណត់ Window ដើម្បីចាប់ការជិតគ្នាផងដែរ។",
+              ],
+              lang,
+            ),
         "",
       ];
       if (!hits.length) res.push(say(["No overlap found in the next runs.", "រកមិនឃើញការត្រួតគ្នាក្នុងការដំណើរការបន្ទាប់ទេ។"], lang));

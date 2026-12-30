@@ -6,8 +6,42 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { output } from "./a03-util";
 
-const PATTERNS = ["# c", "build/", "*.log", "!important.log", ".env*", "!.env.example", "/root.txt", "docs/*.md", "**/node_modules", "file?.[ch]", "logs/", "!logs/keep.log", "a/**/z"].join("\n");
-const PATHS = ["build/x.o", "src/build/y.o", "app.log", "important.log", "src/app.log", ".env", ".env.example", "root.txt", "sub/root.txt", "docs/a.md", "docs/sub/b.md", "web/node_modules/p/i.js", "file1.c", "file12.c", "logs/keep.log", "logs/other.txt", "a/z", "a/b/c/z", "keep.txt"];
+const PATTERNS = [
+  "# c",
+  "build/",
+  "*.log",
+  "!important.log",
+  ".env*",
+  "!.env.example",
+  "/root.txt",
+  "docs/*.md",
+  "**/node_modules",
+  "file?.[ch]",
+  "logs/",
+  "!logs/keep.log",
+  "a/**/z",
+].join("\n");
+const PATHS = [
+  "build/x.o",
+  "src/build/y.o",
+  "app.log",
+  "important.log",
+  "src/app.log",
+  ".env",
+  ".env.example",
+  "root.txt",
+  "sub/root.txt",
+  "docs/a.md",
+  "docs/sub/b.md",
+  "web/node_modules/p/i.js",
+  "file1.c",
+  "file12.c",
+  "logs/keep.log",
+  "logs/other.txt",
+  "a/z",
+  "a/b/c/z",
+  "keep.txt",
+];
 
 function gitIgnored(patterns: string, paths: string[]): Set<string> {
   const dir = mkdtempSync(join(tmpdir(), "a03-ig-"));
@@ -18,7 +52,11 @@ function gitIgnored(patterns: string, paths: string[]): Set<string> {
       mkdirSync(dirname(join(dir, p)), { recursive: true });
       writeFileSync(join(dir, p), "x");
     }
-    const listed = execFileSync("git", ["-C", dir, "-c", "core.excludesFile=/dev/null", "ls-files", "--others", "--ignored", "--exclude-standard"], { encoding: "utf8" });
+    const listed = execFileSync(
+      "git",
+      ["-C", dir, "-c", "core.excludesFile=/dev/null", "ls-files", "--others", "--ignored", "--exclude-standard"],
+      { encoding: "utf8" },
+    );
     return new Set(listed.split("\n").filter(Boolean));
   } finally {
     rmSync(dir, { recursive: true, force: true });
@@ -78,7 +116,11 @@ describe("A03 ignore tools against git", () => {
     try {
       execFileSync("git", ["init", "-q", dir]);
       writeFileSync(join(dir, ".gitattributes"), attrs + "\n");
-      truthLines = execFileSync("git", ["-C", dir, "-c", "core.attributesFile=/dev/null", "check-attr", "--all", "--", ...paths], { encoding: "utf8" }).split("\n").filter(Boolean);
+      truthLines = execFileSync("git", ["-C", dir, "-c", "core.attributesFile=/dev/null", "check-attr", "--all", "--", ...paths], {
+        encoding: "utf8",
+      })
+        .split("\n")
+        .filter(Boolean);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }

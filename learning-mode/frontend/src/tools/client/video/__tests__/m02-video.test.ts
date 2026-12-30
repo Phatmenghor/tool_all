@@ -9,16 +9,33 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { FileOut } from "../../shared/report";
 
 const hasMedia = ["ffmpeg", "ffprobe"].every((bin) => spawnSync(bin, ["-version"]).status === 0);
-const canvas = await import("@napi-rs/canvas").then(() => true, () => false);
+const canvas = await import("@napi-rs/canvas").then(
+  () => true,
+  () => false,
+);
 const dir = mkdtempSync(join(tmpdir(), "m02-video-"));
 let engines: typeof import("../index").VIDEO_ENGINES;
 
 function clip(name: string, { seconds = 1, size = "64x48", rate = 10, sound = true } = {}) {
   const path = join(dir, name);
   execFileSync("ffmpeg", [
-    "-v", "error", "-y", "-f", "lavfi", "-t", String(seconds), "-i", `color=red:s=${size}:r=${rate}`,
+    "-v",
+    "error",
+    "-y",
+    "-f",
+    "lavfi",
+    "-t",
+    String(seconds),
+    "-i",
+    `color=red:s=${size}:r=${rate}`,
     ...(sound ? ["-f", "lavfi", "-t", String(seconds), "-i", "sine=frequency=440:sample_rate=48000", "-c:a", "aac"] : []),
-    "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", path,
+    "-c:v",
+    "libx264",
+    "-preset",
+    "ultrafast",
+    "-pix_fmt",
+    "yuv420p",
+    path,
   ]);
   return new File([new Uint8Array(readFileSync(path))], name, { type: "video/mp4" });
 }
@@ -32,7 +49,9 @@ const code = (slug: string, files: File[], options: Record<string, unknown> = {}
 async function probe(out: FileOut) {
   const path = join(dir, `out-${out.filename}`);
   writeFileSync(path, Buffer.from(await out.blob.arrayBuffer()));
-  const info = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-count_frames", "-of", "json", path]).toString());
+  const info = JSON.parse(
+    execFileSync("ffprobe", ["-v", "error", "-show_streams", "-show_format", "-count_frames", "-of", "json", path]).toString(),
+  );
   return {
     format: info.format.format_name as string,
     seconds: Number(info.format.duration),
@@ -170,7 +189,9 @@ describe.skipIf(!hasMedia || !canvas)("video tools: refusals, limits and options
   });
 
   it("animated trim ends and a mixed-transition merge keep the expected length", async () => {
-    const trimmed = await probe(await run("video-trimmer-cutter", [clip("two.mp4", { seconds: 2 })], { intro: "fade", outro: "wipe", to: "mp4" }));
+    const trimmed = await probe(
+      await run("video-trimmer-cutter", [clip("two.mp4", { seconds: 2 })], { intro: "fade", outro: "wipe", to: "mp4" }),
+    );
     expect(trimmed.seconds).toBeCloseTo(2, 0);
     // three 1 s clips overlapping by 1/2.2 s at most: 3 - 2 x 0.45
     const merged = await run("video-merger-concatenator", [one, one, one], { transition: "mixed", transition_s: 3, fps: 10 });

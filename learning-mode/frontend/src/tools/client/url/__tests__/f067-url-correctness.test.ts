@@ -60,7 +60,10 @@ kat(C, "domain-name-comparison", "node domainToASCII equality; empty rejected", 
 });
 
 kat(C, "duplicate-url-detector", "hand-grouped equivalents (slash, www, case, tracking, http)", async () => {
-  const r = await R("duplicate-url-detector", "https://example.com/a/\nhttp://www.example.com/A?utm_source=x\nhttps://example.com/a\nhttps://example.com/b");
+  const r = await R(
+    "duplicate-url-detector",
+    "https://example.com/a/\nhttp://www.example.com/A?utm_source=x\nhttps://example.com/a\nhttps://example.com/b",
+  );
   expect(r.urls).toBe(4);
   expect(r.duplicateGroups).toBe(1);
   expect(r.redundantUrls).toBe(2);
@@ -68,7 +71,10 @@ kat(C, "duplicate-url-detector", "hand-grouped equivalents (slash, www, case, tr
 });
 
 kat(C, "duplicate-content-url-analyzer", "hand grouping of page=1, m. and fbclid variants", async () => {
-  const r = await R("duplicate-content-url-analyzer", "https://example.com/p?page=1\nhttps://example.com/p\nhttps://m.example.com/p?fbclid=1\nhttps://example.com/other");
+  const r = await R(
+    "duplicate-content-url-analyzer",
+    "https://example.com/p?page=1\nhttps://example.com/p\nhttps://m.example.com/p?fbclid=1\nhttps://example.com/other",
+  );
   expect(r.candidateGroups).toBe(1);
   expect(r.affectedUrls).toBe(3);
   expect(r.groups[0].urls.map((u: any) => u.url)).toContain("https://m.example.com/p?fbclid=1");
@@ -112,7 +118,12 @@ kat(C, "internationalized-domain-name-inspector", "node domainToASCII/Unicode an
 
 kat(C, "internal-link-extractor", "WHATWG URL host comparison", async () => {
   const html = '<a href="/a">x</a><a href="https://other.com/b">y</a><a href="#f">z</a><a href="https://sub.e.com/c">w</a>';
-  const r = await R("internal-link-extractor", html, { baseUrl: "https://e.com/", subdomainsInternal: true, anchorsOnly: true, unique: false });
+  const r = await R("internal-link-extractor", html, {
+    baseUrl: "https://e.com/",
+    subdomainsInternal: true,
+    anchorsOnly: true,
+    unique: false,
+  });
   const urls = (r.links as any[]).map((l) => l.url);
   expect(urls).toContain(new URL("/a", "https://e.com/").href);
   expect(urls).toContain("https://sub.e.com/c");
@@ -121,7 +132,12 @@ kat(C, "internal-link-extractor", "WHATWG URL host comparison", async () => {
 });
 kat(C, "external-link-extractor", "WHATWG URL host comparison, mailto excluded", async () => {
   const html = '<a href="/a">x</a><a href="https://other.com/b">y</a><a href="mailto:a@b.c">z</a>';
-  const r = await R("external-link-extractor", html, { baseUrl: "https://e.com/", subdomainsInternal: true, anchorsOnly: true, unique: false });
+  const r = await R("external-link-extractor", html, {
+    baseUrl: "https://e.com/",
+    subdomainsInternal: true,
+    anchorsOnly: true,
+    unique: false,
+  });
   expect((r.links as any[]).map((l) => l.url)).toEqual(["https://other.com/b"]);
   await rejects("external-link-extractor", html, { baseUrl: "" });
 });
@@ -180,7 +196,8 @@ kat(C, "docker-registry-url-parser", "OCI distribution reference grammar by hand
 });
 
 kat(C, "empty input is rejected by generators", "hand: required-field validation", async () => {
-  for (const s of ["custom-url-generator", "hreflang-url-generator", "dynamic-route-generator", "express-route-generator"]) await rejects(s, "");
+  for (const s of ["custom-url-generator", "hreflang-url-generator", "dynamic-route-generator", "express-route-generator"])
+    await rejects(s, "");
   await rejects("email-campaign-url-builder", "");
   await rejects("google-analytics-campaign-url-builder", "");
   await rejects("dynamic-url-generator", "");

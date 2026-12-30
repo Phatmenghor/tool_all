@@ -63,9 +63,7 @@ export function useInfiniteList<T extends { id: string | number }>({
       .catch(() => {
         if (controller.signal.aborted) return;
         setState((prev) =>
-          prev.key === queryKey
-            ? { ...prev, failed: true }
-            : { key: queryKey, items: [], total: 0, hasMore: true, pages: 0, failed: true },
+          prev.key === queryKey ? { ...prev, failed: true } : { key: queryKey, items: [], total: 0, hasMore: true, pages: 0, failed: true },
         );
       });
     return () => controller.abort();

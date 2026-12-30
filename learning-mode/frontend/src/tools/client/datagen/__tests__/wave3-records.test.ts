@@ -44,13 +44,19 @@ async function outputColumns(result: TextOut | FileOut, format: string, table: s
       return execFileSync("sqlite3", [":memory:"], {
         encoding: "utf8",
         input: `CREATE TABLE "${table}" ("${column}" INTEGER);\n${text}\nSELECT "${column}" FROM "${table}" ORDER BY rowid;`,
-      }).trim().split("\n").map(Number);
+      })
+        .trim()
+        .split("\n")
+        .map(Number);
     case "toml":
-      return text.trim().split(/\n\n/).map((block) => {
-        const match = new RegExp(`^\\[\\[${table}\\]\\]\\n${column} = (-?\\d+)$`).exec(block);
-        expect(match).not.toBeNull();
-        return Number(match?.[1]);
-      });
+      return text
+        .trim()
+        .split(/\n\n/)
+        .map((block) => {
+          const match = new RegExp(`^\\[\\[${table}\\]\\]\\n${column} = (-?\\d+)$`).exec(block);
+          expect(match).not.toBeNull();
+          return Number(match?.[1]);
+        });
     default:
       throw Error(`Missing parser for ${format}`);
   }
@@ -62,7 +68,8 @@ for (const [i, [slug, format]] of Object.entries(recordCases).entries()) {
     const column = `check_${i}`;
     const table = `fixture_${i}`;
     const result = await DG_ENGINES[slug]({
-      text: "", options: { count: 3, seed: slug, fields: `${column}:seq(${start};-7)`, table, format, nullPercent: 0 },
+      text: "",
+      options: { count: 3, seed: slug, fields: `${column}:seq(${start};-7)`, table, format, nullPercent: 0 },
     });
     expect(await outputColumns(result as TextOut | FileOut, format, table, column)).toEqual([start, start - 7, start - 14]);
   });
@@ -70,7 +77,8 @@ for (const [i, [slug, format]] of Object.entries(recordCases).entries()) {
 
 it("[large-dataset-generator] preserves all 50,000 values through CSV", async () => {
   const result = await DG_ENGINES["large-dataset-generator"]({
-    text: "", options: { count: 50_000, seed: "large", fields: "index:seq(8;3)", format: "csv" },
+    text: "",
+    options: { count: 50_000, seed: "large", fields: "index:seq(8;3)", format: "csv" },
   });
   const output = await outputColumns(result as TextOut, "csv", "", "index");
   expect(output).toEqual(Array.from({ length: 50_000 }, (_, i) => 8 + 3 * i));

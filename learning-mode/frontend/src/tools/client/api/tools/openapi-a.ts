@@ -347,8 +347,12 @@ export function renderIssues(issues: Issue[]): string {
   const severity = { warning: "ព្រមាន", error: "កំហុស", info: "ព័ត៌មាន" };
   if (!issues.length) return "No findings.\n";
   return (
-    issues.map((i) => `${pick([i.severity.toUpperCase(), severity[i.severity]]).padEnd(7)} ${i.rule.padEnd(30)} ${i.pointer || "/"}\n        ${i.message}`).join("\n") +
-    "\n"
+    issues
+      .map(
+        (i) =>
+          `${pick([i.severity.toUpperCase(), severity[i.severity]]).padEnd(7)} ${i.rule.padEnd(30)} ${i.pointer || "/"}\n        ${i.message}`,
+      )
+      .join("\n") + "\n"
   );
 }
 

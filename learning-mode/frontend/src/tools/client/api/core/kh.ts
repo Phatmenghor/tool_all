@@ -71,7 +71,8 @@ const HEAD: Record<string, string> = Object.assign(Object.create(null), {
   "Structural diff": "ភាពខុសគ្នាតាមរចនាសម្ព័ន្ធ",
   "Validate the id_token": "ផ្ទៀងផ្ទាត់ id_token",
   "Assertion lines (paste into the Assertion Testers)": "បន្ទាត់ការអះអាង (បិទភ្ជាប់ទៅក្នុងឧបករណ៍សាកល្បងការអះអាង)",
-  "CRUD coverage (a resource without full CRUD is fine when intentional)": "ការគ្របដណ្តប់ CRUD (ធនធានដែលគ្មាន CRUD ពេញលេញអាចទទួលយកបាន ប្រសិនបើដោយចេតនា)",
+  "CRUD coverage (a resource without full CRUD is fine when intentional)":
+    "ការគ្របដណ្តប់ CRUD (ធនធានដែលគ្មាន CRUD ពេញលេញអាចទទួលយកបាន ប្រសិនបើដោយចេតនា)",
   "Data outline": "គ្រោងទិន្នន័យ",
   "Error codes": "កូដកំហុស",
   "Message sequence (graphql-transport-ws)": "លំដាប់សារ (graphql-transport-ws)",
@@ -96,7 +97,8 @@ const HEAD: Record<string, string> = Object.assign(Object.create(null), {
   "Equivalent cURL (gRPC-Web)": "cURL សមមូល (gRPC-Web)",
   "Equivalent command": "ពាក្យបញ្ជាសមមូល",
   "Equivalent grpcurl (native gRPC)": "grpcurl សមមូល (gRPC ដើម)",
-  "Equivalent commands (run in a terminal; these CAN send custom headers)": "ពាក្យបញ្ជាសមមូល (ដំណើរការក្នុង terminal ហើយអាចផ្ញើ header ផ្ទាល់ខ្លួនបាន)",
+  "Equivalent commands (run in a terminal; these CAN send custom headers)":
+    "ពាក្យបញ្ជាសមមូល (ដំណើរការក្នុង terminal ហើយអាចផ្ញើ header ផ្ទាល់ខ្លួនបាន)",
   "Filter validation": "ការផ្ទៀងផ្ទាត់តម្រង",
   "Frame simulation (request direction, gRPC wire format)": "ការក្លែងធ្វើ frame (ទិសសំណើ ទ្រង់ទ្រាយ gRPC wire)",
   "Handshake sent by the browser": "Handshake ដែលកម្មវិធីរុករកផ្ញើ",
@@ -150,7 +152,8 @@ const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   "Dry run: no real attempts were made.": "Dry run៖ មិនមានការព្យាយាមពិតប្រាកដទេ។",
   "No problems found.": "រកមិនឃើញបញ្ហាទេ។",
   "No contract problems found.": "រកមិនឃើញបញ្ហាកិច្ចសន្យាទេ។",
-  "Not evaluated in a dry run. After a real send these checks run:": "មិនត្រូវបានវាយតម្លៃក្នុង dry run ទេ។ បន្ទាប់ពីផ្ញើពិតប្រាកដ ការពិនិត្យទាំងនេះនឹងដំណើរការ៖",
+  "Not evaluated in a dry run. After a real send these checks run:":
+    "មិនត្រូវបានវាយតម្លៃក្នុង dry run ទេ។ បន្ទាប់ពីផ្ញើពិតប្រាកដ ការពិនិត្យទាំងនេះនឹងដំណើរការ៖",
   "Local validation: ok": "ការផ្ទៀងផ្ទាត់ក្នុងម៉ាស៊ីន៖ ល្អ",
   "Schema validation: OK": "ការផ្ទៀងផ្ទាត់ schema៖ ល្អ",
   "Signature VALID (HS256).": "ហត្ថលេខាត្រឹមត្រូវ (HS256)។",
@@ -219,10 +222,13 @@ const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   "Developers trust data from third-party APIs more than user input, so a compromised upstream attacks your service.":
     "អ្នកអភិវឌ្ឍទុកចិត្តទិន្នន័យពី API ភាគីទីបីជាងការបញ្ចូលរបស់អ្នកប្រើ ដូច្នេះ upstream ដែលត្រូវបានលួចចូលវាយប្រហារសេវារបស់អ្នក។",
   "Check that the caller owns or may access the object in every handler.": "ពិនិត្យថាអ្នកហៅជាម្ចាស់ ឬអាចចូលដំណើរការវត្ថុក្នុងគ្រប់ handler។",
-  "Use unpredictable ids (UUIDv4) as defence in depth, not as the control.": "ប្រើលេខសម្គាល់ដែលទាយមិនបាន (UUIDv4) ជាការការពារបន្ថែម មិនមែនជាការគ្រប់គ្រងសំខាន់ទេ។",
+  "Use unpredictable ids (UUIDv4) as defence in depth, not as the control.":
+    "ប្រើលេខសម្គាល់ដែលទាយមិនបាន (UUIDv4) ជាការការពារបន្ថែម មិនមែនជាការគ្រប់គ្រងសំខាន់ទេ។",
   "Write tests that call each endpoint with another user's id.": "សរសេរតេស្តដែលហៅ endpoint នីមួយៗដោយប្រើលេខសម្គាល់របស់អ្នកប្រើផ្សេង។",
-  "Rate-limit and monitor login, token and reset endpoints; support MFA.": "កំណត់អត្រា និងតាមដាន endpoint ចូលប្រើ token និងកំណត់ពាក្យសម្ងាត់ឡើងវិញ; គាំទ្រ MFA។",
-  "Validate JWT signature, algorithm, iss, aud and exp; short-lived tokens.": "ផ្ទៀងផ្ទាត់ហត្ថលេខា JWT, algorithm, iss, aud និង exp; ប្រើ token អាយុខ្លី។",
+  "Rate-limit and monitor login, token and reset endpoints; support MFA.":
+    "កំណត់អត្រា និងតាមដាន endpoint ចូលប្រើ token និងកំណត់ពាក្យសម្ងាត់ឡើងវិញ; គាំទ្រ MFA។",
+  "Validate JWT signature, algorithm, iss, aud and exp; short-lived tokens.":
+    "ផ្ទៀងផ្ទាត់ហត្ថលេខា JWT, algorithm, iss, aud និង exp; ប្រើ token អាយុខ្លី។",
   "Never accept credentials in URLs; protect password reset flows.": "កុំទទួលព័ត៌មានសម្ងាត់ក្នុង URL; ការពារលំហូរកំណត់ពាក្យសម្ងាត់ឡើងវិញ។",
   "Return explicit response DTOs, never whole entities.": "ត្រឡប់ DTO ការឆ្លើយតបច្បាស់លាស់ កុំត្រឡប់ entity ទាំងមូល។",
   "Allow-list writable fields; reject unknown properties.": "ដាក់បញ្ជីអនុញ្ញាតលើវាលដែលសរសេរបាន; បដិសេធលក្ខណៈមិនស្គាល់។",
@@ -233,13 +239,16 @@ const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   "Deny by default; require explicit roles for admin functions.": "បដិសេធតាមលំនាំដើម; តម្រូវតួនាទីច្បាស់លាស់សម្រាប់មុខងារអ្នកគ្រប់គ្រង។",
   "Review every method on every path (PUT/DELETE on read endpoints).": "ពិនិត្យគ្រប់វិធីលើគ្រប់ផ្លូវ (PUT/DELETE លើ endpoint សម្រាប់អាន)។",
   "Separate admin APIs from public APIs.": "បំបែក API អ្នកគ្រប់គ្រងពី API សាធារណៈ។",
-  "Identify flows with business value and cap their volume per user/device.": "កំណត់អត្តសញ្ញាណលំហូរដែលមានតម្លៃអាជីវកម្ម និងកំណត់បរិមាណក្នុងមួយអ្នកប្រើ/ឧបករណ៍។",
+  "Identify flows with business value and cap their volume per user/device.":
+    "កំណត់អត្តសញ្ញាណលំហូរដែលមានតម្លៃអាជីវកម្ម និងកំណត់បរិមាណក្នុងមួយអ្នកប្រើ/ឧបករណ៍។",
   "Add friction (CAPTCHA, step-up, delays) where abuse is likely.": "បន្ថែមឧបសគ្គ (CAPTCHA, step-up, ការពន្យារ) នៅកន្លែងដែលអាចមានការរំលោភ។",
   "Detect and block automated usage patterns.": "រកឃើញ និងរារាំងលំនាំប្រើប្រាស់ស្វ័យប្រវត្តិ។",
-  "Allow-list schemes, hosts and ports; resolve DNS and block private ranges.": "ដាក់បញ្ជីអនុញ្ញាតលើ scheme ម៉ាស៊ីន និងច្រក; ដោះស្រាយ DNS និងរារាំងជួរឯកជន។",
+  "Allow-list schemes, hosts and ports; resolve DNS and block private ranges.":
+    "ដាក់បញ្ជីអនុញ្ញាតលើ scheme ម៉ាស៊ីន និងច្រក; ដោះស្រាយ DNS និងរារាំងជួរឯកជន។",
   "Disable redirects or re-validate each hop.": "បិទការបញ្ជូនបន្ត ឬផ្ទៀងផ្ទាត់ឡើងវិញគ្រប់ជំហាន។",
   "Isolate fetchers in a network segment without internal access.": "ញែកផ្នែកទាញទិន្នន័យក្នុងចម្រៀកបណ្តាញដែលគ្មានការចូលដំណើរការផ្ទៃក្នុង។",
-  "Repeatable hardening and patching; remove default accounts and debug features.": "ការពង្រឹង និងជួសជុលដែលអាចធ្វើឡើងវិញ; ដកគណនីលំនាំដើម និងមុខងារ debug។",
+  "Repeatable hardening and patching; remove default accounts and debug features.":
+    "ការពង្រឹង និងជួសជុលដែលអាចធ្វើឡើងវិញ; ដកគណនីលំនាំដើម និងមុខងារ debug។",
   "Strict CORS, security headers, TLS everywhere.": "CORS តឹងរ៉ឹង, header សុវត្ថិភាព, TLS គ្រប់ទីកន្លែង។",
   "Generic error messages; review configuration in CI.": "សារកំហុសទូទៅ; ពិនិត្យការកំណត់ក្នុង CI។",
   "Keep an inventory of hosts, versions, environments and data flows.": "រក្សាបញ្ជីសារពើភ័ណ្ឌនៃម៉ាស៊ីន កំណែ បរិស្ថាន និងលំហូរទិន្នន័យ។",
@@ -261,21 +270,28 @@ const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   "Remove them or apply them.": "ដកចេញ ឬអនុវត្តវា។",
   "Require a write/delete scope.": "តម្រូវ scope សរសេរ/លុប។",
   "Require an admin scope or role (function-level authorization).": "តម្រូវ scope ឬតួនាទីអ្នកគ្រប់គ្រង (ការអនុញ្ញាតកម្រិតមុខងារ)។",
-  "Return a generic message and a correlation id; log the details server-side only.": "ត្រឡប់សារទូទៅ និង correlation id; កត់ត្រាព័ត៌មានលម្អិតតែនៅម៉ាស៊ីនបម្រើ។",
+  "Return a generic message and a correlation id; log the details server-side only.":
+    "ត្រឡប់សារទូទៅ និង correlation id; កត់ត្រាព័ត៌មានលម្អិតតែនៅម៉ាស៊ីនបម្រើ។",
   "Use a random 32+ byte secret from a secret manager.": "ប្រើសម្ងាត់ចៃដន្យ 32+ បៃ ពីកម្មវិធីគ្រប់គ្រងសម្ងាត់។",
-  "Verify the caller may access THIS object in every handler and test it with two users.": "ផ្ទៀងផ្ទាត់ថាអ្នកហៅអាចចូលដំណើរការវត្ថុនេះក្នុងគ្រប់ handler ហើយសាកល្បងជាមួយអ្នកប្រើពីរនាក់។",
+  "Verify the caller may access THIS object in every handler and test it with two users.":
+    "ផ្ទៀងផ្ទាត់ថាអ្នកហៅអាចចូលដំណើរការវត្ថុនេះក្នុងគ្រប់ handler ហើយសាកល្បងជាមួយអ្នកប្រើពីរនាក់។",
   'Add """description""" strings; they show up in tooling and docs.': 'បន្ថែមខ្សែអក្សរ """description"""; វាបង្ហាញក្នុងឧបករណ៍ និងឯកសារ។',
   "Clients must handle unknown union members; announce it.": "Client ត្រូវដោះស្រាយសមាជិក union មិនស្គាល់; ត្រូវប្រកាស។",
-  "Clients with exhaustive switches may break; announce it and make clients handle unknown values.": "Client ដែលមាន switch គ្រប់ករណីអាចខូច; ប្រកាស ហើយឱ្យ client ដោះស្រាយតម្លៃមិនស្គាល់។",
+  "Clients with exhaustive switches may break; announce it and make clients handle unknown values.":
+    "Client ដែលមាន switch គ្រប់ករណីអាចខូច; ប្រកាស ហើយឱ្យ client ដោះស្រាយតម្លៃមិនស្គាល់។",
   "Deprecate the enum value instead of removing it.": "សម្គាល់តម្លៃ enum ថាលែងប្រើ ជំនួសឱ្យការលុប។",
-  "Deprecate the field with @deprecated(reason:) first and remove it later.": "សម្គាល់វាលថាលែងប្រើជាមួយ @deprecated(reason:) ជាមុន ហើយលុបនៅពេលក្រោយ។",
+  "Deprecate the field with @deprecated(reason:) first and remove it later.":
+    "សម្គាល់វាលថាលែងប្រើជាមួយ @deprecated(reason:) ជាមុន ហើយលុបនៅពេលក្រោយ។",
   "Keep accepting the argument (ignore it) and deprecate it.": "នៅតែទទួល argument (មិនអើពើ) ហើយសម្គាល់ថាលែងប្រើ។",
-  "Keep the old type; add a new field with the new type and deprecate the old one.": "រក្សាប្រភេទចាស់; បន្ថែមវាលថ្មីជាមួយប្រភេទថ្មី ហើយសម្គាល់វាលចាស់ថាលែងប្រើ។",
-  "Keep the type and mark it @deprecated, or add it back; remove it only in a major version.": "រក្សាប្រភេទ ហើយសម្គាល់ @deprecated ឬបន្ថែមវាមកវិញ; លុបតែក្នុងកំណែធំ។",
+  "Keep the old type; add a new field with the new type and deprecate the old one.":
+    "រក្សាប្រភេទចាស់; បន្ថែមវាលថ្មីជាមួយប្រភេទថ្មី ហើយសម្គាល់វាលចាស់ថាលែងប្រើ។",
+  "Keep the type and mark it @deprecated, or add it back; remove it only in a major version.":
+    "រក្សាប្រភេទ ហើយសម្គាល់ @deprecated ឬបន្ថែមវាមកវិញ; លុបតែក្នុងកំណែធំ។",
   "Make the new input field optional or give it a default.": "ធ្វើឱ្យវាលបញ្ចូលថ្មីជាជម្រើស ឬផ្តល់តម្លៃលំនាំដើម។",
   "Safe for old clients; document the new argument.": "សុវត្ថិភាពសម្រាប់ client ចាស់; ចងក្រងឯកសារ argument ថ្មី។",
   // REST best-practice checks
-  "URL naming is lower-case kebab-case with no verbs, extensions or trailing slashes": "ឈ្មោះ URL ជា kebab-case អក្សរតូច គ្មានកិរិយាសព្ទ កន្ទុយឯកសារ ឬ slash ចុង",
+  "URL naming is lower-case kebab-case with no verbs, extensions or trailing slashes":
+    "ឈ្មោះ URL ជា kebab-case អក្សរតូច គ្មានកិរិយាសព្ទ កន្ទុយឯកសារ ឬ slash ចុង",
   "Collections are plural nouns": "Collection ជានាមពហុវចនៈ",
   "The API is versioned": "API មានកំណែ",
   "Nesting is at most 2 resource levels": "ការដាក់ជាន់ក្នុងមានយ៉ាងច្រើន 2 កម្រិតធនធាន",
@@ -301,27 +317,35 @@ const EXACT: Record<string, string> = Object.assign(Object.create(null), {
   "The JSON error contains diagnostic field(s): trace.": "កំហុស JSON មានវាលវិនិច្ឆ័យ៖ trace។",
   "The secret is shorter than 32 characters: brute-forceable.": "សម្ងាត់ខ្លីជាង 32 តួអក្សរ៖ អាចវាយប្រហារដោយកម្លាំងបាន។",
   "No exp claim: the token never expires.": "គ្មាន claim exp៖ token មិនដែលផុតកំណត់ទេ។",
-  "Self-signed: clients will not trust it unless it is pinned or added to a trust store.": "ចុះហត្ថលេខាដោយខ្លួនឯង៖ client នឹងមិនទុកចិត្តទេ លុះត្រាតែបានភ្ជាប់ ឬបន្ថែមក្នុង trust store។",
-  "No PKCE: required for public clients and recommended for all (RFC 9700).": "គ្មាន PKCE៖ ចាំបាច់សម្រាប់ client សាធារណៈ និងណែនាំសម្រាប់ទាំងអស់ (RFC 9700)។",
+  "Self-signed: clients will not trust it unless it is pinned or added to a trust store.":
+    "ចុះហត្ថលេខាដោយខ្លួនឯង៖ client នឹងមិនទុកចិត្តទេ លុះត្រាតែបានភ្ជាប់ ឬបន្ថែមក្នុង trust store។",
+  "No PKCE: required for public clients and recommended for all (RFC 9700).":
+    "គ្មាន PKCE៖ ចាំបាច់សម្រាប់ client សាធារណៈ និងណែនាំសម្រាប់ទាំងអស់ (RFC 9700)។",
   "No Secure attribute: the cookie also travels over plain HTTP.": "គ្មាន attribute Secure៖ cookie ក៏ធ្វើដំណើរលើ HTTP ធម្មតាដែរ។",
-  "JSON is always UTF-8: omit charset (it is not defined for application/json).": "JSON តែងតែជា UTF-8៖ លុប charset (មិនត្រូវបានកំណត់សម្រាប់ application/json)។",
+  "JSON is always UTF-8: omit charset (it is not defined for application/json).":
+    "JSON តែងតែជា UTF-8៖ លុប charset (មិនត្រូវបានកំណត់សម្រាប់ application/json)។",
   "Expires is more than 400 days away; browsers cap it.": "Expires ឆ្ងាយជាង 400 ថ្ងៃ; កម្មវិធីរុករកកំណត់ដែនកំណត់។",
   // network client notes
   "Compress the response and keep payloads small.": "បង្ហាប់ការឆ្លើយតប និងរក្សា payload ឱ្យតូច។",
   "Compressible: enable gzip/brotli on the wire.": "អាចបង្ហាប់បាន៖ បើក gzip/brotli លើបណ្តាញ។",
   "Compressible on the wire: no": "អាចបង្ហាប់លើបណ្តាញ៖ ទេ",
   "Compare in UTC epoch seconds, never local time strings.": "ប្រៀបធៀបជាវិនាទី epoch UTC កុំប្រើខ្សែម៉ោងក្នុងតំបន់។",
-  "Keep the window short (30 s - 5 min) and tell clients to sync with NTP.": "រក្សាបង្អួចឱ្យខ្លី (30 វិនាទី - 5 នាទី) ហើយប្រាប់ client ឱ្យធ្វើសមកាលកម្មជាមួយ NTP។",
-  "Reject anything outside the window AND remember the nonce/signature until the window ends.": "បដិសេធអ្វីក៏ដោយក្រៅបង្អួច ហើយចងចាំ nonce/ហត្ថលេខារហូតដល់បង្អួចបញ្ចប់។",
+  "Keep the window short (30 s - 5 min) and tell clients to sync with NTP.":
+    "រក្សាបង្អួចឱ្យខ្លី (30 វិនាទី - 5 នាទី) ហើយប្រាប់ client ឱ្យធ្វើសមកាលកម្មជាមួយ NTP។",
+  "Reject anything outside the window AND remember the nonce/signature until the window ends.":
+    "បដិសេធអ្វីក៏ដោយក្រៅបង្អួច ហើយចងចាំ nonce/ហត្ថលេខារហូតដល់បង្អួចបញ្ចប់។",
   "Handle trailers: the status arrives only at the end, after all messages.": "ដោះស្រាយ trailer៖ ស្ថានភាពមកដល់តែនៅចុងបញ្ចប់ បន្ទាប់ពីសារទាំងអស់។",
   "Respect flow control: a slow reader makes the sender block.": "គោរពការគ្រប់គ្រងលំហូរ៖ អ្នកអានយឺតធ្វើឱ្យអ្នកផ្ញើត្រូវរង់ចាំ។",
   "Set a deadline (-max-time) so a stuck stream cannot hang forever.": "កំណត់ deadline (-max-time) ដើម្បីកុំឱ្យ stream ជាប់គាំងរហូត។",
-  "It looks like a JWT: use the JWT Authentication Tester to inspect claims and expiry.": "វាមើលទៅដូច JWT៖ ប្រើ JWT Authentication Tester ដើម្បីពិនិត្យ claim និងកាលកំណត់។",
+  "It looks like a JWT: use the JWT Authentication Tester to inspect claims and expiry.":
+    "វាមើលទៅដូច JWT៖ ប្រើ JWT Authentication Tester ដើម្បីពិនិត្យ claim និងកាលកំណត់។",
   "a request without id is a notification: the server must not answer it": "សំណើដែលគ្មាន id ជា notification៖ ម៉ាស៊ីនបម្រើមិនត្រូវឆ្លើយទេ",
-  "the answer arrives within a few seconds (senders time out after 3 to 30 seconds)": "ចម្លើយមកដល់ក្នុងរយៈពេលប៉ុន្មានវិនាទី (អ្នកផ្ញើ timeout បន្ទាប់ពី 3 ដល់ 30 វិនាទី)",
+  "the answer arrives within a few seconds (senders time out after 3 to 30 seconds)":
+    "ចម្លើយមកដល់ក្នុងរយៈពេលប៉ុន្មានវិនាទី (អ្នកផ្ញើ timeout បន្ទាប់ពី 3 ដល់ 30 វិនាទី)",
   "the endpoint answers with a 2xx status (any 2xx)": "endpoint ឆ្លើយជាមួយស្ថានភាព 2xx (2xx ណាមួយ)",
   "the endpoint answers with a 2xx status (and echoes the challenge value)": "endpoint ឆ្លើយជាមួយស្ថានភាព 2xx (ហើយឆ្លុះតម្លៃ challenge)",
-  "Rule of thumb: never reuse or renumber a field, reserve what you delete, add instead of change.": "ច្បាប់ទូទៅ៖ កុំប្រើឡើងវិញ ឬដាក់លេខវាលថ្មី, បម្រុងទុកអ្វីដែលលុប, បន្ថែមជំនួសឱ្យការផ្លាស់ប្តូរ។",
+  "Rule of thumb: never reuse or renumber a field, reserve what you delete, add instead of change.":
+    "ច្បាប់ទូទៅ៖ កុំប្រើឡើងវិញ ឬដាក់លេខវាលថ្មី, បម្រុងទុកអ្វីដែលលុប, បន្ថែមជំនួសឱ្យការផ្លាស់ប្តូរ។",
 });
 
 /** Message templates with data: [pattern, replacement] (replacement uses $1.. for the captured identifiers and numbers). */
@@ -336,14 +360,26 @@ const PATTERNS: [RegExp, string][] = [
   [/^Verdict: PASS \((.+)\)$/, "សេចក្តីសន្និដ្ឋាន៖ ជាប់ ($1)"],
   [/^Verdict: FAIL(\s+)\((.+)\)$/, "សេចក្តីសន្និដ្ឋាន៖ បរាជ័យ$1($2)"],
   [/^Verdict: FAIL\s+Suggested version bump: (\w+)$/, "សេចក្តីសន្និដ្ឋាន៖ បរាជ័យ   កំណែដែលណែនាំឱ្យឡើង៖ $1"],
-  [/^Verdict: BREAKING CHANGES FOUND\s+\((\d+) breaking, (\d+) non-breaking, (\d+) deprecated\)$/, "សេចក្តីសន្និដ្ឋាន៖ រកឃើញការផ្លាស់ប្តូរដែលប៉ះពាល់  ($1 ប៉ះពាល់, $2 មិនប៉ះពាល់, $3 លែងប្រើ)"],
+  [
+    /^Verdict: BREAKING CHANGES FOUND\s+\((\d+) breaking, (\d+) non-breaking, (\d+) deprecated\)$/,
+    "សេចក្តីសន្និដ្ឋាន៖ រកឃើញការផ្លាស់ប្តូរដែលប៉ះពាល់  ($1 ប៉ះពាល់, $2 មិនប៉ះពាល់, $3 លែងប្រើ)",
+  ],
   [/^Suggested semver bump: (\w+)$/, "ការឡើងកំណែ semver ដែលណែនាំ៖ $1"],
   [/^Result: ALL PASSED \((\d+) of (\d+) assertions passed\)$/, "លទ្ធផល៖ ជាប់ទាំងអស់ (ជាប់ការអះអាង $1 ក្នុងចំណោម $2)"],
-  [/^Result: (\d+) passed, (\d+) failed, (\d+) not assessable of (\d+) checks$/, "លទ្ធផល៖ ជាប់ $1, បរាជ័យ $2, មិនអាចវាយតម្លៃ $3 ក្នុងចំណោមការពិនិត្យ $4"],
+  [
+    /^Result: (\d+) passed, (\d+) failed, (\d+) not assessable of (\d+) checks$/,
+    "លទ្ធផល៖ ជាប់ $1, បរាជ័យ $2, មិនអាចវាយតម្លៃ $3 ក្នុងចំណោមការពិនិត្យ $4",
+  ],
   [/^Header assertions: (\d+)\/(\d+) passed \(ALL PASS\)$/, "ការអះអាង header៖ ជាប់ $1/$2 (ជាប់ទាំងអស់)"],
   [/^Response assertions: (\d+)\/(\d+) passed \(ALL PASS\)$/, "ការអះអាងការឆ្លើយតប៖ ជាប់ $1/$2 (ជាប់ទាំងអស់)"],
-  [/^Collection "(.+)": (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/, 'Collection "$1"៖ កំហុស $2, ការព្រមាន $3, ចំណាំ $4។ ត្រឹមត្រូវ'],
-  [/^Environment file \((\w+)\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/, "ឯកសារ environment ($1)៖ កំហុស $2, ការព្រមាន $3, ចំណាំ $4។ ត្រឹមត្រូវ"],
+  [
+    /^Collection "(.+)": (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/,
+    'Collection "$1"៖ កំហុស $2, ការព្រមាន $3, ចំណាំ $4។ ត្រឹមត្រូវ',
+  ],
+  [
+    /^Environment file \((\w+)\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/,
+    "ឯកសារ environment ($1)៖ កំហុស $2, ការព្រមាន $3, ចំណាំ $4។ ត្រឹមត្រូវ",
+  ],
   [/^Final status: (.+)$/, "ស្ថានភាពចុងក្រោយ៖ $1"],
   [/^Error rate \(4xx\/5xx\): (.+)$/, "អត្រាកំហុស (4xx/5xx)៖ $1"],
   [/^Total response time: (.+)$/, "ពេលវេលាឆ្លើយតបសរុប៖ $1"],
@@ -364,7 +400,10 @@ const PATTERNS: [RegExp, string][] = [
   [/^Event types: (.+)$/, "ប្រភេទព្រឹត្តិការណ៍៖ $1"],
   [/^Fields counted: (\d+)\s+Aliased fields: (\d+)$/, "វាលដែលរាប់៖ $1   វាលដែលមាន alias៖ $2"],
   [/^Deepest nesting: (\d+) \(limit (\d+)\)$/, "ជម្រៅជាន់ក្នុងជ្រៅបំផុត៖ $1 (ដែនកំណត់ $2)"],
-  [/^Entries: (\d+) of (\d+) after filters\. This tool keeps no history: the list exists only in this run\.$/, "ធាតុ៖ $1 ក្នុងចំណោម $2 បន្ទាប់ពីត្រង។ ឧបករណ៍នេះមិនរក្សាប្រវត្តិទេ៖ បញ្ជីមានតែក្នុងការដំណើរការនេះ។"],
+  [
+    /^Entries: (\d+) of (\d+) after filters\. This tool keeps no history: the list exists only in this run\.$/,
+    "ធាតុ៖ $1 ក្នុងចំណោម $2 បន្ទាប់ពីត្រង។ ឧបករណ៍នេះមិនរក្សាប្រវត្តិទេ៖ បញ្ជីមានតែក្នុងការដំណើរការនេះ។",
+  ],
   [/^Body: (\d+) chars of GraphQL, (\d+) variables$/, "Body៖ GraphQL $1 តួអក្សរ, អថេរ $2"],
   [/^Body: (\d+) chars of GraphQL$/, "Body៖ GraphQL $1 តួអក្សរ"],
   [/^Security schemes \((\d+)\):$/, "គ្រោងការណ៍សុវត្ថិភាព ($1)៖"],
@@ -372,7 +411,10 @@ const PATTERNS: [RegExp, string][] = [
   [/^Line endings: (.+)$/, "ចុងបន្ទាត់៖ $1"],
   [/^Environment: (.+?)\s+\((\d+) variable\(s\), (\d+) marked secret\)$/, "Environment៖ $1  (អថេរ $2, សម្គាល់ជាសម្ងាត់ $3)"],
   [/^Reflection list \((\d+) name\(s\)\)$/, "បញ្ជី reflection (ឈ្មោះ $1)"],
-  [/^Schema summary: (\d+) object types, (\d+) interfaces, (\d+) unions, (\d+) enums, (\d+) input types, (\d+) scalars, (\d+) directives$/, "សេចក្តីសង្ខេប schema៖ object $1, interface $2, union $3, enum $4, input type $5, scalar $6, directive $7"],
+  [
+    /^Schema summary: (\d+) object types, (\d+) interfaces, (\d+) unions, (\d+) enums, (\d+) input types, (\d+) scalars, (\d+) directives$/,
+    "សេចក្តីសង្ខេប schema៖ object $1, interface $2, union $3, enum $4, input type $5, scalar $6, directive $7",
+  ],
   [/^Response time test \((\d+) samples\)$/, "សាកល្បងពេលវេលាឆ្លើយតប (គំរូ $1)"],
   [/^Replay \((\d+)x\), expecting status (\d+)$/, "ចាក់ឡើងវិញ ($1 ដង) រំពឹងស្ថានភាព $2"],
   [/^Action: call (.+)$/, "សកម្មភាព៖ ហៅ $1"],
@@ -398,7 +440,10 @@ const PATTERNS: [RegExp, string][] = [
   [/^Meaning:(\s+)(.+)$/, "អត្ថន័យ៖$1$2"],
   [/^Typical extensions: (.+)$/, "កន្ទុយឯកសារទូទៅ៖ $1"],
   [/^Recommended Content-Type: (.+)$/, "Content-Type ដែលណែនាំ៖ $1"],
-  [/^Half-close after message (\d+): the client sends END_STREAM \(empty DATA frame with the END_STREAM flag\)\.$/, "បិទពាក់កណ្តាលក្រោយសារ $1៖ client ផ្ញើ END_STREAM (DATA frame ទទេជាមួយទង់ END_STREAM)។"],
+  [
+    /^Half-close after message (\d+): the client sends END_STREAM \(empty DATA frame with the END_STREAM flag\)\.$/,
+    "បិទពាក់កណ្តាលក្រោយសារ $1៖ client ផ្ញើ END_STREAM (DATA frame ទទេជាមួយទង់ END_STREAM)។",
+  ],
   [/^Link: (.+)$/, "តំណ៖ $1"],
   [/^Variables? : (.+)$/, "អថេរ៖ $1"],
   [/^OK: (.+) matches (.+)$/, "ល្អ៖ $1 ត្រូវនឹង $2"],
@@ -418,7 +463,10 @@ const MSG: [RegExp, string][] = [
   [/^(\S+) was removed\.$/, "$1 ត្រូវបានលុប។"],
   [/^Field (\S+) changed type from (\S+) to (\S+)\.$/, "វាល $1 បានប្តូរប្រភេទពី $2 ទៅ $3។"],
   [/^(\d+) read operation\(s\) without authentication: (.+)$/, "ប្រតិបត្តិការអាន $1 ដោយគ្មានការផ្ទៀងផ្ទាត់៖ $2"],
-  [/^(\d+) operation\(s\) address an object by id: each needs an ownership check \(BOLA\): (.+)$/, "ប្រតិបត្តិការ $1 ចូលដំណើរការវត្ថុតាម id៖ នីមួយៗត្រូវពិនិត្យភាពជាម្ចាស់ (BOLA)៖ $2"],
+  [
+    /^(\d+) operation\(s\) address an object by id: each needs an ownership check \(BOLA\): (.+)$/,
+    "ប្រតិបត្តិការ $1 ចូលដំណើរការវត្ថុតាម id៖ នីមួយៗត្រូវពិនិត្យភាពជាម្ចាស់ (BOLA)៖ $2",
+  ],
   [/^(\d+) operation\(s\) checked, no significant authentication problem found\.$/, "បានពិនិត្យប្រតិបត្តិការ $1 រកមិនឃើញបញ្ហាផ្ទៀងផ្ទាត់សំខាន់ទេ។"],
   [/^Admin-looking paths without any scope or role: (.+)$/, "ផ្លូវដែលមើលទៅដូចអ្នកគ្រប់គ្រង ដោយគ្មាន scope ឬតួនាទី៖ $1"],
   [/^Declared scopes no operation requires: (.+)$/, "Scope ដែលបានប្រកាសតែគ្មានប្រតិបត្តិការតម្រូវ៖ $1"],
@@ -433,8 +481,14 @@ const MSG: [RegExp, string][] = [
   [/^(\d+) (?:Unauthorized)?:? ?must carry WWW-Authenticate\.$/, "$1 ត្រូវតែមាន WWW-Authenticate។"],
   [/^401 Unauthorized: must carry WWW-Authenticate\.$/, "401 Unauthorized៖ ត្រូវតែមាន WWW-Authenticate។"],
   [/^401 must include WWW-Authenticate \((.+)\)\.$/, "401 ត្រូវតែមាន WWW-Authenticate ($1)។"],
-  [/^Content-Length is (\d+) but the pasted body is (\d+) bytes \(pasting often loses the final newline\)\.$/, "Content-Length គឺ $1 ប៉ុន្តែ body ដែលបានបិទភ្ជាប់មាន $2 បៃ (ការបិទភ្ជាប់តែងបាត់ចុងបន្ទាត់)។"],
-  [/^no-store forbids storing the response, so max-age \/ public \/ immutable \/ stale-\* have no effect\.$/, "no-store ហាមរក្សាទុកការឆ្លើយតប ដូច្នេះ max-age / public / immutable / stale-* គ្មានប្រសិទ្ធភាព។"],
+  [
+    /^Content-Length is (\d+) but the pasted body is (\d+) bytes \(pasting often loses the final newline\)\.$/,
+    "Content-Length គឺ $1 ប៉ុន្តែ body ដែលបានបិទភ្ជាប់មាន $2 បៃ (ការបិទភ្ជាប់តែងបាត់ចុងបន្ទាត់)។",
+  ],
+  [
+    /^no-store forbids storing the response, so max-age \/ public \/ immutable \/ stale-\* have no effect\.$/,
+    "no-store ហាមរក្សាទុកការឆ្លើយតប ដូច្នេះ max-age / public / immutable / stale-* គ្មានប្រសិទ្ធភាព។",
+  ],
   [/^Variable "(.+)" looks secret and has a literal value\.$/, 'អថេរ "$1" មើលទៅដូចសម្ងាត់ ហើយមានតម្លៃដោយផ្ទាល់។'],
   [/^status (\d+ .+) matches expected (\d+)$/, "ស្ថានភាព $1 ត្រូវនឹងដែលរំពឹង $2"],
   [/^No Accept header: the server picks the representation\.$/, "គ្មាន header Accept៖ ម៉ាស៊ីនបម្រើជ្រើសទម្រង់តំណាង។"],
@@ -444,9 +498,12 @@ const MSG: [RegExp, string][] = [
 
 /* T25: remaining prose lines (notes, checklists, guide bullets). Whole-line matches; list prefixes are handled by khApiLine. */
 Object.assign(EXACT, {
-  "Credentials are read from environment variables (never hard-code secrets). Works on Windows PowerShell 5.1 and PowerShell 7+.": "ព័ត៌មានសម្ងាត់ត្រូវបានអានពីអថេរបរិស្ថាន (កុំដាក់សម្ងាត់ក្នុងកូដ)។ ដំណើរការលើ Windows PowerShell 5.1 និង PowerShell 7+។",
-  "The browser writes the multipart boundary and Content-Length itself; set no Content-Type header.": "កម្មវិធីរុករកសរសេរ multipart boundary និង Content-Length ដោយខ្លួនឯង កុំកំណត់ header Content-Type។",
-  "This tool reads and measures the file; it does not save it. Save with the cURL command below (add -OJ).": "ឧបករណ៍នេះអាន និងវាស់ឯកសារ ប៉ុន្តែមិនរក្សាទុកទេ។ រក្សាទុកដោយពាក្យបញ្ជា cURL ខាងក្រោម (បន្ថែម -OJ)។",
+  "Credentials are read from environment variables (never hard-code secrets). Works on Windows PowerShell 5.1 and PowerShell 7+.":
+    "ព័ត៌មានសម្ងាត់ត្រូវបានអានពីអថេរបរិស្ថាន (កុំដាក់សម្ងាត់ក្នុងកូដ)។ ដំណើរការលើ Windows PowerShell 5.1 និង PowerShell 7+។",
+  "The browser writes the multipart boundary and Content-Length itself; set no Content-Type header.":
+    "កម្មវិធីរុករកសរសេរ multipart boundary និង Content-Length ដោយខ្លួនឯង កុំកំណត់ header Content-Type។",
+  "This tool reads and measures the file; it does not save it. Save with the cURL command below (add -OJ).":
+    "ឧបករណ៍នេះអាន និងវាស់ឯកសារ ប៉ុន្តែមិនរក្សាទុកទេ។ រក្សាទុកដោយពាក្យបញ្ជា cURL ខាងក្រោម (បន្ថែម -OJ)។",
   "The request succeeded; the content depends on the method.": "សំណើបានជោគជ័យ ខ្លឹមសារអាស្រ័យលើវិធីសាស្ត្រ។",
   "Any cache may store it, even for authenticated requests.": "ឃ្លាំងសម្ងាត់ណាក៏អាចរក្សាទុកវាបាន សូម្បីសំណើដែលមានការផ្ទៀងផ្ទាត់។",
   "No current representation was found for the target resource.": "រកមិនឃើញទម្រង់តំណាងបច្ចុប្បន្នសម្រាប់ធនធានគោលដៅទេ។",
@@ -454,75 +511,123 @@ Object.assign(EXACT, {
   "Compressible on the wire: yes": "អាចបង្ហាប់លើខ្សែ៖ បាទ/ចាស",
   "Compressible on the wire: no": "អាចបង្ហាប់លើខ្សែ៖ ទេ",
   "Usually already compressed or binary: do not compress again.": "ជាធម្មតាបានបង្ហាប់រួចហើយ ឬជា binary៖ កុំបង្ហាប់ម្ដងទៀត។",
-  "The browser will not revalidate during the freshness lifetime, even on reload.": "កម្មវិធីរុករកនឹងមិនផ្ទៀងផ្ទាត់ឡើងវិញក្នុងអំឡុងពេលភាពស្រស់ទេ សូម្បីតែពេលផ្ទុកឡើងវិញ។",
+  "The browser will not revalidate during the freshness lifetime, even on reload.":
+    "កម្មវិធីរុករកនឹងមិនផ្ទៀងផ្ទាត់ឡើងវិញក្នុងអំឡុងពេលភាពស្រស់ទេ សូម្បីតែពេលផ្ទុកឡើងវិញ។",
   "Not stored by any cache (browser or CDN).": "មិនត្រូវបានរក្សាទុកដោយឃ្លាំងសម្ងាត់ណាមួយ (កម្មវិធីរុករក ឬ CDN)។",
   "Apply a partial modification described by the patch document.": "អនុវត្តការកែប្រែមួយផ្នែកតាមឯកសារ patch។",
   "Node fetch (the Cookie header can be set outside browsers):": "Node fetch (header Cookie អាចកំណត់បាននៅក្រៅកម្មវិធីរុករក)៖",
   "Server response headers:": "Header ការឆ្លើយតបរបស់ម៉ាស៊ីនបម្រើ៖",
   "Ranges overlap or touch: a server should coalesce them into fewer ranges.": "ជួរត្រួតគ្នា ឬប៉ះគ្នា៖ ម៉ាស៊ីនបម្រើគួររួមបញ្ចូលពួកវាជាជួរតិចជាងមុន។",
-  "The request lacks valid authentication credentials (it really means unauthenticated).": "សំណើខ្វះព័ត៌មានផ្ទៀងផ្ទាត់ត្រឹមត្រូវ (តាមពិតមានន័យថាមិនទាន់ផ្ទៀងផ្ទាត់)។",
-  "Brotli and Zstandard cannot be measured in the browser; they usually beat gzip by 10 to 25 percent on text.": "Brotli និង Zstandard មិនអាចវាស់ក្នុងកម្មវិធីរុករកបានទេ ពួកវាជាធម្មតាល្អជាង gzip ពី 10 ដល់ 25 ភាគរយលើអត្ថបទ។",
-  "Language matching here is RFC 4647 basic filtering (prefix match on whole subtags).": "ការផ្គូផ្គងភាសានៅទីនេះគឺជាការត្រងមូលដ្ឋាន RFC 4647 (ផ្គូផ្គងបុព្វបទលើ subtag ទាំងមូល)។",
-  "The status line of a browser response carries no version: the version is only visible through Resource Timing (same-origin, or when the server sends Timing-Allow-Origin).": "បន្ទាត់ស្ថានភាពនៃការឆ្លើយតបរបស់កម្មវិធីរុករកមិនមានកំណែទេ៖ កំណែអាចមើលឃើញតាម Resource Timing តែប៉ុណ្ណោះ (ប្រភពដូចគ្នា ឬពេលម៉ាស៊ីនបម្រើផ្ញើ Timing-Allow-Origin)។",
+  "The request lacks valid authentication credentials (it really means unauthenticated).":
+    "សំណើខ្វះព័ត៌មានផ្ទៀងផ្ទាត់ត្រឹមត្រូវ (តាមពិតមានន័យថាមិនទាន់ផ្ទៀងផ្ទាត់)។",
+  "Brotli and Zstandard cannot be measured in the browser; they usually beat gzip by 10 to 25 percent on text.":
+    "Brotli និង Zstandard មិនអាចវាស់ក្នុងកម្មវិធីរុករកបានទេ ពួកវាជាធម្មតាល្អជាង gzip ពី 10 ដល់ 25 ភាគរយលើអត្ថបទ។",
+  "Language matching here is RFC 4647 basic filtering (prefix match on whole subtags).":
+    "ការផ្គូផ្គងភាសានៅទីនេះគឺជាការត្រងមូលដ្ឋាន RFC 4647 (ផ្គូផ្គងបុព្វបទលើ subtag ទាំងមូល)។",
+  "The status line of a browser response carries no version: the version is only visible through Resource Timing (same-origin, or when the server sends Timing-Allow-Origin).":
+    "បន្ទាត់ស្ថានភាពនៃការឆ្លើយតបរបស់កម្មវិធីរុករកមិនមានកំណែទេ៖ កំណែអាចមើលឃើញតាម Resource Timing តែប៉ុណ្ណោះ (ប្រភពដូចគ្នា ឬពេលម៉ាស៊ីនបម្រើផ្ញើ Timing-Allow-Origin)។",
   "The password contains a colon (valid; the split is at the first colon).": "ពាក្យសម្ងាត់មានសញ្ញាសំណួរពីរចុច (ត្រឹមត្រូវ៖ ការបំបែកធ្វើនៅសញ្ញាពីរចុចដំបូង)។",
   "Show the key once; keep only the hash and a short lookup id.": "បង្ហាញសោតែម្ដង រក្សាទុកតែ hash និង id ស្វែងរកខ្លី។",
-  "Query placement leaks the key into server logs, browser history and Referer headers: prefer a header.": "ការដាក់ក្នុង query ធ្វើឱ្យសោលេចចូលកំណត់ហេតុម៉ាស៊ីនបម្រើ ប្រវត្តិកម្មវិធីរុករក និង header Referer៖ ចូលចិត្តប្រើ header។",
-  "Signature not verified (no secret supplied or the algorithm is asymmetric).": "ហត្ថលេខាមិនត្រូវបានផ្ទៀងផ្ទាត់ (មិនមានសម្ងាត់ ឬ algorithm ជា asymmetric)។",
-  "Send this from a trusted backend (confidential clients) and never put client_secret in browser code. The response contains access_token, token_type, expires_in and optionally refresh_token and id_token.": "ផ្ញើពី backend ដែលអាចទុកចិត្តបាន (client សម្ងាត់) ហើយកុំដាក់ client_secret ក្នុងកូដកម្មវិធីរុករក។ ការឆ្លើយតបមាន access_token, token_type, expires_in និងជាជម្រើស refresh_token និង id_token។",
-  "Signature against the provider JWKS (jwks_uri) with an allow-listed algorithm": "ហត្ថលេខាប្រៀបធៀបនឹង JWKS របស់អ្នកផ្តល់ (jwks_uri) ជាមួយ algorithm ក្នុងបញ្ជីអនុញ្ញាត",
-  "Passwords come from the environment variables P12_PASS, TRUST_PASS, SSL_KEYSTORE_PASSWORD and SSL_TRUSTSTORE_PASSWORD; set them in your shell or secret manager.": "ពាក្យសម្ងាត់មកពីអថេរបរិស្ថាន P12_PASS, TRUST_PASS, SSL_KEYSTORE_PASSWORD និង SSL_TRUSTSTORE_PASSWORD៖ កំណត់ក្នុង shell ឬកម្មវិធីគ្រប់គ្រងសម្ងាត់របស់អ្នក។",
-  "Keep private keys out of source control; use short-lived client certificates and revocation (CRL/OCSP).": "កុំដាក់សោឯកជនក្នុងប្រព័ន្ធគ្រប់គ្រងកូដ ប្រើវិញ្ញាបនបត្រ client អាយុខ្លី និងការដកហូត (CRL/OCSP)។",
+  "Query placement leaks the key into server logs, browser history and Referer headers: prefer a header.":
+    "ការដាក់ក្នុង query ធ្វើឱ្យសោលេចចូលកំណត់ហេតុម៉ាស៊ីនបម្រើ ប្រវត្តិកម្មវិធីរុករក និង header Referer៖ ចូលចិត្តប្រើ header។",
+  "Signature not verified (no secret supplied or the algorithm is asymmetric).":
+    "ហត្ថលេខាមិនត្រូវបានផ្ទៀងផ្ទាត់ (មិនមានសម្ងាត់ ឬ algorithm ជា asymmetric)។",
+  "Send this from a trusted backend (confidential clients) and never put client_secret in browser code. The response contains access_token, token_type, expires_in and optionally refresh_token and id_token.":
+    "ផ្ញើពី backend ដែលអាចទុកចិត្តបាន (client សម្ងាត់) ហើយកុំដាក់ client_secret ក្នុងកូដកម្មវិធីរុករក។ ការឆ្លើយតបមាន access_token, token_type, expires_in និងជាជម្រើស refresh_token និង id_token។",
+  "Signature against the provider JWKS (jwks_uri) with an allow-listed algorithm":
+    "ហត្ថលេខាប្រៀបធៀបនឹង JWKS របស់អ្នកផ្តល់ (jwks_uri) ជាមួយ algorithm ក្នុងបញ្ជីអនុញ្ញាត",
+  "Passwords come from the environment variables P12_PASS, TRUST_PASS, SSL_KEYSTORE_PASSWORD and SSL_TRUSTSTORE_PASSWORD; set them in your shell or secret manager.":
+    "ពាក្យសម្ងាត់មកពីអថេរបរិស្ថាន P12_PASS, TRUST_PASS, SSL_KEYSTORE_PASSWORD និង SSL_TRUSTSTORE_PASSWORD៖ កំណត់ក្នុង shell ឬកម្មវិធីគ្រប់គ្រងសម្ងាត់របស់អ្នក។",
+  "Keep private keys out of source control; use short-lived client certificates and revocation (CRL/OCSP).":
+    "កុំដាក់សោឯកជនក្នុងប្រព័ន្ធគ្រប់គ្រងកូដ ប្រើវិញ្ញាបនបត្រ client អាយុខ្លី និងការដកហូត (CRL/OCSP)។",
   "Never reflect the Origin header without checking it against the allow-list.": "កុំឆ្លុះ header Origin ដោយមិនពិនិត្យនឹងបញ្ជីអនុញ្ញាតឱ្យសោះ។",
-  "Only the legacy X-RateLimit-* names are used; the IETF draft uses RateLimit-Limit / RateLimit-Remaining / RateLimit-Reset.": "ប្រើតែឈ្មោះ X-RateLimit-* ចាស់ប៉ុណ្ណោះ ព្រាង IETF ប្រើ RateLimit-Limit / RateLimit-Remaining / RateLimit-Reset។",
-  "Return only the fields the client needs, never secrets, and mask personal data (for example the last 4 card digits).": "ត្រឡប់តែវាលដែល client ត្រូវការ កុំឱ្យមានសម្ងាត់ ហើយបិទបាំងទិន្នន័យផ្ទាល់ខ្លួន (ឧទាហរណ៍ លេខកាតបួនខ្ទង់ចុងក្រោយ)។",
-  "No common variation reproduces it: check the secret (encoding of the key: raw text vs base64), the body bytes and the timestamp/nonce values.": "គ្មានបំរែបំរួលទូទៅណាបង្កើតឡើងវិញបានទេ៖ ពិនិត្យសម្ងាត់ (ការអ៊ិនកូដសោ៖ អត្ថបទដើម ឬ base64) បៃ body និងតម្លៃ timestamp/nonce។",
-  "Include both (and method, path, body hash) in the signed canonical string so they cannot be swapped.": "បញ្ចូលទាំងពីរ (និងវិធីសាស្ត្រ ផ្លូវ hash របស់ body) ក្នុងខ្សែអក្សរ canonical ដែលបានចុះហត្ថលេខា ដើម្បីកុំឱ្យអាចប្តូរគ្នាបាន។",
+  "Only the legacy X-RateLimit-* names are used; the IETF draft uses RateLimit-Limit / RateLimit-Remaining / RateLimit-Reset.":
+    "ប្រើតែឈ្មោះ X-RateLimit-* ចាស់ប៉ុណ្ណោះ ព្រាង IETF ប្រើ RateLimit-Limit / RateLimit-Remaining / RateLimit-Reset។",
+  "Return only the fields the client needs, never secrets, and mask personal data (for example the last 4 card digits).":
+    "ត្រឡប់តែវាលដែល client ត្រូវការ កុំឱ្យមានសម្ងាត់ ហើយបិទបាំងទិន្នន័យផ្ទាល់ខ្លួន (ឧទាហរណ៍ លេខកាតបួនខ្ទង់ចុងក្រោយ)។",
+  "No common variation reproduces it: check the secret (encoding of the key: raw text vs base64), the body bytes and the timestamp/nonce values.":
+    "គ្មានបំរែបំរួលទូទៅណាបង្កើតឡើងវិញបានទេ៖ ពិនិត្យសម្ងាត់ (ការអ៊ិនកូដសោ៖ អត្ថបទដើម ឬ base64) បៃ body និងតម្លៃ timestamp/nonce។",
+  "Include both (and method, path, body hash) in the signed canonical string so they cannot be swapped.":
+    "បញ្ចូលទាំងពីរ (និងវិធីសាស្ត្រ ផ្លូវ hash របស់ body) ក្នុងខ្សែអក្សរ canonical ដែលបានចុះហត្ថលេខា ដើម្បីកុំឱ្យអាចប្តូរគ្នាបាន។",
   "Never reuse a nonce.": "កុំប្រើ nonce ឡើងវិញឱ្យសោះ។",
   "Store the nonce only after the signature is valid.": "រក្សាទុក nonce តែក្រោយពេលហត្ថលេខាត្រឹមត្រូវប៉ុណ្ណោះ។",
-  "Use one atomic operation (SET NX / INSERT with unique key): check-then-set races allow replays.": "ប្រើប្រតិបត្តិការ atomic តែមួយ (SET NX / INSERT ជាមួយសោតែមួយគត់)៖ race ប្រភេទពិនិត្យរួចកំណត់អនុញ្ញាតឱ្យចាក់ឡើងវិញ។",
-  "Paste validation rules as JSON to see which payloads pass them. Send these values to YOUR OWN test environment only.": "បិទភ្ជាប់ច្បាប់ផ្ទៀងផ្ទាត់ជា JSON ដើម្បីមើលថា payload ណាជាប់។ ផ្ញើតម្លៃទាំងនេះទៅបរិស្ថានសាកល្បងរបស់អ្នកផ្ទាល់តែប៉ុណ្ណោះ។",
-  "Use a standard (OAuth 2.0 / OIDC) instead of home-made tokens; short-lived access tokens, rotated refresh tokens.": "ប្រើស្តង់ដារ (OAuth 2.0 / OIDC) ជំនួស token ធ្វើដោយខ្លួនឯង៖ access token អាយុខ្លី refresh token ដែលបង្វិល។",
-  "Enforce tenant isolation in every query (tenant id from the token, not the request).": "អនុវត្តការញែក tenant ក្នុងគ្រប់ query (tenant id ពី token មិនមែនពីសំណើ)។",
-  "Validate type, length, range and format of every field with an allow-list schema; reject unknown fields (mass assignment).": "ផ្ទៀងផ្ទាត់ប្រភេទ ប្រវែង ជួរ និងទម្រង់នៃគ្រប់វាលដោយ schema បញ្ជីអនុញ្ញាត៖ បដិសេធវាលមិនស្គាល់ (mass assignment)។",
-  "Use parameterised queries / ORMs; never build SQL, shell or NoSQL queries from strings.": "ប្រើ query មានប៉ារ៉ាម៉ែត្រ / ORM៖ កុំបង្កើត SQL, shell ឬ NoSQL query ពីខ្សែអក្សរឱ្យសោះ។",
-  "Limit body size, nesting depth, array length and page size; set request timeouts.": "កំណត់ទំហំ body ជម្រៅ nesting ប្រវែង array និងទំហំទំព័រ ហើយកំណត់ timeout សំណើ។",
-  "Return only the fields the client needs (no excessive data exposure); mask personal data.": "ត្រឡប់តែវាលដែល client ត្រូវការ (មិនបង្ហាញទិន្នន័យហួសហេតុ) ហើយបិទបាំងទិន្នន័យផ្ទាល់ខ្លួន។",
-  "Generic error messages with a correlation id; no stack traces, SQL or paths.": "សារកំហុសទូទៅជាមួយ correlation id មិនមាន stack trace, SQL ឬផ្លូវឯកសារ។",
-  "Rate limiting and quotas per client; 429 with Retry-After; cost limits on expensive queries.": "កំណត់អត្រា និងកូតាតាម client៖ 429 ជាមួយ Retry-After និងកំណត់ថ្លៃលើ query ថ្លៃ។",
-  "Idempotency keys for payment creation; verify webhook signatures; amounts computed server-side.": "សោ idempotency សម្រាប់ការបង្កើតការទូទាត់៖ ផ្ទៀងផ្ទាត់ហត្ថលេខា webhook ហើយគណនាចំនួនទឹកប្រាក់នៅផ្នែកម៉ាស៊ីនបម្រើ។",
-  "Verify signatures on the raw body with a constant-time compare; reject stale timestamps; dedupe event ids.": "ផ្ទៀងផ្ទាត់ហត្ថលេខាលើ body ដើមដោយការប្រៀបធៀបពេលវេលាថេរ៖ បដិសេធ timestamp ចាស់ ហើយលុបគូស្ទួននៃ event id។",
-  "Validate responses of upstream APIs like user input; timeouts; pin or verify TLS.": "ផ្ទៀងផ្ទាត់ការឆ្លើយតបរបស់ API ខាងលើដូចទិន្នន័យអ្នកប្រើ៖ timeout ហើយ pin ឬផ្ទៀងផ្ទាត់ TLS។",
-  "Inventory every API and version; retire old versions and debug endpoints; no test hosts in production.": "ធ្វើបញ្ជី API និងកំណែទាំងអស់៖ បិទកំណែចាស់ និង endpoint debug មិនមានម៉ាស៊ីនសាកល្បងក្នុង production។",
-  "Centralised logging of auth failures and authorization denials without secrets; alerting on spikes.": "កំណត់ហេតុកណ្តាលនៃការផ្ទៀងផ្ទាត់បរាជ័យ និងការបដិសេធការអនុញ្ញាត ដោយគ្មានសម្ងាត់៖ ជូនដំណឹងពេលកើនឡើងខ្លាំង។",
-  "Secrets in a manager, not in code or images; rotate on a schedule and after any leak.": "សម្ងាត់នៅក្នុងកម្មវិធីគ្រប់គ្រង មិនមែនក្នុងកូដ ឬ image៖ បង្វិលតាមកាលវិភាគ និងក្រោយការលេចធ្លាយ។",
-  "Dependency and container scanning in CI; patch policy; security tests (authz tests with two users) in the pipeline.": "ស្កេន dependency និង container ក្នុង CI៖ គោលការណ៍ patch និងតេស្តសុវត្ថិភាព (តេស្តការអនុញ្ញាតជាមួយអ្នកប្រើពីរនាក់) ក្នុង pipeline។",
-  "Terminate TLS at the gateway and restrict direct access to the upstream (network policy).": "បញ្ចប់ TLS នៅ gateway ហើយដាក់កម្រិតការចូលដោយផ្ទាល់ទៅ upstream (គោលការណ៍បណ្តាញ)។",
+  "Use one atomic operation (SET NX / INSERT with unique key): check-then-set races allow replays.":
+    "ប្រើប្រតិបត្តិការ atomic តែមួយ (SET NX / INSERT ជាមួយសោតែមួយគត់)៖ race ប្រភេទពិនិត្យរួចកំណត់អនុញ្ញាតឱ្យចាក់ឡើងវិញ។",
+  "Paste validation rules as JSON to see which payloads pass them. Send these values to YOUR OWN test environment only.":
+    "បិទភ្ជាប់ច្បាប់ផ្ទៀងផ្ទាត់ជា JSON ដើម្បីមើលថា payload ណាជាប់។ ផ្ញើតម្លៃទាំងនេះទៅបរិស្ថានសាកល្បងរបស់អ្នកផ្ទាល់តែប៉ុណ្ណោះ។",
+  "Use a standard (OAuth 2.0 / OIDC) instead of home-made tokens; short-lived access tokens, rotated refresh tokens.":
+    "ប្រើស្តង់ដារ (OAuth 2.0 / OIDC) ជំនួស token ធ្វើដោយខ្លួនឯង៖ access token អាយុខ្លី refresh token ដែលបង្វិល។",
+  "Enforce tenant isolation in every query (tenant id from the token, not the request).":
+    "អនុវត្តការញែក tenant ក្នុងគ្រប់ query (tenant id ពី token មិនមែនពីសំណើ)។",
+  "Validate type, length, range and format of every field with an allow-list schema; reject unknown fields (mass assignment).":
+    "ផ្ទៀងផ្ទាត់ប្រភេទ ប្រវែង ជួរ និងទម្រង់នៃគ្រប់វាលដោយ schema បញ្ជីអនុញ្ញាត៖ បដិសេធវាលមិនស្គាល់ (mass assignment)។",
+  "Use parameterised queries / ORMs; never build SQL, shell or NoSQL queries from strings.":
+    "ប្រើ query មានប៉ារ៉ាម៉ែត្រ / ORM៖ កុំបង្កើត SQL, shell ឬ NoSQL query ពីខ្សែអក្សរឱ្យសោះ។",
+  "Limit body size, nesting depth, array length and page size; set request timeouts.":
+    "កំណត់ទំហំ body ជម្រៅ nesting ប្រវែង array និងទំហំទំព័រ ហើយកំណត់ timeout សំណើ។",
+  "Return only the fields the client needs (no excessive data exposure); mask personal data.":
+    "ត្រឡប់តែវាលដែល client ត្រូវការ (មិនបង្ហាញទិន្នន័យហួសហេតុ) ហើយបិទបាំងទិន្នន័យផ្ទាល់ខ្លួន។",
+  "Generic error messages with a correlation id; no stack traces, SQL or paths.":
+    "សារកំហុសទូទៅជាមួយ correlation id មិនមាន stack trace, SQL ឬផ្លូវឯកសារ។",
+  "Rate limiting and quotas per client; 429 with Retry-After; cost limits on expensive queries.":
+    "កំណត់អត្រា និងកូតាតាម client៖ 429 ជាមួយ Retry-After និងកំណត់ថ្លៃលើ query ថ្លៃ។",
+  "Idempotency keys for payment creation; verify webhook signatures; amounts computed server-side.":
+    "សោ idempotency សម្រាប់ការបង្កើតការទូទាត់៖ ផ្ទៀងផ្ទាត់ហត្ថលេខា webhook ហើយគណនាចំនួនទឹកប្រាក់នៅផ្នែកម៉ាស៊ីនបម្រើ។",
+  "Verify signatures on the raw body with a constant-time compare; reject stale timestamps; dedupe event ids.":
+    "ផ្ទៀងផ្ទាត់ហត្ថលេខាលើ body ដើមដោយការប្រៀបធៀបពេលវេលាថេរ៖ បដិសេធ timestamp ចាស់ ហើយលុបគូស្ទួននៃ event id។",
+  "Validate responses of upstream APIs like user input; timeouts; pin or verify TLS.":
+    "ផ្ទៀងផ្ទាត់ការឆ្លើយតបរបស់ API ខាងលើដូចទិន្នន័យអ្នកប្រើ៖ timeout ហើយ pin ឬផ្ទៀងផ្ទាត់ TLS។",
+  "Inventory every API and version; retire old versions and debug endpoints; no test hosts in production.":
+    "ធ្វើបញ្ជី API និងកំណែទាំងអស់៖ បិទកំណែចាស់ និង endpoint debug មិនមានម៉ាស៊ីនសាកល្បងក្នុង production។",
+  "Centralised logging of auth failures and authorization denials without secrets; alerting on spikes.":
+    "កំណត់ហេតុកណ្តាលនៃការផ្ទៀងផ្ទាត់បរាជ័យ និងការបដិសេធការអនុញ្ញាត ដោយគ្មានសម្ងាត់៖ ជូនដំណឹងពេលកើនឡើងខ្លាំង។",
+  "Secrets in a manager, not in code or images; rotate on a schedule and after any leak.":
+    "សម្ងាត់នៅក្នុងកម្មវិធីគ្រប់គ្រង មិនមែនក្នុងកូដ ឬ image៖ បង្វិលតាមកាលវិភាគ និងក្រោយការលេចធ្លាយ។",
+  "Dependency and container scanning in CI; patch policy; security tests (authz tests with two users) in the pipeline.":
+    "ស្កេន dependency និង container ក្នុង CI៖ គោលការណ៍ patch និងតេស្តសុវត្ថិភាព (តេស្តការអនុញ្ញាតជាមួយអ្នកប្រើពីរនាក់) ក្នុង pipeline។",
+  "Terminate TLS at the gateway and restrict direct access to the upstream (network policy).":
+    "បញ្ចប់ TLS នៅ gateway ហើយដាក់កម្រិតការចូលដោយផ្ទាល់ទៅ upstream (គោលការណ៍បណ្តាញ)។",
   "Do not trust X-Forwarded-* headers from the internet: strip them at the edge.": "កុំទុកចិត្ត header X-Forwarded-* ពីអ៊ីនធឺណិត៖ លុបវាចេញនៅ edge។",
-  "Scripts (NOT executed: Learning Mode never runs Postman JavaScript):": "ស្គ្រីប (មិនត្រូវបានដំណើរការ៖ Learning Mode មិនដំណើរការ JavaScript របស់ Postman ទេ)៖",
+  "Scripts (NOT executed: Learning Mode never runs Postman JavaScript):":
+    "ស្គ្រីប (មិនត្រូវបានដំណើរការ៖ Learning Mode មិនដំណើរការ JavaScript របស់ Postman ទេ)៖",
   "Secret values are masked; turn on showSecrets to see them.": "តម្លៃសម្ងាត់ត្រូវបានបិទបាំង បើក showSecrets ដើម្បីមើល។",
   "Send the access token you got from the dashboard.": "ផ្ញើ access token ដែលអ្នកទទួលបានពីផ្ទាំងគ្រប់គ្រង។",
-  "Send the token in the `Authorization` header (JWT). Keep tokens out of URLs, logs and source control.": "ផ្ញើ token ក្នុង header `Authorization` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
-  "Send the token in the `Authorization` header. Keep tokens out of URLs, logs and source control.": "ផ្ញើ token ក្នុង header `Authorization`។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
-  "Send the token in the ``Authorization`` header (JWT). Keep tokens out of URLs, logs and source control.": "ផ្ញើ token ក្នុង header ``Authorization`` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
-  "Send the token in the `+Authorization+` header (JWT). Keep tokens out of URLs, logs and source control.": "ផ្ញើ token ក្នុង header `+Authorization+` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
-  "Errors use HTTP status codes. Treat 4xx as a problem with the request and 5xx as a server problem that may succeed on retry.": "កំហុសប្រើកូដស្ថានភាព HTTP។ ចាត់ទុក 4xx ជាបញ្ហាសំណើ និង 5xx ជាបញ្ហាម៉ាស៊ីនបម្រើដែលអាចជោគជ័យពេលព្យាយាមម្ដងទៀត។",
+  "Send the token in the `Authorization` header (JWT). Keep tokens out of URLs, logs and source control.":
+    "ផ្ញើ token ក្នុង header `Authorization` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
+  "Send the token in the `Authorization` header. Keep tokens out of URLs, logs and source control.":
+    "ផ្ញើ token ក្នុង header `Authorization`។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
+  "Send the token in the ``Authorization`` header (JWT). Keep tokens out of URLs, logs and source control.":
+    "ផ្ញើ token ក្នុង header ``Authorization`` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
+  "Send the token in the `+Authorization+` header (JWT). Keep tokens out of URLs, logs and source control.":
+    "ផ្ញើ token ក្នុង header `+Authorization+` (JWT)។ កុំដាក់ token ក្នុង URL កំណត់ហេតុ និងប្រព័ន្ធគ្រប់គ្រងកូដ។",
+  "Errors use HTTP status codes. Treat 4xx as a problem with the request and 5xx as a server problem that may succeed on retry.":
+    "កំហុសប្រើកូដស្ថានភាព HTTP។ ចាត់ទុក 4xx ជាបញ្ហាសំណើ និង 5xx ជាបញ្ហាម៉ាស៊ីនបម្រើដែលអាចជោគជ័យពេលព្យាយាមម្ដងទៀត។",
   "No responses are documented in the source.": "មិនមានការឆ្លើយតបត្រូវបានចងក្រងក្នុងប្រភពទេ។",
-  "The request is malformed or fails validation. Fix the request; do not retry unchanged.": "សំណើមិនត្រឹមត្រូវ ឬបរាជ័យការផ្ទៀងផ្ទាត់។ កែសំណើ កុំព្យាយាមម្ដងទៀតដោយមិនកែ។",
+  "The request is malformed or fails validation. Fix the request; do not retry unchanged.":
+    "សំណើមិនត្រឹមត្រូវ ឬបរាជ័យការផ្ទៀងផ្ទាត់។ កែសំណើ កុំព្យាយាមម្ដងទៀតដោយមិនកែ។",
   "Authenticated but not allowed to do this.": "បានផ្ទៀងផ្ទាត់ ប៉ុន្តែមិនត្រូវបានអនុញ្ញាតឱ្យធ្វើការនេះ។",
   "Rate limit exceeded. Wait for Retry-After before retrying.": "លើសកម្រិតអត្រា។ រង់ចាំ Retry-After មុនព្យាយាមម្ដងទៀត។",
-  "Unexpected server error. Retry later; report with the request id.": "កំហុសម៉ាស៊ីនបម្រើមិនបានរំពឹង។ ព្យាយាមម្ដងទៀតពេលក្រោយ ហើយរាយការណ៍ជាមួយ request id។",
-  "All notable changes to API are documented here. The format follows `Keep a Changelog`\\.": "ការផ្លាស់ប្តូរសំខាន់ៗទាំងអស់ចំពោះ API ត្រូវបានចងក្រងនៅទីនេះ។ ទម្រង់តាម `Keep a Changelog`\\។",
-  "Read every breaking change below and search your code for the affected endpoints.": "អានការផ្លាស់ប្តូរដែលប៉ះពាល់ទាំងអស់ខាងក្រោម ហើយស្វែងរក endpoint ដែលរងផលប៉ះពាល់ក្នុងកូដរបស់អ្នក។",
+  "Unexpected server error. Retry later; report with the request id.":
+    "កំហុសម៉ាស៊ីនបម្រើមិនបានរំពឹង។ ព្យាយាមម្ដងទៀតពេលក្រោយ ហើយរាយការណ៍ជាមួយ request id។",
+  "All notable changes to API are documented here. The format follows `Keep a Changelog`\\.":
+    "ការផ្លាស់ប្តូរសំខាន់ៗទាំងអស់ចំពោះ API ត្រូវបានចងក្រងនៅទីនេះ។ ទម្រង់តាម `Keep a Changelog`\\។",
+  "Read every breaking change below and search your code for the affected endpoints.":
+    "អានការផ្លាស់ប្តូរដែលប៉ះពាល់ទាំងអស់ខាងក្រោម ហើយស្វែងរក endpoint ដែលរងផលប៉ះពាល់ក្នុងកូដរបស់អ្នក។",
   "Update the base URL and version header if they changed.": "ធ្វើបច្ចុប្បន្នភាព base URL និង header កំណែ ប្រសិនបើវាបានផ្លាស់ប្តូរ។",
-  "Run your integration tests against a staging environment before switching production.": "ដំណើរការតេស្តរួមបញ្ចូលលើបរិស្ថាន staging មុនប្តូរ production។",
-  "Keep the old client available for rollback until the new one is verified.": "រក្សា client ចាស់ទុកសម្រាប់ rollback រហូតដល់ client ថ្មីត្រូវបានផ្ទៀងផ្ទាត់។",
+  "Run your integration tests against a staging environment before switching production.":
+    "ដំណើរការតេស្តរួមបញ្ចូលលើបរិស្ថាន staging មុនប្តូរ production។",
+  "Keep the old client available for rollback until the new one is verified.":
+    "រក្សា client ចាស់ទុកសម្រាប់ rollback រហូតដល់ client ថ្មីត្រូវបានផ្ទៀងផ្ទាត់។",
   "An HTTP client that supports TLS 1.2 or newer.": "HTTP client ដែលគាំទ្រ TLS 1.2 ឬថ្មីជាងនេះ។",
   "Authenticate and call one read-only endpoint to prove connectivity.": "ផ្ទៀងផ្ទាត់ ហើយហៅ endpoint អានតែមួយ ដើម្បីបញ្ជាក់ការតភ្ជាប់។",
-  "Model the response objects in your code; ignore unknown fields so additions do not break you.": "បង្កើតម៉ូដែលវត្ថុការឆ្លើយតបក្នុងកូដរបស់អ្នក៖ មិនអើពើវាលមិនស្គាល់ ដើម្បីកុំឱ្យការបន្ថែមធ្វើឱ្យខូច។",
-  "Implement writes with idempotent retries where the API supports an idempotency key.": "អនុវត្តការសរសេរជាមួយការព្យាយាមឡើងវិញបែប idempotent ពេល API គាំទ្រសោ idempotency។",
+  "Model the response objects in your code; ignore unknown fields so additions do not break you.":
+    "បង្កើតម៉ូដែលវត្ថុការឆ្លើយតបក្នុងកូដរបស់អ្នក៖ មិនអើពើវាលមិនស្គាល់ ដើម្បីកុំឱ្យការបន្ថែមធ្វើឱ្យខូច។",
+  "Implement writes with idempotent retries where the API supports an idempotency key.":
+    "អនុវត្តការសរសេរជាមួយការព្យាយាមឡើងវិញបែប idempotent ពេល API គាំទ្រសោ idempotency។",
   "Map error statuses to your own error types.": "ផ្គូផ្គងស្ថានភាពកំហុសទៅប្រភេទកំហុសរបស់អ្នក។",
   "Log request ids, never tokens or bodies with personal data.": "កត់ត្រា request id កុំកត់ត្រា token ឬ body ដែលមានទិន្នន័យផ្ទាល់ខ្លួន។",
-  "Iterate until a page returns fewer items than requested or no next cursor.": "ធ្វើម្ដងទៀតរហូតដល់ទំព័រត្រឡប់ធាតុតិចជាងដែលបានស្នើ ឬគ្មាន cursor បន្ទាប់។",
+  "Iterate until a page returns fewer items than requested or no next cursor.":
+    "ធ្វើម្ដងទៀតរហូតដល់ទំព័រត្រឡប់ធាតុតិចជាងដែលបានស្នើ ឬគ្មាន cursor បន្ទាប់។",
   "Add retries with backoff for 429 and 5xx responses.": "បន្ថែមការព្យាយាមឡើងវិញជាមួយ backoff សម្រាប់ការឆ្លើយតប 429 និង 5xx។",
   "Read the endpoint reference for every parameter.": "អានឯកសារយោង endpoint សម្រាប់ប៉ារ៉ាម៉ែត្រនីមួយៗ។",
   "Request body (full):": "Body សំណើ (ពេញលេញ)៖",
@@ -530,78 +635,140 @@ Object.assign(EXACT, {
   "The body is syntactically valid but fails validation or business rules.": "Body ត្រឹមត្រូវតាមវាក្យសម្ព័ន្ធ ប៉ុន្តែបរាជ័យច្បាប់ផ្ទៀងផ្ទាត់ ឬច្បាប់អាជីវកម្ម។",
   "The resource does not exist (or must not be revealed).": "ធនធានមិនមាន (ឬមិនត្រូវបង្ហាញ)។",
   "The request was accepted for asynchronous processing that is not finished.": "សំណើត្រូវបានទទួលសម្រាប់ដំណើរការអសមកាលដែលមិនទាន់ចប់។",
-  "Link relations follow RFC 8288; clients should follow the links instead of building URLs.": "ទំនាក់ទំនងតំណតាម RFC 8288៖ client គួរតាមតំណជំនួសការបង្កើត URL។",
-  "Search is read-only and safe: use GET so it can be cached and bookmarked.": "ការស្វែងរកជាការអានតែប៉ុណ្ណោះ និងមានសុវត្ថិភាព៖ ប្រើ GET ដើម្បីអាចរក្សាក្នុងឃ្លាំងសម្ងាត់ និងចំណាំបាន។",
-  "Search is read-only and safe: POST here is only a transport for a large body; say so in the docs and keep it cacheless.": "ការស្វែងរកជាការអានតែប៉ុណ្ណោះ និងមានសុវត្ថិភាព៖ POST នៅទីនេះគ្រាន់តែជាការដឹកជញ្ជូន body ធំ៖ ប្រាប់នៅក្នុងឯកសារ ហើយកុំរក្សាក្នុងឃ្លាំងសម្ងាត់។",
+  "Link relations follow RFC 8288; clients should follow the links instead of building URLs.":
+    "ទំនាក់ទំនងតំណតាម RFC 8288៖ client គួរតាមតំណជំនួសការបង្កើត URL។",
+  "Search is read-only and safe: use GET so it can be cached and bookmarked.":
+    "ការស្វែងរកជាការអានតែប៉ុណ្ណោះ និងមានសុវត្ថិភាព៖ ប្រើ GET ដើម្បីអាចរក្សាក្នុងឃ្លាំងសម្ងាត់ និងចំណាំបាន។",
+  "Search is read-only and safe: POST here is only a transport for a large body; say so in the docs and keep it cacheless.":
+    "ការស្វែងរកជាការអានតែប៉ុណ្ណោះ និងមានសុវត្ថិភាព៖ POST នៅទីនេះគ្រាន់តែជាការដឹកជញ្ជូន body ធំ៖ ប្រាប់នៅក្នុងឯកសារ ហើយកុំរក្សាក្នុងឃ្លាំងសម្ងាត់។",
   "Always paginate (Link headers) and cap limit.": "ត្រូវបែងចែកទំព័រជានិច្ច (header Link) ហើយកំណត់ដែនកំណត់អតិបរមា។",
-  "Validate every item; apply the valid ones; clients must read the per-item status, not only the top-level 207.": "ផ្ទៀងផ្ទាត់ធាតុនីមួយៗ៖ អនុវត្តធាតុត្រឹមត្រូវ client ត្រូវអានស្ថានភាពតាមធាតុ មិនត្រឹមតែ 207 ខាងលើ។",
+  "Validate every item; apply the valid ones; clients must read the per-item status, not only the top-level 207.":
+    "ផ្ទៀងផ្ទាត់ធាតុនីមួយៗ៖ អនុវត្តធាតុត្រឹមត្រូវ client ត្រូវអានស្ថានភាពតាមធាតុ មិនត្រឹមតែ 207 ខាងលើ។",
   "Make batches idempotent with an Idempotency-Key header.": "ធ្វើឱ្យ batch ជា idempotent ដោយ header Idempotency-Key។",
-  "Wrap the whole batch in one transaction; report the offending indexes; apply nothing on failure.": "ដាក់ batch ទាំងមូលក្នុងប្រតិបត្តិការតែមួយ៖ រាយការណ៍លិបិក្រមដែលមានបញ្ហា ហើយកុំអនុវត្តអ្វីពេលបរាជ័យ។",
+  "Wrap the whole batch in one transaction; report the offending indexes; apply nothing on failure.":
+    "ដាក់ batch ទាំងមូលក្នុងប្រតិបត្តិការតែមួយ៖ រាយការណ៍លិបិក្រមដែលមានបញ្ហា ហើយកុំអនុវត្តអ្វីពេលបរាជ័យ។",
   "Same key while the first request is still running: 409 Conflict.": "សោដូចគ្នាខណៈសំណើដំបូងកំពុងដំណើរការ៖ 409 Conflict។",
-  "Only needed for POST and PATCH; GET, PUT and DELETE are idempotent by definition.": "ត្រូវការសម្រាប់តែ POST និង PATCH៖ GET, PUT និង DELETE ជា idempotent តាមនិយមន័យ។",
-  "Only emit an action link when the caller is allowed to use it; clients should follow links instead of building URLs.": "បញ្ចេញតំណសកម្មភាពតែពេលអ្នកហៅត្រូវបានអនុញ្ញាតប្រើវា៖ client គួរតាមតំណជំនួសការបង្កើត URL។",
+  "Only needed for POST and PATCH; GET, PUT and DELETE are idempotent by definition.":
+    "ត្រូវការសម្រាប់តែ POST និង PATCH៖ GET, PUT និង DELETE ជា idempotent តាមនិយមន័យ។",
+  "Only emit an action link when the caller is allowed to use it; clients should follow links instead of building URLs.":
+    "បញ្ចេញតំណសកម្មភាពតែពេលអ្នកហៅត្រូវបានអនុញ្ញាតប្រើវា៖ client គួរតាមតំណជំនួសការបង្កើត URL។",
   "The operation has no responses.": "ប្រតិបត្តិការមិនមានការឆ្លើយតបទេ។",
   "No servers declared.": "មិនមានម៉ាស៊ីនបម្រើត្រូវបានប្រកាសទេ។",
   "Path parameters mix camelCase and snake_case.": "ប៉ារ៉ាម៉ែត្រផ្លូវលាយ camelCase និង snake_case។",
-  "Save the response as schema.json and open it in the GraphQL Introspection Viewer. Many production servers disable introspection.": "រក្សាទុកការឆ្លើយតបជា schema.json ហើយបើកក្នុង GraphQL Introspection Viewer។ ម៉ាស៊ីនបម្រើ production ច្រើនបិទ introspection។",
-  "Store it in a secret manager or an environment variable (for example WEBHOOK_SECRET), never in source control; rotate it by accepting both the old and new secret during a short overlap.": "រក្សាទុកក្នុងកម្មវិធីគ្រប់គ្រងសម្ងាត់ ឬអថេរបរិស្ថាន (ឧទាហរណ៍ WEBHOOK_SECRET) កុំដាក់ក្នុងប្រព័ន្ធគ្រប់គ្រងកូដ៖ បង្វិលដោយទទួលយកទាំងសម្ងាត់ចាស់ និងថ្មីក្នុងអំឡុងពេលត្រួតគ្នាខ្លី។",
-  "The replayed request keeps the captured body bytes (line endings are normalized to LF when pasted).": "សំណើដែលចាក់ឡើងវិញរក្សាបៃ body ដែលបានចាប់ (ចុងបន្ទាត់ត្រូវបានធ្វើឱ្យជា LF ពេលបិទភ្ជាប់)។",
-  "Custom headers requested but NOT sendable from a browser WebSocket (kept only in the terminal commands):": "Header ផ្ទាល់ខ្លួនដែលបានស្នើ ប៉ុន្តែមិនអាចផ្ញើពី WebSocket កម្មវិធីរុករកបានទេ (រក្សាទុកតែក្នុងពាក្យបញ្ជា terminal)៖",
-  "Jitter spreads clients over time so thousands of reconnects do not hit the server in the same instant (thundering herd).": "Jitter ចែកចាយ client តាមពេលវេលា ដើម្បីកុំឱ្យការតភ្ជាប់ឡើងវិញរាប់ពាន់ប៉ះម៉ាស៊ីនបម្រើក្នុងពេលតែមួយ (thundering herd)។",
-  "Authorization headers cannot be set from a browser WebSocket: use one of the schemes above or a terminal client (websocat -H).": "មិនអាចកំណត់ header Authorization ពី WebSocket កម្មវិធីរុករកបានទេ៖ ប្រើគ្រោងការណ៍មួយខាងលើ ឬ client terminal (websocat -H)។",
-  "The client sends 1..n request messages and half-closes; the server answers with exactly one response message and trailers. A deadline covers the whole upload.": "Client ផ្ញើសារសំណើ 1..n ហើយបិទពាក់កណ្តាល៖ ម៉ាស៊ីនបម្រើឆ្លើយដោយសារការឆ្លើយតបតែមួយ និង trailer។ Deadline គ្របដណ្តប់ការផ្ទុកឡើងទាំងមូល។",
-  "Use keepalive pings for long-lived streams; proxies drop idle HTTP/2 connections.": "ប្រើ keepalive ping សម្រាប់ stream អាយុវែង៖ proxy ផ្តាច់ការតភ្ជាប់ HTTP/2 ដែលទំនេរ។",
-  "Both sides send independently on one HTTP/2 stream until each half-closes; the server's trailers end the call. Order across the two directions is not defined, only within each.": "ភាគីទាំងពីរផ្ញើដោយឯករាជ្យលើ HTTP/2 stream តែមួយ រហូតដល់ម្នាក់ៗបិទពាក់កណ្តាល៖ trailer របស់ម៉ាស៊ីនបម្រើបញ្ចប់ការហៅ។ លំដាប់រវាងទិសដៅទាំងពីរមិនបានកំណត់ មានតែក្នុងទិសនីមួយៗ។",
-  "The HTTP column is the usual gRPC-to-HTTP mapping (grpc-gateway, Envoy); native gRPC always answers HTTP 200 and carries the status in the grpc-status trailer.": "ជួរ HTTP គឺជាការផ្គូផ្គង gRPC ទៅ HTTP ធម្មតា (grpc-gateway, Envoy)៖ gRPC ដើមឆ្លើយ HTTP 200 ជានិច្ច ហើយផ្ទុកស្ថានភាពក្នុង trailer grpc-status។",
+  "Save the response as schema.json and open it in the GraphQL Introspection Viewer. Many production servers disable introspection.":
+    "រក្សាទុកការឆ្លើយតបជា schema.json ហើយបើកក្នុង GraphQL Introspection Viewer។ ម៉ាស៊ីនបម្រើ production ច្រើនបិទ introspection។",
+  "Store it in a secret manager or an environment variable (for example WEBHOOK_SECRET), never in source control; rotate it by accepting both the old and new secret during a short overlap.":
+    "រក្សាទុកក្នុងកម្មវិធីគ្រប់គ្រងសម្ងាត់ ឬអថេរបរិស្ថាន (ឧទាហរណ៍ WEBHOOK_SECRET) កុំដាក់ក្នុងប្រព័ន្ធគ្រប់គ្រងកូដ៖ បង្វិលដោយទទួលយកទាំងសម្ងាត់ចាស់ និងថ្មីក្នុងអំឡុងពេលត្រួតគ្នាខ្លី។",
+  "The replayed request keeps the captured body bytes (line endings are normalized to LF when pasted).":
+    "សំណើដែលចាក់ឡើងវិញរក្សាបៃ body ដែលបានចាប់ (ចុងបន្ទាត់ត្រូវបានធ្វើឱ្យជា LF ពេលបិទភ្ជាប់)។",
+  "Custom headers requested but NOT sendable from a browser WebSocket (kept only in the terminal commands):":
+    "Header ផ្ទាល់ខ្លួនដែលបានស្នើ ប៉ុន្តែមិនអាចផ្ញើពី WebSocket កម្មវិធីរុករកបានទេ (រក្សាទុកតែក្នុងពាក្យបញ្ជា terminal)៖",
+  "Jitter spreads clients over time so thousands of reconnects do not hit the server in the same instant (thundering herd).":
+    "Jitter ចែកចាយ client តាមពេលវេលា ដើម្បីកុំឱ្យការតភ្ជាប់ឡើងវិញរាប់ពាន់ប៉ះម៉ាស៊ីនបម្រើក្នុងពេលតែមួយ (thundering herd)។",
+  "Authorization headers cannot be set from a browser WebSocket: use one of the schemes above or a terminal client (websocat -H).":
+    "មិនអាចកំណត់ header Authorization ពី WebSocket កម្មវិធីរុករកបានទេ៖ ប្រើគ្រោងការណ៍មួយខាងលើ ឬ client terminal (websocat -H)។",
+  "The client sends 1..n request messages and half-closes; the server answers with exactly one response message and trailers. A deadline covers the whole upload.":
+    "Client ផ្ញើសារសំណើ 1..n ហើយបិទពាក់កណ្តាល៖ ម៉ាស៊ីនបម្រើឆ្លើយដោយសារការឆ្លើយតបតែមួយ និង trailer។ Deadline គ្របដណ្តប់ការផ្ទុកឡើងទាំងមូល។",
+  "Use keepalive pings for long-lived streams; proxies drop idle HTTP/2 connections.":
+    "ប្រើ keepalive ping សម្រាប់ stream អាយុវែង៖ proxy ផ្តាច់ការតភ្ជាប់ HTTP/2 ដែលទំនេរ។",
+  "Both sides send independently on one HTTP/2 stream until each half-closes; the server's trailers end the call. Order across the two directions is not defined, only within each.":
+    "ភាគីទាំងពីរផ្ញើដោយឯករាជ្យលើ HTTP/2 stream តែមួយ រហូតដល់ម្នាក់ៗបិទពាក់កណ្តាល៖ trailer របស់ម៉ាស៊ីនបម្រើបញ្ចប់ការហៅ។ លំដាប់រវាងទិសដៅទាំងពីរមិនបានកំណត់ មានតែក្នុងទិសនីមួយៗ។",
+  "The HTTP column is the usual gRPC-to-HTTP mapping (grpc-gateway, Envoy); native gRPC always answers HTTP 200 and carries the status in the grpc-status trailer.":
+    "ជួរ HTTP គឺជាការផ្គូផ្គង gRPC ទៅ HTTP ធម្មតា (grpc-gateway, Envoy)៖ gRPC ដើមឆ្លើយ HTTP 200 ជានិច្ច ហើយផ្ទុកស្ថានភាពក្នុង trailer grpc-status។",
   "No differences found.": "រកមិនឃើញភាពខុសគ្នាទេ។",
   "The payloads are equivalent.": "Payload ស្មើគ្នា។",
   "Dependency budget (parallel)": "ថវិកាពេលវេលា dependency (ស្របគ្នា)",
   "Health analysis (pasted response, nothing was sent)": "ការវិភាគសុខភាព (ការឆ្លើយតបដែលបានបិទភ្ជាប់ មិនមានអ្វីត្រូវបានផ្ញើ)",
-  "Only run load tests against systems you own or are explicitly authorised to test.": "ដំណើរការតេស្តបន្ទុកលើប្រព័ន្ធដែលអ្នកជាម្ចាស់ ឬត្រូវបានអនុញ្ញាតយ៉ាងច្បាស់ឱ្យសាកល្បងតែប៉ុណ្ណោះ។",
+  "Only run load tests against systems you own or are explicitly authorised to test.":
+    "ដំណើរការតេស្តបន្ទុកលើប្រព័ន្ធដែលអ្នកជាម្ចាស់ ឬត្រូវបានអនុញ្ញាតយ៉ាងច្បាស់ឱ្យសាកល្បងតែប៉ុណ្ណោះ។",
   "Scripts:": "ស្គ្រីប៖",
 });
 
 Object.assign(EXACT, {
-  "One request message, then the server sends 0..n response messages and finishes with trailers (grpc-status). The client may cancel at any time; DEADLINE_EXCEEDED applies to the whole stream.": "ផ្ញើសំណើមួយ រួចម៉ាស៊ីនមេផ្ញើសារឆ្លើយតប 0..n ហើយបញ្ចប់ដោយ trailers (grpc-status)។ ម៉ាស៊ីនភ្ញៀវអាចបោះបង់គ្រប់ពេល។ DEADLINE_EXCEEDED អនុវត្តចំពោះស្ទ្រីមទាំងមូល។",
-  "Finding: the stream completed with OK but sent no message (an empty stream is legal; check the filter).": "លទ្ធផល៖ ស្ទ្រីមបញ្ចប់ដោយ OK តែគ្មានសារ (ស្ទ្រីមទទេអាចទទួលយកបាន សូមពិនិត្យតម្រង)។",
-  "Finding: the deadline expired. For streams the deadline covers the whole call: raise -max-time or send keepalive messages.": "លទ្ធផល៖ ផុតពេលកំណត់សម្រាប់ការហៅទាំងមូល។ បង្កើន -max-time ឬផ្ញើសារ keepalive។",
-  "Finding: UNAVAILABLE mid-stream usually means a connection reset or proxy idle timeout: check keepalive (grpc.keepalive_time_ms) and load balancer timeouts.": "លទ្ធផល៖ UNAVAILABLE ក្នុងពេលស្ទ្រីមច្រើនបណ្តាលមកពីការតភ្ជាប់ត្រូវបានកំណត់ឡើងវិញ ឬ proxy ផុតពេលរង់ចាំ។ ពិនិត្យ keepalive (grpc.keepalive_time_ms) និងពេលរង់ចាំរបស់ឧបករណ៍ចែកបន្ទុក។",
-  "Finding: UNIMPLEMENTED means the path /package.Service/Method does not exist on the server: check the package and service name spelling.": "លទ្ធផល៖ UNIMPLEMENTED មានន័យថាគ្មានផ្លូវ /package.Service/Method លើម៉ាស៊ីនមេ។ ពិនិត្យអក្ខរាវិរុទ្ធឈ្មោះកញ្ចប់ និងសេវា។",
-  "first message contains the expected JSON": "សារដំបូងមាន JSON ដែលរំពឹងទុក"
+  "One request message, then the server sends 0..n response messages and finishes with trailers (grpc-status). The client may cancel at any time; DEADLINE_EXCEEDED applies to the whole stream.":
+    "ផ្ញើសំណើមួយ រួចម៉ាស៊ីនមេផ្ញើសារឆ្លើយតប 0..n ហើយបញ្ចប់ដោយ trailers (grpc-status)។ ម៉ាស៊ីនភ្ញៀវអាចបោះបង់គ្រប់ពេល។ DEADLINE_EXCEEDED អនុវត្តចំពោះស្ទ្រីមទាំងមូល។",
+  "Finding: the stream completed with OK but sent no message (an empty stream is legal; check the filter).":
+    "លទ្ធផល៖ ស្ទ្រីមបញ្ចប់ដោយ OK តែគ្មានសារ (ស្ទ្រីមទទេអាចទទួលយកបាន សូមពិនិត្យតម្រង)។",
+  "Finding: the deadline expired. For streams the deadline covers the whole call: raise -max-time or send keepalive messages.":
+    "លទ្ធផល៖ ផុតពេលកំណត់សម្រាប់ការហៅទាំងមូល។ បង្កើន -max-time ឬផ្ញើសារ keepalive។",
+  "Finding: UNAVAILABLE mid-stream usually means a connection reset or proxy idle timeout: check keepalive (grpc.keepalive_time_ms) and load balancer timeouts.":
+    "លទ្ធផល៖ UNAVAILABLE ក្នុងពេលស្ទ្រីមច្រើនបណ្តាលមកពីការតភ្ជាប់ត្រូវបានកំណត់ឡើងវិញ ឬ proxy ផុតពេលរង់ចាំ។ ពិនិត្យ keepalive (grpc.keepalive_time_ms) និងពេលរង់ចាំរបស់ឧបករណ៍ចែកបន្ទុក។",
+  "Finding: UNIMPLEMENTED means the path /package.Service/Method does not exist on the server: check the package and service name spelling.":
+    "លទ្ធផល៖ UNIMPLEMENTED មានន័យថាគ្មានផ្លូវ /package.Service/Method លើម៉ាស៊ីនមេ។ ពិនិត្យអក្ខរាវិរុទ្ធឈ្មោះកញ្ចប់ និងសេវា។",
+  "first message contains the expected JSON": "សារដំបូងមាន JSON ដែលរំពឹងទុក",
 });
 MSG.push(
   [/^status ([A-Z_]+|none) \(expected ([A-Z_]+)\)$/, "ស្ថានភាព $1 (រំពឹង $2)"],
   [/^latency (\d+(?:\.\d+)?) ms \(limit (\d+) ms\)$/, "រយៈពេលរង់ចាំ $1 ms (កម្រិត $2 ms)"],
 );
 PATTERNS.push(
-  [/^Finding: (\d+) responses on a client-streaming call: only one is allowed, the server violates the contract\.$/, "លទ្ធផល៖ ម៉ាស៊ីនមេផ្ញើការឆ្លើយតប $1 សម្រាប់ការហៅ client-streaming ដែលអនុញ្ញាតតែមួយ។ នេះបំពានកិច្ចសន្យា។"],
+  [
+    /^Finding: (\d+) responses on a client-streaming call: only one is allowed, the server violates the contract\.$/,
+    "លទ្ធផល៖ ម៉ាស៊ីនមេផ្ញើការឆ្លើយតប $1 សម្រាប់ការហៅ client-streaming ដែលអនុញ្ញាតតែមួយ។ នេះបំពានកិច្ចសន្យា។",
+  ],
   [/^Finding: (\d+) message\(s\) were planned but the log says (\d+) were sent\.$/, "លទ្ធផល៖ គ្រោងផ្ញើ $1 សារ តែកំណត់ហេតុបង្ហាញថាបានផ្ញើ $2 សារ។"],
   [/^Generated PowerShell helpers for (.+)\.$/, "ជំនួយ PowerShell ដែលបានបង្កើតសម្រាប់ $1។"],
   [/^Local file for the cURL command: (.+)$/, "ឯកសារក្នុងម៉ាស៊ីនសម្រាប់ពាក្យបញ្ជា cURL៖ $1"],
   [/^Encoded body \((\d+) bytes\): (.+)$/, "Body ដែលបានអ៊ិនកូដ ($1 បៃ)៖ $2"],
   [/^Time \(ms, as recorded\): (.+)$/, "ពេលវេលា (ms តាមកំណត់ត្រា)៖ $1"],
   [/^Defined but unused: (.+)$/, "បានកំណត់តែមិនបានប្រើ៖ $1"],
-  [/^No explicit freshness: heuristic freshness is about (\d+) s \((\d+)% of the time since Last-Modified\), only for cacheable status codes\.$/, "គ្មានភាពស្រស់ច្បាស់លាស់៖ ភាពស្រស់បែប heuristic ប្រហែល $1 វិនាទី ($2% នៃពេលចាប់តាំងពី Last-Modified) សម្រាប់តែកូដស្ថានភាពដែលអាចរក្សាក្នុងឃ្លាំងសម្ងាត់។"],
+  [
+    /^No explicit freshness: heuristic freshness is about (\d+) s \((\d+)% of the time since Last-Modified\), only for cacheable status codes\.$/,
+    "គ្មានភាពស្រស់ច្បាស់លាស់៖ ភាពស្រស់បែប heuristic ប្រហែល $1 វិនាទី ($2% នៃពេលចាប់តាំងពី Last-Modified) សម្រាប់តែកូដស្ថានភាពដែលអាចរក្សាក្នុងឃ្លាំងសម្ងាត់។",
+  ],
   [/^Full digest \(hex\): (.+)$/, "Digest ពេញលេញ (hex)៖ $1"],
-  [/^Keep nonces for at least window \+ skew = (\d+) s \(they are stored for exactly that long above\)\.$/, "រក្សា nonce យ៉ាងតិច window + skew = $1 វិនាទី (ពួកវាត្រូវបានរក្សាទុកដូច្នោះពិតប្រាកដខាងលើ)។"],
-  [/^Key names are (\d+)% of the payload: shorter names or arrays of arrays help, but weigh readability\.$/, "ឈ្មោះ key ជា $1% នៃ payload៖ ឈ្មោះខ្លីជាង ឬ array នៃ array ជួយបាន ប៉ុន្តែត្រូវថ្លឹងថ្លែងភាពអាចអានបាន។"],
+  [
+    /^Keep nonces for at least window \+ skew = (\d+) s \(they are stored for exactly that long above\)\.$/,
+    "រក្សា nonce យ៉ាងតិច window + skew = $1 វិនាទី (ពួកវាត្រូវបានរក្សាទុកដូច្នោះពិតប្រាកដខាងលើ)។",
+  ],
+  [
+    /^Key names are (\d+)% of the payload: shorter names or arrays of arrays help, but weigh readability\.$/,
+    "ឈ្មោះ key ជា $1% នៃ payload៖ ឈ្មោះខ្លីជាង ឬ array នៃ array ជួយបាន ប៉ុន្តែត្រូវថ្លឹងថ្លែងភាពអាចអានបាន។",
+  ],
   [/^Properties without example: (.+)$/, "លក្ខណៈគ្មានឧទាហរណ៍៖ $1"],
   [/^Used by schemas: (.+)$/, "ប្រើដោយ schema៖ $1"],
   [/^Used by operations: (.+)$/, "ប្រើដោយប្រតិបត្តិការ៖ $1"],
-  [/^Environment file \(postman\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. INVALID$/, "ឯកសារបរិស្ថាន (postman)៖ កំហុស $1 ការព្រមាន $2 កំណត់សម្គាល់ $3។ មិនត្រឹមត្រូវ"],
-  [/^Environment file \(postman\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/, "ឯកសារបរិស្ថាន (postman)៖ កំហុស $1 ការព្រមាន $2 កំណត់សម្គាល់ $3។ ត្រឹមត្រូវ"],
-  [/^All notable changes to (.+) are documented here\. The format follows `Keep a Changelog`\\\.$/, "ការផ្លាស់ប្តូរសំខាន់ៗទាំងអស់ចំពោះ $1 ត្រូវបានចងក្រងនៅទីនេះ។ ទម្រង់តាម `Keep a Changelog`\\។"],
-  [/^List endpoints accept `(\w+)`\\\. Iterate until a page returns fewer items than requested or no next cursor\.$/, "Endpoint បញ្ជីទទួល `$1`\\។ ធ្វើម្ដងទៀតរហូតដល់ទំព័រត្រឡប់ធាតុតិចជាងដែលបានស្នើ ឬគ្មាន cursor បន្ទាប់។"],
+  [
+    /^Environment file \(postman\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. INVALID$/,
+    "ឯកសារបរិស្ថាន (postman)៖ កំហុស $1 ការព្រមាន $2 កំណត់សម្គាល់ $3។ មិនត្រឹមត្រូវ",
+  ],
+  [
+    /^Environment file \(postman\): (\d+) error\(s\), (\d+) warning\(s\), (\d+) note\(s\)\. VALID$/,
+    "ឯកសារបរិស្ថាន (postman)៖ កំហុស $1 ការព្រមាន $2 កំណត់សម្គាល់ $3។ ត្រឹមត្រូវ",
+  ],
+  [
+    /^All notable changes to (.+) are documented here\. The format follows `Keep a Changelog`\\\.$/,
+    "ការផ្លាស់ប្តូរសំខាន់ៗទាំងអស់ចំពោះ $1 ត្រូវបានចងក្រងនៅទីនេះ។ ទម្រង់តាម `Keep a Changelog`\\។",
+  ],
+  [
+    /^List endpoints accept `(\w+)`\\\. Iterate until a page returns fewer items than requested or no next cursor\.$/,
+    "Endpoint បញ្ជីទទួល `$1`\\។ ធ្វើម្ដងទៀតរហូតដល់ទំព័រត្រឡប់ធាតុតិចជាងដែលបានស្នើ ឬគ្មាន cursor បន្ទាប់។",
+  ],
   [/^Make your first call in a few minutes\. This guide covers (.+)\.$/, "ធ្វើការហៅដំបូងរបស់អ្នកក្នុងរយៈពេលប៉ុន្មាននាទី។ មគ្គុទ្ទេសក៍នេះគ្របដណ្តប់ $1។"],
-  [/^The API uses (.+)\. Create a credential in the provider dashboard and store it in an environment variable, never in source code\.$/, "API ប្រើ $1។ បង្កើតព័ត៌មានផ្ទៀងផ្ទាត់ក្នុងផ្ទាំងគ្រប់គ្រងរបស់អ្នកផ្តល់ ហើយរក្សាទុកក្នុងអថេរបរិស្ថាន កុំដាក់ក្នុងកូដប្រភព។"],
-  [/^The path nests (\d+) resource levels deep; deep paths couple clients to the whole hierarchy\.$/, "ផ្លូវមានកម្រិតធនធានជ្រៅ $1៖ ផ្លូវជ្រៅភ្ជាប់ client ទៅនឹងឋានានុក្រមទាំងមូល។"],
-  [/^When to use (\d+): The body is syntactically valid but fails validation or business rules\.$/, "ពេលត្រូវប្រើ $1៖ Body ត្រឹមត្រូវតាមវាក្យសម្ព័ន្ធ ប៉ុន្តែបរាជ័យច្បាប់ផ្ទៀងផ្ទាត់ ឬច្បាប់អាជីវកម្ម។"],
+  [
+    /^The API uses (.+)\. Create a credential in the provider dashboard and store it in an environment variable, never in source code\.$/,
+    "API ប្រើ $1។ បង្កើតព័ត៌មានផ្ទៀងផ្ទាត់ក្នុងផ្ទាំងគ្រប់គ្រងរបស់អ្នកផ្តល់ ហើយរក្សាទុកក្នុងអថេរបរិស្ថាន កុំដាក់ក្នុងកូដប្រភព។",
+  ],
+  [
+    /^The path nests (\d+) resource levels deep; deep paths couple clients to the whole hierarchy\.$/,
+    "ផ្លូវមានកម្រិតធនធានជ្រៅ $1៖ ផ្លូវជ្រៅភ្ជាប់ client ទៅនឹងឋានានុក្រមទាំងមូល។",
+  ],
+  [
+    /^When to use (\d+): The body is syntactically valid but fails validation or business rules\.$/,
+    "ពេលត្រូវប្រើ $1៖ Body ត្រឹមត្រូវតាមវាក្យសម្ព័ន្ធ ប៉ុន្តែបរាជ័យច្បាប់ផ្ទៀងផ្ទាត់ ឬច្បាប់អាជីវកម្ម។",
+  ],
   [/^When to use (\d+): The resource does not exist \(or must not be revealed\)\.$/, "ពេលត្រូវប្រើ $1៖ ធនធានមិនមាន (ឬមិនត្រូវបង្ហាញ)។"],
   [/^Only the whitelisted fields can be searched: (.+)$/, "អាចស្វែងរកបានតែវាលក្នុងបញ្ជីអនុញ្ញាតប៉ុណ្ណោះ៖ $1"],
   [/^Escape user text before LIKE: (.+)$/, "Escape អត្ថបទអ្នកប្រើមុន LIKE៖ $1"],
   [/^Cap the batch size \(here (\d+)\) and answer 413 above it\.$/, "កំណត់ទំហំ batch អតិបរមា (នៅទីនេះ $1) ហើយឆ្លើយ 413 ពេលលើស។"],
-  [/^Store \(key, fingerprint, status, response\) for 24 hours; scope keys per client\/account\.$/, "រក្សាទុក (key, fingerprint, status, response) រយៈពេល 24 ម៉ោង៖ កំណត់វិសាលភាពសោតាម client/គណនី។"],
-  [/^Target host (.+) is loopback: the request leaves YOUR browser and goes straight to it; Learning Mode servers never see it\.$/, "ម៉ាស៊ីនគោលដៅ $1 ជា loopback៖ សំណើចេញពីកម្មវិធីរុករករបស់អ្នក ហើយទៅត្រង់ទីនោះ ម៉ាស៊ីនបម្រើ Learning Mode មិនឃើញទេ។"],
+  [
+    /^Store \(key, fingerprint, status, response\) for 24 hours; scope keys per client\/account\.$/,
+    "រក្សាទុក (key, fingerprint, status, response) រយៈពេល 24 ម៉ោង៖ កំណត់វិសាលភាពសោតាម client/គណនី។",
+  ],
+  [
+    /^Target host (.+) is loopback: the request leaves YOUR browser and goes straight to it; Learning Mode servers never see it\.$/,
+    "ម៉ាស៊ីនគោលដៅ $1 ជា loopback៖ សំណើចេញពីកម្មវិធីរុករករបស់អ្នក ហើយទៅត្រង់ទីនោះ ម៉ាស៊ីនបម្រើ Learning Mode មិនឃើញទេ។",
+  ],
   [/^Actual types of (\d+) leaf value\(s\)$/, "ប្រភេទពិតនៃតម្លៃស្លឹក $1"],
   [/^Welch t \(mean\): (\S+) \(likely a real difference in the mean\)$/, "Welch t (មធ្យម)៖ $1 (ទំនងជាភាពខុសគ្នាពិតនៃមធ្យម)"],
 );
@@ -647,7 +814,8 @@ function khBody(b: string): string {
     let m: RegExpExecArray | null;
     if ((m = /^Headers \((\d+), looks like a response\)$/.exec(inner))) return `${head[1]} Header (${m[1]}, មើលទៅដូចការឆ្លើយតប) ${head[1]}`;
     if ((m = /^Server answer for a (\d+)-byte resource$/.exec(inner))) return `${head[1]} ចម្លើយរបស់ម៉ាស៊ីនបម្រើសម្រាប់ធនធាន ${m[1]} បៃ ${head[1]}`;
-    if ((m = /^Content coding \(Accept-Encoding\): (.+)$/.exec(inner))) return `${head[1]} ការបង្ហាប់មាតិកា (Accept-Encoding)៖ ${m[1]} ${head[1]}`;
+    if ((m = /^Content coding \(Accept-Encoding\): (.+)$/.exec(inner)))
+      return `${head[1]} ការបង្ហាប់មាតិកា (Accept-Encoding)៖ ${m[1]} ${head[1]}`;
     if ((m = /^Media type \(Accept\): (.+)$/.exec(inner))) return `${head[1]} ប្រភេទ media (Accept)៖ ${m[1]} ${head[1]}`;
     if ((m = /^Reflection list \((\d+) name\(s\)\)$/.exec(inner))) return `${head[1]} បញ្ជី reflection (ឈ្មោះ ${m[1]}) ${head[1]}`;
     return b;
@@ -665,7 +833,9 @@ function khBody(b: string): string {
   }
   const gen = /^\[([\w-]+)\](\s+)(.*)$/.exec(b);
   if (gen && !TAG[gen[1]]) return `[${gen[1]}]${gen[2]}${trMsg(gen[3])}`;
-  for (const [re, to] of PATTERNS) if (re.test(b)) return b.replace(re, to).replace(/៖ ([a-z ]+)$/, (all, kind: string) => (DOC_TITLE[kind] ? `៖ ${DOC_TITLE[kind]}` : all));
+  for (const [re, to] of PATTERNS)
+    if (re.test(b))
+      return b.replace(re, to).replace(/៖ ([a-z ]+)$/, (all, kind: string) => (DOC_TITLE[kind] ? `៖ ${DOC_TITLE[kind]}` : all));
   const sev = SEV_RE.exec(b);
   if (sev && TAG[sev[1]]) {
     const r = sev[3];
@@ -691,7 +861,10 @@ export function khApiLine(line: string, known = true): string {
 }
 
 export function khApiText(text: string, known = true): string {
-  return text.split("\n").map((l) => khApiLine(l, known)).join("\n");
+  return text
+    .split("\n")
+    .map((l) => khApiLine(l, known))
+    .join("\n");
 }
 
 function walk(v: unknown, known: boolean): unknown {

@@ -93,27 +93,32 @@ kat(category, "color-gamut-visualizer", "Gamut membership flags and strictly inc
   for (let i = 1; i < lums.length; i++) expect(lums[i]).toBeGreaterThan(lums[i - 1]);
 });
 
-kat(category, "color-profile-comparison", "Multi-profile coordinates and nested gamut hierarchy for black and Display P3 vivid red", async () => {
-  const black = await runReport<{
-    srgb: string;
-    displayP3: string;
-    adobeRgb: string;
-    rec2020: string;
-    prophoto: string;
-    gamutMembership: Record<string, boolean>;
-  }>("color-profile-comparison", { color: "#000000" });
-  expect(black.srgb).toBe("rgb(0, 0, 0)");
-  expect(black.displayP3).toBe("color(display-p3 0 0 0)");
-  expect(black.adobeRgb).toBe("color(a98-rgb 0 0 0)");
-  expect(black.rec2020).toBe("color(rec2020 0 0 0)");
-  expect(black.prophoto).toBe("color(prophoto-rgb 0 0 0)");
-  expect(black.gamutMembership).toEqual({ srgb: true, displayP3: true, adobeRgb: true, rec2020: true, prophoto: true });
+kat(
+  category,
+  "color-profile-comparison",
+  "Multi-profile coordinates and nested gamut hierarchy for black and Display P3 vivid red",
+  async () => {
+    const black = await runReport<{
+      srgb: string;
+      displayP3: string;
+      adobeRgb: string;
+      rec2020: string;
+      prophoto: string;
+      gamutMembership: Record<string, boolean>;
+    }>("color-profile-comparison", { color: "#000000" });
+    expect(black.srgb).toBe("rgb(0, 0, 0)");
+    expect(black.displayP3).toBe("color(display-p3 0 0 0)");
+    expect(black.adobeRgb).toBe("color(a98-rgb 0 0 0)");
+    expect(black.rec2020).toBe("color(rec2020 0 0 0)");
+    expect(black.prophoto).toBe("color(prophoto-rgb 0 0 0)");
+    expect(black.gamutMembership).toEqual({ srgb: true, displayP3: true, adobeRgb: true, rec2020: true, prophoto: true });
 
-  const wide = await runReport<{ gamutMembership: Record<string, boolean> }>("color-profile-comparison", {
-    color: "color(display-p3 0.98 0.05 0.05)",
-  });
-  expect(wide.gamutMembership).toMatchObject({ srgb: false, displayP3: true, rec2020: true, prophoto: true });
-});
+    const wide = await runReport<{ gamutMembership: Record<string, boolean> }>("color-profile-comparison", {
+      color: "color(display-p3 0.98 0.05 0.05)",
+    });
+    expect(wide.gamutMembership).toMatchObject({ srgb: false, displayP3: true, rec2020: true, prophoto: true });
+  },
+);
 
 kat(category, "color-harmony-analyzer", "OKLCH hue difference classification for complementary and triadic primaries", async () => {
   const comp = await runReport<{ detectedHarmony: string }>("color-harmony-analyzer", { colors: "#ff0000\n#00ffff" });
@@ -190,16 +195,24 @@ kat(category, "web-safe-color-chart", "Complete 216-color 6x6x6 web-safe cube fr
   for (const c of res.colors) expect(c.hex).toMatch(/^#(?:00|33|66|99|cc|ff){3}$/);
 });
 
-kat(category, "material-design-color-chart", "Published Material Design 2 blue family (50-900 with 500=#2196f3 and 900=#0d47a1)", async () => {
-  const res = await runReport<{ system: string; count: number; colors: { shade: string; hex: string }[] }>("material-design-color-chart", {
-    family: "blue",
-  });
-  expect(res.system).toBe("Material Design 2");
-  expect(res.count).toBe(10);
-  const byShade = Object.fromEntries(res.colors.map((c) => [c.shade, c.hex]));
-  expect(byShade["500"]).toBe("#2196f3");
-  expect(byShade["900"]).toBe("#0d47a1");
-});
+kat(
+  category,
+  "material-design-color-chart",
+  "Published Material Design 2 blue family (50-900 with 500=#2196f3 and 900=#0d47a1)",
+  async () => {
+    const res = await runReport<{ system: string; count: number; colors: { shade: string; hex: string }[] }>(
+      "material-design-color-chart",
+      {
+        family: "blue",
+      },
+    );
+    expect(res.system).toBe("Material Design 2");
+    expect(res.count).toBe(10);
+    const byShade = Object.fromEntries(res.colors.map((c) => [c.shade, c.hex]));
+    expect(byShade["500"]).toBe("#2196f3");
+    expect(byShade["900"]).toBe("#0d47a1");
+  },
+);
 
 kat(category, "tailwind-css-color-chart", "Published Tailwind CSS v3 blue family (50-950 with 500=#3b82f6 and 950=#172554)", async () => {
   const res = await runReport<{ system: string; count: number; colors: { shade: string; hex: string }[] }>("tailwind-css-color-chart", {
@@ -317,22 +330,27 @@ for (const slug of ["color-accessibility-chart", "color-contrast-reference"] as 
 
 // --------------------------------------------------------------------------- Group 12: Palette Import & Export (4)
 
-kat(category, "color-palette-to-excel", "Independent ExcelJS workbook parsing verifies Palette sheet rows and hex/RGB/HSL values", async () => {
-  const file = await runFile("color-palette-to-excel", { colors: "Red: #ff0000\nBlue: #0000ff", name: "brand" });
-  expect(file.filename).toBe("brand.xlsx");
-  const bytes = await blobBytes(file.blob);
-  const wb = new ExcelJS.Workbook();
-  await wb.xlsx.load(Uint8Array.from(bytes).buffer);
-  const ws = wb.getWorksheet("Palette");
-  expect(ws).toBeDefined();
-  expect(ws!.getRow(1).values).toEqual([undefined, "Name", "HEX", "RGB", "HSL", "OKLCH"]);
-  expect(ws!.getRow(2).getCell(1).value).toBe("Red");
-  expect(ws!.getRow(2).getCell(2).value).toBe("#ff0000");
-  expect(ws!.getRow(2).getCell(3).value).toBe("rgb(255, 0, 0)");
-  expect(ws!.getRow(2).getCell(4).value).toBe("hsl(0, 100%, 50%)");
-  expect(ws!.getRow(3).getCell(1).value).toBe("Blue");
-  expect(ws!.getRow(3).getCell(2).value).toBe("#0000ff");
-});
+kat(
+  category,
+  "color-palette-to-excel",
+  "Independent ExcelJS workbook parsing verifies Palette sheet rows and hex/RGB/HSL values",
+  async () => {
+    const file = await runFile("color-palette-to-excel", { colors: "Red: #ff0000\nBlue: #0000ff", name: "brand" });
+    expect(file.filename).toBe("brand.xlsx");
+    const bytes = await blobBytes(file.blob);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(Uint8Array.from(bytes).buffer);
+    const ws = wb.getWorksheet("Palette");
+    expect(ws).toBeDefined();
+    expect(ws!.getRow(1).values).toEqual([undefined, "Name", "HEX", "RGB", "HSL", "OKLCH"]);
+    expect(ws!.getRow(2).getCell(1).value).toBe("Red");
+    expect(ws!.getRow(2).getCell(2).value).toBe("#ff0000");
+    expect(ws!.getRow(2).getCell(3).value).toBe("rgb(255, 0, 0)");
+    expect(ws!.getRow(2).getCell(4).value).toBe("hsl(0, 100%, 50%)");
+    expect(ws!.getRow(3).getCell(1).value).toBe("Blue");
+    expect(ws!.getRow(3).getCell(2).value).toBe("#0000ff");
+  },
+);
 
 kat(category, "color-palette-to-png", "Independent fast-png decoding verifies 160x80 two-swatch PNG exact RGB pixels", async () => {
   const file = await runFile("color-palette-to-png", { colors: "Red: #ff0000\nBlue: #0000ff", name: "swatches" });

@@ -117,16 +117,7 @@ registerToolScreen("wifi-qr-generator", {
   },
 });
 registerToolScreen("vcard-qr-generator", {
-  formFields: [
-    "firstName",
-    "lastName",
-    "organization",
-    "jobTitle",
-    "phone",
-    "mobile",
-    "email",
-    "website",
-  ],
+  formFields: ["firstName", "lastName", "organization", "jobTitle", "phone", "mobile", "email", "website"],
   basicOptions: ["scale", "border", "errorCorrection", "format"],
 });
 registerToolScreen("barcode-generator", {

@@ -224,7 +224,12 @@ export const storageTools: Record<string, DockerTool> = {
     opts: [
       tx("name", "data", "Volume name.", "ឈ្មោះ volume។"),
       tx("driver", "local", "Volume driver.", "Driver volume។"),
-      tx("opts", "", "Driver options key=value, comma separated, or one per line when a value contains commas.", "ជម្រើស driver key=value ផ្តាច់ដោយក្បៀស ឬមួយបន្ទាត់មួយ បើតម្លៃមានក្បៀស។"),
+      tx(
+        "opts",
+        "",
+        "Driver options key=value, comma separated, or one per line when a value contains commas.",
+        "ជម្រើស driver key=value ផ្តាច់ដោយក្បៀស ឬមួយបន្ទាត់មួយ បើតម្លៃមានក្បៀស។",
+      ),
       tx("labels", "", "Labels key=value, comma separated.", "label key=value ផ្តាច់ដោយក្បៀស។"),
       O.shell,
     ],
@@ -240,7 +245,14 @@ export const storageTools: Record<string, DockerTool> = {
       const driver = dockerName("driver", o.str("driver", "local") ?? "");
       // One option per line keeps commas inside a value (NFS: o=addr=10.0.0.2,rw); a single line is split on commas.
       const rawOps = (o.str("opts", "") ?? "").trim();
-      const ops = (/\n/.test(rawOps) ? rawOps.split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : listOpt(o, "opts")).map((x) => plain("opts", x));
+      const ops = (
+        /\n/.test(rawOps)
+          ? rawOps
+              .split(/\r?\n/)
+              .map((x) => x.trim())
+              .filter(Boolean)
+          : listOpt(o, "opts")
+      ).map((x) => plain("opts", x));
       for (const x of ops) if (!x.includes("=")) fail("bBadValue", { name: "opts", detail: "key=value expected" });
       const labels = listOpt(o, "labels").map((x) => plain("labels", x));
       return out(

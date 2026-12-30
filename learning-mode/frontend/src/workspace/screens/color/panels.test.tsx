@@ -99,9 +99,7 @@ describe("Color workspace", () => {
 
     render(<ColorOutput {...props} />);
 
-    expect(
-      screen.getByText('{"width (px)":64,"height (px)":32,"local processing":"colorTools.notices.privacy","count":2}'),
-    ).toBeVisible();
+    expect(screen.getByText('{"width (px)":64,"height (px)":32,"local processing":"colorTools.notices.privacy","count":2}')).toBeVisible();
     expect(json).toHaveProperty("width", 64);
     expect(json).toHaveProperty("height", 32);
   });

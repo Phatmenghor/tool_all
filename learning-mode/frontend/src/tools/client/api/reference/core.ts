@@ -13,7 +13,7 @@ const terms: Record<string, string> = {
   "Multi-tenancy": "ការប្រើប្រព័ន្ធរួមដោយអតិថិជនច្រើន",
   "Service mesh": "បណ្ដាញសេវា",
   "Envoy / Istio gateway": "ច្រកចេញចូល Envoy / Istio",
-  "Browser API": "API របស់កម្មវិធីរុករក"
+  "Browser API": "API របស់កម្មវិធីរុករក",
 };
 
 function khmerTerm(term: string): string {

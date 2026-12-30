@@ -45,16 +45,31 @@ export function noteBlock(lines: string[], fmt: OutFormat): string {
   return fmt === "yaml" && lines.length ? lines.map((l) => `# ${l}`).join("\n") + "\n" : "";
 }
 
-const columnNames = new Map(Object.entries({
-  METHOD: "វិធីសាស្ត្រ", PATH: "ផ្លូវ", "OPERATION ID": "លេខសម្គាល់ប្រតិបត្តិការ", SUMMARY: "សេចក្ដីសង្ខេប",
-  TAGS: "ស្លាក", AUTH: "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ", RESPONSES: "ការឆ្លើយតប", DEP: "លែងណែនាំឱ្យប្រើ",
-  FIELD: "វាល", TYPE: "ប្រភេទ", REQUIRED: "ចាំបាច់", DESCRIPTION: "ការពិពណ៌នា",
-  SCHEMA: "គ្រោងទិន្នន័យ", PROPS: "លក្ខណៈសម្បត្តិ", REQ: "ចាំបាច់", "USED BY SCHEMAS": "គ្រោងដែលប្រើ",
-  "USED BY OPS": "ប្រតិបត្តិការដែលប្រើ", FLAG: "សញ្ញាសម្គាល់",
-}));
+const columnNames = new Map(
+  Object.entries({
+    METHOD: "វិធីសាស្ត្រ",
+    PATH: "ផ្លូវ",
+    "OPERATION ID": "លេខសម្គាល់ប្រតិបត្តិការ",
+    SUMMARY: "សេចក្ដីសង្ខេប",
+    TAGS: "ស្លាក",
+    AUTH: "ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ",
+    RESPONSES: "ការឆ្លើយតប",
+    DEP: "លែងណែនាំឱ្យប្រើ",
+    FIELD: "វាល",
+    TYPE: "ប្រភេទ",
+    REQUIRED: "ចាំបាច់",
+    DESCRIPTION: "ការពិពណ៌នា",
+    SCHEMA: "គ្រោងទិន្នន័យ",
+    PROPS: "លក្ខណៈសម្បត្តិ",
+    REQ: "ចាំបាច់",
+    "USED BY SCHEMAS": "គ្រោងដែលប្រើ",
+    "USED BY OPS": "ប្រតិបត្តិការដែលប្រើ",
+    FLAG: "សញ្ញាសម្គាល់",
+  }),
+);
 
 export const table = (head: string[], rows: string[][]): string => {
-  if (isKhmer()) head = head.map(h => columnNames.get(h) ?? h);
+  if (isKhmer()) head = head.map((h) => columnNames.get(h) ?? h);
   const w = head.map((h, i) => Math.max(h.length, ...rows.map((r) => (r[i] ?? "").length)));
   const line = (r: string[]) =>
     r

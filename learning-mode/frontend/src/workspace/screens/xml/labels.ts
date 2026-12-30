@@ -114,10 +114,7 @@ const SIGNATURE_ALGO_OPTIONS = [
   { value: "ecdsa", label: "ECDSA P-256 (SHA-256)", labelKh: "ECDSA P-256 (SHA-256)" },
 ];
 
-function contextOverride(
-  slug: string,
-  name: string,
-): { label?: Bilingual; help?: Bilingual; placeholder?: Bilingual } | null {
+function contextOverride(slug: string, name: string): { label?: Bilingual; help?: Bilingual; placeholder?: Bilingual } | null {
   if (name === "source" && SOURCE_LABELS[slug]) {
     return { label: SOURCE_LABELS[slug] };
   }
@@ -154,10 +151,7 @@ function contextOverride(
   if (name === "root" && slug === "xml-sample-generator-from-dtd") {
     return {
       label: ["Root element", "ធាតុឫស"],
-      help: [
-        "Optional root element name; defaults to the first declared element.",
-        "ឈ្មោះធាតុឫស (ជម្រើស)។ លំនាំដើមប្រើធាតុដែលប្រកាសមុនគេ។",
-      ],
+      help: ["Optional root element name; defaults to the first declared element.", "ឈ្មោះធាតុឫស (ជម្រើស)។ លំនាំដើមប្រើធាតុដែលប្រកាសមុនគេ។"],
     };
   }
   return null;

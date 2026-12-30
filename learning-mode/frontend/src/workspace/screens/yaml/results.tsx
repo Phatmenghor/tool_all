@@ -65,7 +65,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
   return (
     <li className="min-w-0 space-y-2 rounded-2xl border border-border bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-foreground tabular-nums">{title}</span>
+        <span className="text-xs font-medium tabular-nums text-foreground">{title}</span>
         <div className="flex flex-wrap items-center gap-1.5">
           <AppButton
             type="button"
@@ -104,7 +104,7 @@ function YamlReferenceCards({ matches, kh }: { matches: ReferenceEntry[]; kh: bo
   }
   return (
     <div className="min-w-0 space-y-3">
-      <p className="text-xs text-muted-foreground tabular-nums">
+      <p className="text-xs tabular-nums text-muted-foreground">
         {kh ? `ធាតុដែលត្រូវគ្នា៖ ${matches.length}` : `Matching entries: ${matches.length}`}
       </p>
       <ul className="min-w-0 divide-y divide-border rounded-xl border border-border bg-card">
@@ -176,7 +176,7 @@ export function YamlResult(props: LayoutProps) {
       render: () => (
         <div className="h-full min-w-0 overflow-auto p-4">
           {roots.length > 1 && (
-            <p className="mb-3 text-xs text-muted-foreground tabular-nums">
+            <p className="mb-3 text-xs tabular-nums text-muted-foreground">
               {kh ? `ឯកសារសរុប៖ ${roots.length}` : `Documents: ${roots.length}`}
             </p>
           )}
@@ -207,13 +207,9 @@ export function YamlResult(props: LayoutProps) {
       render: () => (
         <div className="flex h-full min-h-0 min-w-0 flex-col">
           {changeCount !== null && (
-            <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-2 text-xs text-muted-foreground tabular-nums">
+            <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-border px-3 py-2 text-xs tabular-nums text-muted-foreground">
               <span>{kh ? `ការផ្លាស់ប្ដូរ៖ ${changeCount}` : `Changes: ${changeCount}`}</span>
-              {truncated && (
-                <span className="text-warning">
-                  {kh ? "(បង្ហាញតែ 200 ការផ្លាស់ប្ដូរដំបូង)" : "(showing first 200 changes)"}
-                </span>
-              )}
+              {truncated && <span className="text-warning">{kh ? "(បង្ហាញតែ 200 ការផ្លាស់ប្ដូរដំបូង)" : "(showing first 200 changes)"}</span>}
             </div>
           )}
           <div className="min-h-0 flex-1">
@@ -227,9 +223,7 @@ export function YamlResult(props: LayoutProps) {
   if (Array.isArray(rows) && rows.length && Array.isArray(rows[0])) {
     const allRows = rows as string[][];
     const hasHeader = slug !== "yaml-to-csv" || props.session.values.header !== false;
-    const headers = hasHeader
-      ? allRows[0]
-      : allRows[0].map((_, index) => (kh ? `ជួរឈរ ${index + 1}` : `Column ${index + 1}`));
+    const headers = hasHeader ? allRows[0] : allRows[0].map((_, index) => (kh ? `ជួរឈរ ${index + 1}` : `Column ${index + 1}`));
     const body = hasHeader ? allRows.slice(1) : allRows;
     const label = t("yamlTools.workspace.table");
     extraViews.push({
@@ -251,7 +245,7 @@ export function YamlResult(props: LayoutProps) {
             rows={body.slice(0, 200)}
             footer={
               body.length > 200 && (
-                <p className="sticky left-0 p-3 text-xs text-muted-foreground tabular-nums">
+                <p className="sticky left-0 p-3 text-xs tabular-nums text-muted-foreground">
                   {kh
                     ? `បង្ហាញតែ 200 ជួរដេកដំបូងក្នុងចំណោម ${body.length} ជួរដេក។ ទាញយកឯកសារដើម្បីមើលទិន្នន័យទាំងអស់។`
                     : `Showing the first 200 of ${body.length} rows. Download the file for all rows.`}
@@ -293,7 +287,7 @@ export function YamlResult(props: LayoutProps) {
       label: t("yamlTools.workspace.documents"),
       render: () => (
         <div className="h-full min-w-0 overflow-auto p-3 sm:p-4">
-          <p className="mb-3 text-xs text-muted-foreground tabular-nums">
+          <p className="mb-3 text-xs tabular-nums text-muted-foreground">
             {kh ? `ឯកសារសរុប៖ ${documents.length}` : `Total documents: ${documents.length}`}
           </p>
           <ul className="space-y-3">
@@ -332,7 +326,7 @@ export function YamlResult(props: LayoutProps) {
           emptyState(kh ? "រកមិនឃើញថ្នាំង YAML តាមផ្លូវនេះទេ។" : "No YAML nodes match this path.")
         ) : (
           <div className="h-full min-w-0 overflow-auto p-4">
-            <p className="mb-3 text-xs text-muted-foreground tabular-nums">
+            <p className="mb-3 text-xs tabular-nums text-muted-foreground">
               {kh ? `លទ្ធផលត្រូវគ្នា៖ ${matches.length}` : `Matches: ${matches.length}`}
             </p>
             <ol className="list-decimal space-y-2 pl-6 font-mono text-sm">

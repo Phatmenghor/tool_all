@@ -36,7 +36,9 @@ describe("security tools in Khmer", () => {
 
   it("translates the vault mode and the ssh protection flag", async () => {
     setLang("km");
-    const v = await run("encrypted-file-vault", { mode: "encrypt", password: "pw", iterations: 100000 }, [new File([new Uint8Array([1])], "a.txt")]);
+    const v = await run("encrypted-file-vault", { mode: "encrypt", password: "pw", iterations: 100000 }, [
+      new File([new Uint8Array([1])], "a.txt"),
+    ]);
     expect(v.mode).toMatch(KHMER);
     expect(v.algorithm).toBe("AES-256-GCM");
     const k = await run("ssh-keypair-generator", { type: "ed25519" });

@@ -1069,9 +1069,7 @@ export const QR_ENGINES = xkitEngine(category, {
       totalCodes: total,
       images: files.length,
       files: report,
-      ...(total === 0
-        ? { note: qrNote.noCodeFound() }
-        : {}),
+      ...(total === 0 ? { note: qrNote.noCodeFound() } : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "qr-scan.json", "application/json", { codes: total, images: files.length });
   },
@@ -1093,9 +1091,7 @@ export const QR_ENGINES = xkitEngine(category, {
       totalCodes: total,
       images: files.length,
       files: report,
-      ...(total === 0
-        ? { note: qrNote.noCodeFound() }
-        : {}),
+      ...(total === 0 ? { note: qrNote.noCodeFound() } : {}),
     };
     return new TextOut(JSON.stringify(out, null, 2), "barcode-scan.json", "application/json", { codes: total, images: files.length });
   },

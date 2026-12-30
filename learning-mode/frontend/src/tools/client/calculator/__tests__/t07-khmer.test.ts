@@ -37,9 +37,15 @@ describe("calculator tools in Khmer", () => {
     const m = await run("mortgage-calculator", { homePrice: 300000, annualRate: 6, term: 30 });
     expect(m.payoffTime).toBe("30 ឆ្នាំ");
     setLang("en");
-    expect((await run("loan-emi-calculator", { principal: 100000, annualRate: 6, term: 10, extraPayment: 200 })).payoffTime).toBe("8 years 1 month");
-    expect((await run("sales-tax-vat-calculator", { amount: 100, ratePercent: 10, mode: "remove" })).mode).toBe("tax taken out of the price");
-    expect((await run("compound-interest-calculator", { principal: 1000, annualRate: 5, years: 1, compounding: "daily" })).compounding).toBe("daily");
+    expect((await run("loan-emi-calculator", { principal: 100000, annualRate: 6, term: 10, extraPayment: 200 })).payoffTime).toBe(
+      "8 years 1 month",
+    );
+    expect((await run("sales-tax-vat-calculator", { amount: 100, ratePercent: 10, mode: "remove" })).mode).toBe(
+      "tax taken out of the price",
+    );
+    expect(
+      (await run("compound-interest-calculator", { principal: 1000, annualRate: 5, years: 1, compounding: "daily" })).compounding,
+    ).toBe("daily");
   });
   it("age and BMI reports", async () => {
     setLang("km");

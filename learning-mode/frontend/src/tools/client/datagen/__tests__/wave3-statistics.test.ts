@@ -49,13 +49,21 @@ it("[random-sample-generator] samples a whole population without replacement", a
 });
 it("[weighted-sample-generator] picks only items with positive weight", async () => {
   expect(await run("weighted-sample-generator", { sampleSize: 4 }, "discard:0\nkeep:8")).toEqual({
-    sample: ["keep", "keep", "keep", "keep"], counts: { keep: 4 },
+    sample: ["keep", "keep", "keep", "keep"],
+    counts: { keep: 4 },
   });
 });
 it("[time-series-data-generator] advances time and applies trend with no noise", async () => {
-  expect(await run("time-series-data-generator", {
-    points: 3, start: 17, trendPerStep: -2, noise: 0, intervalMinutes: 20, anchor: "2026-03-01T00:00:00Z",
-  })).toEqual([
+  expect(
+    await run("time-series-data-generator", {
+      points: 3,
+      start: 17,
+      trendPerStep: -2,
+      noise: 0,
+      intervalMinutes: 20,
+      anchor: "2026-03-01T00:00:00Z",
+    }),
+  ).toEqual([
     { timestamp: "2026-02-28T23:00:00.000Z", value: 17 },
     { timestamp: "2026-02-28T23:20:00.000Z", value: 15 },
     { timestamp: "2026-02-28T23:40:00.000Z", value: 13 },
@@ -67,7 +75,9 @@ it("[seasonal-data-generator] hits all four quarter-period values", async () => 
 });
 it("[trend-data-generator] produces an exact descending linear trend", async () => {
   expect(await run("trend-data-generator", { points: 3, start: 8, slope: -1.5, noise: 0, shape: "linear" })).toEqual([
-    { step: 1, value: 8 }, { step: 2, value: 6.5 }, { step: 3, value: 5 },
+    { step: 1, value: 8 },
+    { step: 2, value: 6.5 },
+    { step: 3, value: 5 },
   ]);
 });
 it("[correlated-data-generator] perfect negative correlation negates every observation", async () => {
@@ -77,7 +87,13 @@ it("[correlated-data-generator] perfect negative correlation negates every obser
   for (const { x, y } of rows) expect(x + y).toBe(0);
 });
 it("[regression-dataset-generator] zero-noise labels satisfy the requested equation", async () => {
-  const rows: { x1: number; y: number }[] = await run("regression-dataset-generator", { rows: 20, features: 1, slope: -2, intercept: 12, noise: 0 });
+  const rows: { x1: number; y: number }[] = await run("regression-dataset-generator", {
+    rows: 20,
+    features: 1,
+    slope: -2,
+    intercept: 12,
+    noise: 0,
+  });
   expect(rows).toHaveLength(20);
   for (const { x1, y } of rows) expect(y).toBeCloseTo(12 - 2 * x1, 4);
 });

@@ -14,7 +14,11 @@ const page = async (slug: string) => {
 const has = (s: string, ...parts: (string | number)[]) => parts.forEach((p) => expect(s).toContain(String(p)));
 
 function nameUuid(version: 3 | 5, ns: string, name: string) {
-  const h = createHash(version === 3 ? "md5" : "sha1").update(Buffer.from(ns.replaceAll("-", ""), "hex")).update(name).digest().subarray(0, 16);
+  const h = createHash(version === 3 ? "md5" : "sha1")
+    .update(Buffer.from(ns.replaceAll("-", ""), "hex"))
+    .update(name)
+    .digest()
+    .subarray(0, 16);
   h[6] = (h[6] & 0x0f) | (version << 4);
   h[8] = (h[8] & 0x3f) | 0x80;
   return h.toString("hex").replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
@@ -29,7 +33,9 @@ describe("a06 reference pages: recomputed facts", () => {
   it("[uuid-reference] examples", async () => {
     const { entry, all } = await page("uuid-reference");
     has(entry("Name-based (3 and 5)").example!, nameUuid(5, DNS, "python.org"));
-    expect(Buffer.from(entry("Binary form").example!.replaceAll(" ", ""), "hex").toString("hex")).toBe("123e4567-e89b-12d3-a456-426614174000".replaceAll("-", ""));
+    expect(Buffer.from(entry("Binary form").example!.replaceAll(" ", ""), "hex").toString("hex")).toBe(
+      "123e4567-e89b-12d3-a456-426614174000".replaceAll("-", ""),
+    );
     has(all, "8-4-4-4-12", "36 characters", "122 bits");
   });
 
@@ -41,10 +47,18 @@ describe("a06 reference pages: recomputed facts", () => {
       v7 = hex("Version 7 layout");
     const t1 = BigInt(`0x${v1.slice(13, 16)}${v1.slice(8, 12)}${v1.slice(0, 8)}`);
     const t6 = BigInt(`0x${v6.slice(0, 12)}${v6.slice(13, 16)}`);
-    expect([Number(t1 / 10000n) + gregorian, Number(t6 / 10000n) + gregorian, parseInt(v7.slice(0, 12), 16)]).toEqual([APPENDIX_A, APPENDIX_A, APPENDIX_A]);
+    expect([Number(t1 / 10000n) + gregorian, Number(t6 / 10000n) + gregorian, parseInt(v7.slice(0, 12), 16)]).toEqual([
+      APPENDIX_A,
+      APPENDIX_A,
+      APPENDIX_A,
+    ]);
     expect([v1[12], v6[12], v7[12]]).toEqual(["1", "6", "7"]);
     has(entry("Versions 3 and 5 construction").example!, nameUuid(3, DNS, "python.org"));
-    for (const [term, sizes] of [["Version 4 layout", [48, 4, 12, 2, 62]], ["Version 8 layout", [48, 4, 12, 2, 62]], ["Version 7 layout", [48, 4, 12, 2, 62]]] as const) {
+    for (const [term, sizes] of [
+      ["Version 4 layout", [48, 4, 12, 2, 62]],
+      ["Version 8 layout", [48, 4, 12, 2, 62]],
+      ["Version 7 layout", [48, 4, 12, 2, 62]],
+    ] as const) {
       expect(sizes.reduce((a, b) => a + b, 0)).toBe(128);
       for (const n of sizes) expect(entry(term).description).toMatch(new RegExp(`\\b${n}\\b`));
     }
@@ -58,7 +72,9 @@ describe("a06 reference pages: recomputed facts", () => {
 
   it("[uuid-namespace-reference] namespaces and name-based examples", async () => {
     const { entry } = await page("uuid-namespace-reference");
-    ["DNS", "URL", "OID", "X.500"].forEach((n, i) => expect(entry(`${n} namespace`).example).toBe(`6ba7b81${[0, 1, 2, 4][i]}-9dad-11d1-80b4-00c04fd430c8`));
+    ["DNS", "URL", "OID", "X.500"].forEach((n, i) =>
+      expect(entry(`${n} namespace`).example).toBe(`6ba7b81${[0, 1, 2, 4][i]}-9dad-11d1-80b4-00c04fd430c8`),
+    );
     has(entry("Hash input").example!, nameUuid(5, DNS, "python.org"));
     has(entry("Same input, same output").example!, nameUuid(3, DNS, "python.org"));
   });
@@ -66,7 +82,10 @@ describe("a06 reference pages: recomputed facts", () => {
   it("[guid-reference] mixed-endian byte order", async () => {
     const { entry } = await page("guid-reference");
     const [a, b, c, d, e] = "00112233-4455-6677-8899-aabbccddeeff".split("-").map((h) => Buffer.from(h, "hex"));
-    const bytes = Buffer.concat([Buffer.from(a).reverse(), Buffer.from(b).reverse(), Buffer.from(c).reverse(), d, e]).toString("hex").match(/../g)!.join(" ");
+    const bytes = Buffer.concat([Buffer.from(a).reverse(), Buffer.from(b).reverse(), Buffer.from(c).reverse(), d, e])
+      .toString("hex")
+      .match(/../g)!
+      .join(" ");
     expect(entry("ToByteArray example").example).toBe(bytes);
   });
 
@@ -109,11 +128,15 @@ describe("a06 reference pages: recomputed facts", () => {
 
   it("[ksuid-reference] epoch, range and example", async () => {
     const { entry } = await page("ksuid-reference");
-    has(entry("Timestamp epoch").description, new Date(1400000000_000).toISOString().replace(".000", ""), new Date((1400000000 + 2 ** 32) * 1000).getUTCFullYear());
+    has(
+      entry("Timestamp epoch").description,
+      new Date(1400000000_000).toISOString().replace(".000", ""),
+      new Date((1400000000 + 2 ** 32) * 1000).getUTCFullYear(),
+    );
     const digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
     const n = [...entry("What it is").example!].reduce((v, c) => v * 62n + BigInt(digits.indexOf(c)), 0n);
     expect(n < 1n << 160n).toBe(true);
-    expect((62n ** 27n > 1n << 160n && 62n ** 26n < 1n << 160n)).toBe(true);
+    expect(62n ** 27n > 1n << 160n && 62n ** 26n < 1n << 160n).toBe(true);
     expect(4 + 16).toBe(20);
   });
 
@@ -142,7 +165,7 @@ describe("a06 reference pages: recomputed facts", () => {
 
   it("[tsid-reference] layout, epoch and lifetime", async () => {
     const { entry } = await page("tsid-reference");
-    has(entry("Lifetime").example!, ((2 ** 42) / year).toFixed(1));
+    has(entry("Lifetime").example!, (2 ** 42 / year).toFixed(1));
     expect(42 + 10 + 12).toBe(64);
     has(entry("Throughput").description, 2 ** 12);
     has(entry("Text form").description, `${Math.ceil(64 / 5)} characters`, "0 to F");
@@ -152,7 +175,9 @@ describe("a06 reference pages: recomputed facts", () => {
     const { entry } = await page("mongodb-objectid-reference");
     const id = entry("What it is").example!;
     expect(id).toMatch(/^[0-9a-f]{24}$/);
-    expect(entry("Timestamp").example).toBe(`${id.slice(0, 8)} = ${new Date(parseInt(id.slice(0, 8), 16) * 1000).toISOString().replace(".000", "")}`);
+    expect(entry("Timestamp").example).toBe(
+      `${id.slice(0, 8)} = ${new Date(parseInt(id.slice(0, 8), 16) * 1000).toISOString().replace(".000", "")}`,
+    );
   });
 
   it("[sequential-id-reference] integer limits", async () => {
@@ -168,7 +193,13 @@ describe("a06 reference pages: recomputed facts", () => {
 
   it("[time-sortable-id-reference] range limits", async () => {
     const { entry } = await page("time-sortable-id-reference");
-    has(entry("Range limits").description, new Date(2 ** 32 * 1000).getUTCFullYear(), new Date((1400000000 + 2 ** 32) * 1000).getUTCFullYear(), Math.round(2 ** 41 / year / 10) * 10, new Date(2 ** 48 - 1).getUTCFullYear());
+    has(
+      entry("Range limits").description,
+      new Date(2 ** 32 * 1000).getUTCFullYear(),
+      new Date((1400000000 + 2 ** 32) * 1000).getUTCFullYear(),
+      Math.round(2 ** 41 / year / 10) * 10,
+      new Date(2 ** 48 - 1).getUTCFullYear(),
+    );
   });
 
   it("[uuid-vs-auto-increment] sizes", async () => {
@@ -218,27 +249,58 @@ describe("a06 reference pages: recomputed facts", () => {
     expect(rows.map((m) => Number.parseInt(m.description, 10))).toEqual([10, 16, 26, 32, 36, 58, 62, 64, 95]);
     for (const m of rows) {
       const size = Number(/^\d+/.exec(m.description)![0]);
-      has(m.description, `${Math.log2(size).toFixed(3)} bits per character`, `64 bits: ${Math.ceil(64 / Math.log2(size))}, 96 bits: ${Math.ceil(96 / Math.log2(size))}, 122 bits: ${Math.ceil(122 / Math.log2(size))}, 128 bits: ${Math.ceil(128 / Math.log2(size))}`);
+      has(
+        m.description,
+        `${Math.log2(size).toFixed(3)} bits per character`,
+        `64 bits: ${Math.ceil(64 / Math.log2(size))}, 96 bits: ${Math.ceil(96 / Math.log2(size))}, 122 bits: ${Math.ceil(122 / Math.log2(size))}, 128 bits: ${Math.ceil(128 / Math.log2(size))}`,
+      );
     }
   });
 
   it("[check-digit-algorithms-reference] every worked example", async () => {
     const { entry } = await page("check-digit-algorithms-reference");
     const d = (s: string) => [...s].map(Number);
-    const luhn = (s: string) => (10 - (d(s).reverse().reduce((a, v, i) => a + (i % 2 ? v : v * 2 > 9 ? v * 2 - 9 : v * 2), 0) % 10)) % 10;
-    const gs1 = (s: string) => (10 - (d(s).reverse().reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) % 10)) % 10;
+    const luhn = (s: string) =>
+      (10 -
+        (d(s)
+          .reverse()
+          .reduce((a, v, i) => a + (i % 2 ? v : v * 2 > 9 ? v * 2 - 9 : v * 2), 0) %
+          10)) %
+      10;
+    const gs1 = (s: string) =>
+      (10 -
+        (d(s)
+          .reverse()
+          .reduce((a, v, i) => a + v * (i % 2 ? 1 : 3), 0) %
+          10)) %
+      10;
     const mod11 = (s: string, top: number) => (11 - (d(s).reduce((a, v, i) => a + v * (top - i), 0) % 11)) % 11;
     // Verhoeff: D5 multiplication built from the group itself, permutation (1 5 8 9 4 2 7 0)(3 6) applied i times.
-    const mul = (a: number, b: number) => (a < 5 ? (b < 5 ? (a + b) % 5 : 5 + ((a + b) % 5)) : b < 5 ? 5 + ((a - 5 - b + 5) % 5) : (a - b + 5) % 5);
+    const mul = (a: number, b: number) =>
+      a < 5 ? (b < 5 ? (a + b) % 5 : 5 + ((a + b) % 5)) : b < 5 ? 5 + ((a - 5 - b + 5) % 5) : (a - b + 5) % 5;
     const sigma = [1, 5, 7, 6, 2, 8, 3, 0, 9, 4];
     const perm = (v: number, i: number) => Array.from({ length: i % 8 }).reduce<number>((x) => sigma[x], v);
     const verhoeff = (s: string) => {
-      const c = d(s).reverse().reduce((a, v, i) => mul(a, perm(v, i + 1)), 0);
+      const c = d(s)
+        .reverse()
+        .reduce((a, v, i) => mul(a, perm(v, i + 1)), 0);
       return [...Array(10).keys()].find((x) => mul(c, x) === 0)!;
     };
-    const damm = ["0317598642", "7092154863", "4206871359", "1750983426", "6123045978", "3674209581", "5869720134", "8945362017", "9438617205", "2581436790"];
+    const damm = [
+      "0317598642",
+      "7092154863",
+      "4206871359",
+      "1750983426",
+      "6123045978",
+      "3674209581",
+      "5869720134",
+      "8945362017",
+      "9438617205",
+      "2581436790",
+    ];
     const dammDigit = (s: string) => d(s).reduce((i, v) => Number(damm[i][v]), 0);
-    const check = (term: string, payload: string, digit: number | string, full: string) => has(entry(term).example!, payload, `check digit ${digit}`, full);
+    const check = (term: string, payload: string, digit: number | string, full: string) =>
+      has(entry(term).example!, payload, `check digit ${digit}`, full);
     check("Luhn (mod 10)", "7992739871", luhn("7992739871"), `7992739871${luhn("7992739871")}`);
     check("Verhoeff", "236", verhoeff("236"), `236${verhoeff("236")}`);
     check("Damm", "572", dammDigit("572"), `572${dammDigit("572")}`);

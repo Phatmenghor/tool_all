@@ -380,7 +380,10 @@ const journalctl = mk({
     if (g) parts.push("--grep", q(g));
     parts.push("-n", String(o.int("lines", 100, 1, 100000)));
     if (o.bool("follow", false)) parts.push("-f");
-    return out(`${parts.join(" ")}\n\n# ${cronKh() ? "បន្ថែម -o short-iso សម្រាប់ពេលវេលាទម្រង់ ISO ឬ -o json សម្រាប់លទ្ធផលដែលម៉ាស៊ីនអាចអានបាន។" : "Add -o short-iso for ISO timestamps or -o json for machine-readable output."}\n`, "journalctl.sh");
+    return out(
+      `${parts.join(" ")}\n\n# ${cronKh() ? "បន្ថែម -o short-iso សម្រាប់ពេលវេលាទម្រង់ ISO ឬ -o json សម្រាប់លទ្ធផលដែលម៉ាស៊ីនអាចអានបាន។" : "Add -o short-iso for ISO timestamps or -o json for machine-readable output."}\n`,
+      "journalctl.sh",
+    );
   },
 });
 

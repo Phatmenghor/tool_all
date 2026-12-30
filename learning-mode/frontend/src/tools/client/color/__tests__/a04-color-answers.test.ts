@@ -244,10 +244,9 @@ kat(category, "seed-based-color-generator", "Deterministic seed replay and web-s
 });
 
 kat(category, "color-name-generator", "CSS Color 4 exact named keyword match (rebeccapurple) and achromatic White/Black", async () => {
-  const purple = await runReport<{ names: { hex: string; nearestCssName: string; nearestCssDistance: number }[] }>(
-    "color-name-generator",
-    { color: "#663399" },
-  );
+  const purple = await runReport<{ names: { hex: string; nearestCssName: string; nearestCssDistance: number }[] }>("color-name-generator", {
+    color: "#663399",
+  });
   expect(purple.names[0].hex).toBe("#663399");
   expect(purple.names[0].nearestCssName).toBe("rebeccapurple");
   expect(purple.names[0].nearestCssDistance).toBe(0);
@@ -551,43 +550,49 @@ kat(category, "tailwind-css-color-palette-generator", "11-step 50-950 scale pres
   }
 });
 
-kat(category, "material-design-color-palette-generator", "14-step Material Design 2 scale (50-900 + A100-A700) anchored at 500", async () => {
-  const res = await runReport<{ count: number; colors: { name: string; hex: string }[] }>("material-design-color-palette-generator", {
-    color: "#2196f3",
-  });
-  expect(res.count).toBe(14);
-  const byKey = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
-  expect(byKey["500"]).toBe("#2196f3");
-  expect(Object.keys(byKey)).toEqual([
-    "50",
-    "100",
-    "200",
-    "300",
-    "400",
-    "500",
-    "600",
-    "700",
-    "800",
-    "900",
-    "A100",
-    "A200",
-    "A400",
-    "A700",
-  ]);
-  const baseKeys = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
-  const lums = baseKeys.map((k) => wcagLuminanceHex(byKey[k]));
-  for (let i = 1; i < lums.length; i++) {
-    expect(lums[i]).toBeLessThan(lums[i - 1]);
-  }
-});
+kat(
+  category,
+  "material-design-color-palette-generator",
+  "14-step Material Design 2 scale (50-900 + A100-A700) anchored at 500",
+  async () => {
+    const res = await runReport<{ count: number; colors: { name: string; hex: string }[] }>("material-design-color-palette-generator", {
+      color: "#2196f3",
+    });
+    expect(res.count).toBe(14);
+    const byKey = Object.fromEntries(res.colors.map((c) => [c.name, c.hex]));
+    expect(byKey["500"]).toBe("#2196f3");
+    expect(Object.keys(byKey)).toEqual([
+      "50",
+      "100",
+      "200",
+      "300",
+      "400",
+      "500",
+      "600",
+      "700",
+      "800",
+      "900",
+      "A100",
+      "A200",
+      "A400",
+      "A700",
+    ]);
+    const baseKeys = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"];
+    const lums = baseKeys.map((k) => wcagLuminanceHex(byKey[k]));
+    for (let i = 1; i < lums.length; i++) {
+      expect(lums[i]).toBeLessThan(lums[i - 1]);
+    }
+  },
+);
 
 // --------------------------------------------------------------------------- Group 4: Gradients (12)
 
 kat(category, "css-gradient-generator", "CSS Images 4 linear and conic gradient syntax with oklch interpolation clause", async () => {
-  const lin = await runReport<{ css: string; declaration: string; stops: { hex: string; position: number }[] }>(
-    "css-gradient-generator",
-    { type: "linear", stops: "#ff0000\n#0000ff", angle: 135 },
-  );
+  const lin = await runReport<{ css: string; declaration: string; stops: { hex: string; position: number }[] }>("css-gradient-generator", {
+    type: "linear",
+    stops: "#ff0000\n#0000ff",
+    angle: 135,
+  });
   expect(lin.css).toBe("linear-gradient(135deg, #ff0000, #0000ff)");
   expect(lin.declaration).toBe("background: linear-gradient(135deg, #ff0000, #0000ff);");
   expect(lin.stops).toEqual([
@@ -686,11 +691,14 @@ kat(category, "transparent-gradient-generator", "Same-RGB zero-alpha stop to avo
     { hex: "#1e90ff00", position: 100 },
   ]);
 
-  const both = await runReport<{ css: string; previewCss: string; stops: { hex: string; position: number }[] }>("transparent-gradient-generator", {
-    color: "#ff0000",
-    fade: "both",
-    angle: 90,
-  });
+  const both = await runReport<{ css: string; previewCss: string; stops: { hex: string; position: number }[] }>(
+    "transparent-gradient-generator",
+    {
+      color: "#ff0000",
+      fade: "both",
+      angle: 90,
+    },
+  );
   const expectedFade = "linear-gradient(90deg, #ff000000 0%, #ff0000 50%, #ff000000 100%)";
   expect(both.css).toBe(expectedFade);
   expect(both.previewCss).toBe(expectedFade);
@@ -948,23 +956,28 @@ kat(category, "color-opacity-adjuster", "Alpha set mode (50% -> 0x80) and multip
   expect(mulMode.results[0].hex).toBe("#ff000040");
 });
 
-kat(category, "color-exposure-adjuster", "Linear-light 2^EV stop scaling with IEC 61966-2-1 sRGB encoding (-1 EV #bcbcbc -2 EV #898989)", async () => {
-  // White (linear 1.0) * 2^-1 = 0.5 -> sRGB 187.52 -> 188 (#bcbcbc); black stays #000000.
-  const minus1 = await runReport<{ results: { hex: string }[] }>("color-exposure-adjuster", {
-    colors: "#ffffff\n#000000",
-    amount: -1,
-    format: "hex",
-  });
-  expect(minus1.results.map((r) => r.hex)).toEqual(["#bcbcbc", "#000000"]);
+kat(
+  category,
+  "color-exposure-adjuster",
+  "Linear-light 2^EV stop scaling with IEC 61966-2-1 sRGB encoding (-1 EV #bcbcbc -2 EV #898989)",
+  async () => {
+    // White (linear 1.0) * 2^-1 = 0.5 -> sRGB 187.52 -> 188 (#bcbcbc); black stays #000000.
+    const minus1 = await runReport<{ results: { hex: string }[] }>("color-exposure-adjuster", {
+      colors: "#ffffff\n#000000",
+      amount: -1,
+      format: "hex",
+    });
+    expect(minus1.results.map((r) => r.hex)).toEqual(["#bcbcbc", "#000000"]);
 
-  // White (linear 1.0) * 2^-2 = 0.25 -> sRGB 136.96 -> 137 (#898989).
-  const minus2 = await runReport<{ results: { hex: string }[] }>("color-exposure-adjuster", {
-    colors: "#ffffff",
-    amount: -2,
-    format: "hex",
-  });
-  expect(minus2.results[0].hex).toBe("#898989");
-});
+    // White (linear 1.0) * 2^-2 = 0.25 -> sRGB 136.96 -> 137 (#898989).
+    const minus2 = await runReport<{ results: { hex: string }[] }>("color-exposure-adjuster", {
+      colors: "#ffffff",
+      amount: -2,
+      format: "hex",
+    });
+    expect(minus2.results[0].hex).toBe("#898989");
+  },
+);
 
 kat(category, "complementary-color-finder", "180-degree HSL complement on primary red green and blue", async () => {
   const red = await runReport<{ hex: string }>("complementary-color-finder", { color: "#ff0000", space: "hsl" });
@@ -1098,19 +1111,24 @@ kat(category, "accessible-text-color-finder", "WCAG 2.x maximum 21:1 text contra
   expect(onWhite.recommended).toMatchObject({ hex: "#000000", contrastRatio: 21, passes: true });
 });
 
-kat(category, "accessible-background-color-finder", "WCAG 2.x maximum 21:1 background contrast for pure white and pure black text", async () => {
-  const forWhite = await runReport<{ recommended: { hex: string; contrastRatio: number; passes: boolean } }>(
-    "accessible-background-color-finder",
-    { fixedColor: "#ffffff", target: "7" },
-  );
-  expect(forWhite.recommended).toMatchObject({ hex: "#000000", contrastRatio: 21, passes: true });
+kat(
+  category,
+  "accessible-background-color-finder",
+  "WCAG 2.x maximum 21:1 background contrast for pure white and pure black text",
+  async () => {
+    const forWhite = await runReport<{ recommended: { hex: string; contrastRatio: number; passes: boolean } }>(
+      "accessible-background-color-finder",
+      { fixedColor: "#ffffff", target: "7" },
+    );
+    expect(forWhite.recommended).toMatchObject({ hex: "#000000", contrastRatio: 21, passes: true });
 
-  const forBlack = await runReport<{ recommended: { hex: string; contrastRatio: number; passes: boolean } }>(
-    "accessible-background-color-finder",
-    { fixedColor: "#000000", target: "7" },
-  );
-  expect(forBlack.recommended).toMatchObject({ hex: "#ffffff", contrastRatio: 21, passes: true });
-});
+    const forBlack = await runReport<{ recommended: { hex: string; contrastRatio: number; passes: boolean } }>(
+      "accessible-background-color-finder",
+      { fixedColor: "#000000", target: "7" },
+    );
+    expect(forBlack.recommended).toMatchObject({ hex: "#ffffff", contrastRatio: 21, passes: true });
+  },
+);
 
 kat(category, "accessible-color-generator", "Independent WCAG 2.x contrast verification >= 4.5 on white and >= 7 on black", async () => {
   const aa = await runReport<{ colors: { hex: string; contrastRatio: number }[] }>("accessible-color-generator", {
@@ -1150,45 +1168,55 @@ kat(category, "accessible-color-palette-generator", "All 6 semantic roles indepe
   }
 });
 
-kat(category, "protanopia-simulator", "Machado (2009) and Vienot (1999) linear-sRGB protanopia matrices and neutral invariance", async () => {
-  // Machado protan on #0000ff: linear [0, 0.099216, 1] -> sRGB #0059ff; neutral #808080 invariant.
-  const machado = await runReport<{ results: { original: string; simulated: string; deltaE2000: number }[] }>("protanopia-simulator", {
-    colors: "#0000ff\n#808080",
-    severity: 1,
-    method: "machado",
-  });
-  expect(machado.results[0].simulated).toBe("#0059ff");
-  expect(machado.results[1].simulated).toBe("#808080");
-  expect(machado.results[1].deltaE2000).toBe(0);
+kat(
+  category,
+  "protanopia-simulator",
+  "Machado (2009) and Vienot (1999) linear-sRGB protanopia matrices and neutral invariance",
+  async () => {
+    // Machado protan on #0000ff: linear [0, 0.099216, 1] -> sRGB #0059ff; neutral #808080 invariant.
+    const machado = await runReport<{ results: { original: string; simulated: string; deltaE2000: number }[] }>("protanopia-simulator", {
+      colors: "#0000ff\n#808080",
+      severity: 1,
+      method: "machado",
+    });
+    expect(machado.results[0].simulated).toBe("#0059ff");
+    expect(machado.results[1].simulated).toBe("#808080");
+    expect(machado.results[1].deltaE2000).toBe(0);
 
-  // Vienot protan on #ff0000: linear [0.11238, 0.11238, 0.00401] -> sRGB #5e5e0d (R == G dichromatic plane).
-  const vienot = await runReport<{ results: { simulated: string }[] }>("protanopia-simulator", {
-    colors: "#ff0000",
-    severity: 1,
-    method: "vienot",
-  });
-  expect(vienot.results[0].simulated).toBe("#5e5e0d");
-});
+    // Vienot protan on #ff0000: linear [0.11238, 0.11238, 0.00401] -> sRGB #5e5e0d (R == G dichromatic plane).
+    const vienot = await runReport<{ results: { simulated: string }[] }>("protanopia-simulator", {
+      colors: "#ff0000",
+      severity: 1,
+      method: "vienot",
+    });
+    expect(vienot.results[0].simulated).toBe("#5e5e0d");
+  },
+);
 
-kat(category, "deuteranopia-simulator", "Vienot (1999) and Machado (2009) linear-sRGB deuteranopia matrices and neutral invariance", async () => {
-  // Vienot deutan on #ff0000: linear [0.29275, 0.29275, 0] -> sRGB #939300.
-  const vienot = await runReport<{ results: { simulated: string }[] }>("deuteranopia-simulator", {
-    colors: "#ff0000",
-    severity: 1,
-    method: "vienot",
-  });
-  expect(vienot.results[0].simulated).toBe("#939300");
+kat(
+  category,
+  "deuteranopia-simulator",
+  "Vienot (1999) and Machado (2009) linear-sRGB deuteranopia matrices and neutral invariance",
+  async () => {
+    // Vienot deutan on #ff0000: linear [0.29275, 0.29275, 0] -> sRGB #939300.
+    const vienot = await runReport<{ results: { simulated: string }[] }>("deuteranopia-simulator", {
+      colors: "#ff0000",
+      severity: 1,
+      method: "vienot",
+    });
+    expect(vienot.results[0].simulated).toBe("#939300");
 
-  // Machado deutan on #00ff00: linear [0.860646, 0.672501, 0.04294] -> sRGB #efd63a; #808080 invariant.
-  const machado = await runReport<{ results: { simulated: string; deltaE2000: number }[] }>("deuteranopia-simulator", {
-    colors: "#00ff00\n#808080",
-    severity: 1,
-    method: "machado",
-  });
-  expect(machado.results[0].simulated).toBe("#efd63a");
-  expect(machado.results[1].simulated).toBe("#808080");
-  expect(machado.results[1].deltaE2000).toBe(0);
-});
+    // Machado deutan on #00ff00: linear [0.860646, 0.672501, 0.04294] -> sRGB #efd63a; #808080 invariant.
+    const machado = await runReport<{ results: { simulated: string; deltaE2000: number }[] }>("deuteranopia-simulator", {
+      colors: "#00ff00\n#808080",
+      severity: 1,
+      method: "machado",
+    });
+    expect(machado.results[0].simulated).toBe("#efd63a");
+    expect(machado.results[1].simulated).toBe("#808080");
+    expect(machado.results[1].deltaE2000).toBe(0);
+  },
+);
 
 kat(category, "tritanopia-simulator", "Machado (2009) linear-sRGB tritanopia matrix on red blue and neutral grey", async () => {
   // Machado tritan: #ff0000 -> linear [1, 0, 0.004733] -> #ff000f; #0000ff -> linear [0, 0.147602, 0.3039] -> #006b96.
@@ -1203,51 +1231,66 @@ kat(category, "tritanopia-simulator", "Machado (2009) linear-sRGB tritanopia mat
   expect(res.results[2].deltaE2000).toBe(0);
 });
 
-kat(category, "achromatopsia-simulator", "Rec. 709 linear-light luminance projection on sRGB primaries (#7f7f7f #dcdcdc #4c4c4c)", async () => {
-  // Linear Y: R=0.2126729 -> #7f7f7f (127); G=0.7151522 -> #dcdcdc (220); B=0.072175 -> #4c4c4c (76).
-  const res = await runReport<{ results: { simulated: string }[] }>("achromatopsia-simulator", {
-    colors: "#ff0000\n#00ff00\n#0000ff\n#ffffff",
-    severity: 1,
-  });
-  expect(res.results.map((r) => r.simulated)).toEqual(["#7f7f7f", "#dcdcdc", "#4c4c4c", "#ffffff"]);
-});
+kat(
+  category,
+  "achromatopsia-simulator",
+  "Rec. 709 linear-light luminance projection on sRGB primaries (#7f7f7f #dcdcdc #4c4c4c)",
+  async () => {
+    // Linear Y: R=0.2126729 -> #7f7f7f (127); G=0.7151522 -> #dcdcdc (220); B=0.072175 -> #4c4c4c (76).
+    const res = await runReport<{ results: { simulated: string }[] }>("achromatopsia-simulator", {
+      colors: "#ff0000\n#00ff00\n#0000ff\n#ffffff",
+      severity: 1,
+    });
+    expect(res.results.map((r) => r.simulated)).toEqual(["#7f7f7f", "#dcdcdc", "#4c4c4c", "#ffffff"]);
+  },
+);
 
-kat(category, "color-blindness-friendly-palette-generator", "Published Okabe-Ito (2008) CUD and Paul Tol (2021) Muted hex palettes", async () => {
-  const okabe = await runReport<{ colors: { name: string; hex: string }[]; minSimulatedDeltaE2000: number }>(
-    "color-blindness-friendly-palette-generator",
-    { preset: "okabe-ito", count: 6 },
-  );
-  expect(okabe.colors.map((c) => c.hex)).toEqual(["#e69f00", "#56b4e9", "#009e73", "#f0e442", "#0072b2", "#d55e00"]);
-  expect(okabe.minSimulatedDeltaE2000).toBeGreaterThan(5);
+kat(
+  category,
+  "color-blindness-friendly-palette-generator",
+  "Published Okabe-Ito (2008) CUD and Paul Tol (2021) Muted hex palettes",
+  async () => {
+    const okabe = await runReport<{ colors: { name: string; hex: string }[]; minSimulatedDeltaE2000: number }>(
+      "color-blindness-friendly-palette-generator",
+      { preset: "okabe-ito", count: 6 },
+    );
+    expect(okabe.colors.map((c) => c.hex)).toEqual(["#e69f00", "#56b4e9", "#009e73", "#f0e442", "#0072b2", "#d55e00"]);
+    expect(okabe.minSimulatedDeltaE2000).toBeGreaterThan(5);
 
-  const tol = await runReport<{ colors: { hex: string }[] }>("color-blindness-friendly-palette-generator", {
-    preset: "paul-tol-muted",
-    count: 4,
-  });
-  expect(tol.colors.map((c) => c.hex)).toEqual(["#332288", "#88ccee", "#44aa99", "#117733"]);
-});
+    const tol = await runReport<{ colors: { hex: string }[] }>("color-blindness-friendly-palette-generator", {
+      preset: "paul-tol-muted",
+      count: 4,
+    });
+    expect(tol.colors.map((c) => c.hex)).toEqual(["#332288", "#88ccee", "#44aa99", "#117733"]);
+  },
+);
 
-kat(category, "color-accessibility-report-generator", "WCAG 2.x directed pair matrix including #767676 AA boundary (4.54:1 on white)", async () => {
-  // 3 colors -> 3*2 = 6 directed pairs:
-  // #000/#fff (21:1, AA+AAA x2), #767676/#fff (4.54:1, AA only x2), #767676/#000 (4.62:1, AA only x2).
-  const res = await runReport<{
-    colorCount: number;
-    pairCount: number;
-    passingAA: number;
-    passingAAA: number;
-    passingLargeAA: number;
-    pairs: { fg: string; bg: string; ratio: number; aa: boolean; aaa: boolean }[];
-  }>("color-accessibility-report-generator", {
-    colors: "#000000\n#ffffff\n#767676",
-  });
-  expect(res.colorCount).toBe(3);
-  expect(res.pairCount).toBe(6);
-  expect(res.passingAA).toBe(6);
-  expect(res.passingAAA).toBe(2);
-  expect(res.passingLargeAA).toBe(6);
-  const greyOnWhite = res.pairs.find((p) => p.fg === "#767676" && p.bg === "#ffffff");
-  expect(greyOnWhite).toMatchObject({ ratio: 4.54, aa: true, aaa: false });
-});
+kat(
+  category,
+  "color-accessibility-report-generator",
+  "WCAG 2.x directed pair matrix including #767676 AA boundary (4.54:1 on white)",
+  async () => {
+    // 3 colors -> 3*2 = 6 directed pairs:
+    // #000/#fff (21:1, AA+AAA x2), #767676/#fff (4.54:1, AA only x2), #767676/#000 (4.62:1, AA only x2).
+    const res = await runReport<{
+      colorCount: number;
+      pairCount: number;
+      passingAA: number;
+      passingAAA: number;
+      passingLargeAA: number;
+      pairs: { fg: string; bg: string; ratio: number; aa: boolean; aaa: boolean }[];
+    }>("color-accessibility-report-generator", {
+      colors: "#000000\n#ffffff\n#767676",
+    });
+    expect(res.colorCount).toBe(3);
+    expect(res.pairCount).toBe(6);
+    expect(res.passingAA).toBe(6);
+    expect(res.passingAAA).toBe(2);
+    expect(res.passingLargeAA).toBe(6);
+    const greyOnWhite = res.pairs.find((p) => p.fg === "#767676" && p.bg === "#ffffff");
+    expect(greyOnWhite).toMatchObject({ ratio: 4.54, aa: true, aaa: false });
+  },
+);
 
 // --------------------------------------------------------------------------- Group 8: CSS & Frontend (6)
 
@@ -1293,65 +1336,80 @@ kat(category, "css-color-variable-generator", "CSS custom properties block with 
   expect(css).toBe(":root {\n  --brand-primary: #ff0000;\n  --brand-accent: #0000ff;\n}\n");
 });
 
-kat(category, "css-filter-to-hex-approximation-tool", "W3C Filter Effects Level 1 invert grayscale sepia and brightness matrices", async () => {
-  const inv = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
-    filter: "invert(100%)",
-    base: "#1e90ff",
-  });
-  expect(inv.approximateHex).toBe("#e16f00");
+kat(
+  category,
+  "css-filter-to-hex-approximation-tool",
+  "W3C Filter Effects Level 1 invert grayscale sepia and brightness matrices",
+  async () => {
+    const inv = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
+      filter: "invert(100%)",
+      base: "#1e90ff",
+    });
+    expect(inv.approximateHex).toBe("#e16f00");
 
-  // W3C grayscale(1): 0.2126 * 255 = 54.21 -> 54 (0x36).
-  const gray = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
-    filter: "grayscale(100%)",
-    base: "#ff0000",
-  });
-  expect(gray.approximateHex).toBe("#363636");
+    // W3C grayscale(1): 0.2126 * 255 = 54.21 -> 54 (0x36).
+    const gray = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
+      filter: "grayscale(100%)",
+      base: "#ff0000",
+    });
+    expect(gray.approximateHex).toBe("#363636");
 
-  // W3C sepia(1) on #808080 (128/255): R=173 (0xad), G=154 (0x9a), B=120 (0x78).
-  const sep = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
-    filter: "sepia(100%)",
-    base: "#808080",
-  });
-  expect(sep.approximateHex).toBe("#ad9a78");
+    // W3C sepia(1) on #808080 (128/255): R=173 (0xad), G=154 (0x9a), B=120 (0x78).
+    const sep = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
+      filter: "sepia(100%)",
+      base: "#808080",
+    });
+    expect(sep.approximateHex).toBe("#ad9a78");
 
-  const br = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
-    filter: "brightness(50%)",
-    base: "#ffffff",
-  });
-  expect(br.approximateHex).toBe("#808080");
-});
+    const br = await runReport<{ approximateHex: string }>("css-filter-to-hex-approximation-tool", {
+      filter: "brightness(50%)",
+      base: "#ffffff",
+    });
+    expect(br.approximateHex).toBe("#808080");
+  },
+);
 
-kat(category, "svg-color-replacer", "Cross-notation SVG fill/stroke color replacement (#hex and rgb()) preserving other fills", async () => {
-  const out = await runText("svg-color-replacer", {
-    svg: '<svg><rect fill="#2563eb"/><circle stroke="rgb(37, 99, 235)"/><path fill="#ef4444"/></svg>',
-    fromColor: "#2563eb",
-    toColor: "#10b981",
-  });
-  expect(out).toBe('<svg><rect fill="#10b981"/><circle stroke="#10b981"/><path fill="#ef4444"/></svg>');
-});
+kat(
+  category,
+  "svg-color-replacer",
+  "Cross-notation SVG fill/stroke color replacement (#hex and rgb()) preserving other fills",
+  async () => {
+    const out = await runText("svg-color-replacer", {
+      svg: '<svg><rect fill="#2563eb"/><circle stroke="rgb(37, 99, 235)"/><path fill="#ef4444"/></svg>',
+      fromColor: "#2563eb",
+      toColor: "#10b981",
+    });
+    expect(out).toBe('<svg><rect fill="#10b981"/><circle stroke="#10b981"/><path fill="#ef4444"/></svg>');
+  },
+);
 
-kat(category, "shadcn-theme-color-generator", "shadcn/ui bare HSL tokens WCAG primary-foreground contrast and :root/.dark scopes", async () => {
-  // #ff0000 has WCAG contrast 5.25:1 against black vs 4.00:1 against white -> black foreground (0 0% 0%).
-  const light = await runText("shadcn-theme-color-generator", { primary: "#ff0000", dark: false });
-  expect(light).toContain(":root {");
-  expect(light).toContain("--background: 0 0% 100%;");
-  expect(light).toContain("--primary: 0 100% 50%;");
-  expect(light).toContain("--primary-foreground: 0 0% 0%;");
+kat(
+  category,
+  "shadcn-theme-color-generator",
+  "shadcn/ui bare HSL tokens WCAG primary-foreground contrast and :root/.dark scopes",
+  async () => {
+    // #ff0000 has WCAG contrast 5.25:1 against black vs 4.00:1 against white -> black foreground (0 0% 0%).
+    const light = await runText("shadcn-theme-color-generator", { primary: "#ff0000", dark: false });
+    expect(light).toContain(":root {");
+    expect(light).toContain("--background: 0 0% 100%;");
+    expect(light).toContain("--primary: 0 100% 50%;");
+    expect(light).toContain("--primary-foreground: 0 0% 0%;");
 
-  // #0000ff has WCAG contrast 8.59:1 against white vs 2.44:1 against black -> white foreground (0 0% 100%).
-  const dark = await runText("shadcn-theme-color-generator", { primary: "#0000ff", dark: true });
-  expect(dark).toContain(".dark {");
-  expect(dark).toContain("--primary: 240 100% 50%;");
-  expect(dark).toContain("--primary-foreground: 0 0% 100%;");
-});
+    // #0000ff has WCAG contrast 8.59:1 against white vs 2.44:1 against black -> white foreground (0 0% 100%).
+    const dark = await runText("shadcn-theme-color-generator", { primary: "#0000ff", dark: true });
+    expect(dark).toContain(".dark {");
+    expect(dark).toContain("--primary: 240 100% 50%;");
+    expect(dark).toContain("--primary-foreground: 0 0% 100%;");
+  },
+);
 
 // --------------------------------------------------------------------------- Group 10: Analysis & Comparison (7)
 
 kat(category, "color-comparison-tool", "CIE76 CIE94 CIEDE2000 and WCAG contrast for identical and black/white pairs", async () => {
-  const same = await runReport<{ deltaE76: number; deltaE94: number; deltaE2000: number; contrastRatio: number }>(
-    "color-comparison-tool",
-    { colorA: "#2563eb", colorB: "#2563eb" },
-  );
+  const same = await runReport<{ deltaE76: number; deltaE94: number; deltaE2000: number; contrastRatio: number }>("color-comparison-tool", {
+    colorA: "#2563eb",
+    colorB: "#2563eb",
+  });
   expect(same).toMatchObject({ deltaE76: 0, deltaE94: 0, deltaE2000: 0, contrastRatio: 1 });
 
   const bw = await runReport<{ deltaE76: number; deltaE94: number; deltaE2000: number; contrastRatio: number; meaning: string }>(
@@ -1460,30 +1518,35 @@ kat(category, "color-duplicate-remover", "Cross-format semantic deduplication (#
 
 // --------------------------------------------------------------------------- Group 12: Palette Import & Export (5)
 
-kat(category, "color-palette-to-adobe-swatch-exchange", "Adobe ASE v1.0 big-endian binary header UTF-16BE name and RGB float32", async () => {
-  const file = await runFile("color-palette-to-adobe-swatch-exchange", {
-    colors: "Red: #ff0000\nBlue: #0000ff",
-    name: "primary",
-  });
-  expect(file.filename).toBe("primary.ase");
-  const bytes = await blobBytes(file.blob);
-  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  // ASE header: "ASEF" signature, version 1.0, block count = 2.
-  expect(String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3])).toBe("ASEF");
-  expect(dv.getUint16(4, false)).toBe(1);
-  expect(dv.getUint16(6, false)).toBe(0);
-  expect(dv.getUint32(8, false)).toBe(2);
-  // Block 1 ("Red", #ff0000): type 0x0001, nameLen 4 (UTF-16BE "Red\0"), model "RGB ", floats (1, 0, 0).
-  expect(dv.getUint16(12, false)).toBe(0x0001);
-  expect(dv.getUint32(14, false)).toBe(28);
-  expect(dv.getUint16(18, false)).toBe(4);
-  expect(dv.getUint16(20, false)).toBe("R".charCodeAt(0));
-  expect(dv.getUint16(26, false)).toBe(0);
-  expect(String.fromCharCode(bytes[28], bytes[29], bytes[30], bytes[31])).toBe("RGB ");
-  expect(dv.getFloat32(32, false)).toBeCloseTo(1, 5);
-  expect(dv.getFloat32(36, false)).toBeCloseTo(0, 5);
-  expect(dv.getFloat32(40, false)).toBeCloseTo(0, 5);
-});
+kat(
+  category,
+  "color-palette-to-adobe-swatch-exchange",
+  "Adobe ASE v1.0 big-endian binary header UTF-16BE name and RGB float32",
+  async () => {
+    const file = await runFile("color-palette-to-adobe-swatch-exchange", {
+      colors: "Red: #ff0000\nBlue: #0000ff",
+      name: "primary",
+    });
+    expect(file.filename).toBe("primary.ase");
+    const bytes = await blobBytes(file.blob);
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    // ASE header: "ASEF" signature, version 1.0, block count = 2.
+    expect(String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3])).toBe("ASEF");
+    expect(dv.getUint16(4, false)).toBe(1);
+    expect(dv.getUint16(6, false)).toBe(0);
+    expect(dv.getUint32(8, false)).toBe(2);
+    // Block 1 ("Red", #ff0000): type 0x0001, nameLen 4 (UTF-16BE "Red\0"), model "RGB ", floats (1, 0, 0).
+    expect(dv.getUint16(12, false)).toBe(0x0001);
+    expect(dv.getUint32(14, false)).toBe(28);
+    expect(dv.getUint16(18, false)).toBe(4);
+    expect(dv.getUint16(20, false)).toBe("R".charCodeAt(0));
+    expect(dv.getUint16(26, false)).toBe(0);
+    expect(String.fromCharCode(bytes[28], bytes[29], bytes[30], bytes[31])).toBe("RGB ");
+    expect(dv.getFloat32(32, false)).toBeCloseTo(1, 5);
+    expect(dv.getFloat32(36, false)).toBeCloseTo(0, 5);
+    expect(dv.getFloat32(40, false)).toBeCloseTo(0, 5);
+  },
+);
 
 kat(category, "color-palette-to-adobe-color-table", "Photoshop ACO v1+v2 big-endian binary 16-bit RGB channels and v2 header", async () => {
   const file = await runFile("color-palette-to-adobe-color-table", {

@@ -2,7 +2,18 @@
 import { FORMAT_EXT, serialize, type Format, type Row } from "../core/format";
 import { rowGenerator } from "../core/rows";
 import { parseRows } from "../core/tabular";
-import { DIALECTS, createTable, columns, fieldForColumn, insertSql, ident, literal, parseCreateTables, updateSql, type Dialect } from "../core/sqlgen";
+import {
+  DIALECTS,
+  createTable,
+  columns,
+  fieldForColumn,
+  insertSql,
+  ident,
+  literal,
+  parseCreateTables,
+  updateSql,
+  type Dialect,
+} from "../core/sqlgen";
 import {
   fail,
   localeOpt,

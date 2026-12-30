@@ -229,7 +229,11 @@ async function check({ slug, engineCode, preset, definition }: Def) {
   const first = await attempt(tool, fields, sample, main);
   if (!first.ok && noSample.length) row.notes.push(`no sample for ${noSample.join(", ")}: execution not covered`);
   else if (!first.ok) {
-    if (/SWEEP_OFFLINE|SWEEP_TIMEOUT|NETWORK|FETCH|canvas|getContext|createImageBitmap|concatUint8?N?Array|concatUintNArray/i.test(first.message))
+    if (
+      /SWEEP_OFFLINE|SWEEP_TIMEOUT|NETWORK|FETCH|canvas|getContext|createImageBitmap|concatUint8?N?Array|concatUintNArray/i.test(
+        first.message,
+      )
+    )
       return { ...row, notes: [`sample needs a browser or network: ${first.message}`] };
     return { ...row, execution: "FAIL" as const, notes: [`sample: ${first.message}`] };
   }

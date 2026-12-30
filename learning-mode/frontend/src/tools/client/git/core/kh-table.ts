@@ -13,8 +13,10 @@ const labels = new Map(
     "Development, UAT and production": "ការអភិវឌ្ឍ UAT និងការប្រើប្រាស់ជាក់ស្តែង",
     "both modified: edit the file, keep the right lines": "កែទាំងសងខាង៖ កែឯកសារ រក្សាបន្ទាត់ត្រឹមត្រូវ",
     "both added: two different new files with the same name": "បន្ថែមទាំងសងខាង៖ ឯកសារថ្មីពីរផ្សេងគ្នាដែលមានឈ្មោះដូចគ្នា",
-    "deleted by us, modified by them: keep the file (git add) or accept the deletion (git rm)": "យើងបានលុប គេបានកែ៖ រក្សាឯកសារ (git add) ឬយល់ព្រមលុប (git rm)",
-    "deleted by them, modified by us: keep the file (git add) or accept the deletion (git rm)": "គេបានលុប យើងបានកែ៖ រក្សាឯកសារ (git add) ឬយល់ព្រមលុប (git rm)",
+    "deleted by us, modified by them: keep the file (git add) or accept the deletion (git rm)":
+      "យើងបានលុប គេបានកែ៖ រក្សាឯកសារ (git add) ឬយល់ព្រមលុប (git rm)",
+    "deleted by them, modified by us: keep the file (git add) or accept the deletion (git rm)":
+      "គេបានលុប យើងបានកែ៖ រក្សាឯកសារ (git add) ឬយល់ព្រមលុប (git rm)",
     "added by us only on one side of the conflict: decide which version of the file to keep": "មានតែយើងដែលបានបន្ថែម៖ ជ្រើសកំណែឯកសារដែលត្រូវរក្សា",
     "added by them: decide which version of the file to keep": "គេបានបន្ថែម៖ ជ្រើសកំណែឯកសារដែលត្រូវរក្សា",
     "deleted on both sides: git rm the file": "លុបទាំងសងខាង៖ ប្រើ git rm លើឯកសារ",

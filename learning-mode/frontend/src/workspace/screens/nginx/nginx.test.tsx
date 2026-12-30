@@ -54,7 +54,14 @@ it("returns to the log picker after removing the active file", () => {
 
 it("exports the report table when there are no findings", async () => {
   const report = newReport("Request traffic", "input");
-  report.tables.push({ title: "Requests per minute", columns: ["Minute", "Requests"], rows: [["03:15", 2], ["03:16", 0]] });
+  report.tables.push({
+    title: "Requests per minute",
+    columns: ["Minute", "Requests"],
+    rows: [
+      ["03:15", 2],
+      ["03:16", 0],
+    ],
+  });
   render(<ScanReportView report={report} slug="nginx-request-traffic-analyzer" />);
   fireEvent.click(screen.getByRole("button", { name: "CSV" }));
   expect(saveBlobAs).toHaveBeenCalledWith(expect.any(Blob), "nginx-request-traffic-analyzer.csv");

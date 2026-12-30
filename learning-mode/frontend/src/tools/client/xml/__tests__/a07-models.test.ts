@@ -31,14 +31,19 @@ kat(category, "xml-to-excel", "Hand-mapped worksheet cells decoded from OOXML", 
     reader.readAsArrayBuffer(output.blob);
   });
   const zip = await JSZip.loadAsync(bytes);
-  const xml = async (name: string) =>
-    new DOMParser().parseFromString(await zip.file(name)!.async("text"), "application/xml");
+  const xml = async (name: string) => new DOMParser().parseFromString(await zip.file(name)!.async("text"), "application/xml");
   const sheet = await xml("xl/worksheets/sheet1.xml");
   const strings = await xml("xl/sharedStrings.xml");
-  expect(Array.from(sheet.getElementsByTagName("row"), (row) =>
-    Array.from(row.getElementsByTagName("c"), (cell) => {
-      expect(cell.getAttribute("t")).toBe("s");
-      return strings.getElementsByTagName("si")[Number(cell.getElementsByTagName("v")[0].textContent)].textContent;
-    }),
-  )).toEqual([["id", "label"], ["007", "café"], ["012", "漢字"]]);
+  expect(
+    Array.from(sheet.getElementsByTagName("row"), (row) =>
+      Array.from(row.getElementsByTagName("c"), (cell) => {
+        expect(cell.getAttribute("t")).toBe("s");
+        return strings.getElementsByTagName("si")[Number(cell.getElementsByTagName("v")[0].textContent)].textContent;
+      }),
+    ),
+  ).toEqual([
+    ["id", "label"],
+    ["007", "café"],
+    ["012", "漢字"],
+  ]);
 });

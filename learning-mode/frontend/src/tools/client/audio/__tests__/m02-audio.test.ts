@@ -10,7 +10,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { FileOut } from "../../shared/report";
 
 const hasMedia = ["ffmpeg", "ffprobe"].every((bin) => spawnSync(bin, ["-version"]).status === 0);
-const canvas = await import("@napi-rs/canvas").then(() => true, () => false);
+const canvas = await import("@napi-rs/canvas").then(
+  () => true,
+  () => false,
+);
 const dir = mkdtempSync(join(tmpdir(), "m02-audio-"));
 let engines: typeof import("../index").AUDIO_ENGINES;
 
@@ -34,7 +37,12 @@ async function probe(blob: Blob) {
   const info = JSON.parse(execFileSync("ffprobe", ["-v", "error", "-show_streams", "-of", "json", path]).toString());
   const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", path, "-ac", "1", "-ar", "8000", "-f", "s16le", "pipe:1"]);
   const stream = info.streams[0];
-  return { codec: stream.codec_name as string, rate: Number(stream.sample_rate), channels: stream.channels as number, seconds: pcm.length / 16000 };
+  return {
+    codec: stream.codec_name as string,
+    rate: Number(stream.sample_rate),
+    channels: stream.channels as number,
+    seconds: pcm.length / 16000,
+  };
 }
 
 const SLUGS = [
@@ -143,7 +151,10 @@ describe.skipIf(!hasMedia || !canvas)("audio tools: refusals, options and format
     expect(await code("audio-volume-normalizer-booster", [silent], { mode: "peak" })).toBe("SILENT_AUDIO");
     expect(await code("audio-volume-normalizer-booster", [one], { mode: "magic" })).toBe("INVALID_OPTION");
     for (const speed of [0.49, 2.01]) expect(await code("audio-speed-pitch-changer", [one], { speed })).toBe("INVALID_NUMBER");
-    for (const [speed, seconds] of [[0.5, 4], [2, 1]])
+    for (const [speed, seconds] of [
+      [0.5, 4],
+      [2, 1],
+    ])
       expect((await probe((await run("audio-speed-pitch-changer", [one], { speed, to: "wav" })).blob)).seconds).toBeCloseTo(seconds, 1);
     const noise = (o: Record<string, unknown>) => code("audio-noise-reduction-highpass-filter", [one], o);
     expect(await noise({ highpass: 500, lowpass: 500 })).toBe("INVALID_RANGE");

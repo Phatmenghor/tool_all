@@ -699,7 +699,9 @@ genTool({
       "PostgreSQL negotiates TLS inside the protocol (SSLRequest), so nginx cannot terminate it with ssl on the stream. If you enable TLS here, clients must connect with sslmode=disable to nginx and the TLS is nginx-to-client only for non-Postgres-aware drivers. Prefer plain TCP passthrough and let PostgreSQL handle TLS.",
     );
     return emitConfig(c, root.nodes, "postgresql-proxy.conf", [
-      (khActive() ? "# ដាក់ប្លុក stream នៅកម្រិតកំពូលនៃ nginx.conf ក្រៅប្លុក http។" : "# The stream block goes at the top level of nginx.conf (not inside http)."),
+      khActive()
+        ? "# ដាក់ប្លុក stream នៅកម្រិតកំពូលនៃ nginx.conf ក្រៅប្លុក http។"
+        : "# The stream block goes at the top level of nginx.conf (not inside http).",
     ]);
   },
 });
@@ -1302,7 +1304,12 @@ defineTool({
     } else if (os === "alpine") {
       add("sudo apk add --no-cache nginx");
       if (c.o.bool("certbot")) add("sudo apk add --no-cache certbot certbot-nginx");
-      if (c.o.bool("firewall")) add((khActive() ? "# តាមលំនាំដើម Alpine គ្មានជញ្ជាំងភ្លើងទេ។ បើកច្រក 80/443 ក្នុងជញ្ជាំងភ្លើងពពក ឬ iptables/nftables។" : "# Alpine has no firewall by default; open 80/443 in your cloud firewall or iptables/nftables."));
+      if (c.o.bool("firewall"))
+        add(
+          khActive()
+            ? "# តាមលំនាំដើម Alpine គ្មានជញ្ជាំងភ្លើងទេ។ បើកច្រក 80/443 ក្នុងជញ្ជាំងភ្លើងពពក ឬ iptables/nftables។"
+            : "# Alpine has no firewall by default; open 80/443 in your cloud firewall or iptables/nftables.",
+        );
     } else if (os === "arch") {
       add(c.o.str("channel") === "mainline" ? "sudo pacman -S --needed nginx-mainline" : "sudo pacman -S --needed nginx");
       if (c.o.bool("certbot")) add("sudo pacman -S --needed certbot certbot-nginx");
@@ -1325,7 +1332,9 @@ defineTool({
         "Rename-Item C:\\nginx-1.28.0 C:\\nginx",
         "Set-Location C:\\nginx",
         "Start-Process .\\nginx.exe",
-        (khActive() ? "# កំណែ Windows សម្រាប់ការអភិវឌ្ឍ។ ប្រើ Linux សម្រាប់ផលិតកម្ម។" : "# Windows builds are meant for development; use Linux for production."),
+        khActive()
+          ? "# កំណែ Windows សម្រាប់ការអភិវឌ្ឍ។ ប្រើ Linux សម្រាប់ផលិតកម្ម។"
+          : "# Windows builds are meant for development; use Linux for production.",
       );
     } else {
       add(
@@ -1355,7 +1364,9 @@ defineTool({
     };
     const text = [
       `# nginx ${official ? "from nginx.org" : "from the distribution"} (${c.o.str("channel", "stable")}) on ${OS_LIST.find(([k]) => k === os)?.[1]}`,
-      (khActive() ? `# ការកំណត់មេ: ${paths[os] ?? "/etc/nginx/nginx.conf (ឯកសារគេហទំព័រនៅ /etc/nginx/conf.d/)"}` : `# Main configuration: ${paths[os] ?? "/etc/nginx/nginx.conf (site files in /etc/nginx/conf.d/)"}`),
+      khActive()
+        ? `# ការកំណត់មេ: ${paths[os] ?? "/etc/nginx/nginx.conf (ឯកសារគេហទំព័រនៅ /etc/nginx/conf.d/)"}`
+        : `# Main configuration: ${paths[os] ?? "/etc/nginx/nginx.conf (site files in /etc/nginx/conf.d/)"}`,
       "",
       ...L,
       "",
@@ -1691,7 +1702,9 @@ defineTool({
         );
       } else {
         cron.push(
-          (khActive() ? `# បន្តសុពលភាពវិញ្ញាបនបត្រ (certbot បន្តតែវិញ្ញាបនបត្រដែលនឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ)` : `# Renew certificates (certbot only renews those within 30 days of expiry)`),
+          khActive()
+            ? `# បន្តសុពលភាពវិញ្ញាបនបត្រ (certbot បន្តតែវិញ្ញាបនបត្រដែលនឹងផុតកំណត់ក្នុងរយៈពេល 30 ថ្ងៃ)`
+            : `# Renew certificates (certbot only renews those within 30 days of expiry)`,
           `${minute} ${hour} * * * ${user} certbot renew --quiet --deploy-hook "systemctl reload nginx"`,
           "",
         );
@@ -1700,7 +1713,7 @@ defineTool({
     }
     if (c.o.bool("reload")) {
       cron.push(
-        (khActive() ? "# ផ្ទុក nginx ឡើងវិញតែពេលការកំណត់ត្រឹមត្រូវ" : "# Reload nginx only when the configuration is valid"),
+        khActive() ? "# ផ្ទុក nginx ឡើងវិញតែពេលការកំណត់ត្រឹមត្រូវ" : "# Reload nginx only when the configuration is valid",
         c.o.str("reloadEvery") === "hourly"
           ? `0 * * * * ${user} nginx -t >/dev/null 2>&1 && systemctl reload nginx`
           : `0 4 * * * ${user} nginx -t >/dev/null 2>&1 && systemctl reload nginx`,
@@ -1711,7 +1724,7 @@ defineTool({
     if (c.o.bool("cachePurge")) {
       const dir = pathOpt(c, "cacheDir", "/var/cache/nginx");
       cron.push(
-        (khActive() ? "# លុបឯកសារឃ្លាំងសម្ងាត់ដែលមិនបានកែប្រែរយៈពេល N ថ្ងៃ" : "# Remove cache files not modified for N days"),
+        khActive() ? "# លុបឯកសារឃ្លាំងសម្ងាត់ដែលមិនបានកែប្រែរយៈពេល N ថ្ងៃ" : "# Remove cache files not modified for N days",
         `30 2 * * * ${user} find ${dir} -type f -mtime +${intOpt(c, "cacheDays", 7, 1, 365)} -delete`,
         "",
       );
@@ -1720,7 +1733,7 @@ defineTool({
     if (c.o.bool("backup")) {
       const dir = pathOpt(c, "backupDir", "/var/backups/nginx");
       cron.push(
-        (khActive() ? "# បម្រុងទុក /etc/nginx រាល់យប់ (រក្សាទុក 14 ថ្ងៃ)" : "# Nightly backup of /etc/nginx (keeps 14 days)"),
+        khActive() ? "# បម្រុងទុក /etc/nginx រាល់យប់ (រក្សាទុក 14 ថ្ងៃ)" : "# Nightly backup of /etc/nginx (keeps 14 days)",
         `45 1 * * * ${user} mkdir -p ${dir} && tar czf ${dir}/nginx-$(date +\\%F).tar.gz -C /etc nginx && find ${dir} -name 'nginx-*.tar.gz' -mtime +14 -delete`,
         "",
       );

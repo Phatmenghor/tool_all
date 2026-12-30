@@ -364,7 +364,10 @@ export function LivePagePreview({
                 </div>
               ) : null)}
             {loading && (
-              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/70 backdrop-blur-[1px]" role="status">
+              <div
+                className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-background/70 backdrop-blur-[1px]"
+                role="status"
+              >
                 <Loader2 className="h-6 w-6 animate-spin text-primary motion-reduce:animate-none" aria-hidden="true" />
                 <span className="text-xs font-medium text-foreground">{tr("Loading page {{n}}…", { n: pageNo })}</span>
               </div>

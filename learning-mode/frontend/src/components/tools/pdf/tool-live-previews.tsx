@@ -92,7 +92,9 @@ export function WatermarkLivePreview({ items, values, setValues, disabled }: Com
       onPageChange={setPage}
       disabled={disabled}
       skipped={!included.has(page)}
-      skippedText={noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined}
+      skippedText={
+        noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined
+      }
       shadow={values.shadow !== false}
       outline={values.outline === true}
       outlineColor={String(values.outlineColor ?? "#000000")}
@@ -179,7 +181,9 @@ export function PageNumberLivePreview({ items, values, setValues, disabled }: Co
       disabled={disabled}
       bold={false}
       skipped={pos < 0}
-      skippedText={noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined}
+      skippedText={
+        noMatch ? tr("No pages match “{{spec}}” in this {{total}}-page PDF.", { spec: pages.trim(), total: pageCount }) : undefined
+      }
       offset={{ x: num(values.offsetX, 0), y: num(values.offsetY, 0) }}
       onOffsetChange={(o) => setValues({ offsetX: o.x, offsetY: o.y })}
       toolbar={swap}

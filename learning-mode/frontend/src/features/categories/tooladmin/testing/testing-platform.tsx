@@ -19,7 +19,11 @@ const noSubscribe = () => () => {};
 
 /** Server snapshot is false, so server and first client render agree. */
 export function useIsWindowsClient(): boolean {
-  return useSyncExternalStore(noSubscribe, () => isWindowsClient(), () => false);
+  return useSyncExternalStore(
+    noSubscribe,
+    () => isWindowsClient(),
+    () => false,
+  );
 }
 
 /** Tools that run in the visitor's browser (or have no strategy) do not need the backend server. */

@@ -18,7 +18,11 @@ function reference(entries: Entry[]): XmlTool {
       ]);
       const matches = entries
         .filter((entry) => (kh && terms.get(entry[0])?.includes(query)) || entry.some((field) => field?.toLowerCase().includes(query)))
-        .map(([term, en, translation, example]) => ({ term: kh ? terms.get(term) ?? term : term, description: kh ? translation : en, ...(example ? { example } : {}) }));
+        .map(([term, en, translation, example]) => ({
+          term: kh ? (terms.get(term) ?? term) : term,
+          description: kh ? translation : en,
+          ...(example ? { example } : {}),
+        }));
       return { matches };
     },
   };

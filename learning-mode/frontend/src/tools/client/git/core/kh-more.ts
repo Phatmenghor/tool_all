@@ -233,7 +233,8 @@ const templates: [RegExp, string, number[]][] = TEMPLATES.split("\n")
   });
 
 /* List, heading, comment and status markers that stay in front of a translated sentence. */
-const PREFIX_RE = /^\s*(?:(?:#{1,6}|\/\/|REM)\s+|[-*]\s+(?:\[[ x]\]\s+)?|\d+[a-z]?[.)]\s+|[A-Z]\.\s+|(?:OK|WARNING|WARN|ERROR|INVALID|PASS|DANGER|ISSUES)\s+)*/;
+const PREFIX_RE =
+  /^\s*(?:(?:#{1,6}|\/\/|REM)\s+|[-*]\s+(?:\[[ x]\]\s+)?|\d+[a-z]?[.)]\s+|[A-Z]\.\s+|(?:OK|WARNING|WARN|ERROR|INVALID|PASS|DANGER|ISSUES)\s+)*/;
 
 function translate(body: string): string | undefined {
   const hit = exact.get(body);

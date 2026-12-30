@@ -16,7 +16,9 @@ it("free-api sends fixture JSON and preserves an HTTP error response", async () 
     expect(config.responseType).toBe("blob");
     expect(config.validateStatus?.(422)).toBe(true);
     return {
-      config, status: 422, statusText: "Unprocessable Content",
+      config,
+      status: 422,
+      statusText: "Unprocessable Content",
       data: new Blob([body], { type: "application/json" }),
       headers: { "content-type": "application/json" },
     };
@@ -26,10 +28,16 @@ it("free-api sends fixture JSON and preserves an HTTP error response", async () 
   try {
     const result = await sendPlaygroundRequest({
       op: { method: "POST", path: "/api/items" } as Operation,
-      url: "https://example.test/api/items", body: ' { "name": "item" } ', apiKey: "", practiceToken: "",
+      url: "https://example.test/api/items",
+      body: ' { "name": "item" } ',
+      apiKey: "",
+      practiceToken: "",
     });
     expect(result).toMatchObject({
-      status: 422, size: Buffer.byteLength(body), text: body, mediaUrl: null,
+      status: 422,
+      size: Buffer.byteLength(body),
+      text: body,
+      mediaUrl: null,
       headers: { "content-type": "application/json" },
     });
   } finally {

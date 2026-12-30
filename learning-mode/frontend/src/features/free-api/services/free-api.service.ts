@@ -85,9 +85,7 @@ export function buildPostmanCollection(operations: Operation[]) {
       const accountOnly = o.path.includes("/api-keys");
       const sendsJson = ["POST", "PUT", "PATCH"].includes(o.method) && !o.upload;
       const header = [
-        accountOnly
-          ? { key: "Authorization", value: "Bearer YOUR_ACCESS_TOKEN" }
-          : { key: "X-API-Key", value: "YOUR_API_KEY" },
+        accountOnly ? { key: "Authorization", value: "Bearer YOUR_ACCESS_TOKEN" } : { key: "X-API-Key", value: "YOUR_API_KEY" },
         ...(sendsJson ? [{ key: "Content-Type", value: "application/json" }] : []),
       ];
       return {

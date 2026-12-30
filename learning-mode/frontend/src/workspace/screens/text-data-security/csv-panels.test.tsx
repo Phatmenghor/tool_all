@@ -20,9 +20,7 @@ vi.mock("../../panels/batch-results", () => ({
   ),
 }));
 
-const SPEC_MAP = new Map<string, OptionField[]>(
-  csvSpecs.map((s) => [s.slug, s.definition.options as unknown as OptionField[]]),
-);
+const SPEC_MAP = new Map<string, OptionField[]>(csvSpecs.map((s) => [s.slug, s.definition.options as unknown as OptionField[]]));
 
 function makeProps(
   slug: string,
@@ -44,7 +42,9 @@ function makeProps(
       layout: "file-batch",
       inputs: [],
       formFields: [],
-      inlineFields: options.filter((f) => ["mode", "rowsPerFile", "parts", "column", "action", "operator", "value", "valueTo"].includes(f.name)),
+      inlineFields: options.filter((f) =>
+        ["mode", "rowsPerFile", "parts", "column", "action", "operator", "value", "valueTo"].includes(f.name),
+      ),
       optionFields: [],
       basicNames: [],
       files: { label: "CSV file", accept: [".csv"], min: 1, max: 1 },

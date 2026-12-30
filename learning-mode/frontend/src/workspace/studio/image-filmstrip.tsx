@@ -169,7 +169,13 @@ function Thumb({
       <p
         className={cn(
           "mt-0.5 w-[76px] truncate text-center text-xs tabular-nums",
-          failed ? "text-error" : item?.sizeBytes !== undefined ? (stale ? "text-muted-foreground" : "text-success") : "text-muted-foreground",
+          failed
+            ? "text-error"
+            : item?.sizeBytes !== undefined
+              ? stale
+                ? "text-muted-foreground"
+                : "text-success"
+              : "text-muted-foreground",
         )}
         data-testid={`filmstrip-size-${index}`}
       >

@@ -51,7 +51,7 @@ const cases = [
 ] as const;
 
 it.each(cases)("%s renders a known fact for %s", async (slug, query, fact) => {
-  const result = await API_ENGINES[slug]({ text: "", options: { query, locale: "en" } }) as TextOut;
+  const result = (await API_ENGINES[slug]({ text: "", options: { query, locale: "en" } })) as TextOut;
   expect(result.meta.matches).toBeGreaterThan(0);
   const entries = result.text.split("\n").slice(1).join("\n");
   expect(entries.toLowerCase()).toContain(query.toLowerCase());

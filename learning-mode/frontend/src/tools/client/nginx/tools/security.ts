@@ -159,7 +159,9 @@ genTool({
       const b = c.g.block("h");
       securityHeaders(b, { ...o, hide: false });
       return emitConfig(c, b.nodes, "security-headers.conf", [
-        (khActive() ? "# រក្សាទុកជា /etc/nginx/snippets/security-headers.conf ហើយប្រើ 'include' នៅកន្លែងដែលត្រូវការ។" : "# Save as /etc/nginx/snippets/security-headers.conf and 'include' it where needed."),
+        khActive()
+          ? "# រក្សាទុកជា /etc/nginx/snippets/security-headers.conf ហើយប្រើ 'include' នៅកន្លែងដែលត្រូវការ។"
+          : "# Save as /etc/nginx/snippets/security-headers.conf and 'include' it where needed.",
         "# add_header is not inherited when a location defines its own add_header, so include this file in those locations.",
       ]);
     }

@@ -35,7 +35,10 @@ for (const [slug, color, expected] of [
 
 kat(category, "color-code-extractor", "hand-identified CSS tokens", async () => {
   const r = await engine("color-code-extractor", { text: "a{color:#ace;outline:rgb(17 19 23);border:#12}" });
-  expect(r.matches).toEqual([{ raw: "#ace", hex: "#aaccee" }, { raw: "rgb(17 19 23)", hex: "#111317" }]);
+  expect(r.matches).toEqual([
+    { raw: "#ace", hex: "#aaccee" },
+    { raw: "rgb(17 19 23)", hex: "#111317" },
+  ]);
 });
 
 kat(category, "color-duplicate-finder", "CSS named color and hand counts", async () => {
@@ -56,7 +59,10 @@ kat(category, "color-list-sorter", "WCAG relative luminance ordering", async () 
 kat(category, "color-frequency-analyzer", "hand counts over 1,000 colors", async () => {
   const colors = [...Array<string>(750).fill("#168b73"), ...Array<string>(250).fill("#feac82")].join("\n");
   const r = await engine("color-frequency-analyzer", { colors });
-  expect(r.frequencies).toEqual([{ hex: "#168b73", count: 750, percent: 75 }, { hex: "#feac82", count: 250, percent: 25 }]);
+  expect(r.frequencies).toEqual([
+    { hex: "#168b73", count: 750, percent: 75 },
+    { hex: "#feac82", count: 250, percent: 25 },
+  ]);
 });
 
 for (const [slug, input, hex] of [
@@ -89,11 +95,14 @@ kat(category, "svg-color-palette-importer", "CSS hex4 alpha expansion", async ()
 
 kat(category, "color-palette-to-json", "JSON parser and CSS short-hex expansion", async () => {
   const result = await engine("color-palette-to-json", { colors: "Mocha: #853\nMist: #ddd7" });
-  expect(JSON.parse(result)).toMatchObject([{ name: "Mocha", hex: "#885533" }, { name: "Mist", hex: "#dddddd77" }]);
+  expect(JSON.parse(result)).toMatchObject([
+    { name: "Mocha", hex: "#885533" },
+    { name: "Mist", hex: "#dddddd77" },
+  ]);
 });
 
 for (const [slug, colors, expected, options] of [
-  ["color-palette-to-csv", 'Sea, Deep: #036', /^"Sea, Deep",#003366,/m, {}],
+  ["color-palette-to-csv", "Sea, Deep: #036", /^"Sea, Deep",#003366,/m, {}],
   ["color-palette-to-css", "Cloud Cover: #5af", /--day-cloud-cover: #55aaff;/, { name: "day" }],
   ["color-palette-to-scss", "Sand Bar: #eb9", /^\$sand-bar: #eebb99;$/m, {}],
   ["color-palette-to-less", "Rock Pool: #468", /^@rock-pool: #446688;$/m, {}],
@@ -141,11 +150,27 @@ for (const [slug, options, expected] of [
 for (const [slug, options, expected] of [
   ["css-gradient-generator", { type: "conic", angle: 15, stops: "#fea\n#abc" }, "conic-gradient(from 15deg, #ffeeaa, #aabbcc)"],
   ["linear-gradient-generator", { angle: 31, stops: "#5b7 12%\n#b24 79%" }, "linear-gradient(31deg, #55bb77 12%, #bb2244 79%)"],
-  ["radial-gradient-generator", { shape: "circle", position: "bottom", stops: "#ee2\n#651" }, "radial-gradient(circle at bottom, #eeee22, #665511)"],
+  [
+    "radial-gradient-generator",
+    { shape: "circle", position: "bottom", stops: "#ee2\n#651" },
+    "radial-gradient(circle at bottom, #eeee22, #665511)",
+  ],
   ["conic-gradient-generator", { angle: 97, position: "top", stops: "#f99\n#31b" }, "conic-gradient(from 97deg at top, #ff9999, #3311bb)"],
-  ["repeating-linear-gradient-generator", { angle: 66, repeatLength: 21, stops: "#181\n#bbc" }, "repeating-linear-gradient(66deg, #118811 0%, #bbbbcc 21%)"],
-  ["repeating-radial-gradient-generator", { shape: "ellipse", repeatLength: 13, stops: "#26a\n#e78" }, "repeating-radial-gradient(ellipse, #2266aa 0%, #ee7788 13%)"],
-  ["repeating-conic-gradient-generator", { angle: 35, repeatLength: 11, stops: "#640\n#fee" }, "repeating-conic-gradient(from 35deg, #664400 0%, #ffeeee 11%)"],
+  [
+    "repeating-linear-gradient-generator",
+    { angle: 66, repeatLength: 21, stops: "#181\n#bbc" },
+    "repeating-linear-gradient(66deg, #118811 0%, #bbbbcc 21%)",
+  ],
+  [
+    "repeating-radial-gradient-generator",
+    { shape: "ellipse", repeatLength: 13, stops: "#26a\n#e78" },
+    "repeating-radial-gradient(ellipse, #2266aa 0%, #ee7788 13%)",
+  ],
+  [
+    "repeating-conic-gradient-generator",
+    { angle: 35, repeatLength: 11, stops: "#640\n#fee" },
+    "repeating-conic-gradient(from 35deg, #664400 0%, #ffeeee 11%)",
+  ],
 ] as const) {
   kat(category, slug, "CSS Images gradient grammar and sRGB hex expansion", async () => {
     expect((await engine(slug, options)).css).toBe(expected);
@@ -155,13 +180,21 @@ for (const [slug, options, expected] of [
 
 kat(category, "gradient-angle-calculator", "coordinate geometry", async () => {
   const result = await engine("gradient-angle-calculator", { mode: "points", x1: -10, y1: 5, x2: -30, y2: 5, width: 70, height: 11 });
-  expect(result).toMatchObject({ angleDegrees: 270, gradientLinePx: 70, svgCoordinatesObjectBoundingBox: { x1: 1, y1: 0.5, x2: 0, y2: 0.5 } });
+  expect(result).toMatchObject({
+    angleDegrees: 270,
+    gradientLinePx: 70,
+    svgCoordinatesObjectBoundingBox: { x1: 1, y1: 0.5, x2: 0, y2: 0.5 },
+  });
 });
 
 kat(category, "gradient-color-extractor", "CSS Images color-stop fixup", async () => {
   const r = await engine("gradient-color-extractor", { gradient: "linear-gradient(#c73 10% 60%, #142, #e71 40%, #ad2 100%)" });
   expect(r.stops.map(({ hex, position }: { hex: string; position: number }) => [hex, position])).toEqual([
-    ["#cc7733", 10], ["#cc7733", 60], ["#114422", 60], ["#ee7711", 60], ["#aadd22", 100],
+    ["#cc7733", 10],
+    ["#cc7733", 60],
+    ["#114422", 60],
+    ["#ee7711", 60],
+    ["#aadd22", 100],
   ]);
 });
 

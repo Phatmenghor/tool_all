@@ -34,10 +34,7 @@ export function JwtInput({ detail, runner, session, shape }: LayoutProps) {
   const isReference = isJwtReferenceSlug(slug);
   const limit = (notices as Record<string, string[]>)[slug]?.[locale === "kh" ? 1 : 0];
   const showTrust = !isReference && !(limit && slug.startsWith("jwe-")) && !toolsWithSpecificNotices.has(slug);
-  const visibleFields = filterVisibleJwtFields(slug, shape.formFields, session.values, [
-    ...shape.formFields,
-    ...shape.optionFields,
-  ]);
+  const visibleFields = filterVisibleJwtFields(slug, shape.formFields, session.values, [...shape.formFields, ...shape.optionFields]);
   const Icon = isReference ? Info : AlertTriangle;
 
   return (
@@ -49,9 +46,7 @@ export function JwtInput({ detail, runner, session, shape }: LayoutProps) {
           data-tone={isReference ? "info" : "warning"}
           className={cn(
             "flex min-w-0 items-start gap-2.5 p-3 text-xs leading-relaxed text-foreground [&>svg]:static [&>svg]:shrink-0 [&>svg~*]:pl-0",
-            isReference
-              ? "border-info/30 bg-info/10 [&>svg]:text-info"
-              : "border-warning/30 bg-warning/10 [&>svg]:text-warning",
+            isReference ? "border-info/30 bg-info/10 [&>svg]:text-info" : "border-warning/30 bg-warning/10 [&>svg]:text-warning",
           )}
         >
           <Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

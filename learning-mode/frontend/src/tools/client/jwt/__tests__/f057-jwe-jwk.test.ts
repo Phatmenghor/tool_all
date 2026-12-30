@@ -8,7 +8,13 @@ const td = { decode: (x: Uint8Array) => Buffer.from(x).toString("utf8") };
 const te = { encode: (x: string) => new Uint8Array(Buffer.from(x)) };
 const run = async (slug: string, options: Record<string, unknown>): Promise<any> => {
   const r: any = await JWT_TOOLS[slug].run({ options, text: "", files: [] } as never);
-  if (r && typeof r === "object" && "text" in r && typeof r.text === "string") { try { return JSON.parse(r.text); } catch { return r.text; } }
+  if (r && typeof r === "object" && "text" in r && typeof r.text === "string") {
+    try {
+      return JSON.parse(r.text);
+    } catch {
+      return r.text;
+    }
+  }
   return r;
 };
 const rsa = generateKeyPairSync("rsa", { modulusLength: 2048 });
@@ -36,15 +42,25 @@ describe("F057 JWE tools vs jose", () => {
       expect(hdr).toMatchObject({ alg, enc });
       const dec = await compactDecrypt(e.jwe, (await importJWK(priv as any, alg)) as any);
       expect(td.decode(dec.plaintext)).toBe(msg);
-      const theirs = await new CompactEncrypt(te.encode(msg)).setProtectedHeader({ alg, enc }).encrypt((await importJWK(pub as any, alg)) as any);
+      const theirs = await new CompactEncrypt(te.encode(msg))
+        .setProtectedHeader({ alg, enc })
+        .encrypt((await importJWK(pub as any, alg)) as any);
       const d = await run(slug, { mode: "decrypt", input: theirs, algorithm: alg, encryption: enc, key: J(priv) });
       expect(d.plaintext).toBe(msg);
       // wrong key
-      const other = alg === "A256KW" ? { kty: "oct", k: randomBytes(32).toString("base64url") } : alg.startsWith("ECDH") ? generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey.export({ format: "jwk" }) : generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({ format: "jwk" });
+      const other =
+        alg === "A256KW"
+          ? { kty: "oct", k: randomBytes(32).toString("base64url") }
+          : alg.startsWith("ECDH")
+            ? generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey.export({ format: "jwk" })
+            : generateKeyPairSync("rsa", { modulusLength: 2048 }).privateKey.export({ format: "jwk" });
       await expect(run(slug, { mode: "decrypt", input: theirs, algorithm: alg, encryption: enc, key: J(other) })).rejects.toBeTruthy();
       // tampered tag
-      const parts = theirs.split("."); parts[4] = parts[4].slice(0, -2) + (parts[4].endsWith("AA") ? "BB" : "AA");
-      await expect(run(slug, { mode: "decrypt", input: parts.join("."), algorithm: alg, encryption: enc, key: J(priv) })).rejects.toBeTruthy();
+      const parts = theirs.split(".");
+      parts[4] = parts[4].slice(0, -2) + (parts[4].endsWith("AA") ? "BB" : "AA");
+      await expect(
+        run(slug, { mode: "decrypt", input: parts.join("."), algorithm: alg, encryption: enc, key: J(priv) }),
+      ).rejects.toBeTruthy();
       // empty input / empty key
       await expect(run(slug, { ...o, input: "" })).rejects.toBeTruthy();
       await expect(run(slug, { ...o, key: "" })).rejects.toBeTruthy();
@@ -52,19 +68,48 @@ describe("F057 JWE tools vs jose", () => {
   }
 
   it("jwe-pbes2-encryption-decryption: PBES2 round trip with jose, p2c honoured, wrong password fails", async () => {
-    const o = { mode: "encrypt", input: "secret ✓", algorithm: "PBES2-HS256+A128KW", encryption: "A256GCM", password: "correct horse", iterations: 10000 };
+    const o = {
+      mode: "encrypt",
+      input: "secret ✓",
+      algorithm: "PBES2-HS256+A128KW",
+      encryption: "A256GCM",
+      password: "correct horse",
+      iterations: 10000,
+    };
     const e = await run("jwe-pbes2-encryption-decryption", o);
     expect(JSON.parse(Buffer.from(e.jwe.split(".")[0], "base64url").toString()).p2c).toBe(10000);
-    expect(td.decode((await compactDecrypt(e.jwe, te.encode("correct horse"), { keyManagementAlgorithms: ["PBES2-HS256+A128KW"] })).plaintext)).toBe("secret ✓");
-    const theirs = await new CompactEncrypt(te.encode("from jose")).setProtectedHeader({ alg: "PBES2-HS512+A256KW", enc: "A128CBC-HS256", p2c: 2000 }).encrypt(te.encode("pw1"));
-    const d = await run("jwe-pbes2-encryption-decryption", { mode: "decrypt", input: theirs, algorithm: "PBES2-HS512+A256KW", encryption: "A128CBC-HS256", password: "pw1" });
+    expect(
+      td.decode((await compactDecrypt(e.jwe, te.encode("correct horse"), { keyManagementAlgorithms: ["PBES2-HS256+A128KW"] })).plaintext),
+    ).toBe("secret ✓");
+    const theirs = await new CompactEncrypt(te.encode("from jose"))
+      .setProtectedHeader({ alg: "PBES2-HS512+A256KW", enc: "A128CBC-HS256", p2c: 2000 })
+      .encrypt(te.encode("pw1"));
+    const d = await run("jwe-pbes2-encryption-decryption", {
+      mode: "decrypt",
+      input: theirs,
+      algorithm: "PBES2-HS512+A256KW",
+      encryption: "A128CBC-HS256",
+      password: "pw1",
+    });
     expect(d.plaintext).toBe("from jose");
-    await expect(run("jwe-pbes2-encryption-decryption", { mode: "decrypt", input: theirs, algorithm: "PBES2-HS512+A256KW", encryption: "A128CBC-HS256", password: "nope" })).rejects.toBeTruthy();
+    await expect(
+      run("jwe-pbes2-encryption-decryption", {
+        mode: "decrypt",
+        input: theirs,
+        algorithm: "PBES2-HS512+A256KW",
+        encryption: "A128CBC-HS256",
+        password: "nope",
+      }),
+    ).rejects.toBeTruthy();
     await expect(run("jwe-pbes2-encryption-decryption", { ...o, password: "" })).rejects.toBeTruthy();
   });
 
   it("jwe-generator: the generated recipient key decrypts the JWE in jose", async () => {
-    for (const [algorithm, encryption] of [["A256KW", "A256GCM"], ["A128KW", "A128CBC-HS256"], ["dir", "A256GCM"]]) {
+    for (const [algorithm, encryption] of [
+      ["A256KW", "A256GCM"],
+      ["A128KW", "A128CBC-HS256"],
+      ["dir", "A256GCM"],
+    ]) {
       const g = await run("jwe-generator", { input: "hello jwe", algorithm, encryption });
       const key = g.generatedForThisRun.recipientKey;
       const dec = await compactDecrypt(g.jwe, (await importJWK(key, algorithm)) as any);
@@ -74,7 +119,9 @@ describe("F057 JWE tools vs jose", () => {
   });
 
   const sample = async () => {
-    const jwe = await new CompactEncrypt(te.encode("abc")).setProtectedHeader({ alg: "A256KW", enc: "A256GCM", kid: "k1" }).encrypt(await importJWK(oct as any, "A256KW") as any);
+    const jwe = await new CompactEncrypt(te.encode("abc"))
+      .setProtectedHeader({ alg: "A256KW", enc: "A256GCM", kid: "k1" })
+      .encrypt((await importJWK(oct as any, "A256KW")) as any);
     return jwe;
   };
   it("jwe-header-decoder / structure-inspector / algorithm-inspector read the real header and part sizes", async () => {
@@ -87,7 +134,8 @@ describe("F057 JWE tools vs jose", () => {
     expect(s).toContain(String(Buffer.from(p[2], "base64url").length)); // IV 12 bytes
     expect(s).toContain(String(Buffer.from(p[4], "base64url").length)); // tag 16 bytes
     const a = J(await run("jwe-algorithm-inspector", { token: jwe }));
-    expect(a).toContain("A256KW"); expect(a).toContain("A256GCM");
+    expect(a).toContain("A256KW");
+    expect(a).toContain("A256GCM");
     for (const slug of ["jwe-header-decoder", "jwe-structure-inspector", "jwe-algorithm-inspector"]) {
       await expect(run(slug, { token: "" })).rejects.toBeTruthy();
       await expect(run(slug, { token: "a.b" })).rejects.toBeTruthy();
@@ -100,7 +148,11 @@ describe("F057 JWE tools vs jose", () => {
     const js = await run("jwe-json-serialization-converter", { token: jwe, target: "flattened" });
     const asObj = (v: any) => (typeof v === "string" ? JSON.parse(v) : v);
     const src = asObj(js.jwe);
-    expect(src.protected).toBe(p[0]); expect(src.iv).toBe(p[2]); expect(src.ciphertext).toBe(p[3]); expect(src.tag).toBe(p[4]); expect(src.encrypted_key).toBe(p[1]);
+    expect(src.protected).toBe(p[0]);
+    expect(src.iv).toBe(p[2]);
+    expect(src.ciphertext).toBe(p[3]);
+    expect(src.tag).toBe(p[4]);
+    expect(src.encrypted_key).toBe(p[1]);
     const dec = await (await import("jose")).flattenedDecrypt(src, (await importJWK(oct as any, "A256KW")) as any);
     expect(td.decode(dec.plaintext)).toBe("abc");
     const gen = await run("jwe-json-serialization-converter", { token: jwe, target: "general" });
@@ -114,24 +166,51 @@ describe("F057 JWE tools vs jose", () => {
 
   it("jwe-nested-jwt-generator / decoder: nested JWT interoperates with jose", async () => {
     const payload = { iss: "https://issuer.example.test", sub: "u1", aud: "api", exp: Math.floor(Date.now() / 1000) + 3600 };
-    const g = await run("jwe-nested-jwt-generator", { payload: J(payload), signingKey: J(rsaPriv), signAlgorithm: "RS256", algorithm: "A256KW", encryption: "A256GCM", key: J(oct) });
+    const g = await run("jwe-nested-jwt-generator", {
+      payload: J(payload),
+      signingKey: J(rsaPriv),
+      signAlgorithm: "RS256",
+      algorithm: "A256KW",
+      encryption: "A256GCM",
+      key: J(oct),
+    });
     const jwe = g.jwe ?? g.token;
     const dec = await compactDecrypt(jwe, (await importJWK(oct as any, "A256KW")) as any);
     expect(dec.protectedHeader.cty).toMatch(/JWT/i);
-    const { payload: pl } = await (await import("jose")).jwtVerify(td.decode(dec.plaintext), createPublicKey({ key: rsaPub, format: "jwk" }), { algorithms: ["RS256"] });
+    const { payload: pl } = await (
+      await import("jose")
+    ).jwtVerify(td.decode(dec.plaintext), createPublicKey({ key: rsaPub, format: "jwk" }), { algorithms: ["RS256"] });
     expect(pl).toMatchObject(payload);
     // decoder with a jose-built nested token
     const inner = await new SignJWT({ sub: "z" }).setProtectedHeader({ alg: "ES256" }).setExpirationTime("2h").sign(ec.privateKey);
-    const nested = await new CompactEncrypt(te.encode(inner)).setProtectedHeader({ alg: "A256KW", enc: "A256GCM", cty: "JWT" }).encrypt(await importJWK(oct as any, "A256KW") as any);
-    const d = J(await run("jwe-nested-jwt-decoder", { token: nested, algorithm: "A256KW", encryption: "A256GCM", key: J(oct), verificationKey: J(ecPub) }));
+    const nested = await new CompactEncrypt(te.encode(inner))
+      .setProtectedHeader({ alg: "A256KW", enc: "A256GCM", cty: "JWT" })
+      .encrypt((await importJWK(oct as any, "A256KW")) as any);
+    const d = J(
+      await run("jwe-nested-jwt-decoder", {
+        token: nested,
+        algorithm: "A256KW",
+        encryption: "A256GCM",
+        key: J(oct),
+        verificationKey: J(ecPub),
+      }),
+    );
     expect(d).toContain('"sub":"z"');
-    await expect(run("jwe-nested-jwt-decoder", { token: nested, algorithm: "A256KW", encryption: "A256GCM", key: J({ kty: "oct", k: randomBytes(32).toString("base64url") }) })).rejects.toBeTruthy();
+    await expect(
+      run("jwe-nested-jwt-decoder", {
+        token: nested,
+        algorithm: "A256KW",
+        encryption: "A256GCM",
+        key: J({ kty: "oct", k: randomBytes(32).toString("base64url") }),
+      }),
+    ).rejects.toBeTruthy();
   });
 });
 
 describe("F057 JWK tools vs jose / node:crypto", () => {
   const checkPair = async (g: any, kty: string) => {
-    const priv = g.privateJwk, pub = g.publicJwk;
+    const priv = g.privateJwk,
+      pub = g.publicJwk;
     expect(priv.kty).toBe(kty);
     expect(pub.d).toBeUndefined();
     const derived = createPublicKey(createPublicKeyFromPrivate(priv)).export({ format: "jwk" }) as any;
@@ -143,7 +222,11 @@ describe("F057 JWK tools vs jose / node:crypto", () => {
   const createPublicKeyFromPrivate = (jwk: any) => require("node:crypto").createPrivateKey({ key: jwk, format: "jwk" });
 
   it("ec-jwk-generator: all curves give valid pairs whose public part matches the private key and kid = RFC 7638 thumbprint", async () => {
-    for (const [curve, alg] of [["P-256", "ES256"], ["P-384", "ES384"], ["P-521", "ES512"]]) {
+    for (const [curve, alg] of [
+      ["P-256", "ES256"],
+      ["P-384", "ES384"],
+      ["P-521", "ES512"],
+    ]) {
       const g = await run("ec-jwk-generator", { curve, use: "sig", alg, kidMode: "thumbprint" });
       expect(g.privateJwk.crv).toBe(curve);
       await checkPair(g, "EC");
@@ -166,7 +249,7 @@ describe("F057 JWK tools vs jose / node:crypto", () => {
     expect(g.publicJwks.keys.every((k: any) => k.d === undefined)).toBe(true);
     expect(g.privateJwks.keys.every((k: any) => k.d !== undefined)).toBe(true);
     for (const k of g.publicJwks.keys) expect(k.kid).toBe(await calculateJwkThumbprint(k));
-    expect((await importJWK(g.publicJwks.keys[0], "ES256")) ).toBeTruthy();
+    expect(await importJWK(g.publicJwks.keys[0], "ES256")).toBeTruthy();
   });
   it("jwk-key-id-generator: thumbprint kid = base64url prefix of the RFC 7638 SHA-256 thumbprint", async () => {
     const jwk = ecPub;
@@ -182,10 +265,12 @@ describe("F057 JWK tools vs jose / node:crypto", () => {
   });
   it("jwk-key-comparison: same material -> equal; public vs private share thumbprint; different keys differ", async () => {
     const same = await run("jwk-key-comparison", { jwk: J(ecPriv), key2: J(ecPub) });
-    expect(same.sameKeyMaterial).toBe(true); expect(same.thumbprintsEqual).toBe(true);
+    expect(same.sameKeyMaterial).toBe(true);
+    expect(same.thumbprintsEqual).toBe(true);
     const other = generateKeyPairSync("ec", { namedCurve: "P-256" }).publicKey.export({ format: "jwk" });
     const diff = await run("jwk-key-comparison", { jwk: J(ecPub), key2: J(other) });
-    expect(diff.sameKeyMaterial).toBe(false); expect(diff.thumbprintsEqual).toBe(false);
+    expect(diff.sameKeyMaterial).toBe(false);
+    expect(diff.thumbprintsEqual).toBe(false);
     const kt = await run("jwk-key-comparison", { jwk: J(ecPub), key2: J(rsaPub) });
     expect(kt.sameKeyType).toBe(false);
   });
@@ -194,7 +279,8 @@ describe("F057 JWK tools vs jose / node:crypto", () => {
     expect(ok.verdict).toBe("pass");
     const bad = { ...ecPub, y: Buffer.alloc(32, 1).toString("base64url") };
     expect((await run("jwk-validator", { jwk: J(bad), publicOnly: true })).verdict).toBe("fail");
-    const nokty: any = { ...ecPub }; delete nokty.kty;
+    const nokty: any = { ...ecPub };
+    delete nokty.kty;
     expect((await run("jwk-validator", { jwk: J(nokty), publicOnly: true })).verdict).toBe("fail");
     expect((await run("jwk-validator", { jwk: J(ecPriv), publicOnly: true })).verdict).toBe("fail");
     await expect(run("jwk-validator", { jwk: "", publicOnly: true })).rejects.toBeTruthy();
@@ -220,6 +306,7 @@ describe("F057 JWK tools vs jose / node:crypto", () => {
     expect(b.matches[0].reference).toMatch(/RFC 7516/);
     const c = await run("bearer-token-reference", { query: "definition", language: "en" });
     expect(c.matches[0].reference).toMatch(/RFC 6750/);
-    for (const s of ["jwk-reference", "jwe-reference", "bearer-token-reference"]) expect((await run(s, { query: "zzzqqq-none", language: "en" })).matchCount).toBe(0);
+    for (const s of ["jwk-reference", "jwe-reference", "bearer-token-reference"])
+      expect((await run(s, { query: "zzzqqq-none", language: "en" })).matchCount).toBe(0);
   });
 });

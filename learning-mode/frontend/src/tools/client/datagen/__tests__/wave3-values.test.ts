@@ -18,7 +18,15 @@ const exact: [string, Record<string, unknown>, unknown, string?][] = [
   ["random-boolean-generator", { probability: 1, style: "yes-no" }, ["yes", "yes", "yes"]],
   ["random-string-generator", { length: 2, charset: "custom", custom: "🦉", prefix: "[", suffix: "]" }, ["[🦉🦉]", "[🦉🦉]", "[🦉🦉]"]],
   ["random-character-generator", { charset: "custom", custom: "ក" }, ["ក", "ក", "ក"]],
-  ["random-array-generator", { length: 2, min: 19, max: 19 }, [[19, 19], [19, 19], [19, 19]]],
+  [
+    "random-array-generator",
+    { length: 2, min: 19, max: 19 },
+    [
+      [19, 19],
+      [19, 19],
+      [19, 19],
+    ],
+  ],
   ["random-list-generator", { unique: false }, ["only", "only", "only"], " only \n\n"],
   ["random-range-generator", { min: 3, max: 7, minLength: 4, maxLength: 4 }, Array(3).fill({ start: 3, end: 7, length: 4 })],
   ["random-weighted-value-generator", { summary: true }, { allowed: 3 }, "ignored:0\nallowed:1"],
@@ -30,8 +38,16 @@ const exact: [string, Record<string, unknown>, unknown, string?][] = [
   ["business-date-generator", { from: "2024-05-06", to: "2024-05-06" }, Array(3).fill("2024-05-06")],
   ["weekend-date-generator", { from: "2024-05-05", to: "2024-05-05" }, Array(3).fill("2024-05-05")],
   ["random-time-generator", { fromHour: 0, toHour: 0, stepMinutes: 60, clock: "12h" }, Array(3).fill("12:00 AM")],
-  ["random-date-and-time-generator", { from: "2024-01-31T23:43:17Z", to: "2024-01-31T23:43:17Z", offset: "+07:00" }, Array(3).fill("2024-02-01T06:43:17+07:00")],
-  ["random-timestamp-generator", { from: "1970-01-01T00:00:01.125Z", to: "1970-01-01T00:00:01.125Z", unit: "milliseconds" }, [1125, 1125, 1125]],
+  [
+    "random-date-and-time-generator",
+    { from: "2024-01-31T23:43:17Z", to: "2024-01-31T23:43:17Z", offset: "+07:00" },
+    Array(3).fill("2024-02-01T06:43:17+07:00"),
+  ],
+  [
+    "random-timestamp-generator",
+    { from: "1970-01-01T00:00:01.125Z", to: "1970-01-01T00:00:01.125Z", unit: "milliseconds" },
+    [1125, 1125, 1125],
+  ],
   ["iso-8601-date-generator", { from: "2021-01-01", to: "2021-01-01", style: "week" }, Array(3).fill("2020-W53-5")],
   ["date-sequence-generator", { start: "2024-02-28", unit: "day" }, ["2024-02-28", "2024-02-29", "2024-03-01"]],
   ["time-sequence-generator", { start: "23:45", stepMinutes: 15 }, ["23:45", "00:00", "00:15"]],
@@ -40,7 +56,14 @@ const exact: [string, Record<string, unknown>, unknown, string?][] = [
   ["random-year-generator", { min: 1999, max: 1999 }, [1999, 1999, 1999]],
   ["sequential-text-generator", { start: 9, step: 5, padding: 3, prefix: "X", suffix: "Z" }, ["X009Z", "X014Z", "X019Z"]],
   ["text-pattern-generator", { template: "{n}: {int(8;8)}" }, ["1: 8", "2: 8", "3: 8"]],
-  ["matrix-data-generator", { rows: 2, cols: 3, min: 7, max: 7 }, [[7, 7, 7], [7, 7, 7]]],
+  [
+    "matrix-data-generator",
+    { rows: 2, cols: 3, min: 7, max: 7 },
+    [
+      [7, 7, 7],
+      [7, 7, 7],
+    ],
+  ],
 ];
 for (const [slug, options, answer, input] of exact) {
   it(`[${slug}] matches an exact boundary or fixed-input result`, async () => {
@@ -103,7 +126,11 @@ for (const [slug, pattern, options] of patterns) {
     for (const value of values) expect(value).toMatch(pattern);
   });
 }
-for (const [slug, version] of [["ipv4-address-generator", 4], ["ipv6-address-generator", 6], ["private-ip-address-generator", 4]] as const) {
+for (const [slug, version] of [
+  ["ipv4-address-generator", 4],
+  ["ipv6-address-generator", 6],
+  ["private-ip-address-generator", 4],
+] as const) {
   it(`[${slug}] Node net parses the requested IP version and scope`, async () => {
     const values: string[] = await json(slug, { count: 7 });
     expect(values).toHaveLength(7);
@@ -143,7 +170,12 @@ it("[random-percentage-generator] four shares sum to exactly one hundred", async
   expect(result).toHaveLength(3);
   for (const expression of result) {
     expect(expression).toMatch(/^(\d+\.\d{2} \+ ){3}\d+\.\d{2} = 100$/);
-    expect(expression.split(" =")[0].split(" + ").reduce((sum, share) => sum + Number(share.replace(".", "")), 0)).toBe(10_000);
+    expect(
+      expression
+        .split(" =")[0]
+        .split(" + ")
+        .reduce((sum, share) => sum + Number(share.replace(".", "")), 0),
+    ).toBe(10_000);
   }
 });
 it("[repeated-text-generator] joins three Unicode strings with actual tab characters", async () => {

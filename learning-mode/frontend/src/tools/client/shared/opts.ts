@@ -35,9 +35,13 @@ export class Opts {
       return def;
     }
     const s = typeof v === "boolean" ? (v ? "True" : "False") : String(v);
-    if (s.length > maxLen) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.isTooLong", { name: optionName(name) }));
+    if (s.length > maxLen)
+      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.isTooLong", { name: optionName(name) }));
     if (choices && !choices.includes(s))
-      throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeOneOf", { name: optionName(name), choices: choices.join(", ") }));
+      throw new ClientToolError(
+        "INVALID_OPTION",
+        runtimeT("engineErrors.shared.mustBeOneOf", { name: optionName(name), choices: choices.join(", ") }),
+      );
     return s;
   }
 
@@ -55,7 +59,8 @@ export class Opts {
     else if (typeof v === "boolean") n = v ? 1 : 0;
     else {
       const s = String(v).trim();
-      if (!PYFLOAT.test(s)) throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber", { name: optionName(name) }));
+      if (!PYFLOAT.test(s))
+        throw new ClientToolError("INVALID_OPTION", runtimeT("engineErrors.shared.mustBeANumber", { name: optionName(name) }));
       n = /nan/i.test(s) ? NaN : /inf/i.test(s) ? (s.startsWith("-") ? -Infinity : Infinity) : Number(s.replace(/_/g, ""));
     }
     if ((lo !== null && n < lo) || (hi !== null && n > hi))

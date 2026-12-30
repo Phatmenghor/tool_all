@@ -111,7 +111,7 @@ describe("Admin Tool Studio managers", () => {
     expect(screen.getByRole("combobox", { name: "Shown to customers" })).toBeInTheDocument();
     const sortInput = screen.getByLabelText("Sort order") as HTMLInputElement;
     expect(sortInput.type).toBe("number");
-  });
+  }, 60_000);
 
   it("saves clean EN/KH header (name, shortDescription, seoTitle, seoDescription) and category settings", async () => {
     const onSaveGeneral = vi.fn(async () => {});

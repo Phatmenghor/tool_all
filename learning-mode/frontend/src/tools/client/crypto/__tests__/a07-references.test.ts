@@ -64,16 +64,25 @@ kat(category, "ecc-reference", "OpenSSL curve identifier and the P-256 interoper
 kat(category, "chacha20-reference", "RFC 8439 AEAD tag length and Node cipher sizes", async () => {
   const cipher = getCipherInfo("chacha20-poly1305")!;
   expect(cipher).toMatchObject({ keyLength: 32, ivLength: 12 });
-  const instance = createCipheriv("chacha20-poly1305", Buffer.alloc(cipher.keyLength!), Buffer.alloc(cipher.ivLength!), { authTagLength: 16 });
+  const instance = createCipheriv("chacha20-poly1305", Buffer.alloc(cipher.keyLength!), Buffer.alloc(cipher.ivLength!), {
+    authTagLength: 16,
+  });
   instance.final();
-  expect((await entry("chacha20-reference", "ChaCha20-Poly1305")).description)
-    .toContain(`${instance.getAuthTag().length}-byte tag (RFC 8439)`);
+  expect((await entry("chacha20-reference", "ChaCha20-Poly1305")).description).toContain(
+    `${instance.getAuthTag().length}-byte tag (RFC 8439)`,
+  );
 });
 
 kat(category, "sha-reference", "SHA-224, SHA-256 and SHA-512 output sizes from Node Crypto", async () => {
-  for (const [term, algorithm] of [["SHA-224", "sha224"], ["SHA-256", "sha256"], ["SHA-512", "sha512"]]) {
+  for (const [term, algorithm] of [
+    ["SHA-224", "sha224"],
+    ["SHA-256", "sha256"],
+    ["SHA-512", "sha512"],
+  ]) {
     const hash = createHash(algorithm).update("fixture").digest();
-    expect((await entry("sha-reference", term, "sizes")).description).toBe(`${hash.length} bytes / ${hash.toString("hex").length} hex characters.`);
+    expect((await entry("sha-reference", term, "sizes")).description).toBe(
+      `${hash.length} bytes / ${hash.toString("hex").length} hex characters.`,
+    );
   }
 });
 
@@ -105,7 +114,9 @@ kat(category, "symmetric-encryption-algorithm-comparison", "FIPS 197 AES key wid
 kat(category, "asymmetric-encryption-algorithm-comparison", "RFC 8017 and RFC 7748 algorithm purpose classification", async () => {
   const result = await run(category, "asymmetric-encryption-algorithm-comparison", {});
   expect(result.algorithms).toMatchObject({
-    "RSA-OAEP": { type: "encryption" }, "X25519 / X448": { type: "key exchange" }, "Ed25519 / Ed448": { type: "signature" },
+    "RSA-OAEP": { type: "encryption" },
+    "X25519 / X448": { type: "key exchange" },
+    "Ed25519 / Ed448": { type: "signature" },
   });
 });
 
@@ -113,7 +124,8 @@ kat(category, "password-hashing-algorithm-comparison", "OWASP published Argon2id
   const result = await run(category, "password-hashing-algorithm-comparison", {});
   expect(result.algorithms).toMatchObject({
     Argon2id: { defaults: expect.stringContaining("m=19 MiB, t=2, p=1") },
-    scrypt: { defaults: "N=2^17, r=8, p=1" }, "PBKDF2-HMAC-SHA256": { defaults: "600,000 iterations" },
+    scrypt: { defaults: "N=2^17, r=8, p=1" },
+    "PBKDF2-HMAC-SHA256": { defaults: "600,000 iterations" },
   });
 });
 

@@ -8,6 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.shadowtools.features.masterdata.models.ToolDefinition;
+import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -35,6 +38,8 @@ class AdminCategoryDeleteApiTest {
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper json;
+    @Autowired ToolCategoryRepository categories;
+    @Autowired ToolDefinitionRepository tools;
     private String adminToken;
 
     @BeforeEach
@@ -49,27 +54,15 @@ class AdminCategoryDeleteApiTest {
                 create(
                         "create",
                         Map.of("name", "Sub fixture", "slug", slug("sub"), "parentId", category));
-        String tool =
-                json.readTree(
-                                mvc.perform(
-                                                admin(post(ADMIN + "tools"))
-                                                        .contentType(MediaType.APPLICATION_JSON)
-                                                        .content(
-                                                                json.writeValueAsString(
-                                                                        Map.of(
-                                                                                "name",
-                                                                                "Delete fixture",
-                                                                                "slug",
-                                                                                slug("tool"),
-                                                                                "subcategoryId",
-                                                                                sub))))
-                                        .andExpect(status().isCreated())
-                                        .andReturn()
-                                        .getResponse()
-                                        .getContentAsByteArray())
-                        .path("data")
-                        .path("id")
-                        .asText();
+        // Tools come from migrations and there is no admin "create tool" endpoint, so the fixture goes in through the repository.
+        ToolDefinition fixture = new ToolDefinition();
+        fixture.setCode("del_" + UUID.randomUUID().toString().substring(0, 8));
+        fixture.setCategory(categories.findById(UUID.fromString(category)).orElseThrow());
+        fixture.setSubcategory(categories.findById(UUID.fromString(sub)).orElseThrow());
+        fixture.setName("Delete fixture");
+        fixture.setSlug(slug("tool"));
+        fixture.setStrategy("CLIENT_SIDE");
+        String tool = tools.saveAndFlush(fixture).getId().toString();
         // the subcategory still holds the tool, so it cannot go yet
         mvc.perform(
                         admin(post(ADMIN + "categories/delete"))
@@ -94,30 +87,13 @@ class AdminCategoryDeleteApiTest {
     }
 
     @Test
-    void toolCannotBeCreatedWithoutASubcategory() throws Exception {
-        String category = create("create", Map.of("name", "Top fixture", "slug", slug("cat")));
+    void adminHasNoCreateToolEndpoint() throws Exception {
+        // tools are seeded by migrations: creating one through the admin API is not routed
         mvc.perform(
                         admin(post(ADMIN + "tools"))
                                 .contentType(MediaType.APPLICATION_JSON)
-                                .content(
-                                        json.writeValueAsString(
-                                                Map.of("name", "No sub", "slug", slug("tool")))))
-                .andExpect(status().isBadRequest());
-        // a top-level category is not a subcategory
-        mvc.perform(
-                        admin(post(ADMIN + "tools"))
-                                .contentType(MediaType.APPLICATION_JSON)
-                                .content(
-                                        json.writeValueAsString(
-                                                Map.of(
-                                                        "name",
-                                                        "Top only",
-                                                        "slug",
-                                                        slug("tool"),
-                                                        "subcategoryId",
-                                                        category))))
-                .andExpect(status().isUnprocessableEntity());
-        deleteCategory(category);
+                                .content(json.writeValueAsString(Map.of("name", "Nope", "slug", slug("tool")))))
+                .andExpect(status().isNotFound());
     }
 
     @Test

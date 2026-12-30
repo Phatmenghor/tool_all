@@ -17,7 +17,12 @@ const viewer = vi.hoisted(() => ({ fakeSlides: null as number | null, broken: fa
 vi.mock("html2canvas", () => ({
   default: async (el: HTMLElement, opt: { scale: number }) => {
     if (raster.fail === "throw") throw new Error("canvas exploded");
-    const call: (typeof raster.calls)[number] = { text: el.textContent ?? "", width: el.style.width, height: el.style.height, scale: opt.scale };
+    const call: (typeof raster.calls)[number] = {
+      text: el.textContent ?? "",
+      width: el.style.width,
+      height: el.style.height,
+      scale: opt.scale,
+    };
     raster.calls.push(call);
     const index = raster.calls.length;
     const canvas = {

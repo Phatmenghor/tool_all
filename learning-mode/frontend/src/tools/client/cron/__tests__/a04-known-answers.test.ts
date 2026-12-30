@@ -230,9 +230,7 @@ kat(category, "google-cloud-run-job-schedule-generator", "Cloud Run jobs :run UR
   expect(result.split("\n")).toContain("  0 4 1 * *");
   expect(result).toContain('--schedule="0 4 1 * *"');
   expect(result).toContain('--time-zone="Asia/Phnom_Penh"');
-  expect(result).toContain(
-    "https://asia-southeast1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/acme-prod/jobs/billing:run",
-  );
+  expect(result).toContain("https://asia-southeast1-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/acme-prod/jobs/billing:run");
   expect(result).toContain("2027-01-01 04:00:00 +07:00");
   expect(result).toContain("2027-02-01 04:00:00 +07:00");
 });
@@ -1047,33 +1045,43 @@ kat(category, "cron-dst-transition-preview", "Vixie fixed-time spring-forward ga
   expect(result).toContain("2027-11-07 02:30:00 -05:00");
 });
 
-kat(category, "cron-ambiguous-local-time-detector", "US fall-back fold 01:00-02:00 on 2027-11-07 runs once on first occurrence", async () => {
-  const result = await check("cron-ambiguous-local-time-detector", {
-    input: "30 1 * * *",
-    timezone: "America/New_York",
-    year: 2027,
-    from: "2027-01-01 00:00",
-  });
-  expect(result).toContain("2027-11-07 06:00:00Z  -04:00 -> -05:00");
-  expect(result).toContain("local interval: 2027-11-07 01:00 - 02:00");
-  expect(result).toContain("1 scheduled time(s) fall into the overlap");
-  expect(result).toContain("2027-11-07 01:30:00 -04:00  [time occurs twice, first occurrence]");
-});
+kat(
+  category,
+  "cron-ambiguous-local-time-detector",
+  "US fall-back fold 01:00-02:00 on 2027-11-07 runs once on first occurrence",
+  async () => {
+    const result = await check("cron-ambiguous-local-time-detector", {
+      input: "30 1 * * *",
+      timezone: "America/New_York",
+      year: 2027,
+      from: "2027-01-01 00:00",
+    });
+    expect(result).toContain("2027-11-07 06:00:00Z  -04:00 -> -05:00");
+    expect(result).toContain("local interval: 2027-11-07 01:00 - 02:00");
+    expect(result).toContain("1 scheduled time(s) fall into the overlap");
+    expect(result).toContain("2027-11-07 01:30:00 -04:00  [time occurs twice, first occurrence]");
+  },
+);
 
-kat(category, "cron-missing-local-time-detector", "UK spring-forward gap 01:00-02:00 on 2027-03-28 skipped by Kubernetes model", async () => {
-  const result = await check("cron-missing-local-time-detector", {
-    input: "30 1 * * *",
-    timezone: "Europe/London",
-    dialect: "k8s",
-    year: 2027,
-    from: "2027-01-01 00:00",
-  });
-  expect(result).toContain("2027-03-28 01:00:00Z  +00:00 -> +01:00");
-  expect(result).toContain("local interval: 2027-03-28 01:00 - 02:00");
-  expect(result).toContain("1 scheduled time(s) fall into the gap");
-  expect(result).not.toContain("2027-03-28 01:30:00");
-  expect(result).not.toContain("2027-03-28 02:00:00");
-});
+kat(
+  category,
+  "cron-missing-local-time-detector",
+  "UK spring-forward gap 01:00-02:00 on 2027-03-28 skipped by Kubernetes model",
+  async () => {
+    const result = await check("cron-missing-local-time-detector", {
+      input: "30 1 * * *",
+      timezone: "Europe/London",
+      dialect: "k8s",
+      year: 2027,
+      from: "2027-01-01 00:00",
+    });
+    expect(result).toContain("2027-03-28 01:00:00Z  +00:00 -> +01:00");
+    expect(result).toContain("local interval: 2027-03-28 01:00 - 02:00");
+    expect(result).toContain("1 scheduled time(s) fall into the gap");
+    expect(result).not.toContain("2027-03-28 01:30:00");
+    expect(result).not.toContain("2027-03-28 02:00:00");
+  },
+);
 
 kat(category, "cron-time-zone-schedule-generator", "Multi-platform IANA time zone schedule output and UTC conversion", async () => {
   const result = await check("cron-time-zone-schedule-generator", {
@@ -1127,19 +1135,24 @@ kat(category, "quartz-scheduler-time-zone-generator", "Quartz inTimeZone snippet
   expect(result).toContain("2027-01-01 06:20:00 +00:00  (2027-01-01T06:20:00Z)");
 });
 
-kat(category, "kubernetes-cronjob-time-zone-generator", "Kubernetes CronJob manifest spec.schedule + spec.timeZone from Quartz input", async () => {
-  const result = await check("kubernetes-cronjob-time-zone-generator", {
-    input: "0 0 10 ? * MON-FRI",
-    dialect: "quartz",
-    timezone: "Asia/Singapore",
-    name: "Nightly Report",
-    from: "2027-01-01 00:00",
-  });
-  expect(result).toContain("  name: nightly-report");
-  expect(result).toContain('  schedule: "0 10 * * 1-5"');
-  expect(result).toContain('  timeZone: "Asia/Singapore"');
-  expect(result).toContain("2027-01-01 10:00:00 +08:00  (2027-01-01T02:00:00Z)");
-});
+kat(
+  category,
+  "kubernetes-cronjob-time-zone-generator",
+  "Kubernetes CronJob manifest spec.schedule + spec.timeZone from Quartz input",
+  async () => {
+    const result = await check("kubernetes-cronjob-time-zone-generator", {
+      input: "0 0 10 ? * MON-FRI",
+      dialect: "quartz",
+      timezone: "Asia/Singapore",
+      name: "Nightly Report",
+      from: "2027-01-01 00:00",
+    });
+    expect(result).toContain("  name: nightly-report");
+    expect(result).toContain('  schedule: "0 10 * * 1-5"');
+    expect(result).toContain('  timeZone: "Asia/Singapore"');
+    expect(result).toContain("2027-01-01 10:00:00 +08:00  (2027-01-01T02:00:00Z)");
+  },
+);
 
 kat(category, "cloud-scheduler-time-zone-generator", "gcloud scheduler --schedule and --time-zone flags with UTC instant", async () => {
   const result = await check("cloud-scheduler-time-zone-generator", {

@@ -519,7 +519,12 @@ const httpTools: Record<string, UrlTool> = {
       const issues: string[] = [];
       if (acao === "*" && acac?.toLowerCase() === "true")
         issues.push("Allow-Origin * with Allow-Credentials true is invalid: browsers reject it");
-      if (acao && acao !== "*" && acao !== "null" && !(hdr(r, "vary") ?? "").split(",").some((name) => ["origin", "*"].includes(name.trim().toLowerCase())))
+      if (
+        acao &&
+        acao !== "*" &&
+        acao !== "null" &&
+        !(hdr(r, "vary") ?? "").split(",").some((name) => ["origin", "*"].includes(name.trim().toLowerCase()))
+      )
         issues.push("a specific origin is allowed but Vary: Origin is missing: caches may serve it to other origins");
       if (acao === "null") issues.push("Allow-Origin null is dangerous: sandboxed pages and local files send Origin null");
       return {

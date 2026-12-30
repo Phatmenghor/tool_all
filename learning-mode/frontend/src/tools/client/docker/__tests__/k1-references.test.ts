@@ -61,5 +61,7 @@ it.each(Object.entries(topics))("%s", async (slug, fact) => {
   if (!(output instanceof TextOut)) throw new Error("Expected reference text");
   expect(output.text).toMatch(fact);
   expect(output.text).toMatch(/^## Worked example$/m);
-  await expect(async () => DOCKER_ENGINES[slug]({ text: `k1-nonmatching-${slug}`, options: {} })).rejects.toMatchObject({ code: "C_INVALID" });
+  await expect(async () => DOCKER_ENGINES[slug]({ text: `k1-nonmatching-${slug}`, options: {} })).rejects.toMatchObject({
+    code: "C_INVALID",
+  });
 });

@@ -564,10 +564,7 @@ function tokenize(expr: string): string[] {
   // \"x\" is a quoted literal too: templates that are JSON strings write their quotes escaped.
   const re = /\\"((?:(?!\\")[\s\S])*)\\"|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(\S+)/g;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(expr)))
-    out.push(
-      m[4] ?? "\u0001" + (m[1] ?? m[2] ?? m[3]).replace(/\\(.)/g, "$1"),
-    );
+  while ((m = re.exec(expr))) out.push(m[4] ?? "\u0001" + (m[1] ?? m[2] ?? m[3]).replace(/\\(.)/g, "$1"));
   return out;
 }
 

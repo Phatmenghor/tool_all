@@ -300,7 +300,13 @@ export function failureLines(f: SendFailure): string[] {
 export function preamble(title: string, built: BuiltRequest, opts: Opts, before: string[] = []): string[] {
   const { spec } = built;
   const redact = opts.bool("redact", true);
-  const lines: string[] = [title, "", ...before, pick(["Request:", "សំណើ៖"]), ...requestLines(spec, redact).map((l) => (l.startsWith("  ") ? l : `  ${l}`))];
+  const lines: string[] = [
+    title,
+    "",
+    ...before,
+    pick(["Request:", "សំណើ៖"]),
+    ...requestLines(spec, redact).map((l) => (l.startsWith("  ") ? l : `  ${l}`)),
+  ];
   for (const w of spec.warnings) lines.push(`  warning: ${w}`);
   if (built.used.length) lines.push(`  variables used: ${built.used.join(", ")}`);
   if (built.undefinedNames.length) lines.push(`  UNDEFINED variables: ${built.undefinedNames.join(", ")}`);
@@ -352,10 +358,12 @@ export async function executeRequest(
       { names: built.undefinedNames.join(", ") },
     );
   if (dryRun) {
-    lines.push(pick([
-      "DRY RUN: nothing was sent. Turn off dryRun to send this request from your browser.",
-      "ដំណើរការសាកល្បង (DRY RUN)៖ គ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ dryRun ដើម្បីផ្ញើសំណើនេះពីកម្មវិធីរុករករបស់អ្នក។",
-    ]));
+    lines.push(
+      pick([
+        "DRY RUN: nothing was sent. Turn off dryRun to send this request from your browser.",
+        "ដំណើរការសាកល្បង (DRY RUN)៖ គ្មានអ្វីត្រូវបានផ្ញើទេ។ បិទ dryRun ដើម្បីផ្ញើសំណើនេះពីកម្មវិធីរុករករបស់អ្នក។",
+      ]),
+    );
     return { text: lines.join("\n") + "\n", spec, dryRun: true };
   }
   parseHttpUrl(spec.url);

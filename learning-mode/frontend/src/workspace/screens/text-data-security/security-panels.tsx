@@ -384,9 +384,7 @@ export function SshOutput(props: LayoutProps) {
                   </PaneButton>
                 </div>
               </div>
-              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-editor p-3 font-mono text-xs">
-                {pub}
-              </pre>
+              <pre className="whitespace-pre-wrap break-all rounded-lg border border-border/60 bg-editor p-3 font-mono text-xs">{pub}</pre>
             </section>
             <section aria-label={tds("privateKey")} data-testid="ssh-private">
               <div className="mb-1 flex items-center justify-between gap-2">

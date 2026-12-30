@@ -32,7 +32,11 @@ const sandbox = (script: string, stubs: Record<string, string>, args: string[] =
     chmodSync(path.join(dir, name), 0o755);
   }
   const local = script.replace(/^export PATH=.*$/m, "").replaceAll("/var/lock/", `${dir}/`);
-  const r = spawnSync("bash", ["-c", local, "script", ...args], { encoding: "utf8", input: stdin ?? "", env: { ...process.env, ...env, PATH: `${dir}:${process.env.PATH}` } });
+  const r = spawnSync("bash", ["-c", local, "script", ...args], {
+    encoding: "utf8",
+    input: stdin ?? "",
+    env: { ...process.env, ...env, PATH: `${dir}:${process.env.PATH}` },
+  });
   return { ...r, dir, calls: readFileSync(calls, "utf8") };
 };
 const db = async (kind: string, values: V = {}) => {
@@ -42,7 +46,8 @@ const db = async (kind: string, values: V = {}) => {
   return script;
 };
 
-const TAB = "MAILTO=ops@example.com\n# nightly\n0 2 * * * /usr/local/bin/backup.sh\n*/15 * * * * /usr/bin/curl -fsS https://example.com/ping\n@reboot /usr/local/bin/agent\n";
+const TAB =
+  "MAILTO=ops@example.com\n# nightly\n0 2 * * * /usr/local/bin/backup.sh\n*/15 * * * * /usr/bin/curl -fsS https://example.com/ping\n@reboot /usr/local/bin/agent\n";
 
 describe("F005 reference and comparison pages", () => {
   it.each([
@@ -52,7 +57,10 @@ describe("F005 reference and comparison pages", () => {
     ["cron-vs-systemd-timer", [/two unit files/, /Persistent=true/, /OnCalendar/]],
     ["cron-vs-windows-task-scheduler", [/Windows has no cron syntax/, /schtasks/i]],
     ["cron-wildcard-reference", [/first-last/, /\* \* \* \* \* runs every minute/, /Quartz and EventBridge/]],
-    ["crontab-reference", [/minute hour day-of-month month day-of-week command/, /add a user name before the command/, /starting with # are ignored/]],
+    [
+      "crontab-reference",
+      [/minute hour day-of-month month day-of-week command/, /add a user name before the command/, /starting with # are ignored/],
+    ],
   ])("%s", async (slug, facts) => {
     const text = await run(slug);
     for (const fact of facts) expect(text).toMatch(fact);
@@ -62,14 +70,26 @@ describe("F005 reference and comparison pages", () => {
 describe("F005 visualizers and analyzers", () => {
   it("cron-weekly-schedule-visualizer: one run at 04:00 on each day", async () => {
     const got = rows(await run("cron-weekly-schedule-visualizer", { schedule: "0 4 * * 1-5", from: "2026-01-15T00:00:00Z" }));
-    expect(got.map((r) => [r[0], r[5]])).toEqual([["Thu", "1"], ["Fri", "1"], ["Sat", "0"], ["Sun", "0"], ["Mon", "1"], ["Tue", "1"], ["Wed", "1"]]);
+    expect(got.map((r) => [r[0], r[5]])).toEqual([
+      ["Thu", "1"],
+      ["Fri", "1"],
+      ["Sat", "0"],
+      ["Sun", "0"],
+      ["Mon", "1"],
+      ["Tue", "1"],
+      ["Wed", "1"],
+    ]);
   });
   it("cron-yearly-schedule-visualizer: the 31st exists in seven months", async () => {
     const got = rows(await run("cron-yearly-schedule-visualizer", { schedule: "0 6 31 * *", from: "2026-01-15T00:00:00Z" }));
     expect(got.filter((r) => r[1] === "1").map((r) => r[0])).toEqual(["Jan", "Mar", "May", "Jul", "Aug", "Oct", "Dec"]);
   });
   it("cron-working-directory-error-analyzer", async () => {
-    expect(await run("cron-working-directory-error-analyzer", { input: "ok\nfatal: not a git repository (or any of the parent directories): .git" })).toMatch(/current directory[^\n]*\| 1 \| line 2:/);
+    expect(
+      await run("cron-working-directory-error-analyzer", {
+        input: "ok\nfatal: not a git repository (or any of the parent directories): .git",
+      }),
+    ).toMatch(/current directory[^\n]*\| 1 \| line 2:/);
   });
   it("crontab-analyzer: 1 + 96 runs on a day", async () => {
     const a = JSON.parse(await run("crontab-analyzer", { input: TAB }));
@@ -90,18 +110,35 @@ describe("F005 visualizers and analyzers", () => {
     expect(lint.findings.filter((f: { severity: string }) => f.severity === "error").map((f: { line: number }) => f.line)).toEqual([1, 2]);
   });
   it("crontab-file-configuration-analyzer", async () => {
-    const a = JSON.parse(await run("crontab-file-configuration-analyzer", { input: "SHELL=/bin/sh\n17 * * * * root run-parts /etc/cron.hourly\n5 1 * * * www /w.sh\n" }));
+    const a = JSON.parse(
+      await run("crontab-file-configuration-analyzer", {
+        input: "SHELL=/bin/sh\n17 * * * * root run-parts /etc/cron.hourly\n5 1 * * * www /w.sh\n",
+      }),
+    );
     expect(a).toMatchObject({ jobs: 2, jobsByUser: { root: 1, www: 1 }, runsAsRoot: 1, hasShell: true, hasPath: false });
   });
   it("crontab-permission-checker", async () => {
-    const r = JSON.parse(await run("crontab-permission-checker", { input: "-rw-r--r-- 1 root root 1 Jan 1 10:00 /etc/crontab\n-rw-rw-r-- 1 root root 1 Jan 1 10:00 /etc/cron.d/app\n-rw------- 1 u crontab 1 Jan 1 10:00 /var/spool/cron/crontabs/u" }));
-    expect(r.results.map((x: { mode: string; ok: boolean }) => [x.mode, x.ok])).toEqual([["644", true], ["664", false], ["600", true]]);
+    const r = JSON.parse(
+      await run("crontab-permission-checker", {
+        input:
+          "-rw-r--r-- 1 root root 1 Jan 1 10:00 /etc/crontab\n-rw-rw-r-- 1 root root 1 Jan 1 10:00 /etc/cron.d/app\n-rw------- 1 u crontab 1 Jan 1 10:00 /var/spool/cron/crontabs/u",
+      }),
+    );
+    expect(r.results.map((x: { mode: string; ok: boolean }) => [x.mode, x.ok])).toEqual([
+      ["644", true],
+      ["664", false],
+      ["600", true],
+    ]);
   });
 });
 
 describe("F005 crontab text tools", () => {
   it("extractors", async () => {
-    expect(active(await run("crontab-command-extractor", { input: TAB }))).toEqual(["/usr/local/bin/backup.sh", "/usr/bin/curl -fsS https://example.com/ping", "/usr/local/bin/agent"]);
+    expect(active(await run("crontab-command-extractor", { input: TAB }))).toEqual([
+      "/usr/local/bin/backup.sh",
+      "/usr/bin/curl -fsS https://example.com/ping",
+      "/usr/local/bin/agent",
+    ]);
     expect(active(await run("crontab-job-extractor", { input: TAB }))).toEqual(TAB.trim().split("\n").slice(2));
     expect(active(await run("crontab-schedule-extractor", { input: TAB }))).toEqual(["0 2 * * *", "*/15 * * * *", "@reboot"]);
     expect(active(await run("crontab-environment-variable-extractor", { input: TAB }))).toEqual(["MAILTO=ops@example.com"]);
@@ -131,19 +168,34 @@ describe("F005 crontab text tools", () => {
 
 describe("F005 crontab line and command generators", () => {
   it("crontab-generator", async () => {
-    const r = await run("crontab-generator", { schedule: "5 3 * * 0", command: "/w.sh", comment: "weekly", logFile: "/tmp/w.log", flock: true, name: "w" });
+    const r = await run("crontab-generator", {
+      schedule: "5 3 * * 0",
+      command: "/w.sh",
+      comment: "weekly",
+      logFile: "/tmp/w.log",
+      flock: true,
+      name: "w",
+    });
     expect(r).toContain("# weekly");
     expect(r).toMatch(/^5 3 \* \* 0 (\/usr\/bin\/)?flock -n \S+ \/w\.sh >> \/tmp\/w\.log 2>&1$/m);
   });
   it("crontab-comment-generator", async () => {
-    const r = await run("crontab-comment-generator", { schedule: "0 6 * * 1", command: "/r.sh", purpose: "Report", owner: "data", date: "2026-01-15" });
-    for (const line of ["# Purpose : Report", "# Owner   : data", "# Added   : 2026-01-15", "# Schedule: 0 6 * * 1", "0 6 * * 1 /r.sh"]) expect(r.split("\n")).toContain(line);
+    const r = await run("crontab-comment-generator", {
+      schedule: "0 6 * * 1",
+      command: "/r.sh",
+      purpose: "Report",
+      owner: "data",
+      date: "2026-01-15",
+    });
+    for (const line of ["# Purpose : Report", "# Owner   : data", "# Added   : 2026-01-15", "# Schedule: 0 6 * * 1", "0 6 * * 1 /r.sh"])
+      expect(r.split("\n")).toContain(line);
   });
   it("list, edit and user commands", async () => {
     expect(active(await run("crontab-list-command-generator", { user: "web" }))[0]).toMatch(/^(sudo )?crontab (-l -u web|-u web -l)$/);
     expect(active(await run("crontab-edit-command-generator", { user: "web" }))[0]).toMatch(/^(sudo )?crontab (-u web -e|-e -u web)$/);
     const u = await run("crontab-user-command-generator", { user: "web", policy: "allow" });
-    for (const line of ["sudo crontab -l -u web", "sudo crontab -e -u web", "echo web | sudo tee -a /etc/cron.allow > /dev/null"]) expect(u).toContain(line);
+    for (const line of ["sudo crontab -l -u web", "sudo crontab -e -u web", "echo web | sudo tee -a /etc/cron.allow > /dev/null"])
+      expect(u).toContain(line);
   });
   it("crontab-remove-command-generator removes only after confirmation", async () => {
     expect(active(await run("crontab-remove-command-generator", { confirm: false })).some((l) => l.startsWith("crontab -r"))).toBe(false);
@@ -151,7 +203,9 @@ describe("F005 crontab line and command generators", () => {
   });
   it("environment lines: MAILTO, PATH, SHELL and a variable list", async () => {
     expect(active(await run("crontab-mailto-configuration-generator", { mode: "address", mailto: "a@b.co" }))).toEqual(["MAILTO=a@b.co"]);
-    expect(active(await run("crontab-path-configuration-generator", { dirs: "/opt/bin\n/bin", sbin: false }))).toEqual(["PATH=/opt/bin:/bin"]);
+    expect(active(await run("crontab-path-configuration-generator", { dirs: "/opt/bin\n/bin", sbin: false }))).toEqual([
+      "PATH=/opt/bin:/bin",
+    ]);
     expect(active(await run("crontab-shell-configuration-generator", { shell: "bash" }))).toEqual(["SHELL=/bin/bash"]);
     expect(active(await run("crontab-environment-variable-generator", { variables: "A=1\nTZ=UTC" }))).toEqual(["A=1", "TZ=UTC"]);
   });
@@ -171,7 +225,9 @@ describe("F005 generated scripts run against stand-in commands", () => {
     const r = await run("crontab-install-command-generator", { schedule: "0 9 * * *", command: "/new.sh", file: "f.txt" });
     const append = r.split("\n").find((l) => l.startsWith("( crontab -l"))!;
     const installed = path.join(tmp(), "new");
-    const s = sandbox(append, { crontab: '[ "$1" = "-l" ] && echo "0 1 * * * /old"\n[ "$1" = "-" ] && cat >> "$OUT"\nexit 0' }, [], { OUT: installed });
+    const s = sandbox(append, { crontab: '[ "$1" = "-l" ] && echo "0 1 * * * /old"\n[ "$1" = "-" ] && cat >> "$OUT"\nexit 0' }, [], {
+      OUT: installed,
+    });
     expect(s.status).toBe(0);
     expect(readFileSync(installed, "utf8")).toBe("0 1 * * * /old\n0 9 * * * /new.sh\n");
     expect(r).toContain("crontab 'f.txt'");
@@ -239,7 +295,9 @@ describe("F005 database jobs", () => {
     expect(dry.calls).toContain(`SELECT count(*) FROM "public"."logs" WHERE "created_at" < now() - interval '30 days'`);
     expect(dry.calls).not.toContain("DELETE");
     const real = sandbox(await db("cleanup", { table: "public.logs", days: 30, batch: 100, confirm: true }), { psql });
-    expect(real.calls).toContain(`DELETE FROM "public"."logs" WHERE ctid IN (SELECT ctid FROM "public"."logs" WHERE "created_at" < now() - interval '30 days' LIMIT 100)`);
+    expect(real.calls).toContain(
+      `DELETE FROM "public"."logs" WHERE ctid IN (SELECT ctid FROM "public"."logs" WHERE "created_at" < now() - interval '30 days' LIMIT 100)`,
+    );
   });
   it("database-scheduled-archiving-generator moves rows in one transaction only when confirmed", async () => {
     const psql = 'case "$*" in *" -c "*) echo 3;; *) cat >> "$0.sql";; esac';
@@ -248,7 +306,9 @@ describe("F005 database jobs", () => {
     expect([dry.status, existsSync(path.join(dry.dir, "psql.sql"))]).toEqual([0, false]);
     const real = sandbox(await db("archiving", { ...values, confirm: true }), { psql });
     const sql = readFileSync(path.join(real.dir, "psql.sql"), "utf8");
-    expect(sql).toMatch(/^BEGIN;\nWITH moved AS \(DELETE FROM "public"\."events"[^\n]*interval '45 days' ORDER BY "created_at" LIMIT 250\) RETURNING \*\)\nINSERT INTO "public"\."old" SELECT \* FROM moved;\nCOMMIT;/);
+    expect(sql).toMatch(
+      /^BEGIN;\nWITH moved AS \(DELETE FROM "public"\."events"[^\n]*interval '45 days' ORDER BY "created_at" LIMIT 250\) RETURNING \*\)\nINSERT INTO "public"\."old" SELECT \* FROM moved;\nCOMMIT;/,
+    );
   });
   it("database-scheduled-data-export-generator writes a gzipped CSV with its checksum", async () => {
     const dir = tmp();
@@ -272,7 +332,8 @@ describe("F005 database jobs", () => {
   });
   it("database-scheduled-health-check-generator alerts above the connection limit", async () => {
     const script = await db("health-check", { maxConnectionsPercent: 80 });
-    const check = (used: number) => sandbox(script, { pg_isready: "exit 0", psql: `case "$*" in *max_connections*) echo 100;; *) echo ${used};; esac` }).status;
+    const check = (used: number) =>
+      sandbox(script, { pg_isready: "exit 0", psql: `case "$*" in *max_connections*) echo 100;; *) echo ${used};; esac` }).status;
     expect([check(80), check(81)]).toEqual([0, 1]);
     expect(sandbox(script, { pg_isready: "exit 2", psql: "exit 0" }).status).toBe(1);
   });

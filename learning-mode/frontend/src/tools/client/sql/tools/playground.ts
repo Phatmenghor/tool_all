@@ -344,12 +344,19 @@ export const playgroundTools: Record<string, SqlTool> = {
       const lines = [
         `-- Read-only constraint checks (${dialect}). Each violations count should be zero.`,
         "-- Data checks inspect existing rows. SQLite also checks the declared constraints on empty tables.",
-        dialect === "sqlserver" ? "BEGIN TRANSACTION;" : dialect === "oracle" ? "SET TRANSACTION READ ONLY;"
-          : dialect === "sqlite" || dialect === "postgresql" ? "BEGIN;" : "START TRANSACTION;",
+        dialect === "sqlserver"
+          ? "BEGIN TRANSACTION;"
+          : dialect === "oracle"
+            ? "SET TRANSACTION READ ONLY;"
+            : dialect === "sqlite" || dialect === "postgresql"
+              ? "BEGIN;"
+              : "START TRANSACTION;",
       ];
       for (const tbl of schema.tables) {
-        const qT = [tbl.schema, tbl.name].filter((part): part is string => part !== undefined)
-          .map((part) => quoteIdent(part, dialect)).join(".");
+        const qT = [tbl.schema, tbl.name]
+          .filter((part): part is string => part !== undefined)
+          .map((part) => quoteIdent(part, dialect))
+          .join(".");
         lines.push(`SELECT COUNT(*) AS initial_count FROM ${qT};`);
         const literal = (value: string) => quoteLiteral(value, dialect);
         const check = (label: string, from: string) =>
@@ -362,20 +369,26 @@ export const playgroundTools: Record<string, SqlTool> = {
           const label = `${qT}.${col.name} NOT NULL`;
           check(label, `${qT} WHERE ${quoteIdent(col.name, dialect)} IS NULL`);
           if (dialect === "sqlite") {
-            lines.push(`SELECT ${literal(label + " declaration")} AS test_case, 1 - COUNT(*) AS violations`,
-              `FROM ${info} WHERE name = ${literal(col.name)} COLLATE NOCASE AND "notnull" = 1;`);
+            lines.push(
+              `SELECT ${literal(label + " declaration")} AS test_case, 1 - COUNT(*) AS violations`,
+              `FROM ${info} WHERE name = ${literal(col.name)} COLLATE NOCASE AND "notnull" = 1;`,
+            );
           }
         }
         if (tbl.primaryKey.length) {
           const keys = tbl.primaryKey.map((key) => quoteIdent(key, dialect));
           const nonNull = keys.map((key) => `${key} IS NOT NULL`).join(" AND ");
-          check(`${qT} primary key uniqueness`,
-            `(SELECT ${keys.join(", ")} FROM ${qT} WHERE ${nonNull} GROUP BY ${keys.join(", ")} HAVING COUNT(*) > 1) duplicates`);
+          check(
+            `${qT} primary key uniqueness`,
+            `(SELECT ${keys.join(", ")} FROM ${qT} WHERE ${nonNull} GROUP BY ${keys.join(", ")} HAVING COUNT(*) > 1) duplicates`,
+          );
           if (dialect === "sqlite") {
             const positions = tbl.primaryKey.map((key, i) => `(pk = ${i + 1} AND name = ${literal(key)} COLLATE NOCASE)`);
-            lines.push(`SELECT ${literal(qT + " primary key declaration")} AS test_case,`,
+            lines.push(
+              `SELECT ${literal(qT + " primary key declaration")} AS test_case,`,
               `  CASE WHEN COUNT(*) = ${keys.length} AND COUNT(CASE WHEN ${positions.join(" OR ")} THEN 1 END) = ${keys.length}`,
-              `  THEN 0 ELSE 1 END AS violations FROM ${info} WHERE pk > 0;`);
+              `  THEN 0 ELSE 1 END AS violations FROM ${info} WHERE pk > 0;`,
+            );
           }
         }
       }

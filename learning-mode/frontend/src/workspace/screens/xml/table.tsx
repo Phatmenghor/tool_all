@@ -47,7 +47,7 @@ export function XmlTableOutput(props: LayoutProps) {
                       rows={visible}
                       footer={
                         truncated ? (
-                          <p className="border-t border-border p-2 text-xs text-muted-foreground tabular-nums">
+                          <p className="border-t border-border p-2 text-xs tabular-nums text-muted-foreground">
                             {kh
                               ? `បង្ហាញ ${MAX_PREVIEW_ROWS} ជួរដេកដំបូងក្នុងចំណោម ${body.length} ជួរដេក។`
                               : `Showing first ${MAX_PREVIEW_ROWS} of ${body.length} rows.`}

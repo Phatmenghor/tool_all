@@ -83,10 +83,7 @@ export function CategoryGridSkeleton({ count = 8 }: { count?: number }) {
 export function HeroSkeleton() {
   const { t } = useOptionalI18n();
   return (
-    <section
-      aria-busy="true"
-      aria-label={t("sharedUi.loadingHero")}
-    >
+    <section aria-busy="true" aria-label={t("sharedUi.loadingHero")}>
       <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
         <div className="space-y-5 lg:col-span-7">
           <AppSkeleton className="h-10 w-4/5 rounded-xl sm:h-12" />

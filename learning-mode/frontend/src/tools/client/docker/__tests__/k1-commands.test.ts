@@ -11,7 +11,11 @@ const commands: [string, Record<string, unknown>, string][] = [
   ["run", { image: "alpine:3.22", name: "job-k1", detach: false }, "run --name job-k1 alpine:3.22"],
   ["create", { image: "busybox:1.37", name: "cold-k1" }, "create --name cold-k1 busybox:1.37"],
   ["build", { context: "./k1-build", tag: "acme/test:3" }, "build --tag acme/test:3 ./k1-build"],
-  ["buildx", { context: "./k1-cross", tag: "acme/cross:2", platform: "linux/arm64", push: true }, "buildx build --tag acme/cross:2 --platform linux/arm64 --push ./k1-cross"],
+  [
+    "buildx",
+    { context: "./k1-cross", tag: "acme/cross:2", platform: "linux/arm64", push: true },
+    "buildx build --tag acme/cross:2 --platform linux/arm64 --push ./k1-cross",
+  ],
   ["start", { containers: "web-k2 work-k2" }, "start web-k2 work-k2"],
   ["stop", { containers: "web-k3", time: "29" }, "stop --time 29 web-k3"],
   ["restart", { containers: "web-k4", time: "28" }, "restart --time 28 web-k4"],
@@ -28,7 +32,11 @@ const commands: [string, Record<string, unknown>, string][] = [
   ["cp", { source: "worker-k15:/tmp/output", destination: "./k1-output" }, "cp worker-k15:/tmp/output ./k1-output"],
   ["diff", { container: "worker-k16" }, "diff worker-k16"],
   ["wait", { containers: "batch-k17" }, "wait batch-k17"],
-  ["commit", { container: "worker-k18", repository: "worker:k18", message: "before-upgrade" }, "commit --message before-upgrade worker-k18 worker:k18"],
+  [
+    "commit",
+    { container: "worker-k18", repository: "worker:k18", message: "before-upgrade" },
+    "commit --message before-upgrade worker-k18 worker:k18",
+  ],
   ["rename", { container: "worker-k19", newName: "retired-k19" }, "rename worker-k19 retired-k19"],
   ["update", { containers: "worker-k20", memory: "512m" }, "update --memory 512m worker-k20"],
   ["export", { container: "worker-k21", output: "k21.tar" }, "export --output k21.tar worker-k21"],
@@ -53,7 +61,11 @@ it.each(commands)("docker-%s-command-generator", async (sub, options, command) =
 });
 
 it("docker-command-formatter", async () => {
-  const output = await run("docker-command-formatter", { multiline: false, flagStyle: "long" }, "docker run -d -e -t alpine:3.22 cmd -t -- -e");
+  const output = await run(
+    "docker-command-formatter",
+    { multiline: false, flagStyle: "long" },
+    "docker run -d -e -t alpine:3.22 cmd -t -- -e",
+  );
   if (!(output instanceof TextOut)) throw new Error("Expected command text");
   expect(output.text.trim()).toBe("docker run --detach --env -t alpine:3.22 cmd -t -- -e");
 });
@@ -68,7 +80,11 @@ it("docker-command-parser", async () => {
 
 it("docker-command-validator", async () => {
   const output = await run("docker-command-validator", {}, "docker run --restart=always --rm busybox:1.37");
-  expect(output).toMatchObject({ valid: false, errors: 1, findings: expect.arrayContaining([expect.objectContaining({ rule: "restartWithRm", severity: "error" })]) });
+  expect(output).toMatchObject({
+    valid: false,
+    errors: 1,
+    findings: expect.arrayContaining([expect.objectContaining({ rule: "restartWithRm", severity: "error" })]),
+  });
 });
 
 it("docker-command-builder", async () => {

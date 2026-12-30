@@ -69,7 +69,10 @@ function hashGenerator(o: Opts): TextOut {
       ? Object.keys(HASHES).map((n) => `${n}: ${encDigest(HASHES[n](data), how, up)}`)
       : [encDigest(HASHES[algo](data), how, up)];
   const meta: Record<string, string | number> = { bytes: data.length };
-  if (WEAK.has(algo)) meta.warning = khActive() ? khPhrase.weakHash(algo.toUpperCase()) : `${algo.toUpperCase()} is not safe for passwords or signatures; use SHA-256 or better.`;
+  if (WEAK.has(algo))
+    meta.warning = khActive()
+      ? khPhrase.weakHash(algo.toUpperCase())
+      : `${algo.toUpperCase()} is not safe for passwords or signatures; use SHA-256 or better.`;
   return R(lines.join("\n") + "\n", "hash.txt", meta);
 }
 

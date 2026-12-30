@@ -15,15 +15,16 @@ const rows = (source: string) => JSON.parse(sqlite(source));
 
 kat(category, "sql-data-type-validator", "MySQL 8.4 VARCHAR syntax", async () => {
   // https://dev.mysql.com/doc/refman/8.4/en/string-type-syntax.html
-  const output = await sql(
-    "sql-data-type-validator",
-    "CREATE TABLE contact (label VARCHAR(20), invalid_label VARCHAR);",
-    { dialect: "mysql" },
-  );
+  const output = await sql("sql-data-type-validator", "CREATE TABLE contact (label VARCHAR(20), invalid_label VARCHAR);", {
+    dialect: "mysql",
+  });
   expect(output).toMatchObject({
     valid: false,
     columnsCheckedCount: 2,
-    columns: [{ column: "label", valid: true }, { column: "invalid_label", valid: false }],
+    columns: [
+      { column: "label", valid: true },
+      { column: "invalid_label", valid: false },
+    ],
     findings: [{ code: "MISSING_VARCHAR_LENGTH", severity: "error" }],
   });
 });
@@ -34,10 +35,14 @@ kat(category, "sql-constraint-validator", "SQLite DDL and hand-counted constrain
   sqlite(valid);
   expect(() => sqlite(invalid)).toThrow(/no such column: missing/);
   expect(await sql("sql-constraint-validator", valid)).toMatchObject({
-    valid: true, tablesChecked: 1, totalConstraints: 2, findings: [],
+    valid: true,
+    tablesChecked: 1,
+    totalConstraints: 2,
+    findings: [],
   });
   expect(await sql("sql-constraint-validator", invalid)).toMatchObject({
-    valid: false, findings: [{ code: "UNKNOWN_PK_COLUMN", severity: "error" }],
+    valid: false,
+    findings: [{ code: "UNKNOWN_PK_COLUMN", severity: "error" }],
   });
 });
 
@@ -47,10 +52,15 @@ kat(category, "sql-schema-validator", "SQLite DDL with a duplicate column", asyn
   sqlite(valid);
   expect(() => sqlite(invalid)).toThrow(/duplicate column name: qty/);
   expect(await sql("sql-schema-validator", valid)).toMatchObject({
-    valid: true, tableCount: 1, indexCount: 1, viewCount: 0, findings: [],
+    valid: true,
+    tableCount: 1,
+    indexCount: 1,
+    viewCount: 0,
+    findings: [],
   });
   expect(await sql("sql-schema-validator", invalid)).toMatchObject({
-    valid: false, findings: expect.arrayContaining([expect.objectContaining({ code: "DUPLICATE_COLUMN" })]),
+    valid: false,
+    findings: expect.arrayContaining([expect.objectContaining({ code: "DUPLICATE_COLUMN" })]),
   });
 });
 
@@ -58,7 +68,9 @@ kat(category, "sql-query-complexity-analyzer", "Hand-counted operations and weig
   const source = "SELECT a.id FROM a JOIN b ON a.id=b.id WHERE b.id IN (SELECT id FROM c);";
   // One join adds 2 and one subquery adds 3 to the base of 1.
   expect(await sql("sql-query-complexity-analyzer", source)).toMatchObject({
-    valid: true, complexityScore: 6, complexityBand: "moderate",
+    valid: true,
+    complexityScore: 6,
+    complexityBand: "moderate",
     breakdown: { joins: 1, subqueries: 1, ctes: 0, windowFns: 0, unions: 0, predicates: 1, maxDepth: 1 },
   });
 });
@@ -69,18 +81,22 @@ kat(category, "sql-compatibility-checker", "SQLite parser rejects PostgreSQL cas
   expect(rows(standard)).toEqual([{ n: 12 }]);
   expect(() => sqlite(postgres)).toThrow(/unrecognized token/);
   expect(await sql("sql-compatibility-checker", standard, { targetDialect: "sqlite" })).toMatchObject({
-    compatible: true, issues: [],
+    compatible: true,
+    issues: [],
   });
   expect(await sql("sql-compatibility-checker", postgres, { targetDialect: "sqlite" })).toMatchObject({
-    compatible: false, issues: [{ code: "COMPAT_PG_CAST", severity: "error" }],
+    compatible: false,
+    issues: [{ code: "COMPAT_PG_CAST", severity: "error" }],
   });
 });
 
 kat(category, "sql-random-data-generator", "SQLite execution with a single-value random range", async () => {
   const output = await sql("sql-random-data-generator", "", { tableName: "sample", rows: 3, minValue: -8, maxValue: -8 });
-  expect(rows(`CREATE TABLE sample(id INTEGER, sample_value INTEGER, score REAL, tag TEXT);
+  expect(
+    rows(`CREATE TABLE sample(id INTEGER, sample_value INTEGER, score REAL, tag TEXT);
     ${output}
-    SELECT id, sample_value, tag, score BETWEEN 0 AND 100 AS score_in_range FROM sample ORDER BY id;`)).toEqual([
+    SELECT id, sample_value, tag, score BETWEEN 0 AND 100 AS score_in_range FROM sample ORDER BY id;`),
+  ).toEqual([
     { id: 1, sample_value: -8, tag: "batch_1", score_in_range: 1 },
     { id: 2, sample_value: -8, tag: "batch_2", score_in_range: 1 },
     { id: 3, sample_value: -8, tag: "batch_3", score_in_range: 1 },
@@ -126,22 +142,31 @@ const updates = [
 for (const { slug, options, expected } of updates) {
   kat(category, slug, "SQLite execution and hand-transformed rows", async () => {
     const output = await sql(slug, "", options);
-    expect(rows(`CREATE TABLE fixture(id INTEGER, full_name TEXT, email TEXT, phone TEXT);
+    expect(
+      rows(`CREATE TABLE fixture(id INTEGER, full_name TEXT, email TEXT, phone TEXT);
       INSERT INTO fixture VALUES (7,'  Pat  ',' PAT@Example.org ','555-1234'), (8,'  ',NULL,NULL);
       ${output}
-      SELECT * FROM fixture ORDER BY id;`)).toEqual(expected);
+      SELECT * FROM fixture ORDER BY id;`),
+    ).toEqual(expected);
   });
 }
 
 kat(category, "sql-data-migration-script-generator", "SQLite execution with an existing destination row and rerun", async () => {
   const output = await sql("sql-data-migration-script-generator", "", {
-    sourceTable: "old_table", targetTable: "new_table", columnMapping: "old_id -> id\nlabel -> name",
+    sourceTable: "old_table",
+    targetTable: "new_table",
+    columnMapping: "old_id -> id\nlabel -> name",
   });
-  expect(rows(`CREATE TABLE old_table(old_id INTEGER, label TEXT);
+  expect(
+    rows(`CREATE TABLE old_table(old_id INTEGER, label TEXT);
     CREATE TABLE new_table(id INTEGER PRIMARY KEY, name TEXT);
     INSERT INTO old_table VALUES (1,'new'),(2,'source');
     INSERT INTO new_table VALUES (2,'existing');
     ${output}
     ${output}
-    SELECT * FROM new_table ORDER BY id;`)).toEqual([{ id: 1, name: "new" }, { id: 2, name: "existing" }]);
+    SELECT * FROM new_table ORDER BY id;`),
+  ).toEqual([
+    { id: 1, name: "new" },
+    { id: 2, name: "existing" },
+  ]);
 });

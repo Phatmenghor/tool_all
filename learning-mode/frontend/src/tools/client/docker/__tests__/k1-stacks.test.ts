@@ -93,16 +93,27 @@ it("ollama-qwen-stack-generator", async () => {
 });
 
 it("harbor-stack-generator", async () => {
-  const config = await generate("harbor-stack-generator", { hostname: "registry.k1.test", https: false, httpPort: 5080, dataVolume: "/srv/registry" });
+  const config = await generate("harbor-stack-generator", {
+    hostname: "registry.k1.test",
+    https: false,
+    httpPort: 5080,
+    dataVolume: "/srv/registry",
+  });
   expect(config).toMatchObject({ hostname: "registry.k1.test", http: { port: 5080 }, data_volume: "/srv/registry" });
   expect(config).not.toHaveProperty("https");
 });
 
 it("microservices-stack-generator", async () => {
   const config = await generate("microservices-stack-generator", {
-    project: "k1-commerce", services: "catalog:9010\nbilling:9020", postgres: true, redis: true,
+    project: "k1-commerce",
+    services: "catalog:9010\nbilling:9020",
+    postgres: true,
+    redis: true,
   });
-  expect(config.services.catalog).toMatchObject({ build: { context: "./services/catalog" }, environment: { PORT: "9010", DB_HOST: "postgres" } });
+  expect(config.services.catalog).toMatchObject({
+    build: { context: "./services/catalog" },
+    environment: { PORT: "9010", DB_HOST: "postgres" },
+  });
   expect(config.services.billing).toMatchObject({ build: { context: "./services/billing" }, environment: { PORT: "9020" } });
   expect(config.services.gateway.ports).toEqual(["127.0.0.1:8080:80"]);
   for (const dependency of ["postgres", "redis", "catalog", "billing"]) {

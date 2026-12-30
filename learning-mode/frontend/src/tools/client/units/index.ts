@@ -49,8 +49,7 @@ const KH_OWN: Record<string, string> = {
   "Nibble (4 bits)": "នីបប៊ល (៤ ប៊ីត)",
   "Mass is shown in avoirdupois units (1 lb = 0.45359237 kg); troy ounces and carats are for metals and gems.":
     "ម៉ាសត្រូវបានបង្ហាញជាខ្នាត avoirdupois (1 lb = 0.45359237 kg); អោនស៍ troy និងការ៉ាត់សម្រាប់លោហធាតុ និងត្បូង។",
-  "Temperature scales have different zero points, so one factor is not enough.":
-    "មាត្រដ្ឋានសីតុណ្ហភាពមានចំណុចសូន្យខុសគ្នា ដូច្នេះមេគុណតែមួយមិនគ្រប់គ្រាន់ទេ។",
+  "Temperature scales have different zero points, so one factor is not enough.": "មាត្រដ្ឋានសីតុណ្ហភាពមានចំណុចសូន្យខុសគ្នា ដូច្នេះមេគុណតែមួយមិនគ្រប់គ្រាន់ទេ។",
   "US and imperial (UK) pints, quarts and gallons are different sizes, so each is labelled.":
     "ពាក់កណ្ដាលលីត្រ ក្វាត និងហ្គាឡុងរបស់អាមេរិក និងអង់គ្លេស (imperial) មានទំហំខុសគ្នា ដូច្នេះមួយៗមានស្លាកសម្គាល់។",
   "Mach is shown at sea level and 15 °C (340.29 m/s); the real speed of sound changes with temperature and altitude.":

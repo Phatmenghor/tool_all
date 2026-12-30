@@ -26,7 +26,7 @@ export const AppSwitch = React.forwardRef<HTMLButtonElement, AppSwitchProps>(
     >
       <span
         className={cn(
-          "relative block h-6 w-6 rounded-full shadow-md transition-transform duration-200 ease-[cubic-bezier(0.32,0.72,0,1)]",
+          "ease-[cubic-bezier(0.32,0.72,0,1)] relative block h-6 w-6 rounded-full shadow-md transition-transform duration-200",
           checked ? "translate-x-2.5 bg-primary-foreground" : "-translate-x-2.5 bg-primary-foreground",
         )}
       />

@@ -7,7 +7,8 @@ import { ARCHIVE_ENGINES } from "..";
 import { FileOut, TextOut } from "../../shared/report";
 
 const file = (name: string, value: string | Uint8Array) => new NodeFile([value], name) as unknown as File;
-const run = async (slug: string, files: File[], options: Record<string, unknown> = {}) => ARCHIVE_ENGINES[slug]({ text: "", files, options });
+const run = async (slug: string, files: File[], options: Record<string, unknown> = {}) =>
+  ARCHIVE_ENGINES[slug]({ text: "", files, options });
 
 function bytes(blob: Blob): Promise<ArrayBuffer> {
   return new Promise((resolve, reject) => {
@@ -58,12 +59,22 @@ it("csv-to-excel keeps quoted separators, blanks and typed values in worksheet X
     const value = cell?.getElementsByTagName("v")[0]?.textContent;
     return cell?.getAttribute("t") === "s" ? strings.getElementsByTagName("si")[Number(value)]?.textContent : value;
   };
-  expect([read("A2"), read("B2"), read("C2"), read("A3"), read("B3"), read("C3")]).toEqual(["Tea, green", "12", "1", "Rice", undefined, "0"]);
+  expect([read("A2"), read("B2"), read("C2"), read("A3"), read("B3"), read("C3")]).toEqual([
+    "Tea, green",
+    "12",
+    "1",
+    "Rice",
+    undefined,
+    "0",
+  ]);
 });
 
 it("excel-to-csv protects formula-like literal cells with or without quote-all", async () => {
   const book = new ExcelJS.Workbook();
-  book.addWorksheet("Records").addRows([["calc", "label"], ["=1+1", 'green, "tea"']]);
+  book.addWorksheet("Records").addRows([
+    ["calc", "label"],
+    ["=1+1", 'green, "tea"'],
+  ]);
   const input = file("sheet.xlsx", new Uint8Array(await book.xlsx.writeBuffer()));
   const out = (await run("excel-to-csv", [input], { quoteAll: true, protect: true, bom: false })) as TextOut;
   expect(out.text).toBe('"calc","label"\n"\'=1+1","green, ""tea"""\n');

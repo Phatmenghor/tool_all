@@ -65,7 +65,14 @@ function ExcelYamlInputPanel({ detail, shape, session, runner, previewMode }: La
         >
           {kh ? "ឧទាហរណ៍មូលដ្ឋាន" : "Basic example"}
         </AppButton>
-        <AppButton type="button" variant="outline" size="sm" className={buttonClass} disabled={busy} onClick={() => void prepareWorkbook(1)}>
+        <AppButton
+          type="button"
+          variant="outline"
+          size="sm"
+          className={buttonClass}
+          disabled={busy}
+          onClick={() => void prepareWorkbook(1)}
+        >
           {kh ? "ឧទាហរណ៍កម្រិតខ្ពស់" : "Advanced example"}
         </AppButton>
         <AppButton

@@ -90,7 +90,9 @@ export const cleanupMoreTools: Record<string, DockerTool> = {
           sizes,
           cmt("2. Last lines of one container log before you truncate it: docker logs --tail 50 NAME"),
           cmt(
-            force ? "3. Truncate (you ticked 'I understand'; no prompt):" : "3. Truncate (commented out: tick 'I understand', or remove the # after checking the target):",
+            force
+              ? "3. Truncate (you ticked 'I understand'; no prompt):"
+              : "3. Truncate (commented out: tick 'I understand', or remove the # after checking the target):",
           ),
           // the deleting lines only run once the user has acknowledged the loss
           force ? trunc : trunc.replace(/^(?!#)/gm, "# "),

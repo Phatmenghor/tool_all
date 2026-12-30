@@ -6,15 +6,7 @@
  * - ZIP tree, slide gallery, HTML preview, and tabular size comparisons using shared design tokens only. */
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Copy, Download, ShieldAlert, ShieldCheck, Sparkles, XCircle } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  AppAlert,
-  AppAlertDescription,
-  AppAlertTitle,
-  AppButton,
-  AppSummaryGrid,
-  AppTabs,
-  type SummaryRow,
-} from "@/components/custom";
+import { AppAlert, AppAlertDescription, AppAlertTitle, AppButton, AppSummaryGrid, AppTabs, type SummaryRow } from "@/components/custom";
 import { copyText } from "@/components/shared/common/copy-text";
 import { ArchiveGallery } from "@/components/tools/archive-gallery";
 import { FileDropzone, formatBytes } from "@/components/tools/file-dropzone";
@@ -393,10 +385,7 @@ function MetaStrip({ meta }: { meta: Record<string, unknown> | undefined }) {
     .filter((x): x is NonNullable<typeof x> => x !== null);
   if (items.length === 0) return null;
   return (
-    <ul
-      className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-toolbar px-3 py-1.5"
-      data-testid="oa-meta-strip"
-    >
+    <ul className="flex shrink-0 flex-wrap gap-x-4 gap-y-1 border-b border-border/60 bg-toolbar px-3 py-1.5" data-testid="oa-meta-strip">
       {items.map((item) => (
         <li key={item.key} className="flex items-baseline gap-1.5 text-xs text-muted-foreground">
           <span className="font-medium tabular-nums text-foreground">{item.value}</span>
@@ -691,7 +680,9 @@ export function OfficeArchiveOutput({ mode, ...props }: LayoutProps & { mode: Of
             data-testid="html-preview"
           />
         )}
-        {active === "source" && html && <HtmlSourcePane html={html} label={oa("sourceHtml")} onDownload={out?.file ? downloadAll : undefined} />}
+        {active === "source" && html && (
+          <HtmlSourcePane html={html} label={oa("sourceHtml")} onDownload={out?.file ? downloadAll : undefined} />
+        )}
         {active === "result" && resultBody}
       </div>
       <FilePreviewModal target={preview} onClose={() => setPreview(null)} />

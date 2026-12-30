@@ -17,7 +17,8 @@ const fromLin = (v: number) => {
   return Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055));
 };
 const hex2 = (n: number) => n.toString(16).padStart(2, "0");
-const rgbOf = (hex: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
+const rgbOf = (hex: string): [number, number, number] =>
+  [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
 type M3 = number[][];
 function applyMatrix(m: M3, hex: string): string {
@@ -63,24 +64,29 @@ const VIENOT_DEUTAN: M3 = [
   [-0.02234, 0.02234, 1],
 ];
 
-kat(category, "color-blindness-simulator", "Machado 2009 and Vienot 1999 matrices applied with an independent sRGB implementation", async () => {
-  const colors = ["#ff0000", "#00ff00", "#0000ff", "#1e90ff", "#808080"];
-  const res = await go("color-blindness-simulator", { colors: colors.join("\n"), method: "machado" });
-  const by = Object.fromEntries(res.simulations.map((s: { type: string; colors: string[] }) => [s.type, s.colors]));
-  expect(by.protan).toEqual(colors.map((c) => applyMatrix(MACHADO_PROTAN, c)));
-  expect(by.deutan).toEqual(colors.map((c) => applyMatrix(MACHADO_DEUTAN, c)));
-  expect(by.tritan).toEqual(colors.map((c) => applyMatrix(MACHADO_TRITAN, c)));
-  // Achromatopsia: Rec.709 luma on linear light.
-  const lum = (c: string) => {
-    const [r, g, b] = rgbOf(c).map(toLin);
-    const y = fromLin(0.2126 * r + 0.7152 * g + 0.0722 * b);
-    return `#${hex2(y)}${hex2(y)}${hex2(y)}`;
-  };
-  expect(by.achromat).toEqual(colors.map(lum));
-  const v = await go("color-blindness-simulator", { colors: colors.join("\n"), method: "vienot" });
-  const vd = v.simulations.find((s: { type: string }) => s.type === "deutan").colors;
-  expect(vd).toEqual(colors.map((c) => applyMatrix(VIENOT_DEUTAN, c)));
-});
+kat(
+  category,
+  "color-blindness-simulator",
+  "Machado 2009 and Vienot 1999 matrices applied with an independent sRGB implementation",
+  async () => {
+    const colors = ["#ff0000", "#00ff00", "#0000ff", "#1e90ff", "#808080"];
+    const res = await go("color-blindness-simulator", { colors: colors.join("\n"), method: "machado" });
+    const by = Object.fromEntries(res.simulations.map((s: { type: string; colors: string[] }) => [s.type, s.colors]));
+    expect(by.protan).toEqual(colors.map((c) => applyMatrix(MACHADO_PROTAN, c)));
+    expect(by.deutan).toEqual(colors.map((c) => applyMatrix(MACHADO_DEUTAN, c)));
+    expect(by.tritan).toEqual(colors.map((c) => applyMatrix(MACHADO_TRITAN, c)));
+    // Achromatopsia: Rec.709 luma on linear light.
+    const lum = (c: string) => {
+      const [r, g, b] = rgbOf(c).map(toLin);
+      const y = fromLin(0.2126 * r + 0.7152 * g + 0.0722 * b);
+      return `#${hex2(y)}${hex2(y)}${hex2(y)}`;
+    };
+    expect(by.achromat).toEqual(colors.map(lum));
+    const v = await go("color-blindness-simulator", { colors: colors.join("\n"), method: "vienot" });
+    const vd = v.simulations.find((s: { type: string }) => s.type === "deutan").colors;
+    expect(vd).toEqual(colors.map((c) => applyMatrix(VIENOT_DEUTAN, c)));
+  },
+);
 
 // Sharma, Wu and Dalal (2005) CIEDE2000 supplementary test data (CIELAB inputs, expected dE00 to 4 d.p.).
 const SHARMA: [string, string, number][] = [
@@ -151,11 +157,19 @@ kat(category, "color-interpolation-tool", "Linear-light vs gamma midpoints of re
 const entryText = (r: { entries: { term: string; detail: string }[] }) => r.entries.map((e) => `${e.term} :: ${e.detail}`);
 const SLUGS_FACTS: [string, string, RegExp[]][] = [
   ["cmyk-reference", "ISO 12647", [/K = 1 - max\(R, G, B\)/, /280%-320%/, /C=40% M=30% Y=30% K=100%/]],
-  ["color-accessibility-reference", "WCAG 2.1 / 2.2", [/4\.5:1 for normal text \(AA\), 3:1 for large text \(AA\), 7:1 for enhanced \(AAA\)/, /SC 1\.4\.1/, /SC 1\.4\.11/, /3:1/]],
+  [
+    "color-accessibility-reference",
+    "WCAG 2.1 / 2.2",
+    [/4\.5:1 for normal text \(AA\), 3:1 for large text \(AA\), 7:1 for enhanced \(AAA\)/, /SC 1\.4\.1/, /SC 1\.4\.11/, /3:1/],
+  ],
   ["color-blindness-reference", "Machado", [/~8% of males/, /~0\.5% of females/, /S-cone/, /Machado 2009/]],
   ["color-gamut-reference", "CSS Color Module Level 4", [/\[0, 1\]/, /OKLCH chroma/, /0\.02/]],
   ["color-harmony-reference", "Color Wheel", [/Complementary \(180°\)/, /Analogous \(±30°\)/, /Triadic \(120°\)/, /150°\/210°/]],
-  ["color-management-reference", "ICC.1:2022", [/Lab D50/, /Perceptual, Relative Colorimetric, Saturation, and Absolute Colorimetric/, /sRGB/]],
+  [
+    "color-management-reference",
+    "ICC.1:2022",
+    [/Lab D50/, /Perceptual, Relative Colorimetric, Saturation, and Absolute Colorimetric/, /sRGB/],
+  ],
   ["color-mixing-reference", "CSS Color Module Level 4", [/Gamma sRGB/, /Linear sRGB/, /OKLab \/ OKLCH/]],
   ["color-gradient-reference", "CSS Images Module Level 4", [/0deg points up/, /90deg points right/, /clockwise/, /in oklab/]],
   ["color-design-best-practices", "Checklist", [/~60%/, /~30%/, /~10%/, /greyscale/]],

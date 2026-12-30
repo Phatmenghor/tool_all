@@ -20,9 +20,9 @@ springdoc:
     enabled: "${TEST_SWAGGER_ENABLED:true}"
 
 app:
-  name: ShadowTools SaaS Platform
+  name: Learning Mode
   version: 1.0.0
-  description: ShadowTools test
+  description: Learning Mode test
   default-password: "88889999"
   logging: { http: { enabled: true, max-body-chars: 1000 } }
   free-api: { internal-url: "http://127.0.0.1:1", bridge: test-bridge }

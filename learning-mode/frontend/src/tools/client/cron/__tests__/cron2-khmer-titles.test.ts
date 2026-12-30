@@ -4,7 +4,8 @@ import { run } from "../../dev/__tests__/w4-harness";
 
 afterEach(() => document.documentElement.removeAttribute("lang"));
 const kh = () => void (document.documentElement.lang = "km");
-const LOG = "Jan 15 03:00:01 web1 CRON[1]: (www-data) CMD (php /var/www/artisan schedule:run)\nJan 15 03:05:01 web1 CRON[2]: (root) CMD (/a.sh)";
+const LOG =
+  "Jan 15 03:00:01 web1 CRON[1]: (www-data) CMD (php /var/www/artisan schedule:run)\nJan 15 03:05:01 web1 CRON[2]: (root) CMD (/a.sh)";
 
 it.each([
   ["cron-job-security-analyzer", "ការត្រួតពិនិត្យសុវត្ថិភាពការងារ Cron"],

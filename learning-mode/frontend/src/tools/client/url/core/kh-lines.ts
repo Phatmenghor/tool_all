@@ -25,12 +25,15 @@ const DICT: Record<string, string> = {
   "WHATWG reads this as an IPv4 address in hex, octal or integer form (a classic filter bypass)":
     "WHATWG អានវាជាអាសយដ្ឋាន IPv4 ក្នុងទម្រង់ hex, octal ឬចំនួនគត់ (វិធីរំលងតម្រងបែបបុរាណ)",
   "Plain HTTP: content can be read or changed on the way. Prefer https.": "HTTP ធម្មតា៖ មាតិកាអាចត្រូវបានអាន ឬកែប្រែតាមផ្លូវ។ សូមប្រើ https។",
-  "Credentials are part of the URL and leak to logs, history and referrers.": "ព័ត៌មានផ្ទៀងផ្ទាត់ជាផ្នែកនៃ URL ហើយលេចធ្លាយទៅកំណត់ហេតុ ប្រវត្តិ និង referrer។",
+  "Credentials are part of the URL and leak to logs, history and referrers.":
+    "ព័ត៌មានផ្ទៀងផ្ទាត់ជាផ្នែកនៃ URL ហើយលេចធ្លាយទៅកំណត់ហេតុ ប្រវត្តិ និង referrer។",
   "The host is an IP address, so TLS names and cookies behave differently.": "ម៉ាស៊ីនជាអាសយដ្ឋាន IP ដូច្នេះឈ្មោះ TLS និងខូគីដំណើរការខុសគ្នា។",
   "Paths are case-sensitive on most servers; mixed case invites duplicate pages.": "ផ្លូវប្រកាន់អក្សរធំតូចលើម៉ាស៊ីនបម្រើភាគច្រើន អក្សរចម្រុះបង្កើតទំព័រស្ទួន។",
   "Hyphens are the usual word separator in readable URLs.": "សញ្ញាគូសភ្ជាប់ (-) ជាអ្នកញែកពាក្យធម្មតានៅក្នុង URL ដែលអានបានងាយ។",
-  "A session identifier is in the URL; it can be shared by mistake and creates duplicate pages.": "មានអត្តសញ្ញាណសម័យនៅក្នុង URL វាអាចត្រូវបានចែករំលែកដោយច្រឡំ ហើយបង្កើតទំព័រស្ទួន។",
-  "Secret-looking parameters (sid, token) belong in headers or request bodies.": "ប៉ារ៉ាម៉ែត្រដែលមើលទៅដូចសម្ងាត់ (sid, token) គួរនៅក្នុង header ឬតួសំណើ។",
+  "A session identifier is in the URL; it can be shared by mistake and creates duplicate pages.":
+    "មានអត្តសញ្ញាណសម័យនៅក្នុង URL វាអាចត្រូវបានចែករំលែកដោយច្រឡំ ហើយបង្កើតទំព័រស្ទួន។",
+  "Secret-looking parameters (sid, token) belong in headers or request bodies.":
+    "ប៉ារ៉ាម៉ែត្រដែលមើលទៅដូចសម្ងាត់ (sid, token) គួរនៅក្នុង header ឬតួសំណើ។",
   "network-path reference: inherits the scheme of the page": "ឯកសារយោងផ្លូវបណ្ដាញ៖ ទទួលមរតក scheme របស់ទំព័រ",
   "absolute-path reference: keeps the host of the page": "ឯកសារយោងផ្លូវដាច់ខាត៖ រក្សាម៉ាស៊ីនរបស់ទំព័រ",
   "keeps the path and replaces the query": "រក្សាផ្លូវ ហើយជំនួស query",
@@ -122,27 +125,38 @@ const DICT: Record<string, string> = {
   "keyword repeated: use it once": "ពាក្យគន្លឹះស្ទួន៖ សូមប្រើម្តង",
   "no matching rule: allowed by default": "គ្មានច្បាប់ត្រូវគ្នា៖ អនុញ្ញាតតាមលំនាំដើម",
   "letters (generic or other)": "អក្សរ (ទូទៅ ឬផ្សេង)",
-  "pass it to DriverManager.getConnection(url, user, password) or the datasource, not in the URL": "ផ្តល់វាទៅ DriverManager.getConnection(url, user, password) ឬ datasource មិនមែនក្នុង URL ទេ",
+  "pass it to DriverManager.getConnection(url, user, password) or the datasource, not in the URL":
+    "ផ្តល់វាទៅ DriverManager.getConnection(url, user, password) ឬ datasource មិនមែនក្នុង URL ទេ",
   "The browser URL engine rejects this text.": "ម៉ាស៊ីនបកប្រែ URL របស់កម្មវិធីរុករកបដិសេធអត្ថបទនេះ។",
   "Internationalized host; check for look-alike characters.": "ម៉ាស៊ីនអន្តរជាតិ៖ សូមពិនិត្យតួអក្សរដែលមើលទៅស្រដៀងគ្នា។",
-  "The fragment looks like a client-side route; servers and crawlers never see it.": "fragment មើលទៅដូចផ្លូវខាងអតិថិជន៖ ម៉ាស៊ីនបម្រើ និងកម្មវិធីវារមិនដែលឃើញវាទេ។",
+  "The fragment looks like a client-side route; servers and crawlers never see it.":
+    "fragment មើលទៅដូចផ្លូវខាងអតិថិជន៖ ម៉ាស៊ីនបម្រើ និងកម្មវិធីវារមិនដែលឃើញវាទេ។",
   "Host starts with www.": "ម៉ាស៊ីនចាប់ផ្តើមដោយ www។",
   "No common problems found by these rules.": "មិនរកឃើញបញ្ហាទូទៅតាមច្បាប់ទាំងនេះទេ។",
   // checklist
   "Allow only https (and http only where required); reject javascript:, data:, file: and other schemes.":
     "អនុញ្ញាតតែ https (និង http តែកន្លែងចាំបាច់) បដិសេធ javascript:, data:, file: និង scheme ផ្សេងទៀត។",
-  "Parse with one trusted parser and validate the parsed host, not the raw string.": "ញែកជាមួយឧបករណ៍ញែកដែលទុកចិត្តតែមួយ ហើយផ្ទៀងផ្ទាត់ម៉ាស៊ីនដែលបានញែក មិនមែនខ្សែអក្សរដើមទេ។",
-  "Never put passwords, tokens or personal data in URLs; they leak into logs, history and referrers.": "កុំដាក់ពាក្យសម្ងាត់ token ឬទិន្នន័យផ្ទាល់ខ្លួនក្នុង URL ពីព្រោះវាលេចធ្លាយទៅកំណត់ហេតុ ប្រវត្តិ និង referrer។",
-  "Reject or normalize hidden, bidirectional and look-alike Unicode characters in hosts.": "បដិសេធ ឬធ្វើឱ្យប្រក្រតីនូវតួអក្សរ Unicode ដែលលាក់ ពីរទិស និងស្រដៀងគ្នាក្នុងឈ្មោះម៉ាស៊ីន។",
+  "Parse with one trusted parser and validate the parsed host, not the raw string.":
+    "ញែកជាមួយឧបករណ៍ញែកដែលទុកចិត្តតែមួយ ហើយផ្ទៀងផ្ទាត់ម៉ាស៊ីនដែលបានញែក មិនមែនខ្សែអក្សរដើមទេ។",
+  "Never put passwords, tokens or personal data in URLs; they leak into logs, history and referrers.":
+    "កុំដាក់ពាក្យសម្ងាត់ token ឬទិន្នន័យផ្ទាល់ខ្លួនក្នុង URL ពីព្រោះវាលេចធ្លាយទៅកំណត់ហេតុ ប្រវត្តិ និង referrer។",
+  "Reject or normalize hidden, bidirectional and look-alike Unicode characters in hosts.":
+    "បដិសេធ ឬធ្វើឱ្យប្រក្រតីនូវតួអក្សរ Unicode ដែលលាក់ ពីរទិស និងស្រដៀងគ្នាក្នុងឈ្មោះម៉ាស៊ីន។",
   "Set a maximum URL length and cap the number of parameters.": "កំណត់ប្រវែង URL អតិបរមា និងកំណត់ចំនួនប៉ារ៉ាម៉ែត្រ។",
-  "Decode once, then validate; reject values that still contain encoded sequences after decoding.": "ឌិកូដម្តង បន្ទាប់មកផ្ទៀងផ្ទាត់ បដិសេធតម្លៃដែលនៅតែមានលំដាប់អ៊ិនកូដក្រោយឌិកូដ។",
-  "Escape output for its context (HTML, attribute, JavaScript, URL) and use parameterized queries.": "Escape លទ្ធផលតាមបរិបទ (HTML, attribute, JavaScript, URL) ហើយប្រើ query មានប៉ារ៉ាម៉ែត្រ។",
-  "Reject path traversal (../, encoded variants) and resolve the canonical path before file access.": "បដិសេធការឆ្លងកាត់ផ្លូវ (../ និងទម្រង់អ៊ិនកូដ) ហើយដោះស្រាយផ្លូវ canonical មុនចូលប្រើឯកសារ។",
+  "Decode once, then validate; reject values that still contain encoded sequences after decoding.":
+    "ឌិកូដម្តង បន្ទាប់មកផ្ទៀងផ្ទាត់ បដិសេធតម្លៃដែលនៅតែមានលំដាប់អ៊ិនកូដក្រោយឌិកូដ។",
+  "Escape output for its context (HTML, attribute, JavaScript, URL) and use parameterized queries.":
+    "Escape លទ្ធផលតាមបរិបទ (HTML, attribute, JavaScript, URL) ហើយប្រើ query មានប៉ារ៉ាម៉ែត្រ។",
+  "Reject path traversal (../, encoded variants) and resolve the canonical path before file access.":
+    "បដិសេធការឆ្លងកាត់ផ្លូវ (../ និងទម្រង់អ៊ិនកូដ) ហើយដោះស្រាយផ្លូវ canonical មុនចូលប្រើឯកសារ។",
   "Redirect only to relative paths or to an allow-list of exact hosts.": "ប្តូរទិសតែទៅផ្លូវទាក់ទង ឬបញ្ជីអនុញ្ញាតនៃម៉ាស៊ីនពិតប្រាកដ។",
-  "Compare the parsed host, not a prefix or contains check (good.com.evil.test, good.com@evil.test).": "ប្រៀបធៀបម៉ាស៊ីនដែលបានញែក មិនមែនការត្រួតពិនិត្យបុព្វបទ ឬមាន (contains) ទេ (good.com.evil.test, good.com@evil.test)។",
+  "Compare the parsed host, not a prefix or contains check (good.com.evil.test, good.com@evil.test).":
+    "ប្រៀបធៀបម៉ាស៊ីនដែលបានញែក មិនមែនការត្រួតពិនិត្យបុព្វបទ ឬមាន (contains) ទេ (good.com.evil.test, good.com@evil.test)។",
   "Reject //host, \\host and encoded forms in redirect parameters.": "បដិសេធ //host, \\host និងទម្រង់អ៊ិនកូដក្នុងប៉ារ៉ាម៉ែត្រប្តូរទិស។",
-  "Resolve DNS yourself, then block loopback, private, link-local, metadata and reserved addresses on the resolved IP.": "ដោះស្រាយ DNS ដោយខ្លួនឯង បន្ទាប់មកទប់ស្កាត់អាសយដ្ឋាន loopback, ឯកជន, link-local, metadata និងបម្រុងទុកលើ IP ដែលបានដោះស្រាយ។",
-  "Connect to the validated IP, do not follow redirects blindly, and re-validate every hop.": "ភ្ជាប់ទៅ IP ដែលបានផ្ទៀងផ្ទាត់ កុំតាមការប្តូរទិសដោយងងឹតងងុល ហើយផ្ទៀងផ្ទាត់ឡើងវិញគ្រប់ជំហាន។",
+  "Resolve DNS yourself, then block loopback, private, link-local, metadata and reserved addresses on the resolved IP.":
+    "ដោះស្រាយ DNS ដោយខ្លួនឯង បន្ទាប់មកទប់ស្កាត់អាសយដ្ឋាន loopback, ឯកជន, link-local, metadata និងបម្រុងទុកលើ IP ដែលបានដោះស្រាយ។",
+  "Connect to the validated IP, do not follow redirects blindly, and re-validate every hop.":
+    "ភ្ជាប់ទៅ IP ដែលបានផ្ទៀងផ្ទាត់ កុំតាមការប្តូរទិសដោយងងឹតងងុល ហើយផ្ទៀងផ្ទាត់ឡើងវិញគ្រប់ជំហាន។",
   "Restrict ports and schemes, set timeouts and a response size limit.": "កំណត់ច្រក និង scheme កំណត់ពេលអស់ពេល និងដែនកំណត់ទំហំចម្លើយ។",
   // seo
   "Mixed-case path can create duplicate URLs": "ផ្លូវអក្សរចម្រុះអាចបង្កើត URL ស្ទួន",
@@ -163,7 +177,7 @@ const DICT: Record<string, string> = {
   "keyword present": "មានពាក្យគន្លឹះ",
   "very long unbroken word": "ពាក្យវែងណាស់មិនមានការបំបែក",
   "easy to read": "ងាយអាន",
-  "acceptable": "អាចទទួលយកបាន",
+  acceptable: "អាចទទួលយកបាន",
   "Pick one convention for each item above and redirect the others to it.": "ជ្រើសរើសបែបបទមួយសម្រាប់ធាតុនីមួយៗខាងលើ ហើយប្តូរទិសបែបបទផ្សេងទៀតមកវា។",
   "The list follows one consistent structure.": "បញ្ជីអនុវត្តតាមរចនាសម្ព័ន្ធដូចគ្នាតែមួយ។",
   "relative canonical URL: an absolute URL is recommended": "URL canonical ទាក់ទង៖ ណែនាំឱ្យប្រើ URL ដាច់ខាត",
@@ -183,36 +197,46 @@ const DICT: Record<string, string> = {
   // routes
   "The earlier route accepts everything the later one accepts: declare the more specific route first or use a framework that ranks by specificity.":
     "ផ្លូវមុនទទួលយកអ្វីៗទាំងអស់ដែលផ្លូវក្រោយទទួលយក៖ ប្រកាសផ្លូវច្បាស់លាស់ជាងមុន ឬប្រើ framework ដែលតម្រៀបតាមភាពច្បាស់លាស់។",
-  "Renaming a variable does not help: the two routes accept the same paths, change one path.": "ការប្តូរឈ្មោះអថេរមិនជួយទេ៖ ផ្លូវទាំងពីរទទួលយកផ្លូវដូចគ្នា សូមប្តូរផ្លូវមួយ។",
-  "Both can match the example path: make the patterns disjoint or document the precedence.": "ទាំងពីរអាចត្រូវនឹងផ្លូវគំរូ៖ ធ្វើឱ្យលំនាំដាច់ពីគ្នា ឬកត់ត្រាអាទិភាព។",
+  "Renaming a variable does not help: the two routes accept the same paths, change one path.":
+    "ការប្តូរឈ្មោះអថេរមិនជួយទេ៖ ផ្លូវទាំងពីរទទួលយកផ្លូវដូចគ្នា សូមប្តូរផ្លូវមួយ។",
+  "Both can match the example path: make the patterns disjoint or document the precedence.":
+    "ទាំងពីរអាចត្រូវនឹងផ្លូវគំរូ៖ ធ្វើឱ្យលំនាំដាច់ពីគ្នា ឬកត់ត្រាអាទិភាព។",
   "upper-case letters in the static part: URLs are case-sensitive, prefer lower case": "អក្សរធំក្នុងផ្នែកថេរ៖ URL ប្រកាន់អក្សរធំតូច សូមប្រើអក្សរតូច",
   "trailing slash in the pattern: choose one style for the whole table": "មានសញ្ញាខ្សែកាត់នៅចុងលំនាំ៖ ជ្រើសរើសរចនាប័ទ្មតែមួយសម្រាប់ទាំងតារាង",
-  "overlap": "ត្រួតគ្នា",
+  overlap: "ត្រួតគ្នា",
   // builders
   "Credentials embedded in the URL are logged by many tools.": "ព័ត៌មានផ្ទៀងផ្ទាត់ដែលបង្កប់ក្នុង URL ត្រូវបានកត់ត្រាដោយឧបករណ៍ជាច្រើន។",
   "mongodb+srv enables TLS by default and reads the hosts from DNS.": "mongodb+srv បើក TLS តាមលំនាំដើម ហើយអានម៉ាស៊ីនពី DNS។",
   "An LDAP URL carries no credentials: bind separately.": "URL របស់ LDAP មិនផ្ទុកព័ត៌មានផ្ទៀងផ្ទាត់ទេ៖ សូម bind ដោយឡែក។",
-  "The password is not part of the URL: read it from a secret store or an environment variable.": "ពាក្យសម្ងាត់មិនមែនជាផ្នែកនៃ URL ទេ៖ អានវាពីកន្លែងផ្ទុកសម្ងាត់ ឬអថេរបរិស្ថាន។",
+  "The password is not part of the URL: read it from a secret store or an environment variable.":
+    "ពាក្យសម្ងាត់មិនមែនជាផ្នែកនៃ URL ទេ៖ អានវាពីកន្លែងផ្ទុកសម្ងាត់ ឬអថេរបរិស្ថាន។",
   "No password is placed in an ssh URI: use a key or an agent.": "មិនដាក់ពាក្យសម្ងាត់ក្នុង ssh URI ទេ៖ ប្រើកូនសោ ឬ agent។",
   "A password inside a URL can leak into logs, shell history, process lists and referrers. Prefer a secrets manager, an environment variable or the driver's own credential setting.":
     "ពាក្យសម្ងាត់ក្នុង URL អាចលេចធ្លាយទៅកំណត់ហេតុ ប្រវត្តិ shell បញ្ជីដំណើរការ និង referrer។ សូមប្រើកម្មវិធីគ្រប់គ្រងសម្ងាត់ អថេរបរិស្ថាន ឬការកំណត់ព័ត៌មានផ្ទៀងផ្ទាត់របស់ driver។",
   "Plain FTP is not encrypted.": "FTP ធម្មតាមិនត្រូវបានអ៊ិនគ្រីបទេ។",
-  "Azure DevOps uses its own path layout (_git for HTTPS, v3 for SSH) and no .git suffix.": "Azure DevOps ប្រើប្លង់ផ្លូវផ្ទាល់ខ្លួន (_git សម្រាប់ HTTPS, v3 សម្រាប់ SSH) ហើយគ្មានបច្ច័យ .git។",
+  "Azure DevOps uses its own path layout (_git for HTTPS, v3 for SSH) and no .git suffix.":
+    "Azure DevOps ប្រើប្លង់ផ្លូវផ្ទាល់ខ្លួន (_git សម្រាប់ HTTPS, v3 សម្រាប់ SSH) ហើយគ្មានបច្ច័យ .git។",
   "The input is not an SSH remote.": "ធាតុបញ្ចូលមិនមែនជា SSH remote ទេ។",
-  "A password was found in the URL and was removed from the output: never commit credentials in a remote.": "រកឃើញពាក្យសម្ងាត់ក្នុង URL ហើយបានដកចេញពីលទ្ធផល៖ កុំ commit ព័ត៌មានផ្ទៀងផ្ទាត់ក្នុង remote ។",
-  "No tag: :latest is assumed. Pin a version or a digest for reproducible deployments.": "គ្មាន tag៖ សន្មត់ថា :latest។ សូមខ្ទាស់កំណែ ឬ digest សម្រាប់ការដាក់ពង្រាយដដែលៗ។",
-  "SNAPSHOT files carry a timestamp: read the version metadata to find the real file name.": "ឯកសារ SNAPSHOT មានត្រាពេលវេលា៖ អានមេតាទិន្នន័យកំណែដើម្បីរកឈ្មោះឯកសារពិតប្រាកដ។",
+  "A password was found in the URL and was removed from the output: never commit credentials in a remote.":
+    "រកឃើញពាក្យសម្ងាត់ក្នុង URL ហើយបានដកចេញពីលទ្ធផល៖ កុំ commit ព័ត៌មានផ្ទៀងផ្ទាត់ក្នុង remote ។",
+  "No tag: :latest is assumed. Pin a version or a digest for reproducible deployments.":
+    "គ្មាន tag៖ សន្មត់ថា :latest។ សូមខ្ទាស់កំណែ ឬ digest សម្រាប់ការដាក់ពង្រាយដដែលៗ។",
+  "SNAPSHOT files carry a timestamp: read the version metadata to find the real file name.":
+    "ឯកសារ SNAPSHOT មានត្រាពេលវេលា៖ អានមេតាទិន្នន័យកំណែដើម្បីរកឈ្មោះឯកសារពិតប្រាកដ។",
   "The bucket name contains dots: HTTPS in virtual-hosted style fails certificate validation, use path-style or another name.":
     "ឈ្មោះ bucket មានចុច៖ HTTPS បែប virtual-hosted បរាជ័យក្នុងការផ្ទៀងផ្ទាត់វិញ្ញាបនបត្រ សូមប្រើបែប path-style ឬឈ្មោះផ្សេង។",
-  "Anyone who has this URL can perform the signed request until it expires: treat it as a secret.": "អ្នកណាមាន URL នេះអាចធ្វើសំណើដែលបានចុះហត្ថលេខារហូតដល់វាផុតកំណត់៖ សូមចាត់ទុកវាជាសម្ងាត់។",
+  "Anyone who has this URL can perform the signed request until it expires: treat it as a secret.":
+    "អ្នកណាមាន URL នេះអាចធ្វើសំណើដែលបានចុះហត្ថលេខារហូតដល់វាផុតកំណត់៖ សូមចាត់ទុកវាជាសម្ងាត់។",
   "URL.revokeObjectURL(url) or when the document that created it is unloaded": "URL.revokeObjectURL(url) ឬពេលឯកសារដែលបង្កើតវាត្រូវបានផ្ទុកចេញ",
-  "same origin only, only in the creating browser and only while the creating document lives": "ប្រភពដូចគ្នាប៉ុណ្ណោះ តែក្នុងកម្មវិធីរុករកដែលបង្កើត និងតែពេលឯកសារដែលបង្កើតនៅមាន",
+  "same origin only, only in the creating browser and only while the creating document lives":
+    "ប្រភពដូចគ្នាប៉ុណ្ណោះ តែក្នុងកម្មវិធីរុករកដែលបង្កើត និងតែពេលឯកសារដែលបង្កើតនៅមាន",
   "reference to bytes held by the browser": "ឯកសារយោងទៅបៃដែលកម្មវិធីរុករកកាន់",
   "the bytes are inside the URL": "បៃស្ថិតនៅក្នុង URL",
   "limited by the browser": "កំណត់ដោយកម្មវិធីរុករក",
   "Only the browser that created the URL can resolve it.": "មានតែកម្មវិធីរុករកដែលបង្កើត URL ប៉ុណ្ណោះដែលអាចដោះស្រាយវាបាន។",
   "a server resource": "ធនធានម៉ាស៊ីនបម្រើ",
-  "repository must be lower-case path components of [a-z0-9] separated by . _ __ or -": "repository ត្រូវជាផ្នែកផ្លូវអក្សរតូច [a-z0-9] ញែកដោយ . _ __ ឬ -",
+  "repository must be lower-case path components of [a-z0-9] separated by . _ __ or -":
+    "repository ត្រូវជាផ្នែកផ្លូវអក្សរតូច [a-z0-9] ញែកដោយ . _ __ ឬ -",
   // broken link checker
   "not checked": "មិនបានពិនិត្យ",
   "A link is listed as broken when it has no response or a 4xx/5xx status. 403 and 429 can come from a site that blocks automated requests, so check those by hand.":
@@ -322,15 +346,24 @@ const join = (s: string): string => s.replace(/ or /g, " ឬ ").replace(/ and /g
 
 /** Sentences with a quoted URL, host, number or name that stays as written. */
 const RULES: [RegExp, (m: RegExpExecArray) => string][] = [
-  [/^The (\S+): scheme runs or embeds code; never place it in a link you do not control\.$/, (m) => `scheme ${m[1]}: ដំណើរការ ឬបង្កប់កូដ៖ កុំដាក់វាក្នុងតំណដែលអ្នកមិនគ្រប់គ្រង។`],
+  [
+    /^The (\S+): scheme runs or embeds code; never place it in a link you do not control\.$/,
+    (m) => `scheme ${m[1]}: ដំណើរការ ឬបង្កប់កូដ៖ កុំដាក់វាក្នុងតំណដែលអ្នកមិនគ្រប់គ្រង។`,
+  ],
   [/^Non-default port (\d+)\.$/, (m) => `ច្រកមិនមែនលំនាំដើម ${m[1]}។`],
   [/^(\d+) characters: some tools and servers cut URLs near 2,000\.$/, (m) => `${m[1]} តួអក្សរ៖ ឧបករណ៍ និងម៉ាស៊ីនបម្រើមួយចំនួនកាត់ URL ជិត 2,000។`],
   [/^(\d+) query parameters\.$/, (m) => `${m[1]} ប៉ារ៉ាម៉ែត្រ query។`],
   [/^Tracking parameters: (.+)\.$/, (m) => `ប៉ារ៉ាម៉ែត្រតាមដាន៖ ${m[1]}។`],
-  [/^Secret-looking parameters \((.+)\) belong in headers or request bodies\.$/, (m) => `ប៉ារ៉ាម៉ែត្រដែលមើលទៅដូចសម្ងាត់ (${m[1]}) គួរនៅក្នុង header ឬតួសំណើ។`],
+  [
+    /^Secret-looking parameters \((.+)\) belong in headers or request bodies\.$/,
+    (m) => `ប៉ារ៉ាម៉ែត្រដែលមើលទៅដូចសម្ងាត់ (${m[1]}) គួរនៅក្នុង header ឬតួសំណើ។`,
+  ],
   [/^Repeated names: (.+)\.$/, (m) => `ឈ្មោះដែលស្ទួន៖ ${m[1]}។`],
   [/^Parameter "(.+)" carries a full URL \(possible open redirect\)$/, (m) => `ប៉ារ៉ាម៉ែត្រ "${m[1]}" ផ្ទុក URL ពេញលេញ (អាចជាការប្តូរទិសបើកចំហ)`],
-  [/^The domain name "(.+)" looks randomly generated \(entropy ([\d.]+) bits per character\)$/, (m) => `ឈ្មោះដែន "${m[1]}" មើលទៅដូចបង្កើតដោយចៃដន្យ (entropy ${m[2]} ប៊ីតក្នុងមួយតួអក្សរ)`],
+  [
+    /^The domain name "(.+)" looks randomly generated \(entropy ([\d.]+) bits per character\)$/,
+    (m) => `ឈ្មោះដែន "${m[1]}" មើលទៅដូចបង្កើតដោយចៃដន្យ (entropy ${m[2]} ប៊ីតក្នុងមួយតួអក្សរ)`,
+  ],
   [/^Host "(.+)" is read as (\S+)$/, (m) => `ម៉ាស៊ីន "${m[1]}" ត្រូវបានអានជា ${m[2]}`],
   [/^Link-local (\S+) \(cloud metadata address\)$/, (m) => `Link-local ${m[1]} (អាសយដ្ឋានមេតាទិន្នន័យក្លោដ)`],
   [/^Shared address space (\S+) \(carrier-grade NAT\)$/, (m) => `ចន្លោះអាសយដ្ឋានចែករំលែក ${m[1]} (carrier-grade NAT)`],
@@ -340,34 +373,67 @@ const RULES: [RegExp, (m: RegExpExecArray) => string][] = [
   [/^label (\d+) is empty \(two dots in a row or a leading dot\)$/, (m) => `ស្លាកទី ${m[1]} ទទេ (ចុចពីរជាប់គ្នា ឬចុចនៅដើម)`],
   [/^(\d+) path levels deep: consider flattening$/, (m) => `ជម្រៅផ្លូវ ${m[1]} កម្រិត៖ សូមពិចារណាធ្វើឱ្យរាបស្មើ`],
   [/^(\d+) path levels; flatter URLs are easier to read and share\.$/, (m) => `${m[1]} កម្រិតផ្លូវ៖ URL រាបស្មើងាយអាន និងចែករំលែកជាង។`],
-  [/^(\d+) characters \(aim for 100 or fewer; 75 or fewer shows fully in many results\)$/, (m) => `${m[1]} តួអក្សរ (គោលដៅ 100 ឬតិចជាងនេះ ហើយ 75 ឬតិចជាងនេះបង្ហាញពេញក្នុងលទ្ធផលច្រើន)`],
+  [
+    /^(\d+) characters \(aim for 100 or fewer; 75 or fewer shows fully in many results\)$/,
+    (m) => `${m[1]} តួអក្សរ (គោលដៅ 100 ឬតិចជាងនេះ ហើយ 75 ឬតិចជាងនេះបង្ហាញពេញក្នុងលទ្ធផលច្រើន)`,
+  ],
   [/^(\d+) query parameter\(s\) \(fewer is easier to crawl\)$/, (m) => `${m[1]} ប៉ារ៉ាម៉ែត្រ query (កាន់តែតិចកាន់តែងាយវារ)`],
   [/^(\d+) labels in the host$/, (m) => `${m[1]} ស្លាកក្នុងម៉ាស៊ីន`],
   [/^(\d+) URL\(s\) have uppercase letters in the path$/, (m) => `${m[1]} URL មានអក្សរធំក្នុងផ្លូវ`],
   [/^The host is an IP address \((.+)\) written as short$/, (m) => `ម៉ាស៊ីនជាអាសយដ្ឋាន IP (${m[1]}) សរសេរជាទម្រង់ខ្លី`],
   [/^The host is an IP address \((.+)\)$/, (m) => `ម៉ាស៊ីនជាអាសយដ្ឋាន IP (${m[1]})`],
-  [/^The brand name "(.+)" appears in the host but the registrable domain is "(.+)"$/, (m) => `ឈ្មោះម៉ាក "${m[1]}" លេចឡើងក្នុងម៉ាស៊ីន ប៉ុន្តែដែនចុះបញ្ជីគឺ "${m[2]}"`],
+  [
+    /^The brand name "(.+)" appears in the host but the registrable domain is "(.+)"$/,
+    (m) => `ឈ្មោះម៉ាក "${m[1]}" លេចឡើងក្នុងម៉ាស៊ីន ប៉ុន្តែដែនចុះបញ្ជីគឺ "${m[2]}"`,
+  ],
   [/^Account and login words in the host or path: (.+)$/, (m) => `ពាក្យគណនី និងចូលក្នុងម៉ាស៊ីន ឬផ្លូវ៖ ${m[1]}`],
-  [/^The \.(\S+) top-level domain is frequently abused \(an indicator, not a judgement of this site\)$/, (m) => `ដែនកម្រិតកំពូល .${m[1]} ត្រូវបានប្រើបំពានញឹកញាប់ (ជាសូចនាករ មិនមែនការវិនិច្ឆ័យគេហទំព័រនេះទេ)`],
-  [/^Parameter "(.+)" looks like a token; secrets in URLs leak through logs and referrers$/, (m) => `ប៉ារ៉ាម៉ែត្រ "${m[1]}" មើលទៅដូច token៖ សម្ងាត់ក្នុង URL លេចធ្លាយតាមកំណត់ហេតុ និង referrer`],
+  [
+    /^The \.(\S+) top-level domain is frequently abused \(an indicator, not a judgement of this site\)$/,
+    (m) => `ដែនកម្រិតកំពូល .${m[1]} ត្រូវបានប្រើបំពានញឹកញាប់ (ជាសូចនាករ មិនមែនការវិនិច្ឆ័យគេហទំព័រនេះទេ)`,
+  ],
+  [
+    /^Parameter "(.+)" looks like a token; secrets in URLs leak through logs and referrers$/,
+    (m) => `ប៉ារ៉ាម៉ែត្រ "${m[1]}" មើលទៅដូច token៖ សម្ងាត់ក្នុង URL លេចធ្លាយតាមកំណត់ហេតុ និង referrer`,
+  ],
   [/^(.+) is a URL shortener: the final destination is hidden$/, (m) => `${m[1]} ជាឧបករណ៍កាត់ URL៖ គោលដៅចុងក្រោយត្រូវបានលាក់`],
   [/^Scheme "(.+)" can run code or expose local content$/, (m) => `Scheme "${m[1]}" អាចដំណើរការកូដ ឬលាតត្រដាងមាតិកាក្នុងម៉ាស៊ីន`],
   [/^The word "(.+)" appears in the host or path$/, (m) => `ពាក្យ "${m[1]}" លេចឡើងក្នុងម៉ាស៊ីន ឬផ្លូវ`],
   [/^The host mixes scripts: (.+)$/, (m) => `ម៉ាស៊ីនលាយអក្សរផ្សេងគ្នា៖ ${m[1]}`],
-  [/^a label mixes scripts; non-Latin letters look like Latin ones; looks like the brand "(.+)"$/, (m) => `ស្លាកមួយលាយអក្សរផ្សេងគ្នា អក្សរមិនមែនឡាតាំងមើលទៅដូចឡាតាំង ហើយដូចម៉ាក "${m[1]}"`],
+  [
+    /^a label mixes scripts; non-Latin letters look like Latin ones; looks like the brand "(.+)"$/,
+    (m) => `ស្លាកមួយលាយអក្សរផ្សេងគ្នា អក្សរមិនមែនឡាតាំងមើលទៅដូចឡាតាំង ហើយដូចម៉ាក "${m[1]}"`,
+  ],
   [/^the name before @ looks like a domain: the real host is (.+)$/, (m) => `ឈ្មោះមុន @ មើលទៅដូចដែន៖ ម៉ាស៊ីនពិតប្រាកដគឺ ${m[1]}`],
   [/^scheme (\S+) not in the allowed scheme list$/, (m) => `scheme ${m[1]} មិនស្ថិតក្នុងបញ្ជី scheme ដែលបានអនុញ្ញាត`],
   [/^(\S+) \(expected (.+)\)$/, (m) => `${m[1]} (រំពឹងថា ${join(m[2])})`],
   [/^(\S+) \(this is an absolute URL\)$/, (m) => `${m[1]} (នេះជា URL ដាច់ខាត)`],
   [/^(.+) in the host \(possible homograph\)$/, (m) => `${m[1]} ក្នុងម៉ាស៊ីន (អាចជា homograph)`],
-  [/^(\S+) has uppercase letters \((.+) and (.+) are separate rows in reports\)$/, (m) => `${m[1]} មានអក្សរធំ (${m[2]} និង ${m[3]} ជាជួរដាច់ពីគ្នាក្នុងរបាយការណ៍)`],
-  [/^medium "(.+)" is not a GA4 default channel medium: define a custom channel group or it may show as Unassigned$/, (m) => `medium "${m[1]}" មិនមែនជា medium ឆានែលលំនាំដើមរបស់ GA4 ទេ៖ កំណត់ក្រុមឆានែលផ្ទាល់ខ្លួន បើមិនដូច្នេះវាអាចបង្ហាញជា Unassigned`],
-  [/^"(.+)" is not an ISO 3166-1 region \(the code for the (.+) is (.+)\)$/, (m) => `"${m[1]}" មិនមែនជាតំបន់ ISO 3166-1 ទេ (កូដសម្រាប់ ${m[2] === "United Kingdom" ? "ចក្រភពអង់គ្លេស" : m[2]} គឺ ${m[3]})`],
-  [/^label (\d+) \("(.*)"\) has characters other than letters, digits and hyphen$/, (m) => `ស្លាកទី ${m[1]} ("${m[2]}") មានតួអក្សរក្រៅពីអក្សរ ខ្ទង់ និងសញ្ញាគូសភ្ជាប់ (-)`],
+  [
+    /^(\S+) has uppercase letters \((.+) and (.+) are separate rows in reports\)$/,
+    (m) => `${m[1]} មានអក្សរធំ (${m[2]} និង ${m[3]} ជាជួរដាច់ពីគ្នាក្នុងរបាយការណ៍)`,
+  ],
+  [
+    /^medium "(.+)" is not a GA4 default channel medium: define a custom channel group or it may show as Unassigned$/,
+    (m) => `medium "${m[1]}" មិនមែនជា medium ឆានែលលំនាំដើមរបស់ GA4 ទេ៖ កំណត់ក្រុមឆានែលផ្ទាល់ខ្លួន បើមិនដូច្នេះវាអាចបង្ហាញជា Unassigned`,
+  ],
+  [
+    /^"(.+)" is not an ISO 3166-1 region \(the code for the (.+) is (.+)\)$/,
+    (m) => `"${m[1]}" មិនមែនជាតំបន់ ISO 3166-1 ទេ (កូដសម្រាប់ ${m[2] === "United Kingdom" ? "ចក្រភពអង់គ្លេស" : m[2]} គឺ ${m[3]})`,
+  ],
+  [
+    /^label (\d+) \("(.*)"\) has characters other than letters, digits and hyphen$/,
+    (m) => `ស្លាកទី ${m[1]} ("${m[2]}") មានតួអក្សរក្រៅពីអក្សរ ខ្ទង់ និងសញ្ញាគូសភ្ជាប់ (-)`,
+  ],
   [/^label (\d+) starts or ends with a hyphen$/, (m) => `ស្លាកទី ${m[1]} ចាប់ផ្តើម ឬបញ្ចប់ដោយសញ្ញាគូសភ្ជាប់ (-)`],
-  [/^"(.+)" is hidden by the earlier catch-all "(.+)" when declaration order decides$/, (m) => `"${m[1]}" ត្រូវបានលាក់ដោយ catch-all មុន "${m[2]}" នៅពេលលំដាប់ប្រកាសសម្រេច`],
+  [
+    /^"(.+)" is hidden by the earlier catch-all "(.+)" when declaration order decides$/,
+    (m) => `"${m[1]}" ត្រូវបានលាក់ដោយ catch-all មុន "${m[2]}" នៅពេលលំដាប់ប្រកាសសម្រេច`,
+  ],
   [/^"(.+)" differs from "(.+)" only by letter case or trailing slash$/, (m) => `"${m[1]}" ខុសពី "${m[2]}" តែដោយអក្សរធំតូច ឬខ្សែកាត់នៅចុង`],
-  [/^The port (\d+) belongs to the ssh service and is not carried over to the other protocol\.$/, (m) => `ច្រក ${m[1]} ជារបស់សេវា ssh ហើយមិនត្រូវបានយកទៅប្រើជាមួយពិធីការផ្សេងទេ។`],
+  [
+    /^The port (\d+) belongs to the ssh service and is not carried over to the other protocol\.$/,
+    (m) => `ច្រក ${m[1]} ជារបស់សេវា ssh ហើយមិនត្រូវបានយកទៅប្រើជាមួយពិធីការផ្សេងទេ។`,
+  ],
 ];
 
 /** Khmer text of one body, or null when there is no translation. */
@@ -426,7 +492,11 @@ function deep(v: unknown, key: string): unknown {
   if (typeof v === "string") {
     if ((key === "kind" || key === "kinds") && Object.hasOwn(injectionKinds, v)) return injectionKinds[v];
     const id = IDS[v];
-    if (id && (key === "check" || key === "code" || key === "issue" || key === "reason" || key === "id" || key === "type" || key === "kind")) return id;
+    if (
+      id &&
+      (key === "check" || key === "code" || key === "issue" || key === "reason" || key === "id" || key === "type" || key === "kind")
+    )
+      return id;
     if (WORD_KEYS.has(key) && WORDS[v]) return WORDS[v];
     return khString(v);
   }

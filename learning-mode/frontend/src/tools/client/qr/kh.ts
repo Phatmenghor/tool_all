@@ -14,8 +14,7 @@ export const qrNote = {
   styledNotReadable: () =>
     pick(
       "This design could not be read back by our scanner. Try square dots, a smaller logo, a larger size or stronger error correction before printing.",
-      () =>
-        "ម៉ាស៊ីនស្កេនរបស់យើងមិនអាចអានការរចនានេះត្រឡប់មកវិញបានទេ។ មុនបោះពុម្ព សូមសាកល្បងចំណុចការ៉េ និមិត្តសញ្ញាតូចជាងមុន ទំហំធំជាងមុន ឬកម្រិតកែកំហុសខ្ពស់ជាងមុន។",
+      () => "ម៉ាស៊ីនស្កេនរបស់យើងមិនអាចអានការរចនានេះត្រឡប់មកវិញបានទេ។ មុនបោះពុម្ព សូមសាកល្បងចំណុចការ៉េ និមិត្តសញ្ញាតូចជាងមុន ទំហំធំជាងមុន ឬកម្រិតកែកំហុសខ្ពស់ជាងមុន។",
     ),
   noCodeFound: () =>
     pick(

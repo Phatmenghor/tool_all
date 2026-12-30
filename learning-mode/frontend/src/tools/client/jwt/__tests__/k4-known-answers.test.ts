@@ -47,15 +47,30 @@ kat(category, "jwt-token-comparison", "hand-calculated claim diff", async () => 
   const token = signed({ sub: "old", obsolete: true, aud: ["api"] });
   const token2 = signed({ sub: "new", fresh: true, aud: ["api"] });
   expect((await engine("jwt-token-comparison", { token, token2 })).payload).toEqual({
-    added: ["fresh"], removed: ["obsolete"], changed: [{ name: "sub", a: "old", b: "new" }], unchanged: ["aud"],
+    added: ["fresh"],
+    removed: ["obsolete"],
+    changed: [{ name: "sub", a: "old", b: "new" }],
+    unchanged: ["aud"],
   });
 });
 
 for (const [slug, options, expected] of [
-  ["jwt-remaining-lifetime-calculator", { token: signed({ exp: 1900000240 }), now: "1900000200" }, { state: "valid", remaining: { seconds: 40 } }],
+  [
+    "jwt-remaining-lifetime-calculator",
+    { token: signed({ exp: 1900000240 }), now: "1900000200" },
+    { state: "valid", remaining: { seconds: 40 } },
+  ],
   ["jwt-issued-at-calculator", { issuedAt: "1900000031", now: "1900000000", clockSkew: 30 }, { age: { seconds: -31 }, inFuture: true }],
-  ["jwt-not-before-calculator", { issuedAt: "1900000001", now: "1900000091", notBefore: "90s" }, { active: true, nbf: { epoch: 1900000091 } }],
-  ["jwt-token-lifetime-calculator", { token: signed({ iat: 1900001000, exp: 1900000010 }), now: "1900000050" }, { lifetime: { seconds: -990 }, rating: "invalid" }],
+  [
+    "jwt-not-before-calculator",
+    { issuedAt: "1900000001", now: "1900000091", notBefore: "90s" },
+    { active: true, nbf: { epoch: 1900000091 } },
+  ],
+  [
+    "jwt-token-lifetime-calculator",
+    { token: signed({ iat: 1900001000, exp: 1900000010 }), now: "1900000050" },
+    { lifetime: { seconds: -990 }, rating: "invalid" },
+  ],
 ] as const) {
   kat(category, slug, "RFC 7519 NumericDate arithmetic", async () => {
     expect(await engine(slug, options)).toMatchObject(expected);
@@ -74,7 +89,11 @@ kat(category, "jwt-token-id-generator", "RFC 9562 UUIDv7 layout", async () => {
 
 kat(category, "jwt-timestamp-converter", "JavaScript UTC Date and Unix unit arithmetic", async () => {
   const result = await engine("jwt-timestamp-converter", { now: "1900000000", value: "1900000999000\nnot-a-date" });
-  expect(result.results[0]).toMatchObject({ interpretedAs: "milliseconds", seconds: 1900000999, utc: new Date(1900000999000).toISOString().replace(".000", "") });
+  expect(result.results[0]).toMatchObject({
+    interpretedAs: "milliseconds",
+    seconds: 1900000999,
+    utc: new Date(1900000999000).toISOString().replace(".000", ""),
+  });
   expect(result.results[1].error).toBe("not a Unix number or an ISO 8601 date");
 });
 
@@ -122,7 +141,11 @@ for (const [slug, clientId, state] of [
   kat(category, slug, "RFC 6749 request parameters parsed by URLSearchParams", async () => {
     const result = await engine(slug, {
       authEndpoint: "https://issuer.example.test/authorize",
-      clientId, state, redirectUri: callback, scope: "read write", codeMethod: "none",
+      clientId,
+      state,
+      redirectUri: callback,
+      scope: "read write",
+      codeMethod: "none",
     });
     const parsed = new URL(result.url);
     expect(parsed.pathname).toBe("/authorize");
@@ -135,18 +158,42 @@ for (const [slug, clientId, state] of [
 }
 
 for (const [slug, options, expected] of [
-  ["oauth-token-request-builder",
-    { tokenEndpoint: "https://issuer.example.test/token", grantType: "authorization_code", code: "unit+1 &2", redirectUri: callback, clientAuth: "none" },
-    { grant_type: "authorization_code", code: "unit+1 &2", redirect_uri: callback, client_id: "demo-client" }],
-  ["oauth-token-introspection-request-generator",
-    { introspectionEndpoint: "https://issuer.example.test/introspect", token: "synthetic+inspection", tokenTypeHint: "access_token", clientAuth: "client_secret_basic" },
-    { token: "synthetic+inspection", token_type_hint: "access_token" }],
-  ["oauth-token-revocation-request-generator",
-    { revocationEndpoint: "https://issuer.example.test/revoke", token: "synthetic+logout", tokenTypeHint: "refresh_token", clientAuth: "client_secret_basic" },
-    { token: "synthetic+logout", token_type_hint: "refresh_token" }],
-  ["oauth-client-credentials-request-generator",
+  [
+    "oauth-token-request-builder",
+    {
+      tokenEndpoint: "https://issuer.example.test/token",
+      grantType: "authorization_code",
+      code: "unit+1 &2",
+      redirectUri: callback,
+      clientAuth: "none",
+    },
+    { grant_type: "authorization_code", code: "unit+1 &2", redirect_uri: callback, client_id: "demo-client" },
+  ],
+  [
+    "oauth-token-introspection-request-generator",
+    {
+      introspectionEndpoint: "https://issuer.example.test/introspect",
+      token: "synthetic+inspection",
+      tokenTypeHint: "access_token",
+      clientAuth: "client_secret_basic",
+    },
+    { token: "synthetic+inspection", token_type_hint: "access_token" },
+  ],
+  [
+    "oauth-token-revocation-request-generator",
+    {
+      revocationEndpoint: "https://issuer.example.test/revoke",
+      token: "synthetic+logout",
+      tokenTypeHint: "refresh_token",
+      clientAuth: "client_secret_basic",
+    },
+    { token: "synthetic+logout", token_type_hint: "refresh_token" },
+  ],
+  [
+    "oauth-client-credentials-request-generator",
     { tokenEndpoint: "https://issuer.example.test/machine", scope: "read:news read:alerts", clientAuth: "client_secret_basic" },
-    { grant_type: "client_credentials", scope: "read:news read:alerts" }],
+    { grant_type: "client_credentials", scope: "read:news read:alerts" },
+  ],
 ] as const) {
   kat(category, slug, "RFC 6749, 7009 and 7662 form parsing with URLSearchParams", async () => {
     const { http } = await engine(slug, options);
@@ -163,7 +210,10 @@ kat(category, "oauth-scope-inspector", "case-sensitive OAuth scope sets", async 
 kat(category, "openid-connect-userinfo-response-viewer", "OIDC Core 5.3.2 exact subject match", async () => {
   const slug = "openid-connect-userinfo-response-viewer";
   const response = '{"sub":"User-29","name":"Example"}';
-  for (const [userinfoSub, expected] of [["User-29", "pass"], ["user-29", "fail"]]) {
+  for (const [userinfoSub, expected] of [
+    ["User-29", "pass"],
+    ["user-29", "fail"],
+  ]) {
     const result = await engine(slug, { response, userinfoSub });
     expect(result.checks.find((c: { id: string }) => c.id === "sub-match")?.status).toBe(expected);
   }
@@ -197,7 +247,10 @@ kat(category, "jwe-encryption-decryption", "Node AES-GCM and RFC 7516 compact se
   const message = "known text ខ្មែរ";
   const { key, compact } = fixtureJwe(message, "decryption-demo");
   const r = await engine("jwe-encryption-decryption", {
-    mode: "decrypt", input: compact, algorithm: "dir", encryption: "A256GCM",
+    mode: "decrypt",
+    input: compact,
+    algorithm: "dir",
+    encryption: "A256GCM",
     key: JSON.stringify({ kty: "oct", k: key.toString("base64url") }),
   });
   expect(r.plaintext).toBe(message);
@@ -206,7 +259,12 @@ kat(category, "jwe-encryption-decryption", "Node AES-GCM and RFC 7516 compact se
 kat(category, "jwe-generator", "Node AES-GCM decrypts generated compact JWE", async () => {
   const key = randomBytes(32);
   const input = "message 83 ✓";
-  const r = await engine("jwe-generator", { input, algorithm: "dir", encryption: "A256GCM", key: JSON.stringify({ kty: "oct", k: key.toString("base64url") }) });
+  const r = await engine("jwe-generator", {
+    input,
+    algorithm: "dir",
+    encryption: "A256GCM",
+    key: JSON.stringify({ kty: "oct", k: key.toString("base64url") }),
+  });
   const [header, encryptedKey, iv, ciphertext, tag] = r.jwe.split(".");
   const d = createDecipheriv("aes-256-gcm", key, Buffer.from(iv, "base64url"));
   d.setAAD(Buffer.from(header)).setAuthTag(Buffer.from(tag, "base64url"));

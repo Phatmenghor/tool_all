@@ -36,10 +36,7 @@ export const readingNote = (i: number, n: number): string => (khActive() ? `ក�
 export function needAudioFiles(files: File[] | undefined, min: number, max: number): File[] {
   const list = files ?? [];
   if (khActive() && (list.length < min || list.length > max)) {
-    throw new ClientToolError(
-      "WRONG_FILE_COUNT",
-      min === max ? `សូមផ្ទុកឡើងឯកសារសំឡេង ${min}។` : `សូមផ្ទុកឡើងឯកសារសំឡេងពី ${min} ដល់ ${max}។`,
-    );
+    throw new ClientToolError("WRONG_FILE_COUNT", min === max ? `សូមផ្ទុកឡើងឯកសារសំឡេង ${min}។` : `សូមផ្ទុកឡើងឯកសារសំឡេងពី ${min} ដល់ ${max}។`);
   }
   return needFiles(files, min, max, "audio");
 }

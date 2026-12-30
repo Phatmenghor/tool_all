@@ -11,9 +11,14 @@ const example = async (slug: string, term: string): Promise<Match> => {
   expect(match).toBeDefined();
   return match;
 };
-const sqlite = (input: string) => JSON.parse(execFileSync("sqlite3", ["-batch", "-bail", "-json", ":memory:"], {
-  input, encoding: "utf8", stdio: ["pipe", "pipe", "pipe"],
-}));
+const sqlite = (input: string) =>
+  JSON.parse(
+    execFileSync("sqlite3", ["-batch", "-bail", "-json", ":memory:"], {
+      input,
+      encoding: "utf8",
+      stdio: ["pipe", "pipe", "pipe"],
+    }),
+  );
 const orders = "CREATE TABLE orders(id INTEGER, customer_id INTEGER, total_amount INTEGER, status TEXT, created_at TEXT);";
 const orderRows = "INSERT INTO orders VALUES(1,7,10,'paid','2026-01-03'),(2,7,20,'pending','2026-01-10'),(3,8,5,'paid','2026-02-01');";
 const users = "CREATE TABLE users(id INTEGER, email TEXT, active INTEGER, nickname TEXT, full_name TEXT);";
@@ -26,18 +31,73 @@ const sqliteCases = [
   ["sql-functions-reference", "COALESCE(a, b, ...)", users + userRows, "", [["Fixture"], ["Alternate"]]],
   ["sql-aggregate-functions-reference", "COUNT(*) / COUNT(col)", orders + orderRows, "", [[3, 2]]],
   ["sql-string-functions-reference", "TRIM / LTRIM / RTRIM", users + userRows, "", [["AB@Example.invalid"], ["off@example.invalid"]]],
-  ["sql-window-functions-reference", "ROW_NUMBER() OVER (...)", orders + orderRows, "", [{ id: 1, rn: 2 }, { id: 2, rn: 1 }, { id: 3, rn: 1 }]],
-  ["sql-join-reference", "LEFT OUTER JOIN", orders + orderRows + "CREATE TABLE customers(id INTEGER,full_name TEXT); INSERT INTO customers VALUES(7,'Ada'),(8,'Lin'),(9,'Jo');", "",
-    [{ full_name: "Ada", id: 1 }, { full_name: "Ada", id: 2 }, { full_name: "Jo", id: null }, { full_name: "Lin", id: 3 }]],
-  ["sql-index-reference", "Partial / Filtered Index", orders, "SELECT name,partial FROM pragma_index_list('orders');", [{ name: "idx_orders_pending", partial: 1 }]],
-  ["sql-transaction-reference", "BEGIN / COMMIT / ROLLBACK",
+  [
+    "sql-window-functions-reference",
+    "ROW_NUMBER() OVER (...)",
+    orders + orderRows,
+    "",
+    [
+      { id: 1, rn: 2 },
+      { id: 2, rn: 1 },
+      { id: 3, rn: 1 },
+    ],
+  ],
+  [
+    "sql-join-reference",
+    "LEFT OUTER JOIN",
+    orders + orderRows + "CREATE TABLE customers(id INTEGER,full_name TEXT); INSERT INTO customers VALUES(7,'Ada'),(8,'Lin'),(9,'Jo');",
+    "",
+    [
+      { full_name: "Ada", id: 1 },
+      { full_name: "Ada", id: 2 },
+      { full_name: "Jo", id: null },
+      { full_name: "Lin", id: 3 },
+    ],
+  ],
+  [
+    "sql-index-reference",
+    "Partial / Filtered Index",
+    orders,
+    "SELECT name,partial FROM pragma_index_list('orders');",
+    [{ name: "idx_orders_pending", partial: 1 }],
+  ],
+  [
+    "sql-transaction-reference",
+    "BEGIN / COMMIT / ROLLBACK",
     "CREATE TABLE accounts(id INTEGER,balance INTEGER); INSERT INTO accounts VALUES(1,70),(2,100);",
-    "SELECT * FROM accounts ORDER BY id;", [{ id: 1, balance: 20 }, { id: 2, balance: 100 }]],
-  ["sql-cte-reference", "Non-Recursive CTE", orders + orderRows, "", [{ customer_id: 7, s: 30 }, { customer_id: 8, s: 5 }]],
-  ["sql-query-optimization-reference", "Keyset Pagination",
-    "CREATE TABLE events(id INTEGER, created_at TEXT); INSERT INTO events VALUES(5000,'a'),(5002,'c'),(5001,'b');", "",
-    [{ id: 5001, created_at: "b" }, { id: 5002, created_at: "c" }]],
-  ["sqlite-reference", "ON CONFLICT & RETURNING", "CREATE TABLE kv(k TEXT PRIMARY KEY,v TEXT); INSERT INTO kv VALUES('a','old');", "", [{ k: "a", v: "1" }]],
+    "SELECT * FROM accounts ORDER BY id;",
+    [
+      { id: 1, balance: 20 },
+      { id: 2, balance: 100 },
+    ],
+  ],
+  [
+    "sql-cte-reference",
+    "Non-Recursive CTE",
+    orders + orderRows,
+    "",
+    [
+      { customer_id: 7, s: 30 },
+      { customer_id: 8, s: 5 },
+    ],
+  ],
+  [
+    "sql-query-optimization-reference",
+    "Keyset Pagination",
+    "CREATE TABLE events(id INTEGER, created_at TEXT); INSERT INTO events VALUES(5000,'a'),(5002,'c'),(5001,'b');",
+    "",
+    [
+      { id: 5001, created_at: "b" },
+      { id: 5002, created_at: "c" },
+    ],
+  ],
+  [
+    "sqlite-reference",
+    "ON CONFLICT & RETURNING",
+    "CREATE TABLE kv(k TEXT PRIMARY KEY,v TEXT); INSERT INTO kv VALUES('a','old');",
+    "",
+    [{ k: "a", v: "1" }],
+  ],
 ] as const;
 
 for (const [slug, term, setup, query, expected] of sqliteCases) {
@@ -101,8 +161,9 @@ kat(category, "sql-isolation-levels-reference", "PostgreSQL reports SERIALIZABLE
 kat(category, "sql-locking-reference", "PostgreSQL converts a three-second lock timeout to milliseconds", async () => {
   const output = await example("sql-locking-reference", "lock_timeout");
   await pg.exec(output.example);
-  expect((await pg.query("SELECT setting,unit FROM pg_settings WHERE name='lock_timeout'")).rows)
-    .toEqual([{ setting: "3000", unit: "ms" }]);
+  expect((await pg.query("SELECT setting,unit FROM pg_settings WHERE name='lock_timeout'")).rows).toEqual([
+    { setting: "3000", unit: "ms" },
+  ]);
 });
 
 kat(category, "sql-normalization-reference", "Hand-derived dependency violation and decomposition target", async () => {
@@ -112,13 +173,18 @@ kat(category, "sql-normalization-reference", "Hand-derived dependency violation 
   expect(output.example).toMatch(/product_name.*order_items\(order_id, product_id\).*products\(id\)/);
 });
 
-kat(category, "sql-stored-procedure-reference", "PostgreSQL calls the fixture procedure with the independently expected argument", async () => {
-  const output = await example("sql-stored-procedure-reference", "CREATE PROCEDURE / CALL");
-  await pg.exec(`CREATE TEMP TABLE procedure_calls(days integer);
+kat(
+  category,
+  "sql-stored-procedure-reference",
+  "PostgreSQL calls the fixture procedure with the independently expected argument",
+  async () => {
+    const output = await example("sql-stored-procedure-reference", "CREATE PROCEDURE / CALL");
+    await pg.exec(`CREATE TEMP TABLE procedure_calls(days integer);
     CREATE PROCEDURE archive_old_orders(days integer) LANGUAGE sql AS $$ INSERT INTO procedure_calls VALUES (days); $$;`);
-  await pg.exec(output.example);
-  expect((await pg.query("SELECT * FROM procedure_calls")).rows).toEqual([{ days: 90 }]);
-});
+    await pg.exec(output.example);
+    expect((await pg.query("SELECT * FROM procedure_calls")).rows).toEqual([{ days: 90 }]);
+  },
+);
 
 kat(category, "sql-trigger-reference", "PostgreSQL creates the example trigger and runs it after an update", async () => {
   const output = await example("sql-trigger-reference", "BEFORE / AFTER Trigger");
@@ -135,7 +201,10 @@ kat(category, "postgresql-reference", "PostgreSQL updates a conflicting key to t
   const output = await example("postgresql-reference", "ON CONFLICT Upsert");
   await pg.exec("CREATE TEMP TABLE products(sku text PRIMARY KEY,price integer); INSERT INTO products VALUES('A1',7),('B2',11);");
   await pg.exec(output.example);
-  expect((await pg.query("SELECT * FROM products ORDER BY sku")).rows).toEqual([{ sku: "A1", price: 10 }, { sku: "B2", price: 11 }]);
+  expect((await pg.query("SELECT * FROM products ORDER BY sku")).rows).toEqual([
+    { sku: "A1", price: 10 },
+    { sku: "B2", price: 11 },
+  ]);
 });
 
 const dialectExamples = [

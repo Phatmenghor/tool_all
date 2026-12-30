@@ -8,7 +8,6 @@ import { CalendarDays, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 
-
 const pad = (n: number) => String(n).padStart(2, "0");
 const toKey = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
 function parse(v?: string | null): { y: number; m: number; d: number } | null {
@@ -110,7 +109,9 @@ export function AppDatePicker({
             className,
           )}
         >
-          <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>{label ?? placeholder ?? t("sharedUi.selectDate")}</span>
+          <span className={cn("flex-1 truncate", !label && "text-muted-foreground")}>
+            {label ?? placeholder ?? t("sharedUi.selectDate")}
+          </span>
           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
             <CalendarDays className="h-4 w-4" aria-hidden="true" />
           </span>

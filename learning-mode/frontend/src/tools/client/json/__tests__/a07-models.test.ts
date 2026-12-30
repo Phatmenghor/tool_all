@@ -9,11 +9,14 @@ const generated = (slug: string, input: unknown = data, options: Record<string, 
 const models = [
   ["go", ['Id int64 `json:"id"`', 'Label string `json:"label"`', 'Active bool `json:"active"`']],
   ["kotlin", ["val id: Long", "val label: String", "val active: Boolean"]],
-  ["csharp", [
-    '[JsonPropertyName("id")] public long Id { get; set; }',
-    '[JsonPropertyName("label")] public string Label { get; set; }',
-    '[JsonPropertyName("active")] public bool Active { get; set; }',
-  ]],
+  [
+    "csharp",
+    [
+      '[JsonPropertyName("id")] public long Id { get; set; }',
+      '[JsonPropertyName("label")] public string Label { get; set; }',
+      '[JsonPropertyName("active")] public bool Active { get; set; }',
+    ],
+  ],
   ["cpp", ["long long id;", "std::string label;", "bool active;"]],
   ["php", ["public int $id;", "public string $label;", "public bool $active;"]],
   ["rust", ["pub id: i64,", "pub label: String,", "pub active: bool,"]],
@@ -75,15 +78,12 @@ kat(category, "json-to-r", "Hand-written R named list with booleans and null", a
 });
 
 const schemaCases = [
-  ["yup", [
-    "id: yup.number().integer().required()", "label: yup.string().required()", "active: yup.boolean().required()",
-  ]],
-  ["joi", [
-    "id: Joi.number().integer().required()", "label: Joi.string().required()", "active: Joi.boolean().required()",
-  ]],
-  ["mongoose-schema", [
-    "id: { type: Number, required: true }", "label: { type: String, required: true }", "active: { type: Boolean, required: true }",
-  ]],
+  ["yup", ["id: yup.number().integer().required()", "label: yup.string().required()", "active: yup.boolean().required()"]],
+  ["joi", ["id: Joi.number().integer().required()", "label: Joi.string().required()", "active: Joi.boolean().required()"]],
+  [
+    "mongoose-schema",
+    ["id: { type: Number, required: true }", "label: { type: String, required: true }", "active: { type: Boolean, required: true }"],
+  ],
   ["prisma-schema", ["id Int @id", "label String", "active Boolean"]],
 ] as const;
 

@@ -8,9 +8,7 @@ it("keeps the scope, warning, and backup command intact", () => {
   expect(khLines(warning)).not.toContain("-x");
   expect(khLines(warning + " -x also removes ignored files such as .env and local config.")).toContain("-x ក៏លុប");
   const cmd = "git push origin backup/team/a:team/a --force-with-lease";
-  expect(khLines("# Recovery: " + cmd + ", or git reset to the backup branch")).toBe(
-    "# ការស្ដារ៖ " + cmd + " ឬប្រើ git reset ទៅសាខាបម្រុងទុក",
-  );
+  expect(khLines("# Recovery: " + cmd + ", or git reset to the backup branch")).toBe("# ការស្ដារ៖ " + cmd + " ឬប្រើ git reset ទៅសាខាបម្រុងទុក");
 });
 
 it("preserves report values and surrounding whitespace without modifying shell text", () => {

@@ -25,25 +25,14 @@ import { JwtFormLayout, JwtResultPane, resolveJwtOutputLanguage } from "./panels
 
 vi.mock("../../layouts/form-result", () => ({
   FormResultLayout: (props: LayoutProps) => (
-    <div
-      data-testid="mock-form-layout"
-      data-option-fields={props.shape.optionFields.map((f) => f.name).join(",")}
-    >
+    <div data-testid="mock-form-layout" data-option-fields={props.shape.optionFields.map((f) => f.name).join(",")}>
       {props.screen?.panels?.input?.(props)}
     </div>
   ),
 }));
 
 vi.mock("@/components/tools/options-form", () => ({
-  OptionsForm: ({
-    fields,
-    values,
-    onChange,
-  }: {
-    fields: OptionField[];
-    values: OptionValues;
-    onChange: (next: OptionValues) => void;
-  }) => (
+  OptionsForm: ({ fields, values, onChange }: { fields: OptionField[]; values: OptionValues; onChange: (next: OptionValues) => void }) => (
     <div data-testid="mock-options-form">
       {fields.map((f) => (
         <div
@@ -241,19 +230,18 @@ describe("JWT conditional visibility", () => {
   it("hides mode-inapplicable fields on multi-mode, JWS, JWE, JWK and codegen tools", () => {
     const hsShape = enrichJwtShape(shapeFor("jwt-hs256-generator-validator"), "jwt-hs256-generator-validator");
     const hsAll = [...hsShape.formFields, ...hsShape.optionFields];
-    expect(filterVisibleJwtFields("jwt-hs256-generator-validator", hsShape.formFields, { mode: "generate" }, hsAll).map((f) => f.name)).not.toContain(
-      "token",
-    );
-    expect(filterVisibleJwtFields("jwt-hs256-generator-validator", hsShape.formFields, { mode: "validate" }, hsAll).map((f) => f.name)).not.toContain(
-      "payload",
-    );
+    expect(
+      filterVisibleJwtFields("jwt-hs256-generator-validator", hsShape.formFields, { mode: "generate" }, hsAll).map((f) => f.name),
+    ).not.toContain("token");
+    expect(
+      filterVisibleJwtFields("jwt-hs256-generator-validator", hsShape.formFields, { mode: "validate" }, hsAll).map((f) => f.name),
+    ).not.toContain("payload");
 
     const encDecShape = enrichJwtShape(shapeFor("jwt-encoder-decoder"), "jwt-encoder-decoder");
     const encDecAll = [...encDecShape.formFields, ...encDecShape.optionFields];
-    expect(filterVisibleJwtFields("jwt-encoder-decoder", encDecShape.formFields, { mode: "decode" }, encDecAll).map((f) => f.name)).toEqual([
-      "mode",
-      "token",
-    ]);
+    expect(filterVisibleJwtFields("jwt-encoder-decoder", encDecShape.formFields, { mode: "decode" }, encDecAll).map((f) => f.name)).toEqual(
+      ["mode", "token"],
+    );
 
     const jwsShape = enrichJwtShape(shapeFor("jws-generator"), "jws-generator");
     expect(filterVisibleJwtFields("jws-generator", jwsShape.formFields, { serialization: "compact" }).map((f) => f.name)).not.toContain(
@@ -271,17 +259,27 @@ describe("JWT conditional visibility", () => {
       ),
     ).not.toContain("password");
     expect(
-      filterVisibleJwtFields("jwe-encryption-decryption", jweShape.formFields, { mode: "encrypt", algorithm: "PBES2-HS256+A128KW" }, jweAll).map(
-        (f) => f.name,
-      ),
+      filterVisibleJwtFields(
+        "jwe-encryption-decryption",
+        jweShape.formFields,
+        { mode: "encrypt", algorithm: "PBES2-HS256+A128KW" },
+        jweAll,
+      ).map((f) => f.name),
     ).not.toContain("key");
 
-    const nginxShape = enrichJwtShape(shapeFor("nginx-jwt-authentication-configuration-generator"), "nginx-jwt-authentication-configuration-generator");
+    const nginxShape = enrichJwtShape(
+      shapeFor("nginx-jwt-authentication-configuration-generator"),
+      "nginx-jwt-authentication-configuration-generator",
+    );
     expect(
-      filterVisibleJwtFields("nginx-jwt-authentication-configuration-generator", nginxShape.formFields, { method: "auth_request" }).map((f) => f.name),
+      filterVisibleJwtFields("nginx-jwt-authentication-configuration-generator", nginxShape.formFields, { method: "auth_request" }).map(
+        (f) => f.name,
+      ),
     ).not.toContain("envVariable");
     expect(
-      filterVisibleJwtFields("nginx-jwt-authentication-configuration-generator", nginxShape.formFields, { method: "njs-hmac" }).map((f) => f.name),
+      filterVisibleJwtFields("nginx-jwt-authentication-configuration-generator", nginxShape.formFields, { method: "njs-hmac" }).map(
+        (f) => f.name,
+      ),
     ).not.toContain("validatorUrl");
   });
 
@@ -385,7 +383,10 @@ describe("JwtFormLayout, notices and dynamic result highlighting", () => {
     rerender(
       <JwtResultPane
         {...props}
-        runner={{ ...props.runner, output: { text: '{"header":{"alg":"HS256"}}', file: { name: "jwt-decoded.json", mime: "application/json", content: "{}" } } }}
+        runner={{
+          ...props.runner,
+          output: { text: '{"header":{"alg":"HS256"}}', file: { name: "jwt-decoded.json", mime: "application/json", content: "{}" } },
+        }}
       />,
     );
     expect(screen.getByRole("status")).toHaveTextContent("json");

@@ -257,7 +257,7 @@ public class PinnedHttpClient {
                 sb.append(e.getKey()).append(": ").append(e.getValue()).append("\r\n");
             }
         }
-        if (!ua) sb.append("User-Agent: ShadowToolsScanner/1.0\r\n");
+        if (!ua) sb.append("User-Agent: LearningModeScanner/1.0\r\n");
         if (!accept) sb.append("Accept: */*\r\n");
         if (!enc) sb.append("Accept-Encoding: identity\r\n");
         sb.append("Connection: close\r\n\r\n");

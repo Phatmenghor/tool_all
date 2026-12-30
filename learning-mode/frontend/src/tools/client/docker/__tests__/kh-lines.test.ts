@@ -9,7 +9,10 @@ const run = async (slug: string, i: number): Promise<string> => {
   const t = DOCKER_TOOLS[slug];
   const s = t.samples[i] as Record<string, unknown>;
   const { input, ...rest } = s;
-  const r = await toEngine(t)({ text: input === undefined ? "" : String(input), options: { ...rest, input: input === undefined ? "" : String(input) } });
+  const r = await toEngine(t)({
+    text: input === undefined ? "" : String(input),
+    options: { ...rest, input: input === undefined ? "" : String(input) },
+  });
   return r instanceof TextOut ? r.text : JSON.stringify(r);
 };
 
@@ -36,7 +39,9 @@ describe("Khmer explanatory lines of generated Docker output", () => {
 
   it("keeps commands, flags and image names while translating comment lines", () => {
     vi.stubGlobal("document", { documentElement: { lang: "km" } });
-    const out = khComments("# For: Linux, macOS. Generated text: review it before you run it.\n# 3. Check the result: docker system df\ndocker run -d --name web nginx:1.27");
+    const out = khComments(
+      "# For: Linux, macOS. Generated text: review it before you run it.\n# 3. Check the result: docker system df\ndocker run -d --name web nginx:1.27",
+    );
     expect(out).toContain("សម្រាប់៖ Linux, macOS។");
     expect(out).toContain("# 3. ពិនិត្យលទ្ធផល៖ docker system df");
     expect(out.split("\n")[2]).toBe("docker run -d --name web nginx:1.27");
@@ -64,6 +69,14 @@ describe("Khmer explanatory lines of generated Docker output", () => {
 });
 
 it("translates headings and named comment lines, keeping commands and logs", () => {
-  const out = khComments("## Host configuration\n# Create network db-net\n#   (then start Docker Desktop or your distribution again)\ndocker network create db-net\nERROR db down");
-  expect(out.split("\n")).toEqual(["## ការកំណត់ម៉ាស៊ីនមេ", "# បង្កើតបណ្ដាញ db-net", "#   (រួចចាប់ផ្តើម Docker Desktop ឬ distribution របស់អ្នកម្ដងទៀត)", "docker network create db-net", "ERROR db down"]);
+  const out = khComments(
+    "## Host configuration\n# Create network db-net\n#   (then start Docker Desktop or your distribution again)\ndocker network create db-net\nERROR db down",
+  );
+  expect(out.split("\n")).toEqual([
+    "## ការកំណត់ម៉ាស៊ីនមេ",
+    "# បង្កើតបណ្ដាញ db-net",
+    "#   (រួចចាប់ផ្តើម Docker Desktop ឬ distribution របស់អ្នកម្ដងទៀត)",
+    "docker network create db-net",
+    "ERROR db down",
+  ]);
 });

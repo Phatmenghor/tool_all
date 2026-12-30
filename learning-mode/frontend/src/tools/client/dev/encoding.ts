@@ -83,7 +83,12 @@ function decodeBase64(text: string): Uint8Array {
   if (!s) throw E("MISSING_OPTION", runtimeT("engineErrors.dev.pasteSomeBase64First"));
   if (!/^[A-Za-z0-9+/_-]*={0,2}$/.test(s)) {
     const bad = cps(s).find((c) => !/[A-Za-z0-9+/_=-]/.test(c)) ?? "?";
-    throw E("INVALID_BASE64", khActive() ? khPhrase.base64Char(bad.includes("'") ? `"${bad}"` : `'${bad}'`) : `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`);
+    throw E(
+      "INVALID_BASE64",
+      khActive()
+        ? khPhrase.base64Char(bad.includes("'") ? `"${bad}"` : `'${bad}'`)
+        : `This is not valid Base64: unexpected character ${bad.includes("'") ? `"${bad}"` : `'${bad}'`}.`,
+    );
   }
   let core = s.replace(/=+$/, "");
   if (core.includes("=")) throw E("INVALID_BASE64", tx("This is not valid Base64: '=' padding can only appear at the end."));

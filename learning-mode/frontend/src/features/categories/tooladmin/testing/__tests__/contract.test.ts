@@ -21,14 +21,38 @@ const http = vi.hoisted(() => ({ get: vi.fn(), post: vi.fn(), put: vi.fn() }));
 vi.mock("@/utils/axios", async (original) => ({ ...(await original<object>()), axiosClientWithAuth: http }));
 // tsc fails here when an interface gains or loses a field
 const ROW: Record<keyof TestingRow, true> = {
-  toolId: true, slug: true, name: true, categoryName: true, subcategoryName: true, groupName: true, strategy: true,
-  toolStatus: true, createdAt: true, automatedStatus: true, manualStatus: true, overallStatus: true, retestRequired: true,
-  retestReason: true, lastTestedAt: true, testedBy: true, issueType: true, severity: true, remarks: true, priority: true,
+  toolId: true,
+  slug: true,
+  name: true,
+  categoryName: true,
+  subcategoryName: true,
+  groupName: true,
+  strategy: true,
+  toolStatus: true,
+  createdAt: true,
+  automatedStatus: true,
+  manualStatus: true,
+  overallStatus: true,
+  retestRequired: true,
+  retestReason: true,
+  lastTestedAt: true,
+  testedBy: true,
+  issueType: true,
+  severity: true,
+  remarks: true,
+  priority: true,
   version: true,
 };
 const DETAIL: Record<Exclude<keyof TestingDetail, keyof TestingRow>, true> = {
-  toolVersion: true, gitCommit: true, checklist: true, applicable: true, draft: true, expected: true, actual: true,
-  suggestions: true, automatedEvidence: true,
+  toolVersion: true,
+  gitCommit: true,
+  checklist: true,
+  applicable: true,
+  draft: true,
+  expected: true,
+  actual: true,
+  suggestions: true,
+  automatedEvidence: true,
 };
 const sorted = (values: readonly string[]) => [...values].sort();
 beforeEach(() => vi.clearAllMocks());

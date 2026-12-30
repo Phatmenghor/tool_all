@@ -48,7 +48,11 @@ export interface InfiniteFooterProps {
 /** Asks for the next batch about 700px before the end; a button appears only without IntersectionObserver or on error. */
 export function InfiniteFooter({ pages, hasMore, loadingMore = false, failed = false, onLoadMore, onRetry }: InfiniteFooterProps) {
   const { t } = useOptionalI18n();
-  const supported = useSyncExternalStore(noSubscribe, () => typeof IntersectionObserver !== "undefined", () => true);
+  const supported = useSyncExternalStore(
+    noSubscribe,
+    () => typeof IntersectionObserver !== "undefined",
+    () => true,
+  );
   const sentinel = useRef<HTMLDivElement>(null);
   const skipped = useRef(false);
   const load = useLatest(onLoadMore);

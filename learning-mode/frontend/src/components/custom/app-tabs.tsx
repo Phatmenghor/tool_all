@@ -145,7 +145,7 @@ export function AppTabs<T extends string = string>({
             data-testid={item["data-testid"]}
             onClick={() => onValueChange(item.value)}
             className={cn(
-              "inline-flex h-[var(--control-md)] items-center gap-1.5 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)] disabled:cursor-not-allowed disabled:opacity-40",
+              "inline-flex h-[var(--control-md)] items-center gap-1.5 disabled:cursor-not-allowed disabled:opacity-40 coarse:min-h-[var(--touch-target)] coarse:min-w-[var(--touch-target)]",
               style.tab,
               active ? style.on : style.off,
               tabClassName,

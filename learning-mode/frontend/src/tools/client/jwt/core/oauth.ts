@@ -379,7 +379,8 @@ export function entropyPerChar(s: string): number {
   return h;
 }
 /** A masked preview of a credential: enough to recognise it, never the whole value. */
-export const mask = (s: string): string => (s.length <= 12 ? "***" : `${s.slice(0, 6)}...${s.slice(-4)} (${s.length} ${pick(["chars", "តួអក្សរ"])})`);
+export const mask = (s: string): string =>
+  s.length <= 12 ? "***" : `${s.slice(0, 6)}...${s.slice(-4)} (${s.length} ${pick(["chars", "តួអក្សរ"])})`;
 
 export const jsonFrom = (text: string | null, what: string): JsonObject => {
   if (!text || !text.trim()) return failErr("empty");

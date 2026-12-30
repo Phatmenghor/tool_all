@@ -69,6 +69,8 @@ describe("developer tools in Khmer", () => {
     expect((await go("uuid-generator", { version: "v5", name: "x" })).meta.note).toMatch(KHMER);
     setLang("en");
     expect(JSON.parse((await go("word-char-byte-counter", { input: "a b" })).text).note).toMatch(/^Words are counted between spaces/);
-    expect((await go("hash-generator", { input: "a", algorithm: "md5" })).meta.warning).toBe("MD5 is not safe for passwords or signatures; use SHA-256 or better.");
+    expect((await go("hash-generator", { input: "a", algorithm: "md5" })).meta.warning).toBe(
+      "MD5 is not safe for passwords or signatures; use SHA-256 or better.",
+    );
   });
 });

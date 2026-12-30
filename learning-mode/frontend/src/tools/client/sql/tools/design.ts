@@ -537,15 +537,20 @@ export const designTools: Record<string, SqlTool> = {
         .map((t) => {
           const rows = t.columns.map(
             (c) =>
-              `| \`${c.name}\` | \`${c.rawType}\` | ${c.nullable ? (km ? "បាទ/ចាស" : "YES") : (km ? "ទេ" : "NO")} | ${c.primaryKey ? "PK" : c.references ? `FK -> ${c.references.table}.${c.references.column}` : "-"} | ${c.defaultValue ?? "-"} |`,
+              `| \`${c.name}\` | \`${c.rawType}\` | ${c.nullable ? (km ? "បាទ/ចាស" : "YES") : km ? "ទេ" : "NO"} | ${c.primaryKey ? "PK" : c.references ? `FK -> ${c.references.table}.${c.references.column}` : "-"} | ${c.defaultValue ?? "-"} |`,
           );
           return `## ${t.name}\n\n${km ? "| ជួរឈរ | ប្រភេទ | អនុញ្ញាត NULL | សោ | តម្លៃលំនាំដើម |" : "| Column | Type | Nullable | Key | Default |"}\n| --- | --- | --- | --- | --- |\n${rows.join("\n")}`;
         })
         .join("\n\n");
-      return new TextOut(`# ${km ? "វចនានុក្រមទិន្នន័យនៃមូលដ្ឋានទិន្នន័យ" : "Database Data Dictionary"}\n\n${md}\n`, "data-dictionary.md", "text/markdown", {
-        dialect,
-        tables: schema.tables.length,
-      });
+      return new TextOut(
+        `# ${km ? "វចនានុក្រមទិន្នន័យនៃមូលដ្ឋានទិន្នន័យ" : "Database Data Dictionary"}\n\n${md}\n`,
+        "data-dictionary.md",
+        "text/markdown",
+        {
+          dialect,
+          tables: schema.tables.length,
+        },
+      );
     },
     [dialectOpt(), { name: "format", type: "select", default: "markdown", options: [{ value: "markdown" }, { value: "html" }] }],
   ),
@@ -587,7 +592,7 @@ export const designTools: Record<string, SqlTool> = {
           ]
             .filter(Boolean)
             .join(", ");
-          lines.push(`| ${c.name} | ${c.rawType} | ${c.nullable ? (km ? "បាទ/ចាស" : "Yes") : (km ? "ទេ" : "No")} | ${flags || "-"} |`);
+          lines.push(`| ${c.name} | ${c.rawType} | ${c.nullable ? (km ? "បាទ/ចាស" : "Yes") : km ? "ទេ" : "No"} | ${flags || "-"} |`);
         }
         lines.push("");
       }

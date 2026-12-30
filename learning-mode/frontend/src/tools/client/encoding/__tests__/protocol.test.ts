@@ -499,7 +499,7 @@ describe("ASN.1, PEM and X.509", () => {
   });
   it("certificate decoder matches openssl output", async () => {
     const r = await rep("certificate-base64-decoder", RSA_PEM, { now: "2027-01-01T00:00:00Z" });
-    expect(r.subject).toBe("C=KH, O=Learning Mode Demo, CN=demo.example.test");
+    expect(r.subject).toBe("C=KH, O=ShadowTools Demo, CN=demo.example.test");
     expect(r.sha256Fingerprint).toBe("B7:38:F1:A3:91:6C:96:25:40:8E:B0:01:F8:79:A1:13:EA:30:85:2B:71:ED:F9:3A:C0:4A:03:E6:70:A7:3C:85");
     expect(r.serialNumber).toBe("5B:33:BC:9E:0B:F2:F9:D4:73:81:44:6F:6E:2D:9D:3A:64:6D:30:2B");
     expect(r.publicKey).toBe("RSA 2048 bits, e=65537");

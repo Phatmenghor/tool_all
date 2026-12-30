@@ -91,7 +91,8 @@ export const financeTools: Record<string, Body> = {
     post: (rows) => rows.map((r) => ({ ...r, branchCode: `BR${String(r.branchCode).padStart(4, "0")}`, bank: "Test Bank (synthetic)" })),
   }),
   "bank-product-data-generator": rec({
-    fields: "productId:seq(1),product:bankProduct,interestRate:depositRate,minBalance:int(0;1000),monthlyFee:decimal(0;10;2),currency:pick(USD;KHR)",
+    fields:
+      "productId:seq(1),product:bankProduct,interestRate:depositRate,minBalance:int(0;1000),monthlyFee:decimal(0;10;2),currency:pick(USD;KHR)",
     what: ["bank products", "ផលិតផលធនាគារ"],
     related: ["interest-rate-test-data-generator", "loan-test-data-generator", "deposit-test-data-generator"],
     name: "bank-products",
@@ -185,7 +186,14 @@ export const financeTools: Record<string, Body> = {
     what: ["IBAN-format test numbers (ZZ country code)", "លេខសាកល្បងទម្រង់ IBAN (កូដប្រទេស ZZ)"],
     related: ["swift-bic-format-test-data-generator", "bank-account-test-number-generator", "synthetic-bank-account-generator"],
     name: "iban-test",
-    post: (rows) => rows.map((r) => ({ ...r, note: notice("ZZ is a user-assigned code: this IBAN cannot belong to a real bank", "ZZ ជាកូដដែលអ្នកប្រើកំណត់ ដូច្នេះ IBAN នេះមិនអាចជារបស់ធនាគារពិតទេ") })),
+    post: (rows) =>
+      rows.map((r) => ({
+        ...r,
+        note: notice(
+          "ZZ is a user-assigned code: this IBAN cannot belong to a real bank",
+          "ZZ ជាកូដដែលអ្នកប្រើកំណត់ ដូច្នេះ IBAN នេះមិនអាចជារបស់ធនាគារពិតទេ",
+        ),
+      })),
   }),
   "swift-bic-format-test-data-generator": rec({
     fields: "swift,bank:company,city",
@@ -231,7 +239,17 @@ export const financeTools: Record<string, Body> = {
       rows.map((r, i) => {
         const x = rr(run, i, "fx");
         // Plausible USD value of one unit (invented reference table); cross rates divide two of them so they stay consistent.
-        const USD: Record<string, number> = { USD: 1, EUR: 1.08, GBP: 1.27, JPY: 0.0067, THB: 0.028, KHR: 0.00025, SGD: 0.74, VND: 0.00004, CNY: 0.14 };
+        const USD: Record<string, number> = {
+          USD: 1,
+          EUR: 1.08,
+          GBP: 1.27,
+          JPY: 0.0067,
+          THB: 0.028,
+          KHR: 0.00025,
+          SGD: 0.74,
+          VND: 0.00004,
+          CNY: 0.14,
+        };
         const base = String(r.base);
         const quote = String(r.quote) === base ? (base === "USD" ? "KHR" : "USD") : String(r.quote);
         const rate = +((USD[base] / USD[quote]) * x.float(0.97, 1.03)).toFixed(6);
@@ -346,7 +364,12 @@ export const financeTools: Record<string, Body> = {
       if (run.format === "json")
         return text(
           JSON.stringify(
-            { openingBalance: o.num("openingBalance", 1000), transactions: rows, closingBalance: bal, note: notice("Synthetic statement", "របាយការណ៍គណនីសាកល្បង") },
+            {
+              openingBalance: o.num("openingBalance", 1000),
+              transactions: rows,
+              closingBalance: bal,
+              note: notice("Synthetic statement", "របាយការណ៍គណនីសាកល្បង"),
+            },
             null,
             2,
           ),

@@ -78,10 +78,22 @@ const TEXT_RULES: Array<[RegExp, string | ((...m: string[]) => string)]> = [
   [/It expands to (.+?) \(more than (\d+) MB\)\./g, (_m, a, b) => `វាពន្លាតទៅជា ${a} (លើសពី ${b} MB)។`],
   [/It expands far more than a normal file would \(ZIP bomb\)\./g, "វាពន្លាតធំជាងឯកសារធម្មតាឆ្ងាយណាស់ (ZIP bomb)។"],
   [/\.\.\.and (\d+) more unsafe entries\./g, (_m, n) => `...និងធាតុមិនមានសុវត្ថិភាពចំនួន ${n} ទៀត។`],
-  [/^MATCH: this file is exactly the one the (.+) checksum was made from\.$/, (_m, a) => `ត្រូវគ្នា៖ ឯកសារនេះគឺជាឯកសារដែល checksum ${a} ត្រូវបានបង្កើតពីវាយ៉ាងពិតប្រាកដ។`],
-  [/^NO MATCH: this file is different from the one the checksum was made from\. Do not trust it\.$/, "មិនត្រូវគ្នា៖ ឯកសារនេះខុសពីឯកសារដែល checksum ត្រូវបានបង្កើតពីវា។ កុំទុកចិត្តវា។"],
-  [/File dates are not stored, so the same files always give the same ZIP\./g, "កាលបរិច្ឆេទឯកសារមិនត្រូវបានរក្សាទុកទេ ដូច្នេះឯកសារដដែលតែងតែផ្តល់ ZIP ដូចគ្នា។"],
-  [/File dates and owners are not stored, so the same files always give the same archive\./g, "កាលបរិច្ឆេទ និងម្ចាស់ឯកសារមិនត្រូវបានរក្សាទុកទេ ដូច្នេះឯកសារដដែលតែងតែផ្តល់ប័ណ្ណសារដូចគ្នា។"],
+  [
+    /^MATCH: this file is exactly the one the (.+) checksum was made from\.$/,
+    (_m, a) => `ត្រូវគ្នា៖ ឯកសារនេះគឺជាឯកសារដែល checksum ${a} ត្រូវបានបង្កើតពីវាយ៉ាងពិតប្រាកដ។`,
+  ],
+  [
+    /^NO MATCH: this file is different from the one the checksum was made from\. Do not trust it\.$/,
+    "មិនត្រូវគ្នា៖ ឯកសារនេះខុសពីឯកសារដែល checksum ត្រូវបានបង្កើតពីវា។ កុំទុកចិត្តវា។",
+  ],
+  [
+    /File dates are not stored, so the same files always give the same ZIP\./g,
+    "កាលបរិច្ឆេទឯកសារមិនត្រូវបានរក្សាទុកទេ ដូច្នេះឯកសារដដែលតែងតែផ្តល់ ZIP ដូចគ្នា។",
+  ],
+  [
+    /File dates and owners are not stored, so the same files always give the same archive\./g,
+    "កាលបរិច្ឆេទ និងម្ចាស់ឯកសារមិនត្រូវបានរក្សាទុកទេ ដូច្នេះឯកសារដដែលតែងតែផ្តល់ប័ណ្ណសារដូចគ្នា។",
+  ],
   [/password protected/g, "មានពាក្យសម្ងាត់"],
   [/symbolic link/g, "តំណនិមិត្ត (symbolic link)"],
   [/special file/g, "ឯកសារពិសេស"],
@@ -120,7 +132,8 @@ export function localizeArchive(r: EngineResult): EngineResult {
   if (r instanceof FileOut) return new FileOut(r.blob, r.filename, r.summary ? localizeMeta(r.summary) : r.summary, r.batchItems);
   if (r instanceof TextOut) {
     let text = r.text;
-    if (r.mime === "application/json" && r.filename.endsWith("-contents.json")) text = JSON.stringify(localizeNode(JSON.parse(text)), null, 2);
+    if (r.mime === "application/json" && r.filename.endsWith("-contents.json"))
+      text = JSON.stringify(localizeNode(JSON.parse(text)), null, 2);
     else if (r.filename === "checksum-result.json") text = JSON.stringify(localizeNode(JSON.parse(text)), null, 2);
     else if (r.filename === "hashes.txt") text = text.replace(HASH_BYTES, (_m, name, n) => `${name}  (${n} បៃ)`);
     return new TextOut(text, r.filename, r.mime, localizeMeta(r.meta), r.batchItems);

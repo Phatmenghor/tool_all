@@ -35,7 +35,10 @@ function textOn(hex: string): string {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? "#111827" : "#ffffff";
 }
 
-const CHECKER: CSSProperties = { backgroundImage: "repeating-conic-gradient(hsl(var(--secondary)) 0% 25%, hsl(var(--card)) 0% 50%)", backgroundSize: "14px 14px" };
+const CHECKER: CSSProperties = {
+  backgroundImage: "repeating-conic-gradient(hsl(var(--secondary)) 0% 25%, hsl(var(--card)) 0% 50%)",
+  backgroundSize: "14px 14px",
+};
 
 /** A colour field: the system picker plus a text box that takes any CSS colour (hex, rgb(), hsl(), a name). */
 export function ColorTextInput(props: LayoutProps) {

@@ -105,12 +105,7 @@ const report = mk({
   ),
   opts: [
     ...COMMON,
-    tx(
-      "query",
-      defaultReportQuery,
-      "ONE SELECT statement.",
-      "សេចក្តីប្រកាស SELECT មួយ។",
-    ),
+    tx("query", defaultReportQuery, "ONE SELECT statement.", "សេចក្តីប្រកាស SELECT មួយ។"),
     DB.dir,
     nu("keepFiles", 30, 1, 3650, "Report files to keep.", "ឯកសាររបាយការណ៍ដែលត្រូវរក្សា។"),
   ],

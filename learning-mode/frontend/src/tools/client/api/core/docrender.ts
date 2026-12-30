@@ -162,7 +162,9 @@ const keepEdges = (s: string, esc: (t: string) => string): string => {
 };
 const adocInline = (c: Cell): string =>
   parts(c)
-    .map((p) => (typeof p === "string" ? keepEdges(p, escAdoc) : p.code ? `\`+${p.code.replace(/\+/g, "\\+").replace(/\r?\n/g, " ")}+\`` : ""))
+    .map((p) =>
+      typeof p === "string" ? keepEdges(p, escAdoc) : p.code ? `\`+${p.code.replace(/\+/g, "\\+").replace(/\r?\n/g, " ")}+\`` : "",
+    )
     .join("")
     .trim();
 export function toAsciiDoc(blocks: Block[]): string {

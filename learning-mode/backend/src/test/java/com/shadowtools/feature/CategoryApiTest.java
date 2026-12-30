@@ -209,7 +209,7 @@ class CategoryApiTest extends AbstractApiTest {
                         .path("data");
         assertThat(d.path("tool").path("name").asText()).isEqualTo("Merge PDF");
         assertThat(d.path("canonicalUrl").asText()).isEqualTo("https://example.test/merge-pdf");
-        assertThat(d.path("seoTitle").asText()).contains("Merge PDF").contains("ShadowTools");
+        assertThat(d.path("seoTitle").asText()).contains("Merge PDF").contains("Learning Mode");
         assertThat(d.path("seoDescription").asText().length()).isLessThanOrEqualTo(160);
         JsonNode def = d.path("definition");
         assertThat(def.path("files").path("min").asInt()).isEqualTo(2);
@@ -598,7 +598,7 @@ class CategoryApiTest extends AbstractApiTest {
 
     @Test
     void popularAndRecentOnlyIncludeUsableTools() throws Exception {
-        for (String path : new String[] {"popular", "recent"}) {
+        for (String path : new String[] {"popular"}) {
             JsonNode list =
                     body(mvc.perform(get("/api/v1/public/tools/" + path + "?limit=50")).andReturn())
                             .path("data");

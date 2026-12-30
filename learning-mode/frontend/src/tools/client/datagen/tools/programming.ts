@@ -93,8 +93,7 @@ function fakerTool(lib: Lib, ext: string, name: string, related: string[]): Body
           .join(
             "\n",
           )}\n\nfun main() {\n    val faker = Faker(Random(${c.seedNum}L))\n    val rows = (0 until ${c.count}).map { i ->\n        mapOf(\n${exprs.map((e) => `            "${e.f.name}" to ${e.idx ? `i + ${startN}` : (e.call ?? `${camel(e.f.name)}Samples[i % ${e.lit.length}]`)}`).join(",\n")}\n        )\n    }\n    rows.forEach(::println)\n}`;
-      case "csharp":
-      {
+      case "csharp": {
         const samples = exprs
           .filter((e) => !e.call && !e.idx)
           .map((e) => `string[] ${camel(e.f.name)}Samples = ${L(e)("c").replace("[", "{ ").replace(/\]$/, " }")};`)
@@ -178,7 +177,10 @@ const rowsJson = (x: Ctx) => JSON.stringify(x.rows, null, 2);
 /** JSON as a Python literal: only the bare words outside strings are renamed. */
 const PY_WORDS: Record<string, string> = { true: "True", false: "False", null: "None" };
 const pyJson = (v: unknown) =>
-  JSON.stringify(v, null, 4).replace(/("(?:\\.|[^"\\])*")|\b(true|false|null)\b/g, (_m, str: string | undefined, word: string) => str ?? PY_WORDS[word]);
+  JSON.stringify(v, null, 4).replace(
+    /("(?:\\.|[^"\\])*")|\b(true|false|null)\b/g,
+    (_m, str: string | undefined, word: string) => str ?? PY_WORDS[word],
+  );
 /** One field of a JUnit @CsvSource line: single-quoted when a comma, quote or edge space would change it. */
 const csvCell = (v: unknown) => {
   const s = String(v);

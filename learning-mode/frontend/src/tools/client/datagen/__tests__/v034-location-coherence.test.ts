@@ -12,7 +12,14 @@ it("keeps the name, country, coordinates and time zone of each reference locatio
   const rows = await generate("random-location-generator", "en", 80);
   expect(rows).toContainEqual({ name: "Sydney", country: "Australia", iso2: "AU", lat: -33.87, lng: 151.21, timezone: "Australia/Sydney" });
   expect(rows).toContainEqual({ name: "Beijing", country: "China", iso2: "CN", lat: 39.9, lng: 116.4, timezone: "Asia/Shanghai" });
-  expect(rows).toContainEqual({ name: "Abu Dhabi", country: "United Arab Emirates", iso2: "AE", lat: 24.47, lng: 54.37, timezone: "Asia/Dubai" });
+  expect(rows).toContainEqual({
+    name: "Abu Dhabi",
+    country: "United Arab Emirates",
+    iso2: "AE",
+    lat: 24.47,
+    lng: 54.37,
+    timezone: "Asia/Dubai",
+  });
   for (const row of rows) {
     expect(Number.isFinite(row.lat)).toBe(true);
     expect(Number.isFinite(row.lng)).toBe(true);
@@ -37,7 +44,11 @@ it("uses the school's city and region in the same row's address", async () => {
 
 it("keeps sales order cities in their countries", async () => {
   const records = await generate("sales-order-generator", "en", 400);
-  for (const [city, country] of [["Paris", "France"], ["Bangkok", "Thailand"], ["Sydney", "Australia"]]) {
+  for (const [city, country] of [
+    ["Paris", "France"],
+    ["Bangkok", "Thailand"],
+    ["Sydney", "Australia"],
+  ]) {
     const matches = records.filter((row) => row.city === city);
     expect(matches.length, city).toBeGreaterThan(0);
     for (const row of matches) expect(row.country, city).toBe(country);

@@ -9,7 +9,10 @@ async function run(cat: ClientCategory, slug: string, text: string, options: Rec
   return (await engine({ text, options: { input: text, ...options }, files: [] } as never)) as Out;
 }
 const controlled = async (p: Promise<unknown>) => {
-  const e = await p.then(() => null, (x: Error) => x);
+  const e = await p.then(
+    () => null,
+    (x: Error) => x,
+  );
   expect(e).toBeInstanceOf(Error);
   expect(["TypeError", "RangeError", "ReferenceError"]).not.toContain(e!.name);
 };
@@ -24,7 +27,10 @@ describe("large input does not overflow the stack", () => {
     await controlled(run("json-tools", "base64-to-json", Buffer.from([0xff, 0xfe, 0xff]).toString("base64")));
   });
   it("messagepack encodes a 200,000 item array", async () => {
-    const r = await run("encoding-tools", "messagepack-encoder-decoder", JSON.stringify(Array.from({ length: 200_000 }, () => 1)), { mode: "encode", format: "hex" });
+    const r = await run("encoding-tools", "messagepack-encoder-decoder", JSON.stringify(Array.from({ length: 200_000 }, () => 1)), {
+      mode: "encode",
+      format: "hex",
+    });
     // array 32 (0xdd), length 0x00030d40, then 200,000 positive fixints
     expect(r.text.replace(/\s/g, "").toLowerCase()).toBe("dd00030d40" + "01".repeat(200_000));
   });
@@ -36,7 +42,10 @@ describe("large input does not overflow the stack", () => {
   });
   it("docker command conversion keeps every argument", async () => {
     const lines = Array.from({ length: 150 }, () => "a ".repeat(1000)).join("\\\n");
-    const r = await run("docker-tools", "docker-command-to-bash", `docker run alpine echo \\\n${lines}`, { from: "bash", multiline: false });
+    const r = await run("docker-tools", "docker-command-to-bash", `docker run alpine echo \\\n${lines}`, {
+      from: "bash",
+      multiline: false,
+    });
     expect(r.text.trim().split(/\s+/)).toHaveLength(150_004);
   });
 });
@@ -62,7 +71,10 @@ describe("invalid input gives a controlled error or the default", () => {
   it("CSR decoder and chain validator report malformed bytes as a controlled error", async () => {
     const junk = "A".repeat(4000);
     for (const slug of ["certificate-signing-request-decoder", "certificate-chain-validator"]) {
-      const e = await run("crypto-tools", slug, junk, { chain: junk }).then(() => null, (x: Error) => x);
+      const e = await run("crypto-tools", slug, junk, { chain: junk }).then(
+        () => null,
+        (x: Error) => x,
+      );
       expect(e?.name).toBe("ClientToolError");
     }
   });
@@ -80,15 +92,23 @@ describe("long unbroken input finishes quickly", () => {
     ["api-tools", "api-token-expiration-checker"],
     ["encoding-tools", "encoding-error-troubleshooter"],
   ] as const) {
-    it(slug, async () => {
-      const t = performance.now();
-      await run(cat, slug, long).catch(() => undefined);
-      expect(performance.now() - t).toBeLessThan(10_000);
-    }, 30_000);
+    it(
+      slug,
+      async () => {
+        const t = performance.now();
+        await run(cat, slug, long).catch(() => undefined);
+        expect(performance.now() - t).toBeLessThan(10_000);
+      },
+      30_000,
+    );
   }
   it("docker login rejects nothing for a long letters-only variable name, quickly", async () => {
     const t = performance.now();
-    const r = await run("docker-tools", "docker-login-command-generator", "", { username: "u", source: "env", secretName: "x".repeat(5000) });
+    const r = await run("docker-tools", "docker-login-command-generator", "", {
+      username: "u",
+      source: "env",
+      secretName: "x".repeat(5000),
+    });
     expect(r.text).toContain("--password-stdin");
     expect(performance.now() - t).toBeLessThan(10_000);
   }, 30_000);

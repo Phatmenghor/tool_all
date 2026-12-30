@@ -2,7 +2,19 @@
 import type { DnsScanResult, DnsType, TlsScanResult } from "@/features/scanner";
 import type { Opts } from "../../shared/opts";
 import { inputD, invalid, opt, tool } from "../core/c-kit";
-import { NOT_SEEN, domainOf, failScan, failText, fetchDns, fetchRdap, fetchTls, hostOf, isIp, targetUrl, type RdapResult } from "../core/c-net";
+import {
+  NOT_SEEN,
+  domainOf,
+  failScan,
+  failText,
+  fetchDns,
+  fetchRdap,
+  fetchTls,
+  hostOf,
+  isIp,
+  targetUrl,
+  type RdapResult,
+} from "../core/c-net";
 import type { Pair, Sample, UrlTool } from "../core/spec";
 
 const SCAN_LIMIT: Pair = [

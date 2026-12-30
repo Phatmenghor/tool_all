@@ -150,7 +150,9 @@ function convertUnixTimestamp(
     }
     const mult = unit === "s" ? 1_000_000 : unit === "ms" ? 1_000 : unit === "us" ? 1 : 0.001;
     micros = Math.round(num * mult);
-    kind = tx(`Unix timestamp in ${unit === "s" ? "seconds" : unit === "ms" ? "milliseconds" : unit === "us" ? "microseconds" : "nanoseconds"}`);
+    kind = tx(
+      `Unix timestamp in ${unit === "s" ? "seconds" : unit === "ms" ? "milliseconds" : unit === "us" ? "microseconds" : "nanoseconds"}`,
+    );
   } else {
     const parsed = parseIsoDateTime(raw, tzMin);
     if (!parsed) throw badTs();

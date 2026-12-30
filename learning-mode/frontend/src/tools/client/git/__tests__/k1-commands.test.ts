@@ -72,7 +72,12 @@ describe("Git known answers", () => {
 });
 
 it("git-command-builder", async () => {
-  const output = await run("git-command-builder", { subcommand: "log", flags: "--max-count=6", args: "release/5", paths: "src/release.txt" });
+  const output = await run("git-command-builder", {
+    subcommand: "log",
+    flags: "--max-count=6",
+    args: "release/5",
+    paths: "src/release.txt",
+  });
   expect(output.trim()).toBe("git log --max-count=6 release/5 -- src/release.txt");
 });
 

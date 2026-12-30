@@ -91,11 +91,7 @@ export function ToolDetailsSection({ locale, definition, content }: ToolDetailsS
     const html = guideHtml(s.bodyHtmlKh, s.bodyHtmlEn);
     if (!title && !html) return null;
     return (
-      <GuideCollapsible
-        key={s.id}
-        defaultOpen
-        title={title || t("guide.aboutTitle")}
-      >
+      <GuideCollapsible key={s.id} defaultOpen title={title || t("guide.aboutTitle")}>
         {html && (
           <div
             className="rt-content prose prose-sm dark:prose-invert max-w-none leading-relaxed text-muted-foreground"

@@ -73,7 +73,11 @@ const THEME = EditorView.theme({
   ".cm-content": { caretColor: "var(--code-cursor)", padding: "8px 0" },
   ".cm-line": { padding: "0 14px" },
   ".cm-cursor": { borderLeftColor: "var(--code-cursor)", borderLeftWidth: "2px" },
-  ".cm-gutters": { backgroundColor: "var(--code-gutter)", color: "var(--code-line-number)", borderRight: "1px solid var(--code-gutter-border)" },
+  ".cm-gutters": {
+    backgroundColor: "var(--code-gutter)",
+    color: "var(--code-line-number)",
+    borderRight: "1px solid var(--code-gutter-border)",
+  },
   ".cm-activeLine": { backgroundColor: "color-mix(in srgb, var(--code-active-line) 60%, transparent)" },
   ".cm-activeLineGutter": { backgroundColor: "var(--code-active-line)", color: "var(--code-line-number-active)" },
   "& .cm-selectionBackground, &.cm-focused .cm-selectionBackground": { backgroundColor: "var(--code-selection) !important" },

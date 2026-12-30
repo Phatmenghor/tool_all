@@ -577,16 +577,19 @@ const analyzer = tool({
       image: string,
     ) => {
       if ((reps ?? 1) < 2)
-        hits.push(`${name}: ${pick([
-          `${reps ?? 1} replica: no redundancy during node failure or update.`,
-          `មាន replica ចំនួន ${reps ?? 1}៖ គ្មាន replica បម្រុងពេល node មានបញ្ហា ឬពេលធ្វើបច្ចុប្បន្នភាព។`,
-        ])}`);
+        hits.push(
+          `${name}: ${pick([
+            `${reps ?? 1} replica: no redundancy during node failure or update.`,
+            `មាន replica ចំនួន ${reps ?? 1}៖ គ្មាន replica បម្រុងពេល node មានបញ្ហា ឬពេលធ្វើបច្ចុប្បន្នភាព។`,
+          ])}`,
+        );
       if (!limits) hits.push(`${name}: ${pick(["no resource limits.", "គ្មានការកំណត់កម្រិតប្រើប្រាស់ធនធាន។"])}`);
       if (!health) hits.push(`${name}: ${pick(["no health check.", "គ្មានការត្រួតពិនិត្យស្ថានភាពដំណើរការ។"])}`);
       if (!update)
         hits.push(`${name}: ${pick(["no update policy (defaults: stop-first).", "គ្មានគោលការណ៍ធ្វើបច្ចុប្បន្នភាព (លំនាំដើម៖ stop-first)។"])}`);
       else if (!rollback) hits.push(`${name}: ${pick(["failure action is not rollback.", "ការកំណត់ពេលមានបញ្ហាមិនប្រើ rollback ទេ។"])}`);
-      if (!place) hits.push(`${name}: ${pick(["no placement constraints (may run on managers).", "គ្មានលក្ខខណ្ឌកំណត់ទីតាំង (អាចដំណើរការលើ manager)។"])}`);
+      if (!place)
+        hits.push(`${name}: ${pick(["no placement constraints (may run on managers).", "គ្មានលក្ខខណ្ឌកំណត់ទីតាំង (អាចដំណើរការលើ manager)។"])}`);
       if (!/[:@]/.test(image.split("/").pop() ?? "") || /:latest$/.test(image))
         hits.push(`${name}: ${pick(["image has no fixed version.", "image មិនបានកំណត់កំណែជាក់លាក់។"])}`);
     };

@@ -17,5 +17,8 @@ it.each(["en", "km"])("keeps HTTP evidence and standards in %s", async (lang) =>
   expect(text).toMatch(/2 +TCP \+ TLS .*HPACK.*RFC 9113/);
   expect(text).toMatch(/3 +QUIC .*UDP .*QPACK.*RFC 9114/);
   expect(text).toContain(lang === "km" ? "បានព្រមព្រៀង" : "negotiated");
-  if (lang === "km") expect(text).not.toMatch(/Transport|binary frames|advertised|response status line|Evidence|Findings|Versions at a glance|Check it locally|needs a curl/);
+  if (lang === "km")
+    expect(text).not.toMatch(
+      /Transport|binary frames|advertised|response status line|Evidence|Findings|Versions at a glance|Check it locally|needs a curl/,
+    );
 });

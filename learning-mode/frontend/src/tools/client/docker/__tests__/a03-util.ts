@@ -15,9 +15,7 @@ export async function check([slug, options, input, want]: Row): Promise<void> {
   const got = await output(slug, options, input);
   const lines = got.split("\n").map((l) => l.trim());
   expect(want.length).toBeGreaterThan(0);
-  const missing = want.filter((w) =>
-    typeof w === "string" ? !lines.includes(w) : "has" in w ? !got.includes(w.has) : got.includes(w.no),
-  );
+  const missing = want.filter((w) => (typeof w === "string" ? !lines.includes(w) : "has" in w ? !got.includes(w.has) : got.includes(w.no)));
   const code = lines.filter((l) => l && !l.startsWith("#") && !l.startsWith("echo")).join("\n");
   expect(missing, `OUTPUT:\n${code}`).toEqual([]);
 }

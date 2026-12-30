@@ -330,7 +330,11 @@ export const logTools: Record<string, Body> = {
       const date = new Date(c.t);
       const prefix = `${iso(c.t)} ${level}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())} ${c.x.int(1, 99)} ${c.x.pick(["kubelet.go", "controller.go", "reconciler.go"])}:${c.x.int(10, 900)}] pod=default/${c.service}-${hex(c.x, 5)}`;
       const message =
-        level === "E" ? "Back-off restarting failed container" : level === "W" ? "Readiness probe failed" : c.x.pick(["Pod started", "Successfully pulled image"]);
+        level === "E"
+          ? "Back-off restarting failed container"
+          : level === "W"
+            ? "Readiness probe failed"
+            : c.x.pick(["Pod started", "Successfully pulled image"]);
       return `${prefix} ${message}`;
     },
   }),

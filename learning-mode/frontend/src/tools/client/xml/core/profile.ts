@@ -4,7 +4,10 @@ import { ClientToolError } from "../../shared/report";
 import { khConstruct } from "./kh";
 
 export function unsupportedXml(construct: string): never {
-  throw new ClientToolError("UNSUPPORTED_XML_CONSTRUCT", runtimeT("xmlTools.errors.unsupportedConstruct", { construct: khConstruct(construct) }));
+  throw new ClientToolError(
+    "UNSUPPORTED_XML_CONSTRUCT",
+    runtimeT("xmlTools.errors.unsupportedConstruct", { construct: khConstruct(construct) }),
+  );
 }
 
 /** Rejects attributes outside a local schema or stylesheet grammar. */

@@ -14,8 +14,7 @@ import { DiffView } from "../../viewers/diff-view";
 import { XmlResultPane } from "./panels";
 
 type XmlNode =
-  | { name: string; namespace: string | null; attributes: Record<string, string>; children: XmlNode[] }
-  | { type: string; value: string };
+  { name: string; namespace: string | null; attributes: Record<string, string>; children: XmlNode[] } | { type: string; value: string };
 
 function XmlBranch({ node, initialOpen = false }: { node: XmlNode; initialOpen?: boolean }) {
   const [open, setOpen] = useState(initialOpen);
@@ -118,7 +117,7 @@ export function XPathOutput(props: LayoutProps) {
                     </p>
                   ) : (
                     <div className="h-full min-w-0 overflow-auto p-4">
-                      <p className="mb-3 text-xs text-muted-foreground tabular-nums">
+                      <p className="mb-3 text-xs tabular-nums text-muted-foreground">
                         {kh ? `លទ្ធផលត្រូវគ្នា៖ ${list.length}` : `Matches: ${list.length}`}
                       </p>
                       <ol className="ml-6 list-decimal space-y-3">
@@ -175,7 +174,7 @@ export function XmlDiffOutput(props: LayoutProps) {
                           {kh ? "ឯកសារ XML ទាំងពីរដូចគ្នា។" : "Both XML documents match."}
                         </span>
                       ) : (
-                        <span className="text-muted-foreground tabular-nums">
+                        <span className="tabular-nums text-muted-foreground">
                           {kh ? `បន្ទាត់ខុសគ្នា៖ ${changedCount}` : `Changed lines: ${changedCount}`}
                         </span>
                       )}
@@ -207,9 +206,7 @@ function SplitDocumentCard({ text, index }: { text: string; index: number }) {
   return (
     <li className="min-w-0 space-y-2 rounded-2xl border border-border bg-card p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-medium text-foreground tabular-nums">
-          {kh ? `ឯកសារ #${index + 1}` : `Document #${index + 1}`}
-        </span>
+        <span className="text-xs font-medium tabular-nums text-foreground">{kh ? `ឯកសារ #${index + 1}` : `Document #${index + 1}`}</span>
         <div className="flex flex-wrap items-center gap-1.5">
           <AppButton
             type="button"
@@ -258,12 +255,10 @@ export function XmlSplitterOutput(props: LayoutProps) {
                 label,
                 render: () =>
                   documents.length === 0 ? (
-                    <p className="p-4 text-sm text-muted-foreground">
-                      {kh ? "គ្មានធាតុកូនដើម្បីបំបែកទេ។" : "No child elements to split."}
-                    </p>
+                    <p className="p-4 text-sm text-muted-foreground">{kh ? "គ្មានធាតុកូនដើម្បីបំបែកទេ។" : "No child elements to split."}</p>
                   ) : (
                     <div className="h-full min-w-0 overflow-auto p-3 sm:p-4">
-                      <p className="mb-3 text-xs text-muted-foreground tabular-nums">
+                      <p className="mb-3 text-xs tabular-nums text-muted-foreground">
                         {kh ? `ឯកសារសរុប៖ ${documents.length}` : `Total documents: ${documents.length}`}
                       </p>
                       <ul className="space-y-3">
@@ -308,7 +303,7 @@ export function XmlReferenceOutput(props: LayoutProps) {
                     </p>
                   ) : (
                     <div className="h-full min-w-0 overflow-auto">
-                      <p className="border-b border-border px-3 py-2 text-xs text-muted-foreground tabular-nums">
+                      <p className="border-b border-border px-3 py-2 text-xs tabular-nums text-muted-foreground">
                         {kh ? `ធាតុដែលត្រូវគ្នា៖ ${matches.length}` : `Matching entries: ${matches.length}`}
                       </p>
                       <ul className="min-w-0 divide-y divide-border">
@@ -362,12 +357,14 @@ function SoapTesterReport({ data }: { data: Record<string, unknown> }) {
         <span
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium",
-            fault
-              ? "border-warning/30 bg-warning-50 text-warning"
-              : "border-success/30 bg-success-50 text-success",
+            fault ? "border-warning/30 bg-warning-50 text-warning" : "border-success/30 bg-success-50 text-success",
           )}
         >
-          {fault ? <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> : <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
+          {fault ? (
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
           {fault ? (kh ? "រកឃើញកំហុស SOAP" : "SOAP fault detected") : kh ? "គ្មានកំហុស SOAP" : "No SOAP fault"}
         </span>
       </div>
@@ -445,9 +442,7 @@ function SecurityIndicatorReport({ data }: { data: Record<string, unknown> }) {
         <span
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tabular-nums",
-            flaggedCount > 0
-              ? "border-warning/30 bg-warning-50 text-warning"
-              : "border-success/30 bg-success-50 text-success",
+            flaggedCount > 0 ? "border-warning/30 bg-warning-50 text-warning" : "border-success/30 bg-success-50 text-success",
           )}
         >
           {flaggedCount > 0 ? (
@@ -474,9 +469,7 @@ function SecurityIndicatorReport({ data }: { data: Record<string, unknown> }) {
               <span
                 className={cn(
                   "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium",
-                  flagged
-                    ? "border-warning/30 bg-warning-50 text-warning"
-                    : "border-border bg-muted/50 text-muted-foreground",
+                  flagged ? "border-warning/30 bg-warning-50 text-warning" : "border-border bg-muted/50 text-muted-foreground",
                 )}
               >
                 {flagged ? (kh ? "រកឃើញ" : "Flagged") : kh ? "មិនរកឃើញ" : "Not detected"}

@@ -14,7 +14,13 @@ describe("F001 JSON converters", () => {
     const form = new DOMParser().parseFromString((await run("json-to-html-form")).text, "text/html").querySelector("form")!;
     const get = (n: string) => form.querySelector(`[name="${n}"]`) as HTMLInputElement;
     expect(form.querySelectorAll("[name]")).toHaveLength(Object.keys(input).length);
-    expect([get("name").type, get("email").type, get("age").type, get("active").type, get("joined").type]).toEqual(["text", "email", "number", "checkbox", "date"]);
+    expect([get("name").type, get("email").type, get("age").type, get("active").type, get("joined").type]).toEqual([
+      "text",
+      "email",
+      "number",
+      "checkbox",
+      "date",
+    ]);
     expect([get("name").value, get("age").value, get("active").checked]).toEqual(["Ann", "30", true]);
     expect(JSON.parse(get("address").value)).toEqual(input.address);
   });

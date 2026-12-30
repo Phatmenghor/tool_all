@@ -246,7 +246,11 @@ const mismatch = tool({
         if (d <= tol && d >= -tol) hit += 1;
         else offs.push(Math.round(d / 60000));
       }
-      return [`${label} (${z.id})`, `${hit} / ${obs.length}`, offs.length ? `${Math.min(...offs)} .. ${Math.max(...offs)} ${bilingual("min", "នាទី")}` : "-"];
+      return [
+        `${label} (${z.id})`,
+        `${hit} / ${obs.length}`,
+        offs.length ? `${Math.min(...offs)} .. ${Math.max(...offs)} ${bilingual("min", "នាទី")}` : "-",
+      ];
     });
     const best = rows.map((r, i) => ({ i, hit: Number(String(r[1]).split(" ")[0]) })).sort((a, b) => b.hit - a.hit)[0];
     return out(
@@ -401,7 +405,13 @@ const dupAnalyzer = tool({
       for (let i = 1; i < v.length; i += 1) {
         const d = v[i].t - v[i - 1].t;
         if (d > w) continue;
-        rows.push([k.slice(0, 60), isoZ(v[i - 1].t), isoZ(v[i].t), `${d / 1000} ${isKh() ? "វិនាទី" : "s"}`, `${v[i - 1].user || "-"} / ${v[i].user || "-"}`]);
+        rows.push([
+          k.slice(0, 60),
+          isoZ(v[i - 1].t),
+          isoZ(v[i].t),
+          `${d / 1000} ${isKh() ? "វិនាទី" : "s"}`,
+          `${v[i - 1].user || "-"} / ${v[i].user || "-"}`,
+        ]);
         reasons.add(v[i].user !== v[i - 1].user ? "users" : d === 0 ? "same-second" : "close");
       }
     }

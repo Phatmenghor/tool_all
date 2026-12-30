@@ -160,7 +160,12 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Dialects at a glance", "Dialect ក្នុងមួយភ្លែត"],
-      head: [["System", "ប្រព័ន្ធ"], ["Fields", "វាល"], ["Order", "លំដាប់វាល"], ["Notes", "កំណត់ចំណាំ"]],
+      head: [
+        ["System", "ប្រព័ន្ធ"],
+        ["Fields", "វាល"],
+        ["Order", "លំដាប់វាល"],
+        ["Notes", "កំណត់ចំណាំ"],
+      ],
       rows: [
         ["Vixie cron", "5", "m h dom mon dow", ["OR rule for the two day fields", "ច្បាប់ OR សម្រាប់វាលថ្ងៃទាំងពីរ"]],
         ["Quartz", "6-7", "s m h dom mon dow [year]", ["? L W # supported, dow 1-7 = SUN-SAT", "គាំទ្រ ? L W # dow 1-7 = SUN-SAT"]],
@@ -454,7 +459,10 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Macro table", "តារាង macro"],
-      head: [["Macro", "Macro"], ["Equivalent", "សមមូល"]],
+      head: [
+        ["Macro", "Macro"],
+        ["Equivalent", "សមមូល"],
+      ],
       rows: [
         ["@yearly / @annually", "0 0 1 1 *"],
         ["@monthly", "0 0 1 * *"],
@@ -652,7 +660,12 @@ export const REFS_A: Record<string, RefDef> = {
     },
     table: {
       title: ["Runs per period", "ចំនួនដំណើរការក្នុងមួយរយៈ"],
-      head: [["Expression", "កន្សោម"], ["Per day", "ក្នុងមួយថ្ងៃ"], ["Per week", "ក្នុងមួយសប្តាហ៍"], ["Per 30-day month", "ក្នុងមួយខែ 30 ថ្ងៃ"]],
+      head: [
+        ["Expression", "កន្សោម"],
+        ["Per day", "ក្នុងមួយថ្ងៃ"],
+        ["Per week", "ក្នុងមួយសប្តាហ៍"],
+        ["Per 30-day month", "ក្នុងមួយខែ 30 ថ្ងៃ"],
+      ],
       rows: [
         ["* * * * *", "1,440", "10,080", "43,200"],
         ["*/5 * * * *", "288", "2,016", "8,640"],

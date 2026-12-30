@@ -27,7 +27,11 @@ async function run(slug: string, files: File[], options: Record<string, unknown>
   const tool = await loadCategoryTool("document-office-tools", slug);
   return tool.run({ text: "", files, options }) as Promise<any>;
 }
-const err = async (slug: string, files: File[]) => run(slug, files).then(() => "", (e: Error) => e.message);
+const err = async (slug: string, files: File[]) =>
+  run(slug, files).then(
+    () => "",
+    (e: Error) => e.message,
+  );
 
 it("file-type label in the upload message is Khmer in km and unchanged in English", async () => {
   setLang("en");

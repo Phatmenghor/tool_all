@@ -35,10 +35,19 @@ describe("UUID & ID tools in Khmer", () => {
 
   it("indexing analyzer, storage estimator and collision tools have no English advice", async () => {
     setLang("km");
-    for (const slug of ["database-id-indexing-analyzer", "uuid-storage-size-calculator", "uuid-collision-probability-calculator", "uuid-version-detector", "id-collision-analyzer", "distributed-id-collision-calculator"]) {
+    for (const slug of [
+      "database-id-indexing-analyzer",
+      "uuid-storage-size-calculator",
+      "uuid-collision-probability-calculator",
+      "uuid-version-detector",
+      "id-collision-analyzer",
+      "distributed-id-collision-calculator",
+    ]) {
       for (const i of [0, 1]) {
         const km = await sample(slug, i);
-        expect(km, `${slug}#${i}`).not.toMatch(/static (analysis|pattern)|Key bytes only|Birthday approximation|Unix time-ordered|name-based/);
+        expect(km, `${slug}#${i}`).not.toMatch(
+          /static (analysis|pattern)|Key bytes only|Birthday approximation|Unix time-ordered|name-based/,
+        );
       }
     }
   });

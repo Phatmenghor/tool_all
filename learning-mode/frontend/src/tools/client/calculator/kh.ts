@@ -19,8 +19,7 @@ const WEEKDAY_KH: Record<string, string> = {
 };
 export const weekdayText = (en: string): string => (khActive() ? (WEEKDAY_KH[en] ?? en) : en);
 
-export const angleText = (a: "deg" | "rad"): string =>
-  a === "deg" ? tx("degrees", "ដឺក្រេ") : tx("radians", "រ៉ាដ្យង់");
+export const angleText = (a: "deg" | "rad"): string => (a === "deg" ? tx("degrees", "ដឺក្រេ") : tx("radians", "រ៉ាដ្យង់"));
 
 /** "5 years 3 months" / "5 years, 3 months, 17 days" (Khmer has no plural; the comma form is the age report). */
 export function spanText(y: number, m: number, d?: number): string {

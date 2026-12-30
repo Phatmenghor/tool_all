@@ -289,10 +289,7 @@ export const entertainmentTools: Record<string, Body> = {
     ...schoolRecords,
     // Existing tool definitions and saved settings can supply the original default explicitly.
     run: (options, input) =>
-      schoolRecords.run(
-        options.raw.fields === LEGACY_SCHOOL_FIELDS ? new Opts({ ...options.raw, fields: SCHOOL_FIELDS }) : options,
-        input,
-      ),
+      schoolRecords.run(options.raw.fields === LEGACY_SCHOOL_FIELDS ? new Opts({ ...options.raw, fields: SCHOOL_FIELDS }) : options, input),
   },
   "university-data-generator": rec({
     fields: "universityId:seq(1),university,city,country,founded:year(1900;2015),students:int(500;40000),faculty",
@@ -428,7 +425,12 @@ export const entertainmentTools: Record<string, Body> = {
         ["Final exams", "ប្រឡងចុងឆ្នាំ", `${y}-11-16`, `${y}-11-27`],
         ["Year ends", "បញ្ចប់ឆ្នាំសិក្សា", `${y}-12-18`, `${y}-12-18`],
       ];
-      const rows = ev.map(([en, k, s, e]) => ({ event: kh ? k : en, start: s, end: e, note: notice("Indicative dates for testing only", "កាលបរិច្ឆេទប្រហាក់ប្រហែលសម្រាប់តែការសាកល្បង") }));
+      const rows = ev.map(([en, k, s, e]) => ({
+        event: kh ? k : en,
+        start: s,
+        end: e,
+        note: notice("Indicative dates for testing only", "កាលបរិច្ឆេទប្រហាក់ប្រហែលសម្រាប់តែការសាកល្បង"),
+      }));
       if (run.format === "csv")
         return text(
           "event,start,end,note\n" + rows.map((r) => `${r.event},${r.start},${r.end},${r.note}`).join("\n"),

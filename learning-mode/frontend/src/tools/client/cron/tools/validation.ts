@@ -208,7 +208,9 @@ export const validationTools: Record<string, CronTool> = {
       const line = exprLines(text)[0] ?? "";
       const res = [`${say(["Expression", "កន្សោម"], lang)}: ${line}`, ""];
       for (const a of acceptedBy(line))
-        res.push(`${a.ok ? say(["OK    ", "ត្រឹមត្រូវ  "], lang) : say(["FAIL  ", "បរាជ័យ  "], lang)} ${say(DIALECT_NAMES[a.id], lang).padEnd(24)} ${a.ok ? "" : a.first ? say(a.first.msg, lang) : ""}`);
+        res.push(
+          `${a.ok ? say(["OK    ", "ត្រឹមត្រូវ  "], lang) : say(["FAIL  ", "បរាជ័យ  "], lang)} ${say(DIALECT_NAMES[a.id], lang).padEnd(24)} ${a.ok ? "" : a.first ? say(a.first.msg, lang) : ""}`,
+        );
       return out(res.join("\n"), "cron-syntax.txt", { accepted: acceptedBy(line).filter((a) => a.ok).length });
     },
   }),

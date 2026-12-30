@@ -16,8 +16,14 @@ const rows = (html: string) =>
 describe("F001 reference pages state the documented facts", () => {
   it.each([
     ["anacron-reference", [/\/etc\/anacrontab/, /period delay job-identifier command/, /\/var\/spool\/anacron/, /@monthly/]],
-    ["aws-eventbridge-scheduler-reference", [/six fields/, /must be \?/, /1-7 is SUN-SAT/, /singular for 1/, /at\(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\)/]],
-    ["azure-ncrontab-reference", [/\{second\} \{minute\} \{hour\} \{day\} \{month\} \{day-of-week\}/, /default is UTC/, /WEBSITE_TIME_ZONE/]],
+    [
+      "aws-eventbridge-scheduler-reference",
+      [/six fields/, /must be \?/, /1-7 is SUN-SAT/, /singular for 1/, /at\(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\)/],
+    ],
+    [
+      "azure-ncrontab-reference",
+      [/\{second\} \{minute\} \{hour\} \{day\} \{month\} \{day-of-week\}/, /default is UTC/, /WEBSITE_TIME_ZONE/],
+    ],
     ["cron-daylight-saving-time-reference", [/less than three hours/, /skipped jobs run immediately/, /not run twice/]],
   ])("%s", async (slug, facts) => {
     const text = await run(slug);
@@ -29,10 +35,20 @@ describe("F001 cloud schedule generators", () => {
   // AWS counts weekdays 1=SUN, so Monday-Friday is 2-6 and Sunday is 1
   it("aws-eventbridge-rule-generator", async () => {
     const r = cfn(await run("aws-eventbridge-rule-generator", { schedule: "15 8 * * 1-5", ruleName: "report" }));
-    expect(r.ScheduleRule).toMatchObject({ Type: "AWS::Events::Rule", Properties: { Name: "report", ScheduleExpression: "cron(15 8 ? * 2-6 *)" } });
+    expect(r.ScheduleRule).toMatchObject({
+      Type: "AWS::Events::Rule",
+      Properties: { Name: "report", ScheduleExpression: "cron(15 8 ? * 2-6 *)" },
+    });
   });
   it("aws-eventbridge-scheduler-generator", async () => {
-    const r = cfn(await run("aws-eventbridge-scheduler-generator", { schedule: "45 23 1 * *", timezone: "Asia/Phnom_Penh", flexMinutes: 15, retries: 5 }));
+    const r = cfn(
+      await run("aws-eventbridge-scheduler-generator", {
+        schedule: "45 23 1 * *",
+        timezone: "Asia/Phnom_Penh",
+        flexMinutes: 15,
+        retries: 5,
+      }),
+    );
     expect(r.Schedule.Type).toBe("AWS::Scheduler::Schedule");
     expect(r.Schedule.Properties).toMatchObject({
       ScheduleExpression: "cron(45 23 1 * ? *)",
@@ -51,7 +67,14 @@ describe("F001 cloud schedule generators", () => {
     expect(await run("aws-rate-expression-generator", { value: 7, unit: "day" })).toContain("rate(7 days)");
   });
   it("azure-devops-scheduled-pipeline-generator", async () => {
-    const y = parse(await run("azure-devops-scheduled-pipeline-generator", { schedule: "5 4 * * 1", branch: "release", displayName: "Weekly", always: true }));
+    const y = parse(
+      await run("azure-devops-scheduled-pipeline-generator", {
+        schedule: "5 4 * * 1",
+        branch: "release",
+        displayName: "Weekly",
+        always: true,
+      }),
+    );
     expect(y.schedules).toEqual([{ cron: "5 4 * * 1", displayName: "Weekly", branches: { include: ["release"] }, always: true }]);
   });
   it("azure-functions-timer-trigger-generator writes six-field NCRONTAB, seconds first", async () => {
@@ -70,7 +93,11 @@ describe("F001 cloud schedule generators", () => {
     });
   });
   it("bitbucket-scheduled-pipeline-configuration-generator", async () => {
-    const text = await run("bitbucket-scheduled-pipeline-configuration-generator", { schedule: "15 8 * * 1-5", pipeline: "weekday", branch: "develop" });
+    const text = await run("bitbucket-scheduled-pipeline-configuration-generator", {
+      schedule: "15 8 * * 1-5",
+      pipeline: "weekday",
+      branch: "develop",
+    });
     const body = JSON.parse(text.match(/-d '(\{.*\})'/)![1]);
     // Quartz order: second minute hour day month weekday, 1=SUN
     expect(body.cron_pattern).toBe("0 15 8 ? * 2-6");
@@ -99,8 +126,16 @@ describe("F001 schedule calculators", () => {
     expect(text).toContain("2026-01-19 02:00:00 +07:00  (2026-01-18T19:00:00Z)");
   });
   it("cron-boundary-date-tester: weekdays and the 23 hour day of the US spring change", async () => {
-    const text = await run("cron-boundary-date-tester", { input: "2026-12-31\n2028-02-29\n2026-11-01", schedule: "30 4 * * *", scheduleZone: "America/New_York" });
-    expect(rows(text)).toEqual([["2026-12-31", "Thu", "1", "24 h"], ["2028-02-29", "Tue", "1", "24 h"], ["2026-11-01", "Sun", "1", "25 h"]]);
+    const text = await run("cron-boundary-date-tester", {
+      input: "2026-12-31\n2028-02-29\n2026-11-01",
+      schedule: "30 4 * * *",
+      scheduleZone: "America/New_York",
+    });
+    expect(rows(text)).toEqual([
+      ["2026-12-31", "Thu", "1", "24 h"],
+      ["2028-02-29", "Tue", "1", "24 h"],
+      ["2026-11-01", "Sun", "1", "25 h"],
+    ]);
   });
   it("cron-business-day-schedule-tester matches the calendar of February 2028", async () => {
     const got = rows(await run("cron-business-day-schedule-tester", { schedule: "0 9 * * 1-5", year: "2028", month: "2" }));
@@ -118,23 +153,38 @@ describe("F001 schedule calculators", () => {
   it("cron-concurrent-execution-simulator: 12 minute jobs every 5 minutes", async () => {
     const values = { schedule: "*/5 * * * *", durationMinutes: 12, days: 1, from: "2026-01-15T00:00:00Z" };
     // allow: all 288 start and ceil(12 / 5) = 3 overlap; forbid: only every third start (each 15 minutes) gets in
-    expect(await run("cron-concurrent-execution-simulator", { ...values, policy: "allow" })).toContain("288 started, 0 skipped, 0 replaced; most active at the same time: 3");
+    expect(await run("cron-concurrent-execution-simulator", { ...values, policy: "allow" })).toContain(
+      "288 started, 0 skipped, 0 replaced; most active at the same time: 3",
+    );
     expect(await run("cron-concurrent-execution-simulator", { ...values, policy: "forbid" })).toContain("96 started, 192 skipped");
   });
   it("cron-daylight-saving-time-simulator: New York changes on 8 March and 1 November 2026", async () => {
-    const got = rows(await run("cron-daylight-saving-time-simulator", { schedule: "30 2 * * *", scheduleZone: "America/New_York", from: "2026-01-15T00:00:00Z" }));
+    const got = rows(
+      await run("cron-daylight-saving-time-simulator", {
+        schedule: "30 2 * * *",
+        scheduleZone: "America/New_York",
+        from: "2026-01-15T00:00:00Z",
+      }),
+    );
     expect(got).toContainEqual(["spring forward", "2026-03-08 03:00:00", "2026-03-08T07:00:00Z", "-04:00", "gap-after"]);
     expect(got).toContainEqual(["fall back", "2026-11-01 02:30:00", "2026-11-01T07:30:00Z", "-05:00", "-"]);
   });
   it("cron-daylight-saving-time-error-analyzer finds the London gap of 29 March 2026", async () => {
-    const text = await run("cron-daylight-saving-time-error-analyzer", { schedule: "30 1 * * *", scheduleZone: "Europe/London", from: "2026-01-01T00:00:00Z", days: 120 });
+    const text = await run("cron-daylight-saving-time-error-analyzer", {
+      schedule: "30 1 * * *",
+      scheduleZone: "Europe/London",
+      from: "2026-01-01T00:00:00Z",
+      days: 120,
+    });
     expect(text).toMatch(/\| 2026-03-29T01:00:00Z \| 2026-03-29 02:00:00 \| gap-after/);
   });
 });
 
 describe("F001 log and crontab analyzers", () => {
   it("cron-bad-file-mode-analyzer", async () => {
-    const text = await run("cron-bad-file-mode-analyzer", { input: "ok line\ncron[1]: (*system*x) INSECURE MODE (group/other writable) (/etc/cron.d/x)" });
+    const text = await run("cron-bad-file-mode-analyzer", {
+      input: "ok line\ncron[1]: (*system*x) INSECURE MODE (group/other writable) (/etc/cron.d/x)",
+    });
     expect(text).toMatch(/mode, owner or hard links\. \| 1 \| line 2:/);
     expect(text).toContain("mode 0644");
   });
@@ -149,7 +199,8 @@ describe("F001 log and crontab analyzers", () => {
   });
   it("cron-command-injection-risk-analyzer", async () => {
     const text = await run("cron-command-injection-risk-analyzer", {
-      input: '0 1 * * * app rm -f $TARGET\n0 2 * * * app rm -f "$TARGET"\n0 3 * * * app find /x | xargs rm\n0 4 * * * app find /x -print0 | xargs -0 rm\n',
+      input:
+        '0 1 * * * app rm -f $TARGET\n0 2 * * * app rm -f "$TARGET"\n0 3 * * * app find /x | xargs rm\n0 4 * * * app find /x -print0 | xargs -0 rm\n',
       system: true,
     });
     expect([...text.matchAll(/^\| \w+ \| (\d+) \|/gm)].map((m) => m[1]).sort()).toEqual(["1", "3"]);
@@ -157,7 +208,9 @@ describe("F001 log and crontab analyzers", () => {
   it("cron-duplicate-execution-analyzer reports only the doubled start", async () => {
     const line = (at: string, pid: number, cmd: string) => `Jan 15 ${at} web1 CRON[${pid}]: (root) CMD (${cmd})`;
     const text = await run("cron-duplicate-execution-analyzer", {
-      input: [line("02:00:01", 1, "/a.sh"), line("03:00:01", 2, "/b.sh"), line("03:00:01", 3, "/b.sh"), line("04:00:01", 4, "/a.sh")].join("\n"),
+      input: [line("02:00:01", 1, "/a.sh"), line("03:00:01", 2, "/b.sh"), line("03:00:01", 3, "/b.sh"), line("04:00:01", 4, "/a.sh")].join(
+        "\n",
+      ),
       year: 2026,
     });
     expect(text).toContain("| /b.sh | 2026-01-15T03:00:01Z | 2026-01-15T03:00:01Z | 0 s |");
@@ -170,7 +223,12 @@ describe("F001 reliability generators", () => {
     const tab = await run("cron-concurrent-execution-prevention-generator", { platform: "crontab", jobName: "sync" });
     expect(fences(tab, "crontab")[0]).toBe("*/5 * * * * /usr/bin/flock -n /var/lock/sync.lock /usr/local/bin/sync.sh");
     const k8s = await run("cron-concurrent-execution-prevention-generator", { platform: "kubernetes", jobName: "sync" });
-    expect(parse(fences(k8s, "yaml")[0])).toMatchObject({ apiVersion: "batch/v1", kind: "CronJob", metadata: { name: "sync" }, spec: { concurrencyPolicy: "Forbid" } });
+    expect(parse(fences(k8s, "yaml")[0])).toMatchObject({
+      apiVersion: "batch/v1",
+      kind: "CronJob",
+      metadata: { name: "sync" },
+      spec: { concurrencyPolicy: "Forbid" },
+    });
   });
 
   /** Runs a generated script with stand-in commands first on the PATH. */
@@ -180,13 +238,18 @@ describe("F001 reliability generators", () => {
       writeFileSync(path.join(dir, name), `#!/bin/sh\n${body}\n`);
       chmodSync(path.join(dir, name), 0o755);
     }
-    const r = spawnSync("bash", ["-c", script], { encoding: "utf8", env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, TMPDIR: dir } });
+    const r = spawnSync("bash", ["-c", script], {
+      encoding: "utf8",
+      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, TMPDIR: dir },
+    });
     return { dir, ...r };
   };
 
   it("cron-distributed-lock-configuration-generator runs the job only when it gets the lock", async () => {
-    const script = fences(await run("cron-distributed-lock-configuration-generator", { command: "echo JOB-RAN" }), "bash")[0]
-      .replace("$(cat /proc/sys/kernel/random/uuid)", "test-token"); // that file exists on Linux only
+    const script = fences(await run("cron-distributed-lock-configuration-generator", { command: "echo JOB-RAN" }), "bash")[0].replace(
+      "$(cat /proc/sys/kernel/random/uuid)",
+      "test-token",
+    ); // that file exists on Linux only
     expect(bashSyntax(script)).toBe("");
     const won = sandbox(script, { "redis-cli": 'case "$*" in *SET*) echo OK;; esac' });
     const lost = sandbox(script, { "redis-cli": "echo" });
@@ -205,7 +268,11 @@ describe("F001 reliability generators", () => {
       crontab: 'echo "$@"; echo "DB_PASSWORD=hunter2 /opt/backup.sh"',
       journalctl: 'echo "cron: backup token: abc123"',
       mktemp: 'mkdir -p "$TMPDIR/out"; echo "$TMPDIR/out"',
-      systemctl: stub, pgrep: stub, timedatectl: stub, ausearch: stub, getenforce: stub,
+      systemctl: stub,
+      pgrep: stub,
+      timedatectl: stub,
+      ausearch: stub,
+      getenforce: stub,
     });
     expect(r.status).toBe(0);
     const file = path.join(r.dir, "out", "cron-diagnostics.txt");

@@ -721,8 +721,7 @@ export function binaryInput(text: string): Uint8Array {
   const t = text.trim();
   const compact = t.replace(/\s+/g, "");
   const hex = compact.replace(/^0x/i, "");
-  if (/^(?:[0-9a-fA-F]{2})+$/.test(hex))
-    return Uint8Array.from(hex.match(/../g)!.map((h) => parseInt(h, 16)));
+  if (/^(?:[0-9a-fA-F]{2})+$/.test(hex)) return Uint8Array.from(hex.match(/../g)!.map((h) => parseInt(h, 16)));
   return b64bytes(t);
 }
 export const toHex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");

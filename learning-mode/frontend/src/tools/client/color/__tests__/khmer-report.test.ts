@@ -6,7 +6,8 @@ import { KEY_KH, khColorName, khText } from "../core/kh";
 import { describeColor } from "../core/kit";
 import { parseColor } from "../core/space";
 
-const run = async (slug: string, i = 0) => (await COLOR_TOOLS[slug].run({ text: "", files: [], options: COLOR_TOOLS[slug].examples[i] })) as Record<string, unknown>;
+const run = async (slug: string, i = 0) =>
+  (await COLOR_TOOLS[slug].run({ text: "", files: [], options: COLOR_TOOLS[slug].examples[i] })) as Record<string, unknown>;
 const setLang = (l: string) => document.documentElement.setAttribute("lang", l);
 const KHMER = /[\u1780-\u17ff]/;
 const flatKeys = (v: unknown, out: string[] = []): string[] => {
@@ -38,7 +39,13 @@ describe("Khmer colour reports", () => {
 
   it("translates titles, summaries and notes of the reference tools", async () => {
     setLang("km");
-    for (const slug of ["color-psychology-reference", "color-space-reference", "color-temperature-reference", "color-theory-reference", "css-blend-modes-reference"]) {
+    for (const slug of [
+      "color-psychology-reference",
+      "color-space-reference",
+      "color-temperature-reference",
+      "color-theory-reference",
+      "css-blend-modes-reference",
+    ]) {
       const r = await run(slug);
       const title = Object.entries(r).find(([k]) => k === KEY_KH.title)?.[1];
       expect(String(title), slug).toMatch(KHMER);
@@ -85,7 +92,8 @@ describe("Khmer colour reports", () => {
       for (const k of Object.keys(r)) if (/^[a-z][A-Za-z0-9]*$/.test(k) && !reserved.has(k) && !KHMER.test(k)) english.push(`${slug}:${k}`);
     }
     // Top-level keys that are technical names (formats, spaces, channels) are allowed; report them so new ones are noticed.
-    const allowed = /:(hex|hex8|rgb|rgba|hsl|hsla|hsv|hwb|cmyk|lab|lch|oklab|oklch|xyz|css|sass|a|b|c|h|l|r|g|s|x|y|x1|x2|y1|y2|[0-9]+|A[0-9]+|display-p3|displayP3|srgb|prophoto|rec2020|adobeRgb|a98Rgb|prophotoRgb|linearLight|yuv|ycbcr|hsi|tokens|bytes|red|green|blue|white-black)$/;
+    const allowed =
+      /:(hex|hex8|rgb|rgba|hsl|hsla|hsv|hwb|cmyk|lab|lch|oklab|oklch|xyz|css|sass|a|b|c|h|l|r|g|s|x|y|x1|x2|y1|y2|[0-9]+|A[0-9]+|display-p3|displayP3|srgb|prophoto|rec2020|adobeRgb|a98Rgb|prophotoRgb|linearLight|yuv|ycbcr|hsi|tokens|bytes|red|green|blue|white-black)$/;
     expect(english.filter((x) => !allowed.test(x))).toEqual([]);
   });
 

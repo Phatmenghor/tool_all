@@ -45,7 +45,9 @@ function exampleLabels(kh: boolean): [string, string] {
 function toPem(label: string, buffer: ArrayBuffer): string {
   let binary = "";
   for (const byte of new Uint8Array(buffer)) binary += String.fromCharCode(byte);
-  const body = btoa(binary).replace(/.{1,64}/g, "$&\n").trimEnd();
+  const body = btoa(binary)
+    .replace(/.{1,64}/g, "$&\n")
+    .trimEnd();
   return `-----BEGIN ${label}-----\n${body}\n-----END ${label}-----`;
 }
 
@@ -199,9 +201,7 @@ function XmlEditorNotice(props: LayoutProps) {
           {isSigner && testPublicKey && (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 text-xs">
               <span className="min-w-0 break-words text-muted-foreground">
-                {kh
-                  ? "បានបំពេញសោតេស្ត P-256។ ចម្លងសោសាធារណៈសម្រាប់ផ្ទៀងផ្ទាត់៖"
-                  : "Test P-256 key loaded. Copy the matching public key to verify:"}
+                {kh ? "បានបំពេញសោតេស្ត P-256។ ចម្លងសោសាធារណៈសម្រាប់ផ្ទៀងផ្ទាត់៖" : "Test P-256 key loaded. Copy the matching public key to verify:"}
               </span>
               <AppButton
                 type="button"
@@ -434,10 +434,7 @@ const RESULT_EXT_LANGUAGE = new Map<string, CodeLanguage>([
 ]);
 
 /** Derives syntax highlighting for XML results from the emitted file MIME type and extension. */
-export function resolveXmlOutputLanguage(
-  file: { name?: string; mime?: string } | undefined,
-  fallback: CodeLanguage,
-): CodeLanguage {
+export function resolveXmlOutputLanguage(file: { name?: string; mime?: string } | undefined, fallback: CodeLanguage): CodeLanguage {
   const mime = file?.mime?.split(";")[0]?.trim().toLowerCase() ?? "";
   const byMime = RESULT_MIME_LANGUAGE.get(mime);
   if (byMime) return byMime;

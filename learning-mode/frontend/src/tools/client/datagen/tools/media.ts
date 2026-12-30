@@ -232,9 +232,7 @@ function identiconCells(seed: string): boolean[][] {
 }
 
 // ---- documents
-const sampleLines = (run: Run, k: number) =>
-  makeRows({ ...run, count: k }, "t:sentence(8)")
-    .map((r) => String(r.t));
+const sampleLines = (run: Run, k: number) => makeRows({ ...run, count: k }, "t:sentence(8)").map((r) => String(r.t));
 const fileSizeOpt = n("sizeKb", 4, 0, 20480);
 
 export const mediaTools: Record<string, Body> = {
@@ -501,7 +499,13 @@ export const mediaTools: Record<string, Body> = {
         ),
         "application/pdf",
         "test.pdf",
-        { pages, note: notice("Built-in PDF fonts print Latin text only; other scripts show as ?", "ពុម្ពអក្សរ PDF ដែលមានស្រាប់បង្ហាញតែអក្សរឡាតាំង។ អក្សរផ្សេងទៀតបង្ហាញជា ?") },
+        {
+          pages,
+          note: notice(
+            "Built-in PDF fonts print Latin text only; other scripts show as ?",
+            "ពុម្ពអក្សរ PDF ដែលមានស្រាប់បង្ហាញតែអក្សរឡាតាំង។ អក្សរផ្សេងទៀតបង្ហាញជា ?",
+          ),
+        },
       );
     },
   },
@@ -646,7 +650,12 @@ export const mediaTools: Record<string, Body> = {
     run: async (o) => {
       const run = startRun(o, { count: 1, format: "zip" });
       const k = o.int("files", 3, 1, 200);
-      const files: Record<string, string> = { "README.txt": notice("Synthetic test archive made by Learning Mode Data Generators.\n", "បណ្ណសារសាកល្បងបង្កើតដោយ Learning Mode Data Generators។\n") };
+      const files: Record<string, string> = {
+        "README.txt": notice(
+          "Synthetic test archive made by Learning Mode Data Generators.\n",
+          "បណ្ណសារសាកល្បងបង្កើតដោយ Learning Mode Data Generators។\n",
+        ),
+      };
       for (let i = 0; i < k; i++) {
         const rows = makeRows({ ...run, count: 3, rng: run.rng.fork(`z${i}`) }, "id:seq(1),n:fullName,c:city");
         files[`docs/file-${i + 1}.${i % 2 ? "csv" : "txt"}`] =

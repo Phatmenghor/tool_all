@@ -9,7 +9,10 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import type { FileOut } from "../../shared/report";
 
 const hasMedia = ["ffmpeg", "ffprobe"].every((bin) => spawnSync(bin, ["-version"]).status === 0);
-const canvas = await import("@napi-rs/canvas").then(() => true, () => false);
+const canvas = await import("@napi-rs/canvas").then(
+  () => true,
+  () => false,
+);
 const dir = mkdtempSync(join(tmpdir(), "n01-clips-"));
 let engines: typeof import("../index").VIDEO_ENGINES;
 
@@ -19,9 +22,28 @@ function clip(name: string, pictures: string[]) {
   const inputs = pictures.flatMap((p) => ["-f", "lavfi", "-t", "1", "-i", p]);
   const n = pictures.length;
   execFileSync("ffmpeg", [
-    "-v", "error", ...inputs, "-f", "lavfi", "-t", String(n), "-i", "sine=frequency=440:sample_rate=48000",
-    "-filter_complex", `${pictures.map((_, i) => `[${i}:v]`).join("")}concat=n=${n}[v]`,
-    "-map", "[v]", "-map", `${n}:a`, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", path,
+    "-v",
+    "error",
+    ...inputs,
+    "-f",
+    "lavfi",
+    "-t",
+    String(n),
+    "-i",
+    "sine=frequency=440:sample_rate=48000",
+    "-filter_complex",
+    `${pictures.map((_, i) => `[${i}:v]`).join("")}concat=n=${n}[v]`,
+    "-map",
+    "[v]",
+    "-map",
+    `${n}:a`,
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-c:a",
+    "aac",
+    path,
   ]);
   return new File([new Uint8Array(readFileSync(path))], name, { type: "video/mp4" });
 }

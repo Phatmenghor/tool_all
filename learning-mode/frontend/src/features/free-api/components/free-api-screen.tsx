@@ -64,7 +64,7 @@ export default function FreeApiScreen({ tab }: Props) {
   if (tab === "admin") return <AdminPanel />;
   return (
     <section className="min-w-0 space-y-5 py-4 sm:py-5">
-      <nav className="flex min-w-0 items-center gap-2 overflow-x-auto pb-1 whitespace-nowrap" aria-label={t("freeApi.nav.label")}>
+      <nav className="flex min-w-0 items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" aria-label={t("freeApi.nav.label")}>
         {nav.map(([path, label]) => (
           <AppLink
             variant="nav"
@@ -101,7 +101,7 @@ export default function FreeApiScreen({ tab }: Props) {
                 href={`/free-api/docs?op=${id}`}
                 key={id}
               >
-                <AppCard className={cn(panel, "h-full transition-colors group-hover:border-strong group-hover:bg-muted/30")}>
+                <AppCard className={cn(panel, "group-hover:border-strong h-full transition-colors group-hover:bg-muted/30")}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0 space-y-1.5">
                       <h2 className="title-section break-words text-foreground">{title}</h2>

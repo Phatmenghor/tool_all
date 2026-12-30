@@ -319,9 +319,7 @@ export const timezoneMoreTools: Record<string, CronTool> = {
           `TZ=${z.id}`,
           "",
           `# ${say(["Option 3: systemd timer (OnCalendar accepts a zone name as the last word)", "ជម្រើស 3៖ systemd timer (OnCalendar ទទួលឈ្មោះតំបន់ជាពាក្យចុងក្រោយ)"], lang)}`,
-          ...(sd.ok
-            ? sd.lines.map((x) => `OnCalendar=${x}`)
-            : [`# ${say(sd.reason, lang)}`]),
+          ...(sd.ok ? sd.lines.map((x) => `OnCalendar=${x}`) : [`# ${say(sd.reason, lang)}`]),
           "",
           `# ${say(["Next runs", "ការដំណើរការបន្ទាប់"], lang)} (${z.id})`,
           ...runList(nextRuns(l.c, l.from, 3, { zone: z }), lang)

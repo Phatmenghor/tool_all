@@ -9,11 +9,7 @@ import { kat, run } from "../../dev/__tests__/w4-harness";
 
 const category = "color-tools";
 
-async function runImgReport<T = Record<string, unknown>>(
-  slug: string,
-  options: Record<string, unknown>,
-  files?: File[],
-): Promise<T> {
+async function runImgReport<T = Record<string, unknown>>(slug: string, options: Record<string, unknown>, files?: File[]): Promise<T> {
   const result: unknown = await run(category, slug, options, undefined, files);
   expect(result).toBeTruthy();
   expect(typeof result).toBe("object");
@@ -63,7 +59,12 @@ function pixelAt(img: { width: number; rgba: Uint8Array }, x: number, y: number)
   return [img.rgba[i], img.rgba[i + 1], img.rgba[i + 2], img.rgba[i + 3]];
 }
 
-function makePngFile(width: number, height: number, fill: (x: number, y: number) => [number, number, number, number], name = "fixture.png"): File {
+function makePngFile(
+  width: number,
+  height: number,
+  fill: (x: number, y: number) => [number, number, number, number],
+  name = "fixture.png",
+): File {
   const rgba = new Uint8Array(width * height * 4);
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
@@ -263,22 +264,29 @@ kat(category, "image-color-histogram", "Exact 4-bin RGB and Rec.601 luminance hi
   expect(res.luminance).toEqual([4, 4, 4, 4]);
 });
 
-kat(category, "image-color-distribution-analyzer", "Exact dark/midtone/light, saturated/neutral, and warm/cool percentages on quad PNG", async () => {
-  // Quad PNG (4 each):
-  // lum: red=0.299 (dark), blue=0.114 (dark) -> 50% dark; green=0.587 (midtone) -> 25% midtone; white=1.0 (light) -> 25% light.
-  // sat (max-min>0.35): R,G,B = 75% saturated; white = 25% neutral.
-  // warm (r>=b): R (1>=0), G (0>=0), W (1>=1) = 75% warm; B (0<1) = 25% cool.
-  const res = await runImgReport<{ distributionPercent: Record<string, number> }>("image-color-distribution-analyzer", {}, [makeQuadPng()]);
-  expect(res.distributionPercent).toEqual({
-    dark: 50,
-    midtone: 25,
-    light: 25,
-    saturated: 75,
-    neutral: 25,
-    warm: 75,
-    cool: 25,
-  });
-});
+kat(
+  category,
+  "image-color-distribution-analyzer",
+  "Exact dark/midtone/light, saturated/neutral, and warm/cool percentages on quad PNG",
+  async () => {
+    // Quad PNG (4 each):
+    // lum: red=0.299 (dark), blue=0.114 (dark) -> 50% dark; green=0.587 (midtone) -> 25% midtone; white=1.0 (light) -> 25% light.
+    // sat (max-min>0.35): R,G,B = 75% saturated; white = 25% neutral.
+    // warm (r>=b): R (1>=0), G (0>=0), W (1>=1) = 75% warm; B (0<1) = 25% cool.
+    const res = await runImgReport<{ distributionPercent: Record<string, number> }>("image-color-distribution-analyzer", {}, [
+      makeQuadPng(),
+    ]);
+    expect(res.distributionPercent).toEqual({
+      dark: 50,
+      midtone: 25,
+      light: 25,
+      saturated: 75,
+      neutral: 25,
+      warm: 75,
+      cool: 25,
+    });
+  },
+);
 
 // --------------------------------------------------------------------------- Pixel Transforms (16)
 
@@ -308,13 +316,18 @@ kat(category, "image-color-tint-tool", "Exact 50% linear sRGB tint blend toward 
   expect(pixelAt(dec, 0, 0)).toEqual([128, 0, 128, 255]);
 });
 
-kat(category, "image-color-overlay-tool", "Exact 100% multiply overlay (#8080ff over #ffffff -> #8080ff; #00ff00 over #ff0000 -> #000000)", async () => {
-  const fileOut = await runImgFile("image-color-overlay-tool", { color: "#00ff00", strength: 100 }, [makeQuadPng()]);
-  const dec = await decodePngRgba(fileOut);
-  expect(pixelAt(dec, 0, 0)).toEqual([0, 0, 0, 255]); // red * green = black
-  expect(pixelAt(dec, 2, 0)).toEqual([0, 255, 0, 255]); // green * green = green
-  expect(pixelAt(dec, 3, 3)).toEqual([0, 255, 0, 255]); // white * green = green
-});
+kat(
+  category,
+  "image-color-overlay-tool",
+  "Exact 100% multiply overlay (#8080ff over #ffffff -> #8080ff; #00ff00 over #ff0000 -> #000000)",
+  async () => {
+    const fileOut = await runImgFile("image-color-overlay-tool", { color: "#00ff00", strength: 100 }, [makeQuadPng()]);
+    const dec = await decodePngRgba(fileOut);
+    expect(pixelAt(dec, 0, 0)).toEqual([0, 0, 0, 255]); // red * green = black
+    expect(pixelAt(dec, 2, 0)).toEqual([0, 255, 0, 255]); // green * green = green
+    expect(pixelAt(dec, 3, 3)).toEqual([0, 255, 0, 255]); // white * green = green
+  },
+);
 
 kat(category, "image-color-temperature-adjuster", "6500K identity and warm 3000K shift (R > B) on neutral grey PNG", async () => {
   const idOut = await runImgFile("image-color-temperature-adjuster", { kelvin: 6500 }, [makeSolidPng(128, 128, 128)]);
@@ -376,12 +389,7 @@ kat(category, "image-duotone-generator", "Exact shadow/highlight mapping: black 
 
 kat(category, "image-tritone-generator", "Exact 3-stop shadow/midtone/highlight mapping at t=0, t=0.5 (mid-grey) and t=1", async () => {
   // Mid-grey (128,128,128) has t = 128/255 = 0.50196 -> within 1 byte of midtone!
-  const strip = makePngFile(
-    3,
-    1,
-    (x) => (x === 0 ? [0, 0, 0, 255] : x === 1 ? [128, 128, 128, 255] : [255, 255, 255, 255]),
-    "strip.png",
-  );
+  const strip = makePngFile(3, 1, (x) => (x === 0 ? [0, 0, 0, 255] : x === 1 ? [128, 128, 128, 255] : [255, 255, 255, 255]), "strip.png");
   const dec = await decodePngRgba(
     await runImgFile("image-tritone-generator", { shadow: "#000000", midtone: "#00ff00", highlight: "#ffffff" }, [strip]),
   );
@@ -391,14 +399,19 @@ kat(category, "image-tritone-generator", "Exact 3-stop shadow/midtone/highlight 
   expect(pixelAt(dec, 2, 0)).toEqual([255, 255, 255, 255]);
 });
 
-kat(category, "image-color-quantization-tool", "k-means quantization to 2 colors yields at most 2 distinct RGB colors in output PNG", async () => {
-  const fileOut = await runImgFile("image-color-quantization-tool", { count: 2 }, [makeQuadPng()]);
-  expect(fileOut.summary?.colors).toBe(2);
-  const dec = await decodePngRgba(fileOut);
-  const unique = new Set<string>();
-  for (let i = 0; i < dec.rgba.length; i += 4) unique.add(`${dec.rgba[i]},${dec.rgba[i + 1]},${dec.rgba[i + 2]}`);
-  expect(unique.size).toBeLessThanOrEqual(2);
-});
+kat(
+  category,
+  "image-color-quantization-tool",
+  "k-means quantization to 2 colors yields at most 2 distinct RGB colors in output PNG",
+  async () => {
+    const fileOut = await runImgFile("image-color-quantization-tool", { count: 2 }, [makeQuadPng()]);
+    expect(fileOut.summary?.colors).toBe(2);
+    const dec = await decodePngRgba(fileOut);
+    const unique = new Set<string>();
+    for (let i = 0; i < dec.rgba.length; i += 4) unique.add(`${dec.rgba[i]},${dec.rgba[i + 1]},${dec.rgba[i + 2]}`);
+    expect(unique.size).toBeLessThanOrEqual(2);
+  },
+);
 
 kat(category, "image-color-reduction-tool", "Color reduction to 4 colors preserves all 4 exact quadrant primaries", async () => {
   const fileOut = await runImgFile("image-color-reduction-tool", { count: 4 }, [makeQuadPng()]);
@@ -418,7 +431,9 @@ kat(category, "image-color-posterization-tool", "Exact 2-level binary posterizat
 });
 
 kat(category, "image-color-space-converter", "Grayscale Rec.709 conversion and gamma-2.2 linear-srgb-preview on #808080", async () => {
-  const gray = await decodePngRgba(await runImgFile("image-color-space-converter", { targetSpace: "grayscale" }, [makeSolidPng(255, 0, 0)]));
+  const gray = await decodePngRgba(
+    await runImgFile("image-color-space-converter", { targetSpace: "grayscale" }, [makeSolidPng(255, 0, 0)]),
+  );
   expect(pixelAt(gray, 0, 0)).toEqual([54, 54, 54, 255]);
 
   // (128/255)^2.2 * 255 = 0.21952 * 255 = 55.98 -> 56.
@@ -449,41 +464,56 @@ kat(category, "image-color-profile-inspector", "Exact PNG sRGB intent and gAMA c
   expect(res.gamma).toBe(0.45455);
 });
 
-kat(category, "image-transparency-inspector", "Exact opaque/semi-transparent/fully-transparent pixel percentages (50/25/25) and alpha bounds", async () => {
-  const res = await runImgReport<{
-    hasTransparency: boolean;
-    opaquePercent: number;
-    semiTransparentPercent: number;
-    fullyTransparentPercent: number;
-    alphaRange: { min: number; max: number };
-  }>("image-transparency-inspector", {}, [makeAlphaPng()]);
-  expect(res.hasTransparency).toBe(true);
-  expect(res.opaquePercent).toBe(50);
-  expect(res.semiTransparentPercent).toBe(25);
-  expect(res.fullyTransparentPercent).toBe(25);
-  expect(res.alphaRange).toEqual({ min: 0, max: 255 });
-});
+kat(
+  category,
+  "image-transparency-inspector",
+  "Exact opaque/semi-transparent/fully-transparent pixel percentages (50/25/25) and alpha bounds",
+  async () => {
+    const res = await runImgReport<{
+      hasTransparency: boolean;
+      opaquePercent: number;
+      semiTransparentPercent: number;
+      fullyTransparentPercent: number;
+      alphaRange: { min: number; max: number };
+    }>("image-transparency-inspector", {}, [makeAlphaPng()]);
+    expect(res.hasTransparency).toBe(true);
+    expect(res.opaquePercent).toBe(50);
+    expect(res.semiTransparentPercent).toBe(25);
+    expect(res.fullyTransparentPercent).toBe(25);
+    expect(res.alphaRange).toEqual({ min: 0, max: 255 });
+  },
+);
 
-kat(category, "image-alpha-channel-viewer", "Exact alpha-to-grayscale mask (a=255 -> 255, a=128 -> 128, a=0 -> 0) with opaque output", async () => {
-  const dec = await decodePngRgba(await runImgFile("image-alpha-channel-viewer", {}, [makeAlphaPng()]));
-  expect(pixelAt(dec, 0, 0)).toEqual([255, 255, 255, 255]); // y=0 had a=255
-  expect(pixelAt(dec, 0, 2)).toEqual([128, 128, 128, 255]); // y=2 had a=128
-  expect(pixelAt(dec, 0, 3)).toEqual([0, 0, 0, 255]); // y=3 had a=0
-});
+kat(
+  category,
+  "image-alpha-channel-viewer",
+  "Exact alpha-to-grayscale mask (a=255 -> 255, a=128 -> 128, a=0 -> 0) with opaque output",
+  async () => {
+    const dec = await decodePngRgba(await runImgFile("image-alpha-channel-viewer", {}, [makeAlphaPng()]));
+    expect(pixelAt(dec, 0, 0)).toEqual([255, 255, 255, 255]); // y=0 had a=255
+    expect(pixelAt(dec, 0, 2)).toEqual([128, 128, 128, 255]); // y=2 had a=128
+    expect(pixelAt(dec, 0, 3)).toEqual([0, 0, 0, 255]); // y=3 had a=0
+  },
+);
 
-kat(category, "image-color-comparison", "Exact CIEDE2000 dominant-color distance: 0 for identical PNGs and 100 for black vs white PNGs", async () => {
-  const same = await runImgReport<{ dominantDeltaE2000: number; imageA: { dominant: string }; imageB: { dominant: string } }>(
-    "image-color-comparison",
-    {},
-    [makeSolidPng(255, 0, 0, 255, "a.png"), makeSolidPng(255, 0, 0, 255, "b.png")],
-  );
-  expect(same.imageA.dominant).toBe("#ff0000");
-  expect(same.imageB.dominant).toBe("#ff0000");
-  expect(same.dominantDeltaE2000).toBe(0);
+kat(
+  category,
+  "image-color-comparison",
+  "Exact CIEDE2000 dominant-color distance: 0 for identical PNGs and 100 for black vs white PNGs",
+  async () => {
+    const same = await runImgReport<{ dominantDeltaE2000: number; imageA: { dominant: string }; imageB: { dominant: string } }>(
+      "image-color-comparison",
+      {},
+      [makeSolidPng(255, 0, 0, 255, "a.png"), makeSolidPng(255, 0, 0, 255, "b.png")],
+    );
+    expect(same.imageA.dominant).toBe("#ff0000");
+    expect(same.imageB.dominant).toBe("#ff0000");
+    expect(same.dominantDeltaE2000).toBe(0);
 
-  const opp = await runImgReport<{ dominantDeltaE2000: number }>("image-color-comparison", {}, [
-    makeSolidPng(0, 0, 0, 255, "black.png"),
-    makeSolidPng(255, 255, 255, 255, "white.png"),
-  ]);
-  expect(opp.dominantDeltaE2000).toBe(100);
-});
+    const opp = await runImgReport<{ dominantDeltaE2000: number }>("image-color-comparison", {}, [
+      makeSolidPng(0, 0, 0, 255, "black.png"),
+      makeSolidPng(255, 255, 255, 255, "white.png"),
+    ]);
+    expect(opp.dominantDeltaE2000).toBe(100);
+  },
+);

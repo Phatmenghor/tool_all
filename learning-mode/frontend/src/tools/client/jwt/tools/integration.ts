@@ -21,7 +21,7 @@ import { FX_TOKENS } from "../core/fixtures";
 import { Opts } from "../../shared/opts";
 import { form, num, select, text, textarea, type JwtOption, type JwtTool, type SampleValues } from "../core/spec";
 
-const configComment = (line: string) => isKhmer() ? (khKnownLine(line) ?? line) : line;
+const configComment = (line: string) => (isKhmer() ? (khKnownLine(line) ?? line) : line);
 const P = (en: string, kh: string): Pair => [en, kh];
 const HS_NOTE =
   "Requires a secret of at least 32 random bytes (48 for HS384, 64 for HS512) in the environment variable; HMAC keys are shared by every verifier.";
@@ -735,7 +735,7 @@ const PYJWT_ALGS = [
   "ES256K",
   "EdDSA",
 ];
-const hmacBytes = (alg: string) => alg === "HS512" ? 64 : alg === "HS384" ? 48 : 32;
+const hmacBytes = (alg: string) => (alg === "HS512" ? 64 : alg === "HS384" ? 48 : 32);
 const audPy = (c: Cfg) => `[${uniq(c.audiences).map(q.python).join(", ")}]`;
 function pyVerifyBody(c: Cfg): string[] {
   return [
@@ -1869,7 +1869,9 @@ const gatewayConfig = tool({
       const hs = alg.startsWith("HS");
       out = [
         configComment("# Kong declarative configuration (jwt plugin). Kong open source verifies the signature, exp and nbf only;"),
-        configComment("# it does NOT check aud or iss by itself: add a pre-function or a plugin such as openid-connect (Enterprise) for that."),
+        configComment(
+          "# it does NOT check aud or iss by itself: add a pre-function or a plugin such as openid-connect (Enterprise) for that.",
+        ),
         '_format_version: "3.0"',
         "services:",
         "- name: api",
