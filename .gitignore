@@ -87,3 +87,4 @@ test-results/
 screenshots/
 .claude/worktrees/
 .claude/settings.local.json
+scripts/figma-sync/plugin/dist/

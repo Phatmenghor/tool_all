@@ -27,3 +27,4 @@ Work groups: coordinator, designer, developer, qa, delivery. Any capable worker 
 ## Commands
 `bash scripts/ai doctor|status|workers|tasks|plan|start|resume|pause|stop|verify|design|report` (Node, no install needed).
 Checks: `cd learning-mode/frontend && npm run typecheck && npm run lint && npm run i18n:check && npm test`; backend on the Mac only: `bash scripts/with-lock.sh backend -- bash scripts/test-backend.sh`.
+Figma sync (dev only): `cd scripts/figma-sync && npm run build|test|discover|capture -- --routes / --viewports desktop,mobile --themes light,dark --langs en,kh|serve`, then run the plugin from `plugin/manifest.json` in Figma Desktop. No dependencies.

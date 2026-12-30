@@ -1,0 +1,93 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { font: 12px/1.45 Inter, system-ui, sans-serif; margin: 0; padding: 12px; color: #1e293b; }
+  h1 { font-size: 14px; margin: 0 0 8px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  input[type=text] { flex: 1; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+  button { padding: 6px 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; }
+  button.primary { background: #2855e8; color: #fff; border-color: #2855e8; }
+  button:disabled { opacity: .5; cursor: default; }
+  #list { border: 1px solid #e2e8f0; border-radius: 6px; max-height: 250px; overflow: auto; padding: 4px; }
+  #list label { display: flex; gap: 6px; padding: 2px 4px; }
+  .bar { height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: #2855e8; }
+  #log { font: 11px ui-monospace, monospace; max-height: 140px; overflow: auto; background: #f8fafc; padding: 6px; border-radius: 6px; white-space: pre-wrap; }
+  .ok { color: #047857 } .bad { color: #b91c1c } .warn { color: #92400e }
+</style>
+<h1>Learning Mode UI Sync</h1>
+<div class="row"><input id="url" type="text" value="http://localhost:3777"><button id="connect">Connect</button></div>
+<div class="row"><span id="status">Not connected</span></div>
+<div class="row">
+  <select id="module"><option value="">All modules</option></select>
+  <select id="vp"><option value="">All sizes</option></select>
+  <select id="theme"><option value="">Light + dark</option><option>light</option><option>dark</option></select>
+  <select id="lang"><option value="">EN + KH</option><option>en</option><option>kh</option></select>
+</div>
+<div class="row"><button id="all">Select all</button><button id="none">Select none</button><label><input type="checkbox" id="overwrite"> Overwrite edited frames</label></div>
+<div id="list"></div>
+<div class="row">
+  <button id="importSel" class="primary">Import selected</button>
+  <button id="retry">Retry failed</button>
+  <button id="cancel">Cancel</button>
+</div>
+<div class="bar"><div id="fill"></div></div>
+<div class="row"><span id="progress">Idle</span></div>
+<div id="log"></div>
+<script>
+  let items = [], base = "", failed = [], cancelled = false, running = false;
+  const $ = (id) => document.getElementById(id);
+  const log = (t, c) => { const d = document.createElement("div"); d.className = c || ""; d.textContent = t; $("log").prepend(d); };
+  function filtered() {
+    return items.filter((i) => (!$("module").value || i.module === $("module").value) && (!$("vp").value || i.viewport === $("vp").value) && (!$("theme").value || i.theme === $("theme").value) && (!$("lang").value || i.lang === $("lang").value));
+  }
+  function render() {
+    $("list").innerHTML = "";
+    for (const i of filtered()) {
+      const l = document.createElement("label");
+      l.innerHTML = `<input type="checkbox" data-id="${i.id}"> <span>${i.name}${i.redirected ? " (redirected to " + i.finalRoute + ")" : ""} - ${i.nodes} nodes</span>`;
+      $("list").appendChild(l);
+    }
+  }
+  function opts(sel, vals) { for (const v of vals) { const o = document.createElement("option"); o.textContent = v; sel.appendChild(o); } }
+  $("connect").onclick = async () => {
+    base = $("url").value.replace(/\/$/, "");
+    try {
+      await (await fetch(base + "/health")).json();
+      items = await (await fetch(base + "/captures")).json();
+      $("status").textContent = "Connected - " + items.length + " captured screens";
+      $("status").className = "ok";
+      $("module").length = 1; $("vp").length = 1;
+      opts($("module"), [...new Set(items.map((i) => i.module))].sort()); opts($("vp"), [...new Set(items.map((i) => i.viewport))]);
+      render();
+    } catch (e) { $("status").textContent = "Cannot reach " + base + " - run: npm run serve (in scripts/figma-sync)"; $("status").className = "bad"; }
+  };
+  for (const id of ["module", "vp", "theme", "lang"]) $(id).onchange = render;
+  $("all").onclick = () => document.querySelectorAll("#list input").forEach((c) => (c.checked = true));
+  $("none").onclick = () => document.querySelectorAll("#list input").forEach((c) => (c.checked = false));
+  $("cancel").onclick = () => { cancelled = true; parent.postMessage({ pluginMessage: { type: "cancel" } }, "*"); };
+  const waiters = {};
+  onmessage = (ev) => {
+    const m = ev.data.pluginMessage; if (!m) return;
+    if (m.type === "done") { const s = m.stats; log(`${m.name}: ${s.frames} frames, ${s.texts} texts, ${s.vectors} icons, ${s.images} images` + (s.unsupported.length ? `, ${s.unsupported.length} unsupported` : ""), s.unsupported.length ? "warn" : "ok"); (s.unsupported || []).slice(0, 3).forEach((u) => log("  - " + u, "warn")); waiters[m.id] && waiters[m.id](true); }
+    if (m.type === "conflict") { log(m.id + ": " + m.message, "warn"); failed.push(m.id); waiters[m.id] && waiters[m.id](false); }
+    if (m.type === "failed") { log(m.id + " failed: " + m.message, "bad"); failed.push(m.id); waiters[m.id] && waiters[m.id](false); }
+  };
+  async function run(ids) {
+    if (running) return; running = true; cancelled = false; failed = [];
+    let done = 0;
+    for (const id of ids) {
+      if (cancelled) break;
+      $("progress").textContent = `Importing ${id} - ${done}/${ids.length} done, ${failed.length} failed, ${ids.length - done} remaining`;
+      try {
+        const capture = await (await fetch(base + "/capture/" + id)).json();
+        await new Promise((res) => { waiters[id] = res; parent.postMessage({ pluginMessage: { type: "import", capture, overwrite: $("overwrite").checked } }, "*"); });
+      } catch (e) { log(id + " fetch failed: " + e.message, "bad"); failed.push(id); }
+      done++; $("fill").style.width = Math.round((done / ids.length) * 100) + "%";
+    }
+    $("progress").textContent = `${cancelled ? "Cancelled" : "Finished"}: ${done - failed.length} ok, ${failed.length} failed of ${ids.length}`;
+    running = false;
+  }
+  $("importSel").onclick = () => run([...document.querySelectorAll("#list input:checked")].map((c) => c.dataset.id));
+  $("retry").onclick = () => run([...failed]);
+</script>

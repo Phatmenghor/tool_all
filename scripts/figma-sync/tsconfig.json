@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "lib": ["ES2019"],
+    "module": "none",
+    "strict": true,
+    "noEmitOnError": true,
+    "types": [],
+    "outFile": "plugin/dist/code.js",
+    "removeComments": true
+  },
+  "files": ["plugin/globals.d.ts", "converter/convert.ts", "plugin/code.ts"]
+}
