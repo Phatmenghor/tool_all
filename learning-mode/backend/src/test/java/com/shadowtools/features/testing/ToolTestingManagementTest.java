@@ -216,7 +216,7 @@ class ToolTestingManagementTest extends AbstractApiTest {
         }
         assertThat(listed(Map.of("issueType", "UI_UX"))).isEqualTo(sql("s.issue_type = 'UI_UX'")).isPositive();
         assertThat(listed(Map.of("severity", "LOW"))).isEqualTo(sql("s.severity = 'LOW'")).isPositive();
-        assertThat(listed(Map.of("testedBy", "PHATMENGHOR"))).isEqualTo(sql("s.tested_by = ?", ADMIN_EMAIL)).isPositive();
+        assertThat(listed(Map.of("testedBy", "ADMIN"))).isEqualTo(sql("s.tested_by = ?", ADMIN_EMAIL)).isPositive();
         String strategy = jdbc.queryForObject("select strategy from tool_definitions where id = ?", String.class, tool(100).id());
         assertThat(listed(Map.of("strategy", strategy))).isEqualTo(sql("t.strategy = ?", strategy));
         assertThat(listed(Map.of("toolStatus", "TESTED"))).isEqualTo(sql("t.status = 'TESTED'"));

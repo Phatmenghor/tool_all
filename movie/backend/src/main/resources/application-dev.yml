@@ -16,14 +16,14 @@ spring:
       minimum-idle: 2
     url: jdbc:postgresql://localhost:5432/movie
     username: postgres
-    password: No1Access#
+    password: "${DB_PASSWORD}"
   data:
     redis:
       connect-timeout: 300ms
       timeout: 400ms
       host: localhost
       port: 6379
-      password: No1Access#
+      password: "${REDIS_PASSWORD}"
   jpa:
     open-in-view: false
     hibernate:
@@ -113,8 +113,8 @@ app:
     trusted-proxies: ""
     bcrypt-strength: 12
   admin:
-    email: phatmenghor19@gmail.com
-    password: "88889999"
+    email: "${APP_ADMIN_EMAIL}"
+    password: "${APP_ADMIN_PASSWORD}"
 logging:
   level:
     root: INFO

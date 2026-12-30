@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/shadowtools
     username: postgres
-    password: "No1Access#"
+    password: "${DB_PASSWORD}"
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -14,7 +14,7 @@ spring:
     redis:
       host: localhost
       port: 6379
-      password: "No1Access#"
+      password: "${REDIS_PASSWORD}"
       timeout: 2s
   cache:
     type: redis
@@ -55,7 +55,7 @@ springdoc:
     path: /v3/api-docs
 
 jwt:
-  secret: local-development-only-secret-do-not-use-in-production-0123456789abcdef
+  secret: "${JWT_SECRET}"
   expiration: 86400000
   refresh-token-expiration: 604800000
 
@@ -73,11 +73,10 @@ app:
   name: Learning Mode
   version: 1.0.0
   description: Learning Mode - online tools platform API
-  default-password: "88889999"
   init:
     create-admin: true
-    admin-email: phatmenghor19@gmail.com
-    admin-password: "88889999"
+    admin-email: "${APP_ADMIN_EMAIL}"
+    admin-password: "${APP_ADMIN_PASSWORD}"
   logging:
     http:
       enabled: true

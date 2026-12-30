@@ -10,7 +10,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/movie
     username: postgres
-    password: No1Access#
+    password: "${DB_PASSWORD}"
   jpa:
     open-in-view: false
     hibernate:
@@ -30,8 +30,8 @@ app:
     storage: DATABASE
     bootstrap-project-key: local-movie-media-key
   storage:
-    username: phatmenghor
-    password: "88889999"
+    username: "${ADMIN_USERNAME}"
+    password: "${ADMIN_PASSWORD}"
 
 springdoc:
   api-docs:

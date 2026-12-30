@@ -23,11 +23,10 @@ app:
   name: Learning Mode
   version: 1.0.0
   description: Learning Mode test
-  default-password: "88889999"
   logging: { http: { enabled: true, max-body-chars: 1000 } }
   free-api: { internal-url: "http://127.0.0.1:1", bridge: test-bridge }
   oauth: { google: { client-id: "" } }
-  init: { create-admin: true, admin-email: phatmenghor19@gmail.com, admin-password: "88889999" }
+  init: { create-admin: true, admin-email: admin@example.test, admin-password: "TestOnly#2026" }
   rate-limits:
     enabled: "${TEST_RATE_LIMIT_ENABLED:false}"
   media:

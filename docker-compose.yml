@@ -100,12 +100,12 @@ services:
       REDIS_HOST: redis
       REDIS_PASSWORD: ${REDIS_PASSWORD}
       CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-90}
-      JWT_SECRET: ${MOVIE_JWT_SECRET:-shadowmovies-local-development-jwt-signing-only}
+      JWT_SECRET: ${MOVIE_JWT_SECRET:-${JWT_SECRET}}
       MEDIA_KEY: ${MEDIA_KEY:?set MEDIA_KEY in .env}
       MEDIA_MIDDLEWARE_URL: http://resource-storage:8081
       MEDIA_PROJECT: movie
       APP_ADMIN_EMAIL: ${MOVIE_ADMIN_EMAIL:-admin@movie.local}
-      APP_ADMIN_PASSWORD: ${MOVIE_ADMIN_PASSWORD:-change-me-local}
+      APP_ADMIN_PASSWORD: ${MOVIE_ADMIN_PASSWORD:-${APP_ADMIN_PASSWORD}}
     ports:
       - "127.0.0.1:${MOVIE_BACKEND_PORT:-8381}:8081"
     healthcheck:

@@ -75,7 +75,7 @@ app:
   description: Learning Mode - online tools platform API
   init:
     create-admin: true
-    admin-email: "${APP_ADMIN_EMAIL:phatmenghor19@gmail.com}"
+    admin-email: "${APP_ADMIN_EMAIL:}"
     admin-password: "${APP_ADMIN_PASSWORD:}"
   logging:
     http:

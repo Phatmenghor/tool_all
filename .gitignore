@@ -87,3 +87,9 @@ test-results/
 screenshots/
 .claude/worktrees/
 .claude/settings.local.json
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+!**/fixtures/*.pem

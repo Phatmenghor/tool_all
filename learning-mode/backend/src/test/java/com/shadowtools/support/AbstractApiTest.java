@@ -27,8 +27,8 @@ import java.util.UUID;
 @Import(InMemoryRedisConfig.class)
 public abstract class AbstractApiTest {
 
-    public static final String ADMIN_EMAIL = "phatmenghor19@gmail.com";
-    public static final String ADMIN_PASSWORD = "88889999";
+    public static final String ADMIN_EMAIL = "admin@example.test";
+    public static final String ADMIN_PASSWORD = "TestOnly#2026";
 
     @Autowired protected MockMvc mvc;
     @Autowired protected ObjectMapper json;

@@ -5,7 +5,7 @@ server:
     include-message: never
 spring:
   datasource:
-    password: No1Access#
+    password: "${FREE_DB_PASSWORD}"
     hikari:
       maximum-pool-size: 5
     url: jdbc:postgresql://localhost:5432/shadowtools_free

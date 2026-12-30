@@ -36,7 +36,13 @@ class ProfileConfigurationTest {
             String profile, String databaseHost, String mediaKey) {
         ApplicationContextRunner profileContext = profile.equals("prod") ? production() : context;
         profileContext
-                .withPropertyValues("spring.profiles.active=" + profile)
+                .withPropertyValues(
+                        "spring.profiles.active=" + profile,
+                        "APP_ADMIN_EMAIL=admin@example.test",
+                        "DB_PASSWORD=test-db-password",
+                        "JWT_SECRET=" + "j".repeat(64),
+                        "REDIS_PASSWORD=test-redis-password",
+                        "APP_ADMIN_PASSWORD=" + (profile.equals("prod") ? "" : "test-admin-password"))
                 .run(
                         result -> {
                             assertThat(result).hasNotFailed();
@@ -44,11 +50,11 @@ class ProfileConfigurationTest {
                             assertThat(app.getMedia().getKey()).isEqualTo(mediaKey);
                             assertThat(app.getInit().getCreateAdmin()).isTrue();
                             assertThat(app.getInit().getAdminEmail())
-                                    .isEqualTo("phatmenghor19@gmail.com");
+                                    .isEqualTo("admin@example.test");
                             if (profile.equals("prod")) {
                                 assertThat(app.getInit().getAdminPassword()).isEmpty();
                             } else {
-                                assertThat(app.getInit().getAdminPassword()).isEqualTo("88889999");
+                                assertThat(app.getInit().getAdminPassword()).isEqualTo("test-admin-password");
                             }
                             RateLimitProperties limits = result.getBean(RateLimitProperties.class);
                             assertThat(limits.isEnabled()).isTrue();
@@ -78,10 +84,18 @@ class ProfileConfigurationTest {
                                         .hasStackTraceContaining(diagnostic));
     }
 
+    @ParameterizedTest
+    @CsvSource({"dev", "local"})
+    void devProfilesHaveNoCommittedPasswordsAndRequireEnvironmentValues(String profile) {
+        context.withPropertyValues("spring.profiles.active=" + profile)
+                .run(result -> assertThat(result).hasFailed());
+    }
+
     @Test
     void prodHasNoRepositoryKnownServicePasswords() {
         context.withPropertyValues(
-                        "spring.profiles.active=prod", "MEDIA_KEY=test-media-key",
+                        "spring.profiles.active=prod", "APP_ADMIN_EMAIL=admin@example.test",
+                        "MEDIA_KEY=test-media-key",
                         "app.site.ip-hash-salt=test-salt", "jwt.secret=" + "j".repeat(64))
                 .run(
                         result ->
@@ -108,6 +122,7 @@ class ProfileConfigurationTest {
     private ApplicationContextRunner production() {
         return context.withPropertyValues(
                 "spring.profiles.active=prod",
+                "APP_ADMIN_EMAIL=admin@example.test",
                 "spring.datasource.password=test-db-password",
                 "DB_HOST=prod-db",
                 "MEDIA_KEY=test-media-key",
