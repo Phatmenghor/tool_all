@@ -12,5 +12,5 @@ if exist "%ROOT%\.env" (
 set DB_HOST=localhost
 set REDIS_HOST=localhost
 set DB_USERNAME=shadowtools
-cd /d "%ROOT%\shadowtools\backend"
+cd /d "%ROOT%\learning-mode\backend"
 mvn spring-boot:run -Dspring-boot.run.profiles=local

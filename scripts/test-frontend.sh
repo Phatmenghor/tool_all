@@ -30,10 +30,10 @@ docker run --rm -v "$ROOT:/src:ro" -v tool_all-frontend-test:/work -e WORKERS="$
   ${extra[@]+"${extra[@]}"} "$IMAGE" bash -c '
 set -euo pipefail
 mkdir -p /work/repo && cd /work/repo
-find . -mindepth 1 -maxdepth 3 ! -path ./shadowtools ! -path ./shadowtools/frontend ! -path "./shadowtools/frontend/node_modules" -exec rm -rf {} + 2>/dev/null || true
+find . -mindepth 1 -maxdepth 3 ! -path ./learning-mode ! -path ./learning-mode/frontend ! -path "./learning-mode/frontend/node_modules" -exec rm -rf {} + 2>/dev/null || true
 tar -C /src --exclude=node_modules --exclude=.next --exclude=target --exclude=target-cli --exclude=.git \
     --exclude=.env --exclude=./backups --exclude=./data -cf - . | tar -xf -
-cd shadowtools/frontend
+cd learning-mode/frontend
 stamp=$(sha256sum package-lock.json | cut -d" " -f1)
 if [ "$(cat node_modules/.lock-stamp 2>/dev/null)" != "$stamp" ]; then
   npm ci --no-audit --no-fund --fetch-retries=5 --fetch-retry-mintimeout=20000

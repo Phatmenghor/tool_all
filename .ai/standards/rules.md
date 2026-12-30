@@ -3,7 +3,7 @@
 ## Safety
 - **Java never runs on a Windows computer** (the Windows work PC above all): no `java`, `javac`, `mvn`,
   `scripts/test-backend.sh`, or backend image build or test run started by an AI, inside Docker included. Do not touch
-  `shadowtools/backend/target`, add antivirus exclusions or rewrite tests to avoid detection. Report backend tests
+  `learning-mode/backend/target`, add antivirus exclusions or rewrite tests to avoid detection. Report backend tests
   there as NOT TESTED. Enforced in part by the Maven profile `no-tests-on-windows`, `scripts/test-backend.sh`,
   `scripts/verify-mac.sh` and `vitest.no-java.mts`.
 - Run `bash scripts/check-no-binaries.sh` before a push: no executables or compiled classes in git.

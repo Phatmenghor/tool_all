@@ -10,7 +10,7 @@ import { consume, parseQueue, verdict } from "./run-tool-tests.mjs";
 const made = [];
 after(() => made.forEach((d) => rmSync(d, { recursive: true, force: true })));
 
-const S = "shadowtools/frontend/src/";
+const S = "learning-mode/frontend/src/";
 function repo(extra = {}) {
   const root = mkdtempSync(path.join(tmpdir(), "evidence-")) + "/";
   made.push(root);

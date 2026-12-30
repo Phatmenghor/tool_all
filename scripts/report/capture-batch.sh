@@ -8,7 +8,7 @@ export VERIFY_BUILD="$(docker inspect --format '{{.Image}}' tool_all-frontend-1 
 args=(); for s in "$@"; do args+=(--tool "$s"); done
 for pair in "desktop-en-light desktop-kh-dark" "tablet-en-light tablet-kh-dark" "phone-en-dark phone-kh-light"; do
   for v in $pair; do
-    node shadowtools/frontend/scripts/verify-all-ui.mjs --variant "$v" --concurrency 1 --shots --layout "${args[@]}" > "backups/db/batch-$v.log" 2>&1 &
+    node learning-mode/frontend/scripts/verify-all-ui.mjs --variant "$v" --concurrency 1 --shots --layout "${args[@]}" > "backups/db/batch-$v.log" 2>&1 &
   done
   wait
   for v in $pair; do echo "$v $(tail -1 "backups/db/batch-$v.log")"; done

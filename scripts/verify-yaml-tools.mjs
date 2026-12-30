@@ -13,8 +13,8 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { loadTsBundle } from "../shadowtools/frontend/scripts/load-yaml-ts.mjs";
-import { runYamlDocker } from "../shadowtools/frontend/scripts/verify-yaml-docker.mjs";
+import { loadTsBundle } from "../learning-mode/frontend/scripts/load-yaml-ts.mjs";
+import { runYamlDocker } from "../learning-mode/frontend/scripts/verify-yaml-docker.mjs";
 
 const { values } = parseArgs({
   options: {
@@ -24,7 +24,7 @@ const { values } = parseArgs({
   },
 });
 const frontendPkg = new URL(
-  "../shadowtools/frontend/package.json",
+  "../learning-mode/frontend/package.json",
   import.meta.url,
 );
 const localRequire = createRequire(frontendPkg);
@@ -41,7 +41,7 @@ const read = (name) =>
   JSON.parse(readFileSync(new URL(name, import.meta.url), "utf8"));
 const manifest = read("../docs/yaml-tools-manifest.json");
 const expected = read(
-  "../shadowtools/frontend/src/tools/docs/yaml/examples.json",
+  "../learning-mode/frontend/src/tools/docs/yaml/examples.json",
 );
 const { YAML_TOOLS } = yaml;
 const examples = [samples.yamlSamples, samples.advancedYamlSamples];
@@ -104,7 +104,7 @@ function runNativeChecks(allOutputs) {
   let nativeSkipped = 0;
   const tscBin = fileURLToPath(
     new URL(
-      "../shadowtools/frontend/node_modules/typescript/bin/tsc",
+      "../learning-mode/frontend/node_modules/typescript/bin/tsc",
       import.meta.url,
     ),
   );

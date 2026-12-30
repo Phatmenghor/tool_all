@@ -8,7 +8,7 @@ All calls are `POST` with a JSON body, no path variables, no query parameters, n
 { "success": true, "message": "…", "data": { }, "timestamp": "2026-12-23T00:50:00.000+07:00" }
 ```
 
-Code: `shadowtools/backend/src/main/java/com/shadowtools/features/scanner`.
+Code: `learning-mode/backend/src/main/java/com/shadowtools/features/scanner`.
 
 **Localhost, private networks and internal hosts can never be scanned** (SSRF protection, section 4). For those the UI must show copyable local commands (`curl -I`, `openssl s_client`, `dig`) and never fake a result.
 
@@ -208,4 +208,4 @@ curl -s -X POST $BASE/api/v1/public/scan/dns -H 'Content-Type: application/json'
 
 Configuration (`app.scanner.*`, defaults in `ScannerProperties`): ports, timeouts, caps, `workers`/`queue-size`, `per-ip-per-minute`, `global-per-minute`, `dns-servers`. The Redis per-route limits live in `api-rate-limits.yml`. `app.scanner.test-allowed-hosts` exists only for tests (host names exempt from the address/port policy); it must stay empty and the backend refuses to start with it set in the `prod` profile.
 
-Tests: `cd shadowtools/backend && mvn -q -B test -Dtest='*Scanner*,LegacyTlsProbeTest,TargetGuardTest,IpPolicyTest'` (no internet needed; they use loopback servers and an injected resolver).
+Tests: `cd learning-mode/backend && mvn -q -B test -Dtest='*Scanner*,LegacyTlsProbeTest,TargetGuardTest,IpPolicyTest'` (no internet needed; they use loopback servers and an injected resolver).

@@ -10,7 +10,7 @@ Per tool:
 2. Input: `bash scripts/with-lock.sh browser -- node scripts/report/probe-acceptance.mjs <slug>` (one slug per call, set
    TOOLS_PLAYWRIGHT_CORE and TOOLS_CHROME). Read backups/ui-evidence/probe/<slug>.json: empty and wrong input must be
    refused or handled with a clear message, Run must be reachable and work by keyboard, no unnamed controls.
-3. Screens: `bash scripts/with-lock.sh browser -- node shadowtools/frontend/scripts/verify-all-ui.mjs --variant <v> --concurrency 1 --shots --layout --tool <slug>`
+3. Screens: `bash scripts/with-lock.sh browser -- node learning-mode/frontend/scripts/verify-all-ui.mjs --variant <v> --concurrency 1 --shots --layout --tool <slug>`
    for desktop-en-light, desktop-kh-dark, tablet-en-light, tablet-kh-dark, phone-en-dark, phone-kh-light.
    LOOK at each backups/ui-evidence/previews/<v>/<slug>-result.jpg. English text in a Khmer screen (other than technical
    terms, names and the user's own data), clipping, overflow or an unreadable theme is a FAIL.

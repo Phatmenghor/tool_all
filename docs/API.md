@@ -12,7 +12,7 @@ the live specification is at `/v3/api-docs` and the explorer at `/swagger-ui.htm
   violation, `429` rate limited.
 - Paging: `pageNo` (from 1), `pageSize`, `search`, `sortBy`, `sortDirection`.
 - Language: `Accept-Language: kh` or `?lang=kh` for Khmer, otherwise English.
-- Rate limits per route: `shadowtools/backend/src/main/resources/api-rate-limits.yml`.
+- Rate limits per route: `learning-mode/backend/src/main/resources/api-rate-limits.yml`.
 
 ## Endpoints
 
@@ -32,5 +32,5 @@ the live specification is at `/v3/api-docs` and the explorer at `/swagger-ui.htm
 
 Health: `/actuator/health` (open). Other actuator endpoints need an administrator.
 
-The [Free API](../shadowtools/free-api/README.md) and [Resource Storage](../resource-storage/README.md) document their
+The [Free API](../learning-mode/free-api/README.md) and [Resource Storage](../resource-storage/README.md) document their
 own endpoints.

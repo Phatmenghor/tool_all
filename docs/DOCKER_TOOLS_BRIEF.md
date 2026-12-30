@@ -7,7 +7,7 @@ Implement **Developer Tools -> Docker Tools** (new subcategory slug `docker-tool
 - `tools` = **670 new tools**, all `mode: "client"` (pure browser). There is **no backend work** in this family.
 - `links` = 5 existing tools (YAML family and URL family) that are only **linked** into the Docker groups. Do not rebuild them; **reuse their engines** (`../yaml/...`, `../url/...`) where a new tool needs the same logic (compose parse, validate, convert).
 
-The skeleton is created by agent E in phase 1 under `shadowtools/frontend/src/tools/client/docker/`, copied from the URL family: `core/{spec,errors,chunk,fields}.ts`, one stub module per owner in `tools/`, `index.ts` that merges them into `DOCKER_TOOLS` / `DOCKER_ENGINES`. **Wait until `docs/AGY_PROGRESS_DOCKER.md` says `SKELETON READY` (E) before editing.**
+The skeleton is created by agent E in phase 1 under `learning-mode/frontend/src/tools/client/docker/`, copied from the URL family: `core/{spec,errors,chunk,fields}.ts`, one stub module per owner in `tools/`, `index.ts` that merges them into `DOCKER_TOOLS` / `DOCKER_ENGINES`. **Wait until `docs/AGY_PROGRESS_DOCKER.md` says `SKELETON READY` (E) before editing.**
 
 ## Who owns what (no two agents edit the same file)
 | Agent | Owns | Groups (tool count) |

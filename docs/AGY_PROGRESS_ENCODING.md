@@ -3,14 +3,14 @@
 Brief: docs/ENCODING_TOOLS_BRIEF.md. Manifest: docs/encoding-tools-manifest.json (268 tools, 12 groups).
 
 ## Architecture (decided)
-- Engines: `shadowtools/frontend/src/tools/client/encoding/` (`core/` shared codecs and helpers, `tools/*.ts` per family, `reference/`, `index.ts` exports ENCODING_TOOLS + ENCODING_ENGINES). One `EncTool` per slug (spec in core/spec.ts: nameKh, desc, use, options, samples[basic,advanced], limits, run).
+- Engines: `learning-mode/frontend/src/tools/client/encoding/` (`core/` shared codecs and helpers, `tools/*.ts` per family, `reference/`, `index.ts` exports ENCODING_TOOLS + ENCODING_ENGINES). One `EncTool` per slug (spec in core/spec.ts: nameKh, desc, use, options, samples[basic,advanced], limits, run).
 - Errors are bilingual pairs via `fail(code, [en, kh], vars)` (core/errors.ts).
 - Docs: generated from EncTool data + family templates (tools/docs/encoding/), examples captured from real engine output (expected-outputs.json) and verified by tests.
 - Seed: scripts/export-encoding-specs.mjs generates backend migration `V62__encoding.sql` (name must end with `__encoding.sql` for SeededToolFamilies).
 - Client category key: `"encoding-tools"` in slugs.ts.
 
 ## Done
-- Step 1: core (errors, bytes, spec, io, base-codecs verified against RFC vectors). Loader script: shadowtools/frontend/scripts/load-encoding-ts.mjs.
+- Step 1: core (errors, bytes, spec, io, base-codecs verified against RFC vectors). Loader script: learning-mode/frontend/scripts/load-encoding-ts.mjs.
 - Step 2 (sub-agents, each reported tests passing in its own file, file-scoped eslint/prettier/tsc clean):
   - base/url/html/text-alt (50 tools): tools/{base,url,url-idn,percent,punycode,html,html-svg,text-*,enc-common}.ts, __tests__/base-url-html-text.test.ts (55 pass). Exports BASE_TOOLS, URL_TOOLS, HTML_TOOLS, TEXT_ALT_TOOLS.
   - numbers (36): tools/numbers*.ts, core/radix.ts, __tests__/numbers.test.ts (75 pass). Export NUMBER_TOOLS.

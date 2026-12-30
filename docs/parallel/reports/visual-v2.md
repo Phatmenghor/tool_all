@@ -15,11 +15,11 @@ No desktop or English screenshot was retaken, so **none of the old desktop-en-li
 ## Root causes still visible
 1. Khmer titles of the colour tools are word-for-word from English (for example "ពណ៌ Harmony ឧបករណ៍បង្កើត",
    "HEX to Nearest ពណ៌ Name", "Custom ពណ៌ ក្ដារលាយ Builder"). Catalogue text, seeded by
-   shadowtools/backend/src/main/resources/db/migration/V68__color_tools.sql. Needs a new migration.
+   learning-mode/backend/src/main/resources/db/migration/V68__color_tools.sql. Needs a new migration.
 2. Report labels without a Khmer term: Sampled Pixels, Unique Buckets, Distribution Percent, Dimensions,
    Color Space In Canvas, Css, Iv, Ok. Lookup is `nice()` in
-   shadowtools/frontend/src/components/tools/key-value-report.tsx; terms live in
-   shadowtools/frontend/src/i18n/messages/parts/option-terms.{en,kh}.json and components/tools/report-text.ts.
+   learning-mode/frontend/src/components/tools/key-value-report.tsx; terms live in
+   learning-mode/frontend/src/i18n/messages/parts/option-terms.{en,kh}.json and components/tools/report-text.ts.
 3. Long unspaced values of 90 characters or fewer stay in the 60% right column and break mid-word
    (database-connection-string-generator; signatures and ciphertext wrap too but stay readable).
    `isBlockText` and the `dd` class in components/tools/key-value-report.tsx.

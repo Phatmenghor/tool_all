@@ -13,7 +13,7 @@ Backend (profile `local` is the default, port 8081). `application-local.yaml` ex
 override them with the values from your `.env`:
 
 ```bash
-cd shadowtools/backend
+cd learning-mode/backend
 export SPRING_DATASOURCE_PASSWORD=<DB_PASSWORD> SPRING_DATA_REDIS_PASSWORD=<REDIS_PASSWORD>
 mvn spring-boot:run
 ```
@@ -21,7 +21,7 @@ mvn spring-boot:run
 Frontend (the backend's local CORS settings allow port 3000):
 
 ```bash
-cd shadowtools/frontend
+cd learning-mode/frontend
 npm ci
 npm run dev -- -p 3000
 ```

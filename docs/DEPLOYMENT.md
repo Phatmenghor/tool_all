@@ -44,7 +44,7 @@ proxy that inspects HTTPS, set `EXTRA_CA_FILE` to the root certificate.
 ## Backup and restore
 
 ```bash
-bash scripts/db/backup.sh                      # ShadowTools database to data/backups/, newest 14 kept
+bash scripts/db/backup.sh                      # Learning Mode database to data/backups/, newest 14 kept
 bash scripts/db/restore.sh data/backups/<file>.sql   # replaces current data, asks first
 ```
 

@@ -1,6 +1,6 @@
 # Tool usage API
 
-One row is stored each time someone intentionally opens a tool. A row holds who (a signed-in user, or a salted hash for a guest), which tool, and when. It never holds a tool input, an uploaded file, a result, or an IP address.
+One row is stored each time someone intentionally opens a tool. A row holds who (a signed-in user, or a salted hash for a guest), which tool, and when. It also keeps the client IP address, which only the administrator endpoints return. It never holds a tool input, an uploaded file or a result.
 
 Every response uses the usual envelope:
 
@@ -10,7 +10,7 @@ Every response uses the usual envelope:
 
 All new calls are `POST` with a JSON body. There are **no path variables and no query parameters**: ids, filters and options are body fields. Errors use the existing handler (`400` validation, `401` no token, `403` not an administrator, `404` unknown record).
 
-Migration: `V54__tool_usage_logs.sql` (table `tool_usage_logs`; unique `open_id`; indexes tool+time, user+time, time).
+Migrations: `V54__tool_usage_logs.sql` (table `tool_usage_logs`; unique `open_id`; indexes tool+time, user+time, time) and `V94__tool_usage_client_ip.sql` (nullable `client_ip`).
 
 ---
 
@@ -40,7 +40,8 @@ Only `400` is returned for a malformed body (missing `toolSlug`, bad `openId`).
 
 Rules:
 - Admin tokens create **test rows** (`test: true`): kept for the admin console, never counted in public lists.
-- Guests are told apart by `SHA-256(ip-hash-salt | ip)`; the address is not stored. Signed-in users store the user id and no guest key.
+- Guests are told apart by `SHA-256(ip-hash-salt | ip)`. Signed-in users store the user id and no guest key.
+- The client IP is stored on each tracked row (`clientIp`, admin only; empty on rows created by hand and on rows older than V94).
 - Real (non-test) openings also bump the tool's own `useCount`.
 - Suggested frontend use: fire once per page open from a `useEffect` guarded by a ref, with `navigator.sendBeacon` or `fetch(..., { keepalive: true })`, and ignore the result.
 
@@ -78,7 +79,7 @@ Row shape (`ToolUsageLogResponse`):
 ```json
 { "id": "…", "toolId": "…", "toolSlug": "merge-pdf", "toolName": "Merge PDF", "categorySlug": "pdf-tools",
   "userId": null, "userEmail": null, "userName": null, "guest": true, "guestKey": "3fa9c1d2e8",
-  "source": "DIRECT", "openId": "…", "occurredAt": "2026-12-23T00:40:11", "test": false,
+  "clientIp": "203.0.113.7", "source": "DIRECT", "openId": "…", "occurredAt": "2026-12-23T00:40:11", "test": false,
   "createdAt": "…", "updatedAt": null }
 ```
 
@@ -86,9 +87,6 @@ Row shape (`ToolUsageLogResponse`):
 
 ### `POST /create`
 Body: `toolSlug` (required), `userId` (optional; empty = guest), `guestKey` (optional, guest only), `source` (default `MANUAL`), `occurredAt` (default now), `test` (default `false`). Returns the row, `201`. `404` for an unknown tool or user.
-
-### `POST /get`
-Body: `{ "id": "<uuid>" }`. Returns the row; `404` if missing or deleted.
 
 ### `POST /all`
 Body is a filter (all fields optional; an empty body returns page 1):
@@ -115,12 +113,6 @@ Body: `id` (required) plus any of `toolSlug`, `userId`, `clearUser` (true = make
 ### `POST /delete`
 Body: `{ "id": "<uuid>" }`. Soft delete; the row leaves every list and statistic and the tool's `useCount` is recalculated.
 
-### `POST /delete-all`
-Body: the same filter fields as `/all` plus `"confirm": true` (without it: `400`). Deletes every match, returns `{ "deleted": 12 }`. An empty filter deletes everything, so pass a filter.
-
-### `POST /export`
-Body: the filter fields of `/all` (paging and sort ignored) plus `maxRows` (1-50000, default 50000). Responds with a file, not the envelope: `Content-Type: text/csv;charset=UTF-8`, `Content-Disposition: attachment; filename="tool-usage-<yyyyMMdd-HHmmss>.csv"`, UTF-8 BOM, newest first, written in chunks of 1000 rows. Columns: `id, occurredAt, toolSlug, toolName, category, actor, userEmail, userName, guestKey, source, test, openId`. Cells starting with `= + - @` are prefixed with `'` so spreadsheets do not run them. Fetch it with a POST and save the blob.
-
 ### `POST /stats`
 Body (optional): `days` (1-365, default 30), `limit` (1-50, default 10), `includeTest` (default `false`). Everything is computed from stored rows.
 
@@ -141,6 +133,6 @@ Notes: `daily` has exactly `days` entries ending today (zero-filled). `totalView
 
 ## 3. Limits and security
 
-- Route limits (per IP, `api-rate-limits.yml`): track 300/min, popular and trending 240/min, admin reads 240/min, admin writes 90/min, delete-all and export 20/min. Track also has a per-visitor soft limit of 60/min inside the service that answers `RATE_LIMITED` with a `200`.
+- Route limits (per IP, `api-rate-limits.yml`): track 300/min, popular and trending 240/min, admin reads 240/min, admin writes 90/min. Track also has a per-visitor soft limit of 60/min inside the service that answers `RATE_LIMITED` with a `200`.
 - Redis keys (`usage:open:*`, `usage:repeat:*`, `usage:budget:*`) are best effort: if Redis is down tracking still works and the unique `open_id` column catches duplicates.
 - Nothing about the tool's input, files or results is read or stored.

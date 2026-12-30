@@ -8,7 +8,7 @@ Implement **Developer Tools -> URL Tools** (new subcategory slug `url-tools`, ti
 - `links` = 31 entries that already exist elsewhere (Encoding, Nginx, API, XML, Data Generators) and are only **linked** into the URL group. Do not rebuild them; **do reuse their engines** (import from `../encoding/...` and so on) where a new tool needs the same logic.
 - `mode`: `client` (360, pure browser), `server-network` (32, uses the existing SSRF-safe backend scanner), `server-rdap` (5, new backend RDAP endpoint), `server-shortlink` (10, new backend short-link service).
 
-The skeleton already exists and compiles: `shadowtools/frontend/src/tools/client/url/` with `core/{spec,errors,chunk,fields}.ts` (copied from the UUID family: `defineTool`, `UrlTool`, `UrlOption`, `out`, `countOpt`, `sel`, `fail`, `LIMITS`, `generateChunked`), one stub module per owner in `tools/`, and `index.ts` that merges them into `URL_TOOLS` / `URL_ENGINES`. Each module exports `Record<slug, UrlTool>`. Every `UrlTool` carries: `nameKh`, `overview`, `use`, `limit` (each EN+KH pair; `limit` is an honest tool-specific limit), `options`, `input`, two `samples`, `related`, `refs`, `run`.
+The skeleton already exists and compiles: `learning-mode/frontend/src/tools/client/url/` with `core/{spec,errors,chunk,fields}.ts` (copied from the UUID family: `defineTool`, `UrlTool`, `UrlOption`, `out`, `countOpt`, `sel`, `fail`, `LIMITS`, `generateChunked`), one stub module per owner in `tools/`, and `index.ts` that merges them into `URL_TOOLS` / `URL_ENGINES`. Each module exports `Record<slug, UrlTool>`. Every `UrlTool` carries: `nameKh`, `overview`, `use`, `limit` (each EN+KH pair; `limit` is an honest tool-specific limit), `options`, `input`, two `samples`, `related`, `refs`, `run`.
 
 ## Who owns what (no two agents edit the same file)
 | Agent | Owns | Groups / tools |
@@ -16,7 +16,7 @@ The skeleton already exists and compiles: `shadowtools/frontend/src/tools/client
 | **A** | `tools/encoding.ts parsing.ts builders.ts query.ts format.ts validate.ts`, part `url-tools-a.{en,kh}.json`, `url/core/*` (A is the only one who changes core) | encoding, parsing, builders, query, formatting, validation (client tools only) |
 | **B** | `tools/security.ts seo.ts utm.ts extract.ts domain.ts`, part `url-tools-b.{en,kh}.json`, new `core/` files prefixed `b-` | security, SEO, UTM, extraction/bulk, domain/hostname (client tools only) |
 | **C** | `tools/routing.ts protocols.ts code.ts learn.ts network.ts shortlink.ts`, part `url-tools-c.{en,kh}.json`, new `core/` files prefixed `c-`, the Next.js route `/s/[code]` | routing, special protocols, programming, learning/references, plus **every** `server-*` tool (they live in `network.ts` and `shortlink.ts` whatever their group) |
-| **D** | backend only (`shadowtools/backend`) | short-link service, RDAP endpoint, tests, Flyway `V73__short_links.sql` |
+| **D** | backend only (`learning-mode/backend`) | short-link service, RDAP endpoint, tests, Flyway `V73__short_links.sql` |
 | **E** | integration: `groups.ts`, registries, docs registry, export/capture/verify scripts, `V72__url_tools.sql`, seed test | see "Integration" |
 
 Shared registries (`slugs.ts`, `client/index.ts`, `screens/index.ts`, `docs/registry.ts`, `client-manifest.json`, `family-samples.ts`, `i18n parts/index.ts`) are **E's**. A, B, C never edit them. `package.json` is A's (adds `tldts` at the installed version for the public suffix list; B uses it).
@@ -34,7 +34,7 @@ Shared registries (`slugs.ts`, `client/index.ts`, `screens/index.ts`, `docs/regi
 - **Existing look and feel**: reuse the shared workspace components and the `KeyValueReport` layout; no new bespoke UI unless a tool needs one (visual: URL structure diagram, redirect chain, link table). Khmer text must read naturally.
 
 ## Backend (agent D)
-Follow `shadowtools/backend` conventions (feature folder, DTO records, `ApiResponse`, validation annotations, Flyway, H2 tests with the in-memory fake Redis).
+Follow `learning-mode/backend` conventions (feature folder, DTO records, `ApiResponse`, validation annotations, Flyway, H2 tests with the in-memory fake Redis).
 1. **Short links** (`features/shortlink`): table `short_links` (code unique, target url, password hash nullable, expires_at nullable, click_count, created_at, manage_token_hash, soft delete flag) and `short_link_clicks_daily` (code, day, count). **No IP or user agent is stored.**
    - `POST /api/v1/public/short-links` create (url or up to 25 urls for bulk; optional alias, `expiresInMinutes`, `password`). Returns `code`, `shortUrl`, `expiresAt`, and a one-time `manageToken` (only its hash is stored).
    - `GET /api/v1/public/short-links/{code}/resolve` (and `POST` with a password) returns the target or 404 / 410 (expired) / 401 (password needed); counts the click.
@@ -51,7 +51,7 @@ Phase 2 (the coordinator messages E when A, B and C are done): run the export, a
 ## Hard rules for this run
 - **No git writes at all** (no add, commit, checkout, stash, reset, merge, branch, worktree). Everything stays as uncommitted edits on `development`. Do not push.
 - **No docker rebuild or restart; never read or print `.env`.** The coordinator rebuilds and applies migrations.
-- **Memory is tight (16 GB Mac):** one heavy command at a time: wrap `npx tsc`, `npx vitest`, `npx eslint`, `npx prettier`, `mvn` as `while ! mkdir /private/tmp/claude-501/heavy.lock 2>/dev/null; do sleep 5; done; <command>; rmdir /private/tmp/claude-501/heavy.lock`. Vitest with `--maxWorkers=2`, only your own test files (`npx vitest run src/tools/client/url/__tests__/<yours>`). No Chrome or Playwright, no full backend suite (run only your own backend tests with `mvn -q -B -o -Dtest=<YourTest> test` in `shadowtools/backend`).
+- **Memory is tight (16 GB Mac):** one heavy command at a time: wrap `npx tsc`, `npx vitest`, `npx eslint`, `npx prettier`, `mvn` as `while ! mkdir /private/tmp/claude-501/heavy.lock 2>/dev/null; do sleep 5; done; <command>; rmdir /private/tmp/claude-501/heavy.lock`. Vitest with `--maxWorkers=2`, only your own test files (`npx vitest run src/tools/client/url/__tests__/<yours>`). No Chrome or Playwright, no full backend suite (run only your own backend tests with `mvn -q -B -o -Dtest=<YourTest> test` in `learning-mode/backend`).
 - Before touching a shared file re-read it; append, never overwrite. Do not format or "fix" other families.
 - Write progress to `docs/AGY_PROGRESS_URL.md` (one section per agent: done / remaining) after each major step so work can resume.
 - Quality gates before finishing (each agent for its own files; E runs the full set): `npx tsc --noEmit`, `npx eslint src --max-warnings 0`, `npx prettier --check` on your files, `npm run i18n:check`, your vitest files.

@@ -8,7 +8,7 @@ skills (`.ai/skills/<name>/SKILL.md`) and references the task needs. Then `git s
 
 ## Safety rules (always)
 - **Never run Java on a Windows computer**, the Windows work PC above all: no `java`, `javac`, `mvn`,
-  `scripts/test-backend.sh` or backend image build, not inside Docker either. Do not touch `shadowtools/backend/target`,
+  `scripts/test-backend.sh` or backend image build, not inside Docker either. Do not touch `learning-mode/backend/target`,
   add antivirus exclusions or rewrite tests to avoid detection. Report backend tests there as NOT TESTED. On the Mac,
   Java and backend tests are allowed and routine; on any other
   computer, ask first.

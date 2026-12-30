@@ -5,9 +5,9 @@ Worker: `antigravity` (read/search/edit only; no terminal commands or scripts ex
 
 ## Files Edited
 
-1. `shadowtools/frontend/src/i18n/messages/parts/option-terms.en.json` (+139 keys under `categoryText`: 90 heading/engine-term keys + 49 `report_*` sentence keys)
-2. `shadowtools/frontend/src/i18n/messages/parts/option-terms.kh.json` (+139 matching Khmer entries under `categoryText`)
-3. `shadowtools/frontend/src/components/tools/report-text.ts` (+49 sentence patterns in `SENTENCES`, plus `SPAN("months")`)
+1. `learning-mode/frontend/src/i18n/messages/parts/option-terms.en.json` (+139 keys under `categoryText`: 90 heading/engine-term keys + 49 `report_*` sentence keys)
+2. `learning-mode/frontend/src/i18n/messages/parts/option-terms.kh.json` (+139 matching Khmer entries under `categoryText`)
+3. `learning-mode/frontend/src/components/tools/report-text.ts` (+49 sentence patterns in `SENTENCES`, plus `SPAN("months")`)
 4. `docs/parallel/reports/A-khmer-antigravity.md` (this report)
 
 Scope audited: all **49 tools** across the three subcategories defined in `V56__category_hierarchy.sql`, `V60__yaml_tools.sql`, and `docs/report/inventory.jsonl`:
@@ -19,7 +19,7 @@ Scope audited: all **49 tools** across the three subcategories defined in `V56__
 
 ## 1. Calculators (10 tools)
 
-Engine directory: `shadowtools/frontend/src/tools/client/calculator/`. All 10 have `reportStyleFor(slug).friendly === true`.
+Engine directory: `learning-mode/frontend/src/tools/client/calculator/`. All 10 have `reportStyleFor(slug).friendly === true`.
 
 ### 1.1 `scientific-calculator` (`calculator/math.ts`)
 - **Report keys**: `expression` (existing in `en.json`/`kh.json`), `angleUnit` (**added** `angle_unit`), `answer` (existing in `option-terms`), `isWholeNumber` (**added** `is_whole_number`).
@@ -77,7 +77,7 @@ Engine directory: `shadowtools/frontend/src/tools/client/calculator/`. All 10 ha
 
 ## 2. Unit Converters (8 tools)
 
-Engine file: `shadowtools/frontend/src/tools/client/units/index.ts` + `unit-data.json`. All 8 have `reportStyleFor(slug).friendly === true`.
+Engine file: `learning-mode/frontend/src/tools/client/units/index.ts` + `unit-data.json`. All 8 have `reportStyleFor(slug).friendly === true`.
 
 ### Shared keys across all 8 unit converters
 - **Existing**: `answer`, `summary`, `from`, `to`, `factor` (`option-terms`); `value`, `note` (`en.json`/`kh.json`); `allUnits` columns `unit`, `symbol` (`option-terms`), `value` (`en.json`/`kh.json`).

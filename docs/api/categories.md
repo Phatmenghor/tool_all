@@ -38,8 +38,6 @@ Migrations: `V56__category_hierarchy.sql` (schema + taxonomy + all 292 tools mov
 | `parentId`, `parentSlug` | uuid / string or absent | absent for level 0 |
 | `icon` | string | icon key (lucide name) |
 | `status` | `PLANNED` `ACTIVE` `DISABLED` | public calls only return non-disabled |
-| `featured` | boolean | show on home/category highlight rows |
-| `sortOrder` | int | order among siblings |
 | `childCount` | int | direct children (subcategories of a category, groups of a subcategory) |
 | `toolCount` | int | usable tools whose primary placement is exactly this node |
 | `plannedTools` | int | all active tools in this node's subtree, incl. linked, usable or not |
@@ -49,7 +47,7 @@ Migrations: `V56__category_hierarchy.sql` (schema + taxonomy + all 292 tools mov
 
 ### `CategoryNode` (tree)
 
-`CategorySummary` fields (without audit fields) plus `children: CategoryNode[]` (ordered by `sortOrder`).
+`CategorySummary` fields (without audit fields) plus `children: CategoryNode[]` (in display order).
 
 ### `ToolSummary` (changed)
 
@@ -68,7 +66,7 @@ Response `data`: `CategoryNode[]`
 ```json
 [
   { "id": "…", "slug": "developer-tools", "path": "developer-tools", "level": 0, "name": "Developer Tools",
-    "icon": "code", "featured": true, "childCount": 8, "toolCount": 0, "plannedTools": 330, "implementedTools": 330,
+    "icon": "code", "childCount": 8, "toolCount": 0, "plannedTools": 330, "implementedTools": 330,
     "children": [
       { "slug": "nginx-tools", "path": "developer-tools/nginx-tools", "level": 1, "name": "Nginx Tools",
         "childCount": 7, "toolCount": 0, "implementedTools": 115,
@@ -80,7 +78,7 @@ Response `data`: `CategoryNode[]`
 
 ### `POST /api/v1/public/categories/list`
 
-Flat list (combobox, sitemap-like uses). Body (all optional): `{ "level": 0, "parentSlug": "developer-tools", "search": "ngi", "featured": true }`. Response `data`: `CategorySummary[]` ordered by `sortOrder`.
+Flat list (combobox, sitemap-like uses). Body (all optional): `{ "level": 0, "parentSlug": "developer-tools", "search": "ngi" }`. Response `data`: `CategorySummary[]` in display order.
 
 ### `POST /api/v1/public/categories/node`
 
@@ -134,7 +132,7 @@ Same body as before with `catalogSlug`/`catalogName` renamed and new filters:
 | `featured`, `popular` | boolean |
 | `strategy`, `usableOnly`, `status`, `search`, paging | unchanged |
 
-Unchanged public reads: `GET /public/tools/popular`, `GET /public/tools/recent`, `GET /public/tools/{slug}` (tool detail now has `subcategory`, `group`, `breadcrumbs` and `links` (extra nodes the tool is linked into) next to the former fields), `GET /public/sitemap` (now also lists `/categories/<path>` of every non-empty node). `GET /public/catalogs` is removed; use `/public/categories/list`.
+Unchanged public reads: `GET /public/tools/popular`, `GET /public/tools/{slug}` (tool detail now has `subcategory`, `group`, `breadcrumbs` and `links` (extra nodes the tool is linked into) next to the former fields), `GET /public/sitemap` (now also lists `/categories/<path>` of every non-empty node). `GET /public/catalogs` is removed; use `/public/categories/list`.
 
 ---
 
@@ -147,30 +145,25 @@ All bodies are validated. Level is derived from `parentId`: no parent = category
 | call | body | result |
 |---|---|---|
 | `POST /admin/categories/tree` | `{}` | `CategoryNode[]` for **all** statuses incl. empty/disabled, with counts |
-| `POST /admin/categories/all` | `{ search, level?, parentId?, status?, featured?, pageNo, pageSize, sortBy, sortDirection }` | `PaginationResponse<CategorySummary>` |
+| `POST /admin/categories/all` | `{ search, level?, minLevel?, parentId?, status?, pageNo, pageSize, sortBy, sortDirection }` | `PaginationResponse<CategorySummary>`, newest first by default (`createdAt` `DESC`, ties by name). `minLevel: 1` lists every subcategory and group, `level: 1` only subcategories |
 | `POST /admin/categories/get` | `{ "id": "uuid" }` | `CategorySummary` + `translations` (see below) |
-| `POST /admin/categories/create` | `{ parentId?, name, slug, icon?, description?, status?, featured?, seoTitle?, seoDescription?, introContent?, translations? }` | `201`, `CategorySummary`. Appended last among siblings. `409 SLUG_TAKEN` |
-| `POST /admin/categories/update` | `{ id, name?, slug?, icon?, description?, status?, featured?, seoTitle?, seoDescription?, introContent?, translations? }` | `CategorySummary`. Only supplied fields change; `parentId` is not changed here (use `move`) |
+| `POST /admin/categories/create` | `{ parentId?, name, slug, icon?, description?, status?, seoTitle?, seoDescription?, introContent?, translations? }` | `201`, `CategorySummary`. Appended last among siblings on the public site. `409 SLUG_TAKEN` |
+| `POST /admin/categories/update` | `{ id, name?, slug?, icon?, description?, status?, seoTitle?, seoDescription?, introContent?, translations? }` | `CategorySummary`. Only supplied fields change; `parentId` cannot be changed |
 | `POST /admin/categories/delete` | `{ id }` | soft delete. `409 CATEGORY_NOT_EMPTY` if it has child nodes, tools (primary) or links: move them first. Frees code/slug |
-| `POST /admin/categories/reorder` | `{ parentId?, ids: ["uuid", …] }` | sets `sortOrder` 1..n in the given order for these siblings (`ids` must be exactly the active children of `parentId`, or all categories when absent). Returns the new `CategorySummary[]` |
-| `POST /admin/categories/move` | `{ id, newParentId?, position? }` | re-parents a node (and its subtree); levels and the tools' denormalized category/subcategory/group are recomputed; `422` if the result would be deeper than 3 levels or a subcategory would end up without a parent category (tools must always stay in a subcategory), or the target is the node itself / a descendant. `position` (1-based) optional, default last |
 
 `translations` is `{ "en": {name, description, seoTitle, seoDescription, introContent}, "kh": {…} }`; supplied locales are replaced, missing ones left alone.
 
 ### Tool placement
 
-A tool must always have a primary subcategory. `POST /admin/tools` (create) takes `subcategoryId` (required, replaces `catalogId`) and optional `groupId`; `PUT /admin/tools/{id}` takes optional `subcategoryId` / `groupId` (`groupId: null` is not sent = unchanged; use `place` below to clear).
+A tool must always have a primary subcategory. `PUT /admin/tools/{id}` takes optional `subcategoryId` / `groupId` (`groupId: null` is not sent = unchanged; use `tools/move` below to clear).
 
 | call | body | result |
 |---|---|---|
 | `POST /admin/categories/tools/move` | `{ toolId, subcategoryId, groupId? }` | sets the primary placement (category derived from the subcategory; `groupId` must be a group of that subcategory or absent to clear) -> `ToolSummary` |
 | `POST /admin/categories/tools/link` | `{ toolId, nodeId }` | links the tool into any other node (category, subcategory or group) -> `{ toolId, links: [CategorySummary] }`. `409` if it is its primary node or already linked |
 | `POST /admin/categories/tools/unlink` | `{ toolId, nodeId }` | removes a link -> same shape |
-| `POST /admin/categories/tools/list` | `{ nodeId, pageNo, pageSize, search? }` | admin list of the tools placed in / linked into a node, `ToolSummary` + `linked` |
 
 Counts (`childCount`, `toolCount`, `plannedTools`, `implementedTools`) are derived live from the tools, links and statuses on every call (never stale), caches are evicted on each write.
-
-Admin tool filters (`POST /admin/tools/all`) accept the same `categorySlug / subcategorySlug / groupSlug / featured / popular` fields as the public search.
 
 ---
 

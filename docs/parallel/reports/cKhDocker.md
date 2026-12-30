@@ -3,7 +3,7 @@
 No tool is claimed verified. Results below come from a km-locale scan of every sample output plus unit tests.
 
 ## Root-cause fix
-- `shadowtools/frontend/src/tools/client/docker/core/kh-lines.ts` (new): post-processing of every Docker tool result when
+- `learning-mode/frontend/src/tools/client/docker/core/kh-lines.ts` (new): post-processing of every Docker tool result when
   `document.documentElement.lang === "km"`, hooked once in `toEngine` (`core/spec.ts`). It translates comment lines
   (`# ...`), checklist items (`- [ ] ...`), report lines and the message strings inside structured (JSON) results, by exact
   dictionary or anchored regex. Unknown lines, commands, flags, image names and hex are returned unchanged; English is untouched.

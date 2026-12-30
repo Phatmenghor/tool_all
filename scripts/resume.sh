@@ -33,7 +33,7 @@ UP=$(docker ps --format '{{.Names}} {{.Status}}' 2>/dev/null)
 if [ -z "$UP" ] && ! docker info >/dev/null 2>&1; then echo "  ${R}Docker is not running: open Docker Desktop${X}"; else
   for c in shadow-services-postgres-1 shadow-services-redis-1 shadow-services-resource-storage-1 tool_all-backend-1 tool_all-frontend-1; do
     st=$(echo "$UP" | grep "^$c " | cut -d' ' -f2-); [ -n "$st" ] && echo "  ${G}up${X}   $c ($st)" || echo "  ${Y}down${X} $c"; done
-  newest=$(find shadowtools/frontend/src shadowtools/backend/src -type f -print0 2>/dev/null | xargs -0 stat -f %m 2>/dev/null | sort -n | tail -1)
+  newest=$(find learning-mode/frontend/src learning-mode/backend/src -type f -print0 2>/dev/null | xargs -0 stat -f %m 2>/dev/null | sort -n | tail -1)
   for img in tool_all-frontend tool_all-backend; do
     cr=$(docker image inspect -f '{{.Created}}' "$img" 2>/dev/null | cut -c1-19)
     if [ -z "$cr" ]; then echo "  image $img: ${Y}missing, build needed${X}"; continue; fi
@@ -41,7 +41,7 @@ if [ -z "$UP" ] && ! docker info >/dev/null 2>&1; then echo "  ${R}Docker is not
     [ "$ic" -ge "${newest:-0}" ] && echo "  image $img: ${G}newer than the source, no rebuild needed${X}" || echo "  image $img: ${Y}older than the source: rebuild needed to deploy the newest code${X}"
   done
   have=$(docker compose -f services/postgres.yml --env-file .env exec -T postgres psql -U postgres -d shadowtools -At -c "select max(version::int) from flyway_schema_history where success" 2>/dev/null)
-  want=$(ls shadowtools/backend/src/main/resources/db/migration | sed -n 's/^V\([0-9]*\)__.*/\1/p' | sort -n | tail -1)
+  want=$(ls learning-mode/backend/src/main/resources/db/migration | sed -n 's/^V\([0-9]*\)__.*/\1/p' | sort -n | tail -1)
   [ -n "$have" ] && { [ "$have" = "$want" ] && echo "  database migrations: ${G}V$have applied (latest)${X}" || echo "  database migrations: applied V$have, files go to V$want ${Y}(rebuild applies them)${X}"; } || echo "  database migrations: ${D}unknown (database not reachable)${X}"
 fi
 

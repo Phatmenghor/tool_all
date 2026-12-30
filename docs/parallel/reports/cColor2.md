@@ -3,7 +3,7 @@
 Nothing here is verified in the browser; only vitest was run.
 
 ## Done
-- NEW shadowtools/frontend/src/tools/client/color/core/kh-rows.ts: `ROWS_KH` (168 per-row `term`/`detail` sentences of the
+- NEW learning-mode/frontend/src/tools/client/color/core/kh-rows.ts: `ROWS_KH` (168 per-row `term`/`detail` sentences of the
   *-reference tools, extracted from tools/reference.ts, plus a few engine sentences: simulation disclaimer, seed note,
   "normal text", mix labels) and `PALETTE_NAMES_KH` (RAL Classic descriptive names, Okabe-Ito / Paul Tol words not already
   in the colour-name table). RAL codes ("RAL 3020") are unchanged.

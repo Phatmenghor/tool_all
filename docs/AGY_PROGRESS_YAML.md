@@ -15,7 +15,7 @@ Audited against `docs/yaml-tools-manifest.json` (146 tools, 11 groups), `docs/YA
 - **Tests**: Currently 5 files / 313 tests (5 failing: `core.test.ts` Buffer, `workflows.test.ts` typo, `docs.test.ts` 3 stale snapshot mismatches). Needs deep golden fixtures, full conversion round-trips, all-generator injection tests, security & bounded profile error tests, and doc uniqueness/parity tests.
 - **Verification scripts & reports**:
   - `scripts/verify-yaml-tools.sh` / `.mjs` fail because `tsx` is not installed; switch to in-repo `jiti`/`esbuild` and add native compiler/linter checks.
-  - `shadowtools/frontend/scripts/verify-yaml-ui.mjs` is **missing**.
+  - `learning-mode/frontend/scripts/verify-yaml-ui.mjs` is **missing**.
   - `docs/YAML_VERIFICATION.md` is **missing**.
 - **Backend**: `V60__yaml_tools.sql` exists; `YamlSeedApiTest`, `CategoryApiTest`, `CategoryHierarchyApiTest`, `CategorySecurityApiTest`, `PdfPlatformSecurityTest` all pass with JDK 25 + offline Maven + byte-buddy agent. Must regenerate `V60__yaml_tools.sql` after updating options/examples.
 
@@ -26,7 +26,7 @@ Audited against `docs/yaml-tools-manifest.json` (146 tools, 11 groups), `docs/YA
 - [ ] Author individual per-tool EN + KH guides for all 146 tools (all 14 sections, naming actual fields, real engine errors, no group-level boilerplate in core sections) + re-capture all 292 engine outputs.
 - [ ] Fix workspace screens: `form-result` (`formFields: "all"`) for all 35 form generators, `profile-notice.tsx` for bounded profiles, built-in Sample `.xlsx` button for `excel-to-yaml`, and 1-line `host.tsx` fix so one-click Sample fills options.
 - [ ] Add deep regression test suites (`boundaries.test.ts`, `generators.test.ts`, `profiles.test.ts`, expanded `conversions.test.ts` and `docs.test.ts` uniqueness/Jaccard/parity checks).
-- [ ] Fix `scripts/verify-yaml-tools.sh`/`.mjs`, `capture-yaml-docs.mjs`, `export-yaml-specs.mjs` to run without global `tsx`; add `shadowtools/frontend/scripts/verify-yaml-ui.mjs`; regenerate `V60__yaml_tools.sql` and client manifests.
+- [ ] Fix `scripts/verify-yaml-tools.sh`/`.mjs`, `capture-yaml-docs.mjs`, `export-yaml-specs.mjs` to run without global `tsx`; add `learning-mode/frontend/scripts/verify-yaml-ui.mjs`; regenerate `V60__yaml_tools.sql` and client manifests.
 - [ ] Run all frontend gates (`tsc`, `eslint`, `prettier`, full `vitest`), backend Maven tests, native verify script, and browser/Docker checks if environment allows; write `docs/YAML_VERIFICATION.md` and update `docs/YAML_TOOLS.md`.
 
 ## Per-Tool Audit (146 Tools)
@@ -185,11 +185,11 @@ Audited against `docs/yaml-tools-manifest.json` (146 tools, 11 groups), `docs/YA
 - **Engine & i18n fixes**: Fixed cross-realm `Uint8Array` normalization for `!!binary` (`core/index.ts`), removed unused/duplicate vars (`generate.ts`, `security.ts`), fixed 10 broken single-brace `{var}` placeholders to `{{var}}` in `yaml-platform.{en,kh}.json`, fixed `workflows.test.ts` typo and `docs.test.ts` TS call.
 - **Profiles & Screens**: Created bilingual `YAML_PROFILE_DOCS` (`src/tools/docs/yaml/profiles.ts`) for 26 bounded tools, added `profile-notice.tsx`, added `excel-input.tsx` with one-click built-in sample `.xlsx` + download button, switched all 35 form generators to `form-result` (`formFields: "all"`), and applied 1-line `host.tsx` fix so database examples with `options` work from one-click Sample.
 - **Deep Tests**: Added `boundaries.test.ts`, `generators.test.ts`, `profiles.test.ts`, and expanded `conversions.test.ts` (Excel round-trip, XML namespace/comment round-trip, TOML limits). All 8 YAML test suites currently pass (380/380).
-- **Verify Scripts**: Added in-repo `rolldown` loader (`load-yaml-ts.mjs`) so `capture-yaml-docs.mjs`, `export-yaml-specs.mjs`, and `scripts/verify-yaml-tools.sh` run with zero external `tsx` dependency. Added native `tsc --strict`, `py_compile`, and `javac` checks (`292/292` examples + `6/6` native compiler checks passing). Created `shadowtools/frontend/scripts/verify-yaml-ui.mjs` driving one-click Sample with zero per-tool special cases.
+- **Verify Scripts**: Added in-repo `rolldown` loader (`load-yaml-ts.mjs`) so `capture-yaml-docs.mjs`, `export-yaml-specs.mjs`, and `scripts/verify-yaml-tools.sh` run with zero external `tsx` dependency. Added native `tsc --strict`, `py_compile`, and `javac` checks (`292/292` examples + `6/6` native compiler checks passing). Created `learning-mode/frontend/scripts/verify-yaml-ui.mjs` driving one-click Sample with zero per-tool special cases.
 - **Remaining**: Wire all 146 individually authored EN+KH guides (2/5 authoring batches complete, 3/5 in progress), upgrade `src/tools/docs/yaml/index.ts` and `docs.test.ts` (uniqueness, Jaccard similarity, min length, real errors, full i18n checks), run full frontend & backend gates, test Docker/browser runners, write `docs/YAML_VERIFICATION.md`, and update `docs/YAML_TOOLS.md`.
 
 - **Completed**:
-  - Authored all 146 individual EN+KH guides across 12 modules under `shadowtools/frontend/src/tools/docs/yaml/guides/` and wired them into `src/tools/docs/yaml/index.ts`; removed obsolete `guidance.ts`.
+  - Authored all 146 individual EN+KH guides across 12 modules under `learning-mode/frontend/src/tools/docs/yaml/guides/` and wired them into `src/tools/docs/yaml/index.ts`; removed obsolete `guidance.ts`.
   - Removed duplicate `"yaml-to-json"` and `"json-to-yaml"` entries from `CLIENT_CATEGORY_SLUGS["yaml-tools"]` and aligned `YAML_ENGINES` (142 slugs) with `slugs.ts` while keeping all 146 entries in `YAML_TOOLS`.
   - Fixed TypeScript call in `conversions.test.ts` and updated `scripts/verify-yaml-tools.mjs` to invoke `YAML_TOOLS[slug].run`.
   - Verified all gates: 0 non-SQL TS errors, 0 ESLint errors/warnings on YAML + `host.tsx`, Prettier clean, `i18n:check` 4,508 keys clean, 381/381 YAML Vitest tests passing (8 files), `pilot-tools.test.ts` / `new-tool-contract.test.ts` / `golden-parity.test.ts` / `pdf-curation.test.tsx` passing, `292/292` engine examples + `6/6` native compiler checks (`tsc`, `py_compile`, `javac`) passing, 49/49 scoped Maven backend tests passing (`YamlSeedApiTest`, `XmlSeedApiTest`, `CategoryApiTest`, `CategoryHierarchyApiTest`, `CategorySecurityApiTest`, `PdfPlatformSecurityTest`).

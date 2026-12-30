@@ -27,7 +27,7 @@ while [ ! -e docs/parallel/STOP ]; do
     codex|codex[0-9]) codex exec -s workspace-write -C "$PWD" "$prompt" < /dev/null & ;;
     antigravity) agy --mode accept-edits --print-timeout 30m -p "$prompt" < /dev/null & ;;
     claude) # edits are allowed; the only shell command allowed is a locked, targeted test run
-      claude -p "$prompt Run tests only as: bash ../../scripts/with-lock.sh test -- npx vitest run <paths> (from shadowtools/frontend)." \
+      claude -p "$prompt Run tests only as: bash ../../scripts/with-lock.sh test -- npx vitest run <paths> (from learning-mode/frontend)." \
         --permission-mode acceptEdits --allowedTools "Read,Edit,Write,Glob,Grep,Bash(bash ../../scripts/with-lock.sh test -- npx vitest run *)" < /dev/null & ;;
     *) echo "unknown ai: $ai"; exit 2 ;;
   esac

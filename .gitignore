@@ -42,7 +42,7 @@ backups/
 testing/**/outputs/
 tmp/
 *.tmp
-!/shadowtools/testing/fixtures/**/*.sql
+!/learning-mode/testing/fixtures/**/*.sql
 
 # Movie / shared storage
 movie/backend/storage/
@@ -53,8 +53,8 @@ movie/docs/evidence/target/
 .claude/worktrees/
 
 # Source folders that share a name with the data/ and logs/ rules above
-!shadowtools/frontend/src/**/data/
-!shadowtools/frontend/src/**/logs/
+!learning-mode/frontend/src/**/data/
+!learning-mode/frontend/src/**/logs/
 target-cli/
 docs/report/control/
 docs/report/status/

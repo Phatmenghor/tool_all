@@ -3,7 +3,7 @@
 Brief: docs/JWT_TOOLS_BRIEF.md. Manifest: docs/jwt-tools-manifest.json (251 tools, 13 groups). Seed: Flyway V64 (`V64__jwt_tools.sql`, script name must end `__jwt_tools.sql`).
 
 ## Architecture (decided)
-- Engines: `shadowtools/frontend/src/tools/client/jwt/` (`core/` shared crypto + JWT helpers, `tools/<group>.ts` one `JwtTool` per slug, `reference/`, `index.ts` exports JWT_TOOLS + JWT_ENGINES). Client category key `"jwt-tools"` in slugs.ts.
+- Engines: `learning-mode/frontend/src/tools/client/jwt/` (`core/` shared crypto + JWT helpers, `tools/<group>.ts` one `JwtTool` per slug, `reference/`, `index.ts` exports JWT_TOOLS + JWT_ENGINES). Client category key `"jwt-tools"` in slugs.ts.
 - Each `JwtTool` carries engine + options + two samples + bilingual doc pairs (nameKh, overview, purpose, whenToUse, useCase); docs (`src/tools/docs/jwt/`) are generated from this data + family templates; example outputs captured from the real engine (expected-outputs.json) and verified by a test.
 - Crypto: WebCrypto (HS/RS/PS/ES, Ed25519 verify via noble), @noble/curves for ES256K/EdDSA(Ed25519+Ed448), jose for JWE and JWKS helpers. Errors are EN+KH pairs (core/errors.ts). No secret is stored or logged; every tool is sensitive (category node `jwt-tools` added to sensitive.ts).
 - Existing jwt-decoder / jwt-generator (dev/encoding.ts) are replaced by the new engines; URLs unchanged.

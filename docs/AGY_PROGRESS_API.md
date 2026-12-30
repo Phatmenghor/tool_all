@@ -3,11 +3,11 @@
 ## Status: DONE (ready for coordinator Docker + Chrome UI verification)
 
 ## Architecture (decided & implemented)
-- Engines: `shadowtools/frontend/src/tools/client/api/` (core/*, tools/*, reference/*, manifest.ts, ui-meta.ts, index.ts exporting `API_TOOLS` + `API_ENGINES`).
+- Engines: `learning-mode/frontend/src/tools/client/api/` (core/*, tools/*, reference/*, manifest.ts, ui-meta.ts, index.ts exporting `API_TOOLS` + `API_ENGINES`).
 - Client category key `"api-tools"` in `src/tools/client/slugs.ts` (569 owned slugs) + `src/tools/client/index.ts` + `client-manifest.json` (frontend + backend copy regenerated: 2,259 engines).
 - Screens & safety: `src/workspace/screens/api/{index.ts,notices.tsx}`, `src/workspace/lib/sensitive.ts`, `src/i18n/messages/parts/api-tools.{en,kh}.json`.
 - Docs: `src/tools/docs/api/{index.ts,templates.ts,example-output.ts,expected-outputs.json}` — 569 complete EN + KH 14-section docs with 1,138 deterministic engine-verified example outputs.
-- Seed: `shadowtools/frontend/scripts/export-api-specs.mjs` -> `shadowtools/backend/src/main/resources/db/migration/V69__api_tools.sql` (565 new tools, 4 existing `json-schema-*` upgraded & linked, 10 `alsoInManifests` cross-family linked, 7 legacy `json-to-*` preserved and placed in groups, 21 groups with `api-learning-and-references` collision prefix, `free-api` untouched).
+- Seed: `learning-mode/frontend/scripts/export-api-specs.mjs` -> `learning-mode/backend/src/main/resources/db/migration/V69__api_tools.sql` (565 new tools, 4 existing `json-schema-*` upgraded & linked, 10 `alsoInManifests` cross-family linked, 7 legacy `json-to-*` preserved and placed in groups, 21 groups with `api-learning-and-references` collision prefix, `free-api` untouched).
 - Network tools send from the browser only (`fetch`/`WebSocket`/`EventSource`), `dryRun` option for docs/samples/tests, no server relay built (documented in `docs/API_TOOLS.md`).
 
 ## Completed in this continuation session
@@ -26,7 +26,7 @@
   - Fixed all remaining TypeScript and ESLint issues in `src/tools/client/api/**`, `src/tools/docs/api/**`, `src/workspace/screens/api/**`, and formatted with Prettier.
 - Generated `ui-meta.ts` (569 tools), captured all 1,138 example outputs into `expected-outputs.json` with deterministic doc clock/PRNG wrapper in `example-output.ts`, and added `src/tools/client/api/__tests__/docs.test.ts`.
 - Wrote `scripts/export-api-specs.mjs` and generated `V69__api_tools.sql`; added `ApiSeedApiTest.java` and updated `SeededToolFamilies.java`, `PdfPlatformSecurityTest.java`, `CategoryApiTest.java`.
-- Wrote coordinator verification scripts: `shadowtools/frontend/scripts/verify-api-ui.mjs`, `scripts/verify-api-tools.mjs`, `scripts/verify-api-tools.sh`.
+- Wrote coordinator verification scripts: `learning-mode/frontend/scripts/verify-api-ui.mjs`, `scripts/verify-api-tools.mjs`, `scripts/verify-api-tools.sh`.
 - Wrote `docs/API_TOOLS.md` and `docs/API_VERIFICATION.md`.
 
 ## Gate Results
@@ -40,5 +40,5 @@
 
 ## Remaining (coordinator only)
 - Run `./scripts/verify-api-tools.sh --docker` (PHP, Go, Nginx, etc. in throwaway containers).
-- Run `cd shadowtools/frontend && node scripts/verify-api-ui.mjs --url http://localhost:3300` against a live dev server in Chrome.
+- Run `cd learning-mode/frontend && node scripts/verify-api-ui.mjs --url http://localhost:3300` against a live dev server in Chrome.
 - Apply `V69__api_tools.sql` and rebuild Docker containers when integrating all families.

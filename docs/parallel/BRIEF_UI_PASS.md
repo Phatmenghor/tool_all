@@ -1,8 +1,8 @@
 # UI/UX pass for one group of tool families (same brief for Claude, Codex and Antigravity)
 
 You own ONE task from docs/TASKS.tsv: the families named in its title. Edit only their files:
-`shadowtools/frontend/src/tools/client/<family>/`, `src/workspace/screens/<family>*`, `src/tools/docs/<family>/`, and
-their tests (all paths under shadowtools/frontend). When the task title lists folders in brackets, those folders (and their
+`learning-mode/frontend/src/tools/client/<family>/`, `src/workspace/screens/<family>*`, `src/tools/docs/<family>/`, and
+their tests (all paths under learning-mode/frontend). When the task title lists folders in brackets, those folders (and their
 tests) are yours instead. Shared files (components/, workspace/panels|layouts|shell|lib,
 styles/, i18n/messages/, slugs.ts) belong to the coordinator: do not edit them; write what they need in your report.
 
@@ -18,8 +18,8 @@ Do, for every tool screen of your families:
    change an expected value just to pass.
 
 Checks: only targeted tests, through the lock:
-`bash scripts/with-lock.sh <label> -- npx --prefix shadowtools/frontend vitest run <paths> --maxWorkers=2` (run from
-shadowtools/frontend). No Docker, no full test run, no builds, no git commands that change anything, no new dependencies.
+`bash scripts/with-lock.sh <label> -- npx --prefix learning-mode/frontend vitest run <paths> --maxWorkers=2` (run from
+learning-mode/frontend). No Docker, no full test run, no builds, no git commands that change anything, no new dependencies.
 If you cannot run commands, say "tests not run". You cannot verify in a browser: the coordinator does that.
 
 Finish by writing docs/parallel/reports/<task id>.md: what you changed (files), what you found but did not change, what

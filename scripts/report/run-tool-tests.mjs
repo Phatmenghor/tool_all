@@ -13,7 +13,7 @@ import { collectInputs } from "./engineering-metrics.mjs";
 import { headCommit, listFiles, readJson, RUNS, verdictRows, writeAtomic, writeEvidence } from "./export-test-evidence.mjs";
 
 export const QUEUE = "docs/report/control/test-queue.jsonl";
-const FRONTEND = "shadowtools/frontend";
+const FRONTEND = "learning-mode/frontend";
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const names = (slug) => new RegExp(`(^|[^a-z0-9-])${escape(slug)}($|[^a-z0-9-])`);

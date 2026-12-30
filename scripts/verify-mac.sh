@@ -35,12 +35,12 @@ run() { # run <name> <command...>
 }
 
 # 1. frontend engine tests that call Java
-run frontend-install bash -c 'cd shadowtools/frontend && npm ci --no-audit --no-fund'
-run frontend-java-tests bash -c 'cd shadowtools/frontend && npx vitest run --maxWorkers=2 $(grep -rlE "\b(javac?|keytool)\b" src --include="*.test.ts")'
+run frontend-install bash -c 'cd learning-mode/frontend && npm ci --no-audit --no-fund'
+run frontend-java-tests bash -c 'cd learning-mode/frontend && npx vitest run --maxWorkers=2 $(grep -rlE "\b(javac?|keytool)\b" src --include="*.test.ts")'
 
 # 2. backends (the main one in its own build folder, through the shared lock)
 run backend-shadowtools bash scripts/test-backend.sh
-for dir in shadowtools/free-api movie/backend resource-storage; do
+for dir in learning-mode/free-api movie/backend resource-storage; do
   [ -f "$dir/pom.xml" ] && run "backend-$(echo "$dir" | tr / -)" bash scripts/with-lock.sh backend-test -- mvn -q -f "$dir/pom.xml" test
 done
 

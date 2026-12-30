@@ -1,6 +1,6 @@
 # Testing
 
-## Frontend (`shadowtools/frontend`)
+## Frontend (`learning-mode/frontend`)
 
 ```bash
 npm ci
@@ -23,7 +23,7 @@ disabled on Windows by the Maven profile `no-tests-on-windows`.
 
 ```bash
 bash scripts/test-backend.sh                  # main backend
-mvn -f shadowtools/free-api/pom.xml test
+mvn -f learning-mode/free-api/pom.xml test
 mvn -f resource-storage/pom.xml test
 mvn -f movie/backend/pom.xml test
 ```
@@ -38,7 +38,7 @@ cd movie/frontend && npm ci && npm run typecheck && npm run lint && npm test
 
 ## Checks against a running application
 
-Scripts in `shadowtools/frontend/scripts`: `verify-*-ui.mjs` (browser, needs `playwright-core`),
+Scripts in `learning-mode/frontend/scripts`: `verify-*-ui.mjs` (browser, needs `playwright-core`),
 `verify-scan-tools.mjs`, `verify-nginx-configs.mjs`, `verify-sql-on-databases.mjs`, `verify-generated-code.mjs`.
 
 ## Acceptance
@@ -46,4 +46,4 @@ Scripts in `shadowtools/frontend/scripts`: `verify-*-ui.mjs` (browser, needs `pl
 A tool passes only when its output is compared with an independently obtained expected result, including invalid,
 empty and boundary input, in both languages. A page that loads or an example that runs is not sufficient. Report
 skipped, blocked and unrun checks as such. Manual test files are described in
-[testing/images](../shadowtools/testing/images/README.md) and [testing/fixtures](../shadowtools/testing/fixtures/README.md).
+[testing/images](../learning-mode/testing/images/README.md) and [testing/fixtures](../learning-mode/testing/fixtures/README.md).

@@ -3,7 +3,7 @@
 Brief: docs/CRYPTO_TOOLS_BRIEF.md. Manifest: docs/crypto-tools-manifest.json (299 tools, 15 groups). Seed: Flyway V63.
 
 ## Decisions
-- Engines live in `shadowtools/frontend/src/tools/client/crypto/**` (category key `crypto-tools` in slugs.ts, engines `CRYPTO_ENGINES`).
+- Engines live in `learning-mode/frontend/src/tools/client/crypto/**` (category key `crypto-tools` in slugs.ts, engines `CRYPTO_ENGINES`).
 - Dependencies added: @noble/ciphers, @noble/post-quantum, hash-wasm (md4/whirlpool/sm3/xxhash/crc), node-forge (DES, X.509, CSR, PKCS#12, PEM), jose, openpgp (lazy), egoroof-blowfish, twofish-ts, js-md2, fb-tiger-hash, sm-crypto (SM4).
 - Existing slugs kept as-is (reused, regrouped): password-generator, jwt-generator, jwt-decoder, hash-generator, ssh-keypair-generator, totp-2fa-authenticator-helper.
 

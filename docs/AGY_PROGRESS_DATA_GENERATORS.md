@@ -3,7 +3,7 @@
 Spec: docs/DATA_GENERATORS_SPEC.md. Manifest: docs/data-generators-tools-manifest.json (588 tools with engines, 23 groups, 8 reused existing tools + 6 legacy slugs re-implemented in place, random-time-zone-generator linked into a second group).
 
 ## Layout
-- Engines: `shadowtools/frontend/src/tools/client/datagen/` (`core/` shared PRNG `rng.ts`, data banks `banks.ts`, field DSL `fields.ts`, formats `format.ts`, media writers `media.ts`; `tools/*.ts` one file per group family; `groups.ts` is the order/names source).
+- Engines: `learning-mode/frontend/src/tools/client/datagen/` (`core/` shared PRNG `rng.ts`, data banks `banks.ts`, field DSL `fields.ts`, formats `format.ts`, media writers `media.ts`; `tools/*.ts` one file per group family; `groups.ts` is the order/names source).
 - Docs (EN+KH, generated from specs + `src/tools/docs/datagen/templates.ts` + captured outputs): `src/tools/docs/datagen/`. Regenerate outputs with `node scripts/capture-data-generators-outputs.mjs`.
 - Workspace: `src/workspace/screens/datagen/`, samples in `src/workspace/lib/family-samples.ts`.
 - i18n: `src/i18n/messages/parts/data-gen.{en,kh}.json`.

@@ -1,0 +1,50 @@
+spring:
+  mail: { host: localhost, port: 25, username: test, password: test }
+  cache:
+    type: "${TEST_CACHE_TYPE:simple}"
+  datasource:
+    url: "${TEST_DB_URL:jdbc:h2:mem:shadowtools;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}"
+    username: "${TEST_DB_USERNAME:sa}"
+    password: "${TEST_DB_PASSWORD:}"
+    driver-class-name: "${TEST_DB_DRIVER_CLASS_NAME:org.h2.Driver}"
+
+jwt:
+  secret: "${TEST_JWT_SECRET:test-secret-test-secret-test-secret-test-secret-test-secret-0123456789abcd}"
+  expiration: "${TEST_JWT_EXPIRATION:3600000}"
+  refresh-token-expiration: "${TEST_JWT_REFRESH_EXPIRATION:604800000}"
+
+springdoc:
+  swagger-ui:
+    enabled: "${TEST_SWAGGER_ENABLED:true}"
+  api-docs:
+    enabled: "${TEST_SWAGGER_ENABLED:true}"
+
+app:
+  name: ShadowTools SaaS Platform
+  version: 1.0.0
+  description: ShadowTools test
+  default-password: "88889999"
+  logging: { http: { enabled: true, max-body-chars: 1000 } }
+  free-api: { internal-url: "http://127.0.0.1:1", bridge: test-bridge }
+  oauth: { google: { client-id: "" } }
+  init: { create-admin: true, admin-email: phatmenghor19@gmail.com, admin-password: "88889999" }
+  rate-limits:
+    enabled: "${TEST_RATE_LIMIT_ENABLED:false}"
+  media:
+    project: shadowtools
+    connect-timeout-ms: 2000
+    read-timeout-ms: 10000
+    max-file-mb: 5
+    middleware-url: "${TEST_MEDIA_MIDDLEWARE_URL:http://127.0.0.1:1}"
+    key: "${TEST_MEDIA_KEY:test-media-key}"
+    public-url: "${TEST_MEDIA_PUBLIC_URL:https://img.example.test}"
+  site:
+    public-url: "${TEST_PUBLIC_SITE_URL:https://example.test}"
+    ip-hash-salt: "${TEST_IP_HASH_SALT:test-salt}"
+
+management:
+  health:
+    mail:
+      enabled: false
+    redis:
+      enabled: "${TEST_MANAGEMENT_HEALTH_REDIS_ENABLED:false}"

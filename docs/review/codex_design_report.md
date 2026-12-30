@@ -2,9 +2,9 @@ Completed the shared design-system polish. The light and dark themes now use one
 
 ### Files changed
 
-- [globals.css](/Users/shadow/Freelance/tool_all/shadowtools/frontend/src/styles/globals.css) and [tailwind.config.ts](/Users/shadow/Freelance/tool_all/shadowtools/frontend/tailwind.config.ts) hold the shared tokens and interaction styles.
-- [components/ui](/Users/shadow/Freelance/tool_all/shadowtools/frontend/src/components/ui) updates cover alerts, badges, buttons, cards, checkboxes, dialogs, dropdown menus, inputs, labels, popovers, selects, sheets, textareas, and tooltips.
-- [components/custom](/Users/shadow/Freelance/tool_all/shadowtools/frontend/src/components/custom) updates apply those styles to the shared wrappers, pickers, editor, tabs, and toggles. The project checkpoint records the work.
+- [globals.css](/Users/shadow/Freelance/tool_all/learning-mode/frontend/src/styles/globals.css) and [tailwind.config.ts](/Users/shadow/Freelance/tool_all/learning-mode/frontend/tailwind.config.ts) hold the shared tokens and interaction styles.
+- [components/ui](/Users/shadow/Freelance/tool_all/learning-mode/frontend/src/components/ui) updates cover alerts, badges, buttons, cards, checkboxes, dialogs, dropdown menus, inputs, labels, popovers, selects, sheets, textareas, and tooltips.
+- [components/custom](/Users/shadow/Freelance/tool_all/learning-mode/frontend/src/components/custom) updates apply those styles to the shared wrappers, pickers, editor, tabs, and toggles. The project checkpoint records the work.
 
 ### Contrast checked
 

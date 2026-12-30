@@ -2,7 +2,7 @@
 
 Migration `V93__tool_test_management.sql` (additive): `tool_test_states`, `tool_test_history` (append-only),
 `tool_test_attachments`. Existing tools are seeded NOT_TESTED; new tools get a row on the next listing call.
-Code: `shadowtools/backend/src/main/java/com/shadowtools/features/testing/`, four enums, two methods in
+Code: `learning-mode/backend/src/main/java/com/shadowtools/features/testing/`, four enums, two methods in
 `VerificationFiles`.
 
 ## Endpoints (`/api/v1/admin/tool-testing`, admin only)

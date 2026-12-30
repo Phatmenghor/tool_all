@@ -35,7 +35,7 @@ Workspace parts (panels, viewers, shell) are not listed here: see `src/workspace
 | `custom/app-modal.tsx` | `APP_MODAL_SIZES`, `AppModal`, `AppModalIcon`, `AppModalHeader`, `AppModalBody`, `AppModalFooter` | AppModal: the ONE modal shell of the app (Radix Dialog). |
 | `custom/app-multi-select.tsx` | `AppMultiSelect` | Dropdown for picking several things: a field-style trigger that sums up the choice, and a list of ticks with All / None. |
 | `custom/app-native-select.tsx` | `AppNativeSelect` | Native browser <select> for compact toolbars (page size, rows) where the themed dropdown is too heavy. |
-| `custom/app-popover.tsx` | `AppPopover`, `AppPopoverTrigger`, `AppPopoverContent`, `AppPopoverAnchor` | Popover parts (trigger, content, anchor) for small floating panels. |
+| `custom/app-popover.tsx` | `MENU_SURFACE`, `AppPopover`, `AppPopoverTrigger`, `AppPopoverContent`, `AppPopoverAnchor` | Popover parts (trigger, content, anchor) for small floating panels. |
 | `custom/app-progress.tsx` | `AppProgress` | Application-level Progress bar wrapping shadcn Progress, with an optional indeterminate mode. |
 | `custom/app-regex-highlight.tsx` | `AppRegexHighlight` | Reusable inline regex match highlighter using Unicode code-point offsets matching regexTester. |
 | `custom/app-scroll-area.tsx` | `AppScrollArea`, `AppScrollBar` | Themed scroll container. |
@@ -58,7 +58,7 @@ Workspace parts (panels, viewers, shell) are not listed here: see `src/workspace
 | `custom/app-toggle-button.tsx` | `AppToggleButton` | Selectable chip / tab / radio button with the right ARIA state for its role. |
 | `custom/app-tooltip.tsx` | `AppTooltip`, `AppTooltipRoot`, `AppTooltipTrigger`, `AppTooltipContent`, `AppTooltipProvider` | Tooltip: wrap any element to show a hint on hover and focus. |
 
-## components/shared (23 files)
+## components/shared (24 files)
 
 | File (under src/components) | Exports | Purpose |
 |---|---|---|
@@ -77,6 +77,7 @@ Workspace parts (panels, viewers, shell) are not listed here: see `src/workspace
 | `shared/editor/rich-text-editor.tsx` | `RichTextEditor` | Rich-text editor (TipTap) for tool guides and FAQs. |
 | `shared/editor/rt-extensions.ts` | `RtSpan`, `Callout` | TipTap extensions that emit ONLY the `rt-*` classes the backend sanitizer allows (never inline colours / sizes). |
 | `shared/form-field/date-field.tsx` | `DateField` | react-hook-form date field backed by the custom AppDatePicker. |
+| `shared/form-field/form-grid.ts` | `FORM_GRID` | Responsive field grid, sized by its container rather than the viewport: two columns once two 16rem cells fit, otherwise one, in DOM (tab) order. |
 | `shared/form-field/password-field.tsx` | `PasswordField` | Password input with a show / hide toggle. |
 | `shared/form-field/select-field.tsx` | `SelectField` | Select bound to a react-hook-form control. |
 | `shared/form-field/text-area-field.tsx` | `TextareaField` | Textarea bound to a react-hook-form control. |

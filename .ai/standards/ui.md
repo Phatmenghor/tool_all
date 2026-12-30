@@ -1,7 +1,7 @@
 # UI, design tokens and translation
 
 - Tokens, type classes (`title-hero/page/tool/section/card`), `ui-card-link`, `ui-card-grid`, category colours,
-  radius and motion: `shadowtools/frontend/src/styles/globals.css` and `tailwind.config.ts`. These files are the source
+  radius and motion: `learning-mode/frontend/src/styles/globals.css` and `tailwind.config.ts`. These files are the source
   of truth; do not copy values into documents. Progress of the current design system: `docs/DESIGN_MIGRATION.md`.
 - Components use semantic tokens only; raw white/black only for document paper, media frames and crop handles.
 - Radius through `--r-*` variables; control heights through `--control-sm|md|lg`; touch targets at least

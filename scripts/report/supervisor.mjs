@@ -108,7 +108,7 @@ function probe() {
 }
 
 function start(id, batch) {
-  const args = ["shadowtools/frontend/scripts/verify-all-ui.mjs", "--variant", batch.variant, "--worker", id, "--concurrency", "1", "--shots", "--layout"];
+  const args = ["learning-mode/frontend/scripts/verify-all-ui.mjs", "--variant", batch.variant, "--worker", id, "--concurrency", "1", "--shots", "--layout"];
   for (const slug of batch.slugs) args.push("--tool", slug);
   const child = spawn("node", args, {
     cwd: root,

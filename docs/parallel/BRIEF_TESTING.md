@@ -7,8 +7,8 @@ EN and Khmer strings; light and dark; admin only (/api/v1/admin/**), nothing pub
 Heavy commands only via `bash scripts/with-lock.sh <label> -- <cmd>`. No git commit/push (the lead commits).
 
 ## Ownership
-- TM1 backend: shadowtools/backend (migration V93+, package features/testing, tests).
-- TM2 frontend: shadowtools/frontend/src (tooladmin feature, table, modal, i18n, tests). Not tools/client.
+- TM1 backend: learning-mode/backend (migration V93+, package features/testing, tests).
+- TM2 frontend: learning-mode/frontend/src (tooladmin feature, table, modal, i18n, tests). Not tools/client.
 - TM3 evidence: scripts/report/export-test-evidence.mjs, scripts/report/run-tool-tests.mjs and their tests only.
 
 ## API contract (ApiResponse wrapper, /api/v1/admin/tool-testing). TM1 implements; a needed change goes to the lead.

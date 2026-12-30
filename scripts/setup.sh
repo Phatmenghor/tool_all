@@ -201,7 +201,7 @@ finish() {
   esac
   command -v npm >/dev/null || die "npm is not installed, so the frontend cannot run outside Docker."
   app_compose 1 stop frontend >/dev/null 2>&1 || true # an older container would hold port 3000
-  cd shadowtools/frontend
+  cd learning-mode/frontend
   [ -d node_modules/next ] || npm ci --no-audit --no-fund
   say "Starting the frontend on this computer: http://localhost:3000  (keep this window open; Ctrl+C stops it)"
   npm run dev -- -p 3000

@@ -18,7 +18,7 @@ images, finish with `RESULT: blocked cannot view images`.
 
 ## Both
 Targeted tests only: `bash ../../scripts/with-lock.sh test -- npx vitest run <paths> --maxWorkers=2` from
-shadowtools/frontend. No Docker, no build, no git commands that change anything. Finish with a short report in
+learning-mode/frontend. No Docker, no build, no git commands that change anything. Finish with a short report in
 docs/parallel/reports/<task id>.md whose last line is `RESULT: done` or `RESULT: blocked <reason>`.
 
 ## Added acceptance checks (2026-12-29)

@@ -1,4 +1,4 @@
-# ShadowTools
+# Learning Mode
 
 A bilingual (English and Khmer) online tools website. Most tools run entirely in the visitor's browser; the server
 holds the tool catalog, accounts, usage counts and the few features that need a backend (short links, public website
@@ -16,10 +16,10 @@ diagnostics, image uploads). The repository also contains ShadowMovies, a separa
 ## Repository structure
 
 ```
-shadowtools/frontend/   website and all browser tool engines
-shadowtools/backend/    main REST API and database migrations
-shadowtools/free-api/   public practice REST API (optional)
-shadowtools/testing/    sample files for manual and automated testing
+learning-mode/frontend/   website and all browser tool engines
+learning-mode/backend/    main REST API and database migrations
+learning-mode/free-api/   public practice REST API (optional)
+learning-mode/testing/    sample files for manual and automated testing
 movie/                  ShadowMovies backend and frontend (optional)
 resource-storage/       image storage service shared by the applications
 services/               Compose files for PostgreSQL, Redis and Resource Storage
@@ -67,7 +67,7 @@ bash scripts/deploy/up.sh down        # stop everything; data is kept
 ## Build and test
 
 ```bash
-cd shadowtools/frontend && npm ci
+cd learning-mode/frontend && npm ci
 npm run build
 
 bash scripts/test-frontend.sh         # from the repository root: frontend tests in a Linux container
@@ -88,5 +88,5 @@ See [Development](docs/DEVELOPMENT.md) for running without Docker and [Testing](
 | [Testing](docs/TESTING.md) | Test suites and verification scripts |
 | [Security](docs/SECURITY.md) | Controls, known gaps, handling of secrets |
 
-Component notes: [Free API](shadowtools/free-api/README.md), [Resource Storage](resource-storage/README.md),
+Component notes: [Free API](learning-mode/free-api/README.md), [Resource Storage](resource-storage/README.md),
 [ShadowMovies](movie/README.md).

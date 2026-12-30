@@ -5,7 +5,7 @@ exactly what was run; a shared-component change does not make a tool "verified".
 
 ## Where the design lives
 - Tokens, type classes (`title-hero/page/tool/section/card`), `ui-card-link`, `ui-card-grid`, category colours, brand and
-  motion rules: `shadowtools/frontend/src/styles/globals.css`; Tailwind names in `tailwind.config.ts`.
+  motion rules: `learning-mode/frontend/src/styles/globals.css`; Tailwind names in `tailwind.config.ts`.
 - Fonts (self-hosted): Inter, Geist Mono, Noto Sans Khmer (`src/i18n/fonts.ts`). Inter from @fontsource-variable/inter
   (download approved by the owner 2026-12-30).
 - Logo: `components/site/brand-logo.tsx` (+ `app/icon.svg`, `public/favicon.ico`). Hero art: `components/site/hero-art.tsx`.

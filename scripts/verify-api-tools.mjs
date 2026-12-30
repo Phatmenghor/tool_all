@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { loadApiTsBundle } from "../shadowtools/frontend/scripts/load-api-ts.mjs";
+import { loadApiTsBundle } from "../learning-mode/frontend/scripts/load-api-ts.mjs";
 
 const { values } = parseArgs({
   options: {
@@ -22,7 +22,7 @@ if (values.help) {
   process.exit(0);
 }
 
-const frontendPkg = new URL("../shadowtools/frontend/package.json", import.meta.url);
+const frontendPkg = new URL("../learning-mode/frontend/package.json", import.meta.url);
 const localRequire = createRequire(frontendPkg);
 const { JSDOM } = localRequire("jsdom");
 const ts = localRequire("typescript");
@@ -36,7 +36,7 @@ const { apiMod, outMod, manifestMod } = await loadApiTsBundle({
   manifestMod: "@/tools/client/api/manifest.ts",
 });
 
-const expected = JSON.parse(readFileSync(new URL("../shadowtools/frontend/src/tools/docs/api/expected-outputs.json", import.meta.url), "utf8"));
+const expected = JSON.parse(readFileSync(new URL("../learning-mode/frontend/src/tools/docs/api/expected-outputs.json", import.meta.url), "utf8"));
 const owned = manifestMod.API_MANIFEST.filter((r) => !r[4]).map((r) => r[0]);
 if (values.tool) assert.ok(owned.includes(values.tool), `Unknown API tool slug: ${values.tool}`);
 

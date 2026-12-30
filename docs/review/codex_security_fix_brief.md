@@ -1,6 +1,6 @@
 # Task: fix backend security findings (docs/review/codex_backend_security.md)
 
-You own ONLY shadowtools/backend (and, if a client change is truly required for token refresh, the few frontend files
+You own ONLY learning-mode/backend (and, if a client change is truly required for token refresh, the few frontend files
 that call /auth/refresh or /auth/logout). Do not touch anything else: a browser test sweep is running on the live app.
 Do not run Docker, Maven, npm builds, or start/stop anything. Never read .env. Do not commit. Follow AGENTS.md and
 docs/CODEX_ENGINEERING_RULES.md. Applied Flyway migrations (up to V77) must never be edited; add V78+ if needed

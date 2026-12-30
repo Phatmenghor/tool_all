@@ -7,7 +7,7 @@ Implement **Developer Tools -> Cron Tools** (new subcategory slug `cron-tools`, 
 - `tools` = **568 new tools**, all `mode: "client"` (pure browser). No backend work.
 - `links` = 2 existing tools (`cron-expression-parser` in Date & Time, `kubernetes-cronjob-generator` in YAML) only **linked** into the Cron groups. Do not rebuild them. Look at how `cron-expression-parser` is implemented and reuse or replace its logic with the new shared engine only if that does not break it (its existing tests must keep passing).
 
-The skeleton is created by agent E in phase 1 under `shadowtools/frontend/src/tools/client/cron/` (copy of the Docker/URL families: `core/`, one stub module per owner in `tools/`, `index.ts`). **Wait until `docs/AGY_PROGRESS_CRON.md` says `SKELETON READY` (first line) before editing.**
+The skeleton is created by agent E in phase 1 under `learning-mode/frontend/src/tools/client/cron/` (copy of the Docker/URL families: `core/`, one stub module per owner in `tools/`, `index.ts`). **Wait until `docs/AGY_PROGRESS_CRON.md` says `SKELETON READY` (first line) before editing.**
 
 ## Who owns what (no two agents edit the same file)
 | Agent | Owns | Groups (tool count) |

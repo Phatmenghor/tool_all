@@ -1,6 +1,6 @@
 # Task: modern, minimal, iOS-inspired polish of the SHARED design system
 
-You own ONLY: shadowtools/frontend/src/styles/globals.css, src/components/ui/, src/components/custom/, and
+You own ONLY: learning-mode/frontend/src/styles/globals.css, src/components/ui/, src/components/custom/, and
 tailwind.config.ts. Edit nothing else. You may run read-only shell commands. Do not run builds, tests, servers or Docker (a browser test sweep is running). Never read .env. Do not commit.
 Follow AGENTS.md, docs/FRONTEND_STANDARDS.md and docs/UI_KIT.md. Keep the brand identity and component APIs
 (props, data-testid, aria) unchanged; no new dependencies.

@@ -1,0 +1,72 @@
+package com.shadowtools.features.masterdata.controller;
+
+import com.shadowtools.features.masterdata.dto.request.ToolTranslationsUpdateRequest;
+import com.shadowtools.features.masterdata.dto.request.ToolUpdateRequest;
+import com.shadowtools.features.masterdata.dto.response.AdminToolPreviewResponse;
+import com.shadowtools.features.masterdata.dto.response.ToolSummary;
+import com.shadowtools.features.masterdata.dto.response.ToolTranslationDto;
+import com.shadowtools.features.masterdata.service.AdminService;
+import com.shadowtools.features.masterdata.service.CategoryService;
+import com.shadowtools.shared.dto.ApiResponse;
+import com.shadowtools.shared.dto.LocaleQuery;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+import java.util.Map;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Exposes tool administration, translation editing and staff preview endpoints. */
+@RestController
+@RequestMapping("/api/v1/admin/tools")
+@RequiredArgsConstructor
+@Validated
+public class AdminToolController {
+
+    private final AdminService adminService;
+    private final CategoryService categoryService;
+
+    @GetMapping("/preview/{slug}")
+    public ResponseEntity<ApiResponse<AdminToolPreviewResponse>> previewTool(
+            @PathVariable @NotBlank @Pattern(regexp = "^[a-z0-9-]+$") @Size(max = 100) String slug,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLang) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Tool preview retrieved successfully",
+                        adminService.previewTool(slug, LocaleQuery.resolve(null, acceptLang))));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<ToolSummary>> updateTool(
+            @PathVariable UUID id, @Valid @RequestBody ToolUpdateRequest update) {
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Tool updated successfully", categoryService.updateTool(id, update)));
+    }
+
+    @PutMapping("/{id}/translations")
+    public ResponseEntity<ApiResponse<Map<String, ToolTranslationDto>>> updateTranslations(
+            @PathVariable UUID id, @Valid @RequestBody ToolTranslationsUpdateRequest body) {
+        categoryService.updateToolTranslations(id, body);
+        return ResponseEntity.ok(
+                ApiResponse.success(
+                        "Tool texts saved successfully", categoryService.getToolTranslations(id)));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> deleteTool(@PathVariable UUID id) {
+        categoryService.deleteTool(id);
+        return ResponseEntity.ok(ApiResponse.success("Tool deleted successfully"));
+    }
+}

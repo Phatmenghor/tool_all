@@ -13,7 +13,7 @@ import { collectInputs, parseCsv } from "./engineering-metrics.mjs";
 export const EVIDENCE = "docs/report/control/test-evidence.json";
 export const RUNS = "docs/report/control/test-runs.json";
 const REPORTS = "docs/parallel/reports/";
-const SRC = "shadowtools/frontend/src/";
+const SRC = "learning-mode/frontend/src/";
 const STATUS = { PASS: "PASSED", FAIL: "FAILED", PARTIAL: "PARTIAL", BLOCKED: "BLOCKED", "NOT TESTED": "NOT_TESTED", PENDING: "NOT_TESTED" };
 const BROWSER_RUN = /\b(real|headless)[ -](headless[ -])?chrome|verify-[\w-]*ui\.mjs|visual (review|check)|screenshot|result images?\b|playwright run/i;
 

@@ -7,7 +7,7 @@ Implement **Developer Tools -> Git Tools** (new subcategory slug `git-tools`, ti
 - `tools` = **870 new tools**, all `mode: "client"` (pure browser). No backend work.
 - `links` = 10 tools (8 existing in the YAML, URL and Security families, plus 2 that the Docker and Cron families create: `gitlab-container-registry-configuration-generator` from Docker and `github-actions-scheduled-workflow-generator` from Cron) only **linked** into the Git groups: `github-actions-workflow-generator`, `github-actions-workflow-validator`, `git-ssh-to-https-url-converter`, `git-https-to-ssh-url-converter`, `gitlab-ci-cd-generator`, `gitlab-ci-cd-validator`, `ssh-public-key-viewer`, `git-repository-url-converter` (do not rebuild any of the 10). Do not rebuild them; reuse their engines (`../yaml`, `../url`, the security family) for related new tools. Also reuse, not duplicate: YAML secret scanner patterns, the URL family's `core/rfc3986.ts`, SSH key parsing in the security family, the Docker family's Compose/Dockerfile parsers (`../docker/core`) for the Docker pipeline tools, the Cron engine (`../cron/core`) for scheduled workflow tools, and the existing text diff engine.
 
-The skeleton is created by agent E in phase 1 under `shadowtools/frontend/src/tools/client/git/` (copy of the Docker/Cron families). **Wait until `docs/AGY_PROGRESS_GIT.md` says `SKELETON READY` (first line) before editing.**
+The skeleton is created by agent E in phase 1 under `learning-mode/frontend/src/tools/client/git/` (copy of the Docker/Cron families). **Wait until `docs/AGY_PROGRESS_GIT.md` says `SKELETON READY` (first line) before editing.**
 
 ## Who owns what (no two agents edit the same file)
 | Agent | Owns | Groups (tool count) |

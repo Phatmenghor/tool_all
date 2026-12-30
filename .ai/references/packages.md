@@ -1,6 +1,6 @@
 # Packages (check before adding one)
 
-Versions: `shadowtools/frontend/package.json`, `shadowtools/backend/pom.xml`. Do not copy versions here.
+Versions: `learning-mode/frontend/package.json`, `learning-mode/backend/pom.xml`. Do not copy versions here.
 
 | Need | Already in the frontend |
 |---|---|
