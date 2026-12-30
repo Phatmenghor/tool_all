@@ -19,7 +19,7 @@ Learning Mode (formerly ShadowTools): `learning-mode/frontend` (Next.js, React, 
 Keep only the latest working source and essential configuration. Do not create documentation, Markdown, reports, handoff or memory files, backups, screenshot archives or progress logs in the repository. Report progress and results in chat only. Use the system temp directory for disposable artifacts and delete them afterwards. Keep code comments only where they explain non-obvious business logic.
 
 ## Workflow (six stages, take only the ones the task needs)
-1 Analysis, 2 Design (visual changes only: reuse the design system and the Figma file), 3 Development (reuse existing components, no duplicates), 4 Review (correctness, security, maintainability, performance, UI consistency), 5 Testing (targeted first, full suites alone), 6 Delivery (build, clean temp files, review the diff, commit, push).
+1 Analysis, 2 UI design in code (visual changes only: inspect the running site, reuse shared components and tokens, preview on localhost), 3 Development (reuse existing components, no duplicates), 4 Review (correctness, security, maintainability, performance, UI consistency), 5 Testing (targeted first, full suites alone), 6 Delivery (build, clean temp files, review the diff, commit, push).
 
 ## Agents
 Work groups: coordinator, designer, developer, qa, delivery. Any capable worker can take any group. Provider order: Codex, Antigravity, Claude Code; use the highest-priority provider that is available and permitted, never rotate accounts to get around limits. Four active agents by default (five at most, coordinator included); one heavy build or full test run at a time. Modes by size: QUICK 1, STANDARD 2, ADVANCED 4, FULL 5 workers. Config: `.ai/config/workflow.json`.
@@ -27,4 +27,3 @@ Work groups: coordinator, designer, developer, qa, delivery. Any capable worker 
 ## Commands
 `bash scripts/ai doctor|status|workers|tasks|plan|start|resume|pause|stop|verify|design|report` (Node, no install needed).
 Checks: `cd learning-mode/frontend && npm run typecheck && npm run lint && npm run i18n:check && npm test`; backend on the Mac only: `bash scripts/with-lock.sh backend -- bash scripts/test-backend.sh`.
-Figma sync (dev only): `cd scripts/figma-sync && npm run build|test|discover|capture -- --routes / --viewports desktop,mobile --themes light,dark --langs en,kh|serve`, then run the plugin from `plugin/manifest.json` in Figma Desktop. No dependencies.

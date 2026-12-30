@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* `ai` command: node .ai/orchestration/cli.mjs <command>   (or: bash scripts/ai <command>)
- *   doctor status workers tasks task plan design start resume pause stop verify report */
+ *   doctor status workers tasks task plan start resume pause stop verify report */
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { hostname, platform } from "node:os";
@@ -205,15 +205,6 @@ const cmds = {
     out(flags.json ? { type: plan.type, mode: plan.mode, workers: plan.workers, feature: plan.feature, tasks: made } : `Request type: ${plan.type}\nMode: ${plan.mode} (up to ${plan.workers} worker${plan.workers > 1 ? "s" : ""}; ${MODES[plan.mode].label})\nFeature: ${plan.feature}\nStages: ${plan.stages.join(" > ")}\n` + table(made.map((m) => ({ id: m.id, status: m.status ?? "exists" })), ["id", "status"]));
   },
 
-  async design() {
-    const { scanDesign, designStatus } = await import("./design.mjs");
-    const sub = pos[0] || "status";
-    if (sub === "scan") return out(await scanDesign({ root: ROOT }));
-    if (sub !== "status") throw new QueueError("USAGE", "ai design status|scan");
-    const st = await designStatus({ root: ROOT });
-    out(flags.json ? st : JSON.stringify(st, null, 2));
-  },
-
   async start() {
     const { cfg, db, queue, workers } = ctx();
     const me = flags.as || process.env.AI_COORDINATOR || "coordinator";
@@ -323,9 +314,9 @@ const cmds = {
       ``, `## Workers`, table(workers.all().map((w) => ({ id: w.id, provider: w.provider, state: w.enabled ? w.state : "DISABLED", usage: w.capacity?.known && w.capacity.usedPercent !== null ? `${w.capacity.usedPercent}%` : "unknown", reason: w.reason })), ["id", "provider", "state", "usage", "reason"]),
       ``, `## Verification (recorded by ai verify)`, Object.keys(ver).length ? table(Object.entries(ver).map(([k, v]) => ({ check: k, result: v.result, when: ago(v.at) })), ["check", "result", "when"]) : "nothing recorded",
       ``, `## Open or blocked tasks`, table(queue.list({ status: ["BLOCKED", "NEEDS_FIX"] }).map((t) => ({ id: t.id, status: t.status, why: (t.blocking_reason || t.checkpoint).slice(0, 80) })), ["id", "status", "why"]),
-      ``, `## Integrations`, `Design: ${JSON.stringify((await (await import("./design.mjs")).designStatus({ root: ROOT })).integrations)}`,
+      ``, `## Integrations`,
       `Docker: ${spawnSync("docker", ["info", "--format", "{{.ServerVersion}}"], { encoding: "utf8" }).stdout.trim() || "not available"}; Java: ${javaAllowed(cfg) ? "allowed here" : "restricted here"}; browser: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted"}`,
-      ``, `## Structure`, `Shared AI workspace: .ai/ (config, skills, orchestration+rules; design/DESIGN+components+screens.json; skills/ research design development testing delivery; config/; orchestration/ with tests; work/ git-ignored). Five groups: coordinator, designer, developer, qa, delivery. Seven stages; modes QUICK/STANDARD/ADVANCED/FULL; provider priority ${(cfg.providerPriority ?? []).join(" > ")}.`,
+      ``, `## Structure`, `Shared AI workspace: .ai/ (config, skills, orchestration+rules; design/DESIGN.md; skills/ research design development testing delivery; config/; orchestration/ with tests; work/ git-ignored). Five groups: coordinator, designer, developer, qa, delivery. Seven stages; modes QUICK/STANDARD/ADVANCED/FULL; provider priority ${(cfg.providerPriority ?? []).join(" > ")}.`,
       `Orchestration tests use simulated workers: failover, recovery and limits are verified there, not against real provider limits.`,
       ``, `## Restrictions here`, `Java: ${javaAllowed(cfg) ? "allowed" : "NOT permitted"}; browser runs: ${cfg.restrictions?.browserAllowed ? "allowed" : "not permitted (visual review deferred to the owner)"}`,
     ];
@@ -341,7 +332,7 @@ cmds["sync-entry"] = () => {
 const name = pos.shift();
 const fn = cmds[name];
 if (!fn) {
-  console.log("usage: bash scripts/ai <doctor|status|workers|tasks|task|plan|design|start|resume|pause|stop|verify|report|sync-entry> [--json]");
+  console.log("usage: bash scripts/ai <doctor|status|workers|tasks|task|plan|start|resume|pause|stop|verify|report|sync-entry> [--json]");
   process.exit(name ? 2 : 0);
 }
 try {

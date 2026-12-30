@@ -81,14 +81,6 @@ test("verify lists checks without running them and marks Java NOT TESTED where i
   assert.ok(["NOT EXECUTED", "NOT TESTED"].includes(rows.find((x) => x.name === "backend-h2").result));
 });
 
-test("design status is honest about integrations that are not configured", () => {
-  const r = run("design", "status", "--json");
-  assert.equal(r.status, 0, r.stderr);
-  const st = JSON.parse(r.stdout);
-  assert.match(JSON.stringify(st), /not configured/);
-  assert.doesNotMatch(JSON.stringify(st.integrations ?? {}), /"verifiedCapabilities":\s*\[\s*"/);
-});
-
 test("a second coordinator is refused while the first holds the lease", () => {
   const a = spawnSync(process.execPath, [cli, "start", "--once", "--no-probe", "--as", "c1"], { encoding: "utf8", env: { ...process.env, AI_WORK_DIR: join(dir, "work"), AI_WORKERS_FILE: workers } });
   assert.equal(a.status, 0, a.stderr);
