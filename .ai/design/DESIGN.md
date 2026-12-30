@@ -82,7 +82,6 @@ Icon-only buttons need an `aria-label` from i18n.
   1024, 1280, 1366, 1440, 1920**.
 - Layout: single-column below 640; `ui-card-grid` auto-fills columns from 640 (min about 19rem). Wordmark hides below 400px.
   Search shows from `lg`; below `md` a menu button.
-- Device-specific browser verification is currently deferred to the owner (memory rule: no browsers); say so in reports.
 
 ## 8. Navigation and header
 - One header, `components/site/public-navbar.tsx`, identical on every public route. Left: logo and name, All tools,
