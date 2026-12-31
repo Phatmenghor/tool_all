@@ -18,7 +18,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-/** The category -> subcategory -> group hierarchy: migration result, public reads, admin edits. */
+/** The category -> subcategory hierarchy: migration result, public reads, admin edits. */
 class CategoryHierarchyApiTest extends AbstractApiTest {
 
     // ───────────── helpers ─────────────
@@ -94,11 +94,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
                                         + " t.subcategory_id where s.level <> 1 or s.parent_id <> t.category_id",
                                 Integer.class))
                 .isZero();
-        assertThat(
-                        jdbc.queryForObject(
-                                "select count(*) from tool_definitions t join tool_categories g on g.id ="
-                                        + " t.group_id where g.level <> 2 or g.parent_id <> t.subcategory_id",
-                                Integer.class))
+        assertThat(jdbc.queryForObject("select count(*) from tool_categories where level > 1", Integer.class))
                 .isZero();
         assertThat(
                         jdbc.queryForObject(
@@ -140,14 +136,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         assertThat(dev.path("path").asText()).isEqualTo("developer-tools");
         JsonNode json = find(dev.path("children"), "json-tools");
         assertThat(json.path("path").asText()).isEqualTo("developer-tools/json-tools");
-        assertThat(json.path("childCount").asInt()).isEqualTo(5);
-        int inGroups = 0;
-        for (JsonNode g : json.path("children")) {
-            assertThat(g.path("level").asInt()).isEqualTo(2);
-            assertThat(g.path("path").asText()).startsWith("developer-tools/json-tools/");
-            inGroups += g.path("implementedTools").asInt();
-        }
-        assertThat(inGroups).isEqualTo(103); // the JSON tools themselves; 4 more are linked in
+        assertThat(json.path("childCount").asInt()).isZero();
         assertThat(json.path("implementedTools").asInt()).isEqualTo(107);
         // a category holds the usable tools of its subcategories (links to other categories add)
         int sum = 0;
@@ -193,14 +182,6 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         JsonNode cat = pub("categories/node", "{\"path\":[\"documents\"],\"pageSize\":1}");
         assertThat(cat.path("children")).hasSizeGreaterThanOrEqualTo(3);
         assertThat(cat.path("tools").path("totalElements").asInt()).isGreaterThanOrEqualTo(42);
-
-        // a group page
-        JsonNode grp =
-                pub(
-                        "categories/node",
-                        "{\"path\":[\"developer-tools\",\"json-tools\",\"json-schema\"],\"pageSize\":50}");
-        assertThat(grp.path("breadcrumbs")).hasSize(3);
-        assertThat(grp.path("tools").path("totalElements").asInt()).isEqualTo(12);
     }
 
     @Test
@@ -237,7 +218,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
     }
 
     @Test
-    void toolSearchFiltersByCategorySubcategoryGroupFeaturedAndPopular() throws Exception {
+    void toolSearchFiltersByCategorySubcategoryFeaturedAndPopular() throws Exception {
         JsonNode sub =
                 pub("tools/all", "{\"subcategorySlug\":\"sql-tools\",\"pageSize\":50}");
         // 253 manifest tools plus 4 earlier JSON/SQL converters that stay in SQL Tools to keep their URLs.
@@ -247,12 +228,8 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
                         t ->
                                 assertThat(t.path("path").asText())
                                         .startsWith("developer-tools/sql-tools"));
-        JsonNode group = pub("tools/all", "{\"groupSlug\":\"json-schema\",\"pageSize\":50}");
-        assertThat(group.path("totalElements").asInt()).isEqualTo(12);
-        group.path("content").forEach(t -> assertThat(t.path("groupSlug").asText()).isEqualTo("json-schema"));
         // wrong level or unknown slug matches nothing
         assertThat(pub("tools/all", "{\"categorySlug\":\"pdf-tools\"}").path("totalElements").asInt()).isZero();
-        assertThat(pub("tools/all", "{\"groupSlug\":\"nope\"}").path("totalElements").asInt()).isZero();
         JsonNode featured = pub("tools/all", "{\"featured\":true,\"pageSize\":100}");
         assertThat(featured.path("totalElements").asInt()).isGreaterThan(10);
         featured.path("content").forEach(t -> assertThat(t.path("featured").asBoolean()).isTrue());
@@ -265,12 +242,12 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         JsonNode d =
                 body(mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get("/api/v1/public/tools/hash-generator")).andReturn())
                         .path("data");
-        assertThat(d.path("tool").path("path").asText()).isEqualTo("developer-tools/security-tools/crypto-hash-generators");
-        assertThat(d.path("breadcrumbs")).hasSize(3);
+        assertThat(d.path("tool").path("path").asText()).isEqualTo("developer-tools/security-tools");
+        assertThat(d.path("breadcrumbs")).hasSize(2);
         assertThat(d.path("breadcrumbs").get(1).path("slug").asText()).isEqualTo("security-tools");
         Set<String> linked = new HashSet<>();
         d.path("links").forEach(l -> linked.add(l.path("slug").asText()));
-        assertThat(linked).containsExactlyInAnyOrder("security-privacy", "security"); // also Nginx > Security
+        assertThat(linked).containsExactlyInAnyOrder("security-privacy", "nginx-tools");
     }
 
     // ───────────── admin ─────────────
@@ -280,19 +257,18 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         String top = createNode(null, "Fixture Top");
         String subA = createNode(top, "Fixture A");
         String subB = createNode(top, "Fixture B");
-        String grp = createNode(subA, "Fixture Group");
-        // a group cannot have children
+        // a subcategory cannot have children
         assertThat(
                         admStatus(
                                 "categories/create",
-                                "{\"parentId\":\"" + grp + "\",\"name\":\"Too deep\",\"slug\":\"too-deep-"
+                                "{\"parentId\":\"" + subA + "\",\"name\":\"Too deep\",\"slug\":\"too-deep-"
                                         + UUID.randomUUID().toString().substring(0, 6)
                                         + "\"}"))
                 .isEqualTo(422);
         JsonNode got = admOk("categories/get", "{\"id\":\"" + subA + "\"}");
         assertThat(got.path("category").path("level").asInt()).isEqualTo(1);
         assertThat(got.path("category").path("parentId").asText()).isEqualTo(top);
-        assertThat(got.path("category").path("childCount").asInt()).isEqualTo(1);
+        assertThat(got.path("category").path("childCount").asInt()).isZero();
         // duplicate slug
         String slugA = got.path("category").path("slug").asText();
         assertThat(
@@ -315,16 +291,39 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
                                 "{\"id\":\"" + subA + "\",\"translations\":{\"fr\":{\"name\":\"x\"}}}"))
                 .isEqualTo(400);
         // filters of the admin list
-        JsonNode list = admOk("categories/all", "{\"level\":2,\"search\":\"Fixture Group\",\"pageSize\":10}");
+        JsonNode list = admOk("categories/all", "{\"level\":1,\"search\":\"Fixture A\",\"pageSize\":10}");
         assertThat(list.path("content")).hasSize(1);
         assertThat(admOk("categories/all", "{\"minLevel\":1,\"parentId\":\"" + top + "\"}").path("content")).hasSize(2);
-        assertThat(admOk("categories/all", "{\"minLevel\":2,\"search\":\"Fixture Group\"}").path("content")).hasSize(1);
+        // the tree has two levels only
+        assertThat(admStatus("categories/all", "{\"level\":2}")).isEqualTo(400);
         // cleanup, children first; non-empty nodes are refused
         assertThat(admStatus("categories/delete", "{\"id\":\"" + top + "\"}")).isEqualTo(409);
-        admOk("categories/delete", "{\"id\":\"" + grp + "\"}");
         admOk("categories/delete", "{\"id\":\"" + subA + "\"}");
         admOk("categories/delete", "{\"id\":\"" + subB + "\"}");
         admOk("categories/delete", "{\"id\":\"" + top + "\"}");
+    }
+
+    @Test
+    void parentIdsFilterListsSubcategoriesOfAnyOfTheGivenParents() throws Exception {
+        String topA = createNode(null, "Parents A");
+        String topB = createNode(null, "Parents B");
+        String subA1 = createNode(topA, "Parents A1");
+        String subA2 = createNode(topA, "Parents A2");
+        String subB1 = createNode(topB, "Parents B1");
+        try {
+            assertThat(admOk("categories/all", "{\"parentIds\":[\"" + topA + "\"]}").path("content")).hasSize(2);
+            assertThat(admOk("categories/all", "{\"parentIds\":[\"" + topA + "\",\"" + topB + "\"]}")
+                    .path("content")).hasSize(3);
+            // an empty list is no filter: the same rows as leaving it out
+            JsonNode without = admOk("categories/all", "{\"minLevel\":1,\"pageSize\":100}");
+            JsonNode empty = admOk("categories/all", "{\"minLevel\":1,\"parentIds\":[],\"pageSize\":100}");
+            assertThat(empty.path("totalElements").asLong()).isEqualTo(without.path("totalElements").asLong());
+            assertThat(empty.path("totalElements").asLong()).isGreaterThan(3);
+        } finally {
+            for (String id : List.of(subA1, subA2, subB1, topA, topB)) {
+                admStatus("categories/delete", "{\"id\":\"" + id + "\"}");
+            }
+        }
     }
 
     @Test
@@ -356,7 +355,6 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         String original = idOf("security-tools");
         JsonNode moved = admOk("categories/tools/move", "{\"toolId\":\"" + toolId + "\",\"subcategoryId\":\"" + subB + "\"}");
         assertThat(moved.path("subcategorySlug").asText()).isEqualTo(subASlug(subB));
-        assertThat(moved.path("groupSlug").isMissingNode()).isTrue();
         // a category is not a valid placement
         assertThat(admStatus("categories/tools/move", "{\"toolId\":\"" + toolId + "\",\"subcategoryId\":\"" + top + "\"}"))
                 .isEqualTo(422);
@@ -406,42 +404,26 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
 
     // ───────────── Nginx Tools (V57) ─────────────
 
-    @Autowired private com.shadowtools.features.masterdata.component.ClientManifestService manifest;
+    @Autowired private com.shadowtools.features.catalog.masterdata.component.ClientManifestService manifest;
 
     @Test
     void nginxSubcategoryMatchesTheToolManifest() throws Exception {
         java.nio.file.Path file = java.nio.file.Path.of("../../docs/nginx-tools-manifest.json").normalize();
         JsonNode m = json.readTree(java.nio.file.Files.readString(file));
-        Map<String, Integer> perGroup = new java.util.LinkedHashMap<>();
-        m.path("tools").forEach(t -> perGroup.merge(t.path("groupSlug").asText(), 1, Integer::sum));
-
         JsonNode nginx = find(admOk("categories/tree", "{}"), "nginx-tools");
         assertThat(nginx.path("path").asText()).isEqualTo("developer-tools/nginx-tools");
-        assertThat(nginx.path("childCount").asInt()).isEqualTo(perGroup.size());
+        assertThat(nginx.path("childCount").asInt()).isZero();
         assertThat(nginx.path("plannedTools").asInt()).isEqualTo(m.path("tools").size() + m.path("reusedExisting").size());
-        for (JsonNode g : nginx.path("children")) {
-            String slug = g.path("slug").asText();
-            assertThat(perGroup).containsKey(slug);
-            assertThat(g.path("toolCount").asInt() >= 0).isTrue();
-            assertThat(
-                            jdbc.queryForObject(
-                                    "select count(*) from tool_definitions t join tool_categories c on c.id ="
-                                            + " t.group_id where c.slug = ? and not t.is_deleted",
-                                    Integer.class,
-                                    slug))
-                    .isEqualTo(perGroup.get(slug));
-        }
-        // every manifest tool exists with its order, slug and group; ready exactly when its engine ships
+        // every manifest tool exists with its order, and slug; ready exactly when its engine ships
         for (JsonNode t : m.path("tools")) {
             Map<String, Object> row =
                     jdbc.queryForMap(
-                            "select t.sort_order, t.status, t.strategy, t.engine_code, t.published, t.enabled, g.slug as g, s.slug as s,"
-                                    + " d.slug as d from tool_definitions t join tool_categories g on g.id = t.group_id join"
+                            "select t.sort_order, t.status, t.strategy, t.engine_code, t.published, t.enabled, s.slug as s,"
+                                    + " d.slug as d from tool_definitions t join"
                                     + " tool_categories s on s.id = t.subcategory_id join tool_categories d on d.id = t.category_id"
                                     + " where t.slug = ?",
                             t.path("slug").asText());
             assertThat(((Number) row.get("sort_order")).intValue()).isEqualTo(t.path("order").asInt());
-            assertThat(row.get("g")).isEqualTo(t.path("groupSlug").asText());
             assertThat(row.get("s")).isEqualTo("nginx-tools");
             assertThat(row.get("d")).isEqualTo("developer-tools");
             assertThat(row.get("strategy")).isEqualTo("CLIENT_SIDE");
@@ -452,7 +434,7 @@ class CategoryHierarchyApiTest extends AbstractApiTest {
         // reused tools are linked, never duplicated
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions where slug in ('nginx-regex-tester-copy','nginx-cors-generic')", Integer.class)).isZero();
         JsonNode node =
-                pub("categories/node", "{\"path\":[\"developer-tools\",\"nginx-tools\",\"testing-and-diagnostics\"],\"pageSize\":100}");
+                pub("categories/node", "{\"path\":[\"developer-tools\",\"nginx-tools\"],\"pageSize\":100,\"search\":\"regex-tester\"}");
         Set<String> slugs = new HashSet<>();
         node.path("tools").path("content").forEach(t -> slugs.add(t.path("slug").asText()));
         assertThat(slugs).contains("regex-tester");

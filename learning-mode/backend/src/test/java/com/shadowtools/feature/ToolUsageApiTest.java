@@ -6,7 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.usage.service.UsageStatsService;
+import com.shadowtools.features.engagement.usage.service.UsageStatsService;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

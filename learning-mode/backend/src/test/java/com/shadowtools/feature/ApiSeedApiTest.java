@@ -3,7 +3,7 @@ package com.shadowtools.feature;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,12 +29,10 @@ class ApiSeedApiTest extends AbstractApiTest {
         JsonNode tools = manifest.path("tools");
         assertThat(tools).hasSize(579);
 
-        Set<String> groups = new HashSet<>();
         int checkedOwned = 0;
         int checkedExternal = 0;
         for (JsonNode tool : tools) {
             String slug = tool.path("slug").asText();
-            groups.add(tool.path("groupSlug").asText());
             JsonNode also = tool.path("alsoInManifests");
             if (also.isArray() && !also.isEmpty()) {
                 String owner = also.get(0).asText();
@@ -70,21 +68,15 @@ class ApiSeedApiTest extends AbstractApiTest {
         }
         assertThat(checkedOwned).isEqualTo(569);
         assertThat(checkedExternal).isGreaterThanOrEqualTo(7);
-        assertThat(groups).hasSize(21);
-        assertThat(jdbc.queryForObject(
-                "select count(*) from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'api-tools'",
-                Integer.class)).isEqualTo(21);
 
-        // Legacy 7 json-to-* tools remain in api-tools and are assigned to groups; free-api remains untouched in free-apis.
+        // Legacy 7 json-to-* tools remain in api-tools; free-api remains untouched in free-apis.
         for (String legacy : List.of(
                 "json-to-curl", "json-to-form-data", "json-to-graphql", "json-to-html-form",
                 "json-to-mock-api-response", "json-to-mongodb-document", "json-to-openapi")) {
             var row = jdbc.queryForMap(
-                    "select s.slug as sub, g.slug as grp from tool_definitions t"
-                            + " join tool_categories s on s.id = t.subcategory_id"
-                            + " left join tool_categories g on g.id = t.group_id where t.slug = ?", legacy);
+                    "select s.slug as sub from tool_definitions t"
+                            + " join tool_categories s on s.id = t.subcategory_id where t.slug = ?", legacy);
             assertThat(row.get("sub")).as(legacy).isEqualTo("api-tools");
-            assertThat(row.get("grp")).as(legacy + " has group").isNotNull();
         }
         assertThat(jdbc.queryForObject(
                 "select s.slug from tool_definitions t join tool_categories s on s.id = t.subcategory_id where t.slug = 'free-api'",

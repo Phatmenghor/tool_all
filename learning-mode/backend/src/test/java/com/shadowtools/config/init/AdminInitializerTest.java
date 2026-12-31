@@ -7,8 +7,8 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
 import com.shadowtools.config.AppProperties;
-import com.shadowtools.features.auth.repository.RoleRepository;
-import com.shadowtools.features.auth.repository.UserRepository;
+import com.shadowtools.features.identity.auth.repository.RoleRepository;
+import com.shadowtools.features.identity.auth.repository.UserRepository;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;

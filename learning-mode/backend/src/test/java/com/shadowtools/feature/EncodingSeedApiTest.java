@@ -3,7 +3,7 @@ package com.shadowtools.feature;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,11 +21,9 @@ class EncodingSeedApiTest extends AbstractApiTest {
         JsonNode manifest = json.readTree(Files.readString(Path.of("../../docs/encoding-tools-manifest.json")));
         JsonNode tools = manifest.path("tools");
         assertThat(tools).hasSize(268);
-        Set<String> groups = new HashSet<>();
         int seeded = 0;
         for (JsonNode tool : tools) {
             String slug = tool.path("slug").asText();
-            groups.add(tool.path("groupSlug").asText());
             if (tool.path("reuse").asText().equals("jwt-tools")) continue; // owned and seeded by JWT Tools
             seeded++;
             var rows = jdbc.queryForList("select t.id, t.strategy, t.status, t.engine_code from tool_definitions t where t.slug = ?", slug);
@@ -47,9 +45,5 @@ class EncodingSeedApiTest extends AbstractApiTest {
             assertThat(placed).as(slug + " is placed under Encoding & Decoding").isGreaterThan(0);
         }
         assertThat(seeded).isEqualTo(263);
-        assertThat(groups).hasSize(12);
-        assertThat(jdbc.queryForObject(
-                "select count(*) from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'encoding'",
-                Integer.class)).isEqualTo(12);
     }
 }

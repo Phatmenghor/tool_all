@@ -1,5 +1,7 @@
 package com.shadowtools.shared.ratelimit;
 
+import com.shadowtools.shared.constants.ApiPaths;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.RateLimitProperties;
 import com.shadowtools.config.RateLimitProperties.Rule;
@@ -44,7 +46,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 @ConditionalOnProperty(name = "app.rate-limits.enabled", havingValue = "true", matchIfMissing = true)
 public class RateLimitFilter extends OncePerRequestFilter {
     private static final PathPattern LOGIN_PATH =
-            PathPatternParser.defaultInstance.parse("/api/v1/auth/login");
+            PathPatternParser.defaultInstance.parse(ApiPaths.AUTH_LOGIN);
     static final int MAX_LOCAL_LOGIN_CLIENTS = 10_000;
     static final int MAX_LOCAL_REQUEST_KEYS = 50_000;
 
@@ -73,7 +75,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
         List<Route> configured = new ArrayList<>();
         properties.getRoutes().forEach((entry, rule) -> {
             String[] parts = entry.split(" ", 2);
-            if (parts.length != 2 || !parts[1].startsWith("/api/")) {
+            if (parts.length != 2 || !parts[1].startsWith(ApiPaths.API_PREFIX)) {
                 throw new IllegalArgumentException("Invalid rate-limit route " + entry);
             }
             String method = RequestMethod.valueOf(parts[0]).name();
@@ -90,8 +92,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String uri = request.getRequestURI().substring(request.getContextPath().length());
         return request.getMethod().equals("OPTIONS")
-                || uri.equals("/actuator")
-                || uri.startsWith("/actuator/");
+                || uri.equals(ApiPaths.ACTUATOR)
+                || uri.startsWith(ApiPaths.ACTUATOR + "/");
     }
 
     @Override

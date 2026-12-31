@@ -1,5 +1,7 @@
 package com.shadowtools.shared.web;
 
+import com.shadowtools.shared.constants.HeaderNames;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -53,7 +55,7 @@ public class TrustedProxyFilter extends OncePerRequestFilter {
             return;
         }
         String client = client(request);
-        boolean https = "https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto"));
+        boolean https = "https".equalsIgnoreCase(request.getHeader(HeaderNames.FORWARDED_PROTO));
         chain.doFilter(
                 new HttpServletRequestWrapper(request) {
                     @Override
@@ -81,7 +83,7 @@ public class TrustedProxyFilter extends OncePerRequestFilter {
 
     private String client(HttpServletRequest request) {
         List<String> chain = new ArrayList<>();
-        for (String header : Collections.list(request.getHeaders("X-Forwarded-For"))) {
+        for (String header : Collections.list(request.getHeaders(HeaderNames.FORWARDED_FOR))) {
             chain.addAll(Arrays.asList(header.split(",")));
         }
         String client = request.getRemoteAddr();

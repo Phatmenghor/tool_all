@@ -9,7 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.shadowtools.config.init.AdminInitializer;
-import com.shadowtools.features.auth.repository.UserRepository;
+import com.shadowtools.features.identity.auth.repository.UserRepository;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

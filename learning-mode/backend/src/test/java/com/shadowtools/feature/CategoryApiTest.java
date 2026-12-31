@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 
 class CategoryApiTest extends AbstractApiTest {
 
-    @Autowired private com.shadowtools.features.masterdata.component.ClientManifestService manifest;
+    @Autowired private com.shadowtools.features.catalog.masterdata.component.ClientManifestService manifest;
 
     @Autowired private org.flywaydb.core.Flyway flyway;
 
@@ -644,7 +644,6 @@ class CategoryApiTest extends AbstractApiTest {
                 .contains(
                         "/categories/developer-tools",
                         "/categories/developer-tools/json-tools",
-                        "/categories/developer-tools/json-tools/json-view-edit",
                         "/categories/documents/pdf-tools");
         assertThat(paths).contains("/categories/developer-tools/nginx-tools");
     }

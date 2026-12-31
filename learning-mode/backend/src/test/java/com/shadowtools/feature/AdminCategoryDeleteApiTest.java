@@ -8,9 +8,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.shadowtools.features.masterdata.models.ToolDefinition;
-import com.shadowtools.features.masterdata.repository.ToolCategoryRepository;
-import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.masterdata.models.ToolDefinition;
+import com.shadowtools.features.catalog.masterdata.repository.ToolCategoryRepository;
+import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;

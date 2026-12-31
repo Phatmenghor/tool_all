@@ -22,13 +22,13 @@ class BackendRegressionApiTest extends AbstractApiTest {
     }
 
     @Test
-    void defaultNodeOrderKeepsToolsThatHaveNoGroup() throws Exception {
+    void defaultNodeOrderKeepsEveryTool() throws Exception {
         var row = jdbc.queryForMap("""
                 select s.slug as sub, c.slug as top, count(*) as tools
                 from tool_definitions t
                 join tool_categories s on s.id = t.subcategory_id
                 join tool_categories c on c.id = t.category_id
-                where t.group_id is null and t.is_deleted = false and t.active = true and t.enabled = true
+                where t.is_deleted = false and t.active = true and t.enabled = true
                   and t.published = true and t.archived = false and t.status in ('IMPLEMENTED','TESTED','READY')
                 group by s.slug, c.slug order by count(*) desc limit 1
                 """);

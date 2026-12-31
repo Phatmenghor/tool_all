@@ -1,7 +1,7 @@
 package com.shadowtools.security;
 
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.identity.auth.models.User;
 import com.shadowtools.shared.constants.Access;
 import com.shadowtools.shared.constants.AuthConstants;
 import java.util.Optional;

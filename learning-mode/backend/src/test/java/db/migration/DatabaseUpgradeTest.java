@@ -111,25 +111,29 @@ class DatabaseUpgradeTest {
     }
 
     @Test
-    void testManagementUpgradeGivesEveryExistingToolAnUntestedStateAndKeepsData() {
-        var dataSource = database("v93-testing");
-        Flyway.configure().dataSource(dataSource).target("92").load().migrate();
+    void droppingToolTestingKeepsToolsAndAccounts() {
+        var dataSource = database("v96-drop-testing");
+        Flyway.configure().dataSource(dataSource).target("95").load().migrate();
         var jdbc = new JdbcTemplate(dataSource);
         UUID user = account(jdbc, "keeper@example.test");
         Integer tools = jdbc.queryForObject("select count(*) from tool_definitions", Integer.class);
+        assertThat(tableCount(jdbc)).isEqualTo(3);
 
         Flyway.configure().dataSource(dataSource).load().migrate();
 
         assertThat(tools).isPositive();
         assertThat(jdbc.queryForObject("select count(*) from tool_definitions", Integer.class)).isEqualTo(tools);
-        assertThat(jdbc.queryForObject("""
-                select count(*) from tool_test_states s join tool_definitions t on t.id = s.tool_id
-                where s.version = 0 and s.automated_status = 'NOT_TESTED' and s.manual_status = 'NOT_TESTED'
-                  and s.overall_status = 'PENDING' and not s.retest_required and not s.draft
-                """, Integer.class)).isEqualTo(tools);
-        assertThat(jdbc.queryForObject("select count(*) from tool_test_history", Integer.class)).isZero();
+        assertThat(tableCount(jdbc)).isZero();
         assertThat(jdbc.queryForObject("select email from users where id = ?", String.class, user))
                 .isEqualTo("keeper@example.test");
+    }
+
+    private static Integer tableCount(JdbcTemplate jdbc) {
+        return jdbc.queryForObject("""
+                select count(*) from information_schema.tables
+                where lower(table_name) in ('tool_test_states', 'tool_test_history', 'tool_test_attachments')
+                  and table_schema = current_schema()
+                """, Integer.class);
     }
 
     /** The URL may point at a real PostgreSQL through TEST_UPGRADE_DB_URL, with one schema per test. */

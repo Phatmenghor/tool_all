@@ -1,5 +1,9 @@
 package com.shadowtools.shared.logging;
 
+import com.shadowtools.shared.constants.ApiPaths;
+
+import com.shadowtools.shared.constants.HeaderNames;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,17 +32,15 @@ import java.util.UUID;
 @Slf4j
 public class RequestIdFilter extends OncePerRequestFilter {
 
-    private static final String REQUEST_ID_HEADER = "X-Request-ID";
-    private static final String TRACE_ID_HEADER = "X-Trace-ID";
     private static final java.util.regex.Pattern SAFE_ID = java.util.regex.Pattern.compile("[A-Za-z0-9._-]{1,64}");
 
     // Skip noisy health/metrics probes from access logs
     private static final Set<String> SKIP_PATHS =
             Set.of(
-                    "/actuator/health",
-                    "/actuator/health/liveness",
-                    "/actuator/health/readiness",
-                    "/actuator/prometheus");
+                    ApiPaths.ACTUATOR_HEALTH,
+                    ApiPaths.ACTUATOR_HEALTH_LIVENESS,
+                    ApiPaths.ACTUATOR_HEALTH_READINESS,
+                    ApiPaths.ACTUATOR_PROMETHEUS);
 
     @Override
     protected void doFilterInternal(
@@ -62,8 +64,8 @@ public class RequestIdFilter extends OncePerRequestFilter {
         MDC.put("path", path);
 
         // Echo back to caller for correlation
-        response.setHeader(REQUEST_ID_HEADER, traceId);
-        response.setHeader(TRACE_ID_HEADER, traceId);
+        response.setHeader(HeaderNames.REQUEST_ID, traceId);
+        response.setHeader(HeaderNames.TRACE_ID, traceId);
 
         try {
             chain.doFilter(request, response);
@@ -104,7 +106,7 @@ public class RequestIdFilter extends OncePerRequestFilter {
     }
 
     private String resolveOrGenerate(HttpServletRequest request) {
-        String incoming = request.getHeader(REQUEST_ID_HEADER);
+        String incoming = request.getHeader(HeaderNames.REQUEST_ID);
         // The id is echoed in headers and written to logs, so only a short plain token is accepted
         // (a client could otherwise forge log lines or terminal escape sequences).
         return (incoming != null && SAFE_ID.matcher(incoming).matches()) ? incoming : UUID.randomUUID().toString();

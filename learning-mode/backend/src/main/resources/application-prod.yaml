@@ -67,6 +67,7 @@ logging:
 app:
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://127.0.0.1:3000}
+    allowed-origin-patterns: ${CORS_ALLOWED_ORIGIN_PATTERNS:}
   login-lockout:
     max-failures: ${LOGIN_MAX_FAILURES:5}
     window-minutes: ${LOGIN_LOCK_MINUTES:15}

@@ -6,7 +6,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,19 +40,16 @@ class JwtSeedApiTest extends AbstractApiTest {
         JsonNode manifest = manifest();
         JsonNode tools = manifest.path("tools");
         assertThat(tools).hasSize(251);
-        Set<String> groups = new HashSet<>();
         Set<String> slugs = new HashSet<>();
         Set<String> cryptoOwned = new HashSet<>();
         Set<String> encodingCompanions = new HashSet<>();
         for (JsonNode tool : tools) {
             slugs.add(tool.path("slug").asText());
-            groups.add(tool.path("groupSlug").asText());
             if (tool.path("reuse").asText().equals("crypto-tools")) cryptoOwned.add(tool.path("slug").asText());
         }
         manifest.path("encodingCompanions").forEach(tool -> encodingCompanions.add(tool.asText()));
         slugs.addAll(encodingCompanions);
         assertThat(slugs).hasSize(253);
-        assertThat(groups).hasSize(13);
 
         for (String slug : slugs) {
             var rows = jdbc.queryForList("select t.id, t.strategy, t.status, t.engine_code from tool_definitions t where t.slug = ?", slug);
@@ -74,9 +71,6 @@ class JwtSeedApiTest extends AbstractApiTest {
                 assertThat(placedUnderJwt(slug)).as(slug + " is placed under JWT Tools").isEqualTo(1);
             }
         }
-        assertThat(jdbc.queryForObject(
-                "select count(*) from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'jwt-tools'",
-                Integer.class)).isEqualTo(13);
         assertThat(jdbc.queryForObject(
                 "select count(*) from tool_categories c join tool_categories p on p.id = c.parent_id where c.slug = 'jwt-tools' and p.slug = 'developer-tools'",
                 Integer.class)).isEqualTo(1);

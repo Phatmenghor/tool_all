@@ -1,8 +1,8 @@
 package com.shadowtools.security;
 
-import com.shadowtools.features.auth.models.User;
-import com.shadowtools.features.auth.repository.UserRepository;
-import com.shadowtools.features.auth.component.RoleRegistry;
+import com.shadowtools.features.identity.auth.models.User;
+import com.shadowtools.features.identity.auth.repository.UserRepository;
+import com.shadowtools.features.identity.auth.component.RoleRegistry;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;

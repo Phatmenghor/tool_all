@@ -1,14 +1,16 @@
 package com.shadowtools.config;
 
+import com.shadowtools.shared.constants.RedisKeys;
+
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
-import com.shadowtools.features.masterdata.dto.response.CategorySummary;
-import com.shadowtools.features.masterdata.dto.response.ToolDetail;
-import com.shadowtools.features.masterdata.dto.response.ToolSummary;
+import com.shadowtools.features.catalog.masterdata.dto.response.CategorySummary;
+import com.shadowtools.features.catalog.masterdata.dto.response.ToolDetail;
+import com.shadowtools.features.catalog.masterdata.dto.response.ToolSummary;
 import com.shadowtools.shared.constants.CacheNames;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
@@ -104,7 +106,7 @@ public class RedisCacheConfig implements CachingConfigurer {
         return RedisCacheConfiguration.defaultCacheConfig()
                 .entryTtl(ttl)
                 .disableCachingNullValues()
-                .prefixCacheNameWith("shadowtools:")
+                .prefixCacheNameWith(RedisKeys.PREFIX)
                 .serializeValuesWith(
                         RedisSerializationContext.SerializationPair.fromSerializer(
                                 valueSerializer(om, type)));

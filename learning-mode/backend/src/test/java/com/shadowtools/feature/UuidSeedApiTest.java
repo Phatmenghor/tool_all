@@ -5,7 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -19,26 +19,18 @@ import org.springframework.http.MediaType;
 class UuidSeedApiTest extends AbstractApiTest {
     @Autowired private ClientManifestService clientManifest;
 
-    private static String dbGroupSlug(String groupSlug) {
-        return groupSlug.startsWith("uuid-") ? groupSlug : "uuid-" + groupSlug;
-    }
-
     @Test
     void uuidSeedMatchesManifestAndLinksReusedTools() throws Exception {
         JsonNode manifest = json.readTree(Files.readString(Path.of("../../docs/uuid-tools-manifest.json")));
         JsonNode tools = manifest.path("tools");
         assertThat(tools).hasSize(280);
 
-        Set<String> groups = new HashSet<>();
         for (JsonNode tool : tools) {
             String slug = tool.path("slug").asText();
-            String group = dbGroupSlug(tool.path("groupSlug").asText());
-            groups.add(group);
             var row = jdbc.queryForMap(
                     "select t.id, t.name, t.sort_order, t.strategy, t.status, t.engine_code,"
-                            + " g.slug as group_slug, s.slug as subcategory_slug, d.slug as category_slug"
+                            + " s.slug as subcategory_slug, d.slug as category_slug"
                             + " from tool_definitions t"
-                            + " join tool_categories g on g.id = t.group_id"
                             + " join tool_categories s on s.id = t.subcategory_id"
                             + " join tool_categories d on d.id = t.category_id"
                             + " where t.slug = ?",
@@ -49,7 +41,6 @@ class UuidSeedApiTest extends AbstractApiTest {
             assertThat(row.get("strategy")).as(slug).isEqualTo("CLIENT_SIDE");
             assertThat(row.get("status")).as(slug).isEqualTo("READY");
             assertThat(row.get("engine_code")).as(slug).isEqualTo(slug);
-            assertThat(row.get("group_slug")).as(slug).isEqualTo(group);
             assertThat(row.get("subcategory_slug")).as(slug).isEqualTo("uuid-id-generators");
             assertThat(row.get("category_slug")).as(slug).isEqualTo("developer-tools");
             assertThat(jdbc.queryForList(
@@ -58,22 +49,16 @@ class UuidSeedApiTest extends AbstractApiTest {
                     String.class, row.get("id"))).as(slug).containsExactlyInAnyOrder("en", "kh");
         }
 
-        assertThat(groups).hasSize(12);
-        assertThat(jdbc.queryForList(
-                "select g.slug from tool_categories g join tool_categories s on s.id = g.parent_id"
-                        + " where s.slug = 'uuid-id-generators'",
-                String.class)).containsExactlyInAnyOrderElementsOf(groups);
-
         // Existing uuid-generator keeps working and lives under uuid-id-generators via V67.
         assertThat(jdbc.queryForObject(
                 "select s.slug from tool_definitions t join tool_categories s on s.id = t.subcategory_id where t.slug = 'uuid-generator'",
                 String.class)).isEqualTo("uuid-id-generators");
 
-        // Reused tools are linked into matching UUID groups, never duplicated.
+        // Reused tools are linked into the UUID subcategory, never duplicated.
         for (String reused : new String[] {"sql-uuid-generator", "password-generator"}) {
             assertThat(jdbc.queryForObject(
                     "select count(*) from tool_category_links l join tool_definitions t on t.id = l.tool_id"
-                            + " join tool_categories g on g.id = l.category_id join tool_categories s on s.id = g.parent_id"
+                            + " join tool_categories s on s.id = l.category_id"
                             + " where t.slug = ? and s.slug = 'uuid-id-generators'",
                     Integer.class, reused)).as(reused).isEqualTo(1);
         }
@@ -82,7 +67,7 @@ class UuidSeedApiTest extends AbstractApiTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"path\":[\"developer-tools\",\"uuid-id-generators\"],\"pageSize\":10}"))
                 .andExpect(status().isOk()).andReturn()).path("data");
-        assertThat(node.path("children")).hasSize(12);
+        assertThat(node.path("children")).isEmpty();
         assertThat(node.path("tools").path("totalElements").asInt()).isEqualTo(283);
     }
 }

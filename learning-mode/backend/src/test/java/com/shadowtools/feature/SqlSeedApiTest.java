@@ -3,7 +3,7 @@ package com.shadowtools.feature;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,11 +21,9 @@ class SqlSeedApiTest extends AbstractApiTest {
         JsonNode manifest = json.readTree(Files.readString(Path.of("../../docs/sql-tools-manifest.json")));
         JsonNode tools = manifest.path("tools");
         assertThat(tools).hasSize(253);
-        Set<String> groups = new HashSet<>();
         Set<String> placed = new HashSet<>();
         for (JsonNode tool : tools) {
             String slug = tool.path("existingSlug").asText(tool.path("slug").asText());
-            groups.add(tool.path("groupSlug").asText());
             var row = jdbc.queryForMap(
                     "select t.id, t.strategy, t.status, t.engine_code from tool_definitions t where t.slug = ?", slug);
             assertThat(clientManifest.isAvailable(slug)).as(slug).isTrue();
@@ -44,10 +42,6 @@ class SqlSeedApiTest extends AbstractApiTest {
             assertThat(inSql).as(slug + " is placed under SQL Tools").isGreaterThan(0);
             placed.add(slug);
         }
-        assertThat(groups).hasSize(13);
         assertThat(placed).hasSize(253);
-        assertThat(jdbc.queryForObject(
-                "select count(*) from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'sql-tools'",
-                Integer.class)).isEqualTo(13);
     }
 }

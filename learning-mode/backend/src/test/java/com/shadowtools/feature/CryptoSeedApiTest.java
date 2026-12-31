@@ -49,7 +49,6 @@ class CryptoSeedApiTest {
         JsonNode manifest = json.readTree(Files.readString(Path.of("../../docs/crypto-tools-manifest.json")));
         JsonNode tools = manifest.path("tools");
 
-        Set<String> groups = new HashSet<>();
         Set<String> placed = new HashSet<>();
         for (JsonNode tool : tools) {
             String requested = tool.path("slug").asText();
@@ -61,7 +60,6 @@ class CryptoSeedApiTest {
                 case "jwt-security-reference" -> "jwt-security-best-practices";
                 default -> requested;
             };
-            groups.add(tool.path("groupSlug").asText());
             var row = jdbc.queryForMap(
                     "select t.id, t.strategy, t.status, t.engine_code from tool_definitions t where t.slug = ?", slug);
             assertThat(available.contains(slug)).as(slug).isTrue();
@@ -80,10 +78,6 @@ class CryptoSeedApiTest {
             assertThat(inCrypto).as(slug + " is placed under Encryption & Hashing").isGreaterThan(0);
             placed.add(slug);
         }
-        assertThat(groups).hasSize(15);
         assertThat(placed).hasSize(tools.size());
-        assertThat(jdbc.queryForObject(
-                "select count(*) from tool_categories g join tool_categories s on s.id = g.parent_id where s.slug = 'security-tools'",
-                Integer.class)).isEqualTo(groups.size());
     }
 }

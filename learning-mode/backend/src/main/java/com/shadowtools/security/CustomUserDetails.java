@@ -1,7 +1,7 @@
 package com.shadowtools.security;
 
 import com.shadowtools.enums.Status;
-import com.shadowtools.features.auth.models.User;
+import com.shadowtools.features.identity.auth.models.User;
 import lombok.Getter;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

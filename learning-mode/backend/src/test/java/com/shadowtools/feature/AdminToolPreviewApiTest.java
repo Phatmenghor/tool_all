@@ -9,7 +9,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import com.shadowtools.features.masterdata.repository.ToolDefinitionRepository;
+import com.shadowtools.features.catalog.masterdata.repository.ToolDefinitionRepository;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,7 +70,7 @@ class AdminToolPreviewApiTest extends AbstractApiTest {
         String slug = "preview-test-" + uid();
         String id = java.util.UUID.randomUUID().toString();
         List<String> columns = jdbc.queryForList(
-                "select column_name from information_schema.columns where lower(table_name) = 'tool_definitions'",
+                "select column_name from information_schema.columns where lower(table_name) = 'tool_definitions' and lower(table_schema) = lower(current_schema())",
                 String.class);
         Map<String, String> replaced = Map.of(
                 "id", "cast(? as uuid)",

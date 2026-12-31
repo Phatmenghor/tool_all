@@ -2,9 +2,9 @@ package com.shadowtools.config.init;
 
 import com.shadowtools.config.AppProperties;
 import com.shadowtools.enums.Status;
-import com.shadowtools.features.auth.models.User;
-import com.shadowtools.features.auth.repository.RoleRepository;
-import com.shadowtools.features.auth.repository.UserRepository;
+import com.shadowtools.features.identity.auth.models.User;
+import com.shadowtools.features.identity.auth.repository.RoleRepository;
+import com.shadowtools.features.identity.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.ApplicationArguments;

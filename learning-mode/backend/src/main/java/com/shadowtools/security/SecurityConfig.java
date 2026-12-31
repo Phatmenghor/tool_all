@@ -1,5 +1,9 @@
 package com.shadowtools.security;
 
+import com.shadowtools.shared.constants.HeaderNames;
+
+import com.shadowtools.shared.constants.ApiPaths;
+
 import com.shadowtools.security.jwt.JWTAuthenticationFilter;
 import com.shadowtools.security.jwt.JwtAccessDeniedHandler;
 import com.shadowtools.security.jwt.JwtAuthEntryPoint;
@@ -44,6 +48,10 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:http://localhost:3000,http://127.0.0.1:3000}")
     private List<String> corsAllowedOrigins;
 
+    /** Optional origin patterns for development on a local network (for example http://192.168.*.*:3000); empty in production. */
+    @Value("${app.cors.allowed-origin-patterns:}")
+    private List<String> corsAllowedOriginPatterns;
+
     /** Applies stateless JWT authentication and endpoint authorization. */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -74,21 +82,21 @@ public class SecurityConfig {
                             auth.requestMatchers(HttpMethod.OPTIONS, ALL_PATHS)
                                     .permitAll()
                                     .requestMatchers(
-                                            "/api/v1/auth/login",
-                                            "/api/v1/auth/register",
-                                            "/api/v1/auth/refresh",
-                                            "/api/v1/auth/google")
+                                            ApiPaths.AUTH_LOGIN,
+                                            ApiPaths.AUTH_REGISTER,
+                                            ApiPaths.AUTH_REFRESH,
+                                            ApiPaths.AUTH_GOOGLE)
                                     .permitAll()
-                                    .requestMatchers("/api/v1/public/**")
+                                    .requestMatchers(ApiPaths.PUBLIC_ALL)
                                     .permitAll()
                                     .requestMatchers(
-                                            "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+                                            ApiPaths.OPENAPI_DOCS, ApiPaths.SWAGGER_UI, ApiPaths.SWAGGER_UI_PAGE)
                                     .permitAll()
-                                    .requestMatchers("/actuator/health/**", "/actuator/info")
+                                    .requestMatchers(ApiPaths.ACTUATOR_HEALTH_ALL, ApiPaths.ACTUATOR_INFO)
                                     .permitAll()
-                                    .requestMatchers("/actuator/**")
+                                    .requestMatchers(ApiPaths.ACTUATOR_ALL)
                                     .hasAuthority(Access.ADMIN_AUTHORITY)
-                                    .requestMatchers("/api/v1/admin/**")
+                                    .requestMatchers(ApiPaths.ADMIN_ALL)
                                     .hasAuthority(
                                             Access.ADMIN_AUTHORITY)
                                     .anyRequest()
@@ -104,10 +112,16 @@ public class SecurityConfig {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
         config.setAllowedOrigins(corsAllowedOrigins.stream().map(String::trim).filter(o -> !o.isEmpty()).toList());
+        config.setAllowedOriginPatterns(
+                corsAllowedOriginPatterns.stream().map(String::trim).filter(o -> !o.isEmpty()).toList());
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
         config.setExposedHeaders(
-                List.of("Authorization", "X-Request-ID", "X-Trace-ID", "Content-Disposition"));
+                List.of(
+                        HeaderNames.AUTHORIZATION,
+                        HeaderNames.REQUEST_ID,
+                        HeaderNames.TRACE_ID,
+                        HeaderNames.CONTENT_DISPOSITION));
         config.setAllowCredentials(true);
         config.setMaxAge(CORS_PREFLIGHT_MAX_AGE_SECONDS);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();

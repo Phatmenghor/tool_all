@@ -1,6 +1,6 @@
 package com.shadowtools.security.jwt;
 
-import com.shadowtools.features.auth.repository.AuthSessionRepository;
+import com.shadowtools.features.identity.auth.repository.AuthSessionRepository;
 import com.shadowtools.security.CustomUserDetails;
 import com.shadowtools.security.CustomUserDetailsService;
 import com.shadowtools.security.SecurityUtils;

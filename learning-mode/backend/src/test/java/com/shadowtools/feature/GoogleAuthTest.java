@@ -12,8 +12,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.shadowtools.exception.BusinessException;
-import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier;
-import com.shadowtools.features.middleware.google.service.GoogleTokenVerifier.GoogleIdentity;
+import com.shadowtools.features.platform.middleware.google.service.GoogleTokenVerifier;
+import com.shadowtools.features.platform.middleware.google.service.GoogleTokenVerifier.GoogleIdentity;
 import com.shadowtools.support.AbstractApiTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;

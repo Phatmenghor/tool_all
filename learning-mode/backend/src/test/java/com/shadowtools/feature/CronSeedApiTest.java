@@ -5,7 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.shadowtools.features.masterdata.component.ClientManifestService;
+import com.shadowtools.features.catalog.masterdata.component.ClientManifestService;
 import com.shadowtools.support.AbstractApiTest;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -22,10 +22,6 @@ class CronSeedApiTest extends AbstractApiTest {
     @Autowired private ClientManifestService clientManifest;
 
     private static final Path MANIFEST = Path.of("../../docs/cron-tools-manifest.json");
-
-    private static String dbGroupSlug(String groupSlug) {
-        return groupSlug.startsWith("cron") ? groupSlug : "cron-" + groupSlug;
-    }
 
     private JsonNode manifest() throws Exception {
         return json.readTree(Files.readString(MANIFEST));
@@ -58,16 +54,12 @@ class CronSeedApiTest extends AbstractApiTest {
         JsonNode manifest = manifest();
         JsonNode tools = manifest.path("tools");
 
-        Set<String> groups = new HashSet<>();
         for (JsonNode tool : tools) {
             String slug = tool.path("slug").asText();
-            String group = dbGroupSlug(tool.path("groupSlug").asText());
-            groups.add(group);
             var row = jdbc.queryForMap(
                     "select t.id, t.name, t.strategy, t.status, t.engine_code, t.definition_json,"
-                            + " g.slug as group_slug, s.slug as subcategory_slug, d.slug as category_slug"
+                            + " s.slug as subcategory_slug, d.slug as category_slug"
                             + " from tool_definitions t"
-                            + " left join tool_categories g on g.id = t.group_id"
                             + " left join tool_categories s on s.id = t.subcategory_id"
                             + " left join tool_categories d on d.id = t.category_id"
                             + " where t.slug = ?",
@@ -77,7 +69,6 @@ class CronSeedApiTest extends AbstractApiTest {
             assertThat(row.get("status")).as(slug).isEqualTo("READY");
             assertThat(row.get("engine_code")).as(slug).isEqualTo(slug);
             assertThat(row.get("name")).as(slug).isEqualTo(tool.path("name").asText());
-            assertThat(row.get("group_slug")).as(slug).isEqualTo(group);
             assertThat(row.get("subcategory_slug")).as(slug).isEqualTo("cron-tools");
             assertThat(row.get("category_slug")).as(slug).isEqualTo("developer-tools");
             // Every tool carries its options and two workspace examples in the definition.
@@ -95,19 +86,13 @@ class CronSeedApiTest extends AbstractApiTest {
         assertThat(jdbc.queryForList("select slug from tool_definitions group by slug having count(*) > 1", String.class))
                 .isEmpty();
 
-        assertThat(groups).hasSize(21);
-        assertThat(jdbc.queryForList(
-                        "select g.slug from tool_categories g join tool_categories s on s.id = g.parent_id"
-                                + " where s.slug = 'cron-tools'",
-                        String.class))
-                .containsExactlyInAnyOrderElementsOf(groups);
-        // Group and subcategory names exist in English and Khmer.
+        // The subcategory name exists in English and Khmer.
         assertThat(jdbc.queryForObject(
                         "select count(*) from tool_categories c join category_translations t on t.category_id = c.id"
                                 + " where (c.slug = 'cron-tools' or c.parent_id = (select id from tool_categories where slug = 'cron-tools'))"
                                 + " and t.name <> '' and t.description <> '' and not t.needs_review",
                         Integer.class))
-                .isEqualTo(2 * 22);
+                .isEqualTo(2);
 
         // The subcategory sits directly under developer-tools.
         assertThat(jdbc.queryForObject(
@@ -115,14 +100,14 @@ class CronSeedApiTest extends AbstractApiTest {
                         String.class))
                 .isEqualTo("developer-tools");
 
-        // Reused tools are linked into every group that lists them, exactly once, and keep their own home (never moved or duplicated).
+        // Reused tools are linked into the subcategory, exactly once, and keep their own home (never moved or duplicated).
         for (JsonNode link : manifest.path("links")) {
             String slug = link.path("slug").asText();
             assertThat(jdbc.queryForObject(
                             "select count(*) from tool_category_links l join tool_definitions t on t.id = l.tool_id"
                                     + " join tool_categories g on g.id = l.category_id"
                                     + " where t.slug = ? and g.slug = ?",
-                            Integer.class, slug, dbGroupSlug(link.path("groupSlug").asText())))
+                            Integer.class, slug, manifest.path("subcategory").asText()))
                     .as(slug)
                     .isEqualTo(1);
             assertThat(jdbc.queryForObject("select count(*) from tool_definitions where slug = ?", Integer.class, slug))
@@ -142,23 +127,6 @@ class CronSeedApiTest extends AbstractApiTest {
                 .andExpect(status().isOk())
                 .andReturn())
                 .path("data");
-        assertThat(node.path("children")).hasSize(21);
-    }
-
-    @Test
-    void groupCountsEqualNewToolsPlusLinks() throws Exception {
-        JsonNode manifest = manifest();
-        for (JsonNode group : manifest.path("groups")) {
-            String slug = group.path("slug").asText();
-            long created = 0;
-            for (JsonNode tool : manifest.path("tools")) if (tool.path("groupSlug").asText().equals(slug)) created++;
-            long linked = 0;
-            for (JsonNode link : manifest.path("links")) if (link.path("groupSlug").asText().equals(slug)) linked++;
-            assertThat(created + linked).as(slug).isEqualTo(group.path("count").asLong());
-            List<Integer> placed = jdbc.queryForList(
-                    "select count(*) from tool_definitions t join tool_categories g on g.id = t.group_id where g.slug = ?",
-                    Integer.class, dbGroupSlug(slug));
-            assertThat(placed.get(0).longValue()).as(slug).isEqualTo(created);
-        }
+        assertThat(node.path("children")).isEmpty();
     }
 }
